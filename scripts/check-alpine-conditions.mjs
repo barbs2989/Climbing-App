@@ -512,7 +512,7 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     eq("...and the card's own day total counts it the same way (daySummary)", A.daySummary(fcM, dd[0]).precip, 0.4);
   }
   eq("...and the flag states the range", /rain 0\.04"–1\.56"/.test(A.flagText({ key: "models-disagree", level: "caution", v: r1 })), true);
-  eq("...from a spread read that asks for precipitation", /export function fetchAlpineSpread[\s\S]{0,700}freezing_level_height,precipitation&models=/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
+  eq("...from a spread read that asks for precipitation", /export function fetchAlpineSpread[\s\S]{0,700}freezing_level_height,precipitation,snowfall&models=/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
 }
 {
   // SIX MODELS (Windy audit 2026-11-25): with four or more answering, one model alone off on its own is an outlier,
@@ -531,6 +531,20 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   eq("...and rain: two dry models against three wet ones flags, one wet model against five dry does not", [wetDry && wetDry.over, oneWet && oneWet.over], [["rain"], []]);
   const rows = A.modelDays(six([15, null, 40, 45, 73, 77], [0, 0, 0.01, 0.3, 0.4, 0.5]), "2026-01-15");
   eq("the FORECAST MODELS table gets one row per model, in order, with a model's missing gusts as null (never 0)", [rows.map((r) => r.model), rows[1].gust, rows[0].hi, rows[0].lo, rows[5].rain.toFixed(2), rows[0].fl], [SIX, null, 32, 30, "0.50", null]);
+  // WINDY RE-AUDIT (2026-11-26): the table's MIDDLE row and its dimmed cells are the trim the flag is judged on.
+  const md = A.modelMiddle(rows);
+  eq("the middle row is the trimmed range, and the model the trim set aside at each end is named (and only with 4+ answering)", [md.gust.range, md.gust.out, md.rain.out.length, A.modelMiddle(rows.slice(0, 3)).hi.out], [[40, 73], ["ecmwf_ifs", "ukmo_seamless"], 2, []]);
+  {
+    const sixS = six([15, null, 40, 45, 73, 77], [0, 0, 0.01, 0.3, 0.4, 0.5]);
+    SIX.forEach((m, j) => { sixS.hourly["snowfall_" + m] = sixS.hourly.time.map((_, i) => (j === 5 && i >= 1 && i <= 3 ? 1 : 0)); });
+    const mh = A.modelHours(sixS, "2026-01-15", 3), uk = mh.rows.find((r) => r.model === "ukmo_seamless"), ai = mh.rows.find((r) => r.model === "ecmwf_aifs025_single");
+    eq("BY HOUR: eight 3-hour steps across the day, each model's gust its highest in the step, the snow that FELL in the first step (stamps 1-3 AM), AIFS's missing gust null",
+      [mh.slots.length, mh.slots.map((s) => s.hr).join(","), uk.cells[0].gust, uk.cells[0].snow, uk.cells[1].snow, ai.cells[0].gust], [8, "0,3,6,9,12,15,18,21", 77, 3, 0, null]);
+    eq("...and the day's new snow reaches the table's row", A.modelDays(sixS, "2026-01-15").find((r) => r.model === "ukmo_seamless").snow, 3);
+  }
+  const fmSrc = readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"));
+  eq("gusts in the table are coloured by the FLAGS' own limits, not new numbers", /g >= LIMITS\.gustWarn \? C\.red : g >= LIMITS\.gustCaution \? C\.amber/.test(fmSrc), true);
+  eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{sp \? modelHours\(sp, day\.date, 3\) : null\} split=/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
   const fc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("the spread read asks for all six models, ECMWF at 9 km, and names each on screen", [/export const SPREAD_MODELS = \["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"\]/.test(fc), SIX.every((m) => new RegExp("\\b" + m + ": \"").test(fc))], [true, true]);
   eq("both cards draw the FORECAST MODELS table from that read",

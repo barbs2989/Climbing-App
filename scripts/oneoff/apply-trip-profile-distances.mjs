@@ -73,7 +73,9 @@ for (const it of items) {
   catch (e) { report.refused.push({ id: it.id, why: "write failed: " + e.message.slice(0, 160) }); console.error(e.message); break; }
   if (Date.now() - tw > 10000) { console.error(`write of ${it.id} took ${Date.now() - tw} ms — database slow, stopping after it`); report.written.push({ id: it.id, changes }); break; }
   const [back] = await selectAll("routes", "id,waypoints", `id=eq.${it.id}`, { key, pageSize: 10 });
-  const ok = back && JSON.stringify(back.waypoints) === JSON.stringify(wps);
+  // jsonb stores object keys in its own order, so compare with the keys sorted.
+  const canon = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((q) => [q, x[q]])) : x));
+  const ok = back && canon(back.waypoints) === canon(wps);
   report.written.push({ id: it.id, changes, verified: !!ok });
   if (!ok) { console.error(`${it.id}: re-read does not match what was written — stopping`); break; }
   await sleep(PACE);
