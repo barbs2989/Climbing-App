@@ -1,0 +1,3199 @@
+{
+ "planFile": "scripts/data/ice-leaf-placements/6-round2-plan.json",
+ "startedAt": "2026-12-02T21:07:25.078Z",
+ "leaves": [
+  {
+   "id": "ab_unsorted_ice_routes",
+   "name": "Unsorted Ice routes",
+   "parent_id": "ab_kananaskis",
+   "path": "canada.ab.ab_kananaskis.ab_unsorted_ice_routes",
+   "area_type": "crag",
+   "region": "Alberta",
+   "lat": 50.91507,
+   "lng": -115.12761,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "unsorted ice routes",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ak_mendenhall_towers_ice_mixed",
+   "name": "Mendenhall Towers Ice/Mixed",
+   "parent_id": "ak_mendenhall_towers",
+   "path": "usa.alaska.ak_southeastern_alaska_coastal_range.ak_juneau.ak_mendenhall_towers.ak_mendenhall_towers_ice_mixed",
+   "area_type": "crag",
+   "region": "Alaska",
+   "lat": 58.53192,
+   "lng": -134.47792,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "mendenhall towers ice mixed",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "tonalite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ar_lake_lincoln_ice",
+   "name": "Lake Lincoln Ice",
+   "parent_id": "ar_lake_lincoln",
+   "path": "usa.arkansas.ar_northwest_arkansas_nwa_region.ar_lake_lincoln.ar_lake_lincoln_ice",
+   "area_type": "crag",
+   "region": "Arkansas",
+   "lat": 35.9991,
+   "lng": -94.42661,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "lake lk lincoln ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "researched",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ca_deep_creek_ice",
+   "name": "Deep Creek Ice",
+   "parent_id": "ca_deep_creek_crags",
+   "path": "usa.california.ca_lake_tahoe.ca_truckee_river_canyon.ca_deep_creek_crags.ca_deep_creek_ice",
+   "area_type": "crag",
+   "region": "California",
+   "lat": 39.24066,
+   "lng": -120.27549,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "deep creek crk ck ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "andesite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "co_colorado_national_monument_ice",
+   "name": "Colorado National Monument (Ice)",
+   "parent_id": "co_colorado_national_monument",
+   "path": "usa.colorado.co_grand_junction_area.co_colorado_national_monument.co_colorado_national_monument_ice",
+   "area_type": "crag",
+   "region": "Colorado",
+   "lat": 39.0425,
+   "lng": -108.68611,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 3,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "colorado national monument ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "co_cunningham_gulch_2",
+   "name": "Cunningham Gulch Ice Climbs",
+   "parent_id": "co_cunningham_gulch",
+   "path": "usa.colorado.co_silverton_area.co_cunningham_gulch.co_cunningham_gulch_2",
+   "area_type": "crag",
+   "region": "Colorado",
+   "lat": 37.83559,
+   "lng": -107.5951,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 3,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "cunningham gulch ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "andesite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "co_georgetown_ice",
+   "name": "Georgetown Ice",
+   "parent_id": "co_georgetown",
+   "path": "usa.colorado.co_georgetown.co_georgetown_ice",
+   "area_type": "crag",
+   "region": "Colorado",
+   "lat": 38.9936,
+   "lng": -105.93,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 7,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "mixed",
+   "coords_approx": false,
+   "name_search": "georgetown ice",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "co_lookout_mountain_dry_tooling_area",
+   "name": "Lookout Mountain Dry Tooling Area",
+   "parent_id": "co_lookout_mountain_road",
+   "path": "usa.colorado.co_golden.co_lookout_mountain_road.co_lookout_mountain_dry_tooling_area",
+   "area_type": "crag",
+   "region": "Colorado",
+   "lat": 39.74911,
+   "lng": -105.24484,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 5,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "mixed",
+   "coords_approx": false,
+   "name_search": "lookout mountain mtn dry tooling area",
+   "disciplines": [
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "gneiss",
+   "rock_basis": "mapped",
+   "aspect": "N",
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "co_stanley_canyon_ice",
+   "name": "Stanley Canyon Ice",
+   "parent_id": "co_stanley_canyon",
+   "path": "usa.colorado.co_colorado_springs.co_air_force_academy.co_stanley_canyon.co_stanley_canyon_ice",
+   "area_type": "crag",
+   "region": "Colorado",
+   "lat": 38.98913,
+   "lng": -104.89848,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "stanley canyon cyn ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "arkose",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "id_laclede_ice_west",
+   "name": "Laclede Ice West",
+   "parent_id": "id_laclede",
+   "path": "usa.idaho.id_north_idaho.id_laclede.id_laclede_ice_west",
+   "area_type": "crag",
+   "region": "Idaho",
+   "lat": 48.14805,
+   "lng": -116.83785,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "laclede ice west",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "schist",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": 48.147906,
+   "parking_lng": -116.837884,
+   "parking_name": "Historic Rivers Passage pullout",
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "me_ten_degree_wall_ice",
+   "name": "Ten Degree Wall Ice",
+   "parent_id": "me_ten_degree_wall",
+   "path": "usa.maine.me_a_western_mountains.me_ten_degree_wall.me_ten_degree_wall_ice",
+   "area_type": "crag",
+   "region": "Maine",
+   "lat": 44.78295,
+   "lng": -70.70967,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "ten 10 degree wall ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "me_tumble_down_dick_ice",
+   "name": "Tumble Down Dick Ice",
+   "parent_id": "me_tumble_down_dick_mt",
+   "path": "usa.maine.me_a_western_mountains.me_tumble_down_dick_mt.me_tumble_down_dick_ice",
+   "area_type": "crag",
+   "region": "Maine",
+   "lat": 44.40545,
+   "lng": -70.93998,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "tumble down dick ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "quartzite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ma_7_crow_hill_ice_mix",
+   "name": "Crow Hill Ice & Mix",
+   "parent_id": "ma_crow_hill",
+   "path": "usa.massachusetts.ma_central_ma.ma_crow_hill_and_leominster_area.ma_crow_hill.ma_7_crow_hill_ice_mix",
+   "area_type": "crag",
+   "region": "Massachusetts",
+   "lat": 42.51937,
+   "lng": -71.85897,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "crow hill ice and mix",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "gneiss",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": 42.5186881,
+   "parking_lng": -71.8564513,
+   "parking_name": "Crow Hill Pond parking",
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "mi_blueberry_boulders_2",
+   "name": "Blueberry Boulders Ice Climbs",
+   "parent_id": "mi_blueberry_boulders",
+   "path": "usa.michigan.mi_upper_peninsula.mi_marquette_and_central_up_bouldering.mi_550_bouldering.mi_blueberry_boulders.mi_blueberry_boulders_2",
+   "area_type": "crag",
+   "region": "Michigan",
+   "lat": 46.62352,
+   "lng": -87.47254,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "blueberry boulders ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "gneiss",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "mi_hogback",
+   "name": "Hogback Ice Climbs",
+   "parent_id": "mi_hogback_bouldering",
+   "path": "usa.michigan.mi_upper_peninsula.mi_marquette_and_central_up_roped.mi_550_roped.mi_hogback_mountain.mi_hogback_bouldering.mi_hogback",
+   "area_type": "crag",
+   "region": "Michigan",
+   "lat": 46.60587,
+   "lng": -87.48877,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 8,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "hogback ice climbs",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "gneiss",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "mn_ice_other_than_casket_2",
+   "name": "Ice other than Casket",
+   "parent_id": "minnesota",
+   "path": "usa.minnesota.mn_ice_other_than_casket_2",
+   "area_type": "crag",
+   "region": "Minnesota",
+   "lat": 46.7977,
+   "lng": -92.0978,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "ice other than casket",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "basalt",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "mn_stillwater_ice",
+   "name": "Stillwater Ice",
+   "parent_id": "mn_stillwater",
+   "path": "usa.minnesota.mn_stillwater.mn_stillwater_ice",
+   "area_type": "crag",
+   "region": "Minnesota",
+   "lat": 45.0793,
+   "lng": -92.7857,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 3,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "stillwater ice",
+   "disciplines": [
+    "bouldering",
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "mt_east_rosebud_ice_climbing",
+   "name": "East Rosebud Ice Climbing",
+   "parent_id": "mt_east_rosebud",
+   "path": "usa.montana.mt_south_central_region.mt_beartooth_mountains.mt_east_rosebud.mt_east_rosebud_ice_climbing",
+   "area_type": "crag",
+   "region": "Montana",
+   "lat": 45.19581,
+   "lng": -109.64314,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 4,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "east rosebud ice climbing",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "mt_pine_creek_climbs",
+   "name": "Pine Creek Ice Climbs",
+   "parent_id": "mt_pine_creek",
+   "path": "usa.montana.mt_southwest_region.mt_paradise_valley.mt_pine_creek.mt_pine_creek_climbs",
+   "area_type": "crag",
+   "region": "Montana",
+   "lat": 45.4977,
+   "lng": -110.519,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 4,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "pine creek crk ck ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "schist",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_1_south_buttress_ice_climbs",
+   "name": "South Buttress Ice Climbs",
+   "parent_id": "nh_2_south_buttress",
+   "path": "usa.new_hampshire.nh_whitehorse_ledge.nh_2_south_buttress.nh_1_south_buttress_ice_climbs",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 44.05186,
+   "lng": -71.16762,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "south buttress ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_a_link_to_ice_report_photos_2025",
+   "name": "A Link to Ice Report & Photos 2025",
+   "parent_id": "new_hampshire",
+   "path": "usa.new_hampshire.nh_a_link_to_ice_report_photos_2025",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 44.16766,
+   "lng": -71.35457,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "a link to ice report and photos 2025",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "mapped",
+   "aspect": "NE",
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Cathedral Ledge Ice Climbs",
+   "parent_id": "nh_cathedral_ledge",
+   "path": "usa.new_hampshire.nh_cathedral_ledge.nh_cathedral_ledge_ice_climbs",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 44.06349,
+   "lng": -71.16594,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "Cathedral Ledge towers above North Conway and is one of the White Mountains' best-known winter venues. This part of the cliff offers about a dozen ice lines, with a smattering of mixed climbing, in a spread from WI2 up to WI5. Most of the routes fall at WI4, so it suits climbers who have moved past the beginner flows, while a couple of easier lines and a few harder pillars give variety on either side. Ice here forms in winter only, and the road up the cliff is shut, so plan on walking in.",
+   "route_count": 11,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "cathedral ledge ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "researched",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs",
+   "name": "Echo Crag Ice Climbs",
+   "parent_id": "nh_echo_crag",
+   "path": "usa.new_hampshire.nh_wm_franconia_notch.nh_echo_crag.nh_echo_crag_ice_climbs",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 44.17772,
+   "lng": -71.68912,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 8,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "echo crag ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_humphrey_s_ledge",
+   "name": "Humphrey's Ledge Ice Climbs",
+   "parent_id": "nh_humphrey_s_ledge_2",
+   "path": "usa.new_hampshire.nh_wm_north_conway.nh_humphrey_s_ledge_2.nh_humphrey_s_ledge",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 44.07095,
+   "lng": -71.17068,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "A small winter cliff a short drive beyond Cathedral Ledge in the North Conway valley, useful when the bigger walls are crowded. Nearly all of its 18 climbs are water ice, running from easy WI2 up to WI4, with most sitting at WI3 and a handful at WI4. One mixed line at the easy end rounds out the list. It sits low in the valley, with a modest elevation of a few hundred feet above sea level, so it suits climbers looking for moderate ice in a quieter setting than the main ledges.",
+   "route_count": 18,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "humphreys ledge ice climbs",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "researched",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_infinity_wall_2",
+   "name": "Infinity Wall Ice Climbs",
+   "parent_id": "nh_infinity_wall",
+   "path": "usa.new_hampshire.nh_rumney.nh_infinity_wall.nh_infinity_wall_2",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 43.80188,
+   "lng": -71.8343,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "infinity wall ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "metasedimentary rock",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_iron_mtn",
+   "name": "Iron Mountain Ice Climbs",
+   "parent_id": "nh_iron_mountain",
+   "path": "usa.new_hampshire.nh_wm_bartlett_jackson_area.nh_iron_mountain.nh_iron_mtn",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 44.12443,
+   "lng": -71.23416,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "iron mountain mtn ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_newbury_cut_ice_mixed",
+   "name": "Newbury Cut Ice & Mixed",
+   "parent_id": "nh_newbury_cut_the",
+   "path": "usa.new_hampshire.nh_dartmouth_lake_sunapee.nh_newbury_cut_the.nh_newbury_cut_ice_mixed",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 43.31463,
+   "lng": -72.03176,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 3,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "newbury cut ice and mixed",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granodiorite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": 43.315026,
+   "parking_lng": -72.032087,
+   "parking_name": "Pull-off by the cut on Route 103",
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nh_triple_corners_2",
+   "name": "Triple Corners Ice Climbs",
+   "parent_id": "nh_triple_corners",
+   "path": "usa.new_hampshire.nh_rumney.nh_triple_corners.nh_triple_corners_2",
+   "area_type": "crag",
+   "region": "New Hampshire",
+   "lat": 43.80188,
+   "lng": -71.8343,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 6,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "triple corners ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "metasedimentary rock",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nj_x_mount_tammany_ice",
+   "name": "Mount Tammany Ice",
+   "parent_id": "nj_mt_tammany",
+   "path": "usa.new_jersey.nj_a_northwest.nj_delaware_water_gap_nra.nj_mt_tammany.nj_x_mount_tammany_ice",
+   "area_type": "crag",
+   "region": "New Jersey",
+   "lat": 40.9693,
+   "lng": -75.11129,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "mount mt tammany ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": "S",
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "Los Alamos Canyon Ice Climbing",
+   "parent_id": "nm_los_alamos_canyon",
+   "path": "usa.new_mexico.nm_los_alamos_white_rock.nm_los_alamos_crags.nm_los_alamos_canyon.nm_los_alamos_canyon_ice_climbing",
+   "area_type": "crag",
+   "region": "New Mexico",
+   "lat": 35.8786,
+   "lng": -106.3269,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 8,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "los alamos canyon cyn ice climbing",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "volcanic rock",
+   "rock_basis": "mapped",
+   "aspect": "N",
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nm_school_canyon_ice_and_mixed",
+   "name": "School Canyon Ice and Mixed",
+   "parent_id": "nm_school_canyon",
+   "path": "usa.new_mexico.nm_los_alamos_white_rock.nm_los_alamos_crags.nm_pueblo_canyon_areas.nm_school_canyon.nm_school_canyon_ice_and_mixed",
+   "area_type": "crag",
+   "region": "New Mexico",
+   "lat": 35.89336,
+   "lng": -106.31754,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 5,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "mixed",
+   "coords_approx": false,
+   "name_search": "school canyon cyn ice and mixed",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "volcanic rock",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ny_starbuck_right_2",
+   "name": "Starbuck Right Ice Climbs",
+   "parent_id": "ny_starbuck_right",
+   "path": "usa.new_york.ny_adirondacks.ny_g_indian_lake_region.ny_starbuck_mountain.ny_starbuck_right.ny_starbuck_right_2",
+   "area_type": "crag",
+   "region": "New York",
+   "lat": 43.77345,
+   "lng": -74.08892,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 6,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "starbuck right rt ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "gneiss",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "nc_whiteside_ice",
+   "name": "Whiteside (ice)",
+   "parent_id": "nc_whiteside_mountain",
+   "path": "usa.north_carolina.nc_1_southern_mountains_region.nc_whiteside_mountain.nc_whiteside_ice",
+   "area_type": "crag",
+   "region": "North Carolina",
+   "lat": 35.08065,
+   "lng": -83.14336,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "These are the winter ice lines on Whiteside Mountain, a big granite dome between Cashiers and Highlands in the southern Blue Ridge. The ice forms on the shaded north side and in gullies, and conditions vary a lot from season to season, so check the local weather before driving out. Twenty ice routes run from WI2 up to WI5, but most sit in the WI3 to WI4 range, with only two at the top end. The best-known line is a long, often thin two-pitch climb. On a cold day you can ice climb in the shade while the sunny south side is warm enough for rock.",
+   "route_count": 20,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "whiteside ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "gneiss",
+   "rock_basis": "mapped",
+   "aspect": "N",
+   "parking_lat": 35.0803397,
+   "parking_lng": -83.1442507,
+   "parking_name": "Whiteside Mountain Trail parking",
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "oh_ice_climbing",
+   "name": "Piatt Park Ice Climbs",
+   "parent_id": "oh_piatt_park",
+   "path": "usa.ohio.oh_eastern_ohio.oh_piatt_park.oh_ice_climbing",
+   "area_type": "crag",
+   "region": "Ohio",
+   "lat": 39.7636,
+   "lng": -81.04942,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "piatt park ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "mudstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "or_fall_creek_drytool_crag",
+   "name": "Fall Creek (Drytool) Crag",
+   "parent_id": "or_willamette_valley",
+   "path": "usa.oregon.or_willamette_valley.or_fall_creek_drytool_crag",
+   "area_type": "crag",
+   "region": "Oregon",
+   "lat": 43.96904,
+   "lng": -122.66072,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "mixed",
+   "coords_approx": false,
+   "name_search": "fall creek crk ck drytool crag",
+   "disciplines": [
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "tuff",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "qc_mont_king_2",
+   "name": "Mont-King Ice",
+   "parent_id": "qc_mont_king_3",
+   "path": "canada.qc.qc_15_laurentides.qc_val_david.qc_mont_king_3.qc_mont_king_2",
+   "area_type": "crag",
+   "region": "Quebec",
+   "lat": 46.0455,
+   "lng": -74.27821,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "mont king ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": null,
+   "rock_basis": null,
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "qc_weir_ice",
+   "name": "Weir Ice",
+   "parent_id": "qc_weir",
+   "path": "canada.qc.qc_15_laurentides.qc_weir.qc_weir_ice",
+   "area_type": "crag",
+   "region": "Quebec",
+   "lat": 45.94654,
+   "lng": -74.53371,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 5,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "weir ice",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": null,
+   "rock_basis": null,
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "sd_roadside_ice",
+   "name": "Roadside Ice",
+   "parent_id": "sd_custer_state_park",
+   "path": "usa.south_dakota.sd_custer_state_park.sd_roadside_ice",
+   "area_type": "crag",
+   "region": "South Dakota",
+   "lat": 43.77861,
+   "lng": -103.40639,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "roadside ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "quartzite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "sd_the_shaft_trail_4_ice_flows",
+   "name": "The Shaft (Trail 4 Ice Flows)",
+   "parent_id": "sd_custer_state_park",
+   "path": "usa.south_dakota.sd_custer_state_park.sd_the_shaft_trail_4_ice_flows",
+   "area_type": "crag",
+   "region": "South Dakota",
+   "lat": 43.8697,
+   "lng": -103.5413,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "the shaft trail trl four 4 ice flows",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "granite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_huntington_canyon_ice",
+   "name": "Huntington Canyon Ice",
+   "parent_id": "ut_huntington_canyon",
+   "path": "usa.utah.ut_central_utah.ut_huntington_canyon.ut_huntington_canyon_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 39.4148,
+   "lng": -111.118,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 5,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "huntington canyon cyn ice",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "shale",
+   "rock_basis": "mapped",
+   "aspect": "W",
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_ice",
+   "name": "Joe's Valley Ice Climbs",
+   "parent_id": "ut_joe_s_valley",
+   "path": "usa.utah.ut_central_utah.ut_joe_s_valley.ut_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 39.26405,
+   "lng": -111.12391,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "Winter ice around Joe's Valley Reservoir in central Utah, with most of the flows in Straight Canyon or right beside the reservoir. About eleven climbs, almost all water ice plus a single hard mixed line. The ice runs from WI3 through WI5, with the WI4s the most common, so there is something for climbers stepping up as well as those after a steeper pillar. The ice forms against a sandstone backdrop, and conditions can change quickly, so reading the ice and avoiding wet rock matters. Expect post-holing on some approaches when snow is deep, and busy weekends at the best-known flows.",
+   "route_count": 11,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "joes valley ice climbs",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_limber_pine_ice",
+   "name": "Limber Pine Ice",
+   "parent_id": "ut_limber_pine",
+   "path": "usa.utah.ut_wasatch_range.ut_central_wasatch.ut_little_cottonwood_canyon.ut_limber_pine.ut_limber_pine_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 40.58172,
+   "lng": -111.67909,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "limber pine ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "quartz monzonite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": 40.5754771,
+   "parking_lng": -111.6812656,
+   "parking_name": "White Pine trailhead",
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_mineral_fork_ice",
+   "name": "Mineral Fork Ice",
+   "parent_id": "ut_mineral_fork",
+   "path": "usa.utah.ut_wasatch_range.ut_central_wasatch.ut_big_cottonwood_canyon.ut_mineral_fork.ut_mineral_fork_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 40.6191,
+   "lng": -111.6737,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "mineral fork fk ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "quartzite",
+   "rock_basis": "mapped",
+   "aspect": "S",
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_parowan_canyon_ice",
+   "name": "Parowan Canyon Ice",
+   "parent_id": "ut_parowan_canyon",
+   "path": "usa.utah.ut_southwest_utah.ut_parowan.ut_parowan_canyon.ut_parowan_canyon_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 37.8448,
+   "lng": -112.8276,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "parowan canyon cyn ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": null,
+   "rock_basis": null,
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_providence_canyon_ice",
+   "name": "Providence Canyon Ice",
+   "parent_id": "ut_providence_canyon",
+   "path": "usa.utah.ut_wasatch_range.ut_northern_wasatch.ut_cache_valley.ut_providence_canyon.ut_providence_canyon_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 41.68975,
+   "lng": -111.7396,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 2,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "providence canyon cyn ice",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "limestone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": "Winter ice access: the canyon road is unpaved and only the bottom half mile is plowed. Park at the lot half a mile up, which fills with snowmobile trailers on weekends; the climbs are near an old limestone quarry about 2.25 miles beyond.",
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_santaquin_canyon_ice",
+   "name": "Santaquin Canyon Ice",
+   "parent_id": "ut_santaquin_canyon",
+   "path": "usa.utah.ut_wasatch_range.ut_southern_wasatch.ut_santaquin_canyon.ut_santaquin_canyon_ice",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 39.919,
+   "lng": -111.752,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "Santaquin Canyon Ice is a winter venue in the southern Wasatch, with twelve ice lines and six mixed climbs. Most flows sit on the shaded south side of the canyon, and a lot of them can be seen from the road. Ice grades centre on WI4, with a few easier and several harder lines up to the WI6 range, while the mixed routes cover a wide band from moderate M-grades into double digits. Many climbs are one or two pitches, and the lines tend to run in gullies that can slide, so avalanche conditions matter a great deal. Snowmobile traffic and weekend crowds are common.",
+   "route_count": 18,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "santaquin canyon cyn ice",
+   "disciplines": [
+    "ice",
+    "mixed"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "limestone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs",
+   "name": "The Box Canyon Ice Climbs",
+   "parent_id": "ut_box_canyon",
+   "path": "usa.utah.ut_central_utah.ut_maple_canyon.ut_maple_canyon_road.ut_box_canyon.ut_the_box_canyon_ice_climbs",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 39.5564,
+   "lng": -111.6867,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "A side canyon off Maple Canyon in central Utah that fills with winter ice. All 18 climbs here are water ice, running from easy WI2 and WI3 steps up through a solid middle block of WI4 and WI5 to a few WI6 lines, so it suits climbers with some experience more than first-timers. Walls rise several hundred feet, and the harder routes are bigger and more serious than the ones along the main canyon road. Whether anything is in condition depends on snowfall and a melt and refreeze cycle, and it can change fast. Plan on two ropes for the rappels.",
+   "route_count": 18,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "the box canyon cyn ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": "Walk up the canyon road from the entrance, a little under a mile, to the side canyon on the right. The road is often snow covered in ice season, so expect to hike or ski.",
+   "approach_min": null,
+   "rock": "conglomerate",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_the_middle_fork_ice_climbs",
+   "name": "The Middle Fork Ice Climbs",
+   "parent_id": "ut_middle_fork",
+   "path": "usa.utah.ut_central_utah.ut_maple_canyon.ut_middle_fork.ut_the_middle_fork_ice_climbs",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 39.5564,
+   "lng": -111.6867,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 4,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "the middle mid fork fk ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "conglomerate",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing",
+   "name": "Banks Lake Ice Climbing",
+   "parent_id": "wa_banks_lake",
+   "path": "usa.washington.wa_central_region.wa_banks_lake.wa_banks_lake_ice_climbing",
+   "area_type": "crag",
+   "region": "Washington",
+   "lat": 47.81441,
+   "lng": -119.1536,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": "Roadside waterfall ice along State Route 155 between Coulee City and Grand Coulee, on the basalt walls of the coulee in central Washington. Most flows are visible from the car and need only a short walk. Grades run from WI3 up to WI6, with the largest group at WI5 and a fair number of WI4 lines. Flows come in only after a sustained cold snap, so the season is brief and some winters give very little. Ice quality ranges from plastic to brittle, many climbs finish in brush, and the biggest flows shed ice as the day warms, so early starts are wise.",
+   "route_count": 29,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "banks lake lk ice climbing",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "basalt",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "wa_winter_ice_climbs_in_tumwater",
+   "name": "Winter ice climbs in Tumwater",
+   "parent_id": "wa_tumwater_canyon",
+   "path": "usa.washington.wa_centraleast.wa_leavenworth.wa_tumwater_canyon.wa_winter_ice_climbs_in_tumwater",
+   "area_type": "crag",
+   "region": "Washington",
+   "lat": 47.60083,
+   "lng": -120.71575,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 5,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "winter ice climbs in tumwater",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "diorite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "wi_cox_hollow",
+   "name": "Cox Hollow Ice Climbs",
+   "parent_id": "wi_cox_hollow_2",
+   "path": "usa.wisconsin.wi_south.wi_governor_dodge_state_park.wi_cox_hollow_2.wi_cox_hollow",
+   "area_type": "crag",
+   "region": "Wisconsin",
+   "lat": 43.0095,
+   "lng": -90.1252,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 3,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "cox hollow ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "sandstone",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "wy_death_canyon_ice_climbs",
+   "name": "Death Canyon Ice Climbs",
+   "parent_id": "wy_death_canyon",
+   "path": "usa.wyoming.wy_grand_teton_national_park.wy_death_canyon.wy_death_canyon_ice_climbs",
+   "area_type": "crag",
+   "region": "Wyoming",
+   "lat": 43.65854,
+   "lng": -110.824,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 1,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "death canyon cyn ice climbs",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": "amphibolite",
+   "rock_basis": "mapped",
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  }
+ ],
+ "routes": [
+  {
+   "id": "ab_unsorted_ice_routes_amadeus",
+   "area_id": "ab_unsorted_ice_routes",
+   "name": "Amadeus"
+  },
+  {
+   "id": "ak_mendenhall_towers_ice_mixed_the_fall_line",
+   "area_id": "ak_mendenhall_towers_ice_mixed",
+   "name": "The Fall Line"
+  },
+  {
+   "id": "ak_mendenhall_towers_ice_mixed_west_ridge",
+   "area_id": "ak_mendenhall_towers_ice_mixed",
+   "name": "West Ridge"
+  },
+  {
+   "id": "ar_lake_lincoln_ice_arkansas_r_ice",
+   "area_id": "ar_lake_lincoln_ice",
+   "name": "Arkansas R-ice"
+  },
+  {
+   "id": "ca_deep_creek_ice_bedtime_for_cleo",
+   "area_id": "ca_deep_creek_ice",
+   "name": "Bedtime for Cleo"
+  },
+  {
+   "id": "co_colorado_national_monument_ice_ute_canyon",
+   "area_id": "co_colorado_national_monument_ice",
+   "name": "Ute Canyon"
+  },
+  {
+   "id": "co_colorado_national_monument_ice_columbus_canyon",
+   "area_id": "co_colorado_national_monument_ice",
+   "name": "Columbus Canyon"
+  },
+  {
+   "id": "co_colorado_national_monument_ice_upper_devils_canyon",
+   "area_id": "co_colorado_national_monument_ice",
+   "name": "Upper Devils Canyon"
+  },
+  {
+   "id": "co_cunningham_gulch_2_master_s_wall_falls",
+   "area_id": "co_cunningham_gulch_2",
+   "name": "Master's Wall Falls"
+  },
+  {
+   "id": "co_cunningham_gulch_2_royal_tiger_creek",
+   "area_id": "co_cunningham_gulch_2",
+   "name": "Royal Tiger Creek"
+  },
+  {
+   "id": "co_cunningham_gulch_2_green_mountain_falls",
+   "area_id": "co_cunningham_gulch_2",
+   "name": "Green Mountain Falls"
+  },
+  {
+   "id": "co_georgetown_ice_mutton_chops",
+   "area_id": "co_georgetown_ice",
+   "name": "Mutton Chops"
+  },
+  {
+   "id": "co_georgetown_ice_highwaymen",
+   "area_id": "co_georgetown_ice",
+   "name": "Highwaymen"
+  },
+  {
+   "id": "co_georgetown_ice_farm_aid",
+   "area_id": "co_georgetown_ice",
+   "name": "Farm Aid"
+  },
+  {
+   "id": "co_georgetown_ice_unknown_m6",
+   "area_id": "co_georgetown_ice",
+   "name": "Unknown M6+"
+  },
+  {
+   "id": "co_georgetown_ice_super_freak",
+   "area_id": "co_georgetown_ice",
+   "name": "Super Freak"
+  },
+  {
+   "id": "co_georgetown_ice_sheepcicle",
+   "area_id": "co_georgetown_ice",
+   "name": "Sheepcicle"
+  },
+  {
+   "id": "co_georgetown_ice_i_70_sickle",
+   "area_id": "co_georgetown_ice",
+   "name": "I-70 Sickle"
+  },
+  {
+   "id": "co_lookout_mountain_dry_tooling_area_if_you_take_a_chockstone_please_put_it_back",
+   "area_id": "co_lookout_mountain_dry_tooling_area",
+   "name": "If You Take A Chockstone, Please Put It Back"
+  },
+  {
+   "id": "co_lookout_mountain_dry_tooling_area_the_tree_route",
+   "area_id": "co_lookout_mountain_dry_tooling_area",
+   "name": "The Tree Route"
+  },
+  {
+   "id": "co_lookout_mountain_dry_tooling_area_frank_and_stein",
+   "area_id": "co_lookout_mountain_dry_tooling_area",
+   "name": "Frank and Stein"
+  },
+  {
+   "id": "co_lookout_mountain_dry_tooling_area_fear_then_gear",
+   "area_id": "co_lookout_mountain_dry_tooling_area",
+   "name": "Fear Then Gear"
+  },
+  {
+   "id": "co_the_main_attraction_2",
+   "area_id": "co_lookout_mountain_dry_tooling_area",
+   "name": "The Main Attraction"
+  },
+  {
+   "id": "co_stanley_canyon_ice_slip_and_slide",
+   "area_id": "co_stanley_canyon_ice",
+   "name": "Slip and Slide"
+  },
+  {
+   "id": "id_laclede_ice_west_chiller_pillars",
+   "area_id": "id_laclede_ice_west",
+   "name": "Chiller Pillars"
+  },
+  {
+   "id": "id_laclede_ice_west_bad_juju",
+   "area_id": "id_laclede_ice_west",
+   "name": "Bad Juju"
+  },
+  {
+   "id": "me_ten_degree_wall_ice_angel_falls",
+   "area_id": "me_ten_degree_wall_ice",
+   "name": "Angel Falls"
+  },
+  {
+   "id": "me_tumble_down_dick_ice_tumble_down_dick_flows",
+   "area_id": "me_tumble_down_dick_ice",
+   "name": "Tumble Down Dick Flows"
+  },
+  {
+   "id": "ma_7_crow_hill_ice_mix_icess",
+   "area_id": "ma_7_crow_hill_ice_mix",
+   "name": "Icess"
+  },
+  {
+   "id": "mi_blueberry_boulders_2_tang",
+   "area_id": "mi_blueberry_boulders_2",
+   "name": "TANG"
+  },
+  {
+   "id": "mi_hogback_far_right",
+   "area_id": "mi_hogback",
+   "name": "Far Right"
+  },
+  {
+   "id": "mi_hogback_mini_mixed",
+   "area_id": "mi_hogback",
+   "name": "Mini Mixed"
+  },
+  {
+   "id": "mi_hogback_center_route",
+   "area_id": "mi_hogback",
+   "name": "Center route"
+  },
+  {
+   "id": "mi_hogback_the_grotto_far_left",
+   "area_id": "mi_hogback",
+   "name": "The grotto far left"
+  },
+  {
+   "id": "mi_hogback_the_grotto",
+   "area_id": "mi_hogback",
+   "name": "The Grotto"
+  },
+  {
+   "id": "mi_hogback_unnamed",
+   "area_id": "mi_hogback",
+   "name": "Unnamed"
+  },
+  {
+   "id": "mi_hogback_beggars_can_t_be_chossers",
+   "area_id": "mi_hogback",
+   "name": "Beggars Can't Be Chossers"
+  },
+  {
+   "id": "mi_hogback_dog_psychology",
+   "area_id": "mi_hogback",
+   "name": "Dog Psychology"
+  },
+  {
+   "id": "mn_ice_other_than_casket_2_8th_st_bridge",
+   "area_id": "mn_ice_other_than_casket_2",
+   "name": "8th St. Bridge"
+  },
+  {
+   "id": "mn_ice_other_than_casket_2_nopoming",
+   "area_id": "mn_ice_other_than_casket_2",
+   "name": "Nopoming"
+  },
+  {
+   "id": "mn_contivance",
+   "area_id": "mn_stillwater_ice",
+   "name": "contivance"
+  },
+  {
+   "id": "mn_stillwater_ice_left_icefall",
+   "area_id": "mn_stillwater_ice",
+   "name": "Left Icefall"
+  },
+  {
+   "id": "mn_stillwater_ice_center_ice_pillar",
+   "area_id": "mn_stillwater_ice",
+   "name": "Center Ice Pillar"
+  },
+  {
+   "id": "mt_east_rosebud_ice_climbing_hell_roaring_falls",
+   "area_id": "mt_east_rosebud_ice_climbing",
+   "name": "Hell Roaring Falls"
+  },
+  {
+   "id": "mt_east_rosebud_ice_climbing_upper_east_rosebud_falls",
+   "area_id": "mt_east_rosebud_ice_climbing",
+   "name": "Upper East Rosebud Falls"
+  },
+  {
+   "id": "mt_east_rosebud_ice_climbing_sand_dune_falls",
+   "area_id": "mt_east_rosebud_ice_climbing",
+   "name": "Sand Dune Falls"
+  },
+  {
+   "id": "mt_east_rosebud_ice_climbing_california_ice",
+   "area_id": "mt_east_rosebud_ice_climbing",
+   "name": "California Ice"
+  },
+  {
+   "id": "mt_pine_creek_pine_creek_falls",
+   "area_id": "mt_pine_creek_climbs",
+   "name": "Pine Creek Falls"
+  },
+  {
+   "id": "mt_pine_creek_brain_cramp",
+   "area_id": "mt_pine_creek_climbs",
+   "name": "Brain Cramp"
+  },
+  {
+   "id": "mt_pine_creek_blue_gully",
+   "area_id": "mt_pine_creek_climbs",
+   "name": "Blue Gully"
+  },
+  {
+   "id": "mt_pine_creek_green_gully",
+   "area_id": "mt_pine_creek_climbs",
+   "name": "Green Gully"
+  },
+  {
+   "id": "nh_1_south_buttress_ice_climbs_the_myth_of_sisyphus",
+   "area_id": "nh_1_south_buttress_ice_climbs",
+   "name": "The Myth of Sisyphus"
+  },
+  {
+   "id": "nh_a_link_to_ice_report_photos_2025_photos_from_winter_2023_24",
+   "area_id": "nh_a_link_to_ice_report_photos_2025",
+   "name": "Photos from Winter 2023-24"
+  },
+  {
+   "id": "nh_a_link_to_ice_report_photos_2025_photos_from_dec_16_24_recalled",
+   "area_id": "nh_a_link_to_ice_report_photos_2025",
+   "name": "Photos from Dec 16 ‘24  “ Recalled”"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_thresher",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Thresher"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_goofers_delight",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Goofers Delight"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_housewarming",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Housewarming"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_30_years_and_3_dogs",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "30 Years and 3 Dogs"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_the_schnoz",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "The Schnoz"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_remission",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Remission"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_lefthresher",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Lefthresher"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_submission",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Submission"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_super_goofers",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Super Goofers"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_the_unicorn",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "The Unicorn"
+  },
+  {
+   "id": "nh_cathedral_ledge_ice_climbs_repentance",
+   "area_id": "nh_cathedral_ledge_ice_climbs",
+   "name": "Repentance"
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs_rock_a_bye_billy_boy",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Rock A Bye Billy Boy"
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs_alpine_grunge",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Alpine Grunge"
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs_eye_opener",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Eye Opener"
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs_patella_swella",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Patella Swella"
+  },
+  {
+   "id": "nh_scottish_gully",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Scottish Gully"
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs_echo_road_cut",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Echo Road Cut"
+  },
+  {
+   "id": "nh_echo_crag_ice_climbs_amphitheater",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Amphitheater"
+  },
+  {
+   "id": "nh_ferret_legger",
+   "area_id": "nh_echo_crag_ice_climbs",
+   "name": "Ferret Legger"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_haggis_slab",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Haggis Slab"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_barking_up_the_wrong_tree",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Barking Up the Wrong Tree"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_humphreys_hollow",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Humphreys Hollow"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_dogs_of_war",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Dogs of War"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_barking_dog_icicle",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Barking Dog Icicle"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_milkbone_arete",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Milkbone Arete"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_three_dog_gone",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Three Dog Gone"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_the_vampire",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "The Vampire"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_hush_puppy",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Hush Puppy"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_let_sleeping_dogs_lie",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Let Sleeping Dogs Lie"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_barnabus_column_direct_start",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Barnabus Column Direct Start"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_dog_day_afternoon",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Dog Day Afternoon"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_black_pudding_gully",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Black Pudding Gully"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_dog_eat_dog",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Dog Eat Dog"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_dog_tired",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Dog Tired"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_descent_chimney",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Descent Chimney"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_old_route",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Old Route"
+  },
+  {
+   "id": "nh_humphrey_s_ledge_dark_shadows",
+   "area_id": "nh_humphrey_s_ledge",
+   "name": "Dark Shadows"
+  },
+  {
+   "id": "nh_infinity_wall_2_blue_buttress",
+   "area_id": "nh_infinity_wall_2",
+   "name": "Blue Buttress"
+  },
+  {
+   "id": "nh_iron_mtn_late_for_jersey",
+   "area_id": "nh_iron_mtn",
+   "name": "Late for Jersey"
+  },
+  {
+   "id": "nh_newbury_cut_ice_mixed_unknown_mixed_line",
+   "area_id": "nh_newbury_cut_ice_mixed",
+   "name": "Unknown Mixed Line"
+  },
+  {
+   "id": "nh_newbury_cut_ice_mixed_no_screws_blues",
+   "area_id": "nh_newbury_cut_ice_mixed",
+   "name": "No Screws Blues"
+  },
+  {
+   "id": "nh_newbury_cut_ice_mixed_tarzan",
+   "area_id": "nh_newbury_cut_ice_mixed",
+   "name": "Tarzan"
+  },
+  {
+   "id": "nh_triple_corners_2_more_cheerful_less_reason",
+   "area_id": "nh_triple_corners_2",
+   "name": "More Cheerful, Less Reason"
+  },
+  {
+   "id": "nh_triple_corners_2_dr_whom",
+   "area_id": "nh_triple_corners_2",
+   "name": "Dr. Whom"
+  },
+  {
+   "id": "nh_triple_corners_2_skunks_on_the_ice",
+   "area_id": "nh_triple_corners_2",
+   "name": "Skunks on the Ice"
+  },
+  {
+   "id": "nh_triple_corners_2_the_molar",
+   "area_id": "nh_triple_corners_2",
+   "name": "The Molar"
+  },
+  {
+   "id": "nh_triple_corners_2_k9",
+   "area_id": "nh_triple_corners_2",
+   "name": "K9"
+  },
+  {
+   "id": "nh_triple_corners_2_fangmanship",
+   "area_id": "nh_triple_corners_2",
+   "name": "Fangmanship"
+  },
+  {
+   "id": "nj_x_mount_tammany_ice_2_tammany_icefall",
+   "area_id": "nj_x_mount_tammany_ice",
+   "name": "Tammany Icefall"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_the_larry_r_walkup",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "The Larry R. Walkup"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_the_ramp",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "The Ramp"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_the_toxic_orb",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "The Toxic Orb"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_the_coca_cola_classic",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "The Coca Cola Classic"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_loki",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "Loki"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_diet_coke",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "Diet Coke"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_love_me_lika_a_reptile",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "Love Me Lika A Reptile"
+  },
+  {
+   "id": "nm_los_alamos_canyon_ice_climbing_grandpa_greenwall",
+   "area_id": "nm_los_alamos_canyon_ice_climbing",
+   "name": "Grandpa Greenwall"
+  },
+  {
+   "id": "nm_school_canyon_ice_and_mixed_face_the_flag",
+   "area_id": "nm_school_canyon_ice_and_mixed",
+   "name": "Face The Flag"
+  },
+  {
+   "id": "nm_school_canyon_ice_and_mixed_bear_claw",
+   "area_id": "nm_school_canyon_ice_and_mixed",
+   "name": "Bear Claw"
+  },
+  {
+   "id": "nm_school_canyon_ice_and_mixed_wolverine",
+   "area_id": "nm_school_canyon_ice_and_mixed",
+   "name": "Wolverine"
+  },
+  {
+   "id": "nm_school_canyon_ice_and_mixed_give_blood_to_dracula",
+   "area_id": "nm_school_canyon_ice_and_mixed",
+   "name": "Give Blood To Dracula"
+  },
+  {
+   "id": "nm_boghee_s_blastoff",
+   "area_id": "nm_school_canyon_ice_and_mixed",
+   "name": "Boghee's Blastoff"
+  },
+  {
+   "id": "ny_starbuck_right_2_corner_cafe",
+   "area_id": "ny_starbuck_right_2",
+   "name": "Corner Cafe"
+  },
+  {
+   "id": "ny_starbuck_right_2_dregs",
+   "area_id": "ny_starbuck_right_2",
+   "name": "Dregs"
+  },
+  {
+   "id": "ny_starbuck_right_2_vanilla_latte",
+   "area_id": "ny_starbuck_right_2",
+   "name": "Vanilla Latte"
+  },
+  {
+   "id": "ny_starbuck_right_2_taster_s_choice",
+   "area_id": "ny_starbuck_right_2",
+   "name": "Taster's Choice"
+  },
+  {
+   "id": "ny_starbuck_right_2_banana_almond_bread",
+   "area_id": "ny_starbuck_right_2",
+   "name": "Banana Almond Bread"
+  },
+  {
+   "id": "ny_starbuck_right_2_dark_roast",
+   "area_id": "ny_starbuck_right_2",
+   "name": "Dark Roast"
+  },
+  {
+   "id": "nc_whiteside_ice_coyote_ugly",
+   "area_id": "nc_whiteside_ice",
+   "name": "Coyote Ugly"
+  },
+  {
+   "id": "nc_whiteside_ice_practice_slabs",
+   "area_id": "nc_whiteside_ice",
+   "name": "Practice Slabs"
+  },
+  {
+   "id": "nc_whiteside_ice_west_face_wall",
+   "area_id": "nc_whiteside_ice",
+   "name": "West Face Wall"
+  },
+  {
+   "id": "nc_whiteside_ice_three_stooges_gulley",
+   "area_id": "nc_whiteside_ice",
+   "name": "Three Stooges Gulley"
+  },
+  {
+   "id": "nc_whiteside_ice_quasimodo",
+   "area_id": "nc_whiteside_ice",
+   "name": "Quasimodo"
+  },
+  {
+   "id": "nc_whiteside_ice_up_road",
+   "area_id": "nc_whiteside_ice",
+   "name": "Up Road"
+  },
+  {
+   "id": "nc_whiteside_ice_frosty_bush_craft",
+   "area_id": "nc_whiteside_ice",
+   "name": "Frosty Bush Craft"
+  },
+  {
+   "id": "nc_whiteside_ice_hidden_jewel",
+   "area_id": "nc_whiteside_ice",
+   "name": "Hidden Jewel"
+  },
+  {
+   "id": "nc_whiteside_ice_o_d_d",
+   "area_id": "nc_whiteside_ice",
+   "name": "O.D.D."
+  },
+  {
+   "id": "nc_whiteside_ice_peter_pan",
+   "area_id": "nc_whiteside_ice",
+   "name": "Peter Pan"
+  },
+  {
+   "id": "nc_whiteside_ice_east_face_the_smear",
+   "area_id": "nc_whiteside_ice",
+   "name": "East Face: The Smear"
+  },
+  {
+   "id": "nc_whiteside_ice_mowgli",
+   "area_id": "nc_whiteside_ice",
+   "name": "Mowgli"
+  },
+  {
+   "id": "nc_whiteside_ice_east_face_chrystal_garden",
+   "area_id": "nc_whiteside_ice",
+   "name": "East Face: Chrystal Garden"
+  },
+  {
+   "id": "nc_whiteside_ice_east_face_pinocchio",
+   "area_id": "nc_whiteside_ice",
+   "name": "East Face: Pinocchio"
+  },
+  {
+   "id": "nc_whiteside_ice_east_face_cinderella",
+   "area_id": "nc_whiteside_ice",
+   "name": "East Face: Cinderella"
+  },
+  {
+   "id": "nc_whiteside_ice_yellow_belly",
+   "area_id": "nc_whiteside_ice",
+   "name": "Yellow Belly"
+  },
+  {
+   "id": "nc_whiteside_ice_scotch_on_the_rocks",
+   "area_id": "nc_whiteside_ice",
+   "name": "Scotch on the rocks"
+  },
+  {
+   "id": "nc_whiteside_ice_junior",
+   "area_id": "nc_whiteside_ice",
+   "name": "Junior"
+  },
+  {
+   "id": "nc_whiteside_ice_mother_russia",
+   "area_id": "nc_whiteside_ice",
+   "name": "Mother Russia"
+  },
+  {
+   "id": "nc_whiteside_ice_starshine",
+   "area_id": "nc_whiteside_ice",
+   "name": "Starshine"
+  },
+  {
+   "id": "oh_ice_climbing_east_rim_route",
+   "area_id": "oh_ice_climbing",
+   "name": "East Rim Route"
+  },
+  {
+   "id": "or_fall_creek_drytool_crag_autocorrect_on_a_bender",
+   "area_id": "or_fall_creek_drytool_crag",
+   "name": "Autocorrect on a Bender"
+  },
+  {
+   "id": "or_fall_creek_drytool_crag_jargoneering",
+   "area_id": "or_fall_creek_drytool_crag",
+   "name": "Jargoneering"
+  },
+  {
+   "id": "qc_mont_king_2_petit_king",
+   "area_id": "qc_mont_king_2",
+   "name": "Petit King"
+  },
+  {
+   "id": "qc_mont_king_2_mini_king",
+   "area_id": "qc_mont_king_2",
+   "name": "Mini King"
+  },
+  {
+   "id": "qc_weir_ice_petit_bras",
+   "area_id": "qc_weir_ice",
+   "name": "Petit bras"
+  },
+  {
+   "id": "qc_weir_ice_gros_bras",
+   "area_id": "qc_weir_ice",
+   "name": "Gros bras"
+  },
+  {
+   "id": "qc_weir_ice_le_fou_du_roi",
+   "area_id": "qc_weir_ice",
+   "name": "Le Fou du Roi"
+  },
+  {
+   "id": "qc_weir_ice_marionnetiste",
+   "area_id": "qc_weir_ice",
+   "name": "Marionnetiste"
+  },
+  {
+   "id": "qc_weir_ice_unknown",
+   "area_id": "qc_weir_ice",
+   "name": "(Unknown)"
+  },
+  {
+   "id": "sd_roadside_ice_roadside_curtain",
+   "area_id": "sd_roadside_ice",
+   "name": "Roadside Curtain"
+  },
+  {
+   "id": "sd_the_shaft_trail_4_ice_flows_the_shaft",
+   "area_id": "sd_the_shaft_trail_4_ice_flows",
+   "name": "The Shaft"
+  },
+  {
+   "id": "sd_the_shaft_trail_4_ice_flows_the_icicle",
+   "area_id": "sd_the_shaft_trail_4_ice_flows",
+   "name": "The icicle"
+  },
+  {
+   "id": "ut_huntington_canyon_ice_center_field",
+   "area_id": "ut_huntington_canyon_ice",
+   "name": "Center Field"
+  },
+  {
+   "id": "ut_huntington_canyon_ice_coats_corner",
+   "area_id": "ut_huntington_canyon_ice",
+   "name": "Coats Corner"
+  },
+  {
+   "id": "ut_huntington_canyon_ice_left_field",
+   "area_id": "ut_huntington_canyon_ice",
+   "name": "Left Field"
+  },
+  {
+   "id": "ut_huntington_canyon_ice_left_of_coats",
+   "area_id": "ut_huntington_canyon_ice",
+   "name": "Left of Coats"
+  },
+  {
+   "id": "ut_huntington_canyon_ice_inspired_by_gravity",
+   "area_id": "ut_huntington_canyon_ice",
+   "name": "Inspired by Gravity"
+  },
+  {
+   "id": "ut_ice_thornsicle",
+   "area_id": "ut_ice",
+   "name": "Thornsicle"
+  },
+  {
+   "id": "ut_ice_bushdiver_aka_brontosaurus",
+   "area_id": "ut_ice",
+   "name": "Bushdiver aka Brontosaurus"
+  },
+  {
+   "id": "ut_ice_ccc_falls",
+   "area_id": "ut_ice",
+   "name": "CCC Falls"
+  },
+  {
+   "id": "ut_ice_deadbolt",
+   "area_id": "ut_ice",
+   "name": "Deadbolt"
+  },
+  {
+   "id": "ut_ice_melty_way",
+   "area_id": "ut_ice",
+   "name": "Melty Way"
+  },
+  {
+   "id": "ut_ice_donorcicle",
+   "area_id": "ut_ice",
+   "name": "Donorcicle"
+  },
+  {
+   "id": "ut_ice_spear_of_fear",
+   "area_id": "ut_ice",
+   "name": "Spear of Fear"
+  },
+  {
+   "id": "ut_ice_masterlock",
+   "area_id": "ut_ice",
+   "name": "Masterlock"
+  },
+  {
+   "id": "ut_ice_slip_slidin_away",
+   "area_id": "ut_ice",
+   "name": "Slip Slidin' Away"
+  },
+  {
+   "id": "ut_ice_tyrannosaurus",
+   "area_id": "ut_ice",
+   "name": "Tyrannosaurus"
+  },
+  {
+   "id": "ut_ice_the_philadelphia_handshake",
+   "area_id": "ut_ice",
+   "name": "The Philadelphia Handshake"
+  },
+  {
+   "id": "ut_limber_pine_ice_jedediah",
+   "area_id": "ut_limber_pine_ice",
+   "name": "Jedediah"
+  },
+  {
+   "id": "ut_mineral_fork_ice_mineral_fork_ice",
+   "area_id": "ut_mineral_fork_ice",
+   "name": "Mineral Fork Ice"
+  },
+  {
+   "id": "ut_parowan_canyon_ice_hidden_haven",
+   "area_id": "ut_parowan_canyon_ice",
+   "name": "Hidden Haven"
+  },
+  {
+   "id": "ut_providence_canyon_ice_providence_falls_a_k_a_let_providence_guide_us_second_w",
+   "area_id": "ut_providence_canyon_ice",
+   "name": "Providence Falls, a.k.a. Let Providence Guide Us (Second Waterfall)"
+  },
+  {
+   "id": "ut_providence_canyon_ice_angel_s_tiers",
+   "area_id": "ut_providence_canyon_ice",
+   "name": "Angel's Tiers"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_martini",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Martini"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_bozo_gully",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Bozo Gully"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_get_back_on_it",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Get Back on It"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_mighty_quinn",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Mighty Quinn"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_backoff",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Backoff"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_mr_freeze",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Mr. Freeze"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_squash_head",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Squash Head"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_cutthroat",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Cutthroat"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_ricochet",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Ricochet"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_frozen_water_burial",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Frozen Water Burial"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_gimlet",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Gimlet"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_holy_ghost",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Holy Ghost"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_baghdad_better_than_baghdad",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Baghdad (Better than Baghdad)"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_tropical_hooker",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Tropical Hooker"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_automatic_control_theory",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Automatic Control Theory"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_no_cigarettes",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "No Cigarettes"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_angel_of_fear",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "Angel of Fear"
+  },
+  {
+   "id": "ut_santaquin_canyon_ice_the_candlestick",
+   "area_id": "ut_santaquin_canyon_ice",
+   "name": "The Candlestick"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_the_dagger",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "The Dagger"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_box_canyon_falls",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Box Canyon Falls"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_cobble_cruncher",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Cobble Cruncher"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_tennis_shoe_slab",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Tennis Shoe Slab"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_tequila",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Tequila"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_fatso",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Fatso"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_flow",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Flow"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_all_i_wanted_was_a_pepsi",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "All I Wanted Was a Pepsi"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_tied_off_stubbies",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Tied Off Stubbies"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_shower_curtain",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Shower Curtain"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_golden_plum",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Golden Plum"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_maple_moon",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Maple Moon"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_sandbagger",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Sandbagger"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_frozen_lizards",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Frozen Lizards"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_two_worms",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Two Worms"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_maple_corner_left",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Maple Corner Left"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_jesus_wept",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Jesus Wept"
+  },
+  {
+   "id": "ut_the_box_canyon_ice_climbs_maple_syrup",
+   "area_id": "ut_the_box_canyon_ice_climbs",
+   "name": "Maple Syrup"
+  },
+  {
+   "id": "ut_the_middle_fork_ice_climbs_arch_falls",
+   "area_id": "ut_the_middle_fork_ice_climbs",
+   "name": "Arch Falls"
+  },
+  {
+   "id": "ut_the_middle_fork_ice_climbs_storming_the_castle",
+   "area_id": "ut_the_middle_fork_ice_climbs",
+   "name": "Storming the Castle"
+  },
+  {
+   "id": "ut_the_middle_fork_ice_climbs_happy_meal",
+   "area_id": "ut_the_middle_fork_ice_climbs",
+   "name": "Happy Meal"
+  },
+  {
+   "id": "ut_the_middle_fork_ice_climbs_cobble_wallow",
+   "area_id": "ut_the_middle_fork_ice_climbs",
+   "name": "Cobble Wallow"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_gigawatt",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Gigawatt"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_pillar_1",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Pillar 1"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_the_absent_minded_professor",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "The Absent Minded Professor"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_corner_route",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Corner Route"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_salt_and_pepper",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Salt and Pepper"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_the_emerald",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "The Emerald"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_kilowatt",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Kilowatt"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_bombs_over_old_baghdad",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Bombs Over Old Baghdad"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_lair_of_the_water_dragon",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Lair of the Water Dragon"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_h2o2",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "H2O2"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_the_cable",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "The Cable"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_u2",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "U2"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_short_flow_1",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Short Flow 1"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_brush_bash",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Brush Bash"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_brush_hell",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Brush Hell"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_u1",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "U1"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_electric_avenue_b",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Electric Avenue B"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_left_of_mbi_1",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Left of MBI 1"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_left_of_mbi_2",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Left of MBI 2"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_megawatt",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Megawatt"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_pillar_2",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Pillar 2"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_zenith",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Zenith"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_road_side_pillar_below_emerald",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Road Side Pillar Below Emerald"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_shitting_razorblades",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Shitting Razorblades"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_tea_n_the_sahara",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Tea 'n' the Sahara"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_u3",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "U3"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_u4",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "U4"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_climb_above_salt_and_pepper",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Climb above Salt and Pepper"
+  },
+  {
+   "id": "wa_banks_lake_ice_climbing_agent_orange",
+   "area_id": "wa_banks_lake_ice_climbing",
+   "name": "Agent Orange"
+  },
+  {
+   "id": "wa_winter_ice_climbs_in_tumwater_comic_book_hero",
+   "area_id": "wa_winter_ice_climbs_in_tumwater",
+   "name": "Comic Book Hero"
+  },
+  {
+   "id": "wa_winter_ice_climbs_in_tumwater_plastic_fantastic",
+   "area_id": "wa_winter_ice_climbs_in_tumwater",
+   "name": "Plastic Fantastic"
+  },
+  {
+   "id": "wa_winter_ice_climbs_in_tumwater_the_pencil",
+   "area_id": "wa_winter_ice_climbs_in_tumwater",
+   "name": "The Pencil"
+  },
+  {
+   "id": "wa_winter_ice_climbs_in_tumwater_the_drip",
+   "area_id": "wa_winter_ice_climbs_in_tumwater",
+   "name": "The Drip"
+  },
+  {
+   "id": "wa_winter_ice_climbs_in_tumwater_drury_falls",
+   "area_id": "wa_winter_ice_climbs_in_tumwater",
+   "name": "Drury Falls"
+  },
+  {
+   "id": "wi_cox_hollow_the_waterfall",
+   "area_id": "wi_cox_hollow",
+   "name": "The Waterfall"
+  },
+  {
+   "id": "wi_cox_hollow_on_ramp",
+   "area_id": "wi_cox_hollow",
+   "name": "On Ramp"
+  },
+  {
+   "id": "wi_cox_hollow_sorcerers_of_death_s_construction",
+   "area_id": "wi_cox_hollow",
+   "name": "Sorcerers of Death's Construction"
+  },
+  {
+   "id": "wy_death_canyon_ice_climbs_sentinel_ice_gully",
+   "area_id": "wy_death_canyon_ice_climbs",
+   "name": "Sentinel Ice Gully"
+  }
+ ],
+ "created": [
+  "co_columbus_canyon",
+  "co_devils_canyon",
+  "co_green_mountain_falls",
+  "co_royal_tiger_creek",
+  "mi_the_grotto",
+  "mt_hell_roaring_falls",
+  "mt_upper_east_rosebud_falls",
+  "nh_black_pudding_gully",
+  "nc_east_face",
+  "ut_cox_swale",
+  "wa_drury_falls"
+ ],
+ "deleted": [
+  "co_cunningham_gulch_2"
+ ],
+ "refused": [
+  {
+   "route": "ab_unsorted_ice_routes_amadeus",
+   "to": "ab_upper_barrier",
+   "why": "PATCH routes ab_unsorted_ice_routes_amadeus -> 400 {\"code\":\"P0001\",\"details\":null,\"hint\":\"Fill the existing route's blank columns instead. If this really is a different climb: set local catalog.allow_duplicate = 'on'.\",\"message\":\"route \\\"Amadeus\\\" (in"
+  },
+  {
+   "route": "ak_mendenhall_towers_ice_mixed_west_ridge",
+   "to": "ak_1st_tower_west_tower",
+   "why": "PATCH routes ak_mendenhall_towers_ice_mixed_west_ridge -> 400 {\"code\":\"P0001\",\"details\":null,\"hint\":\"Fill the existing route's blank columns instead. If this really is a different climb: set local catalog.allow_duplicate = 'on'.\",\"message\":\"route \\\"West Ridge\\\" "
+  },
+  {
+   "route": "nh_cathedral_ledge_ice_climbs_thresher",
+   "to": "nh_north_end_the",
+   "why": "PATCH routes nh_cathedral_ledge_ice_climbs_thresher -> 400 {\"code\":\"P0001\",\"details\":null,\"hint\":\"Fill the existing route's blank columns instead. If this really is a different climb: set local catalog.allow_duplicate = 'on'.\",\"message\":\"route \\\"Thresher\\\" (i"
+  },
+  {
+   "leaf": "sd_the_shaft_trail_4_ice_flows",
+   "rename": "The Shaft",
+   "why": "PATCH areas sd_the_shaft_trail_4_ice_flows -> 400 {\"code\":\"P0001\",\"details\":null,\"hint\":\"Add routes to the existing area. If this really is a different place: set local catalog.allow_duplicate = 'on'.\",\"message\":\"area \\\"The Shaft\\\" (under sd_custer_s"
+  }
+ ]
+}

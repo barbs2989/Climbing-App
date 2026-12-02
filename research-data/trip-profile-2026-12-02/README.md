@@ -59,3 +59,13 @@ node scripts/oneoff/apply-trip-profile-distances.mjs --dry --reject research-dat
 node scripts/oneoff/apply-trip-profile-new-waypoints.mjs --dry --reject research-data/trip-profile-2026-12-02/REJECTED.json research-data/trip-profile-2026-12-02/results6/*.json
 node scripts/oneoff/apply-trip-profile-corrections.mjs --dry research-data/trip-profile-2026-12-02/CORRECTIONS.json
 ```
+## Browser pass (owner allowed reading through Chrome, 2026-12-02)
+`AGENT-BRIEF-CHROME.md`, `results7/`. Covered the 6 most-climbed batches of routes still short of the summit (68 routes)
+and 6 batches of retry routes, mostly Washington (70 routes). SummitPost and The Mountaineers loaded fine; Peakbagger
+shows a Cloudflare bot check and was skipped, not worked around. Yield: no summit or base distance on any technical
+route (those pages give times, not miles), and one new figure on a retry route (Jack Mountain's May Creek Camp,
+8 mi). The pass's objections to stored figures were checked and overruled where the stored figure comes from a park
+or trail-guide page and the objection from a GPS track, a trip report or an "about" reading (Lower Saddle 7.0,
+Emerald Lake 1.8, the Chasm Lake junction 3.4). The remaining 37 batches of `worklist7` were not run: at this yield
+they would not repay the time. `apply-trip-profile-new-waypoints.mjs --extend` can lengthen a list this research
+wrote, keeping every stored point.

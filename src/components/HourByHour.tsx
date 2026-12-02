@@ -34,8 +34,10 @@ export interface HourByHourProps {
   floor: { ft: number } | null;
   legs: { floor: boolean; fromCamp: boolean };
   snowLegs: boolean;
+  /** Read the wind at the summit's height (a peak route); false on waterfall ice and crag mixed, which sit low in a valley, as dayFlags. */
+  aloft: boolean;
 }
-export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, snowLegs }: HourByHourProps) {
+export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, snowLegs, aloft }: HourByHourProps) {
   const h = fc.hourly;
   const found = localDays(fc).find(function (d) { return d.date === day.date; });
   const endT = day.sunset != null ? day.sunset + 3600 : null;
@@ -72,12 +74,13 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
      gusts and the wind at the summit's height, and rain/snow. Each card's readout is that hour's boxes, so a number is
      drawn once, directly above its line; the cards follow the hour picked in the row above until you drag one. */
   const at = function (i: number) {
-    const t = v("temperature_2m", i), w = v("wind_speed_10m", i), wc = t != null && w != null ? windChillF(t, w) : null;
-    return { hr: localHour(fc, i), t: t, w: w, g: v("wind_gusts_10m", i), dir: v("wind_direction_10m", i), fa: v("wind_free_air", i), pop: v("precipitation_probability", i), pr: v("precipitation", i), sn: v("snowfall", i), wc: wc, chilled: wc != null && t != null && t - wc >= 5 };
+    // Wind chill in the stronger of the 10 m wind and the summit-height wind, as the day's wind-chill flag (dayFlags).
+    const t = v("temperature_2m", i), w = v("wind_speed_10m", i), fa = aloft ? v("wind_free_air", i) : null, cw = fa != null && (w == null || fa > w) ? fa : w, wc = t != null && cw != null ? windChillF(t, cw) : null;
+    return { hr: localHour(fc, i), t: t, w: w, g: v("wind_gusts_10m", i), dir: v("wind_direction_10m", i), fa: fa, chillAloft: fa != null && cw === fa, pop: v("precipitation_probability", i), pr: v("precipitation", i), sn: v("snowfall", i), wc: wc, chilled: wc != null && t != null && t - wc >= 5 };
   };
   const all: HourRow[] = idx.map(function (i: number) { const a = at(i); return { utc: String(h.time[i]), hr: a.hr, temp: a.t, feels: null, dew: null, precip: a.pr, rh: null, pop: a.pop, cloud: null, wind: a.w, gust: a.g, windDir: a.dir }; });
   const iOf = function (row: HourRow) { return idx[all.indexOf(row)]; };
-  const tempTiles = function (i: number) { const { hr, t, wc, chilled } = at(i); return [<Tile key="t" label="Temperature" when={"at " + clockHr(hr)} value={t != null ? uTemp(t) : NOT_MEASURED} sub={chilled ? "Wind chill " + uTemp(wc) : null} tone={wc != null && wc <= LIMITS.windChillWarn ? C.red : null} />]; };
+  const tempTiles = function (i: number) { const { hr, t, wc, chilled, chillAloft } = at(i); return [<Tile key="t" label="Temperature" when={"at " + clockHr(hr)} value={t != null ? uTemp(t) : NOT_MEASURED} sub={chilled ? "Wind chill " + uTemp(wc) + (chillAloft ? " in the summit-height wind" : "") : null} tone={wc != null && wc <= LIMITS.windChillWarn ? C.red : null} />]; };
   const windTiles = function (i: number) {
     const { hr, w, g, dir, fa } = at(i);
     return [<Tile key="w" label="Wind" when={"at " + clockHr(hr)} value={w != null ? uWind(w) : NOT_MEASURED} sub={dir != null ? "from the " + compass(dir) : null} />,

@@ -13,6 +13,9 @@
 //   - two waypoints at one distance are one place: the later one is dropped;
 //   - a Summit lower than the Trailhead is refused;
 //   - a route whose list would hold only the Trailhead is not written.
+// --extend (the browser pass, results7): a route that already holds a list THIS research wrote (no point has
+// a coordinate or a note, so nothing was placed by hand or by the pipeline) may be given a LONGER list, but
+// only one that keeps every stored point, same type, name and distance; anything else is refused.
 // Saves a rollback JSON first (the stored value, null or []), paces writes, stops on a slow write, re-reads.
 //   node scripts/oneoff/apply-trip-profile-new-waypoints.mjs [--dry] [--pace 1000] [--reject REJECTED.json] [--report out.json] file.json [...]
 import "../lib/load-env.mjs";
@@ -22,6 +25,7 @@ import { selectAll, requireServiceKey, patchRow } from "../lib/supabase-env.mjs"
 
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
+const extend = args.includes("--extend");
 const flagVal = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : null; };
 const PACE = Number(flagVal("--pace") || 1000);
 const valued = new Set(["--pace", "--report", "--reject"].map((f) => args.indexOf(f) + 1).filter((i) => i > 0));
@@ -73,6 +77,15 @@ function build(it) {
   return { list: [thW, ...kept], refused };
 }
 
+/** Why a stored list may NOT be replaced by `list` under --extend, or null when it may. */
+function extendRefusal(stored, list) {
+  const ours = stored.every((w) => w && typeof w === "object" && Object.keys(w).every((k) => ["type", "name", "distMi", "elev"].includes(k)));
+  if (!ours) return "a stored point has a coordinate or note, so the list is not one this research wrote";
+  if (list.length <= stored.length) return "the new list is not longer";
+  const lost = stored.filter((s) => !list.some((w) => w.type === s.type && w.name.toLowerCase() === String(s.name).toLowerCase() && w.distMi === s.distMi));
+  return lost.length ? "the new list drops or changes " + lost.map((w) => w.name).join(", ") : null;
+}
+
 const items = files.flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")));
 const report = { written: [], refused: [], skipped: [] };
 const rollback = [];
@@ -88,7 +101,10 @@ for (const it of items) {
   const [row] = await selectAll("routes", "id,waypoints", `id=eq.${it.id}`, { key, pageSize: 10 });
   if (Date.now() - t0 > 10000) { console.error(`read of ${it.id} took ${Date.now() - t0} ms — database slow, stopping`); break; }
   if (!row) { report.refused.push({ id: it.id, why: "route not found" }); continue; }
-  if (Array.isArray(row.waypoints) && row.waypoints.length) { report.refused.push({ id: it.id, why: `route now has ${row.waypoints.length} waypoints of its own; this script only fills an empty list` }); continue; }
+  if (Array.isArray(row.waypoints) && row.waypoints.length) {
+    const why = !extend ? "this script only fills an empty list (no --extend)" : extendRefusal(row.waypoints, b.list);
+    if (why) { report.refused.push({ id: it.id, why: `route has ${row.waypoints.length} waypoints of its own: ${why}` }); continue; }
+  }
   const entry = { id: it.id, list: b.list.map((w) => `${w.type} ${w.name} ${w.distMi} mi${w.elev != null ? " " + w.elev + " ft" : ""}`), dropped: b.refused };
   if (dry) { report.written.push({ ...entry, dry: true }); continue; }
   rollback.push({ id: it.id, waypoints: row.waypoints == null ? null : row.waypoints });
