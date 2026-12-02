@@ -68,7 +68,13 @@
 `check:conditions-score`, `check:alpine-conditions` (both in build; entries in `docs/guards/honesty-claims.md`), plus `check:units`, `check:untracked-factors`, `check:date-locale`, `check:no-sources`, `check:a11y-names`, `check:clickable`.
 
 ## 7. Last significant change
-#2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, fitted to CragReport. Full history is in the PRs and the commit log for the files above.
+Conditions accuracy pass (2026-11-26 audit of 15 routes across sport, trad, bouldering, alpine, mountaineering, scrambling and ice, against live Open-Meteo, NWS and pressure-level reads):
+- `modelSpread(sp, date, models, shown)` takes the printed `{rain, high, gust}` (a bare number is still the rain): each joins its comparison after the trim, so a printed value off on its own raises "Forecast models disagree".
+- `accumIdx(fc, idx)`: a day's precipitation and snowfall hours are the ones that BEGAN on it (the local-midnight value is the evening before's). `daySummary` and `modelDays` use it; the crag score and `WeatherPanel` already counted this way.
+- `cragWxPointOf` sends no height: the panel, the score and the models table all read the crag at Open-Meteo's own ground height. `WeatherPanel` shifts NWS temperatures for that height when the point has none of its own, and buckets NWS/MET days with `Intl.DateTimeFormat` in the point's `timezone`.
+- The panel's Freezing level tile says *Day's highest*; the models table's column is *Freezing level, avg*.
+Measured and left for the next PR: above ~3,500 m the NBM blend does not cool with height (Rainier 14,410 ft: printed about 12 F above all six models and NWS), and the 10 m wind reads 3-14 mph at Rainier's summit against about 39 mph of free-air wind at that height. The panel's 80 m day wind stays (`check:units`, #641).
+Earlier: #2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, fitted to CragReport. Full history is in the PRs and the commit log for the files above.
 
 ## 8. Known gaps / open decisions
 - No forecast is saved for offline use (owner, 2026-10-21): offline, every forecast surface says it could not load. Past ~day 11, and for freezing level/UV/low cloud past day 4, the series is the default model (GFS in the US), which swings more.
