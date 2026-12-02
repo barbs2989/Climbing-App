@@ -1,44 +1,100 @@
 {
- "id_bloody_fingers_corridor": {
-  "_expect": {"name": "Bloody Fingers Corridor", "region": "Idaho"},
-  "blurb": "Bloody Fingers Corridor is a notch in the Breadloaves section of City of Rocks, at about 6,830 feet, lying between the Decadent Wall and the Upper Breadloaves. There are five trad routes with no fixed anchors, topping out at 5.7, and the ones with a measured length run from roughly 20 to 65 feet. Climbers can walk in from either the east or west side through the gap between the formations. The way down is a 4th-class scramble at the northwest corner, finished with a downclimb to the ground.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107569858/bloody-fingers-corridor", "https://summitpost.org/bloody-fingers-wall-and-corridor-5-5-5-11a/798457"]}
- },
- "id_easter_island": {
-  "_expect": {"name": "Easter Island", "region": "Idaho"},
-  "blurb": "Easter Island is a small wall within the Black Cliffs, along the Boise River on the Lucky Peak side of Boise, at about 3,100 feet. There are five routes: four trad and one sport, ranging from 5.9 to 5.11. The cliffs here are all basalt. To reach the base, a trail leads northeast to the top of the cliff band, then a steep grassy gully drops down to the wall.",
-  "review": {"sources": ["https://www.mountainproject.com/area/203015594/easter-island", "https://www.mountainproject.com/area/106060666/black-cliffs"]}
- },
- "id_cedar_boulders": {
-  "_expect": {"name": "Cedar Boulders", "region": "Idaho"},
-  "blurb": "Cedar Boulders is a small cluster of boulders beside the old Milwaukee Railroad Grade, a couple of miles outside St. Maries on the road up the St. Joe River, at about 2,160 feet. There are five problems, running from V2 to V6. The main developed face goes from slab to vertical, and it faces north, so it sits in shade for most of the day. Overhanging lines are possible a short walk along the road in either direction. Cell service is available, and the river is a short scramble down the bank.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121344921/cedar-boulders", "https://www.mountainproject.com/area/112960830/north-idaho"]}
- },
- "id_la_tasca_wall": {
-  "_expect": {"name": "La Tasca Wall", "region": "Idaho"},
-  "blurb": "La Tasca Wall is the northernmost of the two bolted walls at Highway Pond, just south of Pocatello, at about 4,540 feet. The basalt wall has five routes from 5.6 to 5.10, made up of three sport lines and two trad lines, two of which can also be top-roped. From Hildreth Road, trails on the west side of the road at either end of the wall lead down to the base.",
-  "review": {"sources": ["https://www.mountainproject.com/area/123103293/la-tasca-wall", "https://www.mountainproject.com/area/123103281/highway-pond"]}
- },
- "id_paris_ice_caves": {
-  "_expect": {"name": "Paris Ice Caves", "region": "Idaho"},
-  "blurb": "Paris Ice Caves sits west of the town of Paris in the Bear Lake and Caribou area, at about 8,000 feet. The climbing is top-roping from a walk-in cave, with three or four spots to set up a rope. There are five lines, from 5.5 to 5.9: four on top rope and one sport. Ice inside the cave persists through the summer, because water from a nearby brook seeps in and freezes.",
-  "review": {"sources": ["https://www.mountainproject.com/v/paris-ice-caves/107026956", "https://bearlake.org/item/paris-ice-cave/"]}
- },
- "id_sirius_wall": {
-  "_expect": {"name": "Sirius Wall", "region": "Idaho"},
-  "blurb": "Sirius Wall is a pale shield of rock striped with several wide chert bands, in Wolverine Canyon in East Idaho at about 5,140 feet. There are five routes, four sport and one trad, from 5.7 to 5.11. The moves change at each transition between limestone and chert, with edges and pockets on the chert. From the roadside, a faint climbers' trail starts about 50 yards west and climbs a shallow, steep gully to the base.",
-  "review": {"sources": ["https://www.mountainproject.com/area/201854479/sirius-wall", "https://www.mountainproject.com/route/201879435/kids-with-guns"]}
- },
- "id_old_mine_area": {
-  "_expect": {"name": "Old Mine Area", "region": "Idaho"},
-  "blurb": "Old Mine Area is a set of a few short cliffs a few miles southeast of Pocatello, at about 6,300 feet. There are five boulder problems, from V0 to V3. A cave sits on the hillside, and the problems are scattered to the left of it, one of them about 16 feet tall. The walk begins at a pull-off on Barton Road and follows a trail toward the cave.",
-  "review": {"sources": ["https://www.mountainproject.com/area/201675577/old-mine-area", "https://www.mountainproject.com/route/201675911/second-awakening"]}
- },
- "_skipped": {
-  "id_warrior_rock": "In Castle Rocks (closed or private per instructions)"
- },
- "_conflicts": {
-  "id_old_mine_area": "Stored rock limestone; https://www.mountainproject.com/area/201675577/old-mine-area says sandstone",
-  "id_sirius_wall": "Stored rock argillite; https://www.mountainproject.com/area/201854479/sirius-wall says limestone with chert bands"
- }
+  "id_bloody_fingers_corridor": {
+    "_expect": {
+      "name": "Bloody Fingers Corridor",
+      "region": "Idaho"
+    },
+    "blurb": "Bloody Fingers Corridor is a notch in the Breadloaves section of City of Rocks, at about 6,830 feet, lying between the Decadent Wall and the Upper Breadloaves. There are five trad routes with no fixed anchors, topping out at 5.7, and the ones with a measured length run from roughly 20 to 65 feet. Climbers can walk in from either the east or west side through the gap between the formations. The way down is a 4th-class scramble at the northwest corner, finished with a downclimb to the ground.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107569858/bloody-fingers-corridor",
+        "https://summitpost.org/bloody-fingers-wall-and-corridor-5-5-5-11a/798457"
+      ]
+    }
+  },
+  "id_easter_island": {
+    "_expect": {
+      "name": "Easter Island",
+      "region": "Idaho"
+    },
+    "blurb": "Easter Island is a small wall within the Black Cliffs, along the Boise River on the Lucky Peak side of Boise, at about 3,100 feet. There are five routes: four trad and one sport, ranging from 5.9 to 5.11. The cliffs here are all basalt. To reach the base, a trail leads northeast to the top of the cliff band, then a steep grassy gully drops down to the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203015594/easter-island",
+        "https://www.mountainproject.com/area/106060666/black-cliffs"
+      ]
+    }
+  },
+  "id_cedar_boulders": {
+    "_expect": {
+      "name": "Cedar Boulders",
+      "region": "Idaho"
+    },
+    "blurb": "Cedar Boulders is a small cluster of boulders beside the old Milwaukee Railroad Grade, a couple of miles outside St. Maries on the road up the St. Joe River, at about 2,160 feet. There are five problems, running from V2 to V6. The main developed face goes from slab to vertical, and it faces north.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121344921/cedar-boulders",
+        "https://www.mountainproject.com/area/112960830/north-idaho"
+      ]
+    }
+  },
+  "id_la_tasca_wall": {
+    "_expect": {
+      "name": "La Tasca Wall",
+      "region": "Idaho"
+    },
+    "blurb": "La Tasca Wall is the northernmost of the two bolted walls at Highway Pond, just south of Pocatello, at about 4,540 feet. The basalt wall has five routes from 5.6 to 5.10, made up of three sport lines and two trad lines, two of which can also be top-roped. From Hildreth Road, trails on the west side of the road at either end of the wall lead down to the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123103293/la-tasca-wall",
+        "https://www.mountainproject.com/area/123103281/highway-pond"
+      ]
+    }
+  },
+  "id_paris_ice_caves": {
+    "_expect": {
+      "name": "Paris Ice Caves",
+      "region": "Idaho"
+    },
+    "blurb": "Paris Ice Caves sits west of the town of Paris in the Bear Lake and Caribou area, at about 8,000 feet. The climbing is top-roping from a walk-in cave, with three or four spots to set up a rope. There are five lines, from 5.5 to 5.9: four on top rope and one sport. Ice inside the cave persists through the summer, because water from a nearby brook seeps in and freezes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/paris-ice-caves/107026956",
+        "https://bearlake.org/item/paris-ice-cave/"
+      ]
+    }
+  },
+  "id_sirius_wall": {
+    "_expect": {
+      "name": "Sirius Wall",
+      "region": "Idaho"
+    },
+    "blurb": "Sirius Wall is a pale shield of rock striped with several wide bands, in Wolverine Canyon in East Idaho at about 5,140 feet. There are five routes, four sport and one trad, from 5.7 to 5.11. The moves change at each band, with edges and pockets on the bands. From the roadside, a faint climbers' trail starts about 50 yards west and climbs a shallow, steep gully to the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201854479/sirius-wall",
+        "https://www.mountainproject.com/route/201879435/kids-with-guns"
+      ]
+    }
+  },
+  "id_old_mine_area": {
+    "_expect": {
+      "name": "Old Mine Area",
+      "region": "Idaho"
+    },
+    "blurb": "Old Mine Area is a set of a few short cliffs a few miles southeast of Pocatello, at about 6,300 feet. There are five boulder problems, from V0 to V3. A cave sits on the hillside, and the problems are scattered to the left of it, one of them about 16 feet tall. The walk begins at a pull-off on Barton Road and follows a trail toward the cave.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201675577/old-mine-area",
+        "https://www.mountainproject.com/route/201675911/second-awakening"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_warrior_rock": "In Castle Rocks (closed or private per instructions)"
+  },
+  "_conflicts": {
+    "id_old_mine_area": "Stored rock limestone; https://www.mountainproject.com/area/201675577/old-mine-area says sandstone",
+    "id_sirius_wall": "Stored rock argillite; https://www.mountainproject.com/area/201854479/sirius-wall says limestone with chert bands"
+  }
 }
