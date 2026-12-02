@@ -304,7 +304,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={sp ? modelDays(sp, day.date) : []} state={sp ? "ok" : spErr ? "error" : "loading"} showFl={true}
     hours={sp ? modelHours(sp, day.date, 3) : null} ens={sp ? ensembleDay((sp as { ens?: unknown }).ens, day.date) : null} split={(function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
     shown={{ hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow }} where={"at " + (pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point") + (pt.pinned ? " at " + pt.name : " over " + pt.name)} onRetry={function () { setSpTries(spTries + 1); }} />
-  <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} />
+  <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} aloft={kind !== "waterfall" && kind !== "cragmixed"} />
   <SnowfallSection fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} />
   <AirSection day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} air={air} onRetry={function () { setAirTries(airTries + 1); }} />
   <SunShadeSection route={route} kind={kind} terrain={terrain} pt={pt} fc={fc} day={day} isToday={di === 0} dayLabel={dayName(day, di)} nav={nav} />
