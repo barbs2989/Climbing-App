@@ -41634,3 +41634,50 @@ across Mount Hinman (5 routes), Mount Hopper, Mount Howard and Mount Index's Nor
 0 confirmed errors, 1 flagged, 7 clean. WebFetch to wikipedia.org, summitpost.org and similar
 domains was blocked by this session's network allowlist again; all research used WebSearch's
 result summaries. Next batch continues id-ascending from `wa_mount_index_north_face` (pass 9).
+
+## Batch 604 (2026-12-02, pass 9)
+
+Checked `wa_mount_johnson_deception_chimney` through `wa_mount_lago_south_slope_south_face`
+(id-ascending), 8 routes across Mount Johnson (6 routes, Olympic Mountains Needles Range),
+Mount La Crosse, and Mount Lago (Pasayten Wilderness).
+
+0 confirmed errors. 1 flagged for human review (not SQL'd):
+- `wa_mount_johnson_staircase_route`'s `fa` ("Dick Oswin in 1920") predates Mount Johnson's own
+  documented naming history by 20 years: Wikipedia credits the peak's "believed" first ascent to
+  Elvin Johnson and George Martin in 1940 (the mountain is named for them), with some sources
+  hedging 1935. No source found this run mentions a "Dick Oswin" at all, in the Olympics or
+  elsewhere, so this isn't a case like batch 603's Mount Index North Face (where two corroborated
+  accounts explained a false-summit/true-summit split) — here there's no second source to
+  reconcile the dates with, just an unsupported claim that conflicts with the peak's own credited
+  history. Left for human lookup in a guidebook (Olympic Mountain Rescue's *Olympic Mountains: A
+  Climbing Guide*) rather than guessed at.
+
+7 verified clean:
+- `wa_mount_johnson_deception_chimney` and `wa_mount_johnson_rumble_gully` share an fa (Lex
+  Maxwell, Joe Gleason, and Louis Ulrich, 1933) that no source confirms or contradicts — Mount
+  Johnson's individual named routes (it is an obscure, guidebook-only Needles-range scramble peak
+  with no accessible Mountain Project route list or SummitPost route log this run) aren't
+  independently documented online, consistent with dozens of earlier Olympic/Needles-range routes
+  in this audit that could only be checked against the peak's own Wikipedia entry.
+- `wa_mount_johnson_northwest_face` (fa: Jim Kurtz and Tom Pinkerton, 1950) and
+  `wa_mount_johnson_south_terrace_route` (fa: Lex Maxwell, Louis Ulrich, and Rolla Goold, 1961) —
+  same: unconfirmable but not contradicted by anything found.
+- `wa_mount_johnson_southwest_route` (Class 3) — bare route, nothing stored to contradict.
+- `wa_mount_la_crosse_scramble`'s fa (Richard Paulson, William Ryer, Paul Wiseman, and Frank
+  Woodworth, 1928) is unconfirmed but not contradicted; its stored elevation/prominence vs.
+  Wikipedia discrepancy is already disclosed in the route's own `data_quality.gaps`, so it isn't a
+  new finding. Its road, approach, and hazards text (Duckabush River Road access, La Crosse Pass
+  Trail, no water at the pass, lingering snow, bears) are internally consistent and match the
+  Olympic NP wilderness-permit pattern established elsewhere in this audit.
+- `wa_mount_lago_south_slope_south_face`'s fa (Hermann Ulrichs and Dick Alt, 1933) matches a
+  Wikipedia mirror exactly; SummitPost's note (citing historian Harry Majors) that Wernstedt may
+  have made an earlier, unconfirmed 1926 ascent is itself speculative and doesn't contradict the
+  mainstream-credited date. Its elevation (8,745 ft) matches most sources; one listing's 8,748 ft
+  is a 3-ft rounding difference, not a contradiction. Its Pasayten Wilderness access/permit/road
+  text (Hart's Pass/Robinson Creek, free self-issue permit, Ptarmigan Fire closure note) is
+  internally consistent.
+
+0 confirmed errors, 1 flagged, 7 clean. WebFetch to wikipedia.org, mountainproject.com,
+summitpost.org and similar domains was blocked by this session's network allowlist again; all
+research used WebSearch's result summaries. Next batch continues id-ascending from
+`wa_mount_lago_south_slope_south_face` (pass 9).

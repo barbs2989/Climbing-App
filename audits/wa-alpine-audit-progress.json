@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_mount_index_north_face",
+  "last_processed_id": "wa_mount_lago_south_slope_south_face",
   "total_in_scope_last_count": 751,
   "total_wa_alpine_or_mountaineering_tagged": 857,
-  "pass_note": "0 confirmed errors, 1 flagged for human review this batch. 1 flagged: wa_mount_hopper_standard's high_point_ft (6120 ft, matching the area row) sits between two sources that disagree with each other -- WTA and SummitPost both give 6114 ft, TopoQuest/MyTopo give 6102 ft -- and no figure matches 6120 ft exactly; left for a GNIS/LiDAR lookup, not SQL'd. 7 verified clean: wa_mount_hinman_east_route, wa_mount_hinman_southeast_route and wa_mount_hinman_west_route are bare/approach-only routes consistent with the peak's other routes; wa_mount_hinman_west_ridge's approach/watch_out consistent with its peak siblings; wa_mount_hinman_hinman_glacier's elevation (7492 ft, matches Wikipedia + area row), fa (1928, party unknown -- matches Wikipedia/Mountaineers) and its Hinman-Glacier-is-dead-since-2022 hazard text (matches extensive 2022-23 press coverage of Mauri Pelto's survey); wa_mount_howard_south_slope's elevation (7063 ft, matches Wikipedia exactly) and coordinates (match its own summit waypoint + SummitPost's general location); wa_mount_index_north_face's fa (Chute/Kaartinen 1929 reaching a false summit, Beckeys 1945 crediting the true-summit first ascent -- matches a 2004 Harry Majors account and The Mountaineers' own history) and elevation (5357 ft, matches that account and the area row exactly). WebFetch to wikipedia.org, summitpost.org and similar domains was blocked by this session's network allowlist again; WebSearch only.",
+  "pass_note": "0 confirmed errors, 1 flagged for human review this batch. 1 flagged: wa_mount_johnson_staircase_route's fa (\"Dick Oswin in 1920\") predates Mount Johnson's own documented naming history by 20 years -- Wikipedia credits the peak's \"believed\" first ascent to Elvin Johnson and George Martin in 1940 (the mountain is named for them), and no source found this run mentions a \"Dick Oswin\" at all; left for a guidebook (Olympic Mountain Rescue's Olympic Mountains: A Climbing Guide) lookup, not SQL'd. 7 verified clean: wa_mount_johnson_deception_chimney, wa_mount_johnson_rumble_gully, wa_mount_johnson_northwest_face and wa_mount_johnson_south_terrace_route's fa claims are unconfirmable but not contradicted (Mount Johnson is an obscure guidebook-only Needles-range peak with no accessible route-by-route source online); wa_mount_johnson_southwest_route is a bare Class 3 route with nothing to contradict; wa_mount_la_crosse_scramble's fa is unconfirmed but not contradicted, and its elevation/prominence discrepancy vs. Wikipedia is already disclosed in the route's own data_quality.gaps, not a new finding; wa_mount_lago_south_slope_south_face's fa (Hermann Ulrichs and Dick Alt, 1933) and elevation (8745 ft) both match a Wikipedia mirror, and SummitPost's note of a possible earlier 1926 Wernstedt ascent is itself speculative, not a contradiction. WebFetch to wikipedia.org, mountainproject.com, summitpost.org and similar domains was blocked by this session's network allowlist again; WebSearch only.",
   "batches": [
     {
       "batch_number": 1,
@@ -12023,6 +12023,26 @@
       "clean": 7,
       "sql_file": null,
       "note": "0 confirmed errors, 1 flagged for human review this batch. 1 flagged: wa_mount_hopper_standard's high_point_ft (6120 ft, matching the area row) sits between two sources that disagree with each other -- WTA and SummitPost both give 6114 ft, TopoQuest/MyTopo give 6102 ft -- and no figure matches 6120 ft exactly; left for a GNIS/LiDAR lookup, not SQL'd. 7 verified clean: wa_mount_hinman_east_route, wa_mount_hinman_southeast_route and wa_mount_hinman_west_route are bare/approach-only routes consistent with the peak's other routes; wa_mount_hinman_west_ridge's approach/watch_out consistent with its peak siblings; wa_mount_hinman_hinman_glacier's elevation (7492 ft, matches Wikipedia + area row), fa (1928, party unknown -- matches Wikipedia/Mountaineers) and its Hinman-Glacier-is-dead-since-2022 hazard text (matches extensive 2022-23 press coverage of Mauri Pelto's survey); wa_mount_howard_south_slope's elevation (7063 ft, matches Wikipedia exactly) and coordinates (match its own summit waypoint + SummitPost's general location); wa_mount_index_north_face's fa (Chute/Kaartinen 1929 reaching a false summit, Beckeys 1945 crediting the true-summit first ascent -- matches a 2004 Harry Majors account and The Mountaineers' own history) and elevation (5357 ft, matches that account and the area row exactly). WebFetch to wikipedia.org, summitpost.org and similar domains was blocked by this session's network allowlist again; WebSearch only."
+    },
+    {
+      "batch_number": 604,
+      "date": "2026-12-02",
+      "pass": 9,
+      "route_ids": [
+        "wa_mount_johnson_deception_chimney",
+        "wa_mount_johnson_northwest_face",
+        "wa_mount_johnson_rumble_gully",
+        "wa_mount_johnson_south_terrace_route",
+        "wa_mount_johnson_southwest_route",
+        "wa_mount_johnson_staircase_route",
+        "wa_mount_la_crosse_scramble",
+        "wa_mount_lago_south_slope_south_face"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 1,
+      "clean": 7,
+      "sql_file": null,
+      "note": "0 confirmed errors, 1 flagged for human review this batch. 1 flagged: wa_mount_johnson_staircase_route's fa (\"Dick Oswin in 1920\") predates Mount Johnson's own documented naming history by 20 years -- Wikipedia credits the peak's \"believed\" first ascent to Elvin Johnson and George Martin in 1940 (the mountain is named for them), and no source found this run mentions a \"Dick Oswin\" at all; left for a guidebook (Olympic Mountain Rescue's Olympic Mountains: A Climbing Guide) lookup, not SQL'd. 7 verified clean: wa_mount_johnson_deception_chimney, wa_mount_johnson_rumble_gully, wa_mount_johnson_northwest_face and wa_mount_johnson_south_terrace_route's fa claims are unconfirmable but not contradicted (Mount Johnson is an obscure guidebook-only Needles-range peak with no accessible route-by-route source online); wa_mount_johnson_southwest_route is a bare Class 3 route with nothing to contradict; wa_mount_la_crosse_scramble's fa is unconfirmed but not contradicted, and its elevation/prominence discrepancy vs. Wikipedia is already disclosed in the route's own data_quality.gaps, not a new finding; wa_mount_lago_south_slope_south_face's fa (Hermann Ulrichs and Dick Alt, 1933) and elevation (8745 ft) both match a Wikipedia mirror, and SummitPost's note of a possible earlier 1926 Wernstedt ascent is itself speculative, not a contradiction. WebFetch to wikipedia.org, mountainproject.com, summitpost.org and similar domains was blocked by this session's network allowlist again; WebSearch only."
     }
   ],
   "outage_runs": [
