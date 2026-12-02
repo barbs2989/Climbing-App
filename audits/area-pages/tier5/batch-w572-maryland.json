@@ -1,30 +1,4 @@
 {
-  "md_jim_pick_wall": {
-    "_expect": {
-      "name": "Jim Pick Wall",
-      "region": "Maryland"
-    },
-    "blurb": "Jim Pick Wall is a trad cliff on the Cumberland Narrows above the town of Cumberland, set around the corner from the Howling Wall. It has nine routes, and several of them are multipitch. Grades run from third-class ground through 5.7 and 5.8 up to a pair of 5.10 routes. The way in is short but involves climbing: a 10-foot headwall beside the trail has to be bouldered, and then a 20-foot slope covered in vegetation is scrambled to reach the base of the cliff.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107100842/jim-pick-wall",
-        "https://www.mountainproject.com/area/106459043/cumberland-narrows-aka-lovers-leap"
-      ]
-    }
-  },
-  "md_saturn_buttress": {
-    "_expect": {
-      "name": "Saturn Buttress",
-      "region": "Maryland"
-    },
-    "blurb": "Saturn Buttress is a top-rope crag on the Cumberland Narrows cliff above Cumberland. It is the sixth buttress north of Moonshine Buttress and sits above the left side of the Sci-fi Wall. A clifftop trail leads north from Moonshine Buttress to reach it, and the cliff stands above Wills Creek. There are nine routes, with grades from third class up to 5.9.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/119615843/saturn-buttress",
-        "https://www.mountainproject.com/area/106459043/cumberland-narrows-aka-lovers-leap"
-      ]
-    }
-  },
   "md_three_sisters_boulder_garden": {
     "_expect": {
       "name": "Three Sisters Boulder Garden",
@@ -103,7 +77,10 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "md_jim_pick_wall": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons",
+    "md_saturn_buttress": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons"
+  },
   "_conflicts": {
     "md_erebor": "Own page (https://www.mountainproject.com/area/120177873/erebor) says six problems are established; input has nine.",
     "md_skull_crack_boulder": "Own page says mica schist and six problems V0-V2; input has conglomerate and nine problems up to V4. https://www.mountainproject.com/area/202178154/skull-crack-boulder"
