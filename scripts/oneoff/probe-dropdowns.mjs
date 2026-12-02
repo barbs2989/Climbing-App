@@ -106,6 +106,10 @@ const tagAll = (page) => page.evaluate(() => {
 // A real click at the control's centre: does it flip aria-expanded, and is the control what is
 // under the finger there?
 async function tapTest(page, id) {
+  // Scroll FIRST and let the page settle: scrolling a folded Capped section unfolds it (Capped.tsx),
+  // which moves the control, so coordinates measured in the same tick as the scroll click beside it.
+  await page.evaluate((id) => { const el = document.querySelector(`[data-dd-probe="${id}"]`); if (el) el.scrollIntoView({ block: "center", inline: "nearest" }); }, id);
+  await page.waitForTimeout(200);
   const pos = await page.evaluate((id) => {
     const el = document.querySelector(`[data-dd-probe="${id}"]`); if (!el) return null;
     el.scrollIntoView({ block: "center", inline: "nearest" });
