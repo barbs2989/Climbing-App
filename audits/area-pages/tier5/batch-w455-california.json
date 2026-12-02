@@ -1,29 +1,62 @@
 {
- "ca_slanta_claus_rock": {
-  "_expect": {"name": "Slanta Claus Rock", "region": "California"},
-  "blurb": "Slanta Claus Rock is a small trad crag in the Real Hidden Valley part of Joshua Tree National Park. It forms the upper right face of the neighbouring Worthwhile Pile formation and shares that formation's walk-in. There are five routes, running from 5.6 up to a single 5.10, with two at 5.7 and one at 5.8 in between. The face points northeast, so it picks up some sun on fall and winter mornings and more on spring mornings. The climbing is on granodiorite.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107116499/slanta-claus-rock", "https://www.mountainproject.com/area/105721169/worthwhile-pile"]}
- },
- "ca_lamb_boulder_2": {
-  "_expect": {"name": "Lamb Boulder", "region": "California"},
-  "blurb": "Lamb Boulder is a single boulder in the Upper Creek cluster of the Mary Fork Boulders, in the Redding area of northern California. It carries five problems from V2 up to V7, including two at V5 and one at V4. The problems are on its south face, on a block propped up above and to the left of the creek slab. The cluster sits right beside the creek, just above the trail.",
-  "approach": "From the creek crossing, follow the trail roughly 20 feet, then cut up a concealed path that loops back to the boulder.",
-  "review": {"sources": ["https://www.mountainproject.com/area/120245447/lamb-boulder", "https://www.mountainproject.com/area/120245198/upper-creek"]}
- },
- "ca_yardarm_boulder": {
-  "_expect": {"name": "Yardarm Boulder", "region": "California"},
-  "blurb": "Yardarm Boulder is a small boulder in the JBMF Boulders group in Joshua Tree National Park, a bouldering zone on the west side of the road into the park, opposite Double Cross and within sight of Intersection Rock. It sits just west of the Yabo Roof area. There are five problems, all low in grade, running from VB to V1, with two at VB, two at V0 and one at V1.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106040078/yardarm-boulder", "https://www.mountainproject.com/area/105721447/jbmf-boulders"]}
- },
- "ca_sky_king_rock": {
-  "_expect": {"name": "Sky King Rock", "region": "California"},
-  "blurb": "Sky King Rock is a dome in the Jumbo Rock area of Joshua Tree National Park, just northeast of where the Jumbo Rocks campground loop ends. It has five routes: four trad lines and one top-rope. One is 5.7 and the other four all fall in the 5.10 range. The routes face southwest, so they stay shaded through the morning and get sun from late morning onward. A short, steep face on a block in front of the left side of the dome adds a little extra terrain.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105851403/sky-king-rock", "https://www.mountainproject.com/route/105851418/burnt-marshmallow", "https://www.mountainproject.com/area/200817150/jumbo-rock-cg-and-vicinity"]}
- },
- "_skipped": {
-  "ca_approach_wall": "Burney Limestone parent page carries a current closure/no-trespass notice (quarry blasting); no separate page about the wall itself fetched",
-  "ca_top_dawg_boulder": "no page found for this boulder or a Cactus Boulders area in Riverside after several searches; only an unrelated Eastern Sierra Cactus Boulder",
-  "ca_stack_2": "no own page for Stack 2; only a Stack 3 sibling page, which carries a current closure notice (Keller Peak summit area)",
-  "ca_sensuous_rocks": "only one usable page (an adventure-collective guide, which cannot be cited); no Mountain Project page found"
- }
+  "ca_slanta_claus_rock": {
+    "_expect": {
+      "name": "Slanta Claus Rock",
+      "region": "California"
+    },
+    "blurb": "Slanta Claus Rock is a small trad crag in the Real Hidden Valley part of Joshua Tree National Park. It forms the upper right face of the neighbouring Worthwhile Pile formation and shares that formation's walk-in. There are five routes, running from 5.6 up to a single 5.10, with two at 5.7 and one at 5.8 in between. The face points northeast. The climbing is on granodiorite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107116499/slanta-claus-rock",
+        "https://www.mountainproject.com/area/105721169/worthwhile-pile"
+      ]
+    }
+  },
+  "ca_lamb_boulder_2": {
+    "_expect": {
+      "name": "Lamb Boulder",
+      "region": "California"
+    },
+    "blurb": "Lamb Boulder is a single boulder in the Upper Creek cluster of the Mary Fork Boulders, in the Redding area of northern California. It carries five problems from V2 up to V7, including two at V5 and one at V4. The problems are on its south face, on a block propped up above and to the left of the creek slab. The cluster sits right beside the creek, just above the trail.",
+    "approach": "From the creek crossing, follow the trail roughly 20 feet, then cut up a concealed path that loops back to the boulder.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120245447/lamb-boulder",
+        "https://www.mountainproject.com/area/120245198/upper-creek"
+      ]
+    }
+  },
+  "ca_yardarm_boulder": {
+    "_expect": {
+      "name": "Yardarm Boulder",
+      "region": "California"
+    },
+    "blurb": "Yardarm Boulder is a small boulder in the JBMF Boulders group in Joshua Tree National Park, a bouldering zone on the west side of the road into the park, opposite Double Cross and within sight of Intersection Rock. It sits just west of the Yabo Roof area. There are five problems, all low in grade, running from VB to V1, with two at VB, two at V0 and one at V1.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106040078/yardarm-boulder",
+        "https://www.mountainproject.com/area/105721447/jbmf-boulders"
+      ]
+    }
+  },
+  "ca_sky_king_rock": {
+    "_expect": {
+      "name": "Sky King Rock",
+      "region": "California"
+    },
+    "blurb": "Sky King Rock is a dome in the Jumbo Rock area of Joshua Tree National Park, just northeast of where the Jumbo Rocks campground loop ends. It has five routes: four trad lines and one top-rope. One is 5.7 and the other four all fall in the 5.10 range. The routes face southwest. A short, steep face on a block in front of the left side of the dome adds a little extra terrain.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105851403/sky-king-rock",
+        "https://www.mountainproject.com/route/105851418/burnt-marshmallow",
+        "https://www.mountainproject.com/area/200817150/jumbo-rock-cg-and-vicinity"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_approach_wall": "Burney Limestone parent page carries a current closure/no-trespass notice (quarry blasting); no separate page about the wall itself fetched",
+    "ca_top_dawg_boulder": "no page found for this boulder or a Cactus Boulders area in Riverside after several searches; only an unrelated Eastern Sierra Cactus Boulder",
+    "ca_stack_2": "no own page for Stack 2; only a Stack 3 sibling page, which carries a current closure notice (Keller Peak summit area)",
+    "ca_sensuous_rocks": "only one usable page (an adventure-collective guide, which cannot be cited); no Mountain Project page found"
+  }
 }
