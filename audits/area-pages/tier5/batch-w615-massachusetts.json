@@ -1,0 +1,72 @@
+{
+  "ma_desperado": {
+    "_expect": {
+      "name": "Desperado",
+      "region": "Massachusetts"
+    },
+    "blurb": "Desperado is a short east-facing granite crag in Den Rock Park, Lawrence. It has six roped routes from 5.5 up to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105908177/desperado",
+        "https://www.mountainproject.com/area/105908171/den-rock-park"
+      ]
+    }
+  },
+  "ma_graffiti_boulder": {
+    "_expect": {
+      "name": "Graffiti Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Graffiti Boulder sits beside High Rock Road in Gilbert Hills State Park, Foxborough, close to the Route 1 and Route 495 junction. It has six problems, running from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106531913/graffiti-boulder",
+        "https://www.mountainproject.com/area/106320464/gilbert-hills-state-park"
+      ]
+    }
+  },
+  "ma_highway_cliff": {
+    "_expect": {
+      "name": "Highway Cliff",
+      "region": "Massachusetts"
+    },
+    "blurb": "Highway Cliff is a small cliff in Middlesex Fells, near Boston, at the far end of Quarry Road. Once the road turns to a path, a short walk through a little clearing leads to it. It has six problems from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111210933/highway-cliff",
+        "https://www.mountainproject.com/area/109904523/quarry-roadbellevue-pond-at-middlesex-fells"
+      ]
+    }
+  },
+  "ma_forest_boulder": {
+    "_expect": {
+      "name": "Forest Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Forest Boulder is a squarish granite block in the Oak Flats cluster at Barker Hill, in Townsend. It has six problems, from VB to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120075600/forest-boulder",
+        "https://www.mountainproject.com/area/120075495/the-oak-flats"
+      ]
+    }
+  },
+  "ma_cliff_top_boulders": {
+    "_expect": {
+      "name": "Cliff Top Boulders",
+      "region": "Massachusetts"
+    },
+    "blurb": "Cliff Top Boulders is a pair of small granite boulders on the plateau above Fessenden Crag in Townsend, set back from the edge. It has six problems from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112405422/cliff-top-boulders",
+        "https://www.mountainproject.com/area/112405416/fessenden-crag"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_manatee_the": "Own page is a trail landmark with no routes (stub); no second page describing climbing here",
+    "ma_ridge_boulder_3": "Own page and parent chain carry an Access Issue: boulders on private property, access unclear",
+    "ma_dna_boulder": "Own page carries an Access Issue: boulders on private property, access unclear"
+  }
+}
