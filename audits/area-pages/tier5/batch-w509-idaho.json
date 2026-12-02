@@ -1,0 +1,40 @@
+{
+  "id_king_pin": {
+    "_expect": {
+      "name": "King Pin",
+      "region": "Idaho"
+    },
+    "blurb": "King Pin is one of the granite spires in the northern cluster of the Pins, in the Lick Creek Range of Idaho. The routes run along the south side of the rock, in a corridor lined with trees. There are six routes, three sport and three trad, with grades from 5.7 up to 5.11. The trail in is about a mile and a quarter from the end of the forest road, climbing roughly 500 feet, with the last quarter mile off trail.",
+    "approach": "About 1.15 miles and roughly 500 feet of gain from the end of the forest road; the final quarter mile has no trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126583860/king-pin",
+        "https://www.mountainproject.com/area/124702016/northern-pins"
+      ]
+    }
+  },
+  "id_bath_rock_south": {
+    "_expect": {
+      "name": "Bath Rock - South",
+      "region": "Idaho"
+    },
+    "blurb": "Bath Rock - South is the south-facing side of Bath Rock in City of Rocks, south-central Idaho, at about 6,465 feet. It is the steepest part of the formation, with overhanging granite and mostly bolted lines. There are six routes, five sport and one trad, with grades running from 5.8 to the low 5.12s and most of them between 5.8 and 5.11. Getting to the far left lines involves a short fourth-class scramble.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/107577294/bath-rock-south",
+        "https://rakkup.com/guidebook/city-of-rocks-climbing/bath-rock---south-1/s14626"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_nemesis_cliff_aka_granite_point": "parent Moscow Mountain page says the crag is on private land",
+    "id_pontuffe_boulder": "Castle Rocks (BLM-closed to climbing)",
+    "id_01_right_section": "own page is a one-sentence stub and the only other page (Teddy Bear Cove) does not mention Right Section",
+    "id_baron_spire_aka_old_smoothie": "own page carries a notice that the summit block collapsed in 2020 and its routes should be avoided",
+    "id_billy_goat_buttress": "only one page found (Mountain Project); also stored rock limestone vs page granite",
+    "id_bloom_boulders": "no page found naming Bloom Boulders; parent Bloomington Lake page lists no such sub-area"
+  },
+  "_conflicts": {
+    "id_billy_goat_buttress": "stored rock limestone; https://www.mountainproject.com/area/112201054 says pink/orange granite"
+  }
+}
