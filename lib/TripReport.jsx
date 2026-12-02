@@ -7,7 +7,7 @@ import { BTN_LG, SOLID_FILL } from "./buttonStyles.js";
 import { createPortal } from "react-dom";
 import { useState } from "react";
 import { useLogTrack, useProfilesByIds } from "./db";
-import { DB_UID, C, CAT, CLIMBERS, FALLBACK_COVER, renderMD, catOf, summitedLog, condGroupsFor, condMetricsFor, fmtDurMin, isHazardTag, isRoadTag, rapSummary, campSummary, campLabel, roadReportOf, climberLine, onImgErr, pubName, realAuthor, seedAuthor, shortDate, useRealAuthors, uDistMi, uElev, uMass, uTempU } from "../ClimbMatchCore.jsx";
+import { appLink, DB_UID, C, CAT, CLIMBERS, FALLBACK_COVER, renderMD, catOf, summitedLog, condGroupsFor, condMetricsFor, fmtDurMin, isHazardTag, isRoadTag, rapSummary, campSummary, campLabel, roadReportOf, climberLine, onImgErr, pubName, realAuthor, seedAuthor, shortDate, useRealAuthors, uDistMi, uElev, uMass, uTempU } from "../ClimbMatchCore.jsx";
 import PhotoStrip from "../src/components/PhotoStrip.tsx";
 import Stars from "../src/components/Stars.tsx";
 import GPXMap from "../src/components/GPXMap.tsx";
@@ -53,7 +53,7 @@ export default function TripReport({blockedIds,onBlock,ascent,onClose,onViewClim
      (Strava will not share an "Only you" activity at all). A report with no stored row links the climb too. */
   const vis=ascent.visibility;
   const linksReport=isDbRowId(ascent._dbId)&&vis!=="private";
-  const shareUrl=(typeof window!=="undefined"?window.location.origin+window.location.pathname:"")+(linksReport?"?report="+ascent._dbId:"?route="+encodeURIComponent(r.id));
+  /* appLink, not this page's own address: inside the iOS app the page is capacitor://localhost, which nobody else can open (docs/native-ios.md). */const shareUrl=appLink(linksReport?"report="+ascent._dbId:"route="+encodeURIComponent(r.id));
   const linkNote=!linksReport?(vis==="private"?"Only you can see this report, so its link opens the climb. Copy text and Download send the report itself. Who can see your reports is set in Settings › Privacy & safety.":"The link opens the climb. Copy text and Download send the report itself."):vis==="friends"?"Only your friends can open this link. Who can see your reports is set in Settings › Privacy & safety.":vis==="crew"?"Only your crew on this climb can open this link. Who can see your reports is set in Settings › Privacy & safety.":vis==="public"?"Anyone with the link can open this report, without an account.":null;
   const cap=(ascent.user||"A climber")+" — "+r.name+" ("+r.grade+")"+(ascent.date?"  ·  "+ascent.date:"")+"\n"+(ascent.tickType||"")+(ascent.stars?"  "+"★".repeat(ascent.stars):"")+(ascent.text?"\n\n"+ascent.text:"")+"\n\nvia ClimbMatch · "+shareUrl;
   /* ONLY WHAT THE REPORTER ENTERED. This document used to open with the route's grade, gain and distance in

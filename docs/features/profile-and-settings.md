@@ -156,7 +156,7 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   `settingsLegalOpen`). Privacy & safety: every visibility and who-can-reach-you control, the inbox filter, the résumé switch,
   restricted and blocked climbers. Notifications: the three switches. Your data & account: sign in/out, Edit profile,
   Edit areas/disciplines/grades, Your conditions, Readiness defaults, units and date format (*Display*), then export,
-  opt out and delete. Legal & help: the four documents and How ClimbMatch works. Choosing a document closes the
+  opt out and delete. Legal & help: the four documents, How ClimbMatch works, and Support and contact (`?legal=support`). Choosing a document closes the
   Settings sheets (`closeSettings`) and the document opens at its title: `LegalView` is drawn inline, not as a fixed
   popup, so `App` scrolls to the top when `legal` is set (2026-11-05).
   Your conditions' temperature and wind are two-handle sliders (`lib/RangeSlider.jsx`) that take a SIDEWAYS drag
@@ -253,7 +253,7 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
 | `lib/GiveVouch.jsx` | vouch sheet |
 | `lib/Onboarding.jsx` | `Onboarding` (first-run setup) |
 | `lib/homeFromDevice.js` | `homeFromDevice` (onboarding's *Use my current location*) |
-| `lib/LegalView.jsx` | `LegalView` (Terms, Privacy, Guidelines, Accessibility, Delete your account), `AccessReportForm`, `ACCESS_UPDATED`. Each opens from a public URL, signed in or out: `?legal=terms|privacy|guidelines|accessibility|delete` (`?legal=child-safety` = the Guidelines), for the store listings (2026-11-26) |
+| `lib/LegalView.jsx` | `LegalView` (Terms, Privacy, Guidelines, Accessibility, Delete your account, Support), `AccessReportForm`, `ACCESS_UPDATED`. Each opens from a public URL, signed in or out: `?legal=terms|privacy|guidelines|accessibility|delete|support` (`?legal=child-safety` = the Guidelines), for the store listings (2026-11-26). Support (2026-12-02) is the App Store Support URL: help topics and the Feedback form (`FeedbackForm`, `lib/AppFeedback.jsx`), which a visitor can send with a reply email; an address is listed once `VITE_SUPPORT_EMAIL` is set |
 | `lib/AppFeedback.jsx` | `FeedbackForm`, `RateForm` (the Menu's Feedback and Rate app sheets), `AppFeedbackQueue` (the Review desk's *Feedback & ratings*, `review.html#feedback`), `devicePlatform`, `storeListing`, `APP_VERSION` |
 | `lib/AccessibilityReports.jsx` | `AccessibilityReportQueue` — the owner's queue of accessibility reports, a section of the Review desk (`review.html#access`) |
 | `supabase/functions/notify-accessibility-report/index.ts` | emails the owner when a report is filed (needs `RESEND_API_KEY`) |

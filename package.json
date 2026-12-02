@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "node scripts/run-build-guards.mjs && vite build && vite build --config vite.review.config.js",
     "preview": "vite preview",
+    "build:native": "vite build --config vite.native.config.js --mode native && node scripts/cap.mjs sync ios",
+    "ios:open": "node scripts/cap.mjs open ios",
     "deploy:functions": "npm run deploy:functions:jwt && npm run deploy:functions:public",
     "deploy:functions:jwt": "supabase functions deploy validate-gps approve-gps-submission notify-gps-admin notify-gps-climber notify-safety-report delete-account --remote=ofuofhojhbcrcahuotya",
     "deploy:functions:public": "supabase functions deploy screen-content notify-accessibility-report --no-verify-jwt --remote=ofuofhojhbcrcahuotya",
@@ -264,6 +266,8 @@
     "check:new-climber-journey": "node scripts/check-new-climber-journey.mjs"
   },
   "dependencies": {
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
     "@supabase/supabase-js": "^2.119.0",
     "@tanstack/react-query": "^5.107.1",
     "react": "^18.3.1",
@@ -272,6 +276,7 @@
   "devDependencies": {
     "@babel/parser": "^7.26.0",
     "@babel/traverse": "^7.26.0",
+    "@capacitor/cli": "^8.6.3",
     "@electric-sql/pglite": "^0.5.16",
     "@eslint/js": "^9.39.5",
     "@types/react": "^18.3.31",
