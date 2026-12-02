@@ -41588,3 +41588,49 @@ Verified clean:
 summitpost.org, countryhighpoints.com and cascadeclimbers.com was blocked by this session's
 network allowlist again; all research used WebSearch's result summaries. Next batch continues
 id-ascending from `wa_mount_herman_standard_scramble` (pass 9).
+
+## Batch 603 (2026-12-02, pass 9)
+
+Checked `wa_mount_hinman_east_route` through `wa_mount_index_north_face` (id-ascending), 8 routes
+across Mount Hinman (5 routes), Mount Hopper, Mount Howard and Mount Index's North Peak. Skipped
+`wa_mount_index_bluebell` mid-range — its `area_id` (`wa_north_norwegian_buttress`) is `area_type`
+`crag`, out of this audit's peak-only scope.
+
+0 confirmed errors. 1 flagged for human review (not SQL'd):
+- `wa_mount_hopper_standard`'s `high_point_ft` (6120 ft, matching the `wa_mount_hopper` area row)
+  sits between two independent sources that disagree with each other: WTA and SummitPost both
+  give 6114 ft, while TopoQuest/MyTopo (USGS topo-quad based) give 6102 ft. No source matches
+  6120 ft exactly, and no figure here is clearly the authoritative one — this is a small (8-18 ft)
+  spread typical of an unsurveyed Olympics peak, not an obvious data error, but it doesn't
+  self-corroborate either. Left for a GNIS/LiDAR lookup rather than guessed at.
+
+7 verified clean:
+- `wa_mount_hinman_east_route`, `wa_mount_hinman_southeast_route` and `wa_mount_hinman_west_route`
+  are bare routes (approach/descent text only, or nothing) — nothing stored to contradict, and
+  the two with approach text describe the same East Fork Foss / Necklace Valley / La Bohn Gap
+  approach as the enriched `hinman_glacier` route on the same peak, consistently.
+- `wa_mount_hinman_west_ridge` — no contradicted facts; its "rotten ridge rock" watch_out and
+  approach via La Bohn Lakes match the peak's other routes.
+- `wa_mount_hinman_hinman_glacier`'s `high_point_ft` (7492 ft, matches Wikipedia and the area row
+  exactly) and `fa` ("1928, party unknown" — matches Wikipedia/The Mountaineers, which also have
+  no named 1928 party). Its hazard text describing the Hinman Glacier as dead/non-flowing since
+  2022 matches extensive 2022-23 press coverage (Mauri Pelto's survey found it reduced to a few
+  stagnant patches, 4% of its 1958 size) and a peak coordinate (47.568595, -121.214785) matching
+  an independent mountain-forecast.com listing almost exactly.
+- `wa_mount_howard_south_slope`'s `high_point_ft` (7063 ft) matches Wikipedia exactly, and its
+  coordinates match the route's own summit waypoint and a general westof-Lake-Wenatchee location
+  cross-checked against SummitPost.
+- `wa_mount_index_north_face`'s `fa` ("Lionel Chute and Victor Kaartinen, 1929... Fred and Helmy
+  Beckey, July 1, 1945, may have been first to the North Peak's true summit") matches a detailed,
+  corroborated climbing history: Chute/Kaartinen's ~1929 climb on today's standard north-face line
+  is now understood (per a 2004 Harry Majors account and Wikipedia's talk page) to have reached
+  only a false summit, while the Beckeys' 1945 ascent — following Chute's line to the final summit
+  — is credited by The Mountaineers as the actual first ascent of the true summit. `high_point_ft`
+  (5357 ft) matches that same account exactly, and matches the area row.
+- Mount Hopper's and Mount Index North Peak's coordinates both independently matched external
+  sources (Mount Hopper: 47.62934/-123.29657 vs. GNIS-sourced 47.62934°/-123.29657° almost exact;
+  Mount Index North Peak's area sits at the expected Gold Bar/US-2 location).
+
+0 confirmed errors, 1 flagged, 7 clean. WebFetch to wikipedia.org, summitpost.org and similar
+domains was blocked by this session's network allowlist again; all research used WebSearch's
+result summaries. Next batch continues id-ascending from `wa_mount_index_north_face` (pass 9).
