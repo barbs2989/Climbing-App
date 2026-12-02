@@ -1,0 +1,36 @@
+{
+ "ca_mammoth_rock_2": {
+  "_expect": {"name": "Mammoth Rock", "region": "California"},
+  "blurb": "Mammoth Rock is a tall coastal outcrop in the Sunset Boulders section of Sonoma Coast State Park, near Goat Rock. It sees less traffic than the other big rock beside it. There are six climbs: four boulder problems that run from V0 to about V2, and two top-rope lines in the 5.10 and 5.11 range. The setting is wide open to the ocean, so it is a pleasant stop on a clear, sunny day but cold and windy when fog rolls in. To find it, face the sea from the lot and look for the tall rock on your left.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111503528/mammoth-rock", "https://www.mountainproject.com/area/105734246/sunset-boulders"]}
+ },
+ "ca_toxic_waste_wall": {
+  "_expect": {"name": "Toxic Waste Wall", "region": "California"},
+  "blurb": "Toxic Waste Wall is a small sandstone wall in the Gibraltar area above Santa Barbara, a satellite of the much larger Gibraltar Rock. It has six routes: three sport climbs, two trad lines and one top rope, all sitting between 5.9 and 5.10. The rock is on the fragile side and flakes can snap off, so test holds before trusting them. Anchors at the top allow lowering. From the base you get views toward the ocean. The wall suits climbers comfortable on moderate grades who want a short day close to the road.",
+  "parking_note": "Leave the car in one of the pullouts along Gibraltar Road, near the large bolted face known as the Bolt Ladder, then walk a short distance down the road to the wall.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105794170/toxic-waste-wall", "https://www.summitpost.org/mountain/rock/497213/Toxic-Waste-Wall.html"]}
+ },
+ "ca_teaching_rock": {
+  "_expect": {"name": "Teaching Rock", "region": "California"},
+  "blurb": "Teaching Rock is a rounded, hump-shaped formation on the Bear Gulch rim, on the east side of Pinnacles National Park. It is among the friendliest places in the park for newcomers. The six climbs are mostly top-ropes, with two sport lines and a single boulder problem, ranging from easy fifth class up to about 5.9. Bolted anchors sit on top and the descent is an easy walk off, so setting up a rope is simple. The wall is on the short side, about thirty feet, and the mornings here are shaded, which helps in warm weather.",
+  "review": {"sources": ["https://summitpost.org/routes-on-teaching-rock-aka-toprope-wall/513112", "https://www.mountainproject.com/route/106313745/teaching-right"]}
+ },
+ "ca_tallest_formation_aka_pinnacle_rock": {
+  "_expect": {"name": "Tallest Formation (aka Pinnacle Rock)", "region": "California"},
+  "blurb": "Pinnacle Rock, also called the Tallest Formation, is the centerpiece of Remillard Park in the Berkeley hills. Climbs here stand between roughly fifteen and thirty feet, so this is a place for short top-rope laps rather than long pitches. Of the six climbs, four are top ropes, mostly around 5.7 with one near 5.9, plus one aid line and one boulder problem. Beginners and families like it for the easy setup and the park around it. The humid climate means moss can cover holds, so expect some brushing after wet spells.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105733899/remillard-park", "https://berkeleyca.gov/community-recreation/parks-recreation/parks/remillard-park"]}
+ },
+ "ca_toxic_megacolon_boulder": {
+  "_expect": {"name": "Toxic Megacolon Boulder", "region": "California"},
+  "blurb": "Toxic Megacolon Boulder is a small bouldering spot in the Belvedere Heights part of Box Springs Mountain Reserve, above Riverside. It is one of five boulders making up the Toxic Jelly circuit. The six problems are all easy, from VB to V0, which makes it a fine warm-up or a place for beginners. The boulders sit in a rocky valley that falls into shade for an hour or two before sunset, and most problems face southwest. A walk of roughly ten minutes along informal trails gets you there.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122347233/toxic-megacolon-boulder", "https://www.mountainproject.com/area/123607784/toxic-jelly-area"]}
+ },
+ "_skipped": {
+  "ca_street_boulder": "Own area page (mountainproject.com/area/107440194/street-boulder) fetched: no description or getting-there text, only an elevation; nothing to write from.",
+  "ca_unknown_boulder_2": "Own area page (mountainproject.com/area/108260533/unknown-boulder) fetched: no description or getting-there text, only an elevation; nothing to write from.",
+  "ca_upper_cathedral_lakes_south_shore_buttress": "No page found that names this buttress; searches only return Cathedral Peak buttresses."
+ },
+ "_conflicts": {
+  "ca_mammoth_rock_2": "Stored rock is greywacke but https://www.mountainproject.com/area/111503528/mammoth-rock calls it a blueschist seastack."
+ }
+}
