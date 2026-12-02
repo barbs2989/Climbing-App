@@ -338,6 +338,9 @@ export function gradeFinderFilters(sys, b, stats, disc) {
 // "always needs to be collapsed unless you click on that exact button for that area"). The choice is NOT
 // remembered: it used to be saved on the device, so opening it once opened it on every area after.
 // AreaPage is keyed by the area id, so moving to another area mounts this closed again.
+// NO COUNT TILES ABOVE THE CHART (owner, 2026-11-26: "we dont need the number of climbs above the grade spread chart
+// ... since we already have that breakdown in the dropdown button below"). The per-discipline tiles (DiscCounts,
+// added from an earlier owner note) repeated Climbs here by type, so they are gone.
 const SKELETON_BARS = [28, 52, 70, 86, 64, 52, 42, 34, 26, 18, 12, 8];
 export function GradeSpreadDisclosure({ stats, loading, error, C, discOptions, onDisc, onGrade, first }) {
   const [open, setOpen] = useState(false);

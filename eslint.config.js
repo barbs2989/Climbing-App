@@ -31,7 +31,7 @@ export default tseslint.config(
   // (`ENOENT: scandir .cm-apsec-…`, two deploys in a row, 2026-10-16). check:approach-section,
   // check:match-percent and check:trailhead-directions make `.cm-*`, check:waypoint-placement `.wpplace-*`,
   // and the core-bundling guards `.core-entry-*.jsx` / `.trusttierprobe-*.mjs` in the checkout root.
-  { ignores: ["dist/**", "node_modules/**", ".claude/**", "scripts/**", "supabase/**", "audits/**", "catalog/**", "research/**", "research-data/**", "enrichment-wip/**", "gear-research/**", "public/**", "docs/**", ".cm-*/**", ".wpplace-*/**", ".core-entry-*.jsx", ".trusttierprobe-*.mjs"] },
+  { ignores: ["dist/**", "dist-native/**", "ios/**", "node_modules/**", ".claude/**", "scripts/**", "supabase/**", "audits/**", "catalog/**", "research/**", "research-data/**", "enrichment-wip/**", "gear-research/**", "public/**", "docs/**", ".cm-*/**", ".wpplace-*/**", ".core-entry-*.jsx", ".trusttierprobe-*.mjs"] },
   {
     files: ["**/*.{js,jsx,mjs}"],
     languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: { ...globals.browser }, parserOptions: { ecmaFeatures: { jsx: true } } },

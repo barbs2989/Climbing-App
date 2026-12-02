@@ -475,7 +475,7 @@ eq("...and the season says where it was read and that it is a guide, not a forec
 // MODELS DISAGREE. One day, three of the six models, every hour the same value per model (three: the range is untrimmed).
 const SPD = (gusts, highs, fls) => {
   const time = [], H = { time }, t0 = Date.UTC(2026, 0, 15) / 1000;
-  for (let i = 0; i < 24; i++) time.push(t0 + i * 3600);
+  for (let i = 0; i <= 24; i++) time.push(t0 + i * 3600); // to the NEXT midnight: that hour's rain is this day's (accumIdx)
   ["gfs_seamless", "icon_seamless", "ecmwf_ifs"].forEach((m, j) => { H["wind_gusts_10m_" + m] = time.map(() => gusts[j]); H["temperature_2m_" + m] = time.map(() => highs[j]); H["freezing_level_height_" + m] = time.map(() => fls[j]); });
   return { utc_offset_seconds: 0, hourly: H };
 };
@@ -493,9 +493,26 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   // A wet day against a dry one, under the 0.5" gap; and the amount the CARD PRINTS joins the comparison (catalog audit 2026-10-29: Mount Adams 0.29" shown, 0.00-0.09" from the three models).
   const r4 = A.modelSpread(rainy([0, 0.1, 0.25]), "2026-01-15"), r5 = A.modelSpread(rainy([0, 0.05, 0.09]), "2026-01-15", null, 0.29), r6 = A.modelSpread(rainy([0, 0.05, 0.09]), "2026-01-15");
   eq("0\"-0.25\" (a wet day and a dry one) flags; the shown 0.29\" beside models at 0-0.09\" flags; the models alone at 0-0.09\" do not", [r4 && r4.over, r5 && r5.over, r5 && r5.rain, r6 && r6.over], [["rain"], ["rain"], [0, 0.29], []]);
-  eq("the card passes the amount it prints into the comparison", /modelSpread\(sp, d\.date, null, daySummary\(fc, d\)\.precip\)/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), true);
+  eq("the card passes the amount it prints into the comparison -- and its printed high and gust", /const ds = daySummary\(fc, d\), ms = sp \? modelSpread\(sp, d\.date, null, \{ rain: ds\.precip, high: ds\.hi, gust: ds\.gust \}\)/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), true);
+  // THE PRINTED HIGH (2026-11-26 accuracy audit): at Rainier the card printed 13-19 F over six models at -5 to 12 F, every day, with no flag.
+  {
+    const hiS = SPD([20, 22, 24], [6, 8, 12], [8000, 8500, null]);
+    const hOk = A.modelSpread(hiS, "2026-01-15", null, { high: 10 }), hOff = A.modelSpread(hiS, "2026-01-15", null, { high: 19 }), gOff = A.modelSpread(SPD([20, 22, 24], [8, 9, 10], [8000, 8500, null]), "2026-01-15", null, { gust: 60 });
+    eq("a printed high inside the models' range adds nothing; one 7 F above the warmest flags 'high'; a printed 60 mph gust over models at 20-24 flags 'gust'", [hOk && hOk.over, hOff && hOff.over, hOff && hOff.high, gOff && gOff.over], [[], ["high"], [6, 19], ["gust"]]);
+    eq("...and a bare number still means the rain total (the crag card's call)", A.modelSpread(rainy([0, 0.05, 0.09]), "2026-01-15", null, 0.29).over, ["rain"]);
+  }
+  // ONE DAY BOUNDARY FOR RAIN: precipitation[t] is the hour ENDING at t, so local midnight's value is the evening before's.
+  {
+    const s = SPD([20, 20, 20], [30, 30, 30], [8000, 8000, 8000]);
+    ["gfs_seamless", "icon_seamless", "ecmwf_ifs"].forEach((m) => { s.hourly["precipitation_" + m] = s.hourly.time.map((_, i) => (i === 0 ? 1 : i === 24 ? 0.4 : 0)); });
+    const day = A.modelDays(s, "2026-01-15");
+    eq("the models table counts the NEXT midnight's rain on this day and its own midnight's on the day before", day.map((r) => r.rain), [0.4, 0.4, 0.4]);
+    const fcM = { utc_offset_seconds: 0, hourly: { time: s.hourly.time, precipitation: s.hourly.time.map((_, i) => (i === 0 ? 1 : i === 24 ? 0.4 : 0)), temperature_2m: s.hourly.time.map(() => 30) } };
+    const dd = A.localDays(fcM);
+    eq("...and the card's own day total counts it the same way (daySummary)", A.daySummary(fcM, dd[0]).precip, 0.4);
+  }
   eq("...and the flag states the range", /rain 0\.04"–1\.56"/.test(A.flagText({ key: "models-disagree", level: "caution", v: r1 })), true);
-  eq("...from a spread read that asks for precipitation", /export function fetchAlpineSpread[\s\S]{0,700}freezing_level_height,precipitation&models=/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
+  eq("...from a spread read that asks for precipitation", /export function fetchAlpineSpread[\s\S]{0,700}freezing_level_height,precipitation,snowfall&models=/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
 }
 {
   // SIX MODELS (Windy audit 2026-11-25): with four or more answering, one model alone off on its own is an outlier,
@@ -503,7 +520,7 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   const SIX = ["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"];
   const six = (gusts, rain) => {
     const time = [], H = { time }, t0 = Date.UTC(2026, 0, 15) / 1000;
-    for (let i = 0; i < 24; i++) time.push(t0 + i * 3600);
+    for (let i = 0; i <= 24; i++) time.push(t0 + i * 3600); // to the NEXT midnight: that hour's rain is this day's (accumIdx)
     SIX.forEach((m, j) => { H["temperature_2m_" + m] = time.map((_, i) => 30 + (i === 12 ? 2 : 0)); H["precipitation_" + m] = time.map(() => rain[j] / 24); if (gusts[j] != null) H["wind_gusts_10m_" + m] = time.map(() => gusts[j]); });
     return { utc_offset_seconds: 0, hourly: H };
   };
@@ -514,6 +531,20 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   eq("...and rain: two dry models against three wet ones flags, one wet model against five dry does not", [wetDry && wetDry.over, oneWet && oneWet.over], [["rain"], []]);
   const rows = A.modelDays(six([15, null, 40, 45, 73, 77], [0, 0, 0.01, 0.3, 0.4, 0.5]), "2026-01-15");
   eq("the FORECAST MODELS table gets one row per model, in order, with a model's missing gusts as null (never 0)", [rows.map((r) => r.model), rows[1].gust, rows[0].hi, rows[0].lo, rows[5].rain.toFixed(2), rows[0].fl], [SIX, null, 32, 30, "0.50", null]);
+  // WINDY RE-AUDIT (2026-11-26): the table's MIDDLE row and its dimmed cells are the trim the flag is judged on.
+  const md = A.modelMiddle(rows);
+  eq("the middle row is the trimmed range, and the model the trim set aside at each end is named (and only with 4+ answering)", [md.gust.range, md.gust.out, md.rain.out.length, A.modelMiddle(rows.slice(0, 3)).hi.out], [[40, 73], ["ecmwf_ifs", "ukmo_seamless"], 2, []]);
+  {
+    const sixS = six([15, null, 40, 45, 73, 77], [0, 0, 0.01, 0.3, 0.4, 0.5]);
+    SIX.forEach((m, j) => { sixS.hourly["snowfall_" + m] = sixS.hourly.time.map((_, i) => (j === 5 && i >= 1 && i <= 3 ? 1 : 0)); });
+    const mh = A.modelHours(sixS, "2026-01-15", 3), uk = mh.rows.find((r) => r.model === "ukmo_seamless"), ai = mh.rows.find((r) => r.model === "ecmwf_aifs025_single");
+    eq("BY HOUR: eight 3-hour steps across the day, each model's gust its highest in the step, the snow that FELL in the first step (stamps 1-3 AM), AIFS's missing gust null",
+      [mh.slots.length, mh.slots.map((s) => s.hr).join(","), uk.cells[0].gust, uk.cells[0].snow, uk.cells[1].snow, ai.cells[0].gust], [8, "0,3,6,9,12,15,18,21", 77, 3, 0, null]);
+    eq("...and the day's new snow reaches the table's row", A.modelDays(sixS, "2026-01-15").find((r) => r.model === "ukmo_seamless").snow, 3);
+  }
+  const fmSrc = readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"));
+  eq("gusts in the table are coloured by the FLAGS' own limits, not new numbers", /g >= LIMITS\.gustWarn \? C\.red : g >= LIMITS\.gustCaution \? C\.amber/.test(fmSrc), true);
+  eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{sp \? modelHours\(sp, day\.date, 3\) : null\} split=/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
   const fc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("the spread read asks for all six models, ECMWF at 9 km, and names each on screen", [/export const SPREAD_MODELS = \["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"\]/.test(fc), SIX.every((m) => new RegExp("\\b" + m + ": \"").test(fc))], [true, true]);
   eq("both cards draw the FORECAST MODELS table from that read",
@@ -529,7 +560,7 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   eq("...which matters: a freezing level above the top flags only when a top height is known", [has(fl, "fl-above-night"), has(flG, "fl-above-night")], [false, true]);
 }
 eq("ONE model answering is no comparison: null, never 'they agree'", A.modelSpread(SPD([20, null, null], [30, null, null], [8000, null, null]), "2026-01-15"), null);
-eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 30, 65], [30, 32, 31], [8000, 8500, null]), "2026-01-16"), null);
+eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 30, 65], [30, 32, 31], [8000, 8500, null]), "2026-01-17"), null); // the fixture runs to 01-16's first hour, so the uncovered day is the 17th
 for (const units of ["imperial", "metric"]) {
   A.__set_UNITS(units);
   const t = A.flagText({ key: "models-disagree", level: "caution", v: msB });
@@ -558,7 +589,7 @@ console.log("\n9. SUN AND SHADE — the terrain's shadow on the route's own pins
   // The section reads day.sunrise, so the card's own day objects must CARRY it: they are rebuilt from
   // localDays() with only the fields the card names, and the first draft dropped these two, which
   // rendered the section for nobody while the line above passed.
-  eq("...and the card's day objects carry the sunrise and sunset that line reads", /out\.push\(Object\.assign\(\{ date: d\.date, sum: daySummary\(fc, d\), sunrise: d\.sunrise, sunset: d\.sunset, aqi: aq \}/.test(card), true);
+  eq("...and the card's day objects carry the sunrise and sunset that line reads", /out\.push\(Object\.assign\(\{ date: d\.date, sum: ds, sunrise: d\.sunrise, sunset: d\.sunset, aqi: aq \}/.test(card), true);
   const fcSrc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("...which the alpine forecast fetch asks for", /export function fetchAlpineForecast[\s\S]{0,1200}daily=sunrise,sunset/.test(fcSrc), true);
   const judge = fs.readFileSync(path.join(ROOT, "lib", "alpineConditions.js"), "utf8");
@@ -813,7 +844,7 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   eq("a point BELOW its cell reads warmer (positive shift)", A.nwsHeightShiftF(cell, 3000) > 0, true);
   eq("an unknown point height shifts nothing (never guessed)", [A.nwsHeightShiftF(cell, null), A.nwsHeightShiftF(cell, undefined), A.nwsHeightShiftF(cell, NaN)], [0, 0, 0]);
   eq("an unknown or non-metre cell height shifts nothing", [A.nwsHeightShiftF(null, 9000), A.nwsHeightShiftF({}, 9000), A.nwsHeightShiftF({ properties: { elevation: { unitCode: "wmoUnit:ft", value: 3000 } } }, 9000), A.nwsHeightShiftF({ properties: { elevation: { unitCode: "wmoUnit:m", value: null } } }, 9000)], [0, 0, 0, 0]);
-  eq("the weather panel applies the shift to every NWS temperature it reads", /const nwsShift=nwsHeightShiftF\(nwsJson,w\.elev\);[\s\S]{0,400}push\(v\.value\*9\/5\+32\+nwsShift\)/.test(rd), true);
+  eq("the weather panel applies the shift to every NWS temperature it reads", /const nwsShift=nwsHeightShiftF\(nwsJson,w\.elev!=null\?w\.elev:omFt\);[\s\S]{0,400}push\(v\.value\*9\/5\+32\+nwsShift\)/.test(rd), true);
   eq("...and says how far it adjusted, in the climber's units, when that is a degree or more", /Math\.abs\(\(?dy\.nws(?: as [^)]+\))?\.adj\)>=1\?" · adjusted "\+uTempDelta\(Math\.abs\(\(?dy\.nws(?: as [^)]+\))?\.adj\)\)\+"° "/.test(rd), true);
   eq("the alpine card states the measured station error through the unit helper, not a fixed Fahrenheit figure", /often off by \{uTempDelta\(3\)\}–\{uTempDelta\(5\)\}°/.test(card) && !/off by 3–5 ?°F/.test(card), true);
   eq("...and no longer adds that forecast services can disagree (owner, 2026-10-24: not under the forecast)", /different services can differ/.test(card), false);

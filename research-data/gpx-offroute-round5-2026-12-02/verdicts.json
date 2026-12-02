@@ -1,0 +1,601 @@
+[
+ {
+  "id": "wa_cardinal_peak_se_slopes",
+  "pins": [
+   {
+    "index": 3,
+    "name": "Saddle between north and middle summits",
+    "verdict": "REMOVE",
+    "reason": "Interpolated-looking pin 341 m from the recorded track end; no gazetteer entry for this unnamed saddle, so it cannot be placed to within tolerance.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_castle_peak_tatoosh_southeast_face",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Snow Lake Camp",
+    "verdict": "REMOVE",
+    "reason": "Snow Lake is ~2.3 km east of the Castle route, which runs from Reflection Lakes via Pinnacle saddle; the camp belongs to a different trip.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_chikamin_peak_southeast_slopes",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Park Lakes basin",
+    "verdict": "REMOVE",
+    "reason": "Camp ~880 m from the track in a side basin; the route's gullies are reached from the PCT, not by camping at Park Lakes.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_copper_peak_south_route",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Holden Ballpark Campground",
+    "verdict": "REMOVE",
+    "reason": "Village-side campground ~1.15 km west of where the track starts (Copper Creek trail start); not on the route.",
+    "sources": []
+   },
+   {
+    "index": 4,
+    "name": "Copper Creek basin camp",
+    "verdict": "REMOVE",
+    "reason": "Pin is ~1 km west of the recorded track up Copper Creek; no independent coordinate for this camp.",
+    "sources": []
+   },
+   {
+    "index": 5,
+    "name": "Upper basin / Southeast Glacier toe",
+    "verdict": "REMOVE",
+    "reason": "Interpolated pin 735 m from the track; glacier toe cannot be located independently.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_corteo_peak_southwest_ridge",
+  "pins": [
+   {
+    "index": 5,
+    "name": "Lewis Lake larch bench",
+    "verdict": "REMOVE",
+    "reason": "Camp 840 m from track; cannot be placed independently.",
+    "sources": []
+   },
+   {
+    "index": 6,
+    "name": "Lewis Glacier / east moraine crossing",
+    "verdict": "REMOVE",
+    "reason": "Hazard ~1 km from the recorded track (tolerance 600 m); the track does not go that way.",
+    "sources": []
+   },
+   {
+    "index": 7,
+    "name": "~7,500 ft notch atop the moraine",
+    "verdict": "REMOVE",
+    "reason": "Unnamed notch 574 m from track; no source coordinate.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_denny_mountain_north_slopes",
+  "pins": [
+   {
+    "index": 3,
+    "name": "Edelweiss Bowl boulder field",
+    "verdict": "REMOVE",
+    "reason": "Pin is a computed point between trailhead and summit, 423 m from the ski-slope track; OSM places 'Edelweiss' even farther west (47.43645,-121.43877).",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Edelweiss+Alpental&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_fortress_mountain_southwest_face",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Buck Creek Pass",
+    "verdict": "REMOVE",
+    "reason": "OSM confirms Buck Creek Pass is at 48.14374,-120.96275 (the pin is right) but the recorded track and the prose go via Pass No Pass, ~1.2 km east of it. The pass is not on this route as recorded.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Buck+Creek+Pass+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_gothic_peak_standard",
+  "pins": [
+   {
+    "index": 3,
+    "name": "Weeden Creek crossing",
+    "verdict": "REMOVE",
+    "reason": "Pin sits near Foggy Lake, ~5 km up the trail; the prose puts the ford at ~1.1 mi from Barlow Pass, so the pin is wrong. OSM's Weeden Creek point (47.97975,-121.45139) is also far off the track. No reliable ford coordinate found; remove.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Weeden+Creek+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_gunn_peak_southeast_route",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Money Creek Campground",
+    "verdict": "REMOVE",
+    "reason": "Drive-in campground on US-2, 8 km from the route.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_ives_peak_r1",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Chambers Lake Campground",
+    "verdict": "REMOVE",
+    "reason": "Drive-in campground ~940 m from the Snowgrass trailhead; not on the climb.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_katsuk_peak_gully",
+  "pins": [
+   {
+    "index": 5,
+    "name": "7,400-ft bench above camp",
+    "verdict": "REMOVE",
+    "reason": "Interpolated pin 347 m off track (tolerance 300); no independent coordinate for an unnamed bench.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_lundin_peak_west_ridge",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Commonwealth Creek crossing",
+    "verdict": "MOVE",
+    "lat": 47.43945,
+    "lng": -121.39973,
+    "reason": "Pin sits 558 m from the track. OSM places Commonwealth Creek at the Snoqualmie Pass end of Commonwealth Basin at 47.43945,-121.39973, which is 32 m from the recorded track where the Commonwealth Basin trail meets the creek, consistent with the prose (trail along Commonwealth Creek). Second source is the route's own approach text.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Commonwealth+Creek+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_ellinor_standard",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Big Creek Campground, Lake Cushman",
+    "verdict": "REMOVE",
+    "reason": "Drive-in campground on Lake Cushman, 3.4 km from the upper trailhead route.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_herman_standard_scramble",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Chain Lakes Trail switchbacks toward Herman Saddle",
+    "verdict": "KEEP",
+    "reason": "The route as named/prose follows the Chain Lakes Trail to Herman Saddle; the recorded track cuts across the slope (385 m off). Track is the shortcut, pin describes the standard way.",
+    "sources": []
+   },
+   {
+    "index": 3,
+    "name": "Herman Saddle",
+    "verdict": "KEEP",
+    "reason": "Herman Saddle (48.857,-121.709) is the standard objective in the route prose; the track passes 337 m away, just over tolerance, by cutting the slope. Track is the problem.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_old_snowy_mountain_r1",
+  "pins": [
+   {
+    "index": 6,
+    "name": "Snowgrass Flats meadows",
+    "verdict": "MOVE",
+    "lat": 46.4932,
+    "lng": -121.466,
+    "reason": "Meadow is real and on route (OSM Snowgrass Flat 46.49297,-121.46938; Lily Basin trail node 46.49936,-121.46887) but the meadow is ~1 km across and the track skirts its east edge. Moved to the east side, 152 m from the track.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Snowgrass+Flat+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_osceola_peak_scramble",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Eureka Creek Trail (#484) junction",
+    "verdict": "REMOVE",
+    "reason": "Pin is 1.2 km from the recorded track; the track follows the Middle Fork Pasayten side. OSM Eureka Creek (48.7634,-120.5406) is a different place; no source puts the junction on the track.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Eureka+Creek+Okanogan+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_preacher_mountain_scramble",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Middle Fork Campground",
+    "verdict": "REMOVE",
+    "reason": "Campground ~630 m from the trailhead, off the climbers' route.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_summit_chief_mountain_south_route",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Lemah Creek crossing",
+    "verdict": "REMOVE",
+    "reason": "Lead override: the recorded round trip takes the Pete Lake-PCT connector and never passes Lemah Meadow (1.7 km off); owner rule removes pins not along the route. GNIS-derived OSM puts Lemah Creek at 47.4765,-121.2559, matching the pin; the route prose runs Pete Lake -> Lemah Creek/Meadows -> PCT, so the feature is on the route as named. The recorded track instead goes Pete Lake -> north up the Cooper River side -> Vista Lakes without passing Lemah Meadow (1.7 km away), so the track is the problem. Owner may prefer REMOVE if the track is the authority.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Lemah+Creek+Washington&format=json"
+    ]
+   },
+   {
+    "index": 2,
+    "name": "PCT junction near Lemah Meadow",
+    "verdict": "REMOVE",
+    "reason": "Lead override: the recorded round trip takes the Pete Lake-PCT connector and never passes Lemah Meadow (1.7 km off); owner rule removes pins not along the route. OSM/GNIS Lemah Meadow is 47.4848,-121.2572, matching the pin; the prose route joins the PCT there. Track takes a different line past it (1.7 km). Same caveat as Lemah Creek.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Lemah+Meadow+Washington&format=json"
+    ]
+   },
+   {
+    "index": 3,
+    "name": "Cooper River crossing",
+    "verdict": "REMOVE",
+    "reason": "Pin is 730 m from the track; OSM places the Cooper River far south (47.435,-121.189 near the trailhead), and no source puts a crossing at this spot. Cannot be placed on the recorded route.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Cooper+River+Kittitas+Washington&format=json"
+    ]
+   }
+  ],
+  "trackEvidence": "Not a disagree group. Track runs Pete Lake TH -> Vista Lakes (pin 4 on track) -> Summit Chief Pass -> summit notch (pins 5-9 on track) and returns; only the Lemah pins are off, by 1.7 km."
+ },
+ {
+  "id": "wa_treen_peak_scramble",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Green Ridge Lake",
+    "verdict": "REMOVE",
+    "reason": "Lake centre (OSM/GNIS 47.54000,-121.45153) is 684 m from the track and the pin position is 454 m; any shoreline is over 400 m. It is a side detour from the Green Ridge line, not on the recorded route.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Green+Ridge+Lake+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_big_craggy_peak_scramble",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track runs Copper Glance TH (48.7411,-120.2923) up Trail 519 past the mine ruins (pin 1 on track) to the summit (track end 48.76259,-120.32782 vs summit pin 48.7629,-120.3281). Only a mid-route junction and a creek are off.",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Leave-trail point for SE ridge",
+    "verdict": "REMOVE",
+    "reason": "359 m from the track (tolerance 300); a leave-the-trail spot has no published coordinate and cannot be researched to a better position, and the recorded line does not show the turn-off at the pinned spot.",
+    "sources": []
+   },
+   {
+    "index": 3,
+    "name": "Creek crossing in burned forest",
+    "verdict": "REMOVE",
+    "reason": "575 m from the track; a creek crossing in the burn that the recorded line does not make. No named stream or coordinate to research; Copper Glance Creek is already pinned at the trailhead (pin 6).",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_cathedral_rock_standard",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at Cathedral Rock TH (47.5436,-121.0968), passes Cathedral Pass pin 1, and ends at the Cathedral Rock summit (47.5547,-121.1354; OSM/GNIS summit 47.55517,-121.13556). Only the pond is off.",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Peggy's Pond",
+    "verdict": "REMOVE",
+    "reason": "495 m from the track (tolerance 400), on the far side of the pass from the summit line; no GNIS/OSM record of the name could be found to move it, so it is a side detour camp/water spot not on the recorded route.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_chair_peak_east_face",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track runs Alpental TH (47.4445,-121.4234) past Source Lake basin (pin 1 on track) to the Chair Peak summit (47.4596,-121.4669 = pin 3) and back.",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Chair Peak Lake (basin below the east face)",
+    "verdict": "REMOVE",
+    "reason": "Chair Peak Lake (OSM/GNIS 47.46603,-121.47383) is a real lake but is 841 m from the track, on the other (north/west) side of the peak from the east-face basin the route uses; the pin is not on this route.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Chair+Peak+Lake+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_colfax_peak_cosley_houston",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at Heliotrope Ridge TH (48.8022,-121.8956 = pin 0), passes Hogsback Camp pin 3 (on track), loops on Colfax's summit area (OSM/GNIS Colfax Peak 48.77141,-121.84385 = pin 7) and returns the same way.",
+  "pins": [
+   {
+    "index": 4,
+    "name": "Coleman Glacier crevasse field",
+    "verdict": "REMOVE",
+    "reason": "1.76 km from the track, south of the summit on the upper Coleman Glacier toward Baker's own routes; the Colfax track does not go there.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Colfax+Peak+Washington&format=json"
+    ]
+   },
+   {
+    "index": 5,
+    "name": "Bergschrund below the north face",
+    "verdict": "REMOVE",
+    "reason": "1.15 km from the track and located south of Colfax's summit (48.7619 vs summit 48.7716), which cannot be a north-face bergschrund; position is wrong and no source gives a better one.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_dark_peak_dark_glacier_route",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at High Bridge (48.3801,-120.8376), follows Agnes Creek / Swamp Creek, crosses the Dark Glacier and ends on Dark Peak (OSM/GNIS 48.25493,-120.88167 vs summit pin 48.25464,-120.88187).",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Dark Glacier",
+    "verdict": "MOVE",
+    "lat": 48.25786,
+    "lng": -120.88715,
+    "reason": "GNIS/OSM Dark Glacier point is 48.25786,-120.88715, which lies 123 m from the recorded track (the track crosses the glacier); the existing pin is 388 m off.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Dark+Glacier+Washington&format=json",
+     "Recorded track crosses the glacier between 48.2577,-120.8895 and 48.2536,-120.8843"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_gilbert_peak_west_route",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at Snowgrass Flat TH (46.4630,-121.5194 = pin 1), crosses Goat Creek (pin 2 on track) and ends at the Gilbert Peak summit (46.4886,-121.4084 = pin 3).",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Chambers Lake Campground",
+    "verdict": "REMOVE",
+    "reason": "Drive-in campground 977 m off to the side of the trailhead, not on the hiking route.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_half_moon_southwest_slopes",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at the SR-20 hairpin (48.5149,-120.6428), heads south past the leave-path pin 2 and ends at the Half Moon summit (48.5107,-120.6144 vs pin 48.5099,-120.6135). Pin 3 is on track.",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Early Winters Creek Clearing (Airplane Wreckage)",
+    "verdict": "REMOVE",
+    "reason": "409 m off, north of the trailhead while the route and the recorded track head south; the wreckage clearing is not on the route as recorded.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_kyes_peak_glaciated_scramble",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Blanca Lake",
+    "verdict": "KEEP",
+    "reason": "The pin is on Blanca Lake (OSM/GNIS 47.9404,-121.3405) and only 243 m from the straight line between the track's own vertices; it is flagged because the recorded track has no vertices between 47.9368 and 47.9493 (a 1.4 km gap along the lake). The track is the problem, not the pin; no move needed.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Blanca+Lake+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_eldorado_peak_eldorado_glacier_nw",
+  "trackVerdict": "DIFFERENT_ROUTE",
+  "trackEvidence": "Track passes the Eldorado/Inspiration Glacier camp (pin 1 on track) and ends on the summit from the east (48.5378,-121.1338; OSM/GNIS summit 48.53752,-121.13440). The route named is the Northwest Couloir, whose base lies NW of the summit on the Eldorado Glacier; the track does not go there. Moderate confidence.",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Base of northwest couloir",
+    "verdict": "KEEP",
+    "reason": "Feature is the named route (Northwest Couloir), but the coordinate is a rounded 48.54,-121.14 that could not be researched to a better position; track is the East Ridge-side line, 498 m away. Low confidence: remove if the owner wants only pins along the recorded track.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Eldorado+Peak+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_monument_peak_pasayten_scramble",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at the Monument Creek TH (48.6561,-120.5128 = pin 0), passes Pistol Pass and Lake of the Woods (OSM 48.77273,-120.49950 = pin 3) and ends on Monument Peak (OSM 48.79431,-120.54223 = pin 7). The three off pins are cross-country positions 370-680 m from it.",
+  "pins": [
+   {
+    "index": 4,
+    "name": "Lake Mountain South Ridge Saddle",
+    "verdict": "REMOVE",
+    "reason": "420 m off (tolerance 300); a cross-country saddle with no published coordinate, and the recorded track crosses 400 m south of it. Lake Mountain itself is at 48.7818,-120.5118 so the pin sits on the mountain side of the track.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Lake+Mountain+Okanogan+Washington&format=json"
+    ]
+   },
+   {
+    "index": 5,
+    "name": "Lower Monument Basin",
+    "verdict": "REMOVE",
+    "reason": "683 m off (tolerance 500); the track traverses south of the basin and no source gives a coordinate for this basin camp.",
+    "sources": []
+   },
+   {
+    "index": 6,
+    "name": "South Ridge Crest (Ramp System)",
+    "verdict": "REMOVE",
+    "reason": "372 m off (tolerance 300); an unnamed ridge-gaining ramp with no published coordinate, and the recorded line does not run through it.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_howard_south_slope",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at Merritt Lake TH (47.7911,-120.8847 = pin 0), passes Crescent Lake (pin 2 on track) and ends at the summit (pin 3).",
+  "pins": [
+   {
+    "index": 1,
+    "name": "Merritt Lake",
+    "verdict": "REMOVE",
+    "reason": "Merritt Lake (OSM/GNIS 47.80589,-120.91360, matches pin) is 804 m from the recorded track, which stays south of the lake on its way to Crescent Lake; the lake is a side detour not on the recorded route.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Merritt+Lake+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_walkinshaw_scramble",
+  "trackVerdict": "DIFFERENT_ROUTE",
+  "trackEvidence": "Track leaves the Royal Basin trail at Royal Creek (47.863,-123.198) and reaches the summit (OSM/GNIS Walkinshaw 47.84787,-123.23740) from the north via 47.852,-123.216, never going to Royal Lake (47.8321,-123.2108), Lower Royal Meadow (47.8384,-123.2110) or Upper Royal Basin, which are 1.6-2.4 km south. The prose route goes through Royal Basin and traverses south of Mount Clark, so the track is a different way.",
+  "pins": [
+   {
+    "index": 3,
+    "name": "Royal Lake designated camp",
+    "verdict": "KEEP",
+    "reason": "Pin matches OSM Royal Lake (47.8321,-123.2108) and the prose route passes it; the recorded track is a different (northern) line 2.4 km away.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Royal+Lake+Washington&format=json"
+    ]
+   },
+   {
+    "index": 4,
+    "name": "Arrowhead Meadow",
+    "verdict": "KEEP",
+    "reason": "On the named route per the prose (Royal Basin sequence); no OSM/GNIS record to check the coordinate, but it sits between Royal Lake and Upper Royal Basin. Track is the different way, 1.9 km off.",
+    "sources": []
+   },
+   {
+    "index": 5,
+    "name": "Upper Royal Basin",
+    "verdict": "KEEP",
+    "reason": "On the named route per prose, and the prose descent returns to it; the pin is 1.0 km from Mount Clark (47.8348,-123.2318), consistent. Track is the different line, 1.6 km north.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Mount+Clark+Jefferson+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_navaho_peak_south_slopes",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track is a round trip from the Stafford Creek TH (47.3666,-120.8021) and ends on Navaho Peak (pin 6, 47.4226,-120.8031). It takes the documented 'shortcut' up the northeast drainage to the col below the SE ridge (named in the prose), so it skips the main trail's Standup junction, upper meadow and Navaho Pass.",
+  "pins": [
+   {
+    "index": 2,
+    "name": "Standup Creek Trail junction",
+    "verdict": "REMOVE",
+    "reason": "722 m off; belongs to the main-trail variant of the approach that the recorded track does not use. Alternative: KEEP if the owner wants the main-trail approach pinned.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Standup+Creek+Washington&format=json"
+    ]
+   },
+   {
+    "index": 3,
+    "name": "Upper meadow camp",
+    "verdict": "REMOVE",
+    "reason": "1.29 km from the track; a camp on the main-trail variant, not on the recorded line.",
+    "sources": []
+   },
+   {
+    "index": 4,
+    "name": "Navaho Pass",
+    "verdict": "REMOVE",
+    "reason": "Pin matches OSM/GNIS Navaho Pass (47.42066,-120.81887) but it is 1.18 km west of the recorded track, which climbs to the col via the shortcut and not through the pass; belongs to the other approach.",
+    "sources": [
+     "https://nominatim.openstreetmap.org/search?q=Navaho+Pass+Washington&format=json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_reynolds_peak_scramble",
+  "trackVerdict": "SAME_ROUTE",
+  "trackEvidence": "Track starts at Reynolds Creek TH (48.4054,-120.4897), passes the South Fork confluence (pin 2 on track), and ends at the true summit (48.3723,-120.5630 = pin 7).",
+  "pins": [
+   {
+    "index": 3,
+    "name": "Reynolds Creek crossing",
+    "verdict": "REMOVE",
+    "reason": "1.48 km from the track, 1.5 km past the summit on the far (west) side; not on the recorded route and no source places a crossing there.",
+    "sources": []
+   }
+  ]
+ },
+ {
+  "id": "wa_diamond_in_the_rough",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "verdict": "REMOVE",
+    "reason": "Drive-in campground 3.1 km off the trailhead-summit corridor; it stays in the route camping list (round-3 rule)."
+   }
+  ]
+ },
+ {
+  "id": "wa_fire_on_the_mountain",
+  "pins": [
+   {
+    "index": 0,
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "verdict": "REMOVE",
+    "reason": "Drive-in campground 3.1 km off the trailhead-summit corridor; it stays in the route camping list (round-3 rule)."
+   }
+  ]
+ }
+]

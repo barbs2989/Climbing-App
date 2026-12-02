@@ -731,6 +731,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     APPROACH heading, a `TrailheadCard` that did not render, or a control detector that matches
     nothing anywhere — every "exactly one" assertion here is satisfied by a page that rendered
     nothing at all.
+  - **SECTION 10 — THE TRAILHEAD CARD CARRIES THE TRAILHEAD'S OWN FACTS (owner note 2026-11-26,
+    "Add more detail to the trailhead").** A fixture with `trailheadPass`, `trailheadParking` and a
+    blank `trailheadFacilities` must show the first two under their labels inside the card, above the
+    coordinates, and draw no *Toilet and water* label over the blank. These are labelled rows, not
+    the stat tiles section 7 forbids: none restates a TECH STATS figure. Injection: dropping the
+    `facts` list from the render fails both "renders" lines.
   - **SECTION 7 — THE TRAILHEAD CARD CARRIES NO STAT TILES (2026-09-25, user request).** The card
     used to print Elevation, `"Approach (one way)"` and a straight-line `"To the peak"` bearing
     above its directions. The user asked for them gone: elevation and approach are already in
@@ -1165,6 +1171,20 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     are many (pipeline, one-off research appliers), so the drift is caught where it lands, not at
     each writer. Not a build gate: no code change causes or fixes it. A red run is fixed by adding
     the sentence to `scripts/oneoff/rack-rewrites.json` and running `fix-rack-non-rack-items.mjs`.
+  - **The *neither* list is a backlog now, not noise (2026-11-26).** The owner's rule reads "Rack only
+    needs to be the protection", so a sentence that is neither rack nor gear ("The rock is chossy.",
+    "Rap the route.", "The landing is flat.") does not belong on the card either. **877 sentences on
+    827 routes** were each read and sorted: **464 are rack** that the regex misses (cam sizes, "Fingers
+    through hands", "Chains finish it", runout and ground-fall notes, spotting) and are listed by id +
+    exact sentence in `scripts/data/rack-entries-reviewed.json`, which the audit skips; the other 413
+    are rewrites in `scripts/oneoff/rack-rewrites-neither.json`: `toBeta` (rock, landings, pitch
+    lengths, conditions), **`toDescent`** (rappels, lowering, walk-offs, appended to `descent_text`,
+    which DESCENT on the Plan tab reads), packing-list gear, or a dropped empty fragment ("For gear,
+    note the following."). The classifier stays two regexes on purpose: the reader leaves a neither
+    sentence on the card either way, so widening the regex would only hide the backlog. The fixer
+    paces itself at one write a second past 50 rows and stops when `dbslot.mjs check` fails.
+  - **Trap: `rackFromText` splits on "Mt." and "Mr."** — "Nothing demands a rappel, though Mt." is
+    one "sentence". A rewrite keyed on the head of such a split must also handle its tail.
 
 - **`check:declination`** asserts that **the base-of-the-climb arrow turns a magnetic phone compass
   into TRUE north**. *Point the way with your compass* (`BaseCheckinPanel`, 2026-10-28) rotates an

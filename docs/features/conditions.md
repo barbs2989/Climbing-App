@@ -35,7 +35,7 @@
 | `lib/conditionsScore.js` | `scoreForecast`, `WEIGHTS`, `DRY_RATE`, `WET_BANDS`, `rainScale`, `TEMP_BANDS`, `resolveRange/resolveWind`, sun helpers, `starsLabel`, `monthlyClimate/monthFit`, pref definitions |
 | `lib/rockType.js` | `DRY_HOURS`, `DRY_HOURS_UNKNOWN`, `routeRock` |
 | `lib/forecast.js` | Open-Meteo/NWS/USGS fetchers, `visibilityInMetres`, `SPREAD_MODELS`, `MODEL_LABELS`, `blendModels`, `fetchNwsZone`/`nwsGraphUrl` (the NWS hourly graph image) |
-| `src/components/ForecastModels.tsx` | the FORECAST MODELS table: the printed forecast, then each model's high / low, top gust, rain (and freezing level on alpine) for the selected day |
+| `src/components/ForecastModels.tsx` | the FORECAST MODELS table: the printed forecast, then each model's high / low, top gust, rain (new snow under it and the freezing level on alpine) for the selected day; a *Middle of the models* row (`modelMiddle`: the trimmed range, amber and "split" where the flag says so) with the trimmed cells dimmed; gusts coloured by `LIMITS.gustCaution`/`gustWarn`; *See each model by hour* opens the day in 3-hour steps per model (`modelHours`), scrolling sideways with the model column pinned |
 | `lib/wxDayLabel.js` | `labelCodeOf`: the forecast panel's day and part label, by its rain on a wet day |
 | `scripts/audit-conditions-vs-forecast.mjs` | `audit:conditions-forecast`: the score vs the panel vs NWS and MET Norway, per crag-day |
 | `lib/alpineConditions.js` | alpine kinds, flags, snow, fog, alerts, start-time helpers |
@@ -68,7 +68,13 @@
 `check:conditions-score`, `check:alpine-conditions` (both in build; entries in `docs/guards/honesty-claims.md`), plus `check:units`, `check:untracked-factors`, `check:date-locale`, `check:no-sources`, `check:a11y-names`, `check:clickable`.
 
 ## 7. Last significant change
-#2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, fitted to CragReport. Full history is in the PRs and the commit log for the files above.
+Conditions accuracy pass (2026-11-26 audit of 15 routes across sport, trad, bouldering, alpine, mountaineering, scrambling and ice, against live Open-Meteo, NWS and pressure-level reads):
+- `modelSpread(sp, date, models, shown)` takes the printed `{rain, high, gust}` (a bare number is still the rain): each joins its comparison after the trim, so a printed value off on its own raises "Forecast models disagree".
+- `accumIdx(fc, idx)`: a day's precipitation and snowfall hours are the ones that BEGAN on it (the local-midnight value is the evening before's). `daySummary` and `modelDays` use it; the crag score and `WeatherPanel` already counted this way.
+- `cragWxPointOf` sends no height: the panel, the score and the models table all read the crag at Open-Meteo's own ground height. `WeatherPanel` shifts NWS temperatures for that height when the point has none of its own, and buckets NWS/MET days with `Intl.DateTimeFormat` in the point's `timezone`.
+- The panel's Freezing level tile says *Day's highest*; the models table's column is *Freezing level, avg*.
+Measured and left for the next PR: above ~3,500 m the NBM blend does not cool with height (Rainier 14,410 ft: printed about 12 F above all six models and NWS), and the 10 m wind reads 3-14 mph at Rainier's summit against about 39 mph of free-air wind at that height. The panel's 80 m day wind stays (`check:units`, #641).
+Earlier: #2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, fitted to CragReport. Full history is in the PRs and the commit log for the files above.
 
 ## 8. Known gaps / open decisions
 - No forecast is saved for offline use (owner, 2026-10-21): offline, every forecast surface says it could not load. Past ~day 11, and for freezing level/UV/low cloud past day 4, the series is the default model (GFS in the US), which swings more.
