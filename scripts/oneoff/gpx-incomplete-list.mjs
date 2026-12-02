@@ -1,12 +1,16 @@
 // The owner's list: which peak routes (alpine, mountaineering, scrambling) lack a COMPLETE track
 // from the trailhead to the summit and back? Read-only. Writes a CSV and prints counts by state.
-// Usage: node scripts/oneoff/gpx-incomplete-list.mjs <completeness.json> <out.csv>
+// Usage: node scripts/oneoff/gpx-incomplete-list.mjs <out.csv>
+// A stored line the app does not draw as a recording (recordedTrackPts: under 10 points, or just
+// the pins joined up) counts as "no track", since the map shows none (2026-12-02).
 import fs from "fs";
 import { selectAll } from "../lib/supabase-env.mjs";
+import { assessTrack } from "../audit-track-completeness.mjs";
+import { recordedTrackPts } from "../../lib/track.js";
 
-const [compFile, outCsv] = process.argv.slice(2);
-const comp = new Map(JSON.parse(fs.readFileSync(compFile, "utf8")).routes.map(r => [r.id, r]));
-const rows = (await selectAll("routes", "id,name,discipline", "discipline=in.(alpine,mountaineering,scrambling)", { pageSize: 150 })).map(r => ({ ...r, state: r.id.split("_")[0].toUpperCase() }));
+const [outCsv] = process.argv.slice(2);
+const rows = (await selectAll("routes", "id,name,discipline,gpx,waypoints", "discipline=in.(alpine,mountaineering,scrambling)", { pageSize: 150 })).map(r => ({ ...r, state: r.id.split("_")[0].toUpperCase() }));
+const comp = new Map(rows.filter(r => Array.isArray(r.gpx) && r.gpx.length > 1 && recordedTrackPts(r.gpx, r.waypoints)).map(r => [r.id, assessTrack(r.gpx, r.waypoints)]));
 const status = r => {
   const c = comp.get(r.id);
   if (!c) return ["no track", ""];
