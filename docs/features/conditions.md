@@ -35,7 +35,7 @@
 | `lib/conditionsScore.js` | `scoreForecast`, `WEIGHTS`, `DRY_RATE`, `WET_BANDS`, `rainScale`, `TEMP_BANDS`, `resolveRange/resolveWind`, sun helpers, `starsLabel`, `monthlyClimate/monthFit`, pref definitions |
 | `lib/rockType.js` | `DRY_HOURS`, `DRY_HOURS_UNKNOWN`, `routeRock` |
 | `lib/forecast.js` | Open-Meteo/NWS/USGS fetchers, `visibilityInMetres`, `SPREAD_MODELS`, `MODEL_LABELS`, `blendModels`, `fetchNwsZone`/`nwsGraphUrl` (the NWS hourly graph image) |
-| `src/components/ForecastModels.tsx` | the FORECAST MODELS table: the printed forecast, then each model's high / low, top gust, rain (and freezing level on alpine) for the selected day |
+| `src/components/ForecastModels.tsx` | the FORECAST MODELS table: the printed forecast, then each model's high / low, top gust, rain (new snow under it and the freezing level on alpine) for the selected day; a *Middle of the models* row (`modelMiddle`: the trimmed range, amber and "split" where the flag says so) with the trimmed cells dimmed; gusts coloured by `LIMITS.gustCaution`/`gustWarn`; *See each model by hour* opens the day in 3-hour steps per model (`modelHours`), scrolling sideways with the model column pinned |
 | `lib/wxDayLabel.js` | `labelCodeOf`: the forecast panel's day and part label, by its rain on a wet day |
 | `scripts/audit-conditions-vs-forecast.mjs` | `audit:conditions-forecast`: the score vs the panel vs NWS and MET Norway, per crag-day |
 | `lib/alpineConditions.js` | alpine kinds, flags, snow, fog, alerts, start-time helpers |

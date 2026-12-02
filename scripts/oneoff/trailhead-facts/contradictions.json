@@ -1,0 +1,1282 @@
+[
+ {
+  "id": "wa_boston_peak_west_face",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person + $6 reservation fee for a backcountry camping permit if staying overnight; no park entrance fee",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_cascade_peak_east_ridge",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "North Cascades National Park charges no entrance fee. Overnight backcountry permits cost $10 per person plus a $6 reservation fee (free for climbers 15 and under).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_chair_bryant_traverse",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_chair_peak_east_face",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_chair_peak_northwest_ridge",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_horseshoe_peak_scramble",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person + $6 reservation fee for overnight backcountry camping (2025 rate); day use/climbing with no overnight stay does not require a fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_hurry_up_peak_south_ridge",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "Summer (mid-May-early Oct) backcountry permit: $10 per person plus a $6 nonrefundable reservation fee; free for climbers 15 and under.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_johannesburg_mountain_cj_couloir",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee — North Cascades NP is fee-free. Summer-season backcountry permits (mid-May through early October) cost $10/person/night plus a $6 nonrefundable reservation fee; free outside that window.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_johannesburg_mountain_northeast_buttress",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee — North Cascades NP is fee-free. Summer-season backcountry permits (mid-May through early October) cost $10/person/night plus a $6 nonrefundable reservation fee; free outside that window.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_lizard_mountain_south_route",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at the Downey Creek Trailhead on the Suiattle River Road — $5/day or $30/year.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_lizard_mountain_south_route",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass (Downey Creek TH, south approach) and/or NPS wilderness permit (Cascade Pass corridor, north approach).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_lizard_mountain_south_route",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass ($5/day or $30/year) required to park at the Downey Creek trailhead if using the south approach.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_magic_mountain_south_ridge",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No National Park entrance fee. Wilderness permit: $10/person + $6 reservation fee if reserved via recreation.gov; free if self-issued at the trailhead.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass (for Cascade Pass trailhead)",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "There is no entrance fee for the North Cascades National Park Service Complex and no trailhead or parking fee for trails that begin on National Park Service land. An overnight backcountry permit costs $10 per person plus a $6 fee, youth 15 and under free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_formidable_south_face",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_formidable_south_face",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_new_york_gully",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_northeast_face_direct",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_northeast_ridge_1963_route",
+  "trailhead": "Cascade Pass Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee — North Cascades NP is fee-free. Summer-season backcountry permits (mid-May through early October) cost $10/person/night plus a $6 nonrefundable reservation fee; free outside that window.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass or Interagency pass required for a shuttle vehicle left at the Downey Creek Trailhead, where the traverse exits; NPS wilderness permit only required if camping within the park (north of Cache Col).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass or Interagency pass required for a shuttle vehicle left at the Downey Creek Trailhead, where the traverse exits; NPS wilderness permit only required if camping within the park (north of Cache Col).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_snoqualmie_mountain_standard_route",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_southwest_face",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_the_tooth_fairy",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_tooth_chair_traverse",
+  "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_indian_mountain_baker_scramble",
+  "trailhead": "Hannegan Pass Trailhead (Trail #674, FR-32)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "passRequired",
+  "access": "Forest Service Recreation Pass for trailhead parking (not the Discover Pass)",
+  "clash": "card NW Forest Pass, access Discover Pass"
+ },
+ {
+  "id": "wa_rimrock_ridge_scramble",
+  "trailhead": "Cascade Pass trailhead (end of Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "2026 NPS backcountry fees: $6 non-refundable permit reservation fee plus $10/person/night camping fee within the park boundary (ages 15 and under free); the Forest Service wilderness permit beyond the park boundary is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_sahale_mountain_sahale_glacier",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person + $6 non-refundable reservation fee; youth 15 and under free",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_sentinel_peak_standard",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "A Northwest Forest Pass (or America the Beautiful pass) is required to park at Forest Service trailheads such as Downey Creek; no fee is charged at the Cascade River Road trailhead inside the national park boundary.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_spider_mountain_north_face",
+  "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee; overnight backcountry permit fee applies for camping",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_spider_mountain_north_ridge",
+  "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee; overnight backcountry permit costs $10/person plus a $6 non-refundable reservation fee",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_trapper_mountain_south_slopes",
+  "trailhead": "Cascade Pass Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee; an overnight stay needs the backcountry permit described under Permit.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_austera_peak",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass at the Eldorado Creek Trailhead",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_austera_peak",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass or America the Beautiful pass ($5/day equivalent) for trailhead parking; the wilderness permit itself is free to obtain in person at Marblemount, though Recreation.gov charges a small fee for advance-reserved permits",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_austera_peak_southwest_ridge",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_direct_southwest_buttress",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person (15 and under free) plus a $6 non-refundable reservation fee for the summer-season backcountry overnight permit; no entrance or trailhead parking fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_dorado_needle_east_ridge",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person + $6 non-refundable reservation fee for the required backcountry overnight permit; no entrance or trailhead parking fee",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_east_mcmillan_spire_west_ridge",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "NPS backcountry permit fee: $10/person plus a $6 non-refundable reservation fee, charged during the summer fee season (mid-May through early October); no fee mid-October through mid-May. Youth 15 and under are free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_east_ridge_4",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus $6 non-refundable reservation fee; no park entrance fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "NPS wilderness permit (North Cascades NP has no general entrance fee).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_east_twin_needle_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "NPS wilderness permit: $6 non-refundable reservation fee plus $10 per person, per night recreation fee (youth 15 and under free); no day-use fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_east_ridge",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person per trip plus a $6 non-refundable Recreation.gov reservation fee for overnight wilderness permits (youth 15 and under free); no fee for a single-push, no-camp ascent.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_eldorado_glacier_nw",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person per trip plus a $6 non-refundable Recreation.gov reservation fee for overnight wilderness permits (youth 15 and under free).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_north_ridge",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person + $6 reservation fee for backcountry camping permit",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_northeast_face",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No NW Forest Pass or interagency pass needed at the trailhead (it lies inside the park boundary past mile 18)",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_northeast_face",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "No trailhead/parking fee",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_west_arete",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No NW Forest Pass or interagency pass needed at the trailhead (it lies inside the park boundary past mile 18)",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_eldorado_peak_west_arete",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_frenzel_spitz_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No park entrance fee or pass is required — North Cascades NP is one of the few fee-free NPS units; only the backcountry camping permit above applies.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_frenzel_spitz_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 Recreation.gov reservation fee for advance backcountry permits; climbers 15 and under are free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_himmelhorn_southeast_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person backcountry camping fee plus a $6 nonrefundable reservation fee, charged mid-May through early October (fee structure updated March 2024); no charge mid-October through mid-May.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_inspiration_peak_west_ridge",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable reservation fee (youth 15 and under free); no North Cascades NP entrance fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_inspiration_traverse",
+  "trailhead": "Eldorado Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 fee in the summer season (mid-May to early October); youth 15 and under free",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_klawatti_peak_north_ridge",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee. A wilderness/backcountry permit is required for overnight camping and costs $10 per person plus a $6 fee, youth 15 and under free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_klawatti_peak_southeast_face",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person recreation fee for backcountry camping (free for ages 15 and under); a separate non-refundable $6 fee applies only if booking through the online reservation/lottery system.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_klawatti_peak_sw_buttress",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person recreation fee for backcountry camping (free for ages 15 and under); a separate non-refundable $6 fee applies only if booking through the online reservation/lottery system.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_little_mac_spire_southwest_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "Backcountry permit: $10 per person plus a $6 non-refundable reservation fee. No entrance fee for North Cascades National Park.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_main_peak_tepeh_towers",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass at the Eldorado Creek Trailhead",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_main_peak_tepeh_towers",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass or America the Beautiful pass ($5/day equivalent) for trailhead parking; the wilderness permit itself is free to obtain in person at Marblemount, though Recreation.gov charges a small fee for advance-reserved permits",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mcmillan_spire_west_southwest_ridge",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "No trailhead or parking fee; overnight backcountry camping permit costs $10/person plus a $6 reservation fee (the same fees apply to walk-up permits issued in person)",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mcmillan_spire_west_west_ridge",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable reservation/permit fee during the summer season (mid-May through early October); climbers 15 and under are free. No day-use or trailhead parking fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_degenhardt_southwest_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person camping fee (ages 16+; 15 and under free), plus a $6 non-refundable reservation/application fee charged for the lottery, general on-sale reservation, or a walk-up permit.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_terror_north_face",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 fee per permit (youth 15 and under free); walk-up permits cost the same.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_terror_southeast_face",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 fee per permit (youth 15 and under free); walk-up permits cost the same.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_terror_stoddard_buttress",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 fee per permit (youth 15 and under free); walk-up permits cost the same.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_terror_west_ridge",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 fee per permit (youth 15 and under free); walk-up permits cost the same.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_northwest_ridge",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person (15 and under free) plus a $6 non-refundable reservation fee for the summer-season backcountry overnight permit; no entrance or trailhead parking fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_ottohorn_southeast_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a nonrefundable $6 permit fee during the summer season (roughly mid-May through early October); no fee is charged the rest of the year; youth 15 and under are free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_plan_9_from_outer_space",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee; the overnight backcountry permit costs $10 per person plus a $6 permit fee in the summer season.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_primus_peak_south_ridge",
+  "trailhead": "Eldorado Creek Trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable reservation fee, mid-May through early October; no fee off-season.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_south_ridge_4",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "No trailhead parking fee - parking at the Eldorado and Boston Basin pullouts on the Cascade River Road is free, and there is no park entrance fee. The wilderness permit costs $10 per person for adults 16 and over (youth 15 and under free), plus a $6 non-refundable Recreation.gov fee for an advance reservation.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_southwest_buttress",
+  "trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person (15 and under free) plus a $6 non-refundable reservation fee for the summer-season backcountry overnight permit; no entrance or trailhead parking fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_chopping_block_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person (charged mid-May through early October; no fee October-mid-May) plus a $6 non-refundable processing fee — applies to advance reservations, lottery entries, and walk-up/first-come-first-served permits alike, not just reservations; youth 15 and under free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_pyramid_picket_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "NPS backcountry/wilderness permit (this is inside North Cascades National Park, not a Northwest Forest Pass area).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_pyramid_picket_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 fee; youth 15 and under are free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_rake_traverse_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person backcountry recreation fee plus a $6 nonrefundable permit/reservation fee — applies to advance Recreation.gov reservations, early-access lottery entries, and walk-up permits alike; no charge for youth 15 and under. This per-person structure replaced the former flat ~$20–26 per-permit fee in March 2024.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_west_twin_needle_south_route",
+  "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 nonrefundable permit fee for backcountry permits (walk-up permits included); climbers 15 and under are free. No day-use or parking fee at Goodell Creek Trailhead.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_cadet_peak_scramble",
+  "trailhead": "Barlow Pass Trailhead (Mountain Loop Highway)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_castle_peak_pasayten_scramble",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No Northwest Forest Pass is needed at the NPS Ross Lake trailheads — a paid NPS wilderness permit (Recreation.gov) is required there instead. A Northwest Forest Pass may be needed for parking if using a USFS trailhead on the PCT/Manning Park approach option.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_castle_peak_pasayten_scramble",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "No climbing or parking fee; the NPS wilderness permit for Ross Lake NRA camps carries a fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_monk_le_gibet",
+  "trailhead": "Andrews Creek Trailhead (Trail #504)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_the_monk_odine",
+  "trailhead": "Andrews Creek Trailhead (Trail #504)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_the_monk_scabo",
+  "trailhead": "Andrews Creek Trailhead (Trail #504)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_the_monk_west_cracks_left_crack",
+  "trailhead": "Andrews Creek Trailhead (Trail #504)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_the_monk_west_cracks_right_crack",
+  "trailhead": "Andrews Creek Trailhead (Trail #504)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_boston_peak_southeast_face",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee. A backcountry/wilderness permit is required for all overnight stays; NPS charges a summer-season (mid-May–early Oct) backcountry fee of $10 per person plus a $6 nonrefundable reservation fee (no charge for youth 15 and under, and no fee mid-Oct–mid-May).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_forbidden_peak_east_ridge",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable Recreation.gov fee; 15 and under free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_forbidden_peak_west_ridge",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable Recreation.gov reservation fee; climbers 15 and under free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_luna_glacier",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass required for day-use trailhead parking",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_luna_glacier",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "Overnight backcountry permit: $10 per person plus a $6 fee, charged mid-May through early October; youth 15 and under are free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_fury_east_southeast_glaciers",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person per night backcountry camping fee (youth 15 and under free); $6 non-refundable Recreation.gov reservation fee if booking in advance (not charged for walk-up permits, subject to same-day availability).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_fury_west_west_ridge",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No Northwest Forest Pass is needed — the trailhead and route lie within the National Park; the backcountry permit itself is the required authorization.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_fury_west_west_ridge",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 reservation fee for advance permits (current NPS fee structure); North Cascades National Park itself has no entrance fee. Ross Lake Resort's water taxi runs roughly $35-105 per boatload depending on distance and party size (2026 rates).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_prophet_east",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_ridge_traverse_from_east_fury",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "Backcountry permit: $10 per person aged 16 and over, plus a $6 non-refundable reservation fee. The park has no entrance fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_sahale_mountain_r1",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass ($5 day / $35 annual) or Interagency Pass",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_sharkfin_tower_southeast_ridge",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "An overnight wilderness permit costs $10 per person (age 15 and under free) plus a $6 non-refundable fee. Day climbs need no permit and pay no permit fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_southeast_face",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass ($5 day / $35 annual) or Interagency Pass",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_southeast_face",
+  "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "An overnight wilderness permit costs $10 per person (age 15 and under free) plus a $6 non-refundable fee. Day climbs need no permit and pay no permit fee.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_swiss_peak_standard_route",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "No park entrance fee; backcountry/wilderness camping permit required for all overnight stays ($10 per person plus a $6 permit fee from mid-May to early October; no charge the rest of the year).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_devils_club",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No park entrance fee; only the wilderness camping permit above",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_devils_club",
+  "trailhead": "Ross Dam Trailhead (SR-20 milepost 134)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable reservation fee, summer season (mid-May-early October); free the rest of the year.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_cloudy_peak_southwest_slopes",
+  "trailhead": "Phelps Creek Trailhead",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass ($5/day or $30/annual) required to park at the Phelps Creek and Trinity trailheads; not required for the Holden Village/ferry approach",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_cloudy_peak_southwest_slopes",
+  "trailhead": "Phelps Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass $5/day or $30/annual at the Chiwawa-side trailheads; the wilderness permit itself is free; the Lady of the Lake ferry to Lucerne/Holden Village charges its own separate fare",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_fish_whistle",
+  "trailhead": "Sunrise Mine Trailhead (Trail #707, FR-4065)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_mount_maude_r1",
+  "trailhead": "Phelps Creek Trailhead (Trail #1511)",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at some trailheads (fee day-use sites) — $5/day or $30/year.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_fortress_mountain_northeast_face",
+  "trailhead": "Trinity Trailhead (end of Chiwawa River Road)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest wilderness, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_mount_adams_adams_glacier",
+  "trailhead": "Killen Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$20 per person (single-trip, not annual); free for climbers under 16.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_adams_lyman_glacier",
+  "trailhead": "Killen Creek Trailhead (Trail #113, FR-2329)",
+  "card": "None",
+  "field": "fees",
+  "access": "$20 per person (single-trip, not annual); free for climbers under 16.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_adams_north_ridge",
+  "trailhead": "Killen Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$20 per person (single-trip, not annual); free for climbers under 16.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_adams_northwest_ridge",
+  "trailhead": "Killen Creek Trailhead (Trail #113, FR-2329)",
+  "card": "None",
+  "field": "fees",
+  "access": "Mt. Adams Climbing Activity Pass $20/person 16+, required above 7,000 ft May 1–Sept 30.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_forbidden_peak_north_ridge",
+  "trailhead": "Boston Basin Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_forbidden_peak_northeast_face",
+  "trailhead": "Boston Basin Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_forbidden_peak_northwest_face",
+  "trailhead": "Boston Basin Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_golden_horn_north_face",
+  "trailhead": "Rainy Pass PCT North Trailhead",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_mount_ballard_south",
+  "trailhead": "Canyon Creek Trailhead",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_northwest_ridge_2",
+  "trailhead": "Boston Basin Trailhead",
+  "card": "None",
+  "field": "passRequired",
+  "access": "No (North Cascades NP has no entry or parking fees)",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_booker_mountain_northwest_route",
+  "trailhead": "Thunder Creek Trailhead (Colonial Creek Campground)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person backcountry recreation fee (mid-May through early October) plus $6 reservation fee",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_colonial_peak_west_ridge",
+  "trailhead": "Pyramid Lake Trailhead (SR-20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_east_slope",
+  "trailhead": "Thunder Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person recreation fee plus a $6 non-refundable reservation fee, charged mid-May through early October; no camping fee October through mid-May (permit still required).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_north_ridge_4",
+  "trailhead": "Thunder Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 non-refundable reservation fee for an overnight backcountry permit; youth 15 and under free. The fee season runs mid-May to early October.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_snowfield_peak_neve_glacier",
+  "trailhead": "Pyramid Lake Trailhead (SR-20)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 nonrefundable permit fee for backcountry permits via recreation.gov (about 60% of capacity is reservable in advance, 40% held for walk-up permits at the Marblemount WIC, which carry the same fees). No entrance fee for North Cascades National Park itself.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_needle_neve_glacier",
+  "trailhead": "Pyramid Lake Trailhead (SR-20)",
+  "card": "None",
+  "field": "fees",
+  "access": "NPS 2026 fee schedule: $6 permit reservation fee plus $10 per person backcountry camping fee; climbers 15 and under camp free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_tricouni_peak_southwest_slopes",
+  "trailhead": "Thunder Creek Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$10 per person plus a $6 reservation fee for advance permits (youth 15 and under free); no park entrance fee at North Cascades NP.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_dot_mountain_scramble",
+  "trailhead": "Slate Pass Trailhead",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at trailheads (e.g. Andrews Creek, Chewuch River) — $5/day or $30/annual.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_carru_scramble",
+  "trailhead": "Slate Pass Trailhead (Buckskin Ridge Trail)",
+  "card": "None",
+  "field": "fees",
+  "access": "No wilderness entry fee. The developed Harts Pass Trailhead (vault toilet) may require a Northwest Forest Pass or America the Beautiful pass for parking; the more rustic Slate Peak/Slate Pass and Monument Creek trailheads typically aren't fee sites, but carrying a pass is a safe bet.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_osceola_peak_scramble",
+  "trailhead": "Slate Pass Trailhead (Harts Pass Road FR-5400)",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at trailheads (e.g. Andrews Creek, Chewuch River) — $5/day or $30/annual.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_ptarmigan_peak_pasayten_scramble",
+  "trailhead": "Slate Pass Trailhead",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at trailheads (e.g. Andrews Creek, Chewuch River) — $5/day or $30/annual.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_ptarmigan_peak_pasayten_scramble",
+  "trailhead": "Slate Pass Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "No day-use fee at the Slate Peak/Harts Pass trailheads",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_the_chalice",
+  "trailhead": "Cedar Creek Trailhead (Trail #476, FR 5310-200)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_north_gardner_mountain_southwest",
+  "trailhead": "Wolf Creek Trailhead",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_lichtenberg_mountain_se_route",
+  "trailhead": "Smithbrook Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "$5 daily or $30 annual Northwest Forest Pass.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_sw_couloir_and_face",
+  "trailhead": "Lake Ann Trailhead (SR-542)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (Forest Service approach; free NPS permit only if camping overnight past the park boundary)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_union_peak_se_route",
+  "trailhead": "Smithbrook Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "No trailhead fee - Smithbrook Trailhead is listed by the Forest Service as fee-free (no Northwest Forest Pass required)",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_bacon_peak_diobsud",
+  "trailhead": "Watson Lakes Trailhead",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_big_craggy_peak_scramble",
+  "trailhead": "Copper Glance Trailhead",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at trailheads (e.g. Andrews Creek, Chewuch River) — $5/day or $30/annual.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_big_craggy_peak_scramble",
+  "trailhead": "Copper Glance Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "No day-use fee or Northwest Forest Pass required at Copper Glance Trailhead; the wilderness permit is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_golden_horn_east_face",
+  "trailhead": "Rainy Pass North Trailhead (PCT)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_golden_horn_northeast_arete",
+  "trailhead": "Rainy Pass North Trailhead (PCT)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_lake_mountain_pasayten_scramble",
+  "trailhead": "Monument Creek Trailhead (Lost River Road / Harts Pass Road)",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at trailheads (e.g. Andrews Creek, Chewuch River) — $5/day or $30/annual.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_lake_mountain_pasayten_scramble",
+  "trailhead": "Monument Creek Trailhead (Lost River Road / Harts Pass Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass or Interagency/day pass required for trailhead parking at both Monument Creek and Robinson Creek trailheads.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_monument_peak_pasayten_scramble",
+  "trailhead": "Monument Creek Trailhead (Lost River Road / Harts Pass Road)",
+  "card": "None",
+  "field": "fees",
+  "access": "No trailhead fee; the self-issue wilderness permit is free and a Northwest Forest Pass is not required for it.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_howard_south_slope",
+  "trailhead": "Merritt Lake Trailhead",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at the Nason Ridge Trailhead — $5/day or $30/year; no fee at the Rock Mountain, Merritt Lake or Snowy Creek trailheads.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_howard_south_slope",
+  "trailhead": "Merritt Lake Trailhead",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass / America the Beautiful Interagency Pass at fee trailheads",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_howard_south_slope",
+  "trailhead": "Merritt Lake Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass (or Digital Day Pass/Interagency Pass) required at Nason Ridge Trailhead ($5/day or $30/year); no fee at the Rock Mountain, Merritt Lake or Snowy Creek trailheads",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_skokomish_standard",
+  "trailhead": "Putvin Trailhead",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Olympic NP entrance fee: $30/vehicle (7-day), $55 annual Olympic NP pass, or $80 America the Beautiful interagency annual pass.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_skokomish_standard",
+  "trailhead": "Putvin Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass required to park at the Mildred Lakes trailhead; no pass or fee is needed to park at the Putvin trailhead. Entering via Staircase/Olympic NP requires the $30 park entrance fee (7-day private-vehicle pass; $15 for a walk-in/bike individual pass) or an interagency pass, plus an $8 per person per night backcountry camping fee (booked via Recreation.gov) for Flapjack Lakes.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_stone_lake_of_angels",
+  "trailhead": "Putvin Trailhead (Trail #813)",
+  "card": "None",
+  "field": "fees",
+  "access": "Overnight wilderness permit: $6 non-refundable reservation fee plus $8/person/night (ages 15 and under free).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_southeast_ridge_se_corner",
+  "trailhead": "Shannon Ridge Trailhead (Sulphide Glacier approach)",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing fee (Forest Service approach; NPS permit only if camping overnight past the park boundary)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_blizzard_peak_standard",
+  "trailhead": "Harts Pass Trailhead",
+  "card": "None",
+  "field": "parking_pass",
+  "access": "Northwest Forest Pass required at trailheads (e.g. Andrews Creek, Chewuch River) — $5/day or $30/annual.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_corteo_peak_southwest_ridge",
+  "trailhead": "Rainy Pass / Lake Ann–Maple Pass Trailhead",
+  "card": "$5 day fee or Northwest Forest Pass",
+  "field": "fees",
+  "access": "None — no climbing permit fee (this is National Forest, not Mount Rainier NP)",
+  "clash": "card names a pass, access says none"
+ },
+ {
+  "id": "wa_courtney_peak_scramble",
+  "trailhead": "West Fork Buttermilk Trailhead",
+  "card": "None",
+  "field": "passRequired",
+  "access": "A Northwest Forest Pass (or an Interagency/America the Beautiful Annual, Day, Senior, Access, or Military Pass) is required to park at the West Fork Buttermilk Trailhead — it appears on the Okanogan-Wenatchee National Forest's official list of day-use fee sites.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_courtney_peak_scramble",
+  "trailhead": "West Fork Buttermilk Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass or America the Beautiful interagency pass required at the trailhead",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_elephant_butte_standard_route",
+  "trailhead": "Sourdough Mountain Trailhead (Diablo)",
+  "card": "None",
+  "field": "fees",
+  "access": "$10/person/night + a flat $6 nonrefundable reservation fee (charged mid-May–early Oct only; free the rest of the year). No separate climbing fee — North Cascades NP entrance itself is free.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_hoodoo_peak_sawtooth_scramble",
+  "trailhead": "Libby Lake Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "Northwest Forest Pass ($30/yr) or a $5 day-use pass is required at developed Methow Valley Ranger District recreation sites elsewhere in the forest, but not at this trailhead.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_lichtenberg_mountain_west_face_west_rib",
+  "trailhead": "Lake Janus Trailhead",
+  "card": "None",
+  "field": "passRequired",
+  "access": "Northwest Forest Pass or America the Beautiful recommended (see fees — the Forest Service lists the site as no-fee, but a pass is also reported to be required).",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_adams_lava_glacier_headwall",
+  "trailhead": "Killen Creek Trailhead #113",
+  "card": "None",
+  "field": "fees",
+  "access": "$20 per person (single-trip, not annual); free for climbers under 16.",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_fury_east_direct_east_ridge",
+  "trailhead": "Ross Dam Trailhead, SR 20 milepost 134",
+  "card": "None",
+  "field": "fees",
+  "access": "$26 per-trip wilderness permit fee when reserved in advance via Recreation.gov",
+  "clash": "card says None, access asks for a pass"
+ },
+ {
+  "id": "wa_mount_worthington_standard",
+  "trailhead": "Tubal Cain Trailhead",
+  "card": "None",
+  "field": "fees",
+  "access": "No day-use fee; no NW Forest Pass required at this trailhead.",
+  "clash": "card says None, access asks for a pass"
+ }
+]
