@@ -1,0 +1,102 @@
+{
+  "ga_brain_the": {
+    "_expect": {
+      "name": "Brain, The",
+      "region": "Georgia"
+    },
+    "blurb": "The Brain is a bouldering spot on the Lake Juliette peninsula, between Macon and Forsyth in central Georgia. The boulder is long and sits close to the top of the hill, directly behind the biggest overhang at Juliette, with a flat clearing in front of it. There are six problems, running from VB up to V3, and the longest is a traverse across the whole boulder. The tallest part of the face is covered in wavy horizontal crimps.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106322398/the-brain",
+        "https://www.mountainproject.com/area/106321040/juliette-boulders",
+        "https://www.mountainproject.com/route/107973554/frontal-lobe-traverse"
+      ]
+    }
+  },
+  "ga_too_far_didn_t_climb_wall": {
+    "_expect": {
+      "name": "Too Far Didn't Climb Wall",
+      "region": "Georgia"
+    },
+    "blurb": "Too Far Didn't Climb Wall is a compact granite cliff at the far end of Mount Yonah in northeast Georgia, set at roughly 2,800 feet. It holds five trad routes, graded from 5.4 to 5.9, with a couple of 5.7s in the middle of that range. Each line continues to a second pitch of around 30 metres. A large block on the left side looks detached. The way down is a rappel from a tree back to one of the anchors.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200723429/too-far-didnt-climb-wall",
+        "https://www.mountainproject.com/area/105941346/mount-yonah"
+      ]
+    }
+  },
+  "ga_upper_lowers": {
+    "_expect": {
+      "name": "Upper Lowers",
+      "region": "Georgia"
+    },
+    "blurb": "Upper Lowers is a small slab wall on Mount Yonah in northeast Georgia, about 200 feet along the cliff line up and to the right of the Lowers. It has five routes on granite, four of them trad and one sport, ranging from 5.7 to 5.10. The slab seeps for several days after rain. Top-rope anchors are reached by walking around the right end and then back left along the top of the cliff.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120369439/upper-lowers",
+        "https://www.mountainproject.com/area/105941346/mount-yonah"
+      ]
+    }
+  },
+  "ga_tsrb": {
+    "_expect": {
+      "name": "TSRB",
+      "region": "Georgia"
+    },
+    "blurb": "TSRB stands for Tennessee Sport Route Boulder, a sandstone boulder at Rocktown in northwest Georgia. It sits just north of the B.C. corridor in the front section of the area. Its front face carries a V1 and a pair of V2s, and the problems here reach up to V5. There are five in all. The top-out is a walk-off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112893399/tsrb",
+        "https://www.mountainproject.com/area/106036120/rocktown"
+      ]
+    }
+  },
+  "ga_burst_area": {
+    "_expect": {
+      "name": "Burst Area",
+      "region": "Georgia"
+    },
+    "blurb": "Burst Area is a single large sandstone boulder at Rocktown in northwest Georgia. It is reached by following the front corridor past the Orb boulder, entering the trees on a path and bearing left for roughly forty feet. There are five problems: one at V1 and four from V5 up to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109883382/burst-area",
+        "https://www.mountainproject.com/area/106036120/rocktown"
+      ]
+    }
+  },
+  "ga_hilltop_boulder_low": {
+    "_expect": {
+      "name": "Hilltop Boulder Low",
+      "region": "Georgia"
+    },
+    "blurb": "Hilltop Boulder Low is a short, wide, flat-topped boulder on Mount Yonah in northeast Georgia. It is the first boulder met when walking uphill from the 45 Boulder, within the Hilltop Boulders group on the hilltop above the trailhead lot. Reaching that lot's boulders takes an indistinct path from a small fire ring at the back of the parking area, under 200 yards. There are five problems, from V1 to V3, with three of them at V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202324295/hilltop-boulder-low",
+        "https://www.mountainproject.com/area/117850221/hilltop-boulders",
+        "https://www.mountainproject.com/area/106103518/parking-lot-boulders"
+      ]
+    }
+  },
+  "ga_the_jungle_boulder": {
+    "_expect": {
+      "name": "The Jungle Boulder",
+      "region": "Georgia"
+    },
+    "blurb": "The Jungle Boulder is a large boulder on Pine Mountain near Cartersville in northwest Georgia, at about 1,085 feet. A jug sits at its base. Five problems run from V0 to V4: two at V0, one V1, and two V4s. The walk from the main lot takes around a quarter of an hour on the Pine Mountain trails, bearing left at the junction, and the same route continues to Goose Egg Rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124290080/the-jungle-boulder",
+        "https://www.mountainproject.com/area/111837907/pine-mountain"
+      ]
+    }
+  },
+  "_skipped": {
+    "ga_longhouse_roof": "own page is a stub: only a parking line plus the route list, no description of the boulders; no second descriptive page"
+  },
+  "_conflicts": {
+    "ga_brain_the": "stored rock is gneiss; the Juliette Boulders page says the author believes it is sandstone or similar (https://www.mountainproject.com/area/106321040/juliette-boulders)",
+    "ga_hilltop_boulder_low": "stored rock is amphibolite; Parking Lot Boulders page calls the rock granite (https://www.mountainproject.com/area/106103518/parking-lot-boulders)"
+  }
+}
