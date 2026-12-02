@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { fetchAlpineForecast, fetchAlpineSpread, fetchCragAir, fetchPointAlerts } from "../../lib/forecast.js";
 import { planTimes } from "../../lib/planTimes.js";
 import { isMultiDayOuting } from "../../lib/outing.js";
-import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, modelHours, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
+import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, modelHours, ensembleDay, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
 import { sunFace, groundFt, windowLabel, clockOf, floorQ, KIND_LABEL, flagText } from "../../lib/alpineConditionsShared.js";
 import { catOf, C, ROUTE_GAP, DLOCALE, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
 import { shadeGrid, gridPx, highestNear, SUMMIT_SNAP_M, faceSunBands } from "../../lib/terrainShade.js";
@@ -302,7 +302,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   <DayByDay days={days} di={di} pick={setDayI} dayName={dayName} nWarn={nWarn} nCaution={nCaution} fc={fc} legs={legs} startOn={kind !== "waterfall" && kind !== "cragmixed"} />
   <AlertsSection day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} alerts={alerts} fc={fc} onRetry={function () { setAlertTries(alertTries + 1); }} />
   <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={sp ? modelDays(sp, day.date) : []} state={sp ? "ok" : spErr ? "error" : "loading"} showFl={true}
-    hours={sp ? modelHours(sp, day.date, 3) : null} split={(function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
+    hours={sp ? modelHours(sp, day.date, 3) : null} ens={sp ? ensembleDay((sp as { ens?: unknown }).ens, day.date) : null} split={(function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
     shown={{ hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow }} where={"at " + (pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point") + (pt.pinned ? " at " + pt.name : " over " + pt.name)} onRetry={function () { setSpTries(spTries + 1); }} />
   <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} />
   <SnowfallSection fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} />

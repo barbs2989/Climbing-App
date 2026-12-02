@@ -39,13 +39,33 @@ export interface ForecastModelsProps {
   hours: ForecastModelHours | null;
   /** modelSpread(...).over for this day: the columns that split ("high", "gust", "rain", "fl"). */
   split: string[];
+  /** ensembleDay(sp.ens, date): how sure the forecast is, from the ensemble runs; null when that read failed or misses the day. */
+  ens: ForecastEnsembleDay | null;
 }
+export interface ForecastEnsembleDay { n: number; hi: number[]; gust: number[] | null; rain: number[] | null; wet: number | null; level: string; why: string[] }
 const dash = "—";
 const label = function (m: string) { return MODEL_LABELS[m as keyof typeof MODEL_LABELS] || m; };
 // The colour a gust is drawn in: the same limits the flags use (LIMITS.gustCaution / gustWarn), so a colour and a flag never disagree.
 const gustColor = function (g: number | null | undefined) { return g == null ? C.text : g >= LIMITS.gustWarn ? C.red : g >= LIMITS.gustCaution ? C.amber : C.text; };
 const wetColor = function (v: number | null | undefined) { return v != null && v >= 0.01 ? C.blue : C.text; };
-export default function ForecastModels({ head, rows, shown, state, showFl, where, onRetry, hours, split }: ForecastModelsProps) {
+// "9–28 mph", not "9 mph–28 mph": the unit once, when both ends carry the same one.
+const span = function (a: string, b: string) { const ua = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(a), ub = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(b); return a === b ? a : ua && ub && ua[2] === ub[2] ? ua[1] + "–" + b : a + "–" + b; };
+const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether it rains" };
+/* HOW SURE: the ensembles' read for the day (ensembleDay), in words -- never a coloured mark alone -- and why. */
+function Confidence({ e }: { e: ForecastEnsembleDay }) {
+  const tone = e.level === "high" ? C.green : e.level === "medium" ? C.amber : C.red, name = e.level === "high" ? "High" : e.level === "medium" ? "Medium" : "Low";
+  const why = e.why.map(function (k) { return WHY[k] || k; });
+  const lines: string[] = ["Day’s high " + span(uTemp(e.hi[0]), uTemp(e.hi[2]))];
+  if (e.gust) lines.push("Top gust " + span(uWind(e.gust[0]), uWind(e.gust[2])) + " (1 run in 10 is stronger)");
+  if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
+  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 10px", marginBottom: 10 }}>
+    <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
+    <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{why.length ? "The runs spread on " + (why.length > 1 ? why.slice(0, -1).join(", ") + " and " + why[why.length - 1] : why[0]) + "." : "The runs agree on the high, the gusts and the rain."}</div>
+    <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
+    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. 8 runs in 10 land inside each range."}</div>
+  </div>;
+}
+export default function ForecastModels({ head, rows, shown, state, showFl, where, onRetry, hours, split, ens }: ForecastModelsProps) {
   const [byHour, setByHour] = useState(false);
   const temp = function (r: { hi: number | null; lo: number | null }) { return r.hi != null ? uTemp(r.hi) + (r.lo != null ? " / " + uTemp(r.lo) : "") : dash; };
   const fl = function (v: number) { return uElev(Math.round(v / 100) * 100); };
@@ -72,8 +92,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
     const x = mid[k];
     if (!x) return <td style={{ ...td, color: C.textMuted }}>{dash}</td>;
     const s = split.indexOf(flagKey) >= 0, a = f(x.range[0]), b = f(x.range[1]);
-    // "9–28 mph", not "9 mph–28 mph": the unit once, when both ends carry the same one.
-    const ua = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(a), ub = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(b), txt = a === b ? a : ua && ub && ua[2] === ub[2] ? ua[1] + "–" + b : a + "–" + b;
+    const txt = span(a, b);
     return <td style={{ ...td, color: s ? C.amber : C.textSub, fontWeight: s ? 800 : 600 }}>{txt}{s ? <div style={{ fontSize: 10.5, marginTop: 1 }}>split</div> : null}</td>;
   };
   const anyOut = Object.keys(mid).some(function (k) { return mid[k].out.length > 0; });
@@ -108,6 +127,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       : state === "error" ? <div><div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div><button onClick={onRetry} style={RETRY}>Try again</button></div>
       : !rows.length ? <div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>
       : <div>
+        {ens ? <Confidence e={ens} /> : null}
         <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
           <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, " + where}</caption>
           <thead><tr>
