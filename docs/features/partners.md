@@ -80,7 +80,9 @@ whole guide feature on 2026-11-14 (owner). This doc covers the partners mode (`l
   `placesOpen`), a full-screen page listing every place you are LISTED at or SAVED (deduped, listed first, each row saying which; a
   country or the world left out as too broad), searchable past eight, with **All places** first. Any number can be ticked
   (`minePicks`); the list is then climbers at the picked places only (`usePartnersInAreas` over the picks, `pickPeople`), shared
-  objectives left out, and All clears the picks. A picked place is searched even past the 12 the All search reads.
+  objectives left out, and All clears the picks. A picked place is searched even past the 12 the All search reads. With more
+  saved areas than that, nothing picked does NOT read "all": the row says "Searching N of them" and the page's button "Show climbers at
+  N of M places" (`_allSkipped`, review of #4068), with picking named as the way to reach the rest; two picks read "A or B", as the results do.
   The list waits until every enabled read has answered, so a late source never pushes cards down under a thumb; signed in,
   no example climber is drawn under it; *Plan a session* is offered only to a climber matched by an AREA (not one matched by a
   shared mountain objective); a climber whose saved climbs are all crag climbs is told crag partners are found by area.
