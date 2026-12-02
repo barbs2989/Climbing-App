@@ -1,42 +1,106 @@
 {
- "ca_porno_pinnacle": {
-  "_expect": {"name": "Porno Pinnacle", "region": "California"},
-  "blurb": "Porno Pinnacle is a graffiti-covered boulder right beside the roadside pullout in the high desert, and it is the busiest cluster in the small House of the Setting Sun bouldering zone. There are six problems, running from an easy warm-up through the middle V grades, with a pair around V5 and one far harder line at the top end. Because the boulder sits next to the car, a visit takes no hiking at all, which makes it a handy stop for a short session or a quick look before heading up to the larger steep blocks on the ridge above. The zone is quiet and rarely crowded.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107884036/porno-pinnacle", "https://www.mountainproject.com/v/house-of-the-setting-sun-aka-the-ammo-dump/107884032"]}
- },
- "ca_3_southwest_face": {
-  "_expect": {"name": "Southwest Face", "region": "California"},
-  "blurb": "The Southwest Face is the big sweep of Half Dome that faces the Valley's south side, and it holds six long trad lines. They mostly run five to nine pitches and span 5.7 up to hard 5.11 and 5.12 climbing, so there is a route for competent moderate climbers as well as strong ones. Several lines carry R ratings because of long runouts between protection, which makes judgement and calm friction technique matter. Expect a long day: the hike in climbs past two waterfalls and takes roughly three and a half hours before the technical terrain begins.",
-  "review": {"sources": ["https://mountainproject.com/area/114557647/southwest-face", "https://pages.uoregon.edu/dbelitz/db_virtual/db_climbing/peaks/half_dome.html"]}
- },
- "ca_preschool_rock": {
-  "_expect": {"name": "Preschool Rock", "region": "California"},
-  "blurb": "Preschool Rock is a large, blocky cliff in the Children's Forest on Keller Peak, in the San Bernardino Mountains above Running Springs. It is the first crag you meet after the short hike from the car park. Its six routes face east and mix bolted sport lines with trad, from an easy 5.5 crack up to 5.11, with most of the climbing around 5.10. The surrounding cliffs are small, quiet and coarse and grainy under the hand, so this is a relaxed alternative when busier walls nearby are crowded.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105971529/preschool-rock", "https://www.mountainproject.com/area/105971525/childrens-forest"]}
- },
- "ca_prairie_squid_wall": {
-  "_expect": {"name": "Prairie Squid Wall", "region": "California"},
-  "blurb": "Prairie Squid Wall is a short wall facing west inside the Central Pinnacles of Holcomb Valley, near Big Bear Lake. It has six easy trad lines around 5.6 and 5.7, with the hardest moves usually right off the ground and the angle easing as you go up. The faces offer good stances and cracks for protection, which makes the wall a sensible place to practise placing gear. A small roof near the top has bolts under it but no anchor hardware, so build a gear anchor. Walk in from the 4WD road, scrambling past rows of boulders; the pinnacles are a short stroll from the parking areas.",
-  "review": {"sources": ["https://www.mountainproject.com/v/106256388", "https://www.mountainproject.com/area/105931166/central-pinnacles"]}
- },
- "ca_hillside_boulders_2": {
-  "_expect": {"name": "Hillside Boulders", "region": "California"},
-  "blurb": "Hillside Boulders is a long band of boulders high on the eastern side of Glen Canyon Park in San Francisco, right below Berkeley Way. It holds six easy problems, nearly all in the lower V grades with one VB slab and one around V3, so it suits beginners and anyone wanting a quick city session. The stone in the canyon is sharp and juggy, and the boulders sit at the top of the hill beside the street, so there is almost no walk from the roadside. It is one of several sectors in the park.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119994310/hillside-boulders", "https://www.mountainproject.com/area/105733962/glen-canyon"]}
- },
- "ca_pump_rock": {
-  "_expect": {"name": "Pump Rock", "region": "California"},
-  "blurb": "Pump Rock is a small boulder at Stoney Point, the city bouldering park in the San Fernando Valley, just north of Boulder 1. Six problems share it, mostly V0 to V1, and its fame comes from a long traverse that gives a good forearm workout. The rest are mantles and an arete or two, so it works well for a warm-up or for newer boulderers. The sandstone here is fine grained and compact but fragile, and holds can snap off, so treat it gently.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105873714/pump-rock", "https://www.mountainproject.com/v/105870979"]}
- },
- "ca_pyramid_rock": {
-  "_expect": {"name": "Pyramid Rock", "region": "California"},
-  "blurb": "Pyramid Rock is a small boulder at Stoney Point in the San Fernando Valley, set to the right of the east-side trail beyond Lion's Head. Its six problems are all easy, from a beginner-level slab up to about V1, and the rock suits smeary, delicate footwork. That makes it a pleasant stop for warming up or for climbers new to bouldering. The sandstone is fine grained and kind to skin, though flakes and holds can break, so move carefully and avoid pulling hard on thin features.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105873703/pyramid-rock", "https://www.mountainproject.com/v/105870979"]}
- },
- "ca_r_sideshow_slab": {
-  "_expect": {"name": "Sideshow Slab", "region": "California"},
-  "blurb": "Sideshow Slab is a slabby face at Suicide Rock above Idyllwild, found a few hundred feet right of The Escalator, near Hot Buttered Rump. It has six routes, trad lines and top-rope climbs, ranging from an easy 5.4 gully up to about 5.10. The stone is good but tends to be water-polished, so footwork on the slab is key and some lines are runout. Suicide Rock itself is a mainly traditional cliff of one to three pitches, reached by a walk of roughly twenty to thirty minutes from parking.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105794105/sideshow-slab", "https://www.mountainproject.com/area/105788036/suicide-rock"]}
- }
+  "ca_porno_pinnacle": {
+    "_expect": {
+      "name": "Porno Pinnacle",
+      "region": "California"
+    },
+    "blurb": "Porno Pinnacle is a graffiti-covered boulder right beside the roadside pullout in the high desert, and it is the busiest cluster in the small House of the Setting Sun bouldering zone. There are six problems, running from an easy warm-up through the middle V grades, with a pair around V5 and one far harder line at the top end. Because the boulder sits next to the car, a visit takes no hiking at all.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107884036/porno-pinnacle",
+        "https://www.mountainproject.com/v/house-of-the-setting-sun-aka-the-ammo-dump/107884032"
+      ]
+    }
+  },
+  "ca_3_southwest_face": {
+    "_expect": {
+      "name": "Southwest Face",
+      "region": "California"
+    },
+    "blurb": "The Southwest Face is the big sweep of Half Dome that faces the Valley's south side, and it holds six long trad lines. They mostly run five to nine pitches and span 5.7 up to hard 5.11 and 5.12 climbing. Several lines carry R ratings because of long runouts between protection. The hike in climbs past two waterfalls and takes roughly three and a half hours before the technical terrain begins.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/114557647/southwest-face",
+        "https://pages.uoregon.edu/dbelitz/db_virtual/db_climbing/peaks/half_dome.html"
+      ]
+    }
+  },
+  "ca_preschool_rock": {
+    "_expect": {
+      "name": "Preschool Rock",
+      "region": "California"
+    },
+    "blurb": "Preschool Rock is a large, blocky cliff in the Children's Forest on Keller Peak, in the San Bernardino Mountains above Running Springs. It is the first crag you meet after the short hike from the car park. Its six routes face east and mix bolted sport lines with trad, from an easy 5.5 crack up to 5.11, with most of the climbing around 5.10. The surrounding cliffs are small and coarse and grainy under the hand.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105971529/preschool-rock",
+        "https://www.mountainproject.com/area/105971525/childrens-forest"
+      ]
+    }
+  },
+  "ca_prairie_squid_wall": {
+    "_expect": {
+      "name": "Prairie Squid Wall",
+      "region": "California"
+    },
+    "blurb": "Prairie Squid Wall is a short wall facing west inside the Central Pinnacles of Holcomb Valley, near Big Bear Lake. It has six easy trad lines around 5.6 and 5.7, with the hardest moves usually right off the ground and the angle easing as you go up. The faces offer good stances and cracks for protection, which makes the wall a sensible place to practise placing gear. A small roof near the top has bolts under it but no anchor hardware, so build a gear anchor. Walk in from the 4WD road, scrambling past rows of boulders; the pinnacles are a short stroll from the parking areas.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/106256388",
+        "https://www.mountainproject.com/area/105931166/central-pinnacles"
+      ]
+    }
+  },
+  "ca_hillside_boulders_2": {
+    "_expect": {
+      "name": "Hillside Boulders",
+      "region": "California"
+    },
+    "blurb": "Hillside Boulders is a long band of boulders high on the eastern side of Glen Canyon Park in San Francisco, right below Berkeley Way. It holds six easy problems, nearly all in the lower V grades with one VB slab and one around V3. The stone in the canyon is sharp and juggy, and the boulders sit at the top of the hill beside the street, so there is almost no walk from the roadside. It is one of several sectors in the park.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119994310/hillside-boulders",
+        "https://www.mountainproject.com/area/105733962/glen-canyon"
+      ]
+    }
+  },
+  "ca_pump_rock": {
+    "_expect": {
+      "name": "Pump Rock",
+      "region": "California"
+    },
+    "blurb": "Pump Rock is a small boulder at Stoney Point, the city bouldering park in the San Fernando Valley, just north of Boulder 1. Six problems share it, mostly V0 to V1, and it has a long traverse. The rest are mantles and an arete or two. The sandstone here is fine grained and compact but fragile, and holds can snap off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105873714/pump-rock",
+        "https://www.mountainproject.com/v/105870979"
+      ]
+    }
+  },
+  "ca_pyramid_rock": {
+    "_expect": {
+      "name": "Pyramid Rock",
+      "region": "California"
+    },
+    "blurb": "Pyramid Rock is a small boulder at Stoney Point in the San Fernando Valley, set to the right of the east-side trail beyond Lion's Head. Its six problems are all easy, from a beginner-level slab up to about V1, and the rock suits smeary, delicate footwork. The sandstone is fine grained and kind to skin, though flakes and holds can break.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105873703/pyramid-rock",
+        "https://www.mountainproject.com/v/105870979"
+      ]
+    }
+  },
+  "ca_r_sideshow_slab": {
+    "_expect": {
+      "name": "Sideshow Slab",
+      "region": "California"
+    },
+    "blurb": "Sideshow Slab is a slabby face at Suicide Rock above Idyllwild, found a few hundred feet right of The Escalator, near Hot Buttered Rump. It has six routes, trad lines and top-rope climbs, ranging from an easy 5.4 gully up to about 5.10. The stone is good but tends to be water-polished, so footwork on the slab is key and some lines are runout. Suicide Rock itself is a mainly traditional cliff of one to three pitches, reached by a walk of roughly twenty to thirty minutes from parking.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105794105/sideshow-slab",
+        "https://www.mountainproject.com/area/105788036/suicide-rock"
+      ]
+    }
+  }
 }

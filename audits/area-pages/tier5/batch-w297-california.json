@@ -1,44 +1,108 @@
 {
- "ca_raven_rocks_west_warm_up_wall": {
-  "_expect": {"name": "Raven Rocks West (Warm-up Wall)", "region": "California"},
-  "blurb": "The Warm-up Wall is the west-facing buttress of Raven Rocks, a popular formation in the high desert outside Barstow. It holds seven routes: six bolted sport lines and a single trad line, running from about 5.8 to the low 5.11 range, with most of them clustered around 5.10. Climbs are roughly 65 feet, on rock that has plenty of edges and climbs less slickly than it looks. Two broad, shallow horizontal cracks cut across the face. The belay ledge is comfortable, and the grade spread makes this a sensible first stop for a day at the larger formation.",
-  "review": {"sources": ["https://www.mountainproject.com/v/raven-rocks-west-warm-up-wall/105898354", "https://www.mountainproject.com/area/107177956"]}
- },
- "ca_reptile_rock": {
-  "_expect": {"name": "Reptile Rock", "region": "California"},
-  "blurb": "Reptile Rock is a single mid-sized boulder in Bear Valley, a short stroll from the Stanislaus River Campground off the Ebbets Pass highway. It overlooks a stretch of river and is mostly vertical, with some overhang low down and a horizontal seam running through about half of it. There are seven problems, from very easy up to V7, with a few in the V1 to V3 range, one V5 traverse and one hard test piece. At around 6,200 feet, it makes a pleasant add-on if you are already camping nearby.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119403908/reptile-rock", "https://www.mountainproject.com/area/117624080/stanislaus-river-campground"]}
- },
- "ca_roadside_crag": {
-  "_expect": {"name": "Roadside Crag", "region": "California"},
-  "blurb": "Roadside Crag is a small formation beside the highway in the Lower Kern River Canyon, with a river just across the road. It stands about 40 feet tall and is close to vertical, with cracks that take stoppers and cams and decent footholds. There are seven single-pitch climbs of mixed styles: a couple of trad cracks, a bolted line, several top-rope options and one boulder problem. Most are in the 5.6 to 5.10 range, so it suits an easy, quick session. The face stays in shade until about eleven on summer mornings. Anchors at the top allow a rappel, or you can walk off.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107695149/roadside-crag?print=1", "https://www.mountainproject.com/area/111906818/lower-kern-river-canyon"]}
- },
- "ca_sarlacc_boulder_the": {
-  "_expect": {"name": "Sarlacc Boulder, The", "region": "California"},
-  "blurb": "The Sarlacc Boulder is a short boulder in the Saddles zone near Donner and Truckee, among a scatter of blocks on the way up to the main Saddles area. It sits at nearly 7,000 feet and is mostly in the shade. There are seven problems, all of them easy: a couple at the very bottom of the scale, with the rest topping out around V1 to V2. That makes it a decent stop for beginners or for a warm-up before heading to harder blocks. The boulder is only about fifty feet from where you leave the car, on the opposite side of the road.",
-  "review": {"sources": ["https://www.mountainproject.com/area/117949918/the-sarlacc-boulder", "https://www.mountainproject.com/area/117867773/unknown-area-adjacent-to-cold-stream-rd"]}
- },
- "ca_shelf_ridge_couch_rock": {
-  "_expect": {"name": "Shelf Ridge (Couch Rock)", "region": "California"},
-  "blurb": "Shelf Ridge is a light-coloured band of rock above the Ojai valley, with a handful of boulders around Couch Rock. It is one corner of the wider Highway 33 and Ojai bouldering zone. The bouldering here is sparse, with seven problems in total, three in the very easy V0 range and four around V3. What the place lacks in volume it makes up for with a view across the valley, and the quiet makes it a calm alternative to busier blocks nearby. At roughly 1,500 feet, it is a low-elevation spot.",
-  "review": {"sources": ["https://mountainproject.com/area/107934952/shelf-ridge-couch-rock", "https://www.mountainproject.com/area/108071705/hwy-33ojai-bouldering"]}
- },
- "ca_slab_the": {
-  "_expect": {"name": "Slab, The", "region": "California"},
-  "blurb": "The Slab is a large formation on the left side of Picnic Valley in the Buttermilk Crags, west of Mt. Klieforth, outside Bishop. Its east face is mostly slabby and nearly featureless on the left, becoming steeper and more featured, with big pockets and cracks, toward the right. Climbs are mostly traditional, with seven routes spread from about 5.6 up to the 5.11 range and a single bolted line. The east face stays shaded, and the valley breeze keeps temperatures down, so it works well in the afternoon during warm months. Ledges to the north give a way down.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105895650/the-slab", "https://Summitpost.Org/crags-of-the-buttermilks-area/545100"]}
- },
- "ca_sloper_boulder": {
-  "_expect": {"name": "Sloper Boulder", "region": "California"},
-  "blurb": "Sloper Boulder is a short, shaded block in the Rock Creek bouldering zone of the Eastern Sierra, at about 8,500 feet and just above the creek. It sits roughly a hundred feet from a neighbouring boulder. The seven problems form an unusual spread: a few very hard lines, a middle group around V2 to V4, and a couple of easy slabs for the lower grades. Because it is shaded, it is a fair choice on a warm day when exposed blocks are too hot to climb comfortably.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111978103/sloper-boulder", "https://thetopo.com/crags/rock-creek-boulders-44007/routelist/sloper-boulder-107664"]}
- },
- "ca_smooth_sole_wall_left_side": {
-  "_expect": {"name": "Smooth Sole Wall - Left Side", "region": "California"},
-  "blurb": "The left side of the Smooth Sole Walls is a slab section of Suicide Rock above Idyllwild, at around 7,000 feet. It sees fewer climbers than the right side. Expect thin, face-style trad on one pitch, with some long runouts, so it rewards climbers who are solid at the grade and want to sharpen their slab technique and lead head. The seven routes run from 5.9 to the 5.11 range, most around 5.10. The walls catch sun nearly all day, which suits cold weather or an early start in summer. Routes top out on the rock's summit, and you scramble down either side.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106032221/smooth-sole-wall-left-side", "https://www.mountainproject.com/area/105790796/smooth-sole-walls"]}
- },
- "_skipped": {},
- "_conflicts": {}
+  "ca_raven_rocks_west_warm_up_wall": {
+    "_expect": {
+      "name": "Raven Rocks West (Warm-up Wall)",
+      "region": "California"
+    },
+    "blurb": "The Warm-up Wall is the west-facing buttress of Raven Rocks, a formation in the high desert outside Barstow. It holds seven routes: six bolted sport lines and a single trad line, running from about 5.8 to the low 5.11 range, with most of them clustered around 5.10. Climbs are roughly 65 feet, on rock that has plenty of edges and climbs less slickly than it looks. Two broad, shallow horizontal cracks cut across the face.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/raven-rocks-west-warm-up-wall/105898354",
+        "https://www.mountainproject.com/area/107177956"
+      ]
+    }
+  },
+  "ca_reptile_rock": {
+    "_expect": {
+      "name": "Reptile Rock",
+      "region": "California"
+    },
+    "blurb": "Reptile Rock is a single mid-sized boulder in Bear Valley, a short stroll from the Stanislaus River Campground off the Ebbets Pass highway. It overlooks a stretch of river and is mostly vertical, with some overhang low down and a horizontal seam running through about half of it. There are seven problems, from very easy up to V7, with a few in the V1 to V3 range, one V5 traverse and one hard test piece. At around 6,200 feet, it makes a pleasant add-on if you are already camping nearby.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119403908/reptile-rock",
+        "https://www.mountainproject.com/area/117624080/stanislaus-river-campground"
+      ]
+    }
+  },
+  "ca_roadside_crag": {
+    "_expect": {
+      "name": "Roadside Crag",
+      "region": "California"
+    },
+    "blurb": "Roadside Crag is a small formation beside the highway in the Lower Kern River Canyon, with a river just across the road. It stands about 40 feet tall and is close to vertical, with cracks that take stoppers and cams and decent footholds. There are seven single-pitch climbs of mixed styles: a couple of trad cracks, a bolted line, several top-rope options and one boulder problem. Most are in the 5.6 to 5.10 range. The face stays in shade until about eleven on summer mornings. Anchors at the top allow a rappel, or you can walk off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107695149/roadside-crag?print=1",
+        "https://www.mountainproject.com/area/111906818/lower-kern-river-canyon"
+      ]
+    }
+  },
+  "ca_sarlacc_boulder_the": {
+    "_expect": {
+      "name": "Sarlacc Boulder, The",
+      "region": "California"
+    },
+    "blurb": "The Sarlacc Boulder is a short boulder in the Saddles zone near Donner and Truckee, among a scatter of blocks on the way up to the main Saddles area. It sits at nearly 7,000 feet and is mostly in the shade. There are seven problems, all of them easy: a couple at the very bottom of the scale, with the rest topping out around V1 to V2. The boulder is only about fifty feet from where you leave the car, on the opposite side of the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117949918/the-sarlacc-boulder",
+        "https://www.mountainproject.com/area/117867773/unknown-area-adjacent-to-cold-stream-rd"
+      ]
+    }
+  },
+  "ca_shelf_ridge_couch_rock": {
+    "_expect": {
+      "name": "Shelf Ridge (Couch Rock)",
+      "region": "California"
+    },
+    "blurb": "Shelf Ridge is a light-coloured band of rock above the Ojai valley, with a handful of boulders around Couch Rock. It is one corner of the wider Highway 33 and Ojai bouldering zone. The bouldering here is sparse, with seven problems in total, three in the very easy V0 range and four around V3. At roughly 1,500 feet, it is a low-elevation spot.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/107934952/shelf-ridge-couch-rock",
+        "https://www.mountainproject.com/area/108071705/hwy-33ojai-bouldering"
+      ]
+    }
+  },
+  "ca_slab_the": {
+    "_expect": {
+      "name": "Slab, The",
+      "region": "California"
+    },
+    "blurb": "The Slab is a large formation on the left side of Picnic Valley in the Buttermilk Crags, west of Mt. Klieforth, outside Bishop. Its east face is mostly slabby and nearly featureless on the left, becoming steeper and more featured, with big pockets and cracks, toward the right. Climbs are mostly traditional, with seven routes spread from about 5.6 up to the 5.11 range and a single bolted line. The east face stays shaded, and the valley breeze keeps temperatures down, so it works well in the afternoon during warm months. Ledges to the north give a way down.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105895650/the-slab",
+        "https://Summitpost.Org/crags-of-the-buttermilks-area/545100"
+      ]
+    }
+  },
+  "ca_sloper_boulder": {
+    "_expect": {
+      "name": "Sloper Boulder",
+      "region": "California"
+    },
+    "blurb": "Sloper Boulder is a short, shaded block in the Rock Creek bouldering zone of the Eastern Sierra, at about 8,500 feet and just above the creek. It sits roughly a hundred feet from a neighbouring boulder. The seven problems form an unusual spread: a few very hard lines, a middle group around V2 to V4, and a couple of easy slabs for the lower grades. Because it is shaded, it is a fair choice on a warm day when exposed blocks are too hot to climb comfortably.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111978103/sloper-boulder",
+        "https://thetopo.com/crags/rock-creek-boulders-44007/routelist/sloper-boulder-107664"
+      ]
+    }
+  },
+  "ca_smooth_sole_wall_left_side": {
+    "_expect": {
+      "name": "Smooth Sole Wall - Left Side",
+      "region": "California"
+    },
+    "blurb": "The left side of the Smooth Sole Walls is a slab section of Suicide Rock above Idyllwild, at around 7,000 feet. It sees fewer climbers than the right side. It is thin, face-style trad on one pitch, with some long runouts. The seven routes run from 5.9 to the 5.11 range, most around 5.10. The walls catch sun nearly all day. Routes top out on the rock's summit, and you scramble down either side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106032221/smooth-sole-wall-left-side",
+        "https://www.mountainproject.com/area/105790796/smooth-sole-walls"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {}
 }

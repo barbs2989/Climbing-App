@@ -1,44 +1,108 @@
 {
- "ca_blob_north_face_the": {
-  "_expect": {"name": "Blob - North Face, The", "region": "California"},
-  "blurb": "This is the north-facing side of The Blob, a large formation just beyond the Old Woman in the Hidden Valley part of Joshua Tree National Park. It holds six traditional lines, running from a pair of easy leads through the high 5.8s up to one 5.10 test piece, so it suits a party stepping into placing their own gear as well as a competent leader wanting something short. The routes are modest in length. The wall overlooks Steve Canyon and the Outback, and the walk in from the road is short.",
-  "review": {"sources": ["https://mountainproject.com/area/106044101/the-blob-north-face", "https://mountainproject.com/area/105720720/the-blob"]}
- },
- "ca_found_in_the_duffle_crag_ne_face": {
-  "_expect": {"name": "Found in the Duffle Crag (NE Face)", "region": "California"},
-  "blurb": "The northeast side of Found in the Duffle Crag faces the road in the Roadside Rocks of Joshua Tree's Hidden Valley area. Six trad climbs share the face, built on slanting crack systems of fairly modest quality. The grades lean toward the harder end: one climb near 5.7, a 5.9, three at 5.10 and a single 5.12 with a PG-13 protection rating, so it rewards leaders comfortable with spaced gear. The approach takes about five minutes or less on a trail from roadside parking, which makes it an easy add-on to a day among the nearby boulders and crags.",
-  "review": {"sources": ["https://www.mountainproject.com/area/124616646/found-in-the-duffle-crag-ne-face", "https://www.mountainproject.com/area/105837450/found-in-the-duffle-crag"]}
- },
- "ca_c_zanti_cliffs": {
-  "_expect": {"name": "Zanti Cliffs", "region": "California"},
-  "blurb": "Zanti Cliffs is a small section of the Outer Limits hillside at the Apple Valley sport area in the high desert. It has the biggest walls in that part of the hillside, with terrain from steep roofs to gentler slabs. Six routes are here, split evenly between bolted leads and top-rope lines, mostly easy to moderate with a handful of harder 5.10 and 5.11 pitches. The hillside faces south and runs warm, which makes it a good pick on cold winter days. From the dirt below, the base is about a minute away by a short scramble.",
-  "review": {"sources": ["https://www.mountainproject.com/area/123714229/zanti-cliffs", "https://mountainproject.com/area/123692303/outer-limits"]}
- },
- "ca_curly_shuffle_cliff": {
-  "_expect": {"name": "Curly Shuffle Cliff", "region": "California"},
-  "blurb": "Curly Shuffle Cliff is the middle wall on the northern side of The Stumps, a group of short volcanic tuff cliffs north of Mammoth Lakes at roughly 7,900 feet. The climbing is mostly gear-protected cracks, and all six routes are trad. They span a mellow 5.6 and 5.7 through two 5.10 leads to a pair of 5.11 pitches, one of which can also be top-roped. Routes are short, so a small rack goes a long way. The neighbouring cliffs share the same style, making it easy to link several walls in one outing.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105913443/curly-shuffle-cliff", "https://www.mountainproject.com/area/105913429/the-stumps"]}
- },
- "ca_20_point_boulder": {
-  "_expect": {"name": "20 Point Boulder", "region": "California"},
-  "blurb": "A single boulder on the western hillside of the Santee Boulders in south San Diego County, in the Dog Pile Area. It is probably the last true boulder to the west of the Dog Pile itself. Unlike much of the rock at Santee, it offers a few jugs, along with some good sit-start problems. There are six lines, mostly bouldering plus one roped line, from an easy V1 up through V2 and V3 to a V4 that gives the boulder its name. Traverses in both directions add variety.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106345619/20-point-boulder", "https://www.mountainproject.com/area/105928220/dog-pile-area"]}
- },
- "ca_corridor_boulder": {
-  "_expect": {"name": "Corridor Boulder", "region": "California"},
-  "blurb": "Corridor Boulder is the big block forming the north side of the passage beside the Totty boulder, near the start of the Happy Boulders trail in the Volcanic Tablelands outside Bishop. Six problems sit on it, running from V1 to V4, so it works well as an early warm-up before heading deeper into the canyon. The surrounding Slow Dance and Gleaner zone is one of the first clusters you reach, with plenty of shade that helps on hot days. Walk uphill on the trail and the boulder is directly ahead at the top of the first rise.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107027020/corridor-boulder", "https://www.mountainproject.com/area/105799644/slow-dancegleaner-area"]}
- },
- "ca_north_parking_lot_boulder": {
-  "_expect": {"name": "North Parking Lot Boulder", "region": "California"},
-  "blurb": "A large boulder with obvious horizontal incuts, sitting at about 7,500 feet in Holcomb Valley, north of Big Bear Lake in the San Bernardino Mountains. It lies just north of the Jade boulder and Wilbur's Tombstone, beside the south 4WD track. Six problems go up it, mostly in the V1 to V2 range with one V3 and one V3-4 above them; they have several variations with direct or left topouts, lower starts and friendly landings. The nearby north lot is reached by a rough road or on foot from the south lot.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107157507/north-parking-lot-boulder", "https://www.mountainproject.com/area/107157410/north-parking-lot-boulders"]}
- },
- "ca_black_corridor_left_side": {
-  "_expect": {"name": "Black Corridor - Left Side", "region": "California"},
-  "blurb": "The left wall of the Black Corridor, one of the BMX Crags at Horsemen's Center near Apple Valley in the high desert, faces west. Six bolted routes line it, with one easy 5.7, a cluster of four around 5.10 and a single 5.11, so it is better for climbers already comfortable on steeper bolted ground. Routes at this area are mostly short, around 40 to 50 feet. The crags here are sunny and a welcome escape from cold winter wind. Reach the wall from behind Picnic Site 3.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111839516/black-corridor-left-side", "https://www.mountainproject.com/area/105975695/horsemens-center"]}
- },
- "_skipped": {},
- "_conflicts": {}
+  "ca_blob_north_face_the": {
+    "_expect": {
+      "name": "Blob - North Face, The",
+      "region": "California"
+    },
+    "blurb": "This is the north-facing side of The Blob, a large formation just beyond the Old Woman in the Hidden Valley part of Joshua Tree National Park. It holds six traditional lines, running from a pair of easy leads through the high 5.8s up to one 5.10 test piece. The routes are modest in length. The wall overlooks Steve Canyon and the Outback, and the walk in from the road is short.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106044101/the-blob-north-face",
+        "https://mountainproject.com/area/105720720/the-blob"
+      ]
+    }
+  },
+  "ca_found_in_the_duffle_crag_ne_face": {
+    "_expect": {
+      "name": "Found in the Duffle Crag (NE Face)",
+      "region": "California"
+    },
+    "blurb": "The northeast side of Found in the Duffle Crag faces the road in the Roadside Rocks of Joshua Tree's Hidden Valley area. Six trad climbs share the face, built on slanting crack systems. The grades lean toward the harder end: one climb near 5.7, a 5.9, three at 5.10 and a single 5.12 with a PG-13 protection rating. The approach takes about five minutes or less on a trail from roadside parking.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124616646/found-in-the-duffle-crag-ne-face",
+        "https://www.mountainproject.com/area/105837450/found-in-the-duffle-crag"
+      ]
+    }
+  },
+  "ca_c_zanti_cliffs": {
+    "_expect": {
+      "name": "Zanti Cliffs",
+      "region": "California"
+    },
+    "blurb": "Zanti Cliffs is a small section of the Outer Limits hillside at the Apple Valley sport area in the high desert. It has the biggest walls in that part of the hillside, with terrain from steep roofs to gentler slabs. Six routes are here, split evenly between bolted leads and top-rope lines, mostly easy to moderate with a handful of harder 5.10 and 5.11 pitches. The hillside faces south and runs warm. From the dirt below, the base is about a minute away by a short scramble.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123714229/zanti-cliffs",
+        "https://mountainproject.com/area/123692303/outer-limits"
+      ]
+    }
+  },
+  "ca_curly_shuffle_cliff": {
+    "_expect": {
+      "name": "Curly Shuffle Cliff",
+      "region": "California"
+    },
+    "blurb": "Curly Shuffle Cliff is the middle wall on the northern side of The Stumps, a group of short volcanic tuff cliffs north of Mammoth Lakes at roughly 7,900 feet. The climbing is mostly gear-protected cracks, and all six routes are trad. They span a mellow 5.6 and 5.7 through two 5.10 leads to a pair of 5.11 pitches, one of which can also be top-roped. Routes are short, so a small rack goes a long way. The neighbouring cliffs share the same style, making it easy to link several walls in one outing.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105913443/curly-shuffle-cliff",
+        "https://www.mountainproject.com/area/105913429/the-stumps"
+      ]
+    }
+  },
+  "ca_20_point_boulder": {
+    "_expect": {
+      "name": "20 Point Boulder",
+      "region": "California"
+    },
+    "blurb": "A single boulder on the western hillside of the Santee Boulders in south San Diego County, in the Dog Pile Area. It is probably the last true boulder to the west of the Dog Pile itself. Unlike much of the rock at Santee, it offers a few jugs, along with some good sit-start problems. There are six lines, mostly bouldering plus one roped line, from an easy V1 up through V2 and V3 to a V4 that gives the boulder its name. Traverses in both directions add variety.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106345619/20-point-boulder",
+        "https://www.mountainproject.com/area/105928220/dog-pile-area"
+      ]
+    }
+  },
+  "ca_corridor_boulder": {
+    "_expect": {
+      "name": "Corridor Boulder",
+      "region": "California"
+    },
+    "blurb": "Corridor Boulder is the big block forming the north side of the passage beside the Totty boulder, near the start of the Happy Boulders trail in the Volcanic Tablelands outside Bishop. Six problems sit on it, running from V1 to V4, so it works well as an early warm-up before heading deeper into the canyon. The surrounding Slow Dance and Gleaner zone is one of the first clusters you reach, with plenty of shade that helps on hot days. Walk uphill on the trail and the boulder is directly ahead at the top of the first rise.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107027020/corridor-boulder",
+        "https://www.mountainproject.com/area/105799644/slow-dancegleaner-area"
+      ]
+    }
+  },
+  "ca_north_parking_lot_boulder": {
+    "_expect": {
+      "name": "North Parking Lot Boulder",
+      "region": "California"
+    },
+    "blurb": "A large boulder with obvious horizontal incuts, sitting at about 7,500 feet in Holcomb Valley, north of Big Bear Lake in the San Bernardino Mountains. It lies just north of the Jade boulder and Wilbur's Tombstone, beside the south 4WD track. Six problems go up it, mostly in the V1 to V2 range with one V3 and one V3-4 above them; they have several variations with direct or left topouts and lower starts. The nearby north lot is reached by a rough road or on foot from the south lot.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107157507/north-parking-lot-boulder",
+        "https://www.mountainproject.com/area/107157410/north-parking-lot-boulders"
+      ]
+    }
+  },
+  "ca_black_corridor_left_side": {
+    "_expect": {
+      "name": "Black Corridor - Left Side",
+      "region": "California"
+    },
+    "blurb": "The left wall of the Black Corridor, one of the BMX Crags at Horsemen's Center near Apple Valley in the high desert, faces west. Six bolted routes line it, with one easy 5.7, a cluster of four around 5.10 and a single 5.11, so it is better for climbers already comfortable on steeper bolted ground. Routes at this area are mostly short, around 40 to 50 feet. The crags here are sunny and a welcome escape from cold winter wind. Reach the wall from behind Picnic Site 3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111839516/black-corridor-left-side",
+        "https://www.mountainproject.com/area/105975695/horsemens-center"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {}
 }

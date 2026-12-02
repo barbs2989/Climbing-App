@@ -1,40 +1,96 @@
 {
- "ca_gateway_slab": {
-  "_expect": { "name": "Gateway Slab", "region": "California" },
-  "blurb": "Gateway Slab is a small wall of about 45 feet on the left side as you enter Pratt's Canyon, a side canyon of Pine Creek in the Eastern Sierra above Bishop. It is the first rock you meet on the short walk in, and it sits just left of the better-known Mustache Wall. There are six routes, a mix of bolted and gear-protected lines, including two aretes and a few slab climbs. Grades run from 5.6 up to 5.10, mostly in the easy to moderate range, so it works as a warm-up or a spot for newer leaders. The face catches sun for much of the day.",
-  "review": { "sources": ["https://www.mountainproject.com/area/116984931/gateway-slab", "https://www.mountainproject.com/area/106366417"] }
- },
- "ca_bathroom_boulder_2": {
-  "_expect": { "name": "Bathroom Boulder", "region": "California" },
-  "blurb": "Bathroom Boulder is a small bouldering spot in the Curry Village part of Yosemite Valley, tucked behind the cafeteria and amphitheater. It holds six problems and most are friendly: a couple of very easy lines, an easy mantle and an arete, then a pair of V2 faces and one V3 face. The V2 Rummikub King is the one most climbers come to repeat. Because it sits right in the village, it makes a casual stop for anyone staying nearby who wants a few quick problems rather than a full day of bouldering.",
-  "review": { "sources": ["https://www.mountainproject.com/area/121716708/bathroom-boulder", "https://www.mountainproject.com/area/106203196/curry-village"] }
- },
- "ca_greasefire_boulder": {
-  "_expect": { "name": "Greasefire Boulder", "region": "California" },
-  "blurb": "Greasefire Boulder is a single boulder high in the San Jacinto Mountains, around 8,500 feet, in the Tramway bouldering zone. It lies on the slope between Year of the Cat Gully and the Area 51 and Deer Canyon boulders, so you find it by climbing from either one toward the other. It does not look like much from a distance, but it has steep, overhanging faces with good slots for the hands. There are six problems, running from V2 to V6, with the V6 Greasefire line the most popular. Expect a long hike in from the upper tram station.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106488359/greasefire-boulder", "https://www.mountainproject.com/area/106487455/area-51deer-canyon"] }
- },
- "ca_green_15_boulder": {
-  "_expect": { "name": "Green 15 Boulder", "region": "California" },
-  "blurb": "Green 15 Boulder sits in a big talus field near Way Lake above Mammoth Lakes, at roughly 9,800 feet. It is a hard place to find: the walk from the parking lot takes about half an hour even for someone who knows the route, and the usual trick is to locate the Seam boulder, head uphill and cross the stream. The reward is a handful of surprisingly good problems on one block, mostly technical face climbing with a rocky landing, so bring several pads. The six problems range from V3 to V8, with a cluster around V4 and the hardest lines near the top of that scale.",
-  "review": { "sources": ["https://www.mountainproject.com/area/109108704/green-15-boulder", "https://www.mountainproject.com/route/109244163/serpentine"] }
- },
- "ca_hard_boulder": {
-  "_expect": { "name": "Hard Boulder", "region": "California" },
-  "blurb": "Hard Boulder is the second-largest rock among the Sunset Boulders, a coastal group at Goat Rock in Sonoma Coast State Park. It stands in a meadow a short downhill walk, about five minutes, from the roadside pullout. The rock is not steep, so the six problems are about sustained face and edge movement rather than power. Grades go from V1 to V6, with most of the problems in the V3 to V5 range. Many lines top out, and a single bolt partway up helps protect the highball ones. One side stays shaded while most others get sun, and the west face is a pleasant place to rest.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105734258/hard-boulder", "https://www.mountainproject.com/area/105733950/goat-rock"] }
- },
- "ca_harry_s_quarry": {
-  "_expect": { "name": "Harry's Quarry", "region": "California" },
-  "blurb": "Harry's Quarry is a small cluster of rock in the Queen Valley area of Joshua Tree National Park, off Geology Tour Road. It lies roughly 300 yards southwest of Jerry's Quarry, a short walk across the desert from the roadside pullout. It has six routes, four trad and two sport, and most are on the easy side: grades span 5.4 to 5.10, with several at 5.6 to 5.8 that suit newer leaders. This corner of the park is remote and quiet, with little traffic, which makes it a calm alternative to the busier formations nearby.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106754650/harrys-quarry", "https://www.mountainproject.com/area/105720606/jerrys-quarry-and-lost-pencil-areas"] }
- },
- "ca_goat_rocks": {
-  "_expect": { "name": "Goat Rocks", "region": "California" },
-  "blurb": "Goat Rocks is a river bouldering spot on the Van Duzen River in Humboldt County, a short way west of Bridgeville along Highway 36, with a pullout and a trail down to the water. The boulders are water-polished, so the problems reward technique more than power. There are six listed lines, mostly easy to moderate, from V0 up to V3, plus one top-rope line. Many more problems lie in the riverbed but go unnamed because the water level keeps changing them. Across the river, the base of Tiger Wall offers a traverse and some sit-down and jump-down starts. The spot is also a swimming hole, and a taller boulder like Big Loaf Man wants several pads and a spotter.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105877367/goat-rocks", "https://www.mountainproject.com/route/106068972/big-loaf-man"] }
- },
- "_skipped": {
-  "ca_graveyard_the": "No page found about this Humboldt crag itself; the only Graveyard pages found are in Colorado, Kansas and Kentucky, and the Land of the Lost parent page lists it with no description"
- }
+  "ca_gateway_slab": {
+    "_expect": {
+      "name": "Gateway Slab",
+      "region": "California"
+    },
+    "blurb": "Gateway Slab is a small wall of about 45 feet on the left side as you enter Pratt's Canyon, a side canyon of Pine Creek in the Eastern Sierra above Bishop. It is the first rock you meet on the short walk in, and it sits just left of the Mustache Wall. There are six routes, a mix of bolted and gear-protected lines, including two aretes and a few slab climbs. Grades run from 5.6 up to 5.10, mostly in the easy to moderate range. The face catches sun for much of the day.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116984931/gateway-slab",
+        "https://www.mountainproject.com/area/106366417"
+      ]
+    }
+  },
+  "ca_bathroom_boulder_2": {
+    "_expect": {
+      "name": "Bathroom Boulder",
+      "region": "California"
+    },
+    "blurb": "Bathroom Boulder is a small bouldering spot in the Curry Village part of Yosemite Valley, tucked behind the cafeteria and amphitheater. It holds six problems: a couple of very easy lines, an easy mantle and an arete, then a pair of V2 faces and one V3 face. One of the V2s is Rummikub King. It sits right in the village.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121716708/bathroom-boulder",
+        "https://www.mountainproject.com/area/106203196/curry-village"
+      ]
+    }
+  },
+  "ca_greasefire_boulder": {
+    "_expect": {
+      "name": "Greasefire Boulder",
+      "region": "California"
+    },
+    "blurb": "Greasefire Boulder is a single boulder high in the San Jacinto Mountains, around 8,500 feet, in the Tramway bouldering zone. It lies on the slope between Year of the Cat Gully and the Area 51 and Deer Canyon boulders, so you find it by climbing from either one toward the other. It has steep, overhanging faces with slots for the hands. There are six problems, running from V2 to V6, with the V6 Greasefire line at the top. The hike in from the upper tram station is long.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106488359/greasefire-boulder",
+        "https://www.mountainproject.com/area/106487455/area-51deer-canyon"
+      ]
+    }
+  },
+  "ca_green_15_boulder": {
+    "_expect": {
+      "name": "Green 15 Boulder",
+      "region": "California"
+    },
+    "blurb": "Green 15 Boulder sits in a big talus field near Way Lake above Mammoth Lakes, at roughly 9,800 feet. It is a hard place to find: the walk from the parking lot takes about half an hour even for someone who knows the route, and the usual trick is to locate the Seam boulder, head uphill and cross the stream. The reward is a handful of surprisingly good problems on one block, mostly technical face climbing with a rocky landing, so bring several pads. The six problems range from V3 to V8, with a cluster around V4 and the hardest lines near the top of that scale.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109108704/green-15-boulder",
+        "https://www.mountainproject.com/route/109244163/serpentine"
+      ]
+    }
+  },
+  "ca_hard_boulder": {
+    "_expect": {
+      "name": "Hard Boulder",
+      "region": "California"
+    },
+    "blurb": "Hard Boulder is the second-largest rock among the Sunset Boulders, a coastal group at Goat Rock in Sonoma Coast State Park. It stands in a meadow a short downhill walk, about five minutes, from the roadside pullout. The rock is not steep, so the six problems are about sustained face and edge movement rather than power. Grades go from V1 to V6, with most of the problems in the V3 to V5 range. Many lines top out, and a single bolt partway up helps protect the highball ones. One side stays shaded while most others get sun, and the west face is a pleasant place to rest.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734258/hard-boulder",
+        "https://www.mountainproject.com/area/105733950/goat-rock"
+      ]
+    }
+  },
+  "ca_harry_s_quarry": {
+    "_expect": {
+      "name": "Harry's Quarry",
+      "region": "California"
+    },
+    "blurb": "Harry's Quarry is a small cluster of rock in the Queen Valley area of Joshua Tree National Park, off Geology Tour Road. It lies roughly 300 yards southwest of Jerry's Quarry, a short walk across the desert from the roadside pullout. It has six routes, four trad and two sport, and most are on the easy side: grades span 5.4 to 5.10, with several at 5.6 to 5.8. This corner of the park is remote, with little traffic.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106754650/harrys-quarry",
+        "https://www.mountainproject.com/area/105720606/jerrys-quarry-and-lost-pencil-areas"
+      ]
+    }
+  },
+  "ca_goat_rocks": {
+    "_expect": {
+      "name": "Goat Rocks",
+      "region": "California"
+    },
+    "blurb": "Goat Rocks is a river bouldering spot on the Van Duzen River in Humboldt County, a short way west of Bridgeville along Highway 36, with a pullout and a trail down to the water. The boulders are water-polished, so the problems reward technique more than power. There are six listed lines, mostly easy to moderate, from V0 up to V3, plus one top-rope line. Many more problems lie in the riverbed but go unnamed because the water level keeps changing them. Across the river, the base of Tiger Wall offers a traverse and some sit-down and jump-down starts. The spot is also a swimming hole, and a taller boulder like Big Loaf Man wants several pads and a spotter.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105877367/goat-rocks",
+        "https://www.mountainproject.com/route/106068972/big-loaf-man"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_graveyard_the": "No page found about this Humboldt crag itself; the only Graveyard pages found are in Colorado, Kansas and Kentucky, and the Land of the Lost parent page lists it with no description"
+  }
 }

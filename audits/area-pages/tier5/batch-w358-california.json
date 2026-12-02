@@ -1,40 +1,96 @@
 {
- "ca_st_valentine_s_slab": {
-  "_expect": {"name": "St. Valentine's Slab", "region": "California"},
-  "blurb": "St. Valentine's Slab is an east-facing slab in Pine Creek Canyon, in the Bishop area of the Eastern Sierra. It has six routes, four bolted and two trad, with grades running from 5.8 to 5.10. Expect technical face climbing on small edges rather than pure friction, in one or two pitches. Some lines are long enough that a 70 m rope is worth bringing, and the trad routes want a small rack. Rock quality varies, from solid to rather poor. It sits below the larger buttresses higher in the canyon and is a quiet alternative if you want moderate slab mileage at around 7,100 feet.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118928133/st-valentines-slab", "https://www.mountainproject.com/route/118932013/pine-creek-moss-acre"]}
- },
- "ca_raven_rocks_south": {
-  "_expect": {"name": "Raven Rocks South", "region": "California"},
-  "blurb": "Raven Rocks South is a small sport crag on the south side of the Raven Rocks formation in the high desert near Barstow, at roughly 3,800 feet. It has six bolted routes, from 5.7 up through the low 5.11s, so there is something for a beginner leader as well as a couple of harder ties. The wall faces south and has a flat spot at its base for belaying, which makes it a comfortable winter and early-spring stop but a hot one in summer. It sits beside the other Raven Rocks walls, so it combines well with them for a full day.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105898387/raven-rocks-south", "https://www.mountainproject.com/area/107177956"]}
- },
- "ca_roachclip_rocks": {
-  "_expect": {"name": "Roachclip Rocks", "region": "California"},
-  "blurb": "Roachclip Rocks is a small outcrop with two summits on a low hilltop in the Luna Boulders section of the Juniper Flats area, on the north side of the San Bernardino Mountains. Most of the routes are short bolted lines, with one trad climb, and the grades range from 5.7 to 5.11. The main face looks east. A few boulder problems sit on the lower eastern slope. It is a quick visit after a short walk from the dirt road, and works well as an add-on to the scattered boulders nearby rather than a full-day destination.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108006187/roachclip-rocks", "https://www.mountainproject.com/route/108015761/roachclip-right"]}
- },
- "ca_room_to_shroom_area": {
-  "_expect": {"name": "Room To Shroom Area", "region": "California"},
-  "blurb": "Room To Shroom Area is a compact formation in the Barker Dam area of central Joshua Tree National Park, around 4,400 feet. Six routes live here: three trad lines, two top-rope problems and one bolted line, graded from 5.9 to 5.11. The namesake hand crack is among the best-known moderate cracks in the park, and a bolted anchor on the sport line lets you get down on one rope. The rock is hidden from the main trail until you look back at it, so expect a walk past the dam, a wash and a short scramble to the base. A good choice for a crack climber with a standard rack.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105720714/room-to-shroom-area", "https://www.mountainproject.com/area/105720591/barker-dam-area"]}
- },
- "ca_top_rope_wall_2": {
-  "_expect": {"name": "Top Rope Wall", "region": "California"},
-  "blurb": "Top Rope Wall is a small slab in the Children's Forest cluster of cliffs near Keller Peak in the San Bernardino Mountains, at about 7,200 feet. All six routes are set up for top roping, with grades from 5.8 to 5.10, and the bolt and natural anchors at the top make it a handy place for beginners, families or anyone teaching rope skills. The slab also offers some highball solos. It gets hot when the sun is on it, so pick your time of day. It is the first rock on your right down a drainage past Preschool Rock.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105971537/top-rope-wall", "https://www.mountainproject.com/area/105971525/childrens-forest"]}
- },
- "ca_resaquita_wall": {
-  "_expect": {"name": "Resaquita Wall", "region": "California"},
-  "blurb": "Resaquita Wall sits at the far west end of the Children's Forest cliffs near Keller Peak in the San Bernardino Mountains. It is an east-facing wall of red and black rock with some overhanging sections, holding five sport routes and a trad crack, from 5.8 up to 5.12. The climbing is pumpy and based on horizontal features, on grainy rock with good friction. Because few people climb here, some lines are dirty, with lichen and foliage, so expect to brush a bit. It is a longer walk than the other nearby crags, but gives you a bit of solitude and some of the harder lines in the area.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106030648/resaquita-wall?print=1", "https://www.mountainproject.com/area/105971525/childrens-forest"]}
- },
- "ca_round_rock": {
-  "_expect": {"name": "Round Rock", "region": "California"},
-  "blurb": "Round Rock is a single hidden boulder among trees just northeast of the Dog Pile Boulder, in the Santee Boulders of southern San Diego County. It has six problems, and its best-known feature is a very short diagonal crack high on the east face. Its long face points toward the Dog Pile formation. Because it is tucked away from the main hillside collection, it tends to be a side trip while working the Dog Pile Area, with the main trail from Mast Road leading up toward that western hillside. Bring a pad and expect short, bouldery climbing.",
-  "review": {"sources": ["https://www.mountainproject.com/area/117022857/round-rock", "https://www.mountainproject.com/area/105928220/dog-pile-area"]}
- },
- "_skipped": {
-  "ca_roadside_boulder_3": "Own page has only a one-line description (short boulder, easy to moderate problems); too thin to write."
- }
+  "ca_st_valentine_s_slab": {
+    "_expect": {
+      "name": "St. Valentine's Slab",
+      "region": "California"
+    },
+    "blurb": "St. Valentine's Slab is an east-facing slab in Pine Creek Canyon, in the Bishop area of the Eastern Sierra. It has six routes, four bolted and two trad, with grades running from 5.8 to 5.10. The climbing is technical face climbing on small edges rather than pure friction, in one or two pitches. Some lines are long enough that a 70 m rope is needed, and the trad routes take a small rack. Rock quality varies, from solid to rather poor. It sits below the larger buttresses higher in the canyon, at around 7,100 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118928133/st-valentines-slab",
+        "https://www.mountainproject.com/route/118932013/pine-creek-moss-acre"
+      ]
+    }
+  },
+  "ca_raven_rocks_south": {
+    "_expect": {
+      "name": "Raven Rocks South",
+      "region": "California"
+    },
+    "blurb": "Raven Rocks South is a small sport crag on the south side of the Raven Rocks formation in the high desert near Barstow, at roughly 3,800 feet. It has six bolted routes, from 5.7 up through the low 5.11s. The wall faces south and has a flat spot at its base for belaying. It sits beside the other Raven Rocks walls.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105898387/raven-rocks-south",
+        "https://www.mountainproject.com/area/107177956"
+      ]
+    }
+  },
+  "ca_roachclip_rocks": {
+    "_expect": {
+      "name": "Roachclip Rocks",
+      "region": "California"
+    },
+    "blurb": "Roachclip Rocks is a small outcrop with two summits on a low hilltop in the Luna Boulders section of the Juniper Flats area, on the north side of the San Bernardino Mountains. Most of the routes are short bolted lines, with one trad climb, and the grades range from 5.7 to 5.11. The main face looks east. A few boulder problems sit on the lower eastern slope. It is a quick visit after a short walk from the dirt road, and works well as an add-on to the scattered boulders nearby rather than a full-day destination.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108006187/roachclip-rocks",
+        "https://www.mountainproject.com/route/108015761/roachclip-right"
+      ]
+    }
+  },
+  "ca_room_to_shroom_area": {
+    "_expect": {
+      "name": "Room To Shroom Area",
+      "region": "California"
+    },
+    "blurb": "Room To Shroom Area is a compact formation in the Barker Dam area of central Joshua Tree National Park, around 4,400 feet. Six routes live here: three trad lines, two top-rope problems and one bolted line, graded from 5.9 to 5.11. The namesake line is a hand crack, and a bolted anchor on the sport line lets you get down on one rope. The rock is hidden from the main trail until you look back at it, and the walk passes the dam, a wash and a short scramble to the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105720714/room-to-shroom-area",
+        "https://www.mountainproject.com/area/105720591/barker-dam-area"
+      ]
+    }
+  },
+  "ca_top_rope_wall_2": {
+    "_expect": {
+      "name": "Top Rope Wall",
+      "region": "California"
+    },
+    "blurb": "Top Rope Wall is a small slab in the Children's Forest cluster of cliffs near Keller Peak in the San Bernardino Mountains, at about 7,200 feet. All six routes are set up for top roping, with grades from 5.8 to 5.10, with bolt and natural anchors at the top. The slab also offers some highball solos. It gets hot when the sun is on it. It is the first rock on your right down a drainage past Preschool Rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105971537/top-rope-wall",
+        "https://www.mountainproject.com/area/105971525/childrens-forest"
+      ]
+    }
+  },
+  "ca_resaquita_wall": {
+    "_expect": {
+      "name": "Resaquita Wall",
+      "region": "California"
+    },
+    "blurb": "Resaquita Wall sits at the far west end of the Children's Forest cliffs near Keller Peak in the San Bernardino Mountains. It is an east-facing wall of red and black rock with some overhanging sections, holding five sport routes and a trad crack, from 5.8 up to 5.12. The climbing is based on horizontal features, on grainy rock. Because few people climb here, some lines are dirty, with lichen and foliage. It is a longer walk than the other nearby crags, and has some of the harder lines in the area.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106030648/resaquita-wall?print=1",
+        "https://www.mountainproject.com/area/105971525/childrens-forest"
+      ]
+    }
+  },
+  "ca_round_rock": {
+    "_expect": {
+      "name": "Round Rock",
+      "region": "California"
+    },
+    "blurb": "Round Rock is a single hidden boulder among trees just northeast of the Dog Pile Boulder, in the Santee Boulders of southern San Diego County. It has six problems, and it has a very short diagonal crack high on the east face. Its long face points toward the Dog Pile formation. Because it is tucked away from the main hillside collection, it lies near the Dog Pile Area, with the main trail from Mast Road leading up toward that western hillside.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117022857/round-rock",
+        "https://www.mountainproject.com/area/105928220/dog-pile-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_roadside_boulder_3": "Own page has only a one-line description (short boulder, easy to moderate problems); too thin to write."
+  }
 }

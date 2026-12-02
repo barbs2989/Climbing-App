@@ -1,36 +1,84 @@
 {
- "ca_fortress_the_5": {
-  "_expect": { "name": "Fortress, The", "region": "California" },
-  "blurb": "A small formation inside Valley of the Moon, down in the far southern reaches of San Diego County, and among the first outcrops you meet on entering the valley. It holds six routes: three bolted sport lines and three trad lines, running from 5.10 up to a single 5.12. The wall faces north and sees few visitors, so expect a quiet, out-of-the-way feel, and some of the stone is loose, so move carefully and wear a helmet. A good stop for a climber already camped in the valley who wants something uncrowded.",
-  "review": { "sources": ["https://www.mountainproject.com/area/114030157/the-fortress", "https://www.summitpost.org/valley-of-the-moon/496874"] }
- },
- "ca_houser_gully": {
-  "_expect": { "name": "Houser Gully", "region": "California" },
-  "blurb": "A hidden slot in the Real Hidden Valley section of Joshua Tree, tucked beside Dodo Buttress and close to Houser Buttress. Most of its six routes are trad, with one top-rope line; difficulty is mostly 5.10, with a single easy 5.7 and one 5.12. Cracks are the main event, and the rock quality is praised. Very few parties come here, partly because reaching the base takes a bushwhack through boulders, then a scramble up a gully and a squeeze through a narrow slot. Expect an adventurous, quiet outing rather than a quick roadside lap.",
-  "review": { "sources": ["https://summitpost.org/houser-gully-5-6-5-10d/1075456", "https://www.mountainproject.com/area/105720708/houser-buttress-area"] }
- },
- "ca_nazgul_wall": {
-  "_expect": { "name": "Nazgul Wall", "region": "California" },
-  "blurb": "The far-right, west-facing wall of Mariuolumne Dome in Tuolumne Meadows, Yosemite. Six trad routes here range from 5.7 up to 5.10, with several multi-pitch lines, mostly moderate in character and with some large roofs. Getting there takes a different route than the main face of the dome: go up the gully beside Drug Dome, or climb to the top of Medlicott Dome and walk left, which is the favored option. A good objective for a party comfortable with moderate crack and face climbing at roughly 9,800 feet.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105899928/nazgul-wall", "https://www.mountainproject.com/area/classics/105861265/mariuolumne-dome"] }
- },
- "ca_north_wall_3": {
-  "_expect": { "name": "North Wall", "region": "California" },
-  "blurb": "A blocky, rugged-looking section of Mariuolumne Dome at the head of the gully that leads up to the dome, in Tuolumne Meadows, Yosemite. All six routes are trad, from an easy 5.8 through a cluster of 5.10 cracks to a pair of 5.11 lines, laid out side by side along the wall. Walking in follows the same path as for the rest of the dome. It suits a party looking for sustained crack climbing in a high-country setting, with several of the lines well rated.",
-  "review": { "sources": ["https://mountainproject.com/area/106019156/north-wall?print=1", "https://www.mountainproject.com/area/classics/105861265/mariuolumne-dome"] }
- },
- "ca_guppie_wall": {
-  "_expect": { "name": "Guppie Wall", "region": "California" },
-  "blurb": "A short roadside cliff at Tenaya Lake in Yosemite's Tuolumne area, on the opposite side of the highway from the lake's parking lot and below a bigger wall called The Shark. Six routes, split evenly between sport and trad, with most at 5.10 and a single 5.11. The climbing is sparsely protected in places, and the lines are easy to set up as top-ropes, which makes it handy for a quick session. The wall is about 90 feet tall, and the way down is off to the right.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105874775/guppie-wall", "https://mountainproject.com/area/114395662/tenaya-lake-picnic-area"] }
- },
- "ca_naked_edge_boulder": {
-  "_expect": { "name": "Naked Edge Boulder", "region": "California" },
-  "blurb": "A big boulder beside the Zodiac in the Purple Stones North section of Topanga Canyon, in the Santa Monica Mountains near Los Angeles. Six problems and lines: four boulder problems from V1 up to V10, plus two top-rope lines at 5.11 and 5.12. The sandstone is clean and polished, with crimps and edges on a vertical north-northwest face. This is a spot for hard, dedicated sends rather than easy circuits, and the stone is soft enough that it needs a few dry days after rain.",
-  "review": { "sources": ["https://www.mountainproject.com/area/112930226/naked-edge-boulder", "https://www.mountainproject.com/area/106484294/purple-stones"] }
- },
- "_skipped": {
-  "ca_dinosaur_rock_northwest_face": "no fetched page about the northwest face itself; SummitPost describes whole Dinosaur Rock as west-facing, route page only",
-  "ca_north_east_nutsack": "no page found for it after several searches"
- }
+  "ca_fortress_the_5": {
+    "_expect": {
+      "name": "Fortress, The",
+      "region": "California"
+    },
+    "blurb": "A small formation inside Valley of the Moon, down in the far southern reaches of San Diego County, and among the first outcrops you meet on entering the valley. It holds six routes: three bolted sport lines and three trad lines, running from 5.10 up to a single 5.12. The wall faces north and sees few visitors, and some of the stone is loose.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114030157/the-fortress",
+        "https://www.summitpost.org/valley-of-the-moon/496874"
+      ]
+    }
+  },
+  "ca_houser_gully": {
+    "_expect": {
+      "name": "Houser Gully",
+      "region": "California"
+    },
+    "blurb": "A hidden slot in the Real Hidden Valley section of Joshua Tree, tucked beside Dodo Buttress and close to Houser Buttress. Most of its six routes are trad, with one top-rope line; difficulty is mostly 5.10, with a single easy 5.7 and one 5.12. Cracks are the main event. Very few parties come here, partly because reaching the base takes a bushwhack through boulders, then a scramble up a gully and a squeeze through a narrow slot.",
+    "review": {
+      "sources": [
+        "https://summitpost.org/houser-gully-5-6-5-10d/1075456",
+        "https://www.mountainproject.com/area/105720708/houser-buttress-area"
+      ]
+    }
+  },
+  "ca_nazgul_wall": {
+    "_expect": {
+      "name": "Nazgul Wall",
+      "region": "California"
+    },
+    "blurb": "The far-right, west-facing wall of Mariuolumne Dome in Tuolumne Meadows, Yosemite. Six trad routes here range from 5.7 up to 5.10, with several multi-pitch lines, mostly moderate in character and with some large roofs. Getting there takes a different route than the main face of the dome: go up the gully beside Drug Dome, or climb to the top of Medlicott Dome and walk left, which is the favored option. A good objective for a party comfortable with moderate crack and face climbing at roughly 9,800 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105899928/nazgul-wall",
+        "https://www.mountainproject.com/area/classics/105861265/mariuolumne-dome"
+      ]
+    }
+  },
+  "ca_north_wall_3": {
+    "_expect": {
+      "name": "North Wall",
+      "region": "California"
+    },
+    "blurb": "A blocky, rugged-looking section of Mariuolumne Dome at the head of the gully that leads up to the dome, in Tuolumne Meadows, Yosemite. All six routes are trad, from an easy 5.8 through a cluster of 5.10 cracks to a pair of 5.11 lines, laid out side by side along the wall. Walking in follows the same path as for the rest of the dome.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106019156/north-wall?print=1",
+        "https://www.mountainproject.com/area/classics/105861265/mariuolumne-dome"
+      ]
+    }
+  },
+  "ca_guppie_wall": {
+    "_expect": {
+      "name": "Guppie Wall",
+      "region": "California"
+    },
+    "blurb": "A short roadside cliff at Tenaya Lake in Yosemite's Tuolumne area, on the opposite side of the highway from the lake's parking lot and below a bigger wall called The Shark. Six routes, split evenly between sport and trad, with most at 5.10 and a single 5.11. The climbing is sparsely protected in places, and the lines are easy to set up as top-ropes. The wall is about 90 feet tall, and the way down is off to the right.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105874775/guppie-wall",
+        "https://mountainproject.com/area/114395662/tenaya-lake-picnic-area"
+      ]
+    }
+  },
+  "ca_naked_edge_boulder": {
+    "_expect": {
+      "name": "Naked Edge Boulder",
+      "region": "California"
+    },
+    "blurb": "A big boulder beside the Zodiac in the Purple Stones North section of Topanga Canyon, in the Santa Monica Mountains near Los Angeles. Six problems and lines: four boulder problems from V1 up to V10, plus two top-rope lines at 5.11 and 5.12. The sandstone is clean and polished, with crimps and edges on a vertical north-northwest face. This is a spot for hard, dedicated sends rather than easy circuits, and the stone is soft enough that it needs a few dry days after rain.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112930226/naked-edge-boulder",
+        "https://www.mountainproject.com/area/106484294/purple-stones"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_dinosaur_rock_northwest_face": "no fetched page about the northwest face itself; SummitPost describes whole Dinosaur Rock as west-facing, route page only",
+    "ca_north_east_nutsack": "no page found for it after several searches"
+  }
 }

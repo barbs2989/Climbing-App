@@ -1,34 +1,74 @@
 {
- "ca_picture_perfect_boulder": {
-  "_expect": {"name": "Picture Perfect Boulder", "region": "California"},
-  "blurb": "Picture Perfect Boulder is one block among the Stonehenge Boulders on the desert floor of Joshua Tree, roughly midway between the Cap Rock lot and Ryan Campground. It is a small boulder tucked in front of a much bigger one, easy to walk past, with a handful of problems. Most are gentle, from the easiest grade up to about V1, and the namesake line is the one people come for. Two harder sit-start problems around V5 demand the classic Joshua Tree habit of pulling on sloping holds. Expect a short stroll from the parking area, a good fit for a casual bouldering day.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106041286/picture-perfect-boulder", "https://www.mountainproject.com/area/106040729/stonehenge-boulders"]}
- },
- "ca_hensel_boulder": {
-  "_expect": {"name": "Hensel Boulder", "region": "California"},
-  "blurb": "Hensel Boulder is a slabby block beside the loop road in the Hidden Valley Campground area of Joshua Tree National Park, close to where cars pull in for Campsite 19. It has seven boulder problems on friendly slab, so it suits beginners and warm-ups well: two sit near the bottom of the scale, a couple more are V0 to V1, and a few push up to V3. The block is right at the roadside, which makes it an easy stop, and it sits beside Scatterbrain Boulder, home of a well-known harder line.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106223152/hensel-boulder", "https://www.mountainproject.com/area/106223119/scatterbrain-area"]}
- },
- "ca_lower_tokopah_dome": {
-  "_expect": {"name": "Lower Tokopah Dome", "region": "California"},
-  "blurb": "Lower Tokopah Dome rises in Tokopah Valley in Sequoia National Park, high in the Sierra, facing the Watchtower and set a little below Santa Cruz Dome. Its broad south face holds seven trad lines of about 550 to 700 feet, mostly multi-pitch and mostly from 5.8 up into the 5.11 range. Expect granodiorite slab, cracks, and big chicken-head climbing, plus a large chimney system cutting the southwest side. Few of the lines have been climbed to the summit. It is a committed day for confident parties, reached by a long hike from the valley road that often involves camping on the way in.",
-  "approach": "From the big Lodgepole lot, walk east along the road to a bridge, then follow the Twin Lakes trail north through the campground. After roughly 20 to 30 minutes, leave the trail and head east through forest, keeping near the ridge crest. The domes are a further quarter hour or so from the usual camp.",
-  "review": {"sources": ["https://www.mountainproject.com/area/109057316/lower-tokopah-dome", "https://www.mountainproject.com/area/114967111/tokopah-valley"]}
- },
- "ca_roshambo_ledge": {
-  "_expect": {"name": "Roshambo Ledge", "region": "California"},
-  "blurb": "Roshambo Ledge is a small section of the big east-facing Ramona Wall in the Poway crags, on the flank of Iron Mountain above Ramona. There are seven routes, mixing trad, sport and one top-rope, running from about 5.7 to 5.10. Most of the lines start from a wide ledge reached by easy fourth-class scrambling, and the wall is best known for a two-pitch 5.10a trad route. The wall faces east, which suits warm days, though it still means a sweaty hike in. Carry a few cams, since even bolted lines can want some gear.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106346803/roshambo-ledge", "https://www.mountainproject.com/v/106914055"]}
- },
- "ca_knob_wall": {
-  "_expect": {"name": "Knob Wall", "region": "California"},
-  "blurb": "Knob Wall is a granite face on the west side of Belvedere Heights, on the slopes of Box Springs Mountain behind UC Riverside. Big brown knobs poke from the rock, giving the wall its name. Seven lines cover a wide range: two gentle knob routes on the right suit beginners and easy warm-ups, while the steeper ground on the left offers sport and trad lines from about 5.9 up to 5.11 on small crimps, finishing on easy knobs. A bolted anchor serves each group, and the way down is an easy walk-off.",
-  "approach": "Follow the walk to the Main Wall left side, then continue southwest and pick up a faint trail that crosses the ridge heading west and drops down the north side to the base of the wall.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106100899/knob-wall", "https://mountainproject.com/area/122474589/belvedere-heights-west"]}
- },
- "_skipped": {
-  "ca_neowise_boulder_2": "Only page about Neowise Boulder places it in Desolation Wilderness near Lake Tahoe (38.88, -120.17), not at the input's Big Bear coordinates; no second page.",
-  "ca_lower_wash_boulder_2": "Parent Rattlesnake Canyon page fetched: it lists no Lower Wash Boulder 2 sub-area, and no other page about the boulder itself was found.",
-  "ca_main_ukraine_dome": "Parent pages fetched (guidebook listing only names Ukraine Dome as a bonus crag); no page with a description of Main Ukraine Dome itself exists."
- }
+  "ca_picture_perfect_boulder": {
+    "_expect": {
+      "name": "Picture Perfect Boulder",
+      "region": "California"
+    },
+    "blurb": "Picture Perfect Boulder is one block among the Stonehenge Boulders on the desert floor of Joshua Tree, roughly midway between the Cap Rock lot and Ryan Campground. It is a small boulder tucked in front of a much bigger one, easy to walk past, with a handful of problems. Most are gentle, from the easiest grade up to about V1. Two harder sit-start problems around V5 demand the classic Joshua Tree habit of pulling on sloping holds. The stroll from the parking area is short.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106041286/picture-perfect-boulder",
+        "https://www.mountainproject.com/area/106040729/stonehenge-boulders"
+      ]
+    }
+  },
+  "ca_hensel_boulder": {
+    "_expect": {
+      "name": "Hensel Boulder",
+      "region": "California"
+    },
+    "blurb": "Hensel Boulder is a slabby block beside the loop road in the Hidden Valley Campground area of Joshua Tree National Park, close to where cars pull in for Campsite 19. It has seven boulder problems on slab: two sit near the bottom of the scale, a couple more are V0 to V1, and a few push up to V3. The block is right at the roadside, and it sits beside Scatterbrain Boulder.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106223152/hensel-boulder",
+        "https://www.mountainproject.com/area/106223119/scatterbrain-area"
+      ]
+    }
+  },
+  "ca_lower_tokopah_dome": {
+    "_expect": {
+      "name": "Lower Tokopah Dome",
+      "region": "California"
+    },
+    "blurb": "Lower Tokopah Dome rises in Tokopah Valley in Sequoia National Park, high in the Sierra, facing the Watchtower and set a little below Santa Cruz Dome. Its broad south face holds seven trad lines of about 550 to 700 feet, mostly multi-pitch and mostly from 5.8 up into the 5.11 range. The climbing is granodiorite slab, cracks, and big chicken-head climbing, plus a large chimney system cutting the southwest side. Few of the lines have been climbed to the summit. It is reached by a long hike from the valley road that often involves camping on the way in.",
+    "approach": "From the big Lodgepole lot, walk east along the road to a bridge, then follow the Twin Lakes trail north through the campground. After roughly 20 to 30 minutes, leave the trail and head east through forest, keeping near the ridge crest. The domes are a further quarter hour or so from the usual camp.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109057316/lower-tokopah-dome",
+        "https://www.mountainproject.com/area/114967111/tokopah-valley"
+      ]
+    }
+  },
+  "ca_roshambo_ledge": {
+    "_expect": {
+      "name": "Roshambo Ledge",
+      "region": "California"
+    },
+    "blurb": "Roshambo Ledge is a small section of the big east-facing Ramona Wall in the Poway crags, on the flank of Iron Mountain above Ramona. There are seven routes, mixing trad, sport and one top-rope, running from about 5.7 to 5.10. Most of the lines start from a wide ledge reached by easy fourth-class scrambling, and the wall has a two-pitch 5.10a trad route. The wall faces east.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106346803/roshambo-ledge",
+        "https://www.mountainproject.com/v/106914055"
+      ]
+    }
+  },
+  "ca_knob_wall": {
+    "_expect": {
+      "name": "Knob Wall",
+      "region": "California"
+    },
+    "blurb": "Knob Wall is a granite face on the west side of Belvedere Heights, on the slopes of Box Springs Mountain behind UC Riverside. Big brown knobs poke from the rock, giving the wall its name. Seven lines cover a wide range: two gentle knob routes are on the right, while the steeper ground on the left offers sport and trad lines from about 5.9 up to 5.11 on small crimps, finishing on easy knobs. A bolted anchor serves each group, and the way down is an easy walk-off.",
+    "approach": "Follow the walk to the Main Wall left side, then continue southwest and pick up a faint trail that crosses the ridge heading west and drops down the north side to the base of the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106100899/knob-wall",
+        "https://mountainproject.com/area/122474589/belvedere-heights-west"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_neowise_boulder_2": "Only page about Neowise Boulder places it in Desolation Wilderness near Lake Tahoe (38.88, -120.17), not at the input's Big Bear coordinates; no second page.",
+    "ca_lower_wash_boulder_2": "Parent Rattlesnake Canyon page fetched: it lists no Lower Wash Boulder 2 sub-area, and no other page about the boulder itself was found.",
+    "ca_main_ukraine_dome": "Parent pages fetched (guidebook listing only names Ukraine Dome as a bonus crag); no page with a description of Main Ukraine Dome itself exists."
+  }
 }

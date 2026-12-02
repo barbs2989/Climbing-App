@@ -1,43 +1,100 @@
 {
- "ca_solstice_wall": {
-  "_expect": { "name": "Solstice Wall", "region": "California" },
-  "blurb": "Solstice Wall is a southeast-facing trad wall in the Rock Creek drainage above Mammoth Lakes, at roughly 9,300 feet in the Eastern Sierra. It sits beside Granny Slab, and a big roof is the feature you spot first. There are seven routes, running from 5.8 up to the low 5.11 range, with a good cluster in the 5.11 band and a few easier lines, and several of them go in three pitches. Fixed anchors are stainless steel, and a rappel back to the ground makes for a quick descent. Expect a high-elevation, sun-catching granite wall rather than a quick roadside stop.",
-  "review": { "sources": ["https://www.mountainproject.com/area/117569955/solstice-wall", "https://www.mountainproject.com/route/117570191/vamoose"] }
- },
- "ca_south_dome": {
-  "_expect": { "name": "South Dome", "region": "California" },
-  "blurb": "South Dome is one of the larger formations at the South Park crag on the south side of Fairview Mountain, near Apple Valley in the High Desert. It holds seven routes, five bolted and two set up for top-roping, so it works for a short day without a big rack. Grades run from the easy 5.6 range into the low 5.10s, which suits a mix of beginners and climbers warming up. The formation stands low on the hill by the parking area, so walking in is trivial. South Park gets sun on many faces and shelter from wind, making cold winter days the pick.",
-  "review": { "sources": ["https://www.mountainproject.com/area/120026935/south-dome", "https://www.mountainproject.com/area/119893322/south-park"] }
- },
- "ca_south_park": {
-  "_expect": { "name": "South Park", "region": "California" },
-  "blurb": "South Park is a small monzogranite dome south of Movie Road in the southern Alabama Hills, outside Lone Pine in the Eastern Sierra. Seven routes cover the easier end of the scale, from about 5.6 to the low 5.10s, mostly bolted with one trad line and one that doubles as a top-rope. The walk from the car is short, around four minutes along the road. The south face is sunny with warm slab climbing, while the north side is steeper, shaded face climbing. It makes a handy add-on if you are climbing nearby domes.",
-  "review": { "sources": ["https://www.mountainproject.com/area/111921510/south-park", "https://www.mountainproject.com/area/119614804/alabama-hills-south"] }
- },
- "ca_stadium_the": {
-  "_expect": { "name": "Stadium, The", "region": "California" },
-  "blurb": "The Stadium is the largest and highest formation in the Leisure World group, on the hillside above Rattlesnake Wash in the Indian Cove part of Joshua Tree National Park. It has seven bolted routes, from roughly 5.6 to 5.10, with most in the moderate range, so it suits climbers building up to harder desert sport. The walk begins from the Rattlesnake lot, follows the wash, then climbs a gully on the hillside and reaches the base through a notch and a narrow corridor near the top. Some steep gullies allow a more direct scramble. Faces include a north-facing section and a west-facing one.",
-  "review": { "sources": ["https://www.mountainproject.com/area/111247185/the-stadium", "https://www.mountainproject.com/v/106855930", "https://www.mountainproject.com/route/111247241/charmander"] }
- },
- "ca_sunshine_wall": {
-  "_expect": { "name": "Sunshine Wall", "region": "California" },
-  "blurb": "Sunshine Wall is a granite slab of about 100 feet tucked in the trees on the west side of Horseshoe Lake, at around 9,000 feet above Mammoth Lakes. It has seven bolted routes, mostly moderate, from 5.7 into the 5.10 range, and the rock is good. It is a short hike from the lake parking, under ten minutes, along the path beside the water. The wall catches plenty of sun until early afternoon, which is welcome at this elevation. Climbing here pairs well with the other crags around the lake basin, many of which face north.",
-  "review": { "sources": ["https://www.mountainproject.com/area/108331569/sunshine-wall", "https://www.mountainproject.com/v/108331560"] }
- },
- "ca_tiny_tots_rock": {
-  "_expect": { "name": "Tiny Tots Rock", "region": "California" },
-  "blurb": "Tiny Tots Rock is a small formation in the Lost Horse area of Joshua Tree National Park, just above Freeway Wall and reached from the Lost Horse Road pullouts. It holds routes of about 45 to 50 feet, mostly crack and face lines protected with a standard trad rack, plus a top-rope option and one mostly bolted line. Grades range from moderate 5.8 into the 5.11 range. The main face looks north-northeast, so shade comes easily, and the varnished rock is good quality. Descents are by walking off to the side or making a few short rappels from gear.",
-  "review": { "sources": ["https://summitpost.org/tiny-tots-rock-5-8-5-11c/1017999", "https://www.mountainproject.com/route/105723250/redacted"] }
- },
- "ca_untamed_rocks_the": {
-  "_expect": { "name": "Untamed Rocks, The", "region": "California" },
-  "blurb": "The Untamed Rocks are a handful of large blocks beside Highway 101 in Mendocino County, north of Squaw Rock and the Russian River near Cloverdale. The seven climbs split between three boulder problems, three sport routes and a single trad line, spanning easy to very hard boulder grades and sport lines at the upper end of the 5.10 and 5.12 range. It is a low-key roadside spot with a very short approach, best for a quick session rather than a full day. Sun exposure is not well described, and traffic noise is constant.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105734429/the-untamed-rocks", "https://www.mountainproject.com/area/105733986/frog-woman-cliff-area"] }
- },
- "_skipped": {
-  "ca_south_side": "no fetched page about the South Side crag itself; only the parent Pinnacle with a View page and a route page"
- },
- "_conflicts": {
-  "ca_untamed_rocks_the": "Stored rock is greywacke; https://www.mountainproject.com/area/105734429/the-untamed-rocks describes the blocks as schist. No rock named in blurb."
- }
+  "ca_solstice_wall": {
+    "_expect": {
+      "name": "Solstice Wall",
+      "region": "California"
+    },
+    "blurb": "Solstice Wall is a southeast-facing trad wall in the Rock Creek drainage above Mammoth Lakes, at roughly 9,300 feet in the Eastern Sierra. It sits beside Granny Slab, and a big roof is the feature you spot first. There are seven routes, running from 5.8 up to the low 5.11 range, with a cluster in the 5.11 band and a few easier lines, and several of them go in three pitches. Fixed anchors are stainless steel, and a rappel back to the ground is the descent.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117569955/solstice-wall",
+        "https://www.mountainproject.com/route/117570191/vamoose"
+      ]
+    }
+  },
+  "ca_south_dome": {
+    "_expect": {
+      "name": "South Dome",
+      "region": "California"
+    },
+    "blurb": "South Dome is one of the larger formations at the South Park crag on the south side of Fairview Mountain, near Apple Valley in the High Desert. It holds seven routes, five bolted and two set up for top-roping. Grades run from the easy 5.6 range into the low 5.10s. The formation stands low on the hill by the parking area, so walking in is trivial. South Park gets sun on many faces and shelter from wind.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120026935/south-dome",
+        "https://www.mountainproject.com/area/119893322/south-park"
+      ]
+    }
+  },
+  "ca_south_park": {
+    "_expect": {
+      "name": "South Park",
+      "region": "California"
+    },
+    "blurb": "South Park is a small monzogranite dome south of Movie Road in the southern Alabama Hills, outside Lone Pine in the Eastern Sierra. Seven routes cover the easier end of the scale, from about 5.6 to the low 5.10s, mostly bolted with one trad line and one that doubles as a top-rope. The walk from the car is short, around four minutes along the road. The south face is sunny with warm slab climbing, while the north side is steeper, shaded face climbing.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111921510/south-park",
+        "https://www.mountainproject.com/area/119614804/alabama-hills-south"
+      ]
+    }
+  },
+  "ca_stadium_the": {
+    "_expect": {
+      "name": "Stadium, The",
+      "region": "California"
+    },
+    "blurb": "The Stadium is the largest and highest formation in the Leisure World group, on the hillside above Rattlesnake Wash in the Indian Cove part of Joshua Tree National Park. It has seven bolted routes, from roughly 5.6 to 5.10, with most in the moderate range. The walk begins from the Rattlesnake lot, follows the wash, then climbs a gully on the hillside and reaches the base through a notch and a narrow corridor near the top. Some steep gullies allow a more direct scramble. Faces include a north-facing section and a west-facing one.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111247185/the-stadium",
+        "https://www.mountainproject.com/v/106855930",
+        "https://www.mountainproject.com/route/111247241/charmander"
+      ]
+    }
+  },
+  "ca_sunshine_wall": {
+    "_expect": {
+      "name": "Sunshine Wall",
+      "region": "California"
+    },
+    "blurb": "Sunshine Wall is a granite slab of about 100 feet tucked in the trees on the west side of Horseshoe Lake, at around 9,000 feet above Mammoth Lakes. It has seven bolted routes, mostly moderate, from 5.7 into the 5.10 range, and the rock is good. It is a short hike from the lake parking, under ten minutes, along the path beside the water. The wall catches plenty of sun until early afternoon, which is welcome at this elevation. Climbing here pairs well with the other crags around the lake basin, many of which face north.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108331569/sunshine-wall",
+        "https://www.mountainproject.com/v/108331560"
+      ]
+    }
+  },
+  "ca_tiny_tots_rock": {
+    "_expect": {
+      "name": "Tiny Tots Rock",
+      "region": "California"
+    },
+    "blurb": "Tiny Tots Rock is a small formation in the Lost Horse area of Joshua Tree National Park, just above Freeway Wall and reached from the Lost Horse Road pullouts. It holds routes of about 45 to 50 feet, mostly crack and face lines protected with a standard trad rack, plus a top-rope option and one mostly bolted line. Grades range from moderate 5.8 into the 5.11 range. The main face looks north-northeast, so shade comes easily. Descents are by walking off to the side or making a few short rappels from gear.",
+    "review": {
+      "sources": [
+        "https://summitpost.org/tiny-tots-rock-5-8-5-11c/1017999",
+        "https://www.mountainproject.com/route/105723250/redacted"
+      ]
+    }
+  },
+  "ca_untamed_rocks_the": {
+    "_expect": {
+      "name": "Untamed Rocks, The",
+      "region": "California"
+    },
+    "blurb": "The Untamed Rocks are a handful of large blocks beside Highway 101 in Mendocino County, north of Squaw Rock and the Russian River near Cloverdale. The seven climbs split between three boulder problems, three sport routes and a single trad line, spanning easy to very hard boulder grades and sport lines at the upper end of the 5.10 and 5.12 range. It is a low-key roadside spot with a very short approach, best for a quick session rather than a full day. Sun exposure is not well described, and traffic noise is constant.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734429/the-untamed-rocks",
+        "https://www.mountainproject.com/area/105733986/frog-woman-cliff-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_south_side": "no fetched page about the South Side crag itself; only the parent Pinnacle with a View page and a route page"
+  },
+  "_conflicts": {
+    "ca_untamed_rocks_the": "Stored rock is greywacke; https://www.mountainproject.com/area/105734429/the-untamed-rocks describes the blocks as schist. No rock named in blurb."
+  }
 }

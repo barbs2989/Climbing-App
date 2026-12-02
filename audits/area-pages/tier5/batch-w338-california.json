@@ -4,7 +4,7 @@
       "name": "Kidding Area",
       "region": "California"
     },
-    "blurb": "A small cliff in the Lower Gorge of the Owens River Gorge, near Bishop in the Eastern Sierra, at roughly 5,100 feet. It holds six routes, mostly bolted lines, plus one trad route and one top-rope. The grades lean easy to moderate: two 5.3 slabs that suit beginners and kids, then a handful of climbs from 5.6 up to 5.10. The bolted routes are well protected and include some steep, exposed pulling on pocketed rock. It sits uphill and to the left of the busier Diamondback wall, so it makes a quiet warm-up or a spot for a family group. The power plant road runs close to the gorge cliffs, which affects the atmosphere.",
+    "blurb": "A small cliff in the Lower Gorge of the Owens River Gorge, near Bishop in the Eastern Sierra, at roughly 5,100 feet. It holds six routes, mostly bolted lines, plus one trad route and one top-rope. The grades lean easy to moderate: two 5.3 slabs, then a handful of climbs from 5.6 up to 5.10. The bolted routes include some steep, exposed pulling on pocketed rock. It sits uphill and to the left of the Diamondback wall. The power plant road runs close to the gorge cliffs.",
     "approach": "Head uphill and left of the main Diamondback area. At the end of the downstream trail, cut left and follow a switchback path up a talus field to the cliff.",
     "review": {
       "sources": [
@@ -18,7 +18,7 @@
       "name": "Hollow Rock",
       "region": "California"
     },
-    "blurb": "One of five granite towers that make up Heller Rocks in Indian Wells Canyon, on the Eastern Sierra's southern end near the Mojave side. This small formation has six routes, almost all traditional lines with one top-rope problem. Grades stay modest, from fourth-class scrambling through 5.4 and 5.6 up to a couple of 5.8 and 5.9 pitches, so it suits newer leaders and those wanting short, easy cracks. Climbs wrap around every side of the tower. The wider Heller Rocks group is known for solid rock, and reaching it takes a long walk.",
+    "blurb": "One of five granite towers that make up Heller Rocks in Indian Wells Canyon, on the Eastern Sierra's southern end near the Mojave side. This small formation has six routes, almost all traditional lines with one top-rope problem. Grades stay modest, from fourth-class scrambling through 5.4 and 5.6 up to a couple of 5.8 and 5.9 pitches. Climbs wrap around every side of the tower. Reaching it takes a long walk.",
     "review": {
       "sources": [
         "https://www.mountainproject.com/area/108908337/hollow-rock",
@@ -31,7 +31,7 @@
       "name": "East Face",
       "region": "California"
     },
-    "blurb": "The east-facing side of the Skull, a large, fragmented but good-quality formation in the Lake Arrowhead pinnacles of the San Bernardino Mountains, at about 5,300 feet. Six routes here: four bolted and two trad. The spread is wide for so few climbs, with a pair of 5.7 trad lines and a 5.9 sport route at the friendlier end and a few sport climbs from 5.11 into the 5.12 range at the top. Slabby ground lies beneath the face. The walk from the south face goes right and uphill, then up some low slabs; the formation overall is about a quarter hour past The Butt.",
+    "blurb": "The east-facing side of the Skull, a large, fragmented formation in the Lake Arrowhead pinnacles of the San Bernardino Mountains, at about 5,300 feet. Six routes here: four bolted and two trad. The spread is wide for so few climbs, with a pair of 5.7 trad lines and a 5.9 sport route at the friendlier end and a few sport climbs from 5.11 into the 5.12 range at the top. Slabby ground lies beneath the face. The walk from the south face goes right and uphill, then up some low slabs; the formation overall is about a quarter hour past The Butt.",
     "review": {
       "sources": [
         "https://www.mountainproject.com/area/113796455/east-face",
@@ -44,7 +44,7 @@
       "name": "E.Z. Boulder",
       "region": "California"
     },
-    "blurb": "A single boulder in the Trailside Boulders group of the San Jacinto Mountains, at about 8,450 feet near the upper tram station. It stands around 18 feet tall with a good landing. Six problems cover mostly easy ground: three are scrambles at the very easy end, the rest run from V1 and V2 up to one hard mantle at V5. It sits roughly 50 meters to the right of the main trail, so the walk is short, and the neighbouring boulders in the same area make it a handy stop for a casual session.",
+    "blurb": "A single boulder in the Trailside Boulders group of the San Jacinto Mountains, at about 8,450 feet near the upper tram station. It stands around 18 feet tall with a good landing. Six problems cover mostly easy ground: three are scrambles at the very easy end, the rest run from V1 and V2 up to one hard mantle at V5. It sits roughly 50 meters to the right of the main trail, so the walk is short.",
     "review": {
       "sources": [
         "https://www.mountainproject.com/area/107204621/z-boulder",
@@ -53,19 +53,43 @@
     }
   },
   "ca_fort_apache": {
-    "_expect": {"name": "Fort Apache", "region": "California"},
-    "blurb": "A bolted cliff on the far side of Table Mountain near Jamestown in the Sierra foothills, at a low elevation of around 1,700 feet. Six sport routes, all at the harder end of moderate: one 5.9, then mostly 5.10 with a single 5.11. The stone is noticeably polished, so footholds that look good can feel slick, and the climbing is pumpy but stays easier than the front of the mountain. The wall catches sun around midday and sits in shade earlier and later. Expect poison oak and snakes on the way in, and a long uphill walk before the descent to the base.",
-    "review": {"sources": ["https://www.mountainproject.com/area/105734282/fort-apache", "https://mountainproject.com/route/105735263/spin-doctor"]}
+    "_expect": {
+      "name": "Fort Apache",
+      "region": "California"
+    },
+    "blurb": "A bolted cliff on the far side of Table Mountain near Jamestown in the Sierra foothills, at a low elevation of around 1,700 feet. Six sport routes, all at the harder end of moderate: one 5.9, then mostly 5.10 with a single 5.11. The stone is noticeably polished, so footholds that look good can feel slick, and the climbing is pumpy but stays easier than the front of the mountain. The wall catches sun around midday and sits in shade earlier and later. There are poison oak and snakes on the way in, and a long uphill walk before the descent to the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734282/fort-apache",
+        "https://mountainproject.com/route/105735263/spin-doctor"
+      ]
+    }
   },
   "ca_main_face_west": {
-    "_expect": {"name": "Main Face - West", "region": "California"},
+    "_expect": {
+      "name": "Main Face - West",
+      "region": "California"
+    },
     "blurb": "The west side of Main Face, one of the better formations in the Downtown section of Margheritaville in the Apple Valley climbing area of the High Desert, at about 3,750 feet. Six routes, five bolted and one trad, running from 5.8 up to a pair at 5.12. The style is steep slab and face climbing with a few cracks and technical corners. Most lines start after an easy five-minute scramble up blocks, while the ones on the right need no approach at all. Soft sand makes driving in tricky without four-wheel drive.",
-    "review": {"sources": ["https://mountainproject.com/area/200419385/main-face-west", "https://www.mountainproject.com/area/125659749/main-face"]}
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/200419385/main-face-west",
+        "https://www.mountainproject.com/area/125659749/main-face"
+      ]
+    }
   },
   "ca_north_mountain": {
-    "_expect": {"name": "North Mountain", "region": "California"},
+    "_expect": {
+      "name": "North Mountain",
+      "region": "California"
+    },
     "blurb": "A big cliff in Kings Canyon inside Sequoia and Kings Canyon National Park, at around 8,500 feet, with a very short walk from the road. It is a trad crag with six routes between 5.9 and 5.11, including long crack climbs of several pitches. A large gully divides the face; you scramble talus and big blocks to reach the buttress on its right side. The cracks come in every size, and the easier pitches can feel stiff for their grade because they demand many techniques.",
-    "review": {"sources": ["https://www.mountainproject.com/area/108551095/north-mountain", "https://mountainproject.com/route/108552396/nowhere-to-run"]}
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108551095/north-mountain",
+        "https://mountainproject.com/route/108552396/nowhere-to-run"
+      ]
+    }
   },
   "_skipped": {
     "ca_fractured_boulder": "own page unreadable (KAYA app is script-rendered); no second readable page"

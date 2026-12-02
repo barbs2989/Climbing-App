@@ -1,39 +1,87 @@
 {
- "ca_chimney_spire": {
-  "_expect": {"name": "Chimney Spire", "region": "California"},
-  "blurb": "Chimney Spire is the standout tower of the Chimney Rocks group in the southern Sierra, above the Giant Sequoia country. It is a free-standing spire with six trad lines, all between 5.9 and 5.11, with most sitting around 5.10. Several are multi-pitch crack climbs, and the tower is tall enough to feel like a real objective rather than a roadside crag. The walk in climbs a steep forested slope to a ridge, then drops to the notch beside the spire, so expect a bit of effort before you touch rock. Getting down means a series of rappels, and a single 60 metre rope reaches the ground.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107880594/chimney-spire", "https://summitpost.org/chimney-spire/152962"]}
- },
- "ca_cockscomb": {
-  "_expect": {"name": "Cockscomb", "region": "California"},
-  "blurb": "Cockscomb is a twin-summited tower on the Cathedral Range ridge in Tuolumne Meadows, between Unicorn Peak and Echo Ridge. It has six alpine and trad lines. Most are moderate, from a low fifth-class scramble up through the 5.4 to 5.7 range, with one harder face line near 5.10 and a Class 4 option. None of the ways up are a simple walk, and the summits are small, airy perches. It is rarely climbed alone; many parties tag it on the Cathedral traverse, linking it with neighbouring peaks. Reaching the base is a long day in high country.",
-  "review": {"sources": ["https://mountainproject.com/area/119296912/cockscomb", "https://en.wikipedia.org/wiki/Cockscomb_Peak"]}
- },
- "ca_gumdrop_the": {
-  "_expect": {"name": "Gumdrop, The", "region": "California"},
-  "blurb": "The Gumdrop is a small formation tucked behind the Candy Store in the Alabama Hills near Lone Pine, in the Eastern Sierra. It has six top-rope climbs, running from easy fifth class up to about 5.10, with a cluster at 5.7 and 5.9. The face is short, and you reach the anchors on top by scrambling up third-class boulders around the right side, so it suits a quick session or a beginner outing. The Candy Store beside it is a group of small, south-facing spires, which gives you plenty of extra short routes to try nearby.",
-  "review": {"sources": ["https://mountainproject.com/area/114207233/the-gumdrop", "https://mountainproject.com/area/107043884/the-candy-store"]}
- },
- "ca_light_rail_boulder": {
-  "_expect": {"name": "Light Rail Boulder", "region": "California"},
-  "blurb": "Light Rail Boulder is one of nine small boulders in the Valley of the Dolls, on Sugarloaf Mountain above Riverside in the Inland Empire. It has six problems, all at the very easy end, from VB up to about V0, so it suits beginners and warm-ups. The west face is the draw: a modest set of slab problems with a safe landing, easy to spot by the pale dike streaking across it. The north side has loose rock and poor landings, so stay off it. The walk in is around a quarter of an hour on a hillside trail, then a short cut across to the base.",
-  "review": {"sources": ["https://mountainproject.com/area/123547474/light-rail-boulder", "https://www.mountainproject.com/area/123535974/valley-of-the-dolls"]}
- },
- "ca_mountaineer_s_dome": {
-  "_expect": {"name": "Mountaineer's Dome", "region": "California"},
-  "blurb": "Mountaineer's Dome is a roadside formation beside Tenaya Lake in the Tuolumne Meadows area of Yosemite, and one of the quieter walls there. It has six trad routes, from 5.9 to 5.11, with four of them around 5.10, so it suits climbers comfortable on moderate to hard cracks and slabs. Several lines run to three or five pitches. From the lake parking lot it is a short stroll down the highway, well under five minutes, which makes it an easy half-day objective in a high-elevation setting.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106264801/mountaineers-dome", "https://mountainproject.com/area/114395662/tenaya-lake-picnic-area"]}
- },
- "ca_dry_school_drytooling": {
-  "_expect": {"name": "Dry School", "region": "California"},
-  "blurb": "Dry School is a short bolted crag near Gold Run, just off the I-80 corridor in the northern Sierra foothills, set up for dry tooling practice. The face is about 25 feet tall, so every line is a quick top-rope. It has six mixed lines graded from M2 to M5, with a few at the harder end, which makes it a handy place for beginners to learn tool placements and for others to train. The wall faces south, so it gets sun through the middle of the day and can be hot in summer, though trees shade the base.",
-  "review": {"sources": ["https://www.mountainproject.com/area/126396978/dry-school-drytooling", "https://www.mountainproject.com/route/126415288/sweathogs"]}
- },
- "_skipped": {
-  "ca_new_quahog": "no page found under that name after several searches",
-  "ca_not_the_summit_boulder": "no page found for it after several searches"
- },
- "_conflicts": {
-  "ca_dry_school_drytooling": "stored rock is phyllite; https://www.mountainproject.com/area/126396978/dry-school-drytooling calls it granite (single page, stored value left unchanged)"
- }
+  "ca_chimney_spire": {
+    "_expect": {
+      "name": "Chimney Spire",
+      "region": "California"
+    },
+    "blurb": "Chimney Spire is a tower of the Chimney Rocks group in the southern Sierra, above the Giant Sequoia country. It is a free-standing spire with six trad lines, all between 5.9 and 5.11, with most sitting around 5.10. Several are multi-pitch crack climbs. The walk in climbs a steep forested slope to a ridge, then drops to the notch beside the spire. Getting down means a series of rappels, and a single 60 metre rope reaches the ground.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107880594/chimney-spire",
+        "https://summitpost.org/chimney-spire/152962"
+      ]
+    }
+  },
+  "ca_cockscomb": {
+    "_expect": {
+      "name": "Cockscomb",
+      "region": "California"
+    },
+    "blurb": "Cockscomb is a twin-summited tower on the Cathedral Range ridge in Tuolumne Meadows, between Unicorn Peak and Echo Ridge. It has six alpine and trad lines. Most are moderate, from a low fifth-class scramble up through the 5.4 to 5.7 range, with one harder face line near 5.10 and a Class 4 option. None of the ways up are a simple walk, and the summits are small, airy perches. It is rarely climbed alone; many parties tag it on the Cathedral traverse, linking it with neighbouring peaks. Reaching the base is a long day in high country.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/119296912/cockscomb",
+        "https://en.wikipedia.org/wiki/Cockscomb_Peak"
+      ]
+    }
+  },
+  "ca_gumdrop_the": {
+    "_expect": {
+      "name": "Gumdrop, The",
+      "region": "California"
+    },
+    "blurb": "The Gumdrop is a small formation tucked behind the Candy Store in the Alabama Hills near Lone Pine, in the Eastern Sierra. It has six top-rope climbs, running from easy fifth class up to about 5.10, with a cluster at 5.7 and 5.9. The face is short, and you reach the anchors on top by scrambling up third-class boulders around the right side. The Candy Store beside it is a group of small, south-facing spires.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/114207233/the-gumdrop",
+        "https://mountainproject.com/area/107043884/the-candy-store"
+      ]
+    }
+  },
+  "ca_light_rail_boulder": {
+    "_expect": {
+      "name": "Light Rail Boulder",
+      "region": "California"
+    },
+    "blurb": "Light Rail Boulder is one of nine small boulders in the Valley of the Dolls, on Sugarloaf Mountain above Riverside in the Inland Empire. It has six problems, all at the very easy end, from VB up to about V0. The west face has a modest set of slab problems with a safe landing, easy to spot by the pale dike streaking across it. The north side has loose rock and poor landings. The walk in is around a quarter of an hour on a hillside trail, then a short cut across to the base.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/123547474/light-rail-boulder",
+        "https://www.mountainproject.com/area/123535974/valley-of-the-dolls"
+      ]
+    }
+  },
+  "ca_mountaineer_s_dome": {
+    "_expect": {
+      "name": "Mountaineer's Dome",
+      "region": "California"
+    },
+    "blurb": "Mountaineer's Dome is a roadside formation beside Tenaya Lake in the Tuolumne Meadows area of Yosemite. It has six trad routes, from 5.9 to 5.11, with four of them around 5.10. Several lines run to three or five pitches. From the lake parking lot it is a short stroll down the highway, well under five minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106264801/mountaineers-dome",
+        "https://mountainproject.com/area/114395662/tenaya-lake-picnic-area"
+      ]
+    }
+  },
+  "ca_dry_school_drytooling": {
+    "_expect": {
+      "name": "Dry School",
+      "region": "California"
+    },
+    "blurb": "Dry School is a short bolted crag near Gold Run, just off the I-80 corridor in the northern Sierra foothills, set up for dry tooling practice. The face is about 25 feet tall, so every line is a quick top-rope. It has six mixed lines graded from M2 to M5, with a few at the harder end. The wall faces south, so it gets sun through the middle of the day, though trees shade the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126396978/dry-school-drytooling",
+        "https://www.mountainproject.com/route/126415288/sweathogs"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_new_quahog": "no page found under that name after several searches",
+    "ca_not_the_summit_boulder": "no page found for it after several searches"
+  },
+  "_conflicts": {
+    "ca_dry_school_drytooling": "stored rock is phyllite; https://www.mountainproject.com/area/126396978/dry-school-drytooling calls it granite (single page, stored value left unchanged)"
+  }
 }

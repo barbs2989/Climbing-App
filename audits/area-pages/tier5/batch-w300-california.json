@@ -1,31 +1,111 @@
 {
- "ca_young_boulder": {"_expect": {"name": "Young Boulder", "region": "California"},
-  "blurb": "Young Boulder is a small block high in the San Jacinto Mountains, up the Shangri-La Valley in the West Rim part of the Tramway bouldering zone, at roughly 8,500 feet. Seven problems sit on it, running from a nearly walk-up V-easy through the middle grades to a single V6 that is the standout. The rock is solid with generally good landings, and the holds tend to be small and sharp. The steep west face is easy to pick out by its parallel dark streaks. Reach it by walking up the valley until the ground flattens out.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107176754/young-boulder", "https://www.mountainproject.com/v/the-west-rim/107176633"]}},
- "ca_wailing_wall_the": {"_expect": {"name": "Wailing Wall, The", "region": "California"},
-  "blurb": "The Wailing Wall is a tall, narrow west-facing fin in Real Hidden Valley, Joshua Tree National Park. Seven routes, mostly trad with one top-rope line, cover everything from an easy 5.2 up to a single 5.11, though the bulk fall in the 5.10 range and protection can be thin, so a few lines are usually top-roped. It sees far less traffic than neighbouring formations, which suits climbers after some quiet. An easy ramp on the southeast side gives a simple way back down.",
-  "approach": "Follow the nature trail north past Hidden Tower for about 70 metres; the wall stands in a narrow gully off to the northwest.",
-  "aspect": "W",
-  "review": {"sources": ["https://www.mountainproject.com/area/105721530/the-wailing-wall", "https://summitpost.org/wailing-wall/733201"]}},
- "ca_warm_out_wall": {"_expect": {"name": "Warm Out Wall", "region": "California"},
-  "blurb": "Warm Out Wall is a short trailside cliff in the Upper Gorge of the Owens River Gorge, near Bishop in the Eastern Sierra. It stands right behind the trestles and holds seven sport routes, from one 5.8 through a handful of 5.10s to a couple of 5.11s, a few of them decent. The cliff faces east, so it picks up the morning sun. Its easy grades and short walk make it a handy place to loosen up before heading to the bigger lines at nearby Gorgeous Towers.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105892077/warm-out-wall", "https://www.mountainproject.com/area/105843291/upper-gorge"]}},
- "ca_mt_humphreys": {"_expect": {"name": "Mt. Humphreys", "region": "California"},
-  "blurb": "Mount Humphreys is a 13,900-foot High Sierra summit in the John Muir Wilderness, rising above Humphreys Basin and one of the range's emblem peaks. It is a committing, remote objective: the usual way in is a full day over Piute Pass from North Lake. Routes range from the class 4 southwest slope and northwest face, the easiest line, through 5.4 and 5.8 rock lines, to a steep snow and ice couloir on the northeast side. Most ascents come in summer, when weather is steadiest apart from afternoon thunderstorms, and winter attempts from the east are also made.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106499290/mt-humphreys", "https://www.summitpost.org/mount-humphreys/150440"]}},
- "ca_welcome_wall": {"_expect": {"name": "Welcome Wall", "region": "California"},
-  "blurb": "Welcome Wall is a big, richly featured cliff on Table Mountain off Highway 108 near Sonora Pass. It carries seven sport routes, all 5.10 or 5.11, so it suits climbers who already lead in that range rather than beginners. The rock looks loose but is solid. A crack-and-flake line up a shallow dihedral in the middle of the face is the easiest to spot. Expect a walk of about 20 to 25 minutes uphill over a talus field, and watch for poison oak on the approach and at the base.",
-  "review": {"sources": ["https://mountainproject.com/area/105734138/welcome-wall", "https://www.mountainproject.com/v/table-mountain/105733998"]}},
- "ca_wall_left_side_the": {"_expect": {"name": "Wall - Left Side, The", "region": "California"},
-  "blurb": "The left end of The Wall sits in Hidden Valley Campground in Joshua Tree National Park. Seven routes, five trad and two top-rope, run from an easy 5.8 to the low 5.11s, with four of them at 5.10. The 5.8 is the favourite and a good first lap. The face gets shade in the morning and sun later in the day. It is a short, easy stroll of about 5 to 10 minutes from the day-use lot under Intersection Rock or from the campground itself.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106045667/the-wall-left-side", "https://www.mountainproject.com/area/105720690/the-wall"]}},
- "ca_wall_of_biblical_fallacies": {"_expect": {"name": "Wall of Biblical Fallacies", "region": "California"},
-  "blurb": "This is a small wall among the formations of the Outback section of Hidden Valley, Joshua Tree National Park, tucked between Patagonia Pile and the Rollerball Formation. Seven routes face northeast and fall into shade by afternoon. Nearly all are hard trad lines in the 5.12 range, plus one 5.13 and a lone easy 5.4 for contrast; several carry runout or serious-fall warnings, so this is a place for strong, confident leaders. To reach it, follow a wash off the campground loop road and head northwest behind The Blob, then continue north until the neighbouring formations appear.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105816511/wall-of-biblical-fallacies", "https://www.mountainproject.com/area/105720597/the-outback"]}},
- "ca_slab_city_4": {"_expect": {"name": "Slab City", "region": "California"},
-  "blurb": "Slab City is a small cluster of slabs in the High Desert above Apple Valley, reached beyond Amaral Spring. Seven routes about 20 metres tall mix trad and sport, from 5.6 up to 5.10, so most of them suit leaders at moderate grades. The rock is solid, with plenty of patina and friction, and the wall catches morning sun before shade arrives in the afternoon. It is a quiet, remote spot with a long, trackless walk in.",
-  "approach": "Drive Chicago Road to where it turns too rough, near the green trees at the spring, then climb the gully behind the spring, bearing right where you can. The walls come into view after about 20 minutes.",
-  "approach_min": 45,
-  "review": {"sources": ["https://www.mountainproject.com/area/124890966/slab-city", "https://www.mountainproject.com/area/124202400/amaral-spring"]}},
- "_skipped": {}
+  "ca_young_boulder": {
+    "_expect": {
+      "name": "Young Boulder",
+      "region": "California"
+    },
+    "blurb": "Young Boulder is a small block high in the San Jacinto Mountains, up the Shangri-La Valley in the West Rim part of the Tramway bouldering zone, at roughly 8,500 feet. Seven problems sit on it, running from a nearly walk-up V-easy through the middle grades to a single V6. The rock is solid with generally good landings, and the holds tend to be small and sharp. The steep west face is easy to pick out by its parallel dark streaks. Reach it by walking up the valley until the ground flattens out.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107176754/young-boulder",
+        "https://www.mountainproject.com/v/the-west-rim/107176633"
+      ]
+    }
+  },
+  "ca_wailing_wall_the": {
+    "_expect": {
+      "name": "Wailing Wall, The",
+      "region": "California"
+    },
+    "blurb": "The Wailing Wall is a tall, narrow west-facing fin in Real Hidden Valley, Joshua Tree National Park. Seven routes, mostly trad with one top-rope line, cover everything from an easy 5.2 up to a single 5.11, though the bulk fall in the 5.10 range and protection can be thin, so a few lines are usually top-roped. It sees far less traffic than neighbouring formations. An easy ramp on the southeast side gives a simple way back down.",
+    "approach": "Follow the nature trail north past Hidden Tower for about 70 metres; the wall stands in a narrow gully off to the northwest.",
+    "aspect": "W",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105721530/the-wailing-wall",
+        "https://summitpost.org/wailing-wall/733201"
+      ]
+    }
+  },
+  "ca_warm_out_wall": {
+    "_expect": {
+      "name": "Warm Out Wall",
+      "region": "California"
+    },
+    "blurb": "Warm Out Wall is a short trailside cliff in the Upper Gorge of the Owens River Gorge, near Bishop in the Eastern Sierra. It stands right behind the trestles and holds seven sport routes, from one 5.8 through a handful of 5.10s to a couple of 5.11s. The cliff faces east, so it picks up the morning sun.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105892077/warm-out-wall",
+        "https://www.mountainproject.com/area/105843291/upper-gorge"
+      ]
+    }
+  },
+  "ca_mt_humphreys": {
+    "_expect": {
+      "name": "Mt. Humphreys",
+      "region": "California"
+    },
+    "blurb": "Mount Humphreys is a 13,900-foot High Sierra summit in the John Muir Wilderness, rising above Humphreys Basin and one of the range's emblem peaks. It is a committing, remote objective: the usual way in is a full day over Piute Pass from North Lake. Routes range from the class 4 southwest slope and northwest face, the easiest line, through 5.4 and 5.8 rock lines, to a steep snow and ice couloir on the northeast side. Most ascents come in summer, when weather is steadiest apart from afternoon thunderstorms, and winter attempts from the east are also made.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106499290/mt-humphreys",
+        "https://www.summitpost.org/mount-humphreys/150440"
+      ]
+    }
+  },
+  "ca_welcome_wall": {
+    "_expect": {
+      "name": "Welcome Wall",
+      "region": "California"
+    },
+    "blurb": "Welcome Wall is a big, richly featured cliff on Table Mountain off Highway 108 near Sonora Pass. It carries seven sport routes, all 5.10 or 5.11. The rock looks loose but is solid. A crack-and-flake line up a shallow dihedral in the middle of the face is the easiest to spot. The walk is about 20 to 25 minutes uphill over a talus field, and there is poison oak on the approach and at the base.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105734138/welcome-wall",
+        "https://www.mountainproject.com/v/table-mountain/105733998"
+      ]
+    }
+  },
+  "ca_wall_left_side_the": {
+    "_expect": {
+      "name": "Wall - Left Side, The",
+      "region": "California"
+    },
+    "blurb": "The left end of The Wall sits in Hidden Valley Campground in Joshua Tree National Park. Seven routes, five trad and two top-rope, run from an easy 5.8 to the low 5.11s, with four of them at 5.10. The 5.8 is the favourite and a good first lap. The face gets shade in the morning and sun later in the day. It is a short, easy stroll of about 5 to 10 minutes from the day-use lot under Intersection Rock or from the campground itself.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106045667/the-wall-left-side",
+        "https://www.mountainproject.com/area/105720690/the-wall"
+      ]
+    }
+  },
+  "ca_wall_of_biblical_fallacies": {
+    "_expect": {
+      "name": "Wall of Biblical Fallacies",
+      "region": "California"
+    },
+    "blurb": "This is a small wall among the formations of the Outback section of Hidden Valley, Joshua Tree National Park, tucked between Patagonia Pile and the Rollerball Formation. Seven routes face northeast and fall into shade by afternoon. Nearly all are hard trad lines in the 5.12 range, plus one 5.13 and a lone easy 5.4 for contrast; several carry runout or serious-fall warnings, so this is a place for strong, confident leaders. To reach it, follow a wash off the campground loop road and head northwest behind The Blob, then continue north until the neighbouring formations appear.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105816511/wall-of-biblical-fallacies",
+        "https://www.mountainproject.com/area/105720597/the-outback"
+      ]
+    }
+  },
+  "ca_slab_city_4": {
+    "_expect": {
+      "name": "Slab City",
+      "region": "California"
+    },
+    "blurb": "Slab City is a small cluster of slabs in the High Desert above Apple Valley, reached beyond Amaral Spring. Seven routes about 20 metres tall mix trad and sport, from 5.6 up to 5.10. The rock is solid, with plenty of patina and friction, and the wall catches morning sun before shade arrives in the afternoon. The walk in is long and trackless.",
+    "approach": "Drive Chicago Road to where it turns too rough, near the green trees at the spring, then climb the gully behind the spring, bearing right where you can. The walls come into view after about 20 minutes.",
+    "approach_min": 45,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124890966/slab-city",
+        "https://www.mountainproject.com/area/124202400/amaral-spring"
+      ]
+    }
+  },
+  "_skipped": {}
 }

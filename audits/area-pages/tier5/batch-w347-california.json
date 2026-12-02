@@ -1,43 +1,115 @@
 {
- "ca_fin_the_3": {
-  "_expect": {"name": "Fin, The", "region": "California"},
-  "blurb": "A small freestanding fin on the north slope of the San Bernardino Mountains, tucked just west of the Red Obelisk pinnacle. It holds six routes, four of them trad and two sport, with grades clustered around 5.9 to 5.10 and a single 5.11. A hand crack splits the fin's east side, and a slab line is the draw for anyone wanting something other than cracks. It is a quick stop rather than a full day: pair it with the Obelisk's sport lines next door. The last stretch of road is rough, so plan on a high-clearance vehicle.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119558762/the-fin", "https://www.mountainproject.com/area/119556100/red-obelisk-area"]}
- },
- "ca_patterson_right": {
-  "_expect": {"name": "Patterson Right", "region": "California"},
-  "blurb": "The right-hand side of Patterson Bluff, in the Sierra foothills east of Fresno off the Highway 168 corridor, beside a waterfall. It has six trad routes, two at 5.9 and the rest spread from 5.10 up to 5.12, in a mix of cracks, pillars and slab. The foothill setting is far too hot in summer, so aim for fall, winter or spring. Reaching the base means a steep, brushy approach, with poison oak a factor, so budget extra time and wear long pants. Expect a long drive in from Fresno on slow roads.",
-  "season_months": [10, 11, 12, 1, 2, 3, 4],
-  "review": {"sources": ["https://www.mountainproject.com/area/123764898/patterson-right", "https://southernsierraclimber.blogspot.com/2010"]}
- },
- "ca_north_pole": {
-  "_expect": {"name": "North Pole", "region": "California"},
-  "blurb": "A little cliff on the rocky Negropolis hillside in the Quail Springs part of Joshua Tree National Park, a short way up and across from City of the Dead. It has six routes, five trad and one top rope, all on the easy side: from low-angle fourth class up to about 5.8. Several are cracks and chimneys, which makes it a reasonable place for newer leaders or for sharing a rope with a mixed-ability group. Expect a short, mostly flat walk from the road with a bit of boulder hopping at the end.",
-  "review": {"sources": ["https://www.mountainproject.com/area/202219531/north-pole", "https://www.mountainproject.com/v/negropolis-hillside/105789303"]}
- },
- "ca_higher_ground_boulder": {
-  "_expect": {"name": "Higher Ground Boulder", "region": "California"},
-  "blurb": "A single small boulder in the Snow Summit group above Big Bear Lake, in the San Bernardino Mountains at close to 8,000 feet. Six problems are spread around its faces, all friendly: three are very easy, and the rest run from V0 to V2. Holds are knobby, and landings call for a pad. It suits beginners, kids and warm-ups, and works best as one stop among the other boulders along the same spur road toward Skyline Drive rather than a destination on its own.",
-  "review": {"sources": ["https://mountainproject.com/area/120895056/higher-ground-boulder", "https://www.mountainproject.com/route/120895192/off-the-grid"]}
- },
- "ca_dire_straits_rock": {
-  "_expect": {"name": "Dire Straits Rock", "region": "California"},
-  "blurb": "A blocky formation on the Sheep Pass side of Joshua Tree National Park, standing near Kid Rock and the Saddlehorn below the big Saddle Rocks slab. Its north face is shady and overhung, which is where most of the climbing sits, and a single easy crack on the south side doubles as the way up and down. Six routes in all, four trad and two top rope, mostly 5.10 to 5.12 with one very easy crack. A good pick for hard-crack practice when other walls are baking.",
-  "review": {"sources": ["https://www.mountainproject.com/v/106655645", "https://mountainproject.com/area/106239042/saddle-rocks-area"]}
- },
- "ca_no_nose_wall": {
-  "_expect": {"name": "No Nose Wall", "region": "California"},
-  "blurb": "A small wall on the southwest side of the Snickers formation in Joshua Tree National Park, a short distance left of Little Rock Candy Mountain, in the Echo Rock area. It has six routes, an even split of trad leads and top-rope laps, and every one sits in the 5.10 range. That makes it a tidy stop for someone working through a single grade rather than a place to chase variety. The walk from the nearest parking is brief.",
-  "review": {"sources": ["https://mountainproject.com/area/201720435/no-nose-wall", "https://www.mountainproject.com/area/106167752/snickers"]}
- },
- "ca_hoyt_s_crossing": {
-  "_expect": {"name": "Hoyt's Crossing", "region": "California"},
-  "blurb": "A scatter of granodiorite boulders above and below a river pool on the South Yuba River, in the 49 Crossing bouldering zone. There are six problems, running from V0 up to one around V6, with a couple in the V3 to V4 range. Some blocks have been cleaned and developed and others have not, and locals are still working the area, so go gently and expect rough edges. Best as a short session combined with the other Yuba boulders nearby.",
-  "review": {"sources": ["https://mountainproject.com/area/116140658/hoyts-crossing", "https://mountainproject.com/area/108509986/south-yuba-river-49-crossing"]}
- },
- "ca_pinecrest_lake_buttress": {
-  "_expect": {"name": "Pinecrest Lake Buttress", "region": "California"},
-  "blurb": "A granite buttress on the southeast side of Pinecrest Lake, in the Sonora Pass Highway 108 corridor, rising from near the water up several hundred feet. Six routes, half sport and half trad, at 5.8 and 5.10. The upper routes are short and several share anchors, and the lake views are the main reward. The approach starts from the east shore parking and follows a quieter trail behind the lakeside cabins, a gentler option than the busy shoreline path.",
-  "review": {"sources": ["https://mountainproject.com/area/120663147/pinecrest-lake-buttress", "https://www.mountainproject.com/area/117565899/pinecrest-lake"]}
- }
+  "ca_fin_the_3": {
+    "_expect": {
+      "name": "Fin, The",
+      "region": "California"
+    },
+    "blurb": "A small freestanding fin on the north slope of the San Bernardino Mountains, tucked just west of the Red Obelisk pinnacle. It holds six routes, four of them trad and two sport, with grades clustered around 5.9 to 5.10 and a single 5.11. A hand crack splits the fin's east side, and one line is a slab. The Obelisk's sport lines are next door. The last stretch of road is rough.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119558762/the-fin",
+        "https://www.mountainproject.com/area/119556100/red-obelisk-area"
+      ]
+    }
+  },
+  "ca_patterson_right": {
+    "_expect": {
+      "name": "Patterson Right",
+      "region": "California"
+    },
+    "blurb": "The right-hand side of Patterson Bluff, in the Sierra foothills east of Fresno off the Highway 168 corridor, beside a waterfall. It has six trad routes, two at 5.9 and the rest spread from 5.10 up to 5.12, in a mix of cracks, pillars and slab. Reaching the base means a steep, brushy approach, with poison oak a factor. The drive in from Fresno is long on slow roads.",
+    "season_months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123764898/patterson-right",
+        "https://southernsierraclimber.blogspot.com/2010"
+      ]
+    }
+  },
+  "ca_north_pole": {
+    "_expect": {
+      "name": "North Pole",
+      "region": "California"
+    },
+    "blurb": "A little cliff on the rocky Negropolis hillside in the Quail Springs part of Joshua Tree National Park, a short way up and across from City of the Dead. It has six routes, five trad and one top rope, all on the easy side: from low-angle fourth class up to about 5.8. Several are cracks and chimneys. The walk from the road is short and mostly flat, with a bit of boulder hopping at the end.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202219531/north-pole",
+        "https://www.mountainproject.com/v/negropolis-hillside/105789303"
+      ]
+    }
+  },
+  "ca_higher_ground_boulder": {
+    "_expect": {
+      "name": "Higher Ground Boulder",
+      "region": "California"
+    },
+    "blurb": "A single small boulder in the Snow Summit group above Big Bear Lake, in the San Bernardino Mountains at close to 8,000 feet. Six problems are spread around its faces: three are very easy, and the rest run from V0 to V2. Holds are knobby. It sits among the other boulders along the same spur road toward Skyline Drive.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/120895056/higher-ground-boulder",
+        "https://www.mountainproject.com/route/120895192/off-the-grid"
+      ]
+    }
+  },
+  "ca_dire_straits_rock": {
+    "_expect": {
+      "name": "Dire Straits Rock",
+      "region": "California"
+    },
+    "blurb": "A blocky formation on the Sheep Pass side of Joshua Tree National Park, standing near Kid Rock and the Saddlehorn below the big Saddle Rocks slab. Its north face is shady and overhung, which is where most of the climbing sits, and a single easy crack on the south side doubles as the way up and down. Six routes in all, four trad and two top rope, mostly 5.10 to 5.12 with one very easy crack. A good pick for hard-crack practice when other walls are baking.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/106655645",
+        "https://mountainproject.com/area/106239042/saddle-rocks-area"
+      ]
+    }
+  },
+  "ca_no_nose_wall": {
+    "_expect": {
+      "name": "No Nose Wall",
+      "region": "California"
+    },
+    "blurb": "A small wall on the southwest side of the Snickers formation in Joshua Tree National Park, a short distance left of Little Rock Candy Mountain, in the Echo Rock area. It has six routes, an even split of trad leads and top-rope laps, and every one sits in the 5.10 range. The walk from the nearest parking is brief.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/201720435/no-nose-wall",
+        "https://www.mountainproject.com/area/106167752/snickers"
+      ]
+    }
+  },
+  "ca_hoyt_s_crossing": {
+    "_expect": {
+      "name": "Hoyt's Crossing",
+      "region": "California"
+    },
+    "blurb": "A scatter of granodiorite boulders above and below a river pool on the South Yuba River, in the 49 Crossing bouldering zone. There are six problems, running from V0 up to one around V6, with a couple in the V3 to V4 range. Some blocks have been cleaned and developed and others have not, and locals are still working the area.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/116140658/hoyts-crossing",
+        "https://mountainproject.com/area/108509986/south-yuba-river-49-crossing"
+      ]
+    }
+  },
+  "ca_pinecrest_lake_buttress": {
+    "_expect": {
+      "name": "Pinecrest Lake Buttress",
+      "region": "California"
+    },
+    "blurb": "A granite buttress on the southeast side of Pinecrest Lake, in the Sonora Pass Highway 108 corridor, rising from near the water up several hundred feet. Six routes, half sport and half trad, at 5.8 and 5.10. The upper routes are short and several share anchors. The approach starts from the east shore parking and follows a trail behind the lakeside cabins.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/120663147/pinecrest-lake-buttress",
+        "https://www.mountainproject.com/area/117565899/pinecrest-lake"
+      ]
+    }
+  }
 }

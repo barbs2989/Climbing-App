@@ -1,44 +1,108 @@
 {
- "ca_citadel_boulder_the": {
-  "_expect": {"name": "Citadel Boulder, The", "region": "California"},
-  "blurb": "The Citadel is a chunky buttress of boulders perched on the east rim of the Happy Boulders canyon outside Bishop, a little southwest of the Cry Baby boulder. Six problems here are all on the easy end, with four at V0, one at V1 and one at V2, so it suits beginners, warm-ups and anyone climbing with a mixed group. The walk in follows a worn path from the Slight Inducement boulder up to the canyon lip. It is a quieter corner away from the famous blocks down on the canyon floor.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106996381/the-citadel-boulder", "https://www.mountainproject.com/area/106326745/sixty-foot-womanshadow-play-area"]}
- },
- "ca_butt_rock": {
-  "_expect": {"name": "Butt Rock", "region": "California"},
-  "blurb": "Butt Rock is a small outcrop inside Mount Diablo State Park, a stone's throw north of Boy Scout Rocks and only a couple of minutes down a path from the road. It has six routes, mostly top-rope lines plus a single bolted sport route, running from easy fifth class up to low 5.10. The sandstone gives slabby faces on the moderate side and steeper face and finger-crack lines elsewhere. Soft rock means long slings help for rigging anchors, and it should be left alone when wet. Expect a short, casual outing rather than a full day.",
-  "review": {"sources": ["https://mountainproject.com/area/108217307/butt-rock", "https://www.mountainproject.com/area/105733896/mount-diablo-state-park"]}
- },
- "ca_crossroads_boulder": {
-  "_expect": {"name": "Crossroads Boulder", "region": "California"},
-  "blurb": "Crossroads is the first block you meet at the Bridalveil boulders in Yosemite Valley, standing alone in the trees across the road from the Bridalveil Fall parking lot. It holds six problems that stretch from beginner-level V0 up to a pair of V6 lines, with a couple of mid-grade problems in between. The walk from the car is very short, which makes it a handy stop for a quick session or a warm-up before the harder blocks further along.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112517136/crossroads-boulder", "https://mountainproject.com/area/106418470/bridalveil-boulders"]}
- },
- "ca_demon_dome": {
-  "_expect": {"name": "Demon Dome", "region": "California"},
-  "blurb": "Demon Dome is a trad-only formation in the Kern River country of the southern Sierra, near the better-known Needles and often visited alongside Voodoo Dome. Its six routes sit mostly around 5.8, topping out in the low 5.10 range, and the stone is solid and clean. The approach is short but steep, leaving the road area near the cattle guard and following cairns upward, with a walk that can take well beyond half an hour. It sees far fewer people than the Needles, so it works as a quieter alternative for a competent trad party.",
-  "review": {"sources": ["https://mountainproject.com/area/108953617/demon-dome", "https://kernriversierra.com/climb/The_Needles.html"]}
- },
- "ca_dusy_dome": {
-  "_expect": {"name": "Dusy Dome", "region": "California"},
-  "blurb": "Dusy Dome is a seldom-visited dome tucked behind and to the right of Penstemon Dome in the Courtright Reservoir climbing district, high in the western Sierra above Fresno. Six trad lines are there, ranging from around 5.7 up to 5.10, with half of them in the 5.10 range. Getting to the base means picking a way past Penstemon, then following a faint trail and cairns beneath the brush line, so route-finding and some bushwhacking are part of the day. Expect solitude, since most visitors to the reservoir head for other formations.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108326951/dusy-dome", "https://www.mountainproject.com/area/106032767/courtright-reservoir"]}
- },
- "ca_wild_wild_western_pinnacles_aka_orange_rocks_routes": {
-  "_expect": {"name": "Wild, Wild Western Pinnacles Routes", "region": "California"},
-  "blurb": "A small tower of hard, clean rock beside the summit trail above San Luis Obispo, also called Orange Rocks. There are six routes: three bolted sport lines, a couple that work well as top ropes, and one trad line. Most grades fall in the 5.10 range, with one 5.11. The stone has a gritty texture like Joshua Tree, the bolts are well placed, and the tower catches sun most of the day and dries fast after showers. Views stretch over town and Cerro San Luis. It is a short walk past the Cracked Wall, so it fits a quick afternoon session.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105737175/wild-wild-western-pinnacles-aka-orange-rocks", "https://www.mountainproject.com/area/125389330/wild-wild-western-pinnacles"]}
- },
- "ca_chouinards_2": {
-  "_expect": {"name": "Chouinards", "region": "California"},
-  "blurb": "Chouinards is a small ice crag in Lee Vining Canyon, off the Tioga Road west of Lee Vining in the eastern Sierra. It has six ice and mixed lines from WI2 through WI4, and it is known for the most dependable water ice in the state. That reliability draws company: on a good day up to eight ropes can hang from the top anchors. The anchors are high, so long ropes help for top-roping, and in lean years the anchors may need extending. The way up passes the narrows and continues uphill, and you descend by walking off to the right.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105973584/chouinards", "https://mountainproject.com/area/109223681/lee-vining-canyon-tioga-road"]}
- },
- "ca_cormorant_rock": {
-  "_expect": {"name": "Cormorant Rock", "region": "California"},
-  "blurb": "Cormorant Rock is the star attraction at Dry Lagoon on the Northwest California coast: a free-standing sandstone stack about 30 feet high, reached by a walk of roughly 450 yards south from the parking area. Six lines go up it, mostly boulder problems from V0 into the V4 range, plus one easy trad scramble line. The north and east sides are easy scrambles that double as descents, the south face has slabby, technical problems, and the surf-washed west face can only be reached at the lowest tides. Expect highball moves and sea air.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119374447/cormorant-rock", "https://www.mountainproject.com/area/119374418/cormorant-rock-and-awkward-turtle"]}
- },
- "_skipped": {},
- "_conflicts": {}
+  "ca_citadel_boulder_the": {
+    "_expect": {
+      "name": "Citadel Boulder, The",
+      "region": "California"
+    },
+    "blurb": "The Citadel is a chunky buttress of boulders perched on the east rim of the Happy Boulders canyon outside Bishop, a little southwest of the Cry Baby boulder. Six problems here are all on the easy end, with four at V0, one at V1 and one at V2. The walk in follows a worn path from the Slight Inducement boulder up to the canyon lip.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106996381/the-citadel-boulder",
+        "https://www.mountainproject.com/area/106326745/sixty-foot-womanshadow-play-area"
+      ]
+    }
+  },
+  "ca_butt_rock": {
+    "_expect": {
+      "name": "Butt Rock",
+      "region": "California"
+    },
+    "blurb": "Butt Rock is a small outcrop inside Mount Diablo State Park, a stone's throw north of Boy Scout Rocks and only a couple of minutes down a path from the road. It has six routes, mostly top-rope lines plus a single bolted sport route, running from easy fifth class up to low 5.10. The sandstone gives slabby faces on the moderate side and steeper face and finger-crack lines elsewhere. The rock is soft.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/108217307/butt-rock",
+        "https://www.mountainproject.com/area/105733896/mount-diablo-state-park"
+      ]
+    }
+  },
+  "ca_crossroads_boulder": {
+    "_expect": {
+      "name": "Crossroads Boulder",
+      "region": "California"
+    },
+    "blurb": "Crossroads is the first block you meet at the Bridalveil boulders in Yosemite Valley, standing alone in the trees across the road from the Bridalveil Fall parking lot. It holds six problems that stretch from V0 up to a pair of V6 lines, with a couple of mid-grade problems in between. The walk from the car is very short.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112517136/crossroads-boulder",
+        "https://mountainproject.com/area/106418470/bridalveil-boulders"
+      ]
+    }
+  },
+  "ca_demon_dome": {
+    "_expect": {
+      "name": "Demon Dome",
+      "region": "California"
+    },
+    "blurb": "Demon Dome is a trad-only formation in the Kern River country of the southern Sierra, near the better-known Needles and often visited alongside Voodoo Dome. Its six routes sit mostly around 5.8, topping out in the low 5.10 range, and the stone is solid and clean. The approach is short but steep, leaving the road area near the cattle guard and following cairns upward, with a walk that can take well beyond half an hour. It sees far fewer people than the Needles, so it works as a quieter alternative for a competent trad party.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/108953617/demon-dome",
+        "https://kernriversierra.com/climb/The_Needles.html"
+      ]
+    }
+  },
+  "ca_dusy_dome": {
+    "_expect": {
+      "name": "Dusy Dome",
+      "region": "California"
+    },
+    "blurb": "Dusy Dome is a dome tucked behind and to the right of Penstemon Dome in the Courtright Reservoir climbing district, high in the western Sierra above Fresno. Six trad lines are there, ranging from around 5.7 up to 5.10, with half of them in the 5.10 range. Getting to the base means picking a way past Penstemon, then following a faint trail and cairns beneath the brush line, so route-finding and some bushwhacking are part of the day.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108326951/dusy-dome",
+        "https://www.mountainproject.com/area/106032767/courtright-reservoir"
+      ]
+    }
+  },
+  "ca_wild_wild_western_pinnacles_aka_orange_rocks_routes": {
+    "_expect": {
+      "name": "Wild, Wild Western Pinnacles Routes",
+      "region": "California"
+    },
+    "blurb": "A small tower of hard, clean rock beside the summit trail above San Luis Obispo, also called Orange Rocks. There are six routes: three bolted sport lines, a couple that work well as top ropes, and one trad line. Most grades fall in the 5.10 range, with one 5.11. The stone has a gritty texture like Joshua Tree, and the tower catches sun most of the day and dries fast after showers. It is a short walk past the Cracked Wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105737175/wild-wild-western-pinnacles-aka-orange-rocks",
+        "https://www.mountainproject.com/area/125389330/wild-wild-western-pinnacles"
+      ]
+    }
+  },
+  "ca_chouinards_2": {
+    "_expect": {
+      "name": "Chouinards",
+      "region": "California"
+    },
+    "blurb": "Chouinards is a small ice crag in Lee Vining Canyon, off the Tioga Road west of Lee Vining in the eastern Sierra. It has six ice and mixed lines from WI2 through WI4, and it is known for the most dependable water ice in the state. That reliability draws company: on a good day up to eight ropes can hang from the top anchors. The anchors are high, so long ropes help for top-roping, and in lean years the anchors may need extending. The way up passes the narrows and continues uphill, and you descend by walking off to the right.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105973584/chouinards",
+        "https://mountainproject.com/area/109223681/lee-vining-canyon-tioga-road"
+      ]
+    }
+  },
+  "ca_cormorant_rock": {
+    "_expect": {
+      "name": "Cormorant Rock",
+      "region": "California"
+    },
+    "blurb": "Cormorant Rock is at Dry Lagoon on the Northwest California coast: a free-standing sandstone stack about 30 feet high, reached by a walk of roughly 450 yards south from the parking area. Six lines go up it, mostly boulder problems from V0 into the V4 range, plus one easy trad scramble line. The north and east sides are easy scrambles that double as descents, the south face has slabby, technical problems, and the surf-washed west face can only be reached at the lowest tides.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119374447/cormorant-rock",
+        "https://www.mountainproject.com/area/119374418/cormorant-rock-and-awkward-turtle"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {}
 }

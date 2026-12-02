@@ -1,40 +1,88 @@
 {
- "ca_ninja_turtle_boulder": {
-  "_expect": { "name": "Ninja Turtle Boulder", "region": "California" },
-  "blurb": "A single boulder inside Daley Ranch, a hiking and mountain-biking preserve in northern San Diego County, with views over the county toward the coast on clear days. Six problems cover it, all of them gentle: four around V0, one V1 and one V2. The problems are short, roughly ten feet, and some start from a low cave-like position with heel hooks to reach the top. Bring a pad and a spotter. It suits a quick session on easy to moderate problems rather than a destination day, and the hike in is part of the appeal.",
-  "review": { "sources": ["https://www.mountainproject.com/v/-master-splinter/108208205", "https://www.mountainproject.com/area/108208125/daley-ranch"] }
- },
- "ca_nook_the": {
-  "_expect": { "name": "Nook, The", "region": "California" },
-  "blurb": "A small cluster of boulders at Deer Creek Park in Rocklin, set above and to the right of the Pacific Street wall in a former quarry that is now a community park. There are six problems, mostly V0 and V1 with a single harder one around V3. They include a slab, a mantel and a short traverse, on stone that is decent rather than exceptional. Traffic noise from the nearby street is constant, but the park has a fair amount of shade and many landings are flat, which makes this an easy, low-commitment spot for a quick session near the Sacramento valley.",
-  "review": { "sources": ["https://www.mountainproject.com/v/the-nook/108490113", "https://www.mountainproject.com/area/107254240/rocklin-deer-creek-park"] }
- },
- "ca_no_hope_boulder": {
-  "_expect": { "name": "No Hope Boulder", "region": "California" },
-  "blurb": "A boulder in the Hartley Springs bouldering zone near June Lake in the Eastern Sierra, at about 8,200 feet among Jeffrey pines. The problems are on its west face, a short stroll past the Big Ballin' Boulder. Six problems range from very easy up to a single V7, with a couple of V1s and a V3 in between, so there are warm-ups as well as one hard line. The boulder is lower than its neighbour but still feels airy near the top, and the face gets morning shade. Landings are mostly flat pumice.",
-  "review": { "sources": ["https://www.mountainproject.com/area/108207918/no-hope-boulder", "https://www.mountainproject.com/area/108162038/hartley-springs"] }
- },
- "ca_norse_boulder": {
-  "_expect": { "name": "Norse Boulder", "region": "California" },
-  "blurb": "A small boulder on the south side of the Long Ship Area in the Druid Stones, part of the Bishop climbing region in the Eastern Sierra at about 6,150 feet. It is the first stop when you veer left off the approach path at the bouldering area. The northwest face holds six easy problems: three at the very easiest grade and three around V2, including sit-start versions of the slab and the corner problem. It works as a warm-up before heading on to the bigger boulders, and you can walk off down the south slab.",
-  "review": { "sources": ["https://www.mountainproject.com/area/108538710/norse-boulder", "https://www.mountainproject.com/area/108538703/long-ship-area"] }
- },
- "ca_north_lump": {
-  "_expect": { "name": "North Lump", "region": "California" },
-  "blurb": "A small sport crag in Mount Diablo State Park in the East Bay, reached just beyond South Lump on the approach trail as part of the Wanna Get Away Crag. It has six bolted routes, four in the 5.10 range and two at 5.11, so it suits climbers who already lead 5.10. One route is a sixty-foot slab on the east face with a thin start and smeary sections, clipping glue-in bolts to a chain anchor. The elevation is around 1,850 feet; expect steady, technical face climbing rather than anything steep.",
-  "review": { "sources": ["https://www.mountainproject.com/area/111408381/north-lump", "https://www.mountainproject.com/route/111950494/happy-hour"] }
- },
- "ca_northwest_face": {
-  "_expect": { "name": "Northwest Face", "region": "California" },
-  "blurb": "A hard-leaning bouldering sector in the Hartley Springs zone near June Lake in the Eastern Sierra, at about 8,200 feet. It sits in the Road Boulder Area, and the northwest side of the Road boulder faces the bike trail on the walk in from the car. There are six problems, from V5 up through V6, V8 and V9 to a single V12, so it is a place for strong boulderers rather than beginners. A few fine mid-grade lines are here too, and the face stays shaded until late afternoon.",
-  "review": { "sources": ["https://www.mountainproject.com/area/118996203/northwest-face", "https://www.mountainproject.com/area/108162038/hartley-springs"] }
- },
- "_skipped": {
-  "ca_north_dakota_dome": "Only one fetched page names this dome; the Comic Book Area parent page does not list it and the sibling South Dakota Dome page is not about this crag.",
-  "ca_old_perve_cove": "The only page found about it is an adventure-collective page, which is not allowed; no second page names the crag."
- },
- "_conflicts": {
-  "ca_no_hope_boulder": "Stored rock is granodiorite, but https://www.mountainproject.com/area/108162038/hartley-springs describes Hartley Springs rock as volcanic tuff.",
-  "ca_northwest_face": "Stored rock is granodiorite, but https://www.mountainproject.com/area/108162038/hartley-springs describes Hartley Springs rock as volcanic tuff."
- }
+  "ca_ninja_turtle_boulder": {
+    "_expect": {
+      "name": "Ninja Turtle Boulder",
+      "region": "California"
+    },
+    "blurb": "A single boulder inside Daley Ranch, a hiking and mountain-biking preserve in northern San Diego County. Six problems cover it, all of them gentle: four around V0, one V1 and one V2. The problems are short, roughly ten feet, and some start from a low cave-like position with heel hooks to reach the top.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/-master-splinter/108208205",
+        "https://www.mountainproject.com/area/108208125/daley-ranch"
+      ]
+    }
+  },
+  "ca_nook_the": {
+    "_expect": {
+      "name": "Nook, The",
+      "region": "California"
+    },
+    "blurb": "A small cluster of boulders at Deer Creek Park in Rocklin, set above and to the right of the Pacific Street wall in a former quarry that is now a community park. There are six problems, mostly V0 and V1 with a single harder one around V3. They include a slab, a mantel and a short traverse, on stone that is decent rather than exceptional. Traffic noise from the nearby street is constant, but the park has a fair amount of shade and many landings are flat, which makes this an easy, low-commitment spot for a quick session near the Sacramento valley.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/the-nook/108490113",
+        "https://www.mountainproject.com/area/107254240/rocklin-deer-creek-park"
+      ]
+    }
+  },
+  "ca_no_hope_boulder": {
+    "_expect": {
+      "name": "No Hope Boulder",
+      "region": "California"
+    },
+    "blurb": "A boulder in the Hartley Springs bouldering zone near June Lake in the Eastern Sierra, at about 8,200 feet among Jeffrey pines. The problems are on its west face, a short stroll past the Big Ballin' Boulder. Six problems range from very easy up to a single V7, with a couple of V1s and a V3 in between, so there are warm-ups as well as one hard line. The boulder is lower than its neighbour but still feels airy near the top, and the face gets morning shade. Landings are mostly flat pumice.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108207918/no-hope-boulder",
+        "https://www.mountainproject.com/area/108162038/hartley-springs"
+      ]
+    }
+  },
+  "ca_norse_boulder": {
+    "_expect": {
+      "name": "Norse Boulder",
+      "region": "California"
+    },
+    "blurb": "A small boulder on the south side of the Long Ship Area in the Druid Stones, part of the Bishop climbing region in the Eastern Sierra at about 6,150 feet. It is the first stop when you veer left off the approach path at the bouldering area. The northwest face holds six easy problems: three at the very easiest grade and three around V2, including sit-start versions of the slab and the corner problem. It works as a warm-up before heading on to the bigger boulders, and you can walk off down the south slab.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108538710/norse-boulder",
+        "https://www.mountainproject.com/area/108538703/long-ship-area"
+      ]
+    }
+  },
+  "ca_north_lump": {
+    "_expect": {
+      "name": "North Lump",
+      "region": "California"
+    },
+    "blurb": "A small sport crag in Mount Diablo State Park in the East Bay, reached just beyond South Lump on the approach trail as part of the Wanna Get Away Crag. It has six bolted routes, four in the 5.10 range and two at 5.11. One route is a sixty-foot slab on the east face with a thin start and smeary sections, clipping glue-in bolts to a chain anchor. The elevation is around 1,850 feet; the face climbing is steady and technical rather than steep.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111408381/north-lump",
+        "https://www.mountainproject.com/route/111950494/happy-hour"
+      ]
+    }
+  },
+  "ca_northwest_face": {
+    "_expect": {
+      "name": "Northwest Face",
+      "region": "California"
+    },
+    "blurb": "A hard-leaning bouldering sector in the Hartley Springs zone near June Lake in the Eastern Sierra, at about 8,200 feet. It sits in the Road Boulder Area, and the northwest side of the Road boulder faces the bike trail on the walk in from the car. There are six problems, from V5 up through V6, V8 and V9 to a single V12. A few mid-grade lines are here too, and the face stays shaded until late afternoon.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118996203/northwest-face",
+        "https://www.mountainproject.com/area/108162038/hartley-springs"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_north_dakota_dome": "Only one fetched page names this dome; the Comic Book Area parent page does not list it and the sibling South Dakota Dome page is not about this crag.",
+    "ca_old_perve_cove": "The only page found about it is an adventure-collective page, which is not allowed; no second page names the crag."
+  },
+  "_conflicts": {
+    "ca_no_hope_boulder": "Stored rock is granodiorite, but https://www.mountainproject.com/area/108162038/hartley-springs describes Hartley Springs rock as volcanic tuff.",
+    "ca_northwest_face": "Stored rock is granodiorite, but https://www.mountainproject.com/area/108162038/hartley-springs describes Hartley Springs rock as volcanic tuff."
+  }
 }

@@ -1,36 +1,84 @@
 {
- "ca_tidbit_boulder": {
-  "_expect": {"name": "Tidbit Boulder", "region": "California"},
-  "blurb": "Tidbit Boulder is a single large block on Woodcrest Ridge in the Nut Tree area of the Northeast Bay, standing just east of Cattle Drive Rock. Its faces are very vertical, and it gets sun for most of the day. Seven problems cover a friendly spread: the easiest is around V0-, a cluster sits at V1 and V2, and the hardest are a V3 and the V4 traverse that gives the boulder its name. It suits a short session for climbers working through the lower and middle grades, and it combines well with the other boulders strung along the ridge trail.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108030298/tidbit-boulder", "https://www.mountainproject.com/area/120301665/woodcrest-ridge-boulders"]}
- },
- "ca_the_juice_shop": {
-  "_expect": {"name": "The Juice Shop", "region": "California"},
-  "blurb": "The Juice Shop is a small wall in the Vent 5 sea cliffs of Marin County, near Mickey's Beach. On the walk in, you pass beneath the cliff above, scramble down a few boulders, and find it on your left within a couple of hundred feet. Five of its seven routes are sport and two are trad, running from an easy 5.7 up to a 5.11 test piece, with most of the lines in the 5.9 to 5.10 range. Only a few independent lines share the wall, and the rock is cleaner here than on much of the neighbouring cliff, provided you stay on route.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121380009/the-juice-shop", "https://www.mountainproject.com/area/121379999/vent-5"]}
- },
- "ca_southeast_face": {
-  "_expect": {"name": "Southeast Face", "region": "California"},
-  "blurb": "Southeast Face is the steeper, harder side of Cragmont Park in Berkeley. The approach is about a minute of easy trail downhill from the street, past the restrooms, and the east-facing wall is ringed by trees, so shade lasts much of the day. Seven routes include four sport lines, two top ropes and one trad climb, with grades from 5.7 up to the low 5.12s and most falling between 5.9 and 5.11. It is a step up from the mellow slabs elsewhere in the park, so beginners will find the other sections friendlier. Weekends can be busy, with several parties setting up ropes.",
-  "review": {"sources": ["https://mountainproject.com/area/105734060/southeast-face", "https://www.mountainproject.com/area/105733893/cragmont-park"]}
- },
- "ca_presidential_boulder": {
-  "_expect": {"name": "Presidential Boulder", "region": "California"},
-  "blurb": "Presidential Boulder is a small bouldering spot in Yosemite Valley, in the forest not far from the road. Its centrepiece is a broad slab about thirty feet long and ten to fifteen feet high, covered in holds. Seven problems range from VB through V1, with a single harder cave problem around V3. That makes it a gentle place to start, or a quick stop for easy mileage; the Presidential Traverse and The Presidential are the most popular lines. The boulder sits just off the trail and is hard to spot until you are close.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106437923/presidential-boulder", "https://www.thetopo.com/crags/cathedral-boulders-yosemite/routelist/presidential-boulder"]}
- },
- "ca_warm_up_boulder_4": {
-  "_expect": {"name": "Warm Up Boulder", "region": "California"},
-  "blurb": "Warm Up Boulder is the largest cluster in Free For All Valley, below the Sierra Buttes crest in the Lost Sierra of Northeast California. Most of its seven problems are on an overhanging face with big incut holds, which explains the name. Grades run from VB up to a V5, with a pair of V1 and V3 problems in between, so there is something for most visitors. The valley sits in an alpine setting at around 5,800 feet. Find it by taking a short side trail to the left just below The Only Boulder, with a large tree standing close to the face.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106238545/warm-up-boulder", "https://www.mountainproject.com/area/106237585/free-for-all-valley"]}
- },
- "ca_s_tiny_pillars": {
-  "_expect": {"name": "Tiny Pillars", "region": "California"},
-  "blurb": "Tiny Pillars is a cluster of small pillars at Suicide Rock above Idyllwild, a little beyond the Sideshow Face. The routes are correspondingly short, and this is one of the few spots on a mostly traditional cliff where sport-style climbing turns up. There are six routes: four trad and two sport, from 5.7 to 5.11. Reach the base with a short scramble up from the trail, and get down by an easy scramble or downclimb. It makes a handy side trip for climbers already at Suicide Rock who want something quick and compact.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105794122/tiny-pillars", "https://www.mountainproject.com/area/105788036/suicide-rock"]}
- },
- "_skipped": {
-  "ca_road_closure_crag": "no page about this crag found after four searches (only highway news results); could not fetch two pages",
-  "ca_cisor_boulder": "no page about Cisor Boulder or Sapps Hill found after two searches; could not fetch two pages"
- }
+  "ca_tidbit_boulder": {
+    "_expect": {
+      "name": "Tidbit Boulder",
+      "region": "California"
+    },
+    "blurb": "Tidbit Boulder is a single large block on Woodcrest Ridge in the Nut Tree area of the Northeast Bay, standing just east of Cattle Drive Rock. Its faces are very vertical, and it gets sun for most of the day. Seven problems cover a spread: the easiest is around V0-, a cluster sits at V1 and V2, and the hardest are a V3 and the V4 traverse that gives the boulder its name. Other boulders are strung along the ridge trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108030298/tidbit-boulder",
+        "https://www.mountainproject.com/area/120301665/woodcrest-ridge-boulders"
+      ]
+    }
+  },
+  "ca_the_juice_shop": {
+    "_expect": {
+      "name": "The Juice Shop",
+      "region": "California"
+    },
+    "blurb": "The Juice Shop is a small wall in the Vent 5 sea cliffs of Marin County, near Mickey's Beach. On the walk in, you pass beneath the cliff above, scramble down a few boulders, and find it on your left within a couple of hundred feet. Five of its seven routes are sport and two are trad, running from an easy 5.7 up to a 5.11 test piece, with most of the lines in the 5.9 to 5.10 range. Only a few independent lines share the wall, and the rock is cleaner here than on much of the neighbouring cliff, provided you stay on route.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121380009/the-juice-shop",
+        "https://www.mountainproject.com/area/121379999/vent-5"
+      ]
+    }
+  },
+  "ca_southeast_face": {
+    "_expect": {
+      "name": "Southeast Face",
+      "region": "California"
+    },
+    "blurb": "Southeast Face is the steeper, harder side of Cragmont Park in Berkeley. The approach is about a minute of easy trail downhill from the street, past the restrooms, and the east-facing wall is ringed by trees, so shade lasts much of the day. Seven routes include four sport lines, two top ropes and one trad climb, with grades from 5.7 up to the low 5.12s and most falling between 5.9 and 5.11.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105734060/southeast-face",
+        "https://www.mountainproject.com/area/105733893/cragmont-park"
+      ]
+    }
+  },
+  "ca_presidential_boulder": {
+    "_expect": {
+      "name": "Presidential Boulder",
+      "region": "California"
+    },
+    "blurb": "Presidential Boulder is a small bouldering spot in Yosemite Valley, in the forest not far from the road. Its centrepiece is a broad slab about thirty feet long and ten to fifteen feet high, covered in holds. Seven problems range from VB through V1, with a single harder cave problem around V3. The boulder sits just off the trail and is hard to spot until you are close.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106437923/presidential-boulder",
+        "https://www.thetopo.com/crags/cathedral-boulders-yosemite/routelist/presidential-boulder"
+      ]
+    }
+  },
+  "ca_warm_up_boulder_4": {
+    "_expect": {
+      "name": "Warm Up Boulder",
+      "region": "California"
+    },
+    "blurb": "Warm Up Boulder is the largest cluster in Free For All Valley, below the Sierra Buttes crest in the Lost Sierra of Northeast California. Most of its seven problems are on an overhanging face with big incut holds, which explains the name. Grades run from VB up to a V5, with a pair of V1 and V3 problems in between, so there is something for most visitors. The valley sits in an alpine setting at around 5,800 feet. Find it by taking a short side trail to the left just below The Only Boulder, with a large tree standing close to the face.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106238545/warm-up-boulder",
+        "https://www.mountainproject.com/area/106237585/free-for-all-valley"
+      ]
+    }
+  },
+  "ca_s_tiny_pillars": {
+    "_expect": {
+      "name": "Tiny Pillars",
+      "region": "California"
+    },
+    "blurb": "Tiny Pillars is a cluster of small pillars at Suicide Rock above Idyllwild, a little beyond the Sideshow Face. The routes are correspondingly short, and this is one of the few spots on a mostly traditional cliff where sport-style climbing turns up. There are six routes: four trad and two sport, from 5.7 to 5.11. Reach the base with a short scramble up from the trail, and get down by an easy scramble or downclimb.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105794122/tiny-pillars",
+        "https://www.mountainproject.com/area/105788036/suicide-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_road_closure_crag": "no page about this crag found after four searches (only highway news results); could not fetch two pages",
+    "ca_cisor_boulder": "no page about Cisor Boulder or Sapps Hill found after two searches; could not fetch two pages"
+  }
 }

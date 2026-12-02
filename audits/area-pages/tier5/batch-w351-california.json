@@ -1,42 +1,106 @@
 {
- "ca_dollar_store_the": {
-  "_expect": {"name": "Dollar Store, The", "region": "California"},
-  "blurb": "The Dollar Store is a small low-angle wall in the Benches section of the Emeralds, off the Bowman Lake Road corridor near Lake Tahoe. It holds six routes, mostly bolted sport lines plus a single trad line, running from easy fifth class up through the low 5.10s and a few notches harder. It is known as a warm-up wall, and its mellow angle suits newer leaders. The wall sits in shade through the morning and picks up sun in the afternoon. The Benches as a whole dry out quickly and stay climbable most of the year, apart from wet or snowy spells in winter.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108284969/the-dollar-store", "https://www.mountainproject.com/area/109010471/the-benches"]}
- },
- "ca_meadow_boulders": {
-  "_expect": {"name": "Meadow Boulders", "region": "California"},
-  "blurb": "Meadow Boulders is a small cluster of boulders spread across a fairly flat meadow on Fairview Mountain, in the high desert near Apple Valley. There are six problems, all bouldering, with a wide spread from easy V0 and V1 up through a few V6s and one V8, so it suits climbers with a range of ability. The walk-in follows the canyon trail and the Middle Earth cutoff, then crests a set of switchbacks. The first boulder you meet has a hand crack up its middle. Bring pads and a spotter.",
-  "review": {"sources": ["https://www.mountainproject.com/area/200375360/meadow-boulders", "https://www.mountainproject.com/area/202433593/fairview-mountain-bouldering"]}
- },
- "ca_lil_rock": {
-  "_expect": {"name": "Lil' Rock", "region": "California"},
-  "blurb": "Lil' Rock is a small boulder on the hillside in Box Springs Mountain Reserve above Riverside, part of the Jorge's Slab group of boulders. It carries six problems, all at the very easy end of the scale: five at beginner level and one traverse around V0. The set includes an arete, a face, a prow and a slab, and the boulder rates better than it looks from a distance. It sits right beside the dirt road a short walk in, which makes it a quick stop for kids, first-timers or a warm-up before the neighbouring boulders. Some moss shows on the stone.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122376795/lil-rock", "https://www.mountainproject.com/area/122393204/jorges-slab-area"]}
- },
- "ca_dual_texture_boulder": {
-  "_expect": {"name": "Dual Texture Boulder", "region": "California"},
-  "blurb": "Dual Texture Boulder is a tall, rounded block in the Box Springs Mountain Reserve above Riverside, shaped a bit like a bowling pin from some angles. You reach it by walking uphill from Jorge's Slab, among the small circuit of boulders linked by donkey trails behind the hillside. It has six problems spread around its sides: four at beginner level, one V0 and one V1. The surface changes texture from one face to another, which gives the boulder its name. It makes an easy add-on to a session on the neighbouring slabs.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122376947/dual-texture-boulder", "https://www.mountainproject.com/area/122393204/jorges-slab-area"]}
- },
- "ca_leaning_tree_wall": {
-  "_expect": {"name": "Leaning Tree Wall", "region": "California"},
-  "blurb": "Leaning Tree Wall is the southernmost wall of the Rest Stop Cliffs on Donner Summit, at about 7,400 feet. It is short, but the granite is overhanging and high quality, and a tree leans against the steepest section. Six routes mix three trad cracks from 5.10 into the 5.11s with three bolted lines in the 5.12 to 5.13 range. The crack face points north and stays cool, while the overhanging face catches morning light, though big trees shade most of the wall. Most lines can be top-roped by walking around the left side. It sees few visitors.",
-  "review": {"sources": ["https://mountainproject.com/area/119013853/leaning-tree-wall", "https://mountainproject.com/area/119057005/rest-stop-cliffs"]}
- },
- "ca_lake_view_boulder": {
-  "_expect": {"name": "Lake View Boulder", "region": "California"},
-  "blurb": "Lake View Boulder sits on a hilltop just above the dam trail at Calavera Lake in northern San Diego County, with wide views from its top. It has six problems, mostly easy to moderate, including a beginner-level warm-up, a classic traverse around V0 and a one-off V5 crank, so it is a good choice for a casual session. It belongs to the Calavera Lake group of boulders, a short stroll from the trailhead along a paved path, and rattlesnakes have been seen there, so watch your step around the base.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108232307/lake-view-boulder", "https://mountainproject.com/area/107551431/calavera-lake"]}
- },
- "ca_gold_block": {
-  "_expect": {"name": "Gold Block", "region": "California"},
-  "blurb": "Gold Block is the first wall you meet on the walk in to Lost Eagle, a secluded crag on North Shuteye Ridge off Highway 41 at roughly 6,800 feet. It has six routes, a split of three sport and three trad, from 5.9 into the low 5.12s. The first lines are on the right side of the block. The trail drops to a creek and swimming hole, then follows cairns uphill for about twenty minutes through burned forest, so expect loose dirt and fallen logs and pay attention to the route markers.",
-  "review": {"sources": ["https://www.mountainproject.com/area/110905350/gold-block", "https://www.mountainproject.com/area/110905161/lost-eagle"]}
- },
- "ca_little_harbor_shark_harbor": {
-  "_expect": {"name": "Little Harbor/Shark Harbor", "region": "California"},
-  "blurb": "Little Harbor and Shark Harbor are sandy coves on the quiet windward side of Santa Catalina Island, where climbing is almost all bouldering very close to the ocean. There are six problems, mostly at beginner and V0 level with a couple of harder ones up to V3, on steep, overhanging stone with pockets, jugs and crimps. The rock is fairly solid, though it is a young area and holds can break, and the landings are decent. Low tide is the best time to climb. The beach also draws surfers and campers.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108332245/little-harborshark-harbor", "https://www.mountainproject.com/area/123136946/catalina-island"]}
- }
+  "ca_dollar_store_the": {
+    "_expect": {
+      "name": "Dollar Store, The",
+      "region": "California"
+    },
+    "blurb": "The Dollar Store is a small low-angle wall in the Benches section of the Emeralds, off the Bowman Lake Road corridor near Lake Tahoe. It holds six routes, mostly bolted sport lines plus a single trad line, running from easy fifth class up through the low 5.10s and a few notches harder. The wall sits in shade through the morning and picks up sun in the afternoon. The Benches as a whole dry out quickly and stay climbable most of the year, apart from wet or snowy spells in winter.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108284969/the-dollar-store",
+        "https://www.mountainproject.com/area/109010471/the-benches"
+      ]
+    }
+  },
+  "ca_meadow_boulders": {
+    "_expect": {
+      "name": "Meadow Boulders",
+      "region": "California"
+    },
+    "blurb": "Meadow Boulders is a small cluster of boulders spread across a fairly flat meadow on Fairview Mountain, in the high desert near Apple Valley. There are six problems, all bouldering, with a wide spread from easy V0 and V1 up through a few V6s and one V8. The walk-in follows the canyon trail and the Middle Earth cutoff, then crests a set of switchbacks. The first boulder you meet has a hand crack up its middle.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200375360/meadow-boulders",
+        "https://www.mountainproject.com/area/202433593/fairview-mountain-bouldering"
+      ]
+    }
+  },
+  "ca_lil_rock": {
+    "_expect": {
+      "name": "Lil' Rock",
+      "region": "California"
+    },
+    "blurb": "Lil' Rock is a small boulder on the hillside in Box Springs Mountain Reserve above Riverside, part of the Jorge's Slab group of boulders. It carries six problems, all at the very easy end of the scale: five at beginner level and one traverse around V0. The set includes an arete, a face, a prow and a slab. It sits right beside the dirt road a short walk in. Some moss shows on the stone.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122376795/lil-rock",
+        "https://www.mountainproject.com/area/122393204/jorges-slab-area"
+      ]
+    }
+  },
+  "ca_dual_texture_boulder": {
+    "_expect": {
+      "name": "Dual Texture Boulder",
+      "region": "California"
+    },
+    "blurb": "Dual Texture Boulder is a tall, rounded block in the Box Springs Mountain Reserve above Riverside, shaped a bit like a bowling pin from some angles. You reach it by walking uphill from Jorge's Slab, among the small circuit of boulders linked by donkey trails behind the hillside. It has six problems spread around its sides: four at beginner level, one V0 and one V1. The surface changes texture from one face to another, which gives the boulder its name.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122376947/dual-texture-boulder",
+        "https://www.mountainproject.com/area/122393204/jorges-slab-area"
+      ]
+    }
+  },
+  "ca_leaning_tree_wall": {
+    "_expect": {
+      "name": "Leaning Tree Wall",
+      "region": "California"
+    },
+    "blurb": "Leaning Tree Wall is the southernmost wall of the Rest Stop Cliffs on Donner Summit, at about 7,400 feet. It is short, but the granite is overhanging, and a tree leans against the steepest section. Six routes mix three trad cracks from 5.10 into the 5.11s with three bolted lines in the 5.12 to 5.13 range. The crack face points north and stays cool, while the overhanging face catches morning light, though big trees shade most of the wall. Most lines can be top-roped by walking around the left side.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/119013853/leaning-tree-wall",
+        "https://mountainproject.com/area/119057005/rest-stop-cliffs"
+      ]
+    }
+  },
+  "ca_lake_view_boulder": {
+    "_expect": {
+      "name": "Lake View Boulder",
+      "region": "California"
+    },
+    "blurb": "Lake View Boulder sits on a hilltop just above the dam trail at Calavera Lake in northern San Diego County, with wide views from its top. It has six problems, mostly easy to moderate, including a beginner-level warm-up, a traverse around V0 and a one-off V5 crank. It belongs to the Calavera Lake group of boulders, a short stroll from the trailhead along a paved path, and rattlesnakes have been seen there.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108232307/lake-view-boulder",
+        "https://mountainproject.com/area/107551431/calavera-lake"
+      ]
+    }
+  },
+  "ca_gold_block": {
+    "_expect": {
+      "name": "Gold Block",
+      "region": "California"
+    },
+    "blurb": "Gold Block is the first wall you meet on the walk in to Lost Eagle, a crag on North Shuteye Ridge off Highway 41 at roughly 6,800 feet. It has six routes, a split of three sport and three trad, from 5.9 into the low 5.12s. The first lines are on the right side of the block. The trail drops to a creek and swimming hole, then follows cairns uphill for about twenty minutes through burned forest, with loose dirt and fallen logs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110905350/gold-block",
+        "https://www.mountainproject.com/area/110905161/lost-eagle"
+      ]
+    }
+  },
+  "ca_little_harbor_shark_harbor": {
+    "_expect": {
+      "name": "Little Harbor/Shark Harbor",
+      "region": "California"
+    },
+    "blurb": "Little Harbor and Shark Harbor are sandy coves on the windward side of Santa Catalina Island, where climbing is almost all bouldering very close to the ocean. There are six problems, mostly at beginner and V0 level with a couple of harder ones up to V3, on steep, overhanging stone with pockets, jugs and crimps. The rock is fairly solid, though it is a young area and holds can break. The beach also draws surfers and campers.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108332245/little-harborshark-harbor",
+        "https://www.mountainproject.com/area/123136946/catalina-island"
+      ]
+    }
+  }
 }

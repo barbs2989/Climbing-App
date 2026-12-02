@@ -1,40 +1,96 @@
 {
- "ca_cowboy_crags": {
-  "_expect": {"name": "Cowboy Crags", "region": "California"},
-  "blurb": "Cowboy Crags is a quiet, little-visited cluster of formations high on the west side of Ryan Mountain in Joshua Tree National Park, above and a bit to the right of the big Saddle Rocks slab when seen from the road. There are six routes, five of them trad and one sport, running from easy fifth class up to low 5.11. The climbing is on the middle and upper formations, with a standout clean corner that gets a lot of praise and a wide view over the park. The walk in is steep and uphill, so expect solitude and a proper effort rather than a roadside crag.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105721473/cowboy-crags", "https://www.mountainproject.com/area/106239042/saddle-rocks-area"]}
- },
- "ca_crocodile_rock": {
-  "_expect": {"name": "Crocodile Rock", "region": "California"},
-  "blurb": "Crocodile Rock is a small formation at Benton Crags, a remote spot in the Eastern Sierra hills east of the 395 corridor near Mammoth Lakes. It sits at the southern end of the west-side cliffs, around 7,900 feet. Six routes mix trad and sport, and nearly all fall in the 5.10 range, with a single easier line. The best-rated lines here are three 5.10a climbs, one on gear and two bolted. Expect a quiet, big-sky setting with views across the high Sierra, with no water nearby and only primitive camping in the vicinity.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105899347/crocodile-rock", "https://www.mountainproject.com/area/105803484/benton-crags"]}
- },
- "ca_davey_rock": {
-  "_expect": {"name": "Davey Rock", "region": "California"},
-  "blurb": "Davey Rock is a small, lightly used crag in the Rock Creek drainage of the Eastern Sierra, around 8,800 feet. It has six short trad lines of roughly 55 feet, from 5.8 up to 5.11a. The base stays shady, and there are anchors on top for top-roping or soloing, with easy top-rope options beside the main lines. The trail up toward Juniper Wall passes right beneath it, and the walk from the road is only a few minutes, so it works as a quick add-on to a day at the neighboring walls.",
-  "review": {"sources": ["https://mountainproject.com/area/114382735/davey-rock", "https://mountainproject.com/route/114382754/davey-rock-20"]}
- },
- "ca_baffin_island": {
-  "_expect": {"name": "Baffin Island", "region": "California"},
-  "blurb": "Baffin Island is a crag in the Burst Rock area off the Sonora Pass Highway, at roughly 8,700 feet in the Sierra high country. The cliff is about 80 feet tall and holds six routes, three sport and three trad, spanning 5.8 to 5.11. Most of the lines are in the 5.10 range, and they are steep and technical on good quality stone. It is reached by a short scramble off the main Burst Rock trail, so it feels more committing than the formations closer to the trailhead. Being high, it tends to be one of the last crags in the region to come into season.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119044542/baffin-island", "https://www.mountainproject.com/area/113656929/burst-rock"]}
- },
- "ca_bite_size": {
-  "_expect": {"name": "Bite Size", "region": "California"},
-  "blurb": "Bite Size is a small crag perched on the ridge that bounds Rodeo Flat on its east side, on the Kern Plateau in the southern Sierra at about 7,900 feet. Six routes of around 45 feet share the wall: four sport lines and two trad, from 5.8 up to about 5.10c. The climbing is steep and short with some bite to it, and the lines sit close together. In summer it is best to climb early or late in the day. The hike up is a steady uphill slog of about half an hour, so it suits a climber who wants a short outing away from the busier crags.",
-  "review": {"sources": ["https://www.mountainproject.com/area/203236635/bite-size", "https://www.mountainproject.com/area/203236336/rodeo-flat"]}
- },
- "ca_belly_up_boulder": {
-  "_expect": {"name": "Belly Up Boulder", "region": "California"},
-  "blurb": "Belly Up Boulder is a single good-quality boulder in the east side zone of Holcomb Valley, in the San Bernardino Mountains near Big Bear Lake, at about 7,500 feet. It carries six problems, and most are very easy, from VB to V0, which makes it friendly for beginners and warm-ups. One much harder problem around V4 is the draw for stronger climbers. It sits a few minutes uphill from the neighboring boulders along the trail that contours past the rocks, so it combines well with a session on the nearby moderate boulders.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118041539/belly-up-boulder", "https://mountainproject.com/area/118041432/east-side-bouldering"]}
- },
- "ca_coyote_corner": {
-  "_expect": {"name": "Coyote Corner", "region": "California"},
-  "blurb": "Coyote Corner is a small desert sport crag among the rock formations of Cougar Buttes, close to the town of Lucerne Valley in the Mojave High Desert, at about 3,300 feet. Six bolted routes are packed into the one formation, ranging from 5.9 to low 5.11, with the bulk of them at 5.10. It suits climbers who want a handful of quick lines in a quiet setting rather than a big day. The way in is by dirt road and then up a wash, and the surrounding buttes offer free camping and plenty of boulders to explore on the side.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112419913/coyote-corner", "https://www.mountainproject.com/area/112419564/cougar-buttes"]}
- },
- "_skipped": {
-  "ca_a_mill_creek_wash_bouldering": "no fetched page describes this boulder area; only different Mill Creek boulders turned up"
- }
+  "ca_cowboy_crags": {
+    "_expect": {
+      "name": "Cowboy Crags",
+      "region": "California"
+    },
+    "blurb": "Cowboy Crags is a cluster of formations high on the west side of Ryan Mountain in Joshua Tree National Park, above and a bit to the right of the big Saddle Rocks slab when seen from the road. There are six routes, five of them trad and one sport, running from easy fifth class up to low 5.11. The climbing is on the middle and upper formations, with a clean corner. The walk in is steep and uphill.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105721473/cowboy-crags",
+        "https://www.mountainproject.com/area/106239042/saddle-rocks-area"
+      ]
+    }
+  },
+  "ca_crocodile_rock": {
+    "_expect": {
+      "name": "Crocodile Rock",
+      "region": "California"
+    },
+    "blurb": "Crocodile Rock is a small formation at Benton Crags, a remote spot in the Eastern Sierra hills east of the 395 corridor near Mammoth Lakes. It sits at the southern end of the west-side cliffs, around 7,900 feet. Six routes mix trad and sport, and nearly all fall in the 5.10 range, with a single easier line. Three of the routes are 5.10a, one on gear and two bolted. There is no water nearby and only primitive camping in the vicinity.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105899347/crocodile-rock",
+        "https://www.mountainproject.com/area/105803484/benton-crags"
+      ]
+    }
+  },
+  "ca_davey_rock": {
+    "_expect": {
+      "name": "Davey Rock",
+      "region": "California"
+    },
+    "blurb": "Davey Rock is a small, lightly used crag in the Rock Creek drainage of the Eastern Sierra, around 8,800 feet. It has six short trad lines of roughly 55 feet, from 5.8 up to 5.11a. The base stays shady, and there are anchors on top for top-roping or soloing, with easy top-rope options beside the main lines. The trail up toward Juniper Wall passes right beneath it, and the walk from the road is only a few minutes, so it works as a quick add-on to a day at the neighboring walls.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/114382735/davey-rock",
+        "https://mountainproject.com/route/114382754/davey-rock-20"
+      ]
+    }
+  },
+  "ca_baffin_island": {
+    "_expect": {
+      "name": "Baffin Island",
+      "region": "California"
+    },
+    "blurb": "Baffin Island is a crag in the Burst Rock area off the Sonora Pass Highway, at roughly 8,700 feet in the Sierra high country. The cliff is about 80 feet tall and holds six routes, three sport and three trad, spanning 5.8 to 5.11. Most of the lines are in the 5.10 range, and they are steep and technical. It is reached by a short scramble off the main Burst Rock trail. Being high, it tends to be one of the last crags in the region to come into season.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119044542/baffin-island",
+        "https://www.mountainproject.com/area/113656929/burst-rock"
+      ]
+    }
+  },
+  "ca_bite_size": {
+    "_expect": {
+      "name": "Bite Size",
+      "region": "California"
+    },
+    "blurb": "Bite Size is a small crag perched on the ridge that bounds Rodeo Flat on its east side, on the Kern Plateau in the southern Sierra at about 7,900 feet. Six routes of around 45 feet share the wall: four sport lines and two trad, from 5.8 up to about 5.10c. The climbing is steep and short, and the lines sit close together. The hike up is a steady uphill slog of about half an hour.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203236635/bite-size",
+        "https://www.mountainproject.com/area/203236336/rodeo-flat"
+      ]
+    }
+  },
+  "ca_belly_up_boulder": {
+    "_expect": {
+      "name": "Belly Up Boulder",
+      "region": "California"
+    },
+    "blurb": "Belly Up Boulder is a single boulder in the east side zone of Holcomb Valley, in the San Bernardino Mountains near Big Bear Lake, at about 7,500 feet. It carries six problems, and most are very easy, from VB to V0. One much harder problem is around V4. It sits a few minutes uphill from the neighboring boulders along the trail that contours past the rocks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118041539/belly-up-boulder",
+        "https://mountainproject.com/area/118041432/east-side-bouldering"
+      ]
+    }
+  },
+  "ca_coyote_corner": {
+    "_expect": {
+      "name": "Coyote Corner",
+      "region": "California"
+    },
+    "blurb": "Coyote Corner is a small desert sport crag among the rock formations of Cougar Buttes, close to the town of Lucerne Valley in the Mojave High Desert, at about 3,300 feet. Six bolted routes are packed into the one formation, ranging from 5.9 to low 5.11, with the bulk of them at 5.10. The way in is by dirt road and then up a wash, and the surrounding buttes have free camping and boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112419913/coyote-corner",
+        "https://www.mountainproject.com/area/112419564/cougar-buttes"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_a_mill_creek_wash_bouldering": "no fetched page describes this boulder area; only different Mill Creek boulders turned up"
+  }
 }

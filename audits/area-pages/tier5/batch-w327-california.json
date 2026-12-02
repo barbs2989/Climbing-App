@@ -1,43 +1,101 @@
 {
- "ca_4_lower_cathedral_spire": {
-  "_expect": { "name": "Lower Cathedral Spire", "region": "California" },
-  "blurb": "Lower Cathedral Spire is the smaller of the two granite spires on the south side of Yosemite Valley, close to El Capitan. It has six traditional routes, mostly multi-pitch, and the grades cluster around 5.9 with a pair of harder lines in the 5.10 and 5.11 range. One of the standard lines mixes free climbing with a little aid. The walk in climbs a steep, loose gully past the Cathedral Boulders, so allow a slow start before the rope even comes out. Leave a double rack and a long rope in mind, and plan a rappel descent from anchors that are easy to miss near the top.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105892232/lower-cathedral-spire", "https://themtsarecalling.com/lcs/"] }
- },
- "ca_fungus_amongus_boulder": {
-  "_expect": { "name": "Fungus Amongus Boulder", "region": "California" },
-  "blurb": "A small boulder in the Box Springs Mountain Reserve above Riverside, in the Inland Empire. It holds six problems, all in the easy to moderate band: a couple around V1, three at V2 and one V3 that stands out as the one to try. The rock quality varies from hold to hold, so expect some uneven texture. It is only a minute or two from the neighboring Ego Boulder along a short trail, which makes it a quick add-on to a session in the Fungus Patch rather than a destination of its own. Bring a pad and enough friends to spot.",
-  "review": { "sources": ["https://www.mountainproject.com/area/203021890/fungus-amongus-boulder", "https://www.mountainproject.com/area/203021858/fungus-patch"] }
- },
- "ca_5_monday_morning_slab": {
-  "_expect": { "name": "Monday Morning Slab", "region": "California" },
-  "blurb": "Monday Morning Slab sits on the Glacier Point Apron at the east end of Yosemite Valley, a short hop from the Upper Pines side. It has six traditional routes covering a wide spread, from a few easy third-class-style slab lines through moderate 5.7 and 5.8 pitches up to a runout 5.9 and a 5.10 top end. Expect slabby terrain with pin scars, seams and a roofed finish on the better-known line, with one or two pitches on most routes. Rockfall has been a concern across the whole Apron, so wear a helmet at the base. A couple of climbs use a rappel to get down.",
-  "review": { "sources": ["https://www.mountainproject.com/area/115331909/monday-morning-slab", "https://www.mountainproject.com/area/105862612/glacier-point-apron", "https://www.mountainproject.com/route/105939242/monday-morning-slab-harry-daley-route"] }
- },
- "ca_mandala_of_tram": {
-  "_expect": { "name": "Mandala of Tram", "region": "California" },
-  "blurb": "Mandala of Tram is a single wave-shaped, overhanging boulder with six problems, tucked among the Trailside Boulders high in the San Jacinto Mountains above Palm Springs. Grades run from V1 up to V5, with a few mid-range problems between, and the V5 on the centre of the face has a strong reputation. Holds include slots and small crimps, and some lines start on slab before reaching the good holds. It can be spotted from EZ Boulder or found by walking uphill from Frank's Boulder, both easy to reach from the main trail. Bring pads for the overhanging side.",
-  "review": { "sources": ["https://www.mountainproject.com/area/107204523/mandala-of-tram", "https://www.mountainproject.com/area/106193205/trailside-boulders", "https://www.mountainproject.com/route/108195591/problem-a"] }
- },
- "ca_dazed_wall": {
-  "_expect": { "name": "Dazed Wall", "region": "California" },
-  "blurb": "Dazed Wall is a group of boulders on the south side of Highway 88 west of Kirkwood, in the Silver Lake part of the Lake Tahoe region, within The Freaks. It has six problems, all on the harder side: two in the V3 to V4 range and the rest from V7 up toward V9. The boulders sit among the first you reach, up and left of the main trail, and the stone is volcanic with knobs and pockets. The ground beneath the wall is confined and dusty, and the main trail beside it is shared with bikes and horses, so keep pads and gear out of the track.",
-  "review": { "sources": ["https://www.mountainproject.com/area/114330023/dazed-wall", "https://www.mountainproject.com/area/113481480/the-freaks"] }
- },
- "ca_east_of_jesus": {
-  "_expect": { "name": "East of Jesus", "region": "California" },
-  "blurb": "East of Jesus is a small boulder cluster in the Atlantis zone of the Tramway bouldering, in the San Jacinto Mountains above Palm Springs, on the edge of Upper and Western Atlantis. It has six easy problems, split evenly between V0 and V1 difficulty, and most are warm-up and slab lines. The rock is sharp on the skin. The boulders are shaded in the morning and again from mid to late afternoon, so it stays cool for most of a day. It works well as a first stop before heading to the harder problems nearby, and it is best with a small group.",
-  "review": { "sources": ["https://www.mountainproject.com/area/122452927/east-of-jesus", "https://www.mountainproject.com/area/122452911/westernouter-atlantis"] }
- },
- "ca_boardwalk_the": {
-  "_expect": { "name": "Boardwalk, The", "region": "California" },
-  "blurb": "The Boardwalk is a wide, tree-covered ledge at the left end of the Shooting Gallery cliffs in the Trinity Arêtes of northwest California. It is a friendly introduction to the Arêtes: six bolted sport routes from 5.8 to 5.10c, with the two easiest lines in the whole area. Most of the climbs sit in the 5.10 range, with one at 5.8 and one at 5.9. The platform is roomy and comfortable, and dogs are welcome. Reaching it means a steep dirt slope with fixed ropes, then a short trail along the ledge, so be careful with loose rock when other parties are above you.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105997209/the-boardwalk", "https://www.mountainproject.com/area/105904823/shooting-gallery"] }
- },
- "_skipped": {
-  "ca_draggin_boulder": "No fetched page about the boulder itself; searches (Draggin Boulder, Draggin's Lair, Alabama Hills) found only unrelated Dragon's Lair areas, and could not fetch two pages."
- },
- "_conflicts": {
-  "ca_east_of_jesus": "Stored rock is schist; the parent page https://www.mountainproject.com/area/122452911/westernouter-atlantis says the area is mostly conglomerate, and https://www.mountainproject.com/area/122452927/east-of-jesus only says sharp rock."
- }
+  "ca_4_lower_cathedral_spire": {
+    "_expect": {
+      "name": "Lower Cathedral Spire",
+      "region": "California"
+    },
+    "blurb": "Lower Cathedral Spire is the smaller of the two granite spires on the south side of Yosemite Valley, close to El Capitan. It has six traditional routes, mostly multi-pitch, and the grades cluster around 5.9 with a pair of harder lines in the 5.10 and 5.11 range. One of the standard lines mixes free climbing with a little aid. The walk in climbs a steep, loose gully past the Cathedral Boulders, so allow a slow start before the rope even comes out. Leave a double rack and a long rope in mind, and plan a rappel descent from anchors that are easy to miss near the top.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105892232/lower-cathedral-spire",
+        "https://themtsarecalling.com/lcs/"
+      ]
+    }
+  },
+  "ca_fungus_amongus_boulder": {
+    "_expect": {
+      "name": "Fungus Amongus Boulder",
+      "region": "California"
+    },
+    "blurb": "A small boulder in the Box Springs Mountain Reserve above Riverside, in the Inland Empire. It holds six problems, all in the easy to moderate band: a couple around V1, three at V2 and one V3. The rock quality varies from hold to hold. It is only a minute or two from the neighboring Ego Boulder along a short trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203021890/fungus-amongus-boulder",
+        "https://www.mountainproject.com/area/203021858/fungus-patch"
+      ]
+    }
+  },
+  "ca_5_monday_morning_slab": {
+    "_expect": {
+      "name": "Monday Morning Slab",
+      "region": "California"
+    },
+    "blurb": "Monday Morning Slab sits on the Glacier Point Apron at the east end of Yosemite Valley, a short hop from the Upper Pines side. It has six traditional routes covering a wide spread, from a few easy third-class-style slab lines through moderate 5.7 and 5.8 pitches up to a runout 5.9 and a 5.10 top end. The terrain is slabby, with pin scars and seams, a roofed finish on one line, and one or two pitches on most routes. Rockfall has been a concern across the whole Apron. A couple of climbs use a rappel to get down.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115331909/monday-morning-slab",
+        "https://www.mountainproject.com/area/105862612/glacier-point-apron",
+        "https://www.mountainproject.com/route/105939242/monday-morning-slab-harry-daley-route"
+      ]
+    }
+  },
+  "ca_mandala_of_tram": {
+    "_expect": {
+      "name": "Mandala of Tram",
+      "region": "California"
+    },
+    "blurb": "Mandala of Tram is a single wave-shaped, overhanging boulder with six problems, tucked among the Trailside Boulders high in the San Jacinto Mountains above Palm Springs. Grades run from V1 up to V5, with a few mid-range problems between, and the V5 on the centre of the face has a strong reputation. Holds include slots and small crimps, and some lines start on slab before reaching the good holds. It can be spotted from EZ Boulder or found by walking uphill from Frank's Boulder, both easy to reach from the main trail. Bring pads for the overhanging side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107204523/mandala-of-tram",
+        "https://www.mountainproject.com/area/106193205/trailside-boulders",
+        "https://www.mountainproject.com/route/108195591/problem-a"
+      ]
+    }
+  },
+  "ca_dazed_wall": {
+    "_expect": {
+      "name": "Dazed Wall",
+      "region": "California"
+    },
+    "blurb": "Dazed Wall is a group of boulders on the south side of Highway 88 west of Kirkwood, in the Silver Lake part of the Lake Tahoe region, within The Freaks. It has six problems, all on the harder side: two in the V3 to V4 range and the rest from V7 up toward V9. The boulders sit among the first you reach, up and left of the main trail, and the stone is volcanic with knobs and pockets. The ground beneath the wall is confined and dusty, and the main trail beside it is shared with bikes and horses, so keep pads and gear out of the track.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114330023/dazed-wall",
+        "https://www.mountainproject.com/area/113481480/the-freaks"
+      ]
+    }
+  },
+  "ca_east_of_jesus": {
+    "_expect": {
+      "name": "East of Jesus",
+      "region": "California"
+    },
+    "blurb": "East of Jesus is a small boulder cluster in the Atlantis zone of the Tramway bouldering, in the San Jacinto Mountains above Palm Springs, on the edge of Upper and Western Atlantis. It has six easy problems, split evenly between V0 and V1 difficulty, and most are warm-up and slab lines. The rock is sharp on the skin. The boulders are shaded in the morning and again from mid to late afternoon, so it stays cool for most of a day. It works well as a first stop before heading to the harder problems nearby, and it is best with a small group.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122452927/east-of-jesus",
+        "https://www.mountainproject.com/area/122452911/westernouter-atlantis"
+      ]
+    }
+  },
+  "ca_boardwalk_the": {
+    "_expect": {
+      "name": "Boardwalk, The",
+      "region": "California"
+    },
+    "blurb": "The Boardwalk is a wide, tree-covered ledge at the left end of the Shooting Gallery cliffs in the Trinity Arêtes of northwest California. It has six bolted sport routes from 5.8 to 5.10c, with the two easiest lines in the whole area. Most of the climbs sit in the 5.10 range, with one at 5.8 and one at 5.9. The platform is roomy, and dogs are welcome. Reaching it means a steep dirt slope with fixed ropes, then a short trail along the ledge.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105997209/the-boardwalk",
+        "https://www.mountainproject.com/area/105904823/shooting-gallery"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_draggin_boulder": "No fetched page about the boulder itself; searches (Draggin Boulder, Draggin's Lair, Alabama Hills) found only unrelated Dragon's Lair areas, and could not fetch two pages."
+  },
+  "_conflicts": {
+    "ca_east_of_jesus": "Stored rock is schist; the parent page https://www.mountainproject.com/area/122452911/westernouter-atlantis says the area is mostly conglomerate, and https://www.mountainproject.com/area/122452927/east-of-jesus only says sharp rock."
+  }
 }

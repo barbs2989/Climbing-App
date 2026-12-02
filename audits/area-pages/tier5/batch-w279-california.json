@@ -1,26 +1,100 @@
 {
- "ca_moto_wall": {"_expect": {"name": "Moto Wall", "region": "California"},
-  "blurb": "Moto Wall is one of three small crags on Shuteye Ridge, on the western slope of the southern Sierra above 7,000 feet. It has seven routes mixing bolted and gear-protected lines, from the easy 5.7 range up to a single route in the 5.11 grade. The two standouts are a 5.8 and a 5.10a, both bolted and well liked. It is a quiet, uphill-walk kind of place, a good pick for someone already based near Fresno Dome who wants a short list of mid-grade lines without competition.",
-  "approach": "Follow the forest roads to where the last spur ends, then walk uphill to the wall.",
-  "approach_min": 35,
-  "review": {"sources": ["https://mountainproject.com/area/123328267/moto-wall", "https://www.mountainproject.com/area/110143719/moto-wall-area"]}},
- "ca_goldilocks_wall": {"_expect": {"name": "Goldilocks Wall", "region": "California"},
-  "blurb": "Goldilocks Wall is a compact, steep cliff on Donner Summit along the I-80 corridor near Lake Tahoe, at roughly 7,000 feet. Seven routes share the face, mostly gear-protected with one bolted line and one top-rope. Grades sit in the 5.10 to 5.11 range with a single 5.12 crack, so it suits climbers comfortable on steep, sustained ground rather than beginners. The wall hangs below the road and a lodge, and the walk in is short and obvious. Summer is the prime season on the Summit, with spring and fall also good, and the surrounding area has plenty of other crags if you want more.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105898551/goldilocks-wall", "https://www.mountainproject.com/area/105733935/donner-summit"]}},
- "ca_muffin_tops_boulder": {"_expect": {"name": "Muffin Tops Boulder", "region": "California"},
-  "blurb": "Muffin Tops Boulder is a small block on Warm Up Ridge, part of the Hartley Springs boulders near June Lake in the Eastern Sierra at about 8,200 feet. It holds seven short problems, almost all very easy, with just one that reaches V2. The funky, pocketed rock is the draw. It works well as a warm-up stop, or as an easy outing for newer boulderers and kids, before heading to harder blocks nearby. Pads are all the protection needed. Because of the altitude the area is a spring to late fall destination.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108162154", "https://www.mountainproject.com/area/108162038/hartley-springs", "https://www.mountainproject.com/route/108166093/problem-c?print=1"]}},
- "ca_apostle_pillars_the": {"_expect": {"name": "Apostle Pillars, The", "region": "California"},
-  "blurb": "The Apostle Pillars are a small formation of short pillars standing right above the parking area at the Dead Zone, in the Apple Valley part of California's High Desert. Seven bolted sport routes cover the face, running from 5.10 into 5.13, with most of them in the 5.11 range. Climbs are short, around 50 feet, so this is a quick stop for strong climbers working steeper lines rather than a full-day destination. The walk from the car is next to nothing. Some of the bolts on the hardest line may have been removed, so check recent conditions before planning a trip around it.",
-  "review": {"sources": ["https://mountainproject.com/area/106746735/the-apostle-pillars", "https://www.mountainproject.com/route/106747738/rules-made-up-by-me?print=1"]}},
- "ca_north_astro_dome_southwest_face": {"_expect": {"name": "North Astro Dome - Southwest Face", "region": "California"},
-  "blurb": "This is the back side of North Astro Dome in the Wonderland of Rocks, Joshua Tree National Park, at about 4,500 feet. Seven routes, mostly bolted with a couple of gear lines, run from 5.6 up to a single 5.12, with several in the 5.7 to 5.10 range. The wall is steep slab that rewards good footwork and edging, and the lines are tall, often a hundred feet or more. It faces southwest and gets full sun, so it can be a warm option when the front side is cold. It is rarely visited, but the scramble in is rough, involving cactus, boulders and a gully.",
-  "review": {"sources": ["https://mountainproject.com/area/106637660/north-astro-dome-southwest-face", "https://www.summitpost.org/north-astro-dome-southwest-face-5-6-5-12a/1012671"]}},
- "ca_spiral_boulder": {"_expect": {"name": "Spiral Boulder", "region": "California"},
-  "blurb": "Spiral Boulder is a low block on the north side of Stoney Point, the old sandstone bouldering park in the San Fernando Valley. It has seven problems, nearly all easy to moderate, topped by one around V2. The headline line is a long traverse that begins by liebacking a flake, then works across fingery, polished holds. The sandstone is fine-grained but fragile, so wait for it to dry fully after rain, and bring a pad and a spotter for the flake. Summer is very hot, making cooler months the better pick.",
-  "review": {"sources": ["https://www.mountainproject.com/v/105870979", "https://mountainproject.com/route/105955307/spiral-traverse"]}},
- "ca_nowhere_man": {"_expect": {"name": "Nowhere Man", "region": "California"},
-  "blurb": "Nowhere Man is one of the compact crags at New Directions, a cluster of cliffs about five miles north of Kernville in the southern Sierra, at roughly 3,200 feet. Seven routes here are mostly bolted, with one gear line, and the grades run from 5.9 to 5.11, centered on 5.10. The climbing is steep slab with older-style ratings, and several of the lines are rated highly, including a two-pitch route. The cliffs catch good sun in late fall, winter and early spring, and get hot in summer. The hike from the road is steep but short.",
-  "review": {"sources": ["https://www.mountainproject.com/area/classics/112425210/nowhere-man", "https://kernriversierra.com/climb/New_Directions.html", "https://www.mountainproject.com/area/107413951/new-directions"]}},
- "_skipped": {"ca_mistaken_rock": "Only one page about the crag, and it places the rock in the Lost Rocks area near Ryan Campground, which disagrees with the Wonderland / Middle Kingdom parent and coordinates."}
+  "ca_moto_wall": {
+    "_expect": {
+      "name": "Moto Wall",
+      "region": "California"
+    },
+    "blurb": "Moto Wall is one of three small crags on Shuteye Ridge, on the western slope of the southern Sierra above 7,000 feet. It has seven routes mixing bolted and gear-protected lines, from the easy 5.7 range up to a single route in the 5.11 grade. A 5.8 and a 5.10a are both bolted. It is reached by an uphill walk and is near Fresno Dome.",
+    "approach": "Follow the forest roads to where the last spur ends, then walk uphill to the wall.",
+    "approach_min": 35,
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/123328267/moto-wall",
+        "https://www.mountainproject.com/area/110143719/moto-wall-area"
+      ]
+    }
+  },
+  "ca_goldilocks_wall": {
+    "_expect": {
+      "name": "Goldilocks Wall",
+      "region": "California"
+    },
+    "blurb": "Goldilocks Wall is a compact, steep cliff on Donner Summit along the I-80 corridor near Lake Tahoe, at roughly 7,000 feet. Seven routes share the face, mostly gear-protected with one bolted line and one top-rope. Grades sit in the 5.10 to 5.11 range with a single 5.12 crack. The wall hangs below the road and a lodge, and the walk in is short and obvious.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105898551/goldilocks-wall",
+        "https://www.mountainproject.com/area/105733935/donner-summit"
+      ]
+    }
+  },
+  "ca_muffin_tops_boulder": {
+    "_expect": {
+      "name": "Muffin Tops Boulder",
+      "region": "California"
+    },
+    "blurb": "Muffin Tops Boulder is a small block on Warm Up Ridge, part of the Hartley Springs boulders near June Lake in the Eastern Sierra at about 8,200 feet. It holds seven short problems, almost all very easy, with just one that reaches V2. The rock is pocketed.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108162154",
+        "https://www.mountainproject.com/area/108162038/hartley-springs",
+        "https://www.mountainproject.com/route/108166093/problem-c?print=1"
+      ]
+    }
+  },
+  "ca_apostle_pillars_the": {
+    "_expect": {
+      "name": "Apostle Pillars, The",
+      "region": "California"
+    },
+    "blurb": "The Apostle Pillars are a small formation of short pillars standing right above the parking area at the Dead Zone, in the Apple Valley part of California's High Desert. Seven bolted sport routes cover the face, running from 5.10 into 5.13, with most of them in the 5.11 range. Climbs are short, around 50 feet. The walk from the car is next to nothing. Some of the bolts on the hardest line may have been removed.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106746735/the-apostle-pillars",
+        "https://www.mountainproject.com/route/106747738/rules-made-up-by-me?print=1"
+      ]
+    }
+  },
+  "ca_north_astro_dome_southwest_face": {
+    "_expect": {
+      "name": "North Astro Dome - Southwest Face",
+      "region": "California"
+    },
+    "blurb": "This is the back side of North Astro Dome in the Wonderland of Rocks, Joshua Tree National Park, at about 4,500 feet. Seven routes, mostly bolted with a couple of gear lines, run from 5.6 up to a single 5.12, with several in the 5.7 to 5.10 range. The wall is steep slab that rewards good footwork and edging, and the lines are tall, often a hundred feet or more. It faces southwest and gets full sun, so it can be a warm option when the front side is cold. It is rarely visited, but the scramble in is rough, involving cactus, boulders and a gully.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106637660/north-astro-dome-southwest-face",
+        "https://www.summitpost.org/north-astro-dome-southwest-face-5-6-5-12a/1012671"
+      ]
+    }
+  },
+  "ca_spiral_boulder": {
+    "_expect": {
+      "name": "Spiral Boulder",
+      "region": "California"
+    },
+    "blurb": "Spiral Boulder is a low block on the north side of Stoney Point, the old sandstone bouldering park in the San Fernando Valley. It has seven problems, nearly all easy to moderate, topped by one around V2. The headline line is a long traverse that begins by liebacking a flake, then works across fingery, polished holds. The sandstone is fine-grained but fragile, so wait for it to dry fully after rain, and bring a pad and a spotter for the flake. Summer is very hot, making cooler months the better pick.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/105870979",
+        "https://mountainproject.com/route/105955307/spiral-traverse"
+      ]
+    }
+  },
+  "ca_nowhere_man": {
+    "_expect": {
+      "name": "Nowhere Man",
+      "region": "California"
+    },
+    "blurb": "Nowhere Man is one of the compact crags at New Directions, a cluster of cliffs about five miles north of Kernville in the southern Sierra, at roughly 3,200 feet. Seven routes here are mostly bolted, with one gear line, and the grades run from 5.9 to 5.11, centered on 5.10. The climbing is steep slab with older-style ratings, and several of the lines are rated highly, including a two-pitch route. The cliffs catch good sun in late fall, winter and early spring, and get hot in summer. The hike from the road is steep but short.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/classics/112425210/nowhere-man",
+        "https://kernriversierra.com/climb/New_Directions.html",
+        "https://www.mountainproject.com/area/107413951/new-directions"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_mistaken_rock": "Only one page about the crag, and it places the rock in the Lost Rocks area near Ryan Campground, which disagrees with the Wonderland / Middle Kingdom parent and coordinates."
+  }
 }

@@ -1,41 +1,89 @@
 {
- "ca_the_watchtower": {
-  "_expect": {"name": "The Watchtower", "region": "California"},
-  "blurb": "The Watchtower is a tall granite tower above Tokopah Valley on the west side of Sequoia National Park, reached by hiking up the valley trail and finishing with a slab and talus scramble. It has six routes, split between alpine rock lines and winter ice. The ice climbs run from an easy WI1 up to WI4, with three of the ice routes at the WI4 level, while the alpine routes span roughly 5.9 to 5.12. Expect a remote, little-visited feel, some loose or vegetated sections, and big wall length. Helmets are wise, and winter climbing needs real avalanche awareness.",
-  "review": {"sources": ["https://mountainproject.com/area/107775429/the-watchtower", "https://www.summitpost.org/the-watchtower/150902"]}
- },
- "ca_black_moon_boulder": {
-  "_expect": {"name": "Black Moon Boulder", "region": "California"},
-  "blurb": "Black Moon Boulder is a single large block in the Trailside Boulders group, in the Tramway section of the San Jacinto Mountains at roughly 8,500 feet. It sits close to the main trail and is named for the dark scooped feature on its face. There are six problems, mostly in the V2 to V3 range, with one around V5 and one around V6, so it suits intermediate boulderers more than beginners. The namesake line, Black Moon, is a recognised classic with a committing, runout feel. Being high in the mountains, it is a cooler-weather and summer-shade kind of stop.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108978310/black-moon-boulder", "https://www.mountainproject.com/area/106193205/trailside-boulders"]}
- },
- "ca_crunchy_boulder": {
-  "_expect": {"name": "Crunchy Boulder", "region": "California"},
-  "blurb": "Crunchy Boulder is a small block beside the road near the summit of Sonora Pass on Highway 108, at about 9,500 feet, among the boulders around the Saint Marys Pass trailhead. The stone has a slightly crumbly texture, which gave the boulder its name. It has six problems that run from an easy slab and a V-easy line through V1 and V2 to a V4 and a hard V6- at the top end. A short stroll from the car brings you to the base, making it a quick stop for a mixed-ability group rather than a destination on its own.",
-  "approach": "A short walk west from the trailhead parking along the road leads to the boulder.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107855445/crunchy-boulder", "https://mountainproject.com/area/107855438/st-marys-boulders"]}
- },
- "ca_breakwater_boulder": {
-  "_expect": {"name": "Breakwater Boulder", "region": "California"},
-  "blurb": "Breakwater Boulder is a seaside block at the mouth of Morro Bay Harbor on the Central Coast, standing at the east end of the beach in front of the breakwater, below Morro Rock. It is not a tall boulder, but it holds six problems from V3 up to V6, with three at the harder V6 end. Salt water has polished the surface and left pockets, and the stone feels smooth under the hands. It is a pleasant quick session for anyone visiting Morro Bay who wants strong problems on a compact block.",
-  "review": {"sources": ["https://mountainproject.com/area/113376435/breakwater-boulder", "https://mountainproject.com/area/105737117/morro-bay-harbor"]}
- },
- "ca_2_fire_wall": {
-  "_expect": {"name": "Fire Wall", "region": "California"},
-  "blurb": "Fire Wall is the second section of Bear Crag, in the Reds Meadow area near Mammoth Lakes in the Eastern Sierra, at roughly 7,700 feet. It is the first good stretch of rock you reach and is known for a steep buttress. There are six sport routes, all between 5.11 and 5.12, so it is for climbers already comfortable on hard, bolted lines. The climbing is steep and powerful on big holds, though the first few feet of some lines are poorer. Expect sun in the early afternoon and light crowds. Reach it by continuing past the Hibernation caves.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105912001/2-fire-wall", "https://www.mountainproject.com/area/105911993/bear-crag"]}
- },
- "ca_brown_slab": {
-  "_expect": {"name": "Brown Slab", "region": "California"},
-  "blurb": "Brown Slab is a single tuff boulder in the Sad Boulders area on the Volcanic Tablelands north of Bishop, in the Eastern Sierra. It is the first big block you pass on the path up from the parking lot, which makes it a handy warm-up. There are six problems, nearly all at the easy end of the scale, with a single V1 among them, so it suits beginners and anyone starting a session before moving on to the harder, steeper walls deeper in the Sad Boulders channels.",
-  "approach": "Walk up the path from the Chalk Bluff Road parking lot; the boulder is the first large one, on your left.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106108621/brown-slab", "https://www.mountainproject.com/area/106068462/sad-boulders"]}
- },
- "_skipped": {
-  "ca_astral_traveler_boulder": "No page found about this boulder; searches only returned unrelated Astral areas elsewhere.",
-  "ca_bullroarer_boulders": "No page found for Bullroarer Boulders or its parent area after several searches."
- },
- "_conflicts": {
-  "ca_2_fire_wall": "Stored rock is granodiorite but the Bear Crag page (https://www.mountainproject.com/area/105911993/bear-crag) calls the rock blocky volcanic; blurb names no rock type."
- }
+  "ca_the_watchtower": {
+    "_expect": {
+      "name": "The Watchtower",
+      "region": "California"
+    },
+    "blurb": "The Watchtower is a tall granite tower above Tokopah Valley on the west side of Sequoia National Park, reached by hiking up the valley trail and finishing with a slab and talus scramble. It has six routes, split between alpine rock lines and winter ice. The ice climbs run from an easy WI1 up to WI4, with three of the ice routes at the WI4 level, while the alpine routes span roughly 5.9 to 5.12. Some sections are loose or vegetated, and the routes run to big wall length.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/107775429/the-watchtower",
+        "https://www.summitpost.org/the-watchtower/150902"
+      ]
+    }
+  },
+  "ca_black_moon_boulder": {
+    "_expect": {
+      "name": "Black Moon Boulder",
+      "region": "California"
+    },
+    "blurb": "Black Moon Boulder is a single large block in the Trailside Boulders group, in the Tramway section of the San Jacinto Mountains at roughly 8,500 feet. It sits close to the main trail and is named for the dark scooped feature on its face. There are six problems, mostly in the V2 to V3 range, with one around V5 and one around V6. The namesake line, Black Moon, has a committing, runout feel.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108978310/black-moon-boulder",
+        "https://www.mountainproject.com/area/106193205/trailside-boulders"
+      ]
+    }
+  },
+  "ca_crunchy_boulder": {
+    "_expect": {
+      "name": "Crunchy Boulder",
+      "region": "California"
+    },
+    "blurb": "Crunchy Boulder is a small block beside the road near the summit of Sonora Pass on Highway 108, at about 9,500 feet, among the boulders around the Saint Marys Pass trailhead. The stone has a slightly crumbly texture, which gave the boulder its name. It has six problems that run from an easy slab and a V-easy line through V1 and V2 to a V4 and a hard V6- at the top end. A short stroll from the car brings you to the base, making it a quick stop for a mixed-ability group rather than a destination on its own.",
+    "approach": "A short walk west from the trailhead parking along the road leads to the boulder.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107855445/crunchy-boulder",
+        "https://mountainproject.com/area/107855438/st-marys-boulders"
+      ]
+    }
+  },
+  "ca_breakwater_boulder": {
+    "_expect": {
+      "name": "Breakwater Boulder",
+      "region": "California"
+    },
+    "blurb": "Breakwater Boulder is a seaside block at the mouth of Morro Bay Harbor on the Central Coast, standing at the east end of the beach in front of the breakwater, below Morro Rock. It is not a tall boulder, but it holds six problems from V3 up to V6, with three at the harder V6 end. Salt water has polished the surface and left pockets, and the stone feels smooth under the hands.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/113376435/breakwater-boulder",
+        "https://mountainproject.com/area/105737117/morro-bay-harbor"
+      ]
+    }
+  },
+  "ca_2_fire_wall": {
+    "_expect": {
+      "name": "Fire Wall",
+      "region": "California"
+    },
+    "blurb": "Fire Wall is the second section of Bear Crag, in the Reds Meadow area near Mammoth Lakes in the Eastern Sierra, at roughly 7,700 feet. It is the first stretch of rock you reach and is known for a steep buttress. There are six sport routes, all between 5.11 and 5.12. The climbing is steep and powerful on big holds, though the first few feet of some lines are poorer. It gets sun in the early afternoon. Reach it by continuing past the Hibernation caves.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105912001/2-fire-wall",
+        "https://www.mountainproject.com/area/105911993/bear-crag"
+      ]
+    }
+  },
+  "ca_brown_slab": {
+    "_expect": {
+      "name": "Brown Slab",
+      "region": "California"
+    },
+    "blurb": "Brown Slab is a single tuff boulder in the Sad Boulders area on the Volcanic Tablelands north of Bishop, in the Eastern Sierra. It is the first big block you pass on the path up from the parking lot. There are six problems, nearly all at the easy end of the scale, with a single V1 among them.",
+    "approach": "Walk up the path from the Chalk Bluff Road parking lot; the boulder is the first large one, on your left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106108621/brown-slab",
+        "https://www.mountainproject.com/area/106068462/sad-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_astral_traveler_boulder": "No page found about this boulder; searches only returned unrelated Astral areas elsewhere.",
+    "ca_bullroarer_boulders": "No page found for Bullroarer Boulders or its parent area after several searches."
+  },
+  "_conflicts": {
+    "ca_2_fire_wall": "Stored rock is granodiorite but the Bear Crag page (https://www.mountainproject.com/area/105911993/bear-crag) calls the rock blocky volcanic; blurb names no rock type."
+  }
 }

@@ -1,40 +1,99 @@
 {
- "ca_chocolate_boulder_2": {
-  "_expect": { "name": "Chocolate Boulder 2", "region": "California" },
-  "blurb": "One large boulder within the Chocolate Boulders group in Joshua Tree National Park's Quail Springs zone, standing just left of the Chocolate Chip boulder. It has six problems that start at very easy and climb to V4, with a pair of V3s in the middle of the spread, so there is something for most levels. The stone is dark brown and the landings around the group are mostly flat. Some of the face problems are thin and balancy, and they feel better on a cooler day. The way down is an easy walk off the back. It pairs well with the neighbouring boulders for a short circuit.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105789821/chocolate-boulder-2", "https://www.mountainproject.com/area/105789382/chocolate-boulders"] }
- },
- "ca_campground_crags": {
-  "_expect": { "name": "Campground Crags", "region": "California" },
-  "blurb": "A cluster of small formations among the campsites of Boulder Basin on Black Mountain, in the San Jacinto Mountains at roughly 7,600 feet. The rock is tall enough for lead climbing and top-roping. There are six routes, and all of them are hard: three around 5.11, two at 5.12 and one at 5.13, mostly trad or top-rope. That makes it a place for strong climbers rather than a beginner crag. From the campground, a dirt track leads to a water tower, and the first big formation is up the hillside beyond it. Expect other climbers and campers in the basin.",
-  "review": { "sources": ["https://www.mountainproject.com/area/118172335/campground-crags", "https://www.mountainproject.com/area/105991223/boulder-basin"] }
- },
- "ca_chief_boulder": {
-  "_expect": { "name": "Chief Boulder", "region": "California" },
-  "blurb": "A loose scatter of six boulder problems in the Groupsites area of Black Mountain, up in the San Jacinto Mountains above Idyllwild at around 7,500 feet. Most of the problems are easy, from the very easiest grades through V0 and V2, and the group is topped by one well-liked V4 on a flat vertical face that rewards crimping and careful feet. It is a friendly stop for beginners who want a few warm-ups and for anyone chasing that one moderate classic. The boulders sit close to the campsites, so it is rarely a place to be alone, and it works best as part of a wider day among the nearby boulders.",
-  "review": { "sources": ["https://www.mountainproject.com/v/110294324", "https://www.mountainproject.com/area/110292175/groupsites-45", "https://www.mountainproject.com/route/110294329/the-chief"] }
- },
- "ca_blip_boulder": {
-  "_expect": { "name": "Blip Boulder", "region": "California" },
-  "blurb": "A small but well-featured boulder in the Embryo Area of Joshua Tree National Park's Quail Springs zone, a few minutes on foot from the road. It holds six problems that run from very easy to V4, with a handful of low-grade lines and one harder test piece, and the stone is good quality. One of the easy lines is a short traverse along a rounded lip that finishes up an arete. It suits a quick warm-up or a stop on the way to the neighbouring Embryo boulders, which are often visited in peace and quiet. A pad is all the protection needed.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106067982/blip-boulder", "https://www.mountainproject.com/area/106067972/embryo-area", "https://www.mountainproject.com/route/106622250/blip"] }
- },
- "ca_cracks_on_the_rim_left_side_the": {
-  "_expect": { "name": "Cracks On The Rim Left Side, The", "region": "California" },
-  "blurb": "A bay of boulders and rim walls at the left end of the Cracks On The Rim section of the Happy Boulders, near Bishop on the Volcanic Tablelands at about 4,500 feet. There are six problems, all at V0 or just below, on generally good rock, which makes it one of the gentler corners of the zone. Crack climbing is the theme, and the lines are short enough for newer boulderers to enjoy. The neighbouring Slow Dance and Gleaner zone draws the crowds, while this rim area is often empty. The walk is a short climb up out of the canyon toward the rim.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106977871/the-cracks-on-the-rim-left-side", "https://www.mountainproject.com/v/106977690"] }
- },
- "ca_river_boulder": {
-  "_expect": { "name": "River Boulder", "region": "California" },
-  "blurb": "A small river-polished boulder in the Emeralds bouldering zone off the I-80 corridor near Lake Tahoe, at about 4,450 feet. It has six problems that span from V1 up to V5, with most of the spread in the middle grades. The best-looking line follows an arete from a sit start, and the landing is multi-level, so a couple of pads help. The boulder is only a couple of minutes from the car and close to the water. Spring and fall are the comfortable seasons here, since the area tends to be snowed in during winter.",
-  "review": { "sources": ["https://mountainproject.com/area/117864520/river-boulder", "https://www.mountainproject.com/route/117864574/unknown-4", "https://www.mountainproject.com/area/105733929/the-emeralds"] }
- },
- "ca_north_face_19": {
-  "_expect": { "name": "North Face", "region": "California" },
-  "blurb": "The road-facing side of Glory Dome, a broad, low and smooth formation in the Hidden Valley area of Joshua Tree National Park. It has six climbs, a mix of trad, top-rope and one sport line, running from easy fifth class up to the 5.11 range. Most are short, and several are friendly for newcomers, with a couple of 5.10 lines on the harder side. The formation is a short scramble up from the trail near Dihedral Rock, and it is visible from the road, so it is easy to scout before committing.",
-  "review": { "sources": ["https://www.mountainproject.com/area/202721077/north-face", "https://www.mountainproject.com/area/105837426/glory-dome"] }
- },
- "_skipped": {
-  "ca_carmet_beach": "four searches found no page describing bouldering at Carmet Beach; only fishing and beach listings, and the climbing nearby is at Goat Rock"
- }
+  "ca_chocolate_boulder_2": {
+    "_expect": {
+      "name": "Chocolate Boulder 2",
+      "region": "California"
+    },
+    "blurb": "One large boulder within the Chocolate Boulders group in Joshua Tree National Park's Quail Springs zone, standing just left of the Chocolate Chip boulder. It has six problems that start at very easy and climb to V4, with a pair of V3s in the middle of the spread, so there is something for most levels. The stone is dark brown and the landings around the group are mostly flat. Some of the face problems are thin and balancy, and they feel better on a cooler day. The way down is an easy walk off the back. It pairs well with the neighbouring boulders for a short circuit.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105789821/chocolate-boulder-2",
+        "https://www.mountainproject.com/area/105789382/chocolate-boulders"
+      ]
+    }
+  },
+  "ca_campground_crags": {
+    "_expect": {
+      "name": "Campground Crags",
+      "region": "California"
+    },
+    "blurb": "A cluster of small formations among the campsites of Boulder Basin on Black Mountain, in the San Jacinto Mountains at roughly 7,600 feet. The rock is tall enough for lead climbing and top-roping. There are six routes, and all of them are hard: three around 5.11, two at 5.12 and one at 5.13, mostly trad or top-rope. From the campground, a dirt track leads to a water tower, and the first big formation is up the hillside beyond it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118172335/campground-crags",
+        "https://www.mountainproject.com/area/105991223/boulder-basin"
+      ]
+    }
+  },
+  "ca_chief_boulder": {
+    "_expect": {
+      "name": "Chief Boulder",
+      "region": "California"
+    },
+    "blurb": "A loose scatter of six boulder problems in the Groupsites area of Black Mountain, up in the San Jacinto Mountains above Idyllwild at around 7,500 feet. Most of the problems are easy, from the very easiest grades through V0 and V2, and the group is topped by one V4 on a flat vertical face. The boulders sit close to the campsites.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/110294324",
+        "https://www.mountainproject.com/area/110292175/groupsites-45",
+        "https://www.mountainproject.com/route/110294329/the-chief"
+      ]
+    }
+  },
+  "ca_blip_boulder": {
+    "_expect": {
+      "name": "Blip Boulder",
+      "region": "California"
+    },
+    "blurb": "A small boulder in the Embryo Area of Joshua Tree National Park's Quail Springs zone, a few minutes on foot from the road. It holds six problems that run from very easy to V4, with a handful of low-grade lines and one harder test piece. One of the easy lines is a short traverse along a rounded lip that finishes up an arete. The neighbouring Embryo boulders are close by.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106067982/blip-boulder",
+        "https://www.mountainproject.com/area/106067972/embryo-area",
+        "https://www.mountainproject.com/route/106622250/blip"
+      ]
+    }
+  },
+  "ca_cracks_on_the_rim_left_side_the": {
+    "_expect": {
+      "name": "Cracks On The Rim Left Side, The",
+      "region": "California"
+    },
+    "blurb": "A bay of boulders and rim walls at the left end of the Cracks On The Rim section of the Happy Boulders, near Bishop on the Volcanic Tablelands at about 4,500 feet. There are six problems, all at V0 or just below. Crack climbing is the theme, and the lines are short enough. The walk is a short climb up out of the canyon toward the rim.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106977871/the-cracks-on-the-rim-left-side",
+        "https://www.mountainproject.com/v/106977690"
+      ]
+    }
+  },
+  "ca_river_boulder": {
+    "_expect": {
+      "name": "River Boulder",
+      "region": "California"
+    },
+    "blurb": "A small river-polished boulder in the Emeralds bouldering zone off the I-80 corridor near Lake Tahoe, at about 4,450 feet. It has six problems that span from V1 up to V5, with most of the spread in the middle grades. The best-looking line follows an arete from a sit start, and the landing is multi-level, so a couple of pads help. The boulder is only a couple of minutes from the car and close to the water. Spring and fall are the comfortable seasons here, since the area tends to be snowed in during winter.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/117864520/river-boulder",
+        "https://www.mountainproject.com/route/117864574/unknown-4",
+        "https://www.mountainproject.com/area/105733929/the-emeralds"
+      ]
+    }
+  },
+  "ca_north_face_19": {
+    "_expect": {
+      "name": "North Face",
+      "region": "California"
+    },
+    "blurb": "The road-facing side of Glory Dome, a broad, low and smooth formation in the Hidden Valley area of Joshua Tree National Park. It has six climbs, a mix of trad, top-rope and one sport line, running from easy fifth class up to the 5.11 range. Most are short, with a couple of 5.10 lines on the harder side. The formation is a short scramble up from the trail near Dihedral Rock, and it is visible from the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202721077/north-face",
+        "https://www.mountainproject.com/area/105837426/glory-dome"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_carmet_beach": "four searches found no page describing bouldering at Carmet Beach; only fishing and beach listings, and the climbing nearby is at Goat Rock"
+  }
 }

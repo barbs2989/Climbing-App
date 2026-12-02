@@ -1,43 +1,107 @@
 {
- "ca_y_boulder_the": {
-  "_expect": { "name": "Y Boulder, The", "region": "California" },
-  "blurb": "A small, isolated block low in the Buttermilks basin west of Bishop, in the eastern Sierra. Two cracks on the south face meet in the shape of a letter Y, which gives the formation its name, and the west face is a smooth, nearly featureless wall. A fourth-class scramble on the north side leads to the top. Despite the name it is tall enough for a rope and a rack. Six routes cover mostly trad cracks from easy fifth class into the low 5.10s, plus a single bolted line and one aid route. Views across the valley toward the high peaks come with the climbing.",
-  "review": { "sources": ["https://summitpost.org/y-boulder/543107", "https://Summitpost.Org/crags-of-the-buttermilks-area/545100"] }
- },
- "ca_clamshell_boulder": {
-  "_expect": { "name": "Clamshell Boulder", "region": "California" },
-  "blurb": "A single boulder about 15 feet tall on the Indian Rock side of Sanborn County Park, a short stroll from the Castle Rock parking area in the Santa Cruz Mountains south of the Bay Area. It holds six sandstone problems spanning V3 to V10, from a friendly sit start up to slopey, heel-hook-heavy lines on the lip and a couple of well-regarded power problems in the V8 to V10 range. Sandstone here is fragile and easily damaged when damp, so it is best visited dry and not straight after rain.",
-  "rock": "sandstone",
-  "review": { "sources": ["https://www.mountainproject.com/area/110751117/clamshell-boulder", "https://www.mountainproject.com/v/the-clam-traverse/108276643"] }
- },
- "ca_portlandia": {
-  "_expect": { "name": "Portlandia", "region": "California" },
-  "blurb": "A small crag in the Northeast Hills section of Indian Cove, in the northern part of Joshua Tree National Park, set in low hills east of the Boy Scout Trail trailhead. There are six routes, mostly bolted sport lines with one short trad line, running from easy fifth class through the 5.9 range to a single 5.10. Dogman, a short bolted climb up a chimney-like gash on the right side, is typical of the compact climbing found here.",
-  "review": { "sources": ["https://www.mountainproject.com/area/108271890/portlandia", "https://www.mountainproject.com/route/108271930/dogman?print=1"] }
- },
- "ca_old_problem_list": {
-  "_expect": { "name": "Old Problem List", "region": "California" },
-  "blurb": "A small bouldering spot in the Aquarian Valley section of the South Bay hills, along North Skyline Boulevard in the Santa Cruz Mountains, at roughly 2,200 feet. It holds six problems, mostly in the low to middle grades, from V2 up to a V7, with a couple around V4 and one V6. The name comes from an early climber's original tick list of problems here, and the area has not yet been split into separate boulders.",
-  "review": { "sources": ["https://www.mountainproject.com/area/117136930/old-problem-list", "https://www.mountainproject.com/area/classics/107646726/aquarian-valley"] }
- },
- "ca_power_line_boulder": {
-  "_expect": { "name": "Power Line Boulder", "region": "California" },
-  "blurb": "One big, solitary boulder standing alone in a clearing under the power lines, among the scattered blocks around the Serene Lakes community south of Soda Springs on the Donner Summit side of the Sierra. Six problems run from V0 up to a single V6, mostly in the easy to moderate range, and the rock has room for harder, more committing lines for anyone willing to clean them. Its isolation and short list of problems mean few visitors, so it suits a quick stop while you are already in the area rather than a full day.",
-  "review": { "sources": ["https://mountainproject.com/area/119127070/power-line-boulder", "https://mountainproject.com/area/119126935/serene-lakes-area"] }
- },
- "ca_raven_ledge": {
-  "_expect": { "name": "Raven Ledge", "region": "California" },
-  "blurb": "A flat ledge system that caps the Negress Wall in the Central Gorge of the Owens River Gorge near Bishop, and the first routes you meet when dropping down the central gully. It offers a bird's-eye view of the gorge. Six routes, mostly bolted sport lines with a couple of trad lines, run from 5.10 into the low 5.12s. The ledge sits directly above the switchback trail, so anything knocked off lands on people below; take care with loose rock and while rappelling. Reaching it means a short, exposed, loose scramble, or climbing the first bolted line.",
-  "review": { "sources": ["https://mountainproject.com/area/118340102/raven-ledge", "https://mountainproject.com/area/105843300/central-gorge"] }
- },
- "ca_steeple_the": {
-  "_expect": { "name": "Steeple, The", "region": "California" },
-  "blurb": "A slender granite spire in the Crystal Springs area of Woodfords Canyon, off Highway 88 in the Carson Pass region. Conditions can be breezy, though its northeast and west faces let you pick sun or shade depending on the weather. Because of the elevation it is a summer destination. The six routes are all trad, mostly 5.10 with two in the 5.12 range, so it suits experienced leaders looking for crisp rock, strong lines and airy positions. Allow about 45 minutes to reach the base from the road.",
-  "review": { "sources": ["https://mountainproject.com/area/106805996/the-steeple", "https://mountainproject.com/area/106707236/crystal-springs-canyon"] }
- },
- "ca_tombstone_the_4": {
-  "_expect": { "name": "Tombstone, The", "region": "California" },
-  "blurb": "A large formation shaped like an old grave marker, deep in the north end of the Wonderland of Rocks in Joshua Tree National Park. Most of its six trad routes follow cracks of varying width, with rock ranging from fair to excellent. Grades run from 5.6 to 5.11, mostly 5.11, including sustained finger-crack lines on the east face, a two-pitch route on the north face and a three-pitch seam climb. This is a remote spot reached by a long walk of an hour or more from the Willow Hole side.",
-  "review": { "sources": ["https://mountainproject.com/area/105721208/the-tombstone", "https://mountainproject.com/area/110464728/grey-giant-area"] }
- }
+  "ca_y_boulder_the": {
+    "_expect": {
+      "name": "Y Boulder, The",
+      "region": "California"
+    },
+    "blurb": "A small, isolated block low in the Buttermilks basin west of Bishop, in the eastern Sierra. Two cracks on the south face meet in the shape of a letter Y, which gives the formation its name, and the west face is a smooth, nearly featureless wall. A fourth-class scramble on the north side leads to the top. Despite the name it is tall enough for a rope and a rack. Six routes cover mostly trad cracks from easy fifth class into the low 5.10s, plus a single bolted line and one aid route. Views across the valley toward the high peaks come with the climbing.",
+    "review": {
+      "sources": [
+        "https://summitpost.org/y-boulder/543107",
+        "https://Summitpost.Org/crags-of-the-buttermilks-area/545100"
+      ]
+    }
+  },
+  "ca_clamshell_boulder": {
+    "_expect": {
+      "name": "Clamshell Boulder",
+      "region": "California"
+    },
+    "blurb": "A single boulder about 15 feet tall on the Indian Rock side of Sanborn County Park, a short stroll from the Castle Rock parking area in the Santa Cruz Mountains south of the Bay Area. It holds six sandstone problems spanning V3 to V10, from a sit start up to slopey, heel-hook-heavy lines on the lip and a couple of power problems in the V8 to V10 range. Sandstone here is fragile and easily damaged when damp.",
+    "rock": "sandstone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110751117/clamshell-boulder",
+        "https://www.mountainproject.com/v/the-clam-traverse/108276643"
+      ]
+    }
+  },
+  "ca_portlandia": {
+    "_expect": {
+      "name": "Portlandia",
+      "region": "California"
+    },
+    "blurb": "A small crag in the Northeast Hills section of Indian Cove, in the northern part of Joshua Tree National Park, set in low hills east of the Boy Scout Trail trailhead. There are six routes, mostly bolted sport lines with one short trad line, running from easy fifth class through the 5.9 range to a single 5.10. Dogman, a short bolted climb up a chimney-like gash on the right side, is typical of the compact climbing found here.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108271890/portlandia",
+        "https://www.mountainproject.com/route/108271930/dogman?print=1"
+      ]
+    }
+  },
+  "ca_old_problem_list": {
+    "_expect": {
+      "name": "Old Problem List",
+      "region": "California"
+    },
+    "blurb": "A small bouldering spot in the Aquarian Valley section of the South Bay hills, along North Skyline Boulevard in the Santa Cruz Mountains, at roughly 2,200 feet. It holds six problems, mostly in the low to middle grades, from V2 up to a V7, with a couple around V4 and one V6. The name comes from an early climber's original tick list of problems here, and the area has not yet been split into separate boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117136930/old-problem-list",
+        "https://www.mountainproject.com/area/classics/107646726/aquarian-valley"
+      ]
+    }
+  },
+  "ca_power_line_boulder": {
+    "_expect": {
+      "name": "Power Line Boulder",
+      "region": "California"
+    },
+    "blurb": "One big, solitary boulder standing alone in a clearing under the power lines, among the scattered blocks around the Serene Lakes community south of Soda Springs on the Donner Summit side of the Sierra. Six problems run from V0 up to a single V6, mostly in the easy to moderate range. It has few visitors.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/119127070/power-line-boulder",
+        "https://mountainproject.com/area/119126935/serene-lakes-area"
+      ]
+    }
+  },
+  "ca_raven_ledge": {
+    "_expect": {
+      "name": "Raven Ledge",
+      "region": "California"
+    },
+    "blurb": "A flat ledge system that caps the Negress Wall in the Central Gorge of the Owens River Gorge near Bishop, and the first routes you meet when dropping down the central gully. It offers a bird's-eye view of the gorge. Six routes, mostly bolted sport lines with a couple of trad lines, run from 5.10 into the low 5.12s. The ledge sits directly above the switchback trail, so anything knocked off lands on people below. Reaching it means a short, exposed, loose scramble, or climbing the first bolted line.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/118340102/raven-ledge",
+        "https://mountainproject.com/area/105843300/central-gorge"
+      ]
+    }
+  },
+  "ca_steeple_the": {
+    "_expect": {
+      "name": "Steeple, The",
+      "region": "California"
+    },
+    "blurb": "A slender granite spire in the Crystal Springs area of Woodfords Canyon, off Highway 88 in the Carson Pass region. Conditions can be breezy, and its northeast and west faces take sun or shade. The six routes are all trad, mostly 5.10 with two in the 5.12 range. The base is about 45 minutes from the road.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106805996/the-steeple",
+        "https://mountainproject.com/area/106707236/crystal-springs-canyon"
+      ]
+    }
+  },
+  "ca_tombstone_the_4": {
+    "_expect": {
+      "name": "Tombstone, The",
+      "region": "California"
+    },
+    "blurb": "A large formation shaped like an old grave marker, deep in the north end of the Wonderland of Rocks in Joshua Tree National Park. Most of its six trad routes follow cracks of varying width, with rock ranging from fair to excellent. Grades run from 5.6 to 5.11, mostly 5.11, including sustained finger-crack lines on the east face, a two-pitch route on the north face and a three-pitch seam climb. This is a remote spot reached by a long walk of an hour or more from the Willow Hole side.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105721208/the-tombstone",
+        "https://mountainproject.com/area/110464728/grey-giant-area"
+      ]
+    }
+  }
 }

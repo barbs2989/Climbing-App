@@ -1,41 +1,97 @@
 {
- "ca_mantel_boulder": {
-  "_expect": {"name": "Mantel Boulder", "region": "California"},
-  "blurb": "Mantel Boulder is a small block in the South Ridge bouldering zone above Idyllwild, in the San Jacinto Mountains. It has seven problems, nearly all of them gentle: one at the easiest end of the scale, a trio around V0, a V1, and just a couple that reach V3 and V4. That makes it a decent stop for a warm-up or for newer boulderers. It sits directly opposite the Elephant Man boulder, with shrubs growing right around its base, so expect to pick your way in and watch where the pads go. The surrounding boulders mostly run 10 to 30 feet, but this one is a low-key side trip.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108343937/mantel-boulder", "https://www.mountainproject.com/area/107357565/south-ridge-boulders"]}
- },
- "ca_lloyd_s_rock": {
-  "_expect": {"name": "Lloyd's Rock", "region": "California"},
-  "blurb": "Lloyd's Rock is a compact, fractured block out in Lost Horse Valley in Joshua Tree National Park, close to the Atlantis rubble pile. Seven routes, five trad and two top-rope, range from a very short 5.4 hand crack up to 5.10, with most of them at 5.9 and 5.10. The two best-known lines are crack pitches of roughly 50 feet, so this is a place for quick laps rather than long days. The block soaks up sun, which makes it a pleasant choice on a cool winter or spring day and a hot one in summer. It tends to be quiet compared with the busier walls nearby.",
-  "review": {"sources": ["https://summitpost.org/lloyd-s-rock-5-9-5-10d/780953", "https://www.mountainproject.com/route/105722950/flawless-fissure"]}
- },
- "ca_dream_zone": {
-  "_expect": {"name": "Dream Zone", "region": "California"},
-  "blurb": "Dream Zone is a small sport wall in Monkeyface Falls, a shaded slot canyon in the San Bernardino Mountains off Highway 38. It holds seven bolted routes, all between 5.10 and 5.11, with five in the 5.10 range and two at 5.11. The wall faces east and sits high above the canyon's alcove, so it catches morning light and tends to be shaded by midday. That suits hot afternoons, as the canyon is known as a summer-friendly place with waterfalls and trees. It is a good fit for climbers who already lead 5.10 and want a short tick-list in a scenic setting.",
-  "review": {"sources": ["https://www.mountainproject.com/area/125647252/dream-zone", "https://mountainproject.com/area/125451206/monkeyface-falls"]}
- },
- "ca_glass_boulder": {
-  "_expect": {"name": "Glass Boulder", "region": "California"},
-  "blurb": "Glass Boulder is a large, freestanding block at roughly 8,400 feet in the Boardwalk Area of the Tramway zone, San Jacinto Mountains. Its sides are covered in cracks, flakes and jugs, which gives it a lot of friendly climbing for seven problems. Three are the easiest grade, with others around V0, V2 and V4, and one hard problem near V6 for those who want a project. It works well as a warm-up stop for a bouldering day in the neighbourhood. Expect a hike in of roughly half an hour from The Beach, winding through other boulders before it appears beside the trail.",
-  "review": {"sources": ["https://mountainproject.com/area/106858853/glass-boulder", "https://mountainproject.com/area/106487352/boardwalk-area"]}
- },
- "ca_dunte_wall": {
-  "_expect": {"name": "Dunte Wall", "region": "California"},
-  "blurb": "Dunte Wall is a small cliff within the Lake Arrowhead Pinnacles, in the San Bernardino Mountains. It is mostly a crack-climbing wall, and most of its lines face south. Seven routes run from 5.7 up to 5.10, five of them trad and two sport, so it suits climbers who want moderate gear leads without a long day. The wall lies a few hundred yards northwest around the Skull Formation, a short walk once you reach the pinnacles. Plan for sun exposure and carry water, since the surrounding hills offer little shade.",
-  "review": {"sources": ["https://mountainproject.com/area/113798556/dunte-wall", "https://www.mountainproject.com/area/106152801/lake-arrowhead-pinnacles"]}
- },
- "ca_hidden_cliff": {
-  "_expect": {"name": "Hidden Cliff", "region": "California"},
-  "blurb": "Hidden Cliff is a bouldering wall on the Sherwin Plateau near Mammoth Lakes, at about 7,400 feet. It has seven problems, mostly easy to moderate, with three at V0, two at V1, one V3 and a steep V5 on the prow. The wall is tall, around 25 feet on the far right line, so the climbing feels exposed and landings are not always ideal. Bring several pads and a few spotters. The cliff is out of sight from the road and tucked behind trees, which gives it a quiet feel once you are underneath.",
-  "review": {"sources": ["https://www.mountainproject.com/v/106796893", "https://www.mountainproject.com/route/106796907/polkadot"]}
- },
- "ca_center_block": {
-  "_expect": {"name": "Center Block", "region": "California"},
-  "blurb": "Center Block is the main wall at Deadman I, in the June Lake area of the Eastern Sierra at about 7,900 feet, just off the highway near Deadman Summit. It carries the tallest and best-regarded problems in the neighbourhood. Of seven climbs, six are boulder problems: four around V0, one V3 and one V4. There is also a single 5.10 trad line. The walls are high, so bring several pads and spotters. It suits climbers who like tall, committing moderates more than short hard moves, and the hike to the base is a short, steep scramble up the slope from the parking area.",
-  "approach": "Walk straight up the slope from the parking lot to the foot of the wall.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106185356/center-block", "https://www.mountainproject.com/area/106159406/deadman-summit"]}
- },
- "_skipped": {
-  "ca_mussel_rock": "No fetched page about Mussel Rock itself; only the park page, the Upper Mussel Rock sub-area and one route page."
- }
+  "ca_mantel_boulder": {
+    "_expect": {
+      "name": "Mantel Boulder",
+      "region": "California"
+    },
+    "blurb": "Mantel Boulder is a small block in the South Ridge bouldering zone above Idyllwild, in the San Jacinto Mountains. It has seven problems, nearly all of them gentle: one at the easiest end of the scale, a trio around V0, a V1, and just a couple that reach V3 and V4. It sits directly opposite the Elephant Man boulder, with shrubs growing right around its base. The surrounding boulders mostly run 10 to 30 feet, but this one is small.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108343937/mantel-boulder",
+        "https://www.mountainproject.com/area/107357565/south-ridge-boulders"
+      ]
+    }
+  },
+  "ca_lloyd_s_rock": {
+    "_expect": {
+      "name": "Lloyd's Rock",
+      "region": "California"
+    },
+    "blurb": "Lloyd's Rock is a compact, fractured block out in Lost Horse Valley in Joshua Tree National Park, close to the Atlantis rubble pile. Seven routes, five trad and two top-rope, range from a very short 5.4 hand crack up to 5.10, with most of them at 5.9 and 5.10. Two lines are crack pitches of roughly 50 feet. The block soaks up sun.",
+    "review": {
+      "sources": [
+        "https://summitpost.org/lloyd-s-rock-5-9-5-10d/780953",
+        "https://www.mountainproject.com/route/105722950/flawless-fissure"
+      ]
+    }
+  },
+  "ca_dream_zone": {
+    "_expect": {
+      "name": "Dream Zone",
+      "region": "California"
+    },
+    "blurb": "Dream Zone is a small sport wall in Monkeyface Falls, a shaded slot canyon in the San Bernardino Mountains off Highway 38. It holds seven bolted routes, all between 5.10 and 5.11, with five in the 5.10 range and two at 5.11. The wall faces east and sits high above the canyon's alcove, so it catches morning light and tends to be shaded by midday. The canyon has waterfalls and trees.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125647252/dream-zone",
+        "https://mountainproject.com/area/125451206/monkeyface-falls"
+      ]
+    }
+  },
+  "ca_glass_boulder": {
+    "_expect": {
+      "name": "Glass Boulder",
+      "region": "California"
+    },
+    "blurb": "Glass Boulder is a large, freestanding block at roughly 8,400 feet in the Boardwalk Area of the Tramway zone, San Jacinto Mountains. Its sides are covered in cracks, flakes and jugs with seven problems. Three are the easiest grade, with others around V0, V2 and V4, and one hard problem near V6. The hike in is roughly half an hour from The Beach, winding through other boulders before it appears beside the trail.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106858853/glass-boulder",
+        "https://mountainproject.com/area/106487352/boardwalk-area"
+      ]
+    }
+  },
+  "ca_dunte_wall": {
+    "_expect": {
+      "name": "Dunte Wall",
+      "region": "California"
+    },
+    "blurb": "Dunte Wall is a small cliff within the Lake Arrowhead Pinnacles, in the San Bernardino Mountains. It is mostly a crack-climbing wall, and most of its lines face south. Seven routes run from 5.7 up to 5.10, five of them trad and two sport. The wall lies a few hundred yards northwest around the Skull Formation, a short walk once you reach the pinnacles. The surrounding hills offer little shade.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/113798556/dunte-wall",
+        "https://www.mountainproject.com/area/106152801/lake-arrowhead-pinnacles"
+      ]
+    }
+  },
+  "ca_hidden_cliff": {
+    "_expect": {
+      "name": "Hidden Cliff",
+      "region": "California"
+    },
+    "blurb": "Hidden Cliff is a bouldering wall on the Sherwin Plateau near Mammoth Lakes, at about 7,400 feet. It has seven problems, mostly easy to moderate, with three at V0, two at V1, one V3 and a steep V5 on the prow. The wall is tall, around 25 feet on the far right line, so the climbing feels exposed and landings are not always ideal. The cliff is out of sight from the road and tucked behind trees.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/106796893",
+        "https://www.mountainproject.com/route/106796907/polkadot"
+      ]
+    }
+  },
+  "ca_center_block": {
+    "_expect": {
+      "name": "Center Block",
+      "region": "California"
+    },
+    "blurb": "Center Block is the main wall at Deadman I, in the June Lake area of the Eastern Sierra at about 7,900 feet, just off the highway near Deadman Summit. It carries the tallest problems in the neighbourhood. Of seven climbs, six are boulder problems: four around V0, one V3 and one V4. There is also a single 5.10 trad line. The walls are high. The hike to the base is a short, steep scramble up the slope from the parking area.",
+    "approach": "Walk straight up the slope from the parking lot to the foot of the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106185356/center-block",
+        "https://www.mountainproject.com/area/106159406/deadman-summit"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_mussel_rock": "No fetched page about Mussel Rock itself; only the park page, the Upper Mussel Rock sub-area and one route page."
+  }
 }

@@ -1,46 +1,111 @@
 {
- "ca_half_moon_boulder_south": {
-  "_expect": {"name": "Half Moon Boulder - South", "region": "California"},
-  "blurb": "This is a single large block on the west slopes of Mt Rubidoux, above Riverside, and the biggest of the Half Moon boulders though not the tallest. It has six bouldering problems, mostly very easy: three are at the beginner end of the scale, with one around V0, one around V1 and one around V2. The uphill side offers friendly slabs, while the other faces are steeper and more exposed. The grainy rock is better than it looks and holds up well. Some climbers choose to top-rope the taller lines. Find it by heading straight down the slope from the Turtle Dome boulders. A good pick for a low-key session or for introducing newcomers to outdoor bouldering.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107454329/half-moon-boulder-south", "https://mountainproject.com/area/107454188/half-moon-area"]}
- },
- "ca_buttermilk_boulder": {
-  "_expect": {"name": "Buttermilk Boulder", "region": "California"},
-  "blurb": "One clean boulder high on Black Mountain in the San Jacinto Mountains, near Idyllwild, at roughly 8,000 feet. All six problems sit on its single face, and the spread is wide: a couple of easy lines, a middle band around V3 to V5, and one hard problem near V7 on the overhanging arete. Landings are good and the height is respectable without being off the deck. Expect vertical to slightly steep climbing. It sees fewer visitors than the busier Boulder Basin and Visor zones nearby, so it suits a quieter day. The walk heads up toward the fire lookout tower, then the boulder is a short scramble off the road.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106298420/buttermilk-boulder", "https://www.mountainproject.com/area/105991243/cracker-boy-area", "https://www.mountainproject.com/route/105995323/cracker-boy"]}
- },
- "ca_lamb_boulder": {
-  "_expect": {"name": "Lamb Boulder", "region": "California"},
-  "blurb": "A small group of coastal boulders at Goat Rock, Sonoma Coast, near Jenner, sitting just across from the main Sunset Boulder with its trad lines. Six problems here, aimed at people who already boulder: two near V2, then single problems stepping up through the middle grades to a hard V8 at the top. Climbers have called it a fine place to learn, and some lines are short enough to top-rope. It is right by the Pacific, exposed to wind and changing weather, with little around in the way of services. The approach from the road pullouts runs downhill to the rocks.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111500025/lamb-boulder", "https://www.theoutbound.com/california/rock-climbing/bouldering-at-lamb-s-rock-sunset-boulders"]}
- },
- "ca_amanda_s_training_boulder_aka_little_one": {
-  "_expect": {"name": "Amanda’s Training Boulder (aka Little One)", "region": "California"},
-  "blurb": "A small boulder tucked under trees in the Holcomb Valley bouldering zone near Big Bear Lake, in the San Bernardino Mountains at about 7,400 feet. Its developer set it up as a place to practise mantles, and the six problems reflect that: mostly easy to moderate, with one at the beginner end, three around V1, and a couple of steps up to V2 and V3. It lies in the Edu Zepic area, just off the main trail on the far side from the south lot. Short, low-stress and shaded, it works well as a warm-up stop or for drilling mantle technique.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122440844/amandas-training-boulder-aka-little-one", "https://www.mountainproject.com/area/119372161/edu-zepic-area"]}
- },
- "ca_meteorite_boulder": {
-  "_expect": {"name": "Meteorite Boulder", "region": "California"},
-  "blurb": "A compact boulder beside the Lobotomy boulder along the Hillside Trail in Idyllwild County Park, in the San Jacinto Mountains at about 5,500 feet. It carries six bouldering problems that are mostly gentle: three at around V0, one V1 and two near V3, including a long traverse of about 25 feet. Heights are modest, so a single pad does the job. The traverse is the standout, though a small rail near the top is best left unused to keep it honest. You find it by following the trail behind the Tits Boulder and bearing slightly east. Good for an easy afternoon among the park's scattered boulders.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108019002/meteorite-boulder", "https://www.mountainproject.com/route/108019006/meteorite-boulder-traverse"]}
- },
- "ca_pillar_of_thoth_the": {
-  "_expect": {"name": "Pillar of Thoth, The", "region": "California"},
-  "blurb": "A tower in the Ghosts section of the Alabama Hills near Lone Pine, in the Eastern Sierra, at around 4,700 feet. It holds six sport routes ranging from easy fifth class through the 5.10s to one at 5.11, so the grades suit intermediate climbers well, with beginners and strong climbers each getting a line or two. You reach the base from the north, either by a class 2 route through a tunnel on the left side or a class 4 scramble on the right. The Ghosts hold dozens more climbs on neighbouring towers, so it combines easily with a longer day.",
-  "review": {"sources": ["https://mountainproject.com/area/106318990/the-pillar-of-thoth", "https://mountainproject.com/area/106162152/the-ghosts"]}
- },
- "ca_vulture": {
-  "_expect": {"name": "Vulture", "region": "California"},
-  "blurb": "A single boulder in the Neighborhood Watch zone of the Jurupa Hills, in the Inland Empire near Riverside, at about 1,100 feet. It has six bouldering problems with a gentle spread: two near V0, a pair around V2, one around V3 and one near V4, the hardest being a sit-down line that takes real flexibility. Both its north and south faces see use, and crash pads are the only protection. It sits behind the Green Top boulder, so you pass that one on the trail first. A short, easy-going stop for a few problems rather than a full day's destination.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122368863/vulture", "https://www.mountainproject.com/route/122369457/eat-or-be-eaten"]}
- },
- "ca_layer_cake_boulder": {
-  "_expect": {"name": "Layer Cake Boulder", "region": "California"},
-  "blurb": "A lone boulder on the Southern Edge of Rick's Rocks, in the Mammoth Lakes area of the Eastern Sierra, at about 7,900 feet. Its six problems split into two moods: the layered north face carries a couple of excellent fingery lines, around V4, while the east side is gentler. In all there is one around V0, three around V1 and two near V4. Landings call for pads. You can get there by heading to the rim of the drainage from the car and dropping to the top of the boulder, or by following the southern rim along to it.",
-  "review": {"sources": ["https://mountainproject.com/area/107672416/layer-cake-boulder", "https://www.mountainproject.com/route/107672440/problem-b"]}
- },
- "_skipped": {},
- "_conflicts": {
-  "ca_buttermilk_boulder": "Stored rock is tonalite; https://www.mountainproject.com/area/106298420/buttermilk-boulder says granite."
- }
+  "ca_half_moon_boulder_south": {
+    "_expect": {
+      "name": "Half Moon Boulder - South",
+      "region": "California"
+    },
+    "blurb": "This is a single large block on the west slopes of Mt Rubidoux, above Riverside, and the biggest of the Half Moon boulders though not the tallest. It has six bouldering problems, mostly very easy: three are at the beginner end of the scale, with one around V0, one around V1 and one around V2. The uphill side offers slabs, while the other faces are steeper and more exposed. The rock is grainy. Some climbers choose to top-rope the taller lines. Find it by heading straight down the slope from the Turtle Dome boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107454329/half-moon-boulder-south",
+        "https://mountainproject.com/area/107454188/half-moon-area"
+      ]
+    }
+  },
+  "ca_buttermilk_boulder": {
+    "_expect": {
+      "name": "Buttermilk Boulder",
+      "region": "California"
+    },
+    "blurb": "One clean boulder high on Black Mountain in the San Jacinto Mountains, near Idyllwild, at roughly 8,000 feet. All six problems sit on its single face, and the spread is wide: a couple of easy lines, a middle band around V3 to V5, and one hard problem near V7 on the overhanging arete. Landings are good. The climbing is vertical to slightly steep. It sees fewer visitors than the Boulder Basin and Visor zones nearby. The walk heads up toward the fire lookout tower, then the boulder is a short scramble off the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106298420/buttermilk-boulder",
+        "https://www.mountainproject.com/area/105991243/cracker-boy-area",
+        "https://www.mountainproject.com/route/105995323/cracker-boy"
+      ]
+    }
+  },
+  "ca_lamb_boulder": {
+    "_expect": {
+      "name": "Lamb Boulder",
+      "region": "California"
+    },
+    "blurb": "A small group of coastal boulders at Goat Rock, Sonoma Coast, near Jenner, sitting just across from the main Sunset Boulder with its trad lines. Six problems here, aimed at people who already boulder: two near V2, then single problems stepping up through the middle grades to a hard V8 at the top. Climbers have called it a fine place to learn, and some lines are short enough to top-rope. It is right by the Pacific, exposed to wind and changing weather, with little around in the way of services. The approach from the road pullouts runs downhill to the rocks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111500025/lamb-boulder",
+        "https://www.theoutbound.com/california/rock-climbing/bouldering-at-lamb-s-rock-sunset-boulders"
+      ]
+    }
+  },
+  "ca_amanda_s_training_boulder_aka_little_one": {
+    "_expect": {
+      "name": "Amanda’s Training Boulder (aka Little One)",
+      "region": "California"
+    },
+    "blurb": "A small boulder tucked under trees in the Holcomb Valley bouldering zone near Big Bear Lake, in the San Bernardino Mountains at about 7,400 feet. Its developer set it up as a place to practise mantles, and the six problems reflect that: mostly easy to moderate, with one at the beginner end, three around V1, and a couple of steps up to V2 and V3. It lies in the Edu Zepic area, just off the main trail on the far side from the south lot. It is short and shaded.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122440844/amandas-training-boulder-aka-little-one",
+        "https://www.mountainproject.com/area/119372161/edu-zepic-area"
+      ]
+    }
+  },
+  "ca_meteorite_boulder": {
+    "_expect": {
+      "name": "Meteorite Boulder",
+      "region": "California"
+    },
+    "blurb": "A compact boulder beside the Lobotomy boulder along the Hillside Trail in Idyllwild County Park, in the San Jacinto Mountains at about 5,500 feet. It carries six bouldering problems that are mostly gentle: three at around V0, one V1 and two near V3, including a long traverse of about 25 feet. Heights are modest. You find it by following the trail behind the Tits Boulder and bearing slightly east.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108019002/meteorite-boulder",
+        "https://www.mountainproject.com/route/108019006/meteorite-boulder-traverse"
+      ]
+    }
+  },
+  "ca_pillar_of_thoth_the": {
+    "_expect": {
+      "name": "Pillar of Thoth, The",
+      "region": "California"
+    },
+    "blurb": "A tower in the Ghosts section of the Alabama Hills near Lone Pine, in the Eastern Sierra, at around 4,700 feet. It holds six sport routes ranging from easy fifth class through the 5.10s to one at 5.11. You reach the base from the north, either by a class 2 route through a tunnel on the left side or a class 4 scramble on the right. The Ghosts hold dozens more climbs on neighbouring towers.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106318990/the-pillar-of-thoth",
+        "https://mountainproject.com/area/106162152/the-ghosts"
+      ]
+    }
+  },
+  "ca_vulture": {
+    "_expect": {
+      "name": "Vulture",
+      "region": "California"
+    },
+    "blurb": "A single boulder in the Neighborhood Watch zone of the Jurupa Hills, in the Inland Empire near Riverside, at about 1,100 feet. It has six bouldering problems with a gentle spread: two near V0, a pair around V2, one around V3 and one near V4, the hardest being a sit-down line that takes real flexibility. Both its north and south faces see use, and crash pads are the only protection. It sits behind the Green Top boulder, so you pass that one on the trail first. A short, easy-going stop for a few problems rather than a full day's destination.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122368863/vulture",
+        "https://www.mountainproject.com/route/122369457/eat-or-be-eaten"
+      ]
+    }
+  },
+  "ca_layer_cake_boulder": {
+    "_expect": {
+      "name": "Layer Cake Boulder",
+      "region": "California"
+    },
+    "blurb": "A lone boulder on the Southern Edge of Rick's Rocks, in the Mammoth Lakes area of the Eastern Sierra, at about 7,900 feet. Its six problems split into two moods: the layered north face carries a couple of fingery lines, around V4, while the east side is gentler. In all there is one around V0, three around V1 and two near V4. Landings call for pads. You can get there by heading to the rim of the drainage from the car and dropping to the top of the boulder, or by following the southern rim along to it.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/107672416/layer-cake-boulder",
+        "https://www.mountainproject.com/route/107672440/problem-b"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ca_buttermilk_boulder": "Stored rock is tonalite; https://www.mountainproject.com/area/106298420/buttermilk-boulder says granite."
+  }
 }

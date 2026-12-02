@@ -1,40 +1,96 @@
 {
- "ca_thunder_egg_boulder": {
-  "_expect": { "name": "Thunder Egg Boulder", "region": "California" },
-  "blurb": "Thunder Egg Boulder is a big egg-shaped block in the north end of Joshua Tree's Wonderland of Rocks, sitting just off the pavement on the opposite side of the road from the Boy Scout trailhead lot. There are seven boulder problems, spread from a very easy line up through the middle grades to a few hard ones, with the namesake line near the upper end. The main face stands about ten feet tall. It makes a handy short stop near the car rather than a full day out, and it pairs with the small boulder group next to it.",
-  "review": { "sources": ["https://www.mountainproject.com/area/120108863/thunder-egg-boulder", "https://www.mountainproject.com/area/118896672/boyscout-trailhead-bouldering"] }
- },
- "ca_ranger_station_rock_2": {
-  "_expect": { "name": "Ranger Station Rock 2", "region": "California" },
-  "blurb": "Ranger Station Rock 2 is one of several boulders around the ranger station in the Long Valley area of the San Jacinto Mountains, high above the Palm Springs tram, at roughly 8,400 feet. It sits a minute or so west of the station and faces east, so it picks up morning light. Seven problems here run from a mellow slab up through the moderate grades to one very hard line. Expect to top out and then scramble down, since the walk-off is poor. The cluster beside the station draws the most visitors in the valley.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105997138/ranger-station-rock-2", "https://www.mountainproject.com/area/105997131/ranger-station-rocks"] }
- },
- "ca_rocky_top_boulder": {
-  "_expect": { "name": "Rocky Top Boulder", "region": "California" },
-  "blurb": "Rocky Top Boulder is one of the small granodiorite boulder groups at Rainbow Boulders, a cluster of low granite blocks near the American River in Folsom, at around 150 feet elevation. It has seven problems, nearly all in the easiest grades, with only a couple a notch harder, which makes it a good place for someone just starting out. The trails in are easy and well kept. Elsewhere at Rainbow Boulders the blocks run eight to fifteen feet tall, with landings that range from flat to poor, and poison oak grows nearby.",
-  "review": { "sources": ["https://www.mountainproject.com/area/121874778/rocky-top-boulder", "https://www.mountainproject.com/area/111721762/rainbow-boulders"] }
- },
- "ca_silent_pillar_wall": {
-  "_expect": { "name": "Silent Pillar Wall", "region": "California" },
-  "blurb": "Silent Pillar Wall is a sport crag in the Sub Gorge stretch of the Owens River Gorge, outside Bishop. It holds seven bolted lines, nearly all in the 5.10 range with one at the low end of 5.11. The stone is solid, though most holds are slick slopers that make the moves feel harder than the number suggests, so it suits climbers working through the middle 10s. The Sub Gorge as a whole tends to be quiet and mostly shaded. Getting to the base of the wall can be awkward depending on river level and brush.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105847746/silent-pillar-wall", "https://www.mountainproject.com/area/105847741/sub-gorge"] }
- },
- "ca_sound_of_silence_wall": {
-  "_expect": { "name": "Sound of Silence Wall", "region": "California" },
-  "blurb": "Sound of Silence Wall is a granodiorite cliff in Pine Creek Canyon above Bishop, at about 7,400 feet. A large black streak leaning to the left marks it. The face mixes slab cracks with a headwall of overlaps and small roofs, and it holds seven routes, a blend of trad and sport, mostly in the 5.11 range with one easier and one harder line. The approach starts at the standard Pratt's parking area and climbs talus above a seasonal pond. Longer days on the upper routes are possible by stashing water on the ledge midway up.",
-  "review": { "sources": ["https://www.mountainproject.com/area/125975868/sound-of-silence-wall", "https://www.mountainproject.com/v/106520042"] }
- },
- "ca_scratch_n_sniff_boulder": {
-  "_expect": { "name": "Scratch-N-Sniff Boulder", "region": "California" },
-  "blurb": "Scratch-N-Sniff Boulder is a small block in the Miledi Boulders group near the west entrance of Joshua Tree National Park, close enough to the pavement that it works as a quick stop on the way in or out. Its clean north face sits at the top of a rocky hillside and takes the wind. There are seven problems, with a handful of very easy lines, a few in the middle, and one or two harder. The name-giving line is a popular V1. The walk from the dirt turnout takes about five minutes.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105790164/scratch-n-sniff-boulder", "https://www.mountainproject.com/area/105790030/miledi-boulders"] }
- },
- "ca_way_warm_up_slabs": {
-  "_expect": { "name": "Way Warm-up Slabs", "region": "California" },
-  "blurb": "Way Warm-up Slabs is a tall, easy-angled slab near T J Lake in the Mammoth Lakes area, at roughly 9,300 feet. It has seven problems, mostly V0 with a pair a grade or two up and one V2 at the top end, on good-quality rock with sound landings, so the easy highballs are friendly. The central line is the best of its grade. Hike toward T J Lake, leave Lake Barrett behind, and turn left at the rise toward the obvious rocks. The south end of the wider slabs has poorer landings and rock.",
-  "review": { "sources": ["https://www.mountainproject.com/area/107855638/way-warm-up-slabs", "https://www.mountainproject.com/area/107855625/t-j-slabs"] }
- },
- "_skipped": {
-  "ca_voices_wall_main_face": "Williamson Rock pages state the whole crag is closed to climbing by a temporary ruling, and no fetched page describes Voices Wall/Main Face itself beyond a name and route count."
- }
+  "ca_thunder_egg_boulder": {
+    "_expect": {
+      "name": "Thunder Egg Boulder",
+      "region": "California"
+    },
+    "blurb": "Thunder Egg Boulder is a big egg-shaped block in the north end of Joshua Tree's Wonderland of Rocks, sitting just off the pavement on the opposite side of the road from the Boy Scout trailhead lot. There are seven boulder problems, spread from a very easy line up through the middle grades to a few hard ones, with the namesake line near the upper end. The main face stands about ten feet tall. It sits next to a small boulder group.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120108863/thunder-egg-boulder",
+        "https://www.mountainproject.com/area/118896672/boyscout-trailhead-bouldering"
+      ]
+    }
+  },
+  "ca_ranger_station_rock_2": {
+    "_expect": {
+      "name": "Ranger Station Rock 2",
+      "region": "California"
+    },
+    "blurb": "Ranger Station Rock 2 is one of several boulders around the ranger station in the Long Valley area of the San Jacinto Mountains, high above the Palm Springs tram, at roughly 8,400 feet. It sits a minute or so west of the station and faces east, so it picks up morning light. Seven problems here run from a mellow slab up through the moderate grades to one very hard line. The walk-off is poor. The cluster beside the station draws the most visitors in the valley.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105997138/ranger-station-rock-2",
+        "https://www.mountainproject.com/area/105997131/ranger-station-rocks"
+      ]
+    }
+  },
+  "ca_rocky_top_boulder": {
+    "_expect": {
+      "name": "Rocky Top Boulder",
+      "region": "California"
+    },
+    "blurb": "Rocky Top Boulder is one of the small granodiorite boulder groups at Rainbow Boulders, a cluster of low granite blocks near the American River in Folsom, at around 150 feet elevation. It has seven problems, nearly all in the easiest grades, with only a couple a notch harder. The trails in are easy and well kept. Elsewhere at Rainbow Boulders the blocks run eight to fifteen feet tall, with landings that range from flat to poor, and poison oak grows nearby.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121874778/rocky-top-boulder",
+        "https://www.mountainproject.com/area/111721762/rainbow-boulders"
+      ]
+    }
+  },
+  "ca_silent_pillar_wall": {
+    "_expect": {
+      "name": "Silent Pillar Wall",
+      "region": "California"
+    },
+    "blurb": "Silent Pillar Wall is a sport crag in the Sub Gorge stretch of the Owens River Gorge, outside Bishop. It holds seven bolted lines, nearly all in the 5.10 range with one at the low end of 5.11. The stone is solid, though most holds are slick slopers that make the moves feel harder than the number suggests. The Sub Gorge as a whole tends to be mostly shaded. Getting to the base of the wall can be awkward depending on river level and brush.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105847746/silent-pillar-wall",
+        "https://www.mountainproject.com/area/105847741/sub-gorge"
+      ]
+    }
+  },
+  "ca_sound_of_silence_wall": {
+    "_expect": {
+      "name": "Sound of Silence Wall",
+      "region": "California"
+    },
+    "blurb": "Sound of Silence Wall is a granodiorite cliff in Pine Creek Canyon above Bishop, at about 7,400 feet. A large black streak leaning to the left marks it. The face mixes slab cracks with a headwall of overlaps and small roofs, and it holds seven routes, a blend of trad and sport, mostly in the 5.11 range with one easier and one harder line. The approach starts at the standard Pratt's parking area and climbs talus above a seasonal pond. Longer days on the upper routes are possible by stashing water on the ledge midway up.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125975868/sound-of-silence-wall",
+        "https://www.mountainproject.com/v/106520042"
+      ]
+    }
+  },
+  "ca_scratch_n_sniff_boulder": {
+    "_expect": {
+      "name": "Scratch-N-Sniff Boulder",
+      "region": "California"
+    },
+    "blurb": "Scratch-N-Sniff Boulder is a small block in the Miledi Boulders group near the west entrance of Joshua Tree National Park, close to the pavement. Its clean north face sits at the top of a rocky hillside and takes the wind. There are seven problems, with a handful of very easy lines, a few in the middle, and one or two harder. The name-giving line is a V1. The walk from the dirt turnout takes about five minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105790164/scratch-n-sniff-boulder",
+        "https://www.mountainproject.com/area/105790030/miledi-boulders"
+      ]
+    }
+  },
+  "ca_way_warm_up_slabs": {
+    "_expect": {
+      "name": "Way Warm-up Slabs",
+      "region": "California"
+    },
+    "blurb": "Way Warm-up Slabs is a tall, easy-angled slab near T J Lake in the Mammoth Lakes area, at roughly 9,300 feet. It has seven problems, mostly V0 with a pair a grade or two up and one V2 at the top end, on rock with sound landings. Hike toward T J Lake, leave Lake Barrett behind, and turn left at the rise toward the obvious rocks. The south end of the wider slabs has poorer landings and rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107855638/way-warm-up-slabs",
+        "https://www.mountainproject.com/area/107855625/t-j-slabs"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_voices_wall_main_face": "Williamson Rock pages state the whole crag is closed to climbing by a temporary ruling, and no fetched page describes Voices Wall/Main Face itself beyond a name and route count."
+  }
 }

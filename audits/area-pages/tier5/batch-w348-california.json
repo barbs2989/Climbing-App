@@ -1,32 +1,73 @@
 {
- "ca_kudos_right": {
-  "_expect": {"name": "Kudos Right", "region": "California"},
-  "blurb": "Kudos Right is the west-facing half of Kudos Cliff, a power-face sport crag at the Emeralds near Bowman Lake in the I-80 corridor of the Lake Tahoe region. The wall has six bolted routes, running from the easier end of the 5.8 range up to a handful of 5.10s, so it suits climbers stepping up from moderate grades more than hard-men. The granodiorite sits at roughly 4,500 feet and takes afternoon sun, which makes it a pleasant place on cooler days. Its harder neighbour, Kudos Left, sits right alongside, so a mixed-ability party can split the day between the two walls.",
-  "aspect": "W",
-  "review": {"sources": ["https://www.mountainproject.com/area/108143898/kudos-right", "https://www.mountainproject.com/area/108005216/kudos-cliff"]}
- },
- "ca_northeast_wall": {
-  "_expect": {"name": "Northeast Wall", "region": "California"},
-  "blurb": "A small wall on the Peanut Gallery at Donner Summit, in the I-80 corridor of the Tahoe region, sitting just off the pass road at around 6,500 feet. Six routes mix trad and sport, from 5.6 to 5.9, with a couple of 5.8s and the rest 5.9. Several of the bolted lines are not fully protected, so bring a small rack to fill in the gaps. Most routes start a short way above the pavement, and one belay is on the road shoulder, which makes for a very quick approach but means watching for traffic. The wall faces northeast and gets sun in the morning hours.",
-  "review": {"sources": ["https://www.mountainproject.com/area/114945255/northeast-wall", "https://www.mountainproject.com/area/105734390/peanut-gallery-the"]}
- },
- "ca_huntington_wall": {
-  "_expect": {"name": "Huntington Wall", "region": "California"},
-  "blurb": "Huntington Wall is a short bouldering wall on Mount Rubidoux in Riverside, in the Huntington Gap section of the Hardy Boy area. It lies on the east side of a gap cut by people through the hill, which gives it big, regular holds that are unusual on a hill otherwise known for rounded granite. There are six problems, all at the very easy end: three at VB and three at V0. They stand around a dozen feet tall, so bring a pad and a spotter for the taller ones. This is a good spot for beginners and warm-ups. Walk up the road into the middle of the gap to reach it.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108022672/huntington-wall", "https://www.mountainproject.com/route/108022771/problem-c?print=1"]}
- },
- "ca_hamburger_rock": {
-  "_expect": {"name": "Hamburger Rock", "region": "California"},
-  "blurb": "Hamburger Rock is a single large boulder in the Trailhead Boulders group above South Lake Tahoe's Pie Shop parking, at about 6,350 feet. It is the first rock you meet if you head uphill and left from the cars, so the walk is short. Six problems cover a wide spread, from easy V1s up through V3 and V4 to one much harder V7. Several are traverses and the top-outs are tall, with no easy way back down, so bring pads you can land on or a friend to help you off. Expect a busy, social stop close to the road and to nearby houses.",
-  "review": {"sources": ["https://mountainproject.com/area/119393799/hamburger-rock", "https://www.mountainproject.com/area/106933359/trailhead-boulders"]}
- },
- "ca_baby_blues_wall": {
-  "_expect": {"name": "Baby Blues Wall", "region": "California"},
-  "blurb": "Baby Blues Wall is a small wall on the upper part of High Eagle Dome in the Shuteye Ridge area near Friend Rock Camp, high in the Sierra at about 7,200 feet. It faces Aerie Dome and is the first wall on the right once you reach the top of the dome. Six routes, a mix of four sport and two trad, run from 5.8 and 5.9 up to four 5.10s, which is gentler than much of High Eagle, where most lines are 5.10 to 5.12. Expect a hike to reach it, with the main High Eagle approach taking about fifteen minutes downhill from the road.",
-  "review": {"sources": ["https://mountainproject.com/area/111223280/baby-blues-wall", "https://www.mountainproject.com/area/108308214/high-eagle"]}
- },
- "_skipped": {
-  "ca_lone_pine_surf_club": "no page found that names or describes this crag; only parent Corridors pages and a First Corridor page which does not mention it",
-  "ca_doubloon_wall": "no page found for Doubloon Wall or Ocean Cove; Sonoma Coast parent page does not list it",
-  "ca_east_face_mitigate_area": "no fetchable page about this crag (East Face URL 404; only a search snippet)" }
+  "ca_kudos_right": {
+    "_expect": {
+      "name": "Kudos Right",
+      "region": "California"
+    },
+    "blurb": "Kudos Right is the west-facing half of Kudos Cliff, a power-face sport crag at the Emeralds near Bowman Lake in the I-80 corridor of the Lake Tahoe region. The wall has six bolted routes, running from the easier end of the 5.8 range up to a handful of 5.10s. The granodiorite sits at roughly 4,500 feet and takes afternoon sun. Its harder neighbour, Kudos Left, sits right alongside.",
+    "aspect": "W",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108143898/kudos-right",
+        "https://www.mountainproject.com/area/108005216/kudos-cliff"
+      ]
+    }
+  },
+  "ca_northeast_wall": {
+    "_expect": {
+      "name": "Northeast Wall",
+      "region": "California"
+    },
+    "blurb": "A small wall on the Peanut Gallery at Donner Summit, in the I-80 corridor of the Tahoe region, sitting just off the pass road at around 6,500 feet. Six routes mix trad and sport, from 5.6 to 5.9, with a couple of 5.8s and the rest 5.9. Several of the bolted lines are not fully protected, so bring a small rack to fill in the gaps. Most routes start a short way above the pavement, and one belay is on the road shoulder, which makes for a very quick approach but means watching for traffic. The wall faces northeast and gets sun in the morning hours.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114945255/northeast-wall",
+        "https://www.mountainproject.com/area/105734390/peanut-gallery-the"
+      ]
+    }
+  },
+  "ca_huntington_wall": {
+    "_expect": {
+      "name": "Huntington Wall",
+      "region": "California"
+    },
+    "blurb": "Huntington Wall is a short bouldering wall on Mount Rubidoux in Riverside, in the Huntington Gap section of the Hardy Boy area. It lies on the east side of a gap cut by people through the hill, which gives it big, regular holds that are unusual on a hill otherwise known for rounded granite. There are six problems, all at the very easy end: three at VB and three at V0. They stand around a dozen feet tall. Walk up the road into the middle of the gap to reach it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108022672/huntington-wall",
+        "https://www.mountainproject.com/route/108022771/problem-c?print=1"
+      ]
+    }
+  },
+  "ca_hamburger_rock": {
+    "_expect": {
+      "name": "Hamburger Rock",
+      "region": "California"
+    },
+    "blurb": "Hamburger Rock is a single large boulder in the Trailhead Boulders group above South Lake Tahoe's Pie Shop parking, at about 6,350 feet. It is the first rock you meet if you head uphill and left from the cars, so the walk is short. Six problems cover a wide spread, from easy V1s up through V3 and V4 to one much harder V7. Several are traverses and the top-outs are tall, with no easy way back down. It is close to the road and to nearby houses.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/119393799/hamburger-rock",
+        "https://www.mountainproject.com/area/106933359/trailhead-boulders"
+      ]
+    }
+  },
+  "ca_baby_blues_wall": {
+    "_expect": {
+      "name": "Baby Blues Wall",
+      "region": "California"
+    },
+    "blurb": "Baby Blues Wall is a small wall on the upper part of High Eagle Dome in the Shuteye Ridge area near Friend Rock Camp, high in the Sierra at about 7,200 feet. It faces Aerie Dome and is the first wall on the right once you reach the top of the dome. Six routes, a mix of four sport and two trad, run from 5.8 and 5.9 up to four 5.10s, while at much of High Eagle most lines are 5.10 to 5.12. The main High Eagle approach takes about fifteen minutes downhill from the road.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/111223280/baby-blues-wall",
+        "https://www.mountainproject.com/area/108308214/high-eagle"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_lone_pine_surf_club": "no page found that names or describes this crag; only parent Corridors pages and a First Corridor page which does not mention it",
+    "ca_doubloon_wall": "no page found for Doubloon Wall or Ocean Cove; Sonoma Coast parent page does not list it",
+    "ca_east_face_mitigate_area": "no fetchable page about this crag (East Face URL 404; only a search snippet)"
+  }
 }
