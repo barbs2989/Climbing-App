@@ -1,32 +1,72 @@
 {
- "ct_beginner_wall": {
-  "_expect": {"name": "Beginner Wall", "region": "Connecticut"},
-  "blurb": "Beginner Wall is a small bouldering wall in the lower section of Paugussett State Forest, south of Route 84 in Connecticut. The face runs roughly 25 to 30 feet across, is vertical to slightly overhanging, and has several separate top-out points, with the tallest reaching about 12 to 13 feet. Holds are plentiful and mostly easy. There are six problems, ranging from V0 to V2, with most of them around V1. The wall sits near the crest of a hill and is only partly visible from the trail below, so the way up is along the right-hand side of the slope.",
-  "review": {"sources": ["https://www.mountainproject.com/area/120547092/beginner-wall", "https://mountainproject.com/area/107697473/paugussett-state-forest-lower-section"]}
- },
- "ct_pink_walnut_boulder": {
-  "_expect": {"name": "Pink Walnut Boulder", "region": "Connecticut"},
-  "blurb": "Pink Walnut Boulder is a single pink boulder, about 10 to 12 feet high, on Walnut Mountain inside Burr Pond State Park and Paugnut State Forest in Connecticut. A pronounced overhang carries its lip about 9 feet off the ground. There are six problems on it, spanning V0 to V2, which is half of all the problems climbed on the mountain's northeast side. Mountain bike trails cross the area, and the boulder is the first big one at the base of the hill when walking in from the south.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119806010/pink-walnut-boulder", "https://www.mountainproject.com/area/119694682/walnut-mountain"]}
- },
- "ct_umpawaug_wall": {
-  "_expect": {"name": "Umpawaug Wall", "region": "Connecticut"},
-  "blurb": "Umpawaug Wall is a small bouldering wall in the West Side section of Bald Rock Basin, Connecticut, immediately left of the large roof known as Das Roof. It holds six problems that run from VB up to V2, half of them at V2. The left end has problems on vertical rock and an overhanging arete, while the right side is a short overhanging wall with good holds. Landings are poor and the top-outs can be awkward. To find it, walk uphill from King Boulder and look just left of the main roof.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107788585/umpawaug-wall", "https://www.mountainproject.com/area/107463947/west-side"]}
- },
- "ct_peoples_state_forest_ice_climbing": {
-  "_expect": {"name": "Peoples State Forest", "region": "Connecticut"},
-  "blurb": "This ice crag lies in Peoples State Forest in Barkhamsted, Connecticut, near Winsted, in the stretch of forest along the West Branch of the Farmington River. There are six water-ice routes on a left wall and a right wall, graded from WI2 to WI4: one WI2, two WI3 and three WI4. Lines can be top-roped or led. A walk of a few minutes from the roadside pullout puts you at the base.",
-  "review": {"sources": ["https://www.mountainproject.com/v/106506614", "https://ctparks.com/parks/peoples-state-forest"]}
- },
- "ct_huntington_state_park": {
-  "_expect": {"name": "Huntington State Park", "region": "Connecticut"},
-  "blurb": "Huntington State Park, officially C.P. Huntington State Park, spreads across Redding, Bethel and Newtown in Connecticut. The bouldering here is small: six problems on one large boulder over a stream and a few little outcroppings, with grades from V0 up to V5. Most of the outcroppings have not been climbed. Beyond the boulders, a short cliff line behind the glen offers some low traversing at its base.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107392090/huntington-state-park", "https://ctparks.com/node/29"]}
- },
- "_skipped": {
-  "ct_the_cove": "only one fetched page about this crag; the Up High Boulder Field parent page could not be found and the sibling page fetched does not mention it",
-  "ct_lemon_boulder": "only one page about it, and it is a private-property boulder in a homeowner's lawn marked secret",
-  "ct_yale_university_buildering": "only one page about it; buildering on campus buildings, no second page describing the place"
- }
+  "ct_beginner_wall": {
+    "_expect": {
+      "name": "Beginner Wall",
+      "region": "Connecticut"
+    },
+    "blurb": "Beginner Wall is a small bouldering wall in the lower section of Paugussett State Forest, south of Route 84 in Connecticut. The face runs roughly 25 to 30 feet across, is vertical to slightly overhanging, and has several separate top-out points, with the tallest reaching about 12 to 13 feet. There are six problems, ranging from V0 to V2, with most of them around V1. The wall sits near the crest of a hill and is only partly visible from the trail below, so the way up is along the right-hand side of the slope.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120547092/beginner-wall",
+        "https://mountainproject.com/area/107697473/paugussett-state-forest-lower-section"
+      ]
+    }
+  },
+  "ct_pink_walnut_boulder": {
+    "_expect": {
+      "name": "Pink Walnut Boulder",
+      "region": "Connecticut"
+    },
+    "blurb": "Pink Walnut Boulder is a single pink boulder, about 10 to 12 feet high, on Walnut Mountain inside Burr Pond State Park and Paugnut State Forest in Connecticut. A pronounced overhang carries its lip about 9 feet off the ground. There are six problems on it, spanning V0 to V2. Mountain bike trails cross the area, and the boulder is the first big one at the base of the hill when walking in from the south.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119806010/pink-walnut-boulder",
+        "https://www.mountainproject.com/area/119694682/walnut-mountain"
+      ]
+    }
+  },
+  "ct_umpawaug_wall": {
+    "_expect": {
+      "name": "Umpawaug Wall",
+      "region": "Connecticut"
+    },
+    "blurb": "Umpawaug Wall is a small bouldering wall in the West Side section of Bald Rock Basin, Connecticut, immediately left of the large roof known as Das Roof. It holds six problems that run from VB up to V2, half of them at V2. The left end has problems on vertical rock and an overhanging arete, while the right side is a short overhanging wall. Landings are poor. To find it, walk uphill from King Boulder and look just left of the main roof.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107788585/umpawaug-wall",
+        "https://www.mountainproject.com/area/107463947/west-side"
+      ]
+    }
+  },
+  "ct_peoples_state_forest_ice_climbing": {
+    "_expect": {
+      "name": "Peoples State Forest",
+      "region": "Connecticut"
+    },
+    "blurb": "This ice crag lies in Peoples State Forest in Barkhamsted, Connecticut, near Winsted, in the stretch of forest along the West Branch of the Farmington River. There are six water-ice routes on a left wall and a right wall, graded from WI2 to WI4: one WI2, two WI3 and three WI4. Lines can be top-roped or led. A walk of a few minutes from the roadside pullout puts you at the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/106506614",
+        "https://ctparks.com/parks/peoples-state-forest"
+      ]
+    }
+  },
+  "ct_huntington_state_park": {
+    "_expect": {
+      "name": "Huntington State Park",
+      "region": "Connecticut"
+    },
+    "blurb": "Huntington State Park, officially C.P. Huntington State Park, spreads across Redding, Bethel and Newtown in Connecticut. There are six problems on one large boulder over a stream and a few little outcroppings, with grades from V0 up to V5. Beyond the boulders, a short cliff line behind the glen offers some low traversing at its base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107392090/huntington-state-park",
+        "https://ctparks.com/node/29"
+      ]
+    }
+  },
+  "_skipped": {
+    "ct_the_cove": "only one fetched page about this crag; the Up High Boulder Field parent page could not be found and the sibling page fetched does not mention it",
+    "ct_lemon_boulder": "only one page about it, and it is a private-property boulder in a homeowner's lawn marked secret",
+    "ct_yale_university_buildering": "only one page about it; buildering on campus buildings, no second page describing the place"
+  }
 }
