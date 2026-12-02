@@ -1,0 +1,37 @@
+{
+ "ma_hermit_boulder": {
+  "_expect": {"name": "Hermit Boulder", "region": "Massachusetts"},
+  "blurb": "Hermit Boulder is a granite boulder in Ravenswood Park on Cape Ann. It has six bouldering problems, with grades topping out at V5. It sits a short distance off the Fernwood Lake Trail, close to the eastern end of the Old Salem Road.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111585972/hermit-boulder", "https://www.mountainproject.com/area/111585969/ravenswood-park"]}
+ },
+ "ma_vernal_pool_boulder": {
+  "_expect": {"name": "Vernal Pool Boulder", "region": "Massachusetts"},
+  "blurb": "Vernal Pool Boulder is a granite boulder within the Remnant Boulder Field on the north side of the Dykes Pond area on Cape Ann. It has six bouldering problems from V0 up to V5. The boulder stands beside a small vernal pool, reached by a few minutes of walking on dirt road and trail from the New Way Lane lot.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113018209/vernal-pool-boulder", "https://www.mountainproject.com/area/113018067/remnant-boulder-field"]}
+ },
+ "ma_white_boulder": {
+  "_expect": {"name": "White Boulder", "region": "Massachusetts"},
+  "blurb": "White Boulder is a granite boulder in the Dogtown woods on Cape Ann. It has six bouldering problems running from V4 to V6. Reaching it takes roughly ten minutes on foot from the main Dogtown lot, finishing with a short stretch off the trail.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109344453/white-boulder", "https://www.mountainproject.com/area/108092207/rifle-range-boulders"]}
+ },
+ "ma_gun_shot_boulder": {
+  "_expect": {"name": "Gun Shot Boulder", "region": "Massachusetts"},
+  "blurb": "Gun Shot Boulder is a single granite block in the Dogtown woods on Cape Ann. It has six bouldering problems between V3 and V6. The walk from the main Dogtown lot takes about a dozen minutes through the woods.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108092255/gun-shot-boulder", "https://www.mountainproject.com/area/108092207/rifle-range-boulders"]}
+ },
+ "ma_beaver_boulders": {
+  "_expect": {"name": "Beaver Boulders", "region": "Massachusetts"},
+  "blurb": "Beaver Boulders are a pair of granite blocks beside a beaver pond on Cape Ann. They have six bouldering problems from V3 to V5. From the Thompson Street lot on Bray Street, the boulders are a four to five minute walk into the woods across the road.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108077402/beaver-boulders", "https://www.mountainproject.com/area/106327854/cape-ann"]}
+ },
+ "ma_cavalry_slab": {
+  "_expect": {"name": "Cavalry Slab", "region": "Massachusetts"},
+  "blurb": "Cavalry Slab is a granite boulder in the Central Sector of the Cavalry boulder field on Cape Ann. It has six bouldering problems from V0 to V3. It lies beside the main trail shortly before the valley.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107603194/cavalry-slab", "https://www.mountainproject.com/area/119833489/central-sector"]}
+ },
+ "_skipped": {
+  "ma_east_side_2": "Parent Redrocks and Vicinity page says the overflow lot has no-trespassing signs and cars were ticketed and towed (towing rule)",
+  "ma_extensions_3": "Input coordinates (42.6344,-70.67065) are about 4 km from the Extensions 3 page (42.62472,-70.71772): different location"
+ },
+ "_conflicts": {}
+}
