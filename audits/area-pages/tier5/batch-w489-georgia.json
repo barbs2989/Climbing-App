@@ -1,0 +1,110 @@
+{
+  "ga_cracked_egg_boulder": {
+    "_expect": {
+      "name": "Cracked Egg Boulder",
+      "region": "Georgia"
+    },
+    "blurb": "Cracked Egg Boulder is a single block with a crack running through its roof, one of the small boulder groups at Middle Junction on Currahee Mountain in northeast Georgia. Middle Junction sits right on the main trail, between the Main Wall and the Brick Wall. There are six boulder problems here, ranging from V2 up to V5, and three of them are graded V5. The setting is about 1,560 feet above sea level.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123673263/cracked-egg-boulder",
+        "https://www.mountainproject.com/area/118284438/middle-junction"
+      ]
+    }
+  },
+  "ga_pride_rock": {
+    "_expect": {
+      "name": "Pride Rock",
+      "region": "Georgia"
+    },
+    "blurb": "Pride Rock is one of a dozen or so named sections that make up the Buford Dam Boulders, a river-side collection of rocks in the Greater Atlanta area at roughly 1,140 feet elevation. Reaching the boulders means following trails along the river. This section has six boulder problems: the easiest is V4, then one each at V5 and V6, and three at V7, with low-start versions among them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114516221/pride-rock",
+        "https://www.mountainproject.com/area/114515904/buford-dam-boulders"
+      ]
+    }
+  },
+  "ga_slab_boulder": {
+    "_expect": {
+      "name": "Slab Boulder",
+      "region": "Georgia"
+    },
+    "blurb": "Slab Boulder is a large, thin flake of rock standing in the creekbed below the Bob Callan Trail, in the bridge area under Cumberland Boulevard in the Atlanta suburbs. It stays dry when it rains. It has six boulder problems: a V1 traverse, a V2, a V3, a V5, a V8 and a V11 project. The boulder sits near 870 feet in elevation.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121832384/slab-boulder",
+        "https://mountainproject.com/area/121832376/bob-callan-trail-bridge-area"
+      ]
+    }
+  },
+  "ga_congo": {
+    "_expect": {
+      "name": "Congo",
+      "region": "Georgia"
+    },
+    "blurb": "Congo is a small bouldering section in Zahnd Natural Area, on Lookout Mountain in Walker County in northwest Georgia. It lies a little beyond the Middle Blocs, by taking the left fork of the trail. There are six boulder problems from V3 to V8: one V3, two V4, two V6 and a single V8. The elevation is close to 1,990 feet.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/123647708/congo",
+        "https://www.mountainproject.com/area/111754617/zahnd-natural-area"
+      ]
+    }
+  },
+  "ga_bluff_blocs": {
+    "_expect": {
+      "name": "Bluff Blocs",
+      "region": "Georgia"
+    },
+    "blurb": "Bluff Blocs is a section of Zahnd Natural Area on Lookout Mountain, northwest Georgia, found under the bluff top. Walk past the Land of Aretes with the cliff line on your left to reach it. There are six boulder problems, from V3 to V8: one V3, one V4, three at V7 and one V8. Elevation is about 2,020 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125739714/bluff-blocs",
+        "https://www.mountainproject.com/area/111754617/zahnd-natural-area"
+      ]
+    }
+  },
+  "ga_casper_cluster": {
+    "_expect": {
+      "name": "Casper Cluster",
+      "region": "Georgia"
+    },
+    "blurb": "Casper Cluster is a recessed pocket of boulders within Rocktown, the bouldering area near LaFayette in northwest Georgia. The faces are on the far side of the block, so they cannot be seen from the main trail. A side path leads there from the Campus Punks and Bads sections, about 350 yards along. There are six problems spread from V3 to V10: one each at V3, V4, V5 and V7, plus two at V9 or V10. Elevation is about 1,780 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202384142/casper-cluster",
+        "https://www.mountainproject.com/area/106036120/rocktown"
+      ]
+    }
+  },
+  "ga_boulder_3": {
+    "_expect": {
+      "name": "Boulder 3",
+      "region": "Georgia"
+    },
+    "blurb": "Boulder 3 is part of the Hitchiti Boulders, set along the Ocmulgee River in the Hitchiti Experimental Forest northeast of Macon. It is the far-left boulder of a cluster that sits a tier below Boulder 1 and off to its right. The main feature is a gap between blocks with a short, fissured face looking north. There are six boulder problems, mostly V1 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106319513/boulder-3",
+        "https://www.mountainproject.com/area/106312923/hitchiti-boulders"
+      ]
+    }
+  },
+  "ga_blood_mountain": {
+    "_expect": {
+      "name": "Blood Mountain",
+      "region": "Georgia"
+    },
+    "blurb": "Blood Mountain, at about 4,450 feet in northeast Georgia, carries many boulders, with the heaviest concentration on its south side beside the Freeman Trail and near the summit along the Appalachian Trail. There are six boulder problems from V0 up to about V3, mostly V2 and V3. One summit problem starts under an overhang beside the cabin.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/blood-mountain/109291078",
+        "https://www.mountainproject.com/route/118012545/crosswalk"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ga_boulder_3": "stored rock is gneiss; https://www.mountainproject.com/area/106312923/hitchiti-boulders calls the Hitchiti boulders coarse granite"
+  }
+}
