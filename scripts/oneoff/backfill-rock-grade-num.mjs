@@ -12,6 +12,9 @@
 // equals the parser's is skipped, and a rock_grade_num the parser no longer finds (the 5.x was removed, or the row
 // turned 'yds') is cleared. Since 0555 a trigger derives both on every insert and grade edit, so this is only needed
 // to RECHECK the trigger against the JS parser (a dry run should plan nothing).
+// Since 0555 the rollback file restores grade_num only: the trigger recomputes rock_grade_num on any write, so a
+// restored value is overwritten by the parser's. A row where the JS parser and the trigger disagree makes patchRow's
+// read-back throw — that disagreement IS the finding (the twins drifted); fix the parser, not the row.
 // The rollback file goes to audits/ (resolved from this file, so any working directory works), as other rollbacks do. Writes are paced by patchRow (>= 1 s each) and re-read to
 // reconcile. A rollback file of every row it changes is written BEFORE the first write.
 //
@@ -21,7 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { selectAll, patchRow, requireServiceKey } from "../lib/supabase-env.mjs";
-import { gradeNumFrom } from "../../lib/grade.js";
+import { gradeNumFrom, classNumFrom } from "../../lib/grade.js";
 
 const APPLY = process.argv.includes("--apply");
 const DISCS = ["alpine", "mountaineering", "scrambling", "ice", "mixed", "aid"];
@@ -40,7 +43,7 @@ for (const r of rows) {
     if (!same(rk, r.rock_grade_num)) patch.rock_grade_num = rk;
   } else if (r.rock_grade_num != null) patch.rock_grade_num = null;
   if (r.grade_system === "class" && r.grade_num == null && typeof r.grade === "string") {
-    const n = gradeNumFrom(r.grade, "class");
+    const n = classNumFrom(r.grade);
     if (n != null) patch.grade_num = n;
   }
   if (Object.keys(patch).length) plan.push({ id: r.id, before: { rock_grade_num: r.rock_grade_num, grade_num: r.grade_num }, patch, grade: r.grade, rock_grade: r.rock_grade, discipline: r.discipline });

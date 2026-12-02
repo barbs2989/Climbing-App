@@ -208,7 +208,12 @@ export const gradeRangesOf = (f: RouteFinderPanelFilters): RouteFinderPanelGrade
 /** A filter state with these ranges, written to `gr` alone so the two spellings never disagree. */
 const withRanges = (f: RouteFinderPanelFilters, gr: RouteFinderPanelGradeRanges): RouteFinderPanelFilters => ({ ...f, gr, gSys: "", gLo: "", gHi: "" });
 /** New disciplines keep only the ranges on scales they still offer. */
-const withDiscs = (f: RouteFinderPanelFilters, discs: string[]): RouteFinderPanelFilters => { const n = { ...f, discs }; return withRanges(n, gradeRangesOf({ ...f, discs })); };
+const withDiscs = (f: RouteFinderPanelFilters, discs: string[]): RouteFinderPanelFilters => {
+  // A row opened but still at Any/Any stays on screen while its scale is still offered (the sheet's opened() keeps them too).
+  const ok = gradeScalesFor(discs), open: RouteFinderPanelGradeRanges = {};
+  for (const [s, r] of Object.entries(f.gr || {})) if (ok.includes(s) && !r[0] && !r[1]) open[s] = ["", ""];
+  return withRanges({ ...f, discs }, { ...open, ...gradeRangesOf({ ...f, discs }) });
+};
 const hasGradeRange = (f: RouteFinderPanelFilters) => Object.keys(gradeRangesOf(f)).length > 0;
 /** The RPC's grade_ranges (0550): each label resolved to its number, [min, max], null for an open end. */
 const gradeRangesArg = (f: RouteFinderPanelFilters) => {

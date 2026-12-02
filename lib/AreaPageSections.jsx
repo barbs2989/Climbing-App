@@ -322,9 +322,13 @@ export function gradeFinderRange(sys, b) {
 }
 // `disc`: the discipline chip the column was drawn under. The caller passes it only when the finder can filter
 // that discipline on that scale; without it the finder opens on every discipline graded on the scale.
+// A Class 5 bar is roped rock, which mountaineering and scrambling never are (the finder offers them Class 1-4 only,
+// scaleOptions), so it opens on alpine, where Class 5 lives, instead of a range the finder would drop.
+const UNROPED_DISCS = { mountaineering: 1, scrambling: 1 };
 export function gradeFinderFilters(sys, b, stats, disc) {
   const r = gradeFinderRange(sys, b);
   if (!r) return null;
+  if (sys === "class" && b >= 5 && (disc ? UNROPED_DISCS[disc] : true)) return { discs: ["alpine"], gSys: sys, gLo: r[0], gHi: r[1], sortBy: "lr" };
   if (disc) return { discs: [disc], gSys: sys, gLo: r[0], gHi: r[1], sortBy: "lr" };
   const here = stats && Array.isArray(stats.by_disc) ? stats.by_disc.filter(d => d && d.n > 0).map(d => d.disc) : [];
   const discs = SYS_DISCS[sys].filter(d => here.includes(d));
