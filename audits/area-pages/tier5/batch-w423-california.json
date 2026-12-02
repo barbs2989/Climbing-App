@@ -1,0 +1,111 @@
+{
+  "ca_dog_wall_2": {
+    "_expect": {
+      "name": "Dog Wall",
+      "region": "California"
+    },
+    "blurb": "Dog Wall is a cliff within the Mountaineer Walls group on El Cajon Mountain in San Diego County, at roughly 2,250 feet. It stands about 100 feet tall, with solid stone and steep, mostly sustained lines. There are five routes: three sport and two trad, running from 5.8 up to 5.12, with the bulk of them in the 5.10 to 5.11 range and a single route at the top end. The wider Mountaineer Walls zone around it has dirt, grass and some loose rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121153110/dog-wall",
+        "https://www.mountainproject.com/area/115385797/mountaineer-walls"
+      ]
+    }
+  },
+  "ca_fade": {
+    "_expect": {
+      "name": "Fade",
+      "region": "California"
+    },
+    "blurb": "Fade is a small bouldering spot in the Bighorn Pass Boulders, a cluster of dark boulders just south of Queen Mountain in Queen Valley, Joshua Tree National Park, at about 4,400 feet. It sits on the east side of the formation, past the Bighorn Boulder. The main boulder is around 12 feet tall with incut edges near head height. Five problems are here: three easy ones at the VB level, one V1 and one V3. A pad is the only protection.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111338809/fade",
+        "https://www.mountainproject.com/area/111338767/bighorn-pass-boulders"
+      ]
+    }
+  },
+  "ca_half_rock": {
+    "_expect": {
+      "name": "Half Rock",
+      "region": "California"
+    },
+    "blurb": "Half Rock is a freestanding formation beside Belle Campground in Joshua Tree National Park, just west of Short Cake Rocks. A slab of the rock leans on neighboring boulders, leaving a cave-like hollow below. Climbs are found on several faces, and the descent is down one side. Five routes cover a spread from 5.6 and 5.8 through a 5.10 and two in the 5.11 range, with four trad and one sport.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105791549/half-rock",
+        "https://summitpost.org/half-rock-5-6-5-11b/1015415"
+      ]
+    }
+  },
+  "ca_entrance_boulders": {
+    "_expect": {
+      "name": "Entrance Boulders",
+      "region": "California"
+    },
+    "blurb": "Entrance Boulders is a small cluster on the Sherwin Plateau near Mammoth Lakes, in the Eastern Sierra, at about 7,000 feet. They form the first stop on the walk into The Dreamers, a short distance from the parking area, and the problems are shorter than the ones deeper in. Five boulder problems range from V1 to V3, with three at V2. The stone is pocketed tuff, matching the rest of the Dreamers.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106377094/entrance-boulders",
+        "https://www.mountainproject.com/area/106128471/the-dreamers"
+      ]
+    }
+  },
+  "ca_nueva_vida": {
+    "_expect": {
+      "name": "Nueva Vida",
+      "region": "California"
+    },
+    "blurb": "Nueva Vida is a small buttress in Woodfords Canyon, Alpine County, along Highway 88 not far from South Lake Tahoe, at around 6,150 feet. Woodfords Canyon is mostly traditional climbing, with mostly crack climbing. This buttress has five trad routes, one of which can also be top-roped. Grades run from 5.7 to 5.10a, with two at 5.9 and two at 5.10a.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200917934/nueva-vida",
+        "https://www.mountainproject.com/area/106359636/woodfords-canyon"
+      ]
+    }
+  },
+  "ca_arch_crack_buttress": {
+    "_expect": {
+      "name": "Arch Crack Buttress",
+      "region": "California"
+    },
+    "blurb": "Arch Crack Buttress is a prominent buttress in the Valley of the Moon, a desert rock area in south San Diego County on the Mexico border at about 3,800 feet. It stands at the left front of Gravity Wall, divided from it by a chimney. Five trad routes climb it, from 5.7 and 5.8 up through two in the 5.10 range to a 5.11 crack. One of them links two neighboring lines.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/114330655/arch-crack-buttress",
+        "https://www.mountainproject.com/area/105946815/valley-of-the-moon"
+      ]
+    }
+  },
+  "ca_big_reach_arete_boulder": {
+    "_expect": {
+      "name": "Big Reach Arete Boulder",
+      "region": "California"
+    },
+    "blurb": "Big Reach Arete Boulder is one of the boulders scattered along Warm Up Ridge, in the Hartley Springs part of the June Lake area in the Eastern Sierra, at about 8,200 feet. It faces east, catching morning sun and then falling into shade in the afternoon. The boulder carries a handful of low-angle face problems between V0 and V1, plus one taller line on its left end. The surrounding ridge holds more than twenty easy problems.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108162163/big-reach-arete-boulder",
+        "https://www.mountainproject.com/area/108162154/warm-up-ridge"
+      ]
+    }
+  },
+  "ca_pirate_cove": {
+    "_expect": {
+      "name": "Pirate Cove",
+      "region": "California"
+    },
+    "blurb": "Pirate Cove is a tiny bouldering spot in the Jupiter Boulders area at the foot of the San Jacinto Mountains, close to Palm Springs, at about 1,000 feet. It is essentially a pair of boulders reached by passing the Amphitheatre Boulder and then following a small slope up on the right. The problems run from VB and V0 warm-ups to a V4 and a V8 at the top end, with a handful in total.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120146976/pirate-cove",
+        "https://www.mountainproject.com/area/120146936/jupiter-boulders"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ca_half_rock": "Style: SummitPost (https://summitpost.org/half-rock-5-6-5-11b/1015415) calls every route bolted; Mountain Project (https://www.mountainproject.com/area/105791549/half-rock) lists all five as trad; stored is 4 trad, 1 sport. Blurb states the stored split only.",
+    "ca_pirate_cove": "Parent Jupiter Boulders page (https://www.mountainproject.com/area/120146936/jupiter-boulders) describes granite; stored rock is schist."
+  }
+}
