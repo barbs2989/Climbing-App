@@ -50,7 +50,7 @@ const gustColor = function (g: number | null | undefined) { return g == null ? C
 const wetColor = function (v: number | null | undefined) { return v != null && v >= 0.01 ? C.blue : C.text; };
 // "9–28 mph", not "9 mph–28 mph": the unit once, when both ends carry the same one.
 const span = function (a: string, b: string) { const ua = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(a), ub = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(b); return a === b ? a : ua && ub && ua[2] === ub[2] ? ua[1] + "–" + b : a + "–" + b; };
-const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether rain or snow falls" };
+const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether it rains or snows at all" };
 /* HOW SURE: the ensembles' read for the day (ensembleDay), in words -- never a coloured mark alone -- and why.
    CENTRED ON THE PRINTED FORECAST (accuracy audit 2026-12-02): the ensembles are read on a coarse 25 km grid, so their
    own middle can sit away from the forecast printed above -- at Leavenworth's valley crags 43-44 F against a printed
@@ -73,9 +73,10 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
   const more: string[] = [];
   if (sixSplit.length) more.push("The six models split on " + andJoin(sixSplit.map(function (k) { return WHY[k] || k; })) + ".");
   if (offSix.length) more.push("This forecast sits off the six models on " + andJoin(offSix.map(function (k) { return WHY[k] || k; })) + ".");
-  if (offRuns && typeof sh === "number") more.push("This forecast’s high of " + uTemp(sh) + " sits outside 8 runs in 10 (" + span(uTemp(e.hi[0]), uTemp(e.hi[2])) + ").");
+  if (offRuns && typeof sh === "number") more.push("This forecast’s high of " + uTemp(sh) + " sits outside 8 runs in 10.");
   const around = function (p: number[], at: number | null | undefined) { return typeof at === "number" && isFinite(at) ? [at + p[0] - p[1], at + p[2] - p[1]] : [p[0], p[2]]; };
-  const hi = around(e.hi, shown ? shown.hi : null), gu = e.gust ? around(e.gust, shown ? shown.gust : null) : null;
+  // A print outside the runs gets the runs' own range, not one laid around it (review 2026-12-02: two ranges in one box).
+  const hi = offRuns ? [e.hi[0], e.hi[2]] : around(e.hi, shown ? shown.hi : null), gu = e.gust ? around(e.gust, shown ? shown.gust : null) : null;
   const read = ["the high"].concat(e.gust ? ["the gusts"] : [], e.wet != null ? ["the rain"] : []);
   const lines: string[] = ["Day’s high " + span(uTemp(hi[0]), uTemp(hi[1]))];
   if (gu) lines.push("Top gust " + span(uWind(Math.max(0, gu[0])), uWind(gu[1])) + " (1 run in 10 is stronger)");
@@ -84,7 +85,7 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
     <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
     <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
-    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast."}</div>
+    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast" + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
   </div>;
 }
 export default function ForecastModels({ head, rows, shown, state, showFl, where, onRetry, hours, split, ens }: ForecastModelsProps) {

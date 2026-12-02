@@ -63,7 +63,7 @@ export * from ${JSON.stringify(path.join(ROOT, "lib", "alpineConditions.js"))};
 export { flagText, forecastPoint, KIND_LABEL } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { planTimes } from ${JSON.stringify(path.join(ROOT, "lib", "planTimes.js"))};
 export { CRAG_SCORE_DISCIPLINES, monthlyClimate } from ${JSON.stringify(path.join(ROOT, "lib", "conditionsScore.js"))};
-export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
+export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, capSnowToWater, snowCapRatio, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
 export { clockOf } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { __set_UNITS, tickTypesFor, NONCOMPLETION_TICKS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export { inGeometry, zoneFor, avyReading, DANGER_NAME } from ${JSON.stringify(path.join(ROOT, "lib", "avalanche.js"))};
@@ -405,6 +405,12 @@ eq("...and that wind chill is a frostbite warning", keys(chill).includes("wind-c
   const fc2 = atHour(2, 60), at = (hr) => fc2.hourly.time[T * 24 + hr], d2 = A.localDays(fc2);
   eq("...and on TODAY an hour already past does not raise it: the 2 AM wind flags at 1 AM, not at 3 PM",
     [!!A.dayFlags(fc2, d2, T, { ...glc, nowSec: at(1) }).flags.find((f) => f.key === "wind"), !!A.dayFlags(fc2, d2, T, { ...glc, nowSec: at(15) }).flags.find((f) => f.key === "wind")], [true, false]);
+  const late = A.dayFlags(atHour(2, 60), d2, T, { ...glc, nowSec: at(1) - 3600 * 0 });
+  const fcG = forecast(() => ({ gust: 10 })); fcG.hourly.wind_free_air = fcG.hourly.time.map((_, i) => (i === T * 24 + 10 ? 45 : 5));
+  const wNow = A.dayFlags(fcG, A.localDays(fcG), T, { ...glc, nowSec: fcG.hourly.time[T * 24 + 4] }).flags.find((f) => f.key === "wind");
+  const wPt = A.dayFlags(fcG, A.localDays(fcG), T, { ...glc, noHeight: true }).flags.find((f) => f.key === "wind");
+  eq("...once today's first hours are gone the flag says FROM NOW to sunset; with no height it is the MAP POINT's height, not the summit's",
+    [!!late, wNow && /from now to sunset/.test(A.flagText(wNow)), wNow && /midnight/.test(A.flagText(wNow)), wPt && /^Wind at the map point's height/.test(A.flagText(wPt))], [true, true, false, true]);
   eq("...and Hour by hour starts at midnight on a peak, where that wind is judged, and at 3 AM in a valley", /localHour\(fc, i\) >= \(aloft \? 0 : 3\)/.test(readAppFile(path.join(ROOT, "src", "components", "HourByHour.tsx"))), true);
 }
 const all = [gl, camp, warm, hot, storm, cape, verg, wet, snowed, shw, warmNights, notIn, iceRain, thawMixed, gusty, chill].flatMap((r) => r.flags);
@@ -653,6 +659,17 @@ eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 
     [offOnly && offOnly.over, offOnly && offOnly.models.over, /^This forecast has a high of 22° against the models' 11°–14°/.test(tOff), /disagree/.test(tOff), both && both.models.over, /^Forecast models disagree on this day \(highs 10°–30°\)/.test(tBoth)],
     [["high"], [], true, false, ["high"], true]);
 }
+{
+  // A COULOIR IS NOT A FROZEN WATERFALL (audit 2026-12-02): Gannett's SE Couloir "3rd" and Black Ice Couloir "5.6", both in crag-typed areas.
+  const crag = { _dbArea: { type: "crag" } };
+  eq("an ice route named a couloir, or graded by class or 5.x with no WI grade, is alpine ice; a WI route in a crag area stays waterfall",
+    [A.condKind({ ...crag, name: "SE Couloir", discipline: "ice", grade: "3rd" }), A.condKind({ ...crag, name: "Black Ice", discipline: "ice", grade: "5.6" }), A.condKind({ ...crag, name: "Mummy II", discipline: "ice", grade: "WI3" }), A.condKind({ ...crag, name: "Pillar", discipline: "ice", grade: "WI4 5.8" })],
+    ["alpineice", "alpineice", "waterfall", "waterfall"]);
+  // A DAILY ROW KEYED BY THE FORECAST'S OWN OFFSET (audit 2026-12-02: Alberta's permanent UTC-6, older device zone data).
+  const mid = Date.UTC(2026, 11, 3, 6) / 1000, ab = { timezone: "America/Edmonton", utc_offset_seconds: -21600, hourly: { time: Array.from({ length: 48 }, (_, i) => mid + i * 3600) }, daily: { time: [mid, mid + 86400], sunrise: [mid + 15 * 3600, mid + 39 * 3600], sunset: [mid + 23 * 3600, mid + 47 * 3600] } };
+  const abD = A.localDays(ab).find((d) => d.date === "2026-12-03");
+  eq("...and a daily row's sunrise lands on ITS date by the forecast's own offset, not the device's zone rules", abD && abD.sunrise, mid + 15 * 3600);
+}
 for (const units of ["imperial", "metric"]) {
   A.__set_UNITS(units);
   const t = A.flagText({ key: "models-disagree", level: "caution", v: msB });
@@ -779,7 +796,7 @@ console.log("\n12. HOUR BY HOUR — each box names its own period; the day's gus
   eq("the day's gust counts EVERY hour of the day (the summit forecast's own window): 50, the night hour included", sm.gust, 50);
   eq("...and the daylight maximum is kept beside it, so the card can state both: 20", sm.gustDay, 20);
   eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", s\.gust != null \? uWind\(s\.gust\) : "—", s\.gust != null && s\.gustDay != null \? "daylight hours: " \+ uWind\(s\.gustDay\) : null\]/.test(card), true);
-  eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": return v\.aloft \? "Wind at the summit's height to " \+ uWind\(v\.gust\) \+ \(v\.dark \? " between midnight and sunset" : " in daylight"\) : "Summit gusts to " \+ uWind\(v\.gust\) \+ \(v\.dark \? " between midnight and sunset" : " in daylight"\);/.test(card + FLAG_WORDS), true);
+  eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : "Summit gusts to " \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
   eq("the hour boxes for gusts and rain/snow carry the hour BEFORE the stamp (spanEnding)", /label="Gusts" when=\{spanEnding\(hr\)\}/.test(card) && /when=\{spanEnding\(hr\)\} value=\{sn != null && sn > 0/.test(card), true);
   eq("...and temperature, wind and the freezing level carry the reading AT the stamp", /label="Temperature" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Wind" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Freezing level" when=\{"at " \+ clockHr\(hr\)\}/.test(card), true);
   eq("the hour before 1 PM is '12–1 PM', and across noon and midnight it names both halves", /11 AM–12 PM/.test(tiles) && /11 PM–12 AM/.test(tiles), true);
@@ -943,7 +960,7 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   const shifted = A.shiftToHeight({ elevation: 3500, hourly: { time: [0], temperature_2m: [20], apparent_temperature: [10], freezing_level_height: [6000] } }, hrR, 14410);
   eq("...every temperature series moves, the freezing level does not, and `elevation` says the summit's height", [Math.round(shifted.hourly.temperature_2m[0] * 10) / 10, Math.round(shifted.hourly.apparent_temperature[0] * 10) / 10, shifted.hourly.freezing_level_height[0], Math.round(shifted.elevation)], [9.6, -0.4, 6000, 4392]);
   const fcSrc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
-  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,2600}then\(blendModels\)\.then\(function \(om\) \{ return side\.then\(function \(s\) \{ atTrueHeight\(om, s\.j\); return frozenToSnow\(shiftToHeight\(om, hr, w\.elev\), hr\); \}\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,2600}atTrueHeight\(j, s\.j\);\s*shiftToHeight\(j, hr, elevFt\);\s*frozenToSnow\(j, hr\);/.test(fcSrc)], [true, true]);
+  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,2600}then\(blendModels\)\.then\(function \(om\) \{ return side\.then\(function \(s\) \{ if \(!s\.ok && om\) om\.partial = true; atTrueHeight\(om, s\.j\); return frozenToSnow\(capSnowToWater\(shiftToHeight\(om, hr, w\.elev\)\), hr\); \}\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,2600}atTrueHeight\(j, s\.j\);\s*shiftToHeight\(j, hr, elevFt\);\s*capSnowToWater\(j\);\s*frozenToSnow\(j, hr\);/.test(fcSrc)], [true, true]);
   {
     // EVERYTHING BUT TEMPERATURE AT THE SUMMIT'S OWN HEIGHT (review 2026-12-02: Denali's 10 m gust read 71 mph at 3,500 m, 17 at its own height).
     const u = "https://x/v1/forecast?latitude=1&longitude=2&elevation=3500&hourly=temperature_2m,wind_gusts_10m,snowfall,freezing_level_height&daily=sunrise,sunset&past_days=14";
@@ -953,12 +970,23 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
     const j = { hourly_units: {}, hourly: { time: [10, 20, 30], temperature_2m: [5, 5, 5], wind_gusts_10m: [71, 70, 69] } };
     A.atTrueHeight(j, { hourly: { time: [20, 30], wind_gusts_10m: [16, null], temperature_2m: [-40, -40] } });
     eq("...laid on by time stamp: an hour the summit read lacks keeps the main read's, and its temperature is never taken", [j.hourly.wind_gusts_10m, j.hourly.temperature_2m], [[71, 16, 69], [5, 5, 5]]);
-    const w = { hourly: { time: [1, 2], temperature_2m: [30, 34], rain: [0.1, 0.1], showers: [0.05, 0], snowfall: [0, 0] } };
+    const w = { hourly: { time: [1, 2], temperature_2m: [30, 34], rain: [0.1, 0.1], showers: [0.05, 0], snowfall: [0, 0], weather_code: [80, 61] } };
     A.frozenToSnow(w, { shiftF: -5 });
     const w0 = { hourly: { time: [1], temperature_2m: [30], rain: [0.1], snowfall: [0] } };
     A.frozenToSnow(w0, { shiftF: 0 });
-    eq("...and on a shifted read, rain in an hour at 32 F or colder is snow (7 in per inch of water); above freezing, or unshifted, it stays rain",
-      [w.hourly.rain, w.hourly.showers, w.hourly.snowfall.map((x) => Math.round(x * 100) / 100), w0.hourly.rain], [[0, 0.1], [0, 0], [1.05, 0], [0.1]]);
+    eq("...and on a shifted read, rain in an hour at 32 F or colder is snow (10:1 when the read snowed nowhere), its weather code a snow code; above freezing, or unshifted, it stays rain",
+      [w.hourly.rain, w.hourly.showers, w.hourly.snowfall.map((x) => Math.round(x * 100) / 100), w.hourly.weather_code, w0.hourly.rain], [[0, 0.1], [0, 0], [1.5, 0], [85, 61], [0.1]]);
+    const own = { hourly: { time: [1, 2], temperature_2m: [20, 30], precipitation: [0.2, 0.1], rain: [0, 0.1], snowfall: [3, 0] } };
+    A.frozenToSnow(own, { shiftF: -5 });
+    eq("...at the read's OWN snow-to-water ratio where it snowed (15:1 here, as the blend ran at Whitney), not a fixed 7:1", Math.round(own.hourly.snowfall[1] * 100) / 100, 1.5);
+    const cs = { hourly: { time: [0, 1, 2, 3, 4, 5, 6, 7], temperature_2m: [32, 32, 32, 32, 32, 32, 10, 10], precipitation: [0.05, 0.04, 0, 0, 0, 0, 0, 0], snowfall: [2, 2.5, 0.5, 0, 0, 0, 0.3, 0] } };
+    A.capSnowToWater(cs);
+    eq("SNOW TIED TO ITS OWN WATER: a 6-hour block's snow is held to its water x a cold-scaled ratio (8:1 at 32 F, 12:1 at 28 F, at most 20:1), hours scaled together; snow with no water at all goes",
+      [Math.round(A.snowCapRatio(32)), Math.round(A.snowCapRatio(28)), A.snowCapRatio(-20), Math.round(cs.hourly.snowfall.slice(0, 6).reduce((a, b) => a + b, 0) * 100) / 100, cs.hourly.snowfall[6]], [8, 12, 20, 0.72, 0]);
+    eq("...applied on both forecast reads, after the shift and before frozen rain is moved to snow",
+      [/shiftToHeight\(j, hr, elevFt\);\s*capSnowToWater\(j\);\s*frozenToSnow\(j, hr\);/.test(fcSrc), /frozenToSnow\(capSnowToWater\(shiftToHeight\(om, hr, w\.elev\)\), hr\)/.test(fcSrc)], [true, true]);
+    const th = { hourly: { time: [1000], is_day: [1], cape: [1500], showers: [0], precipitation: [0.05], precipitation_probability: [20], weather_code: [85] } };
+    eq("...and a cold summit's converted shower still reads as a thunderstorm hour (thunderOnset counts any precipitation)", A.thunderOnset(th, { hours: [0] }), { at: 1000, likely: false });
     eq("...with no height known, the free air is read at the forecast's own ground, and a read missing a part is marked partial and not kept for the session",
       [/const midP = mid0 \|\| \(atFt != null \? sideRead\(fetchFreeAirMiddle\(lat, lng, atFt\), 10000\)/.test(fcSrc), /if \(!s\.ok \|\| !mr\.ok\) j\.partial = true;/.test(fcSrc), /if \(!\(j as \{ partial\?: boolean \}\)\.partial\) _alpWx\[ck\] = j;/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastBox.tsx")))], [true, true, true]);
     const pf = { hourly_units: { geopotential_height_600hPa: "ft" }, hourly: { time: [0], wind_speed_600hPa: [40], geopotential_height_600hPa: [13780], wind_speed_500hPa: [60], geopotential_height_500hPa: [18701] } };
