@@ -1,23 +1,47 @@
 {
- "me_sandy_beach": {
-  "_expect": {"name": "Sandy beach", "region": "Maine"},
-  "blurb": "Sandy Beach is a small bouldering spot on Maine's midcoast, on a south-facing public beach. A short trail leads from the beach into a patch of woods and out to a smaller cove, where the boulders sit in one cluster. There are five problems, all on low granite blocks, graded from V0 to V2. One of them is a traverse.",
-  "approach": "From the beach, turn left onto the trail through a stand of woods and follow it to a smaller beach. The boulder cluster is on your right.",
-  "approach_min": 5,
-  "review": {"sources": ["https://www.mountainproject.com/area/124288109/sandy-beach", "https://mountainproject.com/climbing-near-me/deer-isle-me"]}
- },
- "me_left_end": {
-  "_expect": {"name": "Left End", "region": "Maine"},
-  "blurb": "Left End is the leftmost section of Shagg Crag, a granite cliff in Maine's Western Mountains at roughly 1,460 feet. It has five sport routes, running from 5.6 up to a single 5.12a, with three of them at 5.8 or 5.9. From the newer approach trail to the main wall, the way up is through talus past a boulder and a small slab. One route starts on a grassy terrace to the left of the others.",
-  "review": {"sources": ["https://www.mountainproject.com/area/201425777/left-end", "https://www.mountainproject.com/area/105964909/shagg-crag"]}
- },
- "me_quarry_woods": {
-  "_expect": {"name": "Quarry Woods", "region": "Maine"},
-  "blurb": "Quarry Woods is a bouldering spot in an old granite quarry in Freeport, in the Greater Portland area of Maine. It has five problems from V3 to V6, centred on one main block on the northwest side of the quarry, plus a few slabby lines. Small informal trails run around the quarry and the pond. The trailhead is on Lower Mast Landing Road and the quarry is about a quarter mile along the trail.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121652027/quarry-woods", "https://www.mountainproject.com/area/113796729/greater-portland"]}
- },
- "_skipped": {
-  "me_kineo_ice_climbs": "Own page is a stub (one sentence, no description); WebSearch exhausted so no second page about the crag itself"
- },
- "_conflicts": {}
+  "me_sandy_beach": {
+    "_expect": {
+      "name": "Sandy beach",
+      "region": "Maine"
+    },
+    "blurb": "Sandy Beach is a small bouldering spot on Maine's midcoast, on a south-facing public beach. A short trail leads from the beach into a patch of woods and out to a smaller cove, where the boulders sit in one cluster. There are five problems, all on low granite blocks, graded from V0 to V2. One of them is a traverse.",
+    "approach": "From the beach, turn left onto the trail through a stand of woods and follow it to a smaller beach. The boulder cluster is on your right.",
+    "approach_min": 5,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124288109/sandy-beach",
+        "https://mountainproject.com/climbing-near-me/deer-isle-me"
+      ]
+    }
+  },
+  "me_left_end": {
+    "_expect": {
+      "name": "Left End",
+      "region": "Maine"
+    },
+    "blurb": "Left End is the leftmost section of Shagg Crag, a granite cliff in Maine's Western Mountains at roughly 1,460 feet. It has five sport routes, from 5.6 to 5.12a. From the newer approach trail to the main wall, the way up is through talus past a boulder and a small slab. One route starts on a grassy terrace to the left of the others.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201425777/left-end",
+        "https://www.mountainproject.com/area/105964909/shagg-crag"
+      ]
+    }
+  },
+  "me_quarry_woods": {
+    "_expect": {
+      "name": "Quarry Woods",
+      "region": "Maine"
+    },
+    "blurb": "Quarry Woods is a bouldering spot in an old quarry in Freeport, in the Greater Portland area of Maine. It has five problems from V3 to V6, centred on one main block on the northwest side of the quarry, plus a few slabby lines. Small informal trails run around the quarry and the pond. The trailhead is on Lower Mast Landing Road and the quarry is about a quarter mile along the trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121652027/quarry-woods",
+        "https://www.mountainproject.com/area/113796729/greater-portland"
+      ]
+    }
+  },
+  "_skipped": {
+    "me_kineo_ice_climbs": "Own page is a stub (one sentence, no description); WebSearch exhausted so no second page about the crag itself"
+  },
+  "_conflicts": {}
 }
