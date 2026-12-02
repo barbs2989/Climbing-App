@@ -1,31 +1,53 @@
 {
- "id_cheese_wedge_bdb_cluster": {
-  "_expect": {"name": "Cheese Wedge (BDB Cluster)", "region": "Idaho"},
-  "blurb": "Cheese Wedge is a single boulder in the Big Dam Boulder cluster of the Teton Dam bouldering area, in the lower Teton River canyon of eastern Idaho. It stands about 300 feet east of the Big Dam Boulder. The block dropped from the canyon rim in spring 2010 and landed upright, only around two feet thick. There are seven problems, from V1 up to V6: one each at V1, V2 and V3, two at V4 and two at V6.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106988998/cheese-wedge-bdb-cluster", "https://www.mountainproject.com/area/106984074/teton-dam-lower-teton-river-canyon"]}
- },
- "id_dam_buttress_the": {
-  "_expect": {"name": "dam buttress, The", "region": "Idaho"},
-  "blurb": "The Dam Buttress is a crag at about 6,000 feet on the far bank of the Salmon River in central Idaho, across from and just downstream of the Towers at 202 north of Stanley. Its west-facing wall takes the afternoon sun. Reaching it means crossing the river and then climbing steep slopes for a few minutes. There are seven routes, six trad and one sport, from 5.7 to 5.11a, with most between 5.8 and 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112208828/the-dam-buttress", "https://www.mountainproject.com/area/112960905/central-idaho", "https://www.mountainproject.com/area/112208655/the-towers-at-202"]}
- },
- "id_1_no_trespassing": {
-  "_expect": {"name": "No Trespassing", "region": "Idaho"},
-  "blurb": "No Trespassing is the first of six sections along the Main Corridor, a basalt cliff band in the Tumbleweeds bouldering area of Pocatello, Idaho. The band stands roughly 15 to 25 feet tall and runs northwest to southeast, and this section begins about 50 yards up the paved path from the AMI Reach Trailhead. There are seven problems from V0 to V6: two at V0, one each at V3, V4 and V5, and two at V6.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111774306/no-trespassing", "https://www.mountainproject.com/area/111774318/main-corridor", "https://www.mountainproject.com/area/111186106/the-tumbleweeds"]}
- },
- "id_skunk_cave": {
-  "_expect": {"name": "Skunk Cave", "region": "Idaho"},
-  "blurb": "Skunk Cave is a small overhanging wall at Dierkes Lake, just outside Twin Falls in southern Idaho, on basalt. It has seven sport routes from 5.10a to 5.12b: three at 5.10, three at 5.11 and one at 5.12. Most lines are steep and one is vertical. The cave sits a couple of minutes' walk along the trail past the Hidden Cliff, shortly before the next set of metal stairs.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111981044/skunk-cave", "https://www.mountainproject.com/area/111981017/dierkes-lake", "https://sendage.com/area/dierkes-lake-id-usa"]}
- },
- "_skipped": {
-  "id_the_beacon_west": "No page found: several searches and the City of Rocks area listings name no Beacon or Beacon West; no page fetched",
-  "id_shark_s_fin_rock": "Own page (Castle Rocks > E Sector) carries a closure notice (BLM Castle Rocks closure) and a private-property note on the east side",
-  "id_rabbit_rock_west": "Own page carries the City of Rocks closure-notice banner (crags north of Twin Sisters closed, private land); skipped under the strict any-closure-notice rule, though the crag itself is not named in it",
-  "id_no_start_wall": "Own page carries the same City of Rocks closure-notice banner; skipped under the strict any-closure-notice rule, though the crag itself is not named in it"
- },
- "_conflicts": {
-  "id_cheese_wedge_bdb_cluster": "Stored rock is rhyolite; parent page https://www.mountainproject.com/area/106984074/teton-dam-lower-teton-river-canyon says the boulders are mostly welded tuff. Rock left out of the blurb."
- }
+  "id_cheese_wedge_bdb_cluster": {
+    "_expect": {
+      "name": "Cheese Wedge (BDB Cluster)",
+      "region": "Idaho"
+    },
+    "blurb": "Cheese Wedge is a single boulder in the Big Dam Boulder cluster of the Teton Dam bouldering area, in the lower Teton River canyon of eastern Idaho. It stands about 300 feet east of the Big Dam Boulder. The block dropped from the canyon rim in spring 2010 and landed upright, only around two feet thick. There are seven problems, from V1 up to V6: one each at V1, V2 and V3, two at V4 and two at V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106988998/cheese-wedge-bdb-cluster",
+        "https://www.mountainproject.com/area/106984074/teton-dam-lower-teton-river-canyon"
+      ]
+    }
+  },
+  "id_dam_buttress_the": {
+    "_expect": {
+      "name": "dam buttress, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Dam Buttress is a crag at about 6,000 feet on the far bank of the Salmon River in central Idaho, across from and just downstream of the Towers at 202 north of Stanley. Its wall faces west. Reaching it means crossing the river and then climbing steep slopes for a few minutes. There are seven routes, six trad and one sport, from 5.7 to 5.11a, with most between 5.8 and 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112208828/the-dam-buttress",
+        "https://www.mountainproject.com/area/112960905/central-idaho",
+        "https://www.mountainproject.com/area/112208655/the-towers-at-202"
+      ]
+    }
+  },
+  "id_skunk_cave": {
+    "_expect": {
+      "name": "Skunk Cave",
+      "region": "Idaho"
+    },
+    "blurb": "Skunk Cave is a small overhanging wall at Dierkes Lake, just outside Twin Falls in southern Idaho, on basalt. It has seven sport routes from 5.10a to 5.12b: three at 5.10, three at 5.11 and one at 5.12. Most lines are steep and one is vertical. The cave sits a couple of minutes' walk along the trail past the Hidden Cliff, shortly before the next set of metal stairs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111981044/skunk-cave",
+        "https://www.mountainproject.com/area/111981017/dierkes-lake",
+        "https://sendage.com/area/dierkes-lake-id-usa"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_the_beacon_west": "No page found: several searches and the City of Rocks area listings name no Beacon or Beacon West; no page fetched",
+    "id_shark_s_fin_rock": "Own page (Castle Rocks > E Sector) carries a closure notice (BLM Castle Rocks closure) and a private-property note on the east side",
+    "id_rabbit_rock_west": "Own page carries the City of Rocks closure-notice banner (crags north of Twin Sisters closed, private land); skipped under the strict any-closure-notice rule, though the crag itself is not named in it",
+    "id_no_start_wall": "Own page carries the same City of Rocks closure-notice banner; skipped under the strict any-closure-notice rule, though the crag itself is not named in it",
+    "id_1_no_trespassing": "Tumbleweeds parent: No Trespassing painted on rock + city land purchase - recheck with north_bridge"
+  },
+  "_conflicts": {
+    "id_cheese_wedge_bdb_cluster": "Stored rock is rhyolite; parent page https://www.mountainproject.com/area/106984074/teton-dam-lower-teton-river-canyon says the boulders are mostly welded tuff. Rock left out of the blurb."
+  }
 }
