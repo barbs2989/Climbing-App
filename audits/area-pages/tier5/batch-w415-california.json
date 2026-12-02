@@ -1,0 +1,85 @@
+{
+  "ca_green_burrito": {
+    "_expect": {
+      "name": "Green Burrito",
+      "region": "California"
+    },
+    "blurb": "Green Burrito is a small bouldering zone on Black Mountain in the San Jacinto Mountains above Idyllwild, at roughly 7,500 feet. It sits in the Groupsites stretch, in the gap between the Groupsites 4 and 5 cluster and the Xenophilia boulders. Most of the blocks are up the slope on the west side of the road. There are five problems, running from an easy V0 face up to a V7 at the top of the range, with one around V4 in the middle. Everything here is boulder problems; there are no roped routes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114286323/green-burrito",
+        "https://mountainproject.com/area/110280878/groupsites"
+      ]
+    }
+  },
+  "ca_fathom_boulder": {
+    "_expect": {
+      "name": "Fathom Boulder",
+      "region": "California"
+    },
+    "blurb": "Fathom Boulder is a single isolated block in the Highway 50 corridor of the Lake Tahoe region, part of the Secrets bouldering zone at about 6,100 feet. It carries five problems, from V1 up to V6, with two at V2 and one at V3 in between. The stone at the foot of the boulder is loose and crumbly. The boulder is a very short walk from where you leave the car.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121103183/fathom-boulder",
+        "https://mountainproject.com/area/109585017/the-secrets"
+      ]
+    }
+  },
+  "ca_offwidth_area": {
+    "_expect": {
+      "name": "Offwidth Area",
+      "region": "California"
+    },
+    "blurb": "The Offwidth Area is a small cluster of boulder problems on the east rim of the canyon at Happy Boulders, in the Volcanic Tablelands near Bishop, at about 4,500 feet. It lies above the More Water Less Power area, and walking east along the rim from there leads to it. There are five problems, all at the easiest end of the scale around V0. As the name suggests, several follow crack and chimney features, with some face climbing among them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106996293/offwidth-area",
+        "https://www.mountainproject.com/area/106055520/east-rim-area"
+      ]
+    }
+  },
+  "ca_house_boulder": {
+    "_expect": {
+      "name": "House Boulder",
+      "region": "California"
+    },
+    "blurb": "House Boulder is one huge block in the Castle Peak bouldering zone of the Donner and Truckee district, near Lake Tahoe, at about 7,400 feet. Castle Peak has clusters of big boulders in forest. This block has five problems ranging from V2 to V8, with the bulk of them in the V4 to V8 range, and the holds are a little sharp. The walk in from the lower parking area passes Treasure Cove before the trail reaches the block.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113637175/house-boulder",
+        "https://mountainproject.com/area/110745952/castle-peak"
+      ]
+    }
+  },
+  "ca_hemorrhoid_boulder": {
+    "_expect": {
+      "name": "Hemorrhoid Boulder",
+      "region": "California"
+    },
+    "blurb": "Hemorrhoid Boulder is a single block in the Pie Shop bouldering area on the South Shore of Lake Tahoe, at about 6,450 feet, on the hillside above the Sawmill Pond end of the zone. The Pie Shop area as a whole is a spread of boulders on all sides of the main crag. This block has five problems, from an easy V0 through V1 and two V3s to a V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127145147/hemorrhoid-boulder",
+        "https://mountainproject.com/area/119445828/pie-shop-bouldering"
+      ]
+    }
+  },
+  "ca_great_flake": {
+    "_expect": {
+      "name": "Great Flake",
+      "region": "California"
+    },
+    "blurb": "Great Flake is a sub-area of Bucks Bar Dome in the Cosumnes River Gorge near Placerville, at about 1,600 feet. The flake is a big slab that peeled away from the dome, leaving a narrow passage behind it. There are five short routes, mostly trad with a few that can be top-roped, all in the 5.8 to 5.9 range. Many of them involve offwidth moves. Routes on the dome overall run about 20 to 50 feet and can be lowered from or walked off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111996183/great-flake",
+        "https://www.mountainproject.com/area/105734267/bucks-bar-dome"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_inner_sanctum": "no page of its own: only route pages + parent; the MP 'Inner Sanctum' area is a different crag in Apple Valley",
+    "ca_other_problems": "catch-all placeholder page (4 problems vs stored 5), not a real crag"
+  },
+  "_conflicts": {}
+}
