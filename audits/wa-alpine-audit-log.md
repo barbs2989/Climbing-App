@@ -41681,3 +41681,47 @@ Mount La Crosse, and Mount Lago (Pasayten Wilderness).
 summitpost.org and similar domains was blocked by this session's network allowlist again; all
 research used WebSearch's result summaries. Next batch continues id-ascending from
 `wa_mount_lago_south_slope_south_face` (pass 9).
+
+## Batch 605 (2026-12-02, pass 9)
+
+Checked `wa_mount_lawson_standard` through `wa_mount_mccausland_n_route` (id-ascending), 8
+routes across Mount Lawson (Olympic NP), Mount Logan (North Cascades NP, 3 routes), Mount
+Mathias (Olympic NP), Mount Maude (Chiwawa/Entiat, 2 routes), and Mount McCausland (Stevens
+Pass/Lake Valhalla).
+
+0 confirmed errors. 2 flagged for human review (not SQL'd):
+- `wa_mount_maude_r1`'s `fa` lists a fourth climber, "Don Gordon," on the 1957 North Face first
+  ascent alongside Beckey/Rupley/Staley. The only primary source found (the AAC's 1958 "North
+  Face of Mount Maude" report) names John Rupley, Fred Beckey, and Herb Staley plus an unnamed
+  fourth party member — the piece's own uncredited author/byline — and a different 1957 AAC item
+  pairs "Rupley and Gordon" on an unrelated climb that same year (Mount Baring, where they turned
+  back). That is not a contradiction, just a nearby name in an unrelated account, so Gordon's
+  presence on Maude is unconfirmed rather than disproven. Left for a full-text 1958 AAJ lookup
+  rather than guessed at.
+- `wa_mount_lawson`'s area row `prominence_ft` (2521) sits inside a source disagreement:
+  SummitPost's climbing list matches it exactly (2521 ft), while Wikipedia gives 2541 ft for the
+  same peak. No deciding source found this run, so left alone per the don't-guess rule — same
+  shape as batch 603's Mount Hopper elevation conflict.
+
+6 verified clean:
+- `wa_mount_logan_fremont_glacier` — elevation (9087 ft) and fa ("Lage Wernstedt, 1926") both
+  match Wikipedia and Cascade Alpine Guide-sourced accounts; this is the standard, most-climbed
+  route on the peak.
+- `wa_mount_logan_r1` (Banded Glacier) and `wa_mount_logan_r2` (Douglas Glacier) — both match
+  Beckey-derived Mountaineers route descriptions for the Easy Pass approach, Christmas Tree Col,
+  and the Banded-Douglas col linking the two glaciers; elevation matches the area row on both.
+- `wa_mount_mathias_scramble` — elevation (7156 ft) matches Wikipedia/PeakVisor; fa ("Yves
+  Eriksson and Jim Hawkins, 1957") matches Wikipedia's peak FA. No source explicitly ties that FA
+  to the west face specifically rather than another line, but that link is already disclosed in
+  the route's own `data_quality.gaps`, so it isn't a new finding.
+- `wa_mount_maude_r2` (Entiat Icefall) — elevation (9082 ft) matches the area row and Mount
+  Maude's documented height; its glacial-recession hazard note matches Mountaineers/SummitPost
+  accounts of that face.
+- `wa_mount_mccausland_n_route` — elevation (5747 ft) matches most trail sources (Mountaineers,
+  WTA) within Wikipedia's 6-ft rounding variance; the Smithbrook Trailhead/Lake Valhalla approach
+  matches WTA/Mountaineers descriptions.
+
+0 confirmed errors, 2 flagged, 6 clean. WebFetch to publications.americanalpineclub.org was
+blocked by this session's network allowlist again (same signature as prior runs' blocks on
+wikipedia/mountainproject/summitpost); all research used WebSearch's result summaries. Next
+batch continues id-ascending from `wa_mount_mccausland_n_route` (pass 9).
