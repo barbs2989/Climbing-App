@@ -262,7 +262,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   }
 
   const s = day.sum;
-  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null], ["New snow", uSnowfall(s.snow)]];
+  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null]].concat(s.free != null && kind !== "waterfall" && kind !== "cragmixed" ? [["Wind at the summit's height", uWind(s.free), "in the free air, not over the model's ground"]] : []).concat([["New snow", uSnowfall(s.snow)]]);
   /* SWITCHING DAY WITHOUT SCROLLING BACK UP (owner, 2026-10-16: "you have to scroll up every time to switch the
      day ... make it easier to switch the day on each section"). The strip says in words which day every section
      below shows, and each day section's heading (alerts, hour by hour, snowfall, air) carries its own ‹ › to step
