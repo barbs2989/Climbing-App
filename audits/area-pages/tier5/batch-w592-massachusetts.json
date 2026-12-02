@@ -1,0 +1,66 @@
+{
+  "ma_peter_pan_boulder": {
+    "_expect": {
+      "name": "Peter Pan Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Peter Pan Boulder stands in the Oak Flats boulder cluster at Barker Hill, in the Townsend area of eastern Massachusetts. A horizontal crack runs nearly through the block, and the problems on it range from V1 to V5. There are nine in all. The rock is granite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120075660/peter-pan-boulder",
+        "https://www.mountainproject.com/area/120075495/the-oak-flats",
+        "https://www.mountainproject.com/area/120075405/barker-hill"
+      ]
+    }
+  },
+  "ma_theta_boulder": {
+    "_expect": {
+      "name": "Theta Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Theta Boulder sits on top of a small outcropping at the north end of Wright's Park, a park beside the Middlesex Fells north of Boston. A Theta symbol is painted on one face of the block. There are nine boulder problems, graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111427659/theta-boulder",
+        "https://www.mountainproject.com/area/111427635/wrights-park",
+        "https://www.mountainproject.com/route/111461822/grains-of-paradise"
+      ]
+    }
+  },
+  "ma_stimulus_boulder": {
+    "_expect": {
+      "name": "Stimulus Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Stimulus Boulder is a boulder in Gilbert Hills State Park in eastern Massachusetts, set back from the trail and reached by a short bushwhack. It has nine problems, graded V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106531940/stimulus-boulder",
+        "https://www.mountainproject.com/area/106320464/gilbert-hills-state-park"
+      ]
+    }
+  },
+  "ma_temple_overhangs": {
+    "_expect": {
+      "name": "Temple Overhangs",
+      "region": "Massachusetts"
+    },
+    "blurb": "Temple Overhangs is a small boulder crag in the Temple Area of the Hammond Pond conservation land, west-southwest of Boston near Chestnut Hill. The rock is puddingstone, a dark conglomerate, and the crag stands about 12 feet high. It has nine problems, with grades starting at V0.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105908271/temple-overhangs",
+        "https://www.mountainproject.com/area/110274181/temple-area",
+        "https://www.mountainproject.com/area/105908246/hammond-pond"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_final_exam_boulder": "Own page and parent carry an Access Issue box: most of these boulders are on private property, access unclear; page is also a one-line stub",
+    "ma_overlook_the": "Parent Rattlesnake Rocks Access Issue box: ranger reportedly said climbing is no longer allowed there (endangered species)",
+    "ma_burger_boulder": "Parent Rattlesnake Rocks Access Issue box: ranger reportedly said climbing is no longer allowed there (endangered species)",
+    "ma_boxcar_boulder": "Own Access Issue box: neighbors have called police on climbers; boulder sits beside a backyard in a residential neighborhood"
+  },
+  "_conflicts": {
+    "ma_temple_overhangs": "Page lists The Dealer at V7+ while stored grade buckets top out lower (V6); upper grade left out of blurb. https://www.mountainproject.com/area/105908271/temple-overhangs"
+  }
+}
