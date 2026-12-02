@@ -1,0 +1,119 @@
+[
+ {
+  "id": "wy_bean_s_shining_wall_of_storms",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Grand Teton route whose approach (Teton Glacier / other side, or topo-only text) is not shown to use the Lower Saddle approach; no own distance found."
+ },
+ {
+  "id": "wy_north_face_highlight_tour",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Grand Teton route whose approach (Teton Glacier / other side, or topo-only text) is not shown to use the Lower Saddle approach; no own distance found."
+ },
+ {
+  "id": "wy_north_face_standard",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Grand Teton route whose approach (Teton Glacier / other side, or topo-only text) is not shown to use the Lower Saddle approach; no own distance found."
+ },
+ {
+  "id": "wy_underhill_ridge_original_direct",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Grand Teton route whose approach (Teton Glacier / other side, or topo-only text) is not shown to use the Lower Saddle approach; no own distance found."
+ },
+ {
+  "id": "wy_west_face_of_the_exum_ridge",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "distMi": 0,
+    "elev": 6732,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "Wikipedia trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "distMi": 4.7,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/"
+    ],
+    "note": "one guide page, 4.7 mi; single source"
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "distMi": 7.0,
+    "elev": 11600,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "7.0 mi per guide page and a Gaia search snippet; other tracks halve to about 6.2 mi, so treat with care; height from Wikipedia; MP says this route starts from the Lower Saddle"
+   }
+  ],
+  "unresolved": "Summit/top distance not published for this route; repeated shared approach to the Lower Saddle exactly as round 2."
+ },
+ {
+  "id": "wy_caught_in_the_act",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach goes via Big Sandy Lake, Clear Lake and Deep Lake (disputed or unpublished distances); no figure given."
+ },
+ {
+  "id": "wy_flash_flood",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach goes via Big Sandy Lake, Clear Lake and Deep Lake (disputed or unpublished distances); no figure given."
+ },
+ {
+  "id": "wy_major_dihedral",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach goes via Big Sandy Lake, Clear Lake and Deep Lake (disputed or unpublished distances); no figure given."
+ },
+ {
+  "id": "wy_north_gully",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach goes via Big Sandy Lake, Clear Lake and Deep Lake (disputed or unpublished distances); no figure given."
+ },
+ {
+  "id": "wy_southwest_face_midsummer_s_dome",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/113646153"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Base",
+    "name": "Midsummer's Dome",
+    "distMi": 12,
+    "sources": [
+     "https://www.mountainproject.com/area/113646153"
+    ],
+    "note": "MP: about 12 mi via Fremont, Hailey Pass and Pyramid Lake trails; other guides say 11-13 and 14 mi"
+   }
+  ],
+  "unresolved": "Pyramid Lake and Hailey Pass distances differ between guides, left out."
+ },
+ {
+  "id": "ak_solva_buttress",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Mendenhall Towers approach (West Glacier Trail then glacier travel) has no published distance to the 5th Tower."
+ }
+]
