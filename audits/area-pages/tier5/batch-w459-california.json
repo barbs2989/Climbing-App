@@ -1,47 +1,103 @@
 {
- "ca_the_sweet_spot": {
-  "_expect": {"name": "The Sweet Spot", "region": "California"},
-  "blurb": "The Sweet Spot is a shorter, well-featured wall on the east side of Grouse Slab at Donner Summit, along the I-80 corridor near Lake Tahoe. It sits on the same tier as East Face Center, a little way to its left, and is easy to get to from the Insidious Crack area. Both bolted and trad lines go up it, with grades from 5.8 to 5.10 and most of them at 5.9 or 5.10. The elevation is around 7,200 feet.",
-  "review": {"sources": ["https://www.mountainproject.com/area/203718212/the-sweet-spot", "https://www.mountainproject.com/area/203716282/east-face"]}
- },
- "ca_sombrero_west": {
-  "_expect": {"name": "Sombrero West", "region": "California"},
-  "blurb": "Sombrero West is the first big block a climber meets on reaching the Boulder Garden at Sugarloaf Ridge, in the Wine Country area northeast of the San Francisco Bay Area. It makes up one side of the Sombrero Bloc, which also has an east side. Five problems climb the block, spanning roughly V5 to V10, so the grades lean hard. The block sits at about 1,430 feet of elevation.",
-  "review": {"sources": ["https://www.mountainproject.com/area/125831486/sombrero-west", "https://www.mountainproject.com/area/125831426/the-sombereo-bloc"]}
- },
- "ca_wolf_boulder": {
-  "_expect": {"name": "Wolf Boulder", "region": "California"},
-  "blurb": "Wolf Boulder is a single boulder in the West Shore Boulders, in the Serene Lakes area of the Donner/Truckee region near Lake Tahoe, at roughly 6,900 feet. It has five problems ranging from about V0 to V4, with two of them at V2. The lines are mostly vertical. It is a short walk from the end of Kilborn Drive through the forest and across two meadows.",
-  "review": {"sources": ["https://mountainproject.com/area/120871219/wolf-boulder", "https://www.mountainproject.com/area/120868555/west-shore-boulders"]}
- },
- "ca_twisted_block": {
-  "_expect": {"name": "Twisted Block", "region": "California"},
-  "blurb": "Twisted Block is a tall cube-shaped boulder on Fairview Mountain, in the Apple Valley area of California's High Desert, within the Foreplay Bouldering section. It stands close to the upper end of the boulder trail, a little west of and below the Pac Man Boulder. Five problems climb it: three around V0, one near V2 and the hardest around V3. Elevation is about 3,700 feet.",
-  "review": {"sources": ["https://www.mountainproject.com/area/202410745/twisted-block", "https://www.mountainproject.com/area/120334884/foreplay-bouldering"]}
- },
- "ca_roof_rock_3": {
-  "_expect": {"name": "Roof Rock", "region": "California"},
-  "blurb": "Roof Rock is a short spire in the Outer Rocks group at Cold Springs, in Northwest California. Climbing happens on two sides: the south face is steep and dominated by a big roof, while the west face is a bit longer and steepens toward the top. There are five routes, four of them top-rope and one sport, all at around 5.9. It lies a short distance west of the parking area, about 4,800 feet up.",
-  "approach": "Walk roughly 350 meters downhill and west from the parking area; the cliff stands to the north.",
-  "review": {"sources": ["https://www.mountainproject.com/area/113508415/roof-rock", "https://www.mountainproject.com/area/113582002/outer-rocks"]}
- },
- "ca_tears_area": {
-  "_expect": {"name": "Tears Area", "region": "California"},
-  "blurb": "Tears Area is a section of the South Fork cliff band in the Mount Shasta area of Northeast California, around 3,600 feet. The walls lie toward the right-hand side of the band. There are five routes, four sport and one trad, with grades from 5.9 up to 5.11: two at 5.9, one at 5.10 and two at 5.11.",
-  "parking_note": "Leave the car at the far end of the pullout beyond the Cube boulder, on W A Barr Road past Lake Siskiyou Camp Resort.",
-  "approach": "A faint trail leaves the pullout and becomes clearer quickly; the walls are on the right side of the cliff band.",
-  "review": {"sources": ["https://www.mountainproject.com/area/202712754/tears-area", "https://www.mountainproject.com/area/107687122/south-fork"]}
- },
- "ca_zorro_boulder": {
-  "_expect": {"name": "Zorro Boulder", "region": "California"},
-  "blurb": "Zorro Boulder is one of four sectors of the Curry Village boulders in Yosemite Valley, a bouldering area of roughly 55 problems near Camp Curry. The boulder holds five problems on granodiorite: two at about V0, then one each near V4 and V5, and a single V10 at the top of the range.",
-  "review": {"sources": ["https://thetopo.com/crags/curry-village-boulders/routelist/zorro-boulder", "https://mountainproject.com/area/106203196/curry-village?print=1"]}
- },
- "_skipped": {
-  "ca_terry_s_boulder": "Only page found for Terry's/Terries Boulder is a Phoenix, Arizona South Mountain page (different location from the Santa Monica Mountains coordinates); no California page exists"
- },
- "_conflicts": {
-  "ca_wolf_boulder": "Stored rock is andesite but the area page (https://mountainproject.com/area/120871219/wolf-boulder) and parent (https://www.mountainproject.com/area/120868555/west-shore-boulders) call it granite; rock left unchanged and unnamed in the blurb.",
-  "ca_the_sweet_spot": "Stored route_count is 5 but https://www.mountainproject.com/area/203718212/the-sweet-spot lists 7 routes; blurb gives no count."
- }
+  "ca_the_sweet_spot": {
+    "_expect": {
+      "name": "The Sweet Spot",
+      "region": "California"
+    },
+    "blurb": "The Sweet Spot is a shorter wall on one side of Grouse Slab at Donner Summit, along the I-80 corridor near Lake Tahoe. It sits on the same tier as East Face Center, a little way to its left, and is reached from the Insidious Crack area. Both bolted and trad lines go up it, with grades from 5.8 to 5.10 and most of them at 5.9 or 5.10. The elevation is around 7,200 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203718212/the-sweet-spot",
+        "https://www.mountainproject.com/area/203716282/east-face"
+      ]
+    }
+  },
+  "ca_sombrero_west": {
+    "_expect": {
+      "name": "Sombrero West",
+      "region": "California"
+    },
+    "blurb": "Sombrero West is the first big block a climber meets on reaching the Boulder Garden at Sugarloaf Ridge, in the Wine Country area northeast of the San Francisco Bay Area. It makes up one side of the Sombrero Bloc, which also has an east side. Five problems climb the block, spanning roughly V5 to V10. The block sits at about 1,430 feet of elevation.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125831486/sombrero-west",
+        "https://www.mountainproject.com/area/125831426/the-sombereo-bloc"
+      ]
+    }
+  },
+  "ca_wolf_boulder": {
+    "_expect": {
+      "name": "Wolf Boulder",
+      "region": "California"
+    },
+    "blurb": "Wolf Boulder is a single boulder in the West Shore Boulders, in the Serene Lakes area of the Donner/Truckee region near Lake Tahoe, at roughly 6,900 feet. It has five problems ranging from about V0 to V4, with two of them at V2. The lines are mostly vertical. It is a short walk from the end of Kilborn Drive through the forest and across two meadows.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/120871219/wolf-boulder",
+        "https://www.mountainproject.com/area/120868555/west-shore-boulders"
+      ]
+    }
+  },
+  "ca_twisted_block": {
+    "_expect": {
+      "name": "Twisted Block",
+      "region": "California"
+    },
+    "blurb": "Twisted Block is a tall cube-shaped boulder on Fairview Mountain, in the Apple Valley area of California's High Desert, within the Foreplay Bouldering section. It stands close to the upper end of the boulder trail, a little west of and below the Pac Man Boulder. Five problems climb it: three around V0, one near V2 and the hardest around V3. Elevation is about 3,700 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202410745/twisted-block",
+        "https://www.mountainproject.com/area/120334884/foreplay-bouldering"
+      ]
+    }
+  },
+  "ca_roof_rock_3": {
+    "_expect": {
+      "name": "Roof Rock",
+      "region": "California"
+    },
+    "blurb": "Roof Rock is a short spire in the Outer Rocks group at Cold Springs, in Northwest California. Climbing happens on two sides: one face is steep and dominated by a big roof, while the other is a bit longer and steepens toward the top. There are five routes, four of them top-rope and one sport, all at around 5.9. It lies a short distance west of the parking area, about 4,800 feet up.",
+    "approach": "Walk roughly 350 meters downhill and west from the parking area; the cliff stands to the north.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113508415/roof-rock",
+        "https://www.mountainproject.com/area/113582002/outer-rocks"
+      ]
+    }
+  },
+  "ca_tears_area": {
+    "_expect": {
+      "name": "Tears Area",
+      "region": "California"
+    },
+    "blurb": "Tears Area is a section of the South Fork cliff band in the Mount Shasta area of Northeast California, around 3,600 feet. The walls lie toward the right-hand side of the band. There are five routes, four sport and one trad, with grades from 5.9 up to 5.11: two at 5.9, one at 5.10 and two at 5.11.",
+    "parking_note": "Leave the car at the far end of the pullout beyond the Cube boulder, on W A Barr Road past Lake Siskiyou Camp Resort.",
+    "approach": "A faint trail leaves the pullout and becomes clearer quickly; the walls are on the right side of the cliff band.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202712754/tears-area",
+        "https://www.mountainproject.com/area/107687122/south-fork"
+      ]
+    }
+  },
+  "ca_zorro_boulder": {
+    "_expect": {
+      "name": "Zorro Boulder",
+      "region": "California"
+    },
+    "blurb": "Zorro Boulder is one of four sectors of the Curry Village boulders in Yosemite Valley, a bouldering area of roughly 55 problems near Camp Curry. The boulder holds five problems on granodiorite: two at about V0, then one each near V4 and V5, and a single V10 at the top of the range.",
+    "review": {
+      "sources": [
+        "https://thetopo.com/crags/curry-village-boulders/routelist/zorro-boulder",
+        "https://mountainproject.com/area/106203196/curry-village?print=1"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_terry_s_boulder": "Only page found for Terry's/Terries Boulder is a Phoenix, Arizona South Mountain page (different location from the Santa Monica Mountains coordinates); no California page exists"
+  },
+  "_conflicts": {
+    "ca_wolf_boulder": "Stored rock is andesite but the area page (https://mountainproject.com/area/120871219/wolf-boulder) and parent (https://www.mountainproject.com/area/120868555/west-shore-boulders) call it granite; rock left unchanged and unnamed in the blurb.",
+    "ca_the_sweet_spot": "Stored route_count is 5 but https://www.mountainproject.com/area/203718212/the-sweet-spot lists 7 routes; blurb gives no count."
+  }
 }
