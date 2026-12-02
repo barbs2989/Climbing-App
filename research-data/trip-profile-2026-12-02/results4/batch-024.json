@@ -1,0 +1,244 @@
+[
+ {
+  "id": "wy_north_face_center_ecclesiastes",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "Mileage table of the Big Sandy to Cirque route"
+   }
+  ],
+  "unresolved": "No published distance from Lonesome Lake to the base or top of the North Face. Reviewer dropped Jackass Pass: 8.2 mi in one table vs about 7 on another page. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped Lonesome Lake: derived by subtracting legs."
+ },
+ {
+  "id": "ca_john_muir_route_the_mountaineer_s_route",
+  "trailhead": "Cathedral Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cathedral Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/114946024"
+    ],
+    "note": "Named in MP approach text"
+   },
+   {
+    "type": "Junction",
+    "name": "Budd Creek climbers' trail turnoff",
+    "distMi": 0.5,
+    "sources": [
+     "https://www.summitpost.org/route/155734/se-buttress.html"
+    ],
+    "note": "SummitPost: about half a mile along the John Muir Trail to the use trail by Budd Creek"
+   }
+  ],
+  "unresolved": "No stated distance to the base of the peak or the summit (guides say roughly an hour of climbers' trail)."
+ },
+ {
+  "id": "bc_mouses_tooth_mighty_mouse",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only drive figures and about one hour of walking to the creek; no hiking distance to the base or top found."
+ },
+ {
+  "id": "co_airhead",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745588"
+    ],
+    "note": "Named in MP approach text"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ],
+    "note": "NPS about 5 mi round trip (per search result), halved"
+   }
+  ],
+  "unresolved": "No published distance from Black Lake to the base of Arrowhead's routes. Reviewer dropped Black Lake: Black Lake stated as 4.5, 5 and 5.1 mi; reviewer left it out."
+ },
+ {
+  "id": "co_arrowplane",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745588"
+    ],
+    "note": "Named in MP approach text"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ],
+    "note": "NPS about 5 mi round trip (per search result), halved"
+   }
+  ],
+  "unresolved": "No published distance from Black Lake to the base of the route. Reviewer dropped Black Lake: Black Lake stated as 4.5, 5 and 5.1 mi; reviewer left it out."
+ },
+ {
+  "id": "co_ripsaw_northeast_ridge",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/106231853"
+    ],
+    "note": "Named in MP/trip report approach"
+   }
+  ],
+  "unresolved": "Route goes by Shelf Lake and Solitude Lake; no mileage found for either (a trip report gives only 2 h 37 min to the base)."
+ },
+ {
+  "id": "co_southwest_ridge_2",
+  "trailhead": "Yankee Boy Basin Trailhead (4WD outhouse parking)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Yankee Boy Basin Trailhead (4WD outhouse parking)",
+    "elev": 11350,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=snef2"
+    ],
+    "note": "14ers.com trailhead table"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Sneffels",
+    "elev": 14155,
+    "distMi": 3.25,
+    "sources": [
+     "https://www.14ers.com/route.php?route=snef2"
+    ],
+    "note": "14ers.com lists 6.5 mi round trip from this trailhead, halved. From the 2WD parking (10,800 ft) it is 8.25 round trip; from the upper 4WD trailhead (12,460 ft) 3 mi"
+   }
+  ],
+  "unresolved": "No published mileage for Blue Lakes Pass or the saddle."
+ },
+ {
+  "id": "wy_north_ridge_6",
+  "trailhead": "Elkhart Park Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elkhart Park Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/154651/ellingwood-peak.html"
+    ],
+    "note": "Named in MP and SummitPost"
+   },
+   {
+    "type": "Base",
+    "name": "Indian Basin below Ellingwood Peak",
+    "distMi": 12,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/154651/ellingwood-peak.html",
+     "https://www.mountainproject.com/area/106077078"
+    ],
+    "note": "SummitPost calls it a 12 mi hike from Elkhart Park; MP says 12-15 mi depending on camp. Approximate, to the peak's foot, not an exact base figure"
+   }
+  ],
+  "unresolved": "Island Lake figures differ (10.5 vs 11.5 mi); no summit distance. Ellingwood Peak elevation is 13,052 ft per SummitPost."
+ },
+ {
+  "id": "ca_mt_goode_goode_earth",
+  "trailhead": "South Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "Named in MP approach"
+   },
+   {
+    "type": "Water",
+    "name": "Long Lake (inlet)",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "MP: about 2.5 mi on the Bishop Pass trail to the inlet"
+   }
+  ],
+  "unresolved": "No summit distance. Reviewer dropped Base of Mount Goode north side: 4.5 here vs 5 mi on the route page."
+ },
+ {
+  "id": "ca_north_buttress_2",
+  "trailhead": "South Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "Named in MP approach"
+   },
+   {
+    "type": "Water",
+    "name": "Long Lake (inlet)",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "MP: about 2.5 mi on the Bishop Pass trail to the inlet"
+   }
+  ],
+  "unresolved": "No summit distance. Reviewer dropped Base of Mount Goode north side: 4.5 here vs 5 mi on the route page."
+ },
+ {
+  "id": "ca_sky_pilot_3",
+  "trailhead": "South Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "Named in MP approach"
+   },
+   {
+    "type": "Water",
+    "name": "Long Lake (inlet)",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "MP: about 2.5 mi on the Bishop Pass trail to the inlet"
+   }
+  ],
+  "unresolved": "No summit distance. Reviewer dropped Base of Mount Goode north side: 4.5 here vs 5 mi on the route page."
+ }
+]

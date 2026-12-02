@@ -36,9 +36,9 @@ for (const e of edits) {
 // the rollback file is rewritten BEFORE every patch, so a crash mid-batch still leaves every prior value
 const rollback = [];
 const rbFile = process.env.ROLLBACK_DIR ? `${process.env.ROLLBACK_DIR}/rollback-${Date.now()}.json` : `scripts/rollback-rewrite-copied-prose-${Date.now()}.json`;
-let ok = 0, refused = 0;
+let ok = 0, refused = 0, gone = 0, drifted = 0;
 for (const g of groups.values()) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${g.table}?id=eq.${encodeURIComponent(g.id)}&select=id,${g.col}`, { headers: headers(key) });
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${g.table}?id=eq.${encodeURIComponent(g.id)}&select=id,${g.col}`, { headers: headers(key), signal: AbortSignal.timeout(15000) });
   const rows = await r.json();
   if (!Array.isArray(rows) || rows.length !== 1) { console.log(`REFUSED ${g.id}: ${rows.length ?? "?"} rows`); refused++; continue; }
   const before = rows[0][g.col];
@@ -49,7 +49,16 @@ for (const g of groups.values()) {
     // a re-run after a stop: the live string is already the rewrite, so this item is done, not drifted
     const want = it.edits.reduce((t, { old, new: nw }) => t.replace(old, () => nw), it.text);
     if (s === want && s !== it.text) { done++; continue; }
-    if (s !== it.text) { bad = `${it.path}: live string differs from the audited one`; break; }
+    if (typeof s !== "string") { bad = `${it.path}: no string at this path any more`; break; }
+    if (s !== it.text) {
+      // DRIFTED: somebody edited this string since the audit. The copied clause is what we replace, not the
+      // string, so a drifted row still takes the splice when every copied clause is still there exactly once.
+      // A clause that is gone is not copied any more; when ALL are gone the item has nothing left to fix.
+      const live = it.edits.map(({ old }) => s.split(old).length - 1);
+      if (live.every((n) => n === 0)) { console.log(`GONE ${g.id} ${it.path}: no copied clause left in the live string`); gone++; done++; continue; }
+      if (!live.every((n) => n === 1)) { bad = `${it.path}: drifted, and a copied clause occurs ${live.join("/")} times`; break; }
+      drifted++;
+    }
     for (const { old, new: nw } of it.edits) {
       const n = s.split(old).length - 1;
       if (n !== 1) { bad = `${it.path}: splice occurs ${n} times — ${old.slice(0, 60)}`; break; }
@@ -65,11 +74,11 @@ for (const g of groups.values()) {
     rollback.push({ table: g.table, id: g.id, col: g.col, before });
     fs.writeFileSync(rbFile, JSON.stringify(rollback));
     await patchRow(g.table, g.id, { [g.col]: wrap[g.col] }, { filter: "select=id" });
-    const chk = await (await fetch(`${SUPABASE_URL}/rest/v1/${g.table}?id=eq.${encodeURIComponent(g.id)}&select=${g.col}`, { headers: headers(key) })).json();
+    const chk = await (await fetch(`${SUPABASE_URL}/rest/v1/${g.table}?id=eq.${encodeURIComponent(g.id)}&select=${g.col}`, { headers: headers(key), signal: AbortSignal.timeout(15000) })).json();
     if (JSON.stringify(chk[0][g.col]) !== JSON.stringify(wrap[g.col])) throw new Error(`${g.id}.${g.col}: re-read does not match what was written`);
   }
   ok++;
 }
 if (APPLY && rollback.length) console.log(`\nrollback: ${rbFile}`);
-console.log(`\n${APPLY ? "WRITTEN and re-read" : "DRY RUN"}: ${ok} columns ok, ${refused} refused, ${edits.reduce((n, e) => n + e.edits.length, 0)} splices`);
+console.log(`\n${APPLY ? "WRITTEN and re-read" : "DRY RUN"}: ${ok} columns ok, ${refused} refused, ${drifted} drifted strings spliced, ${gone} already gone, ${edits.reduce((n, e) => n + e.edits.length, 0)} splices`);
 if (refused) process.exitCode = 1;

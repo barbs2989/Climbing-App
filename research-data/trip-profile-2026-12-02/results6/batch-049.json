@@ -1,0 +1,29 @@
+[
+ {"id":"ut_question_mark_wall_route","trailhead":null,"waypoints":[],"unresolved":"Wall is in the Lone Peak Cirque via Pete's Staircase; no source gives a distance to this wall (FS Jacob's Ladder length 3.8 mi is the trail, not a stated distance to the wall)."},
+ {"id":"ut_out_of_the_blue","trailhead":"Mineral Fork Trailhead","waypoints":[
+  {"type":"Trailhead","name":"Mineral Fork Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/117576202"],"note":"MP: park at the Mineral Fork trailhead pull-off in Big Cottonwood Canyon"},
+  {"type":"Junction","name":"Leave the trail below Surprise Buttress","elev":null,"distMi":1.0,"sources":["https://www.mountainproject.com/area/117576202","https://www.mountainproject.com/route/117576270"],"note":"MP area and route text both put the point where you leave the trail at about 1 mi; buttress base is a short bushwhack beyond"}],
+  "unresolved":"Distance to the base itself and to the top not published."},
+ {"id":"wy_dem_bones","trailhead":"Bradley-Taggart Trailhead","waypoints":[
+  {"type":"Trailhead","name":"Bradley-Taggart Trailhead","elev":null,"distMi":0,"sources":["https://10adventures.com/hikes/grand-teton/lake-taminah-hike"],"note":"start of the Lake Taminah hike per this page"},
+  {"type":"Water","name":"Lake Taminah","elev":null,"distMi":6.6,"sources":["https://10adventures.com/hikes/grand-teton/lake-taminah-hike"],"note":"page gives 21.2 km return; halved 10.6 km = 6.6 mi; single source, off-trail in Avalanche Canyon"}],
+  "unresolved":"Buttress base is about an hour beyond Taminah Lake per MP, no distance. No second source for the lake figure. Summit/top distance not published."},
+ {"id":"wy_great_arch","trailhead":null,"waypoints":[],"unresolved":"Lost Twin Lakes figures disagree (5.4 to 6.5 mi one way); slab is beyond the lower lake. Left out."},
+ {"id":"wy_slap_crack","trailhead":null,"waypoints":[],"unresolved":"Same as Great Arch: Lost Twin Lakes sources disagree by more than 5 percent."},
+ {"id":"wy_east_face_center","trailhead":null,"waypoints":[],"unresolved":"Sundance Pinnacle approach starts from Big Sandy Lake (disputed, left out); the known approach is for Shark's Nose via Texas Pass, a different approach."},
+ {"id":"ak_blueberry_crack","trailhead":null,"waypoints":[],"unresolved":"Roadside crag near Thompson Pass hairpin; no walk distance published."},
+ {"id":"ak_bluebies","trailhead":null,"waypoints":[],"unresolved":"Roadside crag near Thompson Pass hairpin; no walk distance published."},
+ {"id":"ak_down_dirty_dihedral","trailhead":null,"waypoints":[],"unresolved":"Crack Garden at Reed Lakes; no published distance for this wall."},
+ {"id":"ak_almost_argyle","trailhead":"Reed Lakes Trailhead","waypoints":[
+  {"type":"Trailhead","name":"Reed Lakes Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/109126377"],"note":"MP: trailhead about 2 mi up the Archangel valley road"},
+  {"type":"Base","name":"Nugget Boulder","elev":null,"distMi":1.5,"sources":["https://www.mountainproject.com/area/109126377"],"note":"MP area text: about a mile and a half up the Reed Lakes trail; single short-approach source"}],
+  "unresolved":""},
+ {"id":"ak_banana_show","trailhead":"Reed Lakes Trailhead","waypoints":[
+  {"type":"Trailhead","name":"Reed Lakes Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/109126377"],"note":"MP: trailhead about 2 mi up the Archangel valley road"},
+  {"type":"Base","name":"Nugget Boulder","elev":null,"distMi":1.5,"sources":["https://www.mountainproject.com/area/109126377"],"note":"MP area text: about a mile and a half up the Reed Lakes trail; single short-approach source"}],
+  "unresolved":""},
+ {"id":"ak_mary_poppins","trailhead":"Reed Lakes Trailhead","waypoints":[
+  {"type":"Trailhead","name":"Reed Lakes Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/109126377"],"note":"MP: trailhead about 2 mi up the Archangel valley road"},
+  {"type":"Base","name":"Nugget Boulder","elev":null,"distMi":1.5,"sources":["https://www.mountainproject.com/area/109126377"],"note":"MP area text: about a mile and a half up the Reed Lakes trail; single short-approach source"}],
+  "unresolved":""}
+]

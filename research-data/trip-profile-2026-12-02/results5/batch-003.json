@@ -1,0 +1,34 @@
+[
+ {"id":"or_matterhorn_wallowas_east_ridge_from_ice_lake","waypoints":[
+  {"i":0,"name":"Wallowa Lake Trailhead","distMi":0,"sources":["https://summitpost.org/east-ridge-via-ice-lake/156734"],"note":"start of the approach"},
+  {"type":"Water","name":"Ice Lake","distMi":7.9,"add":true,"sources":["https://summitpost.org/east-ridge-via-ice-lake/156734","https://www.theoutbound.com/oregon/backpacking/backpack-to-ice-lake-in-the-wallowas"],"note":"SummitPost 2.8 mi to the Ice Lake trail plus 5.1 mi up; another listing gives 7.75"}
+ ],"unresolved":"No source states the Ice Lake to Matterhorn summit distance plainly (one snippet says about 2.2 mi, one says 4.4 round trip); summit left blank."},
+ {"id":"or_mt_jefferson_southwest_ridge","waypoints":[
+  {"type":"Water","name":"Pamelia Lake","distMi":2.2,"add":true,"sources":["https://www.oregonhikers.org/field_guide/Pamelia_lake_hike","https://www.theoutbound.com/oregon/backpacking/backpack-to-hunt-s-cove"],"note":"Oregon Hikers 4.4 mi round trip halved; Outbound about 2.3 one way"}
+ ],"unresolved":"No distance for the Southwest Ridge start or summit found."},
+ {"id":"or_mt_jefferson_whitewater_glacier","waypoints":[
+  {"i":0,"name":"Whitewater Trailhead","distMi":0,"elev":4100,"sources":["https://www.summitpost.org/route/161558/whitewater-glacier.html"],"note":"SummitPost trailhead about 4,100 ft"}
+ ],"unresolved":"Jefferson Park distance conflicts (4.5 / 5 / 5.7 mi); summit not found."},
+ {"id":"or_mt_mcloughlin_east_ridge","waypoints":[
+  {"i":0,"name":"Mount McLoughlin Trailhead","distMi":0,"elev":5775,"sources":["https://www.theoutbound.com/oregon/hiking/hike-to-the-summit-of-mt-mcloughlin"],"note":"one source gives trailhead 5,775 ft"}
+ ],"unresolved":"Summit trail length ranges 4.5 to 6 mi across sources; left blank."},
+ {"id":"or_north_sister_southeast_ridge","waypoints":[],"unresolved":"Only a Mazamas plan: about 5 mi to a camp below Hayden Glacier; no clear page URL for it and no summit distance."},
+ {"id":"or_south_ridge","waypoints":[],"unresolved":"Same as the other North Sister route; nothing firm."},
+ {"id":"ut_kings_peak_anderson_pass","waypoints":[
+  {"i":0,"name":"Henrys Fork","distMi":0,"elev":9440,"sources":["https://www.summitpost.org/henry-s-fork-via-anderson-pass/159182"],"note":"SummitPost trailhead about 9,440 ft"},
+  {"type":"Junction","name":"Elkhorn Crossing","distMi":5.5,"add":true,"sources":["https://www.summitpost.org/henry-s-fork-via-anderson-pass/159182"],"note":"search snippet of a guide gives 5.5 mi from the trailhead"},
+  {"type":"Water","name":"Dollar Lake","distMi":7.5,"add":true,"sources":["https://www.summitpost.org/henry-s-fork-via-anderson-pass/159182"],"note":"SummitPost about 7.5 mi in; a guide says 8"}
+ ],"unresolved":"Summit one-way distance conflicts (12.2 per SummitPost vs 16 in another guide); left blank."},
+ {"id":"ut_south_ridge","waypoints":[],"unresolved":"Not found."},
+ {"id":"wa_agnes_mountain_south_ridge","waypoints":[],"unresolved":"Found only the Agnes Gorge trail (2.5 mi one way, NPS); no Agnes Mountain distances."},
+ {"id":"wa_american_border_peak_northeast_face","waypoints":[],"unresolved":"Not searched past first pass; no figures found."},
+ {"id":"wa_direct_north_buttress","waypoints":[
+  {"i":1,"name":"Hannegan Trailhead","distMi":0,"sources":["https://www.fs.usda.gov/r06/mbs/recreation/hannegan-trailhead"],"note":"start of the hike"},
+  {"i":2,"name":"Boundary Camp","distMi":5,"sources":["https://www.nps.gov/noca/planyourvisit/copper-ridge-trail.htm"],"note":"NPS: about 5 mi from the trailhead"},
+  {"i":3,"name":"Hannegan Camp, below Hannegan Pass","distMi":4.1,"sources":["https://mountaineers.org/activities/routes-places/hannegan-pass"],"note":"Mountaineers: campsite turnoff at 4.1 mi, pass 0.5 mi further"}
+ ],"unresolved":"US Cabin Camp and summit distances not found."},
+ {"id":"wa_big_four_mountain_northwest_ridge","waypoints":[],"unresolved":"No climbing source found; Ice Caves trail is about 1.1 mi one way (WTA 2.2 round trip) but is not this route."},
+ {"id":"wa_big_four_mountain_tower_route","waypoints":[],"unresolved":"Same as the other Big Four route."},
+ {"id":"wa_big_kangaroo_going_down_under","waypoints":[],"unresolved":"Only hours (2.5 to 5 h) for the South Face approach, no mileage."},
+ {"id":"wa_big_kangaroo_kearney_thomas","waypoints":[],"unresolved":"Only hours for the approach, no mileage."}
+]

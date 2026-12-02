@@ -1,0 +1,41 @@
+[
+{"id":"co_babies_r_us","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS page via search snippet"},
+{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857377"],"note":"NPS 4.2 mi; MP area says 4.5; Colorado trails site 4.1"}
+],"unresolved":"Base of Chasm View Wall: only 'up and right past the lake', no distance."},
+{"id":"co_directissima","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS page via search snippet"},
+{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857377"],"note":"NPS 4.2 mi; MP area says 4.5"}
+],"unresolved":"No base distance."},
+{"id":"co_red_wall","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS page via search snippet"},
+{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857377"],"note":"NPS 4.2 mi; MP area says 4.5"}
+],"unresolved":"No base distance."},
+{"id":"wy_cmc_route","waypoints":[],"unresolved":"Mt. Moran approach is by canoe across String and Leigh Lakes; no mileage published in sources found."},
+{"id":"wy_direct_south_buttress","waypoints":[],"unresolved":"Canoe approach, no mileage found."},
+{"id":"wy_south_buttress_right_mt_moran","waypoints":[],"unresolved":"Canoe approach, no mileage found."},
+{"id":"co_northeast_ridge_knife_edge","trailhead":"Capitol Creek Trailhead","waypoints":[
+{"type":"Trailhead","name":"Capitol Creek Trailhead","elev":9450,"distMi":0,"sources":["https://www.14ers.com/route.php?route=capi1"],"note":"14ers.com"},
+{"type":"Summit","name":"Capitol Peak","elev":14138,"distMi":8.5,"sources":["https://www.14ers.com/route.php?route=capi1","https://www.summitpost.org/capitol-peak/150528"],"note":"17 mi round trip from Capitol Creek per both sites, halved"}
+],"unresolved":"Capitol Lake distance conflicts between pages (about 5 to 6 mi), left out."},
+{"id":"co_northwest_buttress","trailhead":"Capitol Creek Trailhead","waypoints":[
+{"type":"Trailhead","name":"Capitol Creek Trailhead","elev":9450,"distMi":0,"sources":["https://www.14ers.com/route.php?route=capi1"],"note":"14ers.com"},
+{"type":"Summit","name":"Capitol Peak","elev":14138,"distMi":8.5,"sources":["https://www.14ers.com/route.php?route=capi1","https://www.summitpost.org/capitol-peak/150528"],"note":"17 mi round trip to the standard summit, halved; this route's own approach may differ"}
+],"unresolved":"Distance to the buttress itself not found; Capitol Lake distance conflicting."},
+{"id":"ca_dark_star_4","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP area text, no elevation found"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP says the camp on the south side of Second Lake is 4.3 mi"}
+],"unresolved":"No elevations and no base or top distance."},
+{"id":"ca_moon_goddess_arete","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP area text"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP: camp at south side of Second Lake 4.3 mi"}
+],"unresolved":"No base or top distance."},
+{"id":"ca_sun_ribbon_arete","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP area text"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP: camp at south side of Second Lake 4.3 mi"}
+],"unresolved":"No base or top distance."},
+{"id":"ca_venusian_blind","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP area text"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"sources":["https://www.mountainproject.com/area/105804351"],"note":"MP: camp at south side of Second Lake 4.3 mi"}
+],"unresolved":"No base or top distance."}
+]

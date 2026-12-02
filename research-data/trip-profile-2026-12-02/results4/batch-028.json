@@ -1,0 +1,185 @@
+[
+ {
+  "id": "wy_warrior_1_northeast_face_r_of_warrior_i",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.hikingwalking.com/destinations/wy/wy_ww/big_sandy/tp_ct_loop/ct_bigsandy"
+    ],
+    "note": "MP says use the Cirque of the Towers approach"
+   }
+  ],
+  "unresolved": "Distance from the lake to the base of Warrior I not found. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped Jackass Pass: derived by subtracting legs; other pages disagree. Reviewer dropped Lonesome Lake: derived by subtracting legs."
+ },
+ {
+  "id": "co_double_exposure",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Roadside crag below Mt Blue Sky Road; no walk distance stated."
+ },
+ {
+  "id": "co_jabba",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Roadside crag below Mt Blue Sky Road; no walk distance stated."
+ },
+ {
+  "id": "co_lincoln_lake_apron",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Roadside crag below Mt Blue Sky Road; no walk distance stated."
+ },
+ {
+  "id": "co_sport_dike",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Roadside crag below Mt Blue Sky Road; no walk distance stated."
+ },
+ {
+  "id": "co_center_shift_on_wham_ridge",
+  "trailhead": "Molas Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Molas Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ],
+    "note": "MP describes the Molas Trail start as one of three ways in"
+   },
+   {
+    "type": "Junction",
+    "name": "Elk Park",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ],
+    "note": "MP: the trail drops four miles to the river at Elk Park"
+   },
+   {
+    "type": "Water",
+    "name": "Large beaver pond on Elk Creek",
+    "distMi": 8,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ],
+    "note": "4 mi to Elk Park plus 4 mi up Elk Creek, both stated by MP"
+   }
+  ],
+  "unresolved": "Rest of approach given only as a couple of miles; not used. Train or railroad approach starts from different points."
+ },
+ {
+  "id": "id_regular_route_aka_central_gully",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives only almost 2 miles past Redfish Lake, not from a named trailhead."
+ },
+ {
+  "id": "ca_regge_pole_free_radical",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No approach mileage found."
+ },
+ {
+  "id": "co_bell_cord_couloir",
+  "trailhead": "Maroon Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Maroon Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746221"
+    ],
+    "note": "MP: Maroon Bells trailhead"
+   }
+  ],
+  "unresolved": "Base of the couloir is about half a mile past the lake per MP; not added as the lake figure is uncertain. No summit distance. Reviewer dropped Crater Lake: 1.8 mi here vs about 1.5 on the route page."
+ },
+ {
+  "id": "ut_hogum_s_heroes",
+  "trailhead": "White Pine Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ],
+    "note": "MP: best approach starts here"
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "elev": 8950,
+    "distMi": 2.7,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ],
+    "note": "Visit Utah 2.7 mi; MP adds up to roughly 2.5"
+   }
+  ],
+  "unresolved": "Maybird lakes 3.5 (MP) vs 3.9 (Visit Utah) not used; no distance for the route base."
+ },
+ {
+  "id": "ut_thunderbolt_ridge",
+  "trailhead": "White Pine Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ],
+    "note": "MP: best approach starts here"
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "elev": 8950,
+    "distMi": 2.7,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ],
+    "note": "Visit Utah 2.7 mi; MP adds up to roughly 2.5"
+   }
+  ],
+  "unresolved": "No distance for the base or top."
+ },
+ {
+  "id": "ca_from_the_john_muir_trail",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://summitpost.org/whitney-trail/156374",
+     "https://www.mountainproject.com/area/105877613"
+    ],
+    "note": "MP: take the Whitney Trail from Whitney Portal"
+   },
+   {
+    "type": "Junction",
+    "name": "Trail Crest",
+    "elev": 13777,
+    "distMi": 8.5,
+    "sources": [
+     "https://summitpost.org/whitney-trail/156374"
+    ],
+    "note": "SummitPost route page; search results elsewhere also gave 8.5"
+   }
+  ],
+  "unresolved": "Mt Muir summit distance not stated; its gully cairn is on the JMT past Trail Crest (MP height 13,780)."
+ }
+]

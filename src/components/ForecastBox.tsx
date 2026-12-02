@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { fetchAlpineForecast, fetchAlpineSpread, fetchCragAir, fetchPointAlerts } from "../../lib/forecast.js";
 import { planTimes } from "../../lib/planTimes.js";
 import { isMultiDayOuting } from "../../lib/outing.js";
-import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
+import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, modelHours, ensembleDay, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
 import { sunFace, groundFt, windowLabel, clockOf, floorQ, KIND_LABEL, flagText } from "../../lib/alpineConditionsShared.js";
 import { catOf, C, ROUTE_GAP, DLOCALE, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
 import { shadeGrid, gridPx, highestNear, SUMMIT_SNAP_M, faceSunBands } from "../../lib/terrainShade.js";
@@ -100,7 +100,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
     if (!pt || !kind) return;
     if (_alpSp[ck]) { setSp(_alpSp[ck]); setSpErr(false); return; }
     let live = true; setSp(null); setSpErr(false);
-    fetchAlpineSpread(pt.lat, pt.lng, pt.elevFt).then(function (j) { _alpSp[ck] = j; if (live) setSp(j); }, function () { if (live) { setSp(null); setSpErr(true); } });
+    fetchAlpineSpread(pt.lat, pt.lng, pt.elevFt).then(function (j) { if ((j as { ens?: unknown }).ens) _alpSp[ck] = j; if (live) setSp(j); }, function () { if (live) { setSp(null); setSpErr(true); } });
     return function () { live = false; };
   }, [ck, kind, spTries]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the point key (ck) changes; pt is a fresh object each render and ck already encodes it
   // Air quality: a third, optional read. A failed one is "not measured" -- never "clean air".
@@ -262,7 +262,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   }
 
   const s = day.sum;
-  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null], ["New snow", uSnowfall(s.snow)]];
+  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null]].concat(s.free != null && kind !== "waterfall" && kind !== "cragmixed" ? [["Wind at the summit's height, any hour", uWind(s.free), "in the free air, not over the model's ground"]] : []).concat([["New snow", uSnowfall(s.snow)]]);
   /* SWITCHING DAY WITHOUT SCROLLING BACK UP (owner, 2026-10-16: "you have to scroll up every time to switch the
      day ... make it easier to switch the day on each section"). The strip says in words which day every section
      below shows, and each day section's heading (alerts, hour by hour, snowfall, air) carries its own ‹ › to step
@@ -302,8 +302,9 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   <DayByDay days={days} di={di} pick={setDayI} dayName={dayName} nWarn={nWarn} nCaution={nCaution} fc={fc} legs={legs} startOn={kind !== "waterfall" && kind !== "cragmixed"} />
   <AlertsSection day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} alerts={alerts} fc={fc} onRetry={function () { setAlertTries(alertTries + 1); }} />
   <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={sp ? modelDays(sp, day.date) : []} state={sp ? "ok" : spErr ? "error" : "loading"} showFl={true}
-    shown={{ hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean }} where={"at " + (pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point") + (pt.pinned ? " at " + pt.name : " over " + pt.name)} onRetry={function () { setSpTries(spTries + 1); }} />
-  <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} />
+    hours={sp ? modelHours(sp, day.date, 3) : null} ens={sp ? ensembleDay((sp as { ens?: unknown }).ens, day.date) : null} split={(function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
+    shown={{ hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow }} where={"at " + (pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point") + (pt.pinned ? " at " + pt.name : " over " + pt.name)} onRetry={function () { setSpTries(spTries + 1); }} />
+  <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} aloft={kind !== "waterfall" && kind !== "cragmixed"} />
   <SnowfallSection fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} />
   <AirSection day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} air={air} onRetry={function () { setAirTries(airTries + 1); }} />
   <SunShadeSection route={route} kind={kind} terrain={terrain} pt={pt} fc={fc} day={day} isToday={di === 0} dayLabel={dayName(day, di)} nav={nav} />

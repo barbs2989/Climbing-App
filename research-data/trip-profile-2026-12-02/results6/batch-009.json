@@ -1,0 +1,208 @@
+[
+ {
+  "id": "co_black_wall_the_black_mamba",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Black Wall (Mt. Blue Sky) approach is a walk from the Summit Lake lot over the hill to the col, then rappels; no source states a distance in miles. Road status changed (closure) so the starting point is also uncertain."
+ },
+ {
+  "id": "co_coffee_achievers",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Black Wall (Mt. Blue Sky) approach is a walk from the Summit Lake lot over the hill to the col, then rappels; no source states a distance in miles. Road status changed (closure) so the starting point is also uncertain."
+ },
+ {
+  "id": "co_high_variance",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Black Wall (Mt. Blue Sky) approach is a walk from the Summit Lake lot over the hill to the col, then rappels; no source states a distance in miles. Road status changed (closure) so the starting point is also uncertain."
+ },
+ {
+  "id": "co_mer_dascht_we_thirst",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Black Wall (Mt. Blue Sky) approach is a walk from the Summit Lake lot over the hill to the col, then rappels; no source states a distance in miles. Road status changed (closure) so the starting point is also uncertain."
+ },
+ {
+  "id": "co_phil_a_guster",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Black Wall (Mt. Blue Sky) approach is a walk from the Summit Lake lot over the hill to the col, then rappels; no source states a distance in miles. Road status changed (closure) so the starting point is also uncertain."
+ },
+ {
+  "id": "co_undertow_2",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Black Wall (Mt. Blue Sky) approach is a walk from the Summit Lake lot over the hill to the col, then rappels; no source states a distance in miles. Road status changed (closure) so the starting point is also uncertain."
+ },
+ {
+  "id": "co_gash_ridge",
+  "trailhead": "Lilly Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lilly Lake Trailhead",
+    "elev": 10600,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746400"
+    ],
+    "note": "MP area text: trailhead at 10,600 ft"
+   },
+   {
+    "type": "Junction",
+    "name": "Lily Lake trail switchback at 11,600 ft (leave trail here)",
+    "elev": 11600,
+    "distMi": 1.6,
+    "sources": [
+     "https://www.mountainproject.com/route/105760776",
+     "https://summitpost.org/ormes-buttress/831563"
+    ],
+    "note": "a guide says 1.6 mi up the trail to 11,600 ft where climbers leave it; MP names the same switchback. Reviewer: confirm the 1.6 figure"
+   }
+  ],
+  "unresolved": "No published distance to the base or top of Gash Ridge. MP says it shares the Ormes Buttress approach; the Lake Como Road trailhead used for Little Bear is a different approach and was not used."
+ },
+ {
+  "id": "co_ormes_buttress",
+  "trailhead": "Lilly Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lilly Lake Trailhead",
+    "elev": 10600,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746400"
+    ],
+    "note": "MP area text: trailhead at 10,600 ft"
+   },
+   {
+    "type": "Junction",
+    "name": "Lily Lake trail switchback at 11,600 ft (leave trail here)",
+    "elev": 11600,
+    "distMi": 1.6,
+    "sources": [
+     "https://www.mountainproject.com/route/105760776",
+     "https://summitpost.org/ormes-buttress/831563"
+    ],
+    "note": "a guide says 1.6 mi up the trail to 11,600 ft where climbers leave it; MP names the same switchback. Reviewer: confirm the 1.6 figure"
+   }
+  ],
+  "unresolved": "No published distance to the base or top of Ormes Buttress. MP says it shares the Ormes Buttress approach; the Lake Como Road trailhead used for Little Bear is a different approach and was not used."
+ },
+ {
+  "id": "co_dalke_route",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "same as known approach: NPS trailhead height"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": 10221,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ],
+    "note": "same as known approach: NPS table 3.0 mi"
+   },
+   {
+    "type": "Junction",
+    "name": "Andrews Glacier trail junction",
+    "elev": null,
+    "distMi": 3.65,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/andrews-tarn.htm",
+     "https://www.mountainproject.com/area/105745358"
+    ],
+    "note": "hiking guide lists the junction at 3.65 mi; MP says the wall is reached by talus just past this junction"
+   }
+  ],
+  "unresolved": "No published distance to the base of the route itself (only 'just after the Andrews Glacier junction'); no height for the junction."
+ },
+ {
+  "id": "co_flying_nun",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "same as known approach: NPS trailhead height"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": 10221,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ],
+    "note": "same as known approach: NPS table 3.0 mi"
+   },
+   {
+    "type": "Junction",
+    "name": "Andrews Glacier trail junction",
+    "elev": null,
+    "distMi": 3.65,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/andrews-tarn.htm",
+     "https://www.mountainproject.com/area/105745358"
+    ],
+    "note": "hiking guide lists the junction at 3.65 mi; MP says the wall is reached by talus just past this junction"
+   }
+  ],
+  "unresolved": "No published distance to the base of the route itself (only 'just after the Andrews Glacier junction'); no height for the junction."
+ },
+ {
+  "id": "co_kor_route_2",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "same as known approach: NPS trailhead height"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": 10221,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ],
+    "note": "same as known approach: NPS table 3.0 mi"
+   },
+   {
+    "type": "Junction",
+    "name": "Andrews Glacier trail junction",
+    "elev": null,
+    "distMi": 3.65,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/andrews-tarn.htm",
+     "https://www.mountainproject.com/area/105745358"
+    ],
+    "note": "hiking guide lists the junction at 3.65 mi; MP says the wall is reached by talus just past this junction"
+   }
+  ],
+  "unresolved": "No published distance to the base of the route itself (only 'just after the Andrews Glacier junction'); no height for the junction."
+ }
+]

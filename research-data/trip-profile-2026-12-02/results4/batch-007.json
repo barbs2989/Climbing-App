@@ -1,0 +1,238 @@
+[
+ {
+  "id": "co_east_gully",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9180,
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html"
+    ],
+    "note": "SummitPost trailhead height"
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Sharkstooth",
+    "distMi": 4,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html",
+     "https://www.mountainproject.com/area/105745133"
+    ],
+    "note": "SummitPost: 4 mi to the base of the climb via the Gash; East Gully starts at the east col a little higher, same figure used"
+   }
+  ],
+  "unresolved": "No separate published distance to the top; Sharkstooth summit height 12630 ft per SummitPost."
+ },
+ {
+  "id": "co_sharkstooth_northeast_ridge",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9180,
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html"
+    ],
+    "note": "SummitPost trailhead height"
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Northeast Ridge",
+    "distMi": 4,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html",
+     "https://www.mountainproject.com/route/105750940"
+    ],
+    "note": "SummitPost: 4 mi to the base of the climb"
+   }
+  ],
+  "unresolved": "No separate published distance to the top."
+ },
+ {
+  "id": "co_south_prow",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9180,
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html"
+    ],
+    "note": "SummitPost trailhead height"
+   }
+  ],
+  "unresolved": "South Prow is on the south side; the published 4 mi is to the Gash side base, so no base distance given."
+ },
+ {
+  "id": "bc_pigeon_spire_west_ridge",
+  "trailhead": "Bugaboo Provincial Park parking lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ],
+    "note": "start of the hut trail"
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "elev": 7257,
+    "distMi": 2.8,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/",
+     "https://www.komoot.com/highlight/925787",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "BC Parks 5 km one way = 3.1 mi; other sources say 4.5 to 4.6 km; hut height from Komoot | reviewer: one figure for all Bugaboo routes; BC Parks trail report 4.5 km, another source 4.6 km"
+   }
+  ],
+  "unresolved": "No published distance for the glacier travel, the Bugaboo-Snowpatch col, the base of the West Ridge or the summit (3156 m / 10354 ft per Wikipedia)."
+ },
+ {
+  "id": "ut_lowe_route_2",
+  "trailhead": "Peak View Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Peak View Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP names Peak View as the standard start; no height found"
+   },
+   {
+    "type": "Base",
+    "name": "Question Mark Wall",
+    "distMi": 6,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP describes the whole approach to the cirque as about six miles; rough, reached via Pete's Staircase"
+   }
+  ],
+  "unresolved": "Only the whole-approach length; reviewer may prefer to drop."
+ },
+ {
+  "id": "ut_out_of_the_question",
+  "trailhead": "Peak View Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Peak View Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP names Peak View as the standard start; no height found"
+   },
+   {
+    "type": "Base",
+    "name": "Question Mark Wall",
+    "distMi": 6,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP describes the whole approach to the cirque as about six miles; rough, reached via Pete's Staircase"
+   }
+  ],
+  "unresolved": "Only the whole-approach length."
+ },
+ {
+  "id": "ut_pete_s_staircase",
+  "trailhead": "Peak View Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Peak View Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP names Peak View as the standard start; no height found"
+   },
+   {
+    "type": "Base",
+    "name": "Base of Pete's Staircase",
+    "distMi": 6,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP describes the whole approach to the cirque as about six miles; rough"
+   }
+  ],
+  "unresolved": "Only the whole-approach length."
+ },
+ {
+  "id": "ut_pika_paradise",
+  "trailhead": "Peak View Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Peak View Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP names Peak View as the standard start; no height found"
+   },
+   {
+    "type": "Base",
+    "name": "Question Mark Wall",
+    "distMi": 6,
+    "sources": [
+     "https://www.mountainproject.com/area/105739307"
+    ],
+    "note": "MP describes the whole approach to the cirque as about six miles; rough, reached via Pete's Staircase"
+   }
+  ],
+  "unresolved": "Only the whole-approach length."
+ },
+ {
+  "id": "wa_mount_stuart_direct_north_ridge",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "elev": 3540,
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ],
+    "note": "SummitPost trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "elev": 4600,
+    "distMi": 2.5,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ],
+    "note": "SummitPost 2.5 mi along Mountaineer Creek"
+   },
+   {
+    "type": "Campsite",
+    "name": "Campsites below Sherpa and Ice Cliff glaciers",
+    "elev": 5400,
+    "distMi": 6.25,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ],
+    "note": "sum of SummitPost's stated legs: 2.5 + 1 + 0.25 + 1.5 + 1"
+   }
+  ],
+  "unresolved": "No published distance to the base of the North Ridge or the summit."
+ }
+]

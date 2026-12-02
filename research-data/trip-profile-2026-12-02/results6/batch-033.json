@@ -1,0 +1,27 @@
+[
+{"id":"bc_crown_mountain_widowmaker_arete","trailhead":"","waypoints":[],"unresolved":"Only a roughly 1 hr hike and an ambiguous 3.8 km figure from Grouse to Crown Pass; no clear distance to the base"},
+{"id":"ca_east_ellery_ridge","trailhead":"","waypoints":[],"unresolved":"Only a 45 minute walk is published, no distance"},
+{"id":"ca_ellery_gullies","trailhead":"","waypoints":[],"unresolved":"Only a time-based approach, no distance"},
+{"id":"ca_north_ellery_ridge","trailhead":"","waypoints":[],"unresolved":"Only a time-based approach, no distance"},
+{"id":"ca_golden_tower_direct","trailhead":"Rancheria Creek Trailhead","waypoints":[
+ {"type":"Trailhead","name":"Rancheria Creek Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/113062994"],"note":"Named in MP getting-there text"},
+ {"type":"Base","name":"Golden Tower","distMi":3.0,"sources":["https://www.mountainproject.com/area/113062994"],"note":"MP area text: about 3 mi from the trailhead to the formation base"}],
+ "unresolved":"Single source; no elevations"},
+{"id":"ca_direct_south_face","trailhead":"","waypoints":[],"unresolved":"Only a rough Stone House reading on one page, no stated total to the base; the Whitney figures are a different approach"},
+{"id":"ca_lone_pine_peak_north_ridge_full","trailhead":"","waypoints":[],"unresolved":"Starts from the Owens Valley floor; no published distance found"},
+{"id":"ca_east_face_aka_east_pillar","trailhead":"George Creek Trailhead","waypoints":[
+ {"type":"Trailhead","name":"George Creek Trailhead","elev":6350,"distMi":0,"sources":["https://www.mountainproject.com/area/109335944"],"note":"MP area page gives about 6,350 ft for the parking"},
+ {"type":"Base","name":"East Face base","distMi":7.0,"sources":["https://www.mountainproject.com/area/109335944","https://summitpost.org/east-face-mt-barnard-5-9-iv/1053947"],"note":"MP area page states the approach as about 7 mi and almost 6,000 ft gain; SummitPost snippet agrees on about 7 mi; neither says separately whether it ends at the tarn camp or the base"}],
+ "unresolved":"Tarn camp distance not given; the Whitney knownApproach is a different trailhead and side"},
+{"id":"ca_mt_goode_west_ridge","trailhead":"","waypoints":[],"unresolved":"Traverse from the Trapezoid Peak summit; no published distance for its approach or top"},
+{"id":"ca_north_buttress_variation","trailhead":"South Lake Trailhead","waypoints":[
+ {"type":"Trailhead","name":"South Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105805911"],"note":"Named in MP approach"},
+ {"type":"Water","name":"Long Lake (inlet)","distMi":2.5,"sources":["https://www.mountainproject.com/area/105805911"],"note":"MP: about 2.5 mi on the Bishop Pass trail to the inlet"},
+ {"type":"Base","name":"Base of Mount Goode North Buttress","distMi":4.5,"sources":["https://www.mountainproject.com/area/105805911"],"note":"MP area text: 4.5 mi and 2,500 ft gain to the base of Mt. Goode on the north buttress approach via Margaret Lake"}],
+ "unresolved":"Margaret Lake distance not stated; single source for the base"},
+{"id":"ca_south_east_slope","trailhead":"South Lake Trailhead","waypoints":[
+ {"type":"Trailhead","name":"South Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105805911"],"note":"Named in MP approach"},
+ {"type":"Water","name":"Bishop Lake","distMi":3.5,"sources":["https://www.mountainproject.com/area/105805911"],"note":"MP area text: about 3.5 mi on the trail to Bishop Lake, where the 2nd-class use trail leaves"}],
+ "unresolved":"No distance to the summit; Saddle Rock Lake distance not given"},
+{"id":"ca_southeast_face_3","trailhead":"Twin Lakes","waypoints":[],"unresolved":"Horse Creek trail from Twin Lakes to Horse Creek Pass is named but no mileage found"}
+]

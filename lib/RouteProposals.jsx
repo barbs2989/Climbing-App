@@ -297,8 +297,10 @@ export function AreaPlacementQueue() {
         const v = r.value || {};
         const busy = busyId === r.id;
         return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 10, padding: "11px 12px", marginBottom: 9 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{(r.areas && r.areas.name) || r.area_id || "(no area)"}</div>
-          <Row label="Filed under">{r.areas && r.areas.parent_id ? parentNames[r.areas.parent_id] || null : null}</Row>
+          {/* A claim about ONE CLIMB (route_id set): the climb is the title and its area is where it is filed now. */}
+          <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{r.route_id ? ((r.routes && r.routes.name) || r.route_id) : ((r.areas && r.areas.name) || r.area_id || "(no area)")}</div>
+          {r.route_id ? <Row label="Climb">{"one climb, not the whole area"}</Row> : null}
+          <Row label="Filed under">{r.route_id ? ((r.areas && r.areas.name) || null) : (r.areas && r.areas.parent_id ? parentNames[r.areas.parent_id] || null : null)}</Row>
           <Row label="Says it belongs">{v.note}</Row>
           <Row label="In">{v.suggested}</Row>
           <Row label="Submitted">{r.created_at ? String(r.created_at).slice(0, 10) : null}</Row>

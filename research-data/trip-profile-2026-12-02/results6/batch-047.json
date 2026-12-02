@@ -1,0 +1,36 @@
+[
+{"id":"ca_west_ridge_direct","trailhead":"Whitney Portal Trailhead","waypoints":[
+{"type":"Trailhead","name":"Whitney Portal Trailhead","distMi":0,"elev":8360,"sources":["https://en.wikipedia.org/wiki/Mount_Whitney_Trail"],"note":"height as used in round 2"},
+{"type":"Water","name":"Lower Boy Scout Lake","distMi":1.8,"elev":10300,"sources":["https://www.fs.usda.gov/media/122891","https://www.americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"],"note":"USFS table 1.8 mi and about 10,300 ft; another guide 1.7 mi (search snippets)"}],
+"unresolved":"Distance from the lake to the Carillon base (MP: leave the climbers track above the lake)."},
+{"id":"ca_west_ridge_indirect","trailhead":"Whitney Portal Trailhead","waypoints":[
+{"type":"Trailhead","name":"Whitney Portal Trailhead","distMi":0,"elev":8360,"sources":["https://en.wikipedia.org/wiki/Mount_Whitney_Trail"],"note":"height as used in round 2"},
+{"type":"Water","name":"Lower Boy Scout Lake","distMi":1.8,"elev":10300,"sources":["https://www.fs.usda.gov/media/122891","https://www.americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"],"note":"USFS table 1.8 mi and about 10,300 ft; another guide 1.7 mi (search snippets)"}],
+"unresolved":"Distance from the lake to the Carillon base."},
+{"id":"ca_the_thing_2_gambit","trailhead":"","waypoints":[],"unresolved":"No published distance for the Little Slide Canyon approach found."},
+{"id":"ca_the_thing_2_wonder_woman","trailhead":"","waypoints":[],"unresolved":"No published distance for the Little Slide Canyon approach found."},
+{"id":"ca_north_couloir_4","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"elev":null,"sources":["https://www.mountainproject.com/area/105804351"],"note":"repeats round 2"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"elev":null,"sources":["https://www.mountainproject.com/area/105804351"],"note":"round 2: MP gives 4.3 mi to the camp at Second Lake"}],
+"unresolved":"Distance to the Thunderbolt base or summit."},
+{"id":"ca_southwest_buttress_2","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"elev":null,"sources":["https://www.mountainproject.com/area/105804351"],"note":"repeats round 2"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"elev":null,"sources":["https://www.mountainproject.com/area/105804351"],"note":"round 2: MP gives 4.3 mi to the camp at Second Lake"}],
+"unresolved":"Distance to the Thunderbolt base or summit."},
+{"id":"ca_underhill_couloir","trailhead":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Lodge (Big Pine Creek North Fork) Trailhead","distMi":0,"elev":null,"sources":["https://www.mountainproject.com/area/105804351"],"note":"repeats round 2"},
+{"type":"Water","name":"Second Lake","distMi":4.3,"elev":null,"sources":["https://www.mountainproject.com/area/105804351"],"note":"round 2: MP gives 4.3 mi to the camp at Second Lake"}],
+"unresolved":"Distance to the Thunderbolt base or summit."},
+{"id":"co_jasper_peak_snow_lion","trailhead":"","waypoints":[],"unresolved":"Known approach figures are for other routes or use disputed Blue Lake from Mitchell Lake; no Jasper Peak distance found."},
+{"id":"co_piton_d_or_the_golden_piton","trailhead":"Glacier Gorge Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Gorge Trailhead","distMi":0,"elev":9240,"sources":["https://dayhikesneardenver.com/?p=8919"],"note":"repeats round 2"},
+{"type":"Water","name":"The Loch","distMi":3.0,"elev":null,"sources":["https://dayhikesneardenver.com/?p=8919","https://www.nps.gov/thingstodo/romo_theloch.htm"],"note":"fixed shared figure"}],
+"unresolved":"Piton Spire base: MP text gives rough figures (Loch about 2.7, Andrews Tarn about 3.5) that clash with the fixed Loch figure, so left out."},
+{"id":"co_shoe_fetish","trailhead":"Glacier Gorge Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Gorge Trailhead","distMi":0,"elev":9240,"sources":["https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"],"note":"repeats round 2 South Face"},
+{"type":"Water","name":"The Loch","distMi":3.0,"elev":10221,"sources":["https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"],"note":"repeats round 2; fixed figure"},
+{"type":"Junction","name":"Timberline Falls","distMi":3.8,"elev":10764,"sources":["https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"],"note":"repeats round 2 NPS table"},
+{"type":"Water","name":"Sky Pond","distMi":4.6,"elev":10901,"sources":["https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm","https://www.mountainproject.com/route/105749770","https://www.trailrunproject.com/trail/7002175/sky-pond"],"note":"fixed shared figure; MP says the south face is reached past Sky Pond"}],
+"unresolved":"Which face Shoe Fetish is on is not in MP text given; base distance not published."},
+{"id":"id_unnamed_sport_climb_1","trailhead":"","waypoints":[],"unresolved":"MP gives no distance."}
+]
