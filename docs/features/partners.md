@@ -83,8 +83,8 @@ whole guide feature on 2026-11-14 (owner). This doc covers the partners mode (`l
   objectives left out, and All clears the picks. A picked place is searched even past the 12 the All search reads. With more
   saved areas than that, nothing picked does NOT read "all": the row says "Searching N of them" and the page's button "Show climbers at
   N of M places" (`_allSkipped`, review of #4068). Ticking places REPLACES the All search with just those (it does not add
-  to it), and the row and page say so (review of #4117); two picks read "A or B", as the results do. The page stays open while a read
-  only reloads, and closes when you leave the mode or both reads leave fewer than two places.
+  to it), and the row and page say so (review of #4117); two picks read "A or B", as the results do. The page stays open, and mounted, while a read
+  only reloads; Escape closes it (a search box with text in it keeps Escape to clear itself), and closes when you leave the mode or both reads leave fewer than two places.
   The list waits until every enabled read has answered, so a late source never pushes cards down under a thumb; signed in,
   no example climber is drawn under it; *Plan a session* is offered only to a climber matched by an AREA (not one matched by a
   shared mountain objective); a climber whose saved climbs are all crag climbs is told crag partners are found by area.
