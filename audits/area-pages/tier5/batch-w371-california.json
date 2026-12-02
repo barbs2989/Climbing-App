@@ -1,0 +1,88 @@
+{
+  "ca_upper_left": {
+    "_expect": {
+      "name": "Upper Left",
+      "region": "California"
+    },
+    "blurb": "Upper Left is a small wall on the second tier of Diagnosis Cliffs in Pine Creek Canyon, up the hill from Bishop in the Eastern Sierra, at roughly 7,300 feet. Six routes share a smooth, off-vertical slab face: four bolted sport lines and two trad lines. The trad climbs sit near 5.8, while the sport lines start in the 5.11 range, pile up around 5.12, and top out at about 5.13-. Expect thin, crimpy face climbing on small edges. A black dike runs up the face near its left side, a seam marks the left edge and an arete marks the right. The base is about ten minutes uphill from the road, over broken ground left of a gully and then along ledges.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118746433/upper-left",
+        "https://www.mountainproject.com/area/118746420/diagnosis-cliffs",
+        "https://www.mountainproject.com/route/118582295/cyanara"
+      ]
+    }
+  },
+  "ca_south_prowler_rock": {
+    "_expect": {
+      "name": "South Prowler Rock",
+      "region": "California"
+    },
+    "blurb": "South Prowler Rock is one of two formations making up Prowler Rocks, in the Holcomb Valley pinnacles near Big Bear in the San Bernardino Mountains, at about 7,500 feet. It has six routes: five bolted sport lines and a single trad line. Grades begin around 5.6 and 5.7, run through the 5.8 range with a pair of 5.8s, and reach up to 5.11 at the top end. The trail in comes from the Lost Orbit Rock area to the southwest or from Coyote Crag to the northwest.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/classics/114492558/south-prowler-rock",
+        "https://www.mountainproject.com/area/106826550/prowler-rocks"
+      ]
+    }
+  },
+  "ca_roadside_boulder": {
+    "_expect": {
+      "name": "Roadside Boulder",
+      "region": "California"
+    },
+    "blurb": "Roadside Boulder is a single block beside CA-120 in Lee Vining Canyon, a few miles west of Lee Vining on the way to Tioga Pass, at about 7,400 feet. There are six problems, and the walk from the car is only a few yards. Most of the lines are on one face, with flat landings and solid stone below. The grades are mostly very easy: two problems at VB, two at V0 and one around V2, with one far harder V9 arete.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108593335/roadside-boulder",
+        "https://www.mountainproject.com/area/108593318/lee-vining-bouldering"
+      ]
+    }
+  },
+  "ca_seely_creek": {
+    "_expect": {
+      "name": "Seely Creek",
+      "region": "California"
+    },
+    "blurb": "Seely Creek is a small cliff above a wooded creek canyon in the San Bernardino Mountains, near Lake Arrowhead, at about 4,500 feet. A little waterfall called Heart Rock, with a heart-shaped hollow, sits below the rim. It holds six climbs: four top-rope routes between roughly 5.8 and 5.10 and two boulder problems. Ropes are rigged from the clifftop, and the trail to the rim is about a third of a mile long from the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107263550/seely-creek",
+        "https://www.mountainproject.com/area/109292709/lake-arrowhead-area"
+      ]
+    }
+  },
+  "ca_teapot_dome": {
+    "_expect": {
+      "name": "Teapot Dome",
+      "region": "California"
+    },
+    "blurb": "Teapot Dome is a rhyolite dome in the High Peaks section of Pinnacles National Park, next to the Tunnel Trail, at about 2,100 feet. It has six trad routes spread evenly from about 5.5 up to 5.10, with the climbing on one side of the formation. Poison oak grows around the base and on the rock. From the junction of the Juniper Canyon and Tunnel trails, the path goes through the tunnel and up a set of switchbacks, and the dome is the first formation reached, on the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119060353/teapot-dome",
+        "https://www.mountainproject.com/area/119014493/tunnel-trail"
+      ]
+    }
+  },
+  "ca_sissy_sue_wall": {
+    "_expect": {
+      "name": "Sissy Sue Wall",
+      "region": "California"
+    },
+    "blurb": "Sissy Sue Wall is a small wall within The Fortress area of Woodfords Canyon, along Highway 88 near Carson Pass in the Lake Tahoe region, at about 8,100 feet. It has six trad routes, from around 5.7 to 5.12, with three of them in the 5.10 range. The wall catches afternoon sun and is sheltered when the wind blows from the east. The routes lie on a loose slope, so loose rock underfoot is a concern. The trail in leaves the path to Wood Hood just around the corner from Donnie G Wall, climbs past a very loose slope and a fourth-class step, and the routes are on the right.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200374733/sissy-sue-wall",
+        "https://www.mountainproject.com/area/106395438/the-fortress"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_speed_of_light_boulder": "no page found about this boulder or its parent Relativity Boulders after several searches and MP fetch attempts; fewer than two pages",
+    "ca_deb_s_boulder": "no page found about Deb's Boulder or Road Side Circuit after several searches; fewer than two pages"
+  },
+  "_conflicts": {
+    "ca_roadside_boulder": "stored rock is metavolcanic rock but https://www.mountainproject.com/area/108593318/lee-vining-bouldering says the Lee Vining Canyon boulders are solid granite; rock left unnamed in blurb"
+  }
+}
