@@ -63,7 +63,7 @@ export * from ${JSON.stringify(path.join(ROOT, "lib", "alpineConditions.js"))};
 export { flagText, forecastPoint, KIND_LABEL } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { planTimes } from ${JSON.stringify(path.join(ROOT, "lib", "planTimes.js"))};
 export { CRAG_SCORE_DISCIPLINES, monthlyClimate } from ${JSON.stringify(path.join(ROOT, "lib", "conditionsScore.js"))};
-export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
+export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
 export { clockOf } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { __set_UNITS, tickTypesFor, NONCOMPLETION_TICKS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export { inGeometry, zoneFor, avyReading, DANGER_NAME } from ${JSON.stringify(path.join(ROOT, "lib", "avalanche.js"))};
@@ -355,6 +355,18 @@ const gusty = run(forecast((d, h) => (d === T && h === 12 ? { gust: 55 } : {})),
 eq("gusts of 55 mph at the summit are a warning", keys(gusty).includes("wind:warn"), true);
 const breezy = run(forecast((d, h) => (d === T && h === 12 ? { gust: 35 } : {})), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
 eq("...35 mph is a caution", keys(breezy).includes("wind:caution"), true);
+{
+  // WIND AT THE SUMMIT'S HEIGHT (back-test 2026-12-02): a calm 10 m gust under 39 mph of free air at the summit is a caution, said as such.
+  const withFree = (fc, mph) => { fc.hourly.wind_free_air = fc.hourly.time.map(() => mph); return fc; };
+  const aloft = run(withFree(forecast(() => ({ gust: 12 })), 39), { kind: "glacier", terrain: { snow: "yes" }, highFt: 14410, snowFt: 9000, legs: LEGS });
+  const wf = aloft.flags.find((f) => f.key === "wind");
+  eq("free-air wind of 39 mph at the summit over a 12 mph 10 m gust flags a caution, worded as the wind at the summit's height", [wf && wf.level, wf && wf.v.aloft, wf && /Wind at the summit's height to 39 mph/.test(A.flagText(wf))], ["caution", true, true]);
+  const icy = run(withFree(forecast(() => ({ gust: 12 })), 39), { kind: "waterfall", terrain: {}, highFt: 5000, snowFt: null, legs: LEGS });
+  eq("...but waterfall ice, low in its valley, keeps the 10 m gust", has(icy, "wind"), false);
+  const gustier = run(withFree(forecast((d, h) => (d === T && h === 12 ? { gust: 55 } : {})), 20), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
+  const wg = gustier.flags.find((f) => f.key === "wind");
+  eq("...and a 10 m gust stronger than the free air still leads, worded as a gust", [wg && wg.level, wg && wg.v.aloft], ["warn", false]);
+}
 eq("NWS wind chill: 0 F in a 30 mph wind is -26 F", Math.round(A.windChillF(0, 30)), -26);
 const chill = run(forecast((d, h) => (d === T && h === 7 ? { t: 0, wind: 30 } : {})), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
 eq("...and that wind chill is a frostbite warning", keys(chill).includes("wind-chill:warn"), true);
@@ -687,7 +699,7 @@ console.log("\n12. HOUR BY HOUR — each box names its own period; the day's gus
   eq("the day's gust counts EVERY hour of the day (the summit forecast's own window): 50, the night hour included", sm.gust, 50);
   eq("...and the daylight maximum is kept beside it, so the card can state both: 20", sm.gustDay, 20);
   eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", s\.gust != null \? uWind\(s\.gust\) : "—", s\.gust != null && s\.gustDay != null \? "daylight hours: " \+ uWind\(s\.gustDay\) : null\]/.test(card), true);
-  eq("the wind FLAG says it is a daylight reading, because that is the window the flag is judged on", /case "wind": return "Summit gusts to " \+ uWind\(v\.gust\) \+ " in daylight";/.test(card + FLAG_WORDS), true);
+  eq("the wind FLAG says it is a daylight reading, because that is the window the flag is judged on", /case "wind": return v\.aloft \? "Wind at the summit's height to " \+ uWind\(v\.gust\) \+ " in daylight" : "Summit gusts to " \+ uWind\(v\.gust\) \+ " in daylight";/.test(card + FLAG_WORDS), true);
   eq("the hour boxes for gusts and rain/snow carry the hour BEFORE the stamp (spanEnding)", /label="Gusts" when=\{spanEnding\(hr\)\}/.test(card) && /when=\{spanEnding\(hr\)\} value=\{sn != null && sn > 0/.test(card), true);
   eq("...and temperature, wind and the freezing level carry the reading AT the stamp", /label="Temperature" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Wind" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Freezing level" when=\{"at " \+ clockHr\(hr\)\}/.test(card), true);
   eq("the hour before 1 PM is '12–1 PM', and across noon and midnight it names both halves", /11 AM–12 PM/.test(tiles) && /11 PM–12 AM/.test(tiles), true);
@@ -783,7 +795,7 @@ console.log("\n15. FOG, SNOWFALL, SNOW LEVEL, STREAM FLOW, REPORT FRESHNESS — 
   eq("...and converting twice does nothing (the unit is metres after the first)", Math.round(A.visibilityInMetres(fc).hourly.visibility[24 * 7 + 9]), 400);
   eq("a visibility series in a unit the response does not state is DROPPED (not measured), never read as metres", (() => { const j = { hourly: { time: [0], visibility: [3000] } }; A.visibilityInMetres(j); return j.hourly.visibility; })(), undefined);
   eq("...and metres pass through untouched", A.visibilityInMetres({ hourly_units: { visibility: "m" }, hourly: { time: [0], visibility: [3000] } }).hourly.visibility, [3000]);
-  eq("the alpine forecast fetch converts its visibility before anything reads it", /export function fetchAlpineForecast[\s\S]{0,1200}return visibilityInMetres\(j\);/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
+  eq("the alpine forecast fetch converts its visibility before anything reads it", /export function fetchAlpineForecast[\s\S]{0,1800}return visibilityInMetres\(j\);/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
   eq("a clear day has no fog hours (null)", A.fogHours(fc, days[3]), null);
   const iv = (vals, q) => ({ value: { timeSeries: [{ variable: { variableCode: [{ value: "00060" }], noDataValue: -999999 }, sourceInfo: { siteName: "TEST RIVER" }, values: [{ value: vals.map((v, i) => ({ value: String(v), qualifiers: q || ["P"], dateTime: new Date(Date.UTC(2026, 9, 7, 23, 0) + i * 3 * 3600e3).toISOString().replace("Z", "").slice(0, 19) + ".000-07:00" })) }] }] } });
   const f = ST.flowReading(iv([100, 100, 110, 130, 200]));
@@ -845,6 +857,18 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   eq("an unknown point height shifts nothing (never guessed)", [A.nwsHeightShiftF(cell, null), A.nwsHeightShiftF(cell, undefined), A.nwsHeightShiftF(cell, NaN)], [0, 0, 0]);
   eq("an unknown or non-metre cell height shifts nothing", [A.nwsHeightShiftF(null, 9000), A.nwsHeightShiftF({}, 9000), A.nwsHeightShiftF({ properties: { elevation: { unitCode: "wmoUnit:ft", value: 3000 } } }, 9000), A.nwsHeightShiftF({ properties: { elevation: { unitCode: "wmoUnit:m", value: null } } }, 9000)], [0, 0, 0, 0]);
   eq("the weather panel applies the shift to every NWS temperature it reads", /const nwsShift=nwsHeightShiftF\(nwsJson,w\.elev!=null\?w\.elev:omFt\);[\s\S]{0,400}push\(v\.value\*9\/5\+32\+nwsShift\)/.test(rd), true);
+  // NBM STOPS COOLING ABOVE 3,500 m (back-test 2026-12-02): read there, cooled by the standard lapse the other models use.
+  const hrR = A.heightRead(14410), hrB = A.heightRead(10781);
+  eq("Rainier's 14,410 ft is read at 3,500 m and cooled by 6.5 C/km for the 892 m above it (about -10.4 F); Baker's 10,781 ft is read at its own height", [hrR.reqM, Math.round(hrR.shiftF * 10) / 10, hrB.reqM, hrB.shiftF, A.heightRead(null).reqM], [A.NBM_TOP_M, -10.4, 3286, 0, null]);
+  const shifted = A.shiftToHeight({ elevation: 3500, hourly: { time: [0], temperature_2m: [20], apparent_temperature: [10], freezing_level_height: [6000] } }, hrR, 14410);
+  eq("...every temperature series moves, the freezing level does not, and `elevation` says the summit's height", [Math.round(shifted.hourly.temperature_2m[0] * 10) / 10, Math.round(shifted.hourly.apparent_temperature[0] * 10) / 10, shifted.hourly.freezing_level_height[0], Math.round(shifted.elevation)], [9.6, -0.4, 6000, 4392]);
+  const fcSrc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
+  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,1600}then\(blendModels\)\.then\(function \(om\) \{ return shiftToHeight\(om, hr, w\.elev\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,1400}shiftToHeight\(j, hr, elevFt\);/.test(fcSrc)], [true, true]);
+  // FREE-AIR WIND: interpolated between pressure levels at the summit's height, in whatever unit the heights came in.
+  const pl = (unit) => ({ hourly_units: { geopotential_height_700hPa: unit }, hourly: { time: [0], wind_speed_850hPa: [10], geopotential_height_850hPa: [unit === "ft" ? 4921 : 1500], wind_speed_700hPa: [20], geopotential_height_700hPa: [unit === "ft" ? 9843 : 3000], wind_speed_600hPa: [40], geopotential_height_600hPa: [unit === "ft" ? 13780 : 4200], wind_speed_500hPa: [60], geopotential_height_500hPa: [unit === "ft" ? 18701 : 5700] } });
+  eq("free-air wind at 11,811 ft (3,600 m) is halfway from 700 hPa's 20 mph to 600 hPa's 40, with heights in metres or in feet; below 850 hPa it is null, never guessed",
+    [Math.round(A.freeAirSeries(pl("m"), 11811)[0]), Math.round(A.freeAirSeries(pl("ft"), 11811)[0]), A.freeAirSeries(pl("m"), 3000), A.freeAirSeries(pl("m"), null)], [30, 30, null, null]);
+  eq("the alpine read asks for the pressure levels and keeps the series as wind_free_air", /FREE_AIR_VARS \+ "&daily=/.test(fcSrc) && /if \(fa\) j\.hourly\.wind_free_air = fa;/.test(fcSrc), true);
   eq("...and says how far it adjusted, in the climber's units, when that is a degree or more", /Math\.abs\(\(?dy\.nws(?: as [^)]+\))?\.adj\)>=1\?" · adjusted "\+uTempDelta\(Math\.abs\(\(?dy\.nws(?: as [^)]+\))?\.adj\)\)\+"° "/.test(rd), true);
   eq("the alpine card states the measured station error through the unit helper, not a fixed Fahrenheit figure", /often off by \{uTempDelta\(3\)\}–\{uTempDelta\(5\)\}°/.test(card) && !/off by 3–5 ?°F/.test(card), true);
   eq("...and no longer adds that forecast services can disagree (owner, 2026-10-24: not under the forecast)", /different services can differ/.test(card), false);
