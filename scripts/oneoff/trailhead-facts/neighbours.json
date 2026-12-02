@@ -1,0 +1,719 @@
+[
+ {
+  "key": "t093",
+  "name": "Pacific Crest Trail Trailhead (Snoqualmie Pass, Red Mountain #1033)",
+  "routes": 4,
+  "near": [
+   {
+    "key": "t058",
+    "name": "PCT North Trailhead",
+    "m": 24,
+    "facts": {
+     "key": "t058",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": "Lot with room for about 70 cars.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/pacific-crest-trail-snoqualmie-north-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": null
+    }
+   }
+  ]
+ },
+ {
+  "key": "t123",
+  "name": "FR-2419 trailhead (Big Creek, off North Lake Cushman Road)",
+  "routes": 3,
+  "near": [
+   {
+    "key": "t412",
+    "name": "Jefferson Pass Trailhead (end of FR 2419)",
+    "m": 296,
+    "facts": {
+     "key": "t412",
+     "pass": "None",
+     "parking": "Small parking area right at the trailhead.",
+     "facilities": "No toilet or water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/olympic/recreation/jefferson-pass-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Official page gives 7 miles up FR 2419."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t131",
+  "name": "Copper Creek Trailhead",
+  "routes": 2,
+  "near": [
+   {
+    "key": "t248",
+    "name": "Road's End Trailhead (Cedar Grove)",
+    "m": 59,
+    "facts": {
+     "key": "t248",
+     "pass": "Park entrance fee",
+     "parking": null,
+     "facilities": "Vault toilets.",
+     "evidence": [
+      {
+       "url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+       "supports": [
+        "pass"
+       ]
+      },
+      {
+       "url": "https://www.nps.gov/seki/planyourvisit/accessibility-cedar-grove.htm",
+       "supports": [
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Entrance fee page is park-wide; Road's End page itself does not mention fees. Same place as t253."
+    }
+   },
+   {
+    "key": "t227",
+    "name": "Road's End (Bubbs Creek Trailhead), Kings Canyon",
+    "m": 195,
+    "facts": {
+     "key": "t227",
+     "pass": null,
+     "parking": null,
+     "facilities": "Water bottle-filling station.",
+     "evidence": [
+      {
+       "url": "https://www.nps.gov/places/000/roads-end-trailhead.htm",
+       "supports": [
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Highway 180 to Road's End closes for winter (mid-Nov to late Apr)."
+    }
+   },
+   {
+    "key": "t253",
+    "name": "Roads End Trailhead (Cedar Grove, Kings Canyon NP)",
+    "m": 195,
+    "facts": {
+     "key": "t253",
+     "pass": "Park entrance fee",
+     "parking": null,
+     "facilities": "Vault toilets.",
+     "evidence": [
+      {
+       "url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+       "supports": [
+        "pass"
+       ]
+      },
+      {
+       "url": "https://www.nps.gov/seki/planyourvisit/accessibility-cedar-grove.htm",
+       "supports": [
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Duplicate of t248 (Road's End, Cedar Grove). Hwy 180 closes mid-November."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t161",
+  "name": "Pacific Crest Trailhead",
+  "routes": 2,
+  "near": [
+   {
+    "key": "t058",
+    "name": "PCT North Trailhead",
+    "m": 0,
+    "facts": {
+     "key": "t058",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": "Lot with room for about 70 cars.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/pacific-crest-trail-snoqualmie-north-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": null
+    }
+   }
+  ]
+ },
+ {
+  "key": "t207",
+  "name": "Mineral King (Farewell Gap trailhead)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t255",
+    "name": "Eagle-Mosquito Trailhead (Mineral King road end)",
+    "m": 158,
+    "facts": {
+     "key": "t255",
+     "pass": "Park entrance fee",
+     "parking": "Small unpaved, rocky lot at the road end; parking can be limited in the busy season.",
+     "facilities": "Vault toilet.",
+     "evidence": [
+      {
+       "url": "https://www.nps.gov/thingstodo/eagle-and-mosquito-lakes.htm",
+       "supports": [
+        "parking",
+        "pass"
+       ]
+      },
+      {
+       "url": "https://www.nps.gov/places/000/eagle-mosquito-trailhead-restroom.htm",
+       "supports": [
+        "facilities"
+       ]
+      },
+      {
+       "url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+       "supports": [
+        "pass"
+       ]
+      }
+     ],
+     "note": "Mineral King Road closes for winter (mid-November). Marmots damage vehicles here."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t298",
+  "name": "Roaring Brook Falls Trailhead (NY 73)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t042",
+    "name": "AMR parking area, St. Huberts (Route 73)",
+    "m": 204,
+    "facts": {
+     "key": "t042",
+     "pass": "Free reservation, May 1 to Oct 31",
+     "parking": "Reservation-only lot with about 70 cars a day, including overnight.",
+     "facilities": null,
+     "evidence": [
+      {
+       "url": "https://dec.ny.gov/news/press-releases/2025/4/dec-and-adirondack-mountain-reserve-announce-start-of-2025-parking-reservation-system",
+       "supports": [
+        "pass",
+        "parking"
+       ]
+      }
+     ],
+     "note": "DEC release is 2025; confirm the system continues in 2026."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t317",
+  "name": "Buckskin Ridge Trailhead (Slate Pass)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t085",
+    "name": "Slate Pass Trailhead",
+    "m": 6,
+    "facts": {
+     "key": "t085",
+     "pass": "None",
+     "parking": null,
+     "facilities": "No drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/slate-pass-trailhead",
+       "supports": [
+        "pass",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Page says no fees required; toilet status not available."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t323",
+  "name": "Dutch Miller Gap Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t013",
+    "name": "Dingford Creek Trailhead (Middle Fork Snoqualmie Road)",
+    "m": 108,
+    "facts": {
+     "key": "t013",
+     "pass": null,
+     "parking": "Lot for about 30 vehicles.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/dingford-creek-trailhead",
+       "supports": [
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Page did not state a fee, so pass left blank; our stored text says Northwest Forest Pass."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t325",
+  "name": "Pinnacle Peak Trailhead (Reflection Lakes, Stevens Canyon Road)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t064",
+    "name": "Pinnacle Saddle Trailhead (Reflection Lakes, Stevens Canyon Road)",
+    "m": 114,
+    "facts": {
+     "key": "t064",
+     "pass": "Park entrance fee",
+     "parking": null,
+     "facilities": null,
+     "evidence": [
+      {
+       "url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+       "supports": [
+        "pass"
+       ]
+      }
+     ],
+     "note": "Facilities left blank: NPS Pinnacle Peak page says the trailhead has parking, restroom and water, but another NPS result named the nearest restroom as Grove of the Patriarchs, and WTA says no facilities. Lot size (about 35 per WTA only) unconfirmed."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t326",
+  "name": "Cathedral Rock Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t389",
+    "name": "Cathedral Rock / Deception Pass Trailhead (Tucquala Meadows)",
+    "m": 35,
+    "facts": {
+     "key": "t389",
+     "pass": "$5 day fee or recreation pass",
+     "parking": "Limited parking; expect extra walking.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/tucquala-meadows-fish-lake-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Matched to official Tucquala Meadows / Fish Lake trailhead (end of FR 4330)."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t339",
+  "name": "North Fork Entiat River Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t057",
+    "name": "North Fork Entiat Trailhead",
+    "m": 30,
+    "facts": {
+     "key": "t057",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": null,
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/north-fork-entiat-trailhead",
+       "supports": [
+        "pass",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Page lists the site as CLOSED due to the 2026 Little Giant Fire."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t354",
+  "name": "PCT Trailhead, Snoqualmie Pass (Exit 52, Alpental Rd)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t058",
+    "name": "PCT North Trailhead",
+    "m": 0,
+    "facts": {
+     "key": "t058",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": "Lot with room for about 70 cars.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/pacific-crest-trail-snoqualmie-north-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": null
+    }
+   }
+  ]
+ },
+ {
+  "key": "t363",
+  "name": "Iron Peak Trailhead (Trail #1399)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t341",
+    "name": "De Roux Trailhead (FR-9737)",
+    "m": 287,
+    "facts": {
+     "key": "t341",
+     "pass": "$5 day fee or recreation pass",
+     "parking": null,
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://fs.usda.gov/r06/okanogan-wenatchee/recreation/de-roux-trailhead",
+       "supports": [
+        "pass",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Also a small campground, so an overnight fee applies there."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t373",
+  "name": "Dingford Creek / Middle Fork Snoqualmie Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t013",
+    "name": "Dingford Creek Trailhead (Middle Fork Snoqualmie Road)",
+    "m": 126,
+    "facts": {
+     "key": "t013",
+     "pass": null,
+     "parking": "Lot for about 30 vehicles.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/dingford-creek-trailhead",
+       "supports": [
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Page did not state a fee, so pass left blank; our stored text says Northwest Forest Pass."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t374",
+  "name": "Snoqualmie Pass / PCT North Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t058",
+    "name": "PCT North Trailhead",
+    "m": 24,
+    "facts": {
+     "key": "t058",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": "Lot with room for about 70 cars.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/pacific-crest-trail-snoqualmie-north-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": null
+    }
+   }
+  ]
+ },
+ {
+  "key": "t390",
+  "name": "Deception Pass Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t389",
+    "name": "Cathedral Rock / Deception Pass Trailhead (Tucquala Meadows)",
+    "m": 7,
+    "facts": {
+     "key": "t389",
+     "pass": "$5 day fee or recreation pass",
+     "parking": "Limited parking; expect extra walking.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/tucquala-meadows-fish-lake-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Matched to official Tucquala Meadows / Fish Lake trailhead (end of FR 4330)."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t405",
+  "name": "White Salmon Road (hairpin) TH / Lower White Salmon Lodge",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t122",
+    "name": "White Salmon Day-Lodge Area (FR-3075, Mt. Baker Ski Area)",
+    "m": 0,
+    "facts": {
+     "key": "t122",
+     "pass": null,
+     "parking": "Ski area lot; can fill early on winter weekends, holidays and powder days.",
+     "facilities": null,
+     "evidence": [
+      {
+       "url": "https://www.mtbaker.us/getting-here/parking-travel-tips/",
+       "supports": [
+        "parking"
+       ]
+      }
+     ],
+     "note": "Ski area page says it has traditionally not charged for parking but reserves the right to; pass left blank. Stored 'Northwest Forest Pass' unconfirmed."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t406",
+  "name": "White Salmon Lodge road gate (Mount Baker Highway hairpin)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t122",
+    "name": "White Salmon Day-Lodge Area (FR-3075, Mt. Baker Ski Area)",
+    "m": 7,
+    "facts": {
+     "key": "t122",
+     "pass": null,
+     "parking": "Ski area lot; can fill early on winter weekends, holidays and powder days.",
+     "facilities": null,
+     "evidence": [
+      {
+       "url": "https://www.mtbaker.us/getting-here/parking-travel-tips/",
+       "supports": [
+        "parking"
+       ]
+      }
+     ],
+     "note": "Ski area page says it has traditionally not charged for parking but reserves the right to; pass left blank. Stored 'Northwest Forest Pass' unconfirmed."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t417",
+  "name": "Tiffany Lake Trail",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t179",
+    "name": "Tiffany Springs Trailhead (Trail #373)",
+    "m": 0,
+    "facts": {
+     "key": "t179",
+     "pass": "Northwest Forest Pass",
+     "parking": null,
+     "facilities": null,
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/wildflowers/regions/Pacific_Northwest/Tiffany",
+       "supports": [
+        "pass"
+       ]
+      },
+      {
+       "url": "https://www.wta.org/go-hiking/hikes/tiffany-lake",
+       "supports": [
+        "pass"
+       ]
+      }
+     ],
+     "note": "Trailhead is across the road from the campground. No toilet info confirmed."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t424",
+  "name": "PCT North Trailhead, Snoqualmie Pass (I-90 Exit 52)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t058",
+    "name": "PCT North Trailhead",
+    "m": 99,
+    "facts": {
+     "key": "t058",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": "Lot with room for about 70 cars.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/pacific-crest-trail-snoqualmie-north-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": null
+    }
+   }
+  ]
+ },
+ {
+  "key": "t426",
+  "name": "Old Merritt Lake Trailhead",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t172",
+    "name": "Merritt Lake Trailhead",
+    "m": 79,
+    "facts": {
+     "key": "t172",
+     "pass": "None",
+     "parking": null,
+     "facilities": "No toilet or water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/merritt-lake-trailhead",
+       "supports": [
+        "pass",
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Rough road; high clearance recommended."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t436",
+  "name": "High Bridge Camp",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t044",
+    "name": "High Bridge (Stehekin Valley Road)",
+    "m": 0,
+    "facts": {
+     "key": "t044",
+     "pass": null,
+     "parking": null,
+     "facilities": "Vault toilet at the shuttle stop.",
+     "evidence": [
+      {
+       "url": "https://www.nps.gov/places/high-bridge.htm",
+       "supports": [
+        "facilities"
+       ]
+      }
+     ],
+     "note": "Reached by NPS shuttle, no parking described. No fee mentioned."
+    }
+   }
+  ]
+ },
+ {
+  "key": "t437",
+  "name": "Middle Fork Snoqualmie Road end (NF-56)",
+  "routes": 1,
+  "near": [
+   {
+    "key": "t050",
+    "name": "Middle Fork Snoqualmie Trailhead",
+    "m": 1,
+    "facts": {
+     "key": "t050",
+     "pass": "Northwest Forest Pass or $5 day fee",
+     "parking": "Two large lots; north one for hikers, south one for stock users; day use only.",
+     "facilities": "Vault toilet; no drinking water.",
+     "evidence": [
+      {
+       "url": "https://www.fs.usda.gov/r06/mbs/recreation/middle-fork-snoqualmie-trailhead",
+       "supports": [
+        "pass",
+        "parking",
+        "facilities"
+       ]
+      }
+     ],
+     "note": null
+    }
+   }
+  ]
+ }
+]
