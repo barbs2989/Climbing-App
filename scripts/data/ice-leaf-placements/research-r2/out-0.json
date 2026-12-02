@@ -1,0 +1,267 @@
+[
+ {
+  "leaf_id": "ab_unsorted_ice_routes",
+  "outcome": "moves",
+  "moves": [
+   {
+    "route_id": "ab_unsorted_ice_routes_amadeus",
+    "to": "ab_upper_barrier",
+    "evidence": "Mountain Project's Upper Barrier area page says that headwall, at the top of the Amadeus Falls drainage, holds the popular winter mixed ice climb Amadeus Falls. A second guide page (Adventure Collective) says the same and calls Amadeus the area's defining winter climb."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Amadeus (WI4 M5) was filed under Unsorted Ice routes in Kananaskis. MP's Upper Barrier page and a separate guide page both place it on the Upper Barrier headwall above the Amadeus Falls drainage. The Gripped article only says Kananaskis Country.",
+  "urls": [
+   "https://www.mountainproject.com/area/118140757/upper-barrier",
+   "https://app.advcollective.com/climbing/upper-barrier-climbing-in-albertas-kananaskis-gateway-to-amadeus-falls",
+   "https://gripped.com/?p=22861"
+  ],
+  "new_name": null,
+  "new": []
+ },
+ {
+  "leaf_id": "ak_mendenhall_towers_ice_mixed",
+  "outcome": "moves",
+  "moves": [
+   {
+    "route_id": "ak_mendenhall_towers_ice_mixed_the_fall_line",
+    "to": "ak_1st_tower_west_tower",
+    "evidence": "MP route page: The Fall Line is on the West Tower (1st Tower - W Tower), first ascent Oct 2012; the AAC journal account says it climbs the west side of the West Tower, west ridge onto the west face."
+   },
+   {
+    "route_id": "ak_mendenhall_towers_ice_mixed_west_ridge",
+    "to": "ak_1st_tower_west_tower",
+    "evidence": "MP route page: the West ridge of the West tower was the first climb on the Mendenhall Towers; it starts up the glacier on the west side toward the rabbit ear to the toe of the West ridge. Same tower as the sibling 1st Tower - West Tower."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Both remaining climbs are on the West Tower, the same sibling that already received Great White Conqueror. The leaf empties.",
+  "urls": [
+   "https://www.mountainproject.com/route/117525546/the-fall-line",
+   "https://www.mountainproject.com/route/125789348/west-ridge",
+   "https://americanalpineclub.org/publications/alpine-journal/mendenhall-towers-west-tower-the-fall-line/",
+   "https://www.mountainproject.com/area/200694919/mendenhall-towers-icemixed"
+  ],
+  "new_name": null,
+  "new": []
+ },
+ {
+  "leaf_id": "ar_lake_lincoln_ice",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "Searched MP's Lake Lincoln Ice area and the Arkansas R-ice route page: it is a top-rope WI3 pillar 'somewhere right of Arachnophobia' with no wall named (the Arachnophobia on MP is at Sam's Throne, not Lake Lincoln). MP's area text only says the north wall has the bigger ice. MP's other ice areas there (Frozen Assets, The Vanishing Wall) hold other routes and no source ties this pillar to them. No named crag, wall or flow found.",
+  "urls": [
+   "https://www.mountainproject.com/area/120296071/lake-lincoln-ice",
+   "https://www.mountainproject.com/route/120305582/arkansas-r-ice",
+   "https://www.mountainproject.com/area/204285991/frozen-assets",
+   "https://www.mountainproject.com/route/106179004/arachnophobia"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "ca_deep_creek_ice",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "MP area and route pages put Bedtime for Cleo at the head of the Deep Creek drainage (ENE facing, base of Peak 8761, 4-5 mile ski approach) and call it the only obvious flow there. The only place names are Deep Creek (the parent Deep Creek Crags' own drainage), Billy's Peak and an unnamed Peak 8761; no named falls or wall.",
+  "urls": [
+   "https://www.mountainproject.com/area/125490703/deep-creek-ice",
+   "https://www.mountainproject.com/route/125490785/bedtime-for-cleo"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "co_colorado_national_monument_ice",
+  "outcome": "split",
+  "moves": [
+   {
+    "route_id": "co_colorado_national_monument_ice_columbus_canyon",
+    "to": "NEW:Columbus Canyon",
+    "evidence": "MP route page: ice pitch in Columbus Canyon, visible from Cold Shivers viewpoint looking up canyon. RopeWiki and a park map confirm Columbus Canyon (also Cold Shivers Canyon) as a canyon along the Monument's edge."
+   },
+   {
+    "route_id": "co_colorado_national_monument_ice_upper_devils_canyon",
+    "to": "NEW:Devils Canyon",
+    "evidence": "MP route page: route at the head of Devils Canyon, reached from the Devils Canyon Trailhead off Kings View and Broadway, or from above off Rim Rock Drive."
+   },
+   {
+    "route_id": "co_colorado_national_monument_ice_ute_canyon",
+    "to": "co_ute_canyon",
+    "evidence": "MP route page: Ute Canyon falls, a classic reached from the Wildwood Trailhead via the Corkscrew Trail; the existing sibling Ute Canyon is the same canyon (note: sibling has sub-areas; MP's Ute Canyon area also holds routes directly)."
+   }
+  ],
+  "new": [
+   {
+    "name": "Columbus Canyon",
+    "lat": null,
+    "lng": null,
+    "evidence": "Canyon on the edge of Colorado National Monument seen from Cold Shivers Point; RopeWiki lists it (aka Cold Shivers Canyon); MP Columbus Canyon route page."
+   },
+   {
+    "name": "Devils Canyon",
+    "lat": null,
+    "lng": null,
+    "evidence": "MP Upper Devils Canyon route page names Devils Canyon and its trailhead in the Monument (only one source for the canyon name)."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Earlier round already moved the two No Thoroughfare falls. The remaining three each sit in a different named canyon of the Monument. Devils Canyon rests on the route's MP page alone; if the owner prefers, leave Upper Devils Canyon in place.",
+  "urls": [
+   "https://www.mountainproject.com/area/107031852/colorado-national-monument-ice",
+   "https://www.mountainproject.com/route/107978060/columbus-canyon",
+   "https://www.mountainproject.com/route/125599384/upper-devils-canyon",
+   "https://www.mountainproject.com/route/123809578/ute-canyon",
+   "https://ropewiki.com/Columbus_Canyon"
+  ],
+  "new_name": null
+ },
+ {
+  "leaf_id": "co_cunningham_gulch_2",
+  "outcome": "split",
+  "moves": [
+   {
+    "route_id": "co_cunningham_gulch_2_green_mountain_falls",
+    "to": "NEW:Green Mountain Falls",
+    "evidence": "MP: 3-pitch WI4 falls 3.1 miles up CR 4 above the road on the left; a distinct named flow."
+   },
+   {
+    "route_id": "co_cunningham_gulch_2_master_s_wall_falls",
+    "to": "co_master_s_wall",
+    "evidence": "MP route page: falls at the end of Cunningham Gulch on the driver's left, approached as for the Master's Wall rock area; the Green Mountain Falls page also says the south walkoff leads to Masters Wall. Sibling co_master_s_wall is that wall."
+   },
+   {
+    "route_id": "co_cunningham_gulch_2_royal_tiger_creek",
+    "to": "NEW:Royal Tiger Creek",
+    "evidence": "MP: 5-pitch WI3- gully at the end of the gulch on the driver's right, first pitch across the valley from Master's Wall Falls; a named creek flow."
+   }
+  ],
+  "new": [
+   {
+    "name": "Green Mountain Falls",
+    "lat": null,
+    "lng": null,
+    "evidence": "Named falls in Cunningham Gulch per MP route page (coordinates on MP are the gulch default, not specific)."
+   },
+   {
+    "name": "Royal Tiger Creek",
+    "lat": null,
+    "lng": null,
+    "evidence": "Named creek gully on the driver's right at the end of Cunningham Gulch per MP route page."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Three climbs in three different features of Cunningham Gulch; one belongs on the existing Master's Wall.",
+  "urls": [
+   "https://www.mountainproject.com/area/120045338/cunningham-gulch",
+   "https://www.mountainproject.com/route/120045783/green-mountain-falls",
+   "https://www.mountainproject.com/route/121743363/masters-wall-falls",
+   "https://www.mountainproject.com/route/121743265/royal-tiger-creek",
+   "https://thetopo.com/crags/cunningham-gulch/cragmap/masters-wall"
+  ],
+  "new_name": null
+ },
+ {
+  "leaf_id": "co_georgetown_ice",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "Read MP's Georgetown Ice area and route pages for I-70 Sickle, Mutton Chops, Sheepcicle, Super Freak (the others are listed on the area page). None names a crag, wall or drainage: only 'the upper ice wall' (Super Freak, Sheepcicle, Mutton Chops sit on one wall), and I-70 Sickle is a roadside flow one mile before the Silver Plume exit. No guidebook or other page found giving the wall a name.",
+  "urls": [
+   "https://www.mountainproject.com/area/105747041/georgetown-ice",
+   "https://www.mountainproject.com/route/121867862/sheepcicle",
+   "https://www.mountainproject.com/route/105747255/i-70-sickle",
+   "https://www.mountainproject.com/route/123944819/mutton-chops",
+   "https://www.mountainproject.com/route/122009477/super-freak"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "co_lookout_mountain_dry_tooling_area",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "MP's area page and the Fear Then Gear and Frank and Stein route pages say only 'chossy, vegetated north-facing crags' at a pullout 1.8 miles up Lookout Mountain Road, with no crag, wall or gully named. The existing siblings (Lookout Mountain Crag, Crimson Tide Wall, Psalm Wall, Tiers of Zion) are other cliffs; nothing ties these five to them.",
+  "urls": [
+   "https://www.mountainproject.com/area/108446431/lookout-mountain-dry-tooling-area",
+   "https://www.mountainproject.com/route/121692689/fear-then-gear",
+   "https://www.mountainproject.com/route/121692646/frank-and-stein"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "co_stanley_canyon_ice",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "MP's Stanley Canyon Ice area and the Slip and Slide route page: a 15-20 ft WI2 flow at an unnamed small waterfall about a mile up the Stanley Canyon trail. Only named feature is Stanley Canyon itself (the parent). MP's Stanley Canyon page lists no ice. The sibling walls are rock crags.",
+  "urls": [
+   "https://www.mountainproject.com/area/106996272/stanley-canyon-ice",
+   "https://www.mountainproject.com/route/106996277/slip-and-slide",
+   "https://www.mountainproject.com/area/106718138/stanley-canyon"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "id_laclede_ice_west",
+  "outcome": "rename",
+  "new_name": "Laclede West Road Cut",
+  "sources_count": 2,
+  "evidence": "MP: Chiller Pillars is a man-made south-facing road cut on the highway; Bad Juju is at the pullout opposite the 'Panhandle Historic Rivers Passage' sign about 5 miles east of Priest River. The sibling Laclede East Road Cut (MP Laclede Ice East, a highway road cut) uses the same naming. Both climbs stay in the renamed leaf. No older proper place name exists for the cut.",
+  "urls": [
+   "https://www.mountainproject.com/area/116573975/laclede-ice-west",
+   "https://www.mountainproject.com/route/116557899/bad-juju",
+   "https://www.mountainproject.com/route/125607311/chiller-pillars",
+   "https://www.mountainproject.com/area/116557950/laclede-ice-east"
+  ],
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "me_ten_degree_wall_ice",
+  "outcome": "rename",
+  "new_name": "Angel Falls",
+  "sources_count": 2,
+  "evidence": "The single climb is Angel Falls, the named Maine falls on Mountain Brook (Mountain Stream on MP) off the Bemis/Houghton Road near Berdeen Stream. MP puts the route at 44.78295,-70.70967; World Waterfall Database gives the falls at 44.7823,-70.71267 on Mountain Brook, same spot. The leaf holds that single flow.",
+  "urls": [
+   "https://www.mountainproject.com/route/118191806/angel-falls",
+   "https://www.worldwaterfalldatabase.com/index.php/waterfall/Angel-Falls-20409"
+  ],
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "me_tumble_down_dick_ice",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "MP area and route pages say only 'many flows drip from the cliff, visible from the road' with a top-rope WI2-3 flow; no wall or flow name. MP's Tumble Down Dick Mt page does not mention where ice forms; the existing sibling walls are rock crags and none is tied to the flows.",
+  "urls": [
+   "https://www.mountainproject.com/area/122023988/tumble-down-dick-ice",
+   "https://www.mountainproject.com/route/122024014/tumble-down-dick-flows",
+   "https://www.mountainproject.com/area/106476324/tumble-down-dick-mt"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ },
+ {
+  "leaf_id": "ma_7_crow_hill_ice_mix",
+  "outcome": "keep",
+  "sources_count": 1,
+  "evidence": "MP: Icess is a top-rope WI5 M5-6 'in the cave', starting 3 feet left of Monkey Business with the same topout. Monkey Business is not on any of the six sibling areas' MP pages (End Crags, Green Corner, Fisherman's Wall, The Buttress, Main Face, Practice Face), so the cave cannot be tied to one. End Crags and Green Corner mention a cave only as an approach landmark. Left in place.",
+  "urls": [
+   "https://www.mountainproject.com/route/109902847/icess",
+   "https://www.mountainproject.com/area/109902833/crow-hill-ice-mix",
+   "https://www.mountainproject.com/area/105905492/crow-hill",
+   "https://www.mountainproject.com/area/105907653/end-crags"
+  ],
+  "new_name": null,
+  "moves": [],
+  "new": []
+ }
+]

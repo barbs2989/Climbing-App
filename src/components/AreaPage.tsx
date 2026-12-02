@@ -593,7 +593,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         </button> : null}
       </>}
       {orderOpen && routes ? <WallOrderSuggest area={area} routes={sortAreaRoutes(routes.filter(r => r.discipline !== "bouldering" && r.sort_order != null), "lr")} unplaced={sortAreaRoutes(routes.filter(r => r.discipline !== "bouldering" && r.sort_order == null), "az")} C={C} onClose={() => setOrderOpen(false)} onSubmit={(order, note) => submitWallOrderSuggestion(area.id, order, note)} onSignIn={onSignIn} /> : null}
-      {wrongOpen ? <AreaWrongSpot area={area} C={C} onClose={() => setWrongOpen(false)} onSubmit={(note: string, place: string) => submitAreaPlacementClaim(area.id, note, place)} onSignIn={onSignIn} /> : null}
+      {wrongOpen ? <AreaWrongSpot area={area} C={C} onClose={() => setWrongOpen(false)} onSubmit={(note: string, place: string | null) => submitAreaPlacementClaim(area.id, note, place)} onSignIn={onSignIn} /> : null}
 
       {/* Tail order is the owner's (2026-10-15): nearby peaks, then Top contributors LAST (Suggested climbs sat
           here until 2026-11-19; it is under Classic climbs now, suggestedEl) —
