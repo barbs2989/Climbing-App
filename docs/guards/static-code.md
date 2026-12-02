@@ -1370,6 +1370,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `scripts/oneoff/probe-dropdowns.mjs` (hand-run, quiet box) measures every dropdown in Chrome on
     every tab, the seed and four real DB routes and every overlay, AND clicks each at its centre to
     prove it opens there.
+  - **Rule 4, `<summary>`** (2026-12-02): a native `<details>`/`<summary>` dropdown carries no
+    `aria-expanded`, so rules 1-3 never saw it. The probe's first quiet run (tabs only) found Partners'
+    *Read the full safety guidance* summary drawn **31px** tall with a `›` glyph that never turned;
+    both summaries in `lib/PartnerSearch.jsx` became buttons (`fineOpen`, `safetyOpen`) and any
+    `<summary>` in app code must now set `minHeight` >= 44. Proven by planting a 4px-padded summary.
+    The same run also showed the PROBE counted every `<summary>` as "did not open" (it read
+    `aria-expanded`, which a summary lacks); it now reads the parent `<details>`'s `open`.
   - **Rule 3, DIRECTION** (owner note 2026-11-25, *"I would like the collapsed view to point right when
     collapsed at all times"*): `Chevron` points right when closed and down when open, and three dropdowns
     escaped it: a text glyph `▾`/`▴`/`⌄`/`⌃` in code (the area page's *Climbs here by type* pointed DOWN while
