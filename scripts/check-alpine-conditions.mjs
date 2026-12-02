@@ -370,6 +370,20 @@ eq("...35 mph is a caution", keys(breezy).includes("wind:caution"), true);
 eq("NWS wind chill: 0 F in a 30 mph wind is -26 F", Math.round(A.windChillF(0, 30)), -26);
 const chill = run(forecast((d, h) => (d === T && h === 7 ? { t: 0, wind: 30 } : {})), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
 eq("...and that wind chill is a frostbite warning", keys(chill).includes("wind-chill:warn"), true);
+{
+  // WIND CHILL IN THE SUMMIT-HEIGHT WIND (2026-12-02): 5 F in a 5 mph 10 m wind is -5 F (no flag); in 40 mph of free air it is -22 F.
+  const cold = () => forecast(() => ({ t: 5, wind: 5 }));
+  const withFree = (fc, mph) => { fc.hourly.wind_free_air = fc.hourly.time.map(() => mph); return fc; };
+  const ctx = { kind: "glacier", terrain: { snow: "yes" }, highFt: 14410, snowFt: 9000, legs: LEGS };
+  const calm = run(cold(), ctx), aloftChill = run(withFree(cold(), 40), ctx), wc = aloftChill.flags.find((f) => f.key === "wind-chill");
+  eq("a peak's wind chill reads the stronger summit-height wind: no flag in the 10 m wind alone, a frostbite warning in 40 mph of free air, worded so",
+    [has(calm, "wind-chill"), wc && wc.level, wc && wc.v.aloft, wc && Math.round(wc.v.chill), wc && /in the wind at the summit's height/.test(A.flagText(wc))], [false, "warn", true, -22, true]);
+  eq("...but waterfall ice, low in its valley, keeps the 10 m wind", has(run(withFree(cold(), 40), { kind: "waterfall", terrain: {}, highFt: 5000, snowFt: null, legs: LEGS }), "wind-chill"), false);
+  const hbh = readAppFile(path.join(ROOT, "src", "components", "HourByHour.tsx"));
+  eq("...and the hour boxes chill in the same wind, gated the same way (aloft off on waterfall ice and crag mixed)",
+    [/fa = aloft \? v\("wind_free_air", i\) : null, cw = fa != null && \(w == null \|\| fa > w\) \? fa : w, wc = t != null && cw != null \? windChillF\(t, cw\) : null/.test(hbh),
+      /aloft=\{kind !== "waterfall" && kind !== "cragmixed"\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx")))], [true, true]);
+}
 const all = [gl, camp, warm, hot, storm, cape, verg, wet, snowed, shw, warmNights, notIn, iceRain, thawMixed, gusty, chill].flatMap((r) => r.flags);
 eq("no flag carries display text of its own (values only)", all.filter((f) => f.text != null || typeof f.v !== "object").length, 0);
 const KEYS = [...new Set(all.map((f) => f.key))];
