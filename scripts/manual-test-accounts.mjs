@@ -313,7 +313,9 @@ async function create() {
 
     // ── A weekly repeating event: one row per week, one shared series_id, the host RSVP'd to each ──
     const series = randomUUID();
-    for (const d of [day(-14), day(-7), day(0), day(7), day(14)]) {
+    // Its title says Tuesday, so the series sits on the Tuesday of this week (day() would land on whatever day create runs).
+    const tue = (2 - new Date().getUTCDay() + 7) % 7 - 7 * ((2 - new Date().getUTCDay() + 7) % 7 > 3 ? 1 : 0);
+    for (const d of [tue - 14, tue - 7, tue, tue + 7, tue + 14].map(day)) {
       const e = await insert("group_events", { group_id: g1.id, host: A.id, title: "Tuesday gym night (TEST)", event_date: d, event_time: "6:30 pm", location: "Vital Bellingham", descr: "Weekly training session.", capacity: 0, repeat: "weekly", series_id: series });
       await insert("group_event_rsvps", { event_id: e.id, user_id: A.id }, ["event_id", "user_id"]);
     }
