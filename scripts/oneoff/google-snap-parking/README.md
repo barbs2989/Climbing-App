@@ -41,8 +41,9 @@ All 17,384 candidate groups (32,236 areas) were judged: 1,652 `lot`, 857 `roadsi
 from any road, 5,323 with no lot at the road end and no own text (or > 600 m), 2,204 with nothing to cross-check.
 **4,399 areas get a pin** (3,245 at a mapped lot, 1,154 at the road end), covering ~34,100 climbs.
 
-`../data/google-snap-parking/decisions.json` is the complete list. `applied.json` is what is live (from
-`reconcile.mjs`). To resume the writes (each needs the DB slot, `node ~/dev/db-throttle/dbslot.mjs acquire <name>`):
+**All written (2026-12-02):** re-read live, 4,396 of the 4,399 hold their pin; the other 3 areas no longer exist
+(merged or removed since the snapshot). `../data/google-snap-parking/decisions.json` is the complete list.
+`applied.json` is what is live (from `reconcile.mjs`). To re-run the writes (e.g. after a restore) (each needs the DB slot, `node ~/dev/db-throttle/dbslot.mjs acquire <name>`):
 
     node scripts/oneoff/google-snap-parking/apply.mjs scripts/oneoff/data/google-snap-parking/decisions.json
     node scripts/oneoff/google-snap-parking/reconcile.mjs <tmpDir> scripts/oneoff/data/google-snap-parking/applied.json scripts/oneoff/data/google-snap-parking/decisions.json

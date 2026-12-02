@@ -1,0 +1,837 @@
+{
+ "cands": [
+  {
+   "id": "wa_cardinal_peak_se_slopes",
+   "name": "Southeast Slopes",
+   "set": "B",
+   "variants": 1,
+   "judged": 3,
+   "off": [
+    {
+     "i": 3,
+     "wp": "Saddle between north and middle summits",
+     "type": "Junction",
+     "offM": 341,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "West-side basin camp below Cardinal Peak",
+    "The basin between Emerald and Saska, and Milham Pass",
+    "Cottonwood Camp and the Entiat River road campgrounds",
+    "Fox Camp, North Fork Entiat trail"
+   ]
+  },
+  {
+   "id": "wa_castle_peak_tatoosh_southeast_face",
+   "name": "Southeast Face (Standard Route)",
+   "set": "A",
+   "variants": 1,
+   "judged": 1,
+   "off": [
+    {
+     "i": 0,
+     "wp": "Snow Lake Camp",
+     "type": "Campsite",
+     "offM": 2316,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Cougar Rock Campground",
+    "Tatoosh cross-country zone bivy, basins below Unicorn and The Castle",
+    "Snow Lake Camp"
+   ]
+  },
+  {
+   "id": "wa_chikamin_peak_southeast_slopes",
+   "name": "Southeast Slopes",
+   "set": "A",
+   "variants": 2,
+   "judged": 4,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Park Lakes basin",
+     "type": "Campsite",
+     "offM": 876,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Park Lakes basin",
+    "Ridge Lake and Gravel Lake, PCT beyond Kendall Katwalk",
+    "Ridge Lake / Gravel Lake saddle camps"
+   ]
+  },
+  {
+   "id": "wa_copper_peak_south_route",
+   "name": "South Route",
+   "set": "A",
+   "variants": 2,
+   "judged": 7,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Holden Ballpark Campground",
+     "type": "Campsite",
+     "offM": 1152,
+     "tolM": 500,
+     "off": true
+    },
+    {
+     "i": 4,
+     "wp": "Copper Creek basin camp",
+     "type": "Campsite",
+     "offM": 991,
+     "tolM": 500,
+     "off": true
+    },
+    {
+     "i": 5,
+     "wp": "Upper basin / Southeast Glacier toe",
+     "type": "Junction",
+     "offM": 735,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Copper Creek basin camp",
+    "Holden Village",
+    "Holden Ballpark Campground"
+   ]
+  },
+  {
+   "id": "wa_corteo_peak_southwest_ridge",
+   "name": "Southwest Ridge / Standard Route",
+   "set": "A",
+   "variants": 1,
+   "judged": 8,
+   "off": [
+    {
+     "i": 5,
+     "wp": "Lewis Lake larch bench",
+     "type": "Campsite",
+     "offM": 839,
+     "tolM": 500,
+     "off": true
+    },
+    {
+     "i": 6,
+     "wp": "Lewis Glacier / east moraine crossing",
+     "type": "Hazard",
+     "offM": 984,
+     "tolM": 600,
+     "off": true
+    },
+    {
+     "i": 7,
+     "wp": "~7,500 ft notch atop the moraine",
+     "type": "Junction",
+     "offM": 574,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Wing Lake",
+    "Lewis Lake",
+    "Rainy Pass trailhead lots, and the quarter-mile camping closures",
+    "Lewis Lake larch bench"
+   ]
+  },
+  {
+   "id": "wa_denny_mountain_north_slopes",
+   "name": "North Slopes",
+   "set": "A",
+   "variants": 1,
+   "judged": 5,
+   "off": [
+    {
+     "i": 3,
+     "wp": "Edelweiss Bowl boulder field",
+     "type": "Junction",
+     "offM": 423,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": []
+  },
+  {
+   "id": "wa_fortress_mountain_southwest_face",
+   "name": "Southwest Face",
+   "set": "A",
+   "variants": 1,
+   "judged": 1,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Buck Creek Pass",
+     "type": "Campsite",
+     "offM": 1191,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Basin below Pass No Pass",
+    "Buck Creek Pass",
+    "Phelps Creek Campground and the Chiwawa River road campgrounds"
+   ]
+  },
+  {
+   "id": "wa_gothic_peak_standard",
+   "name": "Standard Scramble (from Foggy Lake)",
+   "set": "A",
+   "variants": 1,
+   "judged": 3,
+   "off": [
+    {
+     "i": 3,
+     "wp": "Weeden Creek crossing",
+     "type": "Water",
+     "offM": 502,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Foggy Lake, Gothic Basin",
+    "Weden Creek trail junction, one mile up the Monte Cristo road",
+    "Lower Gothic Basin — the slab benches and tarns short of Foggy Lake"
+   ]
+  },
+  {
+   "id": "wa_gunn_peak_southeast_route",
+   "name": "Southeast Route",
+   "set": "A",
+   "variants": 2,
+   "judged": 6,
+   "off": [
+    {
+     "i": 0,
+     "wp": "Money Creek Campground",
+     "type": "Campsite",
+     "offM": 8007,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Money Creek Campground"
+   ]
+  },
+  {
+   "id": "wa_ives_peak_r1",
+   "name": "Northwest Ridge / South Face",
+   "set": "A",
+   "variants": 1,
+   "judged": 6,
+   "off": [
+    {
+     "i": 0,
+     "wp": "Chambers Lake Campground",
+     "type": "Campsite",
+     "offM": 936,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Snowgrass Flat area backcountry camps",
+    "Chambers Lake Campground",
+    "Lower Snowgrass Flat / Lily Basin Trail (#86) junction"
+   ]
+  },
+  {
+   "id": "wa_katsuk_peak_gully",
+   "name": "Southwest Gully",
+   "set": "A",
+   "variants": 1,
+   "judged": 5,
+   "off": [
+    {
+     "i": 5,
+     "wp": "7,400-ft bench above camp",
+     "type": "Junction",
+     "offM": 347,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Mesahchie basin, below the col",
+    "Easy Pass trailhead, SR 20",
+    "Ragged Ridge crest bivy, south of Mesahchie Col",
+    "Basin camp south of Mesahchie Peak"
+   ]
+  },
+  {
+   "id": "wa_lundin_peak_west_ridge",
+   "name": "West Ridge",
+   "set": "B",
+   "variants": 2,
+   "judged": 6,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Commonwealth Creek crossing",
+     "type": "Water",
+     "offM": 558,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Commonwealth Basin and Red Pond"
+   ]
+  },
+  {
+   "id": "wa_mount_ellinor_standard",
+   "name": "Standard Trail (Upper Trailhead, NFR 24)",
+   "set": "A",
+   "variants": 3,
+   "judged": 1,
+   "off": [
+    {
+     "i": 0,
+     "wp": "Big Creek Campground, Lake Cushman",
+     "type": "Campsite",
+     "offM": 3441,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Big Creek Campground, Lake Cushman"
+   ]
+  },
+  {
+   "id": "wa_mount_herman_standard_scramble",
+   "name": "Standard Scramble (South/East Slopes)",
+   "set": "A",
+   "variants": 1,
+   "judged": 5,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Chain Lakes Trail — switchbacks toward Herman Saddle",
+     "type": "Junction",
+     "offM": 384,
+     "tolM": 300,
+     "off": true
+    },
+    {
+     "i": 3,
+     "wp": "Herman Saddle",
+     "type": "Junction",
+     "offM": 325,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Silver Fir Campground"
+   ]
+  },
+  {
+   "id": "wa_old_snowy_mountain_r1",
+   "name": "Northwest Ridge / PCT approach",
+   "set": "B",
+   "variants": 1,
+   "judged": 8,
+   "off": [
+    {
+     "i": 6,
+     "wp": "Snowgrass Flats meadows",
+     "type": "Landmark",
+     "offM": 467,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Snowgrass Flat area backcountry camps",
+    "Goat Lake basin",
+    "Chambers Lake Campground",
+    "Dana Yelverton Shelter site"
+   ]
+  },
+  {
+   "id": "wa_osceola_peak_scramble",
+   "name": "Southwest Slopes Scramble",
+   "set": "B",
+   "variants": 1,
+   "judged": 6,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Eureka Creek Trail (#484) junction",
+     "type": "Junction",
+     "offM": 1235,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Doris Lake and Freds Lake basins",
+    "Harts Pass and Meadows campgrounds",
+    "Lake Doris"
+   ]
+  },
+  {
+   "id": "wa_preacher_mountain_scramble",
+   "name": "Standard Scramble",
+   "set": "A",
+   "variants": 1,
+   "judged": 3,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Middle Fork Campground",
+     "type": "Campsite",
+     "offM": 630,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Rainy Lake",
+    "Middle Fork Campground"
+   ]
+  },
+  {
+   "id": "wa_summit_chief_mountain_south_route",
+   "name": "South Route",
+   "set": "A",
+   "variants": 2,
+   "judged": 8,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Lemah Creek crossing",
+     "type": "Water",
+     "offM": 1666,
+     "tolM": 400,
+     "off": true
+    },
+    {
+     "i": 2,
+     "wp": "PCT junction near Lemah Meadow",
+     "type": "Junction",
+     "offM": 1710,
+     "tolM": 300,
+     "off": true
+    },
+    {
+     "i": 3,
+     "wp": "Cooper River crossing",
+     "type": "Water",
+     "offM": 730,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Vista Lakes (upper lake)",
+    "Pete Lake and the Lemah Meadows camps"
+   ]
+  },
+  {
+   "id": "wa_treen_peak_scramble",
+   "name": "Standard Scramble",
+   "set": "B",
+   "variants": 1,
+   "judged": 5,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Green Ridge Lake",
+     "type": "Water",
+     "offM": 451,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Upper Garfield Mountain Lake",
+    "Middle Fork Campground",
+    "Green Ridge Lake"
+   ]
+  }
+ ],
+ "disagree": [
+  {
+   "id": "wa_big_craggy_peak_scramble",
+   "name": "Standard Scramble",
+   "set": "B",
+   "variants": 1,
+   "judged": 4,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Leave-trail point for SE ridge",
+     "type": "Junction",
+     "offM": 345,
+     "tolM": 300,
+     "off": true
+    },
+    {
+     "i": 3,
+     "wp": "Creek crossing in burned forest",
+     "type": "Water",
+     "offM": 560,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Copper Glance Lake"
+   ]
+  },
+  {
+   "id": "wa_cathedral_rock_standard",
+   "name": "Standard Route (Southwest Face)",
+   "set": "A",
+   "variants": 2,
+   "judged": 2,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Peggy's Pond",
+     "type": "Water",
+     "offM": 474,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Peggy's Pond and Squaw Lake, Cathedral Pass"
+   ]
+  },
+  {
+   "id": "wa_chair_peak_east_face",
+   "name": "East Face",
+   "set": "A",
+   "variants": 1,
+   "judged": 2,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Chair Peak Lake (basin below the east face)",
+     "type": "landmark",
+     "offM": 841,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Denny Creek Campground, I-90 exit 47",
+    "Tinkham Campground, I-90 exit 42",
+    "Source Lake basin, Alpental valley",
+    "Chair Peak basin snow camp"
+   ]
+  },
+  {
+   "id": "wa_colfax_peak_cosley_houston",
+   "name": "Cosley-Houston Couloir",
+   "set": "A",
+   "variants": 1,
+   "judged": 4,
+   "off": [
+    {
+     "i": 4,
+     "wp": "Coleman Glacier crevasse field",
+     "type": "Hazard",
+     "offM": 1764,
+     "tolM": 600,
+     "off": true
+    },
+    {
+     "i": 5,
+     "wp": "Bergschrund below the north face",
+     "type": "Hazard",
+     "offM": 1145,
+     "tolM": 600,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Hogsback Camp",
+    "Coleman Glacier bivy under the Black Buttes north faces"
+   ]
+  },
+  {
+   "id": "wa_dark_peak_dark_glacier_route",
+   "name": "Dark Glacier Route",
+   "set": "A",
+   "variants": 2,
+   "judged": 2,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Dark Glacier",
+     "type": "Feature",
+     "offM": 384,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Swamp Creek Camp — the base for Needle Peak, Mount Lyall and Lyall Ridge",
+    "Upper Swamp Creek basin",
+    "Purple Point and Harlequin — the landing camps, and the boat that decides the trip",
+    "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+    "Fivemile Camp, Agnes Creek"
+   ]
+  },
+  {
+   "id": "wa_eldorado_peak_eldorado_glacier_nw",
+   "name": "Northwest Couloir / Eldorado Glacier",
+   "set": "B",
+   "variants": 1,
+   "judged": 2,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Base of northwest couloir",
+     "type": "Junction",
+     "offM": 498,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Eldorado-Inspiration snow arm high camp",
+    "Roush Creek Basin camp",
+    "Marble Creek Campground, Cascade River Road",
+    "Eldorado East Ridge rock bivies",
+    "Eldorado Basin camp",
+    "Eldorado / Inspiration Glacier camp"
+   ]
+  },
+  {
+   "id": "wa_gilbert_peak_west_route",
+   "name": "West Route",
+   "set": "A",
+   "variants": 1,
+   "judged": 2,
+   "off": [
+    {
+     "i": 0,
+     "wp": "Chambers Lake Campground",
+     "type": "Campsite",
+     "offM": 977,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Snowgrass Flat area backcountry camps",
+    "Chambers Lake Campground"
+   ]
+  },
+  {
+   "id": "wa_half_moon_southwest_slopes",
+   "name": "North Ridge",
+   "set": "A",
+   "variants": 1,
+   "judged": 2,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Early Winters Creek Clearing (Airplane Wreckage)",
+     "type": "Water",
+     "offM": 411,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+    "Lone Fir, Klipchuck and Early Winters campgrounds",
+    "Kangaroo Pass and the upper Early Winters Creek meadows"
+   ]
+  },
+  {
+   "id": "wa_kyes_peak_glaciated_scramble",
+   "name": "Glaciated Scramble (Standard)",
+   "set": "B",
+   "variants": 2,
+   "judged": 2,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Blanca Lake",
+     "type": "Water",
+     "offM": 615,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Virgin Lake"
+   ]
+  },
+  {
+   "id": "wa_monument_peak_pasayten_scramble",
+   "name": "Standard Scramble",
+   "set": "B",
+   "variants": 2,
+   "judged": 6,
+   "off": [
+    {
+     "i": 4,
+     "wp": "Lake Mountain South Ridge Saddle",
+     "type": "Junction",
+     "offM": 420,
+     "tolM": 300,
+     "off": true
+    },
+    {
+     "i": 5,
+     "wp": "Lower Monument Basin",
+     "type": "Campsite",
+     "offM": 683,
+     "tolM": 500,
+     "off": true
+    },
+    {
+     "i": 6,
+     "wp": "South Ridge Crest (Ramp System)",
+     "type": "Junction",
+     "offM": 372,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Lake of the Woods and the Eureka Falls camp",
+    "Lake of the Woods"
+   ]
+  },
+  {
+   "id": "wa_mount_howard_south_slope",
+   "name": "South Slope",
+   "set": "A",
+   "variants": 2,
+   "judged": 2,
+   "off": [
+    {
+     "i": 1,
+     "wp": "Merritt Lake",
+     "type": "Campsite",
+     "offM": 804,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Crescent Lake",
+    "Nason Creek Campground and the Lake Wenatchee drive-in camps",
+    "Merritt Lake",
+    "Mount Howard summit-area bivouac"
+   ]
+  },
+  {
+   "id": "wa_mount_walkinshaw_scramble",
+   "name": "The Needles Scramble",
+   "set": "A",
+   "variants": 1,
+   "judged": 5,
+   "off": [
+    {
+     "i": 3,
+     "wp": "Royal Lake designated camp",
+     "type": "Campsite",
+     "offM": 2357,
+     "tolM": 500,
+     "off": true
+    },
+    {
+     "i": 4,
+     "wp": "Arrowhead Meadow",
+     "type": "Junction",
+     "offM": 1884,
+     "tolM": 300,
+     "off": true
+    },
+    {
+     "i": 5,
+     "wp": "Upper Royal Basin",
+     "type": "Campsite",
+     "offM": 1604,
+     "tolM": 500,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Upper Royal Basin",
+    "Royal Lake",
+    "Royal Lake designated camp"
+   ]
+  },
+  {
+   "id": "wa_navaho_peak_south_slopes",
+   "name": "South Slopes",
+   "set": "A",
+   "variants": 1,
+   "judged": 3,
+   "off": [
+    {
+     "i": 2,
+     "wp": "Standup Creek Trail junction",
+     "type": "Junction",
+     "offM": 722,
+     "tolM": 300,
+     "off": true
+    },
+    {
+     "i": 3,
+     "wp": "Upper meadow camp",
+     "type": "Campsite",
+     "offM": 1288,
+     "tolM": 500,
+     "off": true
+    },
+    {
+     "i": 4,
+     "wp": "Navaho Pass",
+     "type": "Junction",
+     "offM": 1182,
+     "tolM": 300,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Stafford Creek meadow camps below Navaho Pass"
+   ]
+  },
+  {
+   "id": "wa_reynolds_peak_scramble",
+   "name": "Standard Scramble",
+   "set": "A",
+   "variants": 2,
+   "judged": 2,
+   "off": [
+    {
+     "i": 3,
+     "wp": "Reynolds Creek crossing",
+     "type": "Water",
+     "offM": 1475,
+     "tolM": 400,
+     "off": true
+    }
+   ],
+   "bivyNames": [
+    "Reynolds Creek upper basin",
+    "Upper Reynolds Creek basin"
+   ]
+  }
+ ]
+}
