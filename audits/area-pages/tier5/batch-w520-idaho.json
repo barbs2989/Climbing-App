@@ -1,29 +1,61 @@
 {
- "id_04_prog_rock": {
-  "_expect": {"name": "Prog Rock", "region": "Idaho"},
-  "blurb": "Prog Rock is crag number 04 in Mortal Earth, a limestone climbing area in the Fins of central Idaho, at roughly 6,660 feet. The crag is steep and has five sport routes: two at 5.10, two at 5.11 and one at 5.12. Across the surrounding area the gray limestone runs from vertical to a little overhanging, with pockets, pinches, rails and chert on the faces.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121775483/prog-rock", "https://www.mountainproject.com/area/113384606/mortal-earth"]}
- },
- "id_lion_s_head": {
-  "_expect": {"name": "Lion's Head", "region": "Idaho"},
-  "blurb": "Lion's Head is a formation in the Northcreek section of City of Rocks in southern Idaho. The face is varnished and almost entirely bolted, with the sport lines running from 5.9 up to 5.12, most of them around 5.10, and a single V3 boulder problem as well. Routes range from about 50 to 120 feet, and a couple of them are two pitches that share a first pitch. A trad crack sits at the right end of the wall.",
-  "review": {"sources": ["https://www.summitpost.org/lion-s-head-5-9-5-12a/1039177", "https://mountainproject.com/route/107171569/lion-of-judah"]}
- },
- "id_east_rock": {
-  "_expect": {"name": "East Rock", "region": "Idaho"},
-  "blurb": "East Rock is a boulder field on the east side of Tubbs Hill, the hill beside downtown Coeur d'Alene on the shore of Lake Coeur d'Alene in North Idaho. It has five problems: a VB, two V0s, a V2 and a V4. The walk in from the Sanders Beach side is under half a mile to any of the rocks, and some of the shoreline boulders sit out of sight of the path, so you may need to go closer to the water to find them.",
-  "review": {"sources": ["https://www.mountainproject.com/area/125375962/east-rock", "https://mountainproject.com/area/120643768/tubbs-hill"]}
- },
- "id_dock_rocks": {
-  "_expect": {"name": "Dock Rocks", "region": "Idaho"},
-  "blurb": "Dock Rocks is a small boulder area on the Tubbs Hill shoreline at Coeur d'Alene, Idaho, across from McEuen Park. It has five problems: one V0, two V1s and two V2s. The main rock juts out into the lake, at the point nearest the dock barriers. From the east lot, drop to the water ahead of the wooden bridge, then turn sharply right along the trail to reach it.",
-  "review": {"sources": ["https://www.mountainproject.com/area/126544929/dock-rocks", "https://mountainproject.com/area/120643768/tubbs-hill"]}
- },
- "_skipped": {
-  "id_closed_to_climbing_rubble_wall": "Massacre Rocks (Owl Cove Area, BLM closure) and parent titled CLOSED TO CLIMBING",
-  "id_rubble_wall": "Massacre Rocks (Owl Cove Area, BLM closure to all climbing); no own page found",
-  "id_big_nose": "Rock Creek (Croy) parent page says the boulders are on private land (Wood River Land Trust); own page is two short lines",
-  "id_bert_and_ernie": "Rock Creek (Croy) parent page says the boulders are on private land (Wood River Land Trust); own page has no description"
- },
- "_conflicts": {}
+  "id_04_prog_rock": {
+    "_expect": {
+      "name": "Prog Rock",
+      "region": "Idaho"
+    },
+    "blurb": "Prog Rock is crag number 04 in Mortal Earth, a limestone climbing area in the Fins of central Idaho, at roughly 6,660 feet. The crag is steep and has five sport routes: two at 5.10, two at 5.11 and one at 5.12. The sector's gray limestone runs from vertical to a little overhanging, with pockets, pinches, rails and chert on the faces.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121775483/prog-rock",
+        "https://www.mountainproject.com/area/113384606/mortal-earth"
+      ]
+    }
+  },
+  "id_lion_s_head": {
+    "_expect": {
+      "name": "Lion's Head",
+      "region": "Idaho"
+    },
+    "blurb": "Lion's Head is a formation in the Northcreek section of City of Rocks in southern Idaho. The face is varnished and almost entirely bolted, with the sport lines running from 5.9 up to 5.12, most of them around 5.10, and a single V3 boulder problem as well. Routes range from about 50 to 120 feet, and a couple of them are two pitches that share a first pitch. A trad crack sits at the right end of the wall.",
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/lion-s-head-5-9-5-12a/1039177",
+        "https://mountainproject.com/route/107171569/lion-of-judah"
+      ]
+    }
+  },
+  "id_east_rock": {
+    "_expect": {
+      "name": "East Rock",
+      "region": "Idaho"
+    },
+    "blurb": "East Rock is a boulder field on the east side of Tubbs Hill, the hill beside downtown Coeur d'Alene on the shore of Lake Coeur d'Alene in North Idaho. It has five problems: a VB, two V0s, a V2 and a V4. The walk in from the Sanders Beach side is under half a mile to any of the rocks, and some of the shoreline boulders sit out of sight of the path, so you may need to go closer to the water to find them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125375962/east-rock",
+        "https://mountainproject.com/area/120643768/tubbs-hill"
+      ]
+    }
+  },
+  "id_dock_rocks": {
+    "_expect": {
+      "name": "Dock Rocks",
+      "region": "Idaho"
+    },
+    "blurb": "Dock Rocks is a small boulder area on the Tubbs Hill shoreline at Coeur d'Alene, Idaho, across from McEuen Park. It has five problems: one V0, two V1s and two V2s. The main rock juts out into the lake, at the point nearest the dock barriers. From the east lot, drop to the water ahead of the wooden bridge, then turn sharply right along the trail to reach it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126544929/dock-rocks",
+        "https://mountainproject.com/area/120643768/tubbs-hill"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_closed_to_climbing_rubble_wall": "Massacre Rocks (Owl Cove Area, BLM closure) and parent titled CLOSED TO CLIMBING",
+    "id_rubble_wall": "Massacre Rocks (Owl Cove Area, BLM closure to all climbing); no own page found",
+    "id_big_nose": "Rock Creek (Croy) parent page says the boulders are on private land (Wood River Land Trust); own page is two short lines",
+    "id_bert_and_ernie": "Rock Creek (Croy) parent page says the boulders are on private land (Wood River Land Trust); own page has no description"
+  },
+  "_conflicts": {}
 }
