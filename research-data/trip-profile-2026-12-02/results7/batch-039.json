@@ -1,0 +1,26 @@
+[
+{"id":"wa_big_snow_mountain_southwest_ridge","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"No stated distance from Dingford Creek trailhead found."},
+{"id":"wa_needle_peak_north_ridge","kind":"RETRY","trailhead":"High Bridge (Stehekin Valley Road)","waypoints":[
+{"i":1,"type":"Campsite","name":"Fivemile Camp, Agnes Creek","distMi":5.5,"elev":2200,"sources":["https://www.nps.gov/noca/planyourvisit/stehekin-trails.htm","https://www.mountaineers.org/activities/routes-places/pacific-crest-trail-routes/pacific-crest-trail-rainy-pass-to-suiattle-river"],"note":"NPS and the Mountaineers PCT mile table both give 5.5 from High Bridge (the Mountaineers text says 5.1); height from the Mountaineers page"}],
+"unresolved":"Swamp Creek: sources give 8.1 to 9 mi, too far apart to use. No published distance to Needle Peak or Bonanza summit."},
+{"id":"wa_booker_mountain_northeast_face","kind":"RETRY","trailhead":"Colonial Creek Trailhead","waypoints":[
+{"add":true,"type":"Trailhead","name":"Colonial Creek Trailhead (Thunder Creek trail)","distMi":0,"sources":["https://www.mountaineers.org/activities/routes-places/thunder-creek"],"note":"every stored camp lies on the Thunder Creek trail, which starts at Colonial Creek campground (Mountaineers)"},
+{"i":2,"type":"Campsite","name":"Junction Camp","distMi":10.2,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm"],"note":"NPS legs added: McAllister 6.7, then 1.3 to Tricouni, then 2.2 to Junction"},
+{"i":1,"type":"Campsite","name":"Skagit Queen Camp","distMi":13.8,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm","https://www.wta.org/go-hiking/hikes/park-creek-pass-via-thunder-creek"],"note":"NPS legs added (Junction plus 2.6 plus 1.0); WTA says about 14"},
+{"i":4,"type":"Campsite","name":"Thunder Basin Hiker Camp","distMi":17.7,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm"],"note":"NPS legs added: Skagit Queen plus 2.9 to the stock camp plus 1.0"}],
+"unresolved":"Neve Camp (NPS gives inconsistent bridge figures), Five Mile Camp and the summit have no published distance."},
+{"id":"wa_booker_mountain_northwest_route","kind":"RETRY","trailhead":"Colonial Creek Trailhead","waypoints":[
+{"add":true,"type":"Trailhead","name":"Colonial Creek Trailhead (Thunder Creek trail)","distMi":0,"sources":["https://www.mountaineers.org/activities/routes-places/thunder-creek"],"note":"every stored camp lies on the Thunder Creek trail, which starts at Colonial Creek campground (Mountaineers)"},
+{"i":2,"type":"Campsite","name":"Junction Camp","distMi":10.2,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm"],"note":"NPS legs added: McAllister 6.7, then 1.3 to Tricouni, then 2.2 to Junction"},
+{"i":1,"type":"Campsite","name":"Skagit Queen Camp","distMi":13.8,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm","https://www.wta.org/go-hiking/hikes/park-creek-pass-via-thunder-creek"],"note":"NPS legs added (Junction plus 2.6 plus 1.0); WTA says about 14"},
+{"i":4,"type":"Campsite","name":"Thunder Basin Hiker Camp","distMi":17.7,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm"],"note":"NPS legs added: Skagit Queen plus 2.9 to the stock camp plus 1.0"}],
+"unresolved":"Neve Camp (NPS gives inconsistent bridge figures), Five Mile Camp and the summit have no published distance."},
+{"id":"wa_burnt_boot_peak_north_ridge","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Nothing found."},
+{"id":"wa_cannon_mountain_northwest_ridge","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Mountaineers pages describe cross-country with no one-way distance."},
+{"id":"wa_cardinal_peak_nw_couloir_north_ridge","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"SummitPost gives 8.5 mi to a camp near the peak, no summit figure, and the trailhead is not named with a distance."},
+{"id":"wa_cashmere_mountain_northeast_ridge","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Only standard-route figures (about 8.5 to 9 mi), not this route's; no NE ridge figure."},
+{"id":"wa_castle_peak_pasayten_south_route","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Castle Pass is stated, not the summit; the summit trip reports conflict."},
+{"id":"wa_castle_peak_pasayten_the_drawbridge","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Nothing found."},
+{"id":"wa_north_face_left_buttress","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Nothing found."},
+{"id":"wa_cathedral_peak_last_rites","kind":"RETRY","trailhead":"","waypoints":[],"unresolved":"Nothing found."}
+]
