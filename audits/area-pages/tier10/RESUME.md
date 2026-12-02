@@ -13,7 +13,9 @@
   ("Private Property - do not use") — owner rule: no area-level access text.
 - Redo leftovers that still have no page about the crag: see `_skipped` in batch-v910..v912.
 
-## Round 2 (2026-11-25): remaining regions, v913-v1073
+## Round 2 (2026-11-25 to 2026-12-02): remaining regions, v913-v1075 — DONE
+- Applied and verified live: 931 written entries, all match (`tools/verify10.mjs <worktree> 913 1075`).
+  `ut_reids_peak_ice` was renamed to `ut_reids_peak` (same routes) after research; re-targeted in batch-v1075.
 - Inputs: every 10-19-climb crag with no blurb that no earlier batch handled (1,279 crags; UT, WA, VA, WI,
   AR, CT, RI, VT, KS, YT and a few others). Research is COMPLETE: 922 written, 357 skipped, branch
   `area-pages-tier10-b` (pushed).
