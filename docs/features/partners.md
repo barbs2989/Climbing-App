@@ -58,7 +58,7 @@ whole guide feature on 2026-11-14 (owner). This doc covers the partners mode (`l
 - **No dead ends** (owner, 2026-11-13): every empty real list (My climbs & areas, By Area, By Peak, By Route, Everyone within a radius)
   is one card (`emptyCard`, `data-partner-empty`) of one-tap next steps, each shown only when it changes the list —
   *Search anywhere*, *Within <next radius>*, *Pick an area*, *See everyone*. *Invite a climbing friend* (an inline share link to the app) was removed from it (owner note 2026-11-25). The *Meanwhile, climbers near you / on ClimbMatch* list that sat under it was removed (owner 2026-11-18, #3416): it read as a second copy of the results.
-- **ⓘ How matching and listing work**: one `<details>` above the safety note holds the fine print that used to be five paragraphs down
+- **How matching and listing work**: one dropdown (a 44px button with `aria-expanded` and a Chevron, `fineOpen`; a native `<details>` until 2026-12-02) above the safety note holds the fine print that used to be five paragraphs down
   the list — what Match % blends, how an area listing reaches, how distance is rounded, who appears, and what the example climbers are.
   The result footers keep only the ordering ("Most areas in common first.", "Nearest first.").
 - **Leads ▾** (competitor review item 20, the filter half, 2026-11-11): *Leads 5.10a or harder* keeps climbers whose LEAD grade on the
