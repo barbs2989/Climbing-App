@@ -1,0 +1,32 @@
+{
+ "id_demon_daze_boulder": {
+  "_expect": {"name": "Demon Daze Boulder", "region": "Idaho"},
+  "blurb": "Demon Daze Boulder is a small cluster of boulder problems in City of Rocks, southern Idaho, in the bouldering zone beneath the Checkered Demon formation south of Elephant Rock. There are six problems on granite, spanning one V2 and one V4 at the easy end, then two V10 and two V12 problems, so the grade spread is lopsided toward very hard climbing. The boulders sit at the foot of the Checkered Demon cliff, and a climbers' trail from the Elephant Rock lot runs along that rock's east side, past the Gallstone and west to reach them.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116224032/demon-daze-boulder", "https://www.mountainproject.com/area/116224020/checkered-demon"]}
+ },
+ "id_bob_s_nose": {
+  "_expect": {"name": "Bob's Nose", "region": "Idaho"},
+  "blurb": "Bob's Nose is a bouldering area on Table Rock, the mesa above Boise in western Idaho. A projecting, overhanging point of rock provides six problems, with traverses and a choice of topouts. Grades run from V0 up to V4: one V0, two V1, then a single problem each at V2, V3 and V4. It is one of seventeen separate bouldering sections spread around the Table Rock cliffs.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107207276/bobs-nose", "https://www.mountainproject.com/area/107207153/table-rock"]}
+ },
+ "id_electric_cross_area": {
+  "_expect": {"name": "Electric Cross Area", "region": "Idaho"},
+  "blurb": "Electric Cross Area is a bouldering section on Table Rock, the mesa above Boise in western Idaho, at about 3,000 feet. It lies directly beneath the large lit cross that can be seen from the eastern half of the city. There are six problems and traverses, almost all easy: four at V0, one V1 and one V3. The climbs start at the base of the cliff under the cross, and a way down is found at the right-hand end of the wall.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107233231/electric-cross-area", "https://www.mountainproject.com/area/107207153/table-rock"]}
+ },
+ "id_06_house_of_the_rising_sun": {
+  "_expect": {"name": "House of the Rising Sun", "region": "Idaho"},
+  "blurb": "House of the Rising Sun is a sport crag in the Mortal Earth sector of the Fins area in central Idaho, off Highway 33. It stands on the high point at the southern end of Mortal Earth, at roughly 6,800 feet. Six bolted routes range from 5.9 up to the low 5.12s: one 5.9, two 5.10s, one 5.11 and two 5.12s. The surrounding sector is grey limestone, vertical to slightly overhanging, with pockets, pinches, rails and chert holds, and most climbs there run 75 to 250 feet.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121775591/house-of-the-rising-sun", "https://www.mountainproject.com/area/113384606/mortal-earth"]}
+ },
+ "_skipped": {
+  "id_west_side": "Sweet 17 is a Castle Rocks sector (BLM-closed to climbing)",
+  "id_castle_rock_north_spur": "Castle Rocks (BLM-closed to climbing)",
+  "id_dungeon_the": "The Dungeon's own page says it is on private property with access issues",
+  "id_ghetto_boulder": "Own page says it is on the same property as the Dungeon (private, access issues) and to treat it the same"
+ },
+ "_conflicts": {
+  "id_bob_s_nose": "Stored rock basalt, but the Table Rock parent page calls the mesa sandstone: https://www.mountainproject.com/area/107207153/table-rock",
+  "id_electric_cross_area": "Stored rock basalt, but the Table Rock parent page calls the mesa sandstone: https://www.mountainproject.com/area/107207153/table-rock"
+ }
+}
