@@ -1,0 +1,75 @@
+{
+  "ca_cave_boulder_4": {
+    "_expect": {
+      "name": "Cave Boulder",
+      "region": "California"
+    },
+    "blurb": "Cave Boulder is one of three small bouldering sections near Hospital Rock in Sequoia National Park, down by the river at roughly 2,600 feet. It has six problems spread across a wide range, from an easy V2 on the south face up through the V5 to V6 middle ground and on to a few very hard lines in the V9 and harder bracket, so it suits strong boulderers more than beginners. The stone is quartzite, and the surrounding area is a quiet, rarely busy spot with a river view and a lookout tower close by. Expect a low-key session with a handful of problems rather than a full day.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116518217/cave-boulder",
+        "https://www.mountainproject.com/area/116518195/hospital-rock-boulders"
+      ]
+    }
+  },
+  "ca_blue_highways": {
+    "_expect": {
+      "name": "Blue Highways",
+      "region": "California"
+    },
+    "blurb": "Blue Highways is a small trad crag in the Hidden Valley part of Joshua Tree National Park, set between the park road and Real Hidden Valley, just behind the Foundry. It holds six trad lines, running from 5.8 through the 5.9 grade to a cluster of 5.10 routes, with one line also usable on top rope. It suits trad leaders working in the moderate to lower 5.10 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112377169/blue-highways",
+        "https://www.mountainproject.com/area/124624824/roadside-rocks-west"
+      ]
+    }
+  },
+  "ca_bowling_pin_boulder": {
+    "_expect": {
+      "name": "Bowling Pin Boulder",
+      "region": "California"
+    },
+    "blurb": "Bowling Pin Boulder sits in the middle of the Buttermilks Main zone outside Bishop, at about 6,400 feet. The block is named for its profile, which looks like a pin tipping over. Six problems cover it: a pair of mid-grade V4 to V5 lines, a couple of V6 options including a sit start and a traverse, and two harder V8 problems. The two lines on the main face are the busiest, so expect to queue at weekends. Landings in the surrounding area are flat and sandy, and the walk from the nearest parking loop is a short hillside traverse.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105936176/bowling-pin-boulder",
+        "https://www.mountainproject.com/area/106132808/buttermilks-main"
+      ]
+    }
+  },
+  "ca_arctic_temple": {
+    "_expect": {
+      "name": "Arctic Temple",
+      "region": "California"
+    },
+    "blurb": "Arctic Temple is a trad-only formation in the San Bernardino Mountains near Big Bear Lake, at around 7,400 feet. Six routes climb it, all at 5.9 to 5.10, mostly in the 5.10 range, and the tallest reaches about 33 meters. It gets shade in the morning and sun in the afternoon. The routes include an offwidth, so bring a full trad rack with doubles through the mid sizes and a couple of larger cams. There are no bolted anchors up top; you either downclimb a loose gully or rappel with a long enough rope. The approach is a short walk down a cairned gully.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106845713/arctic-temple",
+        "https://www.mountainproject.com/area/119525033/mill-creek-roadskyline-drive-area"
+      ]
+    }
+  },
+  "ca_7_hill": {
+    "_expect": {
+      "name": "Hill",
+      "region": "California"
+    },
+    "blurb": "Hill is the first sector you reach on the walk to the Rush crag above the June Lake Loop in the Eastern Sierra, at roughly 7,300 feet. The wall faces west-southwest and holds six climbs of mixed styles: a sport line, a few trad routes, and top-rope problems, graded from 5.9 to 5.11. The middle of the cliff is a steep, featureless overhang, the left side has trickier three-dimensional moves, and the right side is among the tallest single pitches at Rush. Much of the rock is loose and breakable, so belayers should stand well back. It sees little traffic.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112069151/7-hill",
+        "https://www.mountainproject.com/area/112059043/rush"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_amazing_gift_boulder": "no fetched page about this boulder itself; only a photo caption on the Woods Lake page and a 27crags route page",
+    "ca_green_acres_project_boulder": "two searches found no climbing page for this boulder",
+    "ca_cool_rock": "no page found about this boulder; Lassen park area page does not list it, and the only Hot Rock page is in Washington"
+  },
+  "_conflicts": {
+    "ca_blue_highways": "stored aspect E but the area page (https://www.mountainproject.com/area/112377169/blue-highways) says afternoon sun"
+  }
+}
