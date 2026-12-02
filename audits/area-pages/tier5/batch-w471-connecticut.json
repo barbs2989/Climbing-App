@@ -1,0 +1,75 @@
+{
+  "ct_patience_boulder": {
+    "_expect": {
+      "name": "Patience Boulder",
+      "region": "Connecticut"
+    },
+    "blurb": "Patience Boulder is a small bouldering spot in the God's Country section of West Rock State Park, Connecticut, on a hillside about 220 feet above sea level. The boulder has one overhung face and a slab face next to it. There are seven problems, running from below V0 up to two at V7, including a hard stand start that begins with a dyno off a small matched sloper. Several other boulders lie scattered around it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111521566/patience-boulder",
+        "https://www.mountainproject.com/area/111521462/gods-country"
+      ]
+    }
+  },
+  "ct_sunset_rock": {
+    "_expect": {
+      "name": "Sunset Rock",
+      "region": "Connecticut"
+    },
+    "blurb": "Sunset Rock is a bouldering outcrop on the west side of Bald Rock in Bald Rock Basin, Connecticut, at roughly 600 feet. It straddles the saddle and the backside of the ridge. There are seven problems: one below V0, three at V0 and three around V0 to V1. Reaching it means going over the Bald Rock ridge, down a flat drainage past a small boulder called The Pebble, and then down a steep drop to a clearing with the outcrop on the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107838282/sunset-rock",
+        "https://www.mountainproject.com/area/107763723/bald-rock-backside"
+      ]
+    }
+  },
+  "ct_norway_caves": {
+    "_expect": {
+      "name": "Norway Caves",
+      "region": "Connecticut"
+    },
+    "blurb": "Norway Caves is a bouldering cave in Killingworth, Connecticut, inside Cockaponset State Forest at about 500 feet. It holds six problems, from V4 up through V6 and V7-8 to a V10+ project. The Pear Wall is the first face reached, just before the cave's wide mouth. It sits beside a wetland. Another boulder, Lobotomy, sits along the way in.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200916864/norway-caves",
+        "https://www.mountainproject.com/area/106360500/killingworth"
+      ]
+    }
+  },
+  "ct_upper_cliffband": {
+    "_expect": {
+      "name": "Upper Cliffband",
+      "region": "Connecticut"
+    },
+    "blurb": "The Upper Cliffband is a short wall of bouldering just below the summit of Bald Rock in Bald Rock Basin, Connecticut, at about 700 feet. It sits on top of the lower cliff band and is reached by walking around the side of that lower wall. There are six problems, mostly between V0 and V2, with a handful that go harder, up to V6. Bald Rock has two levels of outcrops on its east side, and this is the upper one.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107463737/upper-cliffband",
+        "https://www.mountainproject.com/area/107463505/bald-rock"
+      ]
+    }
+  },
+  "ct_boulder_over_burr_bob": {
+    "_expect": {
+      "name": "Boulder Over Burr (Bob)",
+      "region": "Connecticut"
+    },
+    "blurb": "Boulder Over Burr, called BOB, is a big glacial erratic at Burr Pond State Park, in the Paugnut State Forest bouldering area of Connecticut. It stands about 15 feet tall on the uphill side. The narrow, near-vertical face has highball problems over a flat landing, while the opposite face is less than vertical and has several easier ways to the top. An overhang sits between the two faces. There are six problems: a few at V1 to V3 and two at V9 and V10. The boulder is on the blue-blazed loop around the pond.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114581002/indian-rock-or-big-rock-cave-lookout",
+        "https://mountainproject.com/area/114575665/burr-pond-state-park-paugnut-state-forest"
+      ]
+    }
+  },
+  "_skipped": {
+    "ct_blessing_boulder": "its page and the Ledyard Areas parent page carry a current weekend no-climbing notice (closure)",
+    "ct_el_mar_wall": "sits under the same Ledyard Areas weekend no-climbing notice (closure); no separate own page fetched",
+    "ct_gneiss_pink_crack": "only one fetched page is about the crag; the parent (Burr Pond) page does not name it and no other page mentions it"
+  },
+  "_conflicts": {
+    "ct_patience_boulder": "stored rock is arkose but https://www.mountainproject.com/area/111521462/gods-country describes the God's Country rock as traprock; rock left unchanged"
+  }
+}
