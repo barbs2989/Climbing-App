@@ -198,14 +198,16 @@ export const OVERLAY_PAYLOADS = {
   logModal: { expr: "ROUTES[0]" },
   sunCorrectFor: { expr: "ROUTES[0]" },
 
-  // Composites, copied from the setter call sites verbatim.
-  invitePrompt: { expr: "{climber:CLIMBERS[0],route:ROUTES[0]}" },
+  // Composites, copied from the setter call sites verbatim. Each is NULL when a part it needs is missing, as a bare
+  // ROUTES[0] already is: a composite built around undefined opened the popup half-filled, and the walk then reported
+  // the guard's own payload as an app crash (check:zero red on main 2026-11-29 to 2026-12-02, after #4089 emptied ROUTES/CLIMBERS).
+  invitePrompt: { expr: "(CLIMBERS[0]&&ROUTES[0]?{climber:CLIMBERS[0],route:ROUTES[0]}:null)", needsData: "a seed climber AND a seed route; both lists are empty since the examples were removed (#4089)" },
   // Share a list: ListsManager's onShareList passes the list, its [{id,r}] items and whether it is public.
-  listShareFor: { expr: '{ul:{id:"l1",name:"Sample list",routeIds:[ROUTES[0].id]},items:[{id:ROUTES[0].id,r:ROUTES[0]}],pub:false}' },
+  listShareFor: { expr: '(ROUTES[0]?{ul:{id:"l1",name:"Sample list",routeIds:[ROUTES[0].id]},items:[{id:ROUTES[0].id,r:ROUTES[0]}],pub:false}:null)', needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
   // Start a crew at an AREA (0302): the sheet renders for any payload; the lifted shape is what the area
   // page's "Start a crew here" builds, on a seed area so it resolves without the database.
   startCrew: { expr: '{mode:"area",area:{id:"lcc_hellgate",name:"Hellgate",areaType:"crag",disciplines:["sport"]},partners:[]}' },
-  quickLogFor: { expr: "{route:ROUTES[0],crewId:undefined,partners:[]}" },
+  quickLogFor: { expr: "(ROUTES[0]?{route:ROUTES[0],crewId:undefined,partners:[]}:null)", needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
 
   // Blank drafts — exactly what the "create" buttons open.
   eventForm: { expr: '{groupId:(createdGroups.concat(GROUPS)[0]||{}).id,title:"",date:"",time:"",location:"",desc:"",capacity:""}' },
