@@ -172,7 +172,14 @@ const SCALE_NAMES: Record<string, string> = { yds: "5.x rock", v: "V", class: "C
 //   alpine: 5.x, Class, Snow, WI/AI, M, A/C and commitment: 3,846 of 4,313 on 5.x, 85 with an aid grade,
 //     76 with an ice grade, 64 with snow, 22 with M, 452 with a commitment grade.
 //   ice: WI/AI, M (1,136 of 5,482 also carry one), the 5.x free grade, Snow (283).  mixed: M, 5.x, Snow (63).
-export const DISC_GRADE_SCALES: Record<string, string[]> = { sport: ["yds"], trad: ["yds"], toprope: ["yds"], bouldering: ["v"], scrambling: ["class"], mountaineering: ["class", "snow", "wi", "nccs"], alpine: ["yds", "class", "snow", "wi", "m", "aid", "nccs"], aid: ["aid", "yds"], mixed: ["m", "yds", "snow"], ice: ["wi", "m", "yds", "snow"] };
+// SECOND PASS (owner, 2026-12-02: "do online research for all combinations"). Measured on the snapshot again, beside
+// the AAJ grade chart, the American Alpine Institute's class/commitment pages and Mountain Project route headers:
+//   trad: A/C aid (1,466 trad climbs carry an aid grade, 1,163 above A0: "5.10 A2") and commitment (165: "III 5.9").
+//   aid: commitment ("V 5.9 C2" is how a wall is written; few rows store it yet).  ice: commitment ("III WI4").
+// Left out on purpose: snow on scrambling (4 of 565 rows), WI on mixed (2 of 1,318), commitment on mixed (1) and
+// scrambling (a time grade for roped climbing); R/X, a protection suffix rather than a scale (Mountain Project's
+// finder has no such filter); the Alaska, French and Canadian grades, which are rarely written in North America.
+export const DISC_GRADE_SCALES: Record<string, string[]> = { sport: ["yds"], trad: ["yds", "aid", "nccs"], toprope: ["yds"], bouldering: ["v"], scrambling: ["class"], mountaineering: ["class", "snow", "wi", "nccs"], alpine: ["yds", "class", "snow", "wi", "m", "aid", "nccs"], aid: ["aid", "yds", "nccs"], mixed: ["m", "yds", "snow"], ice: ["wi", "m", "yds", "snow", "nccs"] };
 // Which number each scale reads on a row (the label on 5.x, Class and V rows; the per-scale columns;
 // rock_grade_num for a 5.x free grade beside another headline) is 0550's route_grade_fits.
 // SEVERAL DISCIPLINES can be picked at once (0334), as Mountain Project ticks Trad, Sport and Toprope
@@ -181,21 +188,23 @@ export const DISC_GRADE_SCALES: Record<string, string[]> = { sport: ["yds"], tra
 // within one scale.
 const gradeScalesFor = (discs: string[] | null | undefined) => { const ls = (discs || []).map(d => DISC_GRADE_SCALES[d] || []); return ls.length ? ls[0].filter(s => ls.every(l => l.indexOf(s) >= 0)) : []; };
 const gradeSysFor = (discs: string[] | null | undefined, sys: string) => { const ss = gradeScalesFor(discs); return ss.indexOf(sys) >= 0 ? sys : (ss[0] || ""); };
+/** A scale's options for these disciplines. Class 5 IS roped rock climbing, so a search of only mountaineering and
+    scrambling (never roped, no 5.x) stops at Class 4; alpine keeps it. Every
+    reader of a range checks its labels against THESE options, so a Class 5 handed in by a chart bar cannot sit in the
+    filter while the select beside it reads Any. */
+const UNROPED: Record<string, true> = { mountaineering: true, scrambling: true };
+export const scaleOptions = (s: string, discs: string[]) => { const sc = GRADE_SCALES[s] || []; return s === "class" && discs.length && discs.every(d => UNROPED[d]) ? sc.filter(o => o[1] <= 4) : sc; };
 /** The grade ranges a filter state holds, on the scales its disciplines offer, each bound a label of that scale. The
     one-range fields (gSys / gLo / gHi) are still read, because a chart bar, a typed search ("5.9 trad") and a saved
     search hand the finder a single range that way. */
 export const gradeRangesOf = (f: RouteFinderPanelFilters): RouteFinderPanelGradeRanges => {
   const ok = gradeScalesFor(f.discs), out: RouteFinderPanelGradeRanges = {};
-  const known = (s: string, l: string) => !!l && (GRADE_SCALES[s] || []).some(o => o[0] === l) ? l : "";
+  const known = (s: string, l: string) => !!l && scaleOptions(s, f.discs || []).some(o => o[0] === l) ? l : "";
   const gr = f.gr || {};
   for (const s of ok) { const r = gr[s]; if (!r) continue; const lo = known(s, r[0]), hi = known(s, r[1]); if (lo || hi) out[s] = [lo, hi]; }
   if ((f.gLo || f.gHi) && ok.length) { const s = gradeSysFor(f.discs, f.gSys), lo = known(s, f.gLo), hi = known(s, f.gHi); if (!out[s] && (lo || hi)) out[s] = [lo, hi]; }
   return out;
 };
-/** A scale's options for these disciplines. Class 5 IS roped rock climbing, so a search of only mountaineering and
-    scrambling (never roped, no 5.x) stops at Class 4; alpine keeps it. */
-const UNROPED: Record<string, true> = { mountaineering: true, scrambling: true };
-const scaleOptions = (s: string, discs: string[]) => { const sc = GRADE_SCALES[s] || []; return s === "class" && discs.length && discs.every(d => UNROPED[d]) ? sc.filter(o => o[1] <= 4) : sc; };
 /** A filter state with these ranges, written to `gr` alone so the two spellings never disagree. */
 const withRanges = (f: RouteFinderPanelFilters, gr: RouteFinderPanelGradeRanges): RouteFinderPanelFilters => ({ ...f, gr, gSys: "", gLo: "", gHi: "" });
 /** New disciplines keep only the ranges on scales they still offer. */

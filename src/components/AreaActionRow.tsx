@@ -6,8 +6,9 @@ import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 export interface AreaActionRowProps {
   C: typeof Palette;
-  /** Climbs under this area; with none there is nothing to find, so the finder chip is not drawn. */
-  routeCount: number;
+  /** Climbs under this area; with none there is nothing to find, so the finder chip is not drawn. null = not known
+      (the area's full row failed to load): the chip stays, since the finder reads the climbs itself. */
+  routeCount: number | null;
   /** Opens the Route finder screen (no preset). */
   onFinder: () => void;
   /** Website: the discipline list for the inline form; empty = the chip opens the finder screen instead. */
@@ -40,7 +41,7 @@ export default function AreaActionRow({ C, routeCount, onFinder, inlineDiscs, my
   // count is a badge on the button's CORNER, where it costs the label no width.
   return <div style={{ padding: "12px 14px", borderTop: first ? "none" : "1px solid " + C.border }}>
     <div role="group" aria-label="Find climbs here" style={{ display: "flex", gap: 8 }}>
-      {routeCount > 0 ? <button onClick={() => (inline ? setInlineOpen(o => !o) : onFinder())} aria-expanded={inline ? inlineOpen : undefined} style={{ ...chip, minHeight: 48 }}>
+      {routeCount == null || routeCount > 0 ? <button onClick={() => (inline ? setInlineOpen(o => !o) : onFinder())} aria-expanded={inline ? inlineOpen : undefined} style={{ ...chip, minHeight: 48 }}>
         <span>{"Route finder"}</span>
         {inline ? <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron open={inlineOpen} size={13} color={"currentColor"} /></span> : null}
       </button> : null}

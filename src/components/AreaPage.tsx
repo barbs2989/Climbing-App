@@ -488,7 +488,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           ) : null;
           // ONE LOG BUTTON (owner note, 2026-11-25: "have log button there too. Make it just 1 log button and when they
           // click that they can choose full log or quick log"): it asks which, then opens the climb picker AT this area.
-          const log = onLog && area.route_count > 0 ? (
+          const log = onLog && (typeof area.route_count !== "number" || area.route_count > 0) ? (
             <button onClick={() => setLogChoice(true)} aria-haspopup="dialog" aria-label={"Log a climb at " + area.name} style={{ ...HEAD_BTN, background: C.greenBg, border: "1px solid " + C.greenDim, color: C.text }}>
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               {"Log"}
@@ -518,7 +518,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           type, the classics. The chart is
           left off under 3 climbs and the classics at 5 or fewer: there both only repeat the list right above them. */}
       {listUp ? <>
-        {section(<AreaActionRow C={C} first routeCount={area.route_count} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
+        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
         {childRows ? <>
           {searchEl ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
           {!leftEl ? section(<div style={{ padding: "12px 14px 4px" }}>{childList("section")}</div>) : null}
@@ -535,7 +535,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         {phoneSearch ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
-        {section(<AreaActionRow C={C} first routeCount={area.route_count} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
+        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
         {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
             2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
         {wide && searchEl ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
