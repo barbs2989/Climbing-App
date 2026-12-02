@@ -1,0 +1,100 @@
+{
+  "ga_double_crack_area": {
+    "_expect": {
+      "name": "Double Crack Area",
+      "region": "Georgia"
+    },
+    "blurb": "Double Crack Area is a small bouldering patch at Boat Rock in the greater Atlanta area, inside the Beam Me Up Scotty section and sitting near 900 feet in elevation. There are six problems here, starting around V2 and topping out at V8, with a pair at V3 and a pair at V6. Two of the lower-graded lines follow parallel cracks. The rock is granite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112774990/double-crack-area",
+        "https://rakkup.com/guidebook/boat-rock-bouldering/double-crack-right/c60931"
+      ]
+    }
+  },
+  "ga_sport_wall": {
+    "_expect": {
+      "name": "Sport Wall",
+      "region": "Georgia"
+    },
+    "blurb": "Sport Wall is a steep section of the Turtle cliff in northeast Georgia, next to the main wall and at about 1,430 feet. It has six routes, five of them bolted and one trad line. Grades are one route at 5.10, one at 5.11, three at 5.12 and one at the 5.13 level. A lower path running along the base of the neighbouring main wall leads across to it. The wider Turtle cliff is mostly trad climbing.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120129740/sport-wall",
+        "https://www.mountainproject.com/area/120015700/turtle"
+      ]
+    }
+  },
+  "ga_small_wall_the": {
+    "_expect": {
+      "name": "Small Wall, The",
+      "region": "Georgia"
+    },
+    "blurb": "The Small Wall is a compact face on Currahee Mountain near Toccoa in northeast Georgia, found on the left side of the main approach gully at roughly 1,550 feet. It has six trad routes between 5.6 and 5.11a: two at 5.6, one at 5.9, two at 5.10 and one at 5.11. The gully descent has fixed ropes in place to help with the downclimb.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107989030/the-small-wall",
+        "https://www.seclimbers.org/project/currahee-mountain/"
+      ]
+    }
+  },
+  "ga_tall_wall": {
+    "_expect": {
+      "name": "Tall Wall",
+      "region": "Georgia"
+    },
+    "blurb": "Tall Wall is a small cliff band on Mount Yonah in northeast Georgia, around 2,500 feet up the granite dome. There are six routes, three sport and three trad, running from 5.9 to 5.12 with three of them at 5.11. The climbs are short. Two bolted anchors serve all but the right-most line, and they are reached by hiking around to the left. To get there, continue left beyond the Super Crack Area and past a small gully, or traverse right from the Lowers along the same contour toward the base of the band.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118114976/tall-wall",
+        "https://www.mountainproject.com/area/105941346/mount-yonah"
+      ]
+    }
+  },
+  "ga_trump_s_wall_area": {
+    "_expect": {
+      "name": "Trump's Wall Area",
+      "region": "Georgia"
+    },
+    "blurb": "Trump's Wall Area is a wide, slabby face in the Palisades section of metro Atlanta, at about 790 feet. It has six low-angle problems graded V0 to V2, with four of them at the V0 level. The problems are set up as top-rope climbs, and a tree anchor can be rigged by walking around to the top. The path in is short, only about a tenth of a mile from the neighbouring Soviet Cave Area.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116848745/trumps-wall-area",
+        "https://www.mountainproject.com/approach-trail/123868481/the-palisades-approach-to-trumps-wall-area"
+      ]
+    }
+  },
+  "ga_tombstone": {
+    "_expect": {
+      "name": "Tombstone",
+      "region": "Georgia"
+    },
+    "blurb": "Tombstone is a cluster of six sandstone boulder problems at Rocktown, near LaFayette in northwest Georgia, at roughly 1,870 feet. The main feature is a boulder with a cave hanging over a stream, found downstream of the Golden Harvest boulder. Grades run from V3 to V7: one V3, one V4, two V5, one V6 and one V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119970423/tombstone",
+        "https://www.mountainproject.com/area/106036120/rocktown"
+      ]
+    }
+  },
+  "ga_tao_boulder": {
+    "_expect": {
+      "name": "Tao Boulder",
+      "region": "Georgia"
+    },
+    "blurb": "Tao Boulder is a group of six sandstone problems at Rocktown, near LaFayette in northwest Georgia, at about 1,890 feet. Grades run from V2 up to V10, with a pair at V3 and singles at V4 and V8. The boulder has a sizeable overhanging cave. It lies downhill of the rock shelter, reached by following the main trail past the shelter and then descending the slope.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108562541/tao-boulder",
+        "https://www.mountainproject.com/area/106036120/rocktown"
+      ]
+    }
+  },
+  "_skipped": {
+    "ga_right_scoop": "no fetchable page about Right Scoop itself (the parent Juliette Boulders page only lists it with a route count; the only Right Scoop route page found is in Colorado)"
+  },
+  "_conflicts": {
+    "ga_small_wall_the": "stored rock gneiss; the Currahee Mountain page (https://www.seclimbers.org/project/currahee-mountain/) calls the mountain's rock granite",
+    "ga_tao_boulder": "page coordinates 34.6534,-85.39027 differ by about 0.6 km from input 34.65909,-85.39221 (same Rocktown area)"
+  }
+}
