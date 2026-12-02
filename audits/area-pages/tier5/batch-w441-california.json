@@ -1,0 +1,99 @@
+{
+  "ca_sexy_boulder": {
+    "_expect": {
+      "name": "Sexy Boulder",
+      "region": "California"
+    },
+    "blurb": "Sexy Boulder is a bouldering spot in Culp Valley, San Diego County, one of the groupings that make up Windy Boulders North, at roughly 3,100 feet of elevation. It has five problems: one each at V6, V7, V8, V9 and V10, with a traverse and a low start among them. The boulders lie on the north side of the road, within a larger roadside bouldering area of several dozen problems that faces the Granitica area across the pavement.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107913952/sexy-boulder",
+        "https://www.mountainproject.com/area/106116927/windy-boulders"
+      ]
+    }
+  },
+  "ca_singles_rock": {
+    "_expect": {
+      "name": "Singles Rock",
+      "region": "California"
+    },
+    "blurb": "Singles Rock is a single large block of slabby stone sitting inside a tight bend of the Donner Pass road above Donner Lake near Truckee, at about 6,900 feet. It is one of eleven bouldering sub-areas along that road. There are five problems, with grades running from V0 up to V5: two at V2, one each at V0 and V1, and a long traverse project at the top end. The block is the westernmost one at the high point of the bend.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119083716/singles-rock",
+        "https://www.mountainproject.com/area/113150628/donner-pass"
+      ]
+    }
+  },
+  "ca_globule_the_2": {
+    "_expect": {
+      "name": "Globule, The",
+      "region": "California"
+    },
+    "blurb": "The Globule is a small sandstone formation of roughly 40 feet in the Castle Rock and Sanborn area of the South Bay, directly behind Indian Rock and just to its west. It has five lines mixing sport and trad: one easy trad route at 5.5, a 5.9 sport route, and three lines in the 5.11 range, and every one of them can also be top-roped. It is reached by walking around either side of that formation.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734126/the-globule",
+        "https://www.mountainproject.com/area/201226777/indian-rock-area"
+      ]
+    }
+  },
+  "ca_slash_x": {
+    "_expect": {
+      "name": "Slash 'X'",
+      "region": "California"
+    },
+    "blurb": "Slash 'X' is a sport crag in New Bob City, a cluster of crags on the southwest side of Stoddard Ridge (also called Sawtooth Ridge) in the high desert near Barstow, at about 3,900 feet. It holds five bolted routes, the most of any sub-area in New Bob City. The grades run from 5.7 up to 5.10a, with two at 5.9. The whole New Bob City area carries only nineteen climbs in total.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111795125/slash-x",
+        "https://www.mountainproject.com/area/111795072/new-bob-city"
+      ]
+    }
+  },
+  "ca_chew_tooth": {
+    "_expect": {
+      "name": "Chew Tooth",
+      "region": "California"
+    },
+    "blurb": "Chew Tooth is a small formation about 30 feet tall in Castle Rock State Park, one of the sub-areas of the Western Addition group in the Castle Rock and Sanborn area. It has five routes: two trad lines at 5.8 and 5.9-, and three sport lines from 5.10- up to 5.12a, with several of them also set up for top-roping. Every line can be lowered from the top anchors, and the top is reached from the trail side. It stands about ten feet off the path.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734297/chew-tooth",
+        "https://www.mountainproject.com/area/200958442/western-addition-area"
+      ]
+    }
+  },
+  "ca_sloth_area": {
+    "_expect": {
+      "name": "Sloth Area",
+      "region": "California"
+    },
+    "blurb": "The Sloth Area is a set of five boulder problems within the Camp 72 bouldering area near Shaver Lake, on the western slope of the southern Sierra Nevada at about 6,750 feet. The problems are all easy, ranging from V0 to V1: three at V0 and two at V1, including a traverse. Camp 72 as a whole holds eleven problems spread over three sub-areas, and the Sloth Area is the largest group of them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116957657/sloth-area",
+        "https://www.mountainproject.com/area/114775077/camp-72"
+      ]
+    }
+  },
+  "ca_billy_goat_rock": {
+    "_expect": {
+      "name": "Billy Goat Rock",
+      "region": "California"
+    },
+    "blurb": "Billy Goat Rock is a small sandstone outcrop in the Goat Rock area of Castle Rock State Park, near Santa Cruz in the Bay Area, at roughly 2,950 feet. Its climbs are close to vertical and mix sport, trad and top-rope: there are five roped routes, from 5.8 up through three lines in the 5.11 range. The lower part of the rock is given to boulder problems that get quite steep. The rock stands about ten feet off the trail, with a wooden fence beside the path.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734339/billy-goat-rock",
+        "https://thetopo.com/crags/castle-rock-santa-cruz-ca/routelist/billy-goat-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_sick_wall": "Williamson Rock is under a climbing closure"
+  },
+  "_conflicts": {
+    "ca_billy_goat_rock": "Area page lists 6 routes (https://www.mountainproject.com/area/105734339/billy-goat-rock); stored data has 5."
+  }
+}
