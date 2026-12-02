@@ -1,0 +1,43 @@
+{
+ "ca_beautiful_man_boulder": {
+  "_expect": {"name": "Beautiful Man Boulder", "region": "California"},
+  "blurb": "This single boulder sits in the Catacombs, a bouldering zone on the Sherwin Plateau near Mammoth Lakes, around 7,000 feet in the Eastern Sierra. It stands in a dry wash a short stroll from the parking area. There are six problems, a mix of easy lines near V1, one V3, and some of the hardest sit-start testpieces in the whole zone, up around V8 and V9. The rock is pocketed tuff, and the landings in this part of the Catacombs are mostly flat pumice. It makes a quick stop for strong boulderers chasing the big lines, and the easier problems give a warm-up or a consolation prize for everyone else.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106068534/beautiful-man-boulder", "https://www.mountainproject.com/area/106064857/catacombs"]}
+ },
+ "ca_alpine_rock_2": {
+  "_expect": {"name": "Alpine Rock", "region": "California"},
+  "blurb": "Alpine Rock is the right-hand member of a pair of joined formations in the Big Bear area of the San Bernardino Mountains, at roughly 7,500 feet. It rises a touch higher than its neighbour Greenhouse Rock. Getting there takes a flat walk of about five minutes northwest from the Tanglewood Slab. Six routes are on offer, four sport and two trad, and most fall in the 5.7 to 5.9 range, with one very easy scramble-grade line. That makes it a handy short outing for newer leaders or a quick add-on to a day at the neighbouring slabs, though it is small and will not fill a whole day.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108213679/alpine-rock", "https://www.mountainproject.com/area/108213675/greenhouse-rock"]}
+ },
+ "ca_bighorn_mating_grotto": {
+  "_expect": {"name": "Bighorn Mating Grotto", "region": "California"},
+  "blurb": "Tucked into the west end of Diarrhea Dome in Joshua Tree National Park's Wonderland of Rocks, this small alcove is hard to spot until you are inside it. It holds six trad routes, mostly crack climbs: a 5.9 line, four at 5.10, and one 5.11. The enclosed, grassy floor is sheltered from wind, and the surrounding walls funnel water into it, so it feels like a green pocket in the desert; some lines catch a little afternoon sun in winter. Expect jamming, stemming and a few pitches over 100 feet. The way in is a long route-finding walk through washes and a short scramble, so bring a map or go with someone who knows it.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105720843/bighorn-mating-grotto", "https://summitpost.org/bighorn-mating-grotto-5-10a-5-11c/839105"]}
+ },
+ "ca_black_and_tan_wall": {
+  "_expect": {"name": "Black And Tan Wall", "region": "California"},
+  "blurb": "Black and Tan Wall is the southern, left-hand section of PCT Cliff on Donner Summit, off the I-80 corridor near Lake Tahoe, at about 7,200 feet. It has six trad routes, running from an easy 5.7 up to 5.10, with three of them around 5.9. The cliff is a multi-tiered band of rock reached by a 20 to 30 minute hike along the Pacific Crest Trail, and it feels remote and quiet compared with the roadside crags on the pass. Some of the approach can be overgrown with brush, and standing water nearby means bugs, so pack repellent.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114951471/black-and-tan-wall", "https://mountainproject.com/area/107639150/pct-cliff"]}
+ },
+ "ca_black_lichen_boulder": {
+  "_expect": {"name": "Black Lichen Boulder", "region": "California"},
+  "blurb": "A large boulder at the southern edge of an open flat in the Stonehenge Boulders, Central Joshua Tree, at roughly 4,300 feet. Its north face is covered in lichen and carries most of the problems; the south face has a single gritty line. There are six problems: three very easy ones, two around V1, and one hard V7 that stands out. The easier lines have awkward landings, and the tougher ones are fairly tall, so bring a pad and a spotter. Plan on a walk of about ten minutes from either the Cap Rock side or the Ryan Campground side.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106041283/black-lichen-boulder", "https://www.mountainproject.com/area/106040729/stonehenge-boulders"]}
+ },
+ "ca_border_crossing_area": {
+  "_expect": {"name": "Border Crossing Area", "region": "California"},
+  "blurb": "Border Crossing Area is a small wall in the Downtown section of the Apple Valley crags, in California's High Desert at around 3,600 feet. It sits in a cove of boulders that opens toward the southeast, a little beyond the first rock formation you reach on the walk in from Downtown. There are six routes, four bolted and two on gear: three around 5.9, one at 5.10, and two at 5.11, so it suits climbers who are already comfortable leading in the middle grades.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118742233/border-crossing-area", "https://www.mountainproject.com/area/118741773/downtown"]}
+ },
+ "ca_broken_glass_boulder": {
+  "_expect": {"name": "Broken Glass Boulder", "region": "California"},
+  "blurb": "Broken Glass Boulder is a small, quiet boulder in Hoodoo Canyon, part of the Texas Canyon bouldering in the Angeles National Forest above Santa Clarita, at about 2,100 feet. It sits in shade and stands only a few feet tall. Six problems have been climbed here, mostly V0 and V1 with a single V2, so it works for beginners and for a warm-up. Rock quality is uneven, from solid stretches to loose, and a few more lines could probably be opened up with some cleaning. Bring a crash pad, and pair it with the other formations in the canyon for a fuller day.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114033934/broken-glass-boulder", "https://www.mountainproject.com/area/107915676/hoodoo-canyon"]}
+ },
+ "_conflicts": {
+  "ca_broken_glass_boulder": "stored rock is sandstone but both pages (https://www.mountainproject.com/area/114033934/broken-glass-boulder, https://www.mountainproject.com/area/107915676/hoodoo-canyon) describe Texas Canyon rock as conglomerate"
+ },
+ "_skipped": {
+  "ca_boulder_a": "its own Mountain Project page (area 118645283) has no description or approach text; only a parent and a neighbour page exist"
+ }
+}
