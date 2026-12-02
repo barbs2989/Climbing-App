@@ -1,0 +1,92 @@
+{
+  "ca_three_hour_buttress": {
+    "_expect": {
+      "name": "Three Hour Buttress",
+      "region": "California"
+    },
+    "blurb": "Three Hour Buttress is a brown cliff face on the southeast corner of Lamb Canyon, a side drainage of Pine Creek Canyon in the Bishop area of the Eastern Sierra, at roughly 7,200 feet. It holds five routes, three trad and two sport, running from 5.6 up to the 5.10 range. The longest lines are four-pitch climbs mixing cracks and face moves, and a few rappels bring a party back down. The base is reached by a short trail and a brief third-class scramble.",
+    "parking_note": "Pull off at a turnout on the north side of Pine Creek Road, close to where a small creek crosses the pavement, then start up the old track on foot.",
+    "approach": "Follow the old mining road, then a faint trail to the base; a short third-class scramble leads to the start of the routes.",
+    "approach_min": 10,
+    "review": {
+      "sources": [
+        "https://summitpost.org/three-hour-buttress/910847",
+        "https://www.mountainproject.com/v/108145695"
+      ]
+    }
+  },
+  "ca_tower_of_babel": {
+    "_expect": {
+      "name": "Tower of Babel",
+      "region": "California"
+    },
+    "blurb": "Tower of Babel is a wall and summit in the Mayfield Canyon Towers, on the Wheeler Crest above Bishop, sitting directly over Bedrock Tower at about 7,100 feet. Its lines are mostly multi-pitch, from two-pitch routes in the middle of the face to four-pitch lines on the left side and a longer eight-pitch route on the far right. There are five routes in total, four trad and one alpine, graded roughly 5.8 to 5.10. Reaching the base means a long walk up Mayfield Canyon, around an hour and three quarters to the left side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114071112/tower-of-babel",
+        "https://www.mountainproject.com/v/111185450"
+      ]
+    }
+  },
+  "ca_elephant_hill": {
+    "_expect": {
+      "name": "Elephant Hill",
+      "region": "California"
+    },
+    "blurb": "Elephant Hill is a small hillside bouldering spot in the Los Angeles Basin, just off Mission Road and behind the Via Moreno housing. The main feature is a wall about 50 feet long and 10 to 25 feet high, lying roughly a third of the way up the slope in a patch of trees. There are five routes: four boulder problems from V0 to V4 and one 5.6 top-rope. Much of the surrounding rock is crumbly, there are no established trails, and the hill has seen little development.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/110419318/elephant-hill",
+        "https://www.mountainproject.com/area/105904319/los-angeles-basin"
+      ]
+    }
+  },
+  "ca_tour_boulder_two": {
+    "_expect": {
+      "name": "Tour Boulder Two",
+      "region": "California"
+    },
+    "blurb": "Tour Boulder Two is a large, oblong block in Joshua Tree National Park, in the Tour Boulders group along Geology Tour Road about 4.5 miles from the entrance. It stands just behind and left of Tour Boulder One and sits close to the road. There are five problems spread over three faces of the block, ranging from V0 to V2, and a few of them use knobs. The group as a whole has about a dozen problems between V-easy and V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106346034/tour-boulder-two",
+        "https://www.mountainproject.com/area/106345276/tour-boulders"
+      ]
+    }
+  },
+  "ca_tram_boulder": {
+    "_expect": {
+      "name": "Tram Boulder",
+      "region": "California"
+    },
+    "blurb": "Tram Boulder is a small block in The Beach, a bouldering zone in the Tramway area of the San Jacinto Mountains at about 8,400 feet. It lies roughly 50 yards north, up a gentle slope, from the main part of the zone, next to a large pine. The climbing is on one side. There are five problems, all boulders, spanning V3 to V8, including several traverses. The Beach itself holds around 60 problems across more than twenty boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106832305/tram-boulder",
+        "https://www.mountainproject.com/area/106487349"
+      ]
+    }
+  },
+  "ca_the_learning_cave": {
+    "_expect": {
+      "name": "The Learning Cave",
+      "region": "California"
+    },
+    "blurb": "The Learning Cave is a cave-like formation just below the route Undertow, in the Northern Territories on the north side of Mt Woodson in San Diego County, at about 2,500 feet. It has five routes, three trad and two sport, from 5.6 to 5.10. One line is a short stemming chimney, 42 feet long, with a three-bolt lead and a two-bolt anchor. A trail down the north slope, taking the eastern fork, leads to the formation.",
+    "approach": "Walk up the road to the last switchback, take the trail down the north slope, and turn left just before the PhD Boulder to reach the top of the chimney.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/125662868/the-learning-cave",
+        "https://www.mountainproject.com/route/124290991/the-learning-cave-chimney",
+        "https://www.mountainproject.com/area/125662683/the-northern-territories"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_hummingbird_spire_area": "Only the parent Far Side page lists it (5 routes, no description); no page about the spire area itself found after several searches.",
+    "ca_upper_east_wall": "No page about Upper East Wall at Aztec Pond could be fetched (thecrag returned 403; Mountain Project has no findable page); only snippets."
+  },
+  "_conflicts": {
+    "ca_elephant_hill": "Stored rock is volcanic rock, but https://mountainproject.com/area/110419318/elephant-hill says the main wall is granite (and the rest crumbly)."
+  }
+}
