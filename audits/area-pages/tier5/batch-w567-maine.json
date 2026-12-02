@@ -1,0 +1,44 @@
+{
+ "me_the_bloc_boulder": {
+  "_expect": { "name": "The Bloc Boulder", "region": "Maine" },
+  "blurb": "The Bloc Boulder is a single granite boulder inside Kenyon Hill Preserve on Maine's southern coast, at about 207 feet elevation. A dead tree stands against the middle of its main face, a smaller boulder sits beside it, and a big block juts out from the right side. There are six boulder problems, running from V0 to V4, including a traverse and a dyno. It lies beside the stream-side path near the Amigos Traverse wall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/122384181/the-bloc-boulder", "https://www.mountainproject.com/area/120403283/amigos-traverse"] }
+ },
+ "me_bump_block": {
+  "_expect": { "name": "Bump Block", "region": "Maine" },
+  "blurb": "Bump Block is a set of walls on the Big Bump hill, in the northern part of the Orris Falls Preserve on Maine's southern coast. It sits up the slope behind the Welcome Boulder. There are six boulder problems, from VB up to V4, among them Opera Nova on the far right arete and Peeper on the right-hand corner heading uphill. The hill's south and west sides carry other stone walls with boulder problems and taller faces.",
+  "review": { "sources": ["https://www.mountainproject.com/area/203117178/bump-block", "https://www.mountainproject.com/area/203117112/big-bump"] }
+ },
+ "me_black_slabbath": {
+  "_expect": { "name": "Black Slabbath", "region": "Maine" },
+  "blurb": "Black Slabbath is a short slab wall in Kenyon Hill Preserve on Maine's southern coast, at roughly 194 feet elevation. The face has been cleaned for climbing and has six boulder problems spanning V0 to V3. From the black streak boulder, a walk of about a hundred yards up the hill on the blue trail leads to the slab. A second small wall, Back Alley Wall, lies a few yards farther along, to the left of the trail.",
+  "rock": "granite",
+  "review": { "sources": ["https://www.mountainproject.com/area/202610340/black-slabbath", "https://www.mountainproject.com/area/202608397/behind-the-clubhouse-boulders"] }
+ },
+ "me_rail_trail_bouldering": {
+  "_expect": { "name": "Rail Trail Bouldering", "region": "Maine" },
+  "blurb": "Rail Trail Bouldering is a scatter of granite boulders in Dedham, Maine, on the Kiski rail trail, which branches off the railroad line near the granite 153 marker. It has six boulder problems from V1 to V4, with names like Archer Left, Archer Right and Under the Wire. The wider Deadham railroad zone nearby mixes highballs with low problems, and a brush helps because lines can be hard to tell apart.",
+  "review": { "sources": ["https://www.mountainproject.com/area/201900594/rail-trail-bouldering", "https://www.mountainproject.com/area/123323797/deadham-railroad"] }
+ },
+ "me_turtlehead_boulder": {
+  "_expect": { "name": "Turtlehead Boulder", "region": "Maine" },
+  "blurb": "Turtlehead Boulder is one of the free-standing granite boulders on top of Little Hill in New Gloucester, Maine. It is a large block leaning at a slant, with a rust-coloured crack running diagonally across it. There are six boulder problems from V1 up to V5, with names such as Yertle, Mack and Soda Pop. The other boulders of the hill are all within about fifty yards of each other.",
+  "review": { "sources": ["https://www.mountainproject.com/area/124345550/turtlehead-boulder", "https://www.mountainproject.com/area/124147782/little-hill-boulders"] }
+ },
+ "me_bog_boulders": {
+  "_expect": { "name": "Bog Boulders", "region": "Maine" },
+  "blurb": "Bog Boulders is a group of steep granite faces in the Orris Falls Preserve on Maine's southern coast, at about 218 feet elevation. The faces look out over a bog, and their landings are flat before sloping toward it. There are five boulder problems from V0 to V4, including three Mosquito lines and The Diamond. From Balancing Rock, head toward the Other Boulders area, then descend and bear left a couple of hundred feet.",
+  "review": { "sources": ["https://www.mountainproject.com/area/126029972/bog-boulders", "https://www.mountainproject.com/area/125943942/orris-falls-bouldering"] }
+ },
+ "me_big_boulder": {
+  "_expect": { "name": "Big Boulder", "region": "Maine" },
+  "blurb": "Big Boulder is a granite boulder at Eagle Bluff in Clifton, Maine, at about 468 feet elevation, in the Talus Boulders group. It stands directly beside the trail on the left as the path passes the other talus blocks. There are five boulder problems, all V0, on its taller slab faces: Bufo, Bullfrog Arete, Sticky Toad, Tadpole and Toadlet. The way down is on the back side of the boulder.",
+  "review": { "sources": ["https://www.mountainproject.com/area/125579300/big-boulder", "https://www.mountainproject.com/area/125579149/talus-boulders"] }
+ },
+ "_skipped": {
+  "me_fort_williams_portland_head_light": "only one fetched page about the crag (Mountain Project); ukclimbing returned 402, rockclimbing.com timed out; page also carries an access warning"
+ },
+ "_conflicts": {
+  "me_bog_boulders": "Input says 5 routes; the Mountain Project page lists 6 including an open project (Hidden Gem, V6+). Blurb uses stored 5 and V0-V4. https://www.mountainproject.com/area/126029972/bog-boulders"
+ }
+}
