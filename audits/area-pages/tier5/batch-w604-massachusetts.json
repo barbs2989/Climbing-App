@@ -1,0 +1,73 @@
+{
+  "ma_water_tower_boulder": {
+    "_expect": {
+      "name": "Water Tower Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Water Tower Boulder is a boulder made of two smaller blocks in the Bow Ridge section of Lynn Woods, on the hill by the water tower. It has seven problems, ranging from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112534179/water-tower-boulder",
+        "https://www.mountainproject.com/area/112510583/bow-ridge-area"
+      ]
+    }
+  },
+  "ma_haribo_boulder": {
+    "_expect": {
+      "name": "Haribo Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Haribo Boulder is an inverted trapezoid-shaped block in a cluster of boulders near the top of a hill in Townsend. It has seven problems, from V1 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120075593/haribo-boulder",
+        "https://www.mountainproject.com/area/120075561/hilltop"
+      ]
+    }
+  },
+  "ma_meat_cleaver_boulders": {
+    "_expect": {
+      "name": "Meat Cleaver Boulders",
+      "region": "Massachusetts"
+    },
+    "blurb": "Meat Cleaver Boulders are two or three blocks with sharp, flat-cut faces, set in the woods of Dogtown on Cape Ann. There are seven boulder problems, from V3 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108102270/meat-cleaver-boulders",
+        "https://www.mountainproject.com/area/108092178/dogtown"
+      ]
+    }
+  },
+  "ma_moss_boss_chip_off": {
+    "_expect": {
+      "name": "Moss Boss & Chip Off",
+      "region": "Massachusetts"
+    },
+    "blurb": "Moss Boss & Chip Off is a pair of boulders in the Neverland area of Montague. There are seven problems, from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110508278/moss-boss-chip-off",
+        "https://www.mountainproject.com/area/110507639/neverland"
+      ]
+    }
+  },
+  "ma_dungeon": {
+    "_expect": {
+      "name": "Dungeon",
+      "region": "Massachusetts"
+    },
+    "blurb": "Dungeon is a set of boulders on a rocky beach at Castle Rock in Marblehead, reached by a flight of stone stairs. Tides affect some of the boulders. There are seven problems, from V0 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120943109/dungeon",
+        "https://www.mountainproject.com/area/107616333/castle-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_glacial_erratic_boulder": "Own page and parent Promised Land carry an Access Issue: boulders on private property, access unclear",
+    "ma_algonquian_boulder": "Parent Poles Hill carries an Access Issue (boulders abut residential property, keep a low profile); own page thin",
+    "ma_upper_wall": "Only matching page (Hammond Pond Upper Wall, about 42.32,-71.17) is roughly 15 km from the input coordinates (42.19,-71.10): location mismatch"
+  },
+  "_conflicts": {}
+}
