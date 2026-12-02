@@ -38,19 +38,6 @@
       ]
     }
   },
-  "md_bonus_wall_the": {
-    "_expect": {
-      "name": "Bonus Wall, The",
-      "region": "Maryland"
-    },
-    "blurb": "The Bonus Wall is a schist cliff at Prettyboy Reservoir, in the next ravine over from the Reservoir Wall and close to the water. The bedding is tilted, and vertical and horizontal cracks run through it. There are nine routes here, with grades from 5.4 to 5.9. It is about half a mile from the parking lot, and the walk takes roughly five minutes longer than the one to the Reservoir Wall.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120934886/the-bonus-wall",
-        "https://www.mountainproject.com/area/120749084/prettyboy-reservoir"
-      ]
-    }
-  },
   "md_wave_and_j_walls": {
     "_expect": {
       "name": "Wave and J Walls",
@@ -79,7 +66,8 @@
   },
   "_skipped": {
     "md_jim_pick_wall": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons",
-    "md_saturn_buttress": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons"
+    "md_saturn_buttress": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons",
+    "md_bonus_wall_the": "Prettyboy Reservoir page: Baltimore City watershed regulations prohibit rock climbing"
   },
   "_conflicts": {
     "md_erebor": "Own page (https://www.mountainproject.com/area/120177873/erebor) says six problems are established; input has nine.",
