@@ -1,0 +1,78 @@
+{
+  "ca_seam_slab_1": {
+    "_expect": {
+      "name": "Seam Slab #1",
+      "region": "California"
+    },
+    "blurb": "Seam Slab #1 is a short slab wall with a horizontal seam running across it, among the boulders of the Stanislaus River Campground beside Ebbets Pass Highway in the Bear Valley area, at roughly 6,200 feet. It lies a couple of hundred feet north-northwest of campsite 15. There are six boulder problems here, one V0, one V1, three V2s and a single V3, all on low-angle slab.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117722659/seam-slab-1",
+        "https://www.mountainproject.com/area/117624080/stanislaus-river-campground"
+      ]
+    }
+  },
+  "ca_sugarsmack_boulder": {
+    "_expect": {
+      "name": "SugarSmack Boulder",
+      "region": "California"
+    },
+    "blurb": "SugarSmack is a single cube-like block set on a point just below the Canyon Trail in Sugarloaf Ridge State Park, east of Santa Rosa. It is one of the Canyon Trail boulders, and every problem sits on its downhill faces, out of sight from the trail. Six problems range from V2 up to V4, with three at V4 including a traverse, two at V2 and one V3. Poison oak grows in parts of the park.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734432/sugarsmack-boulder",
+        "https://www.mountainproject.com/v/109524461"
+      ]
+    }
+  },
+  "ca_sport_rock_aka_north_pointed_rock": {
+    "_expect": {
+      "name": "Sport Rock (aka North Pointed Rock)",
+      "region": "California"
+    },
+    "blurb": "Sport Rock is a small outcrop on the Twin Coves peninsula in Sonoma Coast State Park, just north of Jenner. The only bolted lines are on one side, three in all, and other faces can be top-roped from a short sling. There are six climbs: four sport routes from the 5.6 range up through 5.10 to 5.11, a top rope in the 5.11 range, and one V3 traverse. The stone is loose in places. Bolted routes are usually left by lowering or rappelling.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/sport-rock-aka-north-pointed-rock/105734360",
+        "https://mountainproject.com/area/105733992/twin-coves"
+      ]
+    }
+  },
+  "ca_wappo_tower": {
+    "_expect": {
+      "name": "Wappo Tower",
+      "region": "California"
+    },
+    "blurb": "Wappo Tower is the smallest of the sub-areas on Mount St. Helena, a crag near the north summit at about 3,800 feet. It holds six sport routes, all between 5.10 and 5.12: two at 5.10, three at 5.11 and one at 5.12. Temperatures here run cooler than at the lower crags. The base is reached by a climbers' trail along the ridge that starts from a short dead-end dirt road near the summit.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114383856/wappo-tower",
+        "https://www.mountainproject.com/area/105733881/mount-st-helena"
+      ]
+    }
+  },
+  "ca_wawona_tunnel_west": {
+    "_expect": {
+      "name": "Wawona Tunnel West",
+      "region": "California"
+    },
+    "blurb": "Wawona Tunnel West is a granite cliff right beside Wawona Road (Highway 41) at the west portal of the Wawona Tunnel in Yosemite National Park, near 4,600 feet. It has six trad routes: two at 5.9, two at 5.10 and two at 5.12. The wall catches afternoon sun and has a good deal of tree cover. The rock is somewhat dirty, and road noise carries to the base.",
+    "parking_note": "Heading west from the Valley, drive through the Wawona Tunnel and pull off on the right just past the west portal, then walk back toward the cliff.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106417991/wawona-tunnel-west",
+        "https://mountainproject.com/area/107658832/wawona-tunnel"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_rump_roast": "No fetched page about the Rump Roast boulder itself (only parent Saddle Boulders and Nut Tree pages that list it); stored sandstone also conflicts with basalt on the Nut Tree page.",
+    "ca_tres_frijoles_boulder": "Name appears on no page found after several searches; the Mount Tamalpais pages fetched do not list it.",
+    "ca_waterway_east": "Only parent Labyrinth and Columbia pages name Waterway East; no page about the sub-area itself could be fetched."
+  },
+  "_conflicts": {
+    "ca_sport_rock_aka_north_pointed_rock": "Stored rock greywacke; pages say schist: https://www.mountainproject.com/v/sport-rock-aka-north-pointed-rock/105734360 and https://mountainproject.com/area/105733992/twin-coves",
+    "ca_wappo_tower": "Stored rock rhyolite; page says golden quartzite and the parent says volcanic: https://www.mountainproject.com/area/114383856/wappo-tower",
+    "ca_sugarsmack_boulder": "Stored rock serpentinite; Sugarloaf Ridge page says many park boulders are tuff: https://www.mountainproject.com/v/109524461"
+  }
+}
