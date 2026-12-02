@@ -24,9 +24,17 @@
   "blurb": "The Asteroids is a cluster of six or seven boulders in the northeast part of the main bouldering zone at Bald Rock, in the Lost Sierra near Oroville. It sits just north of the Bunny Blocks. Seven problems run from V0 up to V6, with easy arete and traverse lines, a couple of V2 problems and one V4, so there is something for beginners and a single hard test piece. The area is rolling slabs, and some of the stone is sharp on the skin. Climbers from nearby Chico treat the whole zone as a year-round playground.",
   "review": {"sources": ["https://www.mountainproject.com/area/116206771/the-asteroids", "https://www.mountainproject.com/area/108696046/bald-rock-picnic-area"]}
  },
+ "ca_raider_81_boulder": {
+  "_expect": {"name": "Raider 81 Boulder", "region": "California"},
+  "blurb": "Raider 81 Boulder is one big block with seven easy problems, sitting in the 14 Area bouldering zone of Camp Pendleton in north San Diego County. The terrain around it is rolling hills covered in scrub, with little shade and no water, so it is a hot, exposed spot. Everything here is at the gentle end: grades run from the easiest rating up to about V1, and the lines are a mix of aretes, splitter cracks, an off-width and a slab. A couple of the problems are marked as runout or risky on landing, so a spotter and a few pads are worth bringing.",
+  "review": {"sources": ["https://mountainproject.com/area/122771457/raider-81-boulder", "https://mountainproject.com/area/121254653/14-area"]}
+ },
+ "ca_ronin_boulder": {
+  "_expect": {"name": "Ronin Boulder", "region": "California"},
+  "blurb": "Ronin Boulder is a single boulder in the Markleeville area of Alpine County, filed under the Lake Tahoe region and close to the Highway 4 road over Ebbets Pass. It has become popular for steep, powerful problems. There are seven lines, and they are hard: most fall between V5 and V9, with a couple of harder ones above that, so it is a stop for strong boulderers rather than beginners. The best-known problems are in the V5 to V7 range. Its short walk in makes it an easy detour if you are already bouldering nearby.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120659383/ronin-boulder", "https://mountainproject.com/area/121080526/markleeville-area"]}
+ },
  "_skipped": {
-  "ca_raider_81_boulder": "no fetched page mentions this boulder; only the 14 Area parent page found",
-  "ca_the_stronghold_upper_tier": "could not find or fetch any page about The Stronghold Upper Tier itself",
-  "ca_ronin_boulder": "only one fetchable page (the area page); parent page does not list it and the second guide page would not load"
+  "ca_the_stronghold_upper_tier": "could not find or fetch any page about The Stronghold or its Upper Tier on Mountain Project or elsewhere"
  }
 }
