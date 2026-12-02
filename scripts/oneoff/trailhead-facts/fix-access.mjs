@@ -1,6 +1,7 @@
-// Rewrites ACCESS & REGULATIONS pass/fee text (routes.access.parking_pass / passRequired / fees)
+// Rewrites ACCESS & REGULATIONS pass/fee text (routes.access.parking_pass / passRequired / fees,
+// and closures copied from a sibling on the same trailhead)
 // that the official trailhead fee status contradicts. Input: a JSON array of
-// { id, field, from, to } (to = null deletes the key). A row is patched only while its live value
+// { id, field, from, to } (from = null means absent; to = null deletes the key). A row is patched only while its live value
 // still equals `from` exactly; patchRow paces 1 write/s and throws unless one row changed. A
 // rollback of every touched row's prior access is written first; every row is re-read after.
 // Usage: node scripts/oneoff/trailhead-facts/fix-access.mjs access-fixes.json [--dry]
@@ -14,10 +15,10 @@ const DRY = args.includes("--dry");
 const file = args.find((a) => !a.startsWith("--"));
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const fixes = JSON.parse(fs.readFileSync(path.resolve(file)));
-const FIELDS = new Set(["parking_pass", "passRequired", "fees"]);
+const FIELDS = new Set(["parking_pass", "passRequired", "fees", "closures"]);
 for (const f of fixes) {
   if (!FIELDS.has(f.field)) throw new Error(`field ${f.field} not allowed`);
-  if (f.to != null && (f.to.length > 300 || /https?:|www\./i.test(f.to))) throw new Error(`bad text for ${f.id}`);
+  if (f.to != null && (f.to.length > (f.field === "closures" ? 600 : 300) || /https?:|www\./i.test(f.to))) throw new Error(`bad text for ${f.id}`);
 }
 const key = requireServiceKey();
 async function readRows(ids) {
@@ -39,7 +40,7 @@ for (const id of ids) {
   const next = { ...(r.access || {}) };
   let ok = true;
   for (const f of fixes.filter((x) => x.id === id)) {
-    if (next[f.field] !== f.from) { console.error(`  skip ${id}.${f.field}: live text changed`); ok = false; break; }
+    if ((next[f.field] ?? null) !== f.from) { console.error(`  skip ${id}.${f.field}: live text changed`); ok = false; break; }
     if (f.to == null) delete next[f.field]; else next[f.field] = f.to;
   }
   if (!ok) continue;
