@@ -1,0 +1,36 @@
+{
+ "mo_mother_natures_crack": {
+  "_expect": {"name": "Mother Natures Crack", "region": "Missouri"},
+  "blurb": "Mother Natures Crack is a small bouldering and roped climbing spot beside Shoal Creek, just west of Joplin in southwest Missouri. It has eight climbs: boulder problems at V1 and V2, and roped routes up to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112322542/mother-natures-crack", "https://www.mountainproject.com/area/118157066/sw-shoal-creek-area"]}
+ },
+ "mo_5_bandit_s_edge": {
+  "_expect": {"name": "Bandit's Edge", "region": "Missouri"},
+  "blurb": "Bandit's Edge is a roped climbing wall within the Sage Mountain recreation area in eastern Missouri. It has eight routes from 5.6 to 5.11, reached by a walk along the top of Raspberry Ridge.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123132755/bandits-edge", "https://www.mountainproject.com/area/127092253/mountain-right"]}
+ },
+ "mo_twin_peaks": {
+  "_expect": {"name": "Twin Peaks", "region": "Missouri"},
+  "blurb": "Twin Peaks is a rhyolite crag on Ketcherside Mountain in southeast Missouri. It has eight routes up to 5.9, and the walk in is about a mile.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200969460/twin-peaks", "https://www.mountainproject.com/area/200969242/em-ketcherside-mountain"]}
+ },
+ "mo_fun_wall_aka_the_book": {
+  "_expect": {"name": "Fun Wall \"AKA The Book\"", "region": "Missouri"},
+  "blurb": "Fun Wall \"AKA The Book\" is a limestone climbing wall on Cliff Drive in Kansas City, Missouri. It has eight roped routes, with grades up to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106125396/fun-wall-aka-the-book", "https://www.mountainproject.com/area/106125346/wm-cliff-drive"]}
+ },
+ "mo_stealth_wall": {
+  "_expect": {"name": "Stealth Wall", "region": "Missouri"},
+  "blurb": "Stealth Wall is a limestone wall on the riverside bluffs of Trapper's Camp in west-central Missouri. It has eight roped routes from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105899151/stealth-wall", "https://www.mountainproject.com/area/105899028/wm-trappers-camp"]}
+ },
+ "_skipped": {
+  "mo_classroom_area": "parent Devils Elbow page describes neighbours upset about parked vehicles (landowner/neighbour problem)",
+  "mo_legacy_wall": "parent Reed's Bluff page carries landowner access issues and private-property approach notes",
+  "mo_long_dog_wall": "parent Reed's Bluff page carries landowner access issues and private-property approach notes"
+ },
+ "_conflicts": {
+  "mo_5_bandit_s_edge": "stored rock dolomite; its page says red sandstone (https://www.mountainproject.com/area/123132755/bandits-edge)",
+  "mo_mother_natures_crack": "stored rock limestone; its page says chert-quartzite (https://www.mountainproject.com/area/112322542/mother-natures-crack)"
+ }
+}
