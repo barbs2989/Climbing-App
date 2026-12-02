@@ -100,7 +100,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
     if (!pt || !kind) return;
     if (_alpSp[ck]) { setSp(_alpSp[ck]); setSpErr(false); return; }
     let live = true; setSp(null); setSpErr(false);
-    fetchAlpineSpread(pt.lat, pt.lng, pt.elevFt).then(function (j) { _alpSp[ck] = j; if (live) setSp(j); }, function () { if (live) { setSp(null); setSpErr(true); } });
+    fetchAlpineSpread(pt.lat, pt.lng, pt.elevFt).then(function (j) { if ((j as { ens?: unknown }).ens) _alpSp[ck] = j; if (live) setSp(j); }, function () { if (live) { setSp(null); setSpErr(true); } });
     return function () { live = false; };
   }, [ck, kind, spTries]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the point key (ck) changes; pt is a fresh object each render and ck already encodes it
   // Air quality: a third, optional read. A failed one is "not measured" -- never "clean air".
@@ -262,7 +262,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   }
 
   const s = day.sum;
-  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null]].concat(s.free != null && kind !== "waterfall" && kind !== "cragmixed" ? [["Wind at the summit's height", uWind(s.free), "in the free air, not over the model's ground"]] : []).concat([["New snow", uSnowfall(s.snow)]]);
+  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null]].concat(s.free != null && kind !== "waterfall" && kind !== "cragmixed" ? [["Wind at the summit's height, any hour", uWind(s.free), "in the free air, not over the model's ground"]] : []).concat([["New snow", uSnowfall(s.snow)]]);
   /* SWITCHING DAY WITHOUT SCROLLING BACK UP (owner, 2026-10-16: "you have to scroll up every time to switch the
      day ... make it easier to switch the day on each section"). The strip says in words which day every section
      below shows, and each day section's heading (alerts, hour by hour, snowfall, air) carries its own ‹ › to step
