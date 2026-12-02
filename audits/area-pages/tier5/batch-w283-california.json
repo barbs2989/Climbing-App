@@ -1,42 +1,106 @@
 {
- "ca_iceberg_3": {
-  "_expect": {"name": "Iceberg 3", "region": "California"},
-  "blurb": "Iceberg 3 is a small bouldering spot high in the San Jacinto Mountains, around 8,500 feet, among the heavily featured blocks scattered over a steep hillside above the Tram. It has seven problems. Most sit at the friendly end, V1 and V2, with a lone mid-range line and a few very hard problems at the top end, so strong boulderers have something to try too. It is a pleasant, varied boulder rather than a big circuit, and it is usually combined with its neighbours. Expect a real hike to get there, and a quiet day among the pines rather than a crowd.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106502158/iceberg-3", "https://www.mountainproject.com/area/106502466/the-icebergs"]}
- },
- "ca_big_sleep": {
-  "_expect": {"name": "Big Sleep", "region": "California"},
-  "blurb": "Big Sleep is a large dome on Shuteye Ridge in the southern Sierra foothills, reached from the Highway 41 side near Fresno Dome, at about 7,900 feet. It is a slab dome with a prominent pinnacle on top, known for easy-angled friction climbing on very sticky rock. Seven routes are described, mostly trad with a couple of sport lines, and most run to around five pitches. Grades range from 5.4 up to 5.9, which makes it a good fit for moderate multi-pitch days. The summit gives wide views across southern Yosemite and the Eastern Sierra, and neighbouring domes offer more routes nearby.",
-  "review": {"sources": ["https://www.mountainproject.com/area/109166648/big-sleep", "https://mountainproject.com/area/classics/114449808/big-sleep-area"]}
- },
- "ca_dream_sequence_boulder": {
-  "_expect": {"name": "Dream Sequence Boulder", "region": "California"},
-  "blurb": "Dream Sequence Boulder is one of three obvious blocks in the Lonely Stones group, in the Quail Springs bouldering zone of Joshua Tree National Park, near 3,700 feet and not far from the park's west entrance road. The spot is somewhat out of the way and tends to be quiet. The big boulders always leave a shady side, though the area as a whole is rather exposed. Seven problems range from several very easy lines (VB) through the V1 to V6 grades, so there is something for beginners and a famous harder line for stronger climbers.",
-  "review": {"sources": ["https://mountainproject.com/area/112449541/dream-sequence-boulder", "https://www.mountainproject.com/area/111132862/lonely-stones-1"]}
- },
- "ca_gunsmoke_wall_2": {
-  "_expect": {"name": "Gunsmoke Wall", "region": "California"},
-  "blurb": "Gunsmoke Wall is the best-known piece of the Gunsmoke Area in Joshua Tree National Park, near Barker Dam at roughly 4,300 feet. It is a long wall facing south and west, sitting in a broad open valley about ten minutes on foot from the big paved lot. Seven boulder problems run the full length of it, from easy V0 and V2 lines up to V5 and V6, and one long traverse across the whole face draws most of the traffic. It is a very popular stop, so expect company, and it can feel warm when the sun is on it.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106355567/gunsmoke-wall", "https://www.mountainproject.com/area/106099157/gunsmoke-area"]}
- },
- "ca_hidden_gem": {
-  "_expect": {"name": "Hidden Gem", "region": "California"},
-  "blurb": "Hidden Gem is a small cluster of boulders in the Loon Lake bouldering zone off the Highway 50 corridor above Lake Tahoe, at about 6,500 feet. Seven problems here run from V0 up to roughly V2, so it suits newer boulderers and warm-ups. Good tree cover keeps it mostly shaded through the day, which helps in summer heat, and most problems face east, southeast or south. The holds are mossy in places, though many have been brushed clean. It is a short stroll from the trail, and a slightly taller, thinner block stands nearby.",
-  "review": {"sources": ["https://mountainproject.com/area/126741779/hidden-gem", "https://www.mountainproject.com/area/107344375"]}
- },
- "ca_a_team_boulders_the": {
-  "_expect": {"name": "A-Team Boulders, The", "region": "California"},
-  "blurb": "The A-Team Boulders are a small clump of blocks near Dale's Dome, among the northernmost rocks of Dale's Camp in Buttermilk Country outside Bishop, at about 6,400 feet. Locals have climbed here for a long time, but it sees few visitors, and the whole camp has a quiet, secluded, vegetated feel compared with the busy main Buttermilks. The seven problems cover a broad spread, from easy V0 lines through the V2 to V4 middle ground to a few hard problems at V5 and V6. The walk in is short and easy.",
-  "review": {"sources": ["https://mountainproject.com/area/117719574/the-a-team-boulders", "https://mountainproject.com/area/106406282/dales-camp"]}
- },
- "ca_hunter_s_hill_boulder_1": {
-  "_expect": {"name": "Hunter’s Hill Boulder 1", "region": "California"},
-  "blurb": "Hunter's Hill Boulder 1 is a small bouldering spot on a low hillside at the northeast edge of the Bay Area, within the Wine Country region of the coast ranges, only a few hundred feet above sea level. Its seven problems span a wide range, from an easy V0 and a couple of V2 to V4 lines to a handful of hard problems up to about V7. The rock is on the loose side, so climbers are asked to move gently and avoid breaking holds. It is a short hike from the road.",
-  "review": {"sources": ["https://mountainproject.com/area/201230232/hunters-hill-boulder-1", "https://www.mountainproject.com/area/111499894/wine-countrynortheast-bay"]}
- },
- "ca_pinhead_boulder_3": {
-  "_expect": {"name": "Pinhead Boulder", "region": "California"},
-  "blurb": "Pinhead Boulder is a roughly 100-yard walk from the Hidden Valley Campground loop in Joshua Tree National Park, at about 4,200 feet, in the north part of the campground bouldering circuit. A thin crack splitting the west face makes it easy to spot. It is named for its popular namesake line and sees heavy traffic. Seven short problems, mostly VB to V1 with a single harder line, make it a good stop for beginners and for warming up before bigger blocks nearby.",
-  "review": {"sources": ["https://mountainproject.com/area/106041680/pinhead-boulder", "https://www.mountainproject.com/area/106041692/hvcg-north"]}
- }
+  "ca_iceberg_3": {
+    "_expect": {
+      "name": "Iceberg 3",
+      "region": "California"
+    },
+    "blurb": "Iceberg 3 is a small bouldering spot high in the San Jacinto Mountains, around 8,500 feet, among the heavily featured blocks scattered over a steep hillside above the Tram. It has seven problems. Most sit at the friendly end, V1 and V2, with a lone mid-range line and a few very hard problems at the top end, so strong boulderers have something to try too. It is a pleasant, varied boulder rather than a big circuit, and it is usually combined with its neighbours. Expect a real hike to get there, and a quiet day among the pines rather than a crowd.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106502158/iceberg-3",
+        "https://www.mountainproject.com/area/106502466/the-icebergs"
+      ]
+    }
+  },
+  "ca_big_sleep": {
+    "_expect": {
+      "name": "Big Sleep",
+      "region": "California"
+    },
+    "blurb": "Big Sleep is a large dome on Shuteye Ridge in the southern Sierra foothills, reached from the Highway 41 side near Fresno Dome, at about 7,900 feet. It is a slab dome with a prominent pinnacle on top, with easy-angled friction climbing. There are seven routes, mostly trad with a couple of sport lines, and most run to around five pitches. Grades range from 5.4 up to 5.9. Neighbouring domes hold more routes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109166648/big-sleep",
+        "https://mountainproject.com/area/classics/114449808/big-sleep-area"
+      ]
+    }
+  },
+  "ca_dream_sequence_boulder": {
+    "_expect": {
+      "name": "Dream Sequence Boulder",
+      "region": "California"
+    },
+    "blurb": "Dream Sequence Boulder is one of three obvious blocks in the Lonely Stones group, in the Quail Springs bouldering zone of Joshua Tree National Park, near 3,700 feet and not far from the park's west entrance road. The spot is somewhat out of the way and tends to be quiet. The big boulders always leave a shady side, though the area as a whole is rather exposed. Seven problems range from several very easy lines (VB) through the V1 to V6 grades, so there is something for beginners and a famous harder line for stronger climbers.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/112449541/dream-sequence-boulder",
+        "https://www.mountainproject.com/area/111132862/lonely-stones-1"
+      ]
+    }
+  },
+  "ca_gunsmoke_wall_2": {
+    "_expect": {
+      "name": "Gunsmoke Wall",
+      "region": "California"
+    },
+    "blurb": "Gunsmoke Wall is the best-known piece of the Gunsmoke Area in Joshua Tree National Park, near Barker Dam at roughly 4,300 feet. It is a long wall facing south and west, sitting in a broad open valley about ten minutes on foot from the big paved lot. Seven boulder problems run the full length of it, from easy V0 and V2 lines up to V5 and V6, and one long traverse across the whole face draws most of the traffic. It is a very popular stop, so expect company, and it can feel warm when the sun is on it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106355567/gunsmoke-wall",
+        "https://www.mountainproject.com/area/106099157/gunsmoke-area"
+      ]
+    }
+  },
+  "ca_hidden_gem": {
+    "_expect": {
+      "name": "Hidden Gem",
+      "region": "California"
+    },
+    "blurb": "Hidden Gem is a small cluster of boulders in the Loon Lake bouldering zone off the Highway 50 corridor above Lake Tahoe, at about 6,500 feet. Seven problems here run from V0 up to roughly V2, so it suits newer boulderers and warm-ups. Good tree cover keeps it mostly shaded through the day, which helps in summer heat, and most problems face east, southeast or south. The holds are mossy in places, though many have been brushed clean. It is a short stroll from the trail, and a slightly taller, thinner block stands nearby.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/126741779/hidden-gem",
+        "https://www.mountainproject.com/area/107344375"
+      ]
+    }
+  },
+  "ca_a_team_boulders_the": {
+    "_expect": {
+      "name": "A-Team Boulders, The",
+      "region": "California"
+    },
+    "blurb": "The A-Team Boulders are a small clump of blocks near Dale's Dome, among the northernmost rocks of Dale's Camp in Buttermilk Country outside Bishop, at about 6,400 feet. Locals have climbed here for a long time, but it sees few visitors, and the whole camp has a quiet, secluded, vegetated feel compared with the busy main Buttermilks. The seven problems cover a broad spread, from easy V0 lines through the V2 to V4 middle ground to a few hard problems at V5 and V6. The walk in is short and easy.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/117719574/the-a-team-boulders",
+        "https://mountainproject.com/area/106406282/dales-camp"
+      ]
+    }
+  },
+  "ca_hunter_s_hill_boulder_1": {
+    "_expect": {
+      "name": "Hunter’s Hill Boulder 1",
+      "region": "California"
+    },
+    "blurb": "Hunter's Hill Boulder 1 is a small bouldering spot on a low hillside at the northeast edge of the Bay Area, within the Wine Country region of the coast ranges, only a few hundred feet above sea level. Its seven problems span a wide range, from an easy V0 and a couple of V2 to V4 lines to a handful of hard problems up to about V7. The rock is on the loose side, so climbers are asked to move gently and avoid breaking holds. It is a short hike from the road.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/201230232/hunters-hill-boulder-1",
+        "https://www.mountainproject.com/area/111499894/wine-countrynortheast-bay"
+      ]
+    }
+  },
+  "ca_pinhead_boulder_3": {
+    "_expect": {
+      "name": "Pinhead Boulder",
+      "region": "California"
+    },
+    "blurb": "Pinhead Boulder is a roughly 100-yard walk from the Hidden Valley Campground loop in Joshua Tree National Park, at about 4,200 feet, in the north part of the campground bouldering circuit. A thin crack splitting the west face makes it easy to spot. It is named for its popular namesake line and sees heavy traffic. Seven short problems, mostly VB to V1 with a single harder line, make it a good stop for beginners and for warming up before bigger blocks nearby.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106041680/pinhead-boulder",
+        "https://www.mountainproject.com/area/106041692/hvcg-north"
+      ]
+    }
+  }
 }

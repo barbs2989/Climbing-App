@@ -1,0 +1,99 @@
+{
+  "ca_mt_langley": {
+    "_expect": {
+      "name": "Mt. Langley",
+      "region": "California"
+    },
+    "blurb": "Mt. Langley is a High Sierra summit of roughly 14,000 feet, the southernmost of California's fourteeners, rising above the Cottonwood Lakes and Miter Basin country west of Lone Pine. There are five climbs, a mix of alpine and mountaineering routes with some trad pitches. The grades run from a third-class snow and couloir line up to trad climbing in the 5.10 to 5.11 range, including one long alpine arete. The north and south faces hold the technical rock, while a walk-up route reaches the summit from the south. Approaches start either from the Cottonwood Lakes side or from Tuttle Creek on the east.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105877608/mount-langley",
+        "https://www.summitpost.org/mountain/rock/150246/mount-langley.html"
+      ]
+    }
+  },
+  "ca_marble_rim": {
+    "_expect": {
+      "name": "Marble Rim",
+      "region": "California"
+    },
+    "blurb": "Marble Rim is a long, curving escarpment in the Marble Mountain Wilderness of Siskiyou County, in northwest California. Its western side breaks away in sheer cliffs that fall about 2,000 feet, while the east side is a gradual slope where nearly every approach arrives. Five alpine routes climb here, with grades from 5.6 up to 5.12, most of them in the 5.11 range. Much of the stone is either solid and without cracks or loose and heavily cracked, with only occasional crack systems. Getting to the rim takes a hike.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/117127488/marble-mountain",
+        "https://www.summitpost.org/mountain/327255"
+      ]
+    }
+  },
+  "ca_bonstorius": {
+    "_expect": {
+      "name": "Bonstorius",
+      "region": "California"
+    },
+    "blurb": "Bonstorius is a bouldering sub-area of Pinkland, a field of hundreds of boulders spread over a hillside in the Doyle area of northeast California, at about 5,800 feet. Its main feature is a very large boulder, with a few dark patches, that carries several lines. Some of them have their cruxes high up and come close to free soloing. There are about five problems, from V1 up to V5. Reaching it means climbing to the top of the first ridge, then heading south down the ridge along its western side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120018500/bonstorius",
+        "https://www.mountainproject.com/area/116365038/pinkland"
+      ]
+    }
+  },
+  "ca_green_chunks_left": {
+    "_expect": {
+      "name": "Green Chunks Left",
+      "region": "California"
+    },
+    "blurb": "Green Chunks Left is a small bouldering wall in the Middle Circuit near Castle Peak, in the Donner and Truckee region along the I-80 corridor, at around 7,500 feet. It has five problems, all on the easy side: two at V0 and three at V2. The left side of the green feature offers slab and vertical lines. To find it, drop down past the Adventure Wall, skirt left around some cliffs and then follow them right until the Green Chunks Right wall shows through the trees. The left wall sits on the far side of that one.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122826675/green-chunks-left",
+        "https://mountainproject.com/area/122826278/middle-circuit"
+      ]
+    }
+  },
+  "ca_hate_handles": {
+    "_expect": {
+      "name": "Hate Handles",
+      "region": "California"
+    },
+    "blurb": "Hate Handles is a single boulder in the Meyers area on the South Shore of Lake Tahoe, at almost 7,000 feet. It carries five problems including a one-move line of the same name. The grades start around V5 and climb through V9 and V10 to V11. The walk in takes roughly five to ten minutes from the road.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/118109320/hate-handles",
+        "https://www.mountainproject.com/area/113181808/meyers-area"
+      ]
+    }
+  },
+  "ca_baked_potatoe_rock": {
+    "_expect": {
+      "name": "Baked Potatoe Rock",
+      "region": "California"
+    },
+    "blurb": "Baked Potatoe Rock is a large boulder of about 30 feet that stands uphill from the other blocks in the Descanso Boulders, in southern San Diego County. It has five top-rope lines, rising from 5.8 through 5.9 and 5.10 to a pair at 5.11. Because it is tall, it is climbed on a rope rather than as a boulder. The route in is a walk uphill from the Vasa and Library part of the area.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109846838/baked-potatoe-rock",
+        "https://www.mountainproject.com/area/106992182/descanso-boulders"
+      ]
+    }
+  },
+  "ca_feather_peak": {
+    "_expect": {
+      "name": "Feather Peak",
+      "region": "California"
+    },
+    "blurb": "Feather Peak is a 13,240-foot summit in the John Muir Wilderness of the Sierra Nevada, west of Royce and Merriam Peaks and reached from the Pine Creek side near the Royce Lakes. There are five routes. Four are alpine, running from a class 3 slope and a class 4 line to a low fifth-class route and one at 5.9, and one is an ice and snow couloir of about 700 feet rated WI2, which tops out on a short stretch of rock. A northeast face route gives the technical rock climbing.",
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/show/mountain_link.pl/mountain_id/1325",
+        "https://mountainproject.com/area/110819764/07-humphreys-basin-pine-creek-granite-park"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_east_face_center": "No page about this crag: parent East Face (Snowshed Wall, Donner Summit) lists only Upper Slabs, Brain Block, East Face Main and Cannibals Gully, none called Center; East Face Main's coordinates (39.316,-120.318) are not the input's; the 'East Face Center' route page found is a Colorado route on Lone Eagle Peak."
+  },
+  "_conflicts": {
+    "ca_bonstorius": "Stored route count is 5 (two V5s) but the crag's own page lists 4 problems (Air Drum V1, Air Guitar V1, Bonstorius V4, Megashear V5): https://www.mountainproject.com/area/120018500/bonstorius"
+  }
+}

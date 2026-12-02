@@ -1,39 +1,87 @@
 {
- "ca_arena_the_3": {
-  "_expect": {"name": "Arena, The", "region": "California"},
-  "blurb": "The Arena is the biggest of the three sub-areas in Deep Creek Crags, a string of cliffs along the Truckee River Canyon near Lake Tahoe. The wall is about 70 feet tall and faces south, so it catches plenty of sun. Seven routes, four of them sport and three trad, run from roughly 5.7 up to 5.10, with the harder ones clustered on the sport lines. The crags here see far less traffic than their quality deserves, so you may well have the place to yourself. Directions to the trailhead are described as so-so, so read them before you drive up.",
-  "review": {"sources": ["https://mountainproject.com/area/108174443/the-arena", "https://www.mountainproject.com/area/108174436/deep-creek-crags"]}
- },
- "ca_waterway_caves": {
-  "_expect": {"name": "Waterway Caves", "region": "California"},
-  "blurb": "Waterway Caves is a pocket of boulders in the Labyrinth, the maze-like boulder field near Columbia College in the Sierra foothills. It sits between Waterway East and Waterway West and can be reached from either the state park side or the college side, following cairns through the boulders. Seven problems, a good deal harder than most of the nearby easy areas, run from about V2 up to V7 or V8, with a few V5 and V6 testpieces in the middle. Expect a maze of waterways and dry ponds, and route-finding can be tricky, so a map helps.",
-  "review": {"sources": ["https://www.mountainproject.com/area/116253262/waterway-caves", "https://www.mountainproject.com/area/111525627/the-labyrinth"]}
- },
- "ca_african_roof": {
-  "_expect": {"name": "African Roof", "region": "California"},
-  "blurb": "African Roof is an amphitheater-shaped nook among the Diggins Boulders, part of the bouldering around Columbia in the Sierra foothills. The Diggins group is one of the easier spots to reach here: from the main lot you walk northeast past the Picnic Boulders and cross the road. Seven problems make this a friendly place for warming up or for newer boulderers, mostly V0 and V1 with a couple of V2s, one of which is a sloper exit with a serious landing. The namesake roof problem is among the most popular lines in this corner.",
-  "review": {"sources": ["https://www.mountainproject.com/area/116993265/african-roof", "https://www.mountainproject.com/area/111525507/diggins-boulders"]}
- },
- "ca_back_walls": {
-  "_expect": {"name": "Back Walls", "region": "California"},
-  "blurb": "Back Walls is a small bouldering zone at the rim behind the Action Figure alcove in Bishop's Happy Boulders. You follow the path uphill from the canyon, pass the cave on your left, and the walls stand in the open ground beyond. It holds seven problems, mostly V0 to V2 with one reaching V4, so it works as a gentle warm-up before the stiffer problems inside the cave. The area sits near 4,500 feet in the Eastern Sierra, and the Happy Boulders parking lot is the usual starting point.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106976522/back-walls", "https://www.mountainproject.com/area/106068446/action-figure-area"]}
- },
- "ca_buccaneer_boulder": {
-  "_expect": {"name": "Buccaneer Boulder", "region": "California"},
-  "blurb": "Buccaneer Boulder is a small brown crag on the Negropolis hillside in Joshua Tree's Quail Springs area, close to the road and fairly sheltered from wind. It is sunny, with a base made entirely of boulders, so it is a poor choice for small children. All seven routes are easy to moderate trad lines, from 5.2 up to 5.7, and every one can be top-roped by wrapping a boulder with an anchor rope. The walk is short, about 150 yards north from the pullout, ending in a scramble up through boulders.",
-  "review": {"sources": ["https://www.mountainproject.com/area/125595779/buccaneer-boulder", "https://www.mountainproject.com/area/105789303/negropolis-hillside"]}
- },
- "ca_lower_tier": {
-  "_expect": {"name": "Lower Tier", "region": "California"},
-  "blurb": "Lower Tier is the lowest band of cliffs in the pale rock of the Lee Vining Canyon narrows, on the Eastern Sierra side. It holds seven short, moderate climbs, mostly mixed lines in the M3 to M5 range, with one trad route and an easy fifth-class scramble. The approach is brief: head up and to the right from the creek. This is a modest winter outing for ice and mixed climbers and not a major cliff. The rock is mottled and ledgy.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107473505", "https://mountainproject.com/area/107473479/light-colored-cliffs?print=1"]}
- },
- "_skipped": {
-  "ca_night_patrol_boulder": "No fetched page about this boulder itself; Splash Zone page only lists it with a count and no description",
-  "ca_desert_splash_boulder": "No fetched page about this boulder itself; Splash Zone page only lists it with a count and no description"
- },
- "_conflicts": {
-  "ca_arena_the_3": "Stored rock andesite; page https://mountainproject.com/area/108174443/the-arena calls it tuff (volcanic). Not changed."
- }
+  "ca_arena_the_3": {
+    "_expect": {
+      "name": "Arena, The",
+      "region": "California"
+    },
+    "blurb": "The Arena is the biggest of the three sub-areas in Deep Creek Crags, a string of cliffs along the Truckee River Canyon near Lake Tahoe. The wall is about 70 feet tall and faces south, so it catches plenty of sun. Seven routes, four of them sport and three trad, run from roughly 5.7 up to 5.10, with the harder ones clustered on the sport lines.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/108174443/the-arena",
+        "https://www.mountainproject.com/area/108174436/deep-creek-crags"
+      ]
+    }
+  },
+  "ca_waterway_caves": {
+    "_expect": {
+      "name": "Waterway Caves",
+      "region": "California"
+    },
+    "blurb": "Waterway Caves is a pocket of boulders in the Labyrinth, the maze-like boulder field near Columbia College in the Sierra foothills. It sits between Waterway East and Waterway West and can be reached from either the state park side or the college side, following cairns through the boulders. Seven problems, a good deal harder than most of the nearby easy areas, run from about V2 up to V7 or V8, with a few V5 and V6 testpieces in the middle. Expect a maze of waterways and dry ponds, and route-finding can be tricky, so a map helps.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116253262/waterway-caves",
+        "https://www.mountainproject.com/area/111525627/the-labyrinth"
+      ]
+    }
+  },
+  "ca_african_roof": {
+    "_expect": {
+      "name": "African Roof",
+      "region": "California"
+    },
+    "blurb": "African Roof is an amphitheater-shaped nook among the Diggins Boulders, part of the bouldering around Columbia in the Sierra foothills. The Diggins group is one of the easier spots to reach here: from the main lot you walk northeast past the Picnic Boulders and cross the road. Seven problems make this a friendly place for warming up or for newer boulderers, mostly V0 and V1 with a couple of V2s, one of which is a sloper exit with a serious landing. The namesake roof problem is among the most popular lines in this corner.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116993265/african-roof",
+        "https://www.mountainproject.com/area/111525507/diggins-boulders"
+      ]
+    }
+  },
+  "ca_back_walls": {
+    "_expect": {
+      "name": "Back Walls",
+      "region": "California"
+    },
+    "blurb": "Back Walls is a small bouldering zone at the rim behind the Action Figure alcove in Bishop's Happy Boulders. You follow the path uphill from the canyon, pass the cave on your left, and the walls stand in the open ground beyond. It holds seven problems, mostly V0 to V2 with one reaching V4, so it works as a gentle warm-up before the stiffer problems inside the cave. The area sits near 4,500 feet in the Eastern Sierra, and the Happy Boulders parking lot is the usual starting point.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106976522/back-walls",
+        "https://www.mountainproject.com/area/106068446/action-figure-area"
+      ]
+    }
+  },
+  "ca_buccaneer_boulder": {
+    "_expect": {
+      "name": "Buccaneer Boulder",
+      "region": "California"
+    },
+    "blurb": "Buccaneer Boulder is a small brown crag on the Negropolis hillside in Joshua Tree's Quail Springs area, close to the road and fairly sheltered from wind. It is sunny, with a base made entirely of boulders, so it is a poor choice for small children. All seven routes are easy to moderate trad lines, from 5.2 up to 5.7, and every one can be top-roped by wrapping a boulder with an anchor rope. The walk is short, about 150 yards north from the pullout, ending in a scramble up through boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125595779/buccaneer-boulder",
+        "https://www.mountainproject.com/area/105789303/negropolis-hillside"
+      ]
+    }
+  },
+  "ca_lower_tier": {
+    "_expect": {
+      "name": "Lower Tier",
+      "region": "California"
+    },
+    "blurb": "Lower Tier is the lowest band of cliffs in the pale rock of the Lee Vining Canyon narrows, on the Eastern Sierra side. It holds seven short, moderate climbs, mostly mixed lines in the M3 to M5 range, with one trad route and an easy fifth-class scramble. The approach is brief: head up and to the right from the creek. This is a modest winter outing for ice and mixed climbers and not a major cliff. The rock is mottled and ledgy.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107473505",
+        "https://mountainproject.com/area/107473479/light-colored-cliffs?print=1"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_night_patrol_boulder": "No fetched page about this boulder itself; Splash Zone page only lists it with a count and no description",
+    "ca_desert_splash_boulder": "No fetched page about this boulder itself; Splash Zone page only lists it with a count and no description"
+  },
+  "_conflicts": {
+    "ca_arena_the_3": "Stored rock andesite; page https://mountainproject.com/area/108174443/the-arena calls it tuff (volcanic). Not changed."
+  }
 }

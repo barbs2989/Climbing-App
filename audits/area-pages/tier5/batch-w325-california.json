@@ -1,40 +1,96 @@
 {
- "ca_northeast_face": {
-  "_expect": { "name": "Northeast Face", "region": "California" },
-  "blurb": "Northeast Face is a small wall on the Granite Basin dome, a short way east of Sagehen Summit in the Eastern Sierra foothills at roughly 7,900 feet. It has six routes, split evenly between bolted sport lines and trad, running from an easy 5.8 up to the low 5.11 range, with most of the difficulty sitting around 5.10 and 5.11. The wall is a quick walk along the base of the dome, up and right of the East Face and East Tower, so it works as an add-on to a day on the main buttresses. Expect open high-desert surroundings rather than a shaded canyon setting.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105882397/northeast-face", "https://www.mountainproject.com/area/105881541/granite-basin"] }
- },
- "ca_lower_east_side_2": {
-  "_expect": { "name": "Lower East Side", "region": "California" },
-  "blurb": "Lower East Side is a bolted slab crag above Echo Lakes near Echo Summit, in the Lake Tahoe region at about 7,400 feet. It has six sport routes, all in the 5.9 to 5.10 range, several of them multi-pitch up to three pitches, which makes it a friendly place for climbers stepping up to longer routes. Most lines face east, so the wall catches sun from morning until early afternoon in the busy season, with some tree shade early on. Bring a 70 m rope and about a dozen quickdraws. The crag sits close to a neighboring upper section, and the two are easy to combine in one outing.",
-  "review": { "sources": ["https://www.mountainproject.com/area/119373430/lower-east-side", "https://www.mountainproject.com/area/119373118/flagpole-east-side"] }
- },
- "ca_jam_or_slam_rock_sw_face": {
-  "_expect": { "name": "Jam or Slam Rock (SW Face)", "region": "California" },
-  "blurb": "This is the southwest side of a small boulder-like rock in the Hidden Valley area of Joshua Tree National Park, at about 4,200 feet and close to the road. It holds six routes, three on trad gear and three set up as top-ropes, mostly 5.10 with a couple of harder lines reaching 5.11 and 5.12. The face is sunny and tucked out of the wind, so it is a good pick on a chilly day, while the opposite side of the rock is more exposed. The walk to the base takes only a few minutes, finishing with an easy scramble.",
-  "review": { "sources": ["https://www.mountainproject.com/area/110486959/jam-or-slam-rock-sw-face", "https://www.mountainproject.com/area/105721250/jam-or-slam-rock"] }
- },
- "ca_jester_boulder": {
-  "_expect": { "name": "Jester Boulder", "region": "California" },
-  "blurb": "Jester Boulder is one big, isolated block beside the Skyline Loop Trail in Box Springs Mountain Reserve, in the Pigeon Pass area above Riverside in the Inland Empire. It carries six problems, mostly on the easy and moderate side, from V0 up to V4, with a couple of them tall enough to feel serious. Because it sits right next to the trail it is simple to find, and the spot also makes a pleasant place to watch the sunset. It pairs well with the other scattered boulders along the same loop.",
-  "review": { "sources": ["https://www.mountainproject.com/area/123712189/jester-boulder", "https://www.mountainproject.com/area/123712137/skyline-loop-bouldering"] }
- },
- "ca_4_fiesta_boulders": {
-  "_expect": { "name": "Fiesta Boulders", "region": "California" },
-  "blurb": "Fiesta Boulders is a pair of boulders in Mill Creek Canyon in the San Bernardino Mountains, at about 3,250 feet. They hold six problems, mostly easy: three around V0, then one each near V3, V5 and V6, so beginners and strong boulderers both have something to try. The boulders lie a short hike upstream from the neighboring Burl Block, within a string of boulders that run along the creek corridor. Bring a pad, since landings are not described and the area is quiet.",
-  "review": { "sources": ["https://www.mountainproject.com/area/127240984/4-fiesta-boulders", "https://www.mountainproject.com/area/127176931/third-turnout"] }
- },
- "ca_narrows_left_2": {
-  "_expect": { "name": "Narrows - Left", "region": "California" },
-  "blurb": "Narrows - Left is a small, shady wall of good stone on the left side of the tightest stretch of Lee Vining Canyon, at about 8,000 feet in the Eastern Sierra. It is a winter venue with six routes: five ice lines from WI3 up to WI5, plus one harder mixed route. Walls here stay 35 meters or less, and the ice is fickle, sometimes failing to form for years, so conditions need checking. The granite is rough on picks. Reach it by the usual approach from the Poole Power Plant; a low fifth-class scramble on the far right gives a way to the top or back down.",
-  "review": { "sources": ["https://www.mountainproject.com/v/narrows---left/111378457", "https://mountainproject.com/area/109223681/lee-vining-canyon-tioga-road"] }
- },
- "ca_mantel_boulder_2": {
-  "_expect": { "name": "Mantel Boulder", "region": "California" },
-  "blurb": "Mantel Boulder is a single block in the Puppy Boulders cluster beside the river in Tuolumne Meadows, at about 8,500 feet in Yosemite National Park. It has six problems with a hard spread, from a V3 up to a couple of V11s, so it is mostly for strong boulderers. The block is undercut on nearly every side, which leaves no easy options, and even the moderate line feels stiff for its grade. It sits behind a neighboring boulder and shares a popular zone where you will rarely be alone. Bring plenty of pads, since some of the problems are tall.",
-  "review": { "sources": ["https://mountainproject.com/area/107694615/mantel-boulder", "https://www.mountainproject.com/v/107694599"] }
- },
- "_skipped": {
-  "ca_peeler_puddle_wall": "no page found for this crag or Robinson Creek Crags after several searches"
- }
+  "ca_northeast_face": {
+    "_expect": {
+      "name": "Northeast Face",
+      "region": "California"
+    },
+    "blurb": "Northeast Face is a small wall on the Granite Basin dome, a short way east of Sagehen Summit in the Eastern Sierra foothills at roughly 7,900 feet. It has six routes, split evenly between bolted sport lines and trad, running from an easy 5.8 up to the low 5.11 range, with most of the difficulty sitting around 5.10 and 5.11. The wall is a quick walk along the base of the dome, up and right of the East Face and East Tower, so it works as an add-on to a day on the main buttresses. Expect open high-desert surroundings rather than a shaded canyon setting.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105882397/northeast-face",
+        "https://www.mountainproject.com/area/105881541/granite-basin"
+      ]
+    }
+  },
+  "ca_lower_east_side_2": {
+    "_expect": {
+      "name": "Lower East Side",
+      "region": "California"
+    },
+    "blurb": "Lower East Side is a bolted slab crag above Echo Lakes near Echo Summit, in the Lake Tahoe region at about 7,400 feet. It has six sport routes, all in the 5.9 to 5.10 range, several of them multi-pitch up to three pitches, which makes it a friendly place for climbers stepping up to longer routes. Most lines face east, so the wall catches sun from morning until early afternoon in the busy season, with some tree shade early on. Bring a 70 m rope and about a dozen quickdraws. The crag sits close to a neighboring upper section, and the two are easy to combine in one outing.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119373430/lower-east-side",
+        "https://www.mountainproject.com/area/119373118/flagpole-east-side"
+      ]
+    }
+  },
+  "ca_jam_or_slam_rock_sw_face": {
+    "_expect": {
+      "name": "Jam or Slam Rock (SW Face)",
+      "region": "California"
+    },
+    "blurb": "This is the southwest side of a small boulder-like rock in the Hidden Valley area of Joshua Tree National Park, at about 4,200 feet and close to the road. It holds six routes, three on trad gear and three set up as top-ropes, mostly 5.10 with a couple of harder lines reaching 5.11 and 5.12. The face is sunny and tucked out of the wind, so it is a good pick on a chilly day, while the opposite side of the rock is more exposed. The walk to the base takes only a few minutes, finishing with an easy scramble.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110486959/jam-or-slam-rock-sw-face",
+        "https://www.mountainproject.com/area/105721250/jam-or-slam-rock"
+      ]
+    }
+  },
+  "ca_jester_boulder": {
+    "_expect": {
+      "name": "Jester Boulder",
+      "region": "California"
+    },
+    "blurb": "Jester Boulder is one big, isolated block beside the Skyline Loop Trail in Box Springs Mountain Reserve, in the Pigeon Pass area above Riverside in the Inland Empire. It carries six problems, mostly on the easy and moderate side, from V0 up to V4, with a couple of them tall enough to feel serious. Because it sits right next to the trail it is simple to find, and the spot also makes a pleasant place to watch the sunset. It pairs well with the other scattered boulders along the same loop.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123712189/jester-boulder",
+        "https://www.mountainproject.com/area/123712137/skyline-loop-bouldering"
+      ]
+    }
+  },
+  "ca_4_fiesta_boulders": {
+    "_expect": {
+      "name": "Fiesta Boulders",
+      "region": "California"
+    },
+    "blurb": "Fiesta Boulders is a pair of boulders in Mill Creek Canyon in the San Bernardino Mountains, at about 3,250 feet. They hold six problems, mostly easy: three around V0, then one each near V3, V5 and V6. The boulders lie a short hike upstream from the neighboring Burl Block, within a string of boulders that run along the creek corridor.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127240984/4-fiesta-boulders",
+        "https://www.mountainproject.com/area/127176931/third-turnout"
+      ]
+    }
+  },
+  "ca_narrows_left_2": {
+    "_expect": {
+      "name": "Narrows - Left",
+      "region": "California"
+    },
+    "blurb": "Narrows - Left is a small, shady wall of good stone on the left side of the tightest stretch of Lee Vining Canyon, at about 8,000 feet in the Eastern Sierra. It is a winter venue with six routes: five ice lines from WI3 up to WI5, plus one harder mixed route. Walls here stay 35 meters or less, and the ice is fickle, sometimes failing to form for years, so conditions need checking. The granite is rough on picks. Reach it by the usual approach from the Poole Power Plant; a low fifth-class scramble on the far right gives a way to the top or back down.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/narrows---left/111378457",
+        "https://mountainproject.com/area/109223681/lee-vining-canyon-tioga-road"
+      ]
+    }
+  },
+  "ca_mantel_boulder_2": {
+    "_expect": {
+      "name": "Mantel Boulder",
+      "region": "California"
+    },
+    "blurb": "Mantel Boulder is a single block in the Puppy Boulders cluster beside the river in Tuolumne Meadows, at about 8,500 feet in Yosemite National Park. It has six problems with a hard spread, from a V3 up to a couple of V11s, so it is mostly for strong boulderers. The block is undercut on nearly every side, which leaves no easy options, and even the moderate line feels stiff for its grade. It sits behind a neighboring boulder and shares a popular zone where you will rarely be alone. Bring plenty of pads, since some of the problems are tall.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/107694615/mantel-boulder",
+        "https://www.mountainproject.com/v/107694599"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_peeler_puddle_wall": "no page found for this crag or Robinson Creek Crags after several searches"
+  }
 }
