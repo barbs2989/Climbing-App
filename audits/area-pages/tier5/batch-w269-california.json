@@ -42,10 +42,47 @@
   }
  },
  "_skipped": {
-  "ca_red_rock": "no fetched page describes a Red Rock boulder area beyond a sub-area name and count on the Santa Barbara Bouldering parent page; only one page",
   "ca_beaver_boulder_3": "the only Beaver Boulder pages found are in the San Jacinto Mountains (different location); the Thurman Flat page does not list a Beaver Boulder",
-  "ca_castle_the": "the only page covering it is its parent The Crystals page; no second fetched page about The Castle itself",
-  "ca_approach_boulders_the": "no fetched page is about the Approach Boulders themselves; only parent-area pages that mention them",
   "ca_city_of_the_dead": "no page found that describes City of the Dead; only landmark mentions in unrelated pages"
+ },
+ "ca_red_rock": {
+  "_expect": {
+   "name": "Red Rock",
+   "region": "California"
+  },
+  "blurb": "Red Rock is a bouldering area strung along the Santa Ynez River in the mountains behind Santa Barbara, with seven problems. Most are easy to moderate, with a few in the low-to-middle range and one much harder line near the top of the scale. The first boulders sit only five to ten minutes up the trail from the trailhead, right beside the main swimming spot. Early in the season the way in involves five or six river crossings, and on hot summer weekends the place fills with swimmers and sunbathers rather than climbers, though it can offer relief from the heat. Bring a pad and expect a social scene.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105948389/red-rock",
+    "https://www.mountainproject.com/area/107177064/santa-barbara-bouldering"
+   ]
+  }
+ },
+ "ca_castle_the": {
+  "_expect": {
+   "name": "Castle, The",
+   "region": "California"
+  },
+  "blurb": "The Castle is the biggest block in the Crystals bouldering area, a short walk west of Camp 4 in Yosemite Valley and close to the road. It has seven problems. The face along the trail has a couple of very tall, very hard highball lines, and the ground there can be flooded at times. The back of the block, studded with embedded quartz crystals, holds the friendlier problems, mostly in the V2 to V4 range. It makes a quieter alternative to the busy Camp 4 circuit.",
+  "approach": "From the west end of Camp 4, take the trail west from the south side of the search and rescue area for roughly 500 feet; the boulders come soon after the trail curves right.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113075781/the-castle",
+    "https://www.mountainproject.com/area/107944694/the-crystals"
+   ]
+  }
+ },
+ "ca_approach_boulders_the": {
+  "_expect": {
+   "name": "Approach Boulders, The",
+   "region": "California"
+  },
+  "blurb": "The Approach Boulders are a handful of blocks on the trail into the Labyrinth, the dense maze of bouldering near Columbia in the Sierra foothills. Seven problems sit in a tight band, all moderate to fairly stiff, around V3 to V4. They are worth a stop on the way in or out of the main area, or as a warm-up. The old hydraulic mining left exposed marble and limestone here. Poison oak and rattlesnakes are part of the scene in warm months, so watch where you put the pad.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111528801/the-approach-boulders",
+    "https://www.mountainproject.com/area/109980905"
+   ]
+  }
  }
 }
