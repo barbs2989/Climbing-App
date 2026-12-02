@@ -1,0 +1,110 @@
+{
+  "ma_lawnmower_wall": {
+    "_expect": {
+      "name": "Lawnmower Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Lawnmower Wall is in the Far North section of Douglas State Forest in south-central Massachusetts. It has eight routes, graded from 5.6 to 5.10. The routes reach just under 35 feet. A walk of roughly six minutes along the Mid State Trail from the parking area, then a short cut off the trail toward a rocky band, brings you to the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123860073/lawnmower-wall",
+        "https://www.mountainproject.com/area/123859998/toprope-walls"
+      ]
+    }
+  },
+  "ma_petroleum_base_buttress": {
+    "_expect": {
+      "name": "Petroleum Base Buttress",
+      "region": "Massachusetts"
+    },
+    "blurb": "Petroleum Base Buttress is a crag in Den Rock Park in Lawrence, in the northeast corner of Massachusetts. It is about 25 feet high and faces east. There are eight routes, from 5.5 up to a single 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105908187/petroleum-base-buttress",
+        "https://www.mountainproject.com/area/105908171/den-rock-park"
+      ]
+    }
+  },
+  "ma_the_beech": {
+    "_expect": {
+      "name": "The Beech",
+      "region": "Massachusetts"
+    },
+    "blurb": "The Beech is a cliff at the south end of Hanging Mountain in Sandisfield, western Massachusetts. It has eight routes, ranging from 5.6 to 5.11. To reach it, take the trail from the lot to the cliff, then follow the base of the cliff to the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124739424/the-beech",
+        "https://www.mountainproject.com/area/121393840/hanging-mountain"
+      ]
+    }
+  },
+  "ma_4_the_buttress": {
+    "_expect": {
+      "name": "The Buttress",
+      "region": "Massachusetts"
+    },
+    "blurb": "The Buttress is on Crow Hill in Leominster State Forest, in central Massachusetts. It has seven routes between 5.6 and 5.11. From the gravel parking lot, follow the trail up to the cliff, then walk right along its base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105907631/the-buttress",
+        "https://www.mountainproject.com/area/105905492/crow-hill"
+      ]
+    }
+  },
+  "ma_mbta_boulders": {
+    "_expect": {
+      "name": "MBTA Boulders",
+      "region": "Massachusetts"
+    },
+    "blurb": "MBTA Boulders is a small cluster of boulders in Dogtown, on Cape Ann in the Gloucester and Rockport area of Massachusetts. It has seven problems, from V3 to V5. From the Babson Museum parking, cross the tracks and follow the Tarr trail for about eight minutes, then look uphill to the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118084192/mbta-boulders",
+        "https://www.mountainproject.com/area/108092178/dogtown"
+      ]
+    }
+  },
+  "ma_sholan_farms": {
+    "_expect": {
+      "name": "Sholan Farms",
+      "region": "Massachusetts"
+    },
+    "blurb": "Sholan Farms is in Leominster, central Massachusetts. It has seven climbs: four boulder problems and three roped routes, the roped ones between 5.6 and 5.11. The climbing is on a small cliff and a few scattered boulders, about a 20-minute hike from the main lot on Pleasant Street.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108175423/sholan-farms",
+        "https://www.mountainproject.com/area/108175250/crow-hill-and-leominster-area"
+      ]
+    }
+  },
+  "ma_1_pine_rock_main_wall": {
+    "_expect": {
+      "name": "Pine Rock Main Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Pine Rock Main Wall is a rock face about 25 feet tall in Sherrin Woods, in the Hyde Park neighborhood of Boston. It has seven climbs: four roped lines and three boulder problems. It can be seen from the Austin Street entrance.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118793624/pine-rock-main-wall",
+        "https://www.mountainproject.com/area/114970292/sherrin-woods"
+      ]
+    }
+  },
+  "ma_summit_boulder_2": {
+    "_expect": {
+      "name": "Summit Boulder 2",
+      "region": "Massachusetts"
+    },
+    "blurb": "Summit Boulder 2 is a boulder near the summit of Weetamoo in Lynn Woods, north of Boston. It has seven problems ranging from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113516437/summit-boulder-2",
+        "https://www.mountainproject.com/area/106911940/the-summit-crag"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ma_the_beech": "Stored rock is granite but https://www.mountainproject.com/area/124739424/the-beech says the rock is gneiss; left unchanged, no rock named in blurb."
+  }
+}
