@@ -1,31 +1,182 @@
 [
-{"id":"co_southeast_buttress_2","trailhead":"Roaring Fork Trailhead","waypoints":[
-{"type":"Trailhead","name":"Roaring Fork Trailhead","elev":8300,"distMi":0,"sources":["https://www.mountainproject.com/area/105746403","https://www.fs.usda.gov/r02/arp/recreation/trails/roaring-fork-trail"],"note":"MP names the Roaring Fork trail start; trailhead height from the Forest Service trail listing as read in a search summary"},
-{"type":"Water","name":"Stone Lake","elev":10643,"distMi":6.3,"sources":["https://www.fs.usda.gov/r02/arp/recreation/trails/roaring-fork-trail","https://www.mountainproject.com/route/105760785"],"note":"Forest Service trail #3 length one way 6.3 mi to Stone Lake; the route page says 6 miles or so from the car. The tower gully starts just before the lake; no separate published distance for the base"}],
-"unresolved":"No published distance for the base of the tower or its top; only the walk to Stone Lake."},
-{"id":"co_dog_star","trailhead":"Glacier Gorge Trailhead","waypoints":[
-{"type":"Trailhead","name":"Glacier Gorge Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105745588"],"note":"Same as round-2 routes on the neighbouring formations"},
-{"type":"Water","name":"Mills Lake","elev":null,"distMi":2.5,"sources":["https://www.nps.gov/thingstodo/romo_millslake.htm"],"note":"Repeated from round 2: NPS about 5 mi round trip, halved"},
-{"type":"Water","name":"The Loch","elev":null,"distMi":3.0,"sources":["https://www.nps.gov/thingstodo/romo_theloch.htm"],"note":"Fixed shared figure"}],
-"unresolved":"Black Lake is on the way but its figure is disputed, so left out. No published distance for the base of McHenry's northeast buttress."},
-{"id":"co_dream_of_babylon_burning","trailhead":"Glacier Gorge Trailhead","waypoints":[
-{"type":"Trailhead","name":"Glacier Gorge Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/route/113383530"],"note":"Route page says to approach via Glacier Gorge TH"},
-{"type":"Water","name":"Mills Lake","elev":null,"distMi":2.5,"sources":["https://www.nps.gov/thingstodo/romo_millslake.htm"],"note":"Repeated from round 2: NPS about 5 mi round trip, halved"},
-{"type":"Water","name":"The Loch","elev":null,"distMi":3.0,"sources":["https://www.nps.gov/thingstodo/romo_theloch.htm"],"note":"Fixed shared figure"}],
-"unresolved":"Black Lake (disputed) left out; no published distance for the East Buttress base."},
-{"id":"co_se_ridge","trailhead":"","waypoints":[],
-"unresolved":"Route page says it is reached from a bivy at Stoneman Pass, a different approach from Glacier Gorge, and no source states a distance to Stoneman Pass or the ridge."},
-{"id":"co_northwest_gully","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":null,"distMi":0,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"Repeated from round 2"},
-{"type":"Junction","name":"Boulder Field","elev":null,"distMi":5,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"Repeated from round 2"},
-{"type":"Junction","name":"The Keyhole","elev":null,"distMi":6,"sources":["https://www.nps.gov/romo/planyourvisit/upload/Longs-Peak_FAQs_PDF-Remediated-July-2025-2.pdf"],"note":"Repeated from round 2"},
-{"type":"Summit","name":"Longs Peak","elev":14259,"distMi":7.5,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm","https://www.mountainproject.com/route/105760698"],"note":"Repeated from round 2; the route page says it joins the Keyhole route near the top and finishes on the same summit"}],
-"unresolved":"No published distance for the start of the gully."},
-{"id":"co_north_face_of_west_trinity_peak","trailhead":"Molas Pass Trailhead","waypoints":[
-{"type":"Trailhead","name":"Molas Pass Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105746140"],"note":"Repeated from round 2"},
-{"type":"Junction","name":"Elk Park","elev":null,"distMi":4,"sources":["https://www.mountainproject.com/area/105746140"],"note":"Repeated from round 2"},
-{"type":"Water","name":"Large beaver pond on Elk Creek","elev":null,"distMi":8,"sources":["https://www.mountainproject.com/area/105746140"],"note":"Repeated from round 2; the West Trinity area page also gives the 8 mi approach from Molas Pass (https://www.mountainproject.com/area/106906574)"}],
-"unresolved":"No published distance for the base of the north face or the summit."},
-{"id":"co_cobra_head","trailhead":"","waypoints":[],
-"unresolved":"Wind Tower is reached by a hike south from a switchback on the Evans road; no page found states a distance. Only a whole-area 6 mi Scott Gomer approach appears, which is a different start and not for this wall."}
+ {
+  "id": "co_southeast_buttress_2",
+  "trailhead": "Roaring Fork Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Roaring Fork Trailhead",
+    "elev": 8300,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746403",
+     "https://www.fs.usda.gov/r02/arp/recreation/trails/roaring-fork-trail"
+    ],
+    "note": "MP names the Roaring Fork trail start; trailhead height from the Forest Service trail listing as read in a search summary"
+   },
+   {
+    "type": "Water",
+    "name": "Stone Lake",
+    "elev": 10643,
+    "distMi": 6.3,
+    "sources": [
+     "https://www.fs.usda.gov/r02/arp/recreation/trails/roaring-fork-trail",
+     "https://www.mountainproject.com/route/105760785"
+    ],
+    "note": "Forest Service trail #3 length one way 6.3 mi to Stone Lake; the route page says 6 miles or so from the car. The tower gully starts just before the lake; no separate published distance for the base"
+   }
+  ],
+  "unresolved": "No published distance for the base of the tower or its top; only the walk to Stone Lake."
+ },
+ {
+  "id": "co_dog_star",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745588"
+    ],
+    "note": "Same as round-2 routes on the neighbouring formations"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "elev": null,
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ],
+    "note": "Repeated from round 2: NPS about 5 mi round trip, halved"
+   }
+  ],
+  "unresolved": "Black Lake is on the way but its figure is disputed, so left out. No published distance for the base of McHenry's northeast buttress. Reviewer dropped The Loch: The Loch is on the Loch Vale branch; McHenrys Peak is reached up Glacier Gorge past Mills Lake."
+ },
+ {
+  "id": "co_dream_of_babylon_burning",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/113383530"
+    ],
+    "note": "Route page says to approach via Glacier Gorge TH"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "elev": null,
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ],
+    "note": "Repeated from round 2: NPS about 5 mi round trip, halved"
+   }
+  ],
+  "unresolved": "Black Lake (disputed) left out; no published distance for the East Buttress base. Reviewer dropped The Loch: The Loch is on the Loch Vale branch; McHenrys Peak is reached up Glacier Gorge past Mills Lake."
+ },
+ {
+  "id": "co_se_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Route page says it is reached from a bivy at Stoneman Pass, a different approach from Glacier Gorge, and no source states a distance to Stoneman Pass or the ridge."
+ },
+ {
+  "id": "co_northwest_gully",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "Boulder Field",
+    "elev": null,
+    "distMi": 5,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "The Keyhole",
+    "elev": null,
+    "distMi": 6,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/upload/Longs-Peak_FAQs_PDF-Remediated-July-2025-2.pdf"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Summit",
+    "name": "Longs Peak",
+    "elev": 14259,
+    "distMi": 7.5,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm",
+     "https://www.mountainproject.com/route/105760698"
+    ],
+    "note": "Repeated from round 2; the route page says it joins the Keyhole route near the top and finishes on the same summit"
+   }
+  ],
+  "unresolved": "No published distance for the start of the gully."
+ },
+ {
+  "id": "co_north_face_of_west_trinity_peak",
+  "trailhead": "Molas Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Molas Pass Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "Elk Park",
+    "elev": null,
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Water",
+    "name": "Large beaver pond on Elk Creek",
+    "elev": null,
+    "distMi": 8,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ],
+    "note": "Repeated from round 2; the West Trinity area page also gives the 8 mi approach from Molas Pass (https://www.mountainproject.com/area/106906574)"
+   }
+  ],
+  "unresolved": "No published distance for the base of the north face or the summit."
+ },
+ {
+  "id": "co_cobra_head",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Wind Tower is reached by a hike south from a switchback on the Evans road; no page found states a distance. Only a whole-area 6 mi Scott Gomer approach appears, which is a different start and not for this wall."
+ }
 ]

@@ -1,20 +1,127 @@
 [
-{"id":"wy_go_for_gary","trailhead":"","waypoints":[],"unresolved":"Rock Springs Buttress approach is published only as times (about 1.5-3 hours from the bottom, about 45-50 min down from the tram), no mileage found."},
-{"id":"wy_gray_wall","trailhead":"","waypoints":[],"unresolved":"Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."},
-{"id":"wy_munger_crack_and_friends_pitch","trailhead":"","waypoints":[],"unresolved":"Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."},
-{"id":"wy_school_route","trailhead":"","waypoints":[],"unresolved":"Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."},
-{"id":"wy_sky_lounge","trailhead":"","waypoints":[],"unresolved":"Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."},
-{"id":"wy_chouinard_frost_chimney","trailhead":"Lupine Meadows Trailhead","waypoints":[
-{"type":"Trailhead","name":"Lupine Meadows Trailhead","elev":null,"distMi":0,"sources":["https://www.nps.gov/thingstodo/amphitheaterlake.htm"],"note":"Repeated from round 2"},
-{"type":"Junction","name":"Garnet Canyon fork","elev":null,"distMi":3,"sources":["https://www.mountainproject.com/area/105803650"],"note":"Repeated from round 2: MP says about 3 miles"}],
-"unresolved":"No published distance for the north face base in Glacier Gulch or for the top. Surprise Lake and Amphitheater Lake (disputed) left out."},
-{"id":"wy_west_face_lewis_direen_variation","trailhead":"Lupine Meadows Trailhead","waypoints":[
-{"type":"Trailhead","name":"Lupine Meadows Trailhead","elev":null,"distMi":0,"sources":["https://www.nps.gov/thingstodo/amphitheaterlake.htm"],"note":"Repeated from round 2"},
-{"type":"Junction","name":"Garnet Canyon fork","elev":null,"distMi":3,"sources":["https://www.mountainproject.com/area/105803650"],"note":"Repeated from round 2: MP says about 3 miles"}],
-"unresolved":"No published distance for the base of the west face or for the top. Amphitheater Lake (disputed) left out."},
-{"id":"wy_south_couloir_to_east_ridge","trailhead":"Hanging Canyon trailhead (Jenny Lake West Shore Boat Dock)","waypoints":[
-{"type":"Trailhead","name":"Hanging Canyon trailhead (Jenny Lake West Shore Boat Dock)","elev":null,"distMi":0,"sources":["http://www.jacksonholewy.com/blog/hanging-canyon-to-lake-of-the-crags/"],"note":"Guide page starts the Hanging Canyon hike at the west shore dock reached by boat; the route page says the boat ride makes for an easier day"},
-{"type":"Water","name":"Lake of the Crags","elev":9565,"distMi":3.0,"sources":["http://www.jacksonholewy.com/blog/hanging-canyon-to-lake-of-the-crags/"],"note":"Guide page: about 6 mi round trip from the boat dock, halved; height from the same page; on a walk-in from String Lake parking the same page gives 8.5 mi round trip. Single source, under 10 mi one way"}],
-"unresolved":"No published distance for Mount St. John's summit or the couloir base. This route does not use the Garnet Canyon figures of the Grand Teton routes."},
-{"id":"ak_goldfinger","trailhead":"","waypoints":[],"unresolved":"Ruth Gorge glacier camp approach after a ski-plane landing; the area page gives no mileage and none found."}
+ {
+  "id": "wy_go_for_gary",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Rock Springs Buttress approach is published only as times (about 1.5-3 hours from the bottom, about 45-50 min down from the tram), no mileage found."
+ },
+ {
+  "id": "wy_gray_wall",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."
+ },
+ {
+  "id": "wy_munger_crack_and_friends_pitch",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."
+ },
+ {
+  "id": "wy_school_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."
+ },
+ {
+  "id": "wy_sky_lounge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Go, For Gary: only times published for Rock Springs Buttress, no mileage."
+ },
+ {
+  "id": "wy_chouinard_frost_chimney",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/amphitheaterlake.htm"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "Garnet Canyon fork",
+    "elev": null,
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105803650"
+    ],
+    "note": "Repeated from round 2: MP says about 3 miles"
+   }
+  ],
+  "unresolved": "No published distance for the north face base in Glacier Gulch or for the top. Surprise Lake and Amphitheater Lake (disputed) left out."
+ },
+ {
+  "id": "wy_west_face_lewis_direen_variation",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/amphitheaterlake.htm"
+    ],
+    "note": "Repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "Garnet Canyon fork",
+    "elev": null,
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105803650"
+    ],
+    "note": "Repeated from round 2: MP says about 3 miles"
+   }
+  ],
+  "unresolved": "No published distance for the base of the west face or for the top. Amphitheater Lake (disputed) left out."
+ },
+ {
+  "id": "wy_south_couloir_to_east_ridge",
+  "trailhead": "Hanging Canyon trailhead (Jenny Lake West Shore Boat Dock)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Jenny Lake parking",
+    "distMi": 0,
+    "sources": [
+     "https://summitpost.org/the-jaw/635109"
+    ],
+    "note": "reviewer: same start as the round-2 Hanging Canyon routes"
+   },
+   {
+    "type": "Junction",
+    "name": "Jenny Lake west shore boat dock",
+    "distMi": 2,
+    "sources": [
+     "https://summitpost.org/the-jaw/635109"
+    ],
+    "note": "reviewer: round-2 figure, 2 mi from South Jenny parking"
+   },
+   {
+    "type": "Water",
+    "name": "Lake of the Crags",
+    "elev": 9565,
+    "distMi": 5.0,
+    "sources": [
+     "http://www.jacksonholewy.com/blog/hanging-canyon-to-lake-of-the-crags/"
+    ],
+    "note": "Guide page: about 6 mi round trip from the boat dock, halved; height from the same page; on a walk-in from String Lake parking the same page gives 8.5 mi round trip. Single source, under 10 mi one way | reviewer: +2 mi for the walk to the dock"
+   }
+  ],
+  "unresolved": "No published distance for Mount St. John's summit or the couloir base. This route does not use the Garnet Canyon figures of the Grand Teton routes."
+ },
+ {
+  "id": "ak_goldfinger",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Ruth Gorge glacier camp approach after a ski-plane landing; the area page gives no mileage and none found."
+ }
 ]
