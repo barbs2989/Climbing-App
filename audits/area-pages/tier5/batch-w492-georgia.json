@@ -1,32 +1,72 @@
 {
- "ga_the_salty_spitoon": {
-  "_expect": { "name": "The Salty Spitoon", "region": "Georgia" },
-  "blurb": "The Salty Spitoon is a single boulder on Pine Mountain, near Cartersville, and it is the first sizable block hikers meet on the boulder trail, a short way past the Weenie Hut Jr's blocks. It stands about twelve feet tall and runs roughly thirty feet from end to end, leaning out only slightly. The east side is much lower, so the western half holds most of the problems. There are five bouldering problems, mostly V1 with one V2 and one V3. A rocky drop-off lies about seven feet out from the base. Another boulder, the Jungle Boulder, sits a little farther down the same trail.",
-  "review": { "sources": ["https://www.mountainproject.com/area/126128788/the-salty-spitoon", "https://www.mountainproject.com/area/111837907/pine-mountain"] }
- },
- "ga_spielberg": {
-  "_expect": { "name": "Spielberg", "region": "Georgia" },
-  "blurb": "Spielberg is a small section of Arabia Mountain, east of Atlanta, made up of one short wall and a separate nearby boulder. There are five bouldering problems, all in the V0 to V1 range. The wall climbs are brief, and the hard part is how few good footholds there are. The area lies along the upper stretch of the Climber's Loop trail, between the Eastwood and Tarantino sections, around twenty-five minutes of walking from the south parking lot. The isolated boulder next to it is easy to spot and serves as a landmark when searching for the wall. Arabia Mountain is a bare granite dome with little tree cover.",
-  "review": { "sources": ["https://www.mountainproject.com/area/123873156/spielberg", "https://www.mountainproject.com/area/123872026/arabia-mountain"] }
- },
- "ga_little_sunset_wall": {
-  "_expect": { "name": "Little Sunset Wall", "region": "Georgia" },
-  "blurb": "Little Sunset Wall is one of the cliffs in the Turtle area of northeast Georgia, where traditional climbing is the norm. The face is recognizable by its corner features and a roof capping the wall. It has five trad routes, spread from the 5.10 range to 5.12, with two at 5.10, two at 5.11 and one at 5.12. The wall sits immediately to the right of the Warm Up Wall, and the Viewers Point wall is reached by scrambling up and right from beneath it.",
-  "review": { "sources": ["https://www.mountainproject.com/area/120129758/little-sunset-wall", "https://www.mountainproject.com/area/120015700/turtle"] }
- },
- "ga_lost_digits_area": {
-  "_expect": { "name": "Lost Digits Area", "region": "Georgia" },
-  "blurb": "Lost Digits Area is a single large boulder in the Boat Rock bouldering area near Atlanta. Its face is close to vertical, and a crack splits the rock. Marks left by old quarrying tools can still be seen along the top, and they explain a broken-off piece lying on the forest floor below. There are five problems, running from VB through V5 with about one at each grade. From the parking lot, the boulder sits behind the Kashmir Area and between the Firewoman and Dishes areas, right beside the main trail. The stone is granite.",
-  "review": { "sources": ["https://www.mountainproject.com/area/112774980/lost-digits-area", "https://www.mountainproject.com/area/106080767/boat-rock"] }
- },
- "ga_sandman_the": {
-  "_expect": { "name": "Sandman, The", "region": "Georgia" },
-  "blurb": "The Sandman is a large boulder feature at Island Ford, part of the Chattahoochee River National Recreation Area on the north side of Atlanta. Its problems are mostly overhanging or roofed. There are five, ranging from VB to V4, with two at V4. A creek runs through the area. From the river trail, a branch heads left just short of the first big creek crossing and drops down to it, while the rest of the Island Ford boulders lie further along the river.",
-  "review": { "sources": ["https://www.mountainproject.com/area/111303913/the-sandman", "https://www.mountainproject.com/area/111303901/island-ford"] }
- },
- "_skipped": {
-  "ga_clearcut_wall": "own page is only a parking/trail-directions note with no description of the crag (stub)",
-  "ga_leather_arete_area": "own page is a stub (empty description, only a one-line direction relative to Pope Face)",
-  "ga_pope_face_area": "own page is a stub (no description, no getting-there text)"
- }
+  "ga_the_salty_spitoon": {
+    "_expect": {
+      "name": "The Salty Spitoon",
+      "region": "Georgia"
+    },
+    "blurb": "The Salty Spitoon is a single boulder on Pine Mountain, near Cartersville, and it is the first sizable block hikers meet on the boulder trail, a short way past the Weenie Hut Jr's blocks. It stands about twelve feet tall and runs roughly thirty feet from end to end, leaning out only slightly. The east side is much lower, so the western half holds most of the problems. There are five bouldering problems, mostly V1 with one V2 and one V3. A rocky drop-off lies about seven feet out from the base. Another boulder, the Jungle Boulder, sits a little farther down the same trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126128788/the-salty-spitoon",
+        "https://www.mountainproject.com/area/111837907/pine-mountain"
+      ]
+    }
+  },
+  "ga_spielberg": {
+    "_expect": {
+      "name": "Spielberg",
+      "region": "Georgia"
+    },
+    "blurb": "Spielberg is a small section of Arabia Mountain, east of Atlanta, made up of one short wall and a separate nearby boulder. There are five bouldering problems, all in the V0 to V1 range. The area lies along the upper stretch of the Climber's Loop trail, between the Eastwood and Tarantino sections, around twenty-five minutes of walking from the south parking lot. The boulder next to it marks the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123873156/spielberg",
+        "https://www.mountainproject.com/area/123872026/arabia-mountain"
+      ]
+    }
+  },
+  "ga_little_sunset_wall": {
+    "_expect": {
+      "name": "Little Sunset Wall",
+      "region": "Georgia"
+    },
+    "blurb": "Little Sunset Wall is one of the cliffs in the Turtle area of northeast Georgia. The face has corner features and a roof capping the wall. It has five trad routes from 5.10 to 5.12, with two at 5.10, two at 5.11 and one at 5.12. The wall sits immediately to the right of the Warm Up Wall, and the Viewers Point wall is reached by scrambling up and right from beneath it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120129758/little-sunset-wall",
+        "https://www.mountainproject.com/area/120015700/turtle"
+      ]
+    }
+  },
+  "ga_lost_digits_area": {
+    "_expect": {
+      "name": "Lost Digits Area",
+      "region": "Georgia"
+    },
+    "blurb": "Lost Digits Area is a single large boulder in the Boat Rock bouldering area near Atlanta. Its face is close to vertical, and a crack splits the rock. Marks left by old quarrying tools can still be seen along the top, and a broken-off piece lies on the forest floor below. There are five problems, running from VB through V5 with about one at each grade. From the parking lot, the boulder sits behind the Kashmir Area and between the Firewoman and Dishes areas, right beside the main trail. The stone is granite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112774980/lost-digits-area",
+        "https://www.mountainproject.com/area/106080767/boat-rock"
+      ]
+    }
+  },
+  "ga_sandman_the": {
+    "_expect": {
+      "name": "Sandman, The",
+      "region": "Georgia"
+    },
+    "blurb": "The Sandman is a large boulder feature at Island Ford, part of the Chattahoochee River National Recreation Area on the north side of Atlanta. Its problems are mostly overhanging or roofed. There are five, ranging from VB to V4, with two at V4. A creek runs through the area. From the river trail, a branch heads left just short of the first big creek crossing and drops down to it, while the rest of the Island Ford boulders lie further along the river.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111303913/the-sandman",
+        "https://www.mountainproject.com/area/111303901/island-ford"
+      ]
+    }
+  },
+  "_skipped": {
+    "ga_clearcut_wall": "own page is only a parking/trail-directions note with no description of the crag (stub)",
+    "ga_leather_arete_area": "own page is a stub (empty description, only a one-line direction relative to Pope Face)",
+    "ga_pope_face_area": "own page is a stub (no description, no getting-there text)"
+  }
 }
