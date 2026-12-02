@@ -1,0 +1,33 @@
+{
+ "mn_the_school_room_aka_west_face": {
+  "_expect": {"name": "The School Room (aka West Face)", "region": "Minnesota"},
+  "blurb": "The School Room, also called the West Face, is a roped crag on Carlton Peak near Tofte, Minnesota. The rock is anorthosite. There are nine routes, with grades running up to about 5.10. A boardwalk trail of roughly half an hour climbs from the Britton Peak lot to the base.",
+  "parking_note": "Park at the Britton Peak lot, about 2.5 miles up Cook County Road 2 from Highway 61 at Tofte.",
+  "approach_min": 30,
+  "review": {"sources": ["https://www.mountainproject.com/area/105871284/the-school-room-aka-west-face", "https://www.mountainproject.com/area/105814854/carlton-peak"]}
+ },
+ "mn_king_of_queens_wall": {
+  "_expect": {"name": "King of Queens Wall", "region": "Minnesota"},
+  "blurb": "King of Queens Wall is a bouldering wall in the Spirit Mountain part of Duluth, Minnesota. There are nine problems, ranging from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126894599/king-of-queens-wall", "https://www.mountainproject.com/area/106734952/porcupine-crag"]}
+ },
+ "mn_bur_oak_trail": {
+  "_expect": {"name": "Bur Oak Trail Routes", "region": "Minnesota"},
+  "blurb": "These are boulders beside the marked Bur Oak Trail in Blue Mounds State Park, near Luverne in the southwest corner of Minnesota. They sit on the stretch connecting the park's interpretive center with the climbers' lot. There are nine routes and problems.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106763274/bur-oak-trail", "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"]}
+ },
+ "mn_east_end_the": {
+  "_expect": {"name": "East End, The", "region": "Minnesota"},
+  "blurb": "The East End is a section of He Mni Can-Barn Bluff, the bluff overlooking the Mississippi River at Red Wing, Minnesota. It has nine routes and problems: roped climbs from 5.7 to 5.11 and a single boulder problem.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105813072/the-east-end", "https://www.mountainproject.com/area/105812663/red-wing-aka-he-mni-can-barn-bluff"]}
+ },
+ "_skipped": {
+  "mn_square_block_buttress": "own page is a stub (one-line description, no usable facts)",
+  "mn_2_yellow_lichen_buttress": "own page is a stub (TBA)",
+  "mn_nordeast_bluff": "Ely's Peak access box: landowner problems at the parking",
+  "mn_upper_wall_2": "page (Piedmont roadside boulders > Upper Wall, Duluth) is ~14 miles from the input coordinates and lists 4 problems vs 9"
+ },
+ "_conflicts": {
+  "mn_east_end_the": "stored rock dolomite; parent Red Wing page says limestone (https://www.mountainproject.com/area/105812663/red-wing-aka-he-mni-can-barn-bluff)"
+ }
+}
