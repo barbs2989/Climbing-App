@@ -1,0 +1,73 @@
+{
+  "ca_quality_boulder": {
+    "_expect": {
+      "name": "Quality Boulder",
+      "region": "California"
+    },
+    "blurb": "A small boulder in the Pie Shop zone on the South Shore of Lake Tahoe, holding six problems. The face looks south, so it collects the sun. The grade spread is wide: a pair of V3s, a V4, then a few hard lines from V6 up into V9. It sits a short walk uphill from other boulders in the zone.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118108665/quality-boulder",
+        "https://www.mountainproject.com/area/119445828/pie-shop-bouldering"
+      ]
+    }
+  },
+  "ca_yabo_roof_area": {
+    "_expect": {
+      "name": "Yabo Roof Area",
+      "region": "California"
+    },
+    "blurb": "A cluster of boulders in Joshua Tree National Park, within the JBMF Boulders near Hidden Valley, that lean against one another to make a little alcove. There are six problems, from an easy V0 through a couple each of V3 and V4 up to one V6. The standout is a short but steep roof problem. It is the first boulder you reach when hiking in from the Hidden Valley campground side; the south side comes into view first, but the problems are on the north side, so walk around.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106040082/yabo-roof-area",
+        "https://www.mountainproject.com/area/105721447/jbmf-boulders"
+      ]
+    }
+  },
+  "ca_stoney_point_boulder": {
+    "_expect": {
+      "name": "Stoney Point Boulder",
+      "region": "California"
+    },
+    "blurb": "A single boulder in Joshua Tree National Park, in the Towers of Uncertainty zone off Geology Tour Road, between Two Bolt Rock and Demon Dome. It holds six problems and is mostly gentle: two at the easiest end of the scale, three V0s, and one V4 that stands out. That V4 begins in a shallow hueco, works up crimps and finishes on a slopey top-out, with a boulder behind the landing that needs padding.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120093962/stoney-point-boulder",
+        "https://www.mountainproject.com/route/120062505/stoney-point-simulator"
+      ]
+    }
+  },
+  "ca_relic_boulder": {
+    "_expect": {
+      "name": "Relic Boulder",
+      "region": "California"
+    },
+    "blurb": "A modest boulder in the Stonehenge Boulders of Joshua Tree National Park, with six problems, none harder than V3. You can spot it by a juggy crack that leans to the left; the climbing offers jug hauls, roof pulls and a slopey mantle or two. Grades run from V1 through V3 in pairs. It sits on a flat rock formation just east of Hoi Polloi Boulder, and you can also drop to it from the southeast of Maverick Boulder.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200494564/relic-boulder",
+        "https://www.mountainproject.com/area/106040729/stonehenge-boulders",
+        "https://www.mountainproject.com/route/200494708/tar-pit-pull"
+      ]
+    }
+  },
+  "ca_rollin_rock": {
+    "_expect": {
+      "name": "Rollin Rock",
+      "region": "California"
+    },
+    "blurb": "A small outcrop beside Highway 44 in the stretch between Shingletown and the Lassen Park entrance. It has six routes, nearly all top ropes, with one trad line; the grades run from the easy 5.5 range up to 5.10. Setting the ropes means scrambling up easy fifth-class ground. The walk to the base crosses manzanita brush.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110614678/rollin-rock",
+        "https://www.mountainproject.com/area/110614268/hwy-44"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_triple_crown_boulder": "own page has no description or directions; only the parent page adds anything, too thin to write",
+    "ca_teflon_boulder": "only Teflon page found is in Angeles NF, a different location from the Joshua Tree coordinates; no page about this crag",
+    "ca_sticky_green": "no fetched page about this crag itself; only route and parent pages"
+  }
+}

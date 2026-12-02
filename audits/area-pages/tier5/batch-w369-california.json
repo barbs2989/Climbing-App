@@ -1,0 +1,112 @@
+{
+  "ca_seitch_the": {
+    "_expect": {
+      "name": "Seitch, The",
+      "region": "California"
+    },
+    "blurb": "A tall formation tucked in the Wonderland of Rocks section of Joshua Tree National Park, past Brownie Girl Dome and Bobcat Rock. It stands well over a hundred feet. Six routes mix styles: four trad lines, one sport route and one top-rope. Grades start at 5.6, with a 5.9 and a 5.10 in the middle and three at 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106058711/the-seitch",
+        "https://www.mountainproject.com/route/106067999/gumjob"
+      ]
+    }
+  },
+  "ca_wilbur_s_tombstone": {
+    "_expect": {
+      "name": "Wilbur's Tombstone",
+      "region": "California"
+    },
+    "blurb": "A small free-standing block at the southern edge of the northern parking area in the Central Pinnacles of Holcomb Valley, in the mountains above Big Bear Lake at roughly 7,450 feet. The walk from the parking area is a few steps. Six routes, split evenly between sport and trad, run from 5.8 to the low 5.11 range. One face holds the gentler, slabby lines and the opposite face the harder ones.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105852328/wilburs-tombstone",
+        "https://www.mountainproject.com/area/105931166/central-pinnacles",
+        "https://www.mountainproject.com/route/105863343/rap-bolters-will-be-prosecuted"
+      ]
+    }
+  },
+  "ca_coyote_boulder": {
+    "_expect": {
+      "name": "Coyote Boulder",
+      "region": "California"
+    },
+    "blurb": "A triangular boulder beside the road in the west side of Coyote Rocks, on Turtle Mountain in the Doyle area of northeast California, at about 4,300 feet. Its main face is a slightly overhanging wall with a crack up the middle and a flat landing. Six problems range from V2 to V9: three in the easy-to-moderate V2 to V4 range and three much harder ones. The ground is sandy, and some holds may need brushing.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120276901/coyote-boulder",
+        "https://www.mountainproject.com/route/120277028/dog-days"
+      ]
+    }
+  },
+  "ca_two_bolt_rock": {
+    "_expect": {
+      "name": "Two Bolt Rock",
+      "region": "California"
+    },
+    "blurb": "A small east-facing crag in the Towers of Uncertainty group of Queen Valley, Joshua Tree National Park, about 4,260 feet up and a short way southeast of Demon Dome. Six short routes, mostly traditional with one top-rope, climb from 5.6 up to 5.11. Two climbs sit around 5.9. The routes are low in height.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105900817/two-bolt-rock",
+        "https://www.mountainproject.com/route/105931577/leather-community"
+      ]
+    }
+  },
+  "ca_satellite_boulder": {
+    "_expect": {
+      "name": "Satellite Boulder",
+      "region": "California"
+    },
+    "blurb": "A west-facing, medium-height boulder just south of the Planet X area in Joshua Tree National Park. The landing is good. Six problems cover V2 through V6: two at V2, then one each at V3, V4, V5 and V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107601452/satellite-boulder",
+        "https://www.mountainproject.com/route/108734013/satellite-boulder-right",
+        "https://www.mountainproject.com/area/105720894/planet-x-bouldering"
+      ]
+    }
+  },
+  "ca_pygmy_pillars": {
+    "_expect": {
+      "name": "Pygmy Pillars",
+      "region": "California"
+    },
+    "blurb": "A small trad crag of columnar pillars below the Columns of the Giants on the Sonora Pass Highway, near 6,200 feet. It faces north and stays shaded. Six routes run 5.6 to 5.9, with three at 5.7. Protection is all natural, with no bolts, so bring a full rack, and the way down is a walk-off on the climbers' right. The rock is a little dirty, and you take care at the top not to knock loose blocks onto others.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119242902/pygmy-pillars",
+        "https://www.mountainproject.com/area/107040562/columns-of-the-giants"
+      ]
+    }
+  },
+  "ca_saavy_dome": {
+    "_expect": {
+      "name": "Saavy Dome",
+      "region": "California"
+    },
+    "blurb": "A dark wall at the far end of Real Hidden Valley in Joshua Tree National Park, within the Land that Time Forgot. Despite the name it is more a wall than a dome. All six climbs are trad: two at 5.7, one at 5.8 and three at 5.10, one of the harder lines being run-out. It sits well beyond the main Real Hidden Valley formations, a walk of some minutes from the interpretive trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106120408/saavy-dome",
+        "https://www.mountainproject.com/route/125994374/7"
+      ]
+    }
+  },
+  "ca_tilt_o_meter_boulder": {
+    "_expect": {
+      "name": "Tilt-o-Meter Boulder",
+      "region": "California"
+    },
+    "blurb": "A small boulder in the Outback, the open valley north of Hidden Valley Campground in Joshua Tree National Park. The stone here is smooth and tan with dark patina patches. Six problems: four at V1, one at V2 and a single V4. It lies a short walk from the campground.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/classics/106130017/tilt-o-meter-boulder",
+        "https://www.mountainproject.com/area/105721542/outback-bouldering"
+      ]
+    }
+  },
+  "_conflicts": {
+    "ca_seitch_the": "Crag page puts it at 34.05293,-116.18672 (about 1 km west of input coordinates); same name and parent, written anyway: https://www.mountainproject.com/area/106058711/the-seitch",
+    "ca_pygmy_pillars": "Crag page calls the pillars basalt while stored rock and the parent page say andesite; blurb names no rock: https://www.mountainproject.com/area/119242902/pygmy-pillars vs https://www.mountainproject.com/area/107040562/columns-of-the-giants"
+  }
+}
