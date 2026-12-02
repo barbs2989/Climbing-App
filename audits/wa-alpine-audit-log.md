@@ -41530,3 +41530,61 @@ Checked but inconclusive, not flagged:
 skisickness.com, and the Forest Service alerts pages was blocked by this session's network
 allowlist again; all research used WebSearch's result summaries. Next batch continues
 id-ascending from `wa_mount_fricaba_standard` (pass 9).
+
+## Batch 602 (2026-12-02, pass 9)
+
+Checked `wa_mount_fury_east_direct_east_ridge` through `wa_mount_herman_standard_scramble`
+(id-ascending), 8 routes across Mount Fury (East and West Peaks), Mount Goode, Mount Hardy and
+Mount Herman.
+
+1 confirmed error fixed — SQL in `audits/sql/2026-12-02-batch-602.sql`:
+- `wa_mount_fury_east_direct_east_ridge` and `wa_mount_fury_east_southeast_glaciers` both stored
+  `high_point_ft` 8356, a 2022 theodolite-survey figure for East Fury that its own author's 2024
+  GPS resurvey (countryhighpoints.com) superseded after finding the 2022 figure's reference point
+  (Luna Peak) was assumed at the wrong elevation; the 2024 resurvey puts East Fury's rock summit
+  at 8321.5 ft, independently corroborated by ListsOfJohn's LiDAR figure of 8325 ft — both close
+  to this DB's own `areas.elevation_ft` for `wa_mount_fury_east` (8322) and its third route,
+  `wa_mount_fury_east_north_buttress` (already 8322, untouched). Corrected both outliers to 8322.
+- `wa_mount_fury_west_west_ridge` stored `high_point_ft` 8322 — the East Fury figure above, not
+  West Fury's own. Its sibling route `wa_mount_fury_east_mongo_ridge` and the `wa_mount_fury_west`
+  area row both already agree on 8303, matching the 2022 survey's West Fury figure (8305 ± 10 ft,
+  the only figure found specific to West Fury). Corrected to 8303.
+
+Flagged for human review (not SQL'd):
+- `wa_mount_fury_east_mongo_ridge` is a route-identity mismatch like `wa_mount_christie_west` in
+  batch 599: its id says "fury_east" but its `area_id` is `wa_mount_fury_west`, and every source
+  (Wayne Wallace's solo FA account, AAC, Alpinist, Mountain Project) places Mongo Ridge on West
+  Fury's southwest buttress, not East Fury. Left for `route-identity.md` resolution.
+- `wa_mount_fury_east_north_buttress`'s `fa` "Fred Beckey and Dan Davis, July 1962" could not be
+  corroborated by any source this run. The only Beckey/Davis 1962 first ascent found elsewhere is
+  of a different mountain entirely (Gannett Peak, Wyoming), which raises suspicion of a mix-up,
+  but no source surfaced a verified correct FA for this route to replace it with.
+
+Checked but inconclusive, not flagged:
+- `wa_mount_fury_east_direct_east_ridge`'s `fa` date — Anthony Mendoza's own account is internally
+  split between a 1975 climb with Alan Fries (which he separately calls the "Standard direct
+  route") and a September 1976 climb he calls the Direct East Ridge; whether these are the same
+  route climbed twice or two different lines isn't resolved by available sources.
+- `wa_mount_fury_east_southeast_glaciers`'s `fa` claims "first ascent of East Fury" by Keller and
+  the Fireys in 1960; a secondary, non-authoritative account (a SummitPost summit-register
+  comment) instead credits East Fury's actual first ascent to the Ptarmigan Climbing Club in the
+  1930s. Could be a first-ascent-of-this-route vs. first-ascent-of-the-peak conflation rather than
+  an error, not clear enough either way to fix.
+
+Verified clean:
+- `wa_mount_fury_east_mongo_ridge`'s FA attribution (Wayne Wallace, solo, August 2006 — the exact
+  day range is disputed across sources, but person/year/grade all agree) and `grade` "5.10"
+  (matches Wallace's own VI 5.10 rating; Beckey's later V downgrade is a commitment-grade
+  reassessment, not a technical-grade dispute).
+- `wa_mount_goode_northeast_buttress` `fa` "Fred Beckey and Tom Stewart, August 6, 1966" (matches
+  the Mountaineers, Mountain Project and SummitPost) and `high_point_ft` 9220 ft (matches the area
+  row, uncontradicted by any source found).
+- `wa_mount_hardy_snow_scramble`'s elevation (8099 ft) matches Wikipedia and ListsOfJohn's
+  LiDAR-based figure.
+- `wa_mount_herman_standard_scramble`'s elevation (6285 ft) matches the Mountaineers' own route
+  page; other sources range 6240–6286 ft, but none states 6285 ft is specifically wrong.
+
+1 confirmed error (3 UPDATEs), 2 flagged for human review, 4 clean. WebFetch to wikipedia.org,
+summitpost.org, countryhighpoints.com and cascadeclimbers.com was blocked by this session's
+network allowlist again; all research used WebSearch's result summaries. Next batch continues
+id-ascending from `wa_mount_herman_standard_scramble` (pass 9).
