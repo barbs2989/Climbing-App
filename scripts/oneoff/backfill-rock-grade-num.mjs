@@ -8,15 +8,23 @@
 //      with grade_system 'class' and a NULL number (~280 rows, 2026-11-26 static snapshot), so every Class range
 //      dropped them.
 //
-// Both numbers come from gradeNumFrom (lib/grade.js), the one parser — never a copy. Re-runnable: a row whose
-// stored value already equals the parser's is skipped. Writes are paced by patchRow (>= 1 s each) and re-read to
+// Both numbers come from gradeNumFrom (lib/grade.js), the one parser. Re-runnable: a row whose stored value already
+// equals the parser's is skipped, and a rock_grade_num the parser no longer finds (the 5.x was removed, or the row
+// turned 'yds') is cleared. Since 0555 a trigger derives both on every insert and grade edit, so this is only needed
+// to RECHECK the trigger against the JS parser (a dry run should plan nothing).
+// Since 0555 the rollback file restores grade_num only: the trigger recomputes rock_grade_num on any write, so a
+// restored value is overwritten by the parser's. A row where the JS parser and the trigger disagree makes patchRow's
+// read-back throw — that disagreement IS the finding (the twins drifted); fix the parser, not the row.
+// The rollback file goes to audits/ (resolved from this file, so any working directory works), as other rollbacks do. Writes are paced by patchRow (>= 1 s each) and re-read to
 // reconcile. A rollback file of every row it changes is written BEFORE the first write.
 //
 //   node scripts/oneoff/backfill-rock-grade-num.mjs          # dry run: counts + samples
 //   node scripts/oneoff/backfill-rock-grade-num.mjs --apply
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { selectAll, patchRow, requireServiceKey } from "../lib/supabase-env.mjs";
-import { gradeNumFrom } from "../../lib/grade.js";
+import { gradeNumFrom, classNumFrom } from "../../lib/grade.js";
 
 const APPLY = process.argv.includes("--apply");
 const DISCS = ["alpine", "mountaineering", "scrambling", "ice", "mixed", "aid"];
@@ -32,10 +40,10 @@ for (const r of rows) {
   if (r.grade_system !== "yds") {
     const t = [r.grade, r.rock_grade].find((x) => typeof x === "string" && /5\.\d/.test(x));
     const rk = t ? gradeNumFrom(t, "yds") : null;
-    if (rk != null && !same(rk, r.rock_grade_num)) patch.rock_grade_num = rk;
-  }
+    if (!same(rk, r.rock_grade_num)) patch.rock_grade_num = rk;
+  } else if (r.rock_grade_num != null) patch.rock_grade_num = null;
   if (r.grade_system === "class" && r.grade_num == null && typeof r.grade === "string") {
-    const n = gradeNumFrom(r.grade, "class");
+    const n = classNumFrom(r.grade);
     if (n != null) patch.grade_num = n;
   }
   if (Object.keys(patch).length) plan.push({ id: r.id, before: { rock_grade_num: r.rock_grade_num, grade_num: r.grade_num }, patch, grade: r.grade, rock_grade: r.rock_grade, discipline: r.discipline });
@@ -45,7 +53,7 @@ console.log(`plan: ${plan.length} rows (rock_grade_num ${nRock}, class grade_num
 for (const p of plan.slice(0, 15)) console.log("  ", p.id, p.discipline, JSON.stringify(p.grade), JSON.stringify(p.rock_grade), "->", JSON.stringify(p.patch));
 if (!APPLY) { console.log("dry run; --apply to write"); process.exit(0); }
 
-const rb = `scripts/rollback-rock-grade-num-${Date.now()}.json`;
+const rb = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "audits", `${new Date().toISOString().slice(0, 10)}-rock-grade-num-rollback-${Date.now()}.json`);
 fs.writeFileSync(rb, JSON.stringify(plan.map((p) => ({ id: p.id, restore: p.before })), null, 1));
 console.log(`rollback: ${rb}`);
 let done = 0;

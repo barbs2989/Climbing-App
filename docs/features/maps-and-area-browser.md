@@ -175,12 +175,21 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   would empty the owner's search). One range alone is the old rule exactly. Each range is its own chip.
   Scales per discipline (measured on the 2026-11-26 static snapshot): **mountaineering** Class · Snow · WI/AI · Commitment, NO 5.x
   (a roped rock grade makes a climb alpine; 0 of 419 rows carry one); **scrambling** Class only; **alpine** 5.x · Class · Snow ·
-  WI/AI · M · A/C · Commitment; **ice** WI/AI · M · 5.x · Snow; **mixed** M · 5.x · Snow; **aid** A/C · 5.x; rock disciplines 5.x, bouldering V.
+  WI/AI · M · A/C · Commitment; **ice** WI/AI · M · 5.x · Snow · Commitment; **mixed** M · 5.x · Snow; **aid** A/C · 5.x · Commitment;
+  **trad** 5.x · A/C · Commitment ("5.10 A2", "III 5.9"; 1,466 trad climbs carry an aid grade, 165 a commitment grade; added
+  2026-12-02 after a second research pass); sport and top rope 5.x, bouldering V. Left out on purpose: R/X (a protection suffix,
+  not a scale), the Alaska, French and Canadian grades (rarely written in North America), snow on scrambling (4 of 565 rows).
+  Every reader of a range checks its labels against `scaleOptions` — the options the select shows — so a Class 5 handed in by a
+  chart bar or the website's inline finder cannot sit in a mountaineering filter while its select reads *Any*. A typed
+  "mountaineering 5.6" searches alpine.
   The 5.x range reads `grade_num` on a 5.x row and **`rock_grade_num`** (new column, 0550) elsewhere: the free grade beside another
   headline ("5.7 WI3 Easy Snow", an aid route whose `rock_grade` is 5.8), filled by `scripts/oneoff/backfill-rock-grade-num.mjs`
   with `gradeNumFrom`, which also filled `grade_num` on ~280 Class rows that had none ("Class 2" scrambles every Class range dropped).
-  Re-run that script after importing ice, mixed, aid or alpine routes. Commitment reads `commitment_num(commitment)` (the roman numeral
-  the column opens with; "II-III" counts as III).
+  **Since 0555** a trigger (`routes_fill_grade_numbers`, with `yds_max_num` and `class_grade_num`, the SQL twins of `gradeNumFrom`)
+  derives both on every insert and grade edit, so an approved climb or a corrected grade is searchable at once; the script is now
+  only a parity recheck (its dry run should plan nothing). A state downloaded before 0550 has neither number, so `routeScaleNums`
+  reads them from the row's own grade text. Commitment reads `commitment_num(commitment)` (the roman numeral the column opens
+  with; a split "II-III" or "IV-III" counts at its higher numeral).
   The website header's typed search opens the finder through `jumpToFinderReq` with `initial` words and filters (there is no *Save search* any more; saved searches were removed 2026-11-05).
   **Since 0369 (2026-10-24)** it also filters by **Elevation gain** and **Round trip** (ranges), **Peak elevation** and
   **Prominence** (minimums), as AllTrails does gain and length and Peakbagger does elevation and prominence. Buckets are round

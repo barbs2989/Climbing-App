@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GRADE_SCALES, DISC_GRADE_SCALES } from "./RouteFinderPanel.tsx";
+import { scaleOptions, DISC_GRADE_SCALES } from "./RouteFinderPanel.tsx";
 import type { RouteFinderPanelFilters } from "./RouteFinderPanel.tsx";
 import { DISC_LABELS as DL } from "../../lib/discLabels";
 import { BTN_LG } from "../../lib/buttonStyles.js";
@@ -36,14 +36,14 @@ const dl = DL as Record<string, string>;
  */
 export default function RouteFinderInline({ discs, myGrades, onFind, C }: RouteFinderInlineProps) {
   const init = (disc: string): Picked => {
-    const sc = GRADE_SCALES[scaleFor(disc)] || [];
+    const sc = scaleOptions(scaleFor(disc), [disc]);
     const key = MY_GRADE_KEY[disc];
     const mine = key && myGrades ? myGrades[key] : null;
     return { disc, gLo: "", gHi: mine && sc.some(o => o[0] === mine) ? mine : "", sortBy: "lr" };
   };
   const [p, setP] = useState<Picked>(() => init(discs[0] || ""));
   const scale = scaleFor(p.disc);
-  const opts = GRADE_SCALES[scale] || [];
+  const opts = scaleOptions(scale, [p.disc]);
   const iLo = p.gLo ? opts.findIndex(o => o[0] === p.gLo) : -1, iHi = p.gHi ? opts.findIndex(o => o[0] === p.gHi) : -1;
   const selSt = (on: boolean) => ({ padding: "9px 10px", borderRadius: 10, border: "1px solid " + (on ? C.blue : C.field), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text, fontSize: 13.5, fontWeight: 700, minWidth: 0, width: "100%" });
   const lab = { display: "flex", flexDirection: "column" as const, gap: 5, fontSize: 11.5, color: C.textMuted, fontWeight: 700, minWidth: 0 };
