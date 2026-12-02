@@ -1,45 +1,88 @@
 {
- "id_mothership_sector": {
-  "_expect": { "name": "Mothership Sector", "region": "Idaho" },
-  "blurb": "Mothership Sector is the middle stretch of the Discovery Wall at the Fins in central Idaho, with the Martini and Jet A sectors on either side of it. All nine climbs are bolted sport routes, and every one is 5.12 or harder: five sit in the 5.12 range and four in the 5.13 range. There are no easier lines here. The Discovery Wall as a whole is the tallest face at the Fins and is reached by walking down from its parking lot.",
-  "review": { "sources": ["https://www.mountainproject.com/area/108134244/mothership-sector", "https://www.mountainproject.com/area/108134199/the-discovery-wall"] }
- },
- "id_practice_rock": {
-  "_expect": { "name": "Practice Rock", "region": "Idaho" },
-  "blurb": "Practice Rock is a small formation in City of Rocks in south Idaho, with its climbs on the west face. There are nine routes, five trad lines and four top-ropes, and they are short. Most are 5.7, with a couple at 5.9, one at 5.6 and one very easy line. The east face is where climbers walk up to set top-rope anchors and where the easiest way down is found.",
-  "aspect": "W",
-  "review": { "sources": ["https://www.mountainproject.com/area/105739792/practice-rock", "https://rakkup.com/guidebook/city-of-rocks-climbing/practice-rock/s13713"] }
- },
- "id_rail_yard_the": {
-  "_expect": { "name": "Rail Yard, The", "region": "Idaho" },
-  "blurb": "The Rail Yard is a small crag at Laclede in North Idaho, on the ground between the railway line and the Pend Oreille River, reached from the East Pull Out. There are nine routes, six sport and three trad. Grades run from 5.4 to 5.11, with the biggest group at 5.10. The lines range from vertical faces to overhanging ones, and trains pass close to the base.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106274138/the-rail-yard", "https://www.mountainproject.com/area/108610808/east-pull-out"] }
- },
- "id_steinfell_s_dome": {
-  "_expect": { "name": "Steinfell's Dome", "region": "Idaho" },
-  "blurb": "Steinfell's Dome is one of the larger formations in City of Rocks in south Idaho, with routes on its east, south and west faces. There are nine routes, six trad and three sport, and many of them are multi-pitch, running from a single pitch up to seven. Grades cluster at 5.8, with two at 5.6, one at 5.7 and one at 5.10. The stone is slabbier than most of the nearby formations but still has features to climb on.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105739629/steinfells-dome", "https://www.nps.gov/places/steinfells-dome-and-jacksons-thumb.htm"] }
- },
- "id_transformer_corridor": {
-  "_expect": { "name": "Transformer Corridor", "region": "Idaho" },
-  "blurb": "Transformer Corridor is a narrow corridor in the South Creek part of City of Rocks in south Idaho, just downstream of Bumblie Rock. Bumblie Rock forms one side and Transformer Rock the other, and most of the routes are on Transformer Rock. There are nine routes, six trad and three sport, with a heavy concentration at 5.10, two at 5.9 and one at 5.11. Most lines are around 75 to 110 feet and combine bolts with small gear, and several share a rappel.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105816754/transformer-corridor", "https://summitpost.org/transformer-corridor-5-9-5-11a/1024471"] }
- },
- "id_roof_boulders": {
-  "_expect": { "name": "Roof Boulders", "region": "Idaho" },
-  "blurb": "Roof Boulders is a cluster of boulders on Tubbs Hill, the lakeside hill in downtown Coeur d'Alene in North Idaho, found part way along the hill's fire road. There are nine problems, and the grades span V0 to V5: five in the V0 to V2 range and four from V3 to V5. Across Tubbs Hill most climbs have short approaches and good landings.",
-  "review": { "sources": ["https://www.mountainproject.com/area/122802876/roof-boulders", "https://mountainproject.com/area/120643768/tubbs-hill"] }
- },
- "id_south_side": {
-  "_expect": { "name": "South Side", "region": "Idaho" },
-  "blurb": "South Side is a roadside crag on the south side of Garden Creek Gap, a cut through the Bannock Range beside Arimo Road near Arimo in east Idaho. It has nine routes, mostly winter mixed and alpine-style lines, several of them six pitches long, plus two ice climbs and a single sport slab. Mixed grades run from M3 to M5, and the rock routes top out at 5.9. Many of the mixed lines can also be climbed as rock in the dry months.",
-  "review": { "sources": ["https://www.mountainproject.com/area/117720423/south-side", "https://www.mountainproject.com/area/106307085/garden-creek-gap"] }
- },
- "_skipped": {
-  "id_gallstone_the": "Its own page says the crag is on private property (recently opened to climbing); skipped per instruction."
- },
- "_conflicts": {
-  "id_steinfell_s_dome": "Stored rock is gneiss; https://www.mountainproject.com/area/105739629/steinfells-dome says granite (and the NPS page says a granite formation). Rock left unnamed.",
-  "id_south_side": "Stored rock is limestone; https://www.mountainproject.com/area/106307085/garden-creek-gap and https://summitpost.org/garden-creek-gap/348321 say quartzite. Rock left unnamed."
- }
+  "id_mothership_sector": {
+    "_expect": {
+      "name": "Mothership Sector",
+      "region": "Idaho"
+    },
+    "blurb": "Mothership Sector is the middle stretch of the Discovery Wall at the Fins in central Idaho, with the Martini and Jet A sectors on either side of it. All nine climbs are bolted sport routes, five in the 5.12 range and four in the 5.13 range. The Discovery Wall as a whole is the tallest face at the Fins and is reached by walking down from its parking lot.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108134244/mothership-sector",
+        "https://www.mountainproject.com/area/108134199/the-discovery-wall"
+      ]
+    }
+  },
+  "id_practice_rock": {
+    "_expect": {
+      "name": "Practice Rock",
+      "region": "Idaho"
+    },
+    "blurb": "Practice Rock is a small formation in City of Rocks in south Idaho, with its climbs on one face. There are nine routes, five trad lines and four top-ropes, and they are short. Most are 5.7, with a couple at 5.9, one at 5.6 and one easier line. The opposite side is the walk-up to the top-rope anchors and the way down.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105739792/practice-rock",
+        "https://rakkup.com/guidebook/city-of-rocks-climbing/practice-rock/s13713"
+      ]
+    }
+  },
+  "id_rail_yard_the": {
+    "_expect": {
+      "name": "Rail Yard, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Rail Yard is a small crag at Laclede in North Idaho, on the ground between the railway line and the Pend Oreille River, reached from the East Pull Out. There are nine routes, six sport and three trad. Grades run from 5.4 to 5.11, with the biggest group at 5.10. The lines range from vertical faces to overhanging ones, and trains pass close to the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106274138/the-rail-yard",
+        "https://www.mountainproject.com/area/108610808/east-pull-out"
+      ]
+    }
+  },
+  "id_steinfell_s_dome": {
+    "_expect": {
+      "name": "Steinfell's Dome",
+      "region": "Idaho"
+    },
+    "blurb": "Steinfell's Dome is one of the larger formations in City of Rocks in south Idaho, with routes on its east, south and west faces. There are nine routes, six trad and three sport, and many of them are multi-pitch, running from a single pitch up to seven. Grades cluster at 5.8, with two at 5.6, one at 5.7 and one at 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105739629/steinfells-dome",
+        "https://www.nps.gov/places/steinfells-dome-and-jacksons-thumb.htm"
+      ]
+    }
+  },
+  "id_roof_boulders": {
+    "_expect": {
+      "name": "Roof Boulders",
+      "region": "Idaho"
+    },
+    "blurb": "Roof Boulders is a cluster of boulders on Tubbs Hill, the lakeside hill in downtown Coeur d'Alene in North Idaho, found part way along the hill's fire road. There are nine problems, and the grades span V0 to V5: five in the V0 to V2 range and four from V3 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122802876/roof-boulders",
+        "https://mountainproject.com/area/120643768/tubbs-hill"
+      ]
+    }
+  },
+  "id_south_side": {
+    "_expect": {
+      "name": "South Side",
+      "region": "Idaho"
+    },
+    "blurb": "South Side is a roadside crag on the south side of Garden Creek Gap, a cut through the Bannock Range beside Arimo Road near Arimo in east Idaho. It has nine routes, mostly winter mixed and alpine-style lines, several of them six pitches long, plus two ice climbs and a single sport slab. Mixed grades run from M3 to M5, and the rock routes top out at 5.9. Many of the mixed lines can also be climbed as rock in the dry months.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117720423/south-side",
+        "https://www.mountainproject.com/area/106307085/garden-creek-gap"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_gallstone_the": "Its own page says the crag is on private property (recently opened to climbing); skipped per instruction.",
+    "id_transformer_corridor": "possible access loss (regain-access notice in search) - recheck"
+  },
+  "_conflicts": {
+    "id_steinfell_s_dome": "Stored rock is gneiss; https://www.mountainproject.com/area/105739629/steinfells-dome says granite (and the NPS page says a granite formation). Rock left unnamed.",
+    "id_south_side": "Stored rock is limestone; https://www.mountainproject.com/area/106307085/garden-creek-gap and https://summitpost.org/garden-creek-gap/348321 say quartzite. Rock left unnamed."
+  }
 }
