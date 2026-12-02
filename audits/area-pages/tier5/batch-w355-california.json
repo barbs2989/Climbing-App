@@ -1,0 +1,45 @@
+{
+ "ca_upper_dinosaur_rock_north_face": {
+  "_expect": { "name": "Upper Dinosaur Rock - North Face", "region": "California" },
+  "blurb": "The north face is the main wall of Upper Dinosaur Rock, a small outcrop in the San Bernardino Mountains near Running Springs and Keller Peak, at roughly 6,400 feet. It has six climbs: five trad lines, mostly cracks, plus one top-rope. Two sit at 5.9, three at 5.10, and a single hard line reaches 5.12. The formation is more broken and holds fewer lines than the bigger Lower Dinosaur Rock below it, and the stone is sharp enough that tape is worth bringing for the crack climbs. It faces north, so expect cool conditions. A good stop for a trad climber at the 5.9 to 5.10 level looking for a short session.",
+  "approach": "A short uphill walk of roughly 5 to 15 minutes, either from the base of Lower Dinosaur Rock or more directly from a spot on the road a bit beyond the second campsite.",
+  "review": { "sources": ["https://www.mountainproject.com/area/120680586/upper-dinosaur-rock-north-face", "https://www.mountainproject.com/area/106024282/upper-dinosaur-rock"] }
+ },
+ "ca_tower_one_area": {
+  "_expect": { "name": "Tower One Area", "region": "California" },
+  "blurb": "Tower One is a tall, tower-shaped formation on Mount Woodson in northern San Diego County, a granite area better known for its hundreds of boulders. The main face points south and is tucked out of sight from the road. Five of the six lines here are set up as top-ropes and one is a short trad climb, so bring a rack and some anchor material. Grades run from an easy 5.6 up to 5.12, with the bulk in the 5.10 to 5.11 range. It makes a decent outing for top-rope practice on short, steep granite close to the city.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105795933/tower-one-area", "https://www.mountainproject.com/area/105791148/mount-woodson"] }
+ },
+ "ca_heavy_metal_boulder": {
+  "_expect": { "name": "Heavy Metal Boulder", "region": "California" },
+  "blurb": "Heavy Metal Boulder is one of the bigger blocks in the small bouldering area beside Putah Creek, a short drive west of Winters in the Wine Country region. It carries six problems that run from very easy up to V5, including a couple of traverses, which makes it a reasonable stop for a mixed-ability group. The creek keeps things cooler in summer, but poison oak grows thickly between the road and the water, so watch where you step. It sits on the trail below the pullout, past a smaller boulder.",
+  "approach": "From the parking pullout, follow the main trail down and stay left on the climber's path instead of heading right toward the beach.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108765366/heavy-metal-boulder", "https://www.mountainproject.com/area/105795790/putah-creek"] }
+ },
+ "ca_1_spotlight_boulder": {
+  "_expect": { "name": "Spotlight Boulder", "region": "California" },
+  "blurb": "Spotlight Boulder is a roadside block in the Boxcar Woody group of the Nut Tree Boulders near Vacaville, in the Wine Country area northeast of the Bay. It has six problems: two at the very easy end, two around V1, and two traverses at V6. The routes are mostly variations on a few traverses, with a couple of short problems, but the quality is decent. A street lamp lights its longest side, so it works well for an evening session after work. The boulder stands just left of the road and takes only seconds to reach.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108013702/spotlight-boulder", "https://www.mountainproject.com/area/108012805/boxcar-woody-boulders"] }
+ },
+ "ca_nature_boulder": {
+  "_expect": { "name": "Nature Boulder", "region": "California" },
+  "blurb": "Nature Boulder is a low, easy-to-miss block among the Woodcrest Ridge Boulders, part of the Nut Tree area near Vacaville. Up close it shows steep, near-vertical faces with plenty of holds. It has six problems, nearly all at the easiest grades: four V0, then a V1 and a V2, with the V2 being a popular traverse. That suits beginners and anyone warming up before the harder blocks higher on the ridge. It is the first boulder on the left once you pass the cattle gate, just below the overhanging side of a bigger neighbor.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108022685/nature-boulder", "https://www.mountainproject.com/area/120301665/woodcrest-ridge-boulders"] }
+ },
+ "ca_therapy_boulder": {
+  "_expect": { "name": "Therapy Boulder", "region": "California" },
+  "blurb": "Therapy Boulder is a single block in the Sherwin Secrets zone above Mammoth Lakes in the Eastern Sierra, at about 7,900 feet. It holds six problems spread widely in difficulty: one V1, two V2, a V3, then a big step up to a V6 and a V8. The V6 is the standout, and the wall has some features uncommon for the Mammoth area. It is worth a visit for someone who wants a quiet spot away from the busier bouldering zones nearby, and the walk starts from the Sherwin Lakes trail.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112933599/therapy-boulder", "https://mountainproject.com/area/106020488/mammoth-lakes-bouldering"] }
+ },
+ "ca_black_tower": {
+  "_expect": { "name": "Black Tower", "region": "California" },
+  "blurb": "Black Tower is a remote rhyolite spire about 130 feet tall, set high in Kimball Canyon on the west side of Mt. St. Helena in the Wine Country region north of the Bay Area. Six lines are bolted or short, mostly sport: grades sit between 5.7 and 5.9, with one V2 boulder problem and a single trad line. The stone is grippy and heavily featured. Some routes finish on a true summit spire reached by the tall right-hand side of the face. It is a long, committed hike with an alpine feel, so carry plenty of water and a rope long enough for the rappel.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112453767/black-tower", "https://www.mountainproject.com/route/112453773/wingman"] }
+ },
+ "_skipped": {
+  "ca_snooze_rock": "No page found about the crag itself; only a one-line sub-area listing under Negropolis Hillside."
+ },
+ "_conflicts": {
+  "ca_therapy_boulder": "Stored rock is rhyolite but https://www.mountainproject.com/area/112933599/therapy-boulder describes it as granite (one page only; stored value left unchanged)."
+ }
+}
