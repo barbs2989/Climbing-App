@@ -31,6 +31,10 @@ its own (`lib/tripProfile.js`, `check:trip-profile` section 9).
 - A place shared by several routes gets ONE figure: Conrad Kain Hut 2.8 mi, Applebee 3.4, The Loch 3.0,
   Sky Pond 4.6 (`results4` notes carry "reviewer:" where a figure was aligned).
 - A figure that contradicts distances the route already stores is not applied (Fury, Booker).
+- A place whose sources disagree by more than ~5-10% is left out on EVERY route that passes it (Big Sandy
+  Lake, Jackass Pass, Black Lake, Amphitheater Lake, Sam Mack Meadow ...), as is a figure got by subtracting
+  totals, borrowed from another route, or read from "about N mi". Each dropped point is named in that
+  route's `unresolved`.
 
 ## To apply (from a worktree with .env/.env.local symlinked)
 ```bash

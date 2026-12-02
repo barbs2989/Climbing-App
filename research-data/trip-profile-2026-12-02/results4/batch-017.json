@@ -1,44 +1,230 @@
 [
-{"id":"wy_black_elk","trailhead":"Big Sandy Trailhead","waypoints":[
-{"type":"Trailhead","name":"Big Sandy Trailhead","elev":9085,"distMi":0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"elevation from the same guide"},
-{"type":"Water","name":"Big Sandy Lake","elev":9690,"distMi":4.9,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide 4.9 (southwest end); other pages say about 5 to 5.5"}
-],"unresolved":"No distance to Warbonnet's base or summit."},
-{"id":"wy_brown_cow","trailhead":"Big Sandy Trailhead","waypoints":[
-{"type":"Trailhead","name":"Big Sandy Trailhead","elev":9085,"distMi":0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"elevation from the same guide"},
-{"type":"Water","name":"Big Sandy Lake","elev":9690,"distMi":4.9,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide 4.9; others about 5 to 5.5"}
-],"unresolved":"No distance to Warbonnet's base or summit."},
-{"id":"wy_feather_buttress","trailhead":"Big Sandy Trailhead","waypoints":[
-{"type":"Trailhead","name":"Big Sandy Trailhead","elev":9085,"distMi":0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"elevation from the same guide"},
-{"type":"Water","name":"Big Sandy Lake","elev":9690,"distMi":4.9,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide 4.9; others about 5 to 5.5"}
-],"unresolved":"No distance to Warbonnet's base or summit."},
-{"id":"co_north_face_5","trailhead":"Monarch Lake Trailhead","waypoints":[
-{"type":"Trailhead","name":"Monarch Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/approach-trail/113553564/approach-to-lone-eagle-peak"],"note":"west-side approach; MP lists 7.8 mi to Crater Lake"},
-{"type":"Water","name":"Crater Lake","distMi":7.8,"sources":["https://www.mountainproject.com/approach-trail/113553564/approach-to-lone-eagle-peak"],"note":"MP approach page via search snippet; other guides say 7 to 8"}
-],"unresolved":"East-side approach via Long Lake and Pawnee Pass has no clean cumulative figure. Base is about 200 yards above Crater Lake per route text (not used)."},
-{"id":"ca_north_arete_left_start_variation","trailhead":"Lake George trailhead","waypoints":[
-{"type":"Trailhead","name":"Lake George trailhead","distMi":0,"sources":["https://summitpost.org/crystal-lake-from-lake-george/665280"],"note":"start of Crystal Lake trail"},
-{"type":"Water","name":"Crystal Lake","elev":9620,"distMi":1.5,"sources":["https://summitpost.org/crystal-lake-from-lake-george/665280"],"note":"round trip almost 3 mi, halved; elevation from a trail guide snippet"}
-],"unresolved":"Base of the Crag is about a quarter mile past the lake; no total stated."},
-{"id":"co_crack_of_delight","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS via snippet"},
-{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"NPS 4.2; MP area says 4.5"}
-],"unresolved":"No base distance beyond the lake."},
-{"id":"co_fields_chimney_summer","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS via snippet"},
-{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"NPS 4.2; MP area says 4.5"}
-],"unresolved":"No base distance beyond the lake."},
-{"id":"co_kor_s_door","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS via snippet"},
-{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"NPS 4.2; MP area says 4.5"}
-],"unresolved":"No base distance beyond the lake."},
-{"id":"co_north_chimney","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS via snippet"},
-{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"NPS 4.2; MP area says 4.5"}
-],"unresolved":"No base distance beyond the lake."},
-{"id":"co_stettner_s_ledges","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS via snippet"},
-{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"NPS 4.2; MP area says 4.5"}
-],"unresolved":"No base distance beyond the lake."},
-{"id":"ca_mendenhall_couloir_2","waypoints":[],"unresolved":"Only a total round trip of 7.9 mi from a trip report (a recording, not used); no stated one-way figure."},
-{"id":"ca_direct_north_buttress","waypoints":[],"unresolved":"Pine Creek approach to Royce Lakes has no stated cumulative distance; Pine Lake about 4.5 mi came from an unidentified snippet and was not used."}
+ {
+  "id": "wy_black_elk",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "elevation from the same guide"
+   }
+  ],
+  "unresolved": "No distance to Warbonnet's base or summit. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi."
+ },
+ {
+  "id": "wy_brown_cow",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "elevation from the same guide"
+   }
+  ],
+  "unresolved": "No distance to Warbonnet's base or summit. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi."
+ },
+ {
+  "id": "wy_feather_buttress",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "elevation from the same guide"
+   }
+  ],
+  "unresolved": "No distance to Warbonnet's base or summit. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi."
+ },
+ {
+  "id": "co_north_face_5",
+  "trailhead": "Monarch Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Monarch Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/approach-trail/113553564/approach-to-lone-eagle-peak"
+    ],
+    "note": "west-side approach; MP lists 7.8 mi to Crater Lake"
+   }
+  ],
+  "unresolved": "East-side approach via Long Lake and Pawnee Pass has no clean cumulative figure. Base is about 200 yards above Crater Lake per route text (not used). Reviewer dropped Crater Lake: 1.8 mi here vs about 1.5 on the route page."
+ },
+ {
+  "id": "ca_north_arete_left_start_variation",
+  "trailhead": "Lake George trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake George trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://summitpost.org/crystal-lake-from-lake-george/665280"
+    ],
+    "note": "start of Crystal Lake trail"
+   }
+  ],
+  "unresolved": "Base of the Crag is about a quarter mile past the lake; no total stated. Reviewer dropped Crystal Lake: sources disagree on the Crystal Lake distance."
+ },
+ {
+  "id": "co_crack_of_delight",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9400,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "NPS via snippet"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ],
+    "note": "NPS 4.2; MP area says 4.5"
+   }
+  ],
+  "unresolved": "No base distance beyond the lake."
+ },
+ {
+  "id": "co_fields_chimney_summer",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9400,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "NPS via snippet"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ],
+    "note": "NPS 4.2; MP area says 4.5"
+   }
+  ],
+  "unresolved": "No base distance beyond the lake."
+ },
+ {
+  "id": "co_kor_s_door",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9400,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "NPS via snippet"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ],
+    "note": "NPS 4.2; MP area says 4.5"
+   }
+  ],
+  "unresolved": "No base distance beyond the lake."
+ },
+ {
+  "id": "co_north_chimney",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9400,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "NPS via snippet"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ],
+    "note": "NPS 4.2; MP area says 4.5"
+   }
+  ],
+  "unresolved": "No base distance beyond the lake."
+ },
+ {
+  "id": "co_stettner_s_ledges",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9400,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "NPS via snippet"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ],
+    "note": "NPS 4.2; MP area says 4.5"
+   }
+  ],
+  "unresolved": "No base distance beyond the lake."
+ },
+ {
+  "id": "ca_mendenhall_couloir_2",
+  "waypoints": [],
+  "unresolved": "Only a total round trip of 7.9 mi from a trip report (a recording, not used); no stated one-way figure."
+ },
+ {
+  "id": "ca_direct_north_buttress",
+  "waypoints": [],
+  "unresolved": "Pine Creek approach to Royce Lakes has no stated cumulative distance; Pine Lake about 4.5 mi came from an unidentified snippet and was not used."
+ }
 ]

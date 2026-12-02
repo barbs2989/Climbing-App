@@ -1,24 +1,125 @@
 {
  "note": "Round 2 results reviewed and not applied. `match` is a substring of the route id; every waypoint of a matching route is refused.",
  "rejected": [
-  {"match": "wa_cashmere_mountain_northeast_ridge", "why": "8.5 mi is the standard Windy Pass route's figure, not this route's (rejected the same way in round 1)"},
-  {"match": "wa_booker_mountain_", "why": "distances measured from Colonial Creek, but the stored list has no trailhead and the route's own trailhead is not confirmed to be that one"},
-  {"match": "ca_astrohulk", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_beeline", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_blowhard", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_escape_from_poland", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_lenticular_gyrations", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_lost_in_the_sun", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_positive_vibrations", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_red_dihedral_aka_yggdrasil", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_solar_flare", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_sunspot_dihedral", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ca_tradewinds_2", "why": "base distance is one user-recorded GPS track's length, not a published figure"},
-  {"match": "ut_lowe_route_2", "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"},
-  {"match": "ut_out_of_the_question", "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"},
-  {"match": "ut_pete_s_staircase", "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"},
-  {"match": "ut_pika_paradise", "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"},
-  {"match": "wa_mount_fury_", "why": "Big Beaver Landing 7.3 mi contradicts the stored camps on both Fury routes (5.9 and 9 mi); the stored list needs a correction, not a fill"},
-  {"match": "ca_wind_shear", "why": "base distance is one user-recorded GPS track's length, not a published figure"}
+  {
+   "match": "wa_cashmere_mountain_northeast_ridge",
+   "why": "8.5 mi is the standard Windy Pass route's figure, not this route's (rejected the same way in round 1)"
+  },
+  {
+   "match": "wa_booker_mountain_",
+   "why": "distances measured from Colonial Creek, but the stored list has no trailhead and the route's own trailhead is not confirmed to be that one"
+  },
+  {
+   "match": "ca_astrohulk",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_beeline",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_blowhard",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_escape_from_poland",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_lenticular_gyrations",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_lost_in_the_sun",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_positive_vibrations",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_red_dihedral_aka_yggdrasil",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_solar_flare",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_sunspot_dihedral",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ca_tradewinds_2",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ut_lowe_route_2",
+   "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"
+  },
+  {
+   "match": "ut_out_of_the_question",
+   "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"
+  },
+  {
+   "match": "ut_pete_s_staircase",
+   "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"
+  },
+  {
+   "match": "ut_pika_paradise",
+   "why": "6 mi base is a rough reading of the whole cirque approach, not a stated distance"
+  },
+  {
+   "match": "wa_mount_fury_",
+   "why": "Big Beaver Landing 7.3 mi contradicts the stored camps on both Fury routes (5.9 and 9 mi); the stored list needs a correction, not a fill"
+  },
+  {
+   "match": "ca_wind_shear",
+   "why": "base distance is one user-recorded GPS track's length, not a published figure"
+  },
+  {
+   "match": "ut_beer_mule",
+   "why": "base distance from a page that names no start point; the trailhead was assumed"
+  },
+  {
+   "match": "ut_run_to_the_hills",
+   "why": "base distance from a page that names no start point; the trailhead was assumed"
+  },
+  {
+   "match": "ut_sun_steel",
+   "why": "base distance from a page that names no start point; the trailhead was assumed"
+  },
+  {
+   "match": "ut_up_the_irons",
+   "why": "base distance from a page that names no start point; the trailhead was assumed"
+  },
+  {
+   "match": "ut_where_vultures_dare",
+   "why": "base distance from a page that names no start point; the trailhead was assumed"
+  },
+  {
+   "match": "id_open_book",
+   "why": "Hell Roaring Lake figures conflict (1.7 / 2.25 / 2.7 mi)"
+  },
+  {
+   "match": "co_west_ridge_direct",
+   "why": "summit distance borrowed from the standard Little Bear route"
+  },
+  {
+   "match": "wy_north_ridge_6",
+   "why": "12 mi base is approximate"
+  },
+  {
+   "match": "co_standard_route_sunlight_spire",
+   "why": "Chicago Basin camp stated as 6.0 and 6.6 mi"
+  },
+  {
+   "match": "mt_original_route_aka_javaman",
+   "why": "lake distance is an \"about 3 mi\" reading"
+  },
+  {
+   "match": "mt_new_world_route",
+   "why": "lake distance is an \"about 3 mi\" reading"
+  }
  ]
 }

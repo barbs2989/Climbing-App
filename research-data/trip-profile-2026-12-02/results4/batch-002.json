@@ -1,65 +1,395 @@
 [
-{"id":"wy_driese_kehoe","trailhead":"Big Sandy Trailhead","waypoints":[
-{"type":"Trailhead","name":"Big Sandy Trailhead","elev":9085,"distMi":0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"hiking guide trailhead height"},
-{"type":"Water","name":"Big Sandy Lake","elev":9690,"distMi":4.9,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide mileage, southwest end of lake"},
-{"type":"Junction","name":"Jackass Pass","elev":10790,"distMi":8.2,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide mileage"},
-{"type":"Water","name":"Lonesome Lake","elev":10166,"distMi":9.0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt","https://www.theoutbound.com/wyoming/rock-climbing/climb-wolf-s-head"],"note":"guide 9.0 mi; second page says Wolf's Head is over 9 mi from the trailhead; MP area text says about 11 mi to the cirque, which disagrees"}
-],"unresolved":"No published distance from Lonesome Lake to the base of Wolfs Head or its summit."},
-{"id":"wy_east_ridge_9","trailhead":"Big Sandy Trailhead","waypoints":[
-{"type":"Trailhead","name":"Big Sandy Trailhead","elev":9085,"distMi":0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"hiking guide trailhead height"},
-{"type":"Water","name":"Big Sandy Lake","elev":9690,"distMi":4.9,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide mileage, southwest end of lake"},
-{"type":"Junction","name":"Jackass Pass","elev":10790,"distMi":8.2,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide mileage"},
-{"type":"Water","name":"Lonesome Lake","elev":10166,"distMi":9.0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt","https://www.theoutbound.com/wyoming/rock-climbing/climb-wolf-s-head"],"note":"guide 9.0 mi; second page says Wolf's Head is over 9 mi from the trailhead; MP area text says about 11 mi to the cirque, which disagrees"}
-],"unresolved":"No published distance from Lonesome Lake to the base of Wolfs Head or its summit."},
-{"id":"wy_south_face_right","trailhead":"Big Sandy Trailhead","waypoints":[
-{"type":"Trailhead","name":"Big Sandy Trailhead","elev":9085,"distMi":0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"hiking guide trailhead height"},
-{"type":"Water","name":"Big Sandy Lake","elev":9690,"distMi":4.9,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide mileage, southwest end of lake"},
-{"type":"Junction","name":"Jackass Pass","elev":10790,"distMi":8.2,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"],"note":"guide mileage"},
-{"type":"Water","name":"Lonesome Lake","elev":10166,"distMi":9.0,"sources":["https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt","https://www.theoutbound.com/wyoming/rock-climbing/climb-wolf-s-head"],"note":"guide 9.0 mi; second page says Wolf's Head is over 9 mi from the trailhead; MP area text says about 11 mi to the cirque, which disagrees"}
-],"unresolved":"No published distance from Lonesome Lake to the base of Wolfs Head or its summit."},
-{"id":"co_ariana","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_black_dagger","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_casual_route","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_curving_vine","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_d7","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_forrest_finish","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_hearts_and_arrows","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_pervertical_sanctuary","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."},
-{"id":"co_yellow_wall","trailhead":"Longs Peak Trailhead","waypoints":[
-{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9405,"distMi":0,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide trailhead height"},
-{"type":"Junction","name":"Chasm Lake Trail junction","elev":11540,"distMi":3.4,"sources":["https://www.rockymountainhikingtrails.com/chasm-lake.htm"],"note":"guide figure, one source"},
-{"type":"Water","name":"Chasm Lake","elev":11760,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"],"note":"NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"}
-],"unresolved":"No published distance to the base of the Diamond or the top of Longs Peak."}
+ {
+  "id": "wy_driese_kehoe",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "hiking guide trailhead height"
+   }
+  ],
+  "unresolved": "No published distance from Lonesome Lake to the base of Wolfs Head or its summit. Reviewer dropped Jackass Pass: 8.2 mi in one table vs about 7 on another page. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped Lonesome Lake: derived by subtracting legs."
+ },
+ {
+  "id": "wy_east_ridge_9",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "hiking guide trailhead height"
+   }
+  ],
+  "unresolved": "No published distance from Lonesome Lake to the base of Wolfs Head or its summit. Reviewer dropped Jackass Pass: 8.2 mi in one table vs about 7 on another page. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped Lonesome Lake: derived by subtracting legs."
+ },
+ {
+  "id": "wy_south_face_right",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "elev": 9085,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/wy/wy_ww/big_sandy/bigsandy_ct_rt"
+    ],
+    "note": "hiking guide trailhead height"
+   }
+  ],
+  "unresolved": "No published distance from Lonesome Lake to the base of Wolfs Head or its summit. Reviewer dropped Jackass Pass: 8.2 mi in one table vs about 7 on another page. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped Lonesome Lake: derived by subtracting legs."
+ },
+ {
+  "id": "co_ariana",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_black_dagger",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_casual_route",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_curving_vine",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_d7",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_forrest_finish",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_hearts_and_arrows",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_pervertical_sanctuary",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ },
+ {
+  "id": "co_yellow_wall",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": 9405,
+    "distMi": 0,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "Chasm Lake Trail junction",
+    "elev": 11540,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.rockymountainhikingtrails.com/chasm-lake.htm"
+    ],
+    "note": "guide figure, one source"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": 11760,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.cmc.org/education-adventure/trips/routes-places/rmnp-chasm-lake"
+    ],
+    "note": "NPS 4.2 mi one way (search snippet; older NPS guide says 4.3); height from CMC, other pages say 11,803"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Diamond or the top of Longs Peak."
+ }
 ]
