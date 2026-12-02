@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ma_moss_boss_chip_off": {
-    "_expect": {
-      "name": "Moss Boss & Chip Off",
-      "region": "Massachusetts"
-    },
-    "blurb": "Moss Boss & Chip Off is a pair of boulders in the Neverland area of Montague. There are seven problems, from V0 to V3.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/110508278/moss-boss-chip-off",
-        "https://www.mountainproject.com/area/110507639/neverland"
-      ]
-    }
-  },
   "ma_dungeon": {
     "_expect": {
       "name": "Dungeon",
@@ -67,7 +54,8 @@
   "_skipped": {
     "ma_glacial_erratic_boulder": "Own page and parent Promised Land carry an Access Issue: boulders on private property, access unclear",
     "ma_algonquian_boulder": "Parent Poles Hill carries an Access Issue (boulders abut residential property, keep a low profile); own page thin",
-    "ma_upper_wall": "Only matching page (Hammond Pond Upper Wall, about 42.32,-71.17) is roughly 15 km from the input coordinates (42.19,-71.10): location mismatch"
+    "ma_upper_wall": "Only matching page (Hammond Pond Upper Wall, about 42.32,-71.17) is roughly 15 km from the input coordinates (42.19,-71.10): location mismatch",
+    "ma_moss_boss_chip_off": "parent Montague Wildlife Management Area page: interspersed with private land, access trails cross multiple properties"
   },
   "_conflicts": {}
 }
