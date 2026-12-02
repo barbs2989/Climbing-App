@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_mount_degenhardt_southwest_route",
+  "last_processed_id": "wa_mount_fricaba_standard",
   "total_in_scope_last_count": 751,
   "total_wa_alpine_or_mountaineering_tagged": 857,
-  "pass_note": "0 confirmed errors, 0 flagged for human review this batch. 8 verified clean: wa_mount_crowder_southwest_route's fa/corrections wording (credits the peak's 1962 FA -- Magnusson/Ardussi/Mech/Schmechel -- to the peak, not this route, confirmed by a Wikipedia mirror), Mount Cruiser's shared peak elevation (6104 ft, matches Wikipedia/SummitPost) on wa_mount_cruiser_nw_face_corner and wa_mount_cruiser_south_corner, wa_mount_custer_standard fa (Dawe/Mason/Teichman 1958, matches SummitPost) and elevation (8630 ft, matches WTA/ListsOfJohn), Mount Daniel's shared peak elevation (7960 ft) and the 1925 Mountaineers Lynch Glacier FA cross-referenced by both wa_mount_daniel_daniel_glacier and wa_mount_daniel_lynch_glacier (confirmed by the Mountaineers' own route page), wa_mount_deception_standard elevation (7788 ft, matches Wikipedia/SummitPost/LiDAR ListsOfJohn), and wa_mount_degenhardt_southwest_route elevation (8107 ft -- initially looked like an outlier against Wikipedia's older 8000 ft/TopoQuest's 8021 ft, but is ListsOfJohn's own LiDAR figure, corroborated within 5 ft by Peakbagger's independent LiDAR figure of 8102 ft; the older figures are the pre-LiDAR map value). 2 checked but already self-disclosed, not re-flagged: wa_mount_cruiser_south_corner's grade (5.3 here vs 5.0 per Mountaineers/SummitPost -- already disclosed as an unresolved source split in the route's own data_quality.gaps) and wa_mount_cruiser_nw_face_corner's fa (Wallace/Parker 2004 -- already flagged in data_quality.gaps as plausible but not independently confirmed). WebFetch to Wikipedia/SummitPost/Mountaineers/Peakbagger mirrors was blocked by this session's network allowlist again; WebSearch only.",
+  "pass_note": "0 confirmed errors, 1 flagged for human review this batch. 7 verified clean: wa_mount_despair_east_route fa (Beckey/Anderson/Kelley, July 2 1939, matches Wikipedia + the Mountaineers' own history) and its already-disclosed elevation split; wa_mount_despair_northeast_buttress fa (Wehrly/Larson, July 28-29 2014, corroborated by a dated trip report/forum thread and the pair's known run of North Cascades new routes 2013-2016); wa_mount_ellinor_southeast_chute's shared summit elevation (5944 ft, matches WTA/Mountaineers); wa_mount_fairchild_standard fa+elevation (Pruitt/Baker/Christiansen/Etten 1963, 6900 ft, matches Wikipedia); wa_mount_fernow_southeast_face fa+elevation (Pennington/Ulrichs 1932, 9249 ft, matches Wikipedia exactly); wa_mount_ferry_standard elevation (6195 ft, matches Wikipedia/Peakbagger); wa_mount_formidable_south_face fa+elevation (Bressler/Clough/Cox/Myers, Ptarmigan Club, July 25 1938, 8325 ft, matches Wikipedia/SummitPost/Mountain Project); wa_mount_fricaba_standard fa+elevation (Bechlem/Newman 1957, 7139 ft, matches Wikipedia/SummitPost). 1 flagged for human review: wa_mount_fernow_southeast_face.road names a Little Giant Fire closure order (06-17-07-2026-40, stated to end Oct 31 2026) that a later, differently-numbered order (06-17-07-2026-46, dated Oct 14 2026) for the same fire appears to supersede -- today is past the stated end date and this run could not find the -46 order's actual terms, so the road text is likely stale but the correct replacement is unconfirmed; left for human review, not SQL'd. 1 checked but inconclusive, not flagged: wa_mount_despair_northeast_buttress's single waypoint is named \"North Summit\" at the same coordinates as the plain \"summit\" waypoint on wa_mount_despair_east_route -- no source found a distinct North Summit on Despair, so this looks like inconsistent waypoint naming rather than a factual error; nothing to fix since the coordinates/elevation are correct either way. WebFetch to cascadeclimbers.com, skisickness.com, and the Forest Service alerts pages was blocked by this session's network allowlist again; WebSearch only.",
   "batches": [
     {
       "batch_number": 1,
@@ -11963,6 +11963,26 @@
       "clean": 8,
       "sql_file": null,
       "note": "0 confirmed errors, 0 flagged. 8 verified clean (Mount Crowder's FA attribution wording, Mount Cruiser's shared peak elevation across its 2 routes, Mount Custer's fa+elevation, Mount Daniel's shared peak elevation + cross-referenced 1925 Lynch Glacier FA across its 2 routes, Mount Deception's elevation, Mount Degenhardt's elevation -- which looked like an outlier but is the better-sourced LiDAR figure). 2 checked but already self-disclosed in data_quality.gaps, not re-flagged (Cruiser South Corner's grade-source split; Cruiser NW Face/Corner's unconfirmed-but-plausible FA)."
+    },
+    {
+      "batch_number": 601,
+      "date": "2026-12-02",
+      "pass": 9,
+      "route_ids": [
+        "wa_mount_despair_east_route",
+        "wa_mount_despair_northeast_buttress",
+        "wa_mount_ellinor_southeast_chute",
+        "wa_mount_fairchild_standard",
+        "wa_mount_fernow_southeast_face",
+        "wa_mount_ferry_standard",
+        "wa_mount_formidable_south_face",
+        "wa_mount_fricaba_standard"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 1,
+      "clean": 7,
+      "sql_file": null,
+      "note": "0 confirmed errors, 1 flagged for human review this batch. 7 verified clean: wa_mount_despair_east_route fa (Beckey/Anderson/Kelley, July 2 1939, matches Wikipedia + the Mountaineers' own history) and its already-disclosed elevation split; wa_mount_despair_northeast_buttress fa (Wehrly/Larson, July 28-29 2014, corroborated by a dated trip report/forum thread and the pair's known run of North Cascades new routes 2013-2016); wa_mount_ellinor_southeast_chute's shared summit elevation (5944 ft, matches WTA/Mountaineers); wa_mount_fairchild_standard fa+elevation (Pruitt/Baker/Christiansen/Etten 1963, 6900 ft, matches Wikipedia); wa_mount_fernow_southeast_face fa+elevation (Pennington/Ulrichs 1932, 9249 ft, matches Wikipedia exactly); wa_mount_ferry_standard elevation (6195 ft, matches Wikipedia/Peakbagger); wa_mount_formidable_south_face fa+elevation (Bressler/Clough/Cox/Myers, Ptarmigan Club, July 25 1938, 8325 ft, matches Wikipedia/SummitPost/Mountain Project); wa_mount_fricaba_standard fa+elevation (Bechlem/Newman 1957, 7139 ft, matches Wikipedia/SummitPost). 1 flagged for human review: wa_mount_fernow_southeast_face.road names a Little Giant Fire closure order (06-17-07-2026-40, stated to end Oct 31 2026) that a later, differently-numbered order (06-17-07-2026-46, dated Oct 14 2026) for the same fire appears to supersede -- today is past the stated end date and this run could not find the -46 order's actual terms, so the road text is likely stale but the correct replacement is unconfirmed; left for human review, not SQL'd. 1 checked but inconclusive, not flagged: wa_mount_despair_northeast_buttress's single waypoint is named \"North Summit\" at the same coordinates as the plain \"summit\" waypoint on wa_mount_despair_east_route -- no source found a distinct North Summit on Despair, so this looks like inconsistent waypoint naming rather than a factual error; nothing to fix since the coordinates/elevation are correct either way. WebFetch to cascadeclimbers.com, skisickness.com, and the Forest Service alerts pages was blocked by this session's network allowlist again; WebSearch only."
     }
   ],
   "outage_runs": [

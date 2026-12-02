@@ -41467,3 +41467,66 @@ Checked but already self-disclosed, not re-flagged (same as the precedent set fo
 Mountaineers/Peakbagger mirrors was unavailable again this run (network allowlist); all research
 used WebSearch's result summaries. Next batch continues id-ascending from
 `wa_mount_degenhardt_southwest_route` (pass 9).
+
+## Batch 601 (2026-12-02, pass 9)
+
+Checked `wa_mount_despair_east_route` through `wa_mount_fricaba_standard` (id-ascending),
+8 routes across Mount Despair, Mount Ellinor, Mount Fairchild, Mount Fernow, Mount Ferry,
+Mount Formidable and Mount Fricaba.
+
+No confirmed errors this batch (no SQL file).
+
+Verified clean:
+- `wa_mount_despair_east_route` `fa` "Fred Beckey, Lloyd Anderson, and Clint Kelley, July 2,
+  1939" and `high_point_ft` 7296 — matches Wikipedia, the Mountaineers' own history, and
+  Beckey's own account calling Despair "my first first ascent" (already self-disclosed in
+  `corrections` re the 7,292-vs-7,296 ft split).
+- `wa_mount_despair_northeast_buttress` `fa` "Eric Wehrly and Rolf Larson, July 28-29, 2014" —
+  a July 28, 2014 trip report/forum thread for the NE ("Bipolar") Buttress, 5.9, ~3,700 ft,
+  tagged to Wehrly's own account, corroborates the date and route; Wehrly & Larson are a known
+  North Cascades new-routing partnership in the surrounding years (Zorro Face 2013, Mt. Triumph
+  Memento Mori 2015, South Hozomeen north face 2016 per AAJ), consistent with this being the
+  same pair's FA. No AAJ writeup found for this specific route this run.
+- `wa_mount_ellinor_southeast_chute`'s shared summit elevation (waypoint 5944 ft) — matches WTA
+  and the Mountaineers exactly; Wikipedia's 5952 ft is the lone outlier.
+- `wa_mount_fairchild_standard` `fa` "Denny Pruitt, Dan Baker, Jack Christiansen, and Roy Etten,
+  1963" and `high_point_ft` 6900 — both match Wikipedia/PeakVisor with no contradicting source.
+- `wa_mount_fernow_southeast_face` `fa` "Oscar Pennington and Hermann Ulrichs, 1932" and
+  `high_point_ft` 9249 — both match Wikipedia exactly (and Wikipedia's own caution that a
+  *different*, 6,190 ft Mount Fernow exists in King County doesn't apply here — this route's
+  area is the North Cascades/Glacier Peak Wilderness peak).
+- `wa_mount_ferry_standard` `high_point_ft` 6195 — matches Wikipedia/Peakbagger; TopoQuest's
+  6177 ft is the lone outlier.
+- `wa_mount_formidable_south_face` `fa` "Calder Bressler, Ray Clough, Bill Cox, and Tom Myers
+  (Ptarmigan Club), July 25, 1938" and `high_point_ft` 8325 — both match Wikipedia/SummitPost/
+  Mountain Project exactly (SummitPost's "Bessler"/"Ralph Clough" spellings are the same source
+  variance already seen elsewhere in this audit, not a conflict).
+- `wa_mount_fricaba_standard` `fa` "Don Bechlem & Jack Newman, 1957" and `high_point_ft` 7139 —
+  both match Wikipedia/SummitPost/Grokipedia (citing the Olympic Mountains Climbing Guide); the
+  7,132 ft LiDAR figure is a 7 ft, non-contradicting variant.
+
+Flagged for human review (not SQL'd — current status unconfirmed):
+- `wa_mount_fernow_southeast_face.road` names a specific Little Giant Fire closure order,
+  "06-17-07-2026-40," stated to run "September 3 through October 31, 2026 unless lifted
+  sooner." A search this run found a *different*, later order — "06-17-07-2026-46," dated
+  October 14, 2026 — for the same fire, with containment reported at 100% by some point
+  afterward, but no source surfaced the `-46` order's own terms or confirms whether it lifted,
+  extended, or merely renumbered the `-40` closure. Since today is well past the stated Oct 31
+  end date, this road/closure text is likely stale, but without the `-46` order's actual text
+  this run can't say what the correct replacement sentence should be. (The separate, unrelated
+  storm-damage closure on the same road, FR 6200 beyond Atkinson Flat Campground through Dec
+  31, 2027, was independently confirmed still active and is NOT the subject of this flag.)
+
+Checked but inconclusive, not flagged:
+- `wa_mount_despair_northeast_buttress`'s single waypoint is named "Mount Despair North
+  Summit" at the *same* coordinates (48.737185, -121.376675) as the plain "Mount Despair
+  summit" waypoint on `wa_mount_despair_east_route`. No source this run mentioned a separate
+  "North Summit" on Despair distinct from its one listed summit, so this reads as inconsistent
+  waypoint naming between the two routes rather than two real, distinct points — but since the
+  coordinates and elevation themselves are correct either way, there's nothing to fix in the
+  data, just a naming mismatch worth a human glance if anyone touches these waypoints.
+
+0 confirmed errors, 1 flagged for human review, 7 clean. WebFetch to cascadeclimbers.com,
+skisickness.com, and the Forest Service alerts pages was blocked by this session's network
+allowlist again; all research used WebSearch's result summaries. Next batch continues
+id-ascending from `wa_mount_fricaba_standard` (pass 9).
