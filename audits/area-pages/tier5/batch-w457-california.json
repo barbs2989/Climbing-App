@@ -1,0 +1,99 @@
+{
+  "ca_reach_for_a_peach_boulder": {
+    "_expect": {
+      "name": "Reach for a Peach Boulder",
+      "region": "California"
+    },
+    "blurb": "This boulder sits right beside the Tioga Road in the Tuolumne Meadows part of Yosemite, at roughly 8,200 feet, just downhill from the Cube. It is one of two boulders making up the Tenaya East group near the east end of Tenaya Lake. There are five problems on the granodiorite, ranging from V1 up to V8, with a V6 line and its low-start version forming the top end and a V2 and a V4 in between. The walk from the road is only a minute or so uphill.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107809548/reach-for-a-peach-boulder",
+        "https://www.mountainproject.com/area/107809537/tenaya-east-boulders"
+      ]
+    }
+  },
+  "ca_scoop_boulder_the": {
+    "_expect": {
+      "name": "Scoop Boulder, The",
+      "region": "California"
+    },
+    "blurb": "The Scoop Boulder is one of six boulders at The Knobs, a roadside collection of blocks scattered through the forest in Tuolumne Meadows, Yosemite, at about 8,400 feet. The Knobs holds 28 problems from VB to the V-hard range, and many of them top out over flat slabs of stone. This boulder has five problems: two at V0, two at V1 and one at V3, the V3 being the namesake line up the scooped face. Two of the easier ones carry a runout or poor-landing rating.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111838003/the-scoop-boulder",
+        "https://www.mountainproject.com/area/106668293/the-knobs"
+      ]
+    }
+  },
+  "ca_roadside_crag_north_face": {
+    "_expect": {
+      "name": "Roadside Crag - North Face",
+      "region": "California"
+    },
+    "blurb": "This is the back side of Roadside Crag at New Jack City, in the high desert near Barstow at around 3,700 feet. It is the face you see first when driving in, and it looks broken and jumbled. Five routes climb it, mostly in the 5.6 to 5.9 range, with one harder line at 5.11. The much steeper far side of the same formation holds the hard routes, with grades from 5.11 to 5.12. To get here, walk around the formation from the parking area.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106682299/roadside-crag-north-face",
+        "https://www.mountainproject.com/area/105899127/roadside-crag"
+      ]
+    }
+  },
+  "ca_safe_surfer_boulder": {
+    "_expect": {
+      "name": "Safe Surfer Boulder",
+      "region": "California"
+    },
+    "blurb": "Safe Surfer is a wave-shaped boulder in the Happy Boulders, part of the Volcanic Tablelands outside Bishop in the Eastern Sierra, at about 4,450 feet. It sits across from Heavenly Path Boulder, in the Split Melon Area, along the main trail between the More Water Less Power and Wavy Gravy areas. Five problems climb it, spanning V3 to V9, with a V5, a V6 and a V7 between those two ends.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107007900/safe-surfer-boulder",
+        "https://www.mountainproject.com/area/106996221/split-melon-area"
+      ]
+    }
+  },
+  "ca_poodle_wall_iii": {
+    "_expect": {
+      "name": "Poodle Wall III",
+      "region": "California"
+    },
+    "blurb": "Poodle Wall III is a small wall down Rawson Creek in Wilkerson, a small climbing area about ten minutes south of Bishop in the Eastern Sierra, at roughly 5,000 feet. Five bolted routes climb this wall: one at 5.8, two at 5.10 and two at 5.11. The creek runs right in front of the wall and is crossed on downed trees.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127290713/poodle-wall-iii",
+        "https://www.mountainproject.com/area/127290682/wilkerson"
+      ]
+    }
+  },
+  "ca_unnamed_unknown_wall": {
+    "_expect": {
+      "name": "Unnamed / Unknown Wall",
+      "region": "California"
+    },
+    "blurb": "This is a bouldering wall with a scaled texture beside the main trail in the old quarry at Cave Valley, in Auburn State Recreation Area near Auburn. It sits just around the corner from Horseshoe Canyon. There are five problems: three at about V3, one at V4 and one hard problem at V8. Loose rock has come off one of the easier problems.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108489211/unnamed-unknown-wall",
+        "https://www.mountainproject.com/area/108489206/quarry-bouldering"
+      ]
+    }
+  },
+  "ca_zombie_wall": {
+    "_expect": {
+      "name": "Zombie Wall",
+      "region": "California"
+    },
+    "blurb": "Zombie Wall is a small sport wall within Echo Cliffs, in the Santa Monica Mountains near Circle X Ranch. It sits up and to the right of the Pink Wall, about a four-minute walk up the climbers' trail from the Grotto. Five routes climb it, three at 5.11 and two at 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106627742/zombie-wall",
+        "https://www.mountainproject.com/area/105825729/echo-cliffs"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_upper_tier_8": "Could not find any page for an Upper Tier under a Creature Comforts Wall; the only same-named Upper Tiers found (Split Rocks W Tiers in Joshua Tree, Echo Cliffs, others) are different places or face a different way than stored"
+  },
+  "_conflicts": {
+    "ca_unnamed_unknown_wall": "Stored rock is volcanic rock, but the parent page https://www.mountainproject.com/area/108489206/quarry-bouldering calls Quarry Bouldering an old limestone quarry"
+  }
+}
