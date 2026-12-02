@@ -18,7 +18,7 @@ const fixes = JSON.parse(fs.readFileSync(path.resolve(file)));
 const FIELDS = new Set(["parking_pass", "passRequired", "fees", "closures"]);
 for (const f of fixes) {
   if (!FIELDS.has(f.field)) throw new Error(`field ${f.field} not allowed`);
-  if (f.to != null && (f.to.length > 300 || /https?:|www\./i.test(f.to))) throw new Error(`bad text for ${f.id}`);
+  if (f.to != null && (f.to.length > (f.field === "closures" ? 600 : 300) || /https?:|www\./i.test(f.to))) throw new Error(`bad text for ${f.id}`);
 }
 const key = requireServiceKey();
 async function readRows(ids) {
