@@ -7,6 +7,7 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { NPX, NPX_PRE } from "./lib/npx.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cli = path.join(ROOT, "node_modules", "@capacitor", "cli", "bin", "capacitor");
@@ -15,7 +16,7 @@ const major = Number(process.versions.node.split(".")[0]);
 
 const run = major >= 22
   ? spawnSync(process.execPath, [cli, ...args], { stdio: "inherit", cwd: ROOT })
-  : spawnSync("npx", ["-y", "-p", "node@22", "--", "node", cli, ...args], { stdio: "inherit", cwd: ROOT });
+  : spawnSync(NPX, [...NPX_PRE, "-y", "-p", "node@22", "--", "node", cli, ...args], { stdio: "inherit", cwd: ROOT });
 
 if (run.error) { console.error("cap: could not start the Capacitor CLI: " + run.error.message); process.exit(1); }
 process.exit(run.status ?? 1);
