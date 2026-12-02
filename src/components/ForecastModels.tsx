@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { C, uTemp, uWind, uPrecip, uElev, uSnowfall } from "../../ClimbMatchCore.jsx";
 import { BOX, MUTED, RETRY } from "../../lib/alpineConditionsShared.js";
 import { MODEL_LABELS } from "../../lib/forecast.js";
-import { LIMITS, modelMiddle } from "../../lib/alpineConditions.js";
+import { LIMITS, modelMiddle, spreadOfRows } from "../../lib/alpineConditions.js";
 import { clockHr } from "../../lib/HourTiles.jsx";
 import LoadingRows from "./LoadingRows.tsx";
 import Chevron from "./Chevron.tsx";
@@ -37,7 +37,7 @@ export interface ForecastModelsProps {
   onRetry: () => void;
   /** modelHours(sp, date): the day in 3-hour steps, for "By hour". */
   hours: ForecastModelHours | null;
-  /** modelSpread(...).over for this day: the columns that split ("high", "gust", "rain", "fl"). */
+  /** modelSpread(...).over for this day, the printed values included: the columns that split ("high", "gust", "rain", "fl"). */
   split: string[];
   /** ensembleDay(sp.ens, date): how sure the forecast is, from the ensemble runs; null when that read failed or misses the day. */
   ens: ForecastEnsembleDay | null;
@@ -51,18 +51,29 @@ const wetColor = function (v: number | null | undefined) { return v != null && v
 // "9–28 mph", not "9 mph–28 mph": the unit once, when both ends carry the same one.
 const span = function (a: string, b: string) { const ua = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(a), ub = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(b); return a === b ? a : ua && ub && ua[2] === ub[2] ? ua[1] + "–" + b : a + "–" + b; };
 const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether it rains" };
-/* HOW SURE: the ensembles' read for the day (ensembleDay), in words -- never a coloured mark alone -- and why. */
-function Confidence({ e }: { e: ForecastEnsembleDay }) {
-  const tone = e.level === "high" ? C.green : e.level === "medium" ? C.amber : C.red, name = e.level === "high" ? "High" : e.level === "medium" ? "Medium" : "Low";
-  const why = e.why.map(function (k) { return WHY[k] || k; });
-  const lines: string[] = ["Day’s high " + span(uTemp(e.hi[0]), uTemp(e.hi[2]))];
-  if (e.gust) lines.push("Top gust " + span(uWind(e.gust[0]), uWind(e.gust[2])) + " (1 run in 10 is stronger)");
+/* HOW SURE: the ensembles' read for the day (ensembleDay), in words -- never a coloured mark alone -- and why.
+   CENTRED ON THE PRINTED FORECAST (accuracy audit 2026-12-02): the ensembles are read on a coarse 25 km grid, so their
+   own middle can sit away from the forecast printed above -- at Leavenworth's valley crags 43-44 F against a printed
+   38 F that NWS agreed with. What the runs measure well is how far they SPREAD, so each range is that spread laid
+   around the printed value: the printed high plus the runs' P10 and P90 distance from their own middle.
+   And the six models count too: where they split on the high, the gusts or the rain, the day is not "High". */
+function Confidence({ e, shown, split }: { e: ForecastEnsembleDay; shown: { hi: number | null; gust: number | null } | null; split: string[] }) {
+  const sixSplit = ["high", "gust", "rain"].filter(function (k) { return split.indexOf(k) >= 0; });
+  const level = e.level === "high" && sixSplit.length ? "medium" : e.level;
+  const whyKeys = e.why.concat(level !== e.level ? sixSplit.filter(function (k) { return e.why.indexOf(k) < 0; }) : []);
+  const tone = level === "high" ? C.green : level === "medium" ? C.amber : C.red, name = level === "high" ? "High" : level === "medium" ? "Medium" : "Low";
+  const why = whyKeys.map(function (k) { return WHY[k] || k; });
+  const around = function (p: number[], at: number | null | undefined) { return typeof at === "number" && isFinite(at) ? [at + p[0] - p[1], at + p[2] - p[1]] : [p[0], p[2]]; };
+  const hi = around(e.hi, shown ? shown.hi : null), gu = e.gust ? around(e.gust, shown ? shown.gust : null) : null;
+  const read = ["the high"].concat(e.gust ? ["the gusts"] : [], e.wet != null ? ["the rain"] : []);
+  const lines: string[] = ["Day’s high " + span(uTemp(hi[0]), uTemp(hi[1]))];
+  if (gu) lines.push("Top gust " + span(uWind(Math.max(0, gu[0])), uWind(gu[1])) + " (1 run in 10 is stronger)");
   if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
   return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 10px", marginBottom: 10 }}>
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
-    <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{why.length ? "The runs spread on " + (why.length > 1 ? why.slice(0, -1).join(", ") + " and " + why[why.length - 1] : why[0]) + "." : "The runs agree on the high, the gusts and the rain."}</div>
+    <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{why.length ? "The runs spread on " + (why.length > 1 ? why.slice(0, -1).join(", ") + " and " + why[why.length - 1] : why[0]) + "." : "The runs agree on " + (read.length > 1 ? read.slice(0, -1).join(", ") + " and " + read[read.length - 1] : read[0]) + "."}</div>
     <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
-    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. 8 runs in 10 land inside each range."}</div>
+    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast."}</div>
   </div>;
 }
 export default function ForecastModels({ head, rows, shown, state, showFl, where, onRetry, hours, split, ens }: ForecastModelsProps) {
@@ -73,6 +84,11 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
   const td = { fontSize: 12, color: C.text, padding: "5px 4px 5px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, overflowWrap: "anywhere" as const };
   const noGust = rows.some(function (r) { return r.gust == null; }), noFl = showFl && rows.some(function (r) { return r.fl == null; });
   const mid = modelMiddle(rows) as Record<string, { range: [number, number]; out: string[] }>;
+  // Where the MODELS split among themselves (the middle row says "split"), and where only the printed value sits off
+  // them (that row's cell says so instead): review 2026-12-02.
+  const mSplit = ((spreadOfRows(rows, null) || { over: [] }) as { over: string[] }).over;
+  const off = function (k: string) { return split.indexOf(k) >= 0 && mSplit.indexOf(k) < 0; };
+  const offLine = <div style={{ fontSize: 10.5, color: C.amber, fontWeight: 700, marginTop: 1 }}>off the models</div>;
   // A cell the trim set aside: dimmed, so the eye goes to the middle of the models first.
   const isOut = function (k: string, m: string) { return !!mid[k] && mid[k].out.indexOf(m) >= 0; };
   const dim = function (out: boolean) { return out ? { opacity: 0.55 } : {}; };
@@ -81,17 +97,17 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
     const w = bold ? 800 : 400, m = r.model;
     return <tr key={key}>
       <th scope="row" style={{ ...td, fontWeight: bold ? 800 : 600, textAlign: "left" }}>{name}</th>
-      <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("hi", m)) }}>{temp(r)}</td>
-      <td style={{ ...td, fontWeight: w, color: gustColor(r.gust), ...dim(!bold && isOut("gust", m)) }}>{r.gust != null ? uWind(r.gust) : dash}</td>
-      <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("rain", m)) }}><span style={{ color: wetColor(r.rain) }}>{r.rain != null ? uPrecip(r.rain) : dash}</span>{snowLine(r.snow)}</td>
+      <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("hi", m)) }}>{temp(r)}{bold && off("high") ? offLine : null}</td>
+      <td style={{ ...td, fontWeight: w, color: gustColor(r.gust), ...dim(!bold && isOut("gust", m)) }}>{r.gust != null ? uWind(r.gust) : dash}{bold && off("gust") ? offLine : null}</td>
+      <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("rain", m)) }}><span style={{ color: wetColor(r.rain) }}>{r.rain != null ? uPrecip(r.rain) : dash}</span>{snowLine(r.snow)}{bold && off("rain") ? offLine : null}</td>
       {showFl ? <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("fl", m)) }}>{r.fl != null ? fl(r.fl) : dash}</td> : null}
     </tr>;
   };
-  // The MIDDLE row: each column's range after the trim, amber with "split" where the flag says the models split.
+  // The MIDDLE row: each column's range after the trim, amber with "split" where the models split among themselves.
   const midCell = function (k: string, flagKey: string, f: (n: number) => string) {
     const x = mid[k];
     if (!x) return <td style={{ ...td, color: C.textMuted }}>{dash}</td>;
-    const s = split.indexOf(flagKey) >= 0, a = f(x.range[0]), b = f(x.range[1]);
+    const s = mSplit.indexOf(flagKey) >= 0, a = f(x.range[0]), b = f(x.range[1]);
     const txt = span(a, b);
     return <td style={{ ...td, color: s ? C.amber : C.textSub, fontWeight: s ? 800 : 600 }}>{txt}{s ? <div style={{ fontSize: 10.5, marginTop: 1 }}>split</div> : null}</td>;
   };
@@ -127,7 +143,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       : state === "error" ? <div><div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div><button onClick={onRetry} style={RETRY}>Try again</button></div>
       : !rows.length ? <div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>
       : <div>
-        {ens ? <Confidence e={ens} /> : null}
+        {ens ? <Confidence e={ens} shown={shown} split={split} /> : null}
         <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
           <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, " + where}</caption>
           <thead><tr>
@@ -156,7 +172,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           {byHour ? hourTable(hours) : null}
         </> : null}
         <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
-          {"Read " + where + ". Rain is the day’s total, snow melted in" + (showFl ? "; new snow is under it" : "") + ". When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; those are dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
+          {"Read " + where + ". Rain is the day’s total, snow melted in" + (showFl ? "; new snow is under it" : "") + ". When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; a model outside it is dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
         </div>
       </div>}
   </div>;

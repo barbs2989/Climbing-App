@@ -59,7 +59,8 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
   const cur = sel != null && idx.indexOf(sel) >= 0 ? sel : (startI != null ? startI : (firstDay != null ? firstDay : idx[0]));
   const v = function (k: string, i: number) { return h[k] && typeof h[k][i] === "number" && isFinite(h[k][i]) ? h[k][i] : null; } as (k: string, i: number) => number;
   const sev = function (i: number) {
-    const g = v("wind_gusts_10m", i), code = v("weather_code", i);
+    // The summit-height wind colours the hour too, as it raises the day's wind flag (review 2026-12-02).
+    const g0 = v("wind_gusts_10m", i), fa = aloft ? v("wind_free_air", i) : null, g = fa != null && (g0 == null || fa > g0) ? fa : g0, code = v("weather_code", i);
     if ((g != null && g >= LIMITS.gustWarn) || (code != null && code >= 95)) return C.red;
     if ((g != null && g >= LIMITS.gustCaution) || (day.thunder && h.time[i] >= day.thunder.at && h.time[i] < day.thunder.at + 3600)) return C.amber;
     return null;
@@ -75,7 +76,7 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
      drawn once, directly above its line; the cards follow the hour picked in the row above until you drag one. */
   const at = function (i: number) {
     // Wind chill in the stronger of the 10 m wind and the summit-height wind, as the day's wind-chill flag (dayFlags).
-    const t = v("temperature_2m", i), w = v("wind_speed_10m", i), fa = aloft ? v("wind_free_air", i) : null, cw = fa != null && (w == null || fa > w) ? fa : w, wc = t != null && cw != null ? windChillF(t, cw) : null;
+    const t = v("temperature_2m", i), w = v("wind_speed_10m", i), fa = aloft ? v("wind_free_air", i) : null, cw = fa != null && (w == null || fa > w) ? fa : w, tf = cw === fa && fa != null ? v("temp_free_air", i) : null, wc = t != null && cw != null ? windChillF(tf != null ? tf : t, cw) : null;
     return { hr: localHour(fc, i), t: t, w: w, g: v("wind_gusts_10m", i), dir: v("wind_direction_10m", i), fa: fa, chillAloft: fa != null && cw === fa, pop: v("precipitation_probability", i), pr: v("precipitation", i), sn: v("snowfall", i), wc: wc, chilled: wc != null && t != null && t - wc >= 5 };
   };
   const all: HourRow[] = idx.map(function (i: number) { const a = at(i); return { utc: String(h.time[i]), hr: a.hr, temp: a.t, feels: null, dew: null, precip: a.pr, rh: null, pop: a.pop, cloud: null, wind: a.w, gust: a.g, windDir: a.dir }; });
