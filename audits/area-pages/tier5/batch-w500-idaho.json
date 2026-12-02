@@ -1,31 +1,63 @@
 {
- "id_yellow_cake": {
-  "_expect": {"name": "Yellow Cake", "region": "Idaho"},
-  "blurb": "Yellow Cake is a small sport wall at the Fins, a limestone zone on the southern end of the Lost River Range in central Idaho. There are eight bolted routes, graded from 5.10 up to 5.13, with the middle of the spread sitting in 5.11 and a pair each at 5.12 and 5.13. The stone is steep to slightly overhanging, with positive edges and pockets. This is the lowest wall in the zone. Most lines finish partway up the face, while a few newer ones continue to the top for roughly 40 metres of sustained climbing.",
-  "rock": "limestone",
-  "review": {"sources": ["https://www.mountainproject.com/area/110940078/yellow-cake", "https://www.mountainproject.com/area/108134051/the-fins"]}
- },
- "id_west_face_chimney_rock": {
-  "_expect": {"name": "West Face/Chimney Rock", "region": "Idaho"},
-  "blurb": "The West Face is one of the faces of Chimney Rock, a three-sided granite tower on the Selkirk Crest in the Idaho panhandle. It is the shortest of the tower's faces. There are eight trad routes of two or three pitches, from 5.5 up to 5.10, with five of them at 5.9. The rock is cleanly fractured with parallel crack systems. The wall sees shade in the morning and sun later in the day. The standard line and the Rappel Chimney route are the easiest on the face.",
-  "aspect": "W",
-  "review": {"sources": ["https://www.mountainproject.com/area/106112550/west-facechimney-rock", "https://www.mountainproject.com/area/106112539/chimney-rock"]}
- },
- "id_highway_pond": {
-  "_expect": {"name": "Highway Pond", "region": "Idaho"},
-  "blurb": "Highway Pond is a basalt bouldering spot near Pocatello in eastern Idaho, on two cliff bands that sit on either side of the road beside the old pond. There are eight problems, nearly all V0 with a single V1. The climbing is vertical and works on finger pockets, small edges and cracks, including a hand crack and a dihedral.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122896729/highway-pond", "https://www.mountainproject.com/area/108041006/pocatello-area-bouldering"]}
- },
- "id_hawaii_boulders": {
-  "_expect": {"name": "Hawaii Boulders", "region": "Idaho"},
-  "blurb": "Hawaii Boulders is a cluster of boulders on Tubbs Hill, the wooded point beside the lake in downtown Coeur d'Alene in northern Idaho. They sit above the beach and take plenty of sun. There are eight problems, mostly V1 and V2, with one V3 and one harder line at V4. The main boulder is about 13 feet tall and finishes on an easy slab for its last few feet.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122802873/hawaii-boulders", "https://mountainproject.com/area/120643768/tubbs-hill"]}
- },
- "_skipped": {
-  "id_taco_cave": "Taco Cave sits inside the BLM-closed Castle Rocks bouldering area whose pages carry a permanent climbing-closure notice; own page not fetched",
-  "id_tragic_alley": "no page found for Tragic Alley in any parent page or search (Twin Falls and Snake River Canyon, Twin Falls Area, Auger Falls pages do not list it)",
-  "id_5_south": "its own page is a one-line stub (no description beyond 'fifth section of the Main Corridor')",
-  "id_north_face": "its own page is a stub ('North Face area of Lion's Head', directions point to another page)"
- },
- "_conflicts": {}
+  "id_yellow_cake": {
+    "_expect": {
+      "name": "Yellow Cake",
+      "region": "Idaho"
+    },
+    "blurb": "Yellow Cake is a small sport wall at the Fins, a limestone zone on the southern end of the Lost River Range in central Idaho. There are eight bolted routes, graded from 5.10 up to 5.13, most at 5.11 and a pair each at 5.12 and 5.13. The stone is steep to slightly overhanging, with positive edges and pockets. This is the lowest wall in the zone. Most lines finish partway up the face, while a few newer ones continue to the top for roughly 40 metres.",
+    "rock": "limestone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110940078/yellow-cake",
+        "https://www.mountainproject.com/area/108134051/the-fins"
+      ]
+    }
+  },
+  "id_west_face_chimney_rock": {
+    "_expect": {
+      "name": "West Face/Chimney Rock",
+      "region": "Idaho"
+    },
+    "blurb": "The West Face is one of the faces of Chimney Rock, a three-sided granite tower on the Selkirk Crest in the Idaho panhandle. It is the shortest of the tower's faces. There are eight trad routes of two or three pitches, from 5.5 up to 5.10, with five of them at 5.9. The rock is cleanly fractured with parallel crack systems. The standard line and the Rappel Chimney route are the lowest-graded on the face.",
+    "aspect": "W",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106112550/west-facechimney-rock",
+        "https://www.mountainproject.com/area/106112539/chimney-rock"
+      ]
+    }
+  },
+  "id_highway_pond": {
+    "_expect": {
+      "name": "Highway Pond",
+      "region": "Idaho"
+    },
+    "blurb": "Highway Pond is a basalt bouldering spot near Pocatello in eastern Idaho, on two cliff bands that sit on either side of the road beside the old pond. There are eight problems, nearly all V0 with a single V1. The climbing is vertical and works on finger pockets, small edges and cracks, including a hand crack and a dihedral.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122896729/highway-pond",
+        "https://www.mountainproject.com/area/108041006/pocatello-area-bouldering"
+      ]
+    }
+  },
+  "id_hawaii_boulders": {
+    "_expect": {
+      "name": "Hawaii Boulders",
+      "region": "Idaho"
+    },
+    "blurb": "Hawaii Boulders is a cluster of boulders on Tubbs Hill, the wooded point beside the lake in downtown Coeur d'Alene in northern Idaho. They sit above the beach. There are eight problems, mostly V1 and V2, with one V3 and one V4. The main boulder is about 13 feet tall and finishes on a slab for its last few feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122802873/hawaii-boulders",
+        "https://mountainproject.com/area/120643768/tubbs-hill"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_taco_cave": "Taco Cave sits inside the BLM-closed Castle Rocks bouldering area whose pages carry a permanent climbing-closure notice; own page not fetched",
+    "id_tragic_alley": "no page found for Tragic Alley in any parent page or search (Twin Falls and Snake River Canyon, Twin Falls Area, Auger Falls pages do not list it)",
+    "id_5_south": "its own page is a one-line stub (no description beyond 'fifth section of the Main Corridor')",
+    "id_north_face": "its own page is a stub ('North Face area of Lion's Head', directions point to another page)"
+  },
+  "_conflicts": {}
 }
