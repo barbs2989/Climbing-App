@@ -1,0 +1,87 @@
+{
+  "ia_f_neverhood": {
+    "_expect": {
+      "name": "Neverhood",
+      "region": "Iowa"
+    },
+    "blurb": "Neverhood is a bouldering area on the East Lake Trail, on the south gate and beach side of Backbone State Park, just south of Strawberry Point. It has seven problems, running from V0 up to V4, spread over two separate walls. One wall climbs steeply on jugs, while the other is face climbing on small holds. The boulders stand a couple of minutes up the trail beyond the bridge area, around a tall block whose base carries a long roof.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124570988/neverhood",
+        "https://www.mountainproject.com/area/123920387/east-lake-trail-south-gatebeach-entrance"
+      ]
+    }
+  },
+  "ia_park_office_boulders": {
+    "_expect": {
+      "name": "Park office boulders",
+      "region": "Iowa"
+    },
+    "blurb": "Park office boulders is a small bouldering zone in the woods of Backbone State Park, a couple of minutes on foot from the park office. There are seven problems, from V0 to V4. The blocks are tall and juggy.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123215472/park-office-boulders",
+        "https://www.mountainproject.com/area/123911024/bouldering"
+      ]
+    }
+  },
+  "ia_heat_stroke_camo_wall": {
+    "_expect": {
+      "name": "Heat Stroke & Camo Wall",
+      "region": "Iowa"
+    },
+    "blurb": "Heat Stroke & Camo Wall is a remote limestone bouldering spot in the woods of Pictured Rocks County Park in Jones County, Iowa. It has two walls: a roof where the Heat Stroke problem lives, and a slightly overhanging face called Camo, about a minute's walk away. There are seven problems from V3 to V8, with pocketed movement on both walls.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200267613/heat-stroke-camo-wall",
+        "https://www.mountainproject.com/area/123911203/bouldering"
+      ]
+    }
+  },
+  "ia_left": {
+    "_expect": {
+      "name": "Left",
+      "region": "Iowa"
+    },
+    "blurb": "Left is a sector of the Prairie Wall at Prairie Creek in Jackson County, Iowa. It has seven routes, six sport and one trad, with grades from 5.0 to 5.12a. The cliff is tallest at its start, under a big roof, and steps down in height as it runs up the slope. The sector sits on the same continuous bluff line as the neighbouring Center and Right sectors, so climbers can walk between them along the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203132105/left",
+        "https://www.mountainproject.com/area/203131854/prairie-wall"
+      ]
+    }
+  },
+  "ia_alcove_boulder": {
+    "_expect": {
+      "name": "Alcove boulder",
+      "region": "Iowa"
+    },
+    "blurb": "Alcove boulder is one of the limestone blocks at Joinerville, a bouldering area beside the Maquoketa River in Jackson County, Iowa. It has six problems, from VB to V1. The lines include vertical highballs on big holds and shorter problems that lean slightly past vertical, and some holds are sharp. The boulder has a prominent arete with a small alcove just beyond it, reached along the trail past the Freshman boulder, toward the back of the park.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110549036/alcove-boulder",
+        "https://www.mountainproject.com/area/110548916/joinerville-bouldering"
+      ]
+    }
+  },
+  "ia_chicago_wall": {
+    "_expect": {
+      "name": "Chicago Wall",
+      "region": "Iowa"
+    },
+    "blurb": "Chicago Wall is a limestone wall at Pictured Rocks County Park in Jones County, Iowa. It has five sport routes, with grades from 5.11a to 5.12a. The face is tall and pocked with small caves. A narrow footpath leads to it through tall grass and woods, starting from the circular parking area by the river access with the boat ramp on the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106087019/chicago-wall",
+        "https://www.mountainproject.com/area/106086995/pictured-rocks"
+      ]
+    }
+  },
+  "_skipped": {
+    "ia_big_rock": "Only one fetched page describes the climbing area (the other, a county park page, never mentions Big Rock or climbing); the page says granite erratic while stored rock is limestone",
+    "ia_she_comes_first": "No page found: not listed under Backbone State Park or Iowa on Mountain Project; the only 'South Slope' pages found are in California"
+  },
+  "_conflicts": {
+    "ia_big_rock": "Stored rock is limestone, but https://www.mountainproject.com/area/123388159/hitaga-sand-prairie-big-rock describes a granite (St. Cloud granite) glacial erratic"
+  }
+}
