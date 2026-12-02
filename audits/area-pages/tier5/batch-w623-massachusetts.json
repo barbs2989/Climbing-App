@@ -1,0 +1,30 @@
+{
+ "ma_rhino_boulder": {
+  "_expect": {"name": "Rhino Boulder", "region": "Massachusetts"},
+  "blurb": "Rhino Boulder is a single boulder in Wrentham State Forest in eastern Massachusetts, close to a wide dirt road. It has five bouldering problems running from V0 up to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112542205/rhino-boulder", "https://mountainproject.com/area/108467670/wrentham-state-forest"]}
+ },
+ "ma_crack_that_slab": {
+  "_expect": {"name": "Crack That Slab", "region": "Massachusetts"},
+  "blurb": "Crack That Slab is a small granite boulder in Wilson Mountain Reservation in Dedham, Massachusetts. It has five bouldering problems, from V0 to V3, and sits a short walk up the trail from the parking lot.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114041743/crack-that-slab", "https://www.mountainproject.com/area/114041437/wilson-mountain-reservation"]}
+ },
+ "ma_mansion_boulder": {
+  "_expect": {"name": "Mansion Boulder", "region": "Massachusetts"},
+  "blurb": "Mansion Boulder is in the Remnant Boulder Field on the north side of Dykes Pond in Gloucester, on Cape Ann. It has five bouldering problems from V0 to V7, a minute or two on foot from the lot on New Way Lane.",
+  "parking_note": "Park in the lot on New Way Lane.",
+  "approach": "Follow the dirt road from the lot for about a minute, then bear right onto a trail; the boulder is on the right after roughly half a minute.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113018182/mansion-boulder", "https://www.mountainproject.com/area/113018067/remnant-boulder-field"]}
+ },
+ "ma_playground_boulder": {
+  "_expect": {"name": "Playground Boulder", "region": "Massachusetts"},
+  "blurb": "Playground Boulder is at Wachusett Mountain in Princeton, in central Massachusetts. It has five bouldering problems ranging from V0 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117089243/playground-boulder", "https://www.mountainproject.com/area/117089143/wachusett-mountain-area"]}
+ },
+ "_skipped": {
+  "ma_phantom_boulder": "Parent Sector One is on the skip list",
+  "ma_pine_tree_boulder_2": "Under The Trees in Lynn Woods (Greater Lynn Woods Area skip list); pages also conflict on location",
+  "ma_chum_bucket": "Bikini Bottom Area is in Lynn Woods (Greater Lynn Woods Area skip list)",
+  "ma_b26": "Bikini Bottom Area is in Lynn Woods (Greater Lynn Woods Area skip list)"
+ }
+}
