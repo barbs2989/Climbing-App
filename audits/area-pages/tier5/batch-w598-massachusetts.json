@@ -1,0 +1,87 @@
+{
+  "ma_bog_boulder_w06": {
+    "_expect": {
+      "name": "Bog Boulder - W06",
+      "region": "Massachusetts"
+    },
+    "blurb": "Bog Boulder is a lone boulder in Lynn Woods, sitting directly beside the trail on the approach to the Weetamoo boulders. There are eight problems, running from V0 up to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116999167/bog-boulder-w06",
+        "https://www.mountainproject.com/area/106965921/weetamoo-area"
+      ]
+    }
+  },
+  "ma_fessenden_block": {
+    "_expect": {
+      "name": "Fessenden Block",
+      "region": "Massachusetts"
+    },
+    "blurb": "Fessenden Block is a small, slabby boulder beside a gravel track in Townsend, reached on foot from the gate and gravel lot on Fessenden Hill Road. There are eight problems on it, from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112283914/fessenden-block",
+        "https://www.mountainproject.com/area/111911577/townsend-ma-bouldering"
+      ]
+    }
+  },
+  "ma_stickney_s_boulder": {
+    "_expect": {
+      "name": "Stickney's Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Stickney's Boulder is a four-sided glacial erratic next to Center Street in Groveland, in the far northeast corner of Massachusetts. The side facing the road stands about 20 feet tall. There are eight problems, from V1 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106596893/stickneys-boulder",
+        "https://www.mountainproject.com/area/118978397/eastern-ma"
+      ]
+    }
+  },
+  "ma_cove_the": {
+    "_expect": {
+      "name": "Cove, The",
+      "region": "Massachusetts"
+    },
+    "blurb": "The Cove is a boulder just below the Rock Circuit Trail in the Hemlock Pool area of the Middlesex Fells. It has eight problems, from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109304651/the-cove",
+        "https://www.mountainproject.com/area/108358050/hemlock-pool-at-middlesex-fells"
+      ]
+    }
+  },
+  "ma_crag_54": {
+    "_expect": {
+      "name": "Crag 54",
+      "region": "Massachusetts"
+    },
+    "blurb": "Crag 54 is a small southeast-facing outcrop about 18 feet tall in the Middlesex Fells. It has eight climbs: boulder problems from V1 to V4 and a single 5.11 line.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112840347/crag-54",
+        "https://www.mountainproject.com/area/105908205/black-and-white-rocks"
+      ]
+    }
+  },
+  "ma_hopkinton_state_park": {
+    "_expect": {
+      "name": "Hopkinton State Park",
+      "region": "Massachusetts"
+    },
+    "blurb": "Hopkinton State Park has a few boulders and a 35-foot slab near the park headquarters, along with a large boulder beside the main park road. There are eight climbs: boulder problems from VB to V4 and two roped routes at 5.8 and 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106336633/hopkinton-state-park",
+        "https://www.mountainproject.com/area/118978397/eastern-ma"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_anvil_boulders": "Parent Haskell Pond page says much of the area may be on private property; access unclear",
+    "ma_lunch_wall": "Parent Hammond Pond page says some crags are on private property; access unclear"
+  },
+  "_conflicts": {
+    "ma_fessenden_block": "Stored rock gneiss, own page says granite: https://www.mountainproject.com/area/112283914/fessenden-block"
+  }
+}
