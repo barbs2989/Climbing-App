@@ -1,0 +1,39 @@
+{
+  "md_north_bound": {
+    "_expect": {
+      "name": "North Bound",
+      "region": "Maryland"
+    },
+    "blurb": "North Bound is a small south-facing outcrop in the Raven Rock area of Maryland, sitting at roughly 1,700 feet of elevation east of the Appalachian Trail. No maintained trail leads to it, so reaching the base means leaving the AT and pushing through the woods for about a quarter mile. The crag has five routes running from about 5.4 up to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123334590/north-bound",
+        "https://www.mountainproject.com/area/106890121/raven-rock"
+      ]
+    }
+  },
+  "md_hidden_slabs": {
+    "_expect": {
+      "name": "Hidden Slabs",
+      "region": "Maryland"
+    },
+    "blurb": "Hidden Slabs is a small cliff about 35 feet high on Vaso Island, one of the Potomac River islands next to Carderock in Maryland. The wall faces southwest and sits up the hill from the water on the south side of the island, a short bushwhack across from the landing point. It has five routes with grades running from 5.7 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109792420/hidden-slabs",
+        "https://www.mountainproject.com/area/109792319/vaso-island"
+      ]
+    }
+  },
+  "_skipped": {
+    "md_south_boulder": "own page is a stub ('Tallish boulder')",
+    "md_remington_bridge_hampden_s_or_northwest_side": "man-made bridge (buildering) under Johns Hopkins University, parent page carries an Access Issue notice",
+    "md_argo_rock": "own page is a stub ('Northernmost outcropping')",
+    "md_moonshine_boulder": "parent Harpers Ferry page carries Seasonal Raptor Closures; Road Closures access issue",
+    "md_loudon_heights_main_cliff": "Loudoun Heights and parent Harpers Ferry pages carry Seasonal Raptor Closures; Road Closures access issue",
+    "md_titanic_area": "own page has only landing/hold commentary and walk-off remarks; no usable crag facts for a blurb"
+  },
+  "_conflicts": {
+    "md_hidden_slabs": "own page says the cliff has two routes; input has five (https://www.mountainproject.com/area/109792420/hidden-slabs)"
+  }
+}
