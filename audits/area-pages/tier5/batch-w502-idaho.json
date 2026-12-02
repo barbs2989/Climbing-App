@@ -1,16 +1,24 @@
 {
- "id_moss_rock": {
-  "_expect": { "name": "Moss Rock", "region": "Idaho" },
-  "blurb": "Moss Rock is a single basalt boulder about 25 feet tall inside Auger Falls Park, the city park on the Snake River canyon rim in Twin Falls, at roughly 3,100 feet. A slab on its north side holds seven top-rope routes, running from 5.6 up to 5.10, with most of them in the 5.7 to 5.9 range. Six anchor sets sit on top, built from stainless bolts and hangars, and they are reached by walking up the back of the boulder. The ground below the slab is level. The routes are all top-rope, and the boulder is a small, self-contained spot among the park's other trails and rocks.",
-  "review": { "sources": ["https://www.mountainproject.com/area/112796623/moss-rock", "https://mountainproject.com/area/112796601/auger-falls-park"] }
- },
- "_skipped": {
-  "id_closed_to_climbing_windmill_wall": "Massacre Rocks BLM closure; name itself says closed to climbing",
-  "id_morgue_the": "Massacre Rocks BLM-managed portion closed to all climbing; no own page confirming otherwise",
-  "id_closed_to_climbing_the_farmyard": "Massacre Rocks BLM closure; name itself says closed to climbing",
-  "id_closed_to_climbing_the_far_side_wall": "Massacre Rocks BLM closure; name itself says closed to climbing",
-  "id_sg_rr_na_c_che": "no page found about this crag after several searches (only a Skye peak of that name)",
-  "id_three_pool_boulders": "own page is a stub (no description); parent Castle Rocks page carries a BLM closure notice",
-  "id_main_wall_2": "own page is a stub (no written description); parent page notes winter human-use ban"
- }
+  "id_moss_rock": {
+    "_expect": {
+      "name": "Moss Rock",
+      "region": "Idaho"
+    },
+    "blurb": "Moss Rock is a single basalt boulder about 25 feet tall inside Auger Falls Park, the city park on the Snake River canyon rim in Twin Falls, at roughly 3,100 feet. A slab on its north side holds seven top-rope routes, running from 5.6 up to 5.10, most of them 5.7 to 5.9. Six anchor sets sit on top, built from stainless bolts and hangars, and they are reached by walking up the back of the boulder. The ground below the slab is level.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112796623/moss-rock",
+        "https://mountainproject.com/area/112796601/auger-falls-park"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_closed_to_climbing_windmill_wall": "Massacre Rocks BLM closure; name itself says closed to climbing",
+    "id_morgue_the": "Massacre Rocks BLM-managed portion closed to all climbing; no own page confirming otherwise",
+    "id_closed_to_climbing_the_farmyard": "Massacre Rocks BLM closure; name itself says closed to climbing",
+    "id_closed_to_climbing_the_far_side_wall": "Massacre Rocks BLM closure; name itself says closed to climbing",
+    "id_sg_rr_na_c_che": "no page found about this crag after several searches (only a Skye peak of that name)",
+    "id_three_pool_boulders": "own page is a stub (no description); parent Castle Rocks page carries a BLM closure notice",
+    "id_main_wall_2": "own page is a stub (no written description); parent page notes winter human-use ban"
+  }
 }
