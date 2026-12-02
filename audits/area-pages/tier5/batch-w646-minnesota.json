@@ -1,0 +1,80 @@
+{
+  "mn_north_quarry_boulder": {
+    "_expect": {
+      "name": "North Quarry Boulder",
+      "region": "Minnesota"
+    },
+    "blurb": "North Quarry Boulder is a boulder at Blue Mounds near Luverne, in the southwest corner of Minnesota. It has five problems on quartzite, running from V0 to V4. It is reached on trails from the quarry side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107434582/north-quarry-boulder",
+        "https://www.mountainproject.com/area/107374364/north-quarry-talus",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_wasp_haven_buttress": {
+    "_expect": {
+      "name": "Wasp Haven Buttress",
+      "region": "Minnesota"
+    },
+    "blurb": "Wasp Haven Buttress is a small cliff at Blue Mounds near Luverne, in the southwest corner of Minnesota. It has five roped routes, up to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106423275/wasp-haven-buttress",
+        "https://www.mountainproject.com/area/105813149/south-quarry-area",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_6_midnight_buttress": {
+    "_expect": {
+      "name": "Midnight Buttress",
+      "region": "Minnesota"
+    },
+    "blurb": "Midnight Buttress is a cliff on the Prairie Walls at Blue Mounds near Luverne, in the southwest corner of Minnesota. Its roped routes run from 5.6 up to 5.10, on quartzite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105827319/midnight-buttress",
+        "https://www.mountainproject.com/area/105813164/prairie-walls-area",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_white_sun_boulder": {
+    "_expect": {
+      "name": "White Sun Boulder",
+      "region": "Minnesota"
+    },
+    "blurb": "White Sun Boulder is a boulder on the lakeshore rock beach below London Road in Duluth, Minnesota. Its problems run from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117591889/white-sun-boulder",
+        "https://www.mountainproject.com/area/117561918/26th-st-boulders",
+        "https://www.mountainproject.com/area/117561857/beach-bouldering"
+      ]
+    }
+  },
+  "mn_upper_huber": {
+    "_expect": {
+      "name": "Upper Huber",
+      "region": "Minnesota"
+    },
+    "blurb": "Upper Huber is a boulder in Duluth, Minnesota, with five problems from V0 to V6. A short walk into the woods from the roadside parking reaches it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120122672/upper-huber",
+        "https://www.mountainproject.com/area/120122657/the-hubers",
+        "https://www.mountainproject.com/area/111642705/duluth-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "mn_crane_lake_wall": "own page says no established routes; parent differs from input; boat access across the border",
+    "mn_como_harriet_street_car_bridge": "bridge structure (buildering) in a city park",
+    "mn_granite_outcropping_trail": "own page is a stub with no description"
+  },
+  "_conflicts": {
+    "mn_white_sun_boulder": "stored rock gabbro; parent page https://www.mountainproject.com/area/117561918/26th-st-boulders says mainly basalt"
+  }
+}
