@@ -1,0 +1,85 @@
+{
+  "ca_graceland": {
+    "_expect": {
+      "name": "Graceland",
+      "region": "California"
+    },
+    "blurb": "Graceland is a small group of cliffs in the Split Rocks area of Joshua Tree National Park, in the Pinto Basin, at roughly 4,200 feet. It is one of several sub-areas on the west side of the paved road that leads into Split Rocks, and the cliffs can be spotted from that road shortly before it ends. There are five routes, three trad and two sport, with grades running from 5.4 up to the low 5.11 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105721444/graceland",
+        "https://www.mountainproject.com/area/120236433/split-rocks-west"
+      ]
+    }
+  },
+  "ca_little_hunk_ne_face_shady_grove_wall": {
+    "_expect": {
+      "name": "Little Hunk - NE Face (Shady Grove Wall)",
+      "region": "California"
+    },
+    "blurb": "Shady Grove Wall is a wall on the northeast side of Little Hunk in Joshua Tree National Park, on the west edge of a walled valley that Little Hunk shares with Big Hunk. The face is steep and well featured, running from vertical to overhanging, with routes of roughly 50 to 55 feet. There are five routes, all in the 5.10 to low 5.11 range, protected by a mix of bolts and removable gear. Reaching it involves scrambling over blocks at the far left end of the Little Hunk northeast face, or working through a vegetated corridor between the Hunk formations.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106661066/little-hunk-ne-face-shady-grove-wall",
+        "https://summitpost.org/shady-grove-5-10a-5-11c/1032585"
+      ]
+    }
+  },
+  "ca_little_pleasures_rock": {
+    "_expect": {
+      "name": "Little Pleasures Rock",
+      "region": "California"
+    },
+    "blurb": "Little Pleasures Rock is a small formation near Running Springs in the San Bernardino Mountains, at about 6,380 feet in the Keller Peak area, within Pete's Cove. It holds five lines: four short trad routes, two at around 5.7, one at 5.10 and one at the low end of 5.11, plus a single boulder problem at V1 level. A traverse runs along the base, and a small circuit of further problems sits behind the formation, with more boulders scattered around the surrounding hillside.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105936961/little-pleasures-rock",
+        "https://www.mountainproject.com/route/106126124/panthos-problem"
+      ]
+    }
+  },
+  "ca_lobotomy_boulder": {
+    "_expect": {
+      "name": "Lobotomy Boulder",
+      "region": "California"
+    },
+    "blurb": "Lobotomy Boulder is a single broken block on the Hillside Trail in Idyllwild County Park, in the San Jacinto Mountains at about 5,466 feet. The trail runs behind the campsites on the uphill side of the road, and the boulder sits just east of the Tits boulder, with Meteorite Boulder close by. There are five problems, all easy, from VB up to V1. The block is split into two lobes, giving a traverse, a crack and a mantle between them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108018980/lobotomy-boulder",
+        "https://www.mountainproject.com/area/108018973/hillside-trail"
+      ]
+    }
+  },
+  "ca_claw_boulder_the": {
+    "_expect": {
+      "name": "Claw Boulder, The",
+      "region": "California"
+    },
+    "blurb": "The Claw Boulder is a bouldering spot within Hirschman's Pond, a wooded patch just outside old Nevada City in the Sierra foothills of the Auburn and Grass Valley region, at about 2,650 feet. A public trail passes through the surrounding area, which holds scattered boulders. The Claw itself has five problems, all at the easier end, running from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113863310",
+        "https://mountainproject.com/area/110906049/hirschmans-pond"
+      ]
+    }
+  },
+  "ca_free_spirit_boulder": {
+    "_expect": {
+      "name": "Free Spirit Boulder",
+      "region": "California"
+    },
+    "blurb": "Free Spirit Boulder is a south-facing block in the Holcomb Valley bouldering on the east side of the Big Bear Lake area, San Bernardino Mountains, at about 7,530 feet. It belongs to the End of the Road group of boulders, and a large tree leaning against it makes it easy to recognise. It lies roughly 100 metres from the Free Beer Area. There are five problems, from V0 up to V3, with a few in the low-to-middle range of that spread.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118982703/free-spirit-boulder",
+        "https://mountainproject.com/area/118955652/the-end-of-the-road"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_2_wine_wall": "Only the parent Table Rock page names Wine Wall (5 sport routes); no fetched page is about the Napa Wine Wall itself (the Wine Wall page found is a different place in New Mexico).",
+    "ca_lost_souls_slab": "No fetched page is about Lost Souls Slab itself; only the Coven parent page and a route page name it, and the crag's own page could not be found."
+  },
+  "_conflicts": {}
+}
