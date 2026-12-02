@@ -1,44 +1,100 @@
 {
- "id_upper_rabbit_creek_rock_west_face": {
-  "_expect": {"name": "Upper Rabbit Creek Rock - West Face", "region": "Idaho"},
-  "blurb": "The West Face is part of Upper Rabbit Creek Rock, the largest granite formation among the Rabbit Creek Crags near Murphy in southwest Idaho. The face lies on the west side of the formation's high point, in a small drainage at roughly 5,130 feet. It has nine routes, six sport and three trad, and one of the sport lines runs two pitches. Grades start around 5.6 and top out in the 5.10 range, with four of the nine at 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/200939461/upper-rabbit-creek-rock-west-face", "https://www.mountainproject.com/area/200939400/rabbit-creek-crags"]}
- },
- "id_10_dark_side_of_the_moon": {
-  "_expect": {"name": "Dark Side of the Moon", "region": "Idaho"},
-  "blurb": "Dark Side of the Moon is a limestone sport crag in the Mortal Earth sector of the Fins in central Idaho, with its base near 7,000 feet. The face is about 150 feet tall and heavily featured. It has eight bolted routes: two at 5.8, two at 5.9 and four at 5.10. Three of them are two pitches long. The crag shares a flat saddle with the neighbouring Sea of Joy wall, and Mortal Earth as a whole sits a little lower than the main Fins climbing zone.",
-  "review": {"sources": ["https://www.mountainproject.com/area/113558217/dark-side-of-the-moon", "https://www.mountainproject.com/area/113384606/mortal-earth"]}
- },
- "id_11_stone_temple": {
-  "_expect": {"name": "Stone Temple", "region": "Idaho"},
-  "blurb": "Stone Temple is a big, steep limestone crag in the Mortal Earth sector of the Fins, central Idaho, and the highest point of that sector, with its base near 6,800 feet. A horizontal overlap across the middle of the wall makes it easy to pick out from the parking lot. It has eight bolted routes, several of them two pitches: two at 5.9, three at 5.10 and three at 5.12. The routes sit toward the left side of the formation.",
-  "review": {"sources": ["https://www.mountainproject.com/area/113558185/stone-temple", "https://www.mountainproject.com/area/113384606/mortal-earth"]}
- },
- "id_down_under_corridor_area": {
-  "_expect": {"name": "Down Under Corridor Area", "region": "Idaho"},
-  "blurb": "Down Under Corridor is a cluster of basalt boulders within Dierkes Lake Bouldering, near Twin Falls in southern Idaho, at about 3,590 feet. The cluster is made up of four groups, running left to right: Monkey Hole, Trad Slab, Bear Hug and the Down Under Corridor boulders. Monkey Hole sits behind a separate boulder called the Cube. There are eight problems: three at V2, three at V3, one at V4 and a single V7.",
-  "review": {"sources": ["https://www.mountainproject.com/area/110204285/down-under-corridor-area", "https://www.mountainproject.com/area/110140802/dierkes-lake-bouldering"]}
- },
- "id_the_peach": {
-  "_expect": {"name": "The Peach", "region": "Idaho"},
-  "blurb": "The Peach is a bouldering spot in the Reynolds Creek area of southwest Idaho, at about 4,060 feet, with the boulder sitting in a sandy creek bed. There are eight problems: two at V1, one at V3, three at V5 and two at V7. Most landings are good, with the exception of the west side at the back of the boulder. Reynolds Creek has four sub-areas in total, and The Peach is the one with the most problems.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107468753/the-peach", "https://www.mountainproject.com/area/107468737/reynolds-creek"]}
- },
- "id_split_boulder_area": {
-  "_expect": {"name": "Split Boulder Area", "region": "Idaho"},
-  "blurb": "Split Boulder Area is a bouldering spot at Swan Falls, on the eastern bank of the Snake River inside the Snake River Birds of Prey Natural Area in southwest Idaho, at about 2,340 feet. The basalt boulder sits between the Conglomerate Boulder and the Taj Mahal Boulder. It has eight problems: four at V0, one at V2, two at V3 and one at V7. The wider Swan Falls zone has no tree shade, and the cliffs on its eastern side block the early sun.",
-  "review": {"sources": ["https://www.mountainproject.com/area/110307333/split-boulder-area", "https://www.mountainproject.com/area/106234652/swan-falls"]}
- },
- "id_arena_the": {
-  "_expect": {"name": "Arena, The", "region": "Idaho"},
-  "blurb": "The Arena is on the south side of Table Rock mesa above Boise, around 3,550 feet, on the climbers' right of the Propeller Area. It has eight climbs: six boulder problems from V0 to V6, one trad crack route at 5.9+ and one top-rope line at 5.12c. The terrain is mostly cracks with a few bolted lines, and the roped grades across the area run from 5.5 to 5.13b.",
-  "review": {"sources": ["https://www.mountainproject.com/area/113436216/arena-the", "https://www.mountainproject.com/area/107207153/table-rock"]}
- },
- "_skipped": {
-  "id_closed_to_climbing_hobbit_wall": "Closed to climbing (the area's own name states a closure)"
- },
- "_conflicts": {
-  "id_the_peach": "Stored rock is granite; the area page describes volcanic rock in a creek bed (https://www.mountainproject.com/area/107468753/the-peach). Rock left unnamed in the blurb.",
-  "id_arena_the": "Stored rock is basalt; the area page and Table Rock parent page say sandstone (https://www.mountainproject.com/area/113436216/arena-the, https://www.mountainproject.com/area/107207153/table-rock). Rock left unnamed in the blurb."
- }
+  "id_upper_rabbit_creek_rock_west_face": {
+    "_expect": {
+      "name": "Upper Rabbit Creek Rock - West Face",
+      "region": "Idaho"
+    },
+    "blurb": "The West Face is part of Upper Rabbit Creek Rock, the largest granite formation among the Rabbit Creek Crags near Murphy in southwest Idaho. The face lies on the west side of the formation's high point, in a small drainage at roughly 5,130 feet. It has nine routes, six sport and three trad, and one of the sport lines runs two pitches. Grades start around 5.6 and top out in the 5.10 range, with four of the nine at 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200939461/upper-rabbit-creek-rock-west-face",
+        "https://www.mountainproject.com/area/200939400/rabbit-creek-crags"
+      ]
+    }
+  },
+  "id_10_dark_side_of_the_moon": {
+    "_expect": {
+      "name": "Dark Side of the Moon",
+      "region": "Idaho"
+    },
+    "blurb": "Dark Side of the Moon is a limestone sport crag in the Mortal Earth sector of the Fins in central Idaho, with its base near 7,000 feet. The face is about 150 feet tall and heavily featured. It has eight bolted routes: two at 5.8, two at 5.9 and four at 5.10. Three of them are two pitches long. The crag shares a flat saddle with the neighbouring Sea of Joy wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113558217/dark-side-of-the-moon",
+        "https://www.mountainproject.com/area/113384606/mortal-earth"
+      ]
+    }
+  },
+  "id_11_stone_temple": {
+    "_expect": {
+      "name": "Stone Temple",
+      "region": "Idaho"
+    },
+    "blurb": "Stone Temple is a big, steep limestone crag in the Mortal Earth sector of the Fins, central Idaho, and the highest point of that sector, with its base near 6,800 feet. A horizontal overlap across the middle of the wall is visible from the parking lot. It has eight bolted routes, several of them two pitches: two at 5.9, three at 5.10 and three at 5.12. The routes sit toward the left side of the formation.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113558185/stone-temple",
+        "https://www.mountainproject.com/area/113384606/mortal-earth"
+      ]
+    }
+  },
+  "id_down_under_corridor_area": {
+    "_expect": {
+      "name": "Down Under Corridor Area",
+      "region": "Idaho"
+    },
+    "blurb": "Down Under Corridor is a cluster of basalt boulders within Dierkes Lake Bouldering, near Twin Falls in southern Idaho, at about 3,590 feet. The cluster is made up of four groups, running left to right: Monkey Hole, Trad Slab, Bear Hug and the Down Under Corridor boulders. Monkey Hole sits behind a separate boulder called the Cube. There are eight problems: three at V2, three at V3, one at V4 and a single V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110204285/down-under-corridor-area",
+        "https://www.mountainproject.com/area/110140802/dierkes-lake-bouldering"
+      ]
+    }
+  },
+  "id_the_peach": {
+    "_expect": {
+      "name": "The Peach",
+      "region": "Idaho"
+    },
+    "blurb": "The Peach is a bouldering spot in the Reynolds Creek area of southwest Idaho, at about 4,060 feet, with the boulder sitting in a sandy creek bed. There are eight problems: two at V1, one at V3, three at V5 and two at V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107468753/the-peach",
+        "https://www.mountainproject.com/area/107468737/reynolds-creek"
+      ]
+    }
+  },
+  "id_split_boulder_area": {
+    "_expect": {
+      "name": "Split Boulder Area",
+      "region": "Idaho"
+    },
+    "blurb": "Split Boulder Area is a bouldering spot at Swan Falls, on the eastern bank of the Snake River inside the Snake River Birds of Prey Natural Area in southwest Idaho, at about 2,340 feet. The basalt boulder sits between the Conglomerate Boulder and the Taj Mahal Boulder. It has eight problems: four at V0, one at V2, two at V3 and one at V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110307333/split-boulder-area",
+        "https://www.mountainproject.com/area/106234652/swan-falls"
+      ]
+    }
+  },
+  "id_arena_the": {
+    "_expect": {
+      "name": "Arena, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Arena is on the south side of Table Rock mesa above Boise, around 3,550 feet, on the climbers' right of the Propeller Area. It has eight climbs: six boulder problems from V0 to V6, one trad crack route at 5.9+ and one top-rope line at 5.12c.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113436216/arena-the",
+        "https://www.mountainproject.com/area/107207153/table-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_closed_to_climbing_hobbit_wall": "Closed to climbing (the area's own name states a closure)"
+  },
+  "_conflicts": {
+    "id_the_peach": "Stored rock is granite; the area page describes volcanic rock in a creek bed (https://www.mountainproject.com/area/107468753/the-peach). Rock left unnamed in the blurb.",
+    "id_arena_the": "Stored rock is basalt; the area page and Table Rock parent page say sandstone (https://www.mountainproject.com/area/113436216/arena-the, https://www.mountainproject.com/area/107207153/table-rock). Rock left unnamed in the blurb."
+  }
 }
