@@ -58,7 +58,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
             <th scope="col" style={th}>High / low</th>
             <th scope="col" style={th}>Top gust</th>
             <th scope="col" style={th}>Rain</th>
-            {showFl ? <th scope="col" style={th}>Freezing level</th> : null}
+            {showFl ? <th scope="col" style={th}>Freezing level, avg</th> : null}
           </tr></thead>
           <tbody>
             {shown ? row("shown", "This forecast", shown, true) : null}

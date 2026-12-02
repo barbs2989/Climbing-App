@@ -258,7 +258,10 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
         const h=json&&json.hourly;
         if(!h||!h.temperature_2m||!h.time)throw new Error("no data");
         const offsetSec=json.utc_offset_seconds||0;
-        const toLocalDay=function(utcIso: string){return new Date(new Date(utcIso).getTime()+offsetSec*1000).toISOString().slice(0,10);};
+        /* The LOCAL date an NWS or MET time falls on, in the point's own zone (Open-Meteo's `timezone`), so a clock change
+           inside the 16 days does not shift every later day's boundary by an hour. The fixed offset is the fallback. */
+        const dayFmt=(function(){try{return json.timezone?new Intl.DateTimeFormat("en-CA",{timeZone:json.timezone,year:"numeric",month:"2-digit",day:"2-digit"}):null;}catch(e){return null;}})();
+        const toLocalDay=function(utcIso: string){const ms=new Date(utcIso).getTime();return dayFmt?dayFmt.format(ms):new Date(ms+offsetSec*1000).toISOString().slice(0,10);};
         const prevDayStr=function(dateStr: string){return new Date(new Date(dateStr+"T00:00:00Z").getTime()-86400000).toISOString().slice(0,10);};
         // Group hourly samples by the local calendar date Open-Meteo returns
         // (timezone=auto) rather than by 24-hour blocks from fetch time, so
@@ -319,7 +322,11 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
         /* NWS temperatures are for THEIR grid cell's own height, not this point's. Raw, they read warmer than the
            height-adjusted series beside them at every summit (Rainier: cell 3,890 m, pin 4,392 m) and tripped
            "differs" on a difference of height, not of forecast. Shifted by the standard lapse rate, stated. */
-        const nwsShift=nwsHeightShiftF(nwsJson,w.elev);
+        /* ...and a point with no height of its own (every crag, cragWxPointOf) is the height Open-Meteo itself read it at
+           (`elevation`, metres): with 0 there, a crag on a ridge above its NWS cell read "differs" on height alone
+           (2026-11-26 audit: Snow Creek Wall at 3,832 ft against its cell's 2,060 ft, about 6 F of lapse). */
+        const omFt=typeof json.elevation==="number"&&isFinite(json.elevation)?json.elevation*3.28084:null;
+        const nwsShift=nwsHeightShiftF(nwsJson,w.elev!=null?w.elev:omFt);
         if(nwsJson&&nwsJson.properties){
           const tvals=nwsJson.properties.temperature&&nwsJson.properties.temperature.values;
           if(tvals)tvals.forEach(function(v: NwsValue){if(typeof v.value!=="number")return;const day=toLocalDay(v.validTime.split("/")[0]);if(!nwsByDay[day])nwsByDay[day]=[];nwsByDay[day].push(v.value*9/5+32+nwsShift);});
@@ -417,7 +424,7 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
             <div style={{borderLeft:"1px solid "+C.border,padding:"1px 0 1px 9px",minWidth:0}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:2}}>Wind</div><div style={{fontSize:13,fontWeight:800,color:wxWindColor(dy.windMax)}}>{uWind(dy.windMax)}</div>{gustWorthShowing(dy)?<div style={{fontSize:9.5,color:C.textMuted,marginTop:1}}>{"gusts to "+uWind(dy.gustMax)+", any hour"}</div>:null}</div>
             <div style={{borderLeft:"1px solid "+C.border,padding:"1px 0 1px 9px",minWidth:0}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:2}}>Precip</div><div style={{fontSize:13,fontWeight:800,color:dy.precipIn>0?C.blue:C.text}}>{dy.precipIn>0?uPrecip(dy.precipIn):"None"}</div><div style={{fontSize:9.5,color:C.textMuted,marginTop:1}}>{dy.popMax+"% chance"+rainMostly(dy)}</div></div>
             <div style={{borderLeft:"1px solid "+C.border,padding:"1px 0 1px 9px",minWidth:0}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:2}}>UV index</div><div style={{fontSize:13,fontWeight:800,color:wxUvColor(dy.uvMax)}}>{dy.uvMax}</div><div style={{fontSize:9.5,color:C.textMuted,marginTop:1}}>{wxUvLabel(dy.uvMax)}</div></div>
-            <div style={{borderLeft:"1px solid "+C.border,padding:"1px 0 1px 9px",minWidth:0}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:2}}>Freezing level</div><div style={{fontSize:13,fontWeight:800,color:C.text}}>{uElev(dy.freezeMax)}</div></div>
+            <div style={{borderLeft:"1px solid "+C.border,padding:"1px 0 1px 9px",minWidth:0}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:2}}>Freezing level</div><div style={{fontSize:13,fontWeight:800,color:C.text}}>{uElev(dy.freezeMax)}</div><div style={{fontSize:9.5,color:C.textMuted,marginTop:1}}>{/* WHICH freezing level (2026-11-26 audit): this tile is the day's peak; the flags card prints a low–high range and the models table a day's average, so each one says which it is. */}Day’s highest</div></div>
             {hasSnow?<div style={{gridColumn:"span 2",borderLeft:"1px solid "+C.border,padding:"1px 0 1px 9px",minWidth:0,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4}}>Snow expected</div><div style={{fontSize:13,fontWeight:800,color:C.blue}}>{uSnowfall(dy.snowIn)}</div></div>:null}
           </div>
           {diverges||metDiverges?<div style={{display:"flex",flexDirection:"column",gap:5}}>
