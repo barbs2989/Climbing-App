@@ -10,7 +10,7 @@ import CardHead from "./CardHead.tsx";
 import ActionIcon from "./ActionIcon.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import { clockHr } from "../../lib/HourTiles.jsx";
-import { modelSpread, modelDays, modelHours } from "../../lib/alpineConditions.js";
+import { modelSpread, modelDays, modelHours, ensembleDay } from "../../lib/alpineConditions.js";
 import ForecastModels from "./ForecastModels.tsx";
 import type { ForecastModelRow } from "./ForecastModels.tsx";
 import { condRow, condNote } from "../../lib/condRows.jsx";
@@ -280,7 +280,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
           </span>
         </button>;})}
     </div>)}
-    {sec("Forecast models",<ForecastModels head={null} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustMax,rain:day.rain,fl:null}} hours={sp?modelHours(sp,day.date,3):null} split={(function(){const m=sp?modelSpread(sp,day.date,null,{rain:day.rain,high:day.hi,gust:day.gustMax}):null;return m?m.over:[];})()} where="at the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
+    {sec("Forecast models",<ForecastModels head={null} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustMax,rain:day.rain,fl:null}} hours={sp?modelHours(sp,day.date,3):null} ens={sp?ensembleDay((sp as {ens?:unknown}).ens,day.date):null} split={(function(){const m=sp?modelSpread(sp,day.date,null,{rain:day.rain,high:day.hi,gust:day.gustMax}):null;return m?m.over:[];})()} where="at the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
     {sec("Hour by hour",<div style={condBox}>
       <div role="group" aria-label="Day for the hourly charts" style={{display:"flex",gap:5,overflowX:"auto",paddingBottom:4,marginBottom:4}}>{days.slice(0,7).map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+dayDate(d)} style={{flex:"0 0 58px",width:58,minHeight:44,boxSizing:"border-box",padding:"6px 2px",borderRadius:9,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:"transparent",color:on?C.onSolid:C.textSub,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:12,fontWeight:on?800:700}}>{dayName(d,i)}</div><div style={{fontSize:10.5,color:on?C.blue:C.textMuted}}>{dayDate(d)}</div></button>;})}</div>
       <HourlyChart all={day.all} selUtc={h?h.utc:null}/>
