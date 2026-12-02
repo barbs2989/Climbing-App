@@ -1,28 +1,52 @@
 {
- "me_grand_slab_home_base": {
-  "_expect": {"name": "Grand Slab (Home Base)", "region": "Maine"},
-  "blurb": "Grand Slab, also called Home Base, is a bouldering spot in South Freeport, Maine, near Freeport. It occupies the southern end of the South Freeport boulder cluster and lies directly beside Pine Street, with a ditch between the pavement and the main boulder. Problems run from V0 up to V4, spread over the slab-faced Grand Slab boulder and the blocks next to it. The first boulders of the cluster stand a short walk from the parking pull-out.",
-  "parking_note": "Use the pull-out on Pine Street close to the four-way junction with South Freeport Road. It holds roughly three cars; the boulder is on the right when you walk away from the junction.",
-  "review": {"sources": ["https://www.mountainproject.com/area/120264471/grand-slab-home-base", "https://www.mountainproject.com/area/117562677/south-freeport-boulders"]}
- },
- "me_5_benedict_bluff": {
-  "_expect": {"name": "Benedict Bluff", "region": "Maine"},
-  "blurb": "Benedict Bluff is a south-facing granite cliff in western Maine, in the Chain of Ponds area along Route 27 northwest of Sugarloaf. The cliff stands just north of Arnold Pond and is split into a left and a right sector. The left sector holds the established lines: vertical cracks taking finger, hand and fist jams with a little offwidth, mostly protected with trad gear, plus one bolted line. Routes are single pitch and range from 5.9 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/201872328/benedict-bluff", "https://mountainproject.com/area/125115635/chain-of-ponds"]}
- },
- "me_military_wall": {
-  "_expect": {"name": "Military Wall", "region": "Maine"},
-  "blurb": "Military Wall is the first cliff reached on the approach trail to the Ten Degree Wall, in the western Maine mountains near Rumford. It consists of two steep walls joined by an alcove, standing between 50 and 75 feet tall. The routes are mostly trad with a single bolted sport line, and grades run from 5.7 to 5.12. Descent is made by rappelling from trees. It lies below the tree line, to the lower left of the Main Wall, and is not visible from the road when the trees are in leaf.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112282450/military-wall", "https://www.mountainproject.com/area/112282143/ten-degree-wall"]}
- },
- "_skipped": {
-  "me_the_great_ledges": "own page asks climbers not to access until contacting new private owners",
-  "me_01_iron_spike_area_private_land_ask_permission": "private land, ask permission (name itself says so)",
-  "me_02_peace_stem_area": "own page is a stub (description 'to be added')",
-  "me_cavern_the": "own page carries annual peregrine trail closure notice and tide hazard; Great Head closure",
-  "me_morning_glory_alcove": "sits in Great Head, which has annual peregrine trail closures"
- },
- "_conflicts": {
-  "me_grand_slab_home_base": "stored rock sandstone; https://www.mountainproject.com/area/117562677/south-freeport-boulders says granite"
- }
+  "me_grand_slab_home_base": {
+    "_expect": {
+      "name": "Grand Slab (Home Base)",
+      "region": "Maine"
+    },
+    "blurb": "Grand Slab, also called Home Base, is a bouldering spot in South Freeport, Maine, near Freeport. It occupies the southern end of the South Freeport boulder cluster and lies directly beside Pine Street, with a ditch between the pavement and the main boulder. Problems run from V0 up to V4, spread over the slab-faced Grand Slab boulder and the blocks next to it.",
+    "parking_note": "Use the pull-out on Pine Street close to the four-way junction with South Freeport Road. It holds roughly three cars; the boulder is on the right when you walk away from the junction.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120264471/grand-slab-home-base",
+        "https://www.mountainproject.com/area/117562677/south-freeport-boulders"
+      ]
+    }
+  },
+  "me_5_benedict_bluff": {
+    "_expect": {
+      "name": "Benedict Bluff",
+      "region": "Maine"
+    },
+    "blurb": "Benedict Bluff is a south-facing granite cliff in western Maine, in the Chain of Ponds area along Route 27 northwest of Sugarloaf. The cliff stands just north of Arnold Pond and is split into a left and a right sector. The left sector holds the established lines: vertical cracks taking finger, hand and fist jams with a little offwidth, mostly protected with trad gear, plus one bolted line. Routes are single pitch and range from 5.9 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201872328/benedict-bluff",
+        "https://mountainproject.com/area/125115635/chain-of-ponds"
+      ]
+    }
+  },
+  "me_military_wall": {
+    "_expect": {
+      "name": "Military Wall",
+      "region": "Maine"
+    },
+    "blurb": "Military Wall is the first cliff reached on the approach trail to the Ten Degree Wall, in the western Maine mountains near Rumford. It consists of two steep walls joined by an alcove, standing between 50 and 75 feet tall. The routes are mostly trad with a single bolted sport line, and grades run from 5.7 to 5.12. It lies below the tree line, to the lower left of the Main Wall, and is not visible from the road when the trees are in leaf.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112282450/military-wall",
+        "https://www.mountainproject.com/area/112282143/ten-degree-wall"
+      ]
+    }
+  },
+  "_skipped": {
+    "me_the_great_ledges": "own page asks climbers not to access until contacting new private owners",
+    "me_01_iron_spike_area_private_land_ask_permission": "private land, ask permission (name itself says so)",
+    "me_02_peace_stem_area": "own page is a stub (description 'to be added')",
+    "me_cavern_the": "own page carries annual peregrine trail closure notice and tide hazard; Great Head closure",
+    "me_morning_glory_alcove": "sits in Great Head, which has annual peregrine trail closures"
+  },
+  "_conflicts": {
+    "me_grand_slab_home_base": "stored rock sandstone; https://www.mountainproject.com/area/117562677/south-freeport-boulders says granite"
+  }
 }
