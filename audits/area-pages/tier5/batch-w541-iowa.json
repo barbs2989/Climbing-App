@@ -1,0 +1,93 @@
+{
+  "ia_quantum_chromodynamics_area": {
+    "_expect": {
+      "name": "Quantum Chromodynamics Area",
+      "region": "Iowa"
+    },
+    "blurb": "Quantum Chromodynamics Area is a small cluster of six boulder problems inside Joinerville, a bouldering-only park beside the Maquoketa River in Jackson County, Iowa, reached from the town of Maquoketa. The problems sit on limestone and run from V0 up to V4.",
+    "rock": "limestone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112892591/quantum-chromodynamics-area",
+        "https://www.mountainproject.com/area/110548916/joinerville-bouldering"
+      ]
+    }
+  },
+  "ia_project_boulder": {
+    "_expect": {
+      "name": "Project boulder",
+      "region": "Iowa"
+    },
+    "blurb": "Project boulder is a single tall, slightly overhanging limestone boulder in Joinerville, a bouldering-only park on the Maquoketa River in Jackson County, Iowa. It has five problems, from V1 up to V6, and the face offers few holds. To reach it, follow the park's trail past the Freshman boulder toward the back of the park and continue beyond the Alcove boulder; Project boulder stands just to the right of that one.",
+    "rock": "limestone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110549068/project-boulder",
+        "https://www.mountainproject.com/area/110548916/joinerville-bouldering"
+      ]
+    }
+  },
+  "ia_gumby_wall": {
+    "_expect": {
+      "name": "Gumby Wall",
+      "region": "Iowa"
+    },
+    "blurb": "Gumby Wall is the first wall on the left as you enter Pictured Rocks, a Jones County park near Monticello, Iowa. It has six bolted sport routes on limestone, with grades from 5.9 to 5.11. From the parking area, walk back down the road to the small hill where the road turned, then take the trail up the hill past a few detached rock towers; the wall is on your right. It sits just left of the wall beside the parking lot.",
+    "rock": "limestone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106088413/gumby-wall",
+        "https://www.mountainproject.com/area/106086995/pictured-rocks"
+      ]
+    }
+  },
+  "ia_ice_cave_wall": {
+    "_expect": {
+      "name": "Ice Cave Wall",
+      "region": "Iowa"
+    },
+    "blurb": "Ice Cave Wall is a mostly vertical limestone face at Pictured Rocks, a Jones County park near Monticello, Iowa, named for the cave whose mouth opens on the same face. It has six routes, five sport and one trad, graded 5.7 to 5.9. To find it, take the main park trail past the picnic shelter and follow it upstream beyond A Wall; the wall is just off the trail on the left. Four of the routes start within a few feet of the path, on a narrow belay ledge.",
+    "rock": "limestone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106087932/ice-cave-wall",
+        "https://www.mountainproject.com/area/123911260/ropes"
+      ]
+    }
+  },
+  "ia_raccoon_cove": {
+    "_expect": {
+      "name": "Raccoon Cove",
+      "region": "Iowa"
+    },
+    "blurb": "Raccoon Cove is a single highly featured outcrop about 30 feet tall in Palisades-Kepler State Park, on river-side cliffs between Cedar Rapids and Mount Vernon, Iowa. It has six top-rope routes, graded from 5.6 to 5.10. The walk starts from the lots off Indian Mounds Road: take Cool Hollow Trail north toward the river, turn right (upriver) at the Cedar Cliff Trail junction, cross a stone bridge, climb the hill and go about 50 yards further. A two-stemmed tree grows on top of the outcrop.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106407543/raccoon-cove",
+        "https://www.mountainproject.com/area/123911158/ropes"
+      ]
+    }
+  },
+  "ia_decorah": {
+    "_expect": {
+      "name": "Decorah",
+      "region": "Iowa"
+    },
+    "blurb": "Decorah is a small climbing area in and around the town of Decorah, in northeast Iowa. It has six climbs: five boulder problems near the Lower Dam area, graded from V1 to V4, and one sport route on a lone buttress of solid stone at the Decorah fish hatchery, graded 5.7. The hatchery route is vertical.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112792148/decorah",
+        "https://www.mountainproject.com/area/124426395/chuck-gipp-decorah-fish-hatchery-wall"
+      ]
+    }
+  },
+  "_skipped": {
+    "ia_toofun_wall": "no page about this crag found: Ropes page lists no Toofun Wall; only a user area-list snippet mentions a Toofun Wall under an unrelated 'Ozark Wildlife' entry",
+    "ia_d_no_fly_zone": "only page describing it is an advcollective article (not allowed); no Mountain Project page found, and it places it at Backbone State Park, not under the stated parent"
+  },
+  "_conflicts": {
+    "ia_quantum_chromodynamics_area": "Page lists V0- to V3 while catalog stats show buckets V0 to V4 (https://www.mountainproject.com/area/112892591/quantum-chromodynamics-area)",
+    "ia_gumby_wall": "Page grades 5.10a to 5.11d; catalog stats include one 5.9 (https://www.mountainproject.com/area/106088413/gumby-wall)",
+    "ia_ice_cave_wall": "Page lists 5 climbs; catalog has 6 (https://www.mountainproject.com/area/106087932/ice-cave-wall)"
+  }
+}
