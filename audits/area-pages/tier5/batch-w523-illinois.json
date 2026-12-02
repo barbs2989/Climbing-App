@@ -1,0 +1,89 @@
+{
+  "il_l_the_gentleman_s_grotto": {
+    "_expect": {
+      "name": "The Gentleman's Grotto",
+      "region": "Illinois"
+    },
+    "blurb": "The Gentleman's Grotto is the far end of the south side of the Jackson Falls canyon, in Shawnee National Forest in southern Illinois. Walking the main wall past the waterfall, the cliffline drops away, comes back, and leads into a hallway between four closely spaced freestanding towers. The climbs here are short, around 35 feet. There are nine routes: eight sport routes running from 5.7 up to 5.12, and one boulder problem at V12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108167488/the-gentlemans-grotto",
+        "https://www.mountainproject.com/area/113728773/south-canyon"
+      ]
+    }
+  },
+  "il_b_sheen_wall": {
+    "_expect": {
+      "name": "Sheen Wall",
+      "region": "Illinois"
+    },
+    "blurb": "Sheen Wall is a small wall on the south side of the Jackson Falls canyon in Shawnee National Forest, southern Illinois. Coming from the dog walk and following the cliff line leftward, it is the first area beyond the Industry Wall, and the canyon-floor route to the Hidden Peaks also passes it. There are nine routes, eight sport and one trad. Seven of them fall in the 5.12 range, with a single 5.9 and a single 5.11 making up the rest.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113740378/sheen-wall",
+        "https://www.mountainproject.com/area/113728773/south-canyon",
+        "https://www.mountainproject.com/area/115364555/hidden-peaks"
+      ]
+    }
+  },
+  "il_d_pricker_peak": {
+    "_expect": {
+      "name": "Pricker Peak",
+      "region": "Illinois"
+    },
+    "blurb": "Pricker Peak is a freestanding tower in the Hidden Peaks section of the Jackson Falls canyon, in Shawnee National Forest, southern Illinois. To find it, walk left from the dog walk, staying with the cliff line beyond the Industry Wall. It is the nearer of the pair of big detached towers, with The Monument standing behind it. There are nine routes, eight of them sport and one a top rope. Grades run from 5.10 to 5.12, with five of the nine at 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113740456/pricker-peak",
+        "https://www.mountainproject.com/area/115364555/hidden-peaks"
+      ]
+    }
+  },
+  "il_e_the_monument": {
+    "_expect": {
+      "name": "The Monument",
+      "region": "Illinois"
+    },
+    "blurb": "The Monument is a detached tower in the Hidden Peaks section of the Jackson Falls canyon, in Shawnee National Forest, southern Illinois. It is the second of the two freestanding towers there, standing behind Pricker Peak. From the dog walk, work leftward along the cliff line past the Industry Wall to reach the pair. There are nine routes mixing sport, trad and top rope, with grades from 5.8 to 5.12; four of them are in the 5.10 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113740476/the-monument",
+        "https://www.mountainproject.com/area/115364555/hidden-peaks"
+      ]
+    }
+  },
+  "il_f_the_basement": {
+    "_expect": {
+      "name": "The Basement",
+      "region": "Illinois"
+    },
+    "blurb": "The Basement is a steep wall on the south side of the Jackson Falls canyon, in Shawnee National Forest, southern Illinois. Walking in along that side, it comes shortly before The Ranch. The routes here are mostly sport with a single trad line, and the grades run from 5.10 to 5.13, most of them at 5.12 and 5.13. Two routes sit in the 5.10 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106954218/the-basement",
+        "https://www.mountainproject.com/area/113728773/south-canyon"
+      ]
+    }
+  },
+  "il_d_open_bible": {
+    "_expect": {
+      "name": "Open Bible",
+      "region": "Illinois"
+    },
+    "blurb": "Open Bible is a freestanding pillar at Mississippi Palisades State Park, on the Illinois bank of the Mississippi River across from Iowa. It stands in the same clearing as Twin Sisters and Brother Buttress. A very short trail heads north to that clearing from the lot at the west end of the Pine trail loop. The top cannot be walked up to. There are nine trad routes, running from a scramble-level line through 5.5 to 5.11, with four of them at 5.6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113878474/open-bible",
+        "https://www.mountainproject.com/area/113878460/mississippi-palisades-state-park"
+      ]
+    }
+  },
+  "_skipped": {
+    "il_g_main_pool": "own page is a stub (no description, only a name and route count); no second page about it",
+    "il_c_the_orchards": "own page is a stub (no description); parent page only lists it with a route count"
+  },
+  "_conflicts": {
+    "il_d_pricker_peak": "stored disciplines say 1 trad route; the crag's own page https://www.mountainproject.com/area/113740456/pricker-peak lists 8 sport and 1 top-rope, no trad",
+    "il_f_the_basement": "stored route count 9 (1 trad); https://www.mountainproject.com/area/106954218/the-basement lists 8 climbs, all sport"
+  }
+}
