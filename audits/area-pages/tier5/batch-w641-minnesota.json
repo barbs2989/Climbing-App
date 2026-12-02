@@ -1,0 +1,100 @@
+{
+  "mn_northwest_face_2": {
+    "_expect": {
+      "name": "Northwest Face 2",
+      "region": "Minnesota"
+    },
+    "blurb": "Northwest Face is a bouldering outcrop in the Spirit Mountain area of Duluth, Minnesota. The problems run from V0 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106744780/northwest-face-2",
+        "https://www.mountainproject.com/area/106734952/porcupine-crag"
+      ]
+    }
+  },
+  "mn_west_face": {
+    "_expect": {
+      "name": "West Face",
+      "region": "Minnesota"
+    },
+    "blurb": "West Face is a bouldering wall at Porcupine Crag, in the Spirit Mountain area of Duluth, Minnesota. There are seven problems, from V1 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106734961/west-face",
+        "https://www.mountainproject.com/area/106734952/porcupine-crag"
+      ]
+    }
+  },
+  "mn_road_weary_wall": {
+    "_expect": {
+      "name": "Road Weary wall",
+      "region": "Minnesota"
+    },
+    "blurb": "Road Weary Wall is a bouldering wall at Porcupine Crag, in the Spirit Mountain area of Duluth, Minnesota. There are seven problems, from V1 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106759878/road-weary-wall",
+        "https://www.mountainproject.com/area/106734952/porcupine-crag"
+      ]
+    }
+  },
+  "mn_farmhouse_boulders": {
+    "_expect": {
+      "name": "Farmhouse Boulders",
+      "region": "Minnesota"
+    },
+    "blurb": "Farmhouse Boulders sit along the Bur Oak Trail in Blue Mounds State Park, near Luverne in the southwest corner of Minnesota. The rock is quartzite. There are seven problems, from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106952263/farmhouse-boulders",
+        "https://www.mountainproject.com/area/106763274/bur-oak-trail",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_hastings_pit_the": {
+    "_expect": {
+      "name": "Hastings Pit, The",
+      "region": "Minnesota"
+    },
+    "blurb": "The Hastings Pit is a small dry canyon with bouldering on its rock walls, just south of the Vermillion River in Hastings, Minnesota. The problems run from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118574395/the-hastings-pit",
+        "https://www.mountainproject.com/area/105812481/minnesota"
+      ]
+    }
+  },
+  "mn_hidden_buttress": {
+    "_expect": {
+      "name": "Hidden Buttress",
+      "region": "Minnesota"
+    },
+    "blurb": "Hidden Buttress is a small cliff in the South Quarry Area of Blue Mounds State Park, near Luverne in southwestern Minnesota. There are seven roped routes, from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106848053/hidden-buttress",
+        "https://www.mountainproject.com/area/105813149/south-quarry-area"
+      ]
+    }
+  },
+  "mn_government_bay": {
+    "_expect": {
+      "name": "Government Bay",
+      "region": "Minnesota"
+    },
+    "blurb": "Government Bay is a small wall on Crane Lake in northern Minnesota, reached by boat or on foot. There are seven roped routes, from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111093544/government-bay",
+        "https://www.mountainproject.com/area/122155044/crane-lake-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "mn_dead_leaves_boulder": "Parent Swede's Forest Boulders page carries an Access Issue: closed to climbing (Scientific and Natural Area)."
+  },
+  "_conflicts": {
+    "mn_hidden_buttress": "Stored rock conglomerate; parent Blue Mounds page says quartzite. No rock written. https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+  }
+}
