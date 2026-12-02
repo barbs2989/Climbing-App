@@ -1,0 +1,49 @@
+{
+  "id_knob_hill": {
+    "_expect": {
+      "name": "Knob Hill",
+      "region": "Idaho"
+    },
+    "blurb": "Knob Hill is a small cluster of boulders in the Rock Creek bouldering zone near Hailey, in central Idaho, among the upper west boulders of that hillside at about 6,800 feet. There are eight problems, all bouldering. Six of them are V0, and the other two are a V3 and a V5. The surrounding hillside is steep and sandy, with cheatgrass cover and no established trails.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116122057/knob-hill",
+        "https://mountainproject.com/area/116121932/rock-creek-croy-bouldering"
+      ]
+    }
+  },
+  "id_greenroom_area": {
+    "_expect": {
+      "name": "Greenroom Area",
+      "region": "Idaho"
+    },
+    "blurb": "Greenroom Area is a group of four boulders on the north shore of Dierkes Lake near Twin Falls, at the east end of the lake's bouldering, to the right of the other boulder areas. From left to right they are Greenroom Cave, Slapper Boulder, Stoner Cave and Yaniro Boulder. There are eight problems, all bouldering: two at V0, one V4, two V6, two V7 and one V8. The basalt has huecos, pockets, jugs and crimps.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/110204306/greenroom-area",
+        "https://www.mountainproject.com/area/110140802/dierkes-lake-bouldering"
+      ]
+    }
+  },
+  "id_rolling_stone_wall": {
+    "_expect": {
+      "name": "Rolling Stone Wall",
+      "region": "Idaho"
+    },
+    "blurb": "Rolling Stone Wall is a trad wall in the South Fork of the Clearwater canyon in west Idaho. The face is topped by large roofs, one of them covered in orange lichen, and sits about 300 feet above the highway, with a very short walk from the road to the base. The routes are long. There are eight, all trad, running from 5.7 to 5.10: three at 5.7, one at 5.8, two at 5.9 and two at 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108042699/rolling-stone-wall",
+        "https://www.mountainproject.com/area/108042672/south-fork-of-the-clearwater"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_goomba_boulder": "own page is a stub (one-line description, no rock or character); parent park also has a BLM closure",
+    "id_east_wall": "no page found for an East Wall at Heise Rock after several searches; only a Northeast Wall and a closed West Wall surfaced",
+    "id_rabbit_rock_southwest": "own page carries a closure notice (private land, no trespassing north of Twin Sisters)",
+    "id_power_box_boulders": "no page found naming Power Box Boulders; only the general Teton Dam page and Teton Canyon page surfaced",
+    "id_spoon_boulder_the": "own page carries a closure notice and private-property warnings"
+  },
+  "_conflicts": {}
+}
