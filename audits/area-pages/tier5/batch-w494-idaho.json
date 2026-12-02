@@ -1,0 +1,89 @@
+{
+  "id_solstice": {
+    "_expect": {
+      "name": "Solstice",
+      "region": "Idaho"
+    },
+    "blurb": "Solstice is a wall within The Fins, a limestone sport-climbing zone at the southern end of the Lost River Range in central Idaho. The wall sits between the Warm Up Wall and the Jet A sector. It has nine routes: eight bolted and one trad line. Grades start around 5.10 and run up to 5.14, with most of the lines in the 5.12 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109427610/solstice",
+        "https://www.mountainproject.com/area/108134051/the-fins"
+      ]
+    }
+  },
+  "id_east_gully": {
+    "_expect": {
+      "name": "East Gully",
+      "region": "Idaho"
+    },
+    "blurb": "East Gully is the first gully you meet when entering Garden Creek Gap from the east side, part of the North Side zone in eastern Idaho. It has nine climbs: six bolted routes, one trad line and two more with an alpine tag. Grades run from 5.7 to about 5.11, with a cluster in the 5.8 and 5.10 range. The trad line, Open Book, is the first climb reached on the walk in. The gully holds loose rock, some of it large.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117936955/east-gully",
+        "https://www.mountainproject.com/area/117781936/north-side"
+      ]
+    }
+  },
+  "id_rpm_wall": {
+    "_expect": {
+      "name": "RPM Wall",
+      "region": "Idaho"
+    },
+    "blurb": "RPM Wall is in Wolverine Canyon, east of Firth in eastern Idaho, on a hillside gully above the canyon road. It is split into four small sectors holding two or three routes each, nine in total, and every one is a bolted sport line. Grades start at 5.9 and run to 5.12, most between 5.11 and 5.12. The terrain mixes slab, vertical and steeper faces, with a thin face section on at least one line. The first route met on the trail up is Sweating Bullets.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105977900/rpm-wall",
+        "https://www.mountainproject.com/route/105977904/sweating-bullets",
+        "https://freearenas.com/rpm-wall-near-firth-idaho.html"
+      ]
+    }
+  },
+  "id_bad_ass_boulder_area": {
+    "_expect": {
+      "name": "Bad Ass Boulder Area",
+      "region": "Idaho"
+    },
+    "blurb": "Bad Ass Boulder Area is a section of the Swan Falls bouldering zone in southwest Idaho, on the east side of the Snake River inside the Birds of Prey Natural Area. It is built around one large boulder and has nine problems on basalt. Most are between V0 and V2, and a handful reach the V6 to V8 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/bad-ass-boulder-area/107824603",
+        "https://www.mountainproject.com/area/106234652/swan-falls"
+      ]
+    }
+  },
+  "id_fringe_the": {
+    "_expect": {
+      "name": "Fringe, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Fringe is a wall in the Black Cliffs near Boise, sitting to the west of the New Fringe. Reaching it means heading for the Populace Wall and then turning west once you hit the cliffs. It has nine routes, six of them trad and three bolted. Grades run from 5.7 up to 5.11, with several at 5.7 and 5.8 and a few at 5.10. Several of the traditional lines follow cracks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107828943/the-fringe",
+        "https://www.mountainproject.com/area/106060666/black-cliffs"
+      ]
+    }
+  },
+  "id_big_times_area": {
+    "_expect": {
+      "name": "Big Times Area",
+      "region": "Idaho"
+    },
+    "blurb": "Big Times Area is a bouldering section on Table Rock above Boise, a few hundred yards to the right of the Little Quarry. There are nine problems: several at VB to V0, a few at V1 or V2, and the hardest is V3. Table Rock is a mesa overlooking the city.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107401621/big-times-area",
+        "https://www.mountainproject.com/area/107207153/table-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_lower_tier": "Own page is a stub (only 'cute... route guide in progress', no description, rock or sun info); parent page gives no description either",
+    "id_payette_lake_boulder_circuit": "own page 24 problems and ~6 km off vs stored 9; parent only lists it"
+  },
+  "_conflicts": {
+    "id_rpm_wall": "Stored rock is argillite, but https://www.mountainproject.com/area/105977900/rpm-wall and https://freearenas.com/rpm-wall-near-firth-idaho.html both describe the rock as limestone",
+    "id_big_times_area": "Stored rock is basalt, but https://www.mountainproject.com/area/107207153/table-rock (parent) calls Table Rock a sandstone mesa"
+  }
+}
