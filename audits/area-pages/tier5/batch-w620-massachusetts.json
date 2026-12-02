@@ -1,0 +1,99 @@
+{
+ "ma_entrance_boulder": {
+  "_expect": {
+   "name": "Entrance Boulder",
+   "region": "Massachusetts"
+  },
+  "blurb": "Entrance Boulder is a small cluster of boulders in Lynn, Massachusetts, right beside the road at the start of the Bob Johnson trail. It holds five boulder problems ranging from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113505665/entrance-boulder",
+    "https://www.mountainproject.com/area/106951970/bob-johnson-crag"
+   ]
+  }
+ },
+ "ma_venom_boulder": {
+  "_expect": {
+   "name": "Venom Boulder",
+   "region": "Massachusetts"
+  },
+  "blurb": "Venom Boulder is a single dark green block in Lynn, Massachusetts, reached by leaving the dirt road below the Steel Tower and bushwhacking a short way into the woods. It has five problems from V3 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112528953/venom-boulder",
+    "https://www.mountainproject.com/area/112527396/steel-tower-area"
+   ]
+  }
+ },
+ "ma_meteorite_boulder": {
+  "_expect": {
+   "name": "Meteorite Boulder",
+   "region": "Massachusetts"
+  },
+  "blurb": "Meteorite Boulder is one isolated block sitting almost on the trail in Lynn, Massachusetts, about 45 seconds uphill from the main lot. It has five boulder problems graded V3 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107815000/meteorite-boulder",
+    "https://www.mountainproject.com/area/106965927/parking-lotfenway-area"
+   ]
+  }
+ },
+ "ma_always_sunny_wall": {
+  "_expect": {
+   "name": "Always Sunny Wall",
+   "region": "Massachusetts"
+  },
+  "blurb": "Always Sunny Wall is a roughly 20-foot-long wall, 10 to 12 feet high, on a hillside above a baseball field in Lynn, Massachusetts. It has five boulder problems from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118875596/always-sunny-wall",
+    "https://www.mountainproject.com/area/106965927/parking-lotfenway-area"
+   ]
+  }
+ },
+ "ma_waterfront_boulders": {
+  "_expect": {
+   "name": "Waterfront Boulders",
+   "region": "Massachusetts"
+  },
+  "blurb": "The Waterfront Boulders are a small group of blocks almost on the edge of a pond in Lynn, Massachusetts. There are five boulder problems from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107711276/waterfront-boulders",
+    "https://www.mountainproject.com/area/107227418/overlook-area"
+   ]
+  }
+ },
+ "ma_treehugger_boulder": {
+  "_expect": {
+   "name": "Treehugger Boulder",
+   "region": "Massachusetts"
+  },
+  "blurb": "Treehugger Boulder is a single block on a hillside in Lynn, Massachusetts, recognisable by the tree growing against it. It has five boulder problems from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112409839/treehugger-boulder",
+    "https://www.mountainproject.com/area/112835588/nature-valley-area"
+   ]
+  }
+ },
+ "ma_rock_garden_wall": {
+  "_expect": {
+   "name": "Rock Garden Wall",
+   "region": "Massachusetts"
+  },
+  "blurb": "Rock Garden Wall is a cliff in Lynn, Massachusetts, reached by a faint trail of about 500 feet that follows the higher ground. Its problems run from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112817422/rock-garden-wall",
+    "https://www.mountainproject.com/area/112560095/deep-woods-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "ma_marriot_boulder": "Parent is Greater Lynn Woods Area (excluded by instruction)"
+ },
+ "_conflicts": {
+  "ma_rock_garden_wall": "Page lists 4 climbs; input route_count is 5 (count left out of blurb)"
+ }
+}

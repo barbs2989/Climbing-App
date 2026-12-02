@@ -1,0 +1,21 @@
+{
+ "ma_john_s_boulder": {"_expect": {"name": "John's Boulder", "region": "Massachusetts"},
+  "blurb": "John's Boulder is a granite block on Cape Ann, in the Tompson Street Reservation near Gloucester. There are five problems, graded from V3 to V5. Parking is the small lot on Concord Street, and the block sits a short walk into the woods.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107932289/johns-boulder", "https://www.mountainproject.com/area/107910729/concord-st-entrance"]}},
+ "ma_driven_boulder_the": {"_expect": {"name": "Driven Boulder, The", "region": "Massachusetts"},
+  "blurb": "The Driven Boulder sits on Cape Ann in the Tompson Street Reservation, reached by a trail from the Concord Street parking lot. There are five problems here, ranging from V2 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107910737/the-driven-boulder", "https://www.mountainproject.com/area/107910729/concord-st-entrance"]}},
+ "ma_turtle_boulders": {"_expect": {"name": "Turtle Boulders", "region": "Massachusetts"},
+  "blurb": "The Turtle Boulders are a granite cluster in Whitney and Thayer Woods, on the South Shore near Cohasset. There are five problems, graded V0 to V3, and the rocks face the trail.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118189874/turtle-boulders", "https://www.mountainproject.com/area/111054311/whitney-thayer-woods"]}},
+ "ma_skyline_wall": {"_expect": {"name": "Skyline Wall", "region": "Massachusetts"},
+  "blurb": "Skyline Wall is a granite wall in Whitney and Thayer Woods, on the South Shore near Cohasset. There are five problems, graded V0 to V4.",
+  "approach": "Take the trail south from the numbered trail marker 5; the wall is on the right.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112281309/skyline-wall", "https://www.mountainproject.com/area/111054311/whitney-thayer-woods"]}},
+ "_skipped": {
+  "ma_ashby_trap_falls": "Own page is a stub (town blurb only, no crag description); no second page found",
+  "ma_tumor_wall": "Under Greater Lynn Woods Area (excluded)",
+  "ma_mt_spickett_wall": "Under Greater Lynn Woods Area (excluded)",
+  "ma_fugitive_boulder": "Under Sector Two (excluded)"
+ }
+}
