@@ -1,0 +1,100 @@
+{
+  "mn_kanaranzi_buttress_east_face": {
+    "_expect": {
+      "name": "Kanaranzi Buttress (East Face)",
+      "region": "Minnesota"
+    },
+    "blurb": "Kanaranzi Buttress East Face is a quartzite wall in Blue Mounds State Park, near Luverne in the far southwest corner of Minnesota. There are seven roped routes here, running from 5.7 to 5.11. From the parking lot, a short walk along the paved path leads to the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105830754/kanaranzi-buttress-east-face",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_sun_drop_ii_tower": {
+    "_expect": {
+      "name": "Sun Drop II Tower",
+      "region": "Minnesota"
+    },
+    "blurb": "Sun Drop II Tower is a freestanding pillar in Blue Mounds State Park, near Luverne in southwest Minnesota. The side that faces the cliff stands about 25 feet tall. There are seven roped routes, from 5.5 to 5.11. A trail from the main parking lot toward the old quarry leads to it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105878759/sun-drop-ii-tower",
+        "https://www.mountainproject.com/area/105813149/south-quarry-area"
+      ]
+    }
+  },
+  "mn_humpty_dumpty_wall": {
+    "_expect": {
+      "name": "Humpty dumpty wall",
+      "region": "Minnesota"
+    },
+    "blurb": "Humpty Dumpty Wall is a small bouldering cliff band in the Magney-Snively area on the west side of Duluth, Minnesota. It has seven problems from V0 to V4. A short walk uphill from Skyline Parkway reaches the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115679887/humpty-dumpty-wall",
+        "https://www.mountainproject.com/area/115678252/magney-snively-nature-center"
+      ]
+    }
+  },
+  "mn_next_bloc": {
+    "_expect": {
+      "name": "Next Bloc",
+      "region": "Minnesota"
+    },
+    "blurb": "Next Bloc is a single boulder in the South Little Foxx area of Duluth, Minnesota. It has seven problems, from VB up to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106238136/next-bloc",
+        "https://www.mountainproject.com/area/106213141/south-little-foxx"
+      ]
+    }
+  },
+  "mn_carlton_boulder": {
+    "_expect": {
+      "name": "Carlton Boulder",
+      "region": "Minnesota"
+    },
+    "blurb": "Carlton Boulder is a single anorthosite boulder near Carlton Peak on Minnesota's North Shore. It has seven problems, from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108274579/carlton-boulder",
+        "https://www.mountainproject.com/area/105812786/temperance-river-sp-north-shore"
+      ]
+    }
+  },
+  "mn_lost_boys_boulders_the": {
+    "_expect": {
+      "name": "Lost Boys Boulders, The",
+      "region": "Minnesota"
+    },
+    "blurb": "The Lost Boys Boulders are a small group of sandstone boulders in Robinson Park at Sandstone, Minnesota. There are seven problems, from V0 to V3. A walk west through the woods from the campsite road reaches them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108431697/the-lost-boys-boulders",
+        "https://www.mountainproject.com/area/110040869/robinson-park-bouldering",
+        "https://www.mountainproject.com/area/105812719/robinson-park"
+      ]
+    }
+  },
+  "mn_the_battlefield": {
+    "_expect": {
+      "name": "The Battlefield",
+      "region": "Minnesota"
+    },
+    "blurb": "The Battlefield is a group of boulders along Kingsbury Creek in Duluth, Minnesota, reached by trail from the zoo parking lot. It has six problems, from V1 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203264169/the-battlefield",
+        "https://www.mountainproject.com/area/122822364/zoo-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "mn_red_rock_buttress": "own page is a stub (one line about a crack, no real description); no second substantive page"
+  },
+  "_conflicts": {
+    "mn_sun_drop_ii_tower": "stored rock conglomerate, but the Blue Mounds pages describe the park's cliffs as quartzite (https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne); no rock named in the blurb"
+  }
+}
