@@ -1,0 +1,90 @@
+{
+  "ca_sunrise_slab": {
+    "_expect": {
+      "name": "Sunrise Slab",
+      "region": "California"
+    },
+    "blurb": "Sunrise Slab is a low-angle rhyolite slab at the Moonlight Crags in the Lost Sierra of northeastern California, in Moonlight Valley near Taylorsville, at roughly 5,400 feet. It has six routes, five of them top-rope and one trad. Two are easy 5.4s, three fall in the 5.10 range and one reaches 5.11. The slab is the nearest rock to the valley road. The base is reached with a walk of about half a mile through chaparral onto an open ridge, then down a short loose gully on the north side. The face is juggy, with a trad line up its left flank and a steeper section at the left end of the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112336558/sunrise-slab",
+        "https://www.mountainproject.com/area/112336533/moonlight-crags"
+      ]
+    }
+  },
+  "ca_wonderland": {
+    "_expect": {
+      "name": "Wonderland",
+      "region": "California"
+    },
+    "blurb": "Wonderland is a small sport crag in the Redding area of northeastern California, tucked behind the outer walls of the Burney cliffs, which lie about 26 miles east of Redding along Highway 299. It has six sport routes spread widely in difficulty: one 5.6, two 5.8s, a 5.9, a 5.11 and a 5.13. Reaching the routes means threading through a low gap beneath one wall, passing another, or scrambling around the left side of a third, depending on the line.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110386062",
+        "https://www.mountainproject.com/area/107305069/burney-limestone-aka-the-shredding"
+      ]
+    }
+  },
+  "ca_rusty_wall": {
+    "_expect": {
+      "name": "Rusty Wall",
+      "region": "California"
+    },
+    "blurb": "Rusty Wall is a small orange-colored wall in the Echo Rock Area of Joshua Tree National Park, at about 4,270 feet. It has six climbs: five trad routes and a single boulder problem. Four trad lines are 5.11, one is 5.12, and the boulder problem is V7. Two of the lines are steep cracks, one on the right side of the wall and one on the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105720813/rusty-wall",
+        "https://www.mountainproject.com/area/105720576/echo-rock-area",
+        "https://thetopo.com/crags/echo-rock/routelist/rusty-wall"
+      ]
+    }
+  },
+  "ca_sunday_afternoon_boulder": {
+    "_expect": {
+      "name": "Sunday Afternoon Boulder",
+      "region": "California"
+    },
+    "blurb": "Sunday Afternoon Boulder is the first big rock met on the trail up Mount Woodson, in the hills of north San Diego County, at about 1,900 feet. Despite the name it is mostly a crack and flake boulder with six climbs, five trad and one top-rope. Grades run from 5.7 to 5.12, with two lines at 5.12, two at 5.8 and one at 5.10. The routes are short, around 20 to 25 feet, and include a hand crack and flake with a flared top and a dihedral. The descent is a walk-off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105791585/sunday-afternoon-boulder",
+        "https://www.mountainproject.com/route/105791594/north-east-dihedral",
+        "https://www.mountainproject.com/area/105791148/mount-woodson"
+      ]
+    }
+  },
+  "ca_robbins_boulder": {
+    "_expect": {
+      "name": "Robbins Boulder",
+      "region": "California"
+    },
+    "blurb": "Robbins Boulder is a tall block on Mount Woodson in north San Diego County, around 2,200 feet. It stands roughly 50 feet high and sits about 40 feet back from the road along a marked path. It holds six climbs: three boulder problems from V0 to V7, plus a 5.10 trad crack, a 5.11 top-rope face and a 5.12 trad finger crack that runs the full height of one face. The hand crack is reached by walking around the left side and up the back of the rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105792281/robbins-boulder",
+        "https://www.mountainproject.com/route/105792316/robbins-crack",
+        "https://www.mountainproject.com/area/105791148/mount-woodson"
+      ]
+    }
+  },
+  "ca_shade_structure_the": {
+    "_expect": {
+      "name": "Shade Structure, The",
+      "region": "California"
+    },
+    "blurb": "The Shade Structure sits on the back side of the Deep Throat formation in the Echo Rock Area of Joshua Tree National Park, at about 4,400 feet, across a canyon from The Solarium. It has six routes, five trad and one top-rope, all low in grade: one 5.3, two 5.5s, a 5.7, a 5.8 and a 5.9. The approach follows the trail past one of the Echo Rock routes, then a smaller side trail into a canyon, and ends at the canyon mouth.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107871546/the-shade-structure",
+        "https://www.mountainproject.com/area/105720576/echo-rock-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_roof_area_the": "Only a Dixon Lake parent page and a route page (Triple D) were fetched; no page about the Roof Area itself could be found after several searches.",
+    "ca_coyote_cove": "No page about Coyote Cove or Treasure Island Cluster in Riverside found (searches only turned up Laguna Beach Treasure Island and other Box Springs areas); not two pages."
+  },
+  "_conflicts": {
+    "ca_wonderland": "Stored rock is siltstone but the parent Burney crag page describes limestone (https://www.mountainproject.com/area/107305069/burney-limestone-aka-the-shredding); Wonderland's own page (https://www.mountainproject.com/area/110386062) states no rock."
+  }
+}
