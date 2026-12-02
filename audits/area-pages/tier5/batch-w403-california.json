@@ -1,0 +1,37 @@
+{
+ "ca_fantasy_island": {
+  "_expect": {"name": "Fantasy Island", "region": "California"},
+  "blurb": "Fantasy Island is a small sport crag on the hillside above Raven Rocks, in the Box Canyon East zone of the High Desert near Barstow. It has five bolted routes, all between 5.10 and 5.11: one at 5.10 and four in the 5.11 range. The lines run long and technical rather than short and powerful, and one route sits on the back side of the crag. The crag is found just below another wall called The Fairway.",
+  "approach": "From the south face of Raven Rocks, follow the trail that climbs south into a side canyon; the crag sits at its head, just beneath The Fairway.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105899118/fantasy-island", "https://www.mountainproject.com/area/108075686/box-canyon-east"]}
+ },
+ "ca_flaked_cave_boulders": {
+  "_expect": {"name": "Flaked Cave Boulders", "region": "California"},
+  "blurb": "Flaked Cave Boulders is a tight cluster of boulders in Culp Valley, San Diego County, at about 3,300 feet. Its centrepiece is a cave-like formation where a big block perches across two side-by-side boulders, which makes it easy to spot. There are five problems, ranging from a V1 up through two V4s and a V6 to a V9. Holds are plentiful, but the mantles sit high off the ground with few good handholds. The cluster lies just southeast of the southernmost campsite in the area.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118681570/flaked-cave-boulders", "https://mountainproject.com/area/112430422/south-campsite-boulders"]}
+ },
+ "ca_awkward_turtle": {
+  "_expect": {"name": "Awkward Turtle", "region": "California"},
+  "blurb": "Awkward Turtle is a short coastal boulder at Dry Lagoon in northwest California, a few hundred yards from the beach parking. The stone has been worn smooth by waves, and it stands roughly 10 to 15 feet tall when the sand is built up low around its base. There are five problems, all easy to moderate: two at V0, two at V1 and one at V2. A taller boulder nearby is a separate highball.",
+  "approach": "Walk about 450 yards south from the parking area.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119374454/awkward-turtle", "https://www.mountainproject.com/area/119374418/cormorant-rock-and-awkward-turtle"]}
+ },
+ "ca_g_gold_finger_wall": {
+  "_expect": {"name": "Gold Finger Wall", "region": "California"},
+  "blurb": "Gold Finger Wall is a granite wall on the west side of Fresno Dome in the southern Sierra Nevada, at roughly 7,100 feet. A pillar on the west face is covered in knobs and plates, and the wall catches sun in the afternoon. There are five routes, three sport and two trad, running from an easy 5.6 and a 5.7 through two 5.10s to a single 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108552252/gold-finger-wall", "https://www.mountainproject.com/area/106869361/fresno-dome-wamello-area"]}
+ },
+ "ca_ghost_rock": {
+  "_expect": {"name": "Ghost Rock", "region": "California"},
+  "blurb": "Ghost Rock is a small roadside formation in the Ghost Road Area of Johnson Valley, in the High Desert of California. It stands in front of the wider area, facing the highway. There are five routes: two sport, two trad and one top rope, with grades from 5.8 to 5.11. Bolted anchors sit on top. Rock across the surrounding Ghost Road Area varies from grainy to solid, and dirt roads run through it.",
+  "review": {"sources": ["https://mountainproject.com/area/106090690/ghost-rock", "https://www.mountainproject.com/area/106090669/ghost-road-area"]}
+ },
+ "_skipped": {
+  "ca_fins_the": "No fetched page about this crag itself: only the Hungover Wall Area parent page lists it (no description); the MP 'Fins' hit is Oregon.",
+  "ca_fins": "No fetched page about this crag itself: only the Tall Green Bridge parent page lists it with a count; searches found no own page.",
+  "ca_golden_child_wall": "No page about the wall itself found: only the Druid Stone Area parent page and a route-only page; adventure-collective excluded."
+ },
+ "_conflicts": {
+  "ca_awkward_turtle": "Stored rock is sandstone; https://www.mountainproject.com/area/119374454/awkward-turtle calls the boulder greenstone (parent page mentions a tall sandstone boulder nearby and a shorter greenstone one)."
+ }
+}
