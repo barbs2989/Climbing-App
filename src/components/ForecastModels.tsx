@@ -50,19 +50,30 @@ const gustColor = function (g: number | null | undefined) { return g == null ? C
 const wetColor = function (v: number | null | undefined) { return v != null && v >= 0.01 ? C.blue : C.text; };
 // "9–28 mph", not "9 mph–28 mph": the unit once, when both ends carry the same one.
 const span = function (a: string, b: string) { const ua = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(a), ub = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(b); return a === b ? a : ua && ub && ua[2] === ub[2] ? ua[1] + "–" + b : a + "–" + b; };
-const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether it rains" };
+const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether rain or snow falls" };
 /* HOW SURE: the ensembles' read for the day (ensembleDay), in words -- never a coloured mark alone -- and why.
    CENTRED ON THE PRINTED FORECAST (accuracy audit 2026-12-02): the ensembles are read on a coarse 25 km grid, so their
    own middle can sit away from the forecast printed above -- at Leavenworth's valley crags 43-44 F against a printed
    38 F that NWS agreed with. What the runs measure well is how far they SPREAD, so each range is that spread laid
    around the printed value: the printed high plus the runs' P10 and P90 distance from their own middle.
    And the six models count too: where they split on the high, the gusts or the rain, the day is not "High". */
-function Confidence({ e, shown, split }: { e: ForecastEnsembleDay; shown: { hi: number | null; gust: number | null } | null; split: string[] }) {
-  const sixSplit = ["high", "gust", "rain"].filter(function (k) { return split.indexOf(k) >= 0; });
-  const level = e.level === "high" && sixSplit.length ? "medium" : e.level;
-  const whyKeys = e.why.concat(level !== e.level ? sixSplit.filter(function (k) { return e.why.indexOf(k) < 0; }) : []);
+/* WHO SPLIT (review 2026-12-02): "The runs spread on the gusts" was printed when the 82 runs agreed and only the six
+   models split, or only this forecast sat off them. Each reason now names its own source: the runs (e.why), the six
+   models among themselves (`mSplit`), or this forecast off them (`split` minus `mSplit`), and a printed high 3 F or more
+   outside 8 runs in 10 (RUNS_OFF_F) is never High either (Moby Grape and Whitney-Gilman read High 5 F above every run's P90). */
+const RUNS_OFF_F = 3;
+const andJoin = function (a: string[]) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]; };
+function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown: { hi: number | null; gust: number | null } | null; split: string[]; mSplit: string[] }) {
+  const sixSplit = ["high", "gust", "rain"].filter(function (k) { return split.indexOf(k) >= 0 && mSplit.indexOf(k) >= 0; });
+  const offSix = ["high", "gust", "rain"].filter(function (k) { return split.indexOf(k) >= 0 && mSplit.indexOf(k) < 0; });
+  const sh = shown ? shown.hi : null, offRuns = typeof sh === "number" && isFinite(sh) && (sh > e.hi[2] + RUNS_OFF_F || sh < e.hi[0] - RUNS_OFF_F);
+  const level = e.level === "high" && (sixSplit.length || offSix.length || offRuns) ? "medium" : e.level;
   const tone = level === "high" ? C.green : level === "medium" ? C.amber : C.red, name = level === "high" ? "High" : level === "medium" ? "Medium" : "Low";
-  const why = whyKeys.map(function (k) { return WHY[k] || k; });
+  const why = e.why.map(function (k) { return WHY[k] || k; });
+  const more: string[] = [];
+  if (sixSplit.length) more.push("The six models split on " + andJoin(sixSplit.map(function (k) { return WHY[k] || k; })) + ".");
+  if (offSix.length) more.push("This forecast sits off the six models on " + andJoin(offSix.map(function (k) { return WHY[k] || k; })) + ".");
+  if (offRuns && typeof sh === "number") more.push("This forecast’s high of " + uTemp(sh) + " sits outside 8 runs in 10 (" + span(uTemp(e.hi[0]), uTemp(e.hi[2])) + ").");
   const around = function (p: number[], at: number | null | undefined) { return typeof at === "number" && isFinite(at) ? [at + p[0] - p[1], at + p[2] - p[1]] : [p[0], p[2]]; };
   const hi = around(e.hi, shown ? shown.hi : null), gu = e.gust ? around(e.gust, shown ? shown.gust : null) : null;
   const read = ["the high"].concat(e.gust ? ["the gusts"] : [], e.wet != null ? ["the rain"] : []);
@@ -71,7 +82,7 @@ function Confidence({ e, shown, split }: { e: ForecastEnsembleDay; shown: { hi: 
   if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
   return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 10px", marginBottom: 10 }}>
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
-    <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{why.length ? "The runs spread on " + (why.length > 1 ? why.slice(0, -1).join(", ") + " and " + why[why.length - 1] : why[0]) + "." : "The runs agree on " + (read.length > 1 ? read.slice(0, -1).join(", ") + " and " + read[read.length - 1] : read[0]) + "."}</div>
+    <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
     <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast."}</div>
   </div>;
@@ -143,7 +154,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       : state === "error" ? <div><div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div><button onClick={onRetry} style={RETRY}>Try again</button></div>
       : !rows.length ? <div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>
       : <div>
-        {ens ? <Confidence e={ens} shown={shown} split={split} /> : null}
+        {ens ? <Confidence e={ens} shown={shown} split={split} mSplit={mSplit} /> : null}
         <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
           <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, " + where}</caption>
           <thead><tr>

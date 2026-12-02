@@ -90,7 +90,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
     if (!pt || !kind) return;
     if (_alpWx[ck]) { setWx({ data: _alpWx[ck] }); return; }
     let live = true; setWx(null);
-    fetchAlpineForecast(pt.lat, pt.lng, pt.elevFt).then(function (j) { _alpWx[ck] = j; if (live) setWx({ data: j }); }, function () { if (live) setWx({ error: true }); });
+    fetchAlpineForecast(pt.lat, pt.lng, pt.elevFt).then(function (j) { if (!(j as { partial?: boolean }).partial) _alpWx[ck] = j; if (live) setWx({ data: j }); }, function () { if (live) setWx({ error: true }); });
     return function () { live = false; };
   }, [ck, tries, kind]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the point key (ck) changes; pt is a fresh object each render and ck already encodes it
   // The models' spread: a second, optional read. Failing, it adds nothing -- never "they agree".

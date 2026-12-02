@@ -41,7 +41,7 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
   const h = fc.hourly;
   const found = localDays(fc).find(function (d) { return d.date === day.date; });
   const endT = day.sunset != null ? day.sunset + 3600 : null;
-  const idx = (found ? found.hours : []).filter(function (i: number) { return localHour(fc, i) >= 3 && (endT == null ? localHour(fc, i) <= 21 : h.time[i] <= endT); });
+  const idx = (found ? found.hours : []).filter(function (i: number) { return localHour(fc, i) >= (aloft ? 0 : 3) && (endT == null ? localHour(fc, i) <= 21 : h.time[i] <= endT); });
   const [sel, setSel] = useState<number | null>(null);
   if (!idx.length) return null;
   const kt: HourByHourKeyTime[] = [];

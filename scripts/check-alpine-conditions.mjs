@@ -63,7 +63,7 @@ export * from ${JSON.stringify(path.join(ROOT, "lib", "alpineConditions.js"))};
 export { flagText, forecastPoint, KIND_LABEL } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { planTimes } from ${JSON.stringify(path.join(ROOT, "lib", "planTimes.js"))};
 export { CRAG_SCORE_DISCIPLINES, monthlyClimate } from ${JSON.stringify(path.join(ROOT, "lib", "conditionsScore.js"))};
-export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
+export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
 export { clockOf } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { __set_UNITS, tickTypesFor, NONCOMPLETION_TICKS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export { inGeometry, zoneFor, avyReading, DANGER_NAME } from ${JSON.stringify(path.join(ROOT, "lib", "avalanche.js"))};
@@ -401,6 +401,11 @@ eq("...and that wind chill is a frostbite warning", keys(chill).includes("wind-c
   eq("...but at 8 PM, after sunset, it flags nothing", has(run(atHour(20, 60), glc), "wind"), false);
   const wfNight = run(forecast((d, h) => (d === T && h === 2 ? { gust: 55 } : {})), { kind: "waterfall", terrain: {}, highFt: 5000, snowFt: null, legs: LEGS });
   eq("...and waterfall ice, low in a valley, still judges its gusts in daylight only", has(wfNight, "wind"), false);
+  // TODAY, NOT THE HOURS ALREADY GONE (review 2026-12-02: Whitney warned at 3:45 PM over a 2 AM gust).
+  const fc2 = atHour(2, 60), at = (hr) => fc2.hourly.time[T * 24 + hr], d2 = A.localDays(fc2);
+  eq("...and on TODAY an hour already past does not raise it: the 2 AM wind flags at 1 AM, not at 3 PM",
+    [!!A.dayFlags(fc2, d2, T, { ...glc, nowSec: at(1) }).flags.find((f) => f.key === "wind"), !!A.dayFlags(fc2, d2, T, { ...glc, nowSec: at(15) }).flags.find((f) => f.key === "wind")], [true, false]);
+  eq("...and Hour by hour starts at midnight on a peak, where that wind is judged, and at 3 AM in a valley", /localHour\(fc, i\) >= \(aloft \? 0 : 3\)/.test(readAppFile(path.join(ROOT, "src", "components", "HourByHour.tsx"))), true);
 }
 const all = [gl, camp, warm, hot, storm, cape, verg, wet, snowed, shw, warmNights, notIn, iceRain, thawMixed, gusty, chill].flatMap((r) => r.flags);
 eq("no flag carries display text of its own (values only)", all.filter((f) => f.text != null || typeof f.v !== "object").length, 0);
@@ -612,7 +617,9 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     eq("the ensemble is read beside the six models, at the same height, and a failed read adds nothing (null), never fails the table",
       [/export function fetchAlpineSpread[\s\S]{0,900}const ens = within\(fetchEnsemble\(lat, lng, elevFt\), 10000\);[\s\S]{0,400}j\.ens = e;/.test(fcs), /export const ENSEMBLE_MODELS = \["ecmwf_ifs025", "gfs025"\]/.test(fcs)], [true, true]);
     eq("both cards hand the table the day's ensemble read, and the table SAYS the level in words",
-      [/ens=\{sp \? ensembleDay\(\(sp as \{ ens\?: unknown \}\)\.ens, day\.date\) : null\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /ens=\{sp\?ensembleDay\(\(sp as \{ens\?:unknown\}\)\.ens,day\.date\):null\}/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx"))), /"Confidence: "\}<span style=\{\{ color: tone \}\}>\{name\}<\/span>/.test(fmSrc), /\{ens \? <Confidence e=\{ens\} shown=\{shown\} split=\{split\} \/> : null\}/.test(fmSrc)], [true, true, true, true]);
+      [/ens=\{sp \? ensembleDay\(\(sp as \{ ens\?: unknown \}\)\.ens, day\.date\) : null\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /ens=\{sp\?ensembleDay\(\(sp as \{ens\?:unknown\}\)\.ens,day\.date\):null\}/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx"))), /"Confidence: "\}<span style=\{\{ color: tone \}\}>\{name\}<\/span>/.test(fmSrc), /\{ens \? <Confidence e=\{ens\} shown=\{shown\} split=\{split\} mSplit=\{mSplit\} \/> : null\}/.test(fmSrc)], [true, true, true, true]);
+    eq("...and each Confidence reason names WHO split: the runs, the six models among themselves, or this forecast off them; a print 3 F outside 8 runs in 10 is never High (review 2026-12-02)",
+      [/const sixSplit = \["high", "gust", "rain"\]\.filter\(function \(k\) \{ return split\.indexOf\(k\) >= 0 && mSplit\.indexOf\(k\) >= 0; \}\)/.test(fmSrc), /"The six models split on "/.test(fmSrc), /"This forecast sits off the six models on "/.test(fmSrc), /const RUNS_OFF_F = 3;/.test(fmSrc), /e\.level === "high" && \(sixSplit\.length \|\| offSix\.length \|\| offRuns\) \? "medium"/.test(fmSrc)], [true, true, true, true, true]);
   }
   const fc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("the spread read asks for all six models, ECMWF at 9 km, and names each on screen", [/export const SPREAD_MODELS = \["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"\]/.test(fc), SIX.every((m) => new RegExp("\\b" + m + ": \"").test(fc))], [true, true]);
@@ -637,6 +644,15 @@ eq("...not even with the printed value beside it: one model and the print are no
   eq("...and spreadOfRows(rows, null) compares the models alone, so the table can tell a split from a printed value off them", ms && ms.over, []);
 }
 eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 30, 65], [30, 32, 31], [8000, 8500, null]), "2026-01-17"), null); // the fixture runs to 01-16's first hour, so the uncovered day is the 17th
+{
+  // WHO SPLIT (review 2026-12-02): models within 3 F of each other and a print 8 F off them is not "the models disagree".
+  const offOnly = A.modelSpread(SPD([20, 21, 22], [11, 12, 14], [8000, 8500, 8200]), "2026-01-15", null, { high: 22 });
+  const both = A.modelSpread(SPD([20, 21, 22], [10, 20, 30], [8000, 8500, 8200]), "2026-01-15", null, { high: 22 });
+  const tOff = A.flagText({ key: "models-disagree", level: "caution", v: offOnly }), tBoth = A.flagText({ key: "models-disagree", level: "caution", v: both });
+  eq("a print off models that AGREE says THIS FORECAST sits off them, not that the models disagree; models that split say so",
+    [offOnly && offOnly.over, offOnly && offOnly.models.over, /^This forecast has a high of 22° against the models' 11°–14°/.test(tOff), /disagree/.test(tOff), both && both.models.over, /^Forecast models disagree on this day \(highs 10°–30°\)/.test(tBoth)],
+    [["high"], [], true, false, ["high"], true]);
+}
 for (const units of ["imperial", "metric"]) {
   A.__set_UNITS(units);
   const t = A.flagText({ key: "models-disagree", level: "caution", v: msB });
@@ -859,7 +875,7 @@ console.log("\n15. FOG, SNOWFALL, SNOW LEVEL, STREAM FLOW, REPORT FRESHNESS — 
   eq("...and converting twice does nothing (the unit is metres after the first)", Math.round(A.visibilityInMetres(fc).hourly.visibility[24 * 7 + 9]), 400);
   eq("a visibility series in a unit the response does not state is DROPPED (not measured), never read as metres", (() => { const j = { hourly: { time: [0], visibility: [3000] } }; A.visibilityInMetres(j); return j.hourly.visibility; })(), undefined);
   eq("...and metres pass through untouched", A.visibilityInMetres({ hourly_units: { visibility: "m" }, hourly: { time: [0], visibility: [3000] } }).hourly.visibility, [3000]);
-  eq("the alpine forecast fetch converts its visibility before anything reads it", /export function fetchAlpineForecast[\s\S]{0,3000}return visibilityInMetres\(j\);/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
+  eq("the alpine forecast fetch converts its visibility before anything reads it", /export function fetchAlpineForecast[\s\S]{0,4500}return visibilityInMetres\(j\);/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
   eq("a clear day has no fog hours (null)", A.fogHours(fc, days[3]), null);
   const iv = (vals, q) => ({ value: { timeSeries: [{ variable: { variableCode: [{ value: "00060" }], noDataValue: -999999 }, sourceInfo: { siteName: "TEST RIVER" }, values: [{ value: vals.map((v, i) => ({ value: String(v), qualifiers: q || ["P"], dateTime: new Date(Date.UTC(2026, 9, 7, 23, 0) + i * 3 * 3600e3).toISOString().replace("Z", "").slice(0, 19) + ".000-07:00" })) }] }] } });
   const f = ST.flowReading(iv([100, 100, 110, 130, 200]));
@@ -927,7 +943,27 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   const shifted = A.shiftToHeight({ elevation: 3500, hourly: { time: [0], temperature_2m: [20], apparent_temperature: [10], freezing_level_height: [6000] } }, hrR, 14410);
   eq("...every temperature series moves, the freezing level does not, and `elevation` says the summit's height", [Math.round(shifted.hourly.temperature_2m[0] * 10) / 10, Math.round(shifted.hourly.apparent_temperature[0] * 10) / 10, shifted.hourly.freezing_level_height[0], Math.round(shifted.elevation)], [9.6, -0.4, 6000, 4392]);
   const fcSrc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
-  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,1600}then\(blendModels\)\.then\(function \(om\) \{ return shiftToHeight\(om, hr, w\.elev\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,1400}shiftToHeight\(j, hr, elevFt\);/.test(fcSrc)], [true, true]);
+  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,2600}then\(blendModels\)\.then\(function \(om\) \{ return side\.then\(function \(s\) \{ atTrueHeight\(om, s\.j\); return frozenToSnow\(shiftToHeight\(om, hr, w\.elev\), hr\); \}\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,2600}atTrueHeight\(j, s\.j\);\s*shiftToHeight\(j, hr, elevFt\);\s*frozenToSnow\(j, hr\);/.test(fcSrc)], [true, true]);
+  {
+    // EVERYTHING BUT TEMPERATURE AT THE SUMMIT'S OWN HEIGHT (review 2026-12-02: Denali's 10 m gust read 71 mph at 3,500 m, 17 at its own height).
+    const u = "https://x/v1/forecast?latitude=1&longitude=2&elevation=3500&hourly=temperature_2m,wind_gusts_10m,snowfall,freezing_level_height&daily=sunrise,sunset&past_days=14";
+    const hr = A.heightRead(20310), tu = A.trueHeightUrl(u, hr, 20310);
+    eq("above 3,500 m a second read asks at the summit's own height for wind, rain and snow only, never temperature; below it there is none",
+      [/&elevation=6190&/.test(tu), /hourly=wind_gusts_10m,snowfall&/.test(tu), /daily=/.test(tu), A.trueHeightUrl(u, A.heightRead(9000), 9000), A.trueHeightUrl(u, hr, null)], [true, true, false, null, null]);
+    const j = { hourly_units: {}, hourly: { time: [10, 20, 30], temperature_2m: [5, 5, 5], wind_gusts_10m: [71, 70, 69] } };
+    A.atTrueHeight(j, { hourly: { time: [20, 30], wind_gusts_10m: [16, null], temperature_2m: [-40, -40] } });
+    eq("...laid on by time stamp: an hour the summit read lacks keeps the main read's, and its temperature is never taken", [j.hourly.wind_gusts_10m, j.hourly.temperature_2m], [[71, 16, 69], [5, 5, 5]]);
+    const w = { hourly: { time: [1, 2], temperature_2m: [30, 34], rain: [0.1, 0.1], showers: [0.05, 0], snowfall: [0, 0] } };
+    A.frozenToSnow(w, { shiftF: -5 });
+    const w0 = { hourly: { time: [1], temperature_2m: [30], rain: [0.1], snowfall: [0] } };
+    A.frozenToSnow(w0, { shiftF: 0 });
+    eq("...and on a shifted read, rain in an hour at 32 F or colder is snow (7 in per inch of water); above freezing, or unshifted, it stays rain",
+      [w.hourly.rain, w.hourly.showers, w.hourly.snowfall.map((x) => Math.round(x * 100) / 100), w0.hourly.rain], [[0, 0.1], [0, 0], [1.05, 0], [0.1]]);
+    eq("...with no height known, the free air is read at the forecast's own ground, and a read missing a part is marked partial and not kept for the session",
+      [/const midP = mid0 \|\| \(atFt != null \? sideRead\(fetchFreeAirMiddle\(lat, lng, atFt\), 10000\)/.test(fcSrc), /if \(!s\.ok \|\| !mr\.ok\) j\.partial = true;/.test(fcSrc), /if \(!\(j as \{ partial\?: boolean \}\)\.partial\) _alpWx\[ck\] = j;/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastBox.tsx")))], [true, true, true]);
+    const pf = { hourly_units: { geopotential_height_600hPa: "ft" }, hourly: { time: [0], wind_speed_600hPa: [40], geopotential_height_600hPa: [13780], wind_speed_500hPa: [60], geopotential_height_500hPa: [18701] } };
+    eq("...and the heights' unit is read from any level, not 700 hPa's alone", Math.round(A.freeAirSeries(pf, 16240)[0]), 50);
+  }
   // FREE-AIR WIND: interpolated between pressure levels at the summit's height, in whatever unit the heights came in.
   const pl = (unit) => ({ hourly_units: { geopotential_height_700hPa: unit }, hourly: { time: [0], wind_speed_850hPa: [10], geopotential_height_850hPa: [unit === "ft" ? 4921 : 1500], wind_speed_700hPa: [20], geopotential_height_700hPa: [unit === "ft" ? 9843 : 3000], wind_speed_600hPa: [40], geopotential_height_600hPa: [unit === "ft" ? 13780 : 4200], wind_speed_500hPa: [60], geopotential_height_500hPa: [unit === "ft" ? 18701 : 5700] } });
   eq("free-air wind at 11,811 ft (3,600 m) is halfway from 700 hPa's 20 mph to 600 hPa's 40, with heights in metres or in feet; below 850 hPa it is null, never guessed",
@@ -940,7 +976,7 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
     eq("the free air at the summit is the MIDDLE of GFS, ECMWF and ICON, the mean of two, and nothing from one alone; laid on the main read's hours by time stamp",
       [m3.wind[100], m3.temp[100], m2.wind[200], m1, A.onHours({ hourly: { time: [50, 100, 200] } }, m3.wind)], [48, 11, 58, null, [null, 48, 48]]);
     eq("...the alpine read takes it, falls back to the main read's own for hours it lacks, keeps its temperature as temp_free_air, and waits 10 s at most",
-      [/within\(fetchFreeAirMiddle\(lat, lng, elevFt\), 10000\)/.test(fcSrc), /three && three\[i\] != null \? three\[i\] : one \? one\[i\] : null/.test(fcSrc), /j\.hourly\.temp_free_air = ft;/.test(fcSrc)], [true, true, true]);
+      [/sideRead\(fetchFreeAirMiddle\(lat, lng, elevFt\), 10000\)/.test(fcSrc), /three && three\[i\] != null \? three\[i\] : one \? one\[i\] : null/.test(fcSrc), /j\.hourly\.temp_free_air = ft;/.test(fcSrc)], [true, true, true]);
     eq("...and the ensemble read waits 10 s at most, so a stalled read never holds the six-model table on Loading", /const ens = within\(fetchEnsemble\(lat, lng, elevFt\), 10000\);/.test(fcSrc), true);
   }
   eq("the alpine read asks for the pressure levels and keeps the series as wind_free_air", /FREE_AIR_VARS \+ "&daily=/.test(fcSrc) && /if \(fa\) j\.hourly\.wind_free_air = fa;/.test(fcSrc), true);

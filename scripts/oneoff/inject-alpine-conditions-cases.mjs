@@ -116,7 +116,7 @@ const CASES = [
     find: "Couldn’t load the climate. This says nothing about the season.", repl: "Couldn’t load the climate.",
     expect: "fail", expectText: "a failed climate read says it says nothing about the season" },
   { name: "20. a day the models disagree on goes unflagged", file: LOGIC,
-    find: '  if (gust && gust[1] - gust[0] >= LIMITS.spreadGust) over.push("gust");\n', repl: "",
+    find: '    if (g && g[1] - g[0] >= LIMITS.spreadGust) o.push("gust");\n', repl: "",
     expect: "fail", expectText: "models 45 mph apart on the day's top gust flag it" },
   { name: "21. one model answering reads as the models agreeing", file: LOGIC,
     find: "const range = function (v) { return v.length >= 2 ? [v[0], v[v.length - 1]] : null; };", repl: "const range = function (v) { return v.length >= 1 ? [v[0], v[v.length - 1]] : null; };",
