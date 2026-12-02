@@ -56,7 +56,7 @@ Child Safety Standards (…/answer/9878809), account deletion (…/answer/133271
 | 1 | Terms with zero tolerance for objectionable content and abusive users, accepted before posting | Both | **MET** | Community Guidelines + required "I agree" at sign-up (email and Google), version stamped. |
 | 2 | A method for filtering objectionable material | Apple 1.2 | **MET (floor)** | Term list inside every write. AI layer needs an API key (owner, §5). |
 | 3 | Report offensive content, with timely responses | Both | **MET as of this PR** | Was a gap: since #2727 nobody was told and there was no screen. Now the bell notice + desk. |
-| 4 | Block abusive users | Both | **MET** | Server-enforced. Gap: a blocked person's *existing* crew-chat messages and posts are not hidden from the blocker. |
+| 4 | Block abusive users | Both | **MET** | Server-enforced. Since 2026-12-02 a blocked person's existing crew-chat messages and DM thread are hidden from the blocker too. |
 | 5 | Act on reports: remove content, eject the user | Both | **MET** | Remove / hide / suspend / ban / appeal, all audited. |
 | 6 | Published contact information | Apple 1.2, 1.5 | **GAP — owner** | Nothing public lists an address. App Store Connect also requires a Support URL. |
 | 7 | In-app account deletion | Apple 5.1.1(v) | **MET** | Settings → Your data → Delete my account; immediate (0266). |
@@ -108,7 +108,7 @@ Child Safety Standards (…/answer/9878809), account deletion (…/answer/133271
 
 ## 6. Gaps left in the app (not done in this PR)
 
-- A blocked person's existing crew-chat messages and group posts still show to the blocker.
+- ~~A blocked person's existing crew-chat messages and group posts still show to the blocker.~~ Fixed 2026-12-02: their crew-chat messages, your DM thread with them and its unread count are hidden; group posts were already hidden (`groupPostByBlocked`).
 - No push notifications (needs the native wrapper); the admin alert is in-app and, once configured, email.
 - The reported-user report (no content attached) carries no copy of what happened; the reviewer relies on the
   reporter's note. Content reports do carry a copy.
