@@ -21,3 +21,4 @@ Reply with one line: written N, skipped N, conflicts N, and the file path.
 EXTRA RULE: never write that climbs "are recorded", "are listed" or "are logged" (that is pipeline voice). Write "It has six problems" / "There are six routes" instead.
 
 EXTRA RULE 2: a parent-area page or a route page that names the crag DOES count as the second page. When a parent page lists the crag as a sub-area, follow that link and fetch the crag's own page before skipping (mountainproject.com: use curl or the non-www host). Do not stop after the first failed fetch: run at least two searches per area.
+EXTRA RULE 3: adventure-collective (advcollective) pages count as neither page — never cite one. If a page asks that route info not be published online, skip that crag.
