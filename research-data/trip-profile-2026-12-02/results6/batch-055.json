@@ -1,0 +1,30 @@
+[
+{"id":"co_guide_route","trailhead":"","waypoints":[],"unresolved":"Only a time (30 min) for the approach to the Coral formation; no distance."},
+{"id":"co_mount_neva_juliet","trailhead":"Fourth of July Trailhead","waypoints":[
+{"type":"Trailhead","name":"Fourth of July Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105746397"],"note":"repeated from round-2 Mount Neva North Ridge"},
+{"type":"Junction","name":"Arapaho Pass","elev":null,"distMi":3.25,"sources":["https://www.cmc.org/education-adventure/trips/routes-places/ipw-mount-neva"],"note":"repeated from round-2 figure"}],
+"unresolved":"No published distance to the Juliet route's own start or top."},
+{"id":"co_rain_delay","trailhead":"Glacier Gorge Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Gorge Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105745588"],"note":"repeated from round-2 Arrowhead routes"},
+{"type":"Water","name":"Mills Lake","elev":null,"distMi":2.5,"sources":["https://www.nps.gov/thingstodo/romo_millslake.htm"],"note":"repeated from round-2 figure"},
+{"type":"Water","name":"The Loch","elev":null,"distMi":3.0,"sources":["https://www.nps.gov/thingstodo/romo_theloch.htm"],"note":"fixed shared figure"}],
+"unresolved":"MP area text says only 'about 6 miles' to the crag; an 'about' reading with one source, so not used for the base."},
+{"id":"co_dog_fight","trailhead":"Summit Lake parking","waypoints":[],"unresolved":"Climbers-trail description with no distance."},
+{"id":"co_hard_to_say","trailhead":"Summit Lake parking","waypoints":[],"unresolved":"Climbers-trail description with no distance."},
+{"id":"co_oz","trailhead":"","waypoints":[],"unresolved":"Only a 1.5 hour approach time published."},
+{"id":"co_ozark_prom_queen","trailhead":"","waypoints":[],"unresolved":"Approach described relative to another formation; no distance."},
+{"id":"id_four_horsemen","trailhead":"Redfish Lake Transfer Camp dock","waypoints":[
+{"type":"Trailhead","name":"Redfish Lake Transfer Camp dock","elev":null,"distMi":0,"sources":["https://summitpost.org/elephants-perch/152795"],"note":"repeated from round-2 Elephant's Perch routes; MP says Chipmunk Perch uses the same approach to Saddleback Lakes"},
+{"type":"Water","name":"Lowest Saddleback Lake","elev":8200,"distMi":3,"sources":["https://summitpost.org/elephants-perch/152795","https://www.mountainproject.com/area/105905689"],"note":"repeated from round-2 figure"}],
+"unresolved":"Base of the east ridge across the lakes has no separate distance."},
+{"id":"id_divine_guidance","trailhead":"Redfish Lake Transfer Camp dock","waypoints":[
+{"type":"Trailhead","name":"Redfish Lake Transfer Camp dock","elev":null,"distMi":0,"sources":["https://summitpost.org/elephants-perch/152795"],"note":"repeated from round-2 Elephant's Perch routes"},
+{"type":"Water","name":"Lowest Saddleback Lake","elev":8200,"distMi":3,"sources":["https://summitpost.org/elephants-perch/152795","https://www.mountainproject.com/area/105905689"],"note":"repeated from round-2 figure"}],
+"unresolved":"MP says only 'roughly 2 miles' to the trail split for the Perch base; not used."},
+{"id":"id_mojo","trailhead":"Redfish Lake Transfer Camp dock","waypoints":[
+{"type":"Trailhead","name":"Redfish Lake Transfer Camp dock","elev":null,"distMi":0,"sources":["https://summitpost.org/elephants-perch/152795"],"note":"repeated from round-2 Elephant's Perch routes"},
+{"type":"Water","name":"Lowest Saddleback Lake","elev":8200,"distMi":3,"sources":["https://summitpost.org/elephants-perch/152795","https://www.mountainproject.com/area/105905689"],"note":"repeated from round-2 figure"}],
+"unresolved":"MP says only 'roughly 2 miles' to the trail split for the Perch base; not used."},
+{"id":"id_east_face_direct","trailhead":"Merriam Lake trailhead","waypoints":[],"unresolved":"MP says about 3 mi to Merriam Lake; other pages give 3.7 mi or 1.8 mi, so sources disagree."},
+{"id":"mt_white_crystals_crack","trailhead":"Beehive Basin Trailhead","waypoints":[],"unresolved":"MP says about 3 mi to the lake; other pages say 3.3 to 3.4 mi (about 10% apart), so no figure used."}
+]

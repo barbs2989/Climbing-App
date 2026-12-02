@@ -1,30 +1,190 @@
 [
-{"id":"ca_east_corner_3","trailhead":"Agnew Meadows Trailhead","waypoints":[
-{"type":"Trailhead","name":"Agnew Meadows Trailhead","elev":null,"distMi":0,"sources":["https://www.hikespeak.com/trails/ediza-lake-ansel-adams-wilderness/"],"note":"MP area text names Agnew Meadows as the best trailhead; HikeSpeak counts from this trailhead at 0"},
-{"type":"Water","name":"Lake Ediza","elev":null,"distMi":7.0,"sources":["https://www.hikespeak.com/trails/ediza-lake-ansel-adams-wilderness/"],"note":"HikeSpeak: 7 mi to the lake, with the log bridge 0.3 mi below it at 6.7; other sites say 6.7"}],
-"unresolved":"No distance found for the Banner / Peak 11440 saddle where the route starts (past Lake Ediza)."},
-{"id":"ca_corn_silk","trailhead":"Grouse Ridge Trailhead","waypoints":[],"unresolved":"MP gives only a driving description and a short walk from parking; no published walk distance to the base."},
-{"id":"ca_north_ridge_10","trailhead":"South Lake Trailhead","waypoints":[
-{"type":"Trailhead","name":"South Lake Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105805911"],"note":"repeated from round 2 (Mt. Goode, same trailhead)"},
-{"type":"Water","name":"Long Lake (inlet)","elev":null,"distMi":2.5,"sources":["https://www.mountainproject.com/area/105805911"],"note":"repeated from round 2; this route's approach also passes Long Lake's north shore"}],
-"unresolved":"MP route text says only 'a little over 3 mi' to the base: vague, left out."},
-{"id":"ca_mt_darwin_north_face","trailhead":"North Lake Trailhead","waypoints":[
-{"type":"Trailhead","name":"North Lake Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105894876"],"note":"MP Mt Darwin northern approach begins at North Lake"},
-{"type":"Water","name":"Upper Lamarck Lake","elev":null,"distMi":2.0,"sources":["https://www.mountainproject.com/area/105894876"],"note":"MP: 2 mi on the Lamarck Lakes trail to the upper lake"}],
-"unresolved":"Lamarck Col is stated 6 mi by MP only, with no explicit start point and no second source; no distance found to the base of the north face."},
-{"id":"ca_cardiovascular_seizure","trailhead":"Whitney Portal Trailhead","waypoints":[
-{"type":"Trailhead","name":"Whitney Portal Trailhead","elev":8360,"distMi":0,"sources":["https://www.mountainproject.com/route/112830511","https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"],"note":"repeated from round 2"},
-{"type":"Water","name":"Iceberg Lake","elev":12600,"distMi":4.0,"sources":["https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/","https://www.mountainproject.com/area/105789681"],"note":"repeated from round 2; a Trail Run Project page for the Mountaineer's Route shows 3.2 mi to the same lake, so this figure may be disputed"}],
-"unresolved":"No distance to the base on Iceberg Spire; the Iceberg Lake figure is disputed (4.0 vs 3.2)."},
-{"id":"ca_hairline","trailhead":"Whitney Portal Trailhead","waypoints":[
-{"type":"Trailhead","name":"Whitney Portal Trailhead","elev":8360,"distMi":0,"sources":["https://www.mountainproject.com/route/112830511","https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"],"note":"repeated from round 2"},
-{"type":"Water","name":"Iceberg Lake","elev":12600,"distMi":4.0,"sources":["https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/","https://www.mountainproject.com/area/105789681"],"note":"repeated from round 2; a Trail Run Project page for the Mountaineer's Route shows 3.2 mi to the same lake, so this figure may be disputed"}],
-"unresolved":"No distance to the East Face base; the Iceberg Lake figure is disputed (4.0 vs 3.2)."},
-{"id":"ca_southeast_face_2","trailhead":"Mosquito Flat Trailhead","waypoints":[
-{"type":"Trailhead","name":"Mosquito Flat Trailhead","elev":10270,"distMi":0,"sources":["https://www.hikingproject.com/trail/7085444/mono-pass-trail-to-summit-lake"],"note":"Hiking Project trailhead elevation"},
-{"type":"Base","name":"Petit Griffon","elev":null,"distMi":4.5,"sources":["https://www.mountainproject.com/area/107600659"],"note":"MP area text: about 4.5 mi hike from the Mosquito Flats trailhead to the spire"}],
-"unresolved":"Distance to the couloir notch where the rock climbing starts is not given."},
-{"id":"ca_spring_lake_wall_friends","trailhead":"","waypoints":[],"unresolved":"MP gives only about 3,500 ft of elevation change; the NPS Monarch Lake page gives 10 mi without saying one way or round trip. No published distance to the wall."},
-{"id":"co_black_knight","trailhead":"","waypoints":[],"unresolved":"MP only says to approach from Brainard Lake; the CMC Apache Peak page gives 12.4 mi total with no start point. No figure to the base."},
-{"id":"co_rook_s_pawn","trailhead":"","waypoints":[],"unresolved":"Same as Black Knight; no published distance on Apache Peak's approach."}
+ {
+  "id": "ca_east_corner_3",
+  "trailhead": "Agnew Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Agnew Meadows Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.hikespeak.com/trails/ediza-lake-ansel-adams-wilderness/"
+    ],
+    "note": "MP area text names Agnew Meadows as the best trailhead; HikeSpeak counts from this trailhead at 0"
+   },
+   {
+    "type": "Water",
+    "name": "Lake Ediza",
+    "elev": null,
+    "distMi": 7.0,
+    "sources": [
+     "https://www.hikespeak.com/trails/ediza-lake-ansel-adams-wilderness/"
+    ],
+    "note": "HikeSpeak: 7 mi to the lake, with the log bridge 0.3 mi below it at 6.7; other sites say 6.7"
+   }
+  ],
+  "unresolved": "No distance found for the Banner / Peak 11440 saddle where the route starts (past Lake Ediza)."
+ },
+ {
+  "id": "ca_corn_silk",
+  "trailhead": "Grouse Ridge Trailhead",
+  "waypoints": [],
+  "unresolved": "MP gives only a driving description and a short walk from parking; no published walk distance to the base."
+ },
+ {
+  "id": "ca_north_ridge_10",
+  "trailhead": "South Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Lake Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "repeated from round 2 (Mt. Goode, same trailhead)"
+   },
+   {
+    "type": "Water",
+    "name": "Long Lake (inlet)",
+    "elev": null,
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ],
+    "note": "repeated from round 2; this route's approach also passes Long Lake's north shore"
+   }
+  ],
+  "unresolved": "MP route text says only 'a little over 3 mi' to the base: vague, left out."
+ },
+ {
+  "id": "ca_mt_darwin_north_face",
+  "trailhead": "North Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Lake Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105894876"
+    ],
+    "note": "MP Mt Darwin northern approach begins at North Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Upper Lamarck Lake",
+    "elev": null,
+    "distMi": 2.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105894876"
+    ],
+    "note": "MP: 2 mi on the Lamarck Lakes trail to the upper lake"
+   }
+  ],
+  "unresolved": "Lamarck Col is stated 6 mi by MP only, with no explicit start point and no second source; no distance found to the base of the north face."
+ },
+ {
+  "id": "ca_cardiovascular_seizure",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "elev": 8360,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ],
+    "note": "repeated from round 2"
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "elev": 12600,
+    "distMi": 3.2,
+    "sources": [
+     "https://www.hikingproject.com/trail/7017112/north-fork-lone-pine-creek-trail"
+    ],
+    "note": "reviewer: Iceberg Lake is 3.0-3.2 mi by the North Fork (Hiking Project 3.2); round 2 4.0 corrected"
+   }
+  ],
+  "unresolved": "No distance to the base on Iceberg Spire; the Iceberg Lake figure is disputed (4.0 vs 3.2)."
+ },
+ {
+  "id": "ca_hairline",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "elev": 8360,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ],
+    "note": "repeated from round 2"
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "elev": 12600,
+    "distMi": 3.2,
+    "sources": [
+     "https://www.hikingproject.com/trail/7017112/north-fork-lone-pine-creek-trail"
+    ],
+    "note": "reviewer: Iceberg Lake is 3.0-3.2 mi by the North Fork (Hiking Project 3.2); round 2 4.0 corrected"
+   }
+  ],
+  "unresolved": "No distance to the East Face base; the Iceberg Lake figure is disputed (4.0 vs 3.2)."
+ },
+ {
+  "id": "ca_southeast_face_2",
+  "trailhead": "Mosquito Flat Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mosquito Flat Trailhead",
+    "elev": 10270,
+    "distMi": 0,
+    "sources": [
+     "https://www.hikingproject.com/trail/7085444/mono-pass-trail-to-summit-lake"
+    ],
+    "note": "Hiking Project trailhead elevation"
+   },
+   {
+    "type": "Base",
+    "name": "Petit Griffon",
+    "elev": null,
+    "distMi": 4.5,
+    "sources": [
+     "https://www.mountainproject.com/area/107600659"
+    ],
+    "note": "MP area text: about 4.5 mi hike from the Mosquito Flats trailhead to the spire"
+   }
+  ],
+  "unresolved": "Distance to the couloir notch where the rock climbing starts is not given."
+ },
+ {
+  "id": "ca_spring_lake_wall_friends",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives only about 3,500 ft of elevation change; the NPS Monarch Lake page gives 10 mi without saying one way or round trip. No published distance to the wall."
+ },
+ {
+  "id": "co_black_knight",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP only says to approach from Brainard Lake; the CMC Apache Peak page gives 12.4 mi total with no start point. No figure to the base."
+ },
+ {
+  "id": "co_rook_s_pawn",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Black Knight; no published distance on Apache Peak's approach."
+ }
 ]

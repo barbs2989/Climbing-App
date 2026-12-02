@@ -1,0 +1,24 @@
+[
+{"id":"bc_tantalus_tantalus_standard_route","waypoints":[],"unresolved":"Tantalus: hut distances from the Lake Lovely Water trailhead range 3.9 to 10.3 km across sources; nothing for the peak."},
+{"id":"ca_north_arete_5","waypoints":[],"unresolved":"Blacksmith Peak: no mileage from Twin Lakes to Glacier Lake or the arete found."},
+{"id":"ca_east_ridge_3","waypoints":[],"unresolved":"Cloudripper East Ridge: starts from Big Pine North Fork (Seven Lakes), a different approach from the known South Lake one; no distance found."},
+{"id":"ca_north_slope_2","waypoints":[],"unresolved":"Cloudripper North Slope: reached from Vagabond Peak or the Seven Lakes side, not the South Lake approach; no distance found."},
+{"id":"ca_beckey_reese_east_face_direct","trailhead":"Whitney Portal Trailhead","waypoints":[
+{"type":"Trailhead","name":"Whitney Portal Trailhead","elev":8360,"distMi":0,"sources":["https://www.mountainproject.com/route/112830511","https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"],"note":"MP and guide-service page agree on 8,360 ft (same figures as round 2)"},
+{"type":"Water","name":"Lower Boy Scout Lake","elev":10300,"distMi":1.8,"sources":["https://www.fs.usda.gov/media/122891","https://americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"],"note":"Forest Service handout (search snippet) gives 1.8 mi and about 10,300 ft; American Southwest says 1.7; MP area text says the Day Needle approach goes up the North Fork of Lone Pine Creek"}
+],"unresolved":"Distance to the Day Needle base not published; Iceberg Lake left out (disputed)."},
+{"id":"ca_wnw_edge","trailhead":"Whitney Portal Trailhead","waypoints":[
+{"type":"Trailhead","name":"Whitney Portal Trailhead","elev":8360,"distMi":0,"sources":["https://www.mountainproject.com/route/112830511","https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"],"note":"MP and guide-service page agree on 8,360 ft (same figures as round 2)"},
+{"type":"Water","name":"Lower Boy Scout Lake","elev":10300,"distMi":1.8,"sources":["https://www.fs.usda.gov/media/122891","https://americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"],"note":"Forest Service handout (search snippet) 1.8 mi, about 10,300 ft; American Southwest 1.7; MP Keeler Needle area text routes the approach by the North Fork and Lower and Upper Boy Scout Lakes"},
+{"type":"Water","name":"Upper Boy Scout Lake","elev":null,"distMi":2.6,"sources":["https://www.fs.usda.gov/media/122891"],"note":"Forest Service handout (search snippet) 2.6 mi; single source"}
+],"unresolved":"Distance to the Keeler Needle base or the Whitney-Keeler notch not published; Iceberg Lake left out (disputed)."},
+{"id":"ca_northwest_ridge_3","waypoints":[],"unresolved":"Mount Johnson: approach is via the Treasure Lakes and Treasure Col, not the Bishop Pass/Long Lake known approach; no distance found."},
+{"id":"ca_sw_ridge_direct","waypoints":[],"unresolved":"Mt Morgan South from Mosquito Flat: Mono Pass and Ruby Lake figures disagree across sources (Ruby Lake 0.5 to 2.1 mi); no usable figure."},
+{"id":"ca_peeler_pillar_nimue","waypoints":[],"unresolved":"Peeler Pillar: only MP's single 'about 9 miles' for a long backcountry approach, which is not accepted."},
+{"id":"ca_sun","waypoints":[],"unresolved":"El Cajon Mountain, The Sun: approach by time and route choice only."},
+{"id":"ca_adios_yahoos","trailhead":"Whitney Portal Trailhead","waypoints":[
+{"type":"Trailhead","name":"Whitney Portal Trailhead","elev":8360,"distMi":0,"sources":["https://www.mountainproject.com/route/112830511","https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"],"note":"MP and guide-service page agree on 8,360 ft (same figures as round 2)"},
+{"type":"Water","name":"Lower Boy Scout Lake","elev":10300,"distMi":1.8,"sources":["https://www.fs.usda.gov/media/122891","https://americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"],"note":"Forest Service handout (search snippet) 1.8 mi; American Southwest 1.7; MP area text says to approach from Lower Boy Scout Lake via a use trail"}
+],"unresolved":"Distance to the Winged Horse base not published; Iceberg Lake left out (disputed)."},
+{"id":"ca_north_buttress","waypoints":[],"unresolved":"Third Recess Peak: Mosquito Flat to Mono Pass figures disagree (3.5 vs 3.9 mi) and the MP text has no distance to the base."}
+]

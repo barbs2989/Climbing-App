@@ -1,0 +1,22 @@
+[
+{"id":"ut_trust_in_tusting_t_in_t","waypoints":[],"unresolved":"Ibantik Lake: route passes Wall Lake, Hope Lake and a pass with no distances; Crystal Lake is disputed."},
+{"id":"ut_king_thistle","waypoints":[],"unresolved":"Summit Wall, Lone Peak Cirque: Jacobs Ladder trail length (3.8 mi) found but no distance to the wall and the trailhead has changed to Peak View."},
+{"id":"wa_safe_sex","waypoints":[],"unresolved":"Green Giant Buttress: approach is from a variable road end (road reports differ by up to 2 mi), so no clear start for the walk."},
+{"id":"wy_w_side","waypoints":[
+{"type":"Water","name":"Leigh Lake (shore opposite Boulder Island)","elev":null,"distMi":0.75,"sources":["https://www.mountainproject.com/area/106547716"],"note":"MP area text: about 3/4 mi on the trail from the Leigh Lake parking area, then a short signed spur to the shore; island is about 50 yards offshore"}
+],"unresolved":"No separate figure to the island itself; named trailhead and its elevation not given on that page, so no Trailhead entry."},
+{"id":"wy_crawl_along_the_watchtower","trailhead":"Lupine Meadows Trailhead","waypoints":[
+{"type":"Trailhead","name":"Lupine Meadows Trailhead","elev":6732,"distMi":0,"sources":["https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"],"note":"Wikipedia trailhead height (same as round 2)"},
+{"type":"Junction","name":"The Meadows (Garnet Canyon)","elev":null,"distMi":4.7,"sources":["https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/"],"note":"one guide page, 4.7 mi (same as round 2); single source; the Fairshare approach follows the Garnet Canyon trail to the Moraine camping zone"}
+],"unresolved":"Lower Saddle left out (past the Teepe Glacier turn-off); no distance to Teepe Col or Fairshare Tower found."},
+{"id":"wy_south_arete","waypoints":[],"unresolved":"Mount Woolsey: 1-2 day off-trail approach, no distances."},
+{"id":"wy_west_face","trailhead":"Lupine Meadows Trailhead","waypoints":[
+{"type":"Trailhead","name":"Lupine Meadows Trailhead","elev":6732,"distMi":0,"sources":["https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"],"note":"Wikipedia trailhead height (same as round 2)"},
+{"type":"Junction","name":"The Meadows (Garnet Canyon)","elev":null,"distMi":4.7,"sources":["https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/"],"note":"one guide page, 4.7 mi (same as round 2); single source; both of MP's approaches to Teepe Pillar go up Garnet Canyon"}
+],"unresolved":"Lower Saddle left out; no distance to the pillar base."},
+{"id":"wy_chubby_bunny","trailhead":"Lupine Meadows Trailhead","waypoints":[
+{"type":"Trailhead","name":"Lupine Meadows Trailhead","elev":6732,"distMi":0,"sources":["https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"],"note":"Wikipedia trailhead height (same as round 2)"},
+{"type":"Junction","name":"The Meadows (Garnet Canyon)","elev":null,"distMi":4.7,"sources":["https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/"],"note":"one guide page, 4.7 mi (same as round 2); single source; the Watchtower is reached from the Caves camp on the Lower Saddle trail"}
+],"unresolved":"Lower Saddle left out (beyond the turn-off); no distance to the Watchtower base."},
+{"id":"wy_warrior_1_1","waypoints":[],"unresolved":"Warrior 1: Cirque of the Towers approach passes Big Sandy Lake and Jackass Pass (disputed, left out); Texas Pass junction is not on that approach."}
+]
