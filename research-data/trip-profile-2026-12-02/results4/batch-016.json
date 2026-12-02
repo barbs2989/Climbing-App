@@ -1,0 +1,237 @@
+[
+ {
+  "id": "bc_bugaboo_spire_kain_route_south_ridge",
+  "trailhead": "Bugaboo Provincial Park parking lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "start of the hut trail"
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "BC trail report 4.5 km, converted (ACC says 4.6 km, BC Parks 5 km)"
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome Campground",
+    "distMi": 3.4,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "hut plus 1.0 km from the same report, 5.5 km converted"
+   }
+  ],
+  "unresolved": "No distance to the Snowpatch-Bugaboo col or the summit; no elevations read."
+ },
+ {
+  "id": "co_magic_in_the_middle",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Base",
+    "name": "Zowie",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/105745459"
+    ],
+    "note": "MP area addendum says the approach is now about 4 mi"
+   }
+  ],
+  "unresolved": "No separate summit distance."
+ },
+ {
+  "id": "co_one_for_the_red_team",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Base",
+    "name": "Zowie",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/105745459"
+    ],
+    "note": "MP area addendum: about 4 mi"
+   }
+  ],
+  "unresolved": "No separate summit distance."
+ },
+ {
+  "id": "co_red_face_magic",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Base",
+    "name": "Zowie",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/105745459"
+    ],
+    "note": "MP area addendum: about 4 mi"
+   }
+  ],
+  "unresolved": "No separate summit distance."
+ },
+ {
+  "id": "co_south_face_3",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Base",
+    "name": "Zowie",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/105745459"
+    ],
+    "note": "MP area addendum: about 4 mi"
+   }
+  ],
+  "unresolved": "No separate summit distance."
+ },
+ {
+  "id": "wy_central_corner",
+  "waypoints": [],
+  "unresolved": "Only 'from Clear Lake'; no mileage from Big Sandy trailhead found."
+ },
+ {
+  "id": "wy_minor_dihedral",
+  "waypoints": [],
+  "unresolved": "Only 'from Clear Lake'; no mileage found."
+ },
+ {
+  "id": "wy_north_face",
+  "waypoints": [],
+  "unresolved": "Only 'from Clear Lake'; no mileage found."
+ },
+ {
+  "id": "wy_railroad_tracks",
+  "waypoints": [],
+  "unresolved": "Only 'from Clear Lake'; no mileage found."
+ },
+ {
+  "id": "wy_southern_wall_left",
+  "waypoints": [],
+  "unresolved": "Only 'from Clear Lake'; no mileage found."
+ },
+ {
+  "id": "ca_north_couloir_5",
+  "trailhead": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105804055"
+    ],
+    "note": "MP area text"
+   }
+  ],
+  "unresolved": "No summit distance; no elevations read. Reviewer dropped Sam Mack Meadow: stated as 6 and 7.3 mi. Reviewer dropped Palisade Glacier moraine camps: measured past Sam Mack Meadow, whose figure is disputed."
+ },
+ {
+  "id": "ca_swiss_arete",
+  "trailhead": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105804055"
+    ],
+    "note": "MP area text"
+   }
+  ],
+  "unresolved": "No summit distance; no elevations read. Reviewer dropped Sam Mack Meadow: stated as 6 and 7.3 mi. Reviewer dropped Palisade Glacier moraine camps: measured past Sam Mack Meadow, whose figure is disputed."
+ }
+]

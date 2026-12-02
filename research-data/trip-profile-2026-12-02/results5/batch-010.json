@@ -1,0 +1,31 @@
+[
+ {"id":"wa_mount_fury_west_west_ridge","waypoints":[
+  {"i":1,"name":"Big Beaver Landing (water-taxi drop)","distMi":7.3,"sources":["https://www.nps.gov/noca/planyourvisit/big-beaver-trail.htm"],"note":"NPS: 1.3 mi to Ross Dam plus 6 mi dam to Big Beaver Creek, added. Stored 9 disagrees"}],
+  "unresolved":"No published distance for Luna Camp, Access Creek, Luna Col, or the summit."},
+ {"id":"wa_ridge_traverse_from_east_fury","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_lincoln_harniss_chute","trailhead":"Staircase Trailhead","waypoints":[
+  {"i":0,"name":"Flapjack Lakes — the base camp for the whole Sawtooth Ridge","distMi":7.5,"sources":["https://home.nps.gov/olym/planyourvisit/flapjack-lakes-trail.htm"],"note":"NPS lists the Flapjack Lakes trail as 7.5 mi from Staircase (read as one way; round trip elsewhere about 15.4)"},
+  {"add":true,"type":"Trailhead","name":"Staircase Trailhead","elev":785,"distMi":0,"sources":["https://home.nps.gov/olym/planyourvisit/flapjack-lakes-trail.htm"],"note":"low end of NPS elevation range for the trail"}],
+  "unresolved":"No published distance from the lakes to Mount Lincoln's summit."},
+ {"id":"wa_olympus_summit_block_west_edge","waypoints":[
+  {"i":1,"name":"Lewis Meadows Camp, Hoh River trail","distMi":10.8,"sources":["https://mountaineers.org/activities/routes-places/hoh-river"],"note":"Mountaineers Hoh River page figure (search snippet); single source"},
+  {"i":4,"name":"Glacier Meadows Camp","distMi":17.4,"sources":["https://www.nps.gov/olym/planyourvisit/hoh-river-trail.htm"],"note":"NPS 17.4 mi (stored 17.5)"}],
+  "unresolved":"NPS gives only 4 to 6 mi from Glacier Meadows to the summit, no single figure; Elk Lake not found."},
+ {"id":"wa_mount_persis_the_hexorcist","waypoints":[
+  {"i":0,"name":"Mount Persis summit","distMi":2,"elev":5464,"sources":["https://www.wta.org/go-hiking/hikes/mount-persis"],"note":"WTA 4.0 mi round trip, halved, from the Forest Road 62 pullout"}],
+  "unresolved":"Trailhead has no stored waypoint; WTA gives no name or elevation for it."},
+ {"id":"wa_mount_price_northwest_route","waypoints":[
+  {"i":0,"name":"Mount Price Summit","distMi":6.75,"sources":["https://www.wta.org/go-hiking/hikes/mount-price"],"note":"WTA 13.5 mi round trip from Dingford Creek trailhead, halved"}],
+  "unresolved":"Route-specific intermediate points not found."},
+ {"id":"wa_mount_pugh_pika_slab","waypoints":[],"unresolved":"WTA: Lake Metan 1.5 mi (matches stored), summit 5.5 mi; Stujack Pass distance not stated (stored 4.5)."},
+ {"id":"wa_mount_rahm_custer_traverse","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_rahm_south_side","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"rainier_central_mowich_face","waypoints":[],"unresolved":"Spray Falls 2 mi from Mowich Lake (NPS) but not on this route's stored list; no distances for the face."},
+ {"id":"wa_mount_rainier_edmunds_headwall","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_seattle_noyes_basin","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_seattle_seattle_creek","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_sefrit_bloody_head_couloir","waypoints":[
+  {"i":0,"name":"Hannegan Pass Trailhead (Trail #674, FR-32)","distMi":0,"sources":["https://www.wta.org/go-hiking/hikes/hannegan-pass"],"note":"start of the walk"}],
+  "unresolved":"Base of couloir is off trail from the 1.5 mi point (SummitPost https://summitpost.org/bloody-head-couloir/158080), with no distance stated."},
+ {"id":"wa_mount_sefrit_southeast_ridge","waypoints":[],"unresolved":"Nothing found."}
+]
