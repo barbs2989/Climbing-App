@@ -1,42 +1,107 @@
 {
- "ca_upper_kid_power_tower": {
-  "_expect": { "name": "Upper Kid Power Tower", "region": "California" },
-  "blurb": "A small south-facing formation near Fawnskin on the north shore of Big Bear Lake, in the San Bernardino Mountains at roughly 7,000 feet. Seven lines share the rock: six short bolted routes plus a single easy boulder traverse. The bolted lines run from 5.6 up to 5.9, with most of them sitting between 5.7 and 5.8, so it suits newer leaders and anyone wanting a mellow warm-up. The stone is solid, and the wall takes sun for most of the day, which makes it pleasant when the mountain air is cool. Routes are only about 30 feet tall, and a second small tower stands a few steps away.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106010721/upper-kid-power-tower", "https://www.mountainproject.com/route/106015241/log-cabin"] }
- },
- "ca_upper_flumes_formation": {
-  "_expect": { "name": "Upper Flumes Formation", "region": "California" },
-  "blurb": "An apron of low-angle rock on the west side of Pinnacles National Park, tucked above the Flumes Formation cliff at about 1,400 feet. Seven routes cover an easy range of 5.6 and 5.7: six are bolted sport lines and one is a gear route. The sport lines are around 75 feet with a first bolt some way up, so it suits for people stepping up to leading on bolts. The setting is oak woodland and the trail up is a short, steep switchback from the main path. This side of the park draws far fewer people than the busier east side, and the harder routes lower on the cliff offer more to do afterward.",
-  "review": { "sources": ["https://www.mountainproject.com/area/120107341/upper-flumes-formation", "https://www.mountainproject.com/area/105734345/flumes-formation", "https://www.mountainproject.com/route/120107536/where-the-sun-shines"] }
- },
- "ca_sideshow_upper": {
-  "_expect": { "name": "Sideshow (Upper)", "region": "California" },
-  "blurb": "The higher tier of the Sideshow cliffs in the Lake George basin above Mammoth Lakes, sitting near 9,300 feet in the Eastern Sierra. There are seven bolted sport routes on good granite, with a slabby north-facing side and a steeper wall that looks east. Difficulty leans hard: one route is 5.7, one 5.9, one in the 5.10s, and four in the 5.11s, so it is best for climbers already comfortable on technical, thoughtful moves. Expect a talus slog and a short scramble to reach the base. Being high in the Lakes Basin, it is a summer and early-fall destination, and the cooler elevation helps in warm weather.",
-  "review": { "sources": ["https://www.mountainproject.com/area/121110300/sideshow-upper", "https://www.mountainproject.com/area/119447343/lake-george"] }
- },
- "ca_under_lizzy_boulder": {
-  "_expect": { "name": "Under Lizzy Boulder", "region": "California" },
-  "blurb": "A small bouldering spot in the Outback, the open valley north of Hidden Valley Campground in Joshua Tree National Park, at about 4,200 feet. It holds seven problems, nearly all very easy: three at VB, three at V0 and a single V3. That makes it a gentle place for beginners, kids, or a quick warm-up near camp. Find it by heading to the foot of the formation that carries the Thin Lizzie route. The valley rock is smooth and tan with dark patches that form handy holds.",
-  "review": { "sources": ["https://mountainproject.com/area/112453951/under-lizzy-boulder", "https://www.mountainproject.com/area/105721542/outback-bouldering"] }
- },
- "ca_the_last_frontier": {
-  "_expect": { "name": "The Last Frontier", "region": "California" },
-  "blurb": "The northernmost crag in the Owens River Gorge near Bishop, in the Eastern Sierra at about 6,100 feet. It is a compact sport wall with seven routes, all hard: one around 5.11, five at 5.12 and one 5.13. Routes are short, near 50 feet, and often start with a bouldery move low down, so a stick-clip for the first bolt is handy. The face looks northeast, catching a little morning sun and shade for the rest of the day, which is welcome in warm weather. You walk well past the other cliffs in the gorge to reach it. Best for strong climbers who like powerful, short routes.",
-  "review": { "sources": ["https://www.mountainproject.com/area/126047979/the-last-frontier", "https://www.mountainproject.com/route/200648549/thunderball"] }
- },
- "ca_rediscovery_dome_right": {
-  "_expect": { "name": "Rediscovery Dome Right", "region": "California" },
-  "blurb": "A west-facing slabby dome in Bowman Valley, in the Lake Tahoe region, at about 5,500 feet. Seven bolted routes cover a broad middle range: one 5.7, three in the 5.10s and three in the 5.11s. Climbs are long for a roadside wall, with some lines near 90 feet and a dozen bolts. The slab gets sun from about mid-morning, making it a good choice for cold-season days when the valley road is passable, but summer afternoons run hot, so go early. The base is a short stroll from the road, along a cairned trail.",
-  "review": { "sources": ["https://www.mountainproject.com/area/110808087/rediscovery-dome-right", "https://www.mountainproject.com/route/110813748/crooked-bowtie"] }
- },
- "ca_tiger_wall": {
-  "_expect": { "name": "Tiger Wall", "region": "California" },
-  "blurb": "A steep, orange-and-black streaked wall of about 75 feet near Courtright Reservoir in the Sierra National Forest, in the southern Sierra at roughly 5,000 feet, a short way off the road. Seven routes mix gear lines with a bolted one, all from the 5.10s into the 5.12s: one 5.10, three at 5.11 and three at 5.12. Expect overhanging face and crack climbing that rewards steady fingers and good gear skills. The trail to the base is faint and not well marked, so allow extra time to find the rock on your first visit.",
-  "review": { "sources": ["https://www.mountainproject.com/area/111993668/tiger-wall", "https://www.mountainproject.com/area/106032767/courtright-reservoir"] }
- },
- "ca_upper_south_ridge": {
-  "_expect": { "name": "Upper South Ridge", "region": "California" },
-  "blurb": "A cluster of large boulders high on South Ridge above Idyllwild, in the San Jacinto Mountains at about 7,500 feet. It holds seven entries: six boulder problems and one top-rope line. The problems skew hard, with one around V1, two at V4 and three at V5, and the top-rope climb is a 5.10. The problems here are steeper and better than those on the lower part of the ridge, so it rewards the longer walk in. Boulders in the wider area are mostly granite faces and slabs between 10 and 30 feet tall, so bring a good pad and a spotter.",
-  "review": { "sources": ["https://mountainproject.com/area/108297801/upper-south-ridge", "https://www.mountainproject.com/area/107357565/south-ridge-boulders"] }
- }
+  "ca_upper_kid_power_tower": {
+    "_expect": {
+      "name": "Upper Kid Power Tower",
+      "region": "California"
+    },
+    "blurb": "A small south-facing formation near Fawnskin on the north shore of Big Bear Lake, in the San Bernardino Mountains at roughly 7,000 feet. Seven lines share the rock: six short bolted routes plus a single easy boulder traverse. The bolted lines run from 5.6 up to 5.9, with most of them sitting between 5.7 and 5.8, so it suits newer leaders and anyone wanting a mellow warm-up. The stone is solid, and the wall takes sun for most of the day, which makes it pleasant when the mountain air is cool. Routes are only about 30 feet tall, and a second small tower stands a few steps away.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106010721/upper-kid-power-tower",
+        "https://www.mountainproject.com/route/106015241/log-cabin"
+      ]
+    }
+  },
+  "ca_upper_flumes_formation": {
+    "_expect": {
+      "name": "Upper Flumes Formation",
+      "region": "California"
+    },
+    "blurb": "An apron of low-angle rock on the west side of Pinnacles National Park, tucked above the Flumes Formation cliff at about 1,400 feet. Seven routes cover an easy range of 5.6 and 5.7: six are bolted sport lines and one is a gear route. The sport lines are around 75 feet with a first bolt some way up, so it suits for people stepping up to leading on bolts. The setting is oak woodland and the trail up is a short, steep switchback from the main path. This side of the park draws far fewer people than the busier east side, and the harder routes lower on the cliff offer more to do afterward.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120107341/upper-flumes-formation",
+        "https://www.mountainproject.com/area/105734345/flumes-formation",
+        "https://www.mountainproject.com/route/120107536/where-the-sun-shines"
+      ]
+    }
+  },
+  "ca_sideshow_upper": {
+    "_expect": {
+      "name": "Sideshow (Upper)",
+      "region": "California"
+    },
+    "blurb": "The higher tier of the Sideshow cliffs in the Lake George basin above Mammoth Lakes, sitting near 9,300 feet in the Eastern Sierra. There are seven bolted sport routes on good granite, with a slabby north-facing side and a steeper wall that looks east. Difficulty leans hard: one route is 5.7, one 5.9, one in the 5.10s, and four in the 5.11s, so it is best for climbers already comfortable on technical, thoughtful moves. Expect a talus slog and a short scramble to reach the base. Being high in the Lakes Basin, it is a summer and early-fall destination, and the cooler elevation helps in warm weather.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121110300/sideshow-upper",
+        "https://www.mountainproject.com/area/119447343/lake-george"
+      ]
+    }
+  },
+  "ca_under_lizzy_boulder": {
+    "_expect": {
+      "name": "Under Lizzy Boulder",
+      "region": "California"
+    },
+    "blurb": "A small bouldering spot in the Outback, the open valley north of Hidden Valley Campground in Joshua Tree National Park, at about 4,200 feet. It holds seven problems, nearly all very easy: three at VB, three at V0 and a single V3. That makes it a gentle place for beginners, kids, or a quick warm-up near camp. Find it by heading to the foot of the formation that carries the Thin Lizzie route. The valley rock is smooth and tan with dark patches that form handy holds.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/112453951/under-lizzy-boulder",
+        "https://www.mountainproject.com/area/105721542/outback-bouldering"
+      ]
+    }
+  },
+  "ca_the_last_frontier": {
+    "_expect": {
+      "name": "The Last Frontier",
+      "region": "California"
+    },
+    "blurb": "The northernmost crag in the Owens River Gorge near Bishop, in the Eastern Sierra at about 6,100 feet. It is a compact sport wall with seven routes, all hard: one around 5.11, five at 5.12 and one 5.13. Routes are short, near 50 feet, and often start with a bouldery move low down, so a stick-clip for the first bolt is handy. The face looks northeast, catching a little morning sun and shade for the rest of the day, which is welcome in warm weather. You walk well past the other cliffs in the gorge to reach it. Best for strong climbers who like powerful, short routes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126047979/the-last-frontier",
+        "https://www.mountainproject.com/route/200648549/thunderball"
+      ]
+    }
+  },
+  "ca_rediscovery_dome_right": {
+    "_expect": {
+      "name": "Rediscovery Dome Right",
+      "region": "California"
+    },
+    "blurb": "A west-facing slabby dome in Bowman Valley, in the Lake Tahoe region, at about 5,500 feet. Seven bolted routes cover a broad middle range: one 5.7, three in the 5.10s and three in the 5.11s. Climbs are long for a roadside wall, with some lines near 90 feet and a dozen bolts. The slab gets sun from about mid-morning, making it a good choice for cold-season days when the valley road is passable, but summer afternoons run hot, so go early. The base is a short stroll from the road, along a cairned trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110808087/rediscovery-dome-right",
+        "https://www.mountainproject.com/route/110813748/crooked-bowtie"
+      ]
+    }
+  },
+  "ca_tiger_wall": {
+    "_expect": {
+      "name": "Tiger Wall",
+      "region": "California"
+    },
+    "blurb": "A steep, orange-and-black streaked wall of about 75 feet near Courtright Reservoir in the Sierra National Forest, in the southern Sierra at roughly 5,000 feet, a short way off the road. Seven routes mix gear lines with a bolted one, all from the 5.10s into the 5.12s: one 5.10, three at 5.11 and three at 5.12. Expect overhanging face and crack climbing that rewards steady fingers and good gear skills. The trail to the base is faint and not well marked, so allow extra time to find the rock on your first visit.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111993668/tiger-wall",
+        "https://www.mountainproject.com/area/106032767/courtright-reservoir"
+      ]
+    }
+  },
+  "ca_upper_south_ridge": {
+    "_expect": {
+      "name": "Upper South Ridge",
+      "region": "California"
+    },
+    "blurb": "A cluster of large boulders high on South Ridge above Idyllwild, in the San Jacinto Mountains at about 7,500 feet. It holds seven entries: six boulder problems and one top-rope line. The problems skew hard, with one around V1, two at V4 and three at V5, and the top-rope climb is a 5.10. The problems here are steeper and better than those on the lower part of the ridge, so it rewards the longer walk in. Boulders in the wider area are mostly faces and slabs between 10 and 30 feet tall, so bring a good pad and a spotter.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/108297801/upper-south-ridge",
+        "https://www.mountainproject.com/area/107357565/south-ridge-boulders"
+      ]
+    }
+  }
 }
