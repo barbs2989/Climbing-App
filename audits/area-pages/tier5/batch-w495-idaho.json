@@ -1,0 +1,68 @@
+{
+  "id_elephant_rock_north": {
+    "_expect": {
+      "name": "Elephant Rock - North",
+      "region": "Idaho"
+    },
+    "blurb": "This is the north side of Elephant Rock in City of Rocks, southern Idaho, reached from the formation's own parking area. It has nine routes, seven trad and two sport, on granite. Grades run from 5.7 through 5.11, with most at 5.10. The face is broken by horizontal and vertical cracks. Most routes end at fixed anchors. The way down is a third-class scramble off the back, northwest corner of the formation.",
+    "parking_note": "Drive north on Emery Canyon Road to the Elephant Rock lot and park there.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107578548/elephant-rock-north",
+        "https://www.mountainproject.com/area/105739650/elephant-rock"
+      ]
+    }
+  },
+  "id_building_blocks_east": {
+    "_expect": {
+      "name": "Building Blocks - East",
+      "region": "Idaho"
+    },
+    "blurb": "Building Blocks - East is a crag in City of Rocks, southern Idaho, sitting near the middle of the North Fork Circle Creek drainage. It has nine routes, six sport and three trad, and the grades cluster at 5.11 and 5.12, with two trad lines at 5.8 and one route at 5.10. Trad lines went up here in the late 1960s, and bolted lines followed in the 1980s.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107577087/building-blocks-east",
+        "https://www.mountainproject.com/area/105980638/building-blocks"
+      ]
+    }
+  },
+  "id_yankee_fork_crag": {
+    "_expect": {
+      "name": "Yankee Fork Crag",
+      "region": "Idaho"
+    },
+    "blurb": "Yankee Fork Crag is a small south-facing wall in the Yankee Fork drainage of the Salmon River, northeast of Stanley in central Idaho. It has nine routes, seven sport and two trad, with grades from 5.8 to 5.12, most around 5.10. The routes include a bolted pillar, an arete, a slab with a small roof, an arching layback and a dihedral that takes gear. The ledges above hold loose rock and grit.",
+    "parking_note": "From the Yankee Fork junction on the highway, drive about a mile up the Yankee Fork road to a large pullout; the crag is directly across the road.",
+    "approach": "Cross the road from the pullout and walk up to the base of the wall.",
+    "approach_min": 1,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112148273/yankee-fork-crag",
+        "https://scidaho.blogspot.com/2009/07/yankee-fork-crag.html"
+      ]
+    }
+  },
+  "id_fortress_the": {
+    "_expect": {
+      "name": "Fortress, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Fortress is a bouldering area at the far end of Table Rock, the mesa above Boise in western Idaho, near the old quarry. The main feature is a long block roughly ten feet high with slab problems. There are nine problems, running from V0 up to V4, most at V2 or easier.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108299677/the-fortress",
+        "https://www.mountainproject.com/area/107207153/table-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_green_wall_the": "Page carries a Castle Rocks BLM closure notice; no second page about the crag found",
+    "id_eagle_rock_grove": "Own page carries a current Castle Rocks BLM closure notice; no second page about the crag found",
+    "id_mogway_boulder": "Own page is a stub (one-line description) and only the parent area page backs it; pages say conglomerate against stored basalt",
+    "id_love_connection": "own page carries Massacre Rocks BLM closure notice (says this crag open on state land) - recheck"
+  },
+  "_conflicts": {
+    "id_fortress_the": "Stored rock basalt; https://www.mountainproject.com/area/108299677/the-fortress and https://www.mountainproject.com/area/107207153/table-rock say sandstone",
+    "id_mogway_boulder": "Stored rock basalt; https://www.mountainproject.com/area/122051111/mogway-boulder and https://www.mountainproject.com/area/107825578 point to a conglomerate boulder"
+  }
+}
