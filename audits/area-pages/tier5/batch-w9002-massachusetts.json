@@ -1,0 +1,101 @@
+{
+  "ma_tumor_wall": {
+    "_expect": {
+      "name": "Tumor Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Tumor Wall is a boulder about 10 feet tall in Lynn Woods, in the Mt. Spickett and Goliath Rock section of the reservation. It has five problems, graded from VB to V1.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115370641/tumor-wall",
+        "https://www.mountainproject.com/area/106965924/mt-spickettgoliath-rock-area"
+      ]
+    }
+  },
+  "ma_mt_spickett_wall": {
+    "_expect": {
+      "name": "Mt. Spickett Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Mt. Spickett Wall is a bouldering wall in the Mt. Spickett and Goliath Rock section of Lynn Woods. It has five problems ranging from V0 to V3. From the parking area, the Ox Trail leads to the wall in about five minutes on foot, and it can be seen from the path.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113403681/mt-spickett-wall",
+        "https://www.mountainproject.com/area/106965924/mt-spickettgoliath-rock-area"
+      ]
+    }
+  },
+  "ma_01_introductory_buttress": {
+    "_expect": {
+      "name": "Introductory Buttress",
+      "region": "Massachusetts"
+    },
+    "blurb": "Introductory Buttress is a cliff of roughly 30 feet at Rose Ledge in western Massachusetts. Its roped routes go up to 5.11. The cliff is reached by following the Lower Ledge Trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123416482/01-introductory-buttress",
+        "https://www.mountainproject.com/area/105805567/rose-ledge"
+      ]
+    }
+  },
+  "ma_04_amphitheater_short_wall": {
+    "_expect": {
+      "name": "Amphitheater/Short Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Amphitheater/Short Wall is a section of cliff at Rose Ledge in western Massachusetts. Its roped routes run from 5.5 to 5.8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123416522/04-amphitheatershort-wall",
+        "https://www.mountainproject.com/area/105805567/rose-ledge"
+      ]
+    }
+  },
+  "ma_pine_tree_boulder_2": {
+    "_expect": {
+      "name": "Pine Tree Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Pine Tree Boulder sits on a pine-covered hillside in the Trees area of Gilbert Hills State Park. It has five problems from V0 to V6. The Trees area is a short way up the hill from the central trail intersection on High Rock Road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106536009/pine-tree-boulder",
+        "https://www.mountainproject.com/area/106532091/the-trees"
+      ]
+    }
+  },
+  "ma_chum_bucket": {
+    "_expect": {
+      "name": "Chum Bucket",
+      "region": "Massachusetts"
+    },
+    "blurb": "Chum Bucket is a small cliff in the Bikini Bottom section of Lynn Woods. It has five bouldering problems, graded from V1 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112786270/chum-bucket",
+        "https://www.mountainproject.com/area/112560052/bikini-bottom-area"
+      ]
+    }
+  },
+  "ma_b26": {
+    "_expect": {
+      "name": "B26",
+      "region": "Massachusetts"
+    },
+    "blurb": "B26 is a small band of cliff in the Bikini Bottom section of Lynn Woods. It has five bouldering problems, graded from V2 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112527997/b26",
+        "https://www.mountainproject.com/area/112560052/bikini-bottom-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_marriot_boulder": "Breadcrumb chain includes Greater Lynn Woods Area; its own page carries an Access Issue box (private property, access unclear)",
+    "ma_hawkes_pond_boulders": "Parent Greater Lynn Woods Area carries an Access Issue box (private property); the Hawkes Pond Woods Boulders page also has one and asks climbers to keep a low profile"
+  },
+  "_conflicts": {
+    "ma_01_introductory_buttress": "Page says about 10 established routes; input count is 5 (blurb uses 5). https://www.mountainproject.com/area/123416482/01-introductory-buttress",
+    "ma_04_amphitheater_short_wall": "Page says nearly 20 established routes; input count is 5 (blurb uses 5). https://www.mountainproject.com/area/123416522/04-amphitheatershort-wall"
+  }
+}
