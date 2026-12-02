@@ -1,0 +1,100 @@
+{
+ "ca_main_wall_26": {
+  "_expect": {
+   "name": "Main Wall",
+   "region": "California"
+  },
+  "blurb": "Main Wall is a winter ice wall inside Lee Vining Canyon, on the Eastern Sierra side of the Tioga Road corridor, at roughly 8,600 feet. It carries five water-ice and mixed lines: two at WI3, two at WI4 and one WI5, with one of the WI3 lines adding a short mixed section. Climbs are typically two pitches, and most have bolted anchors, so rappel descents are common. The wall belongs to a larger canyon system of single-pitch to three-pitch ice, and the lines only come into condition when the canyon freezes, which usually starts around early November.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106097619/main-wall",
+    "https://www.mountainproject.com/area/105971965/lee-vining-ice-and-mixed"
+   ]
+  }
+ },
+ "ca_founder_s_rock": {
+  "_expect": {
+   "name": "Founder's Rock",
+   "region": "California"
+  },
+  "blurb": "Founder's Rock is a tiny bouldering spot on the UC Berkeley campus, at the Hearst Avenue and Gayley Road corner opposite the Greek Theatre. Five problems wander from slab through vertical to a slightly overhanging face, running from V0 up to V2. Oak trees shade the boulder, the landing is flat, and the walk-off is simple, down the back. The holds are very featured and juggy. The boulder is visible from the road.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203199366/founders-rock",
+    "https://www.mountainproject.com/area/105733965/berkeley"
+   ]
+  }
+ },
+ "ca_dome_with_a_view": {
+  "_expect": {
+   "name": "Dome with a View",
+   "region": "California"
+  },
+  "blurb": "Dome with a View is a granite dome near Courtright Reservoir in the Sierra National Forest, on the western slope of the southern Sierra, around 8,100 feet. Routes are on its south face, up to two pitches long, with a big arch about a pitch up dominating the wall. Five lines are mostly trad with a single sport route, spanning 5.8 to 5.12: one at 5.8, one at 5.10, two at 5.11 and one at 5.12. The dome is hard to spot from most vantage points, and the way down is a ledge system on the east side followed by a rappel from a pine.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109162142/dome-with-a-view",
+    "https://www.mountainproject.com/area/106032767/courtright-reservoir"
+   ]
+  }
+ },
+ "ca_pat_s_boulder_2": {
+  "_expect": {
+   "name": "Pat's Boulder",
+   "region": "California"
+  },
+  "blurb": "Pat's Boulder sits in the Keller Peak area of the San Bernardino Mountains, near Running Springs, at about 7,170 feet and just off the Exploration Trail. Despite the name it is a small formation rather than a single boulder, with short routes on several faces. Five lines can be done as roped climbs or as highball problems: three trad and two top-rope. Grades start at 5.7, with a 5.9 and three at 5.10. It is one of several small crags near the Hungover Wall, and the walk in from the cars crosses a seasonal stream and takes roughly ten to fifteen minutes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201418406/pats-boulder",
+    "https://mountainproject.com/area/119490547/hungover-wall-area"
+   ]
+  }
+ },
+ "ca_cowboy_cliffs": {
+  "_expect": {
+   "name": "Cowboy Cliffs",
+   "region": "California"
+  },
+  "blurb": "Cowboy Cliffs is a small sport crag in the Bishop area of the Eastern Sierra, at about 9,000 feet, along the North Lake road west of town. Five bolted routes sit beside a trail. Grades sit in a tight band: two at 5.10 and three at 5.11, running from 5.10c up to 5.11d. Route names follow a western theme, with Drifter, Sidewinder, Hang Em High, Saddle Up and Bronco.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126339584/cowboy-cliffs",
+    "https://www.mountainproject.com/area/106064825/bishop-area"
+   ]
+  }
+ },
+ "ca_mammoth_peak_alcove": {
+  "_expect": {
+   "name": "Mammoth Peak Alcove",
+   "region": "California"
+  },
+  "blurb": "Mammoth Peak Alcove is a trad crag in the Tuolumne Meadows part of Yosemite National Park, at about 10,150 feet. Its face points northeast and is made of slabs, knobs and cracks, with cool temperatures in the afternoon. Five trad routes range from 5.9 to 5.10d: one 5.9 and four at 5.10. Most are short single-pitch lines, such as the 80-foot Respite with its thin dihedral crux, while Northeast Arete runs three pitches. Sky Buttress, a crack and slab wall, lies further east along the same base.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121169644/mammoth-peak-alcove",
+    "https://www.mountainproject.com/route/121282832/respite"
+   ]
+  }
+ },
+ "ca_fancy_pants_boulder": {
+  "_expect": {
+   "name": "Fancy Pants Boulder",
+   "region": "California"
+  },
+  "blurb": "Fancy Pants Boulder stands on the Goblin Hillside in Box Springs Mountain Reserve, in the Riverside area of the Inland Empire, at about 2,000 feet. The boulder has an overhanging section low down. Five problems run from an easy V1 up through one V4 to three at V5. The hillside is terraced into tiers, which gives fairly flat landings for most of the boulders. Neighbouring Goblin Boulder, Animal Bone Boulder and Makaimura Boulder are within a few minutes' walk along the slope.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202323452/fancy-pants-boulder",
+    "https://www.mountainproject.com/area/201707759/goblin-hillside-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_crawford_boulder": "only page found files it under Reno NV with 9 problems V1-V6 vs stored 5 VB-V2; identity unconfirmed"
+ },
+ "_conflicts": {
+  "ca_founder_s_rock": "Stored rock is limestone; https://www.mountainproject.com/area/203199366/founders-rock says volcanic rhyolite.",
+  "ca_crawford_boulder": "https://thetopo.com/crags/old-county-boulders/topos/crawford-boulder lists 9 problems V1 to V6 (and files Old County under Reno NV); stored count is 5 problems VB to V2."
+ }
+}
