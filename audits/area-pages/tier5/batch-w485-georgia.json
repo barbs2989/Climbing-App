@@ -1,0 +1,39 @@
+{
+ "ga_waves_in_motion_area": {
+  "_expect": { "name": "Waves in Motion Area", "region": "Georgia" },
+  "blurb": "Waves in Motion Area is a small bouldering section of Boat Rock, in the Greater Atlanta area, filed under the Easy Crack Area. There are nine problems, all of them short and all graded. They start at a very easy VB, with four more at V0, one at V1 and three at around V3, so the spread is lower-grade. The boulders sit at roughly 900 feet of elevation. It is one of ten sub-areas that make up the Easy Crack Area.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112774936/waves-in-motion-area", "https://www.mountainproject.com/area/112774846/easy-crack-area"] }
+ },
+ "ga_bluff_top_blocs": {
+  "_expect": { "name": "Bluff Top Blocs", "region": "Georgia" },
+  "blurb": "Bluff Top Blocs is a small group of boulders perched on the rim of the bluff in Zahnd Natural Area, on Lookout Mountain in Walker County, northwest Georgia. It holds nine problems, all graded and all hard-leaning: three at V4, then one V5, two V6, one V7 and two V9. The blocks are pebbly, so the holds are knobby and textured rather than smooth. To reach the top of the cliff line, climbers go past the Land of Aretes sub-area and find a boulder that can be scrambled up. Zahnd's sub-areas are all bouldering.",
+  "review": { "sources": ["https://www.mountainproject.com/area/123647694/bluff-top-blocs", "https://www.mountainproject.com/area/111754617/zahnd-natural-area"] }
+ },
+ "ga_hobbits_perch": {
+  "_expect": { "name": "Hobbits Perch", "region": "Georgia" },
+  "blurb": "Hobbits Perch is a crag on Mount Yonah, the granite dome in north Georgia near Cleveland. It sits in the Middle Kingdom section, above the Lowers and White Wall and roughly halfway up toward the Main Wall, at about 2,700 feet. It is the largest feature in its part of the mountain. The nine routes are mostly trad, with three aid lines, a single sport route, and a spread of free grades: one 5.8, one 5.9 and four around 5.11. The aid routes are concentrated in the cave at the base. Unclimbed lines and a few possible boulder problems remain among the surrounding rock.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106391498/hobbits-perch", "https://www.mountainproject.com/area/105941346/mount-yonah"] }
+ },
+ "ga_ray_s_on_the_rocks_area": {
+  "_expect": { "name": "Ray's on the Rocks Area", "region": "Georgia" },
+  "blurb": "Ray's on the Rocks Area is a string of boulders plus a short cliff face along the Chattahoochee River in The Palisades, north of Atlanta, lying between the Mangler Area and the area called Rays on the River. It has nine bouldering problems at about 780 feet of elevation. Most are on the easier side, from VB through V3, but three problems are far harder, two at V8 and one at V10. The Palisades as a whole is a collection of boulders and small outcrops spread along the river.",
+  "review": { "sources": ["https://www.mountainproject.com/area/116848489/rays-on-the-rocks-area", "https://www.mountainproject.com/area/107134105/the-palisades"] }
+ },
+ "ga_sparrow_boulder": {
+  "_expect": { "name": "Sparrow Boulder", "region": "Georgia" },
+  "blurb": "Sparrow Boulder is a single block on Mount Yonah in northeast Georgia, one of six sub-areas making up the Parking Lot Boulders. It holds nine problems. Seven are in the easier-to-middle range: two V0, two V1, then V3, V4 and V5. The last two are much harder, at V7 and V8. To find it from the bottom of the Parking Lot Boulders, follow the creek upstream and the block is on the right-hand side.",
+  "review": { "sources": ["https://www.mountainproject.com/area/117850196/sparrow-boulder", "https://www.mountainproject.com/area/106103518/parking-lot-boulders", "https://www.mountainproject.com/route/107472128/red-sparrow"] }
+ },
+ "ga_rock_shelter_front_area": {
+  "_expect": { "name": "Rock Shelter Front Area", "region": "Georgia" },
+  "blurb": "Rock Shelter Front Area is a sub-area of Rocktown, the sandstone bouldering field near LaFayette in northwest Georgia. A big roof with a prominent bulge, facing the trail, defines the boulder here. There are eight problems, running from V0 up to V11. Two sit at V8, with V9 and V11 above them, while the lower end has a V0, a V2, a V3 and a V5. The approach leaves the main trail shortly past the Walker Rocks plaque, with Lucky 7 to the left and the Orb to the right.",
+  "review": { "sources": ["https://www.mountainproject.com/area/118572839/rock-shelter-front-area", "https://www.mountainproject.com/area/106036120/rocktown"] }
+ },
+ "_skipped": {
+  "ga_red_top_mountain_boulder": "only one fetched page describes it (its own); no second page found that mentions it",
+  "ga_hanging_garden": "the only page found covers a combined Gumby Slab / Hanging Garden cliff on Mount Yonah (17 routes: trad, sport and top-rope), which does not match this 8-route trad crag; no page for Hanging Garden alone"
+ },
+ "_conflicts": {
+  "ga_sparrow_boulder": "stored rock is amphibolite, but the parent page (https://www.mountainproject.com/area/106103518/parking-lot-boulders) calls the Parking Lot Boulders rough granite; rock left unchanged"
+ }
+}

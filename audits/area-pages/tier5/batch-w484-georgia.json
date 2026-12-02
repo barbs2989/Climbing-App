@@ -1,0 +1,111 @@
+{
+  "ga_rooftop_boulder": {
+    "_expect": {
+      "name": "Rooftop Boulder",
+      "region": "Georgia"
+    },
+    "blurb": "Rooftop Boulder is a single boulder near the summit of Pine Mountain, one of several boulder groups scattered through these wooded hills in the Greater Atlanta area. It holds nine problems, all bouldering, with the bulk between V0 and V3 and a couple of harder ones above that. The boulder sits close beside the summit trail, shortly before the overlook marker, where the loop trails join. Getting there means hiking up from any of the four trails that reach the top, roughly a mile and a third.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124657678/rooftop-boulder",
+        "https://www.mountainproject.com/area/111837907/pine-mountain"
+      ]
+    }
+  },
+  "ga_boulder_1": {
+    "_expect": {
+      "name": "Boulder 1",
+      "region": "Georgia"
+    },
+    "blurb": "Boulder 1 is one broad wall at the north end of the Hitchiti boulder group, on a hillside above the Ocmulgee River northeast of Macon. It carries nine problems, from a friction line and a crack up through the V4 range, with most of them at V0 to V4. The wall reaches about 20 feet in its lighter-coloured middle section, where a top-out is possible; the ends are lower. To find it, follow the river north from the end of the road until the wall appears up the slope.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106312927/boulder-1",
+        "https://www.mountainproject.com/area/106312923/hitchiti-boulders"
+      ]
+    }
+  },
+  "ga_mid_trail_boulders": {
+    "_expect": {
+      "name": "Mid-Trail Boulders",
+      "region": "Georgia"
+    },
+    "blurb": "The Mid-Trail Boulders are a string of granite blocks beside the main hiking trail on Mount Yonah in north Georgia. They begin past the switchback and the Switchback Boulders and continue up toward the Lowers; the helipad lies beyond them. There are nine problems: a couple below V1, several in the V1 to V5 range, and a run from V7 up to V10. A few of the lower-grade problems carry a serious-fall rating.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110062402/mid-trail-boulders",
+        "https://www.mountainproject.com/area/105941346/mount-yonah"
+      ]
+    }
+  },
+  "ga_eagle_phenix_dam": {
+    "_expect": {
+      "name": "Eagle & Phenix Dam",
+      "region": "Georgia"
+    },
+    "blurb": "This is the remains of a demolished textile-mill dam on the Chattahoochee River in Columbus, just south of the 13th Street Bridge. All the climbing is top rope on stone, with bolts and chains at the top. The routes range from the 5.7 area up to 5.11, with most clustered around 5.8 to 5.9, and the one route with a measured height is about 25 feet tall. The mortar between the stones breaks away easily. Reaching the anchors needs a ladder or a rope thrown over from below.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117997534/eagle-phenix-dam",
+        "https://www.mountainproject.com/route/202317166/rapid-ascent"
+      ]
+    }
+  },
+  "ga_lucky_7": {
+    "_expect": {
+      "name": "Lucky 7",
+      "region": "Georgia"
+    },
+    "blurb": "Lucky 7 is a short sandstone boulder within Rocktown, the bouldering field near LaFayette in northwest Georgia. It holds nine problems, all bouldering: mostly V0, plus a few at V2 and V3, including sit-start variations. The boulder lies to the left of the Rock Shelter as you come in along the main trail, and the top has a walk-off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113978721/lucky-7",
+        "https://www.mountainproject.com/area/106036120/rocktown"
+      ]
+    }
+  },
+  "ga_gunn_wall": {
+    "_expect": {
+      "name": "Gunn Wall",
+      "region": "Georgia"
+    },
+    "blurb": "Gunn Wall is the section of Arabia Mountain with the most problems, a former quarry turned bare rock dome in the Greater Atlanta area. It has nine problems, mostly V0 to V3 with a V4 at the top end. The wall is a flat face of crimps and smears, with some arêtes and dihedrals mixed in. It stands in the northeast corner of the park beside the fence. Reaching it from the south lot takes roughly 20 to 30 minutes along the Climber's Loop.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123872213/gunn-wall",
+        "https://www.mountainproject.com/area/123872026/arabia-mountain"
+      ]
+    }
+  },
+  "ga_keeper_of_the_boat_area": {
+    "_expect": {
+      "name": "Keeper of the Boat Area",
+      "region": "Georgia"
+    },
+    "blurb": "Keeper of the Boat Area is a small bouldering section of Boat Rock, within the Easy Crack Area in the Greater Atlanta region. It has around nine problems, all bouldering: most fall between V4 and V7, with a single V9 beyond them. The Easy Crack Area as a whole sits near the entrance and is usually the first part of Boat Rock that visitors reach, perched on top of the 40-foot Beach slab face.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112774889/keeper-of-the-boat-area",
+        "https://www.mountainproject.com/area/112774846/easy-crack-area"
+      ]
+    }
+  },
+  "ga_dream_scoop_area": {
+    "_expect": {
+      "name": "Dream Scoop Area",
+      "region": "Georgia"
+    },
+    "blurb": "Dream Scoop Area is one of ten sub-areas making up the Easy Crack Area at Boat Rock, in the Greater Atlanta region. It has nine boulder problems. Most sit in the V2 to V3 range, with a V5 sit start and a single V8 above them. The lines include mantles, an arête and a direct line up the namesake scoop. The Easy Crack Area lies close to the entrance, a short way from the bath house parking lot.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112774902/dream-scoop-area",
+        "https://www.mountainproject.com/area/112774846/easy-crack-area"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ga_boulder_1": "Stored rock is gneiss; the Hitchiti Boulders page (https://www.mountainproject.com/area/106312923/hitchiti-boulders) calls the rock coarse granite.",
+    "ga_gunn_wall": "Stored rock is gneiss; the Gunn Wall page (https://www.mountainproject.com/area/123872213/gunn-wall) calls the face granite."
+  }
+}
