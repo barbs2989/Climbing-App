@@ -12,19 +12,6 @@
       ]
     }
   },
-  "ma_grimper_wall": {
-    "_expect": {
-      "name": "Grimper Wall",
-      "region": "Massachusetts"
-    },
-    "blurb": "Grimper Wall is a bouldering wall on the Goat Rock hillside in Hampden. It has eight problems from V0 to V5, spread across a short slab, an overhanging section and two small caves. The wall sits about 1,000 feet up the main path from the trailhead, a few steps in on the right.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/123158506/grimper-wall",
-        "https://www.mountainproject.com/area/123135435/goat-rock"
-      ]
-    }
-  },
   "ma_cheers": {
     "_expect": {
       "name": "Cheers",
@@ -91,7 +78,8 @@
     }
   },
   "_skipped": {
-    "ma_estate_the": "parent Hammond Pond page says its northernmost crags lie on private property and the Estate's own directions run north toward them; access unclear"
+    "ma_estate_the": "parent Hammond Pond page says its northernmost crags lie on private property and the Estate's own directions run north toward them; access unclear",
+    "ma_grimper_wall": "parent Goat Rock page: borders private property, asks climbers to keep quiet (residential neighbours)"
   },
   "_conflicts": {}
 }
