@@ -1,6 +1,8 @@
 import { localDays, localHour, LIMITS, windChillF } from "../../lib/alpineConditions.js";
 import { useState } from "react";
-import { C, uElev, uTemp, uWind, uSnowfall, uPrecip, uImp, uTempDelta } from "../../ClimbMatchCore.jsx";
+import { C, uElev, uTemp, uWind, uSnowfall, uPrecip, uImp, uTempDelta, uTempN, uWindN } from "../../ClimbMatchCore.jsx";
+import HourChartCard from "./HourChartCard.tsx";
+import type { HourRow, HourSeries } from "./HourChartCard.tsx";
 import { floorQ, groundFt, BOX, clockOf, visText } from "../../lib/alpineConditionsShared.js";
 import DayHead from "./DayHead.tsx";
 import type { DayHeadNav } from "./DayHead.tsx";
@@ -60,12 +62,36 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
     if ((g != null && g >= LIMITS.gustCaution) || (day.thunder && h.time[i] >= day.thunder.at && h.time[i] < day.thunder.at + 3600)) return C.amber;
     return null;
   };
-  const T = h.time[cur], hr = localHour(fc, cur), t = v("temperature_2m", cur), w = v("wind_speed_10m", cur), g = v("wind_gusts_10m", cur), dir = v("wind_direction_10m", cur), fa = v("wind_free_air", cur);
+  const T = h.time[cur], hr = localHour(fc, cur);
   const vis = v("visibility", cur), lowc = v("cloud_cover_low", cur);
-  const pop = v("precipitation_probability", cur), pr = v("precipitation", cur), sn = v("snowfall", cur), fl = v("freezing_level_height", cur), cl = v("cloud_cover", cur), code = v("weather_code", cur);
-  const wc = t != null && w != null ? windChillF(t, w) : null, chilled = wc != null && t != null && t - wc >= 5;
+  const fl = v("freezing_level_height", cur), cl = v("cloud_cover", cur), code = v("weather_code", cur);
   const tops = pt.elevFt != null ? pt.elevFt : groundFt(fc);
   const marks = marksIn(T);
+  /* THE CHARTS (plan PR 5, Windy re-audit 2026-11-26: the crag tab draws its hours as charts you can drag, the alpine
+     tab only as boxes for one hour). Three HourChartCards share the hours above: temperature with wind chill, wind with
+     gusts and the wind at the summit's height, and rain/snow. Each card's readout is that hour's boxes, so a number is
+     drawn once, directly above its line; the cards follow the hour picked in the row above until you drag one. */
+  const at = function (i: number) {
+    const t = v("temperature_2m", i), w = v("wind_speed_10m", i), wc = t != null && w != null ? windChillF(t, w) : null;
+    return { hr: localHour(fc, i), t: t, w: w, g: v("wind_gusts_10m", i), dir: v("wind_direction_10m", i), fa: v("wind_free_air", i), pop: v("precipitation_probability", i), pr: v("precipitation", i), sn: v("snowfall", i), wc: wc, chilled: wc != null && t != null && t - wc >= 5 };
+  };
+  const all: HourRow[] = idx.map(function (i: number) { const a = at(i); return { utc: String(h.time[i]), hr: a.hr, temp: a.t, feels: null, dew: null, precip: a.pr, rh: null, pop: a.pop, cloud: null, wind: a.w, gust: a.g, windDir: a.dir }; });
+  const iOf = function (row: HourRow) { return idx[all.indexOf(row)]; };
+  const tempTiles = function (i: number) { const { hr, t, wc, chilled } = at(i); return [<Tile key="t" label="Temperature" when={"at " + clockHr(hr)} value={t != null ? uTemp(t) : NOT_MEASURED} sub={chilled ? "Wind chill " + uTemp(wc) : null} tone={wc != null && wc <= LIMITS.windChillWarn ? C.red : null} />]; };
+  const windTiles = function (i: number) {
+    const { hr, w, g, dir, fa } = at(i);
+    return [<Tile key="w" label="Wind" when={"at " + clockHr(hr)} value={w != null ? uWind(w) : NOT_MEASURED} sub={dir != null ? "from the " + compass(dir) : null} />,
+      <Tile key="g" label="Gusts" when={spanEnding(hr)} value={g != null ? uWind(g) : NOT_MEASURED} tone={g != null && g >= LIMITS.gustWarn ? C.red : g != null && g >= LIMITS.gustCaution ? C.amber : null} sub={g == null ? null : g >= LIMITS.gustWarn ? "past the " + uWind(LIMITS.gustWarn) + " warning line" : g >= LIMITS.gustCaution ? "past the " + uWind(LIMITS.gustCaution) + " caution line" : "strongest moment in that hour"} />,
+      fa != null ? <Tile key="fa" label="At the summit's height" when={"at " + clockHr(hr)} value={uWind(fa)} tone={fa >= LIMITS.gustWarn ? C.red : fa >= LIMITS.gustCaution ? C.amber : null} sub="wind in the free air there; the gusts are 10 m over the model's smoothed ground" /> : null];
+  };
+  const wetTiles = function (i: number) { const { hr, pop, pr, sn } = at(i); return [<Tile key="r" label={sn != null && sn > 0 ? "Snow" : "Rain"} when={spanEnding(hr)} value={sn != null && sn > 0 ? uSnowfall(sn) : pr == null ? NOT_MEASURED : pr === 0 ? "None" : uPrecip(pr)} tone={(sn > 0 || pr > 0) ? C.blue : null} sub={pop != null ? pop + "% chance of precipitation" : null} />]; };
+  const num = function (x: number | null) { return x != null; };
+  const TS = idx.map(function (i: number) { return uTempN(at(i).t); }), WC = idx.map(function (i: number) { const a = at(i); return a.chilled ? uTempN(a.wc) : null; });
+  const WS = idx.map(function (i: number) { return uWindN(at(i).w); }), GS = idx.map(function (i: number) { return uWindN(at(i).g); }), FA = idx.map(function (i: number) { return uWindN(at(i).fa); });
+  const PR = idx.map(function (i: number) { const p = at(i).pr; return p == null ? null : uImp() ? p : p * 25.4; });
+  const tv = TS.concat(WC).filter(num) as number[], wv = WS.concat(GS, FA).filter(num) as number[], prMax = Math.max.apply(null, PR.map(function (x: number | null) { return x || 0; }));
+  // A dry day draws no empty rain chart: its one box joins the sky's. A one-hour day draws no chart: its boxes stand alone.
+  const selIdx = idx.indexOf(cur), anyFa = FA.some(num), anyWc = WC.some(num);
   return <div style={BOX}>
     <DayHead title="HOUR BY HOUR" dayLabel={dayLabel} nav={nav} />
     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>{kt.map(function (k, j) { return <span key={j} style={{ fontSize: 12, fontWeight: 700, color: C.text, background: C.surface, border: "1px solid " + k.tone + "99", borderRadius: 20, padding: "4px 10px", lineHeight: 1.3 }}>{k.label + " " + clockOf(fc, k.at) + (k.after || "")}</span>; })}</div>
@@ -80,12 +106,12 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
       <div aria-live="polite" style={{ fontSize: 15, fontWeight: 800, color: C.text }}>{dayLabel + " · " + clockHr(hr)}{cl != null ? <span style={{ fontSize: 12, fontWeight: 600, color: C.textMuted }}>{"  ·  cloud " + Math.round(cl) + "%"}</span> : null}</div>
       {marks.length ? <div style={{ fontSize: 12, color: C.text, marginTop: 3 }}>{marks.map(function (k) { return k.label + " " + clockOf(fc, k.at) + (k.after || ""); }).join(" · ")}</div> : null}
       {code != null && code >= 95 ? <div style={{ fontSize: 12.5, fontWeight: 700, color: C.red, marginTop: 3 }}>Thunderstorms in the forecast this hour</div> : null}
-      <TileGroup title="Temperature"><Tile label="Temperature" when={"at " + clockHr(hr)} value={t != null ? uTemp(t) : NOT_MEASURED} sub={chilled ? "Wind chill " + uTemp(wc) : null} tone={wc != null && wc <= LIMITS.windChillWarn ? C.red : null} /></TileGroup>
-        <TileGroup title="Wind"><Tile label="Wind" when={"at " + clockHr(hr)} value={w != null ? uWind(w) : NOT_MEASURED} sub={dir != null ? "from the " + compass(dir) : null} />
-        <Tile label="Gusts" when={spanEnding(hr)} value={g != null ? uWind(g) : NOT_MEASURED} tone={g != null && g >= LIMITS.gustWarn ? C.red : g != null && g >= LIMITS.gustCaution ? C.amber : null} sub={g == null ? null : g >= LIMITS.gustWarn ? "past the " + uWind(LIMITS.gustWarn) + " warning line" : g >= LIMITS.gustCaution ? "past the " + uWind(LIMITS.gustCaution) + " caution line" : "strongest moment in that hour"} />
-        {fa != null ? <Tile label="At the summit's height" when={"at " + clockHr(hr)} value={uWind(fa)} tone={fa >= LIMITS.gustWarn ? C.red : fa >= LIMITS.gustCaution ? C.amber : null} sub="wind in the free air there; the gusts above are 10 m over the model's smoothed ground" /> : null}</TileGroup>
-        <TileGroup title="Precipitation and sky"><Tile label={sn != null && sn > 0 ? "Snow" : "Rain"} when={spanEnding(hr)} value={sn != null && sn > 0 ? uSnowfall(sn) : pr == null ? NOT_MEASURED : pr === 0 ? "None" : uPrecip(pr)} tone={(sn > 0 || pr > 0) ? C.blue : null} sub={pop != null ? pop + "% chance of precipitation" : null} />
-        <Tile label="Visibility" when={"at " + clockHr(hr)} value={vis != null ? visText(vis) : NOT_MEASURED} tone={vis != null && vis < LIMITS.fogM ? C.amber : null} sub={vis == null ? null : vis < LIMITS.fogM ? "Fog: under " + visText(LIMITS.fogM) : vis < 2000 ? "Mist range (about " + visText(LIMITS.fogM) + " to " + visText(2000) + ")" : null} />
+      {all.length >= 2 ? <>
+        {tv.length ? <HourChartCard all={all} selIdx={selIdx} title="Temperature" series={([{ name: "Temp", vals: TS, color: C.orange }] as HourSeries[]).concat(anyWc ? [{ name: "Wind chill", vals: WC, color: C.cyan, dash: "4 3" }] : [])} lo={Math.floor(Math.min.apply(null, tv))} hi={Math.ceil(Math.max.apply(null, tv))} axisFmt={function (x: number) { return x + "°"; }} readout={function (row: HourRow) { return tempTiles(iOf(row)); }} /> : null}
+        {wv.length ? <HourChartCard all={all} selIdx={selIdx} title={anyFa ? "Wind, gusts and the summit's height" : "Wind and gusts"} series={([{ name: "Wind", vals: WS, color: C.indigo }, { name: "Gusts", vals: GS, color: C.indigo, dash: "4 3" }] as HourSeries[]).concat(anyFa ? [{ name: "Summit", vals: FA, color: C.amber }] : [])} lo={0} hi={Math.max(10, Math.ceil(Math.max.apply(null, wv)))} axisFmt={function (x: number) { return String(x); }} readout={function (row: HourRow) { return windTiles(iOf(row)); }} /> : null}
+        {prMax > 0 ? <HourChartCard all={all} selIdx={selIdx} title={"Rain and snow, melted (" + (uImp() ? "inches" : "mm") + ")"} series={[]} lo={0} hi={Math.max(uImp() ? 0.04 : 1, prMax)} axisFmt={function (x: number) { return x === 0 ? "0" : uImp() ? x.toFixed(2) : x.toFixed(1); }} bars={{ name: "Rain", vals: PR, color: C.blue }} readout={function (row: HourRow) { return wetTiles(iOf(row)); }} /> : null}
+      </> : <><TileGroup title="Temperature">{tempTiles(cur)}</TileGroup><TileGroup title="Wind">{windTiles(cur)}</TileGroup></>}
+        <TileGroup title={all.length >= 2 && prMax > 0 ? "Sky" : "Precipitation and sky"}>{all.length >= 2 && prMax > 0 ? null : wetTiles(cur)}<Tile label="Visibility" when={"at " + clockHr(hr)} value={vis != null ? visText(vis) : NOT_MEASURED} tone={vis != null && vis < LIMITS.fogM ? C.amber : null} sub={vis == null ? null : vis < LIMITS.fogM ? "Fog: under " + visText(LIMITS.fogM) : vis < 2000 ? "Mist range (about " + visText(LIMITS.fogM) + " to " + visText(2000) + ")" : null} />
         <Tile label="Low cloud" when={"at " + clockHr(hr)} value={lowc != null ? Math.round(lowc) + "%" : NOT_MEASURED} sub={lowc == null ? null : "cloud in the layers up to about " + (uImp() ? "10,000 ft" : "3 km") + " up; the route may sit in or above them"} />
         <Tile label="Freezing level" when={"at " + clockHr(hr)} value={fl != null ? uElev(Math.round(fl / 100) * 100) : NOT_MEASURED} sub={fl == null || tops == null ? null : "Air at " + uElev(tops) + " is " + (fl > tops ? "above" : "below") + " 0 °C" + (snowLegs && floor ? "; at the lowest snow you cross (" + uElev(floor.ft) + ") it is " + (fl > floor.ft ? "above" : "below") + " 0 °C" : "")} wide /></TileGroup>
     </div>

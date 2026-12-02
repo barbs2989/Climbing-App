@@ -556,7 +556,30 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   }
   const fmSrc = readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"));
   eq("gusts in the table are coloured by the FLAGS' own limits, not new numbers", /g >= LIMITS\.gustWarn \? C\.red : g >= LIMITS\.gustCaution \? C\.amber/.test(fmSrc), true);
-  eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{sp \? modelHours\(sp, day\.date, 3\) : null\} split=/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
+  eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{sp \? modelHours\(sp, day\.date, 3\) : null\}[^\n]{0,120} split=/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\}[^\n]{0,120} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
+  // HOW SURE (plan PR 4, 2026-12-02): the ensembles' members, read into P10/P50/P90 and a level in words.
+  {
+    const ENS = (n, f) => {
+      const time = [], H = { time }, t0 = Date.UTC(2026, 0, 15) / 1000;
+      for (let i = 0; i <= 24; i++) time.push(t0 + i * 3600);
+      for (let k = 1; k <= n; k++) { const sfx = "member" + String(k).padStart(2, "0") + "_ecmwf_ifs025_ensemble", v = f(k); H["temperature_2m_" + sfx] = time.map(() => v.t); H["wind_gusts_10m_" + sfx] = time.map(() => v.g); H["precipitation_" + sfx] = time.map((_, i) => (i === 0 ? v.p0 || 0 : v.p)); }
+      return { utc_offset_seconds: 0, hourly: H };
+    };
+    const wide = A.ensembleDay(ENS(20, (k) => ({ t: 20 + k, g: 2 * k, p: k <= 10 ? 0.01 : 0 })), "2026-01-15");
+    eq("a wide spread is LOW confidence, and says why: highs 21-40 F, gusts 2-40 mph, half the runs wet (P10/P90 by interpolation, read from the members)",
+      wide && [wide.n, wide.hi.map((x) => +x.toFixed(1)), wide.gust.map((x) => +x.toFixed(1)), wide.wet, wide.level, wide.why], [20, [22.9, 30.5, 38.1], [5.8, 21, 36.2], 50, "low", ["high", "gust", "rain"]]);
+    const tight = A.ensembleDay(ENS(20, (k) => ({ t: 30 + (k % 3), g: 10 + (k % 3), p: 0, p0: 5 })), "2026-01-15");
+    eq("...a tight one is HIGH with no reason given, and the 5 in stamped at the day's own midnight is the evening before's (accumIdx), so no run is wet",
+      tight && [tight.level, tight.why, tight.wet], ["high", [], 0]);
+    const med = A.ensembleDay(ENS(20, (k) => ({ t: 30 + (k % 3), g: 10 + k, p: k <= 6 ? 0.01 : 0 })), "2026-01-15");
+    eq("...the worst of the three decides: gusts 18 mph apart and 30% of runs wet is MEDIUM, naming both", med && [med.level, med.why], ["medium", ["gust", "rain"]]);
+    eq("...and fewer than 10 runs, or no ensemble read at all, is no confidence line: null, never 'High'", [A.ensembleDay(ENS(9, () => ({ t: 30, g: 10, p: 0 })), "2026-01-15"), A.ensembleDay(null, "2026-01-15"), A.ensembleDay(ENS(20, () => ({ t: 30, g: 10, p: 0 })), "2026-01-17")], [null, null, null]);
+    const fcs = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
+    eq("the ensemble is read beside the six models, at the same height, and a failed read adds nothing (null), never fails the table",
+      [/export function fetchAlpineSpread[\s\S]{0,900}const ens = fetchEnsemble\(lat, lng, elevFt\)\.then\(null, function \(\) \{ return null; \}\);[\s\S]{0,400}j\.ens = e;/.test(fcs), /export const ENSEMBLE_MODELS = \["ecmwf_ifs025", "gfs025"\]/.test(fcs)], [true, true]);
+    eq("both cards hand the table the day's ensemble read, and the table SAYS the level in words",
+      [/ens=\{sp \? ensembleDay\(\(sp as \{ ens\?: unknown \}\)\.ens, day\.date\) : null\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /ens=\{sp\?ensembleDay\(\(sp as \{ens\?:unknown\}\)\.ens,day\.date\):null\}/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx"))), /"Confidence: "\}<span style=\{\{ color: tone \}\}>\{name\}<\/span>/.test(fmSrc), /\{ens \? <Confidence e=\{ens\} \/> : null\}/.test(fmSrc)], [true, true, true, true]);
+  }
   const fc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("the spread read asks for all six models, ECMWF at 9 km, and names each on screen", [/export const SPREAD_MODELS = \["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"\]/.test(fc), SIX.every((m) => new RegExp("\\b" + m + ": \"").test(fc))], [true, true]);
   eq("both cards draw the FORECAST MODELS table from that read",
