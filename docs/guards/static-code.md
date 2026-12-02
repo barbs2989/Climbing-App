@@ -1377,6 +1377,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `<summary>` in app code must now set `minHeight` >= 44. Proven by planting a 4px-padded summary.
     The same run also showed the PROBE counted every `<summary>` as "did not open" (it read
     `aria-expanded`, which a summary lacks); it now reads the parent `<details>`'s `open`.
+    **First full probe run (2026-12-02, load ~18, "degraded" not quiet):** tabs 17, seed route 25,
+    popups 44 (65 screens) and four real routes 81 dropdowns: all 44px+ and all opening from their
+    centre once the probe scrolls and settles before measuring (scrolling a folded Capped section
+    unfolds it and moved *Hour by hour* off the measured point). The only short controls left were
+    the Link-ups card's 20px leg links, inside an opened dropdown, now 44px (`lib/LinkUps.jsx`).
   - **Rule 3, DIRECTION** (owner note 2026-11-25, *"I would like the collapsed view to point right when
     collapsed at all times"*): `Chevron` points right when closed and down when open, and three dropdowns
     escaped it: a text glyph `▾`/`▴`/`⌄`/`⌃` in code (the area page's *Climbs here by type* pointed DOWN while
