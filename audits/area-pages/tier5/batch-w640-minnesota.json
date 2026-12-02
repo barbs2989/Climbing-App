@@ -1,0 +1,23 @@
+{
+ "mn_relationship_wall": {"_expect": {"name": "Relationship Wall", "region": "Minnesota"},
+  "blurb": "Relationship Wall is a small sandstone crag at Robinson Park in Sandstone, Minnesota. It has eight roped routes, with grades running from 5.7 to 5.12. The wall sits a very short walk from the parking spot.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106916007/relationship-wall", "https://www.mountainproject.com/route/106069794/compromises"]}},
+ "mn_first_fortress": {"_expect": {"name": "First Fortress", "region": "Minnesota"},
+  "blurb": "First Fortress is a quartzite crag in Blue Mounds State Park, near Luverne in the southwest corner of Minnesota. It has eight roped routes, from easy low-fifth-class terrain up to 5.10. The walk from the parking lot is roughly a mile and finishes off the established trails.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107155164/first-fortress", "https://www.mountainproject.com/area/105813171/mini-fortress-area"]}},
+ "mn_orc_wall": {"_expect": {"name": "Orc Wall", "region": "Minnesota"},
+  "blurb": "Orc Wall is a quartzite crag set back in the trees at Blue Mounds State Park, near Luverne in southwest Minnesota. It has seven roped routes ranging from 5.5 to 5.11. From the parking lot, a path leads up into the old quarry and on into the woods to reach the base.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106200032/orc-wall", "https://www.mountainproject.com/area/105813158/north-quarry-area"]}},
+ "mn_main_boulder": {"_expect": {"name": "Main Boulder", "region": "Minnesota"},
+  "blurb": "Main Boulder is a quartzite boulder at Blue Mounds State Park, near Luverne in southwest Minnesota. Its problems run from V1 to V4. It sits along the trail east of the Interpretive Center, at the marker numbered 6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106573333/main-boulder", "https://www.mountainproject.com/area/106573328/boulder-area-6"]}},
+ "mn_pit_the": {"_expect": {"name": "Pit, The", "region": "Minnesota"},
+  "blurb": "The Pit is a small basalt area in Interstate State Park at Taylors Falls, Minnesota. It has eight roped routes, running from easy ground up to 5.9, all short. A few boulder problems are here as well.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105813125/the-pit", "https://www.mountainproject.com/route/105842141/armpit"]}},
+ "_skipped": {
+  "mn_silver_bay_eleanor_road_side_crag": "page says private property, owner does not allow rock climbing",
+  "mn_skink_s_palace_boulder": "parent Skink Boulders page: CLOSED TO CLIMBING (Scientific & Natural Area)",
+  "mn_silver_creek_tunnel_ice_2": "Access Issue box: private property, open with restrictions, keep a low profile"
+ },
+ "_conflicts": {}
+}
