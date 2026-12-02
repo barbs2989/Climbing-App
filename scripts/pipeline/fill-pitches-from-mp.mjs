@@ -51,10 +51,12 @@ function parseCSV(text) {
   return rows;
 }
 
+// --apply reads only the saved plan: parsing ~300k export rows again held enough memory that the OS killed
+// a long apply run (2026-11-26), so the exports and maps are loaded for planning only.
 const mapDir = path.join(MP_DIR, "_map");
-if (!fs.existsSync(mapDir)) throw new Error(`no ${mapDir} — set MP_DIR to the folder holding _map and the *.csv exports`);
+if (!APPLY && !fs.existsSync(mapDir)) throw new Error(`no ${mapDir} — set MP_DIR to the folder holding _map and the *.csv exports`);
 const oursToMp = new Map();
-for (const f of fs.readdirSync(mapDir).filter((n) => n.endsWith(".json"))) {
+for (const f of APPLY ? [] : fs.readdirSync(mapDir).filter((n) => n.endsWith(".json"))) {
   let d;
   try { d = JSON.parse(fs.readFileSync(path.join(mapDir, f), "utf8")); } catch { continue; }
   if (!d || typeof d !== "object" || Array.isArray(d)) continue;
@@ -66,7 +68,7 @@ for (const f of fs.readdirSync(mapDir).filter((n) => n.endsWith(".json"))) {
 }
 
 const mpP = new Map(); // mp id -> Set<pitch count>
-for (const f of fs.readdirSync(MP_DIR).filter((n) => n.endsWith(".csv"))) {
+for (const f of APPLY ? [] : fs.readdirSync(MP_DIR).filter((n) => n.endsWith(".csv"))) {
   const rows = parseCSV(fs.readFileSync(path.join(MP_DIR, f), "utf8"));
   const h = rows[0] || [];
   const iUrl = h.indexOf("URL"), iP = h.indexOf("Pitches");
