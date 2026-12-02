@@ -1,0 +1,29 @@
+{
+ "ma_summit_boulder_1": {
+  "_expect": {"name": "Summit Boulder 1", "region": "Massachusetts"},
+  "blurb": "Summit Boulder 1 sits near the top of Weetamoo hill in Lynn Woods, north of Boston. It is a single granite boulder with seven bouldering problems, running from V0 up to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113516433/summit-boulder-1", "https://www.mountainproject.com/area/106911940/the-summit-crag"]}
+ },
+ "ma_knob_hill_wall": {
+  "_expect": {"name": "Knob Hill Wall", "region": "Massachusetts"},
+  "blurb": "Knob Hill Wall is a longer stretch of granite in Whitney and Thayer Woods, on the South Shore near Cohasset. It has seven bouldering problems, ranging from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112281822/knob-hill-wall", "https://www.mountainproject.com/area/111054311/whitney-thayer-woods"]}
+ },
+ "ma_hillside_boulder_2": {
+  "_expect": {"name": "Hillside Boulder", "region": "Massachusetts"},
+  "blurb": "Hillside Boulder is a single granite block on the slope just above Great Woods Road at Lynn Woods, a short walk from the main lot. It has two main faces and seven bouldering problems, from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106898869/hillside-boulder", "https://www.mountainproject.com/area/106965927/parking-lotfenway-area"]}
+ },
+ "ma_little_mario_boulder": {
+  "_expect": {"name": "Little Mario Boulder", "region": "Massachusetts"},
+  "blurb": "Little Mario Boulder is a granite block at Lynn Woods, reached by a faint trail past the quarry within a few minutes of the main lot. It has seven bouldering problems, from V0 up to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112414492/little-mario-boulder", "https://www.mountainproject.com/area/106965927/parking-lotfenway-area"]}
+ },
+ "_skipped": {
+  "ma_white_boulder_3": "own page and parent say boulders are on private property, access unclear",
+  "ma_holy_grail_boulder": "own page and parent say boulders are on private property, access unclear",
+  "ma_pipefitter_boulder": "parent Golf Course Area says to avoid it during golf season (golf course land)",
+  "ma_gypsy_moth_wall": "its page GPS is 42.324,-71.174 (Hammond Pond, Newton), not the input coordinates"
+ },
+ "_conflicts": {}
+}
