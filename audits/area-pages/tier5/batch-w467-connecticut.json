@@ -1,48 +1,114 @@
 {
- "ct_pequonnock_river_valley_state_park": {
-  "_expect": {"name": "Pequonnock River Valley State Park", "region": "Connecticut"},
-  "blurb": "This wooded valley in Trumbull, in southwestern Connecticut, holds scattered rock formations that give bouldering. There are eight problems, all on boulders and all graded: three at V1, two at V2, two at V3 and a single V7 well above the rest. The densest cluster of rocks sits in the lower half of the valley, reached from the southern end near the commuter lot, and the stone changes in quality from one boulder to the next. Named spots such as Turtle Rock hold most of the problems.",
-  "review": {"sources": ["https://www.mountainproject.com/area/120602616/pequonnock-river-valley-greenway", "https://vizettes.com/pequonnockvalley/hikes/scenic-hike/6-3-17-Scenic-Hike.htm"]}
- },
- "ct_amc_wall": {
-  "_expect": {"name": "AMC Wall", "region": "Connecticut"},
-  "blurb": "AMC Wall is one of four sub-areas on West Peak, a long ridge in the Central Valley of Connecticut near Meriden. There are eight trad and top-rope routes, with lines roughly 30 to 70 feet tall. Grades start at 5.5 and run to the upper 5.9 range, with a middle group at 5.8 and a couple of harder lines. Lichen covers much of the face. The hike in is steeper than at the neighbouring crags, a little over half a mile, and finishes by climbing a ravine just right of the wall.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118630653/amc-wall", "https://www.mountainproject.com/area/108313870/west-peak"]}
- },
- "ct_bear_cub_boulder": {
-  "_expect": {"name": "Bear Cub Boulder", "region": "Connecticut"},
-  "blurb": "Bear Cub Boulder is a short block in Durham, Connecticut, sitting beside the trail that leads to the roped climbs at Bear Rock. Despite its size it carries many lines and top-outs, with eight problems that run from V0 up to a V6 traverse; most fall between V2 and V4. The landing is flat. The boulder stands right on the blue-blazed path, on the left side after the second fork, a bit under half a mile beyond the small pull-off.",
-  "review": {"sources": ["https://www.mountainproject.com/area/203218767/bear-cub-boulder", "https://www.mountainproject.com/area/203218727/bear-rock-bouldering"]}
- },
- "ct_50_footer": {
-  "_expect": {"name": "50 Footer", "region": "Connecticut"},
-  "blurb": "50 Footer is a small crag in the Eastern Highlands of Connecticut, in the town of Mansfield and next to the Nipmuck Trail. It has eight climbs: four trad routes, two top-ropes and two boulder problems. The roped lines range from 5.8 to the 5.11 level, with a pair at 5.9 and a pair at 5.10, while the boulder problems sit in the V2 to V4 range. The route simply named Standard is a trad line.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107642507/50-footer", "https://www.mountainproject.com/area/106076687/eastern-highlands"]}
- },
- "ct_jericho_cliff_junkyard": {
-  "_expect": {"name": "Jericho Cliff (Junkyard)", "region": "Connecticut"},
-  "blurb": "Jericho Cliff, also called Junkyard, is a small crag in Mattatuck State Forest near Watertown in the Western Highlands of Connecticut. There are eight routes, split evenly between trad leads and top-rope lines, with grades from 5.7 to 5.10. The blue-blazed Jericho Trail passes along the top of the cliff, and the way down to the base is a steep gully on the climber's right side.",
-  "review": {"sources": ["https://www.mountainproject.com/area/109436947/jericho-cliff-junkyard", "https://ct-amc.org/?p=472"]}
- },
- "ct_petro_cliffs": {
-  "_expect": {"name": "Petro Cliffs", "region": "Connecticut"},
-  "blurb": "Petro Cliffs is the first of two crags in the Mile of Ledges, in Burlington in the Western Highlands of Connecticut. The wall stands about 50 feet tall, with a chimney system up the middle of the first cliff, some steep overhanging sections and a mix of easier cracks and harder faces. There are eight routes, mostly trad with a few top-ropes, graded from 5.4 to 5.12, with a cluster at 5.9 and 5.10. The gneiss is well featured with horizontals and pockets.",
-  "parking_note": "Leave the car at the gravel pull-off beside the pond on Greer Road in Burlington.",
-  "approach": "From the pond pull-off, follow the blue-blazed Tunxis Trail along the water for around half an hour. The trail runs over the top of the first cliff.",
-  "approach_min": 30,
-  "review": {"sources": ["https://www.mountainproject.com/area/107683580/petro-cliffs", "https://mountainproject.com/area/108138533/mile-of-ledges", "https://ct-amc.org/?p=472"]}
- },
- "ct_tower_area": {
-  "_expect": {"name": "Tower Area", "region": "Connecticut"},
-  "blurb": "The Tower Area is a southeast-facing cliff in Sleeping Giant State Park, Hamden, just north of New Haven. The wall reaches about 50 feet and stretches several hundred feet along the hillside, with a small free-standing pillar at its base and a 1930s stone tower on the ridge above. There are eight routes, mostly trad with two top-ropes, graded from 5.5 to 5.10, and five of them sit at 5.7 or 5.8.",
-  "parking_note": "The park entrance is on Mt. Carmel Avenue in Hamden, opposite Quinnipiac University.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111684717/tower-area", "https://www.mountainproject.com/v/111681977", "https://ct-amc.org/?p=472"]}
- },
- "ct_hermit_boulders": {
-  "_expect": {"name": "Hermit Boulders", "region": "Connecticut"},
-  "blurb": "Hermit Boulders lies in West Rock State Park near Hamden and Woodbridge, Connecticut, within the TJ's Bar and Grill bouldering zone at the north end of the ridge. A handful of scattered boulders and a short cliff band make up the area, which has eight problems from V1 to about V4, most around V2 and V3. The landings are flat and the boulders are of moderate height. It sits at the junction with the Blue trail, soon after a broken cliff band beside the approach trail.",
-  "review": {"sources": ["https://www.mountainproject.com/area/114383728/hermit-boulders", "https://mountainproject.com/area/114383705/tjs-bar-and-grill"]}
- },
- "_skipped": {},
- "_conflicts": {}
+  "ct_pequonnock_river_valley_state_park": {
+    "_expect": {
+      "name": "Pequonnock River Valley State Park",
+      "region": "Connecticut"
+    },
+    "blurb": "This wooded valley in Trumbull, in southwestern Connecticut, holds scattered rock formations that give bouldering. There are eight problems: three at V1, two at V2, two at V3 and one V7. The densest cluster of rocks sits in the lower half of the valley, reached from the southern end near the commuter lot. Named spots such as Turtle Rock hold most of the problems.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120602616/pequonnock-river-valley-greenway",
+        "https://vizettes.com/pequonnockvalley/hikes/scenic-hike/6-3-17-Scenic-Hike.htm"
+      ]
+    }
+  },
+  "ct_amc_wall": {
+    "_expect": {
+      "name": "AMC Wall",
+      "region": "Connecticut"
+    },
+    "blurb": "AMC Wall is one of four sub-areas on West Peak, a long ridge in the Central Valley of Connecticut near Meriden. There are eight trad and top-rope routes, with lines roughly 30 to 70 feet tall. Grades start at 5.5 and run to the upper 5.9 range, with a middle group at 5.8 and a couple of harder lines. Lichen covers much of the face. The hike in is a little over half a mile, steep, and finishes by climbing a ravine just right of the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118630653/amc-wall",
+        "https://www.mountainproject.com/area/108313870/west-peak"
+      ]
+    }
+  },
+  "ct_bear_cub_boulder": {
+    "_expect": {
+      "name": "Bear Cub Boulder",
+      "region": "Connecticut"
+    },
+    "blurb": "Bear Cub Boulder is a short block in Durham, Connecticut, sitting beside the trail that leads to the roped climbs at Bear Rock. It has eight problems that run from V0 up to a V6 traverse; most fall between V2 and V4. The landing is flat. The boulder stands right on the blue-blazed path, on the left side after the second fork, a bit under half a mile beyond the small pull-off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203218767/bear-cub-boulder",
+        "https://www.mountainproject.com/area/203218727/bear-rock-bouldering"
+      ]
+    }
+  },
+  "ct_50_footer": {
+    "_expect": {
+      "name": "50 Footer",
+      "region": "Connecticut"
+    },
+    "blurb": "50 Footer is a small crag in the Eastern Highlands of Connecticut, in the town of Mansfield and next to the Nipmuck Trail. It has eight climbs: four trad routes, two top-ropes and two boulder problems. The roped lines range from 5.8 to the 5.11 level, with a pair at 5.9 and a pair at 5.10, while the boulder problems sit in the V2 to V4 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107642507/50-footer",
+        "https://www.mountainproject.com/area/106076687/eastern-highlands"
+      ]
+    }
+  },
+  "ct_jericho_cliff_junkyard": {
+    "_expect": {
+      "name": "Jericho Cliff (Junkyard)",
+      "region": "Connecticut"
+    },
+    "blurb": "Jericho Cliff, also called Junkyard, is a small crag in Mattatuck State Forest near Watertown in the Western Highlands of Connecticut. There are eight routes, split evenly between trad leads and top-rope lines, with grades from 5.7 to 5.10. The blue-blazed Jericho Trail passes along the top of the cliff, and the way down to the base is a steep gully on the climber's right side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109436947/jericho-cliff-junkyard",
+        "https://ct-amc.org/?p=472"
+      ]
+    }
+  },
+  "ct_petro_cliffs": {
+    "_expect": {
+      "name": "Petro Cliffs",
+      "region": "Connecticut"
+    },
+    "blurb": "Petro Cliffs is the first of two crags in the Mile of Ledges, in Burlington in the Western Highlands of Connecticut. The wall stands about 50 feet tall, with a chimney system up the middle of the first cliff, some steep overhanging sections and a mix of easier cracks and harder faces. There are eight routes, mostly trad with a few top-ropes, graded from 5.4 to 5.12, with a cluster at 5.9 and 5.10. The gneiss is well featured with horizontals and pockets.",
+    "parking_note": "Leave the car at the gravel pull-off beside the pond on Greer Road in Burlington.",
+    "approach": "From the pond pull-off, follow the blue-blazed Tunxis Trail along the water for around half an hour. The trail runs over the top of the first cliff.",
+    "approach_min": 30,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107683580/petro-cliffs",
+        "https://mountainproject.com/area/108138533/mile-of-ledges",
+        "https://ct-amc.org/?p=472"
+      ]
+    }
+  },
+  "ct_tower_area": {
+    "_expect": {
+      "name": "Tower Area",
+      "region": "Connecticut"
+    },
+    "blurb": "The Tower Area is a southeast-facing cliff in Sleeping Giant State Park, Hamden, just north of New Haven. The wall reaches about 50 feet and stretches several hundred feet along the hillside, with a small free-standing pillar at its base and a 1930s stone tower on the ridge above. There are eight routes, mostly trad with two top-ropes, graded from 5.5 to 5.10, and five of them sit at 5.7 or 5.8.",
+    "parking_note": "The park entrance is on Mt. Carmel Avenue in Hamden, opposite Quinnipiac University.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111684717/tower-area",
+        "https://www.mountainproject.com/v/111681977",
+        "https://ct-amc.org/?p=472"
+      ]
+    }
+  },
+  "ct_hermit_boulders": {
+    "_expect": {
+      "name": "Hermit Boulders",
+      "region": "Connecticut"
+    },
+    "blurb": "Hermit Boulders lies in West Rock State Park near Hamden and Woodbridge, Connecticut, within the TJ's Bar and Grill bouldering zone at the north end of the ridge. A handful of scattered boulders and a short cliff band make up the area, which has eight problems from V1 to about V4, most around V2 and V3. The landings are flat and the boulders are of moderate height. It sits at the junction with the Blue trail, soon after a broken cliff band beside the approach trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114383728/hermit-boulders",
+        "https://mountainproject.com/area/114383705/tjs-bar-and-grill"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {}
 }

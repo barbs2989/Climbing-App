@@ -1,0 +1,41 @@
+{
+ "ct_dream_weaver_wall": {
+  "_expect": { "name": "Dream Weaver Wall", "region": "Connecticut" },
+  "blurb": "Dream Weaver Wall is one of the walls at Pinnacle Rock in Connecticut's Central Valley, on basalt ridge rock. It covers the right-hand side of the large cave that sits above the approach trail, plus the right-facing face running over to Right Wing Wall. There are seven trad routes, some of which can also be top-roped, from 5.7 up to 5.10. Four of them are 5.9. The lower part of the wall is shattery, so many parties set up top ropes, while the rock on the upper sections is sounder. Walls at Pinnacle Rock generally run 50 to 80 feet tall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/107769200/dream-weaver-wall", "https://www.mountainproject.com/area/105877744/pinnacle-rock"] }
+ },
+ "ct_left_side": {
+  "_expect": { "name": "Left Side", "region": "Connecticut" },
+  "blurb": "Left Side is the left half of the King (also called Haley) Boulder, part of the King and Queen Boulders in the Mystic bouldering zone near Mystic, Groton and Ledyard in southeastern Connecticut. It has seven problems, all bouldering, ranging from V1 to V8. Most of the problems are V6 and up, and one of them is a traverse across the whole front face. The pinned location is an approximation, and no directions are given for reaching the boulder.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108216422/left-side", "https://www.mountainproject.com/area/106696759/mystic-areas"] }
+ },
+ "ct_mamma_major": {
+  "_expect": { "name": "Mamma Major", "region": "Connecticut" },
+  "blurb": "Mamma Major is a small cluster of boulders in the God's Country section of West Rock State Park, Connecticut. It lies roughly 100 to 200 yards north of a boulder called The Purple One, at about the same height on the hillside. There are seven problems. Most are easy, V0 to V1, with one much harder line at V9 that stands apart from the rest. God's Country as a whole is spread along the base of the west-facing cliffs of West Rock, high on the hillside.",
+  "review": { "sources": ["https://www.mountainproject.com/area/114375535/mamma-major", "https://www.mountainproject.com/area/111521462/gods-country"] }
+ },
+ "ct_twin_boulder_area": {
+  "_expect": { "name": "Twin Boulder Area", "region": "Connecticut" },
+  "blurb": "The Twin Boulder Area is a pair of boulders near Wolf Rock in Connecticut's Eastern Highlands, in the Mansfield area. There are seven bouldering problems, mostly easy to moderate. Two are around VB, and the rest run V1 to V3 with one V4-5 arete line. Two very hard projects on the boulders are still unclimbed. Several problems follow arete features. Wolf Rock's own cliffs, with their upper and lower tiers, are close by.",
+  "review": { "sources": ["https://www.mountainproject.com/area/125802139/twin-boulder-area", "https://www.mountainproject.com/area/106586849/wolf-rock"] }
+ },
+ "ct_geometric_wall": {
+  "_expect": { "name": "Geometric Wall", "region": "Connecticut" },
+  "blurb": "Geometric Wall is a small wall at Ross Rocks in Killingly, in the northeast corner of Connecticut close to the Rhode Island line. It sits just past the right end of the Parking Lot Wall, around the corner from it. The climbing is cracks and other lines on trad gear, with some top-roping, running from 5.8 up to 5.11. Two climbs fall at 5.8, two at 5.9, two at 5.10 and one at 5.11. Cliffs at Ross Rocks overall stand between 30 and 90 feet.",
+  "review": { "sources": ["https://www.mountainproject.com/area/121014162/geometric-wall", "https://climbri.org/ross.htm"] }
+ },
+ "ct_twin_brooks_park": {
+  "_expect": { "name": "Twin Brooks Park", "region": "Connecticut" },
+  "blurb": "Twin Brooks Park is a small cliff in Trumbull, on Connecticut's Western Coastal Slope, with a river running below it. The climbable face is only about 12 yards wide and the routes are around 30 feet tall. There are seven routes, mostly trad with top-rope options and one top-rope only, from 5.6 to 5.10. Most fall between 5.7 and 5.9. The rock is sandy and loose in places, and the cliff has rounded crimps and horizontal cracks. A short, easy climb at the far right end of the face leads to the top.",
+  "review": { "sources": ["https://www.mountainproject.com/area/109040252/twin-brooks-park", "https://www.mountainproject.com/route/109040286/owls-lookout"] }
+ },
+ "_skipped": {
+  "ct_3_trailside_rocks": "Bradley Mountain is closed to climbing (landowner closure); no page about the crag itself",
+  "ct_sandy_hollow_cave": "no page about the crag itself found (only a name in the Mystic Areas list, no own page after several searches)"
+ },
+ "_conflicts": {
+  "ct_left_side": "stored rock quartzite, but the Mystic Areas page (https://www.mountainproject.com/area/106696759/mystic-areas) describes the zone's rock as gneiss",
+  "ct_mamma_major": "stored rock gabbro, but the God's Country page (https://www.mountainproject.com/area/111521462/gods-country) describes traprock",
+  "ct_geometric_wall": "stored rock quartzite; https://climbri.org/ross.htm hints at gneiss for Ross Rocks"
+ }
+}
