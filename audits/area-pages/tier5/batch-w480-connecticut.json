@@ -1,0 +1,101 @@
+{
+ "ct_chapman_falls": {
+  "_expect": {
+   "name": "Chapman Falls",
+   "region": "Connecticut"
+  },
+  "blurb": "Chapman Falls is a small schist face at the edge of a waterfall in Devil's Hopyard State Park, in East Haddam. There are five climbs: four top-rope lines and one boulder problem. Three of the top ropes sit between 5.4 and 5.6, one is around 5.11, and the boulder problem is V0. The ropes are rigged from trees and a fence above the drop, and the climber is lowered down to the pool level before climbing back up. The flow ranges from a trickle to a torrent depending on the season, which changes how the base looks and sounds.",
+  "parking_note": "Leave the car in the upper lot beside Hopyard Road, a short walk from the trail down to the falls.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126718379/chapman-falls",
+    "https://www.mountainproject.com/area/126718358/devils-hopyard-state-park"
+   ]
+  }
+ },
+ "ct_bob_s_basement": {
+  "_expect": {
+   "name": "BOB’s Basement",
+   "region": "Connecticut"
+  },
+  "blurb": "BOB's Basement is a cluster of large gneiss boulders in Burr Pond State Park in Torrington, on the slope running down toward the pond from the Boulder Over Burr block. There are five problems, all at an approachable level: one V0, two V1 and two V2. The stone has a coarser feel than most of the park's boulders while remaining sound. The boulders in the group are large, and the nearest landmark is the Boulder Over Burr block straight uphill.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119515339/bobs-basement",
+    "https://www.mountainproject.com/area/114575665/burr-pond-state-park-paugnut-state-forest"
+   ]
+  }
+ },
+ "ct_nose_the": {
+  "_expect": {
+   "name": "Nose, The",
+   "region": "Connecticut"
+  },
+  "blurb": "The Nose is a single boulder in the Pink Granite Maze, the steep, boulder-strewn hillside known as the 100 Acre Zone above Burr Pond in Torrington. Its main face is dark in color, and its left side resembles a nose in profile. There are five problems, all low in grade: one V0, two V1 and two V2. The boulder sits just uphill of the Flat Top boulder and is reached along the same route used for the rest of the zone, which has no clear path in places.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119970763/the-nose",
+    "https://www.mountainproject.com/area/115333252/pink-granite-maze-100-acre-zone"
+   ]
+  }
+ },
+ "ct_queen_boulder_2": {
+  "_expect": {
+   "name": "Queen Boulder",
+   "region": "Connecticut"
+  },
+  "blurb": "Queen Boulder is a rounded block on the west side of a large drainage basin boulder field. It sits near the bottom of the basin, between a giant roof and the King Boulder, a little uphill of the latter. There are five problems spread from VB to V4: one each at VB, V0, V2, V3 and V4. The right-hand side holds an easy slab, while the left side steepens into harder vertical lines.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107616789/queen-boulder",
+    "https://www.mountainproject.com/area/107463947/west-side"
+   ]
+  }
+ },
+ "ct_colossus_boulder": {
+  "_expect": {
+   "name": "Colossus Boulder",
+   "region": "Connecticut"
+  },
+  "blurb": "Colossus Boulder is a tall boulder on the west side of a large drainage basin boulder field, a short way downhill and west of the Warmup Boulder. It has five problems with a wide spread of difficulty: one V0, one V1, one V2 and two V5. Several of the lines are highballs, including a trio of easy-graded ones, and one of the boulder's arêtes is a prominent feature of its profile.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107498184/colossus-boulder",
+    "https://www.mountainproject.com/area/107463947/west-side"
+   ]
+  }
+ },
+ "ct_angled_boulder": {
+  "_expect": {
+   "name": "Angled Boulder",
+   "region": "Connecticut"
+  },
+  "blurb": "Angled Boulder is a large, angular block in the boulder field at the foot of Great Ledge, directly below the big roof. It has five problems with a wide range of difficulty: one each at V1, V3, V5, V6 and V7. It belongs to the Great Ledge Bouldering zone, which covers freestanding blocks, highball lines on the ledge itself and small faces in the gorge beneath the cliff.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106572996/angled-boulder",
+    "https://www.mountainproject.com/area/106572989/great-ledge-bouldering"
+   ]
+  }
+ },
+ "ct_pad_crag": {
+  "_expect": {
+   "name": "Pad Crag",
+   "region": "Connecticut"
+  },
+  "blurb": "Pad Crag is a small crag inside Chatfield Hollow State Park with five trad routes, each roughly 30 to 40 feet long. Grades run from 5.7 to 5.11: one 5.7, two 5.9, one 5.10 and one 5.11. Protection is natural gear only, and there are no fixed anchors. Because the cliff bellies outward, the first section is usually climbed without gear before the first piece can go in. Gear needed runs from small pieces up to roughly a number 1 cam.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107377015/pad-crag",
+    "https://www.mountainproject.com/area/106076691/eastern-coastal-slope"
+   ]
+  }
+ },
+ "_skipped": {
+  "ct_south_side": "Mamacoke Island South Side: own page and parent fetched, but a third fetched page (climbri.org/Mamacoke.htm) states climbing is not allowed there (owned by Connecticut College)."
+ },
+ "_conflicts": {
+  "ct_nose_the": "Stored rock gneiss; own page calls the boulder black granite (https://www.mountainproject.com/area/119970763/the-nose). Rock left unnamed.",
+  "ct_pad_crag": "Stored rock amphibolite; own page says gneiss (https://www.mountainproject.com/area/107377015/pad-crag). Rock left unnamed."
+ }
+}
