@@ -1,0 +1,73 @@
+{
+  "ia_a_wall": {
+    "_expect": {
+      "name": "A Wall",
+      "region": "Iowa"
+    },
+    "blurb": "A Wall is a roped face inside Pictured Rocks, a Jones County park in eastern Iowa. It has five routes on limestone: four sport climbs and one trad line that can also be top-roped. Grades start at 5.6 and 5.7, include a single 5.10, and finish with two 5.11 routes. From the main trail, continue beyond the Wild Iowa wall and the Razorblade Boulder; the wall is the large face on the left, with a cleared flat spot at its base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106087239/a-wall",
+        "https://rakkup.com/guidebook/iowa-rock-climbing/pictured-rocks/s17512"
+      ]
+    }
+  },
+  "ia_razorblade_boulder": {
+    "_expect": {
+      "name": "Razorblade Boulder",
+      "region": "Iowa"
+    },
+    "blurb": "Razorblade Boulder is a single flat-faced block in Pictured Rocks, a Jones County park in eastern Iowa. It carries five problems on limestone, running from V2 up to V5. Walk the main trail past the Wild Iowa wall for roughly two minutes and the boulder stands on the left of the path. The top of the block is likely to have loose rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106087210/razorblade-boulder",
+        "https://www.mountainproject.com/route/125503889/cat-razor-sharp"
+      ]
+    }
+  },
+  "ia_hot_stuff_camp_roof": {
+    "_expect": {
+      "name": "Hot Stuff Camp Roof",
+      "region": "Iowa"
+    },
+    "blurb": "Hot Stuff Camp Roof is a bouldering roof in Backbone State Park, just south of Strawberry Point, Iowa. There are five problems here, spanning V3 through V6. The roof sits right beside the park road: after entering from the west and passing the turnoff for the playground and pavilions, it is at the apex of the second of three sharp curves, at a pull-off with the roof visible on the left and \"Hot Stuff Camp\" painted nearby. The rock can be dirty.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117944427/hot-stuff-camp-roof",
+        "https://mountainproject.com/area/106458117/backbone-state-park"
+      ]
+    }
+  },
+  "ia_e_bridge_area": {
+    "_expect": {
+      "name": "Bridge area",
+      "region": "Iowa"
+    },
+    "blurb": "The Bridge area is a small group of boulders along the East Lake Trail in Backbone State Park, near Strawberry Point, Iowa. It has five problems from V2 up to V5, including one roof problem. Start at the beach parking lot by the south gate and follow the East Lake Trail until a small footbridge, about eight minutes along. The problems are up the wash to the right of the bridge.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124341734/bridge-area",
+        "https://www.mountainproject.com/area/123920387/east-lake-trail-south-gatebeach-entrance"
+      ]
+    }
+  },
+  "ia_upper_and_lower_boulders": {
+    "_expect": {
+      "name": "Upper and Lower Boulders",
+      "region": "Iowa"
+    },
+    "blurb": "Upper and Lower Boulders is a pair of stacked limestone blocks in the Joinerville bouldering area along the Maquoketa River in Jackson County, Iowa. The upper block has a vertical section with a few lines, while the lower block is an overhanging wall close to the ground. There are five problems, four of them around V0 and one at V3. From the main trail at Freshman Boulder, turn right and descend the hill on a small deer trail; the lower block is on your left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111881667/upper-and-lower-boulders",
+        "https://www.mountainproject.com/area/110548916/joinerville-bouldering"
+      ]
+    }
+  },
+  "_skipped": {
+    "ia_horseshoe_bend": "own page has no usable description (stub; fetch returned 404/empty); parent Prairie Creek page does not list it as a sub-area",
+    "ia_blue_groove": "Indian Bluffs closure north of Chimney Rock - recheck",
+    "ia_under_toad": "Indian Bluffs closure north of Chimney Rock - recheck"
+  },
+  "_conflicts": {}
+}
