@@ -113,6 +113,21 @@ for (const f of files) {
   }
   for (const m of code.matchAll(/transform\s*:\s*[A-Za-z_.!]+\s*\?\s*"rotate\(45deg\)"/g)) fails.push(`${at(m.index)} a "+" that turns into an "x" on open; a dropdown draws <Chevron open={...}/>`);
 }
+// RULE 4: A NATIVE <summary> IS A DROPDOWN TOO, and RULE 1 cannot see it: it carries no aria-expanded (the
+// browser announces <details> itself). probe-dropdowns' first quiet run (2026-12-02) found Partners' "Read the
+// full safety guidance" summary drawn 31px tall, with a "›" glyph that never turned. Both summaries there are
+// now buttons with aria-expanded and a Chevron; any <summary> that comes back must set minHeight >= 44.
+let summaries = 0;
+for (const f of files) {
+  const s = fs.readFileSync(path.join(ROOT, f), "utf8");
+  for (const m of s.matchAll(/<summary\b/g)) {
+    const tag = tagAt(s, m.index + 2); if (!tag) continue;
+    summaries++; counted.push(`${f}:${s.slice(0, m.index).split("\n").length} (summary)`);
+    const mh = [...tag.text.matchAll(/minHeight\s*:\s*(\d+)/g)].map((x) => +x[1]);
+    if (!mh.some((v) => v >= MIN)) fails.push(`${f}:${s.slice(0, m.index).split("\n").length} a <summary> (a native dropdown) drawn without minHeight >= ${MIN}${mh.length ? " (it sets " + mh.join(", ") + ")" : ""}`);
+  }
+}
+void summaries;
 if (dirScanned < 60) { console.log(`${G} FAILED: the direction scan read only ${dirScanned} Chevrons; the app has 100+, so it is not reaching them`); process.exit(1); }
 if (chevrons < 20) { console.log(`${G} FAILED: read only ${chevrons} turning Chevrons — the app has 40+, so the scan is not reaching them`); process.exit(1); }
 if (counted.length < 30) { console.log(`${G} FAILED: read only ${counted.length} dropdowns — the app has 40+, so the scan is not reaching them`); process.exit(1); }
