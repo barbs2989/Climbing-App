@@ -1,0 +1,99 @@
+[
+ {
+  "id": "ak_24_karat",
+  "trailhead": "Independence Mine parking area",
+  "waypoints": [],
+  "unresolved": "no page gives a distance to the crag"
+ },
+ {
+  "id": "ak_999",
+  "trailhead": "Independence Mine parking area",
+  "waypoints": [],
+  "unresolved": "no page gives a distance to the crag"
+ },
+ {
+  "id": "ak_avoid_the_noid",
+  "trailhead": "Independence Mine parking area",
+  "waypoints": [],
+  "unresolved": "no page gives a distance to the crag"
+ },
+ {
+  "id": "ak_harvest_mode",
+  "trailhead": "Independence Mine parking area",
+  "waypoints": [],
+  "unresolved": "no page gives a distance to the crag"
+ },
+ {
+  "id": "ak_ivan_the_impaler",
+  "trailhead": "Independence Mine parking area",
+  "waypoints": [],
+  "unresolved": "no page gives a distance to the crag"
+ },
+ {
+  "id": "ak_slabbyville",
+  "trailhead": "Independence Mine parking area",
+  "waypoints": [],
+  "unresolved": "no page gives a distance to the crag"
+ },
+ {
+  "id": "ak_south_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP gives only a 10 minute walk from Pika Basecamp (fly-in); no distance"
+ },
+ {
+  "id": "ca_east_face_12",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "elev": 8360,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ],
+    "note": "same as round-2 Whitney routes"
+   },
+   {
+    "type": "Water",
+    "name": "Mirror Lake",
+    "elev": 10640,
+    "distMi": 4.3,
+    "sources": [
+     "https://www.summitpost.org/route/156374/whitney-trail.html",
+     "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15"
+    ],
+    "note": "search snippets: 4.3 mi in both, just past Outpost Camp 3.8; height from the first only"
+   }
+  ],
+  "unresolved": "camp tarn and base of the east face: no distance published"
+ },
+ {
+  "id": "ca_tangerine_dream",
+  "trailhead": "Lassen Peak parking lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lassen Peak parking lot",
+    "elev": 8500,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/hikelassenpeak.htm"
+    ],
+    "note": "NPS start height"
+   },
+   {
+    "type": "Junction",
+    "name": "Piercing the Rubble sign (right switchback)",
+    "distMi": 1.1,
+    "sources": [
+     "https://www.mountainproject.com/area/110602027"
+    ],
+    "note": "MP area text: about 1.1 mi up the peak trail; climbers leave the trail here"
+   }
+  ],
+  "unresolved": "base of the crag after leaving the trail: only a 60-90 minute time is given"
+ }
+]

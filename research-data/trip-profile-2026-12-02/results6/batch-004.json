@@ -1,0 +1,151 @@
+[
+ {
+  "id": "co_dicker_s_peck",
+  "trailhead": "Long Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Long Lake Trailhead",
+    "elev": 10500,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746022"
+    ],
+    "note": "MP Navajo Peak area page: Long Lake side of Brainard Lake trailheads, about 10,500 ft"
+   },
+   {
+    "type": "Water",
+    "name": "Small tarn below the Navajo snowfield",
+    "distMi": 3.6,
+    "sources": [
+     "https://outdoorproject.com/node/92495"
+    ],
+    "note": "Outdoor Project search snippet: tarn 3.6 mi from Long Lake trailhead"
+   }
+  ],
+  "unresolved": "Notch distance not published; snowfield base only 'about 4 mi' in a trip report."
+ },
+ {
+  "id": "co_north_face_4",
+  "trailhead": "Long Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Long Lake Trailhead",
+    "elev": 10500,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746022"
+    ],
+    "note": "MP Navajo Peak area page: Long Lake side of Brainard Lake trailheads, about 10,500 ft"
+   },
+   {
+    "type": "Water",
+    "name": "Small tarn below the Navajo snowfield",
+    "distMi": 3.6,
+    "sources": [
+     "https://outdoorproject.com/node/92495"
+    ],
+    "note": "Outdoor Project search snippet: tarn 3.6 mi from Long Lake trailhead"
+   }
+  ],
+  "unresolved": "Navajo summit one-way distance only found for the Airplane Gully route (about 4.5 mi), so not borrowed."
+ },
+ {
+  "id": "co_crestone_peak_north_pillar",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance to the base of the North Pillar; the pillar is approached differently from the Red Gully route and no source states its own distance."
+ },
+ {
+  "id": "co_red_gully",
+  "trailhead": "South Colony Lakes 4WD trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Colony Lakes 4WD trailhead",
+    "elev": 9900,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cpea2"
+    ],
+    "note": "14ers.com start-point table: 4WD trailhead 9,900 ft"
+   },
+   {
+    "type": "Junction",
+    "name": "Broken Hand Pass",
+    "elev": 12900,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cpea2"
+    ],
+    "note": "14ers.com gives height only, no distance"
+   },
+   {
+    "type": "Summit",
+    "name": "Crestone Peak",
+    "elev": 14299,
+    "distMi": 6.75,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cpea2"
+    ],
+    "note": "14ers.com: 13.5 mi round trip from the 4WD trailhead, halved (route via Broken Hand Pass and the gully)"
+   }
+  ],
+  "unresolved": "No distance for Broken Hand Pass, Cottonwood Lake or South Colony Lakes."
+ },
+ {
+  "id": "mt_oops_i_did_it_again",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives only directions from wherever you park, no miles or named trailhead."
+ },
+ {
+  "id": "mt_unknown_18",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same crag as Oops, I Did It Again; no published distance."
+ },
+ {
+  "id": "mt_charles_wallace_the_party_rabbit",
+  "trailhead": "Rock Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rock Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ],
+    "note": "Trailhead for Rock Lake Trail #935 per MP Getting There"
+   },
+   {
+    "type": "Water",
+    "name": "Rock Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ],
+    "note": "MP says the trail is 4 miles to the lake; the base is a further gully hike with no distance"
+   }
+  ],
+  "unresolved": "Distance from Rock Lake to the base of the wall not stated."
+ },
+ {
+  "id": "ut_book_of_rhymes",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Lone Peak Cirque approaches (Peak View/Jacob's Ladder, Alpine) found but no stated miles to the Hyperform Wall."
+ },
+ {
+  "id": "ut_jolly_green_giant",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Lone Peak Cirque approaches (Peak View/Jacob's Ladder, Alpine) found but no stated miles to the Hyperform Wall."
+ },
+ {
+  "id": "ut_megaform",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Lone Peak Cirque approaches (Peak View/Jacob's Ladder, Alpine) found but no stated miles to the Hyperform Wall."
+ }
+]

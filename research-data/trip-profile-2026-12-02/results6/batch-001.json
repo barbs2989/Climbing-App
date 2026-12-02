@@ -1,0 +1,164 @@
+[
+ {
+  "id": "bc_mount_sir_donald_uto_peak_southwest_ridge",
+  "trailhead": "Illecillewaet Campground (Sir Donald trailhead)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Illecillewaet Campground (Sir Donald trailhead)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://parks.canada.ca/pn-np/bc/glacier/activ/alpinisme-climbing/descente-descent-sir-donald"
+    ],
+    "note": "Parks Canada: trail starts at the campground road end; same as round-2 Northwest Ridge"
+   },
+   {
+    "type": "Junction",
+    "name": "End of the Sir Donald trail",
+    "elev": null,
+    "distMi": 2.6,
+    "sources": [
+     "https://www.summitpost.org/northwest-ridge-iii-5-4/319779"
+    ],
+    "note": "Repeated from round-2 Northwest Ridge: about 4.2 km converted; not stated to be the col"
+   }
+  ],
+  "unresolved": "No published distance for the Uto-Sir Donald col (Parks Canada gives its height, 2535 m) or for the Uto summit."
+ },
+ {
+  "id": "ca_black_beard",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP only says to follow the trail downhill to the base; no distance or named trailhead found."
+ },
+ {
+  "id": "ca_ikigai",
+  "trailhead": "Roads End (Cedar Grove)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Roads End (Cedar Grove)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105803527"
+    ],
+    "note": "MP describes the western approach from Cedar Grove"
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Bubbs Creek Wall",
+    "elev": null,
+    "distMi": 7.5,
+    "sources": [
+     "https://www.mountainproject.com/route/120008591",
+     "https://www.mountainproject.com/area/109056973"
+    ],
+    "note": "Route page says the wall sits 7.5 miles back; area page says 7.4 mi to the camp past Charlotte Creek then about 20 min on"
+   }
+  ],
+  "unresolved": "Wall top/summit distance not stated."
+ },
+ {
+  "id": "ca_samurai_warrior_ronan",
+  "trailhead": "Roads End (Cedar Grove)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Roads End (Cedar Grove)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105803527"
+    ],
+    "note": "MP describes the western approach from Cedar Grove"
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Bubbs Creek Wall",
+    "elev": null,
+    "distMi": 7.5,
+    "sources": [
+     "https://www.mountainproject.com/route/109056990",
+     "https://www.mountainproject.com/area/109056973"
+    ],
+    "note": "Route page says the wall sits 7.5 miles back; area page says 7.4 mi to the camp past Charlotte Creek then about 20 min on"
+   }
+  ],
+  "unresolved": "Route's own page gives no distance; the wall figure comes from the neighbouring Ikigai page and the area text."
+ },
+ {
+  "id": "ca_what_s_up_bubb",
+  "trailhead": "Roads End (Cedar Grove)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Roads End (Cedar Grove)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105803527"
+    ],
+    "note": "MP describes the western approach from Cedar Grove"
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Bubbs Creek Wall",
+    "elev": null,
+    "distMi": 7.5,
+    "sources": [
+     "https://www.mountainproject.com/route/109475790",
+     "https://www.mountainproject.com/area/109056973"
+    ],
+    "note": "Route page says the wall sits 7.5 miles back; area page says 7.4 mi to the camp past Charlotte Creek then about 20 min on"
+   }
+  ],
+  "unresolved": "Route's own page gives no distance; the wall figure comes from the neighbouring Ikigai page and the area text."
+ },
+ {
+  "id": "ca_milkylala_the_rocketship",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP gives only 1.5-2 hours up Fifth Canyon, no mileage or named trailhead; nothing else found."
+ },
+ {
+  "id": "ca_gargoyle",
+  "trailhead": "Pine Creek Trailhead",
+  "waypoints": [],
+  "unresolved": "No published trailhead-to-Merriam Peak distance found. Sources say 4.5 mi to lower Pine Lake (Hiking Project) and about 7 mi to Pine Creek Pass, but none states the walk over Royce Pass to the north buttress."
+ },
+ {
+  "id": "ca_east_arete_7",
+  "trailhead": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ],
+    "note": "Repeated from round-2 Temple Crag routes; MP area text"
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "elev": null,
+    "distMi": 4.3,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ],
+    "note": "Repeated from round-2 Temple Crag routes; MP: camp at south side of Second Lake 4.3 mi"
+   }
+  ],
+  "unresolved": "Sam Mack Meadow / Sam Mack Lake (disputed, left out); no distance for the start of the arete or the summit."
+ },
+ {
+  "id": "ca_west_arete_4",
+  "trailhead": "South Lake Trailhead",
+  "waypoints": [],
+  "unresolved": "Western approach from South Lake over Bishop Pass: MP route text says 5 miles to the pass but other pages say about 5.5-6, so left out; nothing published past the pass to the base of the west face."
+ }
+]

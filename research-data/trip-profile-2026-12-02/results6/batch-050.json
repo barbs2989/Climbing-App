@@ -1,0 +1,132 @@
+[
+ {
+  "id": "ca_kaleidescope",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Only a 0.25 mi road walk then an unmeasured cross-country approach; no total distance."
+ },
+ {
+  "id": "ca_northeast_buttress",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Burt Canyon trailhead named, no distance to the hanging valley found."
+ },
+ {
+  "id": "ca_regular_route_28",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Route is reached from the summit of Mt. Hoffman; no published distance for the thumb."
+ },
+ {
+  "id": "ca_east_rib_north",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance published."
+ },
+ {
+  "id": "ca_south_slope_to_southeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Gardiner approach is via Charlotte Creek from Onion Valley or Roads End; known approach is for Charlotte Dome's base only, no distance to Gardiner found."
+ },
+ {
+  "id": "ca_fire_on_the_mountain",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Only a time (1.5 h) and a 2 mi 4WD road; no walking distance."
+ },
+ {
+  "id": "co_journey_through_the_past",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance published."
+ },
+ {
+  "id": "co_early_times",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Known Capitol figures are for the summit by the standard NE Ridge (8.5 mi); this route is on the NW face and tops out at a different point, so not repeated."
+ },
+ {
+  "id": "co_southeast_face_2",
+  "trailhead": "Bear Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746844"
+    ],
+    "note": "MP: the shortest approach starts at Bear Lake; differs from the Glacier Gorge approach of the known routes"
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746844"
+    ],
+    "note": "reviewer: the round-2 name for this junction"
+   }
+  ],
+  "unresolved": "Base of the face beyond the junction (descent into Odessa Gorge) has no distance; Lake Helene left unstated."
+ },
+ {
+  "id": "co_rock_hard",
+  "trailhead": "Mt. Blue Sky Road pullout",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mt. Blue Sky Road pullout",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/121195407"
+    ],
+    "note": "MP: large pullout 4.5 mi past the pay booth"
+   },
+   {
+    "type": "Base",
+    "name": "Rock Hard Tower",
+    "elev": null,
+    "distMi": 1.5,
+    "sources": [
+     "https://www.mountainproject.com/area/121195407"
+    ],
+    "note": "MP: about 1.5 mi traversing southwest to the cliff band; single short-approach source"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_el_camino_de_oveja",
+  "trailhead": "Music Pass trailhead (end of FR 329)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Music Pass trailhead (end of FR 329)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP: trailhead after 3 mi of 4WD road on FR 329"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Sand Creek Lake",
+    "elev": null,
+    "distMi": 4.0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978",
+     "https://www.mountainproject.com/route/106111689"
+    ],
+    "note": "MP: a 4 mi hike over Music Pass to the lake, where the route starts; single source family"
+   }
+  ],
+  "unresolved": "Distance to Tijeras Peak summit not published; the known Little Bear approach is a different peak."
+ }
+]

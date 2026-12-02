@@ -44,6 +44,21 @@ node scripts/oneoff/apply-trip-profile-distances.mjs --dry --reject research-dat
 # then the same two without --dry, and release the slot
 ```
 
+## Round 3 (lower-vote tier, 5-19 MP votes; mid-route points)
+- `results6/`: 62 batches of mountain routes with no waypoints and 5-19 Mountain Project votes
+  (`AGENT-BRIEF-ROUND3.md` adds to the brief). Most came back empty or partial: the sources for these
+  climbs rarely state a distance, and "about N mi" readings were refused (REJECTED.json, "(round 3)").
+- `apply-trip-profile-distances.mjs` now also INSERTS a missing Junction, Water, Campsite or Base between
+  two stored waypoints that both carry distances, when the order, spacing and heights agree (`results5`).
+- `CORRECTIONS.json`: the round-3 cross-check of every figure for one place from one trailhead found stored
+  figures that disagree with the published one (Longs Peak 7.5 by the Keyhole, Iceberg Lake 3.2 from Whitney
+  Portal, the Crest Spur junction 0.6, Sacagawea Peak 2.0) and one disputed point stored alone (Blue Lake from
+  Mitchell Lake, cleared). Applied by `scripts/oneoff/apply-trip-profile-corrections.mjs` (rollback JSON,
+  one write at a time, re-read).
+```bash
+node scripts/oneoff/apply-trip-profile-new-waypoints.mjs --dry --reject research-data/trip-profile-2026-12-02/REJECTED.json research-data/trip-profile-2026-12-02/results6/*.json
+node scripts/oneoff/apply-trip-profile-corrections.mjs --dry research-data/trip-profile-2026-12-02/CORRECTIONS.json
+```
 ## Browser pass (owner allowed reading through Chrome, 2026-12-02)
 `AGENT-BRIEF-CHROME.md`, `results7/`. Covered the 6 most-climbed batches of routes still short of the summit (68 routes)
 and 6 batches of retry routes, mostly Washington (70 routes). SummitPost and The Mountaineers loaded fine; Peakbagger

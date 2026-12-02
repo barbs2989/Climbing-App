@@ -1,0 +1,34 @@
+[
+{"id":"co_alexander_s_chimney","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"repeated from round 2 (Lower East Face)"},
+{"type":"Water","name":"Chasm Lake","elev":null,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"repeated from round 2; NPS 4.2, MP area text 4.5"}],
+"unresolved":"Distance from Chasm Lake to the rock is only 'an additional bit'; no base figure."},
+{"id":"co_diagonal_super_direct","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"repeated from round 2 (Lower East Face)"},
+{"type":"Water","name":"Chasm Lake","elev":null,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"repeated from round 2; NPS 4.2, MP area text 4.5"}],
+"unresolved":"No separate distance to the base or top."},
+{"id":"co_malander_s_passage","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"repeated from round 2 (Lower East Face)"},
+{"type":"Water","name":"Chasm Lake","elev":null,"distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm","https://www.mountainproject.com/area/105857372"],"note":"repeated from round 2; NPS 4.2, MP area text 4.5"}],
+"unresolved":"No separate distance to the base or top."},
+{"id":"co_mt_audubon_crooked_couloir","trailhead":"Mitchell Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Mitchell Lake Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/105746167"],"note":"repeated from round 2 (Mt. Toll, same Mitchell Lake trailhead); MP Audubon area also names the Blue/Mitchell Lakes trailhead"},
+{"type":"Water","name":"Blue Lake","elev":null,"distMi":3,"sources":["https://www.mountainproject.com/area/105746167","https://www.mountainproject.com/area/105815230"],"note":"repeated from round 2 (3 mi); MP Audubon area says a hike of about 3 mi from this trailhead"}],
+"unresolved":"No published distance to the couloir base or the top; the couloir is said to drop to Upper Blue Lake (SummitPost, not read in full)."},
+{"id":"co_sunset_ridge","trailhead":"","waypoints":[],"unresolved":"MP only says to park in the public lot; no walk distance published anywhere found."},
+{"id":"id_keystone_route","trailhead":"Harrison Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Harrison Lake Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/approach-trail/119561833/approach-to-harrison-peak"],"note":"MP approach page for Harrison Peak, Trail 217; distances start here"},
+{"type":"Water","name":"Harrison Lake","elev":null,"distMi":2.5,"sources":["https://www.mountainproject.com/approach-trail/119561833/approach-to-harrison-peak","https://www.inlandnwroutes.com/harrison-lake--peak-7292-trial--217.html"],"note":"MP approach page 2.5 mi; search snippets of other guides also give 2.5 mi"}],
+"unresolved":"Distance past the lake to the base: only a total approach figure on one page, and unclear which face that base is, so left out."},
+{"id":"id_twin_flakes","trailhead":"Harrison Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Harrison Lake Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/approach-trail/119561833/approach-to-harrison-peak"],"note":"MP approach page for Harrison Peak, Trail 217; distances start here"},
+{"type":"Water","name":"Harrison Lake","elev":null,"distMi":2.5,"sources":["https://www.mountainproject.com/approach-trail/119561833/approach-to-harrison-peak","https://www.inlandnwroutes.com/harrison-lake--peak-7292-trial--217.html"],"note":"MP approach page 2.5 mi; search snippets of other guides also give 2.5 mi"}],
+"unresolved":"Distance past the lake to the base not safely stated for this route."},
+{"id":"mt_ez_direct","trailhead":"","waypoints":[],"unresolved":"MP gives the approach only in time (an hour to an hour and a half) and fractions; no published mileage found."},
+{"id":"mt_original_route","trailhead":"","waypoints":[],"unresolved":"Same as EZ Direct: time only, no mileage."},
+{"id":"mt_sacajawea_peak_sacajawea_direct","trailhead":"Fairy Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Fairy Lake Trailhead","elev":7788,"distMi":0,"sources":["https://en.wikipedia.org/wiki/Sacagawea_Peak_(Bridger_Range,_Montana)"],"note":"Wikipedia gives the trailhead height"},
+{"type":"Summit","name":"Sacagawea Peak","elev":null,"distMi":2.0,"sources":["https://en.wikipedia.org/wiki/Sacagawea_Peak_(Bridger_Range,_Montana)","https://serc.carleton.edu/research_education/trail_guides/sacagawea.html"],"note":"Wikipedia: 2 mi to the summit by the trail; the Carleton trail guide also says about 2 mi. The route tops out on the ridge below the summit then walks up to it"}],
+"unresolved":"No distance to the slab base in the cirque."},
+{"id":"nh_benedictus_masterpiece","trailhead":"","waypoints":[],"unresolved":"MP says only to hike the Moby Grape trail; no mileage found for the Big Wall."}
+]
