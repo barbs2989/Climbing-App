@@ -1,0 +1,27 @@
+{
+ "mo_den_north_end_the": {
+  "_expect": {"name": "Den (North End), The", "region": "Missouri"},
+  "blurb": "The Den is a bouldering area at Robinson Bluff in eastern Missouri. It has seven problems ranging from VB to V0.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116574949/the-den", "https://www.mountainproject.com/area/116574596/north-end-boulders"]}
+ },
+ "mo_warm_up_wall_2": {
+  "_expect": {"name": "Warm Up Wall", "region": "Missouri"},
+  "blurb": "Warm Up Wall is a bouldering wall at Amidon in southeast Missouri. It has seven problems ranging from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112928397/warm-up-wall", "https://www.mountainproject.com/area/110961807/em-amidon"]}
+ },
+ "mo_west_bouldering": {
+  "_expect": {"name": "West Bouldering", "region": "Missouri"},
+  "blurb": "West Bouldering is a sandstone bouldering area at Monegaw Springs in west-central Missouri. It has seven problems ranging from V1 to V8. The walk in is about a mile and a half along a trail.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113390014/west-bouldering", "https://www.mountainproject.com/area/112207770/wm-monegaw-springs"]}
+ },
+ "_skipped": {
+  "mo_caveness_overlook": "Own page is a stub (two-word description); rock on page (sandstone) also conflicts with stored dolomite",
+  "mo_em_al_foster_boulder": "Only one page about it (parent is the Missouri state page); no second source found",
+  "mo_fortress_north_rock_the": "Parent Raven Rocks page flags neighbours particular about trespassers and a donation-for-access approach; landowner/neighbour concern",
+  "mo_lighthouse_middle_rock_the": "Parent Raven Rocks page flags neighbours particular about trespassers and a donation-for-access approach; landowner/neighbour concern",
+  "mo_south_wilton": "Parent Wilton page says no longer open to the public, no trespassing and no climbing signs"
+ },
+ "_conflicts": {
+  "mo_caveness_overlook": "Stored rock dolomite vs page https://www.mountainproject.com/area/120100740/caveness-overlook says sandstone"
+ }
+}
