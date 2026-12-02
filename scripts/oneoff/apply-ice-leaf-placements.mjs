@@ -87,7 +87,7 @@ for (const p of plan) {
   const newIds = {};
   for (const n of p.new || []) {
     const id = `${leaf.id.split("_")[0]}_${slug(n.name)}`.slice(0, 80);
-    const body = { id, name: n.name, parent_id: leaf.parent_id, region: leaf.region, area_type: leaf.area_type || "crag", lat: n.lat ?? null, lng: n.lng ?? null, coords_approx: n.lat == null ? false : true };
+    const body = { id, name: n.name, parent_id: n.parent_id || leaf.parent_id, region: leaf.region, area_type: leaf.area_type || "crag", lat: n.lat ?? null, lng: n.lng ?? null, coords_approx: n.lat == null ? false : true };
     if (dry) { console.log("  would create", id, n.name); newIds[n.name] = id; continue; }
     const r = await write("POST", "areas", body);
     if (!r.ok) { log.refused.push({ leaf: leaf.id, create: n.name, why: r.text.slice(0, 300) }); summary.refused++; continue; }
