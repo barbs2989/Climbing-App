@@ -1,0 +1,113 @@
+{
+  "me_f_continental_slabs": {
+    "_expect": {
+      "name": "Continental Slabs",
+      "region": "Maine"
+    },
+    "blurb": "Continental Slabs is a short stretch of small slabs and blocky ground on Parks Pond Bluff, part of the Clifton Crags in Maine. It sits between Mountaineer's Wall on the left and the Right End Wall on the right, at roughly 540 feet of elevation. There are five routes, four of them bolted and one trad, running from 5.8 up to 5.11. Several lines do not start from the main trail, so reaching them takes a scramble or a short side path. The way onto the ridge goes up a trail beside the Continental Drift slabs, under a large boulder and up the descent gully.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106867537/continental-slabs",
+        "https://mountainproject.com/area/106277211/parks-pond-bluff"
+      ]
+    }
+  },
+  "me_cd_central_wall": {
+    "_expect": {
+      "name": "cd. Central Wall",
+      "region": "Maine"
+    },
+    "blurb": "Central Wall is a section of Parks Pond Bluff in the Clifton Crags of Maine, found where the trail finishes its steeper uphill pitch. The cliff here breaks into blocks, with ledges and roofs scattered across it. Climbing begins just beyond the right side of the main face. Routes cover sport, trad and one mixed line (M7), with free grades from about 5.7 to 5.11a, and the face occasionally builds ice or mixed lines in winter. The approach trail runs right, downhill from Craig's Crack, and the bluff is a five-minute walk from the roadside pullout.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123959036/cd-central-wall",
+        "https://mountainproject.com/area/106277211/parks-pond-bluff"
+      ]
+    }
+  },
+  "me_g_right_end": {
+    "_expect": {
+      "name": "Right End",
+      "region": "Maine"
+    },
+    "blurb": "Right End is the far right-hand portion of Parks Pond Bluff, in the Clifton Crags of Maine, at about 540 feet elevation. Five routes are here, mostly trad with a single bolted line, spanning 5.9 to 5.13. A few lines start before the cave, and a righthand buttress carries several bolted lines. The trail along the bluff leads to this end, and the whole bluff lies about five minutes from the pullout on Route 9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122937183/right-end",
+        "https://mountainproject.com/area/106277211/parks-pond-bluff"
+      ]
+    }
+  },
+  "me_main_cliff": {
+    "_expect": {
+      "name": "Main Cliff",
+      "region": "Maine"
+    },
+    "blurb": "Main Cliff is the central face at Tumbledown Dick in Peru, Maine, west of Worthley Pond, at about 1,130 feet. The cliff is a big schist escarpment over 500 feet tall, divided by a diagonal fourth-class ramp known as The Slide. The five routes here, all trad, lie to the right of that ramp and range from 5.9 to 5.11. The approach trail emerges directly beneath the middle of the cliff.",
+    "rock": "schist",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112294946/main-cliff",
+        "https://www.mountainproject.com/area/112294671/peru-tumbledown-dick"
+      ]
+    }
+  },
+  "me_swamp_wall": {
+    "_expect": {
+      "name": "Swamp Wall",
+      "region": "Maine"
+    },
+    "blurb": "Swamp Wall is a sport crag at Tumbledown Dick in Peru, Maine, in the Western Mountains, at around 1,020 feet. Five bolted routes are on it, running from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123460768/swamp-wall",
+        "https://www.mountainproject.com/area/112294671/peru-tumbledown-dick"
+      ]
+    }
+  },
+  "me_03_jerry_s_wall": {
+    "_expect": {
+      "name": "Jerry's Wall",
+      "region": "Maine"
+    },
+    "blurb": "Jerry's Wall is a small wall at Barrett's Cove in Camden Hills, Maine, close to sea level. It sits left of the Old Spice Slab: follow the climber's trail to the base of the main cliff, turn left, and go about 100 yards up the stream gully to reach it on the right. Climbing is mostly trad crack lines with one bolted route, with grades from 5.7 to 5.10. The wall stands near The Verticals.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110709980/jerrys-wall",
+        "https://mountainproject.com/area/106174845/camden-hills"
+      ]
+    }
+  },
+  "me_frostbite_falls_rock_ice": {
+    "_expect": {
+      "name": "Frostbite Falls- Rock &",
+      "region": "Maine"
+    },
+    "blurb": "Frostbite Falls is a cliff of about 100 feet in the Camden Hills of Maine, holding both rock routes and winter ice. It is part of the Maiden Cliff zone, along Route 52 roughly half a mile north of the Lake Megunticook parking lot at Barrett's Cove. The wall is reached down and to the left of the larger Pete's Puzzle area. There are five trad routes, graded from 5.7 to 5.9+.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112371987/frostbite-falls-rock-ice",
+        "https://mountainproject.com/area/110384981/maiden-cliff-frostbite-petes-blue-vein"
+      ]
+    }
+  },
+  "me_south_wall": {
+    "_expect": {
+      "name": "South Wall",
+      "region": "Maine"
+    },
+    "blurb": "South Wall is part of Bald Bluff in the Western Mountains of Maine, at about 916 feet. A prominent corner crack divides the face; routes to its right follow long sequences on varied features, and the right end overlooks a large drop-off. There are five routes, four sport and one trad, from 5.10 up to 5.13. To get there, walk left along the base of the Bastard Wall, climb a fixed rope in a damp alcove below the Dike Wall, and continue left along the ledge system.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119752546/south-wall",
+        "https://mountainproject.com/area/119751185/bald-bluff"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "me_cd_central_wall": "Input route_count 5, but the crag's own page lists 8 climbs (https://www.mountainproject.com/area/123959036/cd-central-wall); count omitted from blurb.",
+    "me_03_jerry_s_wall": "Input route_count 5, but own page and parent page list 4 climbs (https://www.mountainproject.com/area/110709980/jerrys-wall); count omitted from blurb.",
+    "me_swamp_wall": "Own page text says about 10 routes but lists 5 (https://www.mountainproject.com/area/123460768/swamp-wall); used 5."
+  }
+}
