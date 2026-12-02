@@ -1,0 +1,49 @@
+{
+  "ky_boulder_4": {
+    "_expect": {
+      "name": "Boulder #4",
+      "region": "Kentucky"
+    },
+    "blurb": "Boulder #4 is a freestanding sandstone boulder within Walkers Branch, part of the Foxtown Boulders in Kentucky. It stands along a hallway of boulders beyond Boulder #2, beginning only a few inches away from Boulder #3, and a taller face lies farther along the hallway past a set of stairs. All of the climbing is bouldering, with problems from V0 up to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121569926/boulder-4",
+        "https://www.mountainproject.com/area/119938935"
+      ]
+    }
+  },
+  "ky_global_village_bouldering": {
+    "_expect": {
+      "name": "Global Village Bouldering",
+      "region": "Kentucky"
+    },
+    "blurb": "Global Village Bouldering is a scattering of sandstone boulders in the Red River Gorge, Kentucky, sitting beside the trail up to the Global Village cliff or close to it. The trailhead is a grassy pullout on KY-11 south of Slade. All of the climbing here is bouldering, with problems running from V1 to about V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202109367/global-village-bouldering",
+        "https://www.mountainproject.com/area/125412716/red-river-gorge-bouldering"
+      ]
+    }
+  },
+  "ky_second_hand_smoke": {
+    "_expect": {
+      "name": "Second Hand Smoke",
+      "region": "Kentucky"
+    },
+    "blurb": "Second Hand Smoke is a small sandstone crag in Laurel County, Kentucky, along Highway 80 between London and Somerset, within the Rockcastle River area. Most routes are bolted sport lines with a single trad line, graded 5.8 to 5.11. From the roadside, a climbers' trail runs past an overhang holding a spring and pipe, and the wall begins just beyond it.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/116795411/second-hand-smoke",
+        "https://commonclimber.com/cumberland-valley-kentucky.html"
+      ]
+    }
+  },
+  "_skipped": {
+    "ky_werewolf_area": "page says no trespassing signs posted, climbing only with landowner permission",
+    "ky_world_boulder": "no page about the World Boulder itself found (only the Sacred Ruins parent page)",
+    "ky_pilot_rock": "page carries Access Issue: No climbing; its coordinates also differ from the input",
+    "ky_main_wall_3": "no own page found for the Oxygen Sector Main Wall (parent page has no links; only a different Main Wall page found)",
+    "ky_hatchett_wall": "only one page found describing it"
+  },
+  "_conflicts": {}
+}
