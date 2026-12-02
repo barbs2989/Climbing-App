@@ -1,0 +1,55 @@
+{
+  "ma_dungeon_boulders": {
+    "_expect": {
+      "name": "Dungeon Boulders",
+      "region": "Massachusetts"
+    },
+    "blurb": "Dungeon Boulders is a pair of blocks on the Gloucester and Rockport side of Cape Ann, a minute or so uphill from the roadside pullout. Together they hold seven bouldering problems, graded from V2 up to V11.",
+    "parking_note": "Dirt pullout on the right side of Main Street (Route 127) when driving from Gloucester toward Rockport, near the town line sign and before the Babson Museum.",
+    "approach": "From the pullout, walk straight uphill for about a minute, then bear left to reach the blocks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109077222/dungeon-boulders",
+        "https://www.mountainproject.com/area/109077207/town-line-boulders-aka-south-woods"
+      ]
+    }
+  },
+  "ma_main_face": {
+    "_expect": {
+      "name": "Main Face",
+      "region": "Massachusetts"
+    },
+    "blurb": "Main Face is a ramp of rock at Chapel Ledge in Western Massachusetts, reaching about 90 feet. There are seven routes, from about 5.3 to 5.11. A trail from the roadside parking leads up to the face in around five minutes.",
+    "approach": "Follow the obvious trail uphill from the parking to the cliff, about a five minute hike.",
+    "approach_min": 5,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107743701/main-face",
+        "https://www.mountainproject.com/area/107743691/chapel-ledge"
+      ]
+    }
+  },
+  "ma_tippling_rock": {
+    "_expect": {
+      "name": "Tippling Rock",
+      "region": "Massachusetts"
+    },
+    "blurb": "Tippling Rock is a ledge near Sudbury in eastern Massachusetts. There are seven climbs: two boulder problems from V0 to V2 and five roped climbs from about 5.2 to 5.8. A trail of roughly a mile from a dirt pulloff on Boston Post Road leads in, followed by a short bushwhack below the ledges.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117041137/tippling-rock",
+        "https://www.mountainproject.com/area/118978397/eastern-ma"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_pink_floyd_wall": "Parent Redrocks page says land ownership is unclear and cars towed / no trespassing at overflow lot",
+    "ma_alien_boulders": "Sector Two / Greater Lynn Woods pages carry Access Issue: boulders on private property, access unclear; crag's own page not found",
+    "ma_mount_ann_boulders": "Parent North Side page notes historic landowner problems at end of New Way Lane",
+    "ma_fort_devens": "Military installation, own page near-stub and parent only lists it; access unclear",
+    "ma_swamp_boulder": "Parent Wasteland Boulders carries Access Issue: private property, access unclear"
+  },
+  "_conflicts": {
+    "ma_main_face": "Stored rock schist; Chapel Ledge page https://www.mountainproject.com/area/107743691/chapel-ledge describes granite"
+  }
+}
