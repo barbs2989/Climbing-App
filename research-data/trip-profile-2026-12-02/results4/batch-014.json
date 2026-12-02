@@ -1,0 +1,148 @@
+[
+ {
+  "id": "co_cannonball_corner",
+  "waypoints": [],
+  "unresolved": "Black Wall: only a parking lot at the lake and a short hike over a hill, no distance published in sources found."
+ },
+ {
+  "id": "co_cary_granite",
+  "waypoints": [],
+  "unresolved": "Black Wall: no distance published in sources found."
+ },
+ {
+  "id": "co_good_evans",
+  "waypoints": [],
+  "unresolved": "Black Wall: no distance published in sources found."
+ },
+ {
+  "id": "co_rainbow_highway",
+  "waypoints": [],
+  "unresolved": "Black Wall: no distance published in sources found."
+ },
+ {
+  "id": "co_road_warrior",
+  "waypoints": [],
+  "unresolved": "Black Wall: no distance published in sources found."
+ },
+ {
+  "id": "co_sinners_on_sunday",
+  "waypoints": [],
+  "unresolved": "Black Wall: no distance published in sources found."
+ },
+ {
+  "id": "co_undertow_free",
+  "waypoints": [],
+  "unresolved": "Black Wall: no distance published in sources found."
+ },
+ {
+  "id": "co_kor_route",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "trailhead elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide, 2.7 mi | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "distMi": 4.6,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.mountainproject.com/area/105745600"
+    ],
+    "note": "guide says 4.6; other guides imply 4.2 to 4.8; MP area text says closer to 5 and the climbs are reached by talus above the pond"
+   }
+  ],
+  "unresolved": "No published distance to the base of the Saber itself or the summit; no Sky Pond elevation from a read page."
+ },
+ {
+  "id": "co_southeast_corner",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "trailhead elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide, 2.7 mi | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "distMi": 4.6,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.mountainproject.com/area/105745600"
+    ],
+    "note": "guide says 4.6; other guides imply 4.2 to 4.8; MP area text says closer to 5"
+   }
+  ],
+  "unresolved": "No published distance to the base or top."
+ },
+ {
+  "id": "co_southwest_corner",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ],
+    "note": "trailhead elevation per day-hike guide"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3.0,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ],
+    "note": "one guide, 2.7 mi | reviewer: one figure for all Loch Vale routes; NPS about 3.0-3.1 mi"
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "distMi": 4.6,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.mountainproject.com/area/105745600"
+    ],
+    "note": "guide says 4.6; other guides imply 4.2 to 4.8; MP area text says closer to 5"
+   }
+  ],
+  "unresolved": "No published distance to the base or top."
+ }
+]

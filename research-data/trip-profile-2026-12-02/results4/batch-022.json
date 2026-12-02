@@ -1,0 +1,120 @@
+[
+ {
+  "id": "wy_annals_of_time",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP Omega Buttress area names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Lake Overlook",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/phelpsoverlook.htm"
+    ],
+    "note": "NPS gives the overlook hike as 2 mi round trip, halved"
+   },
+   {
+    "type": "Junction",
+    "name": "Death Canyon talus turnoff to Omega Buttress",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP: a little over 2 mi to the canyon floor, then about 0.5 mi up the canyon to the talus; summed, so approximate"
+   }
+  ],
+  "unresolved": "No published distance to the base of Omega Buttress or to the top of the route; MP gives only about 1.5 hours for the whole approach."
+ },
+ {
+  "id": "wy_dihedral_of_horrors",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP Omega Buttress area names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Lake Overlook",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/phelpsoverlook.htm"
+    ],
+    "note": "NPS gives the overlook hike as 2 mi round trip, halved"
+   },
+   {
+    "type": "Junction",
+    "name": "Death Canyon talus turnoff to Omega Buttress",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP: a little over 2 mi to the canyon floor, then about 0.5 mi up the canyon to the talus; summed, so approximate"
+   }
+  ],
+  "unresolved": "No published distance to the base of Omega Buttress or to the top of the route."
+ },
+ {
+  "id": "co_birds_of_fire",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://stephabegg.com/trip-reports/colorado/chiefs-head-birds-of-fire/"
+    ],
+    "note": "Trip report starts here"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ],
+    "note": "NPS about 5 mi round trip (per search result), halved"
+   }
+  ],
+  "unresolved": "No distance for the top of the route (a 9-pitch climb, rappelled; it does not reach the summit). Reviewer dropped Black Lake: Black Lake stated as 4.5, 5 and 5.1 mi; reviewer left it out. Reviewer dropped Base of Chiefshead Northwest Face: base figure from one trip report, measured past Black Lake."
+ },
+ {
+  "id": "bc_mount_sir_donald_northwest_ridge",
+  "trailhead": "Illecillewaet Campground (Sir Donald trailhead)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Illecillewaet Campground (Sir Donald trailhead)",
+    "distMi": 0,
+    "sources": [
+     "https://parks.canada.ca/pn-np/bc/glacier/activ/alpinisme-climbing/descente-descent-sir-donald"
+    ],
+    "note": "Parks Canada: trail starts at the campground road end"
+   },
+   {
+    "type": "Junction",
+    "name": "End of the Sir Donald trail",
+    "distMi": 2.6,
+    "sources": [
+     "https://www.summitpost.org/northwest-ridge-iii-5-4/319779"
+    ],
+    "note": "SummitPost says the trail runs about 4.2 km to its official end; km converted. It is not stated to be the col itself"
+   }
+  ],
+  "unresolved": "No published distance to the Uto-Sir Donald col or the summit; Parks Canada brochure text could not be read. Parks Canada gives heights only (col 2535 m, summit 3284 m)."
+ }
+]

@@ -46,7 +46,21 @@ for (const it of items) {
   const th = wps.find((w) => /trailhead/i.test(w.type || ""));
   const thPt = pt(th);
   const changes = [];
-  for (const r of it.waypoints) {
+  // Index fills first: an added Trailhead goes to the front and would shift every stored index after it.
+  for (const r of [...it.waypoints].sort((a, b) => (a.add ? 1 : 0) - (b.add ? 1 : 0))) {
+    // ADDED waypoint (round 2, 2026-12-02): a missing Summit or Trailhead, appended, never replacing one.
+    if (r.add) {
+      const srcs = Array.isArray(r.sources) ? r.sources.filter((s) => /^https?:\/\//.test(String(s))) : [];
+      const isTh = r.type === "Trailhead", d = isTh ? 0 : Number(r.distMi), name = String(r.name || "").trim();
+      if (!["Summit", "Trailhead"].includes(r.type)) { report.refused.push({ id: it.id, add: name, why: `only a Summit or Trailhead may be added (got ${r.type})` }); continue; }
+      if (wps.some((w) => new RegExp(r.type, "i").test(w.type || ""))) { report.refused.push({ id: it.id, add: name, why: `route already has a ${r.type} waypoint` }); continue; }
+      if (!name || !srcs.length || !Number.isFinite(d) || d < 0 || d > 40 || (!isTh && d === 0)) { report.refused.push({ id: it.id, add: name, why: "needs a name, a source URL and a plausible distance" }); continue; }
+      const o = { type: r.type, name, distMi: Math.round(d * 100) / 100 };
+      if (r.elev != null && Number.isFinite(Number(r.elev)) && Number(r.elev) > 0 && Number(r.elev) < 21000) o.elev = Math.round(Number(r.elev));
+      if (isTh) wps.unshift(o); else wps.push(o);
+      changes.push(`added ${r.type} ${name} ${o.distMi} mi`);
+      continue;
+    }
     const w = wps[r.i];
     if (!w) { report.refused.push({ id: it.id, i: r.i, why: "no waypoint at that index" }); continue; }
     if (norm(w.name) !== norm(r.name)) { report.refused.push({ id: it.id, i: r.i, why: `name changed: stored "${w.name}" vs research "${r.name}"` }); continue; }
@@ -73,7 +87,9 @@ for (const it of items) {
   catch (e) { report.refused.push({ id: it.id, why: "write failed: " + e.message.slice(0, 160) }); console.error(e.message); break; }
   if (Date.now() - tw > 10000) { console.error(`write of ${it.id} took ${Date.now() - tw} ms — database slow, stopping after it`); report.written.push({ id: it.id, changes }); break; }
   const [back] = await selectAll("routes", "id,waypoints", `id=eq.${it.id}`, { key, pageSize: 10 });
-  const ok = back && JSON.stringify(back.waypoints) === JSON.stringify(wps);
+  // jsonb stores object keys in its own order, so compare with the keys sorted.
+  const canon = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((q) => [q, x[q]])) : x));
+  const ok = back && canon(back.waypoints) === canon(wps);
   report.written.push({ id: it.id, changes, verified: !!ok });
   if (!ok) { console.error(`${it.id}: re-read does not match what was written — stopping`); break; }
   await sleep(PACE);

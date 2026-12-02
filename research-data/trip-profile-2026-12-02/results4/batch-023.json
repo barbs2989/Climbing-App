@@ -1,0 +1,20 @@
+[
+ {"id": "ca_comfortably_numb_4", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance (short walk from the Daff Dome parking, guides say about 15 minutes); no published mileage found."},
+ {"id": "ca_disintegration", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_flintstone", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_knobnoxious", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_knobulator_2", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_knobvious", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_life_in_the_cretaceous", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_mystery_route_konvicts_do_koalas", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "ca_orange_plasma", "trailhead": "", "waypoints": [], "unresolved": "Approach text gives no distance; no published mileage found."},
+ {"id": "wy_gooseneck_glacier_route", "trailhead": "", "waypoints": [], "unresolved": "Trailhead is ambiguous (Glacier Trail 23-25 mi from Trail Lake Ranch, or Elkhart Park via Titcomb Basin); no figure published for this route's own approach, and the 20 mi western figure belongs to the Bonney Pass route."},
+ {"id": "bc_mount_gimli_south_ridge", "trailhead": "", "waypoints": [], "unresolved": "Camp below the South Ridge is 2.5 km in one guide and 3.9 km in another (westkootenayhiking.ca); sources disagree by more than 10%, so left out. No summit figure."},
+ {"id": "ab_grand_sentinel_south_face",
+  "trailhead": "Moraine Lake",
+  "waypoints": [
+   {"type": "Trailhead", "name": "Moraine Lake", "distMi": 0, "sources": ["https://banffbound.com/trails/sentinel-pass-via-larch-valley"], "note": "Sentinel Pass trail starts at Moraine Lake"},
+   {"type": "Junction", "name": "Sentinel Pass", "distMi": 3.5, "sources": ["https://banffbound.com/trails/sentinel-pass-via-larch-valley"], "note": "5.6 km one way stated; about 3.5 mi (km converted)"}
+  ],
+  "unresolved": "MP says the Grand Sentinel is about 1 km past the pass, but gives no distance to the base of the south face, so no Base or top."}
+]

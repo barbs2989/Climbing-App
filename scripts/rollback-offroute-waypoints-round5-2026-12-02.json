@@ -1,0 +1,2171 @@
+[
+ {
+  "id": "wa_cardinal_peak_se_slopes",
+  "waypoints": [
+   {
+    "lat": 48.0112,
+    "lng": -120.5718,
+    "elev": 3940,
+    "name": "North Fork Entiat Trailhead",
+    "note": "Self-issue wilderness register and NW Forest Pass/day-use fee kiosk at the lot; trail immediately enters the 2012 Pyramid Fire burn scar.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "FR-5606 ends at the lot, and the North Fork Entiat River Trail #1437 starts from it. The lower trail sits outside the wilderness boundary, so mountain bikes are legal on the first several miles and many parties use one — this is a 20-21 mile round trip with about 4,700 ft of gain, long enough that most do it as a very long day or a one-night backpack."
+   },
+   {
+    "lat": 48.013051000000004,
+    "lng": -120.57303893877551,
+    "elev": 3960,
+    "name": "Grouse Creek crossing",
+    "note": "Ford or log-crossing of Grouse Creek near the trailhead; can run high with early-season snowmelt.",
+    "type": "Water",
+    "distMi": 0.2,
+    "directions": "Follow #1437 up-valley from the lot, straight into the burn. The creek is crossed on a log, inside one of the fire-damaged stretches where blowdown is heaviest."
+   },
+   {
+    "lat": 48.098197,
+    "lng": -120.61163012244899,
+    "elev": 7800,
+    "name": "Northwest-facing scree/snow gully",
+    "note": "Loose class 2 talus and scree gully that often holds snow to ~40 degrees well into summer; crampons/axe advisable early season, rockfall risk from parties above.",
+    "type": "Hazard",
+    "distMi": 9.4,
+    "directions": "Contour onto the peak's western slopes and work along below the summit ridge across steep talus and scree until you are underneath the broad gully leading to the notch between the north and middle summits. Loose rock is constant across this whole traverse, so a helmet is worthwhile and parties should spread out rather than climb directly above one another."
+   },
+   {
+    "lat": 48.100048,
+    "lng": -120.61246906122449,
+    "elev": 8300,
+    "name": "Saddle between north and middle summits",
+    "note": "Gully tops out on the summit ridge here; turn and scramble class 2-3 along or just east of the crest toward the true summit.",
+    "type": "Junction",
+    "distMi": 9.6,
+    "directions": "Straight up the gully. Early in the season this is moderately steep snow, up to about 40 degrees, and wants an axe and crampons; later in the summer it is loose class 2 talus and scree the whole way. Stow the crampons at the top if the rock above is dry."
+   },
+   {
+    "lat": 48.10308,
+    "lng": -120.61265,
+    "elev": 8596,
+    "name": "Cardinal Peak summit",
+    "note": "True summit of the Chelan Mountains' highest point; exposed class 3 scrambling leads to the middle summit, and a short 4th/low-5th-class step then gains this slightly higher south point, register has historically been a film canister tucked among the summit rocks.",
+    "type": "Summit",
+    "distMi": 9.8,
+    "directions": "Scramble along or just east of the crest. It is class 2-3 with genuinely exposed moves near the top — some parties call sections class 3-4 — and picking solid rock and a careful line matters more here than speed."
+   }
+  ],
+  "removed": [
+   "Saddle between north and middle summits"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_castle_peak_tatoosh_southeast_face",
+  "waypoints": [
+   {
+    "lat": 46.758341,
+    "lng": -121.697561,
+    "elev": 4685,
+    "name": "Snow Lake Camp",
+    "type": "Campsite"
+   },
+   {
+    "lat": 46.7683,
+    "lng": -121.73111,
+    "elev": 4950,
+    "name": "Pinnacle Peak Trailhead (Reflection Lakes, Stevens Canyon Road)",
+    "note": "Shared trailhead for Pinnacle Peak, Plummer Peak, and The Castle; hike about 1.3 miles up Pinnacle Peak Trail then contour south/east across scree below Pinnacle's summit to reach The Castle's SE side.",
+    "type": "Trailhead",
+    "elevFt": 4950,
+    "directions": "From Ashford, follow SR 706 east through the Nisqually Entrance and drive about 15 miles toward Paradise to the Stevens Canyon Road junction; turn right and drive 1.5 miles to the Reflection Lakes parking. From the east, take Stevens Canyon Road west about 18 miles from SR 123. The trail starts on the south side of the road. A park entrance pass is required; when Stevens Canyon Road is snowed in, start from the Narada Falls lot."
+   },
+   {
+    "lat": 46.757715,
+    "lng": -121.728505,
+    "elev": 6440,
+    "name": "The Castle summit (true/northernmost ridge)",
+    "type": "Summit",
+    "elevFt": 6440,
+    "directions": "Take the Pinnacle Peak Trail 1.3 miles and about 1,050 ft to Pinnacle Saddle. Leave the trail and contour east across Pinnacle's south-face scree at 6,000-6,200 ft, about half a mile, to the Pinnacle-Castle col. Scramble onto the south rib, traverse class 3 onto the east flank, climb the crack-chimney to a notch beside a rock horn, then scramble the exposed crest north to the true summit."
+   }
+  ],
+  "removed": [
+   "Snow Lake Camp"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_chikamin_peak_southeast_slopes",
+  "waypoints": [
+   {
+    "lat": 47.4278,
+    "lng": -121.4135,
+    "elev": 3021,
+    "name": "PCT North Trailhead",
+    "note": "Large paved lot off I-90 Exit 52; Northwest Forest Pass or interagency pass and a free self-issue Alpine Lakes Wilderness permit are required at the kiosk.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From I-90 Exit 52 (Snoqualmie Pass West), head north under the freeway onto Alpental Road and take the first right after about 0.1 mile, signed for a parking pass; the main Pacific Crest Trail North trailhead lot is to the right where the road splits. A Northwest Forest Pass or interagency pass is required to park, and a free self-issued Alpine Lakes Wilderness permit is filled out at the kiosk."
+   },
+   {
+    "lat": 47.449086,
+    "lng": -121.299016,
+    "elev": 4700,
+    "name": "Park Lakes basin",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.451796,
+    "lng": -121.378716,
+    "elev": 5440,
+    "name": "Kendall Katwalk",
+    "note": "150-yard ledge blasted into a cliff face on Kendall Peak's north ridge; exposed drop below the trail, use caution if icy or snow-covered.",
+    "type": "Hazard",
+    "distMi": 6.6,
+    "directions": "Head north on the PCT (Trail #2000). The trail switchbacks up through timber and old avalanche paths, then contours in beneath Kendall Peak's cliffs to the cut. This is the only sustained climbing on the approach, and there is no dependable water on it late in the season, so carry what you need from the car."
+   },
+   {
+    "lat": 47.456471,
+    "lng": -121.37233,
+    "elev": 5300,
+    "name": "Ridge Lake / Gravel Lake saddle camps",
+    "note": "Established campsites on the saddle just past the Katwalk; camp only at existing sites (avoid heather) — last reliable camp before the long, mostly waterless traverse under Four Brothers.",
+    "type": "Campsite",
+    "distMi": 7.9,
+    "directions": "A little over a mile beyond the Katwalk, with the trail dropping slightly onto the saddle. Take water here whether or not you stop: from this point the PCT contours for miles beneath Alaska and Huckleberry Mountains with nothing reliable for miles."
+   },
+   {
+    "lat": 47.470712,
+    "lng": -121.314219,
+    "elev": 5519,
+    "name": "Gully turnoff, ~1/3 mi before Chikamin Pass",
+    "note": "Leave the PCT here, where it dips into the trees around 5,500 ft below the south face, and climb steep grassy slopes into a broad gully on the peak's southeast/southwest flank; the correct gully is easy to miss in poor visibility.",
+    "type": "Junction",
+    "distMi": 13.5,
+    "directions": "Continue north on the PCT past the Alaska Lake and Joe Lake junctions, along rolling rocky trail beneath Alaska and Huckleberry Mountains, then over the Huckleberry-Chikamin saddle at nearly 6,000 ft. Descend the far side beneath Chikamin's south face and leave the trail where it bottoms out in the trees around 5,500 ft, short of Chikamin Pass. Carry on to the pass itself before turning uphill and you end up under the Four Brothers, a line of cliffy towers that force technical ground."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 6500,
+    "name": "Southeast-slope grass gully",
+    "note": "Steep, slippery grass with little for footing, worse on the descent; stay climber's-left of the cliffy Four Brothers formation to avoid getting cliffed out.",
+    "type": "Hazard",
+    "distMi": 14,
+    "directions": "Leave the trail and climb steep grass and heather benches, sandstone slabs and blocky rock into the broadening gully system that leads onto the crest of Chikamin Ridge. It is Class 2 low down, stepping up to sustained Class 3 as the gully narrows, and the upper slots are loose scree and dirt — keep the party tight and move one at a time wherever rockfall could reach somebody below."
+   },
+   {
+    "lat": 47.47543,
+    "lng": -121.311006,
+    "elev": 6994,
+    "name": "Chikamin Peak",
+    "note": "True summit gained via a short Class 3 scramble up the final summit horn; broad 360-degree views over the Alpine Lakes Wilderness.",
+    "type": "Summit",
+    "distMi": 14.2,
+    "directions": "Follow the gully and ridge to the summit horn. The finish is a short chimney of about 10 ft, well protected at Class 3 with a low-Class-4 move on some lines, then roughly 75 ft of easy scrambling to the top. Reverse exactly what you climbed — improvised descents off the east ridge or toward Chikamin Lake lead into loose, unprotected Class 4 downclimbing."
+   }
+  ],
+  "removed": [
+   "Park Lakes basin"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_copper_peak_south_route",
+  "waypoints": [
+   {
+    "lat": 48.1993,
+    "lng": -120.7741,
+    "elev": 3228,
+    "name": "Holden Village / Holden Campground",
+    "note": "Reached via Lake Chelan ferry to Lucerne then the Holden Village shuttle up Railroad Creek Road; this is also where the Phelps Creek/Spider Gap trail-in route arrives.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "There is no road to this trailhead. Drive to Chelan or Field's Point Landing and take the passenger boat up Lake Chelan to Lucerne Landing, then ride the village shuttle up Railroad Creek Road. Boat and shuttle run limited schedules that are timed to each other, so both have to be booked in advance and the trip is planned around their departures rather than your hiking pace."
+   },
+   {
+    "lat": 48.1988,
+    "lng": -120.7733,
+    "elev": 3300,
+    "name": "Railroad Creek footbridge / Copper Creek trail start",
+    "note": "Cross Railroad Creek on the footbridge directly across from the SE corner of Holden Village and pick up the Copper Creek (Copper Basin) trail above the old mine tailings pile.",
+    "type": "Junction",
+    "distMi": 0.5,
+    "directions": "From the village, walk the old mine road and Railroad Creek Trail roughly half a mile east to a large tailings pile at about 3,320 ft, where the Copper Creek Trail branches off on the far side of the creek. The footbridge is the normal crossing; if it is out, this becomes a ford, and it runs highest and fastest during early-season melt."
+   },
+   {
+    "lat": 48.200402,
+    "lng": -120.79099,
+    "elev": 3300,
+    "name": "Holden Ballpark Campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.19395482,
+    "lng": -120.77943780000001,
+    "elev": 4200,
+    "name": "Burned lodgepole forest / steep switchbacks",
+    "note": "Trail climbs steeply through fire-damaged lodgepole forest with loose footing before breaking into open meadows; currently listed as temporarily closed for Holden Mine remediation, confirm status before going.",
+    "type": "Hazard",
+    "distMi": 1.5,
+    "directions": "Above the tailings the boot trail turns steep at once, climbing about 0.7 mile of open hillside before it drops into the Copper Creek drainage. Footing is loose in the burned timber and the tread is unmaintained, so this stretch is slower than its half-mile of map distance suggests."
+   },
+   {
+    "lat": 48.18668705,
+    "lng": -120.7886445,
+    "elev": 5600,
+    "name": "Copper Creek basin camp",
+    "note": "Flat, established camping area in a subalpine bowl ringed by rocky peaks; good water from Copper Creek; last reliable camp before the glacier approach.",
+    "type": "Campsite",
+    "distMi": 3,
+    "directions": "Once into the drainage the path parallels Copper Creek south for roughly three miles of steady climbing to an open bench at about 5,600 ft. Maps show maintained tread ending near 4,750 ft, but a boot path continues past that point toward the Copper-Entiat divide, so do not read the end of the mapped trail as a wrong turn."
+   },
+   {
+    "lat": 48.18184187,
+    "lng": -120.79478230000001,
+    "elev": 6800,
+    "name": "Upper basin / Southeast Glacier toe",
+    "note": "Leave the trail here, cross the creek westward and climb into the upper basin that drains the Southeast Glacier remnant.",
+    "type": "Junction",
+    "distMi": 4,
+    "directions": "Leave the trail at camp, ford Copper Creek to its west side, and climb west into the upper basin on talus and slabs, following the outlet stream that drains the glacier remnant on the peak's east face. This is the second of the route's two creek crossings and the one most likely to be pushy in early season."
+   },
+   {
+    "lat": 48.178450244,
+    "lng": -120.79907876,
+    "elev": 7800,
+    "name": "Southeast Glacier ascent",
+    "note": "Direct climb up the glacier remnant; crevasses are minimal on this shrunken glacier but should still be checked and avoided, especially late season.",
+    "type": "Hazard",
+    "distMi": 4.7,
+    "directions": "From the basin head up the glacier remnant directly toward the peak. It is a fraction of its mapped size and crevasses are usually minor and easily walked around, but assess it fresh each season and rope up: late summer is when the openings and the moats along the rock margins show themselves."
+   },
+   {
+    "lat": 48.176512172,
+    "lng": -120.80153388,
+    "elev": 8500,
+    "name": "Ridge notch / Class 3-4 gully",
+    "note": "Several notches breach the spur ridge on the glacier's north side; several require Class 5 climbing, so take the correct notch reached by a loose Class 3-4 gully, then a short steep snowfield (crampons often needed) to gain the upper Northeast Ridge.",
+    "type": "Hazard",
+    "distMi": 5.1,
+    "directions": "Near the top of the glacier, look to climber's right (the north side) for the gully breaching the spur ridge. Several notches cut that ridge and most of them are Class 5 from below; the one you want is the highest notch you can reach easily, gained by a loose Class 3-4 gully. Picking it is the routefinding crux of the day, so scope the whole ridge from lower on the glacier while you can still see all of it."
+   },
+   {
+    "lat": 48.17484,
+    "lng": -120.80342,
+    "elev": 8965,
+    "name": "Copper Peak",
+    "note": "True summit; from the notch, scramble mostly Class 3 up the upper Northeast Ridge to the top, with a short exposed Class 4 step near the notch on descent.",
+    "type": "Summit",
+    "distMi": 5.5,
+    "directions": "At the notch turn left and traverse a short, steep snowfield — roughly a hundred feet of exposed side-hilling that usually wants crampons and is worth a belay if the surface has gone hard. Once on the crest, follow blocky Class 3 up the upper Northeast Ridge to the top. The one short Class 4 step just above the notch is airy and feels harder downclimbing, which is why some parties leave a hand line on it."
+   }
+  ],
+  "removed": [
+   "Holden Ballpark Campground",
+   "Copper Creek basin camp",
+   "Upper basin / Southeast Glacier toe"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_corteo_peak_southwest_ridge",
+  "waypoints": [
+   {
+    "lat": 48.51622,
+    "lng": -120.7354,
+    "elev": 4855,
+    "name": "Rainy Pass / Lake Ann–Maple Pass Trailhead (Trail #740)",
+    "note": "South side of SR 20 at Rainy Pass, ~40-car lot with privy; Northwest Forest Pass required to park.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive SR-20 to Rainy Pass, about 52 miles east of Marblemount, and turn into the paved lot on the south side of the highway where the PCT crosses. Start on the Lake Ann/Maple Pass trail, which is well graded and heavily used the whole way to the pass."
+   },
+   {
+    "lat": 48.519444,
+    "lng": -120.733889,
+    "elev": 4860,
+    "name": "Rainy Pass trailhead lots, and the quarter-mile camping closures",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.515038,
+    "lng": -120.749524,
+    "elev": 5475,
+    "name": "Lake Ann Trail junction",
+    "note": "Trail forks here — Lake Ann is 0.3 mi east while the Heather–Maple Pass Trail keeps climbing north/west toward Heather Pass.",
+    "type": "Junction",
+    "distMi": 1.25,
+    "directions": "A bit over a mile of gentle forest climbing brings you to the fork. Stay right on the Heather-Maple Pass trail; the left branch is the short spur down to the lake, which is worth the detour only because it is the last reliable on-trail water — fill here."
+   },
+   {
+    "lat": 48.5078,
+    "lng": -120.756944,
+    "elev": 5476,
+    "name": "Lake Ann",
+    "type": "Water",
+    "distMi": 1.6
+   },
+   {
+    "lat": 48.5093,
+    "lng": -120.76288,
+    "elev": 6080,
+    "name": "Heather Pass",
+    "note": "High point of the maintained trail; leave the trail here and drop west off-trail toward Lewis Lake — can hold snow into July.",
+    "type": "Junction",
+    "distMi": 2.25,
+    "directions": "About another mile of switchbacks through open heather meadow above the Lake Ann basin. This stretch faces north and holds snow later than the trail below it, so an ice axe earns its weight in June and early July when the tread disappears under snowfields."
+   },
+   {
+    "lat": 48.513576,
+    "lng": -120.784168,
+    "elev": 5707,
+    "name": "Lewis Lake larch bench",
+    "note": "Established camp on the larch bench above the lake's south shore; reliable water, but goats here are salt-habituated and bold around packs.",
+    "type": "Campsite",
+    "distMi": 4.5,
+    "directions": "Leave the maintained trail at the pass and drop west off the far side on talus and lingering snow, then work around the south side of Lewis Lake to the larch bench above the shore. There is no maintained tread here, but a boot path is usually visible."
+   },
+   {
+    "lat": 48.51167,
+    "lng": -120.79722,
+    "elev": 6400,
+    "name": "Lewis Glacier / east moraine crossing",
+    "note": "Crampon up snow/glacier remnants on Corteo's north flank to the glacier's east lateral moraine; the glacier is retreating fast and late-season crevasse/moat gaps can open.",
+    "type": "Hazard",
+    "distMi": 5.3,
+    "directions": "From the bench continue west across talus and snow, picking up the boot path onto the crest of the glacier's east lateral moraine near 6,400 ft. Early season this is a clean snow slope; by late summer expect bare ice, more exposed rock than the older descriptions imply, and moats where the snow has pulled back from the moraine."
+   },
+   {
+    "lat": 48.508796,
+    "lng": -120.793718,
+    "elev": 7500,
+    "name": "~7,500 ft notch atop the moraine",
+    "note": "Gain the ridge crest here and traverse west toward a second notch; narrow, sand-covered ledges with exposure on this stretch.",
+    "type": "Junction",
+    "distMi": 5.7,
+    "directions": "Follow the moraine crest onto the snow and climb southeast, bearing left near the top to reach the notch on the ridge at about 7,500 ft. This is the decision point of the route: bearing right instead of left leads onto narrow, sand-covered ledges with severe exposure and a steep, constricted snow gully above — a substantially harder line that parties have ended up on by mistake."
+   },
+   {
+    "lat": 48.506641,
+    "lng": -120.791091,
+    "elev": 7200,
+    "name": "Second notch / cirque downclimb",
+    "note": "Downclimb from the second notch into Corteo's west-facing cirque below the Southwest Ridge; loose rock underfoot, stay alert for parties below.",
+    "type": "Hazard",
+    "distMi": 6,
+    "directions": "From the first notch follow the ridge crest west to a second notch, then downclimb roughly 400 ft of dirt or snow into the cirque under the peak's west face. The ground is loose enough that anything dislodged runs the full length of the downclimb, so space the party out or move one at a time."
+   },
+   {
+    "lat": 48.50446,
+    "lng": -120.78843,
+    "elev": 8107,
+    "name": "Corteo Peak summit",
+    "note": "True summit (8,107 ft) topped via Class 3-4 scrambling up the Southwest Ridge; views across Ragged Ridge to Black Peak and Buckner.",
+    "type": "Summit",
+    "distMi": 6.3,
+    "directions": "Cross the cirque and climb the southwest ridge to the top on blocky Class 3 with a few Class 4 moves and real exposure in places; some parties put the rope on for the last section. Fix the notch you came down in your mind before you start up — the descent reverses this line and the notch is easy to lose from above."
+   }
+  ],
+  "removed": [
+   "Lewis Lake larch bench",
+   "Lewis Glacier / east moraine crossing",
+   "~7,500 ft notch atop the moraine"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_denny_mountain_north_slopes",
+  "waypoints": [
+   {
+    "lat": 47.44542,
+    "lng": -121.42353,
+    "elev": 3100,
+    "name": "Alpental / Snow Lake Trailhead Parking Lot",
+    "note": "Northwest Forest Pass required; from the lot cross the bridge near the restrooms and head uphill under the Sessel chairlift on the climbers'/goat path.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Take I-90 Exit 52 and drive Alpental Road to the large lot at its end, roughly 3,100 ft. There is no signed trailhead or maintained trail for Denny itself — the route crosses the ski area base and follows climbers' and goat paths up the north-facing slopes."
+   },
+   {
+    "lat": 47.44426352340425,
+    "lng": -121.42661889361702,
+    "elev": 3450,
+    "name": "Base of Sessel Chairlift climbers' path",
+    "note": "Faint boot path marked with scattered pink/white/blue ribbons starts here; easy to lose in the overgrowth, so a GPS track is recommended.",
+    "type": "Junction",
+    "distMi": 0.4,
+    "directions": "Cross the bridge near the restrooms and head straight uphill under the chairline on the ski runs. The path is a boot track rather than tread, and route-finding rather than terrain is what stops parties down here."
+   },
+   {
+    "lat": 47.4422746893617,
+    "lng": -121.4329519574468,
+    "elev": 4200,
+    "name": "Upper meadows below Edelweiss Bowl",
+    "note": "Two steep open meadows climbed nearly straight up before the terrain steepens into rock.",
+    "type": "Junction",
+    "distMi": 1.1,
+    "directions": "Follow the boot track up through timber and brush. In summer expect stretches of slide alder, small hemlocks and huckleberry well over head height, loose scree underfoot, and flagging that starts and stops without reliably marking the line. The route goes nearly straight up rather than contouring."
+   },
+   {
+    "lat": 47.44085409361702,
+    "lng": -121.43747557446808,
+    "elev": 4700,
+    "name": "Edelweiss Bowl boulder field",
+    "note": "Meadow gives way to a rocky bowl beneath the old Edelweiss chairline; boulder-hop up the bowl toward the ridge saddle.",
+    "type": "Junction",
+    "distMi": 1.6,
+    "directions": "Above the second meadow the ground turns rocky beneath the old Edelweiss chairline. In a lingering snowpack parties climb the International ski runs on firm snow instead, with axe and crampons, converging at the top of the old lift station."
+   },
+   {
+    "lat": 47.43971761702127,
+    "lng": -121.4410944680851,
+    "elev": 5300,
+    "name": "Saddle atop Edelweiss Bowl",
+    "note": "Top out on the saddle and turn left (south) along the ridge toward Denny's summit block.",
+    "type": "Junction",
+    "distMi": 2,
+    "directions": "Boulder-hop up the bowl on the most stable line you can pick out; the top of the bowl is the saddle, roughly where the old chairline unloaded."
+   },
+   {
+    "lat": 47.4391493787234,
+    "lng": -121.44290391489362,
+    "elev": 5500,
+    "name": "Summit block chimney / exposed ledge",
+    "note": "Steep class 3 finish - either a vertical chimney or an exposed ledge traverse around a tree - loose rock and real exposure on the final scramble.",
+    "type": "Hazard",
+    "distMi": 2.2,
+    "directions": "From the saddle the open ramp toward the summit horn runs a couple hundred feet, changing from scree and heather into broken rock. Keep the party spread out — everything on this stretch is loose."
+   },
+   {
+    "lat": 47.439074,
+    "lng": -121.44408,
+    "elev": 5614,
+    "name": "Denny Mountain Summit",
+    "note": "Tight, rocky high point with room for only a few people; views across Alpental bowl to Snoqualmie Pass and the Alpine Lakes Wilderness.",
+    "type": "Summit",
+    "distMi": 2.35,
+    "directions": "Both finishes go. The chimney is about eight feet and stiff enough that packs often come off; the ledge line instead ducks behind the tree on the left and traverses around to a short final scramble. A cable handline is in place along that ledge and the slab above it — treat it as balance, not as an anchor. The ledge is down-sloping and often slick, so it is the option that punishes wet rock."
+   }
+  ],
+  "removed": [
+   "Edelweiss Bowl boulder field"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_fortress_mountain_southwest_face",
+  "waypoints": [
+   {
+    "lat": 48.071966,
+    "lng": -120.84999,
+    "elev": 2800,
+    "name": "Trinity Trailhead",
+    "type": "Trailhead",
+    "distMi": 0,
+    "elevFt": 2800,
+    "directions": "From US-2 at Coles Corner, take SR-207 north, turn right onto Chiwawa Loop Road, then left onto Chiwawa River Road (FR 6200). Follow it about 22 miles, the last stretch on rough gravel, and keep left at the final junction where the Phelps Creek road climbs right, to the Trinity Trailhead at the road end at about 2,800 ft. A Northwest Forest Pass and a free self-issued Glacier Peak Wilderness permit are required."
+   },
+   {
+    "lat": 48.144,
+    "lng": -120.9629,
+    "elev": 5800,
+    "name": "Buck Creek Pass",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.159764,
+    "lng": -120.933182,
+    "elev": 8679,
+    "name": "Fortress Mountain summit",
+    "type": "Summit",
+    "distMi": 11,
+    "elevFt": 8679,
+    "directions": "Follow Buck Creek Trail #1513 about 9 to 9.5 miles, through forest and an old avalanche debris field near 4,500 ft. At about 5,800 ft an unmarked way-trail bears right; take it to Pass No Pass (about 6,400 ft) and the benches beyond, where the face comes into view. Climb grass and scree into Class 2-3 talus and slab, staying right of the loose central gully on slabbier rock or following the south ridge, to the talus summit."
+   }
+  ],
+  "removed": [
+   "Buck Creek Pass"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_gothic_peak_standard",
+  "waypoints": [
+   {
+    "lat": 48.0269,
+    "lng": -121.4438,
+    "elev": 2360,
+    "name": "Barlow Pass Trailhead",
+    "note": "Road walk to Weden Creek/Gothic Basin trail #724 start.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Granite Falls, drive the Mountain Loop Highway east past the Verlot Public Service Center and continue 19.3 miles beyond it to Barlow Pass, where the pavement ends, and park at the Barlow Pass Trailhead at about 2,360 ft. A Northwest Forest Pass or day fee is required to park."
+   },
+   {
+    "lat": 47.9839244,
+    "lng": -121.467156,
+    "elev": 5220,
+    "name": "Foggy Lake",
+    "type": "Junction",
+    "distMi": null,
+    "elevFt": 5220,
+    "directions": "Walk past the gate and follow the closed Monte Cristo road about a mile, then fork right into the forest onto the Weden Creek (Gothic Basin) Trail #724. Ford Weden Creek, climb the steep root-and-rock switchbacks out of the timber into Gothic Basin, then continue up slabs and talus to the saddle above Foggy Lake and drop down to the lake."
+   },
+   {
+    "lat": 47.983924,
+    "lng": -121.467156,
+    "elev": 5220,
+    "name": "Foggy Lake, Gothic Basin",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.987406,
+    "lng": -121.472883,
+    "elev": 5510,
+    "name": "Weeden Creek crossing",
+    "type": "Water"
+   },
+   {
+    "lat": 47.983615,
+    "lng": -121.476675,
+    "elev": 6213.5,
+    "name": "Gothic Peak Summit",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 6213.5,
+    "directions": "From the lake's outlet, follow the cairned climber's path up Gothic's southeast ridge, staying in the scree climber's right of the crest, past a small tarn at the foot of a snowfield and up broken rock to the base of the summit block. Cut left onto a narrow downsloping ledge and switchback back right to the block for the final short class 3 scramble; exposed class 4 rock further left is off route."
+   }
+  ],
+  "removed": [
+   "Weeden Creek crossing"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_gunn_peak_southeast_route",
+  "waypoints": [
+   {
+    "lat": 47.729002,
+    "lng": -121.408173,
+    "elev": 880,
+    "name": "Money Creek Campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.7923,
+    "lng": -121.4592,
+    "elev": 2300,
+    "name": "Barclay Lake Trailhead",
+    "note": "Self-issue day-use fee ($5) or Northwest Forest Pass at the kiosk; vault toilet on site, no potable water; walk back down the access road ~0.25 mi to find the old forest road turnoff.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Leave US 2 at Baring and follow FS Road 6024 to its end at the Barclay Lake trailhead. A Northwest Forest Pass is required here, or pay the $5 self-issue day-use fee at the kiosk. There is a vault toilet at the lot but no potable water, so arrive with what you need. Note that this route does not start on the Barclay Lake trail — you walk back down the access road about a quarter mile to an old gated spur road, and parties who already know the line often park at that spur start rather than driving on to the main lot."
+   },
+   {
+    "lat": 47.797424,
+    "lng": -121.460837,
+    "elev": 2180,
+    "name": "Barclay Creek log jam crossing",
+    "note": "Cross the first log jam, then immediately turn left and follow the south shore of the smaller creek branch on a flagged path for ~50 yards rather than crossing the tempting second log jam, which leads to a trail that fades out.",
+    "type": "Water",
+    "distMi": 0.3
+   },
+   {
+    "lat": 47.808025,
+    "lng": -121.451837,
+    "elev": 4400,
+    "name": "Cliff-band brush weakness (leaves couloir line)",
+    "note": "Around 3,800-4,400 ft the climbers' path bends right off the rock face and pushes up a brushy weakness in the cliff band into ferns, alders, then huckleberry-heather meadows dotted with light gray rock.",
+    "type": "Junction",
+    "distMi": 1.5
+   },
+   {
+    "lat": 47.81195,
+    "lng": -121.447844,
+    "elev": 5100,
+    "name": "Ramp/chockstone crux",
+    "note": "A short (~10 ft) Class 3-4 ramp past a cliff band; the gully line has a chockstone move nearing low Class 5, the climbers'-right alternative avoids it but feels more exposed.",
+    "type": "Hazard",
+    "distMi": 2
+   },
+   {
+    "lat": 47.81547,
+    "lng": -121.446635,
+    "elev": 5800,
+    "name": "The notch",
+    "note": "Boulder-hop up from the hidden bench to an opening on the left revealing a notch to hop through onto the upper south face; this is the key navigational landmark referenced on both ascent and descent.",
+    "type": "Junction",
+    "distMi": 2.45
+   },
+   {
+    "lat": 47.816299,
+    "lng": -121.445481,
+    "elev": 6050,
+    "name": "Exposed upper south face traverse",
+    "note": "Cross two remnant snowpatches and an exposed heather/rock ledge below a smooth granite wall with a steep drop-off; parties report using a handline here and carrying an axe into early July.",
+    "type": "Hazard",
+    "distMi": 2.62
+   },
+   {
+    "lat": 47.8162174,
+    "lng": -121.4473274,
+    "elev": 6238,
+    "name": "Gunn Peak summit",
+    "note": "Final Class 3 boulder scramble to the true summit; sweeping views over the Wild Sky Wilderness toward Monte Cristo and the Skykomish valley.",
+    "type": "Summit",
+    "distMi": null
+   }
+  ],
+  "removed": [
+   "Money Creek Campground"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_ives_peak_r1",
+  "waypoints": [
+   {
+    "lat": 46.465202,
+    "lng": -121.531786,
+    "elev": 4500,
+    "name": "Chambers Lake Campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 46.4642,
+    "lng": -121.519,
+    "elev": 4650,
+    "name": "Snowgrass Flat Trailhead (Trail #96)",
+    "note": "Self-issue wilderness permit at the kiosk (no fee); Northwest Forest Pass or National Park Pass required to park, with an overflow lot at nearby Berry Patch Trailhead.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Packwood, drive US 12 west about 2.7 miles and turn left onto Forest Road 21. Follow it about 13 miles of gravel, bear left onto FR 2150, and in under 3 miles turn right on spur 405 to the Snowgrass Trailhead loop lot at about 4,650 ft. A Northwest Forest Pass or interagency pass is required to park, and a free self-issued wilderness permit is filled out at the kiosk."
+   },
+   {
+    "lat": 46.48135092682927,
+    "lng": -121.4945483902439,
+    "elev": 4630,
+    "name": "Goat Creek crossing",
+    "note": "Bridge crossing of Goat Creek on the Snowgrass Trail in forest cover; a reliable water source about 2 miles in.",
+    "type": "Water",
+    "distMi": 2,
+    "directions": "Follow Snowgrass Trail #96, staying right where the connector to Berry Patch Trailhead leaves at 0.1 mile, through open forest for just under 2 miles; the trail dips slightly to a sturdy bridge over Goat Creek."
+   },
+   {
+    "lat": 46.49462,
+    "lng": -121.47208,
+    "elev": 5920,
+    "name": "Lower Snowgrass Flat / Lily Basin Trail (#86) junction",
+    "note": "The lower edge of Snowgrass Flat, which is closed to camping; a spring at the head of Snowgrass Creek (about a quarter mile off-trail) is the last dependable water before the ridge.",
+    "type": "Campsite",
+    "distMi": 4.1,
+    "directions": "Continue through a cedar swamp, then climb about 1,300 ft over the next 2 miles, ignoring the bypass trail that leaves on the right at about 3.5 miles, to the Lily Basin Trail #86 junction at the lower edge of Snowgrass Flat."
+   },
+   {
+    "lat": 46.498589,
+    "lng": -121.464131,
+    "elev": 6400,
+    "name": "Pacific Crest Trail junction",
+    "note": "Snowgrass Trail meets the PCT; head north toward Old Snowy Mountain to reach the Ives approach ridge.",
+    "type": "Junction",
+    "distMi": 5,
+    "directions": "Stay on Trail #96 up through Snowgrass Flat, climbing about 500 ft in under a mile, to its junction with the Pacific Crest Trail."
+   },
+   {
+    "lat": 46.50216675172413,
+    "lng": -121.45223446206896,
+    "elev": 7250,
+    "name": "Old Snowy - Ives col",
+    "note": "Saddle between Old Snowy Mountain and Ives Peak where the north ridge route onto Ives begins; also the top of the Class 1-2 northwest ridge used on the descent.",
+    "type": "Junction",
+    "distMi": 6.3,
+    "directions": "Turn north on the PCT and follow it to about 6,700 ft, then leave the trail and head northeast up loose talus and scree, with no tread and only occasional cairns, to the low col between Old Snowy Mountain and Ives Peak at about 7,250 ft. Snow commonly lingers on these slopes and in the col into July."
+   },
+   {
+    "lat": 46.50267717931034,
+    "lng": -121.4492090551724,
+    "elev": 7800,
+    "name": "Southwest face ramp traverse",
+    "note": "Drop off the ridge crest onto a loose ramp and traverse roughly 40 ft climber's right below the summit cliff; exposed Class 3 terrain, loose underfoot.",
+    "type": "Hazard",
+    "distMi": 6.7,
+    "directions": "Follow the ridge crest, or a line just south of it, over a rounded intermediate bump to the base of the summit block. Take the boot path up scree to the notch between two rock outcrops, then downclimb slightly below the short cliff band and traverse the narrow, exposed ledge onto the loose ramp of the south face."
+   },
+   {
+    "lat": 46.50278,
+    "lng": -121.44757,
+    "elev": 7920,
+    "name": "Ives Peak summit",
+    "note": "Broad rocky true summit (7,920+ ft) with views of Mt. Adams, Mt. Rainier, and the McCall Glacier on the northeast face.",
+    "type": "Summit",
+    "distMi": 7,
+    "directions": "Scramble about 40 ft to climber's right on loose, blocky rock, then up easy ground to the summit."
+   }
+  ],
+  "removed": [
+   "Chambers Lake Campground"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_katsuk_peak_gully",
+  "waypoints": [
+   {
+    "lat": 48.5879,
+    "lng": -120.8029,
+    "elev": 3700,
+    "name": "Easy Pass Trailhead",
+    "note": "Self-issue Northwest Forest Pass kiosk at the lot; NPS backcountry permit required for any overnight camping past the pass, and no potable water here.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Marblemount, drive SR-20 (North Cascades Highway) east about 45 miles and turn right between mileposts 151 and 152 onto the short spur signed for Easy Pass, ending at a lot for about 10 cars. A Northwest Forest Pass or America the Beautiful pass is required (self-issue at the kiosk). The highway closes in winter, so the trailhead is reachable only once it opens for the season."
+   },
+   {
+    "lat": 48.586803,
+    "lng": -120.804999,
+    "elev": 3660,
+    "name": "Granite Creek footlog crossing",
+    "note": "Trail crosses Granite Creek on a footlog roughly 300 yards from the trailhead, the last reliable low-elevation water before the climb to the pass.",
+    "type": "Water",
+    "distMi": 0.17,
+    "directions": "Barely five minutes of level walking from the lot; the climbing does not begin until the far bank."
+   },
+   {
+    "lat": 48.57152,
+    "lng": -120.84178,
+    "elev": 6550,
+    "name": "Easy Pass",
+    "note": "Maintained trail tops out here; leave it before it drops toward Fisher Creek and sidehill south below Ragged Ridge at ~6,600-6,700 ft toward the Mesahchie/Katsuk basins.",
+    "type": "Junction",
+    "distMi": 3.5,
+    "directions": "From the far bank the trail climbs steadily for about three and a half miles and 2,900 ft — roughly two miles of hemlock and silver fir, then open avalanche meadows with three crossings of Easy Pass Creek before the final pitch to the notch. The upper section holds steep snow well into July and is worth an ice axe in early season. Figure two to three hours."
+   },
+   {
+    "lat": 48.57468,
+    "lng": -120.861902,
+    "elev": 6650,
+    "name": "Waterfall scree crossing",
+    "note": "Sidehill traverse is interrupted by a waterfall requiring a steep, loose 200-ft scree descent to get around/across it.",
+    "type": "Hazard",
+    "distMi": 4.5,
+    "directions": "Drop over the far side toward Fisher Creek only as far as the end of the first switchback, where a faint climbers' path breaks off onto the ridge; it is unmarked and is the most commonly missed turn on the whole approach, and if you cannot find it, head for the ridge anyway. From there sidehill west across scree, talus, grass and blocky steps at around 6,600-6,800 ft. Take the waterfall low, on the easier bench a couple of hundred feet below the line you arrive on, rather than trying to force it at height."
+   },
+   {
+    "lat": 48.575936,
+    "lng": -120.870902,
+    "elev": 6600,
+    "name": "Basin camp south of Mesahchie Peak",
+    "note": "Established camp in a small basin marked by a rocky knob, below Mesahchie Col, roughly 5 hours off-trail from the trailhead.",
+    "type": "Campsite",
+    "distMi": 5,
+    "directions": "Past the waterfall the traverse carries on west over more of the same loose sidehill into the basin, half a mile that eats far more time than the distance suggests. Flat ground is scarce, so take a site when you find one instead of pushing on for a better one."
+   },
+   {
+    "lat": 48.57669,
+    "lng": -120.876302,
+    "elev": 7400,
+    "name": "7,400-ft bench above camp",
+    "note": "Gain the bench via 800 ft of class 3-4 climbing up ribs/gullies above camp, then make a short ascending traverse to the small waterfall at the foot of the Southwest Gully.",
+    "type": "Junction",
+    "distMi": 5.3,
+    "directions": "Head west and up into the ribs and gullies directly above camp, picking the line by eye — there is no single correct one and the easiest way wanders. The rock is blocky and loose the whole way, so keep the party close and off each other's fall line."
+   },
+   {
+    "lat": 48.5784,
+    "lng": -120.88884,
+    "elev": 8683,
+    "name": "Katsuk Peak summit",
+    "note": "Double summit (west/east peaks within about a foot of elevation); final pitch is class 3 granite up a gully with running water to the ridge crest just west of the true summit, then the class 4 summit block.",
+    "type": "Summit",
+    "distMi": 6,
+    "directions": "From the bench, make a short ascending traverse to the small waterfall where the Southwest Gully begins and pass it on its left (west) side on loose scree. The gully trends left up toward the mushroom-shaped summit block; water runs in it low down, so expect wet rock and be careful where scree lies over slab. Anything knocked loose funnels straight onto whoever is below. Take the last 50 ft of the summit block slowly: the rock is loose and the north face drops away beneath it."
+   }
+  ],
+  "removed": [
+   "7,400-ft bench above camp"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_lundin_peak_west_ridge",
+  "waypoints": [
+   {
+    "lat": 47.4278,
+    "lng": -121.4135,
+    "elev": 3040,
+    "name": "PCT North (Snoqualmie Pass) Trailhead",
+    "note": "I-90 Exit 52 dirt-road trailhead; Northwest Forest Pass for parking plus a free self-issue Alpine Lakes Wilderness permit at the kiosk.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Take I-90 to Exit 52 and follow Alpental Road, a dirt road, to the PCT North / Commonwealth Basin trailhead at about 3,000 ft. A Northwest Forest Pass is required for parking, and there's a free self-issue Alpine Lakes Wilderness permit to fill out at the trailhead kiosk."
+   },
+   {
+    "lat": 47.439598,
+    "lng": -121.397241,
+    "elev": 3600,
+    "name": "Commonwealth Basin Trail junction",
+    "note": "Signed fork where the route leaves the PCT and drops left onto Commonwealth Basin Trail #1033 into the basin.",
+    "type": "Junction",
+    "distMi": 2.5,
+    "directions": "From the trailhead follow the Pacific Crest Trail northbound. It climbs at a gradual grade across forested slopes for about two and a half miles to the signed fork at the north end of the basin, where the old Commonwealth Basin trail drops away to the left. Turn off there and descend into the basin."
+   },
+   {
+    "lat": 47.44843376470588,
+    "lng": -121.40578176470588,
+    "elev": 3800,
+    "name": "Commonwealth Creek crossing",
+    "note": "Rock-hop/ford Commonwealth Creek in the basin bottom; the one reliable water source before the high, dry ridge.",
+    "type": "Water",
+    "distMi": 3,
+    "directions": "The basin trail loses a little height and then runs up the valley beside Commonwealth Creek through old-growth forest. Rock-hop or ford the creek where the tread crosses it. Fill up here — this is the last dependable water, and there is none in Lundin Basin or anywhere on the ridge above."
+   },
+   {
+    "lat": 47.453936101960785,
+    "lng": -121.40372356862746,
+    "elev": 4200,
+    "name": "Red Pass contour (~4,200 ft)",
+    "note": "Contour below Red Pass rather than topping it; this is where the route breaks off northwest toward Lundin Basin instead of following the main Red Pass trail.",
+    "type": "Junction",
+    "distMi": 3.8,
+    "directions": "Keep climbing as the trail starts switchbacking up out of the basin toward Red Pass, but do not follow it to the pass. A few hundred feet above the first right-turning switchback, somewhere around 4,200 to 4,300 ft, leave the tread and cut left and west, making a descending traverse into the valley that opens toward Lundin's south face."
+   },
+   {
+    "lat": 47.4573750627451,
+    "lng": -121.40243719607844,
+    "elev": 4700,
+    "name": "Lundin Basin",
+    "note": "Open basin beneath Lundin's south face; cross northwest here aiming for the base of the south couloir.",
+    "type": "Junction",
+    "distMi": 4.3,
+    "directions": "Cross northwest through the basin beneath Red Mountain's south side, aiming for the foot of Lundin's steep south face. Once the snow has gone this is slow boulder-hopping and brushy route-finding, so allow noticeably more time for it late in the season than early."
+   },
+   {
+    "lat": 47.45943843921569,
+    "lng": -121.40166537254902,
+    "elev": 5000,
+    "name": "South couloir base",
+    "note": "Broad snow/scree couloir below the steep south face; ascend it to gain the west ridge saddle above (avoid when icy — no rope-up option below).",
+    "type": "Junction",
+    "distMi": 4.6,
+    "directions": "Head for the broad couloir splitting the south face and gain its base. Judge the conditions before starting up: early in the season it is a snow climb wanting an axe and crampons if it is firm, and it sluffs and runs wet under afternoon sun; later it is loose scree and talus. There is nowhere to belay inside it, so the whole party has to be comfortable moving unroped on whatever it holds."
+   },
+   {
+    "lat": 47.461501815686276,
+    "lng": -121.40089354901961,
+    "elev": 5700,
+    "name": "West ridge saddle",
+    "note": "Obvious notch where the couloir tops out on the west ridge; from here the route follows exposed, blocky Class 4 terrain toward the summit block.",
+    "type": "Junction",
+    "distMi": 4.9,
+    "directions": "Climb the couloir the full way to where it tops out at the obvious notch on the ridge. Rope, harness and helmet go on here — the ground above is exposed Class 4 with a short low-fifth step — and this is the last flat ground for sorting a rack."
+   },
+   {
+    "lat": 47.46282,
+    "lng": -121.4004,
+    "elev": 6057,
+    "name": "Lundin Peak summit",
+    "note": "A short class 5.0 step gains the true summit, the westernmost of Lundin's three rock horns.",
+    "type": "Summit",
+    "distMi": 5.1,
+    "directions": "From the notch stay on the north side of the crest and contour up over large blocks and horns rather than forcing the crest itself, which is looser and dirtier. Higher up the line crosses onto exposed ledges on the south side for the last stretch, with a slabby depression of roughly a hundred feet as the technical crux and a short Class 5.0 step onto the true summit, the westernmost of the three horns. The moves stay easy but the exposure on that final section is serious and it is where this route's accidents have happened, so most parties belay it rather than solo on instinct."
+   },
+   {
+    "lat": 47.4561,
+    "lng": -121.395302,
+    "elev": 4857,
+    "name": "Red Pond",
+    "type": "Water",
+    "distMi": 2.4
+   }
+  ],
+  "removed": [],
+  "moved": [
+   "Commonwealth Creek crossing"
+  ]
+ },
+ {
+  "id": "wa_mount_ellinor_standard",
+  "waypoints": [
+   {
+    "lat": 47.492392,
+    "lng": -123.210246,
+    "elev": 920,
+    "name": "Big Creek Campground, Lake Cushman",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.5103014,
+    "lng": -123.2477182,
+    "elev": 3500,
+    "name": "Mount Ellinor Upper Trailhead (NFR 24)",
+    "type": "Trailhead",
+    "distMi": 0,
+    "elevFt": 3500,
+    "directions": "From US-101 at Hoodsport, take SR 119 (Lake Cushman Road) 9.3 miles to its end, turn right on FS Road 24 for 1.6 miles, then left on FS Road 2419 for 4.9 miles to the lower trailhead. Continue 1.7 miles farther and turn left on FS Road 2419-014 to the upper trailhead lot at its end, about 3,500 ft. A Northwest Forest Pass is required."
+   },
+   {
+    "lat": 47.50709873,
+    "lng": -123.2317182,
+    "elev": 2600,
+    "name": "Mount Ellinor Lower Trailhead",
+    "note": "The winter and spring start: from about December into May snow usually blocks the road at or just past this lot. No pass needed. Its trail joins the one from the upper lot near 3,900 ft.",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 47.521635,
+    "lng": -123.260675,
+    "elev": 5944,
+    "name": "Mount Ellinor summit",
+    "type": "Summit",
+    "distMi": 1.6,
+    "elevFt": 5944,
+    "distFrom": "track",
+    "directions": "Climb Trail #812's stacked switchbacks 0.3 mile to where the lower-trailhead trail joins at about 3,900 ft, then continue up the south ridge to the signed junction at timberline, about 4,500 ft. In summer take the trail left, switchbacking across rocky slopes and meadows through a notch to the summit; when snow fills it, most parties climb the chute to the right instead, with ice axe and traction."
+   }
+  ],
+  "removed": [
+   "Big Creek Campground, Lake Cushman"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_old_snowy_mountain_r1",
+  "waypoints": [
+   {
+    "lat": 46.465202,
+    "lng": -121.531786,
+    "elev": 4500,
+    "name": "Chambers Lake Campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 46.4644,
+    "lng": -121.5178,
+    "elev": 4600,
+    "name": "Snowgrass Flats Trailhead (#96)",
+    "note": "Trail 96 begins here on FR 2150; Northwest Forest Pass required and self-issue Goat Rocks Wilderness permit at the trailhead kiosk.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "The trailhead sits at the end of Forest Road 2150, at about 4,600 feet, where the Snowgrass Flat Trail (#96) begins. A Northwest Forest Pass is required, and a free self-issue Goat Rocks Wilderness permit is available at the trailhead kiosk. The access road has taken washout damage in past winters, so confirm current conditions before driving in."
+   },
+   {
+    "lat": 46.466781,
+    "lng": -121.527762,
+    "name": "Berry Patch Trailhead",
+    "note": "Overflow parking for the route, about half a mile west of the Snowgrass Flats lot on FR 2150 near Chambers Lake. Trail 96 itself starts here and meets the route about 0.6 mile in. A Northwest Forest Pass is needed to park.",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 46.481292,
+    "lng": -121.495331,
+    "elev": 4563,
+    "name": "Goat Creek crossing",
+    "type": "Water",
+    "distMi": 1.7
+   },
+   {
+    "lat": 46.488888,
+    "lng": -121.472739,
+    "elev": 5562,
+    "name": "Snowgrass Creek crossing",
+    "type": "Water",
+    "distMi": 3.7
+   },
+   {
+    "lat": 46.489239,
+    "lng": -121.476662,
+    "elev": 5575,
+    "name": "Trail 97 junction",
+    "note": "Trail 97, the bypass trail, forks right (east) here toward Cispus Basin; stay left on Trail 96, which continues up through the meadows to the PCT.",
+    "type": "Junction",
+    "distMi": 3.9,
+    "directions": "Follow Trail 96 up through forest, crossing Goat Creek on a footbridge at about 1.9 miles and passing the springs at the head of Snowgrass Creek, then ford Snowgrass Creek on logs and rocks. At about 3.9 miles the Bypass Trail 97 forks right toward Cispus Basin; stay left on Trail 96."
+   },
+   {
+    "lat": 46.4934549470503,
+    "lng": -121.47009769844419,
+    "elev": 5800,
+    "name": "Snowgrass Flats meadows",
+    "note": "Trail 96 opens into heather meadows and wildflower bogs with reliable creek water; camping is prohibited within Snowgrass Flat itself per Gifford Pinchot wilderness regulations (36 CFR 261.58(e)) — use designated sites above/below the flats instead. Trail 86 splits off to the left toward Goat Lake at the upper end, about 4.7 miles.",
+    "type": "Landmark",
+    "distMi": null,
+    "directions": "Stay on Trail 96 as it breaks out of the forest into the open heather meadows and wildflower bogs of Snowgrass Flat at about 5,800 ft."
+   },
+   {
+    "lat": 46.49865,
+    "lng": -121.46408,
+    "elev": 6399,
+    "name": "PCT junction",
+    "note": "Trail 96 tops out on the Pacific Crest Trail; turn north and climb a series of open benches with views of Mt. Adams and the Goat Rocks crest.",
+    "type": "Junction",
+    "distMi": 5.4,
+    "directions": "Continue up Trail 96 through the meadows, going straight past the Trail 86 junction (left, to Goat Lake), and climb in long open benches to meet the Pacific Crest Trail at about 6,400 ft."
+   },
+   {
+    "lat": 46.513694,
+    "lng": -121.462348,
+    "elev": 7190,
+    "name": "Old Snowy climbers'-path junction",
+    "note": "Unmarked junction where an unmaintained climbers' path leaves the PCT for Old Snowy; many parties stash trekking poles/packs here before the scramble.",
+    "type": "Junction",
+    "distMi": 7,
+    "directions": "Turn left (north) on the PCT and follow it about 1.6 to 1.8 miles across the rocky, increasingly exposed west flank of Old Snowy, where snow can linger into midsummer. Watch for the unmarked climbers' path, the first thing that turns uphill, branching right (east) toward a rocky saddle on the northwest ridge. If the PCT starts descending, you have passed it."
+   },
+   {
+    "lat": 46.51352,
+    "lng": -121.458623,
+    "elev": 7550,
+    "name": "Summit scree/talus scramble",
+    "note": "Final ~0.5 mi/350 ft leaves the tread for loose scree and talus with a short Class 3 hand-climbing section; watch for rockfall dislodged by climbers above and lingering steep snow into early summer.",
+    "type": "Hazard",
+    "distMi": 7.3,
+    "directions": "Take the climbers' path right off the PCT and switchback steeply uphill toward the northwest ridge until the tread gives way to loose scree and talus."
+   },
+   {
+    "lat": 46.51194,
+    "lng": -121.45389,
+    "elev": 7880,
+    "name": "Old Snowy Mountain",
+    "note": "True summit (7,880+ ft); panoramic views of Mt. Adams, Mt. Rainier, Mt. St. Helens and the McCall, Conrad and Meade Glaciers, with Packwood Glacier visible just below to the northwest.",
+    "type": "Summit",
+    "distMi": 7.6,
+    "directions": "Scramble the last few hundred feet over loose Class 2-3 rock and talus to the summit, staying out of the fall line of parties above."
+   }
+  ],
+  "removed": [],
+  "moved": [
+   "Snowgrass Flats meadows"
+  ]
+ },
+ {
+  "id": "wa_osceola_peak_scramble",
+  "waypoints": [
+   {
+    "lat": 48.7323,
+    "lng": -120.6683,
+    "elev": 6900,
+    "name": "Slate Pass / Buckskin Ridge Trailhead",
+    "note": "End of Harts Pass Road (FR-5400) near Slate Peak; self-issue Pasayten Wilderness permit at the kiosk, road typically open only July-Sept.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive Forest Road 5400 from Mazama up to Harts Pass, published at roughly 6,181-6,204 feet - trailers are prohibited past the 5400000/5400060 junction because the road is narrow and steep with few turnouts, and whether an ordinary car should attempt it is genuinely disputed, so judge it on the day. At the guard station turn right onto FR 5400-600; the Pacific Crest Trail trailhead is at the first switchback and Slate Pass, at about 6,900 feet, is at the second. Early in the season you may have to walk the last half mile or so if the road isn't yet clear, and the road itself typically doesn't open until early-to-mid July depending on snowpack. Self-issue a Pasayten Wilderness permit at the kiosk here."
+   },
+   {
+    "lat": 48.7697,
+    "lng": -120.6393,
+    "elev": 5280,
+    "name": "Middle Fork Pasayten (Robinson Creek) Trail junction",
+    "note": "Reached via Buckskin Ridge Trail (0.9 mi) then Whistler Cutoff Trail (3.1 mi), dropping ~1,900 ft off the pass before turning north down the Middle Fork Pasayten drainage.",
+    "type": "Junction",
+    "distMi": 4,
+    "directions": "This leg is all downhill: drop off the pass on the Buckskin Ridge tread, then swing onto the Whistler Cutoff for a well-graded cruise to the valley floor. The first pitch below the pass holds snow well into summer and some parties carry an axe for it. The Middle Fork is crossed unbridged, usually ankle to shin deep in normal summer flow, but it deserves respect during snowmelt or after heavy rain."
+   },
+   {
+    "lat": 48.803233,
+    "lng": -120.606433,
+    "name": "Eureka Creek Trail (#484) junction",
+    "note": "Leave the Middle Fork Pasayten Trail here and start climbing east up Eureka Creek toward Freds Lake; the way tread is brushy and blowdown-choked beyond this point.",
+    "type": "Junction",
+    "distMi": 10,
+    "directions": "Turn north and follow the Middle Fork Pasayten trail down the valley. Tread through here is generally good and brush-free, and it is the fastest walking of the trip. Watch for the signed turnoff, which is easy to stride past when the miles are going quickly."
+   },
+   {
+    "lat": 48.82287,
+    "lng": -120.59824,
+    "elev": 6507,
+    "name": "Freds Lake",
+    "note": "Larch-ringed lake with reliable water and informal camping, the usual overnight stop before pushing on to Freds Pass.",
+    "type": "Water",
+    "distMi": 12,
+    "directions": "Climb east up the Eureka Creek drainage. This is where the trip changes character: tread narrows, brush closes in and stepping over blowdown becomes routine, so expect the pace to drop noticeably. The grade is steady rather than steep, gaining roughly 1,200 ft to the lake basin."
+   },
+   {
+    "lat": 48.817206,
+    "lng": -120.592739,
+    "elev": 7110,
+    "name": "Freds Pass",
+    "note": "Trail contours Freds Lake's north shore then climbs the head of the basin to this saddle, the gateway into the upper Eureka Creek / Lake Doris basin.",
+    "type": "Junction",
+    "distMi": 12.5,
+    "directions": "Roughly 600 ft of climbing packed into half a mile, which makes this the steepest sustained trail section of the approach. The saddle is open and exposed with no water on it, so top off at the lake before starting up."
+   },
+   {
+    "lat": 48.82225,
+    "lng": -120.59164,
+    "elev": 6975,
+    "name": "Lake Doris",
+    "note": "Alpine lake basin serving as the standard base camp for Osceola's west slopes; the scramble route starts on the ridge north of the lake.",
+    "type": "Campsite",
+    "distMi": 13,
+    "directions": "Drop off the far side of the pass and contour down into the next basin, only a couple of hundred feet of loss over about half a mile. Snow can linger on this side early in the season. This is the last water and the standard camp, and everything above it is dry."
+   },
+   {
+    "lat": 48.825467,
+    "lng": -120.583323,
+    "elev": 7800,
+    "name": "Southwest talus/slab slope",
+    "note": "Loose, sharp talus mixed with slabs that get slick with wet lichen; stay on the faint use-trail through the least-bad line rather than the slabs.",
+    "type": "Hazard",
+    "distMi": 13.5,
+    "directions": "From the lake head northeast through open forest and onto the slope above, aiming for the southwest ridge rather than straight up the south-face boulder field. There is a faint use trail on the ridge and it is far better going than the slabs, which turn genuinely slick where lichen is wet. Figure about 800 ft of gain to reach this point."
+   },
+   {
+    "lat": 48.83066,
+    "lng": -120.57651,
+    "elev": 8584,
+    "name": "Osceola Peak",
+    "note": "True summit (8,587 ft); broad talus top with views to Mount Lago and Carru across upper Eureka Creek.",
+    "type": "Summit",
+    "distMi": 14,
+    "directions": "Continue up on big talus broken by short sections of scree, staying on the faint trail wherever it shows rather than drifting onto the slabs. It is Class 2 with occasional Class 3 steps and about another 800 ft of gain to the broad summit. Nothing here needs a rope, and the descent reverses the same line."
+   }
+  ],
+  "removed": [
+   "Eureka Creek Trail (#484) junction"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_preacher_mountain_scramble",
+  "waypoints": [
+   {
+    "lat": 47.547756,
+    "lng": -121.537086,
+    "elev": 1040,
+    "name": "Middle Fork Snoqualmie Trailhead",
+    "note": "Northwest Forest Pass or day-use fee required; cross the bridge over the Middle Fork Snoqualmie River and turn right (west) onto the Pratt Connector Trail.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive to the Middle Fork Snoqualmie Trailhead, the large lot at the end of FR 56, at about 1,040 ft. A Northwest Forest Pass or the day-use fee is required to park. This is a long car-to-car day with about 5,200 ft of gain, so most parties are pulling out of the lot around 5 a.m. to keep daylight in hand."
+   },
+   {
+    "lat": 47.553606,
+    "lng": -121.536715,
+    "elev": 1100,
+    "name": "Middle Fork Campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.539299,
+    "lng": -121.534929,
+    "elev": 1200,
+    "name": "Rainy Creek bridge / climbers' path split",
+    "note": "About a half mile along the Pratt Connector, cross the sturdy bridge over Rainy Creek, then peel off onto the unsigned, unmaintained Rainy Creek boot path that switchbacks away from the connector.",
+    "type": "Junction",
+    "distMi": 0.5
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 2200,
+    "name": "Rainy Creek",
+    "note": "The climbers' path hugs the creek's west bank for most of the ascent to the lake — treat as the last reliable water before the summit ridge.",
+    "type": "Water",
+    "distMi": 2
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 3200,
+    "name": "Blowdowns and talus on Rainy Creek path",
+    "note": "Unmaintained, often-faint boot path crosses several blowdowns and straight-up talus fields; easy to lose the tread in fog, dusk, or fresh snow.",
+    "type": "Hazard",
+    "distMi": 3
+   },
+   {
+    "lat": 47.510971,
+    "lng": -121.533323,
+    "elev": 3800,
+    "name": "Rainy Lake",
+    "note": "Lake basin sitting directly beneath Preacher Mountain's exposed rock face; last flat, established camping before the ridge scramble starts at the outlet.",
+    "type": "Campsite",
+    "distMi": 4.3
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 5200,
+    "name": "5,200 ft tarn / open bowl",
+    "note": "From the lake outlet climb the east-west ridge as it curves south to a small tarn in an open bowl; traverse the bowl's north side to gain the ridge leading toward the summit.",
+    "type": "Junction",
+    "distMi": 5
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 5800,
+    "name": "Saddle below the summit ridge",
+    "note": "Broad saddle with brush, talus, and a few cliff bands to work around; spring ascents have reported cornices overhanging the east side near here.",
+    "type": "Hazard",
+    "distMi": 5.3
+   },
+   {
+    "lat": 47.498693,
+    "lng": -121.519299,
+    "elev": 5924,
+    "name": "Preacher Mountain",
+    "note": "True summit reached via a short south ridge walk from the saddle; broad top with views of Rainier, Baker, and Glacier Peak.",
+    "type": "Summit",
+    "distMi": 5.5
+   }
+  ],
+  "removed": [
+   "Middle Fork Campground"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_summit_chief_mountain_south_route",
+  "waypoints": [
+   {
+    "lat": 47.4341,
+    "lng": -121.1869,
+    "elev": 2800,
+    "name": "Pete Lake Trailhead",
+    "note": "Self-issue wilderness permit required at the kiosk; Northwest Forest Pass or $5 day-use fee for parking (Cooper Lake Rd / FR-46).",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From I-90 Exit 80 (Roslyn/Salmon la Sac), turn north on Bullfrog Road for 2.8 miles through two traffic circles, then take SR 903 north through Roslyn and past Cle Elum Lake to the junction with Cooper Lake Road (FR 46), about 16.8 miles from I-90. Turn left on FR 46 for 4.7 miles, then right on FR 4616 for about a mile to the Pete Lake Trailhead. A Northwest Forest Pass and a free self-issued Alpine Lakes Wilderness permit are required."
+   },
+   {
+    "lat": 47.476562,
+    "lng": -121.252889,
+    "elev": 3064,
+    "name": "Lemah Creek crossing",
+    "type": "Water"
+   },
+   {
+    "lat": 47.48416,
+    "lng": -121.25932,
+    "elev": 3250,
+    "name": "PCT junction near Lemah Meadow",
+    "note": "The trail from Pete Lake meets the Pacific Crest Trail here at about 3,250 ft; turn right (north) onto it for the long switchbacks to the Vista Lakes. The Lemah Meadow shortcut leaves the PCT higher up, at a switchback corner near 4,000 ft.",
+    "type": "Junction",
+    "distMi": 5.6,
+    "directions": "Follow the Pete Lake Trail #1323 up the Cooper River on gentle, mostly flat forest tread about 4.5 miles to Pete Lake, then continue to a fork about five miles in and turn right. After about 0.6 mile, turn right again onto the Pacific Crest Trail."
+   },
+   {
+    "lat": 47.503572,
+    "lng": -121.237321,
+    "elev": 5318,
+    "name": "Cooper River crossing",
+    "type": "Water"
+   },
+   {
+    "lat": 47.502235,
+    "lng": -121.247111,
+    "elev": 5600,
+    "name": "Vista Lakes (upper lake)",
+    "note": "Established high camp at the upper Vista Lake tarn; warm swimming water and the standard bivy for a summit push.",
+    "type": "Campsite",
+    "distMi": 10.1,
+    "directions": "Climb the PCT north up its long series of switchbacks for about 4.5 miles to about 5,500 ft. The Vista Lakes tarns lie just east of the trail at that height; this is the last reliable water."
+   },
+   {
+    "lat": 47.5099,
+    "lng": -121.2576,
+    "elev": 5770,
+    "name": "Summit Chief Pass",
+    "note": "Climb easy terrain west of Vista Lakes over Pt. 5965, then drop to Summit Chief Pass and pick up the ridge running northwest toward the peak.",
+    "type": "Junction",
+    "distMi": 11.6,
+    "directions": "Leave the PCT and head cross-country west and north-west from the lakes over easy terrain on Vista Ridge, over Point 5965, then drop to Summit Chief Pass."
+   },
+   {
+    "lat": 47.518775,
+    "lng": -121.261856,
+    "elev": 6300,
+    "name": "Summit Chief Lake talus basin",
+    "note": "Lower talus basin by a snowfield below Summit Chief Lake; common spot to stash packs before the final climb.",
+    "type": "Water",
+    "distMi": 12.6,
+    "directions": "From the pass follow the ridge north-west, staying below the cliffs and gendarmes and west of Summit Chief Lake, across sloping slabs cut by slots and gullies into the talus basin south-east of the summit. Dropping to about 6,000 ft to take the scree avoids the worst of the slabs."
+   },
+   {
+    "lat": 47.521471,
+    "lng": -121.266001,
+    "elev": 7000,
+    "name": "Moat",
+    "note": "A moat here can be trip-ending after mid-July or in low-snow years; carry crampons for the steep gully beyond the notch, which is often icy in the morning.",
+    "type": "Hazard",
+    "distMi": 13.1,
+    "directions": "Climb steep hardpan, talus and the snowfield below the south-east face toward the point where the mountain steepens at about 7,000 ft and a moat forms. Avoid the first, left-most snow finger, which dead-ends in a deep notch; head for the upper right corner of the snowfield."
+   },
+   {
+    "lat": 47.52244,
+    "lng": -121.268673,
+    "elev": 7200,
+    "name": "Notch in the south ridge skyline",
+    "note": "Small notch gained by a rising talus traverse; this is the turnaround/gear-swap point for the final loose gully to the top.",
+    "type": "Junction",
+    "distMi": 13.4,
+    "directions": "Past the moat, exit onto steep dirt and scree and take a left-slanting ramp up to the small notch in the south ridge skyline."
+   },
+   {
+    "lat": 47.523426,
+    "lng": -121.268252,
+    "elev": 7467,
+    "name": "Summit Chief Mountain (true summit)",
+    "note": "True summit on the King/Kittitas county line, 9 miles NE of Snoqualmie Pass; descend by reversing the loose upper gully and steep dirt to the ridge notch.",
+    "type": "Summit",
+    "distMi": 13.6,
+    "directions": "Cross the notch into the southwest gully system: a steep gully, often icy in the morning, then loose rock, steep dirt and a slightly outward-dipping slab. Exit by the gully on the right just below the summit."
+   }
+  ],
+  "removed": [
+   "Lemah Creek crossing",
+   "PCT junction near Lemah Meadow",
+   "Cooper River crossing"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_treen_peak_scramble",
+  "waypoints": [
+   {
+    "lat": 47.5262,
+    "lng": -121.4729,
+    "elev": 1350,
+    "name": "Unsigned climbers' path off FS Road 56",
+    "note": "Faint, unsigned miners'/fishermen's path on the north side of Middle Fork Snoqualmie River Road (FS 56), about 1.1 mi before the Dingford Creek Trailhead — easy to drive past.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From North Bend take I-90 exit 34 and follow 468th Ave SE north about 0.6 mile to the Middle Fork Snoqualmie River Road (FS Road 56). Continue roughly 16 miles up FS 56, which bends right around the 12-mile mark; the upper miles are rough gravel and dirt, and high clearance is recommended. You are aiming for an unsigned, easy-to-miss climbers' and fishermen's path on the north shoulder of the road at about 1,350 ft, roughly 1.1 miles before the Dingford Creek Trailhead. There is no sign and no formal parking area, so pull off where space allows."
+   },
+   {
+    "lat": 47.540145,
+    "lng": -121.454603,
+    "elev": 3857,
+    "name": "Green Ridge Lake",
+    "type": "Water"
+   },
+   {
+    "lat": 47.548632,
+    "lng": -121.471592,
+    "elev": 4662,
+    "name": "Lake 4662 (tarn)",
+    "note": "Snowy tarn with Treen Peak framed dead ahead; useful early-season water source and the pivot point for dropping west into the Garfield lakes basin.",
+    "type": "Water",
+    "distMi": 2.3,
+    "directions": "Leave the ridge trail at the high point and go cross-country a short way north to the small tarn, with Treen Peak in view ahead."
+   },
+   {
+    "lat": 47.5515583,
+    "lng": -121.471421,
+    "elev": 3960,
+    "name": "Upper Garfield Mountain Lake",
+    "note": "Large lake at the head of the basin, about 800 ft below Point 4840 after the descent; informal shoreline campsites make this the usual overnight base.",
+    "type": "Campsite",
+    "distMi": 2.6,
+    "directions": "From the tarn, descend north about 800 ft into the basin to the shore of Upper Garfield Mountain Lake. This drop has to be re-climbed on the way out."
+   },
+   {
+    "lat": 47.55771,
+    "lng": -121.47042,
+    "elev": 4390,
+    "name": "Charlie Brown Lake",
+    "note": "Reached via steep forest climb north from Upper Garfield Mountain Lake; from its outlet the route contours below Treen's gendarme-studded SW ridge.",
+    "type": "Water",
+    "distMi": 3,
+    "directions": "Climb north from Upper Garfield Mountain Lake through steep forest to Charlie Brown Lake."
+   },
+   {
+    "lat": 47.560716,
+    "lng": -121.470258,
+    "elev": 4970,
+    "name": "Snow gully below the south-ridge notch",
+    "note": "Steep snow gully walled by rock on both sides directly north of Charlie Brown Lake, topping out at a notch by a protruding rock on the south ridge — carry an ice axe/crampons if snow lingers into summer.",
+    "type": "Hazard",
+    "distMi": 3.4,
+    "directions": "From the outlet, work onto the peak's southeast slopes and thread up through broken cliff bands and loose duff to a broad talus field near 4,850 ft. From the top of the talus angle left into the obvious gully, walled by rock on both sides, and climb it to the notch beside a protruding rock on the south ridge. Carry an axe and traction if snow lingers."
+   },
+   {
+    "lat": 47.5637217,
+    "lng": -121.4700966,
+    "elev": 5765,
+    "name": "Treen Peak summit",
+    "note": "Elongated, corniced (north side) summit ridge with 360-degree views over the Middle Fork and Taylor River drainages and the Garfield lakes basin below.",
+    "type": "Summit",
+    "distMi": 3.8,
+    "directions": "Above the notch, climb a few hundred feet of easy but steep heather to the summit ridge and follow it to the top. The north side of the ridge is corniced."
+   }
+  ],
+  "removed": [
+   "Green Ridge Lake"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_big_craggy_peak_scramble",
+  "waypoints": [
+   {
+    "lat": 48.740889,
+    "lng": -120.292,
+    "elev": 3810,
+    "name": "Copper Glance Trailhead",
+    "note": "Small signed pullout (fits ~5 cars) on Eightmile Creek Rd/FR-5130; no fee or permit required, start of Copper Glance Trail #519 on an old jeep track.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "FR-5130 (Eightmile Creek Road) climbs out of the Methow valley to the signed pullout at about 3,810 ft, with room for only five to seven cars. No fee or permit is needed to park. The road holds snow well into spring, so check its condition before committing to the drive."
+   },
+   {
+    "lat": 48.75205,
+    "lng": -120.30341,
+    "elev": 5170,
+    "name": "Copper Glance Mine ruins",
+    "note": "Trail passes right by the abandoned early-1900s mine's open adit and tailings; stay on the trail and do not enter the unstable workings.",
+    "type": "Hazard",
+    "distMi": 2,
+    "directions": "Trail #519 leaves the pullout on an old jeep track — the tramway grade that served the Copper Glance claims — and climbs steadily through forest above the creek for the first mile and a half. The grade is gentle and the tread unmistakable, and the ruins sit right beside it."
+   },
+   {
+    "lat": 48.7556668,
+    "lng": -120.3116389,
+    "elev": 5950,
+    "name": "Leave-trail point for SE ridge",
+    "note": "Just under 6,000 ft, exit the Copper Glance Trail here (before it continues on to Copper Glance Lake/Basin) and start angling up through deadfall/brush toward the broad southeast ridge.",
+    "type": "Junction",
+    "distMi": 3,
+    "directions": "Just past the mine the track narrows to true single-track and fords Copper Glance Creek near a bridge that has partly collapsed; expect a careful boulder-hop, or a real ford at high water. Beyond it the trail crosses burned forest choked with blowdown, slow going in summer and much easier when early-season snow buries the deadfall. Watch for the unsigned climbers' path splitting right below Copper Glance Lake and basin — it is easy to walk straight past, especially where snow patches cover the junction. Take it up through meadow and talus onto Isabella Ridge to where maintained tread runs out just under 6,000 ft."
+   },
+   {
+    "lat": 48.75675184,
+    "lng": -120.31410757,
+    "elev": 6100,
+    "name": "Creek crossing in burned forest",
+    "note": "Cross the small drainage in old burned-out timber shortly after leaving the trail; last reliable water before the dry ridge/scree above — fill up here.",
+    "type": "Water",
+    "distMi": 3.3,
+    "directions": "A short leg on open slope with nothing to follow. Weave up through the deadfall and blowdown of the old burn, trending northwest toward the broad southeast ridge above."
+   },
+   {
+    "lat": 48.76036864,
+    "lng": -120.32233647000001,
+    "elev": 7900,
+    "name": "Upper scree rockfall band",
+    "note": "Southeast slope steepens and scree becomes loose for the final ~500 ft; rockfall risk from parties above, keep the group tight and stay climber's right on firmer footing.",
+    "type": "Hazard",
+    "distMi": 4.3,
+    "directions": "Climb the open southeast slope and ridge crest. Around 7,800 ft the angle steepens and the ground turns to tedious scree. Early-season snow cover on this upper section is far preferable to the bare, ball-bearing talus of late summer, and parties camped in Copper Glance Basin normally do this stretch on a light day pack."
+   },
+   {
+    "lat": 48.7629,
+    "lng": -120.3281,
+    "elev": 8478,
+    "name": "Big Craggy Peak summit",
+    "note": "Broad rocky true summit; West Craggy Peak is visible west across the ~7,600 ft saddle, with sweeping views into the Pasayten Wilderness.",
+    "type": "Summit",
+    "distMi": 5,
+    "directions": "The last 500 ft is the hardest part of the day: roughly 300 ft of notoriously loose Class 3 on the summit ridge, where rock shifts under almost every step. Work out right or left off the direct line around 8,000 ft to link firmer blocks rather than fighting straight up the scree, and keep the party either tight together or well out of each other's fall line. A gentler variant gains the ridge from the south near 8,150 ft and finishes as an easy Class 2 walk-up."
+   },
+   {
+    "lat": 48.745116,
+    "lng": -120.29913,
+    "elev": 4199,
+    "name": "Copper Glance Creek crossing",
+    "type": "Water",
+    "distMi": 0.4
+   }
+  ],
+  "removed": [
+   "Leave-trail point for SE ridge",
+   "Creek crossing in burned forest"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_cathedral_rock_standard",
+  "waypoints": [
+   {
+    "lat": 47.5435,
+    "lng": -121.097,
+    "elev": 3350,
+    "name": "Cathedral Rock Trailhead (Trail No. 1345)",
+    "note": "End of FR-4330 near Salmon La Sac, ~100 yds before Deception Pass TH road-end.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive the Cle Elum River Road (SR 903) to Salmon La Sac, then bear right just past the ranger station onto Forest Road 4330 - a rough road - and follow it about twelve miles to its end at roughly 3,350 feet. Two trailheads sit within a few yards of each other here, so it's easy to start wrong: the Hyas Lake and Deception Pass trail heads north, while the Cathedral Rock trail, #1345, heads west and may be signed slightly before the road actually ends. Vehicle break-ins have been a recurring problem at this trailhead, so don't leave valuables in the car."
+   },
+   {
+    "lat": 47.550692,
+    "lng": -121.1307174,
+    "elev": 5550,
+    "name": "Cathedral Pass",
+    "type": "Junction",
+    "distMi": null,
+    "elevFt": 5550,
+    "directions": "Take Trail #1345 west, crossing the Cle Elum River on a footbridge and entering the Alpine Lakes Wilderness at about half a mile. Continue straight at the Trail Creek Trail #1332 junction at about 2 miles and pass Squaw Lake (Nosh Nosh Wahtum), the last reliable water, at 2.5 miles. Beyond the meadows the trail switchbacks up rockier tread to Cathedral Pass and the Pacific Crest Trail at about 5,550 ft."
+   },
+   {
+    "lat": 47.556164,
+    "lng": -121.141633,
+    "elev": 5558,
+    "name": "Peggy's Pond",
+    "type": "Water"
+   },
+   {
+    "lat": 47.555165,
+    "lng": -121.135565,
+    "elev": 6721.8,
+    "name": "Cathedral Rock Summit",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 6721.8,
+    "directions": "Follow the PCT less than half a mile to the Trail #1375 (Peggy's Pond) junction, where two climbers' paths head for the peak; the left one looks wrong from a distance but avoids a scree slope. Scramble the gully on the right side of the rounded spur to the summit rock near 6,400 ft, climb the gully left of the South Buttress, then one or two Class 4 pitches up the southwest face to the ridge crest and scramble to the summit."
+   }
+  ],
+  "removed": [
+   "Peggy's Pond"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_chair_peak_east_face",
+  "waypoints": [
+   {
+    "lat": 47.4454,
+    "lng": -121.4236,
+    "elev": 3100,
+    "name": "Alpental parking lot / Snow Lake TH #1013",
+    "type": "Trailhead",
+    "distMi": null,
+    "elevFt": 3100,
+    "directions": "Take I-90 to Exit 52 at Snoqualmie Pass and follow Alpental Road to its end, parking in the upper Alpental lot at about 3,100 feet. The Snow Lake Trail #1013 starts here; a cat track leaves the end of the lot and runs up the valley just left of the stream. Plan an alpine start, since this route is normally done car-to-car in one long day."
+   },
+   {
+    "lat": 47.455605,
+    "lng": -121.452107,
+    "elev": 3780,
+    "name": "Source Lake basin, Alpental valley",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.4654835,
+    "lng": -121.473926,
+    "elev": 4957,
+    "name": "Chair Peak Lake (basin below the east face)",
+    "type": "landmark",
+    "distMi": null,
+    "elevFt": 4957
+   },
+   {
+    "lat": 47.459595,
+    "lng": -121.466875,
+    "elev": 6238,
+    "name": "Chair Peak summit",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 6238
+   }
+  ],
+  "removed": [
+   "Chair Peak Lake (basin below the east face)"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_colfax_peak_cosley_houston",
+  "waypoints": [
+   {
+    "lat": 48.80223,
+    "lng": -121.895575,
+    "elev": 3700,
+    "name": "Heliotrope Ridge Trailhead",
+    "note": "End of Glacier Creek Road (FR 39), 8 mi from Hwy 542; Northwest Forest Pass required for parking, self-issue Mt. Baker Wilderness permit at the kiosk.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "The trailhead is at the end of Glacier Creek Road (Forest Road 39), about eight miles off Highway 542, at roughly 3,700 feet. A Northwest Forest Pass is required to park, and you self-issue a Mount Baker Wilderness permit at the kiosk there. Check current road status before you drive up, since conditions on FR-39 can vary."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 4700,
+    "name": "Kulshan Cabin site / creek crossings",
+    "note": "Established campsite at the old 1925 Kulshan Cabin site; bridged creeks along the lower trail provide reliable water before the climbers'-trail junction.",
+    "type": "Water",
+    "distMi": 2
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 4700,
+    "name": "Climbers' Trail / Hogsback Ridge junction",
+    "note": "Well-marked fork just past the Kulshan Cabin site: left continues to Heliotrope Ridge, right (climbers' path) climbs the Hogsback toward the Coleman Glacier.",
+    "type": "Junction",
+    "distMi": 2
+   },
+   {
+    "lat": 48.7893,
+    "lng": -121.867771,
+    "elev": 6000,
+    "name": "Hogsback Camp",
+    "note": "Camp sites scattered 6,000-6,200 ft along the moraine crest above the trees; standard bivy for Coleman Glacier and Colfax north-face routes.",
+    "type": "Campsite",
+    "distMi": 3
+   },
+   {
+    "lat": 48.755369,
+    "lng": -121.833532,
+    "elev": 7200,
+    "name": "Coleman Glacier crevasse field",
+    "note": "Rope up crossing the glacier below Colfax; recent parties report a large crevasse forcing a lower, climber's-left detour.",
+    "type": "Hazard"
+   },
+   {
+    "lat": 48.761944,
+    "lng": -121.830391,
+    "elev": null,
+    "name": "Bergschrund below the north face",
+    "note": "Cross the bergschrund at the base of Colfax's north face before the low-angle ice ramp; the schrund's character (snow bridge vs. open gap) varies season to season.",
+    "type": "Hazard"
+   },
+   {
+    "lat": 48.768473,
+    "lng": -121.831943,
+    "elev": null,
+    "name": "Crux ice pillar (WI4)",
+    "note": "30-40 ft near-vertical to slightly overhung water ice above the ramp; typically takes 5-6 screw placements.",
+    "type": "Hazard"
+   },
+   {
+    "lat": 48.771634,
+    "lng": -121.843953,
+    "elev": 9440,
+    "name": "Colfax Peak",
+    "note": "True summit; descend toward the lower eastern summit, around its south side to the Colfax-Baker saddle, then down the Coleman-Deming route.",
+    "type": "Summit",
+    "distMi": 4.5
+   }
+  ],
+  "removed": [
+   "Coleman Glacier crevasse field",
+   "Bergschrund below the north face"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_dark_peak_dark_glacier_route",
+  "waypoints": [
+   {
+    "lat": 48.3802,
+    "lng": -120.8395,
+    "elev": 1700,
+    "name": "High Bridge / Agnes Creek Trailhead (Stehekin Valley Road)",
+    "note": "Reached only via Lady of the Lake ferry from Chelan to Stehekin (no road access), then NPS shuttle bus up-valley to High Bridge; hike Agnes Creek Trail ~5mi to Five Mile/Swamp Creek Camp, then follow the abandoned, overgrown Swamp Creek Trail/drainage up to the Dark Glacier.",
+    "type": "Trailhead",
+    "elevFt": 1700,
+    "directions": "No road reaches this trailhead. Get to Stehekin from Chelan on the Lake Chelan passenger ferry (Lady Express about 2.5 hours, Lady II about 4 hours) or by floatplane, then ride the scheduled Stehekin Valley shuttle bus up-valley to High Bridge at 1,700 ft, which is the end of the road and the start of the Agnes Creek Trail. Both the ferry and the shuttle run fixed, limited daily schedules and the whole itinerary is built around them, so book ahead. The valley road and area trails took heavy flood and debris-flow damage in December 2025, so confirm current conditions with the park before committing."
+   },
+   {
+    "lat": 48.344395,
+    "lng": -120.903661,
+    "elev": 2200,
+    "name": "Fivemile Camp, Agnes Creek",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.25889,
+    "lng": -120.88389,
+    "name": "Dark Glacier",
+    "type": "Feature",
+    "distMi": null,
+    "elevFt": null,
+    "directions": "From High Bridge follow the Agnes Creek Trail (PCT) south about 5 to 5.5 miles to Fivemile Camp at 2,200 ft, then roughly 3 miles further, 8 to 9 miles total, to Swamp Creek Camp at 2,800 ft. Leave the maintained trail there for the long-abandoned Swamp Creek climbers' path: cross Swamp Creek on a large log to its east side, force about a quarter mile of dense slide alder and vine maple, and continue cross-country from the lower basin up to the upper basin at roughly 4,300 ft, typically another 4 to 5 hours. From the upper basin kick steps up around 3,000 ft of steep, often snow-covered ground with no established track to Dark Fin Col, then rope up and descend a loose slope off the col onto the glacier, watching for wet rock below the snow slabs. Many parties instead stay on the PCT about 12.5 miles to Hemlock Camp and climb northwest through open forest and slopes, roughly 3,500 ft of gain, straight to the col, which avoids most of the Swamp Creek brush."
+   },
+   {
+    "lat": 48.254643,
+    "lng": -120.881869,
+    "elev": 8504,
+    "name": "Dark Peak Summit",
+    "note": "Bonanza Peak, at 9,516 ft the highest non-volcanic summit in Washington, stands about 2 km south-south-east across the head of the glacier and dominates the view from here; it is an orientation landmark from this summit, not a point on this route.",
+    "type": "Summit",
+    "elevFt": 8504,
+    "directions": "Cross the Dark Glacier as a roped team, gaining from roughly 7,000 ft to 8,250 ft and picking a line through the crevasses. Several parties report the right side of the glacier as the cleaner passage, and crevasses are best bridged early to mid season, with more of them open by late summer. Finish with a belayed crossing of the summit moat and bergschrund onto the rock ridge, which is the technical crux, then scramble a short section of rock to the true summit at 8,504 ft."
+   }
+  ],
+  "removed": [],
+  "moved": [
+   "Dark Glacier"
+  ]
+ },
+ {
+  "id": "wa_gilbert_peak_west_route",
+  "waypoints": [
+   {
+    "lat": 46.465202,
+    "lng": -121.531786,
+    "elev": 4500,
+    "name": "Chambers Lake Campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 46.4642,
+    "lng": -121.519,
+    "elev": 4665,
+    "name": "Snowgrass Flat Trailhead (Snowgrass Trail #96)",
+    "type": "Trailhead",
+    "directions": "From Packwood, drive US 12 west about 2.7 miles and turn left (south) on FS Road 21. Follow the gravel road about 13 miles, bear left onto FS Road 2150 toward Chambers Lake, and in under 3 miles turn right to the Snowgrass Flat Trailhead (Trail #96) at about 4,650 ft. A Northwest Forest Pass or day fee is required, and a free Goat Rocks Wilderness permit is self-issued at the trailhead."
+   },
+   {
+    "lat": 46.481422,
+    "lng": -121.495256,
+    "elev": 4565,
+    "name": "Goat Creek crossing",
+    "type": "Water"
+   },
+   {
+    "lat": 46.488625,
+    "lng": -121.408385,
+    "elev": 8184,
+    "name": "Gilbert Peak summit",
+    "type": "Summit",
+    "elevFt": 8184,
+    "directions": "Follow Snowgrass Trail #96 about 4 miles to cutoff Trail #97, which meets the PCT in half a mile; follow the PCT southbound about 2 miles to Cispus Basin. Climb to the saddle at the basin's northeast end, go up an entry gully to the white band and traverse it at about 7,500 ft to the notch behind the black prow, then take the goat path east across two gullies to the saddle south of Goat Citadel and up the ridge to the summit."
+   }
+  ],
+  "removed": [
+   "Chambers Lake Campground"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_half_moon_southwest_slopes",
+  "waypoints": [
+   {
+    "lat": 48.51454,
+    "lng": -120.64332,
+    "elev": 5160,
+    "name": "SR-20 Hairpin / Pond Pullout (east of Washington Pass)",
+    "note": "Large paved pullout on Highway 20 just east of Washington Pass, below Liberty Bell/South Early Winter Spire; pick up cairns leading south through brush toward Early Winters Creek.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Take Highway 20 to the large hairpin-turn pullout near milepost 163, just east of Washington Pass, at roughly 5,100 ft. It is a big paved pullout sitting below Liberty Bell and South Early Winter Spire, and it doubles as the trailhead for Kangaroo Pass. Park here and start from the east end of the lot, where cairns lead south through the brush toward Early Winters Creek."
+   },
+   {
+    "lat": 48.51845706666666,
+    "lng": -120.64115333333334,
+    "elev": 5660,
+    "name": "Early Winters Creek Clearing (Airplane Wreckage)",
+    "note": "Small clearing along Early Winters Creek scattered with old wreckage from a small-plane crash; last reliable water before the boot path climbs away from the creek.",
+    "type": "Water",
+    "distMi": 1,
+    "directions": "Drop into the woods from the east end of the pullout and pick up the unsigned but well-used climbers' path. It runs south, staying west of and well above Early Winters Creek; angling down toward the creek itself is the standard route-finding mistake on this stretch. Reaching the clearing at about a mile confirms you are still on line."
+   },
+   {
+    "lat": 48.51001413333333,
+    "lng": -120.63170666666667,
+    "elev": 6170,
+    "name": "Leave the path for the gully to the notch",
+    "note": "Where the climbers' path turns up toward Kangaroo Pass, leave it for the talus and scree gully angling back east to the deep notch just north of Half Moon, where the North Ridge starts.",
+    "type": "Junction",
+    "distMi": 2,
+    "directions": "Above the clearing the path climbs through boulder fields and slab benches marked only by intermittent cairns, and the tread all but disappears on the slabs — this is the hardest stretch to follow in fog or fresh snow. It also crosses the toe of the avalanche path that sheds off the col between South Early Winters Spire and Cornice Peak, which is a hazard in early season or after new snow and is better crossed early than once the slope has baked in the sun."
+   },
+   {
+    "lat": 48.509867,
+    "lng": -120.613489,
+    "elev": 7960,
+    "name": "Half Moon Summit",
+    "note": "Crescent-shaped granite high point of Kangaroo Ridge climbing, first ascended June 17, 1942 by Fred and Helmy Beckey with Walt Varney.",
+    "type": "Summit",
+    "distMi": null,
+    "directions": "Climb the loose talus and scree gully that angles back east to the deep notch just north of Half Moon, keeping the party close together to limit rockfall. From the notch, climb the North Ridge, about seven pitches on or just west of the crest, belaying at the obvious ledges, to an easy scramble to the summit."
+   }
+  ],
+  "removed": [
+   "Early Winters Creek Clearing (Airplane Wreckage)"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_monument_peak_pasayten_scramble",
+  "waypoints": [
+   {
+    "lat": 48.65617,
+    "lng": -120.51276,
+    "elev": 2430,
+    "name": "Monument (Lost River) Trailhead",
+    "note": "Free self-issue wilderness permit required at trailhead kiosk; FR-5400 gravel spur reached via Lost River Road out of Mazama.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive Lost River Road out of Mazama, about 22 miles northwest of Winthrop, onto the FR-5400 gravel spur to the trailhead. Fill out the free self-issue wilderness permit at the kiosk."
+   },
+   {
+    "lat": 48.701025,
+    "lng": -120.492968,
+    "elev": 2900,
+    "name": "Eureka Creek Ford",
+    "note": "Bridge here washed out in 2006 and was never replaced; ford can be a tricky, thigh-deep crossing in early-season high water, last reliable water before the long dry climb to Pistol Ridge.",
+    "type": "Water",
+    "distMi": 4,
+    "directions": "Follow Monument Creek Trail No. 484 up the Lost River valley. The first 4 miles are well maintained, running through old-growth forest and along rock slopes to the confluence and Eureka Falls Camp. The bridge here washed out in 2006 and was never replaced, so the crossing is a ford; it can run thigh-deep and cold during snowmelt. This is the last easy, reliable water before a long dry climb."
+   },
+   {
+    "lat": 48.76153,
+    "lng": -120.49899,
+    "elev": 7100,
+    "name": "Pistol Pass",
+    "note": "Abandoned, brushy tread climbs ~4,700 ft from the ford onto Pistol Ridge before improving near the pass; from here the maintained trail effectively ends and route-finding begins.",
+    "type": "Junction",
+    "distMi": 11,
+    "directions": "Beyond the ford the trail has been essentially unmaintained for over 25 years, brushy and choked with deadfall, and route-finding becomes real work. Pick up the abandoned tread climbing onto Pistol Ridge and follow it for about 4,700 ft of gain; the tread improves near the top. Expect 4 to 5 hours from the creek and plan on running out of water."
+   },
+   {
+    "lat": 48.77274,
+    "lng": -120.49948,
+    "elev": 7000,
+    "name": "Lake of the Woods",
+    "note": "Small alpine lake about a mile below Pistol Pass with established campsites; the standard staging camp for the Monument Peak / Lake Mountain 'Monumental Slam.'",
+    "type": "Campsite",
+    "distMi": 12,
+    "directions": "From the pass, drop about a mile down the trail and take a short spur to the small alpine lake in the Monument and Lake Mountain basin. Established campsites here make the standard staging camp for the peak."
+   },
+   {
+    "lat": 48.77813485,
+    "lng": -120.510163025,
+    "elev": 7400,
+    "name": "Lake Mountain South Ridge Saddle",
+    "note": "Cross-country gain from Lake of the Woods over Lake Mountain's south ridge saddle, the start of the side-hill traverse toward Monument Peak.",
+    "type": "Junction",
+    "distMi": 13,
+    "directions": "Traverse cross-country from the lake, gaining ground over Lake Mountain's south ridge saddle. Reckon on about 2 hours from camp; this is where the side-hill traverse toward Monument Peak begins."
+   },
+   {
+    "lat": 48.783521900000004,
+    "lng": -120.52086435,
+    "elev": 6100,
+    "name": "Lower Monument Basin",
+    "note": "Descend off the saddle into this basin below Monument's south side; used as a bivy/staging spot by parties splitting the peak from Lake Mountain.",
+    "type": "Campsite",
+    "distMi": 14,
+    "directions": "Drop off the saddle into the basin below Monument's south side, losing about 1,300 ft. The lake-outlet creek here is the last dependable water for the summit push and can be down to a trickle late in the season, so fill up."
+   },
+   {
+    "lat": 48.787292835,
+    "lng": -120.5283552775,
+    "elev": 6900,
+    "name": "South Ridge Crest (Ramp System)",
+    "note": "Left-angling ramp system out of Lower Monument Basin gains the crest of the south ridge; this is the ramp used by the descent.",
+    "type": "Junction",
+    "distMi": 14.7,
+    "directions": "From the basin, climb the left-angling ramp system that gains the crest of the south ridge, about 800 ft of ascent. This is the ramp the descent beta also refers to, so note where you topped out."
+   },
+   {
+    "lat": 48.793975,
+    "lng": -120.543485,
+    "elev": 8597,
+    "name": "Monument Peak Summit",
+    "note": "Long talus traverse along the south ridge ends at the 'leaning summit horn,' with Class 3 scrambling on the final blocks (first ascent Beckey/Roper, 1978).",
+    "type": "Summit",
+    "distMi": 16,
+    "directions": "Follow the broad ridge for over a mile of class 2 talus walking toward the summit, with light class 3 in spots. A short class 3 scramble surmounts the false summit near 8,000 ft, then one or two more class 3 moves on the steep upper mountain reach the leaning summit horn. A steep snowfield just below the top sometimes lingers into midsummer and either needs an axe or a class 3-4 rock detour around its left side. Roughly 3 hours from the ridge crest."
+   }
+  ],
+  "removed": [
+   "Lake Mountain South Ridge Saddle",
+   "Lower Monument Basin",
+   "South Ridge Crest (Ramp System)"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_mount_howard_south_slope",
+  "waypoints": [
+   {
+    "lat": 47.79098,
+    "lng": -120.88503,
+    "elev": 3048,
+    "name": "Merritt Lake Trailhead",
+    "note": "",
+    "type": "Trailhead",
+    "distMi": 0,
+    "elevFt": 3048,
+    "directions": "From Stevens Pass, drive east on US-2 about 11.5 miles (from Leavenworth, about 23.5 miles west) and turn north onto Forest Road 657, a dirt road near milepost 76; take care turning across traffic. Follow it 1.5 miles to the Merritt Lake Trailhead at about 3,050 ft. The road is rough, so high clearance helps. No pass is required."
+   },
+   {
+    "lat": 47.805934,
+    "lng": -120.913651,
+    "elev": 5010,
+    "name": "Merritt Lake",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.805253,
+    "lng": -120.95451,
+    "elev": 5400,
+    "name": "Crescent Lake",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.8144,
+    "lng": -120.9547,
+    "elev": 7063,
+    "name": "Mount Howard Summit",
+    "type": "Summit",
+    "elevFt": 7063,
+    "directions": "Climb the Merritt Lake Trail about 2 miles to the Nason Ridge Trail just below Merritt Lake, then follow the Nason Ridge Trail west about 3 miles to Crescent Lake, the last water. From its northeast side, go up the talus below the cliff band and through brush to an upper talus field. Drift right around the cliff, climb a loose Class 3 gully, then follow talus and paths to the summit."
+   }
+  ],
+  "removed": [
+   "Merritt Lake"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_navaho_peak_south_slopes",
+  "waypoints": [
+   {
+    "lat": 47.3663,
+    "lng": -120.8027,
+    "elev": 3100,
+    "name": "Stafford Creek Trailhead",
+    "note": "End of FR 9703; ~20-car lot with pit toilet, Northwest Forest Pass or $5 self-issue fee required; trail has seen closures for Labor Mountain Fire damage so check current USFS alerts before going.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive the Teanaway River Road to 29 Pines Campground, bear right where the pavement ends, then turn onto Stafford Creek Road and follow it a couple of miles to where it ends at the trailhead. The last stretch is dirt and washboarded but passable to low-clearance cars in dry conditions."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 4800,
+    "name": "Stafford Creek crossing, Stafford Creek Meadows",
+    "note": "Stream crossing in the meadows on Trail #1359; last reliable water before the drier climb toward the pass.",
+    "type": "Water",
+    "distMi": 3.5,
+    "directions": "Trail #1359 leaves the lot at an easy grade through dry ponderosa and lodgepole forest, staying close to Stafford Creek most of the way. A short rerouted section of steeper switchbacks near the half-mile mark bypasses old avalanche-damaged tread. The forest stays open and the grade never gets hard before the trail reaches the marshy meadow ground."
+   },
+   {
+    "lat": 47.40963,
+    "lng": -120.81631,
+    "elev": 5030,
+    "name": "Standup Creek Trail junction",
+    "note": "Trail #1359 meets the Standup Creek Trail about 2 miles below Navaho Pass; continue straight/left on #1359 toward the pass.",
+    "type": "Junction",
+    "distMi": 3.8,
+    "directions": "Stay on Stafford Creek Trail #1359, still gaining gradually along the creek, to the signed junction with the Standup Creek Trail (#1369)."
+   },
+   {
+    "lat": 47.4161,
+    "lng": -120.8194,
+    "elev": 5670,
+    "name": "Upper meadow camp",
+    "note": "Established camp area in the upper meadow, about half a mile below the pass; common overnight staging spot before the steep push above.",
+    "type": "Campsite",
+    "distMi": 5,
+    "directions": "Continue on Trail #1359 above the junction; the trail opens out into a large, marshy subalpine meadow with a feeder stream — another water source, and the usual base camp for parties splitting the trip over two days."
+   },
+   {
+    "lat": 47.42065,
+    "lng": -120.81893,
+    "elev": 6050,
+    "name": "Navaho Pass",
+    "note": "Junction with the old County Line Trail (Cascade Creek Trail #1217); barren, rocky 'moon-scape' terrain with big Enchantments views, but very exposed to wind for camping.",
+    "type": "Junction",
+    "distMi": 5.85,
+    "directions": "Above the meadow the trail leaves the trees and switchbacks up open, rocky slope for the last stretch, gaining roughly 500 ft to the saddle. There is no water and essentially no shade on this section, and on the dry east side it bakes on a warm afternoon."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 6600,
+    "name": "South ridge scramble path",
+    "note": "Steep climber's path of loose scree and dirt gaining the south ridge; snow patches can linger into July, making poles/microspikes worthwhile.",
+    "type": "Hazard",
+    "distMi": 6.3,
+    "directions": "From the pass turn east and follow the crest trail a short way toward the peak, then leave it where a boot path breaks off uphill onto the south ridge. The path is loose scree over dirt and steepens quickly, so poles earn their keep and it is easy to push rock down onto anyone below you."
+   },
+   {
+    "lat": 47.4226199,
+    "lng": -120.803141,
+    "elev": 7223,
+    "name": "Navaho Peak",
+    "note": "True summit at 7,223 ft on the Alpine Lakes Wilderness boundary; panoramic views of the Enchantments and Stuart Range.",
+    "type": "Summit",
+    "distMi": 6.85,
+    "directions": "Follow the crest up for a bit over 600 ft of gain on broken rock and scree; the scrambling stays easy Class 2 with hands wanted only occasionally. Stay on the ridge line rather than dropping onto the looser slopes on either side, which are steeper than they look from above."
+   }
+  ],
+  "removed": [
+   "Standup Creek Trail junction",
+   "Upper meadow camp",
+   "Navaho Pass"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_reynolds_peak_scramble",
+  "waypoints": [
+   {
+    "lat": 48.4056,
+    "lng": -120.4897,
+    "elev": 3170,
+    "name": "Reynolds Creek Trailhead",
+    "note": "End of Spur 4435-015 off FR 4435, which turns off Twisp River Road (~18.3 mi from Twisp); a self-issue wilderness permit is typical at the kiosk, but no Northwest Forest Pass is required at this unimproved trailhead.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Twisp, drive west up the Twisp River Road (FR 44) for 18.3 miles and bear left onto FR 4435. Cross the Twisp River in 0.3 mile, turn right after the bridge to stay on FR 4435, drive 1.1 miles upriver and turn left onto Spur 4435-015, reaching the trailhead in another 0.3 mile at about 3,100 ft. A free self-issued Lake Chelan-Sawtooth Wilderness permit is filled out at the kiosk."
+   },
+   {
+    "lat": 48.3979,
+    "lng": -120.4689,
+    "elev": 2850,
+    "name": "Williams Creek Trailhead",
+    "note": "Start for the Williams Lake and War Creek Ridge approach, across the Twisp River from Mystery Campground.",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 48.38518,
+    "lng": -120.54179,
+    "elev": 4823,
+    "name": "South Fork Reynolds Creek confluence",
+    "note": "Trail opens up where the South Fork joins the Main Fork; cross on a log and leave the trail here and stay on one side of the South Fork, above the streambed, to avoid extra creek crossings and heavy log-hopping.",
+    "type": "Junction",
+    "distMi": 2.8,
+    "directions": "Follow Reynolds Creek Trail #402 up the north side of Reynolds Creek through forest for about 2.8 miles to around 4,800 ft, where the South Fork valley comes in from the south. The trail is primitive and sees little maintenance, so expect deadfall."
+   },
+   {
+    "lat": 48.381181,
+    "lng": -120.578111,
+    "elev": 6576,
+    "name": "Reynolds Creek crossing",
+    "type": "Water"
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 6700,
+    "name": "Upper Reynolds Creek basin",
+    "note": "Open basin below Reynolds' east face where trees give way to scree and talus; last flat ground and reliable creek water before the summit push.",
+    "type": "Campsite",
+    "distMi": 4.8,
+    "directions": "Cross the creek on a downed log at the confluence and leave the maintained tread. Follow the South Fork drainage upward, staying roughly 50 ft above the water to avoid the worst alder and log-hopping, for about 2 miles of intermittent bushwhacking through slide alder and downed timber on a boot path that comes and goes. The timber thins around 5,600 ft and a ravine opens into the talus and scree basin below the southeast face."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 7300,
+    "name": "Reynolds-Rennie saddle",
+    "note": "Unnamed saddle/ridge crest between Reynolds and the Rennie/Camel's Hump massif; loose sand, scree and talus underfoot on the final approach to it.",
+    "type": "Junction",
+    "distMi": 5.3,
+    "directions": "Climb scree, talus and, early in the season, snow up the gully out of the basin to the saddle on the ridge above. The gully often holds snow well into summer; carry an axe."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "elev": 8100,
+    "name": "Summit block gully",
+    "note": "Class 3-4 gully splits the summit block to a notch in the ridge crest; loose, sometimes snow-covered rock with real exposure — the crux of the standard route.",
+    "type": "Hazard",
+    "distMi": 5.4,
+    "directions": "From the saddle, move into the loose gully that splits the summit block and climb it toward the notch in the crest. This is the Class 3-4 crux, with real exposure and rock that is sometimes snow-covered."
+   },
+   {
+    "lat": 48.372291,
+    "lng": -120.562985,
+    "elev": 8517,
+    "name": "Reynolds Peak (true/south summit)",
+    "note": "True summit is the south horn; the lower North Peak (8,384 ft) sits about 0.3 mi north across the notch.",
+    "type": "Summit",
+    "distMi": 5.5,
+    "directions": "Scramble the exposed summit rocks to the true summit, the southern of the two horns. The lower north peak across the notch is not the high point."
+   }
+  ],
+  "removed": [
+   "Reynolds Creek crossing"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_diamond_in_the_rough",
+  "waypoints": [
+   {
+    "lat": 48.09702,
+    "lng": -121.387058,
+    "elev": 1246,
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.070136,
+    "lng": -121.375279,
+    "elev": 2800,
+    "name": "Bedal Creek/Sloan Creek Trailhead",
+    "note": "End of FR-4096, ~3 mi off the Mountain Loop Highway south of Bedal Campground.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Take the Mountain Loop Highway to FR 4096, about 18.25 miles south of Darrington and roughly a mile south of Bedal Campground. The spur is rough and narrow and runs about 3 miles to its end at the Bedal Creek Trailhead, around 2,790 ft, so bring high clearance or 4WD. Bedal Creek Trail #705 starts from the road end. This is the preferred trailhead for this side of Sloan because it avoids the river fords; the Cougar Creek / North Fork Sauk alternative off FR 49 reaches the same basin from the north but makes you ford the North Fork Sauk."
+   },
+   {
+    "lat": 48.05601,
+    "lng": -121.36307,
+    "elev": 3500,
+    "name": "Climber's trail junction (leaves Bedal Creek trail for the basin)",
+    "type": "Junction",
+    "distMi": 1.5,
+    "elevFt": 3500,
+    "directions": "Hike Bedal Creek Trail #705 through old growth and along the creek's steep banks until the maintained tread ends at a large washout, roughly 1.5-2.5 miles in. Scramble the washout — loose boulders and blowdown — to a cairned exit where the climbers' path leaves left under pink flagging at about 3,500 ft."
+   },
+   {
+    "lat": 48.04149,
+    "lng": -121.34012,
+    "elev": 7835,
+    "name": "Sloan Peak Summit",
+    "note": "Shared summit for Sloan Peak's technical routes.",
+    "type": "Summit",
+    "distMi": 4.5,
+    "directions": "Follow the climbers' path in steep switchbacks up through the forest band to about 4,900 ft, then talus and meadow to the 5,300 ft Bedal-Sloan saddle, the last reliable water before the wall. From the saddle cross the low connecting ridge into the Southwest Face basin and gain the base of the wall from meadow and talus rather than continuing onto the glacier — glacier ice means you are on the Corkscrew approach, not this one — then climb the nine pitches to the heather ledge where technical climbing ends and scramble 3rd-class terrain to the summit."
+   }
+  ],
+  "removed": [
+   "Bedal Campground, Mountain Loop Highway"
+  ],
+  "moved": []
+ },
+ {
+  "id": "wa_fire_on_the_mountain",
+  "waypoints": [
+   {
+    "lat": 48.09702,
+    "lng": -121.387058,
+    "elev": 1246,
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.070136,
+    "lng": -121.375279,
+    "elev": 2800,
+    "name": "Bedal Creek/Sloan Creek Trailhead",
+    "note": "End of FR-4096, ~3 mi off the Mountain Loop Highway south of Bedal Campground.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Leave the Mountain Loop Highway on FR 4096, the Bedal Creek spur, about three miles south of Bedal Campground, and drive it to the trailhead at road's end, roughly 2,790 to 2,800 ft."
+   },
+   {
+    "lat": 48.05601,
+    "lng": -121.36307,
+    "elev": 3500,
+    "name": "Climber's trail junction (leaves Bedal Creek trail for the basin)",
+    "type": "Junction",
+    "distMi": 1.5,
+    "elevFt": 3500,
+    "directions": "Take the Bedal Creek Trail #705 through old growth along the steep banks of the creek. Somewhere between 1.5 and 2.5 miles in the maintained tread gives out at a large brushy washout draining the basin under Sloan's West Face; scramble up the boulder- and blowdown-choked washout, which is the hardest route-finding on the approach, until a cairn marks the exit onto a climbers' path, often flagged with pink tape, at about 3,500 ft."
+   },
+   {
+    "lat": 48.04149,
+    "lng": -121.34012,
+    "elev": 7835,
+    "name": "Sloan Peak Summit",
+    "note": "8-pitch 5.10d route up the southwest face, topping out at the shared summit.",
+    "type": "Summit",
+    "distMi": 4.5,
+    "directions": "The climbers' path switchbacks steeply through forest from 3,500 to 4,900 ft, then crosses talus and a meadow bench with summit views, passing a stagnant tarn at the 5,300 ft saddle between Bedal and Sloan — last dependable water is there or at the streams just below. Rocky, exposed scrambling continues to about 5,800 ft at the toe of the glacier, and here this route parts from the standard Corkscrew: rather than stepping onto the glacier, cross the low ridge dividing the West Face basin from the Southwest Face basin to reach the foot of the face. Eight sustained pitches to 5.10d finish on a heather ledge, from which about 500 ft of 3rd and 4th class on the upper Corkscrew line reaches the true summit."
+   }
+  ],
+  "removed": [
+   "Bedal Campground, Mountain Loop Highway"
+  ],
+  "moved": []
+ }
+]

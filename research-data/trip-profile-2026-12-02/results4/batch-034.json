@@ -1,0 +1,23 @@
+[
+{"id":"ca_southeast_face_6","trailhead":"","waypoints":[],"unresolved":"No trailhead named or distance stated; MP only says pack trails from Glacier Point Road."},
+{"id":"ca_ne_buttress","trailhead":"Lake Sabrina Trailhead","waypoints":[],"unresolved":"MP says Hungry Packer Lake about 8 mi from Lake Sabrina TH, but other pages say about 6 to 6.3 mi (over 5% apart), so left out."},
+{"id":"co_bishop_s_scepter","trailhead":"","waypoints":[],"unresolved":"Brainard Lake approach named but no distance found."},
+{"id":"mt_standard_route_2","trailhead":"Rock Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Rock Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/110948286"],"note":"Trailhead for Rock Lake Trail #935 per MP Getting There"},
+{"type":"Water","name":"Rock Lake","distMi":4,"sources":["https://www.mountainproject.com/area/110948286"],"note":"MP says the trail is 4 miles to the lake; the base is a further gully hike with no distance"}
+],"unresolved":"No distance from the lake to the base or to the top; elevations not found."},
+{"id":"ca_kill_bill_2","trailhead":"","waypoints":[],"unresolved":"MP gives .85 mi from Drug Dome base only, no trailhead distance."},
+{"id":"ca_titty_twister","trailhead":"","waypoints":[],"unresolved":"Same as Kill Bill: no distance from a named trailhead."},
+{"id":"co_cowboys_and_indians","trailhead":"Glacier Gorge Trailhead","waypoints":[],"unresolved":"MP gives only 3-4 hours, no miles."},
+{"id":"ca_nurdwand_nerd_wall","trailhead":"Grouse Ridge Trailhead","waypoints":[],"unresolved":"No walking distance found."},
+{"id":"wa_dragontail_peak_dragons_of_eden","trailhead":"Stuart Lake Trailhead","waypoints":[],"unresolved":"Colchuck Lake figures disagree: WTA 4.0 (half of 8.0 round trip), Summit Post and onX about 4.5, Hiking Project 2.3. Left out. No Aasgard Pass distance found."},
+{"id":"wy_direct_south_ridge","trailhead":"Lupine Meadows Trailhead","waypoints":[
+{"type":"Trailhead","name":"Lupine Meadows Trailhead","elev":6732,"distMi":0,"sources":["https://www.tetonhikingtrails.com/garnet-canyon.htm"],"note":"Trailhead elevation from that page"},
+{"type":"Junction","name":"The Platforms junction","distMi":4.2,"sources":["https://www.tetonhikingtrails.com/garnet-canyon.htm"],"note":"4.2 on this page; another guide says 4.1 (within 5%)"}
+],"unresolved":"No published distance to the base of the South Ridge or the summit."},
+{"id":"wy_super_fortress","trailhead":"West Ten Sleep Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"West Ten Sleep Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/107835284"],"note":"Misty Moon Trail starts at West Ten Sleep Lake per MP"},
+{"type":"Water","name":"Misty Moon Lake","distMi":4,"sources":["https://www.mountainproject.com/area/107835284"],"note":"MP states 4 miles on Misty Moon Trail"}
+],"unresolved":"No distance for the saddle or the base."},
+{"id":"ca_smokestack","trailhead":"","waypoints":[],"unresolved":"Road and 4WD approach only; no walking distance."}
+]

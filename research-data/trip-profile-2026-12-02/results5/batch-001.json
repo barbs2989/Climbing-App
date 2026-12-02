@@ -1,0 +1,26 @@
+[
+ {"id":"ab_mount_athabasca_aa_col","waypoints":[],"unresolved":"No published distance found for the AA Col route; pages read gave none."},
+ {"id":"bc_mount_robson_wishbone_arete","waypoints":[],"unresolved":"No published trailhead-to-summit or to-base distance found; Berg Lake trail figures in km vary by source (Kinney Lake about 6 km per Outbound vs stored 4.3 mi), left as stored."},
+ {"id":"bc_mount_sir_donald_northwest_arete","trailhead":"Illecillewaet Campground trailhead","waypoints":[
+  {"type":"Trailhead","name":"Illecillewaet Campground trailhead","elev":4100,"distMi":0,"add":true,"sources":["https://stephabegg.com/?p=8520"],"note":"trip report gives trailhead 1250 m (converted); col at 2470 m (8100 ft), about 2 h walk, no mileage stated"}
+ ],"unresolved":"No published mileage to the col or summit that is plain."},
+ {"id":"bc_ossa_mountain_east_ridge","waypoints":[],"unresolved":"Not found."},
+ {"id":"bc_wedge_mountain_northeast_arete","waypoints":[],"unresolved":"Wedgemount Lake trail described as about 7 km (BC trail pages via search) but no hut-to-summit distance and no stored trailhead/lake waypoint to attach it to; left blank."},
+ {"id":"ca_a_clouds_rest_trail_clouds_rest_trail","waypoints":[
+  {"i":0,"name":"Clouds Rest Trail summit","distMi":7,"elev":9926,"sources":["https://www.nps.gov/places/000/sunrise-lakes-trailhead.htm","https://www.yosemitehikes.com/tioga-road/clouds-rest/clouds-rest.htm"],"note":"NPS trailhead page 14 mi round trip with 2300 ft gain, halved; yosemitehikes 7.25 mi one way from Tenaya Lake, summit 9926 ft"}
+ ],"unresolved":""},
+ {"id":"ca_north_ridge_4","waypoints":[],"unresolved":"MP gives only gain (+3400 ft) and elevations (leave trail at 9850, notch 11700), no distances; summit elevation not stated."},
+ {"id":"ca_mt_baldy_trail_aka_south_ridge_or_bear_flat_trail","waypoints":[],"unresolved":"Bear Flat approach: only 'Bear Flat after about 1 mile' seen in a listing; no summit distance for this trail. Manker Flat figures (4.9 mi) are a different trailhead."},
+ {"id":"ca_tuolumne_alpine_triple_crown","waypoints":[],"unresolved":"Only whole-link-up round-trip figures found (about 12 mi), no point distances."},
+ {"id":"ca_mt_shasta_avalanche_gulch","waypoints":[],"unresolved":"Summit: only 'about 5 to 6 miles' from Bunny Flat (Shasta Avalanche Center via search); stored Horse Camp 1.6 and Helen Lake 3.2 not contradicted (FS says 1.7 to Horse Camp)."},
+ {"id":"ca_north_ar_te","waypoints":[],"unresolved":"Walk from Lake George to Crystal Lake sources disagree (0.3 to 3.2 mi); left blank."},
+ {"id":"ca_sierra_buttes_lookout_trail","waypoints":[
+  {"i":0,"name":"Sierra Buttes summit","distMi":2.3,"sources":["https://en.wikipedia.org/wiki/Sierra_Buttes","https://myhikes.org/trails/sierra-buttes-fire-lookout-trail"],"note":"Wikipedia about 2.3 mi one way; MyHikes 4.6 mi out and back halved; other write-ups say stairs base at 2.4-2.6, so up to 10% spread"}
+ ],"unresolved":"Trailhead elevation not found."},
+ {"id":"ca_tinker_knob_via_the_pacific_crest_trail","waypoints":[],"unresolved":"Start point varies (Donner Pass vs Granite Chief); sources 7 mi vs 8.7 mi one way, left blank."},
+ {"id":"ca_white_mountain_peak_trail","waypoints":[
+  {"type":"Trailhead","name":"Barcroft Gate trailhead","distMi":0,"add":true,"sources":["https://fs.usda.gov/r05/inyo/recreation/white-mt-peak-barcroft-trailhead"],"note":"Forest Service names Barcroft gate as the start; elevation sources conflict (11,681 vs 12,000), left out"},
+  {"i":0,"name":"White Mountain Peak summit","distMi":7,"sources":["https://www.hikingproject.com/trail/7032550"],"note":"Hiking Project about 7 mi from the gate (14 mi round trip); Outdoor Project says 7.5"}
+ ],"unresolved":"Summit named 'White Mountain Peak summit' in the stored list."},
+ {"id":"co_a_walk_in_the_park","waypoints":[],"unresolved":"Whole-rim link-up of about 15 miles; no point distances from trailhead."}
+]

@@ -1,0 +1,135 @@
+[
+ {
+  "id": "co_2nd_apron_right_side",
+  "trailhead": "Summit Lake parking",
+  "waypoints": [],
+  "unresolved": "Only a walk time (30-35 min from Summit Lake to the base) is published; no mileage found. Not converting time to miles."
+ },
+ {
+  "id": "bc_crescent_towers_ears_between",
+  "trailhead": "Bugaboo Provincial Park parking lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "BC Parks trail report: parking lot is where the hut trail starts"
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf",
+     "https://www.alpineclubofcanada.ca/?p=42100"
+    ],
+    "note": "BC Parks 4.5 km one way (2.8 mi); ACC says 5 km (3.1 mi). Used the agency figure. Snippets only."
+   }
+  ],
+  "unresolved": "No published distance from the hut to Applebee Dome campground or the base of Crescent Towers/Donkey Ears (only that it is above the campground trail); none for the top."
+ },
+ {
+  "id": "wy_north_ridge_7",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105827756/deep-lake-area"
+    ],
+    "note": "MP: Deep Lake approach is as for the Cirque of the Towers, i.e. from Big Sandy"
+   }
+  ],
+  "unresolved": "No distance for Clear Lake, Deep Lake or the base of Steeple Peak found. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi."
+ },
+ {
+  "id": "ca_north_ridge_of_matthes_crest",
+  "trailhead": "Cathedral Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cathedral Lakes Trailhead",
+    "elev": 8580,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/108343012/north-ridge-of-matthes-crest"
+    ],
+    "note": "MP route page altitude about 2615 m"
+   },
+   {
+    "type": "Water",
+    "name": "Budd Lake (north end)",
+    "elev": 10007,
+    "distMi": 2.05,
+    "sources": [
+     "https://www.mountainproject.com/route/108343012/north-ridge-of-matthes-crest"
+    ],
+    "note": "MP route page: trail section 2.05 mi to the lake end; altitude about 3050 m. A MP comment says about 2.5 mi, so the figure is soft"
+   },
+   {
+    "type": "Junction",
+    "name": "Wilts Col",
+    "elev": 10761,
+    "distMi": 2.65,
+    "sources": [
+     "https://www.mountainproject.com/route/108343012/north-ridge-of-matthes-crest"
+    ],
+    "note": "MP: 0.6 mi up from Budd Lake, added to 2.05; altitude about 3280 m"
+   }
+  ],
+  "unresolved": "Base of the north ridge is a further 0.2 mi east of the col per MP but the page's own total off-trail figure (1.6 mi) does not reconcile, so no Base or top given."
+ },
+ {
+  "id": "nh_duet",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "Only time (7-8 min from parking to the start of the path) found; no mileage."
+ },
+ {
+  "id": "nh_duet_direct",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ },
+ {
+  "id": "nh_lightning_crack",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ },
+ {
+  "id": "nh_raven_crack_2",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ },
+ {
+  "id": "nh_sam_s_swan_song",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ },
+ {
+  "id": "nh_sinister_satisfaction",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ },
+ {
+  "id": "nh_slow_and_easy",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ },
+ {
+  "id": "nh_sticky_fingers",
+  "trailhead": "Cannon Cliff parking lot",
+  "waypoints": [],
+  "unresolved": "No published mileage."
+ }
+]

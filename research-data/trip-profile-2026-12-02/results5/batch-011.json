@@ -1,0 +1,26 @@
+[
+{"id":"wa_mount_shuksan_northeast_ridge","waypoints":[],"unresolved":"No source found that gives a distance to the summit by this route; the Lake Ann and Sulphide approaches found describe other routes (Mountaineers pages refused, 403)."},
+{"id":"wa_mount_shuksan_northwest_arete","waypoints":[],"unresolved":"No published distance from the White Salmon Road trailhead to the summit found."},
+{"id":"wa_mount_spickard_silver_glacier","waypoints":[],"unresolved":"SummitPost gives car-to-Ouzel-Lake as a range of 8-9 miles (Depot Creek trailhead), so no single figure was recorded; saddle 7380 ft and summit 8979 ft already stored and agree with SummitPost. WTA page has no distances."},
+{"id":"wa_mount_terror_stoddard_buttress","waypoints":[],"unresolved":"Nothing found for the Goodell Creek approach."},
+{"id":"wa_nooksack_tower_south_face","trailhead":"Nooksack Cirque Trailhead","waypoints":[
+ {"i":0,"name":"Nooksack Cirque Trailhead (Trail #750)","distMi":0,"sources":["https://www.wta.org/go-hiking/hikes/nooksack-cirque"],"note":"start of the walk"},
+ {"add":true,"type":"Junction","name":"Nooksack Cirque","elev":2950,"distMi":4.5,"sources":["https://www.wta.org/go-hiking/hikes/nooksack-cirque","https://mountaineers.org/activities/routes-places/nooksack-cirque"],"note":"WTA 9.0 mi round trip halved; Mountaineers snippet says 4.5 mi one way. WTA also states 5.1 mi to a 2,950 ft point past the park boundary, so the cirque is roughly 4.5-5.1 mi. A SummitPost party said 9 mi one way, which disagrees and was left out."}
+ ],"unresolved":"No published distance to the Tower itself or its south face."},
+{"id":"wa_flycatcher_buttress","waypoints":[],"unresolved":"Stored trailhead is a SR-20 pullout, not the Blue Lake trailhead; no distance found for it. Blue Lake route climbers' branch is stated at 1.5, 1.7 and 2 miles by different pages, too spread to use."},
+{"id":"wa_labor_pains","waypoints":[],"unresolved":"Climbers' trail branch off the Blue Lake trail is 1.5 (SummitPost), 1.7 (MP) or about 2 (trip report) miles; no single figure for the route's start or the spire."},
+{"id":"wa_west_face_2","waypoints":[],"unresolved":"WTA (downey-creek) puts Bachelor Creek at 6.6 mi and 2,400 ft, which does not match the stored 'Bachelor Creek crossing' at 4,460 ft, so it was not applied. Nothing for Cub Lake, the col or North Peak."},
+{"id":"wa_mount_index_north_face","waypoints":[],"unresolved":"Stored Lake Serene 3.6 mi agrees with WTA (7.2 mi round trip, https://www.wta.org/go-hiking/hikes/lake-serene). No distance to North Peak found."},
+{"id":"wa_observation_rock_standard_scramble_route","trailhead":"Mowich Lake trailhead","waypoints":[
+ {"i":0,"name":"Mowich Lake trailhead","distMi":0,"sources":["https://www.wta.org/go-hiking/hikes/observation-rock"],"note":"start of the walk"},
+ {"add":true,"type":"Summit","name":"Observation Rock","elev":8364,"distMi":6.5,"sources":["https://www.wta.org/go-hiking/hikes/observation-rock"],"note":"WTA 13.0 mi round trip halved; WTA gain 3,435 ft matches the stored gain and highest point 8,364 ft."}
+ ],"unresolved":"No intermediate distances (Spray Park, Echo Rock) stated one way."},
+{"id":"wa_old_guard_peak_east_side_route","waypoints":[],"unresolved":"Nothing found."},
+{"id":"wa_prusik_peak_taylor_wood_route","trailhead":"Snow Lakes Trailhead","waypoints":[
+ {"add":true,"type":"Trailhead","name":"Snow Lakes Trailhead","elev":1300,"distMi":0,"sources":["https://www.summitpost.org/mountain/rock/150823/prusik-peak.html"],"note":"SummitPost search snippet gives the trailhead at about 1,300 ft"},
+ {"add":true,"type":"Water","name":"Lake Viviane","distMi":10,"sources":["https://www.mountainproject.com/route/124913765/taylor-wood-route","https://www.mountaineers.org/activities/trip-reports/intermediate-alpine-climb-prusik-peak-west-ridge"],"note":"MP says about 10 miles; a Mountaineers report also says 10 miles; SummitPost says about 9 to the upper lakes"}
+ ],"unresolved":"No distance to the summit."},
+{"id":"wa_ruby_mountain_northwest_ridge","waypoints":[],"unresolved":"WTA gives 17 mi round trip (about 8.5 one way) from Thunder Creek trailhead, which contradicts the stored 6.7 km (4.2 mi) by far more than 10 percent, so it was left out; Fourth of July Pass about 4 mi (https://www.wta.org/go-hiking/hikes/ruby-mountain) not applied because this route's own approach is unclear."},
+{"id":"wa_southeast_face","waypoints":[],"unresolved":"Search returned nothing on Boston Basin distances; WTA page lacks them."},
+{"id":"wa_sherpa_balanced_rock_ne_couloir","waypoints":[],"unresolved":"Mountaineers puts the departure from the Stuart Lake trail at 2.2 + 1.5 mi; SummitPost says about 3 mi to the Mountaineer Creek south branch. Sources disagree beyond 10 percent, so the crossing was left blank."}
+]

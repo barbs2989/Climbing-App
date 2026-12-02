@@ -99,13 +99,17 @@ const tagAll = (page) => page.evaluate(() => {
     const expandable = el.hasAttribute("aria-expanded") || el.tagName === "SUMMARY";
     const id = String(window.__ddN = (window.__ddN || 0) + 1); el.dataset.ddProbe = id;
     const t = (el.getAttribute("aria-label") || el.innerText || el.title || "").replace(/\s+/g, " ").trim().slice(0, 70);
-    out.push({ id, t, h: Math.round(r.height), w: Math.round(r.width), expandable, tag: el.tagName.toLowerCase() + (el.getAttribute("role") ? "[" + el.getAttribute("role") + "]" : ""), open: el.getAttribute("aria-expanded") === "true" });
+    out.push({ id, t, h: Math.round(r.height), w: Math.round(r.width), expandable, tag: el.tagName.toLowerCase() + (el.getAttribute("role") ? "[" + el.getAttribute("role") + "]" : ""), open: el.tagName === "SUMMARY" ? !!(el.parentElement && el.parentElement.open) : el.getAttribute("aria-expanded") === "true" });
   }
   return out;
 });
 // A real click at the control's centre: does it flip aria-expanded, and is the control what is
 // under the finger there?
 async function tapTest(page, id) {
+  // Scroll FIRST and let the page settle: scrolling a folded Capped section unfolds it (Capped.tsx),
+  // which moves the control, so coordinates measured in the same tick as the scroll click beside it.
+  await page.evaluate((id) => { const el = document.querySelector(`[data-dd-probe="${id}"]`); if (el) el.scrollIntoView({ block: "center", inline: "nearest" }); }, id);
+  await page.waitForTimeout(200);
   const pos = await page.evaluate((id) => {
     const el = document.querySelector(`[data-dd-probe="${id}"]`); if (!el) return null;
     el.scrollIntoView({ block: "center", inline: "nearest" });
@@ -113,12 +117,12 @@ async function tapTest(page, id) {
     const hit = document.elementFromPoint(x, y);
     const mine = !!hit && (hit === el || el.contains(hit));
     const cover = mine || !hit ? null : (hit.getAttribute("aria-label") || hit.innerText || hit.tagName).replace(/\s+/g, " ").trim().slice(0, 50);
-    return { x, y, mine, cover, before: el.getAttribute("aria-expanded") };
+    return { x, y, mine, cover, before: el.tagName === "SUMMARY" ? String(!!(el.parentElement && el.parentElement.open)) : el.getAttribute("aria-expanded") };
   }, id);
   if (!pos) return { gone: true };
   await page.mouse.click(pos.x, pos.y);
   await page.waitForTimeout(250);
-  const after = await page.evaluate((id) => { const el = document.querySelector(`[data-dd-probe="${id}"]`); return el ? el.getAttribute("aria-expanded") : "__gone"; }, id);
+  const after = await page.evaluate((id) => { const el = document.querySelector(`[data-dd-probe="${id}"]`); return !el ? "__gone" : el.tagName === "SUMMARY" ? String(!!(el.parentElement && el.parentElement.open)) : el.getAttribute("aria-expanded"); }, id);
   return { mine: pos.mine, cover: pos.cover, before: pos.before, after };
 }
 async function scan(page, where, reload) {

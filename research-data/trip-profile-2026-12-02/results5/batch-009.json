@@ -1,0 +1,25 @@
+[
+ {"id":"wa_east_face_3","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_beyond_redlining","waypoints":[],"unresolved":"No published distance for the off-trail climb; only the Sunrise Mine trail length from non-official listings."},
+ {"id":"wa_marvin_s_ear","waypoints":[],"unresolved":"No published distance for the off-trail climb."},
+ {"id":"adams_avalanche_glacier","waypoints":[],"unresolved":"Nothing found for Avalanche Glacier from Morrison Creek."},
+ {"id":"adams_northwest_ridge","waypoints":[],"unresolved":"High Camp 4.1 already stored. WTA/Mountaineers give 3 to 3.5 mi to the PCT junction and about 1 mi more to High Camp; no summit distance published."},
+ {"id":"wa_mount_adams_northwest_ridge","waypoints":[
+  {"i":0,"name":"Killen Creek Trailhead (Trail #113, FR-2329)","distMi":0,"sources":["https://www.wta.org/go-hiking/hikes/mount-adams-highline"],"note":"start of the walk"}],
+  "unresolved":"Killen Creek crossing: sources disagree on the PCT junction (3 vs 3.5 mi) and give no crossing distance."},
+ {"id":"wa_mount_ballard_east_face","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_blum_north_ridge","waypoints":[],"unresolved":"No published mileage for Blum Lake or the summit."},
+ {"id":"wa_mount_carrie_se_route","waypoints":[],"unresolved":"Nothing found; the stored Heart Lake 18.5 and Boston Charlie's 12.8 look inconsistent but were not checked."},
+ {"id":"wa_mount_crowder_northeast_ridge","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_crowder_southwest_route","waypoints":[
+  {"i":1,"name":"Hannegan Pass","distMi":4,"elev":5050,"sources":["https://www.wta.org/go-hiking/hikes/hannegan-pass"],"note":"WTA about 8 mi round trip, halved; pass elevation per WTA"}],
+  "unresolved":"No published distance for Perfect Pass, the col or the summit."},
+ {"id":"wa_mount_despair_northeast_buttress","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_northeast_face_direct","waypoints":[
+  {"i":1,"name":"Cascade Pass","distMi":3.6,"elev":5392,"sources":["https://www.wta.org/go-hiking/hikes/cascade-pass"],"note":"WTA 3.6 mi one way (stored 3.7 is NPS-like; within 3%); 5,392 ft is WTA highest point"}],
+  "unresolved":"No distance for Cache Col, Kool-Aid Lake or the summit."},
+ {"id":"wa_mount_fury_east_direct_east_ridge","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_mount_fury_east_southeast_glaciers","waypoints":[
+  {"i":2,"name":"Big Beaver Landing","distMi":7.3,"sources":["https://www.nps.gov/noca/planyourvisit/big-beaver-trail.htm"],"note":"NPS: 1.3 mi trailhead to Ross Dam plus 6 mi from the dam to Big Beaver Creek, added. Stored 5.9 disagrees; later stored legs (Luna Camp 15.9) may need rechecking"}],
+  "unresolved":"No published distance for Luna Camp, Access Creek, Luna Col or the summit."}
+]

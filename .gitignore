@@ -74,3 +74,6 @@ camp-elevation-proposals.json
 # finally, so the guard's own cleanup cannot be the only defence.
 .cm-thdir-*/
 .inject-reviewed-gate.lock
+
+# the iOS app build (npm run build:native); Capacitor copies it into ios/App/App/public
+dist-native/
