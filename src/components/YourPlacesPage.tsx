@@ -47,7 +47,7 @@ export default function YourPlacesPage({ places, picked, onToggle, onAll, onClos
       </div> : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {!ql ? <button type="button" onClick={onAll} aria-pressed={none} style={row(none)}>{tick(none)}<span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700 }}>All places</span></button> : null}
-        {rows.map(p => { const on = picked.indexOf(p.id) >= 0; return <button type="button" key={p.id} onClick={() => onToggle(p.id)} aria-pressed={on} style={row(on)}>{tick(on)}<span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{p.name}</span><span style={{ display: "block", fontSize: 11.5, color: C.textMuted, marginTop: 1 }}>{p.kind === "listed" ? "You’re listed here" : "Saved"}</span></span></button>; })}
+        {rows.map(p => { const on = picked.indexOf(p.id) >= 0; return <button type="button" key={p.id} onClick={() => onToggle(p.id)} aria-pressed={on} aria-label={p.name + ", " + (p.kind === "listed" ? "you’re listed here" : "saved")} style={row(on)}>{tick(on)}<span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{p.name}</span><span style={{ display: "block", fontSize: 11.5, color: C.textMuted, marginTop: 1 }}>{p.kind === "listed" ? "You’re listed here" : "Saved"}</span></span></button>; })}
       </div>
       {!rows.length ? <EmptyState C={C} icon="search" style={{ padding: "28px 14px" }}>{"None of your places match “" + q.trim() + "”."}</EmptyState> : null}
     </div>
