@@ -1,0 +1,63 @@
+{
+  "ca_tw_wall": {
+    "_expect": {
+      "name": "TW Wall",
+      "region": "California"
+    },
+    "blurb": "TW Wall is a small bouldering spot on the Pacifica Headlands, above the quarry at Mori Point on the San Francisco peninsula. Letters spray-painted on the face mark the wall. There are five problems, running from V1 up to V3, with the V2 to V3 range making up most of them, and a few are traverses or low starts. The middle of the wall is somewhat loose and chossy, and the rock near the top of some lines can be crumbly, with stones at the base that make extra pads useful. A short boulder for warming up sits beside the trail on the way in. The walk from the lot takes roughly 15 to 20 minutes, mostly uphill.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111745689/tw-wall",
+        "https://www.mountainproject.com/area/111745656/mori-point"
+      ]
+    }
+  },
+  "ca_aspen_boulders": {
+    "_expect": {
+      "name": "Aspen boulders",
+      "region": "California"
+    },
+    "blurb": "Aspen boulders is a small cluster in the June Lake area of the Eastern Sierra, at about 7,250 feet. It holds five problems, roughly V1 to V4, with a couple of V1s and V2s and one V3-4. The faces stay in shade through the morning and then pick up the sun as the afternoon goes on. The first boulder is reached by a faint path, and more boulders sit further up the slope.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108389304/aspen-boulders",
+        "https://www.mountainproject.com/area/106047126/june-lake-bouldering"
+      ]
+    }
+  },
+  "ca_alisters_cave": {
+    "_expect": {
+      "name": "Alisters Cave",
+      "region": "California"
+    },
+    "blurb": "Alisters Cave is a small roof cave in the Barker Dam bouldering zone of Joshua Tree National Park, at around 4,300 feet. It sits tucked away on the far northwest side of the Gunsmoke valley, on a ledge reached by a ramp and an exposed crawl. There are five problems, mostly hard: a single V2, then V7, two V8s and a V10 on the roof, where a flaring crack and the lip of the roof provide the lines. The walk in from the paved lot past the Gunsmoke valley takes about 20 to 30 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106149976/alisters-cave",
+        "https://www.mountainproject.com/area/106099152/barker-dam-bouldering"
+      ]
+    }
+  },
+  "ca_apparition_rock_front": {
+    "_expect": {
+      "name": "Apparition Rock (Front)",
+      "region": "California"
+    },
+    "blurb": "The front of Apparition Rock is an 80-foot formation in the Indian Cove sector of Joshua Tree National Park, a few steps from the west campground loop, next to a concrete picnic table at one of the family campsites. It has five routes, four of them trad and one sport. Grades run from 5.7 up through 5.9 to three at 5.10, so the climbing sits mostly in the 5.10 range. Lines include a hand crack and a bolted arete that starts up the same crack. Two of the routes share a belay and rappel anchor at the top.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111476992/apparition-rock-front",
+        "https://www.mountainproject.com/route/106723414/doke"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_5th_boulder": "No page about 5th Boulder itself at Geothermal Boulders found; only the parent area page lists it (the other '5th Boulder' hit is a different June Lake area).",
+    "ca_afro_blues_wall_northwest_face": "Only a classics list for this face; the other page found describes the Southeast Face, a sibling section, so no second page that covers this face.",
+    "ca_super_slab_the": "The only page found places The Super Slab about 3 km from the input coordinates (34.0701,-116.1520 vs 34.0437,-116.1341), so it cannot be confirmed as the same place.",
+    "ca_atlantis_boulder_2": "The Mountain Project area page for 'Atlantis Boulder' that came up is in Texas; no area page for the Joshua Tree boulder exists beyond a route page and the parent Lost Horse Bouldering list."
+  },
+  "_conflicts": {
+    "ca_aspen_boulders": "Stored rock granodiorite; the parent June Lake Bouldering page says mostly volcanic tuff with some granite near town (https://www.mountainproject.com/area/106047126/june-lake-bouldering). Rock left unnamed in the blurb."
+  }
+}

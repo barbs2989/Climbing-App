@@ -1,0 +1,33 @@
+{
+ "ca_animal_bone_boulder": {
+  "_expect": { "name": "Animal Bone Boulder", "region": "California" },
+  "blurb": "Animal Bone Boulder is one of five boulders on Goblin Hillside, in the Hidden Springs part of Box Springs Mountain Reserve above Riverside. The hillside steps up in several tiers, so most landings are fairly flat. This boulder has five problems: two at V0, one at V2 and two at V4. Its overhanging side also holds an open project that has not been completed.",
+  "review": { "sources": ["https://www.mountainproject.com/area/201707816/animal-bone-boulder", "https://www.mountainproject.com/area/201707759/goblin-hillside-area"] }
+ },
+ "ca_corridor_the": {
+  "_expect": { "name": "Corridor, The", "region": "California" },
+  "blurb": "The Corridor is a narrow cleft at Granite Creek on the Big Sur coast. The five climbs are all top-rope lines on the east-facing side of the cleft, a wall roughly 15 to 20 feet tall. Grades run from 5.9 to 5.11, with one 5.9, two 5.10s and two 5.11s. The rock is crumbly in places. The original anchor bolts appear to be gone or corroded, so rigging a top rope usually means building an anchor from trad gear and long slings. The floor has almost no flat ground.",
+  "review": { "sources": ["https://mountainproject.com/area/113810938/the-corridor", "https://www.mountainproject.com/area/113810891/granite-creek"] }
+ },
+ "ca_owl_tower": {
+  "_expect": { "name": "Owl Tower", "region": "California" },
+  "blurb": "Owl Tower is a small desert tower near Barstow, one of three climbing areas on the Fort Irwin range. It has five routes, all trad, with a couple also set up for top rope. Grades span 5.5 to 5.9, with two at 5.8 and one at 5.9. Most lines start from a gully beside the tower, reached through brush and boulders where snakes are a concern. Every route finishes on top, and the walk back down heads off toward the northwest.",
+  "review": { "sources": ["https://www.mountainproject.com/area/119077242/owl-tower", "https://www.mountainproject.com/area/119076445/ft-irwin"] }
+ },
+ "ca_south_buttress": {
+  "_expect": { "name": "South Buttress", "region": "California" },
+  "blurb": "South Buttress is one of two small buttresses in Walker River Canyon, beside Highway 395 in the Eastern Sierra between Bridgeport and Walker. The cliff has a bigger southern section and a smaller northern one. It has five routes, nearly all trad and one that can also be top-roped. Grades run from 5.7 to 5.11, with two at 5.8 and one each at 5.7, 5.10 and 5.11.",
+  "approach": "The base is only a couple of minutes' walk from the highway.",
+  "review": { "sources": ["https://www.mountainproject.com/area/107688423/south-buttress", "https://mountainproject.com/area/107688415/walker-river-canyon"] }
+ },
+ "ca_meiss_boulders": {
+  "_expect": { "name": "Meiss Boulders", "region": "California" },
+  "blurb": "Meiss Boulders is a small cluster of boulders right beside Highway 88 near Carson Pass in the Lake Tahoe region, at around 8,500 feet. It has five problems, and none are easy: the grades start at V5 and climb through V6, V8 and V9 to a V11 at the top end. The boulders sit close together along the road.",
+  "review": { "sources": ["https://www.mountainproject.com/area/119391034/meiss-boulders", "https://www.mountainproject.com/area/113524488"] }
+ },
+ "_skipped": {
+  "ca_cone_dome_boulder": "no fetched page about this boulder or its parent C Miller Memorial Chosspile in California (the Chosspile found is in Joshua Tree, a different place)",
+  "ca_whaler_s_island": "only a non-climbing page about the island itself; no climbing page names it; Promontory page does not mention it",
+  "ca_daddy_boulder": "no page found for a Daddy Boulder at Water Tower near these coordinates; Daddy's Boulder found is in Kansas"
+ }
+}
