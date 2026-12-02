@@ -41725,3 +41725,55 @@ Pass/Lake Valhalla).
 blocked by this session's network allowlist again (same signature as prior runs' blocks on
 wikipedia/mountainproject/summitpost); all research used WebSearch's result summaries. Next
 batch continues id-ascending from `wa_mount_mccausland_n_route` (pass 9).
+
+## Batch 606 (2026-12-02, pass 9)
+
+Checked `wa_mount_meany_standard` through `wa_mount_persis_west_ridge` (id-ascending), 8 routes
+across Mount Meany (Olympic NP), Mount Mystery (Olympic NP), Mount Norton (Olympic NP), Mount
+Olympus (3 routes, Olympic NP), and Mount Persis (2 routes, Mt. Baker-Snoqualmie NF).
+
+1 confirmed error, fixed (`audits/sql/2026-12-02-batch-606.sql`):
+- Mount Meany's area row (`wa_mount_meany`) stored `elevation_ft` 6702 and `prominence_ft` 1935 —
+  no source found supports either number, including a direct check of listsofjohn.com's
+  LiDAR-based lists. Two independent sources (Wikipedia, citing Peakbagger.com, and PeakVisor)
+  agree on 6,695 ft / 1,895 ft, and this peak's own route row (`wa_mount_meany_standard.
+  high_point_ft`) already carries the correct 6695. Aligned the area row to match.
+
+1 flagged for human review (not SQL'd):
+- `wa_mount_norton_scramble`'s `high_point_ft` (6319) and the `wa_mount_norton` area row's
+  `elevation_ft` (6397) disagree by 78 ft, and both are independently sourced: 6319 matches
+  listsofjohn.com's LiDAR-based map figure, 6397 matches Wikipedia/PeakVisor. Unlike Mount Meany
+  above, there's no uncorroborated outlier here to correct — just two legitimate, differently-
+  measured values — so left alone per the don't-guess rule. This area's `prominence_ft` (600)
+  was already flagged on the same elevation-source split in an earlier batch; this is the
+  matching elevation-side split.
+
+Also noted, not SQL'd (a completeness gap, not a factual error — out of scope for this audit):
+`wa_mount_olympus_2_north_ridge_via_blue_glacier` ("North Ridge via Blue Glacier") is a real,
+distinct route — confirmed via SummitPost/Mountaineers route pages as the 5.4 rock finish to the
+summit block, separate from the 4th-class scramble finish of its sibling
+`wa_mount_olympus_blue_glacier` ("Blue Glacier (Standard Route)") — but the row itself is almost
+entirely unenriched (no coordinates, elevation, approach, descent, or hazards; only name,
+discipline, grade, pitches and length are populated). Worth a slot in `enrich:next-batch`.
+
+5 verified clean:
+- `wa_mount_mystery_standard` — elevation (7639 ft) and prominence (1119 ft) match Wikipedia and
+  PeakVisor exactly; no fa is stored and none was found either, consistent. The route's account
+  of a solo climber's fatal fall near the peak's south end/Del Monte ridgeline in July 2022
+  matches NPS and local news reporting in detail (name, age 38, dates, ~40 ft fall).
+- `wa_mount_olympus_blue_glacier` — elevation (7980 ft) and prominence (7838 ft) match the
+  standard figures; fa ("Lorenz A. Nelson party (The Mountaineers), Aug 13, 1907") matches the
+  American Alpine Club's detailed account of the West Peak's first ascent, which names Nelson
+  and that exact date (distinct from the July 17 Browne-led Middle Peak ascent and a less-
+  detailed Aug 12 source, both for different parties/peaks).
+- `wa_mount_olympus_west_ridge` — fa ("1964, Gary Maykut, Len Miller, and Joe Witte") matches
+  Mountain Project's route page exactly; single-sourced (user-contributed, no independent AAJ
+  confirmation found) but not contradicted, so not a new flag.
+- `wa_mount_persis_west_ridge` — elevation (5464 ft) matches multiple sources; fa ("Harry B.
+  Hinman's party, 1917") remains unconfirmed by any source found (as the row's own phrasing
+  already implies) but isn't contradicted either.
+- `wa_mount_persis_the_hexorcist` — fa ("Likely Bryan Burdo & Bill Enger, 1985") is already
+  hedged with "Likely" in the stored text; no corroborating or contradicting source found.
+
+1 confirmed error, 1 flagged, 5 clean, 1 completeness note. WebSearch only (no WebFetch attempts
+this batch). Next batch continues id-ascending from `wa_mount_persis_west_ridge` (pass 9).
