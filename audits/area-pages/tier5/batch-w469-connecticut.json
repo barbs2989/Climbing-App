@@ -1,0 +1,99 @@
+{
+  "ct_entrance_outcropping": {
+    "_expect": {
+      "name": "Entrance Outcropping",
+      "region": "Connecticut"
+    },
+    "blurb": "Entrance Outcropping is a small bouldering spot in Mianus Park, which straddles the Greenwich and Stamford line. The boulders sit right at the lot on the Greenwich side, so there is almost no walk. There are seven problems on one outcropping, running from V0 up to V3, with most of them between V1 and V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107405426/entrance-outcropping",
+        "https://www.mountainproject.com/area/107394917/mianus-park"
+      ]
+    }
+  },
+  "ct_dinosaur_rock": {
+    "_expect": {
+      "name": "Dinosaur Rock",
+      "region": "Connecticut"
+    },
+    "blurb": "Dinosaur Rock is a cluster of boulders in Westwoods, the coastal forest of ledges and boulders that spans Guilford and Branford in Connecticut. There are seven problems: one at V2, a block of four problems between V4 and V5, then a V7 and a single V10 at the top end. Most of the problem names borrow from dinosaurs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200411114/dinosaur-rock",
+        "https://www.mountainproject.com/area/106360495/westwoods-cockaponset-state-forest"
+      ]
+    }
+  },
+  "ct_slugs_crickets_block": {
+    "_expect": {
+      "name": "Slugs & Crickets Block",
+      "region": "Connecticut"
+    },
+    "blurb": "Slugs & Crickets Block is a single boulder in the Bald Rock Boulders group of Bald Rock Basin, on the ridge that runs south from the Bald Rock summit. The block is roughly 8 feet tall and 20 feet long. It carries seven problems from V0 to V4-5, with four of them at V3 and V4. Its name comes from a big flake that turned out to have slugs and crickets hiding behind it when it was cleaned. The block is a short uphill step off the blue-blazed trail just before the Bald Rock top.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107752764/slugs-crickets-block",
+        "https://www.mountainproject.com/area/107463505/bald-rock"
+      ]
+    }
+  },
+  "ct_big_easy_block": {
+    "_expect": {
+      "name": "Big Easy Block",
+      "region": "Connecticut"
+    },
+    "blurb": "Big Easy Block is a larger boulder on the north side of the South Side boulder field, in Bald Rock Basin, Connecticut. One face is smooth and the opposite side is split by a crack. It has seven problems: one V0, five around V1 and one V2. The block sits at the top of the field, reached by following the stream that drains from Bald Rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/107838075",
+        "https://www.mountainproject.com/area/107760824/south-side"
+      ]
+    }
+  },
+  "ct_creamsicle_overhang": {
+    "_expect": {
+      "name": "Creamsicle Overhang",
+      "region": "Connecticut"
+    },
+    "blurb": "Creamsicle Overhang is an inset within the Up High Boulder Field at Nells Rock Walking Trails in Connecticut, marked by an orange overhang covered in crimpy rails. There are seven problems. They start at about V2 and go up to V7, with two of the hardest at the top of that range and a middle group at V3 to V4. The main line starts from a shelf of jugs. A few smaller rocks lie below the overhang.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124084814/creamsicle-overhang",
+        "https://www.mountainproject.com/route/201535856/clockwork-orange"
+      ]
+    }
+  },
+  "ct_foster_pond_area": {
+    "_expect": {
+      "name": "Foster Pond Area",
+      "region": "Connecticut"
+    },
+    "blurb": "Foster Pond Area is a gneiss wall of roughly 10 to 20 feet near Foster Pond, in Connecticut. The wall starts low at one end and grows to highball height, or even rope-climbing height, at the other. There are seven problems spanning V0 to V6, with two at V4 and a scattering of V2 and V3 lines. Ice forms on the wall in winter. The trail in drops steeply and climbs again before reaching the boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107008705/foster-pond-area",
+        "https://www.mountainproject.com/area/106359692/ct-bouldering"
+      ]
+    }
+  },
+  "ct_boulder_grotto": {
+    "_expect": {
+      "name": "Boulder Grotto",
+      "region": "Connecticut"
+    },
+    "blurb": "Boulder Grotto is a group of boulders in Burr Pond State Park and Paugnut State Forest, near Torrington, Connecticut. Two of the blocks, each about 12 feet high, stand almost in a ring and form a little grotto, with a third boulder close by. One has a narrow double-arete face and the others lean out slightly. There are seven problems from V1 to V5, with most of them at V1 to V3. Small branches hang over some of the landings.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114582752/boulder-grotto",
+        "https://mountainproject.com/area/114575665/burr-pond-state-park-paugnut-state-forest"
+      ]
+    }
+  },
+  "_skipped": {
+    "ct_geriatric_ward": "its own page carries a land-use notice that climbing is prohibited there (Guilford Land Conservation Trust property)"
+  },
+  "_conflicts": {
+    "ct_entrance_outcropping": "stored rock gneiss; https://www.mountainproject.com/area/107405426/entrance-outcropping says granite and schist (one page only); rock not written"
+  }
+}
