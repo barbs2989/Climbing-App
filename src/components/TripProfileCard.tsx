@@ -14,7 +14,7 @@ interface TpTotal { km: number; timeH: number | null; gainFt?: number | null; dr
 /** What tripProfile() returns: no legs (and a reason) or the legs with their totals. */
 type TripProfile =
   | { legs: null; totals: null; climbBy: null; measuredBy: null; offTrack: number; unplaced: number; wholeDayH: null; reason: string }
-  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null };
+  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null } };
 export interface TripProfileCardProps {
   route: Parameters<typeof tripLegGeometry>[0];
   /** The Full trip time settings (pace, pack, party, departure). */
@@ -67,6 +67,8 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
   const fmtG=function(v: number){return Math.round(v).toLocaleString()+(imp?" ft":" m");};
   const legName=function(w: TpPin | null | undefined){return (w&&(w.name||w.type))||"Waypoint";};
   const cell=function(label: string,value: string){return <div key={label} style={{minWidth:0}}><div style={{fontSize:14,fontWeight:700,color:C.text,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}>{value}</div><div style={{fontSize:11,color:C.textMuted}}>{label}</div></div>;};
+  /* A PARTIAL PROFILE stops at the farthest waypoint with a published distance (tripProfile: `partial`). */
+  const partEnd: string | null=tp.partial?legName(tp.partial.end):null;
   const section=function(heading: string,legs: TpLeg[],_tot: TpTotal,gainOf: (l: TpLeg)=>number | null | undefined,gainLabel: string,hasGain: boolean,timeFloor: boolean){
     const km=apportion(legs.map(function(l){return dispKm(l.km);}),0.1);
     const gn=hasGain?apportion(legs.map(function(l){return dispFt(gainOf(l)||0);}),1):null;
@@ -84,7 +86,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
         <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{r.items}</div>
       </div>;})}
       <div style={{padding:"7px 0",borderTop:"1px solid "+C.border}}>
-        <div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:4}}>{heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
+        <div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:4}}>{partEnd!=null?(heading==="UP"?"Walk to "+partEnd:"Walk back from "+partEnd):heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
         <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{totItems}</div>
       </div>
     </div>;
@@ -96,6 +98,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
     <SL action={onEditWaypoints?<EditIconButton onClick={onEditWaypoints} title="Edit the waypoints that set the legs"/>:null}>{"TRIP PROFILE"}</SL>
     <div style={{background:C.surface,borderRadius:10,padding:"4px 12px 11px",border:"1px solid "+C.border,marginBottom:12}}>
       {upLegs}{dnLegs}
+      {partEnd!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there. Their times are the walk alone, at your pace and pack; the climb is in Full trip time."}</div>:null}
       {tp.unplaced?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{tp.unplaced+(tp.unplaced===1?" waypoint has":" waypoints have")+" no distance from the trailhead, so "+(tp.unplaced===1?"it has":"they have")+" no leg of "+(tp.unplaced===1?"its":"their")+" own."}</div>:null}
       {tp.wholeDayH!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"This route's time is known only for the whole day"+(tp.wholeDayH>0?", about "+tp.wholeDayH.toFixed(1)+" hr car to car":"")+", so no leg has a time of its own."}</div>:null}
       {tp.offTrack?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{tp.offTrack+(tp.offTrack===1?" waypoint sits":" waypoints sit")+" off the recorded track, so "+(tp.offTrack===1?"it has":"they have")+" no leg of "+(tp.offTrack===1?"its":"their")+" own."}</div>:null}

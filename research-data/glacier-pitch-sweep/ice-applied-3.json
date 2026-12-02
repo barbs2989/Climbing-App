@@ -1,0 +1,42 @@
+{
+ "dry": false,
+ "applied": [
+  {
+   "id": "wa_lincoln_peak_north_ridge",
+   "i": 1,
+   "label": "Ice curtain and glacier step",
+   "from": "Glacial ice step",
+   "to": "WI3-4, vertical curtain",
+   "anchor": "ice screws",
+   "change": "to_pitch"
+  },
+  {
+   "id": "wa_big_four_mountain_spindrift_couloir",
+   "i": 4,
+   "label": "Crux",
+   "from": "Near-vertical ice",
+   "to": "Near-vertical ice",
+   "anchor": "ice screws",
+   "change": "to_pitch"
+  },
+  {
+   "id": "wa_mount_stuart_stuart_glacier_couloir",
+   "i": 2,
+   "label": "Second step",
+   "from": "Short rock or ice step",
+   "to": "WI2-3, short step",
+   "anchor": "ice screws, pitons",
+   "change": "to_pitch"
+  },
+  {
+   "id": "wa_wing_peak_northwest_ridge",
+   "i": 4,
+   "label": "Snowfinger (crux)",
+   "from": "~70° snow/ice",
+   "to": "~70° snow/ice",
+   "anchor": "fixed belay",
+   "change": "to_pitch"
+  }
+ ],
+ "refused": []
+}

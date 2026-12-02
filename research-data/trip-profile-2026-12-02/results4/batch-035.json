@@ -1,0 +1,25 @@
+[
+{"id":"co_guide_s_ridge","trailhead":"","waypoints":[],"unresolved":"No distance found."},
+{"id":"co_bologna_pony","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"Trailhead height from NPS search snippet"},
+{"type":"Junction","name":"Chasm Lake trail split","distMi":3.5,"sources":["https://www.mountainproject.com/area/105746080"],"note":"MP says about 3.5 mi to the saddle where the trail splits"},
+{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS 4.2 mi one way (snippet); one CMC page lists 6.5 for the route, not used"}
+],"unresolved":"Ship's Prow sits just above the lake but no separate distance is published, so no Base."},
+{"id":"co_portal","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","elev":9400,"distMi":0,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"Trailhead height from NPS search snippet"},
+{"type":"Junction","name":"Chasm Lake trail split","distMi":3.5,"sources":["https://www.mountainproject.com/area/105746080"],"note":"MP says about 3.5 mi to the saddle where the trail splits"},
+{"type":"Water","name":"Chasm Lake","distMi":4.2,"sources":["https://www.nps.gov/thingstodo/romo_chasmlake.htm"],"note":"NPS 4.2 mi one way (snippet); same figure as Bologna Pony"}
+],"unresolved":"No separate distance for the base of the Prow."},
+{"id":"ca_cerro_k_narl","trailhead":"","waypoints":[],"unresolved":"Roadside; no walking distance stated."},
+{"id":"co_buffalo_mountain_silver_couloir","trailhead":"Willow Creek Trailhead","waypoints":[],"unresolved":"No distances found; this is a ski descent."},
+{"id":"id_stur_chimney","trailhead":"Redfish Lake Bench Lake Trailhead","waypoints":[],"unresolved":"Bench Lake figures conflict: 4.5 to first lake, 5 to the uppermost lake in other text, 4.1 to the second lake from a different trailhead. Left out."},
+{"id":"mt_single_synapse_rat_brain","trailhead":"","waypoints":[],"unresolved":"No distances found."},
+{"id":"wy_red_spot","trailhead":"Lake Marie","waypoints":[],"unresolved":"No distance found."},
+{"id":"ca_valkyrie","trailhead":"Crescent Meadow Trailhead","waypoints":[
+{"type":"Trailhead","name":"Crescent Meadow Trailhead","distMi":0,"sources":["https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"],"note":"High Sierra Trail starts at Crescent Meadow"},
+{"type":"Water","name":"Hamilton Lake","distMi":16.6,"sources":["https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm","https://www.mountainproject.com/area/109957121"],"note":"NPS 16.6 mi to Big Hamilton Lake (search snippet); MP says about 16 mi to Angel Wings"}
+],"unresolved":"No published distance from the lake to the base of Angel Wings."},
+{"id":"ca_northwest_ridge_9","trailhead":"","waypoints":[],"unresolved":"Approach not given on the page."},
+{"id":"co_southwest_chimney","trailhead":"","waypoints":[],"unresolved":"No distances found."},
+{"id":"nc_left_wishbone_rock_scramble","trailhead":"","waypoints":[],"unresolved":"No distances found."}
+]
