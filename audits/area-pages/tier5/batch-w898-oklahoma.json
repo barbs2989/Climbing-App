@@ -1,0 +1,24 @@
+{
+ "ok_cracktus_minicrag": {
+  "_expect": {"name": "Cracktus Minicrag", "region": "Oklahoma"},
+  "blurb": "Cracktus Minicrag is a south-facing bouldering spot near Medicine Park. It has five problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120422556/cracktus-minicrag", "https://www.mountainproject.com/area/120205860/gatekeepers"]}
+ },
+ "ok_thelonious_monk": {
+  "_expect": {"name": "Thelonious Monk", "region": "Oklahoma"},
+  "blurb": "Thelonious Monk is a bouldering spot near Medicine Park. It has five problems graded from V3 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120176599/thelonious-monk", "https://www.mountainproject.com/area/120169873/the-jazz-workshop"]}
+ },
+ "ok_knife_area": {
+  "_expect": {"name": "Knife Area", "region": "Oklahoma"},
+  "blurb": "Knife Area is a bouldering spot near Hominy. It has five problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123732415/knife-area", "https://www.mountainproject.com/area/123722882/boar-creek"]}
+ },
+ "_skipped": {
+  "ok_disco_biscuit": "list has a placeholder V-easy entry (Yellow Cowboy Ninja)",
+  "ok_parking_boulders": "parent is Robbers Cave State Park (climbing registration required)",
+  "ok_merlin_crack_area": "list mixes trad routes with a boulder problem",
+  "ok_bixhoma_lake": "no page names a nearby town; place unsure",
+  "ok_okc_silos": "artificial structure (silos)"
+ }
+}
