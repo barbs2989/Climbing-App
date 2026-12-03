@@ -174,17 +174,22 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
  *   profiles: Record<string, any>, tracksLoading: boolean, tracksFailed: boolean, reportsFailed: boolean,
  *   shown: string[], colorOf: (id: string) => string|null, onToggle: (id: string) => void,
  *   onOpenReport?: ((report: any) => void) | null, onLog?: (() => void) | null, onSeeAll?: (() => void) | null, atCap?: boolean,
- *   routeName: string, crag?: boolean, loggedOnly?: boolean }} props
+ *   routeName: string, crag?: boolean, loggedOnly?: boolean, tracksOnly?: boolean }} props
  */
-export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onSeeAll, atCap, routeName, crag, loggedOnly }) {
+export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onSeeAll, atCap, routeName, crag, loggedOnly, tracksOnly }) {
   const [openKey, setOpenKey] = useState(null);
-  const rows = useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly });
+  const allRows = useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly });
+  /* RECORDED TRACKS ONLY on the route page (owner, 2026-12-02: one tab per question, each field once): a recording
+     answers "how do I do it", so it stays on Plan; the trip reports and logged climbs are the list on the Conditions
+     tab. A row still opens its party's report, which is the same report the Conditions list holds. */
+  const rows = useMemo(() => (tracksOnly ? allRows.filter((r) => r.track || r.seedPts) : allRows), [allRows, tracksOnly]);
   const latest = useMemo(() => sortTracks(rows, "latest").slice(0, FIRST), [rows]);
   const anyTrack = rows.some((r) => r.track || r.seedPts);
 
+  if (!rows.length && tracksOnly) return tracksLoading ? <LoadingRows C={C} label="Loading recorded tracks…"/> : <div style={{ fontSize: 12.5, color: tracksFailed ? C.amber : C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "11px 13px", lineHeight: 1.5 }}>{tracksFailed ? "Recorded tracks couldn’t load. Pull to refresh, or try again later." : "No recorded tracks yet. Attach your GPS track when you log this climb."}</div>;
   if (!rows.length) return <TracksEmpty reportsFailed={reportsFailed} tracksLoading={tracksLoading} tracksFailed={tracksFailed} loggedOnly={loggedOnly} onLog={onLog}/>;
   // The count is printed only when every row was read: at a read's limit (`atCap`) there are more than were counted.
-  const what = loggedOnly ? "logged climbs" : "tracks & trip reports";
+  const what = tracksOnly ? "recorded tracks" : loggedOnly ? "logged climbs" : "tracks & trip reports";
 
   return (
     <div>
