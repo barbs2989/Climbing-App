@@ -5,6 +5,9 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 `lib/Leaderboards.jsx`, loaded lazily.
 
 ## 1. What it does today
+- **What it is for** (owner grilling, 2026-12-02): a reason to log and get climbs confirmed, a fair standing, and a way to
+  find partners. **It opens on Near me · All · Days 1yr** (signed in; a climber with no home zip is moved to Overall once,
+  unless they picked Near me themselves; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
 - **Scope** row: Overall · Near me (home zip + radius) · Friends · By area —
   four equal-width boxes across the full row, 46px tall at 14px type (a 44px touch target), not small scrolling chips.
 - **By area is chosen the way a climb is found** (`RankAreaPicker`, owner 2026-11-18: "ranks by area on phone needs
@@ -36,24 +39,32 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 - **Climbing type** (All, Sport, Trad, Top rope, Bouldering, Alpine, Mountaineering, Scrambling, Ice, Mixed, Aid)
   and **Ranking**, grouped Performance · Lists · Reliability · Community. Which boards a type offers is the `ids`
   list in `Leaderboards`: Send points on every graded type (not Mountaineering/Scrambling, whose class grades weigh
-  nothing), Onsight points on sport/trad/bouldering, Peaks on the three peak types.
+  nothing), Onsight points on sport/trad/bouldering, Peaks on the three peak types. **Logged and Total sends were removed**
+  (owner, 2026-12-02: Logged counted attempts and was the easiest to pad, Days already rewards getting out; Total sends
+  repeated Sends 1yr over all time).
 - **Row height**: ~42px on the website (1024px+, tighter line heights), 56px on a phone (competitor review batch A, item 8, owner 2026-11-04; Mountain Project's tables run ~40px).
 - **The table**: a header row (`#` · Climber · the board's unit), one row per climber with the rank, avatar, name,
-  location and "N of M backed", and the value in a fixed right-hand column. There is no ⚑ Report column (owner
+  location and, signed in, **your match % with that climber** ("Seattle · 82% match", owner 2026-12-02; it replaced
+  "N of M backed"), and the value in a fixed right-hand column. The % is Find partners' own (`realMatchPct`, the same
+  reads: `usePartnerRowsByIds`, `useMatchObjectivesOfUsers`, `usePartnerAreasOfUsers`, `useReliabilityOf`), read
+  once for the board's top 100; a row whose reads have not landed, or with too little shared info, prints no %. There is no ⚑ Report column (owner
   2026-11-18: the board should look as clean signed in as signed out); you report a climber from their profile.
   Rows alternate shading; yours is tinted with a blue edge. Only climbers with a score above 0 on that board are
   ranked; equal scores share a rank (1, 2, 2, 4). The list shows 15 at a time up to the **top 100**, and your own
   row is pinned under it whenever the visible part does not include you. *You're #N of M* sits above the table, or
   *You're not ranked on this board yet* when nothing you logged counts toward it.
-- **Backed climbs only** (signed in, log-counted boards): ranks on partner-confirmed / photo / GPS-backed climbs only.
+- **Send points and Onsight points count only BACKED climbs** (0556, owner 2026-12-02): one a tagged partner confirmed,
+  or one with a recorded GPS track of the climb, each in full (×1). A self-logged climb, or one backed only by a photo,
+  scores nothing there (any new photo passes 0208's first-use test, so it proves a picture, not the climb). Every
+  other board counts every logged climb. The *Backed climbs only* switch is gone. With nothing backed, your row on
+  those two boards reads *Have a partner confirm a climb, or record it with GPS, to place here.*
 - **The climbs behind a number (0357)**: on every board counted from logs (not Vouched, Contributions
   or Top climbs), a real row's value is a button, drawn as plain text like the guest board's numbers, that opens `RankBreakdown`, *How N points add up*: a sentence on
   how that board scores, then one line per counted climb — name, grade, date, tick, area, its backing tier
-  (Partner confirmed ×1 · Photo or GPS ×0.75 · Self-logged ×0.5) on the points boards, and what it added. Send
+  (Partner confirmed ×1 · GPS recorded ×1; a photo-only or self-logged climb is not listed, as it adds nothing) on the points boards, and what it added. Send
   points lists each route's best log; Days lists days with their climbs; Peaks lists summits. It reads
   `rank_breakdown(p_user, p_area_id)`, which repeats `leaderboard()`'s counting for one climber, so the lines
-  add up to the row (checked on live data: 8 = 8). The sheet follows the board's type, scope area and *Backed
-  climbs only* switch. Logs the viewer could not read under climb_logs' own select policy come back hidden —
+  add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Logs the viewer could not read under climb_logs' own select policy come back hidden —
   no route, name, grade, date or tick — with route/day/summit keys salted per call so different routes and days
   still count; the sheet sums them into one "N more climbs they keep private" line. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
@@ -67,7 +78,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 
 ## 2. How it works — the scoring (audited 2026-10-15, 0323)
 Every number for a real climber comes from `leaderboard()` on the server; the client only picks a column and sorts.
-- **Who comes back (0379)**: the server values every board the tab offers (both *Backed climbs only* settings × every
+- **Who comes back (0379, 0556)**: the server values every board the tab offers (every
   Climbing type × every Ranking) and returns each climber who places in the TOP 100 of any of them, plus you — so each
   board's top 100 is exact however many climbers a scope holds. Your row carries `stats.standing`,
   `{"<all|backed>|<type>|<board>": [your rank or null, climbers ranked]}`; the app reads it for *You're #N of M*, your
@@ -75,19 +86,20 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
   `scripts/oneoff/probe-ranks-0379.sql` (130 test climbers: exactly the 100 that belong come back; the caller reads #121 of 131).
 - **Which logs count**: `rankable_logs()` (0203/0208/0269/0504) — catalog routes only, no future dates, one log per route per
   day, 30 a day, a climb a tagged partner denied is dropped; each log is tiered confirmed (1.0) / evidence (0.75) /
-  self (0.5). **Confirmed** = a tagged partner said they were there; ONE partner is enough (0504, owner 2026-11-23 — 0208 to 0504 needed two different partners). That partner must be an accepted friend, unblocked, with a confirmed email (no account-age wait since 0507, owner 2026-11-23), and any one partner backs at most 12 of your climbs a calendar year. A **Conditions** tick (a scouting report) is not a climb and counts on no board.
+  self (0.5) — those weights are leaderboard()'s no longer: since 0556 a log scores points (w = 1) when it is
+  confirmed, or 'evidence' whose own track passes `log_track_backs_climb` (`gps`), else w = 0. **Confirmed** = a tagged partner said they were there; ONE partner is enough (0504, owner 2026-11-23 — 0208 to 0504 needed two different partners). That partner must be an accepted friend, unblocked, with a confirmed email (no account-age wait since 0507, owner 2026-11-23), and any one partner backs at most 12 of your climbs a calendar year. A **Conditions** tick (a scouting report) is not a climb and counts on no board.
 - **Sent** = any tick except Attempt, Turned around, Fell, Hung, Project (case-insensitive).
-- **Send points**: per DIFFERENT sent route, its best log scores `(8 + g² × 0.35) × tier`, where g is the route's
+- **Send points**: per DIFFERENT sent route, its best log scores `(8 + g² × 0.35) × w` (w = 1 backed, 0 not; 0556), where g is the route's
   grade on ONE scale (`rank_grade()` / `rankGrade()`: 5.10a = 10, a letter = 0.25; V, WI and M converted; class,
   snow and aid grades 0). A Top-rope or Follow tick scores one letter lower (`styleGrade`).
-- **Onsight points**: an Onsight/Flash that is your FIRST log on the route, `(10 + g² × 0.3) × tier`; sport, trad
+- **Onsight points**: an Onsight/Flash that is your FIRST log on the route and is backed, `(10 + g² × 0.3) × w`; sport, trad
   (also as rock) and bouldering only.
-- **Sends 1yr / Total sends**: different routes sent in the type (12 months / all time).
+- **Sends 1yr**: different routes sent in the type in 12 months (every climb, backed or not; all-time sends stay in `stats` but rank on no board).
 - **Peaks**: different summit areas with a Summit tick, or a log marked *Also reached the summit* (`climb_logs.summited`, 0373), on a mountaineering, alpine or scrambling route. `leaderboard()` and `rank_breakdown()` both read `tick_type = 'summit' OR summited`.
 - **Vert 1yr**: for SENT logs in the last 365 days, the route's `gain_ft`, else its length (`length_m`).
-- **Days 1yr**: different dates with a counted log. **Logged**: counted logs, attempts included.
+- **Days 1yr**: different dates with a counted log. (`logged`, counted logs with attempts, stays in `stats` for the discipline eligibility test; its board is gone.)
 - **Classic climbs**: different classic routes sent.
-- **Per type**: on any type but All, Logged, Days, Vert, Classics and Peaks read `stats.<all|backed>.by.<type>`
+- **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.<all|backed>.by.<type>`
   (sport and trad also roll up as `rock`), so the Bouldering board's Days are bouldering days.
 - **Vouched** distinct vouchers (the Belay board was removed 2026-11-05 with the rest of belay catches),
   **Contributions** points from `contribution_points()` (0333) — all server-side.
@@ -115,7 +127,8 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 | `lib/Help.jsx` | `Help` (its `topic` prop opens one section) |
 | `lib/db.js` | `useLeaderboard`, `useTopClimbs`, `useRankBreakdown` |
 | `ClimbMatchCore.jsx` | `HELP_FEATS` (the Ranks section holds the scoring text), `tickTypesFor`, `NONCOMPLETION_TICKS`, `lbRowName` |
-| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first) |
+| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0556 (points count backed climbs only; no backed set; Logged and Total sends gone) |
+| `lib/db-partners.js` | `usePartnerRowsByIds` (the partner columns the row's match % scores) |
 
 ## 4. Data
 `climb_logs`, `climb_log_confirmations`, `routes` (`grade_system`, `grade_num`, `gain_ft`, `length_m`, `classic`,
@@ -132,6 +145,8 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 `check:grade-parser` holds `lib/rankGrade.js` equal to `rank_grade()` in the newest migration that defines it.
 Hand-run probes: `scripts/oneoff/probe-ranks-anti-padding.sql`, `probe-ranks-anti-collusion.sql`,
 `probe-ranks-0323.sql`, `probe-ranks-0379.sql`; `scripts/oneoff/probe-ranks-renders.mjs`;
+`scripts/oneoff/probe-ranks-0556.mjs` (replays the migrations offline; a partner-confirmed, a GPS, a photo-only and a
+self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 16/16);
 `scripts/oneoff/probe-top-contributors-0486.mjs` (replays the migrations offline, then reads the area card, the badge and Ranks By area as each role with a climber hidden and with a block: 36/36).
 
 ## 7. Last significant change
@@ -149,10 +164,13 @@ Hand-run probes: `scripts/oneoff/probe-ranks-anti-padding.sql`, `probe-ranks-ant
   `supabase/migrations/`, extracts 14 scoring rules from both and fails on any difference; it also fails when
   `RankBreakdown`'s sentences (HOW, TIER) state a constant the SQL no longer uses, and when the boards and types in
   0379's `metric` CTE are not `B`'s and `DISCS`' in `lib/Leaderboards.jsx`. `--selftest` proves each rule can fail.
-- The server still ranks a `catches` board, left over from the Belay board (removed 2026-11-05, #3202). It is
-  harmless — a climber in its top 100 comes back with true values and sits below every board's own top 100 — and
-  `check:rank-breakdown` lists it as server-only. Drop it the next time `leaderboard()` is rewritten.
+- (The leftover `catches` board this list used to name was already gone from 0434's `leaderboard()`; 0556 leaves no
+  server-only board, and `check:rank-breakdown` allows none.)
 - The per-board VALUE mapping (`scored`'s CASE against each `B[...].val`) is not compared, only the board ids;
   the browser probes and the live 8 = 8 check cover the values.
 - Grade conversions between systems are approximate by nature (theCrag and 8a.nu publish their own tables).
-- A Peaks count is per summit AREA; two faces of one peak filed as two areas count twice.
+- A Peaks count is per summit AREA; two faces of one peak filed as two areas count twice. **Measured 2026-12-02, and left
+  alone by the owner:** no mechanical rule tells the two apart from real separate summits — coordinates within 200 m merge
+  distinct towers (454 pairs; East and West Partner Peak share one point), the nearest peak-typed ancestor merges real
+  summits (Mount Index's North Peak, Dorado Needle), and all 146 same-name pairs are different mountains 2–1,100 km apart.
+  Live, 2 climbers had 9 summit logs and none was double-counted. Only a curated link (an `areas.summit_of`) would be right.
