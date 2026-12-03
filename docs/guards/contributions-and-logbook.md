@@ -186,6 +186,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   that one). Measured: ~99% of WA crag-discipline routes sit on an area of type `crag`; the rest
   (area_type null) keep the route editor. The anchors in section 3 hold the card, the pencil and the
   prop threading through RouteDetail → RouteOverviewTab → RoutePlanTab.
+  **Ice and mixed are two pages now (2026-12-02).** Waterfall ice and crag mixed take the crag page
+  (`lib/iceKind.js`, `cragShaped()`), so `scopeCtx` carries `iceCrag` and the planner fields
+  (`outingShape`, `timing`, `itinerary`, `whatToBring`, `gain`, `loss`, `angle`) are `mountainPlan`, not
+  `mountain`. The trap: a bare `{pitches: 3}` ice row has no grade and no area, so it IS a waterfall —
+  the MOUNTAIN trip-shape assertion now asks ice and mixed ON A PEAK. A dedicated block holds both
+  directions on named rows (WI4 / M6 off a peak vs AI3 / M5 on one): the crag-shaped pair must drop the
+  planner set and keep what its page still draws (approach, ways in, CLIMBING ROUTE, DESCENT, CAMPING,
+  distance, base, screws). Proven 2026-12-02: reverting `mountainPlan` to `mountain` fails it 14 times.
 - **`check:add-route-fields` §3b (2026-10-22): the add form is held LEVEL with the edit sheet, per
   discipline.** Since 2026-11-18 it imports `lib/fieldScope.js` (it used to evaluate SuggestFix's inline
   `DROP` literal via `Function`) and holds each of the ten types the add form offers to the sheet's
@@ -683,6 +691,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   exception to "no climb on a chart nobody can open", taken because the stray rows put a second
   chip row on nearly every discipline. The guard holds the bar at 5% or lower and requires the share
   to be measured against the picked discipline's own total.
+
+  **Section 4 (2026-12-02): Latest from this area is on a PLACE.** Owner: not on the state page, more
+  focused, and North Cascades is a good place for it. The guard requires ONE `<AreaLatestReports` mount, written
+  `{showsLatestReports(area) ? <AreaLatestReports …`, and runs `showsLatestReports` (`lib/areaScope.js`) on eight
+  rows: false for the world, a country, a state and an `is_grouping` row; true for a region that is a place, a
+  region whose row predates 0569 (no column), a crag and a peak. Injection: replacing the gate with `true` fails
+  it (checked by hand when it was built). **What it cannot see:** whether `is_grouping` is set on the RIGHT rows.
+  That is a reviewed list (`audits/area-groupings/2026-12-02.md`, 134 areas), not a rule. A new catalog import can
+  add a grouping nobody has flagged; re-run `scripts/oneoff/area-groupings-census.mjs --snap DIR --fetch` and read
+  any name it proposes. **Measured non-finding, do not re-derive:** no size cut separates groupings from places.
+  North Cascades spans 118 km, as does Washington's *Central-East Cascades, Wenatchee & Leavenworth* grouping;
+  Connecticut's *Western Coastal Slope* grouping is 79 km, and one stray coordinate makes *Northeast Ohio*
+  9,352 km.
 
 - **`check:route-prose-format` (2026-11-25): a route field the edit sheet FORMATS is READ as
   formatting.** Owner note: "When edited climb, especially for sections that can be long paragraphs

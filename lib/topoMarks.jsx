@@ -15,6 +15,9 @@ import { C } from "../ClimbMatchCore.jsx";
    dot standing in for a line. */
 export const TOPO_RED="#e3261b";
 export const TOPO_VAR=C.amber;
+/* Another climb's line on a SHARED topo photo (0578): thin and pale under this route's red line, numbered
+   left to right at its base, so the wall reads as a guidebook topo does without stealing the eye. */
+export const TOPO_NEIGHBOUR="#eef1f4";
 /* Bolt and Crux joined the set on 2026-10-23 (owner: "specific icons that are easily recognized").
    A printed topo marks a bolt with a small ×, and the alpine topo legend Ortovox teaches (belay,
    abseil point, bolt, piton, variant) is the set climbers already read off guidebook topos; a crux
