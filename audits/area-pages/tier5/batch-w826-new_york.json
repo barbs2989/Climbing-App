@@ -1,0 +1,13 @@
+{
+ "ny_artpark_boulder": {"_expect": {"name": "Artpark Boulder", "region": "New York"}, "blurb": "Artpark Boulder is a bouldering spot near Lewiston. It has six problems graded from V0 to V6.", "review": {"sources": ["https://www.mountainproject.com/area/120254214/artpark-boulder", "https://www.mountainproject.com/area/120254202/artpark"]}},
+ "ny_little_johnson": {"_expect": {"name": "Little Johnson", "region": "New York"}, "blurb": "Little Johnson is a crag near North Hudson. It has six roped routes graded from 5.10 to 5.13.", "review": {"sources": ["https://www.mountainproject.com/area/112499299/little-johnson", "https://www.mountainproject.com/route/112499303/like-a-boss"]}},
+ "ny_bottom_tier": {"_expect": {"name": "Bottom Tier", "region": "New York"}, "blurb": "Bottom Tier is a crag near Johnsburg. It has six roped routes graded from 5.5 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/113794205/bottom-tier", "https://www.mountainproject.com/area/106172924/crane-mountain", "https://www.mountainproject.com/area/113794194/the-laboratory"]}},
+ "ny_c_chimney_cliff": {"_expect": {"name": "C Chimney Cliff", "region": "New York"}, "blurb": "C Chimney Cliff is a crag near Wilmington. Its roped routes are graded from 5.10 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/107671015/c-chimney-cliff", "https://www.mountainproject.com/area/107667101/silver-lake"]}},
+ "ny_gull_pond_cliff": {"_expect": {"name": "Gull Pond Cliff", "region": "New York"}, "blurb": "Gull Pond Cliff is a west-facing crag near Schroon Lake. It has six roped routes graded from 5.7 to 5.13.", "review": {"sources": ["https://www.mountainproject.com/area/123014951/gull-pond-cliff", "https://www.mountainproject.com/area/119532048/gull-pond"]}},
+ "_skipped": {
+  "ny_jigsaw_boulder": "under Poke-O-Moonshine (excluded)",
+  "ny_welcome_boulder": "page mixes boulder problems with a top-rope route (Warm Up, TR 5.7)",
+  "ny_i_terror_dome": "under Peterskill (permit/registration)"
+ },
+ "_conflicts": {}
+}

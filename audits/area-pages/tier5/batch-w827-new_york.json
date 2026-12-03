@@ -1,0 +1,20 @@
+{
+ "ny_outback_slab": {
+  "_expect": {"name": "Outback Slab", "region": "New York"},
+  "blurb": "Outback Slab is a crag near Wilmington. It has six roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107710419/outback-slab", "https://www.mountainproject.com/area/107667101/silver-lake"]}
+ },
+ "ny_midway_cliff": {
+  "_expect": {"name": "Midway Cliff", "region": "New York"},
+  "blurb": "Midway Cliff is a crag near Wilmington. It has six roped routes graded from 5.4 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113763453/midway-cliff", "https://www.mountainproject.com/area/107667101/silver-lake"]}
+ },
+ "_skipped": {
+  "ny_wrong_wall": "parent Ice Pond: sensitive access, locals unhappy with parked cars (Ice Pond is a standing skip)",
+  "ny_huckleberry_mountain": "page access issue: confused/unclear access, usual approaches cross private property",
+  "ny_shanty_sports_arena": "place unsure: no fetched page names a nearby town for Shanty Cliff",
+  "ny_nugget_knob": "place unsure: same as Shanty Sports Arena (Shanty Cliff)",
+  "ny_ledge_area": "under Starbuck Mountain (private land beside approach, do not trespass)",
+  "ny_devil_s_washdish": "place unsure: page names only Ticonderoga as a road endpoint, crag is a long hike in; no town supported"
+ }
+}
