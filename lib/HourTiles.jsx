@@ -85,9 +85,9 @@ export function HourStepper({ index, count, onPick, label, children }) {
     const off = d < 0 ? index <= 0 : index >= count - 1;
     return <button onClick={function () { step(d); }} disabled={off} aria-label={(d < 0 ? "Earlier hour" : "Later hour") + (off ? "" : ", " + label(index + d))} style={{ flex: "0 0 auto", width: 44, minHeight: 44, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: off ? C.textMuted : C.text, fontSize: 20, fontWeight: 800, lineHeight: 1, cursor: off ? "default" : "pointer", opacity: off ? 0.4 : 1, touchAction: "manipulation" }}>{d < 0 ? "‹" : "›"}</button>;
   };
-  return <div style={{ display: "flex", alignItems: "flex-start", gap: 5 }}>
+  return <div style={{ display: "flex", alignItems: "flex-start", gap: 4 }}>
     {arrow(-1)}
-    <div ref={rowRef} role="group" aria-label="Pick an hour" style={{ flex: 1, minWidth: 0, display: "flex", gap: 5, overflowX: "auto", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch", paddingBottom: 6 }}>{children}</div>
+    <div ref={rowRef} role="group" aria-label="Pick an hour" style={{ flex: 1, minWidth: 0, display: "flex", gap: 4, overflowX: "auto", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch", paddingBottom: 6 }}>{children}</div>
     {arrow(1)}
   </div>;
 }
