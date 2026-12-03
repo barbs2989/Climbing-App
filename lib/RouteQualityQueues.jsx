@@ -26,7 +26,7 @@ const btn = (kind, busy) => ({
 const fld = { width: "100%", background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "7px 9px", fontSize: 12.5, fontFamily: "inherit", resize: "vertical", boxSizing: "border-box" };
 function Msg({ msg }) {
   if (!msg) return null;
-  return <div role={msg.kind === "err" ? "alert" : "status"} style={{ background: msg.kind === "err" ? C.redBg : C.greenBg, color: msg.kind === "err" ? C.red : C.green, border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10 }}>{msg.text}</div>;
+  return <div role={msg.kind === "err" ? "alert" : "status"} style={{ background: msg.kind === "err" ? C.redBg : C.greenBg, color: msg.kind === "err" ? C.red : C.green, border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10 }}>{msg.text}</div>;
 }
 
 // ── Contributor standing ───────────────────────────────────────────────────────────── ──────────────────────────────────────────────────────────
@@ -51,7 +51,7 @@ export function ContributorStandingQueue() {
       : rows.map(function (r) {
         const isBusy = busy === r.user_id;
         const col = r.status === "banned" || r.status === "restricted" ? C.red : r.status === "warned" ? C.amber : C.green;
-        return <div key={r.user_id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 10, padding: "11px 12px", marginBottom: 9 }}>
+        return <div key={r.user_id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 9 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
             <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{r.profile ? (pubNameRow(r.profile) || "a climber") : String(r.user_id).slice(0, 8)}</div>
             <span style={{ fontSize: 11.5, fontWeight: 700, color: col }}>{LBL[r.status] || r.status}</span>

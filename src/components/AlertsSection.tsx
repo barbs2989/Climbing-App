@@ -32,7 +32,7 @@ export default function AlertsSection({ day, dayLabel, nav, alerts, fc, onRetry 
       : !list.length ? <div style={MUTED}>{"No weather alert is in effect for this area " + (dayLabel === "Today" ? "today" : "on " + dayLabel) + "."}</div>
       : <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{list.map(function (a: AlertsSectionAlert, i: number) {
         const col = alertLevel(a) === "warn" ? C.red : C.amber;
-        return <div key={a.id + i} style={{ background: C.surface, border: "1px solid " + col + "77", borderRadius: 10, padding: "9px 11px" }}>
+        return <div key={a.id + i} style={{ background: C.surface, border: "1px solid " + col + "77", borderRadius: 12, padding: "8px 12px" }}>
           <div style={{ fontSize: 14, fontWeight: 800, color: col }}>{a.event}</div>
           <div style={{ fontSize: 12, color: C.text, marginTop: 2 }}>{windowLabel(fc, a)}</div>
           <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{[a.severity + " severity", a.urgency, a.certainty].filter(Boolean).join(" · ")}</div>

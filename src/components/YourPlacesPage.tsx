@@ -44,7 +44,7 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
     <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", padding: "14px 16px 24px" }}>
       <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 12px" }}>{"The places you’re listed at or saved. Tick one or more to search just those. All places searches " + (allSkipped ? "all but your last " + allSkipped + " saved." : "every one.")}</div>
       {places.length > 8 ? <div style={{ position: "relative", marginBottom: 10 }}>
-        <input type="search" aria-label="Search your places" value={q} onChange={e => setQ(e.target.value)} placeholder="Search your places" style={{ width: "100%", minWidth: 0, height: 44, boxSizing: "border-box", borderRadius: 10, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit", padding: "0 44px 0 12px", fontSize: 14, outline: "none" }} />
+        <input type="search" aria-label="Search your places" value={q} onChange={e => setQ(e.target.value)} placeholder="Search your places" style={{ width: "100%", minWidth: 0, height: 44, boxSizing: "border-box", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit", padding: "0 44px 0 12px", fontSize: 14, outline: "none" }} />
         {q ? <button type="button" onClick={() => setQ("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}
       </div> : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>

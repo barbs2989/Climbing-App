@@ -84,7 +84,7 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
   const busy = !!qq && (q0.isLoading || q0.isPlaceholderData);
   const nearMe = <button onClick={onNearMe} style={{ ...row, borderBottom: "none", padding: "8px 2px" }}><ActionIcon name="pin" size={17} color={C.blue}/><span style={{ fontSize: 14, fontWeight: 700, color: C.blue }}>Near me</span><span style={{ fontSize: 12, color: C.textMuted }}>climbs around you, on the map</span></button>;
   if (nothing) return (
-    <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 14, padding: "14px 14px 12px" }}>
+    <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "14px 14px 12px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14.5, fontWeight: 800, color: C.text, marginBottom: 6 }}><ActionIcon name="search" size={17} color={C.textMuted}/>Search your downloaded climbs</div>
       <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>Search finds the areas and climbs you’ve downloaded to this phone, and works with no signal. Pin a state to download it.</div>
       <button onClick={onManageAreas} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 22, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Manage areas</button>
@@ -93,13 +93,13 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
   );
   return (
     <div>
-      <div role="group" aria-label="Search for" style={{ display: "flex", gap: 4, background: C.surface, border: "1px solid " + C.border, borderRadius: 9, padding: 3, marginBottom: 8 }}>
+      <div role="group" aria-label="Search for" style={{ display: "flex", gap: 4, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: 3, marginBottom: 8 }}>
         <button onClick={() => setMode("areas")} aria-pressed={mode === "areas"} style={tab(mode === "areas")}>Areas</button>
         <button onClick={() => setMode("routes")} aria-pressed={mode === "routes"} style={tab(mode === "routes")}>Routes</button>
       </div>
       <div style={{ position: "relative" }}>
         <span aria-hidden="true" style={{ position: "absolute", left: 12, top: 0, height: 44, display: "flex", alignItems: "center", pointerEvents: "none" }}><ActionIcon name="search" size={18} color={C.textMuted}/></span>
-        <input type="search" enterKeyHint="search" value={q} onChange={e => setQ(e.target.value)} aria-label={mode === "areas" ? "Search your downloaded areas" : "Search your downloaded routes"} placeholder={mode === "areas" ? AREAS_PLACEHOLDER : ROUTES_PLACEHOLDER} style={{ width: "100%", height: 44, boxSizing: "border-box", padding: "0 40px 0 38px", borderRadius: 12, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 15, outline: "none" }}/>
+        <input type="search" enterKeyHint="search" value={q} onChange={e => setQ(e.target.value)} aria-label={mode === "areas" ? "Search your downloaded areas" : "Search your downloaded routes"} placeholder={mode === "areas" ? AREAS_PLACEHOLDER : ROUTES_PLACEHOLDER} style={{ width: "100%", height: 44, boxSizing: "border-box", padding: "0 40px 0 38px", borderRadius: 8, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 15, outline: "none" }}/>
         {q ? <button type="button" onClick={() => setQ("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: 22, transform: "translateY(-50%)" }}>✕</button> : null}
       </div>
       {/* What it covers, and the way to change that: with a state downloaded nothing else on this screen leads to Manage areas. */}

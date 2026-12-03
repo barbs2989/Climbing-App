@@ -84,11 +84,11 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
     const totItems=[cell("Distance",fmtD(tKm))].concat(gn?[cell(gainLabel,(gainLabel==="Drop"?"↓ ":"↑ ")+fmtG(tG))]:[]).concat(timed?[cell("Time",(timeFloor?"≥":"")+tT.toFixed(1)+"hr")]:[]);
     return <div key={heading} style={{padding:"6px 0 2px"}}>
       <div style={{...SUB_LABEL,marginBottom:2}}>{heading}</div>
-      {rows.map(function(r,i){return <div key={i} style={{padding:"7px 0",borderTop:"1px solid "+C.borderLight}}>
+      {rows.map(function(r,i){return <div key={i} style={{padding:"8px 0",borderTop:"1px solid "+C.borderLight}}>
         <div style={{fontSize:12.5,color:C.textSub,lineHeight:1.4,marginBottom:4,minWidth:0,overflowWrap:"anywhere"}}>{legName(r.from)+" → "+legName(r.to)}</div>
         <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{r.items}</div>
       </div>;})}
-      <div style={{padding:"7px 0",borderTop:"1px solid "+C.border}}>
+      <div style={{padding:"8px 0",borderTop:"1px solid "+C.border}}>
         <div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:4}}>{partEnd!=null?(heading==="UP"?"Walk to "+partEnd:"Walk back from "+partEnd):heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
         <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{totItems}</div>
       </div>
@@ -100,7 +100,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
   return <div>
     <SL action={onEditWaypoints?<EditIconButton onClick={onEditWaypoints} title="Edit the waypoints that set the legs"/>:null}>{"TRIP PROFILE"}</SL>
     {shapeRow}
-    <div style={{background:C.surface,borderRadius:10,padding:"4px 12px 11px",border:"1px solid "+C.border,marginBottom:12}}>
+    <div style={{background:C.surface,borderRadius:10,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
       {upLegs}{dnLegs}
       {partEnd!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there. Their times are the walk alone, at your pace and pack; the climb is in Full trip time."}</div>:null}
       {tp.unplaced?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{tp.unplaced+(tp.unplaced===1?" waypoint has":" waypoints have")+" no distance from the trailhead, so "+(tp.unplaced===1?"it has":"they have")+" no leg of "+(tp.unplaced===1?"its":"their")+" own."}</div>:null}
