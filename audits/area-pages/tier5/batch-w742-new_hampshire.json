@@ -1,0 +1,16 @@
+{
+ "nh_beaver_area": {
+  "_expect": {"name": "Beaver Area", "region": "New Hampshire"},
+  "blurb": "Beaver Area is a bouldering spot near Nottingham. Its problems are graded from V1 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121960238/beaver-area", "https://www.mountainproject.com/area/105944315/devils-den-bouldering", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}
+ },
+ "_skipped": {
+  "nh_the_pig_pen": "page mentions cars being towed (and drytooling/stick-clip, no clean roped count)",
+  "nh_albany_slabs_rock": "page carries Access Issue: Private Property and says approach/climbing is on private property",
+  "nh_4_wiessner_route_area": "own page is a stub ('Description coming soon')",
+  "nh_3_king_ravine_mt_adams_ice": "page lists 19 climbs vs 7 input, ice/mountaineering mix; counts disagree",
+  "nh_super_slab": "under Exeter Area Bouldering (excluded)",
+  "nh_2_blood_sweat_and_fears": "parent Bears Den Natural Area is managed by a climbers' association (stewardship arrangement)",
+  "nh_shipyard_boulders_below_main_cliff": "no own page found; only a route and a mention on Main Cliff boulders page; Rumney is association-managed"
+ }
+}
