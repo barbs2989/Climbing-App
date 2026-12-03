@@ -33,7 +33,7 @@ function SubmissionCard({ r, notify, onOpenRoute }) {
       .finally(() => setBusy(null));
   };
   const btn = { padding: "7px 11px", borderRadius: 9, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer" };
-  return <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "11px 12px" }}>
+  return <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
     <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
       <span style={{ fontSize: 11.5, fontWeight: 800, color: C.blue, textTransform: "uppercase", letterSpacing: 0.3 }}>{traced ? "Traced on the map" : "Recorded" + (r.device_type ? " · " + r.device_type : "")}</span>
       <span style={{ fontSize: 11.5, color: C.textMuted, marginLeft: "auto" }}>{WAITED(r.submitted_at)}</span>
@@ -50,7 +50,7 @@ function SubmissionCard({ r, notify, onOpenRoute }) {
     </label> : null}
     {replaces ? <div style={{ fontSize: 12, color: C.textMuted }}>{replaces + " The old line is kept with this submission."}</div> : null}
     <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} aria-label="Note for this review (optional)" placeholder="Note (optional)" style={{ width: "100%", boxSizing: "border-box", marginTop: 8, padding: "8px 10px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13 }} />
-    <div style={{ display: "flex", gap: 7, marginTop: 9, flexWrap: "wrap" }}>
+    <div style={{ display: "flex", gap: 8, marginTop: 9, flexWrap: "wrap" }}>
       <button disabled={!!busy || short} onClick={() => act("approve")} style={{ ...btn, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, opacity: short ? 0.45 : 1 }}>{busy === "approve" ? "Working…" : "Approve"}</button>
       <button disabled={!!busy} onClick={() => act("reject")} style={{ ...btn, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontWeight: 600 }}>{busy === "reject" ? "Working…" : "Turn down"}</button>
     </div>

@@ -77,7 +77,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   const offline = typeof navigator !== "undefined" && navigator.onLine === false;
   const notNone = q.error && wq.error ? "not a report that nothing is burning, or that no warning is in effect." : q.error ? "not a report that nothing is burning." : "not a report that no warning is in effect.";
   const failText = (offline ? "You're offline. This check needs a connection — it is " : "The federal service didn't answer. This is ") + notNone;
-  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "6px 11px", borderRadius: 7, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
+  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "6px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
   if (failed.length && !fires.length && !wx) {
     return (
       <div style={{ ...wrap, borderColor: C.amber, background: C.amberBg }}>
@@ -150,7 +150,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
 
       <div hidden={!open} style={{ marginTop: 10 }}>
       {wx ? (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, paddingBottom: fires.length ? 9 : 0, marginBottom: fires.length ? 9 : 0, borderBottom: fires.length ? "1px solid " + C.border : "none" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, paddingBottom: fires.length ? 8 : 0, marginBottom: fires.length ? 8 : 0, borderBottom: fires.length ? "1px solid " + C.border : "none" }}>
           <ActionIcon name="alert" size={15} color={wxLive && wx.kind === "warning" ? C.red : C.amber} />
           <span style={{ flex: 1, minWidth: 0, fontSize: 12, lineHeight: 1.5, color: C.text }}>
             <b>{wx.label}</b> over this climb{wxLive ? "" : ", issued for later"}
@@ -261,9 +261,9 @@ function MapCard({ C, coord, ActionIcon, onOpen }) {
         </span>
         <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 14, height: 14, marginLeft: -7, marginTop: -7, borderRadius: "50%", background: C.blue, border: "3px solid #ffffff", boxSizing: "border-box", boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />
         {/* OpenTopoMap tiles: CC-BY-SA, so the licence credit rides on the picture. Plain text — the card is one button and cannot hold a link. */}
-        <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, fontSize: 9, lineHeight: 1.35, padding: "1px 5px", background: "rgba(0,0,0,0.55)", color: "#d6d6d6", textAlign: "right" }}>{TILE_CREDIT.topo.text}</span>
+        <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, fontSize: 9, lineHeight: 1.35, padding: "1px 4px", background: "rgba(0,0,0,0.55)", color: "#d6d6d6", textAlign: "right" }}>{TILE_CREDIT.topo.text}</span>
       </span>
-      <span style={{ display: "flex", alignItems: "center", gap: 8, padding: "11px 12px", borderTop: "1px solid " + C.border }}>
+      <span style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 12px", borderTop: "1px solid " + C.border }}>
         <ActionIcon name="map" size={18} color={C.blue} />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: "block", fontSize: 14, fontWeight: 800, color: C.blue }}>Open fire map</span>

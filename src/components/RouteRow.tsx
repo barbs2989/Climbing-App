@@ -74,7 +74,7 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
   </>;
   const icon = r.discipline ? <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><DiscIcon d={r.discipline} size={dense ? 13 : 15} /></span> : null;
   if (dense) return (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 12px", marginBottom: 4, background: C.card, border: "1px solid " + C.border, borderRadius: 10, cursor: "pointer", minWidth: 0 }}>
+    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", marginBottom: 4, background: C.card, border: "1px solid " + C.border, borderRadius: 12, cursor: "pointer", minWidth: 0 }}>
       {icon}
       {/* One line when it fits; when it does not, the name and its subline flow on as a paragraph and wrap, so nothing is
           cut off with "…" and the grade keeps its place at the right (owner, 2026-11-13: never cut text off). */}
@@ -88,14 +88,14 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
     </div>
   );
   return (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 12px", marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, cursor: "pointer", flex: 1, minWidth: 0 }}>
+    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 12px", marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, cursor: "pointer", flex: 1, minWidth: 0 }}>
       {icon}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 }}>
           <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere", minWidth: 0 }}>{name}</span>
           {marks}
         </div>
-        <div style={{ fontSize: 11, color: C.textMuted, display: "flex", alignItems: "center", gap: 5 }}>
+        <div style={{ fontSize: 11, color: C.textMuted, display: "flex", alignItems: "center", gap: 4 }}>
           {stars ? <span style={{ color: C.amber, fontWeight: 700, flexShrink: 0 }}>{"★".repeat(stars)}</span> : null}
           <span style={{ overflowWrap: "anywhere" }}>{sub}</span>
         </div>
