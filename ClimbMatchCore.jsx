@@ -27,6 +27,7 @@ import { splitParagraphs, seasonWindowMonths } from "./EnrichmentPanels";
 import { renderToStaticMarkup } from "react-dom/server";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, pinHtml, useFollowMe, locateLabel } from "./lib/mapKit";
 import { displayGrade, gradeSources, splitProtection, gradeNumFor, gradeSystemForDiscipline } from "./lib/grade";
+import { isNoRackClass } from "./lib/rack.js";
 import { useRecentRouteIds } from "./lib/recent";
 import { POP_BACK, POP_CLOSE, POP_REMOVE, POP_CHIP_X } from "./lib/popupChrome.js";
 import { fromThumb } from "./lib/photoThumb";
@@ -672,7 +673,7 @@ function condGroupsFor(route){const c=catOf(route);const cat=(c==="sport"||c==="
 function condMetricsFor(route){var c=catOf(route);var rock=(c==="sport"||c==="trad");var alp=(c==="alpine"||c==="mountaineering"||c==="scrambling");var ice=(c==="ice"||c==="mixed");var m=[];if(alp||ice)m.push(["carToCar","Car-to-car time"]);if(alp||ice)m.push(["snow","Snow on route"],["freezingFt","Freezing level"]);if(alp)m.push(["snowDepth","Postholing"],["water","Water sources"],["bugs","Bugs"],["trail","Approach trail"],["mud","Mud"]);if(rock)m.push(["seepage","Seepage / wet streaks"]);/* Protection is asked wherever there is protection to judge — every roped discipline, i.e. everything but bouldering and scrambling. Crowds and party size are asked everywhere: both are route-independent facts about the day, and crowding is what decides a dawn start. */var roped=["trad","sport","alpine","ice","mixed","aid","mountaineering"].indexOf(c)>=0;if(roped)m.push(["protection","Protection quality"]);m.push(["crowds","Crowds"],["partySize","Party size"]);return m;}
 /* A fact counts as present whether it arrived as an array, a prose string, or an object. The DB has no `rack` column at all, so DB-backed routes always had an empty r.rack and every one of them advertised "Missing gear/rack" — even with a full gear list and detailed_rack written. */
 function _hasAny(v){if(!v)return false;if(Array.isArray(v))return v.length>0;if(typeof v==="string")return v.trim().length>0;return true;}
-function missingFacts(r){if(!r)return [];var m=[];if(!r.grade&&!r.commitment&&!r.alpineGrade&&!r.iceGrade)m.push("grade");if(!_hasAny(r.rack)&&!_hasAny(r.gear)&&!_hasAny(r.detailedRack)&&!_hasAny(r.proNeeds))m.push("gear/rack");if(!r.routeFt&&!r.pitches)m.push("length");if(!r.approach)m.push("approach");if(!r.descent&&!r.descentText)m.push("descent");if(!_hasAny(r.hazards)&&!_hasAny(r.objHaz))m.push("hazards");return m;}
+function missingFacts(r){if(!r)return [];var m=[];if(!r.grade&&!r.commitment&&!r.alpineGrade&&!r.iceGrade)m.push("grade");/* A walk-up or Class 1-3 route has no rack (check:no-rack-class-1-3), and a mountaineering or hiking route has no climb length tile (TECHNICAL STATS): the prompt asks for what the page can hold (owner grilling 2026-12-02). */var _noRack=isNoRackClass(r),_walk=r.discipline==="mountaineering"||r.discipline==="hiking";if(!_hasAny(r.rack)&&!_hasAny(r.gear)&&!_hasAny(r.detailedRack)&&!_hasAny(r.proNeeds))m.push(_noRack?"gear":"gear/rack");if(!_walk&&!r.routeFt&&!r.pitches)m.push("length");if(!r.approach)m.push("approach");if(!r.descent&&!r.descentText)m.push("descent");if(!_hasAny(r.hazards)&&!_hasAny(r.objHaz))m.push("hazards");return m;}
 function renderMD(text,tight){
   if(!text)return null;
   const lines=String(text).split("\n");

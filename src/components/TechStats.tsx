@@ -26,6 +26,10 @@ type Variation = string | {name?: string | null; grade?: string | null; note?: s
 type StatTile = [string, string | number | null | undefined, string];
 /** The route; only the fields this card reads. Everything may be missing on a bare route. */
 export interface TechStatsRoute {
+  /** routes.glacier_travel, the reviewed yes/no (audit:glacier-travel): the Glacier tile. */
+  glacierTravel?: string | null;
+  /** The stored day-by-day trip plan (lib/itineraryShape.js): the Trip length tile counts its days. */
+  itinerary?: {days?: unknown[]} | null;
   /** OTHER DETAILS (0461): the climber's own label/value rows (routes.extra_facts). */
   extraFacts?: {label?: unknown, value?: unknown}[] | null;
   /** `walkMi` / `walkGainFt`, one way: the closed road the stored distance includes (lib/outing.js roadWalkMi). */
@@ -183,6 +187,16 @@ export default function TechStats({route,onEdit,part,onEditArea}: TechStatsProps
      bouldering group of the contribute form). A contributor could pass the 3-agree gate on a
      runout X-rated line and the route would still say nothing about it. protRating is coloured
      by consequence rather than uniformly, because "R" and "X" are the reason the field exists. */
+  /* HOW BIG A COMMITMENT, on a peak route (owner grilling 2026-12-02: the Overview answers "is this the right objective
+     for me?"). Both read STORED values only: `glacier_travel` is the reviewed yes/no (audit:glacier-travel), never the
+     terrain guess lib/terrain.js makes from the name, and Trip length counts the days of the stored day-by-day plan
+     (lib/itineraryShape.js), the same plan the Plan tab draws. Neither is a placeholder: no climber types them here. */
+  if(!CRAG_CATS.includes(disc)&&disc!=="bouldering"){
+    const _gl=String(route.glacierTravel||"").toLowerCase();
+    if(_gl==="yes")stats.push(["Glacier","Roped glacier travel",C.amber]);else if(_gl==="no")stats.push(["Glacier","None",C.textSub]);
+    const _it=route.itinerary;const _dn=_it&&Array.isArray(_it.days)?_it.days.length:0;
+    if(_dn>0)stats.push(["Trip length",_dn===1?"1 day":_dn+" days",C.blue]);
+  }
   if(route.protRating)stats.push(["Protection",route.protRating,(/^(R|X)$/i.test(String(route.protRating).trim())?C.red:/PG/i.test(String(route.protRating))?C.amber:C.green)]);
   if(route.startType)stats.push(["Start",route.startType,C.blue]);
   if(route.landing)stats.push(["Landing",route.landing,(/bad|danger/i.test(String(route.landing))?C.red:/slop/i.test(String(route.landing))?C.amber:C.green)]);
