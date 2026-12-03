@@ -1,0 +1,13 @@
+{
+ "ns_the_cave": {"_expect": {"name": "The Cave", "region": "Nova Scotia"}, "blurb": "The Cave is a crag near Musquodoboit Harbour. It has six roped routes graded from 5.6 to 5.10. The walk-in takes about one hour.", "review": {"sources": ["https://www.mountainproject.com/area/201331908/the-cave", "https://www.mountainproject.com/area/105894393/nova-scotia"]}},
+ "ns_2_gatehouse": {"_expect": {"name": "Gatehouse", "region": "Nova Scotia"}, "blurb": "Gatehouse is a crag near Musquodoboit Harbour. It has six roped routes graded from 5.7 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/114342488/2-gatehouse", "https://www.mountainproject.com/area/114338880/castle"]}},
+ "ns_therien_wall": {"_expect": {"name": "Therien Wall", "region": "Nova Scotia"}, "blurb": "Therien Wall is a crag near Sherbrooke. It has six roped routes graded from 5.7 to 5.10. The walk-in takes about twenty minutes.", "review": {"sources": ["https://www.mountainproject.com/area/202610859/therien-wall-11-phase-1", "https://www.mountainproject.com/area/202610700/legacy-walls"]}},
+ "ns_upper_gorge": {"_expect": {"name": "Upper Gorge", "region": "Nova Scotia"}, "blurb": "Upper Gorge is a crag near Diligent River. It has six ice routes graded from WI2 to WI4.", "review": {"sources": ["https://www.mountainproject.com/area/120015194/upper-gorge", "https://www.mountainproject.com/area/120015159/the-dr-ice-crag"]}},
+ "_skipped": {
+  "ns_2_upper_tier_wall": "parent Columbus Wall carries a Private Property access issue",
+  "ns_3_university_wall": "parent Columbus Wall carries a Private Property access issue",
+  "ns_lower_river_wall": "place unsure: no town on any page; nearest known town about 15 km from the coordinates",
+  "ns_lower_railway_crag": "approach is along the Musquodoboit Railway Trail (old railway bed)"
+ },
+ "_conflicts": {}
+}
