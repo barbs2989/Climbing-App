@@ -13,20 +13,6 @@
       ]
     }
   },
-  "nh_left_end": {
-    "_expect": {
-      "name": "Left End",
-      "region": "New Hampshire"
-    },
-    "blurb": "Left End is a crag near Wolfeboro. It has nine roped routes graded from 5.6 to 5.10.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106932710/left-end",
-        "https://www.mountainproject.com/area/106932689/mt-molly",
-        "https://www.mountainproject.com/area/107145595/new-durham-area-longstack-devils-den-rines-hill-etc"
-      ]
-    }
-  },
   "nh_darth_vader": {
     "_expect": {
       "name": "Darth Vader",
@@ -93,7 +79,8 @@
     }
   },
   "_skipped": {
-    "nh_02_main_face_aka_south_face_lower": "parent Mt Willard (Ice) page carries an access notice: railroad approach is no trespassing / no longer allowed"
+    "nh_02_main_face_aka_south_face_lower": "parent Mt Willard (Ice) page carries an access notice: railroad approach is no trespassing / no longer allowed",
+    "nh_left_end": "under Mt. Molly, whose approach runs along a private road; access unclear"
   },
   "_conflicts": {}
 }
