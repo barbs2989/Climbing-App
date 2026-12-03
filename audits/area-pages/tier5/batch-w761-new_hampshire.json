@@ -1,0 +1,32 @@
+{
+  "nh_lower_cliff_3": {
+    "_expect": {"name": "Lower Cliff", "region": "New Hampshire"},
+    "blurb": "Lower Cliff is a bouldering spot near Waterville Valley. It has five problems graded from V0 to V9.",
+    "review": {"sources": ["https://www.mountainproject.com/area/108347268/lower-cliff", "https://www.mountainproject.com/area/108332441/yellowjacket-boulders"]}
+  },
+  "nh_25_cent": {
+    "_expect": {"name": "25 Cent", "region": "New Hampshire"},
+    "blurb": "25 Cent is a bouldering spot in Franconia Notch, near Franconia. It has five problems graded from V1 to V3.",
+    "review": {"sources": ["https://www.mountainproject.com/area/108349237/25-cent", "https://www.mountainproject.com/area/108349076/profile-boulders"]}
+  },
+  "nh_after_work_boulders": {
+    "_expect": {"name": "After Work Boulders", "region": "New Hampshire"},
+    "blurb": "After Work Boulders is a bouldering spot near Waterville Valley. It has five problems graded from V2 to V6.",
+    "review": {"sources": ["https://www.mountainproject.com/area/109095936/after-work-boulders", "https://www.mountainproject.com/area/108981069/smarts-brook-area"]}
+  },
+  "nh_billings_fold": {
+    "_expect": {"name": "Billings Fold", "region": "New Hampshire"},
+    "blurb": "Billings Fold is a crag near Jaffrey. It has five roped routes graded from 5.3 to 5.6.",
+    "review": {"sources": ["https://www.mountainproject.com/area/117903093/billings-fold", "https://www.mountainproject.com/area/124474917/monadnock-state-park", "https://en.wikipedia.org/wiki/Mount_Monadnock"]}
+  },
+  "nh_joker_crag": {
+    "_expect": {"name": "Joker Crag", "region": "New Hampshire"},
+    "blurb": "Joker Crag is a crag in Franconia Notch, near Franconia. It has five roped routes graded from 5.7 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/117994360/joker-crag", "https://www.mountainproject.com/area/117993930/metal-walls"]}
+  },
+  "_skipped": {
+    "nh_painted_walls": "page lists only about three rock routes against input 5 and mixes ice and rock grades; count/range would mislead",
+    "nh_5_lost_in_the_forest_area": "under Frankenstein Cliff (banned parent)",
+    "nh_dome_the": "under Crag In The Clouds, which sits on the Castle in the Clouds property (banned)"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "nh_skyfall": {
+    "_expect": {
+      "name": "Skyfall",
+      "region": "New Hampshire"
+    },
+    "blurb": "Skyfall is a bouldering spot near Waterville Valley. It has five problems graded from V2 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108332453/skyfall",
+        "https://www.mountainproject.com/area/108332441/yellowjacket-boulders"
+      ]
+    }
+  },
+  "nh_nose_area": {
+    "_expect": {
+      "name": "Nose Area",
+      "region": "New Hampshire"
+    },
+    "blurb": "Nose Area is a crag near Barrington. It has five roped routes graded from 5.6 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203586250/nose-area",
+        "https://www.mountainproject.com/area/107723014/stonehouse-pond"
+      ]
+    }
+  },
+  "nh_owl_pellet_the": {
+    "_expect": {
+      "name": "Owl Pellet, The",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Owl Pellet is a granite bouldering spot in Oliverian Notch, near Warren. It has five problems graded from V0 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121762497/the-owl-pellet-boulder",
+        "https://www.mountainproject.com/area/106495542/owls-head-cliff-oliverian-notch"
+      ]
+    }
+  },
+  "nh_1_the_cosmic_crag": {
+    "_expect": {
+      "name": "The Cosmic Crag",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Cosmic Crag is a crag near North Conway. It has five roped routes graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105971049/the-cosmic-crag",
+        "https://www.mountainproject.com/area/105909079/whitehorse-ledge"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_boundary_rock": "own page lists only two routes against input count of five",
+    "nh_round_pond_climbs": "Round Pond page holds 79 climbs in sub-boulders vs input 5; unsure identity",
+    "nh_01_willey_brook": "approach is along railroad tracks/trestle; parent page says railroad no-trespassing",
+    "nh_dark_crystal_boulder_the": "page files it under Waterville Valley but its coordinates (43.713,-71.326) lie well south of there; place unsure"
+  },
+  "_conflicts": {}
+}
