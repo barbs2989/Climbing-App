@@ -1,0 +1,20 @@
+{
+ "nh_below_the_new_wave": {
+  "_expect": {"name": "Below the New Wave", "region": "New Hampshire"},
+  "blurb": "Below the New Wave is a crag near Rumney. It has six roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105921707/below-the-new-wave", "https://www.mountainproject.com/area/105867829/rumney"]}
+ },
+ "nh_02_glen_boulder": {
+  "_expect": {"name": "Glen Boulder", "region": "New Hampshire"},
+  "blurb": "Glen Boulder is a bouldering spot in Pinkham Notch, near Jackson. It has six problems graded from V3 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107293368/glen-boulder", "https://www.mountainproject.com/area/110932384/wm-pinkham-presidentials"]}
+ },
+ "_skipped": {
+  "nh_island_boulder_the": "no fetched page names a town for Clough State Park or the boulder, so no place can be stated",
+  "nh_threshold_boulder": "no fetched page names a town for Clough State Park / The North End, so no place can be stated",
+  "nh_5_lower_patina_wall": "sits in Kinsman Notch (excluded parent)",
+  "nh_7_neverland": "Lost River Crags are under Kinsman Notch (excluded parent)",
+  "nh_1_little_crack_land": "Lost River Crags are under Kinsman Notch (excluded parent)",
+  "nh_crack_in_the_woods": "own page lists 3 climbs against 6 in the input and no grade range to state"
+ }
+}
