@@ -41866,3 +41866,61 @@ Liberty Cap figure for this route, not re-litigated.
 WebSearch only; WebFetch to publications.americanalpineclub.org and nps.gov was blocked by this
 session's network allowlist (same signature as prior runs). Next batch continues id-ascending
 from `wa_mount_rainier_liberty_ridge` (pass 9).
+
+## 2026-12-03 (batch 609) — pass 9
+
+Eight routes: Mowich Face, Nisqually Icefall, North Mowich Icefall, Ptarmigan Ridge, Sunset
+Ridge, Tahoma Glacier, Willis Wall (all Mount Rainier) and South Face / Redoubt Glacier (Mount
+Redoubt).
+
+2 confirmed errors fixed, 1 flagged for human review, 1 completeness-only gap noted, 4
+clean/already-adjudicated.
+
+**Fixed:**
+- Six of these eight Rainier routes (`mowich_face`, `nisqually_icefall`, `ptarmigan_ridge`,
+  `sunset_ridge`, `tahoma_glacier`, `willis_wall`) still carried the stale permit sentence batch
+  608 already corrected on seven *other* Rainier routes and flagged as "likely present on other
+  WA Rainier routes not yet reached this pass." Reaching them now — brought them in line with
+  the same NPS-sourced wording (see `audits/sql/2026-12-03-batch-609.sql`).
+- `wa_mount_rainier_tahoma_glacier`'s `fa` invented a third climber, "Alfred Drewry," on the 1891
+  Tahoma Glacier first ascent. Every independent source found — an NPS Nature Notes list ("1891 -
+  Van Trump and Riley. Via North Tahoma Glacier."), an NPS elk-study compilation quoting the
+  original 1891 *Olympia Tribune* account ("Van Trump and Dr. W. Riley of Olympia"), and a 1920
+  Mountaineer annual's annotation on Van Trump's own route map — names exactly two climbers, never
+  a third, and none give Riley a first name. Corrected to "Philemon Van Trump and Dr. W. Riley of
+  Olympia, with a dog, 1891" — dropping the fabricated name, replacing the unconfirmed "Warren"
+  with what the sources actually say, and keeping "with a dog," which a Spokesman-Review
+  historical-records list independently corroborates ("first ascent by a dog: 1891").
+
+**Flagged, not fixed:**
+- `wa_mount_rainier_sunset_ridge`'s `fa` date, "August 27-28, 1938," doesn't cleanly match either
+  source found: the climbing party's own AAC account (Don M. Woods) describes a August 26-29 trip,
+  while a separate NPS route list gives the summit date as August 29, 1938. Neither pins down
+  "27-28" specifically, and the full AAC article (which would likely resolve this) sits behind
+  publications.americanalpineclub.org, blocked by this session's network allowlist. Needs a human
+  with access to that article or Beckey's guide to confirm the exact day(s).
+
+**Completeness gap, not an error:** `wa_mount_rainier_north_mowich_icefall` is almost entirely
+unenriched (no fa, grade, hazards, descent, gear — only an access.closures note survived from the
+batch that added the stub).
+
+**Clean / already-adjudicated, not re-flagged:** `wa_mount_rainier_mowich_face` — its Central
+Mowich Face fa party (Dee Molenaar, Gene Prater, Jim Wickwire, Dick Pargeter) matches Molenaar's
+own 1967 AAJ report naming the same four; the stored text gives no exact date for that party, so
+it doesn't collide with the 1967 publication year. `wa_mount_rainier_nisqually_icefall` — fa
+(Dee Molenaar and Bob Craig, July 15, 1948) matches Molenaar's own AAJ report "First Ascent of the
+Nisqually Icefall" exactly. `wa_mount_rainier_ptarmigan_ridge` — fa party (Wolf Bauer and Jack
+Hossack) matches The Mountaineer's 1935 annual and Mountain Project; stored text omits the exact
+date (September 8, 1935) but doesn't contradict it. `wa_mount_rainier_willis_wall` — fa (Charles
+Bell, solo, West Rib, June 1961) matches Wikipedia's current attribution, which it states was
+reached after Wickwire and Molenaar investigated and compared photographs with Bell; a secondary
+source calls Bell's claim disputed, but this is the same "single-sourced, not contradicted by a
+second investigated source" bar used in past batches, not a new finding.
+`wa_mount_redoubt_south_face` — fa (Jimmy Cherry and Bob Ross, 1930) matches Wikipedia and
+PeakVisor; coordinates for both this route and all seven Rainier routes above fall within a
+plausible bounding box for their respective peaks.
+
+WebSearch only; WebFetch to nps.gov, npshistory.com and en.wikipedia.org was blocked by this
+session's network allowlist — same signature as batch 608, now a consistent pattern worth a
+human checking the allowlist config. Next batch continues id-ascending from
+`wa_mount_redoubt_south_face` (pass 9).

@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_mount_rainier_liberty_ridge",
+  "last_processed_id": "wa_mount_redoubt_south_face",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "2 confirmed errors fixed (both affecting multiple rows), 0 flagged as new, 8 clean/already-adjudicated. Fixed: (1) 7 of the 8 routes checked (all but Liberty Ridge, which already had it) shared an identical permit sentence saying a wilderness permit is needed only for 'overnight high camps' -- NPS's own climbing page (nps.gov/mora/planyourvisit/climbing.htm) states a Wilderness Permit is required 'even if you are not camping, or single pushing'; reworded to match, using Liberty Ridge's own already-correct wording as the template (audits/sql/2026-12-03-batch-608.sql). This boilerplate sentence likely appears on other WA Rainier routes not yet reached this pass -- flagged in the log for a future batch or a human sweep rather than hand-fixed outside today's batch. (2) wa_mount_rainier_kautz_headwall's fa misspelled 'Patrik Callis' -- every source found (AAC's 1964 report naming the climb, an MSU Exponent profile, outsidebozeman.com) spells it Patrick/Pat; corrected, rest of the fa (Dan Davis, Don Gordon, July 8, 1963) left as-is, matching the AAC report. Clean/already-adjudicated (8): wa_mount_rainier_emmons_glacier (fa matches the 1956 Mountaineers history and 1935 Mountaineer reprint of George James's own 1885 account); wa_mount_rainier_fuhrer_finger (fa matches Molenaar's 1956 summary and SummitPost); wa_mount_rainier_fuhrer_thumb (fa matches SummitPost, single-sourced but not contradicted); wa_mount_rainier_gibraltar_ledges (fa is the mountain's well-documented 1870 FA, correct); wa_mount_rainier_ingraham_direct (fa correctly states the route's own first ascensionist is unknown while citing the mountain's 1870 FA); wa_mount_rainier_kautz_glacier (fa party matches sources; stored text doesn't commit to an exact date, so it doesn't collide with sources that disagree with each other on day -- July 28 vs June 26-28, 1920); wa_mount_rainier_kautz_headwall (FA date/other names, approach, hazards unchanged beyond the one fix above); wa_mount_rainier_liberty_ridge (fa 'Jim Borrow' already confirmed correct in a past batch as an accepted alternate for Will H. Borrow Jr.; alpine_grade 'IV' vs sources' 'Grade V' already flagged for a human with a guidebook in a past batch, unchanged, not re-flagged; 14112 ft high point is the already-adjudicated Liberty Cap figure, not re-litigated). WebSearch only; WebFetch to publications.americanalpineclub.org and nps.gov was blocked by this session's network allowlist (same signature as prior runs). Next batch continues id-ascending from wa_mount_rainier_liberty_ridge (pass 9).",
+  "pass_note": "2 confirmed errors fixed, 1 flagged as new, 1 completeness-only gap noted, 4 clean/already-adjudicated. Fixed: (1) 6 more Mount Rainier routes carried the same stale permit sentence batch 608 already fixed on 7 others and flagged as likely recurring -- brought in line with the same wording (audits/sql/2026-12-03-batch-609.sql). (2) wa_mount_rainier_tahoma_glacier's fa invented a third climber, 'Alfred Drewry', on the 1891 first ascent; every source found (NPS Nature Notes, an NPS elk-study compilation quoting the 1891 Olympia Tribune, a 1920 Mountaineer annual) names exactly two climbers, Van Trump and Dr. W. Riley, never a third; corrected, keeping the independently corroborated 'with a dog' detail. Flagged: wa_mount_rainier_sunset_ridge's fa date 'August 27-28, 1938' does not cleanly match either source found (an Aug 26-29 trip per the climbing party's own AAC account, or Aug 29 per a separate NPS route list) -- needs a human with the full AAC article or a guidebook. Completeness gap, not an error: wa_mount_rainier_north_mowich_icefall is almost entirely unenriched. Clean/already-adjudicated (4): wa_mount_rainier_mowich_face (Central Mowich Face fa party matches Molenaar's own 1967 AAJ report); wa_mount_rainier_nisqually_icefall (fa matches Molenaar's own AAJ report exactly); wa_mount_rainier_ptarmigan_ridge (fa party matches The Mountaineer 1935 annual and Mountain Project, just without the exact date); wa_mount_rainier_willis_wall (fa matches Wikipedia's current attribution after Wickwire/Molenaar's investigation); wa_mount_redoubt_south_face (fa matches Wikipedia and PeakVisor). Coordinates for all 8 routes fall within a plausible bounding box for their peaks. WebSearch only; WebFetch to nps.gov, npshistory.com and en.wikipedia.org was blocked by this session's network allowlist (same signature as batch 608). Next batch continues id-ascending from wa_mount_redoubt_south_face (pass 9).",
   "batches": [
     {
       "batch_number": 1,
@@ -12123,6 +12123,26 @@
       "clean": 1,
       "sql_file": "audits/sql/2026-12-03-batch-608.sql",
       "note": "Fixed a stale permit sentence shared by 7 of 8 routes (understated when a wilderness permit is required per NPS's own climbing page) and a misspelled FA name on Kautz Headwall ('Patrik' -> 'Patrick' Callis). Liberty Ridge already had the correct permit wording and its FA/alpine_grade issues were already adjudicated/flagged in past batches."
+    },
+    {
+      "batch_number": 609,
+      "date": "2026-12-03",
+      "pass": 9,
+      "route_ids": [
+        "wa_mount_rainier_mowich_face",
+        "wa_mount_rainier_nisqually_icefall",
+        "wa_mount_rainier_north_mowich_icefall",
+        "wa_mount_rainier_ptarmigan_ridge",
+        "wa_mount_rainier_sunset_ridge",
+        "wa_mount_rainier_tahoma_glacier",
+        "wa_mount_rainier_willis_wall",
+        "wa_mount_redoubt_south_face"
+      ],
+      "confirmed_errors_fixed": 2,
+      "flagged_for_human_review": 1,
+      "clean": 4,
+      "sql_file": "audits/sql/2026-12-03-batch-609.sql",
+      "note": "Fixed the same stale Rainier permit sentence on 6 more routes (recurrence batch 608 already predicted) and a fabricated third climber in the Tahoma Glacier FA. Flagged Sunset Ridge's FA date against two sources that do not quite agree. North Mowich Icefall noted as almost entirely unenriched (completeness, not an error)."
     }
   ],
   "outage_runs": [
