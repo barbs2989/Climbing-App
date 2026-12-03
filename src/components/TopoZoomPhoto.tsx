@@ -5,9 +5,10 @@ import { TOPO_IMG, ZOOM_MAX, TAP_SLOP, clampTopoView, zoomTopoView } from "../..
 import { boxZoom } from "../../lib/wideLayout.js";
 import MediaImg from "./MediaImg.tsx";
 import TopoLineOverlay, { type TopoLine } from "./TopoLineOverlay.tsx";
+import TopoNeighbourLines, { type TopoNeighbour } from "./TopoNeighbourLines.tsx";
 
 export interface TopoZoomPhotoProps {
-  photo: { url: string; alt?: string | null };
+  photo: { url: string; alt?: string | null; /** The other climbs drawn on the same photo (0557), numbered to match the key. */ neighbours?: TopoNeighbour[] | null };
   /** The line drawn over the photo (the latest, or the alternative picked); none draws the photo alone. */
   active: TopoLine | null;
   /** What a screen reader calls the frame and the photo; the topo's own wording when unset. */
@@ -102,6 +103,7 @@ export default function TopoZoomPhoto({photo,active,label,maxHeight}: TopoZoomPh
       style={{position:"relative",overflow:"hidden",width:"100%",maxWidth:ar?"calc("+_mh+" * "+ar+")":"100%",aspectRatio:ar?String(ar):"4 / 3",margin:"0 auto",touchAction:zoomed?"none":"pan-y",cursor:zoomed?"grab":"zoom-in",userSelect:"none",WebkitUserSelect:"none"}}>
       <div style={zoomed?{position:"absolute",left:view.tx,top:view.ty,width:view.W*view.z,height:view.H*view.z}:{position:"absolute",inset:0}}>
         <MediaImg decoding="async" draggable={false} src={photo.url} alt={photoAlt(photo.alt,label?label+", enlarged":"Topo photo, enlarged")} onLoad={function(e: SyntheticEvent<HTMLImageElement>){const t=e.currentTarget;if(t&&t.naturalWidth&&t.naturalHeight)setAr(t.naturalWidth/t.naturalHeight);}} style={TOPO_IMG}/>
+        <TopoNeighbourLines lines={photo.neighbours} numbered/>
         {active?<TopoLineOverlay points={active.points} variants={active.variants} pins={active.pins} pinSize={15} numbered/>:null}
       </div>
     </div>

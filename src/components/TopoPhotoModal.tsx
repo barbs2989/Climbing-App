@@ -12,6 +12,7 @@ import TopoVariantKey from "./TopoVariantKey.tsx";
 import TopoPinKey from "./TopoPinKey.tsx";
 import TopoPinLegend from "./TopoPinLegend.tsx";
 import type { TopoLine } from "./TopoLineOverlay.tsx";
+import type { TopoNeighbour } from "./TopoNeighbourLines.tsx";
 
 /** A topo line as the viewer lists it. */
 export interface TopoModalLine extends TopoLine {
@@ -38,6 +39,8 @@ export interface TopoModalPhoto {
   mine?: boolean;
   /** visible / held / removed (0263). */
   moderation?: string | null;
+  /** The other climbs drawn on this photo (0557), numbered left to right; the key names them. */
+  neighbours?: TopoNeighbour[] | null;
 }
 /** Where this topo sits among the route's topos, and the buttons that step through them. */
 export interface TopoModalPos {
@@ -64,13 +67,15 @@ export interface TopoPhotoModalProps {
   onReport?: ((kind: "topo" | "topo_line", id: string | number, label: string) => void) | null;
   /** Opens the appeal sheet for the climber's own held or removed photo or line. */
   onAppeal?: ((kind: "topo" | "topo_line", id: string | number, label: string) => void) | null;
+  /** Opens another climb's page from the photo's key; without it the key names them only. */
+  onOpenRoute?: ((route: {id: string; name: string}) => void) | null;
 }
 
 /**
  * The enlarged topo: the zooming photo with its drawn line, then the caption, the key and the buttons to edit or delete.
  * A portalled dialog over the page. Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
  */
-export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCaption,onEditLine,onDeleteLine,onDeletePhoto,onReport,onAppeal}: TopoPhotoModalProps){
+export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCaption,onEditLine,onDeleteLine,onDeletePhoto,onReport,onAppeal,onOpenRoute}: TopoPhotoModalProps){
   /* What ClimbMatch Safety did to the climber's OWN photo or line, in the words Comments and messages use, with the way to ask for another look. */
   const modNote=function(kind: "topo"|"topo_line",id: string|number|undefined,state: string|null|undefined,what: string){if(!state||state==="visible")return null;return <div style={{fontSize:12,fontWeight:700,color:C.amber,lineHeight:1.45,marginBottom:10}}>{(state==="removed"?"This "+what+" was removed by ClimbMatch Safety — only you can see it.":"This "+what+" is hidden while ClimbMatch Safety reviews it — only you can see it.")}{(onAppeal&&id!=null)?<button onClick={function(){onAppeal(kind,id,"this "+what+"’s removal");}} style={{background:"none",border:"none",padding:"0 0 0 6px",color:C.amber,fontSize:12,fontWeight:700,textDecoration:"underline",cursor:"pointer"}}>Ask for another look</button>:null}</div>;};
   const linkBtn={background:"none",border:"none",padding:"12px 14px 0 0",color:C.textMuted,fontSize:12.5,fontWeight:700,cursor:"pointer"} as const;
@@ -107,6 +112,14 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         {active?<TopoVariantKey variants={active.variants} labels={active.variant_labels}/>:null}
         {active?<TopoPinKey pins={active.pins}/>:null}
         {(active&&((active.pins&&active.pins.length)||(active.variants&&active.variants.length)))?<TopoPinLegend style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}/>:null}
+        {/* ALSO ON THIS PHOTO (0557): the other climbs drawn on a shared wall photo, numbered as they are on it, each opening its own page. */}
+        {(photo.neighbours&&photo.neighbours.length)?<div style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}>
+          <div style={{fontSize:11.5,fontWeight:700,color:C.label,letterSpacing:0.3,marginBottom:4}}>ALSO ON THIS PHOTO</div>
+          {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:10.5,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.n}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
+            return onOpenRoute
+              ?<button key={nb.routeId} onClick={function(){onClose();onOpenRoute({id:nb.routeId,name:nb.name});}} aria-label={"Line "+nb.n+": "+nb.name+", open its page"} style={{display:"flex",alignItems:"center",gap:9,width:"100%",minHeight:44,background:"none",border:"none",padding:"0",color:C.blue,fontSize:12.5,fontWeight:700,textAlign:"left",cursor:"pointer"}}>{row}</button>
+              :<div key={nb.routeId} style={{display:"flex",alignItems:"center",gap:9,minHeight:32,color:C.textSub,fontSize:12.5,fontWeight:600}}>{row}</div>;})}
+        </div>:null}
         {!photo.lines.length?<div style={{fontSize:12.5,color:C.textMuted,marginBottom:10}}>No one has drawn this route's line on this photo yet.</div>:null}
         {photo.lines.length>1?<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
         {(active&&active.label&&photo.lines.length<2)?<div style={{fontSize:12.5,color:C.textSub,marginBottom:10}}>{active.label}</div>:null}
