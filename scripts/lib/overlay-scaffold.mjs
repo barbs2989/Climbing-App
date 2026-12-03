@@ -239,7 +239,10 @@ export const OVERLAY_PAYLOADS = {
 
   // ---- resolve an id in live state, so an empty fixture cannot open them at all ----
   crewInvite: {
-    expr: "(crews.length?{crewId:crews[0].id,climber:CLIMBERS[0]}:null)",
+    // CLIMBERS has been empty since the seed examples were removed (#4089), and an undefined climber crashed
+    // the sheet (check:signed-in read the crash text as a rendered 'undefined'). Every caller in the app hands
+    // it a real climber, so a walk hands it a stand-in, as the group probes above hand them a stand-in group.
+    expr: "(crews.length?{crewId:crews[0].id,climber:(CLIMBERS[0]||{id:\"__ov_climber\",name:\"Overlay Probe\",username:\"overlayprobe\",showName:true})}:null)",
     needsData: "`crews.find(id)` must hit AND that crew's route must resolve",
   },
   // The crew with a LOCKED day first: the recap lists crewmates only for one (0519), and the signed-in fixture's

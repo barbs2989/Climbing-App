@@ -57,7 +57,11 @@ export const COUNT_GROUPS = [
       // encodes a guess about the size of the thing you are looking at, and it was wrong on the
       // one snapshot that carries the defect this guard exists for.
       { screen: "Logbook", label: "N climbs to go", section: [/MY OBJECTIVES/i, /CUSTOM LISTS/i],
-        re: /(\d+)\s+climbs?\s+to\s+go\b/i },
+        re: /(\d+)\s+climbs?\s+to\s+go\b/i,
+        // An EMPTY list states its zero in words, not a number: a climber with no objectives (every
+        // guest since the seed examples went, #4089) reads "Nothing here yet" under the heading.
+        // That line, inside the section, is a 0 -- the same statement the Profile's "0 active" makes.
+        zero: /^Nothing here yet\b/m },
       // "My objectives · N active" sits in Your Logbook, on the Profile screen's ACTIVITY tab since the
       // screen split into Profile · Activity · Review; check:ui captures that tab as "Profile:Activity".
       { screen: "Profile:Activity", label: "N active",       re: /My objectives\s*\n\s*(\d+)\s+active\b/i },
@@ -69,7 +73,9 @@ export const COUNT_GROUPS = [
     name: "friends",
     reads: [
       // The link reads "See all friends (N) →" since it moved into the Crew tab's headline box (#1881).
-      { screen: "Crew:Friends", label: "See all (N)",   re: /See all (?:friends )?\((\d+)\)/i },
+      // "No friends yet" is the zero this screen states when the list is empty (there is no "See all"
+      // link then), so both reads take it as 0 rather than going unmeasured.
+      { screen: "Crew:Friends", label: "See all (N)",   re: /See all (?:friends )?\((\d+)\)/i, zero: /^No friends yet\b/m, zeroScope: "screen" },
       // THE ROWS UNDER IT, counted -- one "Message" button per friend row, between that link and
       // "Find more friends →". This used to be a "Friends badge" read, /Friends\s*\n?\s*(\d+)/,
       // written (#1227) when the box carried a count beside its title. #1881 removed that badge and
@@ -79,7 +85,7 @@ export const COUNT_GROUPS = [
       // the read finally found nothing. The list is the second statement of the count, so it is the
       // honest comparison -- the online chip is a different question.
       { screen: "Crew:Friends", label: "friend rows listed", section: [/See all (?:friends )?\(\d+\)/i, /Find more friends/i],
-        re: /^Message$/gm, count: true },
+        re: /^Message$/gm, count: true, zero: /^No friends yet\b/m, zeroScope: "screen" },
     ],
     sameScreenPair: true,
     // The list draws the first FIVE friends (`.slice(0,5)` in ClimbMatch.jsx) and "See all" opens
@@ -96,8 +102,14 @@ export function checkScreenCounts(screens) {
       const text = r.section ? sectionOf(screens[r.screen], r.section) : screens[r.screen];
       // A `count` read is HOW MANY times `re` matches. A section that is not there is absent, not
       // zero rows -- otherwise a moved heading would read as an empty list and "disagree".
-      if (r.count) return { ...r, value: text ? (String(text).match(r.re) || []).length : null };
-      return { ...r, value: num(text, r.re) };
+      // `zero`: the screen's own empty-state line, read as 0 only when the number itself is absent.
+      // zeroScope "screen" looks for it on the whole screen (the friends list's section is bounded by
+      // a link the empty list does not draw); otherwise it must sit inside the read's section.
+      const zeroIn = r.zeroScope === "screen" ? screens[r.screen] : text;
+      const isZero = () => !!(r.zero && zeroIn && r.zero.test(String(zeroIn)));
+      if (r.count) { const v = text ? (String(text).match(r.re) || []).length : null; return { ...r, value: v == null && isZero() ? 0 : v }; }
+      const v = num(text, r.re);
+      return { ...r, value: v == null && isZero() ? 0 : v };
     });
     const readable = got.filter(x => x.value != null);
     if (readable.length < 2) {
