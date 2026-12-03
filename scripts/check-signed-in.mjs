@@ -333,7 +333,10 @@ try {
   log("main tabs:");
   for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
-    await capture(tab);
+    // Home's floor is 300, as in check:ui: on 2026-12-03 it measured 386 with every section drawn (greeting,
+    // Notifications · 10 new, FIND, JUMP BACK IN, the list prompt, PINNED STATES) once the fixture crew's day
+    // had passed and COMING UP fell away. Shorter than other tabs is not blank; 300 still catches a blank one.
+    await capture(tab, tab === "Home" ? { min: 300 } : {});
   }
 
   // --- The crew roster: #569's ground. ------------------------------------------------
