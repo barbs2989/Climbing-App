@@ -1,0 +1,25 @@
+{
+  "nc_breakfast_boulder": {
+    "_expect": {
+      "name": "Breakfast Boulder",
+      "region": "North Carolina"
+    },
+    "blurb": "Breakfast Boulder is a bouldering spot near Lake Lure. It has seven problems graded from V0 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113828563/breakfast-boulder",
+        "https://www.mountainproject.com/area/113828546/east-side-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nc_robotto_boulder": "Under Hanging Rock state park: climbers must register",
+    "nc_center_buttress": "Under Hanging Rock state park (Moore's Wall): climbers must register",
+    "nc_new_policy_wall": "Under Crowders Mountain state park: climbers must register",
+    "nc_the_lower_deck": "Parent Jump Off Rock access rests on a town MOU that the page says can be revoked at any time",
+    "nc_dogsback_mountain_boulders": "Page calls it a private bouldering area tied to a camp spot, with a bushwhack approach: access unclear; no usable town",
+    "nc_white_squirrel_el_swiper_boulder": "Place unsure: no fetched page supports a nearby town (page only says the trail heads toward Asheville) and MP marks the location as a best guess",
+    "nc_wall_of_solitude_the": "Rumbling Bald wall in the seasonal raptor-closure zone (w847 tail_of_the_cat skipped for being beside it); cannot show it is outside"
+  },
+  "_conflicts": {}
+}
