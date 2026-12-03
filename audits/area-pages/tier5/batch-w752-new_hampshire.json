@@ -1,0 +1,62 @@
+{
+  "nh_sauce_boulders": {
+    "_expect": {
+      "name": "Sauce Boulders",
+      "region": "New Hampshire"
+    },
+    "blurb": "Sauce Boulders is a bouldering spot near Nottingham. Its problems are graded from V2 to V10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122010293/sauce-boulders",
+        "https://www.mountainproject.com/area/122010248/campground",
+        "https://www.mountainproject.com/area/105929413/pawtuckaway"
+      ]
+    }
+  },
+  "nh_triple_corners_2": {
+    "_expect": {
+      "name": "Triple Corners Ice Climbs",
+      "region": "New Hampshire"
+    },
+    "blurb": "Triple Corners Ice Climbs is a crag near Rumney. Its ice routes are graded from WI3 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106119483/triple-corners",
+        "https://www.mountainproject.com/area/105914513/rumney-ice-climbs"
+      ]
+    }
+  },
+  "nh_2_the_shield": {
+    "_expect": {
+      "name": "The Shield",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Shield is a crag in Franconia Notch, near Franconia. It has six roped routes graded from 5.5 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105947928/the-shield",
+        "https://www.mountainproject.com/area/105947922/echo-crag"
+      ]
+    }
+  },
+  "nh_holds_boulder": {
+    "_expect": {
+      "name": "Holds Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Holds Boulder is a bouldering spot near Waterville Valley. It has six problems graded from V1 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108332482/holds-boulder",
+        "https://www.mountainproject.com/area/108332446/the-hive"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_jupiter_area": "parent Owl's Head Cliff page carries a peregrine/raptor closure note (Access Issue: Big Wall closed until chicks fledge)",
+    "nh_apron_the": "parent Owl's Head Cliff page carries a peregrine/raptor closure note",
+    "nh_the_diamond_wall": "under Woodchuck Ledge (raptor closure rule)",
+    "nh_7_dropline_area": "approach crosses active railroad tracks; Frankenstein pages carry no-trespassing railroad notice"
+  },
+  "_conflicts": {}
+}
