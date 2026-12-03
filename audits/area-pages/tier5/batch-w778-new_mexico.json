@@ -1,0 +1,28 @@
+{
+ "nm_gilligan_s_island_a_k_a_the_alcove": {
+  "_expect": {"name": "Gilligan's Island (a.k.a. The Alcove)", "region": "New Mexico"},
+  "blurb": "Gilligan's Island (a.k.a. The Alcove) is a crag near Santa Fe. It has nine roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106157564/gilligans-island-aka-the-alcove", "https://www.mountainproject.com/area/105803240/the-grotto"]}
+ },
+ "nm_new_new_buffalo_the": {
+  "_expect": {"name": "New New Buffalo, The", "region": "New Mexico"},
+  "blurb": "The New New Buffalo is a basalt crag near Taos. It has nine roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106371528/the-new-new-buffalo", "https://www.climbingschoolusa.com/climbing-locations/taos/john-dunn-bridge-area/"]}
+ },
+ "nm_modern_psychedelia_roof": {
+  "_expect": {"name": "Modern Psychedelia Roof", "region": "New Mexico"},
+  "blurb": "Modern Psychedelia Roof is a bouldering spot near Las Cruces. It has nine problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119828864/modern-psychedelia-roof", "https://www.mountainproject.com/area/119828853/modern-psychedelia-area"]}
+ },
+ "nm_no_way_out_boulder": {
+  "_expect": {"name": "No Way Out Boulder", "region": "New Mexico"},
+  "blurb": "No Way Out Boulder is a bouldering spot near Ruidoso. It has nine problems graded from VB to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117578627/no-way-out-boulder", "https://www.mountainproject.com/area/114277632/the-west-faces"]}
+ },
+ "_skipped": {
+  "nm_windward_wall": "own page has no description (stub), and sits under the Sandia Crest closure notice",
+  "nm_dark_star_boulder": "Tres Piedras parent page: some rocks on private property plus seasonal raptor nesting area; counts also differ (16 vs 9)",
+  "nm_lower_buttress_3": "own page has no description (stub); parent Los Alamos Canyon page warns of DOE land and to be discreet",
+  "nm_sonrisa_boulders": "own page has no description (stub)"
+ }
+}
