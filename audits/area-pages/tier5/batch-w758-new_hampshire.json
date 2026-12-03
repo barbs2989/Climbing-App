@@ -1,0 +1,22 @@
+{
+ "nh_tilted_boulders": {"_expect": {"name": "Tilted Boulders", "region": "New Hampshire"},
+  "blurb": "Tilted Boulders is a bouldering spot near Weare. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116145010/tilted-boulders", "https://www.mountainproject.com/area/116144987/south-side-welcome-boulders", "https://en.wikipedia.org/wiki/Clough_State_Park"]}},
+ "nh_09_the_brothers": {"_expect": {"name": "The Brothers", "region": "New Hampshire"},
+  "blurb": "The Brothers is a bouldering spot near Nottingham. Its problems are graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123539354/the-brothers", "https://www.mountainproject.com/area/105944309/round-pond", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}},
+ "nh_h_he_hinterland": {"_expect": {"name": "Höhe Hinterland", "region": "New Hampshire"},
+  "blurb": "Höhe Hinterland is a crag near Rumney. It has five roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107613754/hohe-hinterland", "https://www.mountainproject.com/route/stats/107617020/hohe-hinterland"]}},
+ "nh_02_brilliant_corners": {"_expect": {"name": "Brilliant Corners", "region": "New Hampshire"},
+  "blurb": "Brilliant Corners is a crag in Sandwich Notch, near Center Sandwich. It has five roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106590318/brilliant-corners", "https://www.mountainproject.com/area/106590302/sandwich-notch"]}},
+ "nh_welcome_wall": {"_expect": {"name": "Welcome Wall", "region": "New Hampshire"},
+  "blurb": "Welcome Wall is a crag near Woodstock. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120721138/welcome-wall", "https://mountainproject.com/area/120706547/russell-crags-in-merriam-woods"]}},
+ "_skipped": {
+  "nh_1_stinger_wall": "under Kinsman Notch (excluded)",
+  "nh_corridor_the_2": "page Access Issue: immediately next to private property",
+  "nh_1_tombstone_wall": "parent Longstack Precipice page notes tenuous/off-limits access on an approach (unclear access)"},
+ "_conflicts": {}
+}
