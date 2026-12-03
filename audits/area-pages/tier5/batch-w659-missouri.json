@@ -1,0 +1,32 @@
+{
+ "mo_g_van_gogh_wall": {
+  "_expect": {"name": "Van Gogh Wall", "region": "Missouri"},
+  "blurb": "Van Gogh Wall is a roped climbing wall at Robinson Bluff in eastern Missouri. It has five routes, graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114210119/van-gogh-wall", "https://www.mountainproject.com/area/114211459/north-climbers-right-of-stairs"]}
+ },
+ "mo_cm_kaintuck_natural_bridge": {
+  "_expect": {"name": "Kaintuck Natural Bridge", "region": "Missouri"},
+  "blurb": "Kaintuck Natural Bridge is a sandstone bouldering area in central Missouri. It has five problems, graded from VB to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123274937/cm-kaintuck-natural-bridge", "https://www.mountainproject.com/area/105899020/missouri"]}
+ },
+ "mo_em_marshall_avenue_trailhead": {
+  "_expect": {"name": "Marshall Avenue Trailhead", "region": "Missouri"},
+  "blurb": "Marshall Avenue Trailhead is a limestone bouldering area in the St. Louis area of eastern Missouri. It has five problems, graded from V1 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125597679/em-marshall-avenue-trailhead", "https://www.mountainproject.com/area/105899020/missouri"]}
+ },
+ "mo_wm_blue_river_bend": {
+  "_expect": {"name": "Blue River Bend", "region": "Missouri"},
+  "blurb": "Blue River Bend is a limestone crag in Kansas City, Missouri. It has roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112205823/blue-river-bend", "https://www.mountainproject.com/area/112205793/wm-swope-blue-river-limestone"]}
+ },
+ "mo_the_far_side": {
+  "_expect": {"name": "The Far Side", "region": "Missouri"},
+  "blurb": "The Far Side is a sandstone bouldering area at Peter's Branch, near Sparta in southwest Missouri. It has five problems, graded from V2 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200261326/the-far-side", "https://www.mountainproject.com/area/111424625/sw-peters-branch"]}
+ },
+ "_skipped": {
+  "mo_lost_world_area": "own page is a stub (one-line description)",
+  "mo_em_zombie_wall": "page says the area is in a gray zone for access and asks to avoid drawing attention that could lead to restrictions",
+  "mo_cm_henley_forgotten_wall": "Access Issue box: private property, parking area blocked"
+ }
+}
