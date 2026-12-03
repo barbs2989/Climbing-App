@@ -1,0 +1,20 @@
+{
+ "oh_rhinohead_boulder": {
+  "_expect": {"name": "Rhinohead Boulder", "region": "Ohio"},
+  "blurb": "Rhinohead Boulder is a bouldering spot near New Matamoras. It has five problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122226426/rhinohead-boulder", "https://www.mountainproject.com/area/122201372/upper-greenwood-boulders"]}
+ },
+ "oh_teapot_wall": {
+  "_expect": {"name": "Teapot Wall", "region": "Ohio"},
+  "blurb": "Teapot Wall is a crag near Springfield. It has five roped routes graded from 5.5 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123485045/teapot-wall", "https://www.mountainproject.com/area/114142117/mrg-southwest-aka-western-wetlands"]}
+ },
+ "_skipped": {
+  "oh_6_iron_eye_boulder": "parent is Salt Fork State Park (state park, no page says climbing legal)",
+  "oh_4_space_boulder": "parent is Salt Fork State Park (state park, no page says climbing legal)",
+  "oh_a_parking_war_boulder": "under Salt Fork State Park (Zephyr Road Boulders); state park",
+  "oh_a_main_area": "identity unclear: no own page for 'Main Area' under Raven Rocks (page lists Night Moves, Central Gorge etc.); parent warns against climbing in the main gorge",
+  "oh_little_green_boulder": "own page Access Issue: some of these boulders possibly on private property, refrain from climbing; page GPS also ~1.3 km off",
+  "oh_mushroom_cup_wall": "page says the wall sits on the border of private property; part of the wall is private"
+ }
+}
