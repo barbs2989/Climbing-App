@@ -1,0 +1,38 @@
+{
+  "nc_devil_boulder": {
+    "_expect": {
+      "name": "Devil Boulder",
+      "region": "North Carolina"
+    },
+    "blurb": "Devil Boulder is a bouldering spot near Lake Lure. It has nine problems graded from V0 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106923845/devil-boulder",
+        "https://www.mountainproject.com/area/113828500/rumbling-bald-bouldering"
+      ]
+    }
+  },
+  "nc_sitting_bear_spire": {
+    "_expect": {
+      "name": "Sitting Bear Spire",
+      "region": "North Carolina"
+    },
+    "blurb": "Sitting Bear Spire is a crag in Linville Gorge, near Linville Falls. Its roped routes are graded from 5.9 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106984281/sitting-bear-spire",
+        "https://www.mountainproject.com/area/106983427/sitting-bear",
+        "https://www.mountainproject.com/area/105873285/linville-gorge"
+      ]
+    }
+  },
+  "_skipped": {
+    "nc_sky_net": "in Hanging Rock State Park (registration required)",
+    "nc_greenway_boulder": "page mixes top-rope routes and boulder problems",
+    "nc_monster_cereals": "in Crowders Mountain State Park (registration required)",
+    "nc_egg_the_climbs": "at Crowders Mountain State Park (registration required)",
+    "nc_governing_dynamics_boulder": "stub page and in Hanging Rock State Park",
+    "nc_tail_of_the_cat_area": "Rumbling Bald seasonal wall closures; page places it beside Wall of Solitude and Hickory Nut Cracker, cannot show it is outside a closure"
+  },
+  "_conflicts": {}
+}
