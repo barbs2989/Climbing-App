@@ -353,7 +353,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 7. Location dot: `useFollowMe(mapRef, { C, zoom, onFix })` watches geolocation (while the browser's own location question is still unanswered it says *Your browser is asking to use your location*, from the press on, and never the GPS-signal line: nothing is being looked for yet; the locate button then reads *Allow location*, and the Near me map draws the line muted, not in the error red); `lib/fixFilter.js` decides what it shows: `acceptFix` discards stale/worse/older fixes (`FIX_STALE_MS`, `FIX_LOST_MS`),
    `smoothFix` places the dot on a running estimate (Kalman-style, drifts at `FIX_MOVE_MPS`, resets on a jump no walk explains) so it stops hopping while you stand still,
    and a first fix looser than `FIX_GOOD_M` (100 m) frames its ring instead of zooming in; the map zooms in when a GPS-grade fix lands. The ring and "±" stay the phone's own figure (`check:fix-filter`).
-   `fmtFixAcc`/`locateLabel` word the status. The dot is an HTML marker lifted above all other markers; the accuracy ring stays under them (#2411).
+   `fmtFixAcc`/`locateLabel` word the status. The button's accessible name starts with those same words, then "Show my location on the map", so the name always contains what the button shows. The dot is an HTML marker lifted above all other markers; the accuracy ring stays under them (#2411).
    `NearMePanel` re-centres only on the first fix.
 8. Place search: `searchPlaces(q, bounds)` calls Nominatim with `countrycodes=us,ca&limit=5&dedupe=1`, `postalcode=` for a 5-digit zip else `q=`, and a `viewbox` from the map bounds.
    It returns `{ name, sub, lat, lng, bbox }`; `NearMePanel` flies the map there.
