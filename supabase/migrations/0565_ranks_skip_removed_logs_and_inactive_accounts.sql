@@ -1,4 +1,4 @@
--- 0562: Ranks leave out climbs the team took down, and climbers who are banned or suspended.
+-- 0565: Ranks leave out climbs the team took down, and climbers who are banned or suspended.
 --
 -- WHY (found 2026-12-02): rankable_logs() never read climb_logs.moderation, and nothing on Ranks
 -- read account standing. A ban with "remove everything they posted" marks every one of the

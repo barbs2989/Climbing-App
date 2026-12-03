@@ -1,4 +1,4 @@
-// Probe for 0562 (hand-run, ~40s, needs @electric-sql/pglite): replays every migration into PGlite,
+// Probe for 0565 (hand-run, ~40s, needs @electric-sql/pglite): replays every migration into PGlite,
 // then shows that Ranks leave out a log the team took down and every log of a banned or currently
 // suspended climber, that an ended suspension counts again, and that area_top_contributors leaves a
 // banned or suspended contributor off the card. Setup is check:migration-replay's own block, as check:profile-privacy reads it.
@@ -70,5 +70,5 @@ check(!board.includes(B), "a banned contributor is off the area's card");
 check(!board.includes(S), "a suspended contributor is off the area's card");
 check(board.includes(E), "a contributor whose suspension ended is back on the card");
 
-console.log(failures ? `probe-ranks-moderation-0562: ${failures} FAILED` : "probe-ranks-moderation-0562: all ok");
+console.log(failures ? `probe-ranks-moderation-0565: ${failures} FAILED` : "probe-ranks-moderation-0565: all ok");
 process.exit(failures ? 1 : 0);
