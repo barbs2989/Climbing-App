@@ -1,0 +1,36 @@
+{
+ "mt_winter_wall_northeast_face": {
+  "_expect": {"name": "Winter Wall Northeast Face", "region": "Montana"},
+  "blurb": "Winter Wall Northeast Face is a limestone wall in Hellgate Gulch in the Big Belt Mountains, east of Helena. It has 5 roped routes between 5.9 and 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112826711/winter-wall-northeast-face", "https://www.mountainproject.com/area/107984928/hellgate-gulch"]}
+ },
+ "mt_dante_s_wall": {
+  "_expect": {"name": "Dante's Wall", "region": "Montana"},
+  "blurb": "Dante's Wall is a northeast-facing limestone wall in Hellgate Gulch in the Big Belt Mountains, east of Helena. It has 5 roped routes between 5.10 and 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112826820/dantes-wall", "https://www.mountainproject.com/area/107984928/hellgate-gulch"]}
+ },
+ "mt_can_t_hold_it_boulder": {
+  "_expect": {"name": "Can't Hold It boulder", "region": "Montana"},
+  "blurb": "Can't Hold It boulder is a bouldering spot at Beartooth Pass, between Red Lodge and Cooke City. It has 5 problems between V1 and V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122899634/cant-hold-it-boulder", "https://www.mountainproject.com/area/122899591/beartooth-pass-bouldering"]}
+ },
+ "mt_lucky_strike_boulders": {
+  "_expect": {"name": "Lucky Strike Boulders", "region": "Montana"},
+  "blurb": "Lucky Strike Boulders is a bouldering spot at Homestake Pass, east of Butte. It has 5 problems between V3 and V9, and the walk in takes about 15 minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124326053/lucky-strike-boulders", "https://www.mountainproject.com/area/106503586/homestake-pass"]}
+ },
+ "mt_mackey_rock": {
+  "_expect": {"name": "Mackey Rock", "region": "Montana"},
+  "blurb": "Mackey Rock is a bouldering spot at Homestake Pass, east of Butte. It has 5 problems between V1 and V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124739355/mackey-rock", "https://www.mountainproject.com/area/106503586/homestake-pass"]}
+ },
+ "mt_girl_s_best_friend_boulder": {
+  "_expect": {"name": "Girl's Best Friend Boulder", "region": "Montana"},
+  "blurb": "Girl's Best Friend Boulder is a granite bouldering spot in Lost Horse Canyon in the Bitterroot Valley. It has 5 problems between V4 and V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113619100/girls-best-friend-boulder", "https://www.mountainproject.com/area/105936708/lost-horse"]}
+ },
+ "_skipped": {
+  "mt_southern_comfort": "Page and parent Whiskey Gulch warn of private property (house, fence line) on the way in; access unclear",
+  "mt_the_island": "Page places it at the edge of public land in a field reached by crossing a barbed-wire fence; access unclear"
+ }
+}
