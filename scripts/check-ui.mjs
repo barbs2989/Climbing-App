@@ -460,7 +460,7 @@ try {
   await page.waitForTimeout(2500);
 
   log("main tabs:");
-  for (const tab of ["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks", "Profile", "Groups"]) {
+  for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
     await capture(tab);
   }
@@ -725,9 +725,9 @@ try {
   const PAGED_OVER = 40;
 
   await flow("partners-count-self-consistent", async () => {
-    await tap("Partners");
+    await tap("Find");
     const found = await countOf(FOUND);
-    if (found == null) throw new Error("no 'N climbers found' count on the Partners tab");
+    if (found == null) throw new Error("no 'N climbers found' count on Crews › Find");
     const m = (await page.innerText("body")).match(/Showing\s+([\d,]+)\s+of\s+([\d,]+)/);
     // The app renders that footer only when the match list exceeds PAGED_OVER
     // ("filtered.length>40"), so its absence on a short list is correct, not a bug.
@@ -745,7 +745,7 @@ try {
   });
 
   await flow("partners-mode-switch", async () => {
-    await tap("Partners");
+    await tap("Find");
     const before = await page.innerText("body");
     if (!(await tap("Join a crew"))) throw new Error("the 'Join a crew' mode button is not present");
     const after = await page.innerText("body");
