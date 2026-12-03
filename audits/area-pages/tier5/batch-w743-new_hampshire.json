@@ -1,0 +1,41 @@
+{
+ "nh_falls_boulders": {
+  "_expect": {"name": "Falls Boulders", "region": "New Hampshire"},
+  "blurb": "Falls Boulders is a bouldering spot near Lyndeborough. It has seven problems graded from V0 to V5. The walk-in is about five minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113795447/falls-boulders", "https://www.mountainproject.com/area/113795437/purgatory-falls"]}
+ },
+ "nh_shieling_forest_boulders": {
+  "_expect": {"name": "Shieling Forest Boulders", "region": "New Hampshire"},
+  "blurb": "Shieling Forest Boulders is a bouldering spot near Peterborough. It has seven problems graded from V0 to V3. The walk-in is about eight minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120742899/shieling-forest-boulders", "https://www.mountainproject.com/area/119928504/monadnock-region"]}
+ },
+ "nh_5_east_buttress": {
+  "_expect": {"name": "East Buttress", "region": "New Hampshire"},
+  "blurb": "East Buttress is a south-facing crag near Albany. It has seven roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107821532/east-buttress", "https://www.mountainproject.com/area/107821454/white-ledge"]}
+ },
+ "nh_roadside_boulder": {
+  "_expect": {"name": "Roadside Boulder", "region": "New Hampshire"},
+  "blurb": "Roadside Boulder is a bouldering spot in Sandwich Notch, near Center Sandwich. It has seven problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111824508/roadside-boulder", "https://www.mountainproject.com/area/111822525/roadside-area"]}
+ },
+ "nh_north_marsh_boulders_aka_south_seas": {
+  "_expect": {"name": "North Marsh Boulders (aka South Seas)", "region": "New Hampshire"},
+  "blurb": "North Marsh Boulders is a bouldering spot near Nottingham. It has seven problems graded from V0 to V8. The walk-in is about three minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106129571/north-marsh-boulders-aka-south-seas", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}
+ },
+ "nh_dill_boulder_the": {
+  "_expect": {"name": "Dill Boulder, The", "region": "New Hampshire"},
+  "blurb": "The Dill Boulder is a bouldering spot near Rumney. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106311598/the-dill-boulder", "https://www.mountainproject.com/area/120032893/the-dill-bundle"]}
+ },
+ "nh_2nd_boulder": {
+  "_expect": {"name": "2nd Boulder", "region": "New Hampshire"},
+  "blurb": "2nd Boulder is a bouldering spot near Londonderry. It has seven problems graded from VB to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108186419/2nd-boulder", "https://www.mountainproject.com/area/106236418/the-londonderry-boulder"]}
+ },
+ "_skipped": {
+  "nh_treon": "Own page's Access Issue box says the boulder is on private property."
+ },
+ "_conflicts": {}
+}
