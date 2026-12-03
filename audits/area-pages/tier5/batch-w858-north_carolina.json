@@ -1,0 +1,16 @@
+{
+ "nc_overlook": {
+  "_expect": {"name": "Overlook", "region": "North Carolina"},
+  "blurb": "Overlook is a crag in Panthertown Valley, near Cashiers. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200705789/overlook", "https://www.mountainproject.com/route/200706207/gutterball"]}
+ },
+ "_skipped": {
+  "nc_classic_overhang": "page location (35.14,-82.05) contradicts its parent, which is Rumbling Bald (35.45,-82.22); location unsure",
+  "nc_meat_puppet_crag": "Moore's Wall at Hanging Rock: climbers must register, skip",
+  "nc_10_devil_in_the_white_house": "Pilot Mountain: registration required, skip",
+  "nc_03_foreign_trade_zone": "Pilot Mountain: registration required, skip",
+  "nc_main_area": "page count and grade range rest on an [Unknown] placeholder entry, and the page says its map location is a best guess",
+  "nc_black_flag_boulder": "no Mountain Project page found under The Dump (Boulders); no page about the crag itself",
+  "nc_45_degree_wall": "parent Blowing Rock Boulders carries a sensitive-access Access Issue note; page location not matching input"
+ }
+}
