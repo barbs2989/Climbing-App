@@ -1066,6 +1066,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Fire weather over the climb (2026-12-02).** The panel has a SECOND read, `useFireWeatherAt`
+    (Red Flag Warnings / Fire Weather Watches whose zone holds the climb's point), so the silent
+    branch is now `if (!fires.length && !wx) return null;` and the guard accepts that form. Two new
+    rules, each injection-tested: `wq.error` must be read BEFORE the silent branch (dropping it
+    renders a failed warning lookup as "no warning"), and `useFireWeatherAt` joins `useFiresNear`
+    in carrying no `placeholderData` (it would show the previous route's warning). The error copy
+    must also keep "not a report that no warning is in effect".
 
 - **`check:approach-overlay`** (in build) — when a climb has more than one way in, the PICKED one
   drives the whole page and nothing from another leaks under its name.
@@ -1076,6 +1083,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     has its own list (MISSING) and no two ways in on one route share identical text (IDENTICAL). It reads
     with keyset paging — an offset-paged filter over the 315k-row table returns 500. It cannot say whether
     a list is RIGHT for its way in; the apply run's `unsure` flags are the reading job.
+    **That reading job is done (2026-12-02):** all 67 flagged lists (58 routes) plus four borderline
+    routes were researched against outside pages, one way in at a time, and rewritten or confirmed;
+    decisions, before/after text and what stays open are in `audits/approach-hazards-unsure/`. Lessons:
+    a list written from stored text alone inherits the stored text's mistakes (a wrong basin name, a
+    glacier the way in never touches, a ford the "ford-free" way in still makes), and a dated closure
+    is not a hazard — it belongs to the road and closure notes, where `audit:expiring-closures` reads it.
   - **A VARIATION (2026-10-24, Boving Roofs on the Southwest Rib)** is a via route the climb leaves
     and REJOINS (`viaPitches`). The guard asserts it keeps its OWN `itinerary` — the parent's narrated
     "7 pitches of 5.6–5.8" on Boving Roofs' page — while still taking the parent's walk, that a plain
