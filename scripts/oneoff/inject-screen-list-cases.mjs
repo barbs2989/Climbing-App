@@ -58,7 +58,7 @@ const CASES = [
   {
     name: "5 SILENT: a complete list is correct work and must not be flagged",
     file: "scripts/check-outage.mjs",
-    edit: (s) => s.replace('["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks", "Profile", "Groups"]', '["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks",  "Profile", "Groups"]'),
+    edit: (s) => s.replace('["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]', '["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks",  "Profile", "Groups"]'),
     want: (r) => r.code === 0,
   },
   {
