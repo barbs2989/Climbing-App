@@ -1,0 +1,25 @@
+{
+ "ny_diagonal_ramp_wall": {
+  "_expect": {"name": "Diagonal Ramp Wall", "region": "New York"},
+  "blurb": "Diagonal Ramp Wall is a crag near Johnsburg. Its roped routes are graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107660413/diagonal-ramp-wall", "https://www.mountainproject.com/area/106172924/crane-mountain"]}
+ },
+ "ny_long_play_wall": {
+  "_expect": {"name": "Long Play Wall", "region": "New York"},
+  "blurb": "Long Play Wall is a crag near Johnsburg. Its roped routes are graded from 5.8 to 5.10. The walk in takes about thirty minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106962322/long-play-wall", "https://www.mountainproject.com/area/106172924/crane-mountain"]}
+ },
+ "ny_tanager_face": {
+  "_expect": {"name": "Tanager Face", "region": "New York"},
+  "blurb": "Tanager Face is a crag in Chapel Pond Pass, near Keene Valley. Its roped routes are graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107208026/tanager-face", "https://www.mountainproject.com/area/105912143/chapel-pond-pass"]}
+ },
+ "_skipped": {
+  "ny_fossil_wall": "under Thacher SP (Horseshoe N Cliff), which needs a waiver/permit/registration",
+  "ny_hot_springs_hotel": "own page lists only 1 problem against input 7",
+  "ny_5_three_bears_wall": "under Powerlinez (waiver required)",
+  "ny_kung_fu_slab": "under Powerlinez (waiver required)",
+  "ny_torch_boulder": "under Powerlinez (waiver required)"
+ },
+ "_conflicts": {}
+}

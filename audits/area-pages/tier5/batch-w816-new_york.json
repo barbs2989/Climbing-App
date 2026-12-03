@@ -1,0 +1,36 @@
+{
+ "ny_the_stadium": {
+  "_expect": {"name": "The Stadium", "region": "New York"},
+  "blurb": "The Stadium is a bouldering spot near Little Falls. It has eight problems graded from VB to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127209638/the-stadium", "https://www.mountainproject.com/route/127209679/han-shot-first", "https://www.mountainproject.com/area/122575442/moss-island-bouldering"]}
+ },
+ "ny_twin_falls_cliff": {
+  "_expect": {"name": "Twin Falls Cliff", "region": "New York"},
+  "blurb": "Twin Falls Cliff is a crag near Degrasse. It has eight roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107368145/twin-falls-cliff", "https://www.mountainproject.com/area/109476914/northern-region"]}
+ },
+ "ny_ambush_boulder": {
+  "_expect": {"name": "Ambush Boulder", "region": "New York"},
+  "blurb": "Ambush Boulder is a bouldering spot near Saranac Lake. It has eight problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118845551/ambush-boulder", "https://www.mountainproject.com/area/118845507/fourth-set", "https://www.mountainproject.com/area/107414193/mckenzie-pond-boulders"]}
+ },
+ "ny_makaia": {
+  "_expect": {"name": "Makaia", "region": "New York"},
+  "blurb": "Makaia is a bouldering spot near Saranac Lake. It has eight problems graded from V1 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107458166/makaia", "https://www.mountainproject.com/area/107414196/first-set", "https://www.mountainproject.com/area/107414193/mckenzie-pond-boulders"]}
+ },
+ "ny_echo_cliffs_at_panther_mountain": {
+  "_expect": {"name": "Echo Cliffs at Panther Mountain", "region": "New York"},
+  "blurb": "Echo Cliffs at Panther Mountain is a southeast-facing crag near Piseco. It has eight roped routes graded from 5.9 to 5.12. It is a twenty-minute walk in.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203530687/echo-cliffs-at-panther-mountain", "https://www.mountainproject.com/area/106902765/southern-mountains"]}
+ },
+ "ny_warm_up_area": {
+  "_expect": {"name": "Warm Up Area", "region": "New York"},
+  "blurb": "Warm Up Area is a bouldering spot near Gloversville. It has eight problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106501210/warm-up-area", "https://www.mountainproject.com/area/106501197/canada-lake-boulders-aka-pinnacle-pull-off"]}
+ },
+ "_skipped": {
+  "ny_bleacher_rock": "NYC city park (Morningside Park)",
+  "ny_6_god_jam_buttress": "under Powerlinez"
+ }
+}
