@@ -1,0 +1,101 @@
+{
+  "mt_whitewater_wall": {
+    "_expect": {
+      "name": "Whitewater Wall",
+      "region": "Montana"
+    },
+    "blurb": "Whitewater Wall is a bouldering spot in Gallatin Canyon near Big Sky. It has seven problems, ranging from V0 up to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109243324/whitewater-wall",
+        "https://www.mountainproject.com/area/109243308/sagebrush-point-boulders"
+      ]
+    }
+  },
+  "mt_bighorn_buttress": {
+    "_expect": {
+      "name": "Bighorn Buttress",
+      "region": "Montana"
+    },
+    "blurb": "Bighorn Buttress is a crag at Stone Hill, near Lake Koocanusa in northwest Montana. It has seven roped routes, from 5.8 up to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120311590/bighorn-buttress",
+        "https://www.mountainproject.com/area/126996647/hold-up-above-the-road"
+      ]
+    }
+  },
+  "mt_gargoyle_boulder_the": {
+    "_expect": {
+      "name": "Gargoyle Boulder, The",
+      "region": "Montana"
+    },
+    "blurb": "The Gargoyle Boulder is a bouldering spot in Gallatin Canyon, near Big Sky. It has seven problems, from V2 up to V9. The hike in takes roughly 40 minutes to an hour.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108204903/the-gargoyle-boulder",
+        "https://www.mountainproject.com/area/107809709/cascade-creek"
+      ]
+    }
+  },
+  "mt_dentist_area": {
+    "_expect": {
+      "name": "Dentist Area",
+      "region": "Montana"
+    },
+    "blurb": "Dentist Area is a crag in Blackleaf Canyon, near Bynum in west-central Montana. It has seven roped routes, graded 5.10 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118987871/dentist-area",
+        "https://www.mountainproject.com/area/106447499/blackleaf-canyon"
+      ]
+    }
+  },
+  "mt_uzumaki_boulder": {
+    "_expect": {
+      "name": "Uzumaki Boulder",
+      "region": "Montana"
+    },
+    "blurb": "Uzumaki Boulder is a bouldering spot at Hidden Lakes, in the Gallatin Range near Big Sky. Its problems run from VB to V6. The hike in takes about 45 minutes to an hour.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113523145/uzumaki-boulder",
+        "https://www.mountainproject.com/area/113523000/hidden-lakes",
+        "https://www.mountainproject.com/area/113523006/district-one"
+      ]
+    }
+  },
+  "mt_polish_hill": {
+    "_expect": {
+      "name": "Polish Hill",
+      "region": "Montana"
+    },
+    "blurb": "Polish Hill is a west-facing crag at Stone Hill, near Lake Koocanusa in northwest Montana. It has seven roped routes, from 5.8 to 5.11. The walk in is under 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123960247/polish-hill",
+        "https://www.mountainproject.com/area/123264013/5-south-stone-area"
+      ]
+    }
+  },
+  "mt_northern_tower": {
+    "_expect": {
+      "name": "Northern Tower",
+      "region": "Montana"
+    },
+    "blurb": "Northern Tower is a limestone crag near Red Lodge, Montana, with seven roped routes from 5.5 to 5.10. The walk in takes roughly 25 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202832398/northern-tower",
+        "https://www.mountainproject.com/area/202832375/the-watchtowers",
+        "https://www.mountainproject.com/area/121027570/the-palace"
+      ]
+    }
+  },
+  "_skipped": {
+    "mt_sentinel_slabs_left": "Own page is a one-line stub (no real description)"
+  },
+  "_conflicts": {
+    "mt_dentist_area": "stored rock dolomite; Blackleaf Canyon page says chert limestone (https://www.mountainproject.com/area/106447499/blackleaf-canyon)"
+  }
+}
