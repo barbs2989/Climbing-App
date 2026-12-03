@@ -1,0 +1,61 @@
+{
+  "nh_3_diamond_wall": {
+    "_expect": {
+      "name": "Diamond Wall",
+      "region": "New Hampshire"
+    },
+    "blurb": "Diamond Wall is a crag near Gilsum. It has five roped routes graded from 5.5 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202124569/diamond-wall",
+        "https://www.mountainproject.com/area/202075973/bears-den-natural-area"
+      ]
+    }
+  },
+  "nh_sugarloaf_north_mtn": {
+    "_expect": {
+      "name": "Sugarloaf, North Mtn",
+      "region": "New Hampshire"
+    },
+    "blurb": "North Sugarloaf Mountain is a crag near Twin Mountain. It has five roped routes graded from 5.5 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111271138/sugarloaf-north-mtn",
+        "https://www.mountainproject.com/area/111271179/sugarloaf"
+      ]
+    }
+  },
+  "nh_stingy_boulders": {
+    "_expect": {
+      "name": "Stingy Boulders",
+      "region": "New Hampshire"
+    },
+    "blurb": "Stingy Boulders is a bouldering spot near Epping. It has five problems graded from VB to V0.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202121591/stingy-boulders",
+        "https://www.mountainproject.com/area/119928517/southeast-seacoast"
+      ]
+    }
+  },
+  "nh_meat_alcove": {
+    "_expect": {
+      "name": "Meat Alcove",
+      "region": "New Hampshire"
+    },
+    "blurb": "Meat Alcove is a crag near Woodstock. Its roped routes are graded from 5.5 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120947515/meat-alcove",
+        "https://www.mountainproject.com/area/120947498/main-cliff-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_1_far_west_wall": "place unsure: pages give Oliverian Notch but no town",
+    "nh_the_eagle_egg": "parking is in a golf club/hotel lot at Eagle Mountain House (business parking lot)",
+    "nh_magnum_block": "under Hall's Ledge (skip list)",
+    "nh_witchcraft_boulders_the": "place unsure: breadcrumb says Waterville Valley but the boulders sit off the Welch and Dickey loop, no town on the pages"
+  },
+  "_conflicts": {}
+}

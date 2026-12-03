@@ -1,0 +1,36 @@
+{
+  "nj_h_the_black_wall": {
+    "_expect": {
+      "name": "The Black Wall",
+      "region": "New Jersey"
+    },
+    "blurb": "The Black Wall is a crag near Knowlton. It has seven roped routes graded from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106411609/the-black-wall",
+        "https://www.mountainproject.com/area/106359937/mt-tammany"
+      ]
+    }
+  },
+  "nj_o_warpath_area": {
+    "_expect": {
+      "name": "Warpath Area",
+      "region": "New Jersey"
+    },
+    "blurb": "Warpath Area is a crag near Knowlton. It has seven roped routes graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115789661/warpath-area",
+        "https://www.mountainproject.com/area/106359937/mt-tammany"
+      ]
+    }
+  },
+  "_skipped": {
+    "nj_east_cliff": "Allamuchy parent page says park climbing waivers must be filled out before climbing (registration)",
+    "nj_upper_lead_wall": "Allamuchy parent page requires park climbing waivers; page also mixes aid and free",
+    "nj_h_kovalcik": "Cranberry Hollow parent page: not approved for climbing by the park (access issue)",
+    "nj_christopher_s_rock": "under North Central NJ, whose page says climbing is not legally permitted on at least some Morris County land; access unclear",
+    "nj_lower_boulders": "under North Central NJ, whose page says climbing is not legally permitted on at least some Morris County land; access unclear",
+    "nj_hogs_pen": "under North Central NJ, whose page says climbing is not legally permitted on at least some Morris County land; access unclear"
+  }
+}
