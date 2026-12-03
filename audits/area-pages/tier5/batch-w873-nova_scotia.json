@@ -1,0 +1,48 @@
+{
+  "ns_cozy_warm_area_ice": {
+    "_expect": {
+      "name": "Cozy Warm Area",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Cozy Warm Area is a crag near Advocate Harbour. Its ice routes are graded from WI2 to WI4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116253033/cozy-warm-area-ice",
+        "https://www.mountainproject.com/area/116249188/cape-chignecto-ice"
+      ]
+    }
+  },
+  "ns_the_chains_area_ice": {
+    "_expect": {
+      "name": "The Chains Area",
+      "region": "Nova Scotia"
+    },
+    "blurb": "The Chains Area is a crag near Advocate Harbour. Its ice routes are graded from WI3 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116253001/the-chains-area-ice",
+        "https://www.mountainproject.com/area/116249188/cape-chignecto-ice"
+      ]
+    }
+  },
+  "ns_little_bald_brook": {
+    "_expect": {
+      "name": "Little Bald Brook",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Little Bald Brook is a north-facing crag near Advocate Harbour. It has five ice routes graded from WI2 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118610353/little-bald-brook",
+        "https://www.mountainproject.com/area/116249188/cape-chignecto-ice"
+      ]
+    }
+  },
+  "_skipped": {
+    "ns_b_mini_s": "under Mainface (members-only landowner access)",
+    "ns_work_wall": "parent page (DR Ice Crag) carries a keep-good-relationship-with-locals note; top-rope routes",
+    "ns_high_head_main_crag": "page counts six routes including an aid route; mixes aid and free",
+    "ns_foster_wall": "page is 'Foster Wall 2 - Phase 1' with six sport routes at 5.8-5.11, not matching input (3 sport, 2 top-rope); parent has parking-beside-house note; identity unsure",
+    "ns_fossil_wall": "Joggins Fossil Cliffs are a protected heritage site; climbing permission unconfirmed"
+  }
+}
