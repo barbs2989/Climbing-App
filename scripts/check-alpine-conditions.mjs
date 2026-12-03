@@ -679,6 +679,12 @@ eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 
     [A.condKind({ ...crag, name: "SE Couloir", discipline: "ice", grade: "3rd" }), A.condKind({ ...crag, name: "Black Ice", discipline: "ice", grade: "5.6" }), A.condKind({ ...crag, name: "Mummy II", discipline: "ice", grade: "WI3" }), A.condKind({ ...crag, name: "Pillar", discipline: "ice", grade: "WI4 5.8" })],
     ["alpineice", "alpineice", "waterfall", "waterfall"]);
   eq("...and an explicit WI grade wins over a couloir name (review 2026-12-02)", A.condKind({ ...crag, name: "Roadside Couloir", discipline: "ice", grade: "WI3" }), "waterfall");
+  // AID (owner, 2026-12-02): a big wall -- commitment IV+, 8+ pitches, or on a peak -- gets the alpine-rock flags; other aid the crag score.
+  eq("aid: a big wall (commitment VI / 16 pitches / on a peak / 'VI 5.8 A2') reads ALPINE ROCK; a one-pitch C1 and a 6-pitch A3 with no commitment read CRAG",
+    [A.aidCard({ discipline: "aid", commitment: "VI", pitches: 3 }), A.aidCard({ discipline: "aid", grade: "5.7 C3", pitches: 16 }), A.aidCard({ ...crag, discipline: "aid", pitches: 2, _dbArea: { areaType: "peak" } }), A.aidCard({ discipline: "aid", grade: "VI 5.8 A2" }),
+      A.aidCard({ ...crag, discipline: "aid", grade: "C1", pitches: 1 }), A.aidCard({ discipline: "aid", grade: "A3", pitches: 6 }), A.aidCard({ discipline: "aid", grade: "A2", pitches: 7 }), A.aidCard({ discipline: "trad", pitches: 20 }),
+      A.condKind({ discipline: "aid", pitches: 12 }, {}), A.condKind({ discipline: "aid", pitches: 1 }, {})],
+    ["alpine", "alpine", "alpine", "alpine", "crag", "crag", "crag", null, "alpinerock", null]);
   // STALE ZONE DATA: a device's zone rules that disagree with the forecast's own offset NOW give way to that offset.
   const nowS = Math.floor(Date.now() / 3600000) * 3600, stale = { timezone: "America/Los_Angeles", utc_offset_seconds: 3 * 3600, hourly: { time: [nowS - 3600, nowS + 7200] } };
   const want = new Date((nowS + 3 * 3600) * 1000);
