@@ -53,7 +53,7 @@ export function ViewingNow({ presence, noun, onViewProfile }) {
   if (!others && !viewers.length) return null;
   const k = Math.max(others, viewers.length);
   return <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginBottom: 8, fontSize: 12.5, color: C.textSub }}>
-    <span className="cm-pulse" style={{ width: 7, height: 7, borderRadius: "50%", background: C.green, flexShrink: 0 }} />
+    <span style={{ width: 7, height: 7, borderRadius: "50%", background: C.green, flexShrink: 0 }} />
     <span><b style={{ color: C.green }}>{n(k)}</b> {k === 1 ? "climber" : "climbers"} viewing this {noun || "climb"} now</span>
     {viewers.slice(0, 4).map((v, i) => {
       const id = realProfileId(v.id);

@@ -259,6 +259,16 @@ room for side-panel ads later. The phone app keeps its own look.
 - **A touch just off a small control still reaches it (2026-10-28).** Most controls are drawn under 44px (a route-page section toggle is 29px), so `installTapSlop` (`lib/tapSlop.js`, called once in `main.jsx`) sends a touch whose click landed on nothing tappable to the nearest control whose 44px box, centred on it, holds the touch. Every control competes on distance whatever its size, so a nearer big button keeps its tap; a tie, a mouse, a keyboard click, a hit on a control, and a tap inside a map, chart or field are left alone. The browser snaps a tap to a control under the finger first (Chrome and Safari both do), so this only reaches the taps that snap misses.
 - **Every box-shaped button is at least 40px tall (2026-10-29).** Owner note: "the overall near me friends and by area boxes should be bigger. Find other places where the box is too small." One rule in `index.html`, beside the 44px `select` rule, gives any `<button>` that draws a border-radius and a 3-8px padding a 40px `min-height` (Material 3's button height): skill and belay chips, discipline and country pickers, Accept / Decline / Vouch / Remove, the route page's Fill in the missing chips, Report the road. Left alone: switches, buttons with their own height, map overlays (`position: absolute`), text links styled as buttons (no radius), and flex buttons that do not centre their content. An inline `minHeight` still wins. Measured by `scripts/oneoff/measure-target-size.mjs` (every tab, the route page, 70 popups).
 
+
+**Nothing moves on its own** (owner, 2026-12-02 restyle: "make it not look like AI slop"). The
+`cm-pulse` animation is gone from `index.html` and from every screen that used it: the online dot on
+an avatar (`src/components/Av.tsx`), *viewing now* (`lib/RouteStats.jsx`), the live dot on the
+conditions summary (`src/components/ConsensusPanel.tsx`), *In sun now* (`src/components/AspectSunPanel.tsx`),
+a crew's *Ready* badge on the Calendar and a fresh report on Objectives. Each is a still dot or badge
+now. Decorative diagonal gradients went with it (the profile avatar ring, the group cover, the résumé
+header are flat fills); the gradients left are fades and scrims that do a job. Empty-state lines are
+two plain sentences rather than one joined by a long dash.
+
 ## 2. How it works
 `useWideScreen()` / `useFullWidth()` (in `lib/wideLayout.js`) are `matchMedia` hooks on `WIDE_MIN` (1024)
 and `FULL_MIN` (1280). `wideGeom(full)` computes every horizontal position of the shell as CSS lengths;

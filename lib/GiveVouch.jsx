@@ -32,7 +32,7 @@ export default function GiveVouch({friend,onClose,onSave,suggest,initial,routeBy
   const [practiced,setPracticed]=useState(!!(initial&&initial.practicedOn));
   const [practicedOn,setPracticedOn]=useState(initial&&initial.practicedOn?initial.practicedOn:_today);
   // An older vouch can hold stars for a category the form no longer asks (Punctuality, Gear prep, Belay). Show those rows when editing it, so the voucher can keep, change or clear them -- otherwise they would ride along unseen on every save. Fixed at open, so clearing one does not make its row vanish mid-edit.
-  const [rows]=useState(()=>VOUCH_RATINGS.concat(VOUCH_RATINGS_RETIRED.filter(r=>initial&&initial.ratings&&initial.ratings[r.k]).map(r=>Object.assign({},r,{hint:"No longer asked — left blank, it comes off this vouch"}))));
+  const [rows]=useState(()=>VOUCH_RATINGS.concat(VOUCH_RATINGS_RETIRED.filter(r=>initial&&initial.ratings&&initial.ratings[r.k]).map(r=>Object.assign({},r,{hint:"No longer asked. Left blank, it comes off this vouch"}))));
   const fn=friend.name.split(" ")[0];
   const toggle=k=>setSkills(pp=>pp.indexOf(k)>=0?pp.filter(x=>x!==k):[...pp,k]);
   // Tapping the star that is already the rating clears it, so a category can be put back to unrated.
