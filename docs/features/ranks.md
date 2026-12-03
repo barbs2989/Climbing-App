@@ -47,7 +47,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   location and, signed in, **your match % with that climber** ("Seattle · 82% match", owner 2026-12-02; it replaced
   "N of M backed"), and the value in a fixed right-hand column. The % is Find partners' own (`realMatchPct`, the same
   reads: `usePartnerRowsByIds`, `useMatchObjectivesOfUsers`, `usePartnerAreasOfUsers`, `useReliabilityOf`), read
-  once for the board's top 100; a row whose reads have not landed, or with too little shared info, prints no %. There is no ⚑ Report column (owner
+  once per scope; a row whose reads have not landed, or with too little shared info, prints no %, and neither does a climber who is not listed for partners (`discoverable` off: Find partners hides them, owner 2026-12-02). There is no ⚑ Report column (owner
   2026-11-18: the board should look as clean signed in as signed out); you report a climber from their profile.
   Rows alternate shading; yours is tinted with a blue edge. Only climbers with a score above 0 on that board are
   ranked; equal scores share a rank (1, 2, 2, 4). The list shows 15 at a time up to the **top 100**, and your own

@@ -172,13 +172,15 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
 {
   const Q = "22222222-2222-2222-2222-222222222222", ME_ID = "11111111-1111-1111-1111-111111111111";
   const prow = { id: Q, name: "Qorvath Plinz", username: "qorvath", show_name: true, disciplines: ["sport", "trad"], sport_grade: "5.10a", trad_grade: "5.9",
-    availability: ["Weekends"], avail_week: [], hiking_speed_ft_hr: 1200, climb_grades: {} };
+    availability: ["Weekends"], avail_week: [], hiking_speed_ft_hr: 1200, climb_grades: {}, discoverable: true };
   const mSeed = [...seed, [["partner-rows-by-ids", Q], { [Q]: prow }], [["match-objectives-of-users", Q], { [Q]: [] }],
     [["partner-areas-of-users", Q], { [Q]: [{ areaId: "zz_a", name: "Probe Area", path: "zz.zz_a", disciplines: ["sport"] }] }], [["reliability-of", Q], {}], [["reliability-of", ME_ID], {}]];
   // The viewer needs a profile to score against: the card's own rule prints no % with 3+ unknown signals.
   Object.assign(ME, { disciplines: ["sport"], sportGrade: "5.10a", availability: ["Weekends"], hikingSpeedFtHr: 1100, partnerAreaPaths: ["zz.zz_a"], objectiveIds: [], matchObjectiveIds: [] });
   const h = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, mSeed));
   /Bellingham · \d{2}% match/.test(h) ? ok(`a real row prints the match % ("${(h.match(/Bellingham · \d{2}% match/) || [""])[0]}")`) : fail("a real row with every read landed prints no match %");
+  const hid = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, mSeed.map(([k, v]) => k[0] === "partner-rows-by-ids" ? [k, { [Q]: { ...prow, discoverable: false } }] : [k, v])));
+  /% match/.test(hid) ? fail("a climber not listed for partners still shows a match %") : ok("a climber not listed for partners shows no match %");
   const h0 = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, seed));
   /% match/.test(h0) ? fail("a row prints a match % before its reads have landed") : ok("no match % while the reads are pending");
 }
