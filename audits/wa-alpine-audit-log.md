@@ -41924,3 +41924,30 @@ WebSearch only; WebFetch to nps.gov, npshistory.com and en.wikipedia.org was blo
 session's network allowlist — same signature as batch 608, now a consistent pattern worth a
 human checking the allowlist config. Next batch continues id-ascending from
 `wa_mount_redoubt_south_face` (pass 9).
+
+## Batch 610 (pass 9) — 2026-12-03
+
+Mount Sefrit (Bloody Head Couloir, Southeast Ridge), Mount Si (Trail), Mount Spickard (Silver
+Glacier, Southwest Route), Mount St. Helens (Monitor Ridge, Worm Flows), Mount Steel (First
+Divide Route). 3 confirmed errors fixed, 1 flagged, 4 clean.
+
+Fixed: (1) Mount St. Helens's elevation_ft/high_point_ft stored 8365 on the area row and both
+routes, but the worm_flows route's own text already said 8,363 ft — USGS CVO and Wikipedia both
+give 8,363 ft; corrected area + both routes to 8363. (2) Mount Spickard's area elevation_ft
+(8983) disagreed with its own routes' high_point_ft (8979) and Wikipedia/WTA (8,979-8,980 ft);
+corrected the area row to 8979. (3) `wa_mount_spickard_southwest`'s fa misspelled Fred Beckey's
+brother as "Helmi Beckey" — AAC's obituary and The Mountaineers both spell it "Helmy"; corrected.
+
+Flagged: `wa_mount_steel_first_divide`'s access field claims (as of Aug 23, 2026) the North Fork
+Skokomish and Home Sweet Home trails are closed for the Bear Gulch Fire; search found Staircase/
+FS-24 reopened July 8, 2026 (before that date) but nothing recent enough to confirm the North
+Fork Skokomish Trail's current status — left alone, needs a human check against NPS/USFS alerts.
+
+Clean (4): both Mount Sefrit routes (elevation/prominence match Wikipedia/Peakbagger exactly);
+Mount Si Trail (3,900 ft high point matches WTA's own figure for the maintained trail, distinct
+from the separate Haystack summit scramble); Mount Steel (elevation/prominence match Wikipedia/
+listsofjohn). All 8 routes' coordinates plausible for their peaks. WebSearch only; WebFetch to
+nps.gov confirmed still blocked by this session's network allowlist, same as every prior batch.
+Next batch continues id-ascending from `wa_mount_steel_first_divide` (pass 9).
+
+SQL: `audits/sql/2026-12-03-batch-610.sql`
