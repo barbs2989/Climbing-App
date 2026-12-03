@@ -111,6 +111,9 @@ for (const rel of FILES) {
       // map — is a protocol key, never screen text.
       const cal = p.parent, cv = cal.type === "CallExpression" && cal.callee.type === "MemberExpression" ? cal.callee : null;
       if (cv && cv.property.name === "get" && cv.object.type === "MemberExpression" && cv.object.property.name === "headers") return;
+      // A CSS SELECTOR handed to querySelector(All) — `.leaflet-control-attribution`, the tile credit the map
+      // kit's Me button stands above (2026-12-02) — finds an element; it is never screen text.
+      if (cv && (cv.property.name === "querySelector" || cv.property.name === "querySelectorAll") && cal.arguments[0] === p.node) return;
       literals++; wording(p.node.value, p.node);
     },
     TemplateElement(p) { literals++; wording(p.node.value.cooked, p.node); },
