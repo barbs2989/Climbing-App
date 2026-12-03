@@ -256,6 +256,18 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     window has a day of slack each side (local date vs UTC). Both alerts obey Settings › Notifications › *Crew
     updates*; *Who showed up* goes once you have filed (or there is nobody to mark), and *A crewmate marked you* stays
     until you have said *I was there*, a note included. A crewmate's chips wait while their answer saves.
+  - **The day everyone ticks is STORED (0560, found 2026-12-02).** Every read above starts from `crews.agreed_date`, but
+    it was written only by *Pick this day* (offered only when two or more days agree) or *Lock this day anyway*. A
+    crew that all ticked ONE day read *Locked in* on its card (`agreedDate`) with no day in the database, so its
+    reports were refused (*this crew has no agreed day*), departures went unrecorded and *Who showed up?* never came.
+    Now the database keeps the stored day equal to the card's: `crew_settled_day` is `agreedDate` in SQL (a day the
+    organizer picked wins while everyone can still make it; else the one agreed day; several: the crew's order, 0483,
+    ties to the earliest; none: no day), run by triggers on `crew_day_acks`, `crew_members` and the crew's own days.
+    `crews.date_auto` marks a day the database SETTLED, which a change in anyone's order still moves; *Pick this day*
+    writes `date_auto = false` and its button reads *Pick this day* on a settled day so the organizer can still make it
+    theirs. It never touches a day locked anyway, or a stored day that has COME (the crew's own date, 0527), and a day
+    written by hand stands until the ticks change. The three crews already agreed with no stored day were filled in
+    (one trip of 2026-11-18, whose reports opened). `check:crew-trip-day` compares the two after every write.
   - It replaced a Trip recap sheet of Showed / No-show buttons that wrote nothing (`relLedger`, a device-only "honored" ratio
     seeded at 23 of 24, and an unread `ME.reliability`).
 - **Crew safety check** (`SafetyTab`, 0314): the pre-climb questionnaire and "mark me safety-ready" are stored per crew for real crews (`saveCrewSafetyAnswers`, `markCrewSafetyReady`) in `crew_safety_answers`, readable by their owner alone. The crew's Team Alignment comes from `crew_alignment()` (`useCrewAlignment` → `alignmentFromServer`): counts per risk level and per flag, never anyone's answers, as the questionnaire promises. Flags are anonymous on every path (`alignmentFromCounts`). The crew card's per-member "reviewed the safety plan" mark reads `crew_ready_ids()` (`useCrewReadyIds`). Example crews keep the local path.
