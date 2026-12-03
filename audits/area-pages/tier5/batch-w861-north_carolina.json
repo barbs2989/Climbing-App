@@ -1,0 +1,16 @@
+{
+ "nc_cloak_boulder": {
+  "_expect": {"name": "Cloak Boulder", "region": "North Carolina"},
+  "blurb": "Cloak Boulder is a bouldering spot near Lake Lure. It has five problems graded from V3 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123930300/x", "https://www.mountainproject.com/area/113828546/x"]}
+ },
+ "_skipped": {
+  "nc_titan_boulder": "under Hanging Rock (Moore's Wall, Sentinel Buttress); skip list; page also mixes 5th-class/trad with boulder grades",
+  "nc_george_orwell_boulder": "under Crowders Mountain (Dixon School Boulders); skip list",
+  "nc_flashlight_boulder": "under Crowders Mountain (Dixon School Boulders); skip list",
+  "nc_euro_wall": "under Hanging Rock (Two Mile Boulderfield); skip list; own page lists only two problems vs input five",
+  "nc_the_flat_wall": "under Jump Off Rock (Northwest Cluster); skip list",
+  "nc_gold_mine": "under Jump Off Rock (Northwest Cluster); skip list",
+  "nc_first_wall": "roped walls in the Rumbling Bald cliff area (roped cliff wall skip list); no matching NC page found; mixes sport and trad"
+ }
+}
