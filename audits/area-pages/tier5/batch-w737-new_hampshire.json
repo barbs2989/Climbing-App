@@ -1,0 +1,25 @@
+{
+ "nh_stolen_buttress_main_cliff_left_the": {
+  "_expect": {"name": "Stolen Buttress - Main Cliff Left, The", "region": "New Hampshire"},
+  "blurb": "The Stolen Buttress - Main Cliff Left is a crag near Woodstock. It has eight roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120825840/the-stolen-buttress-main-cliff-left", "https://www.mountainproject.com/area/120947498/main-cliff-area"]}
+ },
+ "nh_echo_crag_ice_climbs": {
+  "_expect": {"name": "Echo Crag Ice Climbs", "region": "New Hampshire"},
+  "blurb": "Echo Crag Ice Climbs is a crag in Franconia Notch, near Franconia. Its ice routes are graded from WI3 to WI4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109877618/echo-crag-ice-climbs", "https://www.mountainproject.com/area/105947922/echo-crag"]}
+ },
+ "nh_corridor_right_walls_the": {
+  "_expect": {"name": "Corridor (right walls), The", "region": "New Hampshire"},
+  "blurb": "The Corridor (right walls) is a bouldering spot near Barrington. It has eight problems graded from VB to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112255431/the-corridor-right-walls", "https://www.mountainproject.com/area/112255410/goodwill-conservation-land-aka-richardson-pond"]}
+ },
+ "_skipped": {
+  "nh_the_g_spot_climbs": "ice and sport mixed; page counts (7 ice / 11 rock) disagree with input and two grade ranges",
+  "nh_black_jack_boulder_the": "mixes boulder problems with roped routes (two grade ranges)",
+  "nh_newfound_lake": "own page lists only 2 climbs against input count of 8",
+  "nh_pond_boulder_2": "parent page mentions private forest land with public access; unsure access",
+  "nh_south_cliffs": "approach page notes parking is on private land; rappel-access slab"
+ },
+ "_conflicts": {}
+}
