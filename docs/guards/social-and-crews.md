@@ -251,7 +251,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     *"N/M confirmed"* denominator, the *"Usually free for everyone"* / *"No weekly slot works for the
     whole crew yet"* banner, *"Nudge N to pick a day"*, and the `roster.length>2` gate that decides
     whether a two-person crew is offered a removal **vote** instead of *"Just the two of you — use
-    Leave below instead of voting someone out."* (Since 0556, 2026-12-02, that gate counts CONFIRMED
+    Leave below instead of voting someone out."* (Since 0560, 2026-12-02, that gate counts CONFIRMED
     members, and the vote is drawn only on a confirmed row, for a voter who is in, never on the
     organizer; an invitee gets *Withdraw invite* only. `check:crew` asserts both gates from
     `lib/CrewCard.jsx`, and `crew_vote_remove` refuses a vote on anyone not confirmed.)
