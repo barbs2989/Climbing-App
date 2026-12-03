@@ -1,4 +1,4 @@
-// One-off: do Send and Onsight points count ONLY partner-confirmed and GPS-recorded climbs (0557)?
+// One-off: do Send and Onsight points count ONLY partner-confirmed and GPS-recorded climbs (0568)?
 //
 // Replays every migration into PGlite with Supabase's default grants (as probe-top-contributors-0486
 // does; no network, no production). Climber A logs four sends at one crag, each backed differently:
@@ -15,7 +15,7 @@
 //   6. a climber with only self-logged climbs is not ranked on Send points but is on Days;
 //   7. one route logged twice on one day, a photo log FIRST and then a GPS log: the GPS log is the one kept,
 //      and it scores (review #4161: with photo and GPS one tier, the earlier photo log won the day and scored 0).
-//   node scripts/oneoff/probe-ranks-0557.mjs
+//   node scripts/oneoff/probe-ranks-0568.mjs
 import fs from "node:fs";
 import path from "node:path";
 
@@ -23,7 +23,7 @@ const ROOT = process.cwd();
 const DIR = path.join(ROOT, "supabase", "migrations");
 let failures = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (c) passes++; else failures++; };
-const dead = (m) => { console.error(`probe-ranks-0557 FAILED: ${m}. Nothing below was checked.`); process.exit(1); };
+const dead = (m) => { console.error(`probe-ranks-0568 FAILED: ${m}. Nothing below was checked.`); process.exit(1); };
 
 let PGlite, ltree, pg_trgm, pgcrypto, uuid_ossp;
 try {
@@ -51,7 +51,7 @@ for (const f of files) {
   try { await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit"); }
   catch (e) { await db.exec("rollback").catch(() => {}); dead(`${f} did not replay: ${e.message}`); }
 }
-console.log(`probe-ranks-0557: ${files.length} migrations replayed${files.some((f) => f.startsWith("0557_")) ? "" : " (0557 is NOT among them: expect failures)"}.`);
+console.log(`probe-ranks-0568: ${files.length} migrations replayed${files.some((f) => f.startsWith("0568_")) ? "" : " (0568 is NOT among them: expect failures)"}.`);
 
 const A = "00000000-0000-4000-8000-00000000000a", P = "00000000-0000-4000-8000-00000000000b", S = "00000000-0000-4000-8000-00000000000c", G = "00000000-0000-4000-8000-00000000000d";
 const LAT = 47.6, LNG = -121.5;
@@ -129,5 +129,21 @@ ok(gb.length === 1 && gb[0].tier === "gps" && gb[0].sp > 0, `7: photo log first,
 const gRow = (await as(G, "select stats from leaderboard('overall') where is_me")).at(0);
 ok(gRow && gRow.stats.all.points.all === Math.round(send("zz_r1")), `7: ...and leaderboard() gives G ${Math.round(send("zz_r1"))} Send points (${gRow && gRow.stats.all.points.all})`);
 
-console.log(`\nprobe-ranks-0557: ${passes} ok, ${failures} failed.`);
+// 8. 0565's people clause, handed to this redesign: a banned climber is on no board (Vouched included), and their
+//    breakdown is closed to others (their logs already count nowhere through rankable_logs).
+await db.exec(`insert into vouches (from_id, to_id) values ('${A}', '${S}');
+  insert into account_standing (user_id, status, until, reason) values ('${S}', 'banned', null, 'probe');`);
+const after = await as(A, "select user_id from leaderboard('overall')");
+ok(!after.some((r) => r.user_id === S), `8: a banned climber (with a vouch) is on no board (${after.length} rows back)`);
+let closed = false;
+try {
+  await db.exec("begin");
+  await db.query("select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', $2, true)", [A, JSON.stringify({ sub: A, role: "authenticated" })]);
+  await db.exec("set local role authenticated");
+  await db.query("select 1 from rank_breakdown($1)", [S]);
+} catch (e) { closed = /not on the rankings/.test(e.message); }
+await db.exec("rollback").catch(() => {});
+ok(closed, "8: a banned climber's breakdown cannot be read by others");
+
+console.log(`\nprobe-ranks-0568: ${passes} ok, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

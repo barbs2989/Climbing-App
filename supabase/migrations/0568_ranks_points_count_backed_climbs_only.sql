@@ -1,4 +1,4 @@
--- 0557: Ranks redesign (owner grilling, 2026-12-02).
+-- 0568: Ranks redesign (owner grilling, 2026-12-02).
 --
 -- 1. SEND POINTS and ONSIGHT POINTS count only BACKED climbs: one a tagged partner confirmed, or one
 --    with a recorded GPS track of the climb (log_track_backs_climb, 0208). Both score in full (×1).
@@ -18,6 +18,11 @@
 --    per-day pick now prefers a GPS-backed log over a photo-only one: with 'evidence' as one tier, a photo log
 --    made first won the day and its GPS twin, the only log that scores points, was dropped (review #4161).
 --    leaderboard() and rank_breakdown() are its only callers (checked in the migrations and in pg_proc).
+-- 6. 0565 (merged first) put two rules into rankable_logs(): a log counts only while moderation = 'visible',
+--    and only while its author is an active account (private.is_active_user: not banned, not suspended).
+--    This file comes AFTER 0565 and redefines rankable_logs, so both rules are restated here. 0565 also handed
+--    this redesign the people clause it left out: a banned or suspended climber is on no board (Vouched and
+--    Contributions included), and their breakdown is not readable by others.
 -- rank_breakdown() repeats leaderboard()'s counting; check:rank-breakdown holds the two equal.
 
 begin;
@@ -43,6 +48,8 @@ AS $function$
      where l.user_id = any(p_users)
        and l.date_climbed is not null
        and l.date_climbed <= current_date + 1
+       and l.moderation = 'visible'
+       and private.is_active_user(l.user_id)
        and not exists (select 1 from climb_log_confirmations c
                         where c.log_id = l.id and c.verdict = 'denied' and c.partner_id = any(l.partners))
   ),
@@ -143,7 +150,7 @@ begin
                from profile_zips pz join zip_centroids z on z.zip = pz.zip where pz.user_id = p.id)
            end as miles
       from profiles p
-     where (p.id = me or coalesce(p.show_on_ranks, true))
+     where (p.id = me or (coalesce(p.show_on_ranks, true) and private.is_active_user(p.id)))
        and not profile_owner_blocked_me(p.id)
        and not exists (select 1 from blocked_users b where b.blocker = me and b.blocked = p.id)
        and (p_scope <> 'friends' or p.id = me
@@ -173,7 +180,7 @@ begin
        and lower(coalesce(rl.tick_type, '')) <> 'conditions'
   ),
   -- w: what a climb is worth on Send and Onsight points -- 1 when a partner confirmed it or a GPS
-  -- recording backs it, else 0 (0557). The effort boards count every climb and never read w.
+  -- recording backs it, else 0 (0568). The effort boards count every climb and never read w.
   counted as (
     select c.*,
            (c.tt not in ('attempt', 'turned around', 'fell', 'hung', 'project')) as sent,
@@ -365,7 +372,7 @@ begin
   if p_user is null then raise exception 'which climber?'; end if;
   if p_user <> me and not exists (
        select 1 from profiles p
-        where p.id = p_user and coalesce(p.show_on_ranks, true)
+        where p.id = p_user and coalesce(p.show_on_ranks, true) and private.is_active_user(p.id)
           and not profile_owner_blocked_me(p.id)
           and not exists (select 1 from blocked_users b where b.blocker = me and b.blocked = p.id)) then
     raise exception 'this climber is not on the rankings';

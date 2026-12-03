@@ -11,15 +11,15 @@
 // add more context to how they have that many points").
 //
 // Rules, each read from the LATEST definition of each function in supabase/migrations/:
-//   1. Every scoring rule (the backing weight and what a GPS backing is (0557), the grade, what counts as sent, the Top-rope/Follow
+//   1. Every scoring rule (the backing weight and what a GPS backing is (0568), the grade, what counts as sent, the Top-rope/Follow
 //      penalty, Send-point and Onsight-point formulas, first-log order, which ticks are onsights, the
 //      summit test, Vert's height, "recent", rock->trad, the conditions exclusion, the log source)
 //      is extracted from BOTH bodies and must be the same text once table aliases are dropped.
 //   2. The sheet's own sentences (lib/RankBreakdown.jsx HOW + TIER) state the constants the SQL uses:
-//      8 + grade² × 0.35, 10 + grade² × 0.3, partner and GPS ×1 (nothing else scores points; 0557),
+//      8 + grade² × 0.35, 10 + grade² × 0.3, partner and GPS ×1 (nothing else scores points; 0568),
 //      one letter = 0.25, 12 months = 365 days.
 //   3. The sheet filters by Climbing type the way leaderboard() keys a log (sport and trad also rank
-//      as rock), and neither side still has the Backed-climbs-only switch (removed 2026-12-02, 0557).
+//      as rock), and neither side still has the Backed-climbs-only switch (removed 2026-12-02, 0568).
 //   4. The boards and Climbing types leaderboard() ranks (0379's metric CTE) are the boards and types
 //      lib/Leaderboards.jsx offers, so "top 100 of any board" is computed over the boards on screen.
 //
@@ -127,9 +127,9 @@ function check({ lb, rb, ui, boards }) {
   const keyed = /when disc in \('sport', 'trad'\) then array\[disc, 'rock'\] else array\[disc\] end/.test(L);
   if (keyed && uiFlat.includes(`constkeysOf=(d)=>(d==="sport"||d==="trad")?[d,"rock"]:[d];`)) ok("a Climbing type filters the sheet as leaderboard() keys a log (sport and trad also as rock)");
   else fail(`type keys: leaderboard() vkeys ${keyed ? "found" : "MISSING"}; RankBreakdown keysOf must be (d === "sport" || d === "trad") ? [d, "rock"] : [d]`);
-  // The Backed-climbs-only switch was removed (owner 2026-12-02, 0557): neither side may bring half of it back.
+  // The Backed-climbs-only switch was removed (owner 2026-12-02, 0568): neither side may bring half of it back.
   const lbBacked = /'backed'|as va\(v\)/.test(L), uiBacked = /backedOnly/.test(ui);
-  if (!lbBacked && !uiBacked) ok("no Backed-climbs-only set on either side (removed 0557)");
+  if (!lbBacked && !uiBacked) ok("no Backed-climbs-only set on either side (removed 0568)");
   else fail(`a Backed-climbs-only set is back: leaderboard() ${lbBacked ? "computes one" : "no"}, RankBreakdown ${uiBacked ? "filters by backedOnly" : "no"}`);
 
   // ── 4. the boards leaderboard() ranks are the boards the tab offers ──

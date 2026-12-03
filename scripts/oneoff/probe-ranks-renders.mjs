@@ -78,7 +78,7 @@ const seed = [[["leaderboard", "overall", null, null, ""], ROWS], [["leaderboard
   [["leaderboard-top-climbs", "overall", null, "all", null, ""], [{ route: { id: "probe_route_x", name: "Zyxwv Arete", grade: "5.9", discipline: "alpine", area_id: "probe_area" }, area_name: "Probe Crag", climbers: 3, avg_stars: 4.3 }]]];
 
 // No "catches": the Belay board went 2026-11-05 with the rest of belay catches.
-// No "active" (Logged) or "sendsLife": both boards went 2026-12-02 (0557).
+// No "active" (Logged) or "sendsLife": both boards went 2026-12-02 (0568).
 const BOARDS = ["vouched", "points", "onsight", "vert", "days", "peaksLife", "climbs", "classics_b", "contribs"];
 // 1. The real board, every board id.
 for (const b of BOARDS) {
@@ -187,7 +187,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const h0 = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, seed));
   /% match/.test(h0) ? fail("a row prints a match % before its reads have landed") : ok("no match % while the reads are pending");
 }
-// 9. The Send points sheet (0557): backed climbs score and add up to the total; unbacked sends are LISTED under
+// 9. The Send points sheet (0568): backed climbs score and add up to the total; unbacked sends are LISTED under
 //    "Not counted here" with their backing named, so a climber sees which climbs did not count and why.
 {
   const L = (id, name, tier, sp) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-20", tick_type: "Redpoint", tier, disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-20", peak_key: null });

@@ -12,7 +12,7 @@ import { useRankBreakdown } from "./db";
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 
-// What backs a climb on Send and Onsight points (0557): a partner or a GPS recording, in full; nothing else.
+// What backs a climb on Send and Onsight points (0568): a partner or a GPS recording, in full; nothing else.
 const TIER = { confirmed: "Partner confirmed · ×1", gps: "GPS recorded · ×1", photo: "Photo only · not counted here", self: "Self-logged · not counted here" };
 // The keys a log ranks under, as leaderboard()'s vkeys: sport and trad also rank as rock.
 const keysOf = (d) => (d === "sport" || d === "trad") ? [d, "rock"] : [d];
@@ -58,9 +58,9 @@ export default function RankBreakdown({ target, onClose }) {
   const valText = (v) => board === "points" || board === "onsight" ? (Math.round(v * 10) / 10).toLocaleString() + " pts" : board === "vert" ? uElev(v) : "";
   const title = "How " + (isMe ? "you got " : name + " got ") + total + " " + label.toLowerCase();
   const line = (x) => {
-    if (x.day) { const named = x.day.rs.filter((r) => !r.hidden); return <div key={x.key} style={{ padding: "9px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>{shortDate(named[0].date_climbed)}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{named.map((r) => r.route_name).join(" · ") + (x.day.rs.length > named.length ? " · and " + (x.day.rs.length - named.length) + " kept private" : "")}</div></div>; }
+    if (x.day) { const named = x.day.rs.filter((r) => !r.hidden); return <div key={x.key} style={{ padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>{shortDate(named[0].date_climbed)}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{named.map((r) => r.route_name).join(" · ") + (x.day.rs.length > named.length ? " · and " + (x.day.rs.length - named.length) + " kept private" : "")}</div></div>; }
     const r = x.r;
-    return <div key={x.key} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "9px 0", borderTop: "1px solid " + C.borderLight }}>
+    return <div key={x.key} style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>{r.route_name}{r.grade ? <span style={{ fontWeight: 600, color: C.textSub }}>{" · " + r.grade}</span> : null}</div>
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>{[r.date_climbed ? shortDate(r.date_climbed) : "", r.tick_type, r.area_name].filter(Boolean).join(" · ")}</div>
@@ -82,7 +82,7 @@ export default function RankBreakdown({ target, onClose }) {
           : !items.length && !unscored.length ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
             {shown.map(line)}
-            {priv.length ? <div style={{ display: "flex", gap: 10, padding: "9px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{priv.length + " more " + (board === "days" ? (priv.length === 1 ? "day" : "days") : (priv.length === 1 ? "climb" : "climbs")) + " they keep private — counted, but not shown to you."}</div>{valText(privSum) ? <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privSum)}</div> : null}</div> : null}
+            {priv.length ? <div style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{priv.length + " more " + (board === "days" ? (priv.length === 1 ? "day" : "days") : (priv.length === 1 ? "climb" : "climbs")) + " they keep private — counted, but not shown to you."}</div>{valText(privSum) ? <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privSum)}</div> : null}</div> : null}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{fmt}</span></div>
             {unscored.length ? <div style={{ marginTop: 16 }}><div style={{ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.4, textTransform: "uppercase" }}>Not counted here</div><div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 3 }}>No partner confirmed these and no GPS track backs them, so they score nothing on Send points. They still count on the other boards.</div>{unscored.map((r) => line({ key: "u" + r.log_id, r, val: 0, hidden: false }))}</div> : null}
           </div>}
