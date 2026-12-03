@@ -371,6 +371,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     a third account; "FRIENDS' RECENT ACTIVITY" needs a friend's logged climb, and the mate has
     none. Both need new fixture data, not a new assertion. Locally the per-run accounts may have
     no logged climb, in which case the banner assertion is the one to look at first.
+  - **Groups has a floor of 300 and must say `YOUR GROUPS · N`** (2026-12-03). The default 400
+    was met by content the account does not own: the "RECOMMENDED FOR YOU" example groups, and
+    the group of the outage job running beside it on the same durable account. When the example
+    groups stopped coming back, the complete screen for an account in one group measured 346
+    characters and failed as "blank or broken" (run 47034511289). A floor set by somebody
+    else's rows passes or fails with them; the heading is what proves this account's list drew.
   - **A fixture crew proposes days counted from TODAY** (`fixtureCrewDays()` in
     `scripts/lib/ui-fixture.mjs`, 2026-11-24). Every fixture crew carried a fixed day from
     September or October 2026. Since #3816 a crew whose last proposed day is more than 14 days

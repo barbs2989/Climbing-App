@@ -333,7 +333,18 @@ try {
   log("main tabs:");
   for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
-    await capture(tab);
+    // GROUPS HAS A LOWER FLOOR, AND A HEADING INSTEAD (2026-12-03). The default 400 was being met
+    // by content this account does not own: the "RECOMMENDED FOR YOU" example groups, and the
+    // group of the outage job running beside this one. Once the example groups stopped coming
+    // back, the complete screen for an account in ONE group (its group, and "No posts in your
+    // groups yet") measured 346 characters and failed as "blank or broken" (run 47034511289).
+    // The floor now sits under that, and the screen must say YOUR GROUPS, which is what proves
+    // the account's own group list rendered.
+    const text = await capture(tab, tab === "Groups" ? { min: 300 } : {});
+    if (tab === "Groups") {
+      asserted++;
+      if (!/^YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the YOUR GROUPS · N heading is absent for an account that owns a group");
+    }
   }
 
   // --- The crew roster: #569's ground. ------------------------------------------------
