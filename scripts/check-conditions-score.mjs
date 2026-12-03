@@ -279,10 +279,19 @@ console.log("check:conditions-score");
   if (d0.hours.length && d0.hours.every((x) => x.utc + 3600e3 > after) && d0.best && d0.best.start >= 14) ok(`at 2:30 PM today's hours start at ${d0.hours[0].hr}:00 and the best window at ${d0.best.start}:00 — nothing already gone`);
   else fail(`today offers hours already gone: first ${d0.hours[0] && d0.hours[0].hr}, best ${d0.best && d0.best.start}`);
   // Sandstone: wet sandstone is capped, and "likely dry from" is given.
-  const sS = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone" }, null, NOW);
+  const sS = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone" }, null, NOW); // WALL sits at 0 E: not eastern North America
   const hS = at(sS, 12);
   if (hS && hS.dryFrac < 1 && hS.stars <= 1 && hS.caps.some((c) => /sandstone/i.test(c.why)) && sS.dryFrom && sS.dryFrom.utc > NOW) ok(`sandstone 30 h after rain is capped at 1 star, likely dry from ${sS.dryFrom.date} ${sS.dryFrom.hr}:00`);
   else fail(`wet sandstone is not held down or has no dry-from time: ${hS && hS.stars} ${sS.dryFrom && sS.dryFrom.time}`);
+  // Hard eastern sandstone (Red River Gorge, 37.8 N 83.7 W): sandstone's drying, the ordinary wet caps, no "weak" cap;
+  // the desert (Red Rock, 36.1 N 115.4 W) keeps it (audit 2026-12-02).
+  {
+    const rrg = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 37.8, lng: -83.7 }, null, NOW), rr = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 36.1, lng: -115.4 }, null, NOW);
+    const hE = at(rrg, 12);
+    if (!rrg.sandstone && rr.sandstone && hE && !hE.caps.some((c) => /sandstone/i.test(c.why)) && hE.dryFrac < 1 && hE.caps.length > 0 && rr.days.flatMap((d) => d.hours).some((h) => h.caps.some((c) => /sandstone/i.test(c.why))))
+      ok(`Red River Gorge sandstone dries on sandstone's clock with the ordinary caps (${hE.caps.map((c) => c.why).join(", ")}); Red Rock keeps the weak-when-wet cap`);
+    else fail(`eastern/desert sandstone: RRG weak=${rrg.sandstone} caps ${hE && hE.caps.map((c) => c.why)}; Red Rock weak=${rr.sandstone}`);
+  }
   // Conglomerate dries like sandstone but is not WEAK when wet (quartz-cemented, e.g. the Gunks):
   // same drying, no sandstone cap. A conglomerate wall warned "holds can break" would be false.
   const sC = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", rock: "conglomerate" }, null, NOW);
