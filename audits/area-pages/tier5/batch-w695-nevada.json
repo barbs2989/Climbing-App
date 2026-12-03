@@ -1,0 +1,87 @@
+{
+  "nv_conundrum_crag": {
+    "_expect": {
+      "name": "Conundrum Crag",
+      "region": "Nevada"
+    },
+    "blurb": "Conundrum Crag is a sandstone crag at Red Rocks, near Las Vegas. It has eight roped routes, graded from 5.7 to 5.12. The walk in takes roughly 20 to 25 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105991270/conundrum-crag",
+        "https://www.mountainproject.com/area/114280460/kraft-mountain-area"
+      ]
+    }
+  },
+  "nv_owl_s_den_the": {
+    "_expect": {
+      "name": "Owl's Den, The",
+      "region": "Nevada"
+    },
+    "blurb": "The Owl's Den is a sandstone crag in Calico Basin at Red Rocks, near Las Vegas. It has eight roped routes, graded from 5.10 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111835215/the-owls-den",
+        "https://www.mountainproject.com/route/111835263/bohemian-club"
+      ]
+    }
+  },
+  "nv_magic_bus": {
+    "_expect": {
+      "name": "Magic Bus",
+      "region": "Nevada"
+    },
+    "blurb": "Magic Bus is a sandstone crag at Red Rocks, near Las Vegas. It has eight roped routes, graded 5.8 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732027/magic-bus",
+        "https://www.mountainproject.com/area/105731980/second-pullout-calico-ii"
+      ]
+    }
+  },
+  "nv_riding_hood_wall": {
+    "_expect": {
+      "name": "Riding Hood Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Riding Hood Wall is a sandstone crag in Calico Basin at Red Rocks, near Las Vegas. It has eight roped routes, graded from 5.7 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732012/riding-hood-wall",
+        "https://www.mountainproject.com/area/200506045/red-spring"
+      ]
+    }
+  },
+  "nv_the_carlyquinn_crag": {
+    "_expect": {
+      "name": "The CarlyQuinn Crag",
+      "region": "Nevada"
+    },
+    "blurb": "The CarlyQuinn Crag is a sandstone crag at Red Rocks, near Las Vegas. It has eight roped routes, graded from 5.6 to 5.10. The walk in takes about 10 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120563589/the-carlyquinn-crag",
+        "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"
+      ]
+    }
+  },
+  "nv_purple_sage_boulder": {
+    "_expect": {
+      "name": "Purple Sage Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Purple Sage Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has eight problems, graded from V0 to V10. The walk in takes about 30 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125948994/purple-sage-boulder",
+        "https://www.mountainproject.com/area/108022146/windy-canyon-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_plumber_s_crack": "No fetched page about this place itself: Mountain Project has Plumber's Crack only as a single problem on the Split Boulder (Kraft Boulders), not as an area.",
+    "nv_beach_boulders": "parent mismatch (South Seas vs Sandstone Quarry) and 5 vs 8 climbs; identity unsure"
+  },
+  "_conflicts": {
+    "nv_beach_boulders": "Input parent is South Seas Bouldering; Mountain Project files The Beach Boulders under Sandstone Quarry Boulders; its own page counts 5 climbs vs 8 in the input (no count written)."
+  }
+}
