@@ -548,7 +548,7 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   // A wet day against a dry one, under the 0.5" gap; and the amount the CARD PRINTS joins the comparison (catalog audit 2026-10-29: Mount Adams 0.29" shown, 0.00-0.09" from the three models).
   const r4 = A.modelSpread(rainy([0, 0.1, 0.25]), "2026-01-15"), r5 = A.modelSpread(rainy([0, 0.05, 0.09]), "2026-01-15", null, 0.29), r6 = A.modelSpread(rainy([0, 0.05, 0.09]), "2026-01-15");
   eq("0\"-0.25\" (a wet day and a dry one) flags; the shown 0.29\" beside models at 0-0.09\" flags; the models alone at 0-0.09\" do not", [r4 && r4.over, r5 && r5.over, r5 && r5.rain, r6 && r6.over], [["rain"], ["rain"], [0, 0.29], []]);
-  eq("the card passes the amount it prints into the comparison -- and its printed high and gust", /const ds = daySummary\(fc, d\), ms = sp \? modelSpread\(sp, d\.date, null, \{ rain: ds\.precip, high: ds\.hi, gust: ds\.gust \}\)/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), true);
+  eq("the card passes the amount it prints into the comparison -- and its printed high and gust", /const ds = daySummary\(fc, d\), ms = sp \? modelSpread\(sp, d\.date, null, \{ rain: ds\.precip, high: ds\.hi, gust: ds\.gust, topFt: /.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), true);
   // THE PRINTED HIGH (2026-11-26 accuracy audit): at Rainier the card printed 13-19 F over six models at -5 to 12 F, every day, with no flag.
   {
     const hiS = SPD([20, 22, 24], [6, 8, 12], [8000, 8500, null]);
@@ -589,6 +589,12 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   // WINDY RE-AUDIT (2026-11-26): the table's MIDDLE row and its dimmed cells are the trim the flag is judged on.
   const md = A.modelMiddle(rows);
   eq("the middle row is the trimmed range, and the model the trim set aside at each end is named (and only with 4+ answering)", [md.gust.range, md.gust.out, md.rain.out.length, A.modelMiddle(rows.slice(0, 3)).hi.out], [[40, 73], ["ecmwf_ifs", "ukmo_seamless"], 1, []]);
+  {
+    // A freezing-level split far below the top is not counted (audit 2026-12-02: Borah at 2,300 and 6,900 ft against 12,662).
+    const flSp = (lvls, topFt) => { const s = six([20, null, 20, 20, 20, 20], [0, 0, 0, 0, 0, 0]); SIX.forEach((m, j) => { s.hourly["freezing_level_height_" + m] = s.hourly.time.map(() => lvls[j]); }); return A.modelSpread(s, "2026-01-15", null, { topFt }); };
+    const far = flSp([null, null, 2300, 6900, null, null], 12662), near = flSp([null, null, 6000, 10000, null, null], 12662);
+    eq("a freezing-level split with both ends 3,000 ft or more below the top is not counted; one near the top still is", [!!far && (far.fl != null), !!far && far.over.includes("fl"), !!near && near.over.includes("fl")], [true, false, true]);
+  }
   const tied = A.modelMiddle(A.modelDays(six([20, null, 20, 20, 20, 20], [0, 0, 0, 0, 0, 0]), "2026-01-15"));
   eq("...and a model is dimmed only when it lies OUTSIDE the middle: six dry models, or five equal gusts, dim none (review 2026-12-02)", [tied.rain.out, tied.gust.out], [[], []]);
   {
@@ -596,8 +602,8 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     SIX.forEach((m, j) => { sixS.hourly["snowfall_" + m] = sixS.hourly.time.map((_, i) => (j === 5 && i >= 1 && i <= 3 ? 1 : 0)); });
     const mh = A.modelHours(sixS, "2026-01-15", 3), uk = mh.rows.find((r) => r.model === "ukmo_seamless"), ai = mh.rows.find((r) => r.model === "ecmwf_aifs025_single");
     eq("BY HOUR: eight 3-hour steps across the day, each model's gust its highest in the step, the snow that FELL in the first step (stamps 1-3 AM), AIFS's missing gust null",
-      [mh.slots.length, mh.slots.map((s) => s.hr).join(","), uk.cells[0].gust, uk.cells[0].snow, uk.cells[1].snow, ai.cells[0].gust], [8, "0,3,6,9,12,15,18,21", 77, 3, 0, null]);
-    eq("...and the day's new snow reaches the table's row", A.modelDays(sixS, "2026-01-15").find((r) => r.model === "ukmo_seamless").snow, 3);
+      [mh.slots.length, mh.slots.map((s) => s.hr).join(","), uk.cells[0].gust, Math.round(uk.cells[0].snow * 100) / 100, uk.cells[1].snow, ai.cells[0].gust], [8, "0,3,6,9,12,15,18,21", 77, Math.round(3 * A.snowCapRatio(30) / 7 * 100) / 100, 0, null]);
+    eq("...and the day's new snow reaches the table's row, at the card's cold-scaled ratio (3 in at 7:1 and 30 F is 4.4)", Math.round(A.modelDays(sixS, "2026-01-15").find((r) => r.model === "ukmo_seamless").snow * 100) / 100, Math.round(3 * A.snowCapRatio(30) / 7 * 100) / 100);
   }
   const fmSrc = readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"));
   eq("gusts in the table are coloured by the FLAGS' own limits, not new numbers", /g >= LIMITS\.gustWarn \? C\.red : g >= LIMITS\.gustCaution \? C\.amber/.test(fmSrc), true);
@@ -651,6 +657,13 @@ eq("...not even with the printed value beside it: one model and the print are no
 }
 eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 30, 65], [30, 32, 31], [8000, 8500, null]), "2026-01-17"), null); // the fixture runs to 01-16's first hour, so the uncovered day is the 17th
 {
+  // EACH MODEL'S SNOW AT THE CARD'S RATIO (review 2026-12-02: the table said 1.5 in where the card said 4.8 for the same water).
+  const t0 = Date.UTC(2026, 0, 15, 8) / 1000, sp = { timezone: "America/Los_Angeles", utc_offset_seconds: -28800, hourly: { time: Array.from({ length: 24 }, (_, i) => t0 + i * 3600) } };
+  sp.hourly.snowfall_ecmwf_ifs025 = sp.hourly.time.map((_, i) => (i === 5 ? 1.4 : 0)); sp.hourly.precipitation_ecmwf_ifs025 = sp.hourly.time.map((_, i) => (i === 5 ? 0.2 : 0)); sp.hourly.temperature_2m_ecmwf_ifs025 = sp.hourly.time.map(() => 10);
+  const er = A.modelDays(sp, "2026-01-15", ["ecmwf_ifs025"])[0];
+  eq("a model's snow in the table is its own snow water (snowfall / 7) at the card's cold-scaled ratio, not Open-Meteo's fixed 7:1", er && Math.round(er.snow * 10) / 10, Math.round(0.2 * 20 * 10) / 10);
+}
+{
   // WHO SPLIT (review 2026-12-02): models within 3 F of each other and a print 8 F off them is not "the models disagree".
   const offOnly = A.modelSpread(SPD([20, 21, 22], [11, 12, 14], [8000, 8500, 8200]), "2026-01-15", null, { high: 22 });
   const both = A.modelSpread(SPD([20, 21, 22], [10, 20, 30], [8000, 8500, 8200]), "2026-01-15", null, { high: 22 });
@@ -665,6 +678,12 @@ eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 
   eq("an ice route named a couloir, or graded by class or 5.x with no WI grade, is alpine ice; a WI route in a crag area stays waterfall",
     [A.condKind({ ...crag, name: "SE Couloir", discipline: "ice", grade: "3rd" }), A.condKind({ ...crag, name: "Black Ice", discipline: "ice", grade: "5.6" }), A.condKind({ ...crag, name: "Mummy II", discipline: "ice", grade: "WI3" }), A.condKind({ ...crag, name: "Pillar", discipline: "ice", grade: "WI4 5.8" })],
     ["alpineice", "alpineice", "waterfall", "waterfall"]);
+  eq("...and an explicit WI grade wins over a couloir name (review 2026-12-02)", A.condKind({ ...crag, name: "Roadside Couloir", discipline: "ice", grade: "WI3" }), "waterfall");
+  // STALE ZONE DATA: a device's zone rules that disagree with the forecast's own offset NOW give way to that offset.
+  const nowS = Math.floor(Date.now() / 3600000) * 3600, stale = { timezone: "America/Los_Angeles", utc_offset_seconds: 3 * 3600, hourly: { time: [nowS - 3600, nowS + 7200] } };
+  const want = new Date((nowS + 3 * 3600) * 1000);
+  eq("...and every clock follows the forecast's own UTC offset when the device's zone rules disagree with it now (Alberta, older zone data)",
+    [A.localAt(stale, nowS).hr, A.localAt(stale, nowS).date], [want.getUTCHours(), want.toISOString().slice(0, 10)]);
   // A DAILY ROW KEYED BY THE FORECAST'S OWN OFFSET (audit 2026-12-02: Alberta's permanent UTC-6, older device zone data).
   const mid = Date.UTC(2026, 11, 3, 6) / 1000, ab = { timezone: "America/Edmonton", utc_offset_seconds: -21600, hourly: { time: Array.from({ length: 48 }, (_, i) => mid + i * 3600) }, daily: { time: [mid, mid + 86400], sunrise: [mid + 15 * 3600, mid + 39 * 3600], sunset: [mid + 23 * 3600, mid + 47 * 3600] } };
   const abD = A.localDays(ab).find((d) => d.date === "2026-12-03");
@@ -797,7 +816,7 @@ console.log("\n12. HOUR BY HOUR — each box names its own period; the day's gus
   eq("...and the daylight maximum is kept beside it, so the card can state both: 20", sm.gustDay, 20);
   eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", s\.gust != null \? uWind\(s\.gust\) : "—", s\.gust != null && s\.gustDay != null \? "daylight hours: " \+ uWind\(s\.gustDay\) : null\]/.test(card), true);
   eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : "Summit gusts to " \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
-  eq("the hour boxes for gusts and rain/snow carry the hour BEFORE the stamp (spanEnding)", /label="Gusts" when=\{spanEnding\(hr\)\}/.test(card) && /when=\{spanEnding\(hr\)\} value=\{sn != null && sn > 0/.test(card), true);
+  eq("the hour boxes for gusts and rain/snow carry the hour BEFORE the stamp (spanEnding)", /label="Gusts" when=\{spanEnding\(hr\)\}/.test(card) && /when=\{spanEnding\(hr\)\} value=\{sn != null && sn >= 0\.05/.test(card), true);
   eq("...and temperature, wind and the freezing level carry the reading AT the stamp", /label="Temperature" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Wind" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Freezing level" when=\{"at " \+ clockHr\(hr\)\}/.test(card), true);
   eq("the hour before 1 PM is '12–1 PM', and across noon and midnight it names both halves", /11 AM–12 PM/.test(tiles) && /11 PM–12 AM/.test(tiles), true);
   eq("no hour is ever labelled safe", !/label="[^"]*[Ss]afe/.test(card), true);
@@ -981,10 +1000,13 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
     eq("...at the read's OWN snow-to-water ratio where it snowed (15:1 here, as the blend ran at Whitney), not a fixed 7:1", Math.round(own.hourly.snowfall[1] * 100) / 100, 1.5);
     const cs = { hourly: { time: [0, 1, 2, 3, 4, 5, 6, 7], temperature_2m: [32, 32, 32, 32, 32, 32, 10, 10], precipitation: [0.05, 0.04, 0, 0, 0, 0, 0, 0], snowfall: [2, 2.5, 0.5, 0, 0, 0, 0.3, 0] } };
     A.capSnowToWater(cs);
-    eq("SNOW TIED TO ITS OWN WATER: a 6-hour block's snow is held to its water x a cold-scaled ratio (8:1 at 32 F, 12:1 at 28 F, at most 20:1), hours scaled together; snow with no water at all goes",
-      [Math.round(A.snowCapRatio(32)), Math.round(A.snowCapRatio(28)), A.snowCapRatio(-20), Math.round(cs.hourly.snowfall.slice(0, 6).reduce((a, b) => a + b, 0) * 100) / 100, cs.hourly.snowfall[6]], [8, 12, 20, 0.72, 0]);
+    eq("SNOW TIED TO ITS OWN WATER: a 6-hour block's snow is held to its water x a cold-scaled ratio (never under 10:1, 12:1 at 28 F, at most 20:1), hours scaled together; snow with no water at all goes",
+      [Math.round(A.snowCapRatio(32)), Math.round(A.snowCapRatio(28)), A.snowCapRatio(-20), Math.round(cs.hourly.snowfall.slice(0, 6).reduce((a, b) => a + b, 0) * 100) / 100, cs.hourly.snowfall[6]], [10, 12, 20, 0.9, 0]);
     eq("...applied on both forecast reads, after the shift and before frozen rain is moved to snow",
       [/shiftToHeight\(j, hr, elevFt\);\s*capSnowToWater\(j\);\s*frozenToSnow\(j, hr\);/.test(fcSrc), /frozenToSnow\(capSnowToWater\(shiftToHeight\(om, hr, w\.elev\)\), hr\)/.test(fcSrc)], [true, true]);
+    const mix = { hourly: { time: [0, 1, 2, 3, 4, 5], temperature_2m: [20, 20, 20, 20, 20, 20], precipitation: [0.1, 0, 0, 0, 0, 0], rain: [0.05, 0, 0, 0, 0, 0], snowfall: [2, 0, 0, 0, 0, 0] } };
+    A.capSnowToWater(mix); A.frozenToSnow(mix, { shiftF: -5 });
+    eq("...and a mixed hour's rain is not counted twice: the cap holds the SNOW's water, then the frozen rain joins it (0.10 in of water, at most 20:1)", mix.hourly.snowfall[0] <= 0.1 * 20 + 1e-9, true);
     const th = { hourly: { time: [1000], is_day: [1], cape: [1500], showers: [0], precipitation: [0.05], precipitation_probability: [20], weather_code: [85] } };
     eq("...and a cold summit's converted shower still reads as a thunderstorm hour (thunderOnset counts any precipitation)", A.thunderOnset(th, { hours: [0] }), { at: 1000, likely: false });
     eq("...with no height known, the free air is read at the forecast's own ground, and a read missing a part is marked partial and not kept for the session",

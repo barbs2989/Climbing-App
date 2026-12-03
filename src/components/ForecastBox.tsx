@@ -163,7 +163,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
       if (d.date < today) return;
       const fs = faceSun[d.date];
       let r = dayFlags(fc, days, k, { kind, rockToo: kind === "glacier" && (catOf(route) === "alpine" || catOf(route) === "scrambling"), terrain, highFt: pt.elevFt != null ? pt.elevFt : groundFt(fc), noHeight: pt.elevFt == null, snowFt: floor ? floor.ft : null, legs, sun: fs && fs.bands ? fs : null });
-      const ds = daySummary(fc, d), ms = sp ? modelSpread(sp, d.date, null, { rain: ds.precip, high: ds.hi, gust: ds.gust }) : null;
+      const ds = daySummary(fc, d), ms = sp ? modelSpread(sp, d.date, null, { rain: ds.precip, high: ds.hi, gust: ds.gust, topFt: pt.elevFt != null ? pt.elevFt : groundFt(fc) }) : null;
       if (ms && ms.over.length) r = Object.assign({}, r, { flags: r.flags.concat([{ key: "models-disagree", level: "caution", v: ms }]) });
       const al = alerts && alerts.data && !alerts.data.outside ? alertsForDay(normAlerts(alerts.data), d.date, fc) : [];
       if (al.length) r = Object.assign({}, r, { flags: r.flags.concat(al.map(function (a: ForecastBoxAlert) { return { key: "alert", level: alertLevel(a), v: { event: a.event, severity: a.severity, when: windowLabel(fc, a) } }; })) });
