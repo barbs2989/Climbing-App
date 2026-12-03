@@ -167,6 +167,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - `cancel-in-progress: true` is right **here and nowhere near a push-to-main guard**: a
       superseded production walk asks about a site that has since been redeployed, so it has
       no value. `check:ci-cancel` governs the push-triggered workflows; this is not one.
+  - **Its climber is a guest with NOTHING since #4089 removed the seeded examples (2026-12-03).** The
+    floors and landmarks were seed-era, so correct empty states failed for six days: Groups 219 chars
+    against a floor of 245, Friends 236 with neither of its two sections, the Profile Activity tab
+    with no Year in Climbing banner. Floors now sit under each measured empty state and the landmark
+    is a line the empty screen itself draws. **What no walk renders any more:** "PEOPLE YOU’VE
+    CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY" and the Year in Climbing banner, all of which need
+    a friend or a logged climb. `check:signed-in` has an account with both and is where they belong.
+  - **A count group reads a screen’s own empty-state line as ZERO** (`zero` on a read in
+    `scripts/lib/screen-counts.mjs`, 2026-12-03). A list with nothing in it prints no number, so both
+    groups reported NOT COMPARED on every guest run. The line makes one read 0; the pair is still
+    compared, so a Profile that says 3 over a Logbook that says "Nothing here yet" fails, and a
+    screen with neither the number nor the line stays unmeasured. Tested on the captured guest
+    snapshot and four mutations of it.
   - **It also asserts that two screens counting the SAME list agree** (`scripts/lib/screen-counts.mjs`),
     on the text it has already captured, so it costs no extra walk. #1203 is why: the Profile said
     *"My objectives · 3 active"* while the Logbook said *"4 climbs to go"* about one list, because the
