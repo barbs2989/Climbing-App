@@ -1,0 +1,29 @@
+{
+  "nv_sheep_skull_crags": {
+    "_expect": {"name": "Sheep Skull Crags", "region": "Nevada"},
+    "blurb": "Sheep Skull Crags is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.8 to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/105732224/sheep-skull-crags", "https://www.mountainproject.com/area/105731983/white-rock-spring"]}
+  },
+  "nv_white_slab": {
+    "_expect": {"name": "White Slab", "region": "Nevada"},
+    "blurb": "White Slab is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.6 to 5.8.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106084973/white-slab", "https://www.mountainproject.com/area/115123184/parking-lot-area"]}
+  },
+  "nv_bone_daddy_dome": {
+    "_expect": {"name": "Bone Daddy Dome Routes", "region": "Nevada"},
+    "blurb": "Bone Daddy Dome Routes is a crag in the Eldorado Mountains of southern Nevada. It has seven roped routes, graded from 5.2 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/111070512/bone-daddy-dome", "https://www.mountainproject.com/area/111070485/the-moon-aka-knob-hill"]}
+  },
+  "nv_sunset_cracks": {
+    "_expect": {"name": "Sunset Cracks", "region": "Nevada"},
+    "blurb": "Sunset Cracks is a bouldering spot in the Eldorado Mountains of southern Nevada. It has seven problems, graded from V1 to V3.",
+    "review": {"sources": ["https://www.mountainproject.com/area/116981739/sunset-cracks", "https://www.mountainproject.com/area/118326223/bone-daddy-dome-bouldering"]}
+  },
+  "_skipped": {
+    "nv_nevada_boulder": "own page says its location is unknown; no second source",
+    "nv_shady_lady_boulder": "under Kraft Boulders (Calico Basin) closure rule",
+    "nv_heart_and_sole": "under Kraft Boulders > W Cluster (Calico Basin) closure rule",
+    "nv_verdi_boulders": "page carries a private-property trespass warning for the direct approach"
+  },
+  "_conflicts": {}
+}

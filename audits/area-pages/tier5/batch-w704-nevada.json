@@ -1,0 +1,20 @@
+{
+ "nv_james_brown_area": {
+  "_expect": {"name": "James Brown Area", "region": "Nevada"},
+  "blurb": "James Brown Area is a crag at Red Rocks, near Las Vegas. Its roped routes are graded from 5.10 to 5.12. The walk in takes about 25 minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105913899/james-brown-area", "https://www.mountainproject.com/area/122201765/calico-tanks-area"]}
+ },
+ "nv_tickle_pickle": {
+  "_expect": {"name": "Tickle Pickle", "region": "Nevada"},
+  "blurb": "Tickle Pickle is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has seven problems graded from V2 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111196633/tickle-pickle-area", "https://www.mountainproject.com/area/115331361/little-springs-canyon-boulders"]}
+ },
+ "_skipped": {
+  "nv_east_side_misc_problems": "page access box says construction zone and to keep a low profile; description is one line",
+  "nv_sweet_tooth_boulder": "own page is a stub (one-line description)",
+  "nv_people_s_wall": "own page is a stub (no description)",
+  "nv_roadkill": "Mount Charleston flood-damage partial closure box lists open and closed crags and Roadkill is in neither list, so access is unclear",
+  "nv_ghetto_wall": "own page is a stub (no description)",
+  "nv_northeast_face": "own page is a stub (no description)"
+ }
+}
