@@ -96,7 +96,7 @@ const coverLabels = realLabels.map((l) => {
   if (!e || !e.view) return l;
   const parent = navEntries.find((n) => n.id === e.view);
   if (!parent) { viewGaps.push(`${l} says it is a view of "${e.view}", which is not a NAV id`); return l; }
-  if (tourTitles.includes(parent.label) && !new RegExp("\\b" + l + "\\b").test(entryText(parent.label))) viewGaps.push(`the "${parent.label}" entry never names its view "${l}"`);
+  if (tourTitles.includes(parent.label) && !new RegExp("\\b" + l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(entryText(parent.label))) viewGaps.push(`the "${parent.label}" entry never names its view "${l}"`);
   return parent.label;
 });
 if (viewGaps.length) fail("the Help tour does not explain a VIEW of a tab: " + viewGaps.join("; ") + ". Name the view in its parent tab's HELP_FEATS entry.");

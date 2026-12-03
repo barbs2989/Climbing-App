@@ -75,7 +75,8 @@ export async function openCrewsView(page, view, settleMs = 1600) {
     return true;
   });
   if (!onBar) return false;
-  await page.waitForTimeout(600);
+  // Wait for the switch itself, not a fixed delay: a slow box renders the tab late (review of #4190).
+  await page.waitForSelector('[role="group"][aria-label="Crews view"]', { timeout: 20000 }).catch(() => {});
   const ok = await page.evaluate((v) => {
     const b = [...document.querySelectorAll('[role="group"][aria-label="Crews view"] button')].find((e) => (e.textContent || "").trim() === v);
     if (!b) return false;
