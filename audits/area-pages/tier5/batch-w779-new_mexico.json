@@ -1,0 +1,33 @@
+{
+ "nm_melomania": {
+  "_expect": {"name": "Melomania", "region": "New Mexico"},
+  "blurb": "Melomania is a bouldering spot near Las Cruces. It has nine problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202375744/melomania", "https://www.mountainproject.com/area/202375732/corkscrew-boulders"]}
+ },
+ "nm_alf_rig": {
+  "_expect": {"name": "Alf Rig", "region": "New Mexico"},
+  "blurb": "Alf Rig is a north-facing bouldering spot near Socorro. It has nine problems graded from V2 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106644272/alf-rig", "https://www.mountainproject.com/area/105791039/the-box-climbing-areas"]}
+ },
+ "nm_barr_the": {
+  "_expect": {"name": "Barr, The", "region": "New Mexico"},
+  "blurb": "The Barr is a west-facing limestone crag near Truth or Consequences. It has nine roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109933147/the-barr", "https://www.mountainproject.com/area/106527523/bat-cave-area"]}
+ },
+ "nm_cactararium": {
+  "_expect": {"name": "Cactararium", "region": "New Mexico"},
+  "blurb": "Cactararium is a bouldering spot near Las Cruces. It has nine problems graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116608144/cactararium", "https://www.mountainproject.com/area/116608042/aguirre-bouldering"]}
+ },
+ "nm_crypto_sector": {
+  "_expect": {"name": "Crypto Sector", "region": "New Mexico"},
+  "blurb": "Crypto Sector is a crag near Santa Fe. It has nine roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201215889/crypto-sector", "https://www.mountainproject.com/area/126884267/el-camino-real-cave"]}
+ },
+ "_skipped": {
+  "nm_block_the_2": "Seasonal raptor nesting notice on page and Comales Canyon parent; page lists 8 climbs under Upper Level Walls vs input 9 under Upper Tier, so identity unsure",
+  "nm_clifty": "Mixes an ice route with rock routes (WI3 plus 5.7-5.11), so one count and grade range would mislead; page also mentions nearby boulder problems",
+  "nm_damage_wall": "Access notice on page and parent: rock shelters and pictographs, with an alcove between Rock Star and Operation Mind Crime (routes on this wall) to be avoided"
+ },
+ "_conflicts": {}
+}
