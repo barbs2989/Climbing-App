@@ -84,7 +84,7 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
   const exitFullscreen=function(){setFullscreen(false);setTimeout(function(){try{expandBtn.current?.focus({preventScroll:true});}catch{/* the sheet moved on */}},0);};
   const hint=(tapHint||(tx("Tap the map to place Waypoint ")+((activeIdx!=null?activeIdx:0)+1)))+(coop&&!fullscreen?" · two fingers move the map":"");
   const box=<div style={fullscreen?{position:"relative",flex:"1 1 auto",display:"flex",flexDirection:"column",minHeight:0}:{position:"relative"}}>
-    <div ref={mapDiv} style={fullscreen?{flex:"1 1 auto",minHeight:160,borderRadius:9,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}:{height:190,borderRadius:9,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}}/>
+    <div ref={mapDiv} style={fullscreen?{flex:"1 1 auto",minHeight:160,borderRadius:8,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}:{height:190,borderRadius:8,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}}/>
     {!ready?<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",color:C.textMuted,fontSize:12,pointerEvents:"none",textAlign:"center",padding:16}}>{mapFail?"Map couldn't load — enter coordinates manually below.":"Loading map…"}</div>:null}
     {ready?<BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C}/>:null}
     {ready&&!fullscreen?<button type="button" ref={expandBtn} onClick={function(){setFullscreen(true);}} aria-label="Full screen" title="Full screen" style={{...POP_CLOSE_MEDIA,position:"absolute",top:10,right:10,zIndex:1000}}>⤢</button>:null}
