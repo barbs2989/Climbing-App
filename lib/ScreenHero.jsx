@@ -36,8 +36,10 @@ export const HERO_SHEEN = "inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 26px -14
 // On the desktop website the same <h1> is DRAWN (owner 2026-11-04): lib/wideLayout.js's wideCss
 // un-hides `data-cm-quiet-title`, so a website page opens on its name while the phone is unchanged.
 const SR_ONLY = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 };
-/** @param {{ C: Record<string, string>, title?: import("react").ReactNode, sub?: import("react").ReactNode, right?: import("react").ReactNode, children?: import("react").ReactNode, mb?: number, quiet?: boolean }} props */
-export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = false }) {
+/** @param {{ C: Record<string, string>, title?: import("react").ReactNode, sub?: import("react").ReactNode, right?: import("react").ReactNode, children?: import("react").ReactNode, mb?: number, quiet?: boolean, bleed?: boolean }} props */
+// `bleed` (owner, 2026-12-02 restyle): the header runs to the screen's edges instead of floating as a
+// bordered card. For a host whose page has the usual 14px side padding; the caller passes it on a phone only.
+export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = false, bleed = false }) {
   if (quiet) return (
     <div style={{ position: "relative", marginBottom: mb }}>
       <h1 data-cm-quiet-title="" style={SR_ONLY}>{title}</h1>
@@ -51,7 +53,7 @@ export function ScreenHero({ C, title, sub, right, children, mb = 14, quiet = fa
     </div>
   );
   return (
-    <div style={{ background: HERO_BG, boxShadow: HERO_SHEEN, borderRadius: 12, padding: 16, marginBottom: mb, border: "1px solid " + C.border }}>
+    <div style={bleed ? { background: HERO_BG, margin: "0 -14px " + mb + "px", padding: "16px 14px", borderBottom: "1px solid " + C.border } : { background: HERO_BG, boxShadow: HERO_SHEEN, borderRadius: 12, padding: 16, marginBottom: mb, border: "1px solid " + C.border }}>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
         <h1 style={{ flex: 1, minWidth: 0, margin: 0, fontFamily: FONT_DISPLAY, fontSize: 30, fontWeight: 700, letterSpacing: 0, lineHeight: 1.12, color: C.text, overflowWrap: "anywhere" }}>{title}</h1>
         {right || null}
