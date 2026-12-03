@@ -15,7 +15,7 @@ import { C } from "../ClimbMatchCore.jsx";
    dot standing in for a line. */
 export const TOPO_RED="#e3261b";
 export const TOPO_VAR=C.amber;
-/* Another climb's line on a SHARED topo photo (0557): thin and pale under this route's red line, numbered
+/* Another climb's line on a SHARED topo photo (0568): thin and pale under this route's red line, numbered
    left to right at its base, so the wall reads as a guidebook topo does without stealing the eye. */
 export const TOPO_NEIGHBOUR="#eef1f4";
 /* Bolt and Crux joined the set on 2026-10-23 (owner: "specific icons that are easily recognized").

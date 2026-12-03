@@ -1,4 +1,4 @@
--- 0557: a line drawn on a topo photo must be for a climb AT THE PLACE the photo was posted from.
+-- 0568: a line drawn on a topo photo must be for a climb AT THE PLACE the photo was posted from.
 --
 -- Topo audit, 2026-12-02 (owner: "do everything you recommend"). One photo of a crag wall carries
 -- the lines of the climbs beside each other, as Mountain Project's and theCrag's wall topos do, so
@@ -57,7 +57,7 @@ end;
 $$;
 
 comment on function topo_line_route_at_topo_place() is
-  'Trigger (0557): a topo_lines row names the photo''s own route or a route in the photo''s area.';
+  'Trigger (0568): a topo_lines row names the photo''s own route or a route in the photo''s area.';
 
 drop trigger if exists topo_lines_route_at_topo_place on topo_lines;
 create trigger topo_lines_route_at_topo_place
@@ -96,7 +96,7 @@ end;
 $$;
 
 comment on function topo_place_keeps_its_lines() is
-  'Trigger (0557): a topo''s area_id cannot change away from the routes drawn on it.';
+  'Trigger (0568): a topo''s area_id cannot change away from the routes drawn on it.';
 
 drop trigger if exists topos_place_keeps_its_lines on topos;
 create trigger topos_place_keeps_its_lines
