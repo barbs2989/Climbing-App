@@ -1,0 +1,79 @@
+{
+  "mt_lower_north_wall": {
+    "_expect": {
+      "name": "Lower North Wall",
+      "region": "Montana"
+    },
+    "blurb": "Lower North Wall is a crag at Stone Hill, by Lake Koocanusa near Eureka, Montana. It has seven roped routes, from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125902537/lower-north-wall",
+        "https://www.mountainproject.com/area/122249081/peck-gulch-below-the-road",
+        "https://www.mountainproject.com/area/105942120/stone-hill"
+      ]
+    }
+  },
+  "mt_flathead_buttress": {
+    "_expect": {
+      "name": "Flathead Buttress",
+      "region": "Montana"
+    },
+    "blurb": "Flathead Buttress is an alpine wall in Blodgett Canyon, in the Bitterroot Mountains near Hamilton. It has seven roped routes, graded from 5.9 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107251010/flathead-buttress",
+        "https://www.mountainproject.com/area/106619842/blodgett-canyon"
+      ]
+    }
+  },
+  "mt_queen_southside": {
+    "_expect": {
+      "name": "Queen (Southside)",
+      "region": "Montana"
+    },
+    "blurb": "Queen (Southside) is a section of the Queen formation at Spire Rock, near Butte. It has seven roped routes, graded from 5.10 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108217327/queen-southside",
+        "https://www.mountainproject.com/area/108200493/spire-rock"
+      ]
+    }
+  },
+  "mt_explosive_boulder": {
+    "_expect": {
+      "name": "Explosive Boulder",
+      "region": "Montana"
+    },
+    "blurb": "Explosive Boulder is a boulder in the Explosive Area of Cascade Creek, in Gallatin Canyon near Bozeman. It has seven problems, from V2 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107809954/explosive-boulder",
+        "https://www.mountainproject.com/area/117745171/explosive-area",
+        "https://www.mountainproject.com/area/107809709/cascade-creek"
+      ]
+    }
+  },
+  "mt_high_output_boulder": {
+    "_expect": {
+      "name": "High Output Boulder",
+      "region": "Montana"
+    },
+    "blurb": "High Output Boulder is a boulder in the Gigarete area of Yankee Jim Canyon, along the Yellowstone River in Paradise Valley. It has seven problems, from V6 to V11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119076296/high-output-boulder",
+        "https://www.mountainproject.com/area/119076116/gigarete-area",
+        "https://www.mountainproject.com/area/110455811/locomotive-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "mt_boundary_line_fin": "Access Issue box on its own page warns about private property below the crag and a possible landowner complaint",
+    "mt_divers_wall": "own page is a stub: route list only, no description",
+    "mt_outermost_limits": "parent Kootenai Canyon page carries an access issue (private land north of the creek, no deeded easement, closures) and the crag is listed closed on a second site"
+  },
+  "_conflicts": {
+    "mt_explosive_boulder": "stored rock granite, but parent Cascade Creek page (https://www.mountainproject.com/area/107809709/cascade-creek) says gneiss boulders; rock left unwritten",
+    "mt_high_output_boulder": "stored rock granite, but Yankee Jim parent (https://www.mountainproject.com/area/106849919/yankee-jim) says gneiss boulders; rock left unwritten"
+  }
+}

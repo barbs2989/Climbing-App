@@ -1,0 +1,87 @@
+{
+  "mt_cooling_tower": {
+    "_expect": {
+      "name": "Cooling Tower",
+      "region": "Montana"
+    },
+    "blurb": "Cooling Tower is a crag on Bozeman Pass in southwest Montana with seven roped routes, graded from 5.11 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112823633/cooling-tower",
+        "https://www.mountainproject.com/area/106597148/bozeman-pass"
+      ]
+    }
+  },
+  "mt_crack_addict": {
+    "_expect": {
+      "name": "Crack Addict",
+      "region": "Montana"
+    },
+    "blurb": "Crack Addict is a bouldering spot in the Whiskey Gulch area near Butte, with seven problems from VB to V3. The walk in takes about five minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112269096/crack-addict",
+        "https://www.mountainproject.com/area/112269089/entrance-gully"
+      ]
+    }
+  },
+  "mt_wheat_thins_cliff": {
+    "_expect": {
+      "name": "Wheat Thins Cliff",
+      "region": "Montana"
+    },
+    "blurb": "Wheat Thins Cliff is a crag at Homestake Pass, east of Butte, with seven roped routes ranging from 5.8 to 5.10. The walk in is a couple of hundred yards.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114482219/wheat-thins-cliff",
+        "https://www.mountainproject.com/area/106503586/homestake-pass"
+      ]
+    }
+  },
+  "mt_scarecase_cliffs": {
+    "_expect": {
+      "name": "Scarecase Cliffs",
+      "region": "Montana"
+    },
+    "blurb": "Scarecase Cliffs is a crag at Homestake Pass, east of Butte, facing mostly west. It has seven roped routes ranging from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118924051/scarecase-cliffs",
+        "https://www.mountainproject.com/area/106503586/homestake-pass"
+      ]
+    }
+  },
+  "mt_grave_yard_the": {
+    "_expect": {
+      "name": "grave yard, The",
+      "region": "Montana"
+    },
+    "blurb": "The Grave Yard is a bouldering area at Wolf Butte, near Great Falls, Montana, with seven problems from VB to V2. The walk in is about 500 yards.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112568735/the-grave-yard",
+        "https://www.mountainproject.com/area/112568397/wolf-butte"
+      ]
+    }
+  },
+  "mt_anderson_cave": {
+    "_expect": {
+      "name": "Anderson Cave",
+      "region": "Montana"
+    },
+    "blurb": "Anderson Cave is a bouldering area in Yankee Jim Canyon, Paradise Valley, Montana, with problems from V4 to V9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119076500/anderson-cave-area",
+        "https://www.mountainproject.com/area/110455811/locomotive-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "mt_beartooth_pass": "own page is a stub (0 climbs, one-line description of the pass); no usable crag page",
+    "mt_science_lab": "its page carries a seasonal raptor (peregrine) closure naming Science Lab"
+  },
+  "_conflicts": {
+    "mt_grave_yard_the": "stored rock sandstone, but the Wolf Butte page says limestone canyon: https://www.mountainproject.com/area/112568397/wolf-butte (no rock written)"
+  }
+}
