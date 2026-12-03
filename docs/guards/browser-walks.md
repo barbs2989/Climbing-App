@@ -339,6 +339,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   management compared `ownerId` against the seed id `0`, so a DB group's own owner got no
   controls), and **#688** (four more, below). Same shape every time: *seed-id logic meeting a
   uuid.*
+  - **It walks Friends and the Profile's Activity tab** (2026-12-03). `check:ui` asserted three
+    sections on the seeded demo; #4089 removed the seed, its climber became a guest with nothing,
+    and no walk rendered them. On the durable CI account this walk asserts what that account
+    really shows (read from run 47027361254 before any assertion was written): it is not told
+    "No friends yet", "See all friends (N)" agrees with the rows listed under it, and the Year in
+    Climbing banner is on the Activity tab. **Two sections are still rendered by no walk**, and
+    the walk only logs them as "observed, not asserted": "PEOPLE YOU'VE CLIMBED WITH" lists past
+    partners who are *not yet friends*, and the account's only partner is its friend, so it needs
+    a third account; "FRIENDS' RECENT ACTIVITY" needs a friend's logged climb, and the mate has
+    none. Both need new fixture data, not a new assertion. Locally the per-run accounts may have
+    no logged climb, in which case the banner assertion is the one to look at first.
   - **A fixture crew proposes days counted from TODAY** (`fixtureCrewDays()` in
     `scripts/lib/ui-fixture.mjs`, 2026-11-24). Every fixture crew carried a fixed day from
     September or October 2026. Since #3816 a crew whose last proposed day is more than 14 days

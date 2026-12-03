@@ -557,9 +557,15 @@ try {
   // check:ui used to assert them on the seeded demo. #4089 removed the seed, check:ui's climber
   // became a guest with nothing, and those sections were rendered by no walk at all -- the hole
   // #713 closed, open again. This account has a friend and a climb, so they belong here.
-  //   STEP ONE (this commit): visit both screens under capture()'s rules and LOG which of the three
-  // is on screen. The account's credentials exist only in CI, so what it really shows has to be
-  // read from a CI run before an assertion is written against it.
+  //   WHAT THIS ACCOUNT REALLY SHOWS was read from a CI run first (47027361254, 2026-12-03), since
+  // its credentials exist only there: one friend ("See all friends (1)", one row), one logged climb,
+  // and the Year in Climbing banner. Those are asserted. The two Friends sections are NOT on its
+  // screen, and correctly so:
+  //   * "PEOPLE YOU'VE CLIMBED WITH" lists past partners who are NOT yet friends ("N to add"). The
+  //     account's only partner is already its friend. It needs a third account to render.
+  //   * "FRIENDS' RECENT ACTIVITY" needs a FRIEND's logged climb. The mate has logged none.
+  // So both are still rendered by no walk. They are logged as observed below, never asserted absent:
+  // the day the fixture gains that data the line flips, and the assertion can be written then.
   log("\nfriends and the profile's activity tab:");
   await reset();
   {
@@ -570,8 +576,23 @@ try {
       await page.waitForFunction(() => /Your climbing partners/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
       const ft = await capture("Crew:Friends", { min: 200 });
       const lines = ft.split("\n").map((l) => l.trim());
-      for (const s of ["PEOPLE YOU’VE CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY"]) log(`    observed  ${JSON.stringify(s)}: ${lines.includes(s) ? "on screen" : "ABSENT"}`);
-      log(`    observed  friends empty-state line: ${/No friends yet/.test(ft) ? "on screen" : "absent"}`);
+      asserted++;
+      // An account WITH a friend must not be told it has none (a failed or dropped connections read
+      // would draw exactly this line).
+      if (/No friends yet/.test(ft)) fail("Crew:Friends", "an account that has a friend is told \"No friends yet\" — its connections did not reach the screen");
+      asserted++;
+      // The count and the list under it, on a real account: one "Message" button per friend row,
+      // between the count link and "Find more friends". The list draws at most five.
+      const seeAll = /See all friends \((\d+)\)/.exec(ft);
+      if (!seeAll || Number(seeAll[1]) < 1) fail("Crew:Friends", "the \"See all friends (N)\" link is absent or counts zero for an account that has a friend");
+      else {
+        const from = lines.findIndex((l) => /^See all friends \(\d+\)/.test(l));
+        const to = lines.findIndex((l, i) => i > from && /^Find more friends/.test(l));
+        const rows = lines.slice(from + 1, to < 0 ? undefined : to).filter((l) => l === "Message").length;
+        const want = Math.min(Number(seeAll[1]), 5);
+        if (rows !== want) fail("Crew:Friends", `the link says ${seeAll[1]} friend(s) but ${rows} row(s) are listed under it (expected ${want})`);
+      }
+      for (const s of ["PEOPLE YOU’VE CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY"]) log(`    observed, not asserted  ${JSON.stringify(s)}: ${lines.includes(s) ? "on screen" : "absent"}`);
     }
   }
   await reset();
@@ -584,7 +605,12 @@ try {
       await page.waitForFunction(() => /YOUR LOGBOOK/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
       const at = await capture("Profile:Activity", { min: 300 });
       const lines = at.split("\n").map((l) => l.trim());
-      log(`    observed  Year in Climbing banner: ${lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l)) ? "on screen" : "ABSENT"}`);
+      asserted++;
+      // The banner needs a logged climb; this account has one. check:ui asserted it on the seeded
+      // demo until #4089, and its guest can no longer show it.
+      if (!lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l))) fail("Profile:Activity", "the Year in Climbing banner is absent for an account with a logged climb");
+      asserted++;
+      if (!lines.includes("YOUR LOGBOOK")) fail("Profile:Activity", "the YOUR LOGBOOK heading is absent — the Activity tab did not render");
     }
   }
 
