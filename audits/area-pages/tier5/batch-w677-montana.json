@@ -1,0 +1,85 @@
+{
+ "mt_the_dabbratory": {
+  "_expect": {
+   "name": "The Dabbratory",
+   "region": "Montana"
+  },
+  "blurb": "The Dabbratory is a bouldering spot near Lake Koocanusa with six problems, graded from VB to V8. The rock is quartzite and the boulders face south.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120654405/the-dabbratory",
+    "https://www.mountainproject.com/area/120641078/boulder-creek-boulders"
+   ]
+  }
+ },
+ "mt_east_fork_hyalite_creek": {
+  "_expect": {
+   "name": "East Fork Hyalite Creek",
+   "region": "Montana"
+  },
+  "blurb": "East Fork Hyalite Creek is an ice and mixed climbing area in Hyalite Canyon near Bozeman. It has six routes: five ice climbs between WI3 and WI4, and one mixed route.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120087090/east-fork-hyalite-creek",
+    "https://www.mountainproject.com/area/106291254/hyalite-canyon"
+   ]
+  }
+ },
+ "mt_evening_rock": {
+  "_expect": {
+   "name": "Evening Rock",
+   "region": "Montana"
+  },
+  "blurb": "Evening Rock is a crag near Helena with six roped routes, graded from 5.9 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113039308/evening-rock",
+    "https://www.mountainproject.com/area/113039262/shingle-butte"
+   ]
+  }
+ },
+ "mt_adam_s_rib": {
+  "_expect": {
+   "name": "Adam's Rib",
+   "region": "Montana"
+  },
+  "blurb": "Adam's Rib is a crag on Chestnut Mountain, near Bozeman. It has six roped routes, graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110744356/adams-rib",
+    "https://www.mountainproject.com/area/110744308/chestnut-mountain-crag"
+   ]
+  }
+ },
+ "mt_dregs_the": {
+  "_expect": {
+   "name": "Dregs, The",
+   "region": "Montana"
+  },
+  "blurb": "The Dregs is a crag in Gallatin Canyon south of Bozeman with six roped routes, graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108157316/the-dregs",
+    "https://www.mountainproject.com/area/114100790/west-side"
+   ]
+  }
+ },
+ "mt_hardvark_boulder": {
+  "_expect": {
+   "name": "Hardvark Boulder",
+   "region": "Montana"
+  },
+  "blurb": "Hardvark Boulder is a granite boulder in Lost Horse Canyon in the Bitterroot Valley, near Hamilton. It faces west and has six problems from V3 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112153640/hardvark-boulder",
+    "https://www.mountainproject.com/area/105936708/lost-horse"
+   ]
+  }
+ },
+ "_skipped": {
+  "mt_landing_zone_the": "parent page Blue Cloud says the approach crosses private land",
+  "mt_crows_nest": "parent Greek Creek and Surroundings page says access issues are unclear for many crags there"
+ },
+ "_conflicts": {}
+}
