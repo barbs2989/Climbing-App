@@ -59,7 +59,7 @@ export default function Capped({children}: CappedProps){const outer=useRef<HTMLD
   useLayoutEffect(function(){if(open||!closing.current)return;closing.current=false;const o=outer.current,b=btn.current;if(!o)return;const r=b?b.getBoundingClientRect():null;const bar=pinnedTopBottom(o);if(o.getBoundingClientRect().top<bar||!r||r.top<bar||r.bottom>window.innerHeight-NAV_CLEAR)scrollBelowPinned(o);},[open]);
   function toggle(){if(open){closing.current=true;setOpen(false);}else setOpen(true);}
   return <div>
-    <div ref={outer} onFocus={onFocusIn} onScroll={onInnerScroll} onClickCapture={function(){if(!tall&&!open)setOpen(true);}} style={{position:"relative",maxHeight:shut?CAP_SHOW:"none",overflow:shut?"hidden":"visible"}}>
+    <div ref={outer} data-capped={shut?"folded":"open"} onFocus={onFocusIn} onScroll={onInnerScroll} onClickCapture={function(){if(!tall&&!open)setOpen(true);}} style={{position:"relative",maxHeight:shut?CAP_SHOW:"none",overflow:shut?"hidden":"visible"}}>
       <div ref={inner}>{children}</div>
       {shut?<div aria-hidden="true" style={{position:"absolute",left:0,right:0,bottom:0,height:72,background:"linear-gradient(to bottom, transparent, "+C.bg+")",pointerEvents:"none"}}/>:null}
     </div>

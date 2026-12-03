@@ -1,5 +1,6 @@
 import { useMemo, useState, useCallback } from "react";
-import { isRoadTag, isHazardTag, useRealAuthors, buildConsensus, C, ROUTE_GAP, ago, isRecent, SUB_LABEL, RECENT_DAYS, catOf, uTempU, uElev, MONTHS } from "../../ClimbMatchCore.jsx";
+import { withoutRoadTags } from "../../lib/climberHazards.js";
+import { isHazardTag, useRealAuthors, buildConsensus, C, ROUTE_GAP, ago, isRecent, SUB_LABEL, RECENT_DAYS, catOf, uTempU, uElev, MONTHS } from "../../ClimbMatchCore.jsx";
 import { routeKw, hazardCategory, hazardCleared } from "../../lib/routeKw.js";
 import { reportTrend } from "../../lib/reportTrend.js";
 import { climbNoun } from "../../lib/discLabels.js";
@@ -66,7 +67,7 @@ export default function ConsensusPanel({route,activity,hzVotes,onVote,reportsUna
      says the same thing as sentences, so on a route with few reports TOP CONDITIONS REPORTED filled
      up with "Road/trailhead closed · Road: washout" and pushed the route's own conditions off it.
      Overview's one-line summary still counts them — the road has no section of its own there. */
-  const activityAll=useMemo(function(){return (activity||route.activity||[]).map(function(a: ConsensusReport){return (a&&(a.condTags||[]).some(isRoadTag))?Object.assign({},a,{condTags:(a.condTags as string[]).filter(function(t: string){return !isRoadTag(t);})}):a;});},[activity,route.activity]);
+  const activityAll=useMemo(function(){/* withoutRoadTags is the SAME list the Overview banner and the Safety tab count from (lib/climberHazards.js), so every hazard they send a climber here is a row of HAZARDS below. */return withoutRoadTags<ConsensusReport>(activity||route.activity||[]);},[activity,route.activity]);
   const [openK,setOpenK]=useState<string|null>(null);const voteFor=useCallback(function(label: string){/* A vote is cast on the hazard CATEGORY (the row's label), so a report's tag is mapped to its category first: looked up raw, "Rockfall observed" never found the votes on "Rockfall", and this tab kept warning of a hazard Overview had cleared. */return hzVotes&&hzVotes[route.id+"|"+(hazardCategory(label)||label)];},[route.id,hzVotes]);/* Real reporters' verified status and level (useRealAuthors): both memos read them, so both re-run when they land. */const authorsV=useRealAuthors(activityAll.map(function(a: ConsensusReport){return a&&a._authorId;}));const c=useMemo(()=>buildConsensus(activityAll,voteFor),[activityAll,voteFor,authorsV]);const k=useMemo(()=>routeKw(Object.assign({},route,{activity:activityAll})),[route.id,activityAll,route.hazards,authorsV]); // eslint-disable-line react-hooks/exhaustive-deps -- authorsV is deliberate: the author cache (useRealAuthors) fills after render and buildConsensus reads it; route is keyed by route.id/route.hazards
   if(!c)return <div style={{color:C.textMuted,fontSize:13,padding:10,marginBottom:ROUTE_GAP}}>{reportsUnavailable?"Couldn’t load this "+climbNoun(route)+"'s reports — try again in a moment.":"No reports yet — be the first to log this climb."}</div>;const _dates=(activityAll||[]).map(function(a: ConsensusReport){return a.date;}).filter(Boolean).sort();const _latest=_dates[_dates.length-1];/* ONE age ladder, not two. This was a private reimplementation of core's ago(), and the two
      rendered the SAME DATE about 700px apart on this tab: "Updated 3mo ago" above "Most recent
