@@ -231,7 +231,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     path: (
       <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 5, minWidth: 0 }}>
         {[null, ...crumbs.slice(0, -1)].map((c, i) => (
-          <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 5, minWidth: 0, maxWidth: "100%" }}>
+          <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0, maxWidth: "100%" }}>
             {i > 0 ? <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 14, fontWeight: 700 }}>{"›"}</span> : null}
             <button onClick={() => jump(c ? i - 1 : -1)} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 13.5, cursor: "pointer", fontWeight: 700, padding: "3px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
           </span>
@@ -263,7 +263,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
           below), so the place is named once. Route finder, Map and Objectives keep the bar. */}
       {crumbs.length && !onAreaPage ? (
         <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 10, marginBottom: 2 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: wide ? 10 : 0, background: C.surface, border: "1px solid " + C.borderHi, borderRadius: 12, padding: "11px 12px" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: wide ? 10 : 0, background: C.surface, border: "1px solid " + C.borderHi, borderRadius: 12, padding: "12px 12px" }}>
             {/* THE AREA TREE has its own labelled button here, beside Back (owner, 2026-11-14: the tree was "difficult to
                 find on the top left with a small button, make that more clear that is a button"). It used to be a 12px
                 "All areas" text link in the website's sub-area column only; this bar is on every Climbs screen, phone too. */}
