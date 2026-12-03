@@ -62,7 +62,7 @@ export default function HomeTownField({ city, region, placeId, onChange, inputSt
       placeholder="Start typing your city…" style={inputStyle}/>
     {USE_DB && open && !placeId && typed.length >= 2 && rows.length ? <div role="group" aria-label="Matching towns" style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 6 }}>
       {rows.map((t) => <button key={t.id} type="button" onClick={() => { onChange({ city: t.name, region: t.region, placeId: t.id }); setOpen(false); }} aria-label={"Use " + label(t) + (t.county ? ", " + t.county : "")}
-        style={{ textAlign: "left", minHeight: 44, padding: "8px 11px", borderRadius: 9, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 13.5, cursor: "pointer" }}>
+        style={{ textAlign: "left", minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 13.5, cursor: "pointer" }}>
         <span style={{ fontWeight: 700 }}>{label(t)}</span>{t.county ? <span style={{ color: C.textMuted, fontSize: 12 }}>{" · " + t.county}</span> : null}
       </button>)}
     </div> : null}

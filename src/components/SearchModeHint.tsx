@@ -39,7 +39,7 @@ export default function SearchModeHint({ C, q, areas, total, onSearchAreas, styl
   const n = Math.max(total || 0, list.length);
   const names = list.slice(0, 3).map(a => a.name + (typeOf(a.area_type) ? " (" + typeOf(a.area_type).toLowerCase() + ")" : "")).join(", ") + (n > 3 ? ", and more" : "");
   return (
-    <button type="button" onClick={onSearchAreas} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "9px 12px", margin: "0 0 8px", borderRadius: 10, border: "1px solid " + C.blueDim, background: C.surface, color: C.text, textAlign: "left", cursor: "pointer", boxSizing: "border-box", ...style }}>
+    <button type="button" onClick={onSearchAreas} style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "8px 12px", margin: "0 0 8px", borderRadius: 10, border: "1px solid " + C.blueDim, background: C.surface, color: C.text, textAlign: "left", cursor: "pointer", boxSizing: "border-box", ...style }}>
       <ActionIcon name="mountain" size={17} color={C.blue} />
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: C.blue, overflowWrap: "anywhere" }}>{"Looking for a peak or crag? " + n.toLocaleString() + (n === 1 ? " area" : " areas") + " named “" + qq + "”"}</span>

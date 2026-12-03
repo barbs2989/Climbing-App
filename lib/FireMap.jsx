@@ -27,11 +27,10 @@ import { tx } from "./tapWords.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
-import { TEXT_TAP, SOLID_FILL } from "./buttonStyles.js";
-import { loadLeaflet, applyBaseLayer, BaseLayerToggle, useFollowMe, locateLabel } from "./mapKit";
-import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, useFireAlert, nwsPointPage, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, fireDistMi } from "./fire";
-import LoadingRows from "../src/components/LoadingRows.tsx";
-import { safeHref } from "./safeUrl.js";
+import { TEXT_TAP } from "./buttonStyles.js";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, useFollowMe, LocateButton } from "./mapKit";
+import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, topFireZone, fireDistMi } from "./fire";
+import FireAlertSheet from "./FireAlertSheet";
 
 const Z = 3000;
 // Continental US, the honest default when we have nothing better to centre on.
@@ -355,22 +354,11 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
     setMapMsg(""); me.locate();
   };
 
-  // Which product to headline. Priority order, and each step is load-bearing:
-  //   1. in effect NOW beats one issued for later — a warning that starts tomorrow
-  //      lunchtime is not current danger and must not be banner-ed as though it were
-  //   2. a Warning beats a Watch
-  //   3. soonest to expire, so the banner tracks the nearest deadline
-  // The end-time fallback is `Infinity`, not 0. Written as `Date.parse(z.ends || 0)`
-  // it stringified null to "0" and parsed as the year 2000, so a product with no end
-  // time sorted ahead of every real one and became the headline — the least
-  // informative zone winning, and then rendering with no "until" line at all.
+  // Which product to headline: lib/fire.js's topFireZone, the ONE ranking the route panel
+  // uses too (in effect now first, then a Warning over a Watch, then soonest to expire).
   const inEffect = useMemo(() => zones.filter(z => zoneInEffect(z)), [zones]);
   const upcoming = useMemo(() => zones.filter(z => !zoneInEffect(z)), [zones]);
-  const topZone = useMemo(() => {
-    const rank = pool => pool.slice().sort((a, b) => (Date.parse(a.ends) || Infinity) - (Date.parse(b.ends) || Infinity))[0];
-    const nowW = inEffect.filter(z => z.kind === "warning");
-    return rank(nowW.length ? nowW : inEffect.length ? inEffect : upcoming.filter(z => z.kind === "warning").length ? upcoming.filter(z => z.kind === "warning") : upcoming) || null;
-  }, [inEffect, upcoming]);
+  const topZone = useMemo(() => topFireZone(zones), [zones]);
   const topIsUpcoming = topZone ? !zoneInEffect(topZone) : false;
   // How many others share the headline's footing, so "and N more" counts comparable
   // things rather than lumping tomorrow's watch in with tonight's warning.
@@ -402,7 +390,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
 
   const chip = (key, label, color, n) => (
     <button onClick={() => setShow(s => ({ ...s, [key]: !s[key] }))} aria-pressed={show[key]}
-      style={{ display: "flex", alignItems: "center", gap: 5, padding: "9px 11px", minHeight: 36, borderRadius: 8, cursor: "pointer", fontSize: 11.5, fontWeight: 700, background: show[key] ? C.card : C.surface, color: show[key] ? C.text : C.textMuted, border: "1px solid " + (show[key] ? color : C.border), boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
+      style={{ display: "flex", alignItems: "center", gap: 4, padding: "9px 12px", minHeight: 36, borderRadius: 8, cursor: "pointer", fontSize: 11.5, fontWeight: 700, background: show[key] ? C.card : C.surface, color: show[key] ? C.text : C.textMuted, border: "1px solid " + (show[key] ? color : C.border), boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
       <span style={{ width: 9, height: 9, borderRadius: 2, background: show[key] ? color : "transparent", border: "1.5px solid " + color, flexShrink: 0 }} />
       {label}{n != null && show[key] ? " " + n : ""}
     </button>
@@ -433,7 +421,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       {/* headline fire-weather banner — the danger half, above the map so it is not
           something you have to go looking for */}
       {show.wx && topZone ? (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 14px", background: topIsUpcoming ? C.amberBg : topZone.kind === "warning" ? C.redBg : C.amberBg, borderBottom: "1px solid " + (topIsUpcoming ? C.amber : topZone.kind === "warning" ? C.red : C.amber), flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", background: topIsUpcoming ? C.amberBg : topZone.kind === "warning" ? C.redBg : C.amberBg, borderBottom: "1px solid " + (topIsUpcoming ? C.amber : topZone.kind === "warning" ? C.red : C.amber), flexShrink: 0 }}>
           <ActionIcon name="alert" size={15} color={topIsUpcoming ? C.amber : topZone.kind === "warning" ? C.red : C.amber} />
           <div style={{ flex: 1, fontSize: 12, lineHeight: 1.45, color: C.text }}>
             {/* "in view" vs "issued for later" is the difference between conditions you
@@ -481,16 +469,14 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             {/* Inside the map branch, so it is not offered when the map failed to load —
                 there is nothing to centre, and a button whose only outcome is an apology
                 is worse than absent. Styled exactly as GPXMap's. */}
-            {/* The area map's button, exactly: "📍 Me". It was a line-drawn pin icon in
-                the same white as its word, which read as decoration, not "where am I". */}
-            <button onClick={locate} disabled={me.locating} aria-label="Show my location on the map"
-              style={{ position: "absolute", bottom: 26, right: 10, zIndex: 1000, ...SOLID_FILL(C), color:C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>
+            {/* The map kit's one "Me" button, as every map draws it (lib/mapKit.jsx LocateButton). */}
+            <LocateButton me={me} C={C} onClick={locate} />
             {fullscreen ? null : <button onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 10, right: 10, zIndex: 1000 })}>⤢</button>}
             {/* Top-right under the zoom buttons (which end ~140px down, below the ⤢), not
                 GPXMap's bottom-left: that corner holds the layer chips here. */}
             {locatedOnce ? (
               <button onClick={resetView}
-                style={{ position: "absolute", top: 148, right: 10, zIndex: 1000, background: C.surface, color: C.text, border: "1px solid " + C.border, borderRadius: 9, padding: "7px 11px", fontSize: 12, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>↺ Reset view</button>
+                style={{ position: "absolute", top: 148, right: 10, zIndex: 1000, background: C.surface, color: C.text, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>↺ Reset view</button>
             ) : null}
           </>
         )}
@@ -501,14 +487,14 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       {mapFail ? null : (
         <div style={{ flexShrink: 0, padding: "8px 12px", borderTop: "1px solid " + C.border, background: C.surface, display: "flex", flexWrap: "wrap", gap: "5px 12px", fontSize: 11, color: C.textSub }}>
           {[[C.red, "Uncontained or not reported"], [C.orange, "50–99% contained"], [C.textMuted, "Contained"]].map(([col, t]) => (
-            <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: col, flexShrink: 0 }} />{t}</span>
+            <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: col, flexShrink: 0 }} />{t}</span>
           ))}
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, background: C.red + "33", border: "1.5px solid " + C.red, flexShrink: 0 }} />Mapped perimeter (coloured as its fire)</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, border: "1.5px dashed " + C.orange, flexShrink: 0 }} />Red Flag Warning</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, border: "1.5px dashed " + C.amber, flexShrink: 0 }} />Fire Weather Watch</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: C.yellow, flexShrink: 0 }} />{"Heat seen by satellite, last " + HEAT_HOURS + " h (brighter = newer)"}</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, background: C.red + "33", border: "1.5px solid " + C.red, flexShrink: 0 }} />Mapped perimeter (coloured as its fire)</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, border: "1.5px dashed " + C.orange, flexShrink: 0 }} />Red Flag Warning</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, border: "1.5px dashed " + C.amber, flexShrink: 0 }} />Fire Weather Watch</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: C.yellow, flexShrink: 0 }} />{"Heat seen by satellite, last " + HEAT_HOURS + " h (brighter = newer)"}</span>
           {show.smoke ? (
-            <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 5, paddingTop: 2 }}>
+            <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 4, paddingTop: 2 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ fontWeight: 700, color: C.text, flex: 1, minWidth: 0 }}>{smokeAt != null ? "Smoke forecast, " + fmtSmokeHour(smokeAt, locale) : "Smoke forecast"}</span>
                 <button onClick={() => setHourIx(i => Math.max(0, i - 1))} disabled={!hours.length || hourIx <= 0} aria-label="Earlier smoke forecast"
@@ -521,7 +507,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
               ) : smokeQ.isLoading ? <div style={{ color: C.textMuted }}>Loading the smoke forecast…</div> : (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "5px 12px" }}>
                   {SMOKE_BANDS.map(([lo, col, word], i) => (
-                    <span key={word} style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, background: col, opacity: 0.75, flexShrink: 0 }} />{word + " (" + (i + 1 < SMOKE_BANDS.length ? lo + "–" + (SMOKE_BANDS[i + 1][0] - 0.1).toFixed(1) : lo + " and up") + " µg/m³)"}</span>
+                    <span key={word} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, background: col, opacity: 0.75, flexShrink: 0 }} />{word + " (" + (i + 1 < SMOKE_BANDS.length ? lo + "–" + (SMOKE_BANDS[i + 1][0] - 0.1).toFixed(1) : lo + " and up") + " µg/m³)"}</span>
                   ))}
                 </div>
               )}
@@ -566,7 +552,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
 
           {/* An error is an error. It never collapses into "no fires nearby". */}
           {anyError ? (
-            <div style={{ border: "1px solid " + C.red, background: C.redBg, borderRadius: 10, padding: "11px 12px", display: "flex", gap: 9 }}>
+            <div style={{ border: "1px solid " + C.red, background: C.redBg, borderRadius: 12, padding: "12px 12px", display: "flex", gap: 8 }}>
               <ActionIcon name="alert" size={15} color={C.red} />
               <div style={{ fontSize: 12, lineHeight: 1.5, color: C.text }}>
                 <b>Couldn&apos;t load fire data.</b>
@@ -576,7 +562,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
                     : "The federal service didn't answer. This is not a report that nothing is burning."}
                 </div>
                 <button onClick={() => { firesQ.refetch(); perimQ.refetch(); wxQ.refetch(); if (heatOn) heatQ.refetch(); }}
-                  style={{ marginTop: 8, padding: "6px 11px", borderRadius: 7, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
+                  style={{ marginTop: 8, padding: "6px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
               </div>
             </div>
           ) : null}
@@ -621,8 +607,8 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             const open = sel === f.id, color = fireColor(f, C), mi = ref ? fireDistMi(ref.lat, ref.lng, f.lat, f.lng) : null;
             return (
               <button key={f.id} onClick={() => flyTo(f)} aria-current={open ? "true" : undefined}
-                style={{ textAlign: "left", border: "1px solid " + (open ? color : C.border), background: open ? C.card : C.surface, borderRadius: 10, padding: "10px 12px", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
+                style={{ textAlign: "left", border: "1px solid " + (open ? color : C.border), background: open ? C.card : C.surface, borderRadius: 8, padding: "10px 12px", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ width: 9, height: 9, borderRadius: "50%", background: color, flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{f.name}</span>
                   {/* Formatted by the app's unit-aware formatter, and never suppressed:
@@ -651,7 +637,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
 
           {/* What this map does not know. Not a disclaimer for its own sake — a
               quiet map is exactly what would otherwise imply an open trailhead. */}
-          <div style={{ marginTop: 6, border: "1px solid " + C.border, borderRadius: 10, padding: "11px 12px", background: C.surface, display: "flex", gap: 9 }}>
+          <div style={{ marginTop: 6, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", background: C.surface, display: "flex", gap: 8 }}>
             <ActionIcon name="info" size={15} color={C.textMuted} />
             <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.6 }}>
               <b style={{ color: C.textSub }}>This map does not show closures.</b> Trail, road and area
@@ -672,52 +658,9 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
         </div>
       </div>
 
-      {wxOpen ? <FireAlertSheet zone={wxOpen} onClose={() => setWxOpen(null)} C={C} locale={locale} /> : null}
+      {wxOpen ? <FireAlertSheet zone={wxOpen} onClose={() => setWxOpen(null)} C={C} locale={locale} zIndex={Z + 100} /> : null}
     </div>,
     document.body
   );
 }
 
-// One fire-weather product, in its own words, over the fire map. Read from the
-// product's api.weather.gov record rather than linking to it (that record is JSON, and
-// gone once the product expires). Every state says what it is: loading, the text, a
-// product NWS no longer publishes, and a failed read — and every one of them offers
-// weather.gov's own page for the place, which lists whatever is in effect there now.
-function FireAlertSheet({ zone, onClose, C, locale }) {
-  const q = useFireAlert(zone.url);
-  // ✕ or Escape closes the sheet (not the map under it).
-  useEffect(() => { const k = e => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }; window.addEventListener("keydown", k, true); return () => window.removeEventListener("keydown", k, true); }, [onClose]);
-  const live = zoneInEffect(zone);
-  const when = live ? fmtEnds(zone.ends, locale) : fmtStarts(zone.starts, locale);
-  const d = q.data;
-  const para = { fontSize: 12.5, color: C.text, lineHeight: 1.6, whiteSpace: "pre-wrap", overflowWrap: "anywhere" };
-  return (
-    <div role="dialog" aria-label={zone.label}
-      style={{ position: "fixed", inset: 0, zIndex: Z + 100, background:C.scrim, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
-      <div style={{ width: "100%", maxWidth: 520, maxHeight: "85%", background: C.surface, borderTop: "1px solid " + C.border, borderRadius: "16px 16px 0 0", display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 800, color: zone.kind === "warning" ? C.red : C.amber }}>{zone.label}</div>
-            {when ? <div style={{ fontSize: 11.5, color: C.textSub, marginTop: 2 }}>{(live ? "In effect " : "Issued for later, ") + when}</div> : null}
-          </div>
-          <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>
-        </div>
-        <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "12px 14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
-          {!zone.url ? <div style={{ fontSize: 12.5, color: C.textSub }}>No text was published with this product.</div>
-            : q.error ? <div style={{ fontSize: 12.5, color: C.textSub }}>Couldn&apos;t load the text — the weather service didn&apos;t answer.</div>
-            : !d ? <LoadingRows C={C} label="Loading…"/>
-            : d.gone ? <div style={{ fontSize: 12.5, color: C.textSub }}>This product has expired or been replaced, so its text is no longer published.</div>
-            : (
-              <>
-                {d.headline ? <div style={{ fontSize: 13, fontWeight: 700, color: C.text, lineHeight: 1.45 }}>{d.headline}</div> : null}
-                {d.areaDesc ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5 }}>{d.areaDesc}</div> : null}
-                {d.description ? <div style={para}>{d.description}</div> : null}
-                {d.instruction ? <div><div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: C.label, marginBottom: 4 }}>What to do</div><div style={para}>{d.instruction}</div></div> : null}
-              </>
-            )}
-          <a href={safeHref(nwsPointPage(zone.pt))} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, fontWeight: 700, color: C.blue, textDecoration: "none", marginTop: 4 }}>Forecast and alerts for this area on weather.gov →</a>
-        </div>
-      </div>
-    </div>
-  );
-}

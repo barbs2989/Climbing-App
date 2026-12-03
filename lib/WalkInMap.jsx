@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C } from "../ClimbMatchCore.jsx";
-import { loadLeaflet, applyBaseLayer, BaseLayerToggle } from "./mapKit";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useSlopeOverlay } from "./mapKit";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 
 // A small map of a crag's walk in (0397): the line over the parking pin (P) and the crag
@@ -28,6 +28,14 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const [fail, setFail] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [baseLayer, setBaseLayer] = useState("topo");
+  // ONE MAP KIT (owner, 2026-12-02): the expandable map is one a climber stands on (the parking, the walk in), so it
+  // carries the route map's "Me" button; and in full screen, where it can be zoomed in far enough for the shading
+  // to mean something (it draws from zoom 11), the route map's Slope. Inline, at 180-200px, the slope key would
+  // cover the Me button. `mapObj` is the built map as state, so the overlay follows a rebuild into full screen.
+  const [slopeOn, setSlopeOn] = useState(false);
+  const [mapObj, setMapObj] = useState(null);
+  const me = useFollowMe(mapRef, { C, zoom: 16 });
+  useSlopeOverlay(mapObj, slopeOn && fullscreen);
   // Each build reads these; the map is rebuilt only when it moves into or out of full screen (its box changes).
   const init = useRef({ pts, park, crag, center, zoom, destLetter });
   const layerNow = useRef(baseLayer);
@@ -59,9 +67,10 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
       const refit = () => { const el = div.current; if (!el || !mapRef.current) return; const k = el.clientWidth + "x" + el.clientHeight; if (k === last || !el.clientWidth || !el.clientHeight) return; last = k; try { map.invalidateSize(); if (!touched) frame(); } catch (e) { /* the map was removed first */ } };
       if (typeof ResizeObserver !== "undefined") { roRef.current = new ResizeObserver(refit); roRef.current.observe(div.current); }
       mapRef.current = map;
+      setMapObj(map);
       setTimeout(refit, 150);
     }, () => setFail(true));
-    return () => { cancelled = true; tileRef.current = null; if (roRef.current) { roRef.current.disconnect(); roRef.current = null; } if (mapRef.current) { try { mapRef.current.remove(); } catch (e) { /* already gone */ } mapRef.current = null; } };
+    return () => { cancelled = true; tileRef.current = null; if (roRef.current) { roRef.current.disconnect(); roRef.current = null; } if (mapRef.current) { try { mapRef.current.remove(); } catch (e) { /* already gone */ } mapRef.current = null; } setMapObj(null); };
   }, [fullscreen]);
   // A layer picked on the open map swaps its tiles in place.
   useEffect(() => { if (mapRef.current) applyBaseLayer(mapRef.current, tileRef, baseLayer); }, [baseLayer]);
@@ -70,12 +79,14 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) { /* the page moved on */ } }, 0); };
   const name = label || "Map of the walk in from the parking pin (P) to the " + (summit ? "summit (S)" : "crag (C)");
   const mapDiv = <div ref={div} role="img" aria-label={name} style={fullscreen ? { flex: "1 1 auto", minHeight: 160, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface } : { height, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface }} />;
-  const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} /> : null;
+  const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} slope={fullscreen} slopeOn={slopeOn} setSlopeOn={setSlopeOn} /> : null;
+  const locateBtn = expandable && !fail ? <LocateButton me={me} C={C} /> : null;
+  const geoErr = expandable && me.err ? <div style={{ fontSize: 11.5, color: me.asking ? C.textSub : C.amber, marginTop: 6 }}>{me.err}</div> : null;
   const failEl = fail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted }}>The map couldn't load.</div> : null;
   // A KEY UNDER THE MAP (owner note 2026-11-25: "does the C mean crag? It's unclear"). The pins stay letters, the
   // way 27 Crags and theCrag mark a crag's parking with a P, but each letter is now named beside a copy of its pin.
   const dot = (bg, t) => <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 9, background: bg, border: "2px solid #fff", color: "#fff", font: "700 10px/14px system-ui", textAlign: "center", flexShrink: 0, boxSizing: "border-box" }}>{t}</span>;
-  const keyItem = (bg, t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>{dot(bg, t)}{words}</span>;
+  const keyItem = (bg, t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>{dot(bg, t)}{words}</span>;
   const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 6, fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem(C.blue, "P", "Parking") : null}{crag ? keyItem(C.orange, destLetter, destWords) : null}</div> : null;
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
@@ -83,17 +94,24 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Map"}</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
-      <div style={{ position: "relative", flex: "1 1 auto", display: "flex", flexDirection: "column", minHeight: 0 }}>{mapDiv}{layers}{failEl}</div>
+      <div style={{ position: "relative", flex: "1 1 auto", display: "flex", flexDirection: "column", minHeight: 0 }}>{mapDiv}{layers}{locateBtn}{failEl}</div>
+      {geoErr}
       {legend}
       <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 8 }}>Zoom in on Topo to see the mapped trails; Satellite shows the ones that aren't mapped.</div>
     </div>, document.body);
   }
-  return <div style={{ position: "relative" }}>
+  // The map's own box is the one the controls are placed in: the key under it is outside, or a control set from the
+  // bottom (Me) would sit the key's height too low, over the tile credit.
+  return <div>
+    <div style={{ position: "relative" }}>
     {mapDiv}
     {layers}
     {expandable && !fail ? <button type="button" ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={{ ...POP_CLOSE_MEDIA, position: "absolute", top: 10, right: 10, zIndex: 1000 }}>⤢</button> : null}
-    {!expandable && on3d && !fail ? <button type="button" onClick={on3d} aria-label="View in 3D" style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, padding: "9px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>3D</button> : null}
+    {!expandable && on3d && !fail ? <button type="button" onClick={on3d} aria-label="View in 3D" style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>3D</button> : null}
+    {locateBtn}
     {failEl}
+    </div>
+    {geoErr}
     {legend}
   </div>;
 }

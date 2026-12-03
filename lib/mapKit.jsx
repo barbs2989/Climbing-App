@@ -8,6 +8,8 @@ import { loadUnits } from "./units-pref";
 import { currentDateLocale } from "./date-pref";
 import { offlineTileUrl, offlineLayerFor } from "./offlineTiles";
 import { FIX_STALE_MS, FIX_LOST_MS, FIX_GOOD_M, acceptFix, smoothFix } from "./fixFilter.js";
+import { SOLID_FILL } from "./buttonStyles.js";
+import ActionIcon from "../src/components/ActionIcon.tsx";
 
 export const MAP_TILE_URLS = {
   street: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -415,18 +417,18 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
       <div style={{ position: "absolute", top: 10, left: 10, right: 66, zIndex: 1000, display: "flex", gap: 4, containerType: "inline-size", pointerEvents: "none" }}>
         {opts.map(([k, lbl]) => {
           const on = k === "snow" ? pick != null : baseLayer === k;
-          return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "9px 11px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
+          return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
         })}
-        {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "9px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
+        {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
       </div>
       {/* The right-hand column under ⤢ Full screen: the Slope toggle and its key, then the Snow stepper. One
           column, so the two can never draw over each other. */}
       {slope || pick ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6, pointerEvents: "none" }}>
       {slope ? (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, pointerEvents: "auto" }}>
-          <button type="button" className="cm-lyr-btn" onClick={() => setSlopeOn(!slopeOn)} aria-pressed={!!slopeOn} style={{ padding: "9px 11px", borderRadius: 8, border: "1px solid " + (slopeOn ? C.blue : C.border), background: slopeOn ? C.blueBg : C.surface, color: slopeOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Slope</button>
+          <button type="button" className="cm-lyr-btn" onClick={() => setSlopeOn(!slopeOn)} aria-pressed={!!slopeOn} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (slopeOn ? C.blue : C.border), background: slopeOn ? C.blueBg : C.surface, color: slopeOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Slope</button>
           {slopeOn ? (
-            <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "6px 7px 4px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
+            <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "6px 8px 4px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
               <div style={{ display: "flex" }}>{SLOPE_BANDS.map(([, hex, lbl]) => <div key={lbl} style={{ width: 26 }}><div style={{ height: 8, background: hex, opacity: 0.85 }} /><div style={{ fontSize: 9.5, color: C.textSub, marginTop: 2 }}>{lbl}</div></div>)}</div>
               <div style={{ fontSize: 9.5, color: C.textMuted, marginTop: 2 }}>Zoom in to see it</div>
             </div>
@@ -434,7 +436,7 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
         </div>
       ) : null}
       {pick ? (
-        <div style={{ pointerEvents: "auto", background: C.surface, border: "1px solid " + C.border, borderRadius: 10, padding: 6, boxShadow: "0 2px 8px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, maxWidth: 150 }}>
+        <div style={{ pointerEvents: "auto", background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: 6, boxShadow: "0 2px 8px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, maxWidth: 150 }}>
           {pick.p ? (
             <>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -658,8 +660,11 @@ export function useFollowMe(mapRef, { C, zoom = 15, onFix } = {}) {
       navigator.permissions.query({ name: "geolocation" }).then((p) => { if (p && p.state === "granted") locate(true); }, () => {});
     } catch (e) {}
   };
+  // Stop listening altogether, for a map that is still mounted but out of sight (the trail drawer behind another tab
+  // of its sheet): no GPS kept awake, no re-centring a hidden map. The dot stays where it was; Me starts again.
+  const halt = () => { stop(); centredRef.current = false; autoRef.current = false; setLocating(false); setFollowing(false); };
   // `asking`: err is the browser's-question line, an instruction and not a failure, so a map can draw it calmly.
-  return { locate: () => locate(false), showDot, release, locating, following, acc, lost, err, asking: err === ASK_MSG, at };
+  return { locate: () => locate(false), showDot, release, halt, locating, following, acc, lost, err, asking: err === ASK_MSG, at };
 }
 // The locate button's words. Once following, the label IS the accuracy, in the climber's units, so
 // "a little off" is something the screen states rather than something you discover at the crag.
@@ -671,6 +676,57 @@ export function locateLabel(st, idle) {
   if (st.locating) return st.asking ? "Allow location" : "Locating…";
   if (st.following) return st.lost ? "No GPS fix" : st.acc != null ? "±" + fmtFixAcc(st.acc) : idle;
   return idle;
+}
+
+// ONE MAP KIT (owner, 2026-12-02: "one map kit everywhere"). The "Me" button every map a climber stands on carries:
+// the route map, the area map, the Fire map, Getting there, the waypoint picker and the trail drawer. It was three
+// hand-copied buttons before; a new map now takes this one, so the six cannot drift apart. Bottom-right, the
+// palette's solid fill, a pin and the word (the accuracy once following, see locateLabel). `me` is useFollowMe's
+// return. `bottom` lets a map with a caption strip along its foot lift the button above it; `onClick` replaces
+// me.locate for a map that says something first (the Fire map, when its map never loaded).
+// CLEAR OF THE TILE CREDIT, however tall it is. A fixed 26px cleared a one-line credit only: Esri's satellite credit
+// and any credit with Slope's beside it wrap to two lines on a phone, and a control along the map's foot sat on them
+// (seen on the waypoint picker and Getting there, 2026-12-02; the route map did it too). Returns the height a control
+// set from the bottom must stand at to clear the credit (its height + 6px), 0 while there is none. `getBox` returns the
+// element the map's Leaflet container sits in; `key` re-runs the watch when that element is replaced (a map moved into
+// a full-screen portal is a new box).
+/** @param {() => Element | null} getBox @param {unknown} [key] @returns {number} */
+export function useCreditLift(getBox, key) {
+  const [lift, setLift] = useState(0);
+  const getRef = useRef(getBox);
+  getRef.current = getBox;
+  useEffect(() => {
+    const box = getRef.current();
+    if (!box || typeof ResizeObserver === "undefined") return undefined;
+    let seen = null;
+    const ro = new ResizeObserver(() => { setLift(seen && seen.isConnected ? Math.ceil(seen.getBoundingClientRect().height) + 6 : 0); });
+    const find = () => { const el = box.querySelector(".leaflet-control-attribution"); if (el !== seen) { if (seen) ro.unobserve(seen); seen = el; if (el) ro.observe(el); else setLift(0); } };
+    // Tiles stream in as DOM nodes, so the look-up runs at most once a frame, not once a tile.
+    let raf = 0;
+    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; find(); }); });
+    mo.observe(box, { childList: true, subtree: true });
+    find();
+    return () => { mo.disconnect(); ro.disconnect(); if (raf) cancelAnimationFrame(raf); };
+  }, [key]);
+  return lift;
+}
+/** @param {{ me: { locate: () => void, locating: boolean, following: boolean, acc: number|null, lost: boolean, asking: boolean }, C: Record<string, string>, bottom?: number, onClick?: () => void }} props */
+export function LocateButton({ me, C, bottom = 26, onClick }) {
+  // It stands above the credit of the map it sits on: the Leaflet container beside it in the same box.
+  const ref = useRef(null);
+  const lift = useCreditLift(() => ref.current && ref.current.parentElement);
+  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label="Show my location on the map" style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
+}
+
+// The Slope overlay on a map, for BaseLayerToggle's `slope` button: added while `on`, removed when not. `map` is the
+// Leaflet map itself (state, not a ref), so a map REBUILT (full screen does that) gets the overlay again rather than
+// the old map keeping it.
+export function useSlopeOverlay(map, on) {
+  useEffect(() => {
+    if (!map || !on || !window.L) return undefined;
+    const layer = slopeLayer(window.L).addTo(map);
+    return () => { try { map.removeLayer(layer); } catch (e) { /* the map was removed first */ } };
+  }, [map, on]);
 }
 
 // "Where is Moab?" -- a town, county, city, zip or Canadian postal code typed into a map, answered by
