@@ -88,5 +88,23 @@ if (!/function AreaGettingThere\(/.test(browser)) fail("AreaGettingThere is gone
 if (!/No directions on file yet/.test(browser)) fail("GettingThere has no empty state — a crag with nothing stored would render a bare card");
 if (!/<PendingAreaEdits /.test(browser)) fail("the pending-edits banner is not mounted on the area page — a suggestion would be invisible until it landed");
 
+// ── 4. Latest from this area is on a PLACE ──
+// Owner, 2026-12-02: not on a state page, and more focused; North Cascades is a good place for it. The card rendered on
+// the world, every country, every state and the filing groupings under a state (Washington's Northwest Region). The
+// mount is gated by showsLatestReports (lib/areaScope.js), which refuses those and an area marked is_grouping (0556).
+const before = fails;
+const mounts = browser.match(/<AreaLatestReports /g) || [];
+if (mounts.length !== 1) fail(`<AreaLatestReports is mounted ${mounts.length} times on the area page — expected ONE, gated by showsLatestReports`);
+else if (!/\{showsLatestReports\(area\) \? <AreaLatestReports /.test(browser)) fail("<AreaLatestReports is mounted without the showsLatestReports(area) gate — it would render on a state and on a filing grouping again");
+const { showsLatestReports } = await import(new URL("../lib/areaScope.js", import.meta.url).href);
+for (const [a, want, what] of [
+  [{ area_type: "state" }, false, "a state"], [{ area_type: "country" }, false, "a country"], [{ area_type: "world" }, false, "the world"],
+  [{ area_type: "region", is_grouping: true }, false, "a filing grouping (is_grouping)"],
+  [{ area_type: "region", is_grouping: false }, true, "a region that is a place (North Cascades)"],
+  [{ area_type: "region" }, true, "a region whose row predates 0556 (no is_grouping)"],
+  [{ area_type: "crag" }, true, "a crag"], [{ area_type: "peak" }, true, "a peak"],
+]) if (showsLatestReports(a) !== want) fail(`showsLatestReports gives ${!want} for ${what} — expected ${want}`);
+if (fails === before) ok("Latest from this area renders on places only: not the world, a country, a state or a filing grouping");
+
 if (fails) { console.log(`\ncheck:area-page-honest FAILED — ${fails} finding(s).`); process.exit(1); }
 console.log("\ncheck:area-page-honest: ok — facts are gated on their columns, the chart's headline is its bars' sum, and the page drives there once.");
