@@ -6,8 +6,8 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 
 ## 1. What it does today
 - **What it is for** (owner grilling, 2026-12-02): a reason to log and get climbs confirmed, a fair standing, and a way to
-  find partners. **It opens on Near me · All · Days 1yr** (signed in; a climber with no home zip is moved to Overall once,
-  unless they picked Near me themselves; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
+  find partners. **It opens on Near me · All · Days 1yr** (signed in; until the climber picks a scope it is derived from their own zip, read first with `useMyZip`: Near me with one,
+  Overall without, the board waiting meanwhile, so no Near-me board of one flashes by; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
 - **Scope** row: Overall · Near me (home zip + radius) · Friends · By area —
   four equal-width boxes across the full row, 46px tall at 14px type (a 44px touch target), not small scrolling chips.
 - **By area is chosen the way a climb is found** (`RankAreaPicker`, owner 2026-11-18: "ranks by area on phone needs
@@ -61,7 +61,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 - **The climbs behind a number (0357)**: on every board counted from logs (not Vouched, Contributions
   or Top climbs), a real row's value is a button, drawn as plain text like the guest board's numbers, that opens `RankBreakdown`, *How N points add up*: a sentence on
   how that board scores, then one line per counted climb — name, grade, date, tick, area, its backing tier
-  (Partner confirmed ×1 · GPS recorded ×1; a photo-only or self-logged climb is not listed, as it adds nothing) on the points boards, and what it added. Send
+  (Partner confirmed ×1 · GPS recorded ×1; ) on the points boards, and what it added. On Send points the sends that scored nothing (photo only, or self-logged) are listed under **Not counted here**, below the Total, so a climber sees which climbs did not count and why. Send
   points lists each route's best log; Days lists days with their climbs; Peaks lists summits. It reads
   `rank_breakdown(p_user, p_area_id)`, which repeats `leaderboard()`'s counting for one climber, so the lines
   add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Logs the viewer could not read under climb_logs' own select policy come back hidden —

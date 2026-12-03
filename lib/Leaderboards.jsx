@@ -4,9 +4,9 @@ import { FONT_DISPLAY } from "./fonts.js";
 import { tx } from "./tapWords.js";
 import { DISC_LABELS as DL } from "./discLabels";
 import { clickable } from "./clickable";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useWideScreen } from "./wideLayout.js";
-import { useLeaderboard, useTopClimbs, useAreaPath, dbRouteToCamel, useVerifiedUsers, useCragRegular, usePartnerRowsByIds, useMatchObjectivesOfUsers, usePartnerAreasOfUsers, useReliabilityOf } from "./db";
+import { useLeaderboard, useTopClimbs, useAreaPath, dbRouteToCamel, useVerifiedUsers, useCragRegular, useMyZip, usePartnerRowsByIds, useMatchObjectivesOfUsers, usePartnerAreasOfUsers, useReliabilityOf } from "./db";
 import { C, CAT, summitedLog, CLIMBERS, DEMO_FILLERS, FILLER_CLIMBERS, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, distMiles, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
@@ -27,7 +27,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const real=!!(useDb&&uid);
   const [breakFor,setBreakFor]=useState(null);
   const board=rankBoard,setBoard=setRankBoard;
-  /* The tab OPENS on Near me (owner 2026-12-02: the active climbers around you), or Overall when there is nothing to measure from. */const [scope,setScopeRaw]=useState(real?"near":"overall");const [scopeTouched,setScopeTouched]=useState(false);const setScope=v=>{setScopeTouched(true);setScopeRaw(v);};const [lbN,setLbN]=useState(15);
+  /* The tab OPENS on Near me (owner 2026-12-02: the active climbers around you), or Overall when there is nothing to measure from. Until the climber picks a scope it is DERIVED from their own zip (read first, so a climber with none never sees a Near-me board of one flash by), and follows a sign-in that lands after this mounted. */const [picked,setPicked]=useState(null);const myZipQ=useMyZip(real&&!picked?uid:null);const scopeWaiting=real&&!picked&&myZipQ.isPending;const scope=picked||(real&&myZipQ.data?"near":"overall");const setScope=setPicked;const [lbN,setLbN]=useState(15);
   const [areaId,setAreaId]=useState("usa");
   /* By area’s Choose-an-area page (RankAreaPicker): null while the board shows, else the area that page stands on. */const [pickId,setPickId]=useState(null);const picking=scope==="area"&&pickId!==null;
   const [radiusMi,setRadiusMi]=useState(120);
@@ -87,7 +87,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   // ── the real population (signed in) ──
   const version=(logs||[]).map(l=>(l._dbId||l.id||"")+(l.tickType||"")+(l.date||"")+((l.partnerIds||[]).length)).join("|");
   const radiusQ=radiusMi>=9000?500:radiusMi;
-  const lbQ=useLeaderboard({scope,areaId:scope==="area"?areaId:null,radiusMi:scope==="near"?radiusQ:null,enabled:real,version});
+  const lbQ=useLeaderboard({scope,areaId:scope==="area"?areaId:null,radiusMi:scope==="near"?radiusQ:null,enabled:real&&!scopeWaiting,version});
   const topQ=useTopClimbs({scope,areaId:scope==="area"?areaId:null,disc,radiusMi:scope==="near"?radiusQ:null,enabled:real&&board==="climbs",version});
   const areaPathQ=useAreaPath(real&&scope==="area"&&areaId?areaId:null);
   /* CRAG REGULAR (competitor review item 22, 2026-11-05): the most logged days under this area in the last 90, two at least — Strava's Local Legend. Signed-in only, the same people the boards rank. */
@@ -95,8 +95,6 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const lbRows=real?(lbQ.data||[]):[];
   /* The ✓ for real rows (0232/0306): the RPC returns no verified column, so it read as seed-only. Unknown reads as no ✓. */const lbVerQ=useVerifiedUsers(lbRows.filter(r=>!r.is_me).map(r=>r.user_id));
   const noOrigin=real&&scope==="near"&&lbRows.some(x=>x.no_origin);
-  /* No home zip and the climber did not pick Near me themselves: open on Overall instead of a board of one. */const _noZipDefault=noOrigin&&!scopeTouched;
-  useEffect(()=>{if(_noZipDefault)setScopeRaw("overall");},[_noZipDefault]);
   const rowToPP=row=>{const s=(row.stats&&row.stats.all)||{};const base=row.is_me?{...(meLive||ME),id:0}:{id:row.user_id,name:row.name||"",username:row.username||"",showName:!!row.show_name,avatar:row.avatar||"",disciplines:Array.isArray(row.disciplines)?row.disciplines:[]};
     return {...base,_real:!row.is_me,...(row.is_me?{}:{verified:!!(lbVerQ.data&&lbVerQ.data.has(row.user_id))}),_uid:row.user_id,location:row.dist_mi!=null?(uDistMi(row.dist_mi)+" away"):(row.is_me?(base.location||row.location||""):(row.location||"")),_home:row.location||"",routesLogged:s.logged||0,vertYr:s.vertYr||0,daysYr:s.daysYr||0,classics:s.classics||0,stats:{sends:s.sends||{},peaks:s.peaks||{life:0,yr:0},onsights:s.onsights||{}},_by:s.by||{},_pts:s.points||{},_osPts:s.onsightPts||{},_vouches:row.vouches||0,_contribs:row.contribs||0};};
   const ALL=real?lbRows.map(rowToPP).filter(pp=>(pp.id!==0||showOnRanks)&&!(blocked&&blocked.some(b=>b.id===pp._uid))):[...CLIMBERS,...(showOnRanks?[me]:[]),...(DEMO_FILLERS?FILLER_CLIMBERS:[])].filter(pp=>!(blocked&&blocked.some(b=>b.id===pp.id)));
@@ -191,9 +189,10 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   /* YOUR MATCH % WITH EACH CLIMBER (owner 2026-12-02: Ranks also finds partners). The same score and the same reads as a Find-partners card
      (realMatchPct): their partner columns, the objectives that still count, their listed areas, both climbers' reliability. Read for the
      board's top 100 at once; a row whose reads have not landed, or with too little shared info to score, prints no %. */
-  const _mIds=real?top.filter(pp=>pp._real).map(pp=>pp._uid):[];
+  /* One id set per SCOPE (every real climber the server returned), so changing the board or the type keeps each row's % instead of reading it all again. Past 200 the reads cap, so a big scope reads the board on screen. */
+  const _allIds=real?ALL.filter(pp=>pp._real).map(pp=>pp._uid):[];const _mIds=_allIds.length<=200?_allIds:top.filter(pp=>pp._real).map(pp=>pp._uid);
   const mRowsQ=usePartnerRowsByIds(_mIds),mObjQ=useMatchObjectivesOfUsers(_mIds),mAreaQ=usePartnerAreasOfUsers(_mIds),mRelQ=useReliabilityOf(_mIds,real),myRelQ=useReliabilityOf(real&&uid?[uid]:[],real);
-  const matchOf=pp=>{if(!pp._real||!mRowsQ.data||!mObjQ.data||mRelQ.isLoading||myRelQ.isLoading)return null;const row=mRowsQ.data[pp._uid];if(!row)return null;return realMatchPct(row,mObjQ.data[pp._uid],mAreaQ.data?mAreaQ.data[pp._uid]:undefined,lbVerQ.data?lbVerQ.data.has(pp._uid):undefined,mRelQ.data?mRelQ.data[pp._uid]:null,myRelQ.data&&uid?myRelQ.data[uid]:null);};
+  /* A failed reliability read scores with the neutral prior, as Find partners does, rather than holding every % back. */const relUnavailable=mRelQ.isError;const matchOf=pp=>{const id=pp._uid;if(!pp._real||!mRowsQ.data||!mObjQ.data||mObjQ.data[id]===undefined||!mAreaQ.data||mAreaQ.data[id]===undefined||myRelQ.isLoading)return null;/* Their reliability record: wait while it is being read (the list keeps the previous set meanwhile, so absent is not yet "none"). */if(!relUnavailable&&mRelQ.isFetching&&!(mRelQ.data&&mRelQ.data[id]))return null;const row=mRowsQ.data[id];if(!row)return null;return realMatchPct(row,mObjQ.data[pp._uid],mAreaQ.data?mAreaQ.data[pp._uid]:undefined,lbVerQ.data?lbVerQ.data.has(pp._uid):undefined,mRelQ.data?mRelQ.data[pp._uid]:null,myRelQ.data&&uid?myRelQ.data[uid]:null);};
   /* What the row prints under the name, and so what its accessible name says there too -- one expression, read twice. */
   const lbWhere=pp=>{const m=matchOf(pp);return [pp.location,m!=null?(m+"% match"):""].filter(Boolean).join(" · ");};
   const lbRow=(pp,i,last)=>{const isMe=pp.id===0;const n=isMe&&myRank!=null?myRank:rankAt(i);return <div key={pp.id} style={{display:"flex",alignItems:"center",gap:10,/* content-box: the row draws minHeight + padding + border, so 36+6+1 = 43px on the website, 42+14+1 = 57 on a phone */minHeight:wide?36:42,padding:wide?"3px 8px":"7px 8px",background:isMe?C.blueBg:(i%2?C.surface:"transparent"),boxShadow:isMe?`inset 0 0 0 1px ${C.blue}`:"none",borderBottom:last?"none":`1px solid ${C.borderLight}`}}>{/* NOT a button holding buttons (axe nested-interactive, WCAG 4.1.2; found 2026-11-18): the profile button, the points button and the Report button sit SIDE BY SIDE, so each is reachable and announced on its own. */}<button onClick={()=>onView&&onView(viewOf(pp))} aria-label={lbRowName("#"+n,pubName(pp),isMe,pp.verified,lbWhere(pp),disp(pp),cur.suffix)} style={{display:"flex",alignItems:"center",gap:10,flex:1,minWidth:0,alignSelf:"stretch",margin:0,padding:0,background:"transparent",border:"none",color:"inherit",font:"inherit",textAlign:"left",cursor:"pointer"}}><div style={{width:30,textAlign:"center",flexShrink:0,fontSize:14,fontWeight:800,color:rankColor(n),fontVariantNumeric:"tabular-nums"}}>{n}</div>{" "}<Av src={pp.avatar} size={32}/>{" "}<div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:600,overflowWrap:"anywhere",lineHeight:wide?1.25:undefined}}>{pubName(pp)}{isMe?<>{" "}<span style={{marginLeft:2,fontSize:12,fontWeight:700,color:C.blue,background:C.surface,border:`1px solid ${C.blueDim}`,borderRadius:5,padding:"1px 5px",verticalAlign:"middle"}}>YOU</span></>:pp.verified?<span style={{marginLeft:5,fontSize:12,color:C.green}}>✓</span>:null}</div>{" "}<div style={{fontSize:12,color:C.textMuted,overflowWrap:"anywhere",lineHeight:wide?1.25:undefined}}>{lbWhere(pp)}</div></div>{canBreak(pp)?null:<>{" "}<div style={{minWidth:60,textAlign:"right",flexShrink:0,fontSize:15,fontWeight:700,color:isMe?"#fff":C.blue,fontVariantNumeric:"tabular-nums"}}>{disp(pp)}</div></>}</button>{canBreak(pp)?<button onClick={()=>openBreak(pp)} aria-label={"How "+(isMe?"you got ":pubName(pp)+" got ")+disp(pp)+" "+cur.suffix} style={{minWidth:60,minHeight:36,textAlign:"right",flexShrink:0,fontSize:15,fontWeight:700,color:isMe?"#fff":C.blue,fontVariantNumeric:"tabular-nums",background:"transparent",border:"none",padding:0,cursor:"pointer"}}>{disp(pp)}</button>:null}</div>;};

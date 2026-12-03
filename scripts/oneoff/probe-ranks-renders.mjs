@@ -20,6 +20,15 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Leaderboards from ${JSON.stringify(path.join(ROOT, "lib/Leaderboards.jsx"))};
+import RankBreakdown from ${JSON.stringify(path.join(ROOT, "lib/RankBreakdown.jsx"))};
+import ReactDOM from "react-dom";
+export function renderSheet(target, seed) {
+  ReactDOM.createPortal = (el) => el;  // server render: draw the sheet in place
+  if (typeof globalThis.document === "undefined") globalThis.document = { body: null };
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  (seed || []).forEach(([k, v]) => qc.setQueryData(k, v));
+  return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: qc }, React.createElement(RankBreakdown, { target, onClose: () => {} })));
+}
 import { ME } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export const me = ME;
 export function render(props, seed) {
@@ -33,11 +42,15 @@ const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-ranks-")), "bund
 await build({ stdin: { contents: ENTRY, resolveDir: ROOT, loader: "js" }, bundle: true, format: "cjs",
   platform: "node", jsx: "automatic", loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" },
   outfile: out, logLevel: "error" });
-const { render: render0, me: ME } = require_(out);
+const { render: render0, me: ME, renderSheet } = require_(out);
 // The signed-in board opens on Near me (2026-12-02): every Overall seed is mirrored under the Near-me key (radius 120),
 // so a section written for Overall still reads its rows.
-const render = (props, seed) => render0(props, seed && seed.flatMap(([k, v]) => k[1] !== "overall" ? [[k, v]]
-  : [[k, v], [k[0] === "leaderboard" ? ["leaderboard", "near", k[2], 120, k[4]] : [k[0], "near", k[2], k[3], 120, k[5]], v]]));
+// The signed-in scope is derived from the climber's own zip (["my-zip", uid]); a seed that names none gets one, so the
+// board opens on Near me as it does for a climber with a home zip.
+const render = (props, seed) => { const s = seed && seed.flatMap(([k, v]) => k[1] !== "overall" ? [[k, v]]
+  : [[k, v], [k[0] === "leaderboard" ? ["leaderboard", "near", k[2], 120, k[4]] : [k[0], "near", k[2], k[3], 120, k[5]], v]]);
+  if (s && props.uid && !s.some(([k]) => k[0] === "my-zip")) s.push([["my-zip", props.uid], { zip: "98225" }]);
+  return render0(props, s); };
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 let failures = 0;
@@ -147,6 +160,12 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /Qorvath Plinz/.test(text(h)) ? ok("the signed-in board opens on Near me") : fail("the signed-in board did not read the Near me scope first");
   /aria-current="true"[^>]*>Near me</.test(h) ? ok("...and marks Near me as the scope") : fail("Near me is not the selected scope");
   /aria-current="true"[^>]*>Overall</.test(render({ ...base, rankBoard: "days", uid: null, useDb: false })) ? ok("signed out it opens on Overall") : fail("the signed-out board does not open on Overall");
+  // No home zip: straight to Overall, never a Near-me board of one first (review #4161).
+  const noZip = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["my-zip", "11111111-1111-1111-1111-111111111111"], null], ...nearOnly.map(([k]) => [["leaderboard", "overall", null, null, ""], ROWS])]);
+  /aria-current="true"[^>]*>Overall</.test(noZip) && !/no home zip code yet/.test(noZip) ? ok("a climber with no home zip opens straight on Overall") : fail("a climber with no home zip did not open on Overall");
+  // Zip not read yet: the board waits, it does not show a scope it may leave.
+  const waiting = text(render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["leaderboard", "near", null, 120, ""], ROWS], [["my-zip", "x"], null]]));
+  /Loading rankings/.test(waiting) && !/Qorvath/.test(waiting) ? ok("while the zip is unread the board says it is loading") : fail("the board drew a scope before knowing the zip");
   /value="active"|value="sendsLife"/.test(h + render({ ...base, rankDisc: "sport", rankBoard: "days", uid: "u", useDb: true }, seed)) ? fail("Logged or Total sends is still offered") : ok("Logged and Total sends are not offered");
 }
 // 8. A real row prints YOUR MATCH % with that climber (Find partners' realMatchPct), once its reads have landed.
@@ -162,6 +181,18 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /Bellingham · \d{2}% match/.test(h) ? ok(`a real row prints the match % ("${(h.match(/Bellingham · \d{2}% match/) || [""])[0]}")`) : fail("a real row with every read landed prints no match %");
   const h0 = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, seed));
   /% match/.test(h0) ? fail("a row prints a match % before its reads have landed") : ok("no match % while the reads are pending");
+}
+// 9. The Send points sheet (0557): backed climbs score and add up to the total; unbacked sends are LISTED under
+//    "Not counted here" with their backing named, so a climber sees which climbs did not count and why.
+{
+  const L = (id, name, tier, sp) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-20", tick_type: "Redpoint", tier, disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-20", peak_key: null });
+  const rowsB = [L("a1", "Backed Arete", "confirmed", 43), L("a2", "Gps Groove", "gps", 36.35), L("a3", "Photo Flake", "photo", 0), L("a4", "Solo Slab", "self", 0)];
+  let h; try { h = text(renderSheet({ userId: "u1", areaId: null, version: "", board: "points", disc: "all", name: "Ada", isMe: true, label: "Send points", total: "79", fmt: "79 pts" }, [[["rank_breakdown", "u1", null, ""], rowsB]])); }
+  catch (e) { fail("the Send points sheet threw: " + e.message.split("\n")[0]); h = ""; }
+  /Backed Arete/.test(h) && /Gps Groove/.test(h) && /GPS recorded · ×1/.test(h) ? ok("the sheet lists the partner-confirmed and GPS climbs, each ×1") : fail("the backed climbs are missing from the sheet");
+  /Not counted here/.test(h) && /Photo Flake/.test(h) && /Solo Slab/.test(h) && /Photo only · not counted here/.test(h) && /Self-logged · not counted here/.test(h) ? ok("unbacked sends are listed under Not counted here, with their backing named") : fail("the unbacked sends are not listed under Not counted here");
+  const totalAt = h.indexOf("Total"), notAt = h.indexOf("Not counted here");
+  totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
 process.exit(failures ? 1 : 0);
