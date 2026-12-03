@@ -1,0 +1,70 @@
+ALREADY wa_glacier_peak_frostbite_ridge approach
+ALREADY wa_glacier_peak_frostbite_ridge descent_text
+ALREADY wa_glacier_peak_frostbite_ridge pitch_detail
+ALREADY wa_glacier_peak_frostbite_ridge rappel_detail
+ALREADY wa_glacier_peak_frostbite_ridge approach_variants
+ALREADY wa_glacier_peak_sitkum_glacier beta
+ALREADY wa_glacier_peak_sitkum_glacier pitch_detail
+GONE wa_glacier_view_temple beta: no copied clause left in the live string
+ALREADY wa_glacier_view_temple beta
+ALREADY wa_glacier_view_temple pro_tips
+ALREADY wa_goat_mountain_south_ridge approach_logistics
+ALREADY wa_golden_age detailed_rack
+ALREADY wa_golden_age descent_text
+ALREADY wa_golden_age pitch_detail
+ALREADY wa_golden_horn_east_face beta
+ALREADY wa_golden_horn_north_face waypoints
+ALREADY wa_golden_horn_southwest_route waypoints
+ALREADY wa_goode_mountain_megalodon_ridge itinerary
+ALREADY wa_goode_mountain_megalodon_ridge approach_variants
+ALREADY wa_goode_mountain_northeast_face rappel_detail
+ALREADY wa_mount_goode_northeast_buttress rappel_detail
+ALREADY wa_gorillas_direct detailed_rack
+ALREADY wa_king_kong_gorillas_direct_direct detailed_rack
+ALREADY wa_gothic_peak_standard waypoints
+ALREADY wa_gothic_peak_standard approach
+ALREADY wa_gothic_peak_standard approach_variants
+ALREADY wa_gothic_peak_standard climbing_route
+ALREADY wa_gray_wolf_ridge_se_slopes approach_variants
+ALREADY wa_grotto_mountain_e_route waypoints
+ALREADY wa_gunrunner waypoints
+ALREADY wa_gunrunner approach_variants
+ALREADY wa_gunsight_peak_standard overview
+ALREADY wa_gunsight_peak_standard pro_tips
+ALREADY wa_gunsight_peak_standard approach_variants
+ALREADY wa_guye_peak_improbable_traverse approach_variants
+GONE wa_guye_peak_r1 beta: no copied clause left in the live string
+ALREADY wa_guye_peak_r1 beta
+ALREADY wa_guye_peak_r1 timing
+ALREADY wa_guye_peak_r1 itinerary
+GONE wa_guye_peak_r2 beta: no copied clause left in the live string
+ALREADY wa_guye_peak_r2 beta
+ALREADY wa_guye_peak_r2 approach
+ALREADY wa_guye_peak_r2 bail
+ALREADY wa_guye_peak_r2 pitch_detail
+ALREADY wa_guye_peak_r2 approach_variants
+ALREADY wa_guye_peak_southeast_gully hazards
+ALREADY wa_guye_peak_southeast_gully overview
+ALREADY wa_guye_peak_southeast_gully descent_text
+REFUSED wa_guye_peak_southeast_gully itinerary: no string at this path any more
+ALREADY wa_guye_peak_southeast_gully approach_variants
+GONE wa_hadley_peak_skyline_divide approach: no copied clause left in the live string
+ALREADY wa_hadley_peak_skyline_divide approach
+ALREADY wa_hadley_peak_skyline_divide road
+GONE wa_hadley_peak_skyline_divide approach_logistics.trailheadDirection: no copied clause left in the live string
+ALREADY wa_hadley_peak_skyline_divide approach_logistics
+GONE wa_hagan_mountain_south waypoints[3].directions: no copied clause left in the live string
+REFUSED wa_hagan_mountain_south waypoints[7].directions: no string at this path any more
+GONE wa_hagan_mountain_south approach: no copied clause left in the live string
+ALREADY wa_hagan_mountain_south approach
+ALREADY wa_hagan_mountain_south seasonal_hazards
+ALREADY wa_hagan_mountain_south approach_variants
+ALREADY wa_hagan_mountain_south climbing_route
+ALREADY wa_half_moon_southwest_slopes beta
+ALREADY wa_helmet_butte_standard_route beta
+ALREADY wa_helmet_butte_standard_route approach_logistics
+REFUSED wa_hibox_mountain_standard waypoints[1].directions: no string at this path any more
+ALREADY wa_hibox_mountain_standard approach
+ALREADY wa_hibox_mountain_standard descent_text
+
+WRITTEN and re-read: 58 columns ok, 3 refused, 0 drifted strings spliced, 7 already gone, 79 splices

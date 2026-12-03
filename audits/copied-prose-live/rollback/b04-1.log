@@ -1,0 +1,65 @@
+ALREADY wa_chimney_peak_standard approach_logistics
+ALREADY wa_chimney_peak_the_chimney waypoints
+ALREADY wa_chimney_peak_the_chimney approach
+ALREADY wa_chimney_rock_east_face_direct approach_variants
+GONE wa_chimney_rock_west_face beta: no copied clause left in the live string
+ALREADY wa_chimney_rock_west_face beta
+ALREADY wa_chimney_rock_west_face waypoints
+ALREADY wa_chimney_rock_west_face pitch_detail
+ALREADY wa_chimney_rock_west_face itinerary
+ALREADY wa_chiwawa_mountain_southwest beta
+ALREADY wa_chockstone_route corrections
+ALREADY wa_chockstone_route approach_variants
+ALREADY wa_cinderella_peak_scramble approach
+ALREADY wa_clark_mountain_west_ridge approach_variants
+ALREADY wa_classic_route_3 waypoints
+ALREADY wa_clean_break pitch_detail
+ALREADY wa_cloudy_peak_southwest_slopes waypoints
+ALREADY wa_cobbles_101 pitch_detail
+ALREADY wa_colchuck_balanced_rock_col_east_lake_side_approch waypoints
+ALREADY wa_colchuck_balanced_rock_col_east_lake_side_approch timing
+ALREADY wa_colchuck_balanced_rock_col_east_lake_side_approch itinerary
+ALREADY wa_colchuck_balanced_rock_west_face approach_variants
+ALREADY wa_colchuck_peak_colchuck_glacier beta
+GONE wa_colchuck_peak_colchuck_glacier waypoints[3].note: no copied clause left in the live string
+GONE wa_colchuck_peak_colchuck_glacier waypoints[3].directions: no copied clause left in the live string
+ALREADY wa_colchuck_peak_colchuck_glacier waypoints
+ALREADY wa_colchuck_peak_colchuck_glacier approach_variants
+ALREADY wa_colchuck_peak_holsten_hilden beta
+GONE wa_colchuck_peak_holsten_hilden pitch_detail[1].notes: no copied clause left in the live string
+GONE wa_colchuck_peak_holsten_hilden pitch_detail[5].notes: no copied clause left in the live string
+ALREADY wa_colchuck_peak_holsten_hilden pitch_detail
+ALREADY wa_colchuck_peak_holsten_hilden approach_variants
+ALREADY wa_colchuck_peak_north_buttress_couloir overview
+GONE wa_colchuck_peak_north_buttress_couloir beta: no copied clause left in the live string
+ALREADY wa_colchuck_peak_north_buttress_couloir beta
+ALREADY wa_colchuck_peak_north_buttress_couloir pitch_detail
+ALREADY wa_colchuck_peak_north_buttress_couloir approach_variants
+GONE wa_colchuck_peak_northeast_couloir beta: no copied clause left in the live string
+ALREADY wa_colchuck_peak_northeast_couloir beta
+ALREADY wa_colchuck_peak_northeast_couloir watch_out
+ALREADY wa_colchuck_peak_northeast_couloir approach
+ALREADY wa_colfax_peak_cosley_houston overview
+ALREADY wa_colfax_peak_cosley_houston beta
+ALREADY wa_colfax_peak_fords_theatre approach_variants
+ALREADY wa_colfax_peak_kimchi_suicide_volcano beta
+ALREADY wa_colfax_peak_kimchi_suicide_volcano approach_variants
+ALREADY wa_colfax_peak_polish_route beta
+ALREADY wa_colfax_peak_polish_route pitch_detail
+ALREADY wa_complete_south_buttress waypoints
+ALREADY wa_concerto_in_c_for_drill_and_hammer pitch_detail
+GONE wa_concord_tower_north_face road.driveNote: no copied clause left in the live string
+ALREADY wa_concord_tower_north_face road
+ALREADY wa_south_face_3 road
+ALREADY wa_concord_tower_north_face rappel_detail
+ALREADY wa_copper_peak_south_route itinerary
+REFUSED wa_corteo_peak_southwest_ridge waypoints[8].directions: no string at this path any more
+ALREADY wa_corteo_peak_southwest_ridge approach
+ALREADY wa_corteo_peak_southwest_ridge descent_text
+ALREADY wa_corteo_peak_southwest_ridge approach_variants
+ALREADY wa_corteo_peak_southwest_ridge climbing_route
+ALREADY wa_cosho_peak_scramble waypoints
+ALREADY wa_cosho_peak_scramble approach
+ALREADY wa_cosho_peak_scramble approach_variants
+
+WRITTEN and re-read: 54 columns ok, 1 refused, 0 drifted strings spliced, 8 already gone, 74 splices

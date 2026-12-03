@@ -1,0 +1,72 @@
+ALREADY wa_mcgregor_mountain_scramble beta
+ALREADY wa_mcgregor_mountain_scramble access
+ALREADY wa_mcmillan_spire_west_southwest_ridge access
+ALREADY wa_mcmillan_spire_west_west_ridge beta
+ALREADY wa_mcmillan_spire_west_west_ridge waypoints
+ALREADY wa_mcmillan_spire_west_west_ridge pro_tips
+ALREADY wa_mcmillan_spire_west_west_ridge pitch_detail
+ALREADY wa_mcmillan_spire_west_west_ridge access
+ALREADY wa_northwest_ridge access
+ALREADY wa_sharkfin_tower_southeast_ridge access
+ALREADY wa_mesahchie_peak_west_ridge approach
+ALREADY wa_mesahchie_peak_west_ridge approach_variants
+ALREADY wa_mesahchie_peak_west_ridge climbing_route
+ALREADY wa_mile_high_club approach
+GONE wa_mile_high_club descent_text: no copied clause left in the live string
+ALREADY wa_mile_high_club descent_text
+ALREADY wa_mile_high_club pitch_detail
+ALREADY wa_mile_high_club corrections
+GONE wa_mile_high_club rappel_detail[4].station: no copied clause left in the live string
+GONE wa_mile_high_club rappel_detail[7].station: no copied clause left in the live string
+ALREADY wa_mile_high_club rappel_detail
+ALREADY wa_mile_high_club approach_variants
+ALREADY wa_milk_n_honey waypoints
+ALREADY wa_miracle_ramps overview
+ALREADY wa_miracle_ramps detailed_rack
+ALREADY wa_mix_up_peak_east_face overview
+GONE wa_mix_up_peak_east_face descent_text: no copied clause left in the live string
+ALREADY wa_mix_up_peak_east_face descent_text
+ALREADY wa_mix_up_peak_east_face itinerary
+GONE wa_mix_up_peak_east_face rappel_detail[0].station: no copied clause left in the live string
+GONE wa_mix_up_peak_east_face rappel_detail[1].notes: no copied clause left in the live string
+GONE wa_mix_up_peak_east_face rappel_detail[2].station: no copied clause left in the live string
+ALREADY wa_mix_up_peak_east_face rappel_detail
+ALREADY wa_mix_up_peak_east_face approach_variants
+ALREADY wa_mojo_rising pitch_detail
+ALREADY wa_monte_cristo_peak_scramble bivy
+ALREADY wa_monument_peak_pasayten_scramble overview
+ALREADY wa_morning_star_peak_standard waypoints
+ALREADY wa_morning_star_peak_standard approach
+ALREADY wa_morning_star_peak_standard pitch_detail
+ALREADY wa_morning_star_peak_standard climbing_route
+ALREADY wa_mount_adams_adams_glacier beta
+ALREADY wa_mount_adams_lava_glacier_headwall beta
+ALREADY wa_mount_adams_lyman_glacier beta
+REFUSED wa_mount_adams_lyman_glacier waypoints[1].directions: no string at this path any more
+ALREADY wa_mount_adams_lyman_glacier approach
+ALREADY wa_mount_adams_lyman_glacier approach_variants
+ALREADY wa_mount_adams_mazama_glacier_headwall beta
+GONE wa_mount_adams_north_ridge waypoints[3].directions: no copied clause left in the live string
+ALREADY wa_mount_adams_north_ridge waypoints
+ALREADY wa_mount_adams_north_ridge pitch_detail
+ALREADY wa_mount_adams_south_climb approach_logistics
+ALREADY wa_mount_adams_south_climb bivy
+ALREADY wa_mount_ann_scramble waypoints
+ALREADY wa_mount_ann_scramble approach_variants
+ALREADY wa_mount_appleton_standard approach_logistics
+ALREADY wa_mount_arriva_scramble hazards
+ALREADY wa_mount_arriva_scramble waypoints
+ALREADY wa_mount_arriva_scramble bivy
+ALREADY wa_mount_baker_boulder_glacier gear
+ALREADY wa_mount_baker_boulder_glacier pitch_detail
+ALREADY wa_mount_baker_boulder_glacier access
+ALREADY wa_mount_baker_boulder_park_cleaver access
+ALREADY wa_mount_baker_cockscomb_ridge access
+ALREADY wa_mount_baker_coleman_deming access
+ALREADY wa_mount_baker_coleman_headwall access
+ALREADY wa_mount_baker_north_ridge access
+ALREADY wa_mount_baker_cockscomb_ridge overview
+ALREADY wa_mount_baker_coleman_headwall overview
+ALREADY wa_mount_baker_coleman_headwall timing
+
+WRITTEN and re-read: 61 columns ok, 1 refused, 0 drifted strings spliced, 8 already gone, 82 splices
