@@ -63,7 +63,7 @@ export * from ${JSON.stringify(path.join(ROOT, "lib", "alpineConditions.js"))};
 export { flagText, forecastPoint, KIND_LABEL } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { planTimes } from ${JSON.stringify(path.join(ROOT, "lib", "planTimes.js"))};
 export { CRAG_SCORE_DISCIPLINES, monthlyClimate } from ${JSON.stringify(path.join(ROOT, "lib", "conditionsScore.js"))};
-export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, capSnowToWater, snowCapRatio, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
+export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, capSnowToWater, snowCapRatio, zoneLocalTimes, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
 export { clockOf } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { __set_UNITS, tickTypesFor, NONCOMPLETION_TICKS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export { inGeometry, zoneFor, avyReading, DANGER_NAME } from ${JSON.stringify(path.join(ROOT, "lib", "avalanche.js"))};
@@ -595,6 +595,12 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     const far = flSp([null, null, 2300, 6900, null, null], 12662), near = flSp([null, null, 6000, 10000, null, null], 12662);
     eq("a freezing-level split with both ends 3,000 ft or more below the top is not counted; one near the top still is", [!!far && (far.fl != null), !!far && far.over.includes("fl"), !!near && near.over.includes("fl")], [true, false, true]);
   }
+  eq("an alpine route graded only by class is read as a walk-up: scramble, snow (couloir / snow in season), glacier where one is reviewed; a 5.x alpine route stays alpine rock (audit 2026-12-02, Borah SW Ridge)",
+    [A.condKind({ discipline: "alpine", grade: "3rd", name: "Southwest Ridge" }, null), A.condKind({ discipline: "alpine", grade: "4th", name: "North Couloir" }, null), A.condKind({ discipline: "alpine", grade: "3rd", name: "East Face" }, { snowInSeason: "yes" }), A.condKind({ discipline: "alpine", grade: "3rd", name: "Lyell Glacier" }, { glacierTravel: "yes" }), A.condKind({ discipline: "alpine", grade: "5.6", name: "East Ridge" }, null)],
+    ["scramble", "snow", "snow", "glacier", "alpinerock"]);
+  eq("the panel's hour labels follow the point's real clock across a clock change (Open-Meteo labels every hour at the offset in force when asked; 2026-11-01 in Washington)",
+    A.zoneLocalTimes({ timezone: "America/Los_Angeles", utc_offset_seconds: -28800, hourly: { time: ["2026-10-31T23:00", "2026-11-01T00:00", "2026-11-01T01:00", "2026-11-01T02:00"] } }).hourly.time,
+    ["2026-11-01T00:00", "2026-11-01T01:00", "2026-11-01T01:00", "2026-11-01T02:00"]);
   const tied = A.modelMiddle(A.modelDays(six([20, null, 20, 20, 20, 20], [0, 0, 0, 0, 0, 0]), "2026-01-15"));
   eq("...and a model is dimmed only when it lies OUTSIDE the middle: six dry models, or five equal gusts, dim none (review 2026-12-02)", [tied.rain.out, tied.gust.out], [[], []]);
   {
@@ -985,7 +991,7 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   const shifted = A.shiftToHeight({ elevation: 3500, hourly: { time: [0], temperature_2m: [20], apparent_temperature: [10], freezing_level_height: [6000] } }, hrR, 14410);
   eq("...every temperature series moves, the freezing level does not, and `elevation` says the summit's height", [Math.round(shifted.hourly.temperature_2m[0] * 10) / 10, Math.round(shifted.hourly.apparent_temperature[0] * 10) / 10, shifted.hourly.freezing_level_height[0], Math.round(shifted.elevation)], [9.6, -0.4, 6000, 4392]);
   const fcSrc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
-  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,2600}then\(blendModels\)\.then\(function \(om\) \{ return side\.then\(function \(s\) \{ if \(!s\.ok && om\) om\.partial = true; atTrueHeight\(om, s\.j\); return frozenToSnow\(capSnowToWater\(shiftToHeight\(om, hr, w\.elev\)\), hr\); \}\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,2600}atTrueHeight\(j, s\.j\);\s*shiftToHeight\(j, hr, elevFt\);\s*capSnowToWater\(j\);\s*frozenToSnow\(j, hr\);/.test(fcSrc)], [true, true]);
+  eq("both forecast reads ask at heightRead's height and shift after the blend", [/export function fetchForecastRaw[\s\S]{0,700}const hr = heightRead\(w\.elev\)[\s\S]{0,2600}then\(blendModels\)\.then\(function \(om\) \{ return side\.then\(function \(s\) \{ if \(!s\.ok && om\) om\.partial = true; atTrueHeight\(om, s\.j\); return zoneLocalTimes\(frozenToSnow\(capSnowToWater\(shiftToHeight\(om, hr, w\.elev\)\), hr\)\); \}\); \}\)/.test(fcSrc), /export function fetchAlpineForecast[\s\S]{0,200}const hr = heightRead\(elevFt\)[\s\S]{0,2600}atTrueHeight\(j, s\.j\);\s*shiftToHeight\(j, hr, elevFt\);\s*capSnowToWater\(j\);\s*frozenToSnow\(j, hr\);/.test(fcSrc)], [true, true]);
   {
     // EVERYTHING BUT TEMPERATURE AT THE SUMMIT'S OWN HEIGHT (review 2026-12-02: Denali's 10 m gust read 71 mph at 3,500 m, 17 at its own height).
     const u = "https://x/v1/forecast?latitude=1&longitude=2&elevation=3500&hourly=temperature_2m,wind_gusts_10m,snowfall,freezing_level_height&daily=sunrise,sunset&past_days=14";

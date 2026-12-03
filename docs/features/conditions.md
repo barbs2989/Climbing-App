@@ -99,6 +99,12 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
     - The 1-star "Sandstone still wet" cap applies to Red River Gorge and the New, whose sandstone is hard and quartz-cemented. Changing it would split sandstone by region, which is the owner's call.
     - Borah SW Ridge is stored as "alpine 3rd".
     - Free-air wind and wind chill run harsher than NWS on Colorado 14ers. The arithmetic matched an independent pressure-level read.
+- **Follow-ups (2026-12-02, "do all that you recommend").**
+  - **Panel hour labels:** Open-Meteo labels every hour at the offset in force when it is asked. On 2026-11-01 in Washington, "00:00" was really 1 AM PDT. `zoneLocalTimes` rewrites the panel's hour labels on the point's real clock, so the days after a clock change are no longer an hour off.
+  - **MET Norway on Today:** its "differs" line compares this forecast at the SAME local hours MET covers (`omMid`). MET starts now and turns 6-hourly, and Today's comparison had set a part day against a whole day.
+  - **Snow labels:** an hour box or day part whose snowfall reaches 0.05 in says Snow and its depth, not Rain.
+  - **Class-only alpine routes:** an alpine route graded only by class (262 rows, none with 5.x, AI or WI) reads as a walk-up in `condKind`. It gets the glacier card where a glacier is reviewed, the snow card for a couloir or snow in season, else the scramble card. Their stored discipline is unchanged.
+  - **Data:** Borah's Southwest Ridge (`id_southwest_ridge`) is now `scrambling`.
 Earlier: #2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, fitted to CragReport. Full history is in the PRs and the commit log for the files above.
 
 ## 8. Known gaps / open decisions
