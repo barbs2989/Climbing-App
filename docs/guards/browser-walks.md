@@ -138,6 +138,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `.github/workflows/render-guards.yml` (~5m35s). It stays **out of `deploy.yml`** and
   out of `npm run build` — browser automation is too slow and flaky to sit in front of
   a production deploy, and a flake must not read as "the build is broken".
+  - **Since the seed examples went (#4089, 2026-11-27) its guest has nothing** — no friends,
+    groups, climbs or objectives — so what it walks are EMPTY STATES. A landmark or floor that
+    only a populated account can meet is wrong here, not a regression: on 2026-12-02 it failed nine
+    ways (on main and, via the Live site check, on production) with every screen correct. Landmarks
+    may now be a RegExp, tested line by line (a Set never `has` a RegExp, so the one regex landmark
+    had failed on every run, printing as `{}`); Friends and Profile · Activity accept their empty
+    state's line or the populated section. `screen-counts.mjs` reads a screen's empty-state line
+    ("Nothing here yet", "No friends yet") as a 0 via a read's `zero`, only when the number is
+    absent — checked on CI's snapshot: still unmeasured without the line, still a disagreement at
+    0 vs 2. A data-only section (PEOPLE YOU'VE CLIMBED WITH, the Year in Climbing banner) needs a
+    walk of a real account with data to be proved again.
   - It was hand-run only until 2026-08-09, for a reason that no longer holds: it was too
     flaky to gate on. Both causes are fixed rather than tolerated — #464 made it claim a
     genuinely free port instead of adopting whatever answered 5190 (it had reported a
