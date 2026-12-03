@@ -1,0 +1,25 @@
+{
+  "nc_reggae_wall": {
+    "_expect": {
+      "name": "Reggae Wall",
+      "region": "North Carolina"
+    },
+    "blurb": "Reggae Wall is a crag in Linville Gorge, near Linville Falls. It has seven roped routes graded from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121275561/reggae-wall",
+        "https://www.mountainproject.com/area/105873285/linville-gorge"
+      ]
+    }
+  },
+  "_skipped": {
+    "nc_rawlhide_wall": "under Crowders Mountain (NC state park asks climbers to register)",
+    "nc_carnivore_club_area": "under Hanging Rock SP (state park registration)",
+    "nc_xxx_boulder": "under Hanging Rock SP (state park registration)",
+    "nc_proper_modulation_boulder": "under Hanging Rock SP (state park registration)",
+    "nc_plafond_boulder": "under Hanging Rock SP (state park registration)",
+    "nc_kennel_the": "Rumbling Bald cliff wall in the seasonal raptor-closure zone; cannot show it is outside",
+    "nc_main_wall": "Hawksbill cliff: Hawksbill has had peregrine closures; cannot show it is outside"
+  },
+  "_conflicts": {}
+}
