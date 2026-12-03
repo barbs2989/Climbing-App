@@ -18,7 +18,7 @@ import PitchConsensus from "./PitchConsensus.tsx";
 import CardHead from "./CardHead.tsx";
 import PitchPhotos from "./PitchPhotos.tsx";
 import PitchComments from "./PitchComments.tsx";
-import type { PitchCommentsProps, PitchComment } from "./PitchComments.tsx";
+import type { PitchCommentsProps, PitchComment, ThreadApi } from "./PitchComments.tsx";
 import type { PhotoRowItem } from "./PhotoRow.tsx";
 
 /** One row of the breakdown, as lib/breakdownRows.js builds it from a `pitch_detail` entry. */
@@ -61,6 +61,8 @@ export interface RouteBreakdownProps {
   comments?: PitchComment[] | null;
   commentsUnavailable?: boolean;
   onCommentAdd?: PitchCommentsProps["onAdd"];
+  /** Reply, edit, delete, react, report and block on a pitch's thread (the route page's commentApi). */
+  threadApi?: Partial<ThreadApi> | null;
   dbPhotos?: PitchTaggedPhoto[] | null;
   /** Uploads photos for the pitch labelled `n`; without it signed-out climbers are told to sign in. */
   onAddPitchPhoto?: ((files: File[], n: string | number) => unknown) | null;
@@ -94,7 +96,7 @@ function stageRowName(r: BreakdownRow){
    The upload is a route photo tagged with the pitch's label (contributions value.pitch), so the route's Photos tab still
    lists it with the rest. Signed out there is no upload, and the box says so rather than offering a button that does nothing.
    Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
+export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
   const [open,setOpen]=useState<number|null>(null);
   const photosOf=function(r: BreakdownRow){return (dbPhotos||[]).filter(function(p){return p._pitch!=null&&String(p._pitch)===String(r._n);});};
   const {rows,pitchCount,stageCount}=breakdownRows(route) as {rows: BreakdownRow[]; pitchCount: number; stageCount: number};
@@ -193,7 +195,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
               {stageTiles.length?<div style={{marginTop:2,paddingTop:9,borderTop:"1px solid "+C.borderLight,display:"grid",gridTemplateColumns:isPitch?"repeat(2,1fr)":"repeat(3,1fr)",gap:8,marginBottom:isPitch?9:0}}>
                 {stageTiles.map(function(s){return <div key={s[0]} style={{borderLeft:"1px solid "+C.border,padding:"2px 0 2px 10px",minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:s[2],overflowWrap:"anywhere"}}>{s[1]}</div><div style={{fontSize:11,color:C.textMuted,marginTop:2,lineHeight:1.3}}>{s[0]}</div></div>;})}
               </div>:null}
-              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}/>}
+              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/>}
             </div>:null}
           </div>
         </div>;})}
