@@ -1,0 +1,20 @@
+{
+ "ny_mothership_the": {
+  "_expect": {"name": "Mothership, The", "region": "New York"},
+  "blurb": "The Mothership is a bouldering spot near Saranac Lake. It has nine problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118845704/the-mothership", "https://www.mountainproject.com/area/118845507/fourth-set"]}
+ },
+ "ny_cracked_egg_boulder": {
+  "_expect": {"name": "Cracked Egg Boulder", "region": "New York"},
+  "blurb": "Cracked Egg Boulder is a bouldering spot near Caroga Lake. It has nine problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122821972/cracked-egg-boulder", "https://www.mountainproject.com/area/122813400/summit-boulders"]}
+ },
+ "_skipped": {
+  "ny_d_breakfast_wall": "under Peterskill (Gunks), which needs a climbing permit/registration",
+  "ny_traverse_wall": "city park boulders (Fort Tryon Park) and own page is a stub (Need Description)",
+  "ny_arch_rock": "Central Park; page carries an access note about climbing on the man-made arch",
+  "ny_dark_block": "Thacher: yearly waiver and permit plus logbook required, private land abuts the climbing zone",
+  "ny_mossy_corner": "Thacher (Hailes Cave South): waiver/permit required",
+  "ny_baker_mountain": "approach drives and crosses railroad tracks; page lists 8 climbs vs input 9"
+ }
+}

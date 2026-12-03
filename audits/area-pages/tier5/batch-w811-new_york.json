@@ -1,0 +1,21 @@
+{
+ "ny_lower_wawarsing_boulder": {
+  "_expect": {"name": "Lower Wawarsing Boulder", "region": "New York"},
+  "blurb": "Lower Wawarsing Boulder is a bouldering spot near New Paltz. It has nine problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106552381/lower-wawarsing-boulder", "https://www.mountainproject.com/area/106552378/wawarsing-parking-lot-boulders"]}
+ },
+ "ny_west_canada_cliff": {
+  "_expect": {"name": "West Canada Cliff", "region": "New York"},
+  "blurb": "West Canada Cliff is an ice crag near Hoffmeister. Its ice routes are graded from WI3 to WI5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112484943/west-canada-cliff", "https://www.mountainproject.com/area/112488309/the-southern-region"]}
+ },
+ "_skipped": {
+  "ny_swamp_boulder": "Powerlinez requires a signed waiver to climb (parent page)",
+  "ny_whetstone_wall": "Powerlinez requires a signed waiver to climb (parent page)",
+  "ny_m_crevice_right_and_psycho_wall": "Peterskill (Minnewaska) needs a climbing permit/registration",
+  "ny_desert_shield_area": "Shelving Rock page carries an unnamed peregrine closure on 'some walls'; cannot confirm this crag is open",
+  "ny_high_bridge_park": "catch-all NYC park page of five sub-areas; page count (8) differs from input (9)",
+  "ny_main_wall_3": "Antlion Cliff requires a signed waiver and parking registration"
+ },
+ "_conflicts": {}
+}

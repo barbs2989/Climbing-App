@@ -1,0 +1,24 @@
+{
+ "ny_viewpoint_slab": {
+  "_expect": {"name": "Viewpoint Slab", "region": "New York"},
+  "blurb": "Viewpoint Slab is a crag near Johnsburg. It has nine roped routes graded from 5.5 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106530054/viewpoint-slab", "https://www.mountainproject.com/area/106172924/crane-mountain"]}
+ },
+ "ny_sky_high_wall": {
+  "_expect": {"name": "Sky High Wall", "region": "New York"},
+  "blurb": "Sky High Wall is a crag near Johnsburg. It has nine roped routes graded from 5.4 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107940791/sky-high-wall", "https://www.mountainproject.com/area/107940715/sky-high"]}
+ },
+ "ny_middle_east_boulder": {
+  "_expect": {"name": "Middle East Boulder", "region": "New York"},
+  "blurb": "Middle East Boulder is a bouldering spot near Pierrepont. It has nine problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114540013/middle-east-boulder", "https://www.mountainproject.com/area/114539527/near-east", "https://www.mountainproject.com/area/111962674/glenmeal"]}
+ },
+ "_skipped": {
+  "ny_p_little_havana": "Peterskill: climbing permit/registration required",
+  "ny_g_enterprise_wall": "Peterskill: climbing permit/registration required",
+  "ny_lower_washbowl_cliffs": "Adirondacks parent page names the Washbowl Cliffs in a seasonal peregrine closure",
+  "ny_3_jumble_n_tumble": "Powerlinez parent requires a waiver to climb",
+  "ny_dojo_left": "Powerlinez parent requires a waiver to climb (also near-stub page)"
+ }
+}
