@@ -78,6 +78,14 @@ const EXEMPT = [
     match: (style, file) => /TrailDrawMap\.jsx$/.test(file) && /zIndex:\s*10000(?!\d)/.test(style),
   },
   {
+    key: "waypoint-picker",
+    // WaypointMapPicker's full-screen branch (src/components/WaypointMapPicker.tsx, owner 2026-12-02: "one map kit
+    // everywhere"): a pin is put down BY EYE on a ledge or a junction, so it gets the route map's whole screen. It sits
+    // at 100001 because the edit sheets it opens from are 100000 overlays.
+    why: "the waypoint picker is a MAP -- spatial content, full-bleed like the route map and the trail drawer",
+    match: (style, file) => /WaypointMapPicker\.tsx$/.test(file) && /zIndex:\s*100001(?!\d)/.test(style),
+  },
+  {
     key: "menu-wide",
     // The Menu's WIDE branch only (≥1024px, where the desktop shell is no longer a 520px column).
     // The owner asked for the Menu to fill the screen (2026-10-21); it had been a 440px drawer.

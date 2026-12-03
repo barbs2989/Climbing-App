@@ -11,11 +11,14 @@ fs.mkdirSync(`${D}/rollback`, { recursive: true });
 const done = new Set(fs.existsSync(DONE) ? fs.readFileSync(DONE, "utf8").split(/\s+/).filter(Boolean) : []);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function healthy() {
+  // the shared database gate (~/dev/db-throttle): exit 1 means the box or the database is under strain
+  const gate = `${process.env.HOME}/dev/db-throttle/dbslot.mjs`;
+  if (fs.existsSync(gate) && spawnSync("node", [gate, "check"]).status === 1) return false;
   const t = Date.now();
   try { const r = await fetch(`${SUPABASE_URL}/rest/v1/routes?select=id&id=eq.wa_liberty_crack_free`, { headers: headers(anonKey()), signal: AbortSignal.timeout(10000) }); return r.ok && Date.now() - t < 10000; }
   catch { return false; }
 }
-const WAITS = [120, 300, 600];
+const WAITS = [600, 600, 600];
 for (const b of process.argv.slice(2)) {
   if (done.has(b)) { console.log(`${b}: already applied`); continue; }
   // a stop mid-batch (the database stopped answering) is resumed, not retried fast: wait 10 min, re-probe,
