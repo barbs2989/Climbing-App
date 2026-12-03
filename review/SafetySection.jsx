@@ -43,7 +43,7 @@ const Err = ({ e, what }) => e ? <div role="alert" style={{ color: C.red, fontSi
 function useAct() {
   const [busy, setBusy] = useState(null), [msg, setMsg] = useState(null);
   const act = async (key, fn, ok) => { setBusy(key); setMsg(null); try { await fn(); setMsg({ ok: true, text: ok }); return true; } catch (e) { setMsg({ ok: false, text: (e && e.message) || "That did not go through." }); return false; } finally { setBusy(null); } };
-  const Msg = () => msg ? <div role={msg.ok ? "status" : "alert"} style={{ background: msg.ok ? C.greenBg : C.redBg, color: msg.ok ? C.green : C.red, border: "1px solid " + (msg.ok ? C.greenDim : C.red), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, margin: "8px 0" }}>{msg.text}</div> : null;
+  const Msg = () => msg ? <div role={msg.ok ? "status" : "alert"} style={{ background: msg.ok ? C.greenBg : C.redBg, color: msg.ok ? C.green : C.red, border: "1px solid " + (msg.ok ? C.greenDim : C.red), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, margin: "8px 0" }}>{msg.text}</div> : null;
   return { busy, act, Msg };
 }
 
@@ -98,7 +98,7 @@ function ReportCard({ r, open }) {
   const b = !!busy;
   return <div style={{ ...card, borderColor: severe && open ? C.red : C.border }}>
     <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
-      <span style={{ fontSize: 10.5, fontWeight: 800, color: C.blue, background: C.blueBg, borderRadius: 7, padding: "2px 6px" }}>{kind.toUpperCase()}</span>
+      <span style={{ fontSize: 10.5, fontWeight: 800, color: C.blue, background: C.blueBg, borderRadius: 8, padding: "2px 6px" }}>{kind.toUpperCase()}</span>
       <b style={{ fontSize: 13.5, color: severe ? C.red : C.text }}>{r.reason || "No reason given"}</b>
       {r.status === "reviewing" ? <span style={{ fontSize: 11, fontWeight: 700, color: C.amber }}>BEING LOOKED AT</span> : null}
       {!open ? <span style={{ fontSize: 11, fontWeight: 700, color: C.textSub }}>{r.status === "actioned" ? "ACTIONED" : "DISMISSED"}{r.reviewed_at ? " " + day(r.reviewed_at) : ""}</span> : null}
@@ -114,7 +114,7 @@ function ReportCard({ r, open }) {
       <div style={{ fontSize: 10.5, fontWeight: 800, color: C.textMuted, letterSpacing: 0.4, marginBottom: 3 }}>WHAT WAS REPORTED (copied by the server{r.snapshot_at ? " " + day(r.snapshot_at) : ""})</div>
       {r.snapshot ? <div style={box}>{r.snapshot}</div> : null}
       {Array.isArray(r.snapshot_media) && r.snapshot_media.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 6 }}>{r.snapshot_media.filter((u) => typeof u === "string" && u).slice(0, 8).map((u, i) =>
-        <a key={i} href={safeHref(u)} target="_blank" rel="noopener noreferrer"><img src={u} alt={"Reported image " + (i + 1)} loading="lazy" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 7, border: "1px solid " + C.border, filter: "blur(6px)" }} /></a>)}
+        <a key={i} href={safeHref(u)} target="_blank" rel="noopener noreferrer"><img src={u} alt={"Reported image " + (i + 1)} loading="lazy" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 8, border: "1px solid " + C.border, filter: "blur(6px)" }} /></a>)}
         <span style={small}>Blurred; open one to see it full size.</span></div> : null}
     </div> : null}
     {r.detail ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, whiteSpace: "pre-wrap" }}><b>Reporter’s note:</b> {r.detail}</div> : null}
@@ -141,7 +141,7 @@ function ReportCard({ r, open }) {
         <button className="rd-btn rd-bad" disabled={b} aria-expanded={acct === "banned"} onClick={() => setAcct(acct === "banned" ? null : "banned")}>Ban…</button>
         {st ? <button className="rd-btn rd-ok" disabled={b} aria-expanded={acct === "active"} onClick={() => setAcct(acct === "active" ? null : "active")}>Reinstate…</button> : null}
       </div>
-      {acct ? <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 7 }}>
+      {acct ? <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 8 }}>
         <label style={small}>What {who} will be shown (they can appeal):
           <input className="rd-in" value={why} onChange={(e) => setWhy(e.target.value)} style={{ display: "block", width: "100%", boxSizing: "border-box", marginTop: 3 }} /></label>
         {acct === "suspended" ? <label style={small}>For <select className="rd-sel" value={days} onChange={(e) => setDays(Number(e.target.value))}>{[1, 3, 7, 30, 90, 365].map((d) => <option key={d} value={d}>{d === 1 ? "1 day" : d + " days"}</option>)}</select> — they can sign in and read, but cannot post, message, comment or send friend requests.</label> : null}

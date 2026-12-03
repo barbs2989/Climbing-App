@@ -63,7 +63,7 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
           <div style={lbl}>Which place is it in? (optional)</div>
           <input value={place} onChange={e => setPlace(e.target.value)} maxLength={MAX_PLACE} aria-label="Which place is it in, optional" placeholder={route ? "The crag, wall, falls or gully it is on" : "The town, range or park it sits in"} style={INPUT(C)} />
         </div>
-        {needSignIn ? <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 11, padding: "10px 12px", fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 12 }}>
+        {needSignIn ? <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "10px 12px", fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 12 }}>
           {"Sign in to send this. Nothing was sent."}
           {onSignIn ? <button onClick={onSignIn} style={{ ...BTN, width: "100%", marginTop: 8, ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Sign in</button> : null}
         </div> : null}
