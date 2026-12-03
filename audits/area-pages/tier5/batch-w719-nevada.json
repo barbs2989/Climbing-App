@@ -1,0 +1,97 @@
+{
+  "nv_americrag": {
+    "_expect": {
+      "name": "Americrag",
+      "region": "Nevada"
+    },
+    "blurb": "Americrag is an east-facing sandstone crag at Red Rocks, near Las Vegas. It has five roped routes graded from 5.11 to 5.12. The walk-in takes about 20 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116759616/americrag",
+        "https://www.mountainproject.com/area/127318002/calico-hills-trail"
+      ]
+    }
+  },
+  "nv_uncut_gems_boulder": {
+    "_expect": {
+      "name": "Uncut Gems Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Uncut Gems Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has five problems graded from V1 to V7. The walk-in takes about 25 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125877003/uncut-gems-boulder",
+        "https://www.mountainproject.com/area/118291455/southern-outcrops-boulders"
+      ]
+    }
+  },
+  "nv_lakeside": {
+    "_expect": {
+      "name": "Lakeside",
+      "region": "Nevada"
+    },
+    "blurb": "Lakeside is a crag on the east shore of Lake Tahoe. It has five roped routes graded from 5.7 to 5.10. The walk-in takes 10 to 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121941559/lakeside",
+        "https://www.mountainproject.com/area/110531291/lake-tahoe-area"
+      ]
+    }
+  },
+  "nv_butterscotch_slab": {
+    "_expect": {
+      "name": "Butterscotch Slab",
+      "region": "Nevada"
+    },
+    "blurb": "Butterscotch Slab is a west-facing bouldering spot near Incline Village, at Lake Tahoe. It has five problems graded from VB to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116847432/butterscotch-slab",
+        "https://www.mountainproject.com/area/106848739/trippy-rock"
+      ]
+    }
+  },
+  "nv_lucky_socks_boulder": {
+    "_expect": {
+      "name": "Lucky Socks Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Lucky Socks Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has five problems graded from V2 to V10. The walk-in takes about 40 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123556396/lucky-socks-boulder",
+        "https://www.mountainproject.com/area/116139055/ash-canyon-boulders"
+      ]
+    }
+  },
+  "nv_headless_horseman": {
+    "_expect": {
+      "name": "Headless Horseman",
+      "region": "Nevada"
+    },
+    "blurb": "Headless Horseman is a sandstone bouldering spot in Oak Creek Canyon at Red Rocks, near Las Vegas. Its problems are graded from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123697055/headless-horseman",
+        "https://www.mountainproject.com/area/127217693/hillside-boulders"
+      ]
+    }
+  },
+  "nv_oakey_buttress": {
+    "_expect": {
+      "name": "Oakey Buttress",
+      "region": "Nevada"
+    },
+    "blurb": "Oakey Buttress is a sandstone crag in Oak Creek Canyon at Red Rocks, near Las Vegas. It has five roped routes graded from 5.7 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106682087/oakey-buttress",
+        "https://www.mountainproject.com/area/105980043/cactus-flower-tower"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_group_decision_boulder": "own page is a stub (description is only the boulder's name, no approach or details)"
+  },
+  "_conflicts": {}
+}
