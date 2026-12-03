@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 92 tables, 935 columns, 519 keyed/checked constraints (164 foreign keys), 265 RLS policies.
+-- Counts: 93 tables, 939 columns, 524 keyed/checked constraints (167 foreign keys), 266 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -65,6 +65,9 @@
 -- crew_past_state (crew_past_state_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- crew_reads (crew_reads_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
 -- crew_reads (crew_reads_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- crew_removal_votes (crew_removal_votes_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
+-- crew_removal_votes (crew_removal_votes_target_id_fkey): FOREIGN KEY (target_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- crew_removal_votes (crew_removal_votes_voter_id_fkey): FOREIGN KEY (voter_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- crew_rides (crew_rides_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
 -- crew_rides (crew_rides_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- crew_safety_answers (crew_safety_answers_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
@@ -829,9 +832,9 @@ CREATE POLICY "organizer updates membership" ON public.crew_members AS PERMISSIV
    FROM crews
   WHERE (crews.id = crew_members.crew_id))));
 CREATE POLICY "restricted accounts cannot post" ON public.crew_members AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
-CREATE POLICY "self or organizer can remove membership" ON public.crew_members AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR (( SELECT auth.uid() AS uid) = ( SELECT crews.created_by
-   FROM crews
-  WHERE (crews.id = crew_members.crew_id)))));
+CREATE POLICY "self, or organizer for an unanswered invite or request" ON public.crew_members AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR ((status = ANY (ARRAY['invited'::text, 'pending'::text])) AND (( SELECT auth.uid() AS uid) = ( SELECT c.created_by
+   FROM crews c
+  WHERE (c.id = crew_members.crew_id))))));
 
 CREATE TABLE public.crew_past_state (
   user_id uuid NOT NULL DEFAULT auth.uid(),
@@ -859,6 +862,22 @@ CREATE TABLE public.crew_reads (
 );
 ALTER TABLE public.crew_reads ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "users manage own crew read marks" ON public.crew_reads AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+
+CREATE TABLE public.crew_removal_votes (
+  crew_id uuid NOT NULL,
+  target_id uuid NOT NULL,
+  voter_id uuid NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT crew_removal_votes_pkey PRIMARY KEY (crew_id, target_id, voter_id),
+  CONSTRAINT crew_removal_votes_check CHECK ((target_id <> voter_id)),
+  CONSTRAINT crew_removal_votes_crew_id_fkey FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE,
+  CONSTRAINT crew_removal_votes_target_id_fkey FOREIGN KEY (target_id) REFERENCES profiles(id) ON DELETE CASCADE,
+  CONSTRAINT crew_removal_votes_voter_id_fkey FOREIGN KEY (voter_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.crew_removal_votes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "confirmed members read their crew's removal votes" ON public.crew_removal_votes AS PERMISSIVE FOR SELECT TO authenticated USING (((target_id <> ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
+   FROM crew_members m
+  WHERE ((m.crew_id = crew_removal_votes.crew_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'confirmed'::text))))));
 
 CREATE TABLE public.crew_rides (
   crew_id uuid NOT NULL,

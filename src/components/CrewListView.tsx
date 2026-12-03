@@ -198,7 +198,7 @@ export interface CrewListViewProps {
   crewMsgs: Record<string, ReadonlyArray<unknown> | undefined>;
   /** Per-crew: whether its card is opened (true) or collapsed (false), overriding the default. */
   crewPickGroups: () => CrewListViewPickGroup[];
-  crewRemoveMember: (crewId: CrewListViewId, climberId: CrewListViewId) => void;
+  crewRemoveMember: (crewId: CrewListViewId, climberId: CrewListViewId, undo?: boolean) => void;
   crewSetDate: (crewId: CrewListViewId, date: string) => void;
   crewWithdrawInvite: (crewId: CrewListViewId, climberId: CrewListViewId, name: string) => void;
   /** The organizer hands the crew to a confirmed member (0474); asks first. */
