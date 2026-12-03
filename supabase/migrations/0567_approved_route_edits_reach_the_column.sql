@@ -1,4 +1,4 @@
--- 0561: an approved ROUTE edit is written into its routes column, as an approved AREA edit already is.
+-- 0567: an approved ROUTE edit is written into its routes column, as an approved AREA edit already is.
 --
 -- The bug (verified 2026-12-02): approve_field_contribution (latest body 0536) marks the edit approved, locks the
 -- field High, writes moderation_actions and notifies, and writes NO routes column. Only `grade` was written back,
@@ -48,7 +48,7 @@
 --   gpxPts             a recorded track only, with elev_pts beside it (lib/db-route-row.js recordedTrackPts).
 --   condWindow, permitUrl, topo   no routes column.
 --
--- Not backfilled here: approvals made before 0561 stay overlay-only until a throttled, owner-approved run
+-- Not backfilled here: approvals made before 0567 stay overlay-only until a throttled, owner-approved run
 -- re-applies them (one apply_approved_route_field call per route and field).
 
 begin;
@@ -227,7 +227,7 @@ create trigger trg_contribution_applies_approved_route_field
 -- ── 5. the column's value before the approval ──
 alter table public.contributions add column if not exists prior_column jsonb;
 comment on column public.contributions.prior_column is
-  'The routes column''s own stored value just before this edit was approved and written to it (0561), as {"v": value}, so withdraw_approval can put the column back. Carried forward from the previous approval when the column held that approval''s write. Null for fields that are not written back and for approvals made before 0561.';
+  'The routes column''s own stored value just before this edit was approved and written to it (0567), as {"v": value}, so withdraw_approval can put the column back. Carried forward from the previous approval when the column held that approval''s write. Null for fields that are not written back and for approvals made before 0567.';
 
 create or replace function public.trg_capture_prior_value() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -236,7 +236,7 @@ begin
   if new.kind = 'field' and old.status = 'pending' and new.status = 'approved' and new.field is not null then
     if new.route_id is not null then
       new.prior_value := jsonb_build_object('v', route_field_page_value(new.route_id, new.field));
-      -- 0561: the column a written field lands in, as it is now
+      -- 0567: the column a written field lands in, as it is now
       col := _route_field_column(new.field);
       if col is not null then
         cur := _route_column_value(new.route_id, col);
@@ -334,9 +334,9 @@ begin
         end if;
       end if;
     end if;
-    -- 0561: a field written to its routes column follows the approvals too. With an approved edit left, that
+    -- 0567: a field written to its routes column follows the approvals too. With an approved edit left, that
     -- edit is written; with none, the column goes back to what it held before -- only while it still holds
-    -- what this approval wrote, so a later write by someone else is not undone. An approval made before 0561
+    -- what this approval wrote, so a later write by someone else is not undone. An approval made before 0567
     -- (no prior_column) never wrote the column, so there is nothing to put back.
     col := _route_field_column(c.field);
     if col is not null then
@@ -386,7 +386,7 @@ begin
     when 'bouldering' then array['v'] when 'ice' then array['wi', 'yds']
     when 'mixed' then array['m', 'yds'] when 'aid' then array['aid', 'yds']
     when 'scrambling' then array['class'] when 'hiking' then array['class']
-    -- 0561: the two disciplines whose grades were never written back
+    -- 0567: the two disciplines whose grades were never written back
     when 'alpine' then array['yds', 'class', 'wi', 'm', 'aid']
     when 'mountaineering' then array['class']
     else array[]::text[] end;
@@ -404,7 +404,7 @@ begin
 
   select * into conv from picker_grade_num(raw);
   if conv.sys is null and r.discipline in ('alpine', 'mountaineering') and snow_grade_step(raw) is not null then
-    -- 0561: a snow step has no picker number; the text is the grade, 0246 fills snow_grade_num, and on a Class
+    -- 0567: a snow step has no picker number; the text is the grade, 0246 fills snow_grade_num, and on a Class
     -- row 0555 re-reads grade_num from the new text (none, for a snow step alone).
     update routes set grade = raw where id = p_route_id;
     return;
