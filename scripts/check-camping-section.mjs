@@ -110,7 +110,7 @@ const has = (d, tab, extra, areaType) => text(render(route(d, extra, areaType), 
 
 // ── 0. The probe must be able to FAIL. If a fixture carrying camping data cannot produce the
 //    heading on any tab, every assertion below is vacuous and the run proves nothing.
-const anyTab = ["overview", "planner", "safety", "conditions"].some(t => has("alpine", t, { bivy: [SITE] }));
+const anyTab = ["overview", "planner", "safety", "forecast"].some(t => has("alpine", t, { bivy: [SITE] }));
 if (!anyTab) {
   console.log("  FAIL  ANCHOR LOST: a route WITH bivy data renders no '" + HEAD + "' on any tab.");
   console.log("        Either the heading was renamed or the panel is unmounted. Nothing below was checked.");
