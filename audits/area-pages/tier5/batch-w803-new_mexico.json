@@ -1,0 +1,28 @@
+{
+ "nm_fin_the_2": {
+  "_expect": {"name": "Fin, The", "region": "New Mexico"},
+  "blurb": "The Fin is a crag in the Organ Mountains, near Las Cruces. It has five roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107924624/the-fin", "https://www.mountainproject.com/area/108254584/rabbit-ears-area"]}
+ },
+ "nm_block_rocks": {
+  "_expect": {"name": "Block Rocks", "region": "New Mexico"},
+  "blurb": "Block Rocks is a crag near Albuquerque. It has five roped routes graded from 5.2 to 5.5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201438883/block-rocks", "https://www.mountainproject.com/area/201438866/embudo-hill"]}
+ },
+ "nm_01_east_corridor_wall": {
+  "_expect": {"name": "East Corridor Wall", "region": "New Mexico"},
+  "blurb": "East Corridor Wall is a crag near Gallup. It has five roped routes graded from 5.9 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105825827/east-corridor-wall", "https://www.mountainproject.com/area/105805504/new-side"]}
+ },
+ "nm_boulder_b_2": {
+  "_expect": {"name": "Boulder B", "region": "New Mexico"},
+  "blurb": "Boulder B is a bouldering spot near Albuquerque. It has five problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107908964/boulder-b", "https://www.mountainproject.com/area/106374457/fat-city-indian-school"]}
+ },
+ "_skipped": {
+  "nm_cretaceous": "parent Dona Ana Mountains page: NMSU closed areas to climbing and access is being negotiated",
+  "nm_cheese_wedge": "parent Dona Ana Mountains page: NMSU closed areas to climbing and access is being negotiated",
+  "nm_school_canyon_ice_and_mixed": "mixes ice, mixed and a YDS-graded line; Los Alamos-area canyon",
+  "nm_bright_star_boulders": "under Tres Piedras Bouldering"
+ }
+}

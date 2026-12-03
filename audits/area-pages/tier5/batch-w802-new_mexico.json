@@ -1,0 +1,99 @@
+{
+ "nm_flash_pance": {
+  "_expect": {
+   "name": "Flash Pance",
+   "region": "New Mexico"
+  },
+  "blurb": "Flash Pance is a bouldering spot near Roy. It has five problems graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118925364/flash-pance",
+    "https://www.mountainproject.com/area/116551925/roadside-attraction"
+   ]
+  }
+ },
+ "nm_ergonomic_boulder": {
+  "_expect": {
+   "name": "Ergonomic Boulder",
+   "region": "New Mexico"
+  },
+  "blurb": "Ergonomic Boulder is a bouldering spot near Roy. It has five problems graded from V4 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121795201/ergonomic-boulder",
+    "https://www.mountainproject.com/area/120312995/moss-grande-area"
+   ]
+  }
+ },
+ "nm_catfishin_hole": {
+  "_expect": {
+   "name": "Catfishin Hole",
+   "region": "New Mexico"
+  },
+  "blurb": "Catfishin Hole is a bouldering spot near Pleasanton. Its problems are graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116573205/catfishin-hole",
+    "https://www.mountainproject.com/area/107517133/new-mexico-other-southern-areas"
+   ]
+  }
+ },
+ "nm_cowshit_roof": {
+  "_expect": {
+   "name": "Cowshit Roof",
+   "region": "New Mexico"
+  },
+  "blurb": "Cowshit Roof is a bouldering spot near Socorro. It has five problems graded from V1 to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116799986/cowshit-roof",
+    "https://www.mountainproject.com/area/105791881/northern-box-areas"
+   ]
+  }
+ },
+ "nm_entrada_sector": {
+  "_expect": {
+   "name": "Entrada Sector",
+   "region": "New Mexico"
+  },
+  "blurb": "Entrada Sector is a crag near Santa Fe. Its roped routes are graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201215919/entrada-sector",
+    "https://www.mountainproject.com/area/126884267/el-camino-real-cave"
+   ]
+  }
+ },
+ "nm_pilar": {
+  "_expect": {
+   "name": "PILAR",
+   "region": "New Mexico"
+  },
+  "blurb": "Pilar is a bouldering spot near Roy. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200260995/pilar",
+    "https://www.mountainproject.com/area/117878671/the-jumbles"
+   ]
+  }
+ },
+ "nm_rock_face_boulders": {
+  "_expect": {
+   "name": "Rock Face Boulders",
+   "region": "New Mexico"
+  },
+  "blurb": "Rock Face Boulders is a granite bouldering spot near Albuquerque. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200456925/rock-face-boulders",
+    "https://www.mountainproject.com/area/105789950/u-mound"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_ancient_fortress": "sits under The Pond (Ponderosa Boulders, Jemez), an excluded parent; page also lists 3 problems vs 5 in the input"
+ },
+ "_conflicts": {
+  "nm_catfishin_hole": "stored rock conglomerate, page says basalt cliff band (https://www.mountainproject.com/area/116573205/catfishin-hole); no rock named"
+ }
+}
