@@ -102,6 +102,12 @@ eq(judge("Outer Space", placeParts("Colorado > Boulder Canyon"), [osw, osc]).sta
 eq(judge("outer  space", parts, [osw]).route?.id, "a", "case and spacing do not matter");
 eq(judge("Inner Space", parts, [osw, osc, near]).status, "none", "a different name is not found");
 eq(judge("Outer Space", [], [osw]).status, "matched", "one route of that name and no place given: found");
+// Live replay 2026-12-02: El Cap's Nose matched a Sequoia Nose on "California" alone.
+const noseS = { id: "s", name: "The Nose", chain: ["Sequoia & Kings Canyon NP", "Danland"], state: "California" };
+const noseE = { id: "e", name: "The Nose", chain: ["Yosemite National Park", "Yosemite Valley", "El Capitan"], state: "California" };
+eq(judge("The Nose", placeParts("California > Yosemite National Park > Yosemite Valley > El Capitan"), [noseS]).status, "choose", "agreeing on the STATE alone is not a match: the climber chooses");
+eq(judge("The Nose", placeParts("California > Yosemite National Park > Yosemite Valley > El Capitan"), [noseS, noseE]).route?.id, "e", "an AREA agreeing below the state picks the right one");
+eq(judge("Outer Space", placeParts("Washington"), [osw]).status, "choose", "a place of only a state never confirms a namesake");
 
 // 7. The catalog lookup's select is a string PostgREST parses at request time: an unbalanced
 // embed there (7 opening, 6 closing, the first build) fails EVERY lookup with a 400, and every
