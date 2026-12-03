@@ -12,11 +12,103 @@
 --    no longer computed: stats carry one set, under 'all' (the key the app already reads).
 -- 4. Two boards leave: Logged ('active') and Total sends ('sendsLife'). Their numbers stay in stats.
 --
--- rankable_logs() is unchanged (my_trust_counts and others read its tiers). The GPS test is made
--- here, on the 'evidence' tier only, so a photo-backed log is told apart from a GPS-backed one.
--- rank_breakdown() repeats the same counting; check:rank-breakdown holds the two equal.
+-- 5. rankable_logs() returns one more column, gps: the log's own track is a recording of the climb
+--    (log_track_backs_climb, 0208), computed ONCE here for a log no partner confirmed. Its tiers are unchanged
+--    ('evidence' is still a photo OR a track), so nothing that reads them changes. But its one-log-per-route-
+--    per-day pick now prefers a GPS-backed log over a photo-only one: with 'evidence' as one tier, a photo log
+--    made first won the day and its GPS twin, the only log that scores points, was dropped (review #4161).
+--    leaderboard() and rank_breakdown() are its only callers (checked in the migrations and in pg_proc).
+-- rank_breakdown() repeats leaderboard()'s counting; check:rank-breakdown holds the two equal.
 
 begin;
+
+-- A new result column changes the function's type, so it is dropped and made again (with 0507's grants).
+drop function if exists public.rankable_logs(uuid[]);
+CREATE FUNCTION public.rankable_logs(p_users uuid[])
+ RETURNS TABLE(id uuid, user_id uuid, route_id text, date_climbed date, tick_type text, created_at timestamp with time zone, is_report boolean, tier text, nth_on_route bigint, gps boolean)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  with raw as (
+    select l.id, l.user_id, l.route_id, l.date_climbed, l.tick_type, l.created_at,
+           (coalesce(l.trip_report_visibility, '') in ('public', 'crew', 'friends')
+            and (btrim(coalesce(l.notes, '')) <> '' or cardinality(coalesce(l.cond_tags, '{}')) > 0
+                 or btrim(coalesce(l.beta, '')) <> '')) as is_report,
+           l.partners, l.photo_taken_on, l.photo_near_route, l.photo_hash, l.gpx_track,
+           coalesce(ro.lat, ra.lat) as rlat, coalesce(ro.lng, ra.lng) as rlng
+      from climb_logs l
+      join routes ro on ro.id = l.route_id
+      join areas ra on ra.id = ro.area_id
+     where l.user_id = any(p_users)
+       and l.date_climbed is not null
+       and l.date_climbed <= current_date + 1
+       and not exists (select 1 from climb_log_confirmations c
+                        where c.log_id = l.id and c.verdict = 'denied' and c.partner_id = any(l.partners))
+  ),
+  good_conf as (
+    select c.log_id, r.user_id as author, c.partner_id, r.date_climbed
+      from raw r
+      join climb_log_confirmations c on c.log_id = r.id
+     where c.verdict = 'confirmed'
+       and c.partner_id = any(r.partners) and c.partner_id <> r.user_id
+       and exists (select 1 from verification_records v
+                    where v.user_id = c.partner_id and v.verification_type = 'email' and v.status = 'verified')
+       and exists (select 1 from connections cn where cn.status = 'accepted'
+                    and ((cn.requester = r.user_id and cn.addressee = c.partner_id)
+                      or (cn.addressee = r.user_id and cn.requester = c.partner_id)))
+       and not exists (select 1 from blocked_users b
+                        where (b.blocker = r.user_id and b.blocked = c.partner_id)
+                           or (b.blocker = c.partner_id and b.blocked = r.user_id))
+  ),
+  -- Any one partner backs at most 12 of your climbs a calendar year.
+  capped_conf as (
+    select g.log_id,
+           row_number() over (partition by g.author, g.partner_id, extract(year from g.date_climbed)
+                              order by g.date_climbed, g.log_id) as nth
+      from good_conf g
+  ),
+  backed as (
+    select r.*,
+           exists (select 1 from capped_conf cc where cc.log_id = r.id and cc.nth <= 12) as conf,
+           (r.photo_taken_on between r.date_climbed - 1 and r.date_climbed + 1
+            and r.photo_near_route is not false
+            and photo_is_first_use(r.id, r.photo_hash)) as photo_ok
+      from raw r
+  ),
+  tiered as (
+    select b.*,
+           -- the track test runs once, and only where no partner already backs the log
+           (not b.conf and b.gpx_track is not null
+            and log_track_backs_climb(b.gpx_track, b.date_climbed, b.rlat, b.rlng)) as gps_ok
+      from backed b
+  ),
+  tiered2 as (
+    select t.*,
+           case when t.conf then 'confirmed' when t.photo_ok or t.gps_ok then 'evidence' else 'self' end as tier
+      from tiered t
+  ),
+  one_a_day as (
+    select t.*,
+           row_number() over (partition by t.user_id, t.route_id, t.date_climbed
+                              order by case when t.conf then 0 when t.gps_ok then 1 when t.photo_ok then 2 else 3 end,
+                                       t.created_at, t.id) as rn_day
+      from tiered2 t
+  ),
+  deduped as (
+    select d.*,
+           row_number() over (partition by d.user_id, d.date_climbed order by d.created_at, d.id) as rn_cap,
+           row_number() over (partition by d.user_id, d.route_id order by d.date_climbed, d.created_at, d.id) as nth
+      from one_a_day d where d.rn_day = 1
+  )
+  select x.id, x.user_id, x.route_id, x.date_climbed, x.tick_type, x.created_at,
+         x.is_report, x.tier, x.nth, x.gps_ok
+    from deduped x where x.rn_cap <= 30;
+$function$;
+
+revoke all on function public.rankable_logs(uuid[]) from public;
+revoke all on function public.rankable_logs(uuid[]) from anon;
+revoke all on function public.rankable_logs(uuid[]) from authenticated;
 
 create or replace function public.leaderboard(p_scope text, p_area_id text DEFAULT NULL::text, p_radius_mi integer DEFAULT 120)
 returns table(user_id uuid, is_me boolean, name text, username text, show_name boolean, avatar text, location text, disciplines jsonb, dist_mi integer, no_origin boolean, vouches integer, contribs integer, stats jsonb)
@@ -63,14 +155,14 @@ begin
      where p_scope <> 'near' or pe.is_me or (pe.miles is not null and pe.miles <= r)
   ),
   -- WHICH logs count is rankable_logs (0203). A conditions report is not a climb, so it is dropped
-  -- here, before the first-log order. gps: an 'evidence' log whose own track is a recording of the climb.
+  -- here, before the first-log order. gps: the log's own track is a recording of the climb (rankable_logs).
   counted0 as (
     select rl.id, rl.user_id, rl.route_id, rl.date_climbed, lower(coalesce(rl.tick_type, '')) as tt, rl.tier,
            cl.summited, rl.created_at, coalesce(ro.classic, false) as classic, ro.area_id, ro.discipline as raw_disc,
            case when ro.discipline = 'rock' then 'trad' else ro.discipline end as disc,
            case when coalesce(ro.gain_ft, 0) > 0 then ro.gain_ft
                 when coalesce(ro.length_m, 0) > 0 then round(ro.length_m * 3.28084) else 0 end as climb_ft,
-           (rl.tier = 'evidence' and log_track_backs_climb(cl.gpx_track, rl.date_climbed, coalesce(ro.lat, ra.lat), coalesce(ro.lng, ra.lng))) as gps,
+           coalesce(rl.gps, false) as gps,
            (rl.date_climbed >= current_date - 365) as recent,
            rank_grade(ro.grade_system, ro.grade_num) as g
       from rankable_logs(array(select sc.id from scoped sc)) rl
@@ -292,7 +384,7 @@ begin
            case when ro.discipline = 'rock' then 'trad' else ro.discipline end as disc,
            case when coalesce(ro.gain_ft, 0) > 0 then ro.gain_ft
                 when coalesce(ro.length_m, 0) > 0 then round(ro.length_m * 3.28084) else 0 end as climb_ft,
-           (rl.tier = 'evidence' and log_track_backs_climb(cl.gpx_track, rl.date_climbed, coalesce(ro.lat, ra.lat), coalesce(ro.lng, ra.lng))) as gps,
+           coalesce(rl.gps, false) as gps,
            (rl.date_climbed >= current_date - 365) as recent,
            rank_grade(ro.grade_system, ro.grade_num) as g,
            (p_user = me

@@ -12,7 +12,9 @@
 //   3. the effort boards still count all four climbs (Sends 1yr 4, Days 1yr 4);
 //   4. rank_breakdown's lines add up to the row, and name each backing: confirmed, gps, photo, self;
 //   5. stats carry one set ('all'), no 'backed' half, and the standing keys exist for days / points;
-//   6. a climber with only self-logged climbs is not ranked on Send points but is on Days.
+//   6. a climber with only self-logged climbs is not ranked on Send points but is on Days;
+//   7. one route logged twice on one day, a photo log FIRST and then a GPS log: the GPS log is the one kept,
+//      and it scores (review #4161: with photo and GPS one tier, the earlier photo log won the day and scored 0).
 //   node scripts/oneoff/probe-ranks-0557.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -51,7 +53,7 @@ for (const f of files) {
 }
 console.log(`probe-ranks-0557: ${files.length} migrations replayed${files.some((f) => f.startsWith("0557_")) ? "" : " (0557 is NOT among them: expect failures)"}.`);
 
-const A = "00000000-0000-4000-8000-00000000000a", P = "00000000-0000-4000-8000-00000000000b", S = "00000000-0000-4000-8000-00000000000c";
+const A = "00000000-0000-4000-8000-00000000000a", P = "00000000-0000-4000-8000-00000000000b", S = "00000000-0000-4000-8000-00000000000c", G = "00000000-0000-4000-8000-00000000000d";
 const LAT = 47.6, LNG = -121.5;
 // A timed recording: 40 points over 40 minutes, walking ~1 km around the crag.
 const t0 = new Date(); t0.setUTCDate(t0.getUTCDate() - 4); t0.setUTCHours(17, 0, 0, 0);
@@ -59,7 +61,7 @@ const track = { startedAt: t0.toISOString(), pts: Array.from({ length: 40 }, (_,
 try {
   await db.exec(`
     insert into auth.users (id, email, raw_user_meta_data) values
-      ('${A}', 'a@example.test', '{"name":"Ada Climber"}'), ('${P}', 'p@example.test', '{"name":"Pat Partner"}'), ('${S}', 's@example.test', '{"name":"Sam Self"}');
+      ('${A}', 'a@example.test', '{"name":"Ada Climber"}'), ('${P}', 'p@example.test', '{"name":"Pat Partner"}'), ('${S}', 's@example.test', '{"name":"Sam Self"}'), ('${G}', 'g@example.test', '{"name":"Gil Gps"}');
     insert into areas (id, name, path, lat, lng) values ('zz_state', 'Probe State', 'zz_state', ${LAT}, ${LNG});
     insert into areas (id, name, path, parent_id, lat, lng) values ('zz_crag', 'Probe Crag', 'zz_state.zz_crag', 'zz_state', ${LAT}, ${LNG});
     insert into routes (id, area_id, name, discipline, grade, grade_system, grade_num, lat, lng) values
@@ -73,6 +75,9 @@ try {
   await db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, photo_taken_on, photo_hash) values ($1, 'zz_r3', 'sport', current_date - 6, 'Redpoint', 'public', current_date - 6, 'a1b2c3d4e5f60718')`, [A]);
   await db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility) values ($1, 'zz_r4', 'sport', current_date - 8, 'Onsight', 'public')`, [A]);
   await db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility) values ($1, 'zz_r4', 'sport', current_date - 1, 'Redpoint', 'public')`, [S]);
+  // G: the photo log is made first, the GPS log a minute later, same route, same day.
+  await db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, photo_taken_on, photo_hash, created_at) values ($1, 'zz_r1', 'sport', current_date - 4, 'Redpoint', 'public', current_date - 4, 'f0e1d2c3b4a59687', now() - interval '2 minutes')`, [G]);
+  await db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, gpx_track, created_at) values ($1, 'zz_r1', 'sport', current_date - 4, 'Redpoint', 'public', $2::jsonb, now() - interval '1 minute')`, [G, JSON.stringify(track)]);
   await db.query(`insert into climb_log_confirmations (log_id, partner_id, verdict) select id, $2, 'confirmed' from climb_logs where user_id = $1 and route_id = 'zz_r1'`, [A, P]);
 } catch (e) { dead("fixtures did not insert: " + e.message); }
 
@@ -107,8 +112,8 @@ ok(st.daysYr === 4, `3: Days 1yr counts all four days (${st.daysYr})`);
 ok(!me.stats.backed && !("backed" in st), "5: stats carry one set, with no 'backed' half and no backed count");
 const sd = me.stats.standing || {};
 ok(Array.isArray(sd["all|all|days"]) && sd["all|all|days"][0] === 1, `5: standing on Days is keyed all|all|days (${JSON.stringify(sd["all|all|days"])})`);
-ok(Array.isArray(sd["all|all|points"]) && sd["all|all|points"][1] === 1, `6: only A is ranked on Send points, not the self-logged S (${JSON.stringify(sd["all|all|points"])})`);
-ok(Array.isArray(sd["all|all|days"]) && sd["all|all|days"][1] === 2, `6: both climbers are ranked on Days (${JSON.stringify(sd["all|all|days"])})`);
+ok(Array.isArray(sd["all|all|points"]) && sd["all|all|points"][1] === 2, `6: Send points ranks A and G (both backed), not the self-logged S (${JSON.stringify(sd["all|all|points"])})`);
+ok(Array.isArray(sd["all|all|days"]) && sd["all|all|days"][1] === 3, `6: all three climbers are ranked on Days (${JSON.stringify(sd["all|all|days"])})`);
 ok(!Object.keys(sd).some((k) => /\|(active|sendsLife)$/.test(k)), "5: Logged and Total sends are no longer ranked");
 
 const br = await as(A, "select route_id, tier, sent, send_pts::float8 as sp, onsight_pts::float8 as op from rank_breakdown($1)", [A]);
@@ -118,6 +123,11 @@ const sumSend = Math.round(br.reduce((s, r) => s + r.sp, 0)), sumOs = Math.round
 ok(sumSend === st.points.all, `4: the breakdown's Send lines add up to the row (${sumSend} = ${st.points.all})`);
 ok(sumOs === st.onsightPts.sport, `4: the breakdown's Onsight lines add up to the row (${sumOs} = ${st.onsightPts.sport})`);
 ok(br.filter((r) => r.sp > 0).length === 2, "4: only two climbs carry Send points in the breakdown");
+
+const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1)", [G]);
+ok(gb.length === 1 && gb[0].tier === "gps" && gb[0].sp > 0, `7: photo log first, GPS log second: the GPS log is kept and scores (${JSON.stringify(gb)})`);
+const gRow = (await as(G, "select stats from leaderboard('overall') where is_me")).at(0);
+ok(gRow && gRow.stats.all.points.all === Math.round(send("zz_r1")), `7: ...and leaderboard() gives G ${Math.round(send("zz_r1"))} Send points (${gRow && gRow.stats.all.points.all})`);
 
 console.log(`\nprobe-ranks-0557: ${passes} ok, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

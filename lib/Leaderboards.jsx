@@ -27,7 +27,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const real=!!(useDb&&uid);
   const [breakFor,setBreakFor]=useState(null);
   const board=rankBoard,setBoard=setRankBoard;
-  /* The tab OPENS on Near me (owner 2026-12-02: the active climbers around you), or Overall when there is nothing to measure from. Until the climber picks a scope it is DERIVED from their own zip (read first, so a climber with none never sees a Near-me board of one flash by), and follows a sign-in that lands after this mounted. */const [picked,setPicked]=useState(null);const myZipQ=useMyZip(real&&!picked?uid:null);const scopeWaiting=real&&!picked&&myZipQ.isPending;const scope=picked||(real&&myZipQ.data?"near":"overall");const setScope=setPicked;const [lbN,setLbN]=useState(15);
+  /* The tab OPENS on Near me (owner 2026-12-02: the active climbers around you), or Overall when there is nothing to measure from. Until the climber picks a scope it is DERIVED from their own zip (read first, so a climber with none never sees a Near-me board of one flash by), and follows a sign-in that lands after this mounted. */const [picked,setPicked]=useState(null);const myZipQ=useMyZip(real&&!picked?uid:null);const scopeWaiting=real&&!picked&&myZipQ.isPending;const scope=picked||(real&&myZipQ.data&&myZipQ.data.lat!=null?"near":"overall");const setScope=setPicked;const [lbN,setLbN]=useState(15);
   const [areaId,setAreaId]=useState("usa");
   /* By area’s Choose-an-area page (RankAreaPicker): null while the board shows, else the area that page stands on. */const [pickId,setPickId]=useState(null);const picking=scope==="area"&&pickId!==null;
   const [radiusMi,setRadiusMi]=useState(120);
@@ -88,7 +88,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const version=(logs||[]).map(l=>(l._dbId||l.id||"")+(l.tickType||"")+(l.date||"")+((l.partnerIds||[]).length)).join("|");
   const radiusQ=radiusMi>=9000?500:radiusMi;
   const lbQ=useLeaderboard({scope,areaId:scope==="area"?areaId:null,radiusMi:scope==="near"?radiusQ:null,enabled:real&&!scopeWaiting,version});
-  const topQ=useTopClimbs({scope,areaId:scope==="area"?areaId:null,disc,radiusMi:scope==="near"?radiusQ:null,enabled:real&&board==="climbs",version});
+  const topQ=useTopClimbs({scope,areaId:scope==="area"?areaId:null,disc,radiusMi:scope==="near"?radiusQ:null,enabled:real&&!scopeWaiting&&board==="climbs",version});
   const areaPathQ=useAreaPath(real&&scope==="area"&&areaId?areaId:null);
   /* CRAG REGULAR (competitor review item 22, 2026-11-05): the most logged days under this area in the last 90, two at least — Strava's Local Legend. Signed-in only, the same people the boards rank. */
   const regularQ=useCragRegular(real&&scope==="area"&&areaId?areaId:null,real);

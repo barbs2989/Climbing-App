@@ -61,7 +61,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 - **The climbs behind a number (0357)**: on every board counted from logs (not Vouched, Contributions
   or Top climbs), a real row's value is a button, drawn as plain text like the guest board's numbers, that opens `RankBreakdown`, *How N points add up*: a sentence on
   how that board scores, then one line per counted climb — name, grade, date, tick, area, its backing tier
-  (Partner confirmed ×1 · GPS recorded ×1; ) on the points boards, and what it added. On Send points the sends that scored nothing (photo only, or self-logged) are listed under **Not counted here**, below the Total, so a climber sees which climbs did not count and why. Send
+  (Partner confirmed ×1 · GPS recorded ×1 · Photo only, not counted here · Self-logged, not counted here) on the points boards, and what it added. On Send points the sends that scored nothing (photo only, or self-logged) are listed under **Not counted here**, below the Total, so a climber sees which climbs did not count and why. Send
   points lists each route's best log; Days lists days with their climbs; Peaks lists summits. It reads
   `rank_breakdown(p_user, p_area_id)`, which repeats `leaderboard()`'s counting for one climber, so the lines
   add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Logs the viewer could not read under climb_logs' own select policy come back hidden —

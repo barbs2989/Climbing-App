@@ -68,7 +68,7 @@ const RULES = [
   ["a Conditions tick is not a climb", /lower\(coalesce\(tick_type, ''\)\) <> '[a-z ]+'/],
   ["rock files as trad", /case when discipline = '[a-z]+' then '[a-z]+' else discipline end as disc/],
   ["Vert's height of a climb", /case when coalesce\(gain_ft, 0\) > 0 then gain_ft when coalesce\(length_m, 0\) > 0 then round\(length_m \* [\d.]+\) else 0 end as climb_ft/],
-  ["what a GPS backing is", /\(tier = 'evidence' and log_track_backs_climb\(.*?\)\) as gps/],
+  ["what a GPS backing is", /coalesce\(gps, false\) as gps/],
   ["the backing weight", /case when tier = '[a-z]+' or gps then [\d.]+ else [\d.]+ end::numeric as w/],
   ["what counts as recent", /\(date_climbed >= current_date - \d+\) as recent/],
   ["the grade scale", /rank_grade\([a-z_, ]+\) as g\b/],
@@ -177,7 +177,7 @@ if (process.argv.includes("--selftest")) {
   const muts = [
     ["Send points constant changed in leaderboard() only", { lb: input.lb.replace(/g_style \* (\w+\.)?g_style \* 0\.35/g, (s) => s.replace("0.35", "0.4")) }],
     ["backing weight changed in rank_breakdown() only", { rb: input.rb.replace("then 1.0 else 0 end", "then 0.9 else 0 end") }],
-    ["GPS backing dropped from leaderboard() only", { lb: input.lb.replace("(rl.tier = 'evidence' and log_track_backs_climb(", "(rl.tier = 'evidence' and not log_track_backs_climb(") }],
+    ["GPS backing dropped from leaderboard() only", { lb: input.lb.replace("coalesce(rl.gps, false) as gps", "false as gps") }],
     ["the backed switch brought back in the sheet", { ui: input.ui.replace("const keysOf", "const backedOnly = false; const keysOf") }],
     ["a not-sent tick added to leaderboard() only", { lb: input.lb.replace("'hung', 'project')", "'hung', 'project', 'dog')") }],
     ["summit test narrowed in rank_breakdown() only", { rb: input.rb.replace(/or c\.summited is true/, "or false") }],

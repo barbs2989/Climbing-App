@@ -49,7 +49,7 @@ const { render: render0, me: ME, renderSheet } = require_(out);
 // board opens on Near me as it does for a climber with a home zip.
 const render = (props, seed) => { const s = seed && seed.flatMap(([k, v]) => k[1] !== "overall" ? [[k, v]]
   : [[k, v], [k[0] === "leaderboard" ? ["leaderboard", "near", k[2], 120, k[4]] : [k[0], "near", k[2], k[3], 120, k[5]], v]]);
-  if (s && props.uid && !s.some(([k]) => k[0] === "my-zip")) s.push([["my-zip", props.uid], { zip: "98225" }]);
+  if (s && props.uid && !s.some(([k]) => k[0] === "my-zip")) s.push([["my-zip", props.uid], { zip: "98225", lat: 48.75, lng: -122.48 }]);
   return render0(props, s); };
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
@@ -163,6 +163,9 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   // No home zip: straight to Overall, never a Near-me board of one first (review #4161).
   const noZip = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["my-zip", "11111111-1111-1111-1111-111111111111"], null], ...nearOnly.map(([k]) => [["leaderboard", "overall", null, null, ""], ROWS])]);
   /aria-current="true"[^>]*>Overall</.test(noZip) && !/no home zip code yet/.test(noZip) ? ok("a climber with no home zip opens straight on Overall") : fail("a climber with no home zip did not open on Overall");
+  // A zip the centroid table cannot place has nothing to measure from: Overall too (review #4161).
+  const unplaced = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["my-zip", "11111111-1111-1111-1111-111111111111"], { zip: "00000" }], [["leaderboard", "overall", null, null, ""], ROWS]]);
+  /aria-current="true"[^>]*>Overall</.test(unplaced) ? ok("a zip with no coordinate opens on Overall") : fail("a zip with no coordinate opened on Near me");
   // Zip not read yet: the board waits, it does not show a scope it may leave.
   const waiting = text(render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["leaderboard", "near", null, 120, ""], ROWS], [["my-zip", "x"], null]]));
   /Loading rankings/.test(waiting) && !/Qorvath/.test(waiting) ? ok("while the zip is unread the board says it is loading") : fail("the board drew a scope before knowing the zip");
