@@ -1,0 +1,24 @@
+{
+ "nm_left_arrow": {
+  "_expect": {"name": "Left Arrow", "region": "New Mexico"},
+  "blurb": "Left Arrow is a crag near Jemez Springs. It has six roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106027382/left-arrow", "https://www.mountainproject.com/area/106027370/the-broken-arrows"]}
+ },
+ "nm_mega_roof": {
+  "_expect": {"name": "Mega Roof", "region": "New Mexico"},
+  "blurb": "Mega Roof is a bouldering spot near Roy. It has six problems graded from V4 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117878134/mega-roof", "https://www.mountainproject.com/area/117877936/upper-mesteno"]}
+ },
+ "nm_nauty_boulders": {
+  "_expect": {"name": "Nauty Boulders", "region": "New Mexico"},
+  "blurb": "Nauty Boulders is a bouldering spot near Las Cruces. Its problems are graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120390010/nauty-boulders", "https://www.mountainproject.com/area/120389891/felsenmeer-area"]}
+ },
+ "_skipped": {
+  "nm_giants_molars_the": "under Enchanted Tower (excluded parent)",
+  "nm_independence_gully": "under Tres Piedras (excluded parent)",
+  "nm_mighty_wall": "under New Canyon (excluded parent)",
+  "nm_homestead_bridge": "under School Canyon/Los Alamos Crags: page mixes boulder problems, a sport route and ice/mixed; bridge structure",
+  "nm_monolith_the": "own page lists only two routes against an input count of six"
+}
+}
