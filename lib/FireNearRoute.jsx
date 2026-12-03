@@ -143,6 +143,9 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
                 wraps at phone width and strands the separator. Under a fire title it names the
                 product; alone, the title already does, so it says only when. */}
             {wx ? <span style={{ display: "block", fontSize: 12, color: C.textSub }}>{fires.length ? wxSummary : (wxLive ? "In effect " : "Issued for later, ") + (wxWhen || "")}</span> : null}
+            {/* A read that FAILED beside one that found something: said on the CLOSED row too. Left
+                only in the folded body, a fire row with no warning line read as "no warning here". */}
+            {failed.length ? <span style={{ display: "block", fontSize: 11.5, color: C.amber }}>{"Couldn't check for " + failed.join(" or ")}</span> : null}
           </span>
           <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron open={open} size={15} color={tone.c} /></span>
         </button>
