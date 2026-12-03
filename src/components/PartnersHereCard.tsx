@@ -78,13 +78,13 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
   const regName = reg ? (reg.show_name && reg.name ? reg.name : "@" + (reg.username || String(reg.name || "climber").toLowerCase().replace(/[^a-z0-9]/g, ""))) : "";
   const openRegular = () => { if (reg && onViewProfile) onViewProfile({ id: reg.user_id, name: reg.name || "Climber", username: reg.username, showName: !!reg.show_name, resumePublic: false, avatar: reg.avatar, disciplines: [], availability: [] } as unknown as Parameters<NonNullable<typeof onViewProfile>>[0]); };
   return (
-    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 13px", marginBottom: 14 }}>
+    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 14 }}>
       <div style={{ marginBottom: 6 }}>
         <div style={{ fontSize: 13, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Partners here</div>
         <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 2 }}>{!on ? "Sign in to see who climbs here." : countQ.isError ? "Couldn’t load who’s listed." : count == null ? "Counting…" : count === 0 ? "Nobody listed here yet — be the first." : count + " climber" + (count === 1 ? "" : "s") + " listed here or nearby"}</div>
       </div>
       {on && reg ? (
-        <div {...(onViewProfile ? clickable(openRegular) : {})} aria-label={"Crag regular: " + regName + ", " + reg.days + " days here in the last 90" + (onViewProfile ? " — open their profile" : "")} style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8, padding: "8px 10px", borderRadius: 11, background: C.surface, border: "1px solid " + C.border, cursor: onViewProfile ? "pointer" : "default" }}>
+        <div {...(onViewProfile ? clickable(openRegular) : {})} aria-label={"Crag regular: " + regName + ", " + reg.days + " days here in the last 90" + (onViewProfile ? " — open their profile" : "")} style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8, padding: "8px 10px", borderRadius: 12, background: C.surface, border: "1px solid " + C.border, cursor: onViewProfile ? "pointer" : "default" }}>
           <Av src={reg.avatar} size={32} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 10.5, fontWeight: 800, color: C.amber, letterSpacing: 0.4, textTransform: "uppercase" }}>Crag regular</div>
@@ -98,7 +98,7 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
       {on && (count > 0 || rows.length) ? <button onClick={openAll} style={{ ...BTN_LINK(C), padding: "6px 0 0", fontSize: 12.5 }}>{"See all at " + area.name + " →"}</button> : null}
       {/* ACTIONS (owner 2026-11-23): List me here is a full-width button on its own line, ABOVE Start a crew here / Crews here. */}
       {on || onStartCrew || onCrewsHere ? <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid " + C.border }}>
-      {on ? <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 13px", borderRadius: 10, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : "#fff", fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button> : null}
+      {on ? <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : "#fff", fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button> : null}
       {/* SAVE vs LIST ME (owner 2026-11-14: "whats the difference between saved areas and my areas?"). The page's
           Save area button is a private bookmark; this listing is what other climbers can see. One line says so. */}
       {on ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 6, marginBottom: 2 }}>{listed ? "Climbers searching for partners here can find you. Saving the area is separate — only you see your saved areas." : "Listing makes you findable by climbers searching here. Saving the area just bookmarks it — only you see it."}</div> : null}
@@ -107,8 +107,8 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
           FUNCTION of C, so both rendered as the browser's default grey button: tiny, hard to see,
           and the owner's first complaint about this card. */}
       {on && listed && onListMe ? (
-        <button onClick={() => onListMe({ areaId: area.id, name: area.name, areaType: area.area_type, disciplines: (area.disciplines || []).filter((d: string) => CRAG_FAMILY.includes(d)) })} aria-label={"Add the dates and climbing types for your listing at " + area.name} style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, marginTop: 8, marginBottom: 4, padding: "10px 12px", borderRadius: 11, border: "1px solid " + C.border, background: C.surface, color: C.text, cursor: "pointer", textAlign: "left" }}>
-          <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: 9, background: C.blueBg, border: "1px solid " + C.blueDim, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <button onClick={() => onListMe({ areaId: area.id, name: area.name, areaType: area.area_type, disciplines: (area.disciplines || []).filter((d: string) => CRAG_FAMILY.includes(d)) })} aria-label={"Add the dates and climbing types for your listing at " + area.name} style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, marginTop: 8, marginBottom: 4, padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, cursor: "pointer", textAlign: "left" }}>
+          <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: 8, background: C.blueBg, border: "1px solid " + C.blueDim, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></svg>
           </span>
           <span style={{ flex: 1, minWidth: 0 }}>

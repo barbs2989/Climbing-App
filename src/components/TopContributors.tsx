@@ -5,6 +5,9 @@ import { clickable } from "../../lib/clickable";
 import ActionIcon from "./ActionIcon.tsx";
 import Av from "./Av.tsx";
 
+/** Points a first-placed contributor needs before the card calls them ★ Top Contributor. Must equal the floor in user_top_contributor_areas (0558). */
+const TOP_CONTRIBUTOR_MIN_POINTS = 10;
+
 /** One row of the `area_top_contributors` rpc: a contributor's uid and their POINTS (`n`, from contribution_points()). */
 interface TopRow { contributor: string; n: number; }
 /** The slice of a `useAreaTopContributors` result this component reads. */
@@ -35,26 +38,25 @@ export interface TopContributorsProps {
   compact?: boolean;
 }
 
-/* The area's contributor leaderboard. Two callers, and they want different weights:
-   the area page is where this belongs and gets the full card, while the route page shows
-   it as the last thing above that tab's Discussion and passes `compact` — the same three
-   rows, quieter, with no gold pill. Before #NNN it rendered at the foot of RouteDetail on
-   EVERY sub-tab (Partners included, where an area leaderboard reads as "people to climb
-   with") and above both Emergency & rescue and Discussion, because ClimbMatch.jsx mounts
-   those after RouteDetail. It is now mounted from there, on the four tabs that carry a
-   Discussion minus Partners.
+/* The area's contributor leaderboard. Its job (owner, 2026-12-02): THANK the climbers who
+   improve this area's data, and let a reader see who knows it — not a second Ranks. Two
+   callers: the area page gets the full card; the route page shows it on Overview only, above
+   the Discussion, and passes `compact` — the same three rows, quieter, with no gold pill.
+   It is mounted from ClimbMatch.jsx, not inside RouteDetail, so it can sit below panels
+   mounted after RouteDetail.
 
-   What the number counts, DB path (area_top_contributors, 0148): one point per (route, field)
-   a climber corrected — however many times they filed it, since the ledger is append-only and
-   refining one value writes several rows about one fact — plus one per photo/report/rating,
-   which really are separate artifacts. Anonymous rows score nothing, in BOTH spellings: the
-   literal "anon" and the NULL a genuinely anonymous INSERT leaves. Seed fallback: one per
-   activity/comment/photo row, undeduplicated; the two paths never mix, so they are not meant
-   to agree. Two things it still does NOT weigh, each for a recorded reason in 0148 — whether
-   a contribution was ACCEPTED (`status` is 'pending' for every kind by design, so filtering
-   on it would empty the board; field consensus is computed here in the client, not in the DB)
-   and trip reports (they are `climb_logs`, author-only under RLS, so counting them means
-   reading private rows through a definer function — a privacy call, not a ranking tweak).
+   What the number counts, DB path: POINTS from contribution_points(), the one scorer behind
+   this card, Ranks › Contributions and the profile badge (0333; logs and reports 0338; wall
+   orders 0485) — new climb 10, photo 5 per route, topo 5 per area, approved edit 2 per
+   (place, field), new area 2, topo line 2, trip report 2 per route per month, logged climb 1
+   per route, anything else 1. New climbs, edits, areas and wall orders score only once
+   APPROVED; logs and reports only when shared with Everyone. Climbers hidden from
+   leaderboards, or blocked either way, are left off (0486). Seed fallback: one per
+   activity/comment/photo row, a bare tally; the two paths never mix.
+
+   The ★ Top Contributor pill (and the profile badge, user_top_contributor_areas, 0558) needs
+   first place, a second contributor on the board, and at least TOP_CONTRIBUTOR_MIN_POINTS —
+   so 2 points against 1 is not "the area's top contributor".
 
    The row opens a profile only when there IS one to open. It used to carry cursor:pointer
    and an onClick unconditionally, and the DB path names contributors by auth uid, so a real
@@ -80,5 +82,7 @@ export default function TopContributors({ areaId, contribs, sunReports, mb, titl
   const medal = ["#d4af37", "#c0c0c0", "#cd7f32"];
   /* Climbers level on points share a place, as on Ranks (1, 1, 3): each gets that place’s medal, and everyone level with the leader gets the pill. Before 0495 the order (account id) decided which of two equals was the Top Contributor. */
   const placeOf = function (c: TopEntry) { return top.filter(function (o) { return o.count > c.count; }).length; };
-  return <div style={{background:compact?C.surface:C.card,borderRadius:12,padding:compact?"10px 12px":"12px 14px",border:"1px solid "+C.border,marginBottom:mb!=null?mb:8}}><div style={{fontSize:compact?11:12,fontWeight:700,letterSpacing:compact?0.4:0,color:compact?C.textMuted:C.blue,marginBottom:compact?8:10}}>{title||"TOP CONTRIBUTORS"}</div>{contribsUnavailable?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.5}}>Couldn't load contributors just now — check your connection and try again.</div>:!top.length?<div style={{display:"flex",alignItems:"center",gap:9}}><span style={{width:18,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><ActionIcon name="award" size={15} color={C.textMuted}/></span><div style={{fontSize:compact?12:12.5,color:C.textSub,lineHeight:1.5}}>No contributors here yet. Add a photo or a correction to a climb in this area and you'll be first on this board.</div></div>:null}{top.map(function(c,i){/* A real contributor opens THEIR profile by uid (a resolved row only); your own row opens yours. */const cl: ViewableClimber | null = c._real?(c.id===DB_UID?ME:{id:c.id,name:c.name,username:c.username,showName:c.showName,avatar:c.avatar,_real:true}):seedAuthor(c.name);const open=(onViewProfile&&cl)?function(){onViewProfile(cl);}:undefined;return <div key={c.id||c.name} {...(open?clickable(open):{})} style={{display:"flex",alignItems:"center",gap:9,marginTop:i?9:0,cursor:open?"pointer":"default"}}><span style={{width:18,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><ActionIcon name="award" size={15} color={medal[placeOf(c)]}/></span><Av src={c.avatar} size={compact?22:26}/><div style={{flex:1,minWidth:0}}><div style={{fontSize:compact?12.5:13.5,fontWeight:700,color:C.text,overflowWrap:"anywhere"}}>{c.name}</div>{(placeOf(c)===0&&!compact)?<span style={{display:"inline-block",fontSize:12,fontWeight:700,color:C.amber,background:C.amberBg,padding:"1px 7px",borderRadius:9,letterSpacing:0.3,marginTop:2}}>★ Top Contributor</span>:null}</div><span style={{fontSize:12,fontWeight:700,color:C.textMuted,flexShrink:0}}>{fromDb?c.count+" pts":c.count}</span></div>;})}</div>;
+  /* The pill is a claim about the area, so it needs a rival and real work: first place, more than one contributor, and on the DB path at least TOP_CONTRIBUTOR_MIN_POINTS (0558 holds the profile badge to the same). The medal colours still show first place either way. */
+  const isTop = function (c: TopEntry) { return placeOf(c) === 0 && top.length > 1 && (!fromDb || c.count >= TOP_CONTRIBUTOR_MIN_POINTS); };
+  return <div style={{background:compact?C.surface:C.card,borderRadius:12,padding:compact?"10px 12px":"12px 14px",border:"1px solid "+C.border,marginBottom:mb!=null?mb:8}}><div style={{fontSize:compact?11:12,fontWeight:700,letterSpacing:compact?0.4:0,color:compact?C.textMuted:C.blue,marginBottom:compact?8:10}}>{title||"TOP CONTRIBUTORS"}</div>{contribsUnavailable?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.5}}>Couldn't load contributors just now — check your connection and try again.</div>:!top.length?<div style={{display:"flex",alignItems:"center",gap:8}}><span style={{width:18,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><ActionIcon name="award" size={15} color={C.textMuted}/></span><div style={{fontSize:compact?12:12.5,color:C.textSub,lineHeight:1.5}}>No contributors here yet. Add a photo or a correction to a climb in this area and you'll be first on this board.</div></div>:null}{top.map(function(c,i){/* A real contributor opens THEIR profile by uid (a resolved row only); your own row opens yours. */const cl: ViewableClimber | null = c._real?(c.id===DB_UID?ME:{id:c.id,name:c.name,username:c.username,showName:c.showName,avatar:c.avatar,_real:true}):seedAuthor(c.name);const open=(onViewProfile&&cl)?function(){onViewProfile(cl);}:undefined;return <div key={c.id||c.name} {...(open?clickable(open):{})} style={{display:"flex",alignItems:"center",gap:8,marginTop:i?9:0,cursor:open?"pointer":"default"}}><span style={{width:18,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><ActionIcon name="award" size={15} color={medal[placeOf(c)]}/></span><Av src={c.avatar} size={compact?22:26}/><div style={{flex:1,minWidth:0}}><div style={{fontSize:compact?12.5:13.5,fontWeight:700,color:C.text,overflowWrap:"anywhere"}}>{c.name}</div>{(isTop(c)&&!compact)?<span style={{display:"inline-block",fontSize:12,fontWeight:700,color:C.amber,background:C.amberBg,padding:"1px 8px",borderRadius:9,letterSpacing:0.3,marginTop:2}}>★ Top Contributor</span>:null}</div><span style={{fontSize:12,fontWeight:700,color:C.textMuted,flexShrink:0}}>{fromDb?c.count+" pts":c.count}</span></div>;})}</div>;
 }

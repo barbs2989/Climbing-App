@@ -65,7 +65,7 @@ export function LogTagRow({ tag: t, showToast, compact = false }) {
   const what = (t.route_name || "a climb") + (t.route_grade ? " (" + t.route_grade + ")" : "");
   const btn = { flex: 1, minHeight: compact ? 36 : 40, padding: compact ? "6px 8px" : "8px 10px", borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 };
   return (
-    <div style={{ padding: compact ? "6px 0" : "9px 11px", background: compact ? "transparent" : C.card, border: compact ? "none" : "1px solid " + C.borderLight, borderRadius: 10, marginBottom: 6 }}>
+    <div style={{ padding: compact ? "6px 0" : "9px 11px", background: compact ? "transparent" : C.card, border: compact ? "none" : "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6 }}>
       <div style={{ fontSize: compact ? 13 : 12.5, color: C.text, lineHeight: 1.4 }}>
         <b>{who}</b>{compact ? " tagged you on " + what : " tagged you on " + what + (t.date_climbed ? " · " + dayOf(t.date_climbed) : "") + (t.tick_type ? " · " + t.tick_type : "") + ". Were you there?"}
       </div>
@@ -85,12 +85,12 @@ export function LogTagAnswered({ tag: t, showToast }) {
   const was = t.verdict === "confirmed";
   const what = t.route_name || "a climb";
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 11px", background: C.card, border: "1px solid " + C.borderLight, borderRadius: 10, marginBottom: 6 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", background: C.card, border: "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6 }}>
       <div style={{ flex: 1, minWidth: 0, fontSize: 12.5, color: C.textSub, lineHeight: 1.4 }}>
         <b style={{ color: C.text }}>{who}</b>{" · " + what + (t.date_climbed ? " · " + dayOf(t.date_climbed) : "")}
         <div style={{ color: was ? C.green : C.textMuted, fontWeight: 700, marginTop: 2 }}>{was ? "You were there" : "Not with you"}</div>
       </div>
-      <button disabled={busy} onClick={() => answer(was ? "denied" : "confirmed")} aria-label={(was ? "Change to: you did not climb " : "Change to: you climbed ") + what + " with " + who} style={{ minHeight: 44, flexShrink: 0, padding: "0 12px", borderRadius: 10, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{was ? "Change to Wasn’t me" : "Change to I was there"}</button>
+      <button disabled={busy} onClick={() => answer(was ? "denied" : "confirmed")} aria-label={(was ? "Change to: you did not climb " : "Change to: you climbed ") + what + " with " + who} style={{ minHeight: 44, flexShrink: 0, padding: "0 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{was ? "Change to Wasn’t me" : "Change to I was there"}</button>
     </div>
   );
 }

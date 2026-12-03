@@ -241,7 +241,7 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
         {/* ARRIVED BY A SHARED LINK: someone sent a climb or a list, and this screen is the first thing the
             recipient sees. Say so, and that it opens either way: App read the link at load and holds it. */}
         {gate && arrival && (mode === "in" || mode === "up") && (
-          <div role="status" style={{ margin: "-12px 0 20px", padding: "11px 13px", borderRadius: 11, border: "1px solid " + c.border, background: c.card, fontSize: 14, lineHeight: 1.5, textAlign: "center" }}>{"A " + arrival + " was shared with you. Sign in" + (onGuest ? ", or View as guest," : "") + " and it opens."}</div>
+          <div role="status" style={{ margin: "-12px 0 20px", padding: "12px 12px", borderRadius: 12, border: "1px solid " + c.border, background: c.card, fontSize: 14, lineHeight: 1.5, textAlign: "center" }}>{"A " + arrival + " was shared with you. Sign in" + (onGuest ? ", or View as guest," : "") + " and it opens."}</div>
         )}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
           <div style={{ fontSize: gate ? 26 : 19, fontWeight: 800, letterSpacing: gate ? -0.4 : 0 }}>{TITLE[mode]}</div>
@@ -313,13 +313,13 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
             its own styles and already uses real inputs, so a native one is keyboard-operable
             and announced correctly with nothing added. */}
         {mode === "up" && (
-          <label style={{ display: "flex", alignItems: "flex-start", gap: 9, padding: "8px 0", margin: "-8px 0 4px", fontSize: 12.5, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 0", margin: "-8px 0 4px", fontSize: 12.5, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
             <input type="checkbox" checked={adult} onChange={(e) => { setAdult(e.target.checked); if (e.target.checked) setErr(""); }} style={{ marginTop: 2, width: 16, height: 16, accentColor: c.blue, flexShrink: 0, cursor: "pointer" }} />
             <span>I am 18 or older.</span>
           </label>
         )}
         {mode === "up" && (
-          <label style={{ display: "flex", alignItems: "flex-start", gap: 9, padding: "8px 0", margin: "-8px 0 4px", fontSize: 12.5, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 0", margin: "-8px 0 4px", fontSize: 12.5, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
             <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); if (e.target.checked) setErr(""); }} style={{ marginTop: 2, width: 16, height: 16, accentColor: c.blue, flexShrink: 0, cursor: "pointer" }} />
             <span>I agree to the Terms of Service and Community Guidelines. ClimbMatch has zero tolerance for objectionable content or abusive users.</span>
           </label>
@@ -327,11 +327,11 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
         {needsCaptcha && <Turnstile resetKey={mode + ":" + captchaRound} onToken={(t) => { setCaptcha(t); if (t) setErr(""); }} onError={setErr} />}
         {err && <div role="alert" style={{ color: c.red, fontSize: 12.5, marginBottom: 10, lineHeight: 1.45 }}>{err}</div>}
         {info && <div role="status" style={{ color: c.green, fontSize: 12.5, marginBottom: 10, lineHeight: 1.45 }}>{info}</div>}
-        <button onClick={done ? () => onRecovered && onRecovered() : go} disabled={busy} style={{ width: "100%", padding: 12, borderRadius: 11, border: "none", background: "#b45309", color: "#fff", fontSize: 15, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.7 : 1 }}>
+        <button onClick={done ? () => onRecovered && onRecovered() : go} disabled={busy} style={{ width: "100%", padding: 12, borderRadius: 8, border: "none", background: "#b45309", /* the solid action fill and its ledge: SOLID_FILL in buttonStyles.js, written out because this screen draws before the palette loads */ boxShadow: busy ? "none" : "0 2px 0 #7a3606", color: "#fff", fontSize: 15, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.7 : 1 }}>
           {busy ? "…" : done ? "Continue to ClimbMatch" : ACTION[mode]}
         </button>
         {onGuest && (mode === "in" || mode === "up") && (
-          <button onClick={onGuest} disabled={busy} style={{ width: "100%", marginTop: 10, padding: 12, borderRadius: 11, border: "1px solid " + c.border, background: "transparent", color: c.text, fontSize: 15, fontWeight: 700, cursor: busy ? "default" : "pointer" }}>View as guest</button>
+          <button onClick={onGuest} disabled={busy} style={{ width: "100%", marginTop: 10, padding: 12, borderRadius: 8, border: "1px solid " + c.border, background: "transparent", color: c.text, fontSize: 15, fontWeight: 700, cursor: busy ? "default" : "pointer" }}>View as guest</button>
         )}
         {/* Shown on BOTH sign-in and create-account, because the Terms bind on "creating an
             account OR using ClimbMatch" and when realAuthGate is on this screen is the only
