@@ -1,0 +1,31 @@
+{
+  "ok_fugees_bouldering": {
+    "_expect": {"name": "Fugees bouldering", "region": "Oklahoma"},
+    "blurb": "Fugees bouldering is a bouldering spot near Cache. It has six problems graded from V0 to V1.",
+    "review": {"sources": ["https://www.mountainproject.com/area/202238214/fugees-bouldering", "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"]}
+  },
+  "ok_dark_star_boulder": {
+    "_expect": {"name": "Dark Star Boulder", "region": "Oklahoma"},
+    "blurb": "Dark Star Boulder is a bouldering spot near Cache. It has six problems graded from V0 to V8.",
+    "review": {"sources": ["https://www.mountainproject.com/area/108996685/dark-star-boulder", "https://www.mountainproject.com/area/108971246/the-roadside-boulders"]}
+  },
+  "ok_bear_s_den_the": {
+    "_expect": {"name": "Bear's Den, The", "region": "Oklahoma"},
+    "blurb": "The Bear's Den is a bouldering spot near Cache. It has six problems graded from V1 to V6.",
+    "review": {"sources": ["https://www.mountainproject.com/area/111573932/the-bears-den", "https://www.mountainproject.com/area/108971246/the-roadside-boulders"]}
+  },
+  "ok_chilly_creek": {
+    "_expect": {"name": "Chilly Creek", "region": "Oklahoma"},
+    "blurb": "Chilly Creek is a crag near Stringtown. It has six roped routes graded from 5.7 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/112286099/chilly-creek", "https://www.mountainproject.com/area/119566709/lake-atoka"]}
+  },
+  "_skipped": {
+    "ok_bridge_boulder": "page files it under Quartz Mountain (state park requiring climbing registration)",
+    "ok_fishtown": "grades include ungraded 'V-easy' entries, so range would rest on placeholders",
+    "ok_cracked_glass": "page describes glass, syringes and an old tower beside the road; possible artificial structure and unclear access",
+    "ok_el_napitan": "page says it is on private land where the owner has given access"
+  },
+  "_conflicts": {
+    "ok_chilly_creek": "stored rock sandstone, page says limestone walls (https://www.mountainproject.com/area/112286099/chilly-creek); rock not named"
+  }
+}
