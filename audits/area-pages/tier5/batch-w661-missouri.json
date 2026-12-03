@@ -1,0 +1,49 @@
+{
+  "mo_creek_side_bouldering": {
+    "_expect": {
+      "name": "Creek-Side Bouldering",
+      "region": "Missouri"
+    },
+    "blurb": "Creek-Side Bouldering is a limestone bouldering spot in Kansas City, Missouri. It has five problems, with grades running from V0 to V6. The walk in follows the creek upstream.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107861947",
+        "https://www.mountainproject.com/route/107861960/chicken-patty",
+        "https://www.mountainproject.com/area/107861925/firemans-memorial-boulders"
+      ]
+    }
+  },
+  "mo_castor_blaster_wall": {
+    "_expect": {
+      "name": "Castor Blaster Wall",
+      "region": "Missouri"
+    },
+    "blurb": "Castor Blaster Wall is a granite bouldering wall at Amidon in eastern Missouri. It has five problems, graded from V0 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112914318/castor-blaster-wall",
+        "https://www.mountainproject.com/route/112914333/castor-blastor",
+        "https://www.mountainproject.com/area/110961807/em-amidon"
+      ]
+    }
+  },
+  "mo_walrus_ledge": {
+    "_expect": {
+      "name": "Walrus Ledge",
+      "region": "Missouri"
+    },
+    "blurb": "Walrus Ledge is a limestone cliff at Warsaw in west-central Missouri. It has five roped routes, from 5.9 to 5.12a.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105899104/walrus-ledge",
+        "https://www.mountainproject.com/area/105899025/wm-warsaw"
+      ]
+    }
+  },
+  "_skipped": {
+    "mo_nm_the_petrichor_pit": "only one fetched page about the crag (no second page found); its page also says sandstone against stored limestone"
+  },
+  "_conflicts": {
+    "mo_nm_the_petrichor_pit": "page https://mountainproject.com/area/118743195/nm-the-petrichor-pit says sandstone; stored rock is limestone"
+  }
+}
