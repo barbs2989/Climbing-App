@@ -1,0 +1,99 @@
+{
+  "nh_fisherman_boulder_fundy_boulder": {
+    "_expect": {
+      "name": "Fisherman Boulder (Fundy Boulder)",
+      "region": "New Hampshire"
+    },
+    "blurb": "Fisherman Boulder is a granite bouldering spot near Nottingham. It has nine problems graded from V0 to V10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106964351/fisherman-boulder-fundy-boulder",
+        "https://www.mountainproject.com/area/105946021/blair-woods",
+        "https://www.mountainproject.com/area/105929413/pawtuckaway"
+      ]
+    }
+  },
+  "nh_left_end": {
+    "_expect": {
+      "name": "Left End",
+      "region": "New Hampshire"
+    },
+    "blurb": "Left End is a crag near Wolfeboro. It has nine roped routes graded from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106932710/left-end",
+        "https://www.mountainproject.com/area/106932689/mt-molly",
+        "https://www.mountainproject.com/area/107145595/new-durham-area-longstack-devils-den-rines-hill-etc"
+      ]
+    }
+  },
+  "nh_darth_vader": {
+    "_expect": {
+      "name": "Darth Vader",
+      "region": "New Hampshire"
+    },
+    "blurb": "Darth Vader is a schist crag near Rumney. It has nine roped routes graded from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105879499/darth-vader",
+        "https://www.mountainproject.com/area/105867829/rumney"
+      ]
+    }
+  },
+  "nh_02a_glen_elis_picnic_area_boulders": {
+    "_expect": {
+      "name": "Glen Elis Picnic Area Boulders",
+      "region": "New Hampshire"
+    },
+    "blurb": "Glen Elis Picnic Area Boulders is a bouldering spot in Pinkham Notch, near Gorham. It has nine problems graded from VB to V11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122864348/02a-glen-elis-picnic-area-boulders",
+        "https://www.mountainproject.com/area/110932384/wm-pinkham-presidentials"
+      ]
+    }
+  },
+  "nh_tourist_overlook": {
+    "_expect": {
+      "name": "Tourist Overlook",
+      "region": "New Hampshire"
+    },
+    "blurb": "Tourist Overlook is a crag near North Conway. It has nine roped routes graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105948629/tourist-overlook",
+        "https://www.mountainproject.com/area/105908823/cathedral-ledge"
+      ]
+    }
+  },
+  "nh_1_hemlock_grove": {
+    "_expect": {
+      "name": "Hemlock Grove",
+      "region": "New Hampshire"
+    },
+    "blurb": "Hemlock Grove is a crag near Conway. Its ice routes are graded from WI3 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122014766/hemlock-grove",
+        "https://www.mountainproject.com/area/114088910/kanc-ice"
+      ]
+    }
+  },
+  "nh_01_south_america_wall": {
+    "_expect": {
+      "name": "South America Wall",
+      "region": "New Hampshire"
+    },
+    "blurb": "South America Wall is a crag near Waterville Valley. It has nine roped routes graded from 5.9 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107346415/south-america-wall",
+        "https://www.mountainproject.com/area/107346411/dickey-ledge"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_02_main_face_aka_south_face_lower": "parent Mt Willard (Ice) page carries an access notice: railroad approach is no trespassing / no longer allowed"
+  },
+  "_conflicts": {}
+}
