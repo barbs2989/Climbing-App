@@ -39,7 +39,12 @@ export const OVERRIDES = {
   "usa.west_virginia.wv_northern_wv.wv_coopers_rock_state_forest": "Connoquenessing Sandstone of the Pottsville, quartz-rich (e-WV; map read the Mauch Chunk below)",
 };
 // Left WITH the cap for want of a source naming the cliff's unit: Jackson Falls IL (Caseyville or Tradewater),
-// Cheat Canyon WV, Seneca Rocks WV (Tuscarora, mapped Juniata), Guest River Gorge and the Breaks VA (Norton).
+// Cheat Canyon WV, Guest River Gorge and the Breaks VA (Norton), Horse Pens 40 and Sand Rock AL (mapped as residuum
+// and Parkwood shale; no source names the Pottsville there, and HP40 has sandstone that "crumbles to the touch").
+// Seneca Rocks WV is not here at all: 298 of its routes' areas already said quartzite (Tuscarora), and the round-6
+// follow-up set its 90 sandstone-filed areas to quartzite too.
+// Written 2026-12-02: 1,547 PATCHes, each one row (patchRow); the read-back ran by id afterwards (the whole-table
+// filter read below timed out under load).
 // The Grundy Formation is hard only where it carries the Corbin: in Kentucky. In Tennessee the Gizzard Group holds the
 // Warren Point Sandstone, the cliff-former of the Tennessee Wall, Sunset and Denny Cove (USGS Geolex Gizzard), and the
 // plateau's "Pennsylvanian undifferentiated" in Georgia and Tennessee is that same Lookout/Warren Point interval (Rocktown).
