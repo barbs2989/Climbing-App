@@ -216,21 +216,21 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   if(USE_DB&&dbTopos.isLoading)return <div style={{marginBottom:ROUTE_GAP}}><SL>TOPO</SL><LoadingRows C={C} label="Loading topo photos…" style={{padding:20}}/></div>;
 
   return <div style={{marginBottom:ROUTE_GAP}}>
-    <SL action={busy?<span style={{display:"inline-flex",alignItems:"center",gap:6}}><span role="status" style={{fontSize:11.5,color:C.textMuted}}>Uploading…</span><button onClick={function(){uploadCancelled.current=true;setBusy(false);}} style={{padding:"8px 12px",borderRadius:9,border:"1px solid "+C.border,background:C.surface,color:C.textSub,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>Cancel upload</button></span>:<button onClick={pickFile} style={{padding:"8px 12px",borderRadius:9,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>+ Add photo</button>}>TOPO</SL>
-    {err?<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:10,padding:"9px 12px",marginBottom:9,display:"flex",alignItems:"center",gap:9}}><span style={{flex:1,fontSize:12.5,color:C.red,lineHeight:1.45}}>{err}</span><button onClick={function(){setErr(null);}} aria-label="Dismiss error" style={POP_CLOSE}>✕</button></div>:null}
+    <SL action={busy?<span style={{display:"inline-flex",alignItems:"center",gap:6}}><span role="status" style={{fontSize:11.5,color:C.textMuted}}>Uploading…</span><button onClick={function(){uploadCancelled.current=true;setBusy(false);}} style={{padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.textSub,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>Cancel upload</button></span>:<button onClick={pickFile} style={{padding:"8px 12px",borderRadius:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>+ Add photo</button>}>TOPO</SL>
+    {err?<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:12,padding:"8px 12px",marginBottom:9,display:"flex",alignItems:"center",gap:8}}><span style={{flex:1,fontSize:12.5,color:C.red,lineHeight:1.45}}>{err}</span><button onClick={function(){setErr(null);}} aria-label="Dismiss error" style={POP_CLOSE}>✕</button></div>:null}
     {!photos.length?
       <div style={{background:C.card,border:"1px dashed "+C.border,borderRadius:12,padding:"22px 16px",textAlign:"center"}}>
         <div style={{marginBottom:6,opacity:0.75,display:"flex",justifyContent:"center"}}><ActionIcon name="camera" size={24} color={C.textMuted}/></div>
         <div style={{fontSize:12,fontWeight:700,color:C.label,marginBottom:4}}>{topoCopy.head}</div>
         <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:11}}>{topoCopy.body}</div>
-        <button onClick={pickFile} disabled={busy} style={{padding:"8px 16px",borderRadius:9,border:"1px solid "+C.blueDim,background:busy?C.card:C.blueBg,color:busy?C.textMuted:"#fff",fontSize:12.5,fontWeight:700,cursor:busy?"default":"pointer"}}>{busy?"Uploading…":"Add a topo photo"}</button>
+        <button onClick={pickFile} disabled={busy} style={{padding:"8px 16px",borderRadius:8,border:"1px solid "+C.blueDim,background:busy?C.card:C.blueBg,color:busy?C.textMuted:"#fff",fontSize:12.5,fontWeight:700,cursor:busy?"default":"pointer"}}>{busy?"Uploading…":"Add a topo photo"}</button>
       </div>
-    :<div style={{display:"flex",gap:9,overflowX:"auto",paddingBottom:2}}>
+    :<div style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:2}}>
       {photos.map(function(p,i){
         /* The caption's opening lines sit under the thumbnail, so a reader sees there IS context before opening it. */
         return <div key={p.id} style={{flexShrink:0,width:132}}><TopoThumb p={p} onOpen={function(){setViewerIdx(i);}}/>{(p.moderation&&p.moderation!=="visible")?<div style={{fontSize:11.5,fontWeight:700,color:C.amber,lineHeight:1.4,marginTop:5}}>{p.moderation==="removed"?"Removed by ClimbMatch Safety":"Under review — only you see it"}</div>:null}{p.caption?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:5,overflowWrap:"anywhere"}}>{p.caption}</div>:null}</div>;
       })}
-      <div {...clickable(pickFile)} style={{flexShrink:0,width:132,height:132,borderRadius:11,border:"1px dashed "+C.border,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:"pointer",color:C.blue,fontSize:12,fontWeight:700,gap:6}}>
+      <div {...clickable(pickFile)} style={{flexShrink:0,width:132,height:132,borderRadius:12,border:"1px dashed "+C.border,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:"pointer",color:C.blue,fontSize:12,fontWeight:700,gap:6}}>
         <span style={{fontSize:22}}>+</span>Add photo
       </div>
     </div>}
@@ -250,7 +250,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         {/* Drawing on a photo other climbs are already on (0557): say whose lines are there, so a climber does not trace one of them by mistake. */}
         {(!drawFor.editLine&&drawFor.neighbours&&drawFor.neighbours.length)?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{"Already drawn on this photo: "+drawFor.neighbours.map(function(nb){return nb.name;}).join(", ")+". Draw this "+climbNoun(route)+"'s line on its own."}</div>:null}
         <TopoDrawer key={drawFor.id+":"+(drawFor.editLine?drawFor.editLine.id:"new")} dirtyRef={drawDirty} initial={drawFor.editLine?{photoUrl:drawFor.url,points:drawFor.editLine.points,variants:(drawFor.editLine.variants||[]) as TopoPoint[][],variantLabels:drawFor.editLine.variant_labels||[],pins:(drawFor.editLine.pins||[]) as TopoDrawerPin[],label:drawFor.editLine.label||""}:{photoUrl:drawFor.url}} discardAsk={(drawFor.fresh&&drawFor.db)?freshAsk:null} emptyLabel={(drawFor.fresh&&drawFor.db)?"Post photo without a line":null} saving={saving} onCancel={dropDraw} onSubmit={function(data: TopoDrawerResult){submitLine(drawFor,data);}}/>
-        {drawErr?<div role="alert" ref={function(el: HTMLDivElement|null){if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}} style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:10,padding:"9px 12px",marginTop:10,fontSize:12.5,color:C.red,lineHeight:1.45}}>{drawErr}</div>:null}
+        {drawErr?<div role="alert" ref={function(el: HTMLDivElement|null){if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}} style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:12,padding:"8px 12px",marginTop:10,fontSize:12.5,color:C.red,lineHeight:1.45}}>{drawErr}</div>:null}
         </>:<>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
           <div style={{fontSize:14,fontWeight:800}}>Add a topo</div>

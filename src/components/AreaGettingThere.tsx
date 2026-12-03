@@ -54,7 +54,7 @@ const FLAT_CLAMP_CHARS = 320, FLAT_CLAMP_PX = 108;
 // (owner, 2026-11-23: "update the ui of getting there"). The icon is decoration; the title says what the leg is.
 interface StepProps { icon: string; tone: "amber" | "green"; title: string; meta?: ReactNode; last?: boolean; children?: ReactNode; C: typeof Palette }
 function Step({ icon, tone, title, meta, last, children, C }: StepProps) {
-  return <div style={{ display: "flex", gap: 11 }}>
+  return <div style={{ display: "flex", gap: 12 }}>
     <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0 }}>
       <span style={{ width: 30, height: 30, borderRadius: 15, display: "flex", alignItems: "center", justifyContent: "center", background: tone === "amber" ? C.amberBg : C.greenBg, border: "1px solid " + (tone === "amber" ? C.amber : C.greenDim) }}><ActionIcon name={icon} size={16} color={tone === "amber" ? C.amber : C.green} /></span>
       {last ? null : <span style={{ flex: 1, width: 2, minHeight: 10, margin: "4px 0", borderRadius: 1, background: C.border }} />}
@@ -111,7 +111,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
     <div style={clampSt}>
     {note || park ? <Step icon="car" tone="amber" title="Drive & park" last={!(walk || area.approach_min)} C={C} >
       {up ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 4 }}>{"Parking for " + (up.name || "the crag") + ", shared by every wall there."}</div> : null}
-      {parkName && parkName !== "Trailhead" ? <div style={{ display: "flex", alignItems: "flex-start", gap: 5, fontSize: 12.5, fontWeight: 700, color: C.text, lineHeight: 1.4, marginBottom: 4 }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0, marginTop: 2 }}><ActionIcon name="pin" size={13} color={C.amber} /></span><span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{parkName}</span></div> : null}
+      {parkName && parkName !== "Trailhead" ? <div style={{ display: "flex", alignItems: "flex-start", gap: 4, fontSize: 12.5, fontWeight: 700, color: C.text, lineHeight: 1.4, marginBottom: 4 }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0, marginTop: 2 }}><ActionIcon name="pin" size={13} color={C.amber} /></span><span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{parkName}</span></div> : null}
       {note ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginTop: 2, marginBottom: park ? 8 : 0 }}>{note}</div> : null}
       {park ? <CopyCoordButton lat={park.lat} lng={park.lng} what="parking" C={C} /> : null}
       {park && onEdit ? <button onClick={() => onEdit("parking_pin")} style={pinLink}>{up ? "Pin this wall's own parking" : "Move the pin"}</button> : null}
@@ -138,7 +138,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
     {(trail || pinMap) && view3d ? <Suspense fallback={null}><WalkIn3DView title={trail ? area.name + " walk in" : area.name} kind={trail ? "walk-in map" : place + " map"} maxZoom={trail || (park && crag) ? 17.5 : 16} exaggeration={1} onClose={() => setView3d(false)}
       tracks={trail ? [{ id: "walkin", color: C.orange, label: "Trail to the " + place + (area.walkin_kind === "traced" ? " (traced on the map, not a GPS recording)" : ""), pts: trail }] : []}
       waypoints={(park ? [{ lat: park.lat, lng: park.lng, name: parkName && parkName !== "Trailhead" ? parkName : "Parking", color: C.blue, iconHtml: "P" }] : []).concat(crag ? [{ lat: crag.lat, lng: crag.lng, name: area.name, color: C.orange, iconHtml: isPeak ? "S" : "C" }] : [])} /></Suspense> : null}
-    {dest ? <div style={{ padding: "10px 12px 12px", borderRadius: 10, background: C.surface, border: "1px solid " + C.borderLight }}>
+    {dest ? <div style={{ padding: "10px 12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
       <div style={{ ...lbl, display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}><ActionIcon name="nav" size={13} color={C.label} />{park ? "Directions to parking" : "Directions"}</div>
       {park ? null : <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{note ? noParkingPinButNoteLine(place) : noParkingPinLine(place)}{onEdit ? <>{" "}<button onClick={() => onEdit("parking_pin")} style={pinLink}>Add the parking pin</button></> : null}</div>}
       {area.coords_approx ? <div style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.45, marginBottom: 6 }}>Coordinates are approximate, so these are rough.</div> : null}

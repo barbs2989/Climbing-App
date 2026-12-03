@@ -94,8 +94,8 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         <div style={{fontSize:14,fontWeight:700}}>{pos&&pos.n>1?"Topo "+(pos.i+1)+" of "+pos.n:"Topo"}</div>
         <div style={{display:"flex",alignItems:"center",gap:6}}>
           {/* Every topo on the route from inside the viewer, as a photo lightbox steps through its set. */}
-          {pos&&pos.n>1?<button onClick={pos.onPrev} aria-label="Previous topo" style={{...CHIP,padding:"6px 11px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>‹</button>:null}
-          {pos&&pos.n>1?<button onClick={pos.onNext} aria-label="Next topo" style={{...CHIP,padding:"6px 11px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>›</button>:null}
+          {pos&&pos.n>1?<button onClick={pos.onPrev} aria-label="Previous topo" style={{...CHIP,padding:"6px 12px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>‹</button>:null}
+          {pos&&pos.n>1?<button onClick={pos.onNext} aria-label="Next topo" style={{...CHIP,padding:"6px 12px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>›</button>:null}
           <button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button>
         </div>
       </div>
