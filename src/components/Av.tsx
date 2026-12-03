@@ -38,7 +38,6 @@ export default function Av({ src, size, online }: AvProps) {
       {online ? (
         <span
           title="Online now"
-          className="cm-pulse"
           style={{ position: "absolute", bottom: 0, right: 0, width: d, height: d, background: C.green, borderRadius: "50%", border: "2px solid " + C.card, boxSizing: "border-box" }}
         ></span>
       ) : null}

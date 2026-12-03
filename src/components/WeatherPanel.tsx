@@ -391,7 +391,7 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
     });
     return function(){live=false;};
   },[key]); // eslint-disable-line react-hooks/exhaustive-deps -- key is derived from points; refetch only when the point set changes, not on array identity
-  if(!points.length)return <div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 14px"}}><CardHead style={{marginBottom:6}}>WEATHER FORECAST</CardHead><div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{crag?"No forecast yet — this crag has no location to forecast from.":"No forecast yet — this route has no named waypoints to forecast from. "+(showPlan?"Add a trailhead and summit waypoint on the Plan tab to unlock AM/PM/Night forecasts here.":"Once a trailhead and summit waypoint are added, AM/PM/Night forecasts appear here.")}</div></div>;
+  if(!points.length)return <div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 14px"}}><CardHead style={{marginBottom:6}}>WEATHER FORECAST</CardHead><div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{crag?"No forecast yet. This crag has no location to forecast from.":"No forecast yet. This route has no named waypoints to forecast from. "+(showPlan?"Add a trailhead and summit waypoint on the Plan tab to unlock AM/PM/Night forecasts here.":"Once a trailhead and summit waypoint are added, AM/PM/Night forecasts appear here.")}</div></div>;
   /* A fourth copy of the waypoint colour/icon map lived here, under its own names, which is
      why the first sweep missed it: a grep for the other copies' variable name cannot find a
      synonym. It happened to agree with them today and would not have for long — that is the
