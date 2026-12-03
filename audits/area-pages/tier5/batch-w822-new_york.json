@@ -1,0 +1,25 @@
+{
+ "ny_main_slab": {
+  "_expect": {"name": "Main Slab", "region": "New York"},
+  "blurb": "Main Slab is a crag near Johnsburg. It has seven roped routes graded from 5.3 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111108258/main-slab", "https://www.mountainproject.com/area/111108121/waterfall-wall"]}
+ },
+ "ny_courthouse_the": {
+  "_expect": {"name": "Courthouse, The", "region": "New York"},
+  "blurb": "The Courthouse is an east-facing crag near Keene Valley. It has seven roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106486827/the-courthouse", "https://www.mountainproject.com/area/106057010/high-peaks-region"]}
+ },
+ "ny_optimus_prime_boulder": {
+  "_expect": {"name": "Optimus Prime Boulder", "region": "New York"},
+  "blurb": "Optimus Prime Boulder is a bouldering spot near Caroga Lake. It has seven problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106500920/optimus-prime-boulder", "https://www.mountainproject.com/area/106500903/the-meadows"]}
+ },
+ "_skipped": {
+  "ny_loon_lake_mtn": "mountain of scattered crags with 2 hr approach; mixes ice with roped routes; page count (6 trad) differs from input",
+  "ny_the_crypt": "under Grand Lake Reserve (no permission / private surroundings per rule)",
+  "ny_narrows_vista_boulder": "all seven problems ungraded (V-easy); roadside lookout on fee/gated memorial highway",
+  "ny_tallman_mountain": "stub page ('Small area, with a few tiny areas'); one usable page; no town support",
+  "ny_r_lou_s_wall": "under Peterskill (permit/registration)"
+ },
+ "_conflicts": {}
+}

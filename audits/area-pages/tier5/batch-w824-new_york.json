@@ -1,0 +1,21 @@
+{
+ "ny_plate_1": {
+  "_expect": {"name": "Plate 1", "region": "New York"},
+  "blurb": "Plate 1 is a bouldering spot near Caroga Lake. It has six problems graded from V0 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126028158/plate-1", "https://www.mountainproject.com/area/126028124/stonehenge"]}
+ },
+ "ny_bella_vista_slab": {
+  "_expect": {"name": "Bella Vista Slab", "region": "New York"},
+  "blurb": "Bella Vista Slab is a crag near Johnsburg. It has six roped routes graded from 5.3 to 5.7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107795033/bella-vista-slab", "https://www.mountainproject.com/area/107723736/belleview", "https://www.mountainproject.com/area/106172924/crane-mountain"]}
+ },
+ "_skipped": {
+  "ny_courtyard_boulder": "page lists V grades together with a 5.7 line, so a single grade range would mislead",
+  "ny_waterfall_area": "under Poke-O-Moonshine; also ice/mixed",
+  "ny_poke_o_moonshine_second_tier": "under Poke-O-Moonshine; also ice mixed with trad",
+  "ny_big_wall_the": "Shelving Rock page carries a peregrine closure for unnamed 'some walls'; cannot show this wall is outside it",
+  "ny_granite_knolls_park_and_sylvan_glen_park": "page asks climbers to keep a low profile and mixes boulders with top-rope quarry; catch-all park page",
+  "ny_stockade_wall": "under Powerlinez (skip list)"
+ },
+ "_conflicts": {}
+}
