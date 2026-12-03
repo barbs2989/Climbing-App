@@ -1,0 +1,20 @@
+{
+ "nh_midway_boulder": {"_expect": {"name": "Midway Boulder", "region": "New Hampshire"},
+  "blurb": "Midway Boulder is a bouldering spot near Waterville Valley. It has five problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107901662/midway-boulder", "https://www.mountainproject.com/area/107901610/lower-davis"]}},
+ "nh_goliath_boulder": {"_expect": {"name": "Goliath Boulder", "region": "New Hampshire"},
+  "blurb": "Goliath Boulder is a bouldering spot near Woodstock. It has five problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202878342/goliath-boulder", "https://www.mountainproject.com/area/202878331/the-behemoths"]}},
+ "nh_slot_machine_boulder": {"_expect": {"name": "Slot Machine Boulder", "region": "New Hampshire"},
+  "blurb": "Slot Machine Boulder is a bouldering spot near Weare. It has five problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114187610/slot-machine-boulder", "https://www.mountainproject.com/area/116144964/lone-wolf-area"]}},
+ "nh_working_man_boulder": {"_expect": {"name": "Working Man Boulder", "region": "New Hampshire"},
+  "blurb": "Working Man Boulder is a bouldering spot near Center Sandwich. It has five problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119068788/working-man-boulder", "https://www.mountainproject.com/area/111820556/pulpit-rock-area"]}},
+ "_skipped": {
+  "nh_talus_quarry": "approach follows a railroad bed (parent Old Hutchinton Hill Quarry page: walk the railroad bed to the quarry trail)",
+  "nh_neanderthal_boulders": "under Sasquatch Boulders, which sits under Bayle Mountain Bouldering (skip list)",
+  "nh_indian_leap_falls": "access box says Closed, and page says private property",
+  "nh_rest_stop_boulders": "no town named on any fetched page so place cannot be stated; page lists 4 climbs vs input 5 (unsure identity)"
+ }
+}
