@@ -7,7 +7,7 @@ room for side-panel ads later. The phone app keeps its own look.
 
 ## 1. What it does today
 - **Phone (under 1024px wide):** one 520px column, centred, with the bottom tab bar (Home · Climbs ·
-  Partners · Crews · Logbook · Ranks · Profile). The bar **floats** (owner's note, 2026-11-26): a rounded
+  Crews · Logbook · Ranks · Profile; Partners became the Crews tab's *Find* view on 2026-12-02, and Crews stays lit on either view). The bar **floats** (owner's note, 2026-11-26): a rounded
   island (24px radius) inset `clamp(4px,2vw,8px)` from the screen's sides and 8px above the home indicator,
   with an **opaque** `C.surface` fill (no see-through blur) and a soft drop shadow. The selected tab is marked only by
   its pill. It **hides while you scroll down** and comes back on any scroll up, at the top and at the end of
@@ -104,7 +104,7 @@ room for side-panel ads later. The phone app keeps its own look.
     is drawn as a 24px heading (`h1[data-cm-quiet-title]` in `wideCss`).
   - The **nav strip** (48px), the header's second row (owner 2026-11-11: "move home, climbs, partners,
     crews, groups, logbook and ranks above the screen and sticky below what is already at the top like a
-    real website would"; `wideNavStrip`): Home · Climbs · Partners · Crews · Groups · Logbook · Ranks in a
+    real website would"; `wideNavStrip`): Home · Climbs · Crews · Groups · Logbook · Ranks in a
     row, each an icon and its label, starting at the page column's left edge. The active tab is underlined
     in blue. It carries **no count badges** (owner 2026-11-11: they overlapped the labels): crew chat unread
     shows on the Messages icon, unfinished climbs inside Logbook. It keeps the name *Primary*. It replaced the
