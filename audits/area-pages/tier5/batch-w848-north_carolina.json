@@ -1,0 +1,16 @@
+{
+ "nc_triangle_boulder": {
+  "_expect": {"name": "Triangle Boulder", "region": "North Carolina"},
+  "blurb": "Triangle Boulder is a bouldering spot near Glenville. It has eight problems graded from V2 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200573205/triangle-boulder", "https://www.mountainproject.com/area/107508288/107-boulders"]}
+ },
+ "_skipped": {
+  "nc_classic_overhang_boulder": "under Crowders Mountain (state park asks climbers to register)",
+  "nc_hell_boulder": "under Crowders Mountain (state park asks climbers to register)",
+  "nc_14_car_wall": "Crowders Mountain area (state park registration); not written",
+  "nc_11_fear_of_flying": "Pilot Mountain state park registration",
+  "nc_grindstone_mini_wall_boulders": "Pilot Mountain state park registration",
+  "nc_short_crack_boulder": "Rumbling Bald (seasonal raptor closures on state page) and own list mixes a 5.8- roped grade and an 'unknown V6' placeholder with problems",
+  "nc_west_cliff_mini": "list mixes boulder problems with roped routes"
+ }
+}
