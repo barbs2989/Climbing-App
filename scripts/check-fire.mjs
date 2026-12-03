@@ -197,14 +197,15 @@ for (const f of [MAP, PANEL]) {
 console.log("\n--- the per-route query never carries the previous route's answer ---");
 // placeholderData is correct for the map's viewport queries (it stops a pan blinking)
 // and catastrophic for a per-route query, where the key IS the route's coordinate.
-{
-  const at = code[DATA].indexOf("useFiresNear");
-  if (at < 0) fail(`${DATA}: useFiresNear is gone — the per-route panel has no query`);
+// Both per-route reads: the fires near the climb, and (2026-12-02) the fire weather over it.
+for (const [hook, what] of [["useFiresNear", "fires list"], ["useFireWeatherAt", "Red Flag Warning"]]) {
+  const at = code[DATA].indexOf("export function " + hook + "(");
+  if (at < 0) fail(`${DATA}: ${hook} is gone — the per-route panel has no ${what} query`);
   else {
     const body = span(code[DATA], code[DATA].indexOf("{", at), "{", "}");
     if (/placeholderData|keepPreviousData/.test(body)) {
-      fail(`${DATA}:${lineOf(DATA, at)} useFiresNear carries placeholderData — switching routes would show the PREVIOUS route's fires under this route's heading`);
-    } else ok("useFiresNear has no placeholderData, so a route switch cannot show stale fires");
+      fail(`${DATA}:${lineOf(DATA, at)} ${hook} carries placeholderData — switching routes would show the PREVIOUS route's ${what} under this route's heading`);
+    } else ok(`${hook} has no placeholderData, so a route switch cannot show a stale ${what}`);
   }
 }
 
@@ -255,7 +256,10 @@ console.log("\n--- an empty result and a failed read cannot render alike ---");
 {
   const s = raw[PANEL];
   const b = blank(s);
-  const nullAt = b.search(/if\s*\(\s*!\s*fires\.length\s*\)\s*return\s+null\s*;/);
+  // Since 2026-12-02 the panel also opens for FIRE WEATHER over the climb, so the silent branch
+  // is `if (!fires.length && !wx) return null;` — empty only when BOTH reads found nothing.
+  const nullAt = b.search(/if\s*\(\s*!\s*fires\.length\s*(?:&&\s*!\s*wx\s*)?\)\s*return\s+null\s*;/);
+  const wxErrAt = b.search(/\bwq\.error\b/);
   const claim = s.match(/No active wildfire[^"'<]*/);
   if (claim) {
     fail(`${PANEL}:${lineOf(PANEL, s.indexOf(claim[0]))} the panel makes an affirmative "no wildfires" claim again — it is alert-only, so an empty result must render nothing`);
@@ -271,6 +275,13 @@ console.log("\n--- an empty result and a failed read cannot render alike ---");
       fail(`${PANEL}:${lineOf(PANEL, nullAt)} the silent empty branch is not preceded by an error branch — a failed fetch would fall through to rendering nothing`);
     } else if (dataAt < 0 || dataAt > nullAt) {
       fail(`${PANEL}:${lineOf(PANEL, nullAt)} the silent empty branch is not preceded by a read of the query's .data — it cannot know the query settled`);
+    } else if (/useFireWeatherAt/.test(b) && (wxErrAt < 0 || wxErrAt > nullAt)) {
+      // The fire-weather read is the panel's SECOND query. If its error is not read before the
+      // silent branch, a failed warning lookup beside a fire lookup that found nothing renders
+      // an absent panel: "no Red Flag Warning here", said by a read that never answered.
+      fail(`${PANEL}:${lineOf(PANEL, nullAt)} the silent empty branch is not preceded by the fire-weather read's error (wq.error) — a failed warning lookup would render as no warning`);
+    } else if (/useFireWeatherAt/.test(b) && !/not a report that no warning is in effect/.test(s)) {
+      fail(`${PANEL}: the fire-weather error copy is gone — a failed warning lookup must say it is not a report that no warning is in effect`);
     } else {
       ok(`${PANEL}: the silent empty branch sits after both an error branch (line ${lineOf(PANEL, errAt)}) and a .data read (line ${lineOf(PANEL, dataAt)})`);
     }
