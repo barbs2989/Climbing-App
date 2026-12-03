@@ -108,7 +108,7 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
       {onEdit?<EditIconButton onClick={onEdit} title="Edit trailhead and approach"/>:null}
     </div>
     {(dir&&!dup)?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55,marginBottom:12}}>{_dirIsOther?<span style={{color:C.textMuted}}>{"Directions on file describe a different start \u2014 "+al.trailhead+": "}</span>:null}{dir}</div>:null}
-    {facts.length?<dl style={{margin:"0 0 12px",padding:0}}>{facts.map(function(f,i){return <div key={f[0]} style={{display:"flex",gap:10,padding:"7px 0",borderTop:i?"1px solid "+C.borderLight:"none"}}><dt style={{...SUB_LABEL,flex:"0 0 92px",margin:0,lineHeight:1.5}}>{f[0]}</dt><dd style={{margin:0,flex:1,minWidth:0,fontSize:12.5,color:C.text,lineHeight:1.5,overflowWrap:"anywhere"}}>{f[1]}</dd></div>;})}</dl>:null}
+    {facts.length?<dl style={{margin:"0 0 12px",padding:0}}>{facts.map(function(f,i){return <div key={f[0]} style={{display:"flex",gap:10,padding:"8px 0",borderTop:i?"1px solid "+C.borderLight:"none"}}><dt style={{...SUB_LABEL,flex:"0 0 92px",margin:0,lineHeight:1.5}}>{f[0]}</dt><dd style={{margin:0,flex:1,minWidth:0,fontSize:12.5,color:C.text,lineHeight:1.5,overflowWrap:"anywhere"}}>{f[1]}</dd></div>;})}</dl>:null}
     {/* THE COORDINATES GET THEIR OWN ROW, the two maps apps the row under it (owner note, 2026-10-25:
         "Directions to trailhead box doesn't have proper spacing"). With Apple Maps added beside Google
         Maps (#2831) the three controls shared one line, and at 390px the coordinate shrank to

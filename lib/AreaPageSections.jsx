@@ -94,14 +94,14 @@ function FactTile({ label, value, C }) {
   const [icon, tone] = FACT_LOOK[label] || ["info", "teal"];
   // A long value (a parking lot described in a sentence) takes the whole row rather than wrapping into a tall, thin tile.
   const wide = String(value).length > 22;
-  return <div style={{ gridColumn: wide ? "1 / -1" : undefined, display: "flex", alignItems: "center", gap: 10, minWidth: 0, padding: "9px 10px", borderRadius: 10, background: C.surface, border: "1px solid " + C.borderLight }}>
-    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", background: C[tone + "Bg"] }}><ActionIcon name={icon} size={17} color={C[tone]} /></span>
+  return <div style={{ gridColumn: wide ? "1 / -1" : undefined, display: "flex", alignItems: "center", gap: 10, minWidth: 0, padding: "8px 10px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
+    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C[tone + "Bg"] }}><ActionIcon name={icon} size={17} color={C[tone]} /></span>
     <div style={{ minWidth: 0 }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 14, fontWeight: 700, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{value}</div></div>
   </div>;
 }
 // A month strip with its heading on the left and what it says on the right, on the inset surface the tiles use.
 function MonthBlock({ title, summary, tone, first, children, C }) {
-  return <div style={{ marginTop: first ? 0 : 10, padding: "10px 12px", borderRadius: 10, background: C.surface, border: "1px solid " + C.borderLight }}>
+  return <div style={{ marginTop: first ? 0 : 10, padding: "10px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 7 }}><span style={factLbl(C)}>{title}</span><span style={{ fontSize: 12.5, fontWeight: 700, color: C[tone] }}>{summary}</span></div>
     {children}
   </div>;
@@ -113,7 +113,7 @@ function MonthBlock({ title, summary, tone, first, children, C }) {
 function MissingFactTile({ label, field, onEdit, C }) {
   const [icon] = FACT_LOOK[label] || ["info"];
   const inner = <>
-    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
+    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
     <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
     {onEdit ? <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.blue }}>+ Add</span> : null}
   </>;
@@ -383,7 +383,7 @@ export function PendingAreaEdits({ rows, C, myId }) {
   const latest = new Map();
   for (const r of mine) { const f = AREA_EDIT_FIELDS.find(x => x.k === r.field); if (!f) continue; if (!latest.has(r.field) || r.created_at > latest.get(r.field).created_at) latest.set(r.field, r); }
   if (!latest.size) return null;
-  return <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 11, padding: "9px 11px", marginBottom: 12 }}>
+  return <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
     {[...latest.values()].map(r => {
       const f = AREA_EDIT_FIELDS.find(x => x.k === r.field);
       const shown = f.type === "months" ? monthsLabel(r.value) : f.type === "int" ? String(r.value) + " min" : String(r.value);
