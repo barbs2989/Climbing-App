@@ -1,0 +1,110 @@
+{
+ "mt_cooling_tower_east_side_aka_the_cool_cave": {
+  "_expect": {
+   "name": "Cooling Tower EAST SIDE (aka \"The Cool Cave\")",
+   "region": "Montana"
+  },
+  "blurb": "Cooling Tower East Side is an east-facing limestone wall at Bozeman Pass, near Bozeman. It has 6 roped routes between 5.11 and 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120669281/cooling-tower-east-side-aka-the-cool-cave",
+    "https://www.mountainproject.com/area/106597148/bozeman-pass"
+   ]
+  }
+ },
+ "mt_jurassic_rock": {
+  "_expect": {
+   "name": "Jurassic Rock",
+   "region": "Montana"
+  },
+  "blurb": "Jurassic Rock is a limestone cliff in Hellgate Gulch in the Big Belt Mountains, east of Helena. It has 6 roped routes between 5.9 and 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112826759/jurassic-rock",
+    "https://www.mountainproject.com/area/107984928/hellgate-gulch"
+   ]
+  }
+ },
+ "mt_night_flier_area": {
+  "_expect": {
+   "name": "Night Flier Area",
+   "region": "Montana"
+  },
+  "blurb": "Night Flier Area is a bouldering spot between Whitehall and Boulder, Montana. It has 6 problems, ranging from V0 to V8, and the walk in takes about ten minutes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126051713/night-flier-area",
+    "https://www.mountainproject.com/area/126006388/whitetail-grove"
+   ]
+  }
+ },
+ "mt_sistine_chapel": {
+  "_expect": {
+   "name": "Sistine Chapel",
+   "region": "Montana"
+  },
+  "blurb": "Sistine Chapel is a limestone crag at Bozeman Pass, near Bozeman. It has 6 roped routes between 5.11 and 5.14.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109291059/sistine-chapel",
+    "https://www.mountainproject.com/area/106597148/bozeman-pass"
+   ]
+  }
+ },
+ "mt_border_wall": {
+  "_expect": {
+   "name": "Border wall",
+   "region": "Montana"
+  },
+  "blurb": "Border Wall is a south-facing wall in North Fork Teton River Canyon, west of Choteau. It has 6 roped routes between 5.10 and 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120562866/border-wall",
+    "https://www.mountainproject.com/area/112857477/north-fork-teton-river-canyon"
+   ]
+  }
+ },
+ "mt_buddha_belly_wall": {
+  "_expect": {
+   "name": "Buddha Belly Wall",
+   "region": "Montana"
+  },
+  "blurb": "Buddha Belly Wall is a north-facing limestone wall at Buck Creek, south of Big Sky. It has 5 roped routes between 5.11 and 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118988404/buddha-belly-wall",
+    "https://www.mountainproject.com/area/118976714/buck-creek"
+   ]
+  }
+ },
+ "mt_roaring_lion_canyon": {
+  "_expect": {
+   "name": "Roaring Lion Canyon",
+   "region": "Montana"
+  },
+  "blurb": "Roaring Lion Canyon is a canyon in the Bitterroot Mountains, south of Hamilton. It has 5 roped routes between 5.9 and 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108005068/roaring-lion-canyon",
+    "https://www.mountainproject.com/area/202073086/missoula-area"
+   ]
+  }
+ },
+ "mt_watchtower_upper_the": {
+  "_expect": {
+   "name": "Watchtower - Upper, The",
+   "region": "Montana"
+  },
+  "blurb": "Watchtower - Upper is a buttress in Gallatin Canyon, near Big Sky and Bozeman. It has 5 roped routes between 5.9 and 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114445214/the-watchtower-upper",
+    "https://www.mountainproject.com/area/114100785/east-side"
+   ]
+  }
+ },
+ "_skipped": {},
+ "_conflicts": {
+  "mt_border_wall": "stored rock dolomite vs parent canyon page 'sea of limestone' (112857477); rock left out"
+ }
+}
