@@ -1,0 +1,28 @@
+{
+ "ny_eagle_cliff": {
+  "_expect": {"name": "Eagle Cliff", "region": "New York"},
+  "blurb": "Eagle Cliff is a crag near Lake George. It has nine roped routes graded from 5.4 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107608493/eagle-cliff", "https://www.mountainproject.com/area/107219217/lake-george-region"]}
+ },
+ "ny_3_right_side_taper": {
+  "_expect": {"name": "Right Side Taper", "region": "New York"},
+  "blurb": "Right Side Taper is a crag near Johnsburg. It has nine roped routes graded from 5.5 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107921164/3-right-side-taper", "https://www.mountainproject.com/area/107920204/slanting-cracks-wall", "https://www.mountainproject.com/area/106172924/crane-mountain"]}
+ },
+ "ny_trudeau_boulders": {
+  "_expect": {"name": "Trudeau Boulders", "region": "New York"},
+  "blurb": "Trudeau Boulders is a bouldering spot near Pound Ridge. It has nine problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118900520/trudeau-boulders", "https://www.mountainproject.com/area/118900499/southern-loop"]}
+ },
+ "ny_terrace_area": {
+  "_expect": {"name": "Terrace Area", "region": "New York"},
+  "blurb": "Terrace Area is a bouldering spot near New Paltz. It has eight problems graded from V1 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/115682147/terrace-area", "https://www.mountainproject.com/area/106510895/trapps-bouldering"]}
+ },
+ "_skipped": {
+  "ny_bald_mountain": "approach follows posted private property signs",
+  "ny_bluff_island": "mixes boulder problems, top-rope and trad lines (boat-only, deep-water soloing); a count would mislead",
+  "ny_lock_62": "abandoned canal locks, an artificial structure",
+  "ny_5_devonshire": "under Perched Ramparts / Powerlinez, skipped per rule"
+ }
+}
