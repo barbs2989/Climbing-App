@@ -442,7 +442,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and over the ones it orders. Most relevant = (1 + reactions + 2 × comments) ÷ (age in days +
     2)^1.5; Recent activity = the newest comment, else the post. Comments are read only for the
     OPEN group, which is the only place these sorts run.
-  - **Saved left the sort.** Save/Unsave is in the ⋯ menu, and **Groups › Your activity** lists
+  - **Saved left the sort.** Save/Unsave is in the ⋯ menu, and **Groups › Your groups › Saved posts** (Your activity until 2026-12-02) lists
     *Saved posts*, gated on `myPostSavesQ.isError` so a failed read is not "nothing saved".
   - **Block is in the ⋯ menu of someone else's post** (Apple 1.2: block an abusive user from the
     content). A **blocked climber's posts leave the feeds you read** — the Discussion,

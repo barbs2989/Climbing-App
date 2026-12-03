@@ -183,7 +183,7 @@ const REVISIT = "Home:revisited";
 // and never-loaded are the same screen. This is the shape #734 already shipped once on the
 // Requests view for a different root cause: a real invite under the words "No crew invites".
 // GROUPS LEFT THE CREW TAB on 2026-10-14: it is a screen of its own (Menu → Groups, NAV "groups",
-// `bar:false`), so it is walked from TABS above, and its For you tab is the view captured there.
+// `bar:false`), so it is walked from TABS above, and its Your groups view is the one captured there.
 const CREW_SUBS = ["Friends", "Requests"];
 const ROUTE = "RouteDetail";
 // The PHOTOS sub-tab. IT WAS ADDED FOR THE WRONG REASON and is kept because of what that found,

@@ -68,14 +68,17 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // tab can be its header, the tab strip and one explanatory line -- a correct and complete
 // empty state. (When Groups was a Crew sub-view it measured 353 chars.) The floor is set under
 // that rather than at the 400 default, which would fail a working screen. It is a weak floor
-// on its own -- the header and strip alone are ~250 -- so every tab but For you also carries a
+// on its own -- the header and strip alone are ~250 -- so every tab but Your groups also carries a
 // LANDMARK below that only its own body renders, and the twin rule catches a tab that
 // silently renders a sibling.
 // 2026-10-24: the Groups header's line under the title went from 100 characters to 45 (every header
 // was cut to one short line), so every Groups tab measures 55 fewer and the floor moved down by the
 // same 55: Events' empty state now measures 255. The landmarks below still prove each tab's body.
-const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 245,
-  "Groups:Your groups": 245, "Groups:Your activity": 245, "Groups:Discover": 245, "Groups:Events": 245 };
+// 2026-12-02: the Groups strip went from five views to three (For you and Your activity folded into
+// Your groups), so the landing view lost those two labels, ~25 characters: a guest with no group
+// measured 222. Groups' own floor moved down by that much; Events and Discover still clear 245.
+const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 215,
+  "Groups:Discover": 245, "Groups:Events": 245 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -125,8 +128,6 @@ const LANDMARKS = {
   // ("ALL YOUR GROUPS · 3"), so capture() also matches a line with a trailing " · N" removed,
   // and the landmark stays the descriptive part the rule above asks for.
   Groups: ["Communities with their own events and members."],
-  "Groups:Your groups": ["ALL YOUR GROUPS"],
-  "Groups:Your activity": ["EVENTS YOU’RE GOING TO", "YOUR POSTS"],
   "Groups:Discover": ["GROUPS TO JOIN"],
   "Groups:Events": ["UPCOMING IN YOUR GROUPS"],
   "Crew:Requests": ["What’s waiting on you, and what you’ve sent."],
@@ -779,20 +780,21 @@ try {
     }
   });
 
-  // THE GROUPS SCREEN'S OWN TABS (Menu → Groups: For you · Your groups · Your activity · Discover ·
-  // Events). The main walk captures the first; each of the others is captured here under the same
-  // min-length / FORBIDDEN / LANDMARKS / twin rules, so a tab that renders nothing, or silently
-  // renders a sibling, fails. For you is tapped last so the screen is left where a visit starts.
+  // THE GROUPS SCREEN'S OWN VIEWS (Menu → Groups: Your groups · Events · Discover; three since the
+  // 2026-12-02 redesign, when For you and Your activity were folded in). The main walk captures the
+  // first; each of the others is captured here under the same min-length / FORBIDDEN / LANDMARKS /
+  // twin rules, so a view that renders nothing, or silently renders a sibling, fails. Your groups is
+  // tapped last so the screen is left where a visit starts.
   await flow("groups-tabs-switch", async () => {
     if (!(await tap("Groups"))) throw new Error("the Menu's Groups tile is not present");
-    for (const sub of ["Your groups", "Your activity", "Discover", "Events"]) {
+    for (const sub of ["Events", "Discover"]) {
       if (!(await tap(sub))) throw new Error(`the Groups tab ${JSON.stringify(sub)} is not present`);
       await capture("Groups:" + sub);
     }
-    if (!(await tap("For you"))) throw new Error("the Groups tab \"For you\" is not present");
+    if (!(await tap("Your groups"))) throw new Error("the Groups tab \"Your groups\" is not present");
     const back = await settledText(page, { min: 30, timeout: 45000 });
     if (screens.Groups && back !== screens.Groups) {
-      throw new Error("returning to For you did not restore the Groups screen -- the tab strip navigates one way only");
+      throw new Error("returning to Your groups did not restore the Groups screen -- the tab strip navigates one way only");
     }
   });
 
