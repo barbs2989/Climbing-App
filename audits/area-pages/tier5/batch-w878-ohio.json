@@ -1,0 +1,19 @@
+{
+ "oh_right_boulder": {
+  "_expect": {"name": "Right Boulder", "region": "Ohio"},
+  "blurb": "Right Boulder is a bouldering spot near Springfield. Its problems are graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119125560/right-boulder", "https://www.mountainproject.com/area/107522447/veterans-park"]}
+ },
+ "_skipped": {
+  "oh_miami_east_western_campus": "university campus with a buildering bridge route (artificial structure); not written",
+  "oh_fern_buttress": "list mixes boulder problems with roped routes; also under Mad River Gorge Nature Preserve",
+  "oh_techo_d_bil": "parent is Mad River Gorge Nature Preserve (nature preserve), skip",
+  "oh_thompson_ledges": "list mixes boulder problems with roped trad/top-rope routes",
+  "oh_2_squirrel_stew_boulder": "stub page (description and getting there say Coming soon)",
+  "oh_mini_island": "under Whipps Ledges, a metro park",
+  "oh_1_covid_cave": "land status and nearest town unsupported by any fetched page; page lists an open project so count would differ"
+ },
+ "_conflicts": {
+  "oh_right_boulder": "stored rock dolomite vs parent page Veterans Park saying limestone (https://www.mountainproject.com/area/107522447/veterans-park); page shows 7 climbs vs input 8"
+ }
+}
