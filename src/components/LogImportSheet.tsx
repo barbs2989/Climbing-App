@@ -34,7 +34,7 @@ export interface LogImportSheetProps {
   showToast: (msg: string, ms?: number) => void;
 }
 
-const COLS: ReadonlyArray<[keyof ReturnType<typeof guessColumns>, string]> = [["route", "Climb name"], ["date", "Date"], ["place", "Where"], ["place2", "Where, more detail"], ["style", "Style"], ["leadStyle", "Lead style"], ["notes", "Notes"]];
+const COLS: ReadonlyArray<[string, string]> = [["route", "Climb name"], ["date", "Date"], ["place", "Where"], ["place2", "Where, more detail"], ["style", "Style"], ["leadStyle", "Lead style"], ["notes", "Notes"]];
 const placeLine = (c: ImportCand) => [...c.chain, c.state].filter(Boolean).join(" › ");
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -74,7 +74,7 @@ export default function LogImportSheet({ uid, logs, onClose, onImported, showToa
     const base: ImportItem[] = body.map((r, i) => {
       const date = readDate(cell(r, "date"), dayFirst);
       const placeText = [cell(r, "place"), cell(r, "place2")].filter(Boolean).join(" › ");
-      return { i, name: cell(r, "route"), placeText, date, style: cell(r, "style"), leadStyle: cell(r, "leadStyle"), notes: cell(r, "notes"), stars: starsFor(kind, cell(r, "stars")), pitches: pitchesFor(cell(r, "pitches")), status: !date ? "baddate" : date > today() ? "future" : "none", route: null, options: [], include: false };
+      return { i, name: cell(r, "route"), placeText, date, style: cell(r, "style"), leadStyle: cell(r, "leadStyle"), notes: cell(r, "notes"), stars: starsFor(kind, cell(r, "stars")), pitches: pitchesFor(cell(r, "pitches")), status: (!date ? "baddate" : date > today() ? "future" : "none") as ImportItem["status"], route: null, options: [], include: false };
     }).filter((it) => it.name);
     // One lookup per distinct NAME: a climb ticked ten times is one question.
     const names = [...new Set(base.filter((it) => it.status === "none").map((it) => it.name))];
@@ -150,7 +150,7 @@ export default function LogImportSheet({ uid, logs, onClose, onImported, showToa
       {fileName && table.length > 1 ? <div style={{ marginTop: 14 }}>
         <div style={{ color: C.text, fontSize: 13.5, fontWeight: 700, marginBottom: 2 }}>{fileName}</div>
         <div style={{ color: C.textSub, fontSize: 12.5, marginBottom: 10 }}>{body.length} row{body.length === 1 ? "" : "s"}. Check which column holds each detail.</div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.4fr)", gap: "8px 10px", alignItems: "center" }}>{COLS.map(([k, label]) => [<label key={k + "l"} htmlFor={"imp-col-" + k} style={{ color: C.textSub, fontSize: 13 }}>{label}</label>, <select key={k} id={"imp-col-" + k} value={cols[k] ?? -1} onChange={(e) => setCols((c) => ({ ...c, [k]: Number(e.target.value) }))} style={field}><option value={-1}>None</option>{header.map((h, j) => <option key={j} value={j}>{h || "Column " + (j + 1)}</option>)}</select>])}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.4fr)", gap: "8px 10px", alignItems: "center" }}>{COLS.map(([k, label]) => [<label key={k + "l"} htmlFor={"imp-col-" + k} style={{ color: C.textSub, fontSize: 13 }}>{label}</label>, <select key={k} id={"imp-col-" + k} aria-label={label} value={cols[k] ?? -1} onChange={(e) => setCols((c) => ({ ...c, [k]: Number(e.target.value) }))} style={field}><option value={-1}>None</option>{header.map((h, j) => <option key={j} value={j}>{h || "Column " + (j + 1)}</option>)}</select>])}</div>
         {!orderKnown ? <div style={{ marginTop: 12 }}><label htmlFor="imp-dates" style={{ color: C.textSub, fontSize: 13, display: "block", marginBottom: 4 }}>The dates could be either way round. How are they written?</label><select id="imp-dates" value={dayFirst ? "dmy" : "mdy"} onChange={(e) => setDayFirst(e.target.value === "dmy")} style={field}><option value="mdy">Month first (07/14/2025)</option><option value="dmy">Day first (14/07/2025)</option></select></div> : null}
         <div style={{ marginTop: 14 }}><button type="button" disabled={cols.route < 0 || cols.date < 0} onClick={() => { void findClimbs(); }} style={btn(cols.route >= 0 && cols.date >= 0)}>{cols.route < 0 || cols.date < 0 ? "Pick the climb name and date columns" : "Find these climbs"}</button></div>
       </div> : null}
