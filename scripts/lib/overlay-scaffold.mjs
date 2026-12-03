@@ -222,8 +222,10 @@ export const OVERLAY_PAYLOADS = {
 
   // ---- resolve an id in live state, so an empty fixture cannot open them at all ----
   crewInvite: {
-    expr: "(crews.length?{crewId:crews[0].id,climber:CLIMBERS[0]}:null)",
-    needsData: "`crews.find(id)` must hit AND that crew's route must resolve",
+    // A crew AND a climber to invite. With no seed climber (#4089) the object was built around undefined and the
+    // modal printed the word, which check:signed-in reported as an app bug (2026-12-03); the app always passes a real one.
+    expr: "(crews.length&&CLIMBERS[0]?{crewId:crews[0].id,climber:CLIMBERS[0]}:null)",
+    needsData: "`crews.find(id)` must hit AND that crew's route must resolve, AND a seed climber to invite; CLIMBERS is empty since the examples were removed (#4089)",
   },
   // The crew with a LOCKED day first: the recap lists crewmates only for one (0519), and the signed-in fixture's
   // main crew is the one that has it. Any crew otherwise, as before.
