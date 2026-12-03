@@ -75,7 +75,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   // A KEY UNDER THE MAP (owner note 2026-11-25: "does the C mean crag? It's unclear"). The pins stay letters, the
   // way 27 Crags and theCrag mark a crag's parking with a P, but each letter is now named beside a copy of its pin.
   const dot = (bg, t) => <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 9, background: bg, border: "2px solid #fff", color: "#fff", font: "700 10px/14px system-ui", textAlign: "center", flexShrink: 0, boxSizing: "border-box" }}>{t}</span>;
-  const keyItem = (bg, t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>{dot(bg, t)}{words}</span>;
+  const keyItem = (bg, t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>{dot(bg, t)}{words}</span>;
   const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 6, fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem(C.blue, "P", "Parking") : null}{crag ? keyItem(C.orange, destLetter, destWords) : null}</div> : null;
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
@@ -92,7 +92,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
     {mapDiv}
     {layers}
     {expandable && !fail ? <button type="button" ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={{ ...POP_CLOSE_MEDIA, position: "absolute", top: 10, right: 10, zIndex: 1000 }}>⤢</button> : null}
-    {!expandable && on3d && !fail ? <button type="button" onClick={on3d} aria-label="View in 3D" style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, padding: "9px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>3D</button> : null}
+    {!expandable && on3d && !fail ? <button type="button" onClick={on3d} aria-label="View in 3D" style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>3D</button> : null}
     {failEl}
     {legend}
   </div>;

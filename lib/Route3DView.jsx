@@ -162,12 +162,12 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
         {/* The credit, in the map's corner and always shown, as on the flat maps (index.html styles theirs the same). MapLibre's own
             control opened as a white box three lines deep on a phone, over the map. It says what TERRAIN_CREDIT and
             TILE_CREDIT.sat say; keep the three in step. */}
-        <div style={{ position: "absolute", right: 1, bottom: 1, maxWidth: "calc(100% - 2px)", boxSizing: "border-box", borderRadius: "0 0 8px 0", fontSize: 9, lineHeight: 1.35, padding: "1px 5px", background: "rgba(0,0,0,0.55)", color: "#d6d6d6", textAlign: "right" }}>Terrain: <a href="https://github.com/tilezen/joerd" target="_blank" rel="noopener noreferrer" style={{ color: "#fff" }}>Mapzen / Tilezen</a> · Powered by <a href="https://www.esri.com" target="_blank" rel="noopener noreferrer" style={{ color: "#fff" }}>Esri</a> · Esri, Maxar, Earthstar Geographics, and the GIS User Community</div>
+        <div style={{ position: "absolute", right: 1, bottom: 1, maxWidth: "calc(100% - 2px)", boxSizing: "border-box", borderRadius: "0 0 8px 0", fontSize: 9, lineHeight: 1.35, padding: "1px 4px", background: "rgba(0,0,0,0.55)", color: "#d6d6d6", textAlign: "right" }}>Terrain: <a href="https://github.com/tilezen/joerd" target="_blank" rel="noopener noreferrer" style={{ color: "#fff" }}>Mapzen / Tilezen</a> · Powered by <a href="https://www.esri.com" target="_blank" rel="noopener noreferrer" style={{ color: "#fff" }}>Esri</a> · Esri, Maxar, Earthstar Geographics, and the GIS User Community</div>
         {msg ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 13, textAlign: "center", padding: 16, pointerEvents: "none" }}>{msg}</div> : null}
       </div>
       <div style={{ paddingTop: 8, display: "flex", flexWrap: "wrap", gap: "4px 12px", fontSize: 12, color: C.textSub }}>
-        {line && line.length >= 2 ? <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span aria-hidden="true" style={{ width: 16, height: 0, borderTop: "3px solid " + C.blue }} />Route line</span> : null}
-        {(tracks || []).map((t) => <span key={t.id} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span aria-hidden="true" style={{ width: 16, height: 0, borderTop: "3px solid " + t.color }} />{t.label}</span>)}
+        {line && line.length >= 2 ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><span aria-hidden="true" style={{ width: 16, height: 0, borderTop: "3px solid " + C.blue }} />Route line</span> : null}
+        {(tracks || []).map((t) => <span key={t.id} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><span aria-hidden="true" style={{ width: 16, height: 0, borderTop: "3px solid " + t.color }} />{t.label}</span>)}
       </div>
       <div style={{ fontSize: 11.5, color: C.textMuted, paddingTop: 4 }}>Drag with two fingers to tilt, twist to turn. On a computer, right-drag.{exaggeration !== 1 ? " The ground is raised " + exaggeration + "× so slopes read clearly." : ""}</div>
     </div>,

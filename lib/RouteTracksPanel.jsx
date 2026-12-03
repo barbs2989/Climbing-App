@@ -97,7 +97,7 @@ export function useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly
 export function TracksEmpty({ reportsFailed, tracksLoading, tracksFailed, loggedOnly, onLog }) {
   if (reportsFailed) return <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5 }}>Trip reports couldn’t load. Pull to refresh, or try again later.</div>;
   if (tracksLoading) return <LoadingRows C={C} label={loggedOnly ? "Loading recent logged climbs…" : "Loading recent tracks and trip reports…"}/>;
-  return <div style={{ fontSize: 12.5, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "11px 13px" }}>{loggedOnly ? "No logged climbs yet — log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 6 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
+  return <div style={{ fontSize: 12.5, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet — log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 6 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
 }
 
 /* The failed-read lines above a list that still has rows. */
@@ -155,7 +155,7 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
         <div style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: sc, background: sc + "22", border: `1px solid ${sc}55`, borderRadius: 20, padding: "2px 8px" }}>{sn}</div>
         <span style={{ display: "flex" }}><Chevron open={op} size={15} color={C.textMuted}/></span>
       </div>
-      {op ? <div style={{ borderTop: `1px solid ${C.borderLight}`, padding: "9px 12px" }}>
+      {op ? <div style={{ borderTop: `1px solid ${C.borderLight}`, padding: "8px 12px" }}>
         {a && a.text ? <div style={{ fontSize: 12.5, color: C.text, lineHeight: 1.55, fontStyle: "italic", marginBottom: 8, display: "-webkit-box", WebkitLineClamp: 6, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{"“" + a.text + "”"}</div>
           : a ? (loggedOnly ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.4, marginBottom: 8 }}>No notes with this log.</div> : null) : <div style={{ fontSize: 12.5, color: C.textSub, marginBottom: 8 }}>Their trip report is not shared with you, only the track.</div>}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>

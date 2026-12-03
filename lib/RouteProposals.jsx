@@ -66,7 +66,7 @@ function waitingTwins(list, r, sameArea) {
 function PossibleDuplicates({ kind, name, areaId, lat, lng, waiting }) {
   const { data, isLoading, error } = useProposalDuplicates(kind, name, areaId, lat, lng);
   const twins = waiting || [];
-  const twinBox = twins.length ? <div style={{ background: C.surface, border: "1px solid " + C.amber, borderRadius: 8, padding: "7px 9px", marginTop: 7 }}>
+  const twinBox = twins.length ? <div style={{ background: C.surface, border: "1px solid " + C.amber, borderRadius: 8, padding: "8px 8px", marginTop: 7 }}>
     <div style={{ fontSize: 12, fontWeight: 700, color: C.amber, marginBottom: 3 }}>{"Also waiting for review: " + twins.length + " more with this name"}</div>
     {twins.map(function (t) {
       const tv = t.value || {};
@@ -79,7 +79,7 @@ function PossibleDuplicates({ kind, name, areaId, lat, lng, waiting }) {
   if (error) return <>{twinBox}<Row label="Already in catalog?"><span style={{ color: C.amber }}>Could not check — {(error && error.message) || "the request failed"}</span></Row></>;
   const hits = (data || []).slice(0, 5);
   if (!hits.length) return <>{twinBox}<Row label="Already in catalog?">No match found</Row></>;
-  return <>{twinBox}<div style={{ background: C.surface, border: "1px solid " + C.amber, borderRadius: 8, padding: "7px 9px", marginTop: 7 }}>
+  return <>{twinBox}<div style={{ background: C.surface, border: "1px solid " + C.amber, borderRadius: 8, padding: "8px 8px", marginTop: 7 }}>
     <div style={{ fontSize: 12, fontWeight: 700, color: C.amber, marginBottom: 3 }}>Possible duplicate{hits.length > 1 ? "s" : ""}: read before approving</div>
     {hits.map(function (h) {
       return <div key={h.id} style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, wordBreak: "break-word" }}>
@@ -96,7 +96,7 @@ function AiNote({ v }) {
   if (!v) return <Row label="AI check">Not checked yet</Row>;
   const col = v.verdict === "agree" ? C.green : v.verdict === "disagree" ? C.red : v.verdict === "partly" ? C.amber : C.textSub;
   const src = Array.isArray(v.sources) ? v.sources : [];
-  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "7px 9px", marginTop: 7, fontSize: 12, lineHeight: 1.5 }}>
+  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 8px", marginTop: 7, fontSize: 12, lineHeight: 1.5 }}>
     <div style={{ fontWeight: 700, color: col }}>{(AI_LABEL[v.verdict] || v.verdict) + (v.confidence && v.confidence !== "none" ? " · " + v.confidence : "")}</div>
     {/* The review autopilot (0534) left this one for the owner, and says why. */}
     {v.auto_action === "needs_owner" && v.auto_note ? <div style={{ color: C.amber, fontWeight: 700, marginTop: 2 }}>Needs you: {v.auto_note}</div> : null}
@@ -117,7 +117,7 @@ function RejectBox({ busy, onConfirm, onCancel }) {
     <textarea value={note} onChange={e => setNote(e.target.value)} rows={2}
       aria-label="Why this proposal is turned down"
       placeholder="Why? The climber is shown this (at least 10 characters)"
-      style={{ width: "100%", background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "7px 9px", fontSize: 12.5, fontFamily: "inherit", resize: "vertical", boxSizing: "border-box" }} />
+      style={{ width: "100%", background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "8px 9px", fontSize: 12.5, fontFamily: "inherit", resize: "vertical", boxSizing: "border-box" }} />
     <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: C.textSub, marginTop: 6, minHeight: 44, cursor: "pointer" }}>
       <input type="checkbox" checked={mistake} onChange={e => setMistake(e.target.checked)} style={{ width: 18, height: 18 }} />
       Honest mistake: no strike
@@ -196,7 +196,7 @@ export function RouteProposalQueue({ ai = null } = {}) {
       background: msg.kind === "err" ? C.redBg : C.greenBg,
       color: msg.kind === "err" ? C.red : C.green,
       border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim),
-      borderRadius: 9, padding: "9px 11px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10,
+      borderRadius: 8, padding: "8px 12px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10,
     }}>{msg.text}</div> : null}
 
     {!list.length
@@ -207,8 +207,8 @@ export function RouteProposalQueue({ ai = null } = {}) {
         const v = r.value || {};
         const busy = busyId === r.id;
         return <div key={r.id} style={{
-          background: C.card, border: "1px solid " + C.border, borderRadius: 10,
-          padding: "11px 12px", marginBottom: 9,
+          background: C.card, border: "1px solid " + C.border, borderRadius: 12,
+          padding: "12px 12px", marginBottom: 9,
         }}>
           <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{v.name || "(no name given)"}</div>
           <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, marginBottom: 6 }}>
@@ -290,13 +290,13 @@ export function AreaPlacementQueue() {
 
   const list = rows || [];
   return <div>
-    {msg ? <div role={msg.kind === "err" ? "alert" : "status"} style={{ background: msg.kind === "err" ? C.redBg : C.greenBg, color: msg.kind === "err" ? C.red : C.green, border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10 }}>{msg.text}</div> : null}
+    {msg ? <div role={msg.kind === "err" ? "alert" : "status"} style={{ background: msg.kind === "err" ? C.redBg : C.greenBg, color: msg.kind === "err" ? C.red : C.green, border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10 }}>{msg.text}</div> : null}
     {!list.length
       ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.6, padding: "4px 0" }}>No wrong-place claims are waiting.</div>
       : list.map(function (r) {
         const v = r.value || {};
         const busy = busyId === r.id;
-        return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 10, padding: "11px 12px", marginBottom: 9 }}>
+        return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 9 }}>
           {/* A claim about ONE CLIMB (route_id set): the climb is the title and its area is where it is filed now. */}
           <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{r.route_id ? ((r.routes && r.routes.name) || r.route_id) : ((r.areas && r.areas.name) || r.area_id || "(no area)")}</div>
           {r.route_id ? <Row label="Climb">{"one climb, not the whole area"}</Row> : null}
@@ -306,7 +306,7 @@ export function AreaPlacementQueue() {
           <Row label="Submitted">{r.created_at ? String(r.created_at).slice(0, 10) : null}</Row>
           <Row label="By">{r.contributor ? String(r.contributor).slice(0, 8) : "anonymous"}</Row>
           <textarea value={note[r.id] || ""} onChange={e => setNote({ ...note, [r.id]: e.target.value })} rows={2} aria-label="Note kept with this claim (optional)" placeholder="Note kept on the record (optional)"
-            style={{ width: "100%", boxSizing: "border-box", marginTop: 8, background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "7px 9px", fontSize: 12.5, fontFamily: "inherit", resize: "vertical" }} />
+            style={{ width: "100%", boxSizing: "border-box", marginTop: 8, background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "8px 9px", fontSize: 12.5, fontFamily: "inherit", resize: "vertical" }} />
           <div style={{ display: "flex", gap: 12, marginTop: 9 }}>
             <button onClick={() => resolve(r.id, "approved")} disabled={busy} style={{ flex: 1, padding: 9, background: busy ? C.surface : C.actionSolid,boxShadow:(busy)?"none":SOLID_LEDGE(C), color: busy ? C.textMuted : C.onSolid, border: busy ? "1px solid " + C.border : "none", borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer" }}>Moved it</button>
             <button onClick={() => resolve(r.id, "rejected")} disabled={busy} style={{ flex: 1, padding: 9, background: C.surface, color: C.textSub, border: "1px solid " + C.border, borderRadius: 8, fontSize: 12.5, cursor: busy ? "default" : "pointer" }}>Not wrong</button>
@@ -354,13 +354,13 @@ export function AreaProposalQueue({ ai = null } = {}) {
 
   const list = rows || [];
   return <div>
-    {msg ? <div role={msg.kind === "err" ? "alert" : "status"} style={{ background: msg.kind === "err" ? C.redBg : C.greenBg, color: msg.kind === "err" ? C.red : C.green, border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10 }}>{msg.text}</div> : null}
+    {msg ? <div role={msg.kind === "err" ? "alert" : "status"} style={{ background: msg.kind === "err" ? C.redBg : C.greenBg, color: msg.kind === "err" ? C.red : C.green, border: "1px solid " + (msg.kind === "err" ? C.red : C.greenDim), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, lineHeight: 1.5, marginBottom: 10 }}>{msg.text}</div> : null}
     {!list.length
       ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.6, padding: "4px 0" }}>No areas are waiting for review.</div>
       : list.map(function (r) {
         const v = r.value || {};
         const busy = busyId === r.id;
-        return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 10, padding: "11px 12px", marginBottom: 9 }}>
+        return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 9 }}>
           <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{v.name || "(no name given)"}</div>
           <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, marginBottom: 6 }}>{[AREA_KIND[v.areaType] || v.areaType, "inside " + (v.parentName || r.area_id || "no area")].filter(Boolean).join(" · ")}</div>
           <Row label="About">{v.description}</Row>
