@@ -550,6 +550,44 @@ try {
     fail("Group:detail", "could not open the group the fixture owns — it is not listed for its own owner");
   }
 
+  // --- Friends, and the Profile's Activity tab. ---------------------------------------
+  //
+  // Three sections need a friend or a logged climb to render at all: "PEOPLE YOU'VE CLIMBED WITH"
+  // and "FRIENDS' RECENT ACTIVITY" on Friends, and the Year in Climbing banner on Activity.
+  // check:ui used to assert them on the seeded demo. #4089 removed the seed, check:ui's climber
+  // became a guest with nothing, and those sections were rendered by no walk at all -- the hole
+  // #713 closed, open again. This account has a friend and a climb, so they belong here.
+  //   STEP ONE (this commit): visit both screens under capture()'s rules and LOG which of the three
+  // is on screen. The account's credentials exist only in CI, so what it really shows has to be
+  // read from a CI run before an assertion is written against it.
+  log("\nfriends and the profile's activity tab:");
+  await reset();
+  {
+    const opened = await tapMenuItem(page, "Friends");
+    asserted++;
+    if (!opened) fail("Crew:Friends", "could not find the Friends tile in the Menu");
+    else {
+      await page.waitForFunction(() => /Your climbing partners/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      const ft = await capture("Crew:Friends", { min: 200 });
+      const lines = ft.split("\n").map((l) => l.trim());
+      for (const s of ["PEOPLE YOU’VE CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY"]) log(`    observed  ${JSON.stringify(s)}: ${lines.includes(s) ? "on screen" : "ABSENT"}`);
+      log(`    observed  friends empty-state line: ${/No friends yet/.test(ft) ? "on screen" : "absent"}`);
+    }
+  }
+  await reset();
+  {
+    const onProfile = await tap("Profile");
+    const onActivity = onProfile && await tap("Activity");
+    asserted++;
+    if (!onActivity) fail("Profile:Activity", onProfile ? "the Profile tab \"Activity\" is not present" : "the Menu's profile card is not present");
+    else {
+      await page.waitForFunction(() => /YOUR LOGBOOK/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      const at = await capture("Profile:Activity", { min: 300 });
+      const lines = at.split("\n").map((l) => l.trim());
+      log(`    observed  Year in Climbing banner: ${lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l)) ? "on screen" : "ABSENT"}`);
+    }
+  }
+
   // --- Every overlay, as an account that owns things. --------------------------------
   //
   // check:zero opens all of these at zero, where the bug is a dangling label or a dead end
