@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_mount_persis_west_ridge",
-  "total_in_scope_last_count": 751,
-  "total_wa_alpine_or_mountaineering_tagged": 857,
-  "pass_note": "1 confirmed error fixed this batch, 1 flagged for human review, 5 verified clean, 1 completeness note (not a factual error). Fixed: wa_mount_meany's area row elevation_ft (6702) and prominence_ft (1935) matched no source found; corrected to 6695/1895, matching Wikipedia (citing Peakbagger), PeakVisor, and this peak's own route row's high_point_ft which already had the right figure (audits/sql/2026-12-02-batch-606.sql). Flagged: wa_mount_norton_scramble's high_point_ft (6319, listsofjohn.com LiDAR) vs the wa_mount_norton area row's elevation_ft (6397, Wikipedia/PeakVisor) -- both independently sourced, no deciding source found, left alone per the don't-guess rule (mirrors this same peak's already-flagged prominence split). Completeness note, not SQL'd: wa_mount_olympus_2_north_ridge_via_blue_glacier is a real, distinct route (confirmed via SummitPost/Mountaineers as the 5.4 rock finish, separate from its sibling's 4th-class scramble finish) but is almost entirely unenriched -- a candidate for enrich:next-batch, out of scope for this audit to fill in. 5 verified clean: wa_mount_mystery_standard (elevation/prominence match Wikipedia+PeakVisor; its account of a 2022 fatal fall matches NPS/news reporting in detail); wa_mount_olympus_blue_glacier (elevation/prominence standard; fa Aug 13 1907 Nelson/Mountaineers matches AAC's detailed account); wa_mount_olympus_west_ridge (fa 1964 Maykut/Miller/Witte matches Mountain Project, single-sourced but uncontradicted); wa_mount_persis_west_ridge (elevation matches multiple sources; fa Hinman 1917 unconfirmed but uncontradicted); wa_mount_persis_the_hexorcist (fa already hedged \"Likely\" in the stored text, uncorroborated but uncontradicted). WebSearch only; no WebFetch attempts this batch. Next batch continues id-ascending from wa_mount_persis_west_ridge (pass 9).",
+  "last_processed_id": "wa_mount_rainier_edmunds_headwall",
+  "total_in_scope_last_count": 749,
+  "total_wa_alpine_or_mountaineering_tagged": 854,
+  "pass_note": "1 confirmed error fixed this batch (a regression, not a new find), 1 flagged for human review, 6 verified clean. Fixed: wa_mount_rainier_curtis_ridge's high_point_ft had reverted to 13800, the exact pre-fix value this audit corrected to 14406 in batch 433 (2026-10-23) and confirmed still correct in batch 524 (2026-11-12) -- re-applied the same fix (audits/sql/2026-12-03-batch-607.sql); its own summit waypoint (elevFt 14406) never changed and still contradicted the stale high_point_ft. Flagged: that same row's data_quality.gaps still claims 'No public GPS track found for this route' but the row now carries a 611-point gpx track plausibly located in the right place (White River/Winthrop Glacier/Curtis Ridge quadrant, not the ~40-mile-off North Bend track batch 85 once cleared) -- the gaps text is stale against the row's own data, but whether the new track is real/usable needs a human look, not a guess; also noted but not re-fixed: dist_km (29.77) matches the old doubled value batch 85 corrected to 13.7, but the itinerary has since been rewritten as a 3-day loop (6.5+5+5.5 mi) that doesn't cleanly re-derive the old one-way figure, so no replacement number was guessed. 6 verified clean: wa_mount_pilchuck_east_ridge and wa_mount_pilchuck_standard_route (no new issues; the area's still-unresolved elevation figure, already flagged in batches 2/84/85, is unchanged and not re-flagged); wa_mount_price_hester_lake_route (Alpine Lakes Wilderness self-issue permit window, May 15-Oct 31, confirmed current against MBS-NF's own wilderness page); wa_mount_pugh_pika_slab (its pre-existing fa/beta first-ascent contradiction from batch 433 persists unresolved but is not a new finding); wa_mount_rainier_disappointment_cleaver (high_point_ft 14410 is internally consistent with its own summit waypoint -- part of the already-adjudicated 14406-vs-14410 dispute this audit does not re-litigate, not an error); wa_mount_rainier_edmunds_headwall (1957 FA party and 14112 ft Liberty Cap high point both already-confirmed in batch 434, unchanged); wa_mount_rainier_east_success_couloir (FA Senner/Walstrom, July 17 1960, matches Mountain Project; the route remains almost entirely unenriched beyond that, a completeness gap out of this audit's scope). WebSearch only; no WebFetch attempts this batch. Next batch continues id-ascending from wa_mount_rainier_edmunds_headwall (pass 9).",
   "batches": [
     {
       "batch_number": 1,
@@ -12083,6 +12083,26 @@
       "clean": 5,
       "sql_file": "audits/sql/2026-12-02-batch-606.sql",
       "note": "1 completeness note (unrelated unenriched stub, not a factual error, not SQL'd): wa_mount_olympus_2_north_ridge_via_blue_glacier is a real distinct route but almost entirely unenriched."
+    },
+    {
+      "batch_number": 607,
+      "date": "2026-12-03",
+      "pass": 9,
+      "route_ids": [
+        "wa_mount_pilchuck_east_ridge",
+        "wa_mount_pilchuck_standard_route",
+        "wa_mount_price_hester_lake_route",
+        "wa_mount_pugh_pika_slab",
+        "wa_mount_rainier_curtis_ridge",
+        "wa_mount_rainier_disappointment_cleaver",
+        "wa_mount_rainier_east_success_couloir",
+        "wa_mount_rainier_edmunds_headwall"
+      ],
+      "confirmed_errors_fixed": 1,
+      "flagged_for_human_review": 1,
+      "clean": 6,
+      "sql_file": "audits/sql/2026-12-03-batch-607.sql",
+      "note": "Fixed a regression: wa_mount_rainier_curtis_ridge's high_point_ft had reverted to the 13800 value this audit already corrected in batch 433 and confirmed in batch 524. Flagged (not fixed): that row's data_quality.gaps claims no GPS track exists, but it now carries a plausible 611-point track -- stale text, not re-written without a human check; dist_km also looks like it reverted to the old doubled value but the itinerary has changed shape since, so no replacement number was guessed."
     }
   ],
   "outage_runs": [

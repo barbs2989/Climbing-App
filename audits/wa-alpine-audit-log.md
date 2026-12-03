@@ -41777,3 +41777,47 @@ discipline, grade, pitches and length are populated). Worth a slot in `enrich:ne
 
 1 confirmed error, 1 flagged, 5 clean, 1 completeness note. WebSearch only (no WebFetch attempts
 this batch). Next batch continues id-ascending from `wa_mount_persis_west_ridge` (pass 9).
+
+## 2026-12-03 (batch 607) — pass 9
+
+Checked eight routes: Mount Pilchuck (East Ridge, Standard Route), Mount Price (Hester Lake
+Route), Mount Pugh (Pika Slab), and four on Mount Rainier (Curtis Ridge, Disappointment
+Cleaver, East Success Couloir, Edmunds Headwall).
+
+1 confirmed error fixed, 1 flagged, 6 clean — and the fix is a **regression**, not a new find.
+`wa_mount_rainier_curtis_ridge`'s `high_point_ft` had reverted to 13800, the exact value this
+audit identified as wrong and corrected to 14406 in batch 433 (2026-10-23) — the row's own
+summit waypoint ("Columbia Crest") has carried `elevFt: 14406` the whole time and never
+changed, so the row was self-contradictory again. Batch 524 (2026-11-12) explicitly confirmed
+this row read 14406 "used consistently" across all ten Rainier routes checked that day, so the
+revert happened sometime between 2026-11-12 and today — re-applied the same fix (see
+`audits/sql/2026-12-03-batch-607.sql`).
+
+Flagged rather than fixed, same row: its `data_quality.gaps` still says "No public GPS track
+found for this route," but it now carries a 611-point `gpx` track sitting in the right place
+(White River/Glacier Basin/St. Elmo Pass/Winthrop Glacier/Curtis Ridge/Camp Schurman — not the
+~40-mile-off North Bend track batch 85 once cleared from this same row) — the gaps text is
+stale against the row's own data, but confirming the new track is genuine/usable needs a human
+look, not a guess. Also noted, not re-fixed: `dist_km` (29.77) matches the old doubled value
+batch 85 corrected to 13.7, but the `itinerary` has since been rewritten as a 3-day loop
+(6.5 + 5 + 5.5 mi) that doesn't cleanly re-derive that old one-way figure, so no replacement
+number was guessed — whether this is also a reverted regression or an intentional rewrite needs
+a human to say.
+
+Clean (6): `wa_mount_pilchuck_east_ridge` and `wa_mount_pilchuck_standard_route` — nothing new;
+the area's still-unresolved elevation figure (flagged in batches 2, 84 and 85 and not re-derived
+here) is unchanged. `wa_mount_price_hester_lake_route` — its Alpine Lakes Wilderness self-issue
+permit window ("May 15-Oct 31") checked against the Mt. Baker-Snoqualmie NF's own wilderness
+page, current. `wa_mount_pugh_pika_slab` — the fa/beta first-ascent contradiction flagged in
+batch 433 ("Leland Windham, July 2023" vs. beta's own "first-ascent info ... not published")
+persists unresolved; not a new finding. `wa_mount_rainier_disappointment_cleaver` — its
+`high_point_ft` (14410) is internally consistent with its own summit waypoint; this is the
+already-adjudicated 14406-vs-14410 Rainier elevation dispute (NGS's long-standing official
+figure vs. a newer survey), not a catalog error, and this audit does not re-litigate it.
+`wa_mount_rainier_edmunds_headwall` — its 1957 FA party and 14112 ft Liberty Cap high point
+(already confirmed in batch 434) are unchanged. `wa_mount_rainier_east_success_couloir` — FA
+(Senner/Walstrom, confirmed by Mountain Project as July 17, 1960) matches; the route is still
+almost entirely unenriched otherwise, a completeness gap outside this audit's scope.
+
+WebSearch only; no WebFetch attempts this batch. Next batch continues id-ascending from
+`wa_mount_rainier_edmunds_headwall` (pass 9).
