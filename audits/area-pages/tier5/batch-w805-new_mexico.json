@@ -1,0 +1,36 @@
+{
+ "nm_fin_boulder_the": {
+  "_expect": {"name": "Fin Boulder, The", "region": "New Mexico"},
+  "blurb": "The Fin Boulder is a bouldering spot near Ruidoso. It has five problems graded from VB to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117108113/the-fin-boulder", "https://www.mountainproject.com/area/114277460/monjeau-peak"]}
+ },
+ "nm_half_moon_boulder": {
+  "_expect": {"name": "Half Moon Boulder", "region": "New Mexico"},
+  "blurb": "Half Moon Boulder is a bouldering spot near Ruidoso. It has five problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114977883/half-moon-boulder", "https://www.mountainproject.com/area/114277460/monjeau-peak"]}
+ },
+ "nm_heater_the": {
+  "_expect": {"name": "Heater, The", "region": "New Mexico"},
+  "blurb": "The Heater is a crag in Last Chance Canyon, near Carlsbad. Its roped routes are graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106094178/the-heater", "https://www.mountainproject.com/area/105920274/last-chance-canyon"]}
+ },
+ "nm_hueco_wall": {
+  "_expect": {"name": "Hueco Wall", "region": "New Mexico"},
+  "blurb": "Hueco Wall is a crag near Socorro. It has five roped routes graded from 5.6 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106116144/hueco-wall", "https://www.mountainproject.com/area/105791881/northern-box-areas"]}
+ },
+ "nm_los_huevos": {
+  "_expect": {"name": "Los Huevos", "region": "New Mexico"},
+  "blurb": "Los Huevos is a rhyolite crag in the Jemez Mountains, near Jemez Springs. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108926770/los-huevos", "https://www.mountainproject.com/area/108916554/the-subdivisions"]}
+ },
+ "nm_lower_gully": {
+  "_expect": {"name": "Lower Gully", "region": "New Mexico"},
+  "blurb": "Lower Gully is a bouldering spot near Ponderosa. It has five problems graded from V0 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106623291/lower-gully", "https://www.mountainproject.com/area/106279072/the-satellite"]}
+ },
+ "_skipped": {
+  "nm_flowing_cave_area": "under New Canyon (skip list)",
+  "nm_lost_descent": "under The Pond (skip list); page lists 7 problems vs input 5"
+ }
+}
