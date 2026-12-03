@@ -35,7 +35,7 @@
 | `lib/conditionsScore.js` | `scoreForecast`, `WEIGHTS`, `DRY_RATE`, `WET_BANDS`, `rainScale`, `TEMP_BANDS`, `resolveRange/resolveWind`, sun helpers, `starsLabel`, `monthlyClimate/monthFit`, pref definitions |
 | `lib/rockType.js` | `DRY_HOURS`, `DRY_HOURS_UNKNOWN`, `routeRock` |
 | `lib/forecast.js` | Open-Meteo/NWS/USGS fetchers, `visibilityInMetres`, `SPREAD_MODELS`, `MODEL_LABELS`, `blendModels`, `fetchNwsZone`/`nwsGraphUrl` (the NWS hourly graph image) |
-| `src/components/ForecastModels.tsx` | the FORECAST MODELS table: the printed forecast, then each model's high / low, top gust, rain (new snow under it and the freezing level on alpine) for the selected day; a *Middle of the models* row (`modelMiddle`: the trimmed range, amber and "split" where the flag says so) with the trimmed cells dimmed; gusts coloured by `LIMITS.gustCaution`/`gustWarn`; *See each model by hour* opens the day in 3-hour steps per model (`modelHours`), scrolling sideways with the model column pinned; above the table a *Confidence: High / Medium / Low* block from the ensembles (`ensembleDay`), saying what pulled it down, the day's high and top gust that 8 runs in 10 land inside, and the chance of 0.10" or more |
+| `src/components/ForecastModels.tsx` | the FORECAST MODELS table: the printed forecast, then each model's high / low, top gust, rain (new snow under it and the freezing level on alpine) for the selected day; a *Middle of the models* row (`modelMiddle`: the trimmed range, amber and "split" where the flag says so) with the trimmed cells dimmed; gusts coloured by `LIMITS.gustCaution`/`gustWarn`; *See each model by hour* opens the day in 3-hour steps per model (`modelHours`), scrolling sideways with the model column pinned; above the table a *Confidence: High / Medium / Low* block from the ensembles (`ensembleDay`), saying what pulled it down, the day's high and top gust that 8 runs in 10 land inside, and the chance of 0.10" or more An outlier model's figure is drawn in the muted text colour (2026-12-03): at 55% opacity the amber, red and blue figures fell to 2.4 to 3.5:1 |
 | `lib/wxDayLabel.js` | `labelCodeOf`: the forecast panel's day and part label, by its rain on a wet day |
 | `scripts/audit-conditions-vs-forecast.mjs` | `audit:conditions-forecast`: the score vs the panel vs NWS and MET Norway, per crag-day |
 | `lib/alpineConditions.js` | alpine kinds, flags, snow, fog, alerts, start-time helpers |
@@ -99,6 +99,12 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
     - The 1-star "Sandstone still wet" cap applies to Red River Gorge and the New, whose sandstone is hard and quartz-cemented. Changing it would split sandstone by region, which is the owner's call.
     - Borah SW Ridge is stored as "alpine 3rd".
     - Free-air wind and wind chill run harsher than NWS on Colorado 14ers. The arithmetic matched an independent pressure-level read.
+- **Follow-ups (2026-12-02, "do all that you recommend").**
+  - **Panel hour labels:** Open-Meteo labels every hour at the offset in force when it is asked. On 2026-11-01 in Washington, "00:00" was really 1 AM PDT. `zoneLocalTimes` rewrites the panel's hour labels on the point's real clock, so the days after a clock change are no longer an hour off.
+  - **MET Norway on Today:** its "differs" line compares this forecast at the SAME local hours MET covers (`omMid`). MET starts now and turns 6-hourly, and Today's comparison had set a part day against a whole day.
+  - **Snow labels:** an hour box or day part whose snowfall reaches 0.05 in says Snow and its depth, not Rain.
+  - **Class-only alpine routes:** an alpine route graded only by class (262 rows, none with 5.x, AI or WI) reads as a walk-up in `condKind`. It gets the glacier card where a glacier is reviewed, the snow card for a couloir or snow in season, else the scramble card. Their stored discipline is unchanged.
+  - **Data:** Borah's Southwest Ridge (`id_southwest_ridge`) is now `scrambling`.
 Earlier: #2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, fitted to CragReport. Full history is in the PRs and the commit log for the files above.
 
 ## 8. Known gaps / open decisions

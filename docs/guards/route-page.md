@@ -1066,6 +1066,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Fire weather over the climb (2026-12-02).** The panel has a SECOND read, `useFireWeatherAt`
+    (Red Flag Warnings / Fire Weather Watches whose zone holds the climb's point), so the silent
+    branch is now `if (!fires.length && !wx) return null;` and the guard accepts that form. Two new
+    rules, each injection-tested: `wq.error` must be read BEFORE the silent branch (dropping it
+    renders a failed warning lookup as "no warning"), and `useFireWeatherAt` joins `useFiresNear`
+    in carrying no `placeholderData` (it would show the previous route's warning). The error copy
+    must also keep "not a report that no warning is in effect".
 
 - **`check:approach-overlay`** (in build) — when a climb has more than one way in, the PICKED one
   drives the whole page and nothing from another leaks under its name.

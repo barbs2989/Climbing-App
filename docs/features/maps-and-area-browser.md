@@ -271,7 +271,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   zones) and **Heat** (`useHeat`: VIIRS satellite detections from the last 48 h, newer brighter, drawn at their real ~375 m footprint
   when zoomed in; queried only from zoom 7, `HEAT_MIN_ZOOM`) and **Smoke** (2026-10-28: the national surface-smoke FORECAST, an hour's average of fine smoke, painted as tiles in the EPA PM2.5 colour bands from 9 µg/m³ up — `smokeTileUrl`, `SMOKE_BANDS`; nothing painted under 9, so a clear day leaves the map clear). Under the legend, **‹ ›** step the smoke hour 3 h at a time through the hours the service holds (`useSmokeWindow`, `smokeHours`; about two days), named *Smoke forecast, now* / *Fri 3:00 PM*; a failed window read or tile says the smoke was not loaded and is not a clean-air reading. A **legend** under the map names every colour, grey (contained) included.
   **⤢** gives a map-only view (the list steps aside; ✕ returns to it). **📍 Me** is the area map's button. The banner's **Full text →**
-  opens `FireAlertSheet`, which reads the product's own words from api.weather.gov (`useFireAlert`; an expired product says so) and
+  opens `FireAlertSheet` (`lib/FireAlertSheet.jsx`, shared with the route's fire panel), which reads the product's own words from api.weather.gov (`useFireAlert`; an expired product says so) and
   links to weather.gov's page for the zone (`nwsPointPage`) — the old link opened api.weather.gov's raw JSON (2026-10-23).
 - **Objectives panel** (`ObjectivesPanel`): wishlisted routes under the current area. Each row names
   WHERE the climb is before its type (`placeOf`: the peak or crag, then the place holding it —
@@ -339,6 +339,17 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
    It carries `SLOPE_CREDIT` while it is on: Canada's and Mexico's elevation licences make a credit a condition of use (the
    credit-only-where-required rule). `BaseLayerToggle` takes `slope`/`slopeOn`/`setSlopeOn`: a *Slope* button (`aria-pressed`) under
    Full screen, with a colour key under it when on, stacked in one column with the Snow stepper. Only the route map (`GPXMap`) opts in. `on3d` ends the row with a **3D** button (route map and area map); a five-button row says "Sat" below a 285px row and tightens its padding below 215px (`index.html`, `.cm-lyr-3d`).
+   **One map kit** (owner, 2026-12-02): what each map carries, and why. Layer row (`BaseLayerToggle`): every interactive map.
+   *Me* (`LocateButton`, the one location button; it reads `useFollowMe` and stands above `.leaflet-control-attribution`
+   however tall the credit wraps, through `useCreditLift`, which the route map's *Reset view* and its dot-in-sight
+   padding read too): every map a climber stands on (route, area, Fire, Getting there, waypoint picker, trail drawer,
+   and the seed path's `OverviewMap`), but not the Shade map, which is sun geometry. A map kept mounted out of sight
+   stops its watch with `useFollowMe`'s `halt` (the trail drawer behind the GPS sheet's other tabs). Slope (`useSlopeOverlay(map, on)` adds and removes the overlay
+   on the map held as state): where its key has room, meaning the route map (300px) and, in full screen only, Getting
+   there and the area map (inline at 180-260px the key ran onto *Me*). 3D: the route map, the area map and Getting
+   there. Full screen: every map larger than a thumbnail; the waypoint picker's full screen (z 100001, over the
+   100000 edit sheets) lets one finger pan. Thumbnails and the Fire preview card stay pictures with no controls. A
+   caption or status line goes UNDER the map, never over its foot, where it would cover the credit.
 7. Location dot: `useFollowMe(mapRef, { C, zoom, onFix })` watches geolocation (while the browser's own location question is still unanswered it says *Your browser is asking to use your location*, from the press on, and never the GPS-signal line: nothing is being looked for yet; the locate button then reads *Allow location*, and the Near me map draws the line muted, not in the error red); `lib/fixFilter.js` decides what it shows: `acceptFix` discards stale/worse/older fixes (`FIX_STALE_MS`, `FIX_LOST_MS`),
    `smoothFix` places the dot on a running estimate (Kalman-style, drifts at `FIX_MOVE_MPS`, resets on a jump no walk explains) so it stops hopping while you stand still,
    and a first fix looser than `FIX_GOOD_M` (100 m) frames its ring instead of zooming in; the map zooms in when a GPS-grade fix lands. The ring and "±" stay the phone's own figure (`check:fix-filter`).
@@ -379,7 +390,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `src/components/AddHereFooter.tsx` | `AddHereFooter`, the add-a-climb footer |
 | `lib/nearbyPeaks.js` | `nearbyPeaksBounds`, `nearbyPeaksRows`, `nearbyPeaksLive` |
 | `lib/areaBrowserShared.js` | `rowGrade`, `placeOf`, `haversineMi`, `ATYPE`, `DISCIPLINES` (shared by the area browser's components) |
-| `lib/mapKit.jsx` | `MAP_TILE_URLS`, `TILE_CREDIT`, `loadLeaflet`, `baseTileLayer`, `applyBaseLayer`, `BaseLayerToggle`, `ViewToggle`, `pinHtml`, `useFollowMe`, `acceptFix`, `searchPlaces` |
+| `lib/mapKit.jsx` | `MAP_TILE_URLS`, `TILE_CREDIT`, `loadLeaflet`, `baseTileLayer`, `applyBaseLayer`, `BaseLayerToggle`, `ViewToggle`, `pinHtml`, `useFollowMe`, `LocateButton`, `useCreditLift`, `useSlopeOverlay`, `acceptFix`, `searchPlaces` |
 | `lib/AreaPageSections.jsx` | `AboutCard`, `AreaFactsCard`, `ClimbsChart`, `GradeSpread`, `GradeSpreadDisclosure`, `gradeFinderFilters`, `areaSheet`, `MonthStrip`, `PendingAreaEdits`, `bucketLabel` |
 | `src/components/ManageAreasSheet.tsx` | `ManageAreasSheet`, Manage areas (pin and download a state; lifted from App, PR62). No intro paragraph for a signed-in climber (owner 2026-11-25); a guest sees one line on what a download saves and that signing in pins it |
 | `src/components/RoutesTab.tsx` | `RoutesTab`, the Climbs tab body (the live `DbAreaBrowser` and the seed-path browser), lifted from App in PR61 |
@@ -434,7 +445,9 @@ A place filed twice is refused at insert by `refuse_duplicate_area` (0216/0218, 
 Notes: `docs/guards/README.md`.
 
 ## 7. Last significant change
-Which search box finds what (owner note 2026-11-26): the Areas | Routes boxes say what each finds, a peak's words typed in Routes name the matching areas one tap away (`SearchModeHint`), and each empty list points at the other tab.
+One map kit on every map (owner, 2026-12-02): the shared layer row, the one `LocateButton` and Slope (where its key has room) now cover the waypoint picker, the trail drawer, Getting there and the area map as well, and the picker gains a full-screen view. See *One map kit* under section 2, item 6.
+
+Before it — Which search box finds what (owner note 2026-11-26): the Areas | Routes boxes say what each finds, a peak's words typed in Routes name the matching areas one tap away (`SearchModeHint`), and each empty list points at the other tab.
 
 Before it — Area photos only on a specific place, and route photos reach it (owner note 2026-11-25, 0541): `area_takes_photos(id)` decides which area pages draw the PHOTOS strip. A peak always does. A crag or region does when nothing under it sits more than 2 km from its own point; with no coordinates, when nothing sits two levels under it. A state, range, country or untyped row never does. So Lower Town Wall, Snow Creek Area and a crag show photos, and North Cascades, Leavenworth, Icicle Creek, Index and a state show none, not even the Add tile. `area_photos(id, limit)` answers `{ place, photos }`. It replaces 0411's `area_photo_feed` and now includes Photos-tab route photos (`contributions` of kind `photo`, pitch photos too) as well as topos, so a photo posted on a route page appears on its crag or peak page. The topos insert rule refuses an area photo where `area_takes_photos` is false. Mountain Project and OpenBeta show photos at every level, rolled up to the state. Here a general area shows none, as the owner asked, and its crags and peaks carry the photos.
 
