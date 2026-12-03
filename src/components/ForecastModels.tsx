@@ -178,7 +178,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           </tbody>
         </table>
         {hours && hours.slots.length && hours.rows.length ? <>
-          <button onClick={function () { setByHour(!byHour); }} aria-expanded={byHour} style={{ marginTop: 8, minHeight: 44, width: "100%", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "7px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <button onClick={function () { setByHour(!byHour); }} aria-expanded={byHour} style={{ marginTop: 8, minHeight: 44, width: "100%", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span>{byHour ? "Hide the models by hour" : "See each model by hour"}</span><Chevron open={byHour} size={14} color={C.blue} />
           </button>
           {byHour ? hourTable(hours) : null}

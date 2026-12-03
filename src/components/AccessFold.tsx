@@ -30,7 +30,7 @@ export interface AccessFoldProps {
  * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
  */
 export default function AccessFold({summary,onEdit,children}: AccessFoldProps){const [open,setOpen]=useState(false);
-  return <div style={{background:C.card,borderRadius:10,padding:"11px 12px",margin:FOLD_GAP+"px 0 "+ROUTE_GAP+"px",border:`1px solid ${C.border}`}}>
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 12px",margin:FOLD_GAP+"px 0 "+ROUTE_GAP+"px",border:`1px solid ${C.border}`}}>
     {/* TWO LINES, not one row (owner, 2026-11-18: the heading wrapped to three lines, "ACCESS / & /
         REGULATIONS", squeezed to 26px by its confidence chip, the Show details pill and the pencil all
         sharing one line at 390px). Line one is the heading with its chip and the pencil; line two is what
@@ -53,7 +53,7 @@ export default function AccessFold({summary,onEdit,children}: AccessFoldProps){c
         {/* A LABELLED pill, not a bare chevron (owner, 2026-11-05: "isn't clear that it's a dropdown"):
             a 16px chevron at the end of a heading-and-caption row read as decoration, so the row looked
             like a short card. The word says what the tap does; the pill says it is a control. */}
-        <span aria-hidden="true" style={{position:"relative",pointerEvents:"none",display:"inline-flex",alignItems:"center",gap:3,flexShrink:0,padding:"5px 7px 5px 10px",borderRadius:999,border:`1px solid ${C.blue}66`,background:C.blue+"14",color:C.blue,fontSize:12.5,fontWeight:700,lineHeight:1}}>{open?"Hide":"Show details"}<Chevron open={open} size={14} color={C.blue}/></span>
+        <span aria-hidden="true" style={{position:"relative",pointerEvents:"none",display:"inline-flex",alignItems:"center",gap:3,flexShrink:0,padding:"4px 8px 4px 10px",borderRadius:999,border:`1px solid ${C.blue}66`,background:C.blue+"14",color:C.blue,fontSize:12.5,fontWeight:700,lineHeight:1}}>{open?"Hide":"Show details"}<Chevron open={open} size={14} color={C.blue}/></span>
       </div>
     </div>
     <div hidden={!open} style={{marginTop:9}}>{children}</div>

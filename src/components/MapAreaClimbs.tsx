@@ -36,7 +36,7 @@ export default function MapAreaClimbs({ area, onOpenRoute, onOpenArea, C }: MapA
   return (
     <div style={{ padding: "2px 2px 8px" }}>
       {loading ? <LoadingRows C={C} label={"Loading climbs at " + area.name + "…"} rows={3} style={{ padding: "6px 0" }} /> : null}
-      {failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "8px 10px", borderRadius: 10, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+      {failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "8px 10px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
         <span style={{ flex: "1 1 180px", minWidth: 0 }}>{"Couldn’t load the climbs at " + area.name + "."}</span>
         <button onClick={retry} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
       </div> : null}

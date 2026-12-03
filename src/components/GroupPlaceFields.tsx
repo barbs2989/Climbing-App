@@ -37,9 +37,9 @@ export default function GroupPlaceFields({H,INP,draft,onChange}: GroupPlaceField
   const can=PLACE_REGION_LIST.filter(function(r){return r.country==="Canada";});
   return <div>
     {H("Where it climbs","The crag, peak or area the group climbs at most; a whole state counts. Discover files the group under its state, and climbers planning a trip near it find it under Near a place.")}
-    {draft.areaId?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,background:C.surface,border:"1px solid "+C.border,borderRadius:9,padding:"8px 12px"}}>
+    {draft.areaId?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,background:C.surface,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px"}}>
       <div style={{minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:C.text,overflowWrap:"anywhere"}}>{draft.areaName||"Picked"}</div>{draft.areaRegion&&draft.areaRegion!==draft.areaName?<div style={{fontSize:11.5,color:C.textMuted,marginTop:1}}>{draft.areaRegion}</div>:null}</div>
-      <button onClick={function(){onChange({areaId:null,areaName:"",areaRegion:"",err:""});}} aria-label={"Change where the group climbs"+(draft.areaName?", now "+draft.areaName:"")} style={{flexShrink:0,minHeight:44,padding:"8px 12px",borderRadius:9,border:"1px solid "+C.border,background:C.card,color:C.textSub,fontSize:12,fontWeight:700,cursor:"pointer"}}>Change</button>
+      <button onClick={function(){onChange({areaId:null,areaName:"",areaRegion:"",err:""});}} aria-label={"Change where the group climbs"+(draft.areaName?", now "+draft.areaName:"")} style={{flexShrink:0,minHeight:44,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.card,color:C.textSub,fontSize:12,fontWeight:700,cursor:"pointer"}}>Change</button>
     </div>:custom?<div>
       <input aria-label="Place name" value={draft.placeText||""} maxLength={80} onChange={function(e){onChange({placeText:e.target.value,err:""});}} placeholder="e.g. Squamish" style={INP}/>
       <select aria-label="State or province" value={draft.placeState||""} onChange={function(e){onChange({placeState:e.target.value,err:""});}} style={Object.assign({},INP,{marginTop:8})}>
