@@ -97,8 +97,11 @@ try {
   // Open the full list panel. Every list chip sets the same `showLists` state, so any one will do;
   // prefer a ROSTER-backed list because those are the rows this guard is about.
   const opened = await page.evaluate(() => {
-    const els = [...document.querySelectorAll("span,div,button")];
-    const hit = els.find(e => /^(The Bulgers|Desert Towers|Cascade Volcanoes|Colorado 14ers)\b/.test((e.textContent || "").trim()) && e.getBoundingClientRect().width > 0);
+    // The CHIP itself, never the strip that wraps every chip: that strip's text also starts "The Bulgers", and
+    // taking the first match clicked it, opened nothing, and blinded every check below (red on main to 2026-12-02).
+    const els = [...document.querySelectorAll('[role="button"],button')];
+    const hit = els.filter(e => /^(The Bulgers|Desert Towers|Cascade Volcanoes|Colorado 14ers)\b/.test((e.textContent || "").trim()) && e.getBoundingClientRect().width > 0)
+      .sort((a, b) => (a.textContent || "").length - (b.textContent || "").length)[0];
     if (hit) { hit.click(); return (hit.textContent || "").trim().slice(0, 40); }
     return null;
   });
@@ -197,9 +200,11 @@ try {
     // A LIST OPENS AS A PAGE OF ITS OWN since #3662 (2026-11-23, "Lists open as pages"): ListPage is a dialog
     // portalled beside the panel, not inside it. This read the panel alone, so from that merge every list
     // "drew no rows" and the scan measured nothing (28 failures on main, none of them a defect on screen).
-    // Rows are read from every open dialog: the panel, and the list's page above it.
+    // Rows are read from every open dialog: the panel, and the list's page above it. A row is found by its
+    // data-list-row marker, not its inline style: the style changed (bordered rows, 2026-12-02) and a style
+    // selector would have matched nothing again.
     const dialogs = [...document.querySelectorAll('[role="dialog"]')];
-    const rows = [...new Set(dialogs.flatMap(d => [...d.querySelectorAll('div[style*="gap: 9px"][style*="padding: 8px 6px"]')]))];
+    const rows = [...new Set(dialogs.flatMap(d => [...d.querySelectorAll('[data-list-row]')]))];
     const bad = [];
     const hit = (a, b) => !(a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5);
     for (const row of rows) {
@@ -249,7 +254,7 @@ try {
     const dlg = [...document.querySelectorAll('[role="dialog"]')].find(d => /Challenges & Lists/.test(d.textContent || ""));
     if (!dlg) return [];
     // A card's HEADER, not a row of an open list — rows are role=button too, and tapping one leaves the panel.
-    return [...dlg.querySelectorAll('[role="button"]')].filter(b => !b.matches('div[style*="padding: 8px 6px"]')).map(b => (b.textContent || "").trim())
+    return [...dlg.querySelectorAll('[role="button"]')].filter(b => !b.matches('[data-list-row]')).map(b => (b.textContent || "").trim())
       // Discipline Quiver is the one card with no route rows: it expands to discipline chips (`quiver:true`).
       .filter(t => t && !/^(All|Your region|State|Regional|National|Global)$/.test(t) && !/^Discipline Quiver/.test(t));
   });
