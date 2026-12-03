@@ -79,7 +79,8 @@ export interface TechStatsProps {
   onEditArea?: ((field: string) => void) | null;
 }
 
-const COMMITMENT_EXPLAINERS={I:"A few hours — backing off is quick and low-consequence.",II:"Half a day — retreat is straightforward.",III:"Most of a day — retreat takes real time and planning.",IV:"Full day+ — committing. Retreat is difficult once you're in it.",V:"Multi-day — big commitment. Retreat can mean an overnight out.",VI:"Multi-day, remote, or high-altitude — retreat is a serious undertaking on its own."};
+/* The NCCS grade times the TECHNICAL climbing, not the outing (owner grilling 2026-12-02): "II · Half a day" read as a contradiction beside a Trip length of 2 days on Cockscomb Ridge. Each line now says what it times. */
+const COMMITMENT_EXPLAINERS={I:"A few hours of technical climbing — backing off is quick and low-consequence.",II:"Half a day of technical climbing — retreat is straightforward.",III:"Most of a day of technical climbing — retreat takes real time and planning.",IV:"A full day or more of technical climbing — committing. Retreat is difficult once you're in it.",V:"Multi-day — big commitment. Retreat can mean an overnight out.",VI:"Multi-day, remote, or high-altitude — retreat is a serious undertaking on its own."};
 /* "rack" has no heading of its own: its rows (the bolt count and the G/PG-13/R/X protection rating) open the
    RACK card, so a crag route states its protection in ONE place (owner note: "remove protection and just move
    that info to the rack section. Consolidate and remove duplicates"), as Mountain Project's one Protection box does.
