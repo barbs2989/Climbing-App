@@ -271,7 +271,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   zones) and **Heat** (`useHeat`: VIIRS satellite detections from the last 48 h, newer brighter, drawn at their real ~375 m footprint
   when zoomed in; queried only from zoom 7, `HEAT_MIN_ZOOM`) and **Smoke** (2026-10-28: the national surface-smoke FORECAST, an hour's average of fine smoke, painted as tiles in the EPA PM2.5 colour bands from 9 µg/m³ up — `smokeTileUrl`, `SMOKE_BANDS`; nothing painted under 9, so a clear day leaves the map clear). Under the legend, **‹ ›** step the smoke hour 3 h at a time through the hours the service holds (`useSmokeWindow`, `smokeHours`; about two days), named *Smoke forecast, now* / *Fri 3:00 PM*; a failed window read or tile says the smoke was not loaded and is not a clean-air reading. A **legend** under the map names every colour, grey (contained) included.
   **⤢** gives a map-only view (the list steps aside; ✕ returns to it). **📍 Me** is the area map's button. The banner's **Full text →**
-  opens `FireAlertSheet`, which reads the product's own words from api.weather.gov (`useFireAlert`; an expired product says so) and
+  opens `FireAlertSheet` (`lib/FireAlertSheet.jsx`, shared with the route's fire panel), which reads the product's own words from api.weather.gov (`useFireAlert`; an expired product says so) and
   links to weather.gov's page for the zone (`nwsPointPage`) — the old link opened api.weather.gov's raw JSON (2026-10-23).
 - **Objectives panel** (`ObjectivesPanel`): wishlisted routes under the current area. Each row names
   WHERE the climb is before its type (`placeOf`: the peak or crag, then the place holding it —
