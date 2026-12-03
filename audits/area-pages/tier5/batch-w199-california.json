@@ -54,25 +54,11 @@
       ]
     }
   },
-  "ca_dihedral_rock_west_face": {
-    "_expect": {
-      "name": "Dihedral Rock - West Face",
-      "region": "California"
-    },
-    "blurb": "The back side of Dihedral Rock in the Hidden Valley area of Joshua Tree National Park, a short drive from the town of Joshua Tree. It holds nine routes, mostly trad, with a couple of top-rope lines and one bolted slab. The grades are gentle to moderate, from scrambling-level climbs through the 5.9 and 5.10 range, on slabs and cracks. The face has a very different feel from the better-known dihedral line on the road side of the rock. It works as a short stop, and the walk from the road involves a short scramble.",
-    "parking_note": "Use the paved pullout on the south side of Quail Springs Road (Park Boulevard), the same one used for Cathouse and Playhouse Rock.",
-    "approach": "A marked climbing trail leads from the road toward the rock; the final stretch takes about 10 to 15 minutes and includes a little scrambling up to the base of the slab.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120105121/dihedral-rock-west-face",
-        "https://www.mountainproject.com/area/105721004/dihedral-rock"
-      ]
-    }
-  },
   "_skipped": {
     "ca_l_snatch_zone": "Only one fetched page is about Snatch Zone itself; the Untch Rock, Rock Hound and The Ridge pages fetched do not mention it, and the parent area page could not be fetched.",
     "ca_generation_wall": "The only page found says Williamson Rock is closed to all recreation including climbing.",
-    "ca_forgotten_boulders": "Only one fetched page covers it; the Trashcan Rock and Quail Springs Bouldering pages fetched do not name Forgotten Boulders."
+    "ca_forgotten_boulders": "Only one fetched page covers it; the Trashcan Rock and Quail Springs Bouldering pages fetched do not name Forgotten Boulders.",
+    "ca_dihedral_rock_west_face": "rewrite: no lowest grade"
   },
   "_conflicts": {
     "ca_devil_s_kitchen": "Stored rock is andesite but both https://www.mountainproject.com/area/110556770/devils-kitchen and https://localwiki.org/chico/Devils_Kitchen say basalt."

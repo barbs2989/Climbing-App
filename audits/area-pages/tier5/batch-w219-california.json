@@ -1,17 +1,4 @@
 {
-  "ca_whispering_wall_the": {
-    "_expect": {
-      "name": "Whispering Wall, The",
-      "region": "California"
-    },
-    "blurb": "This south-facing wall stands in the Live Oak Picnic Area of Joshua Tree National Park, a little over a mile east of Jumbo Rocks Campground. It has eight climbs of up to roughly 100 feet, nearly all of them traditional leads plus a single top-rope line. Grades begin near 5.6 and reach the low 5.11s, with the largest group at 5.10, so moderate leaders and people after harder top-ropes can both find something. A couple of the leads are bold. Because the wall takes the sun and is shielded from the west, it works well on cold, windy days. Holds are grainy and a few are loose, though they clean up with traffic.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105721606",
-        "https://www.mountainproject.com/area/105720651/live-oak-picnic-area"
-      ]
-    }
-  },
   "ca_wild_rose_buttress": {
     "_expect": {
       "name": "Wild Rose Buttress",
@@ -93,7 +80,8 @@
     }
   },
   "_skipped": {
-    "ca_rockworks_rock_climbs": "No fetched page is about this crag itself; only the parent formation page (all faces, 11 routes) and a single route page were found, and the parent page does not count as a page about this crag."
+    "ca_rockworks_rock_climbs": "No fetched page is about this crag itself; only the parent formation page (all faces, 11 routes) and a single route page were found, and the parent page does not count as a page about this crag.",
+    "ca_whispering_wall_the": "rewrite: no town"
   },
   "_conflicts": {
     "ca_3_the_tombstone": "Stored rock granodiorite; the Bear Crag page (https://www.mountainproject.com/area/105911993/bear-crag) says blocky volcanic rock. Left unchanged."

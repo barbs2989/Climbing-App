@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ca_television_wall": {
-    "_expect": {
-      "name": "Television Wall",
-      "region": "California"
-    },
-    "blurb": "Television Wall is a small face on a hillside shoulder above Group Campsite 1 in the Sheep Pass area of Joshua Tree National Park. It has nine routes, six on trad gear and three set up for top rope. The grades start at scramble level and reach 5.11, with most between 5.7 and 5.10. A one-bolt face line runs up the middle, and a knife-edge arete with a partly detached block marks the left side. The stone is blocky in places and could use more cleaning, yet it feels solid. A rocky gully and a well-worn trail lead up from the campsite to the base.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/113927007/television-wall",
-        "https://www.mountainproject.com/area/113926969/group-campsite-1"
-      ]
-    }
-  },
   "ca_power_boulder": {
     "_expect": {
       "name": "Power Boulder",
@@ -103,6 +90,8 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_television_wall": "rewrite: no town"
+  },
   "_conflicts": {}
 }

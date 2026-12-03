@@ -57,25 +57,11 @@
       ]
     }
   },
-  "bc_cheddar_wall": {
-    "_expect": {
-      "name": "Cheddar Wall",
-      "region": "British Columbia"
-    },
-    "blurb": "A short wall in the upper Slocan Lake Bluffs on the east side of Slocan Lake in the West Kootenay. Six moderate routes, four bolted and two trad, run from about 5.8 up to the low 5.10s. The walk from the lot is brief and passes the neighbouring wall first. A ramp between the two walls leads to the top, making it easy to set up top ropes. The routes were cleaned and had their anchors upgraded in 2022.",
-    "parking_note": "Drive north on Highway 6 past the Slocan turnoff; about 2 km on, a lakeside pullout on the left serves the trail.",
-    "approach": "Take the large trailhead at the north end of the pullout and bear left at the first turn. The trail goes past Blaze Wall, and Cheddar Wall is roughly three minutes further.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/121395655/cheddar-wall",
-        "https://www.mountainproject.com/area/121389961/slocan-lake-bluffs-upper"
-      ]
-    }
-  },
   "_skipped": {
     "bc_senior_centre": "only a single route page (Walker on the Wild Side) was fetched; no page about the crag itself",
     "bc_pound_town": "no page found for this crag name across several searches",
-    "bc_roadside": "no page about this crag; Bealby Road pages fetched do not describe a Roadside sector"
+    "bc_roadside": "no page about this crag; Bealby Road pages fetched do not describe a Roadside sector",
+    "bc_cheddar_wall": "rewrite: no town"
   },
   "_conflicts": {
     "bc_wakesiah_wall": "aspect: stored N and the Mountain Project page says north-facing, but the Sendage page says west-facing (https://www.mountainproject.com/area/124305057/wakesiah-wall vs https://sendage.com/area/wakesiah-wall-mt-benson-nanaimo-area-vancouver-island-bc-canada)"

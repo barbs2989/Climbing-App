@@ -12,19 +12,6 @@
       ]
     }
   },
-  "az_stella_stone": {
-    "_expect": {
-      "name": "Stella Stone",
-      "region": "Arizona"
-    },
-    "blurb": "Stella Stone is a small boulder in the Panther Peak bouldering area on the west side of the Tucson Mountains, roughly half an hour from downtown Tucson. It is a sunny, flat-topped block holding six easy problems, from very easy up to V1. The rock is the volcanic pebbly conglomerate found across the area. To find it, follow the trail toward the Monkey Skull boulder; Stella Stone sits just downhill and west of the Little Bug Boulder, with a slightly overhung arete on its left side.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106626690/stella-stone",
-        "https://www.mountainproject.com/area/106582735/panther-peak"
-      ]
-    }
-  },
   "az_riven_wall_the": {
     "_expect": {
       "name": "Riven Wall, The",
@@ -43,6 +30,7 @@
     "az_rappel_rock_2_climbs": "placeholder row (Rappel Rock Routes) holding another crag's climbs",
     "az_insomnia_canyon_climbs": "placeholder row (Insomnia Canyon Routes) holding another crag's climbs",
     "az_waves_of_rock": "access sweep: Granite Mountain closed Feb 1-Jul 15 for peregrine nesting",
-    "az_yarnell_wall": "access sweep: Access from Yarnell is private and closed"
+    "az_yarnell_wall": "access sweep: Access from Yarnell is private and closed",
+    "az_stella_stone": "rewrite: grade floor inferred"
   }
 }

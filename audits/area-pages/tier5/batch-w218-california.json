@@ -1,17 +1,4 @@
 {
-  "ca_3_dream_wall": {
-    "_expect": {
-      "name": "Dream Wall",
-      "region": "California"
-    },
-    "blurb": "Dream Wall is one section of the Marble Caves limestone cliffs in far northern California, set on a ridgeline above the South Fork of the Trinity River. It is a tall face with only a handful of developed lines: eight in all, seven of them bolted sport routes and one top rope. Grades sit between 5.11 and 5.12, so this is a stop for climbers already comfortable leading in that range rather than a place to learn. The neighbouring walls hold many more routes if you want variety within the same ridge.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/118490226/dream-wall",
-        "https://mountainproject.com/area/106042239/marble-caves"
-      ]
-    }
-  },
   "ca_canyon_hills": {
     "_expect": {
       "name": "Canyon Hills",
@@ -104,5 +91,7 @@
       ]
     }
   },
-  "_skipped": {}
+  "_skipped": {
+    "ca_3_dream_wall": "rewrite: no town"
+  }
 }

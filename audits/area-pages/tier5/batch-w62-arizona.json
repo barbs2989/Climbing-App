@@ -25,25 +25,13 @@
       ]
     }
   },
-  "az_jungle_wall_the": {
-    "_expect": {
-      "name": "Jungle Wall, The",
-      "region": "Arizona"
-    },
-    "blurb": "A north-facing basalt wall at Paradise Forks, in Sycamore Canyon west of Flagstaff, directly across the canyon from the Gold Wall. It is mainly a trad wall, with six trad lines and one top-rope among its seven routes, spanning roughly 5.9 to 5.12. The stone here is rougher than elsewhere at the Forks and collects dirt washed off the rim, so it sees fewer visitors. Getting in means reaching the rim by circling around the western end of the Gold Pond canyon and rappelling down, or dropping in from the Gold Wall and scrambling across.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105792346/the-jungle-wall",
-        "https://www.mountainproject.com/area/105787813/paradise-forks"
-      ]
-    }
-  },
   "_skipped": {
     "az_notorious_wall": "no fetched page about the crag itself; only the McNutt parent page",
     "az_devil_s_rejects": "one page about the crag; second candidates (Queen Creek Canyon parent, Devils Rejects East) do not describe or name it usefully",
     "az_alligator_jaw_boulder": "no page found for this boulder in two searches; Papago Park page does not list it",
     "az_sharp_boulder": "parent area page flagged closed to all climbing on private property; only MP pages found",
-    "az_el_oso_rodeo": "no climbing area page found in two searches"
+    "az_el_oso_rodeo": "no climbing area page found in two searches",
+    "az_jungle_wall_the": "rewrite: Flagstaff ~35 km, place unsure"
   },
   "_conflicts": {
     "az_balls_wall": "Stored rock rhyolite; the Bill Williams Mountain page (https://mountainproject.com/area/106548175/bill-williams-mountain) says the mountain's rock is dacite or andesite.",

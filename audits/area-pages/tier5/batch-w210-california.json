@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ca_queen_crimson_dome": {
-    "_expect": {
-      "name": "Queen Crimson Dome",
-      "region": "California"
-    },
-    "blurb": "Queen Crimson Dome is a small formation on the plateau east of Gold Dust Gulch, in the Desert Queen Mine part of Joshua Tree National Park's Queen Valley. Nine routes are here, almost all of them trad with a single sport line. Grades run from 5.8 to 5.12, and 5.10 is the most common range. The walk in from the mine parking area crosses the gulch and climbs up onto the plateau.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105721488/queen-crimson-dome",
-        "https://www.mountainproject.com/area/105720639/desert-queen-mine"
-      ]
-    }
-  },
   "ca_poolhall_wall": {
     "_expect": {
       "name": "Poolhall Wall",
@@ -103,7 +90,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_queen_crimson_dome": "rewrite: no town"
+  },
   "_conflicts": {
     "ca_eastern_front_the": "Stored rock is greywacke, but the parent Table Mountain page (https://www.mountainproject.com/area/105733998/table-mountain) says the rock is latite. Stored value left unchanged and no rock word used in the blurb."
   }

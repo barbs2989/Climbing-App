@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ca_top_hat": {
-    "_expect": {
-      "name": "Top Hat",
-      "region": "California"
-    },
-    "blurb": "Top Hat is a backcountry crag in the Santa Monica Mountains, on a plateau above Circle X Ranch near Sandstone Peak and Mt. Olympus, at about 2,700 feet. Its oddly tilted summit blocks make it easy to recognize. Reaching the climbs means a fire-road hike from Mt. Olympus, a descent to a saddle and a scramble beside the big face to the summit formations. The eight routes are nearly all sport, with one that takes trad gear. Grades run from 5.9 to 5.12 and cluster around 5.11.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107525338/top-hat",
-        "https://www.mountainproject.com/area/105825725/santa-monica-mountains"
-      ]
-    }
-  },
   "ca_star_wars_rock": {
     "_expect": {
       "name": "Star Wars Rock",
@@ -80,7 +67,8 @@
   },
   "_skipped": {
     "ca_face_climb": "The only page about this crag says climbing is no longer permitted in Rancho Penasquitos Canyon (closed to climbing).",
-    "ca_southwest_face_3": "No standalone page about this Canopy World face: the Canopy World page has no sub-areas or text, and the Southwest Face area pages found are Half Dome and El Capitan (different places)."
+    "ca_southwest_face_3": "No standalone page about this Canopy World face: the Canopy World page has no sub-areas or text, and the Southwest Face area pages found are Half Dome and El Capitan (different places).",
+    "ca_top_hat": "rewrite: no town"
   },
   "_conflicts": {
     "ca_west_nile_boulder_aka_the_creek_boulder": "Stored parking is a Skofield Park lot, but the crag page puts the boulder about 100 feet from the Rattlesnake Canyon trailhead (https://www.mountainproject.com/area/108673362/west-nile-boulder-aka-the-creek-boulder, https://www.mountainproject.com/area/200841753/rattlesnake-canyon); parking left unchanged."

@@ -1,0 +1,48 @@
+{
+ "on_wayout_world": {
+  "_expect": {
+   "name": "Wayout World",
+   "region": "Ontario"
+  },
+  "blurb": "Wayout World is a crag near Thunder Bay. It has six roped routes graded from 5.6 to 5.8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126811160/wayout-world",
+    "https://www.mountainproject.com/area/113416889/the-bluffs"
+   ]
+  }
+ },
+ "on_2_pumping_station_wall_of_doom_gomar_glace_eclatante": {
+  "_expect": {
+   "name": "Pumping Station; Wall of Doom, Gomar, Glace Eclatante",
+   "region": "Ontario"
+  },
+  "blurb": "Pumping Station; Wall of Doom, Gomar, Glace Eclatante is a crag near Nipigon. It has six ice routes graded from WI2 to WI3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111852614/pumping-station-wall-of-doom-gomar-glace-eclatante",
+    "https://www.mountainproject.com/area/106521904/orient-bay-ice-and-mixed"
+   ]
+  }
+ },
+ "on_arktos": {
+  "_expect": {
+   "name": "Arktos",
+   "region": "Ontario"
+  },
+  "blurb": "Arktos is a crag near North Bay. It has six roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123182575/arktos",
+    "https://www.mountainproject.com/area/118724037/ontario-north-bouldering-and-rock"
+   ]
+  }
+ },
+ "_skipped": {
+  "on_kushog_lake_ice": "list has an 'Unknown WI3-4' placeholder entry and mixes top-rope ice with M-grade routes; count and range would rest on a placeholder",
+  "on_constance_lake": "page asks climbers to be considerate of private property (residential homes all around the lake)",
+  "on_ant_boulder": "place unsure: Elliot Lake ~32 km, no page names a town",
+  "on_school_yard_boulder": "place unsure: Elliot Lake ~32 km, no page names a town",
+  "on_diamond_lake": "town is a hamlet (Desbarats)"
+ }
+}

@@ -26,19 +26,6 @@
       ]
     }
   },
-  "az_6_knight": {
-    "_expect": {
-      "name": "Knight",
-      "region": "Arizona"
-    },
-    "blurb": "Knight is a sector of the Chessman Area in Bear Canyon on Mount Lemmon, above Tucson. Its six sport lines are on the front face and run from 5.10 to 5.11, with a couple of them standing out as the best on the wall. Around the corner, a handful of trad and mixed lines on the south face are easier but carry R ratings. The front wall stays shaded until about mid-afternoon while the south face gets sun most of the day. The approach is a strenuous scramble up a rocky drainage, roughly a quarter hour.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108622592/6-knight?print=1",
-        "https://www.mountainproject.com/area/106160726/chessman-area"
-      ]
-    }
-  },
   "az_practice_cliff": {
     "_expect": {
       "name": "Practice Cliff",
@@ -92,6 +79,7 @@
     }
   },
   "_skipped": {
-    "az_lower_crag": "only one page (the Over The Hill parent page) describes it; no page about Lower Crag itself, and the search for 'Lower Crag' returned a Washington crag"
+    "az_lower_crag": "only one page (the Over The Hill parent page) describes it; no page about Lower Crag itself, and the search for 'Lower Crag' returned a Washington crag",
+    "az_6_knight": "rewrite: no exact grades"
   }
 }

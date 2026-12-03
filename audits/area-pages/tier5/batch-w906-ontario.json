@@ -1,0 +1,16 @@
+{
+ "on_mount_mcrae_ice_and_mixed": {
+  "_expect": {"name": "Mount McRae", "region": "Ontario"},
+  "blurb": "Mount McRae is a crag near Thunder Bay. Its ice routes are graded from WI3 to WI6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107047849/mount-mcrae-ice-and-mixed", "https://www.mountainproject.com/area/107047844/thunder-bay-region-ice-and-mixed"]}
+ },
+ "_skipped": {
+  "on_pb_j_boulder": "place unsure: pages name no town (directions only say about two hours east of Sault Ste Marie, nearest town 45 minutes away)",
+  "on_eat_this_scroll_boulder": "place unsure: Upper Gold Mine / Nooks pages name no town near the coordinates",
+  "on_basswood_boulder": "place unsure: Bush Nookies Talus / Nooks pages name no town near the coordinates",
+  "on_5_cascade_falls_obsession_area": "place unsure: only town on the pages is Nipigon, about 36 miles away",
+  "on_outward_bound_wall": "place unsure: Claghorn pages name no town (Black Sturgeon Road, about an hour from Thunder Bay)",
+  "on_the_aviary": "place unsure: Claghorn pages name no town (Black Sturgeon Road, about an hour from Thunder Bay)",
+  "on_central_pinnacle": "parent Old Baldy page carries an Access Issue: Permit Required"
+ }
+}

@@ -64,21 +64,9 @@
       ]
     }
   },
-  "ca_7_up_and_down_wall": {
-    "_expect": {
-      "name": "Up And Down Wall",
-      "region": "California"
-    },
-    "blurb": "Up And Down Wall is the last of the numbered walls in the Marble Caves, a limestone area in northwest California above the South Fork of the Trinity River. It is the farthest on the trail from the road, a bit over 20 minutes on foot, with a few large trees giving some shade at the base. All nine routes are bolted, running from 5.10a to 5.12b with the weight in the 5.10 and 5.11 range.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108476562/up-and-down-wall",
-        "https://mountainproject.com/area/106042239/marble-caves"
-      ]
-    }
-  },
   "_skipped": {
     "ca_395_boulder": "No fetched page about the 395 Boulder itself; only the Walker River Canyon parent page names it, and a search found just a route page.",
-    "ca_2_second_tier": "No standalone page for the Second Tier could be found or fetched; only the Mountaineer Walls parent page mentions it."
+    "ca_2_second_tier": "No standalone page for the Second Tier could be found or fetched; only the Mountaineer Walls parent page mentions it.",
+    "ca_7_up_and_down_wall": "rewrite: no town"
   }
 }

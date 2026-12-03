@@ -79,33 +79,9 @@
       ]
     }
   },
-  "ca_arete_boulders": {
-    "_expect": {
-      "name": "Arete Boulders",
-      "region": "California"
-    },
-    "blurb": "A small bouldering spot in the Echo Cove area of Joshua Tree National Park, just southeast of the Echo Cove parking lot, at about 4,200 feet. It has eight problems and nearly all are easy: two are VB, three V0, one V1 and two V2. The boulders are close to the road after a short walk.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106128696/arete-boulders",
-        "https://www.mountainproject.com/area/106127464"
-      ]
-    }
+  "_skipped": {
+    "ca_asian_friends_buttress": "rewrite: no town",
+    "ca_arete_boulders": "rewrite: no town"
   },
-  "ca_asian_friends_buttress": {
-    "_expect": {
-      "name": "Asian Friends Buttress",
-      "region": "California"
-    },
-    "blurb": "A light-colored buttress in the West Mongolia section of the Wonderland of Rocks, Joshua Tree National Park, at about 4,400 feet. It has eight routes, nearly all trad plus one top-rope line, and the grades stay between 5.4 and 5.8, with four at 5.7. The walk-in goes past a pointed formation, then along a wash among boulders into a small valley below the buttress.",
-    "approach": "Pass the pointed, blocky-topped formation on its right side, then follow a wash through boulders into a small valley beneath the buttress; a wash through that valley leads to the boulder gully at the base.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106052094/asian-friends-buttress",
-        "https://www.mountainproject.com/area/106052076/west-mongolia"
-      ]
-    }
-  },
-  "_skipped": {},
   "_conflicts": {}
 }

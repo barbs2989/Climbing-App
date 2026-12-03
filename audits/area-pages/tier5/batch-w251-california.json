@@ -53,19 +53,6 @@
       ]
     }
   },
-  "ca_snack_boulder": {
-    "_expect": {
-      "name": "Snack Boulder",
-      "region": "California"
-    },
-    "blurb": "Snack Boulder is a large, squat block with a flat base among the boulders at the foot of The Old Woman in Hidden Valley Campground, Joshua Tree National Park. It has eight problems on monzogranite, and nearly all are very easy: seven are V-easy and one is V1. The top is an easy downclimb. To find it, pass around the left end of School Boulder and follow a rough trail through rocks and brush.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106382719/snack-boulder",
-        "https://www.mountainproject.com/area/106041688/hvcg-west"
-      ]
-    }
-  },
   "ca_anasazi_wall": {
     "_expect": {
       "name": "Anasazi Wall",
@@ -93,7 +80,8 @@
     }
   },
   "_skipped": {
-    "ca_seafarer_rock": "No fetched page names Seafarer Rock or Ocean Cove; searches and the Sonoma Coast / Salt Point / Twin Coves pages turned up nothing for it, so not even one page about the crag itself."
+    "ca_seafarer_rock": "No fetched page names Seafarer Rock or Ocean Cove; searches and the Sonoma Coast / Salt Point / Twin Coves pages turned up nothing for it, so not even one page about the crag itself.",
+    "ca_snack_boulder": "rewrite: no town"
   },
   "_conflicts": {
     "ca_sister_boulder": "Stored rock is rhyolite, but the Lake George boulder page (https://www.mountainproject.com/area/119398965/lake-george) describes the boulders there as granite; the crag's own page (https://www.mountainproject.com/area/119399030/sister-boulder) names no rock. No rock named in blurb."

@@ -25,20 +25,6 @@
       ]
     }
   },
-  "ar_coyote_cave": {
-    "_expect": {
-      "name": "Coyote Cave",
-      "region": "Arkansas"
-    },
-    "blurb": "Coyote Cave is a small bouldering spot on the north end of Fitzgerald Mountain in northwest Arkansas, tucked into a cavey ridgeline of columns, cracks and roofs. The five problems run from V1 to V3, most of them at the easy end. Holds are scarce. The main cave is the second one along the trail and is the biggest, with several openings you can walk straight into. The trail carries mountain bikers at speed.",
-    "approach": "From the main trail fork, follow the signs for Coyote Cave. The main cave is the second one you reach, and you can step directly into it from the trail.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120253581/coyote-cave",
-        "https://mountainproject.com/area/120253349/fitzgerald-north"
-      ]
-    }
-  },
   "ar_roof_the": {
     "_expect": {
       "name": "Roof, The",
@@ -68,6 +54,7 @@
   "_skipped": {
     "ar_sector_mellor": "no page found for Sector Mellor or Forked Mountain after two searches; nothing fetchable",
     "ar_zone_13": "no page about Zone 13 itself found; only the Bigfoot Hollow parent page and route pages",
-    "ar_flat_fields_slab_and_surrounding": "no page about the crag itself; only the Cave Creek parent page and route pages"
+    "ar_flat_fields_slab_and_surrounding": "no page about the crag itself; only the Cave Creek parent page and route pages",
+    "ar_coyote_cave": "rewrite: no town"
   }
 }

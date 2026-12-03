@@ -12,19 +12,6 @@
       ]
     }
   },
-  "az_crackrock_wall": {
-    "_expect": {
-      "name": "Crackrock Wall",
-      "region": "Arizona"
-    },
-    "blurb": "A compact wall of boulder problems in the Frontier cluster on the northwest side of the Beardsley granite pile in north Phoenix. It is a tall face for this area, mostly low-angle slab with a couple of mildly overhanging bulges, and it offers many lines and variations. The fractured surface gives a mix of hold types, though some loose rock remains. All six problems are easy, running from VB to V1. It sits on the east side of the cluster, between the Wave Crack and Harry's House boulders.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/123599744/crackrock-wall",
-        "https://www.mountainproject.com/area/123529815/frontier-bouldering-area"
-      ]
-    }
-  },
   "az_hobo_junction": {
     "_expect": {
       "name": "Hobo Junction",
@@ -93,7 +80,8 @@
     }
   },
   "_skipped": {
-    "az_beef_wall": "no fetched page about Beef Wall itself; only the parent Oak Creek Spire Area page lists it as a six-climb subarea with no description, and searches found no Beef Wall page"
+    "az_beef_wall": "no fetched page about Beef Wall itself; only the parent Oak Creek Spire Area page lists it as a six-climb subarea with no description, and searches found no Beef Wall page",
+    "az_crackrock_wall": "rewrite: inferred town >25 km, place unsure"
   },
   "_conflicts": {
     "az_hideout_wall": "stored aspect is E but the crag page https://www.mountainproject.com/area/107043905/hideout-wall says it is northeast-facing with afternoon shade; the second page gives no aspect, so nothing changed and the blurb names no direction"

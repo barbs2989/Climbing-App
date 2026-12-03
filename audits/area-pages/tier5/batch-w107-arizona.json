@@ -25,25 +25,13 @@
       ]
     }
   },
-  "az_half_pint_pillar": {
-    "_expect": {
-      "name": "Half-Pint Pillar",
-      "region": "Arizona"
-    },
-    "blurb": "Half-Pint Pillar is a free-standing pillar on the west side of Middle Elden Canyon in the Mt Elden Crags above Flagstaff, at about 7,600 feet. It can be picked out from the canyon floor and stands about half as tall as the walls around it, which is where the name comes from. There are five routes: four sport and one trad, with most grades in the 5.10 to 5.11 range and one at the low end and one a little harder. To find it, locate the Jolly Roger boulder in the bouldering section and continue past it on a faint trail; look for the pillar before heading up through the brush, because it is hard to spot from inside.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/116593568/half-pint-pillar",
-        "https://mountainproject.com/route/stats/118685563/late-capitalism"
-      ]
-    }
-  },
   "_skipped": {
     "az_flat_top": "no page about this boulder itself: Mountain Project's Flat Top is a Colorado boulder, and the only Arizona mention is a sub-area line on the Cochise Trail Boulders page",
     "az_chef_kiss": "only the parent Cochise Trail Boulders page lists it; no fetched page about the Chef Kiss boulder itself",
     "az_sauce_wall": "only a one-line sub-area entry on the Renegade page (5 sport routes); no page about Sauce Wall itself",
     "az_wilson_cave": "only a sub-area line on the First Bench Wilson Mountain page; the one page about the cave itself returned 404 on fetch, so only one page",
-    "az_2_thing_area": "only the Southern Walls parent page names it (few minutes past The Grotto, 5 routes); no page about Thing Area itself"
+    "az_2_thing_area": "only the Southern Walls parent page names it (few minutes past The Grotto, 5 routes); no page about Thing Area itself",
+    "az_half_pint_pillar": "rewrite: no exact grades"
   },
   "_conflicts": {
     "az_4_deep_south": "stored rock is rhyolite but the Peaks Crag page (https://www.mountainproject.com/area/110519565/peaks-crag) says the cliff band is weathered volcanic dacite; Deep South's own page gives no rock type"

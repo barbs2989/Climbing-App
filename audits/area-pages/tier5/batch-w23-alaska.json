@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ak_moose_s_tooth": {
-    "_expect": {
-      "name": "Moose's Tooth",
-      "region": "Alaska"
-    },
-    "blurb": "Moose's Tooth is the biggest peak on the east side of the Ruth Gorge in Denali National Park, a granite mountain of about 10,300 feet with a long summit ridge and large faces. The climbs here are mainly long ice and mixed lines, mostly in the WI4 to WI5 range, plus one alpine route. Reaching it means landing on a glacier strip, either the Root Canal on the south side or the head of the Buckskin Glacier for the east face. It is a committed, remote objective for experienced alpine teams, and none of the routes are short days.",
-    "review": {
-      "sources": [
-        "https://mountainproject.com/area/105976870/mooses-tooth",
-        "https://en.wikipedia.org/wiki/The_Moose%27s_Tooth"
-      ]
-    }
-  },
   "ak_cape_fear_boulder": {
     "_expect": {
       "name": "Cape Fear Boulder",
@@ -80,6 +67,7 @@
   },
   "_skipped": {
     "ak_thunder_mountain_ice": "only one fetched page about the crag (Mountain Project); SummitPost returned 403 and no second page found",
-    "ak_peanut_gullery": "no page found by name after several searches; no fetched page about the crag"
+    "ak_peanut_gullery": "no page found by name after several searches; no fetched page about the crag",
+    "ak_moose_s_tooth": "rewrite: no town"
   }
 }

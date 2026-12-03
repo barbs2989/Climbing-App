@@ -25,20 +25,6 @@
       ]
     }
   },
-  "ca_houser_buttress": {
-    "_expect": {
-      "name": "Houser Buttress",
-      "region": "California"
-    },
-    "blurb": "Houser Buttress is a tall, narrow, south-facing formation of around 80 feet on the southwest side of the Real Hidden Valley cluster in Joshua Tree National Park, near 4,200 feet. Eight routes are here, seven on trad gear and one top rope. The grades are one 5.9, two in the 5.10 range and five in the 5.11 range, so it works best for climbers already leading 5.10 and up. The face looks smooth from below, and reaching the base involves a short scramble through blocks to a ledge system.",
-    "approach": "Follow the marked trail west from the Real Hidden Valley parking lot for a few hundred yards; the last stretch is a short scramble up through blocks to a ledge that leads right to the base.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106634345/houser-buttress",
-        "https://www.mountainproject.com/area/105720708/houser-buttress-area"
-      ]
-    }
-  },
   "ca_el_segundo_buttress": {
     "_expect": {
       "name": "El Segundo Buttress",
@@ -92,6 +78,7 @@
     }
   },
   "_skipped": {
-    "ca_caryn_ct_bouldering": "Only one page about the crag itself (a single-sentence description); the parent Mt. Gower page does not describe it, and no other page found despite searches and sibling-page checks."
+    "ca_caryn_ct_bouldering": "Only one page about the crag itself (a single-sentence description); the parent Mt. Gower page does not describe it, and no other page found despite searches and sibling-page checks.",
+    "ca_houser_buttress": "rewrite: no town"
   }
 }

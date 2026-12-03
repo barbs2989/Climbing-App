@@ -38,23 +38,11 @@
       ]
     }
   },
-  "ca_boulder_3_5_mist_area": {
-    "_expect": {
-      "name": "Boulder # 3.5 (Mist Area)",
-      "region": "California"
-    },
-    "blurb": "This small cluster of granodiorite boulders sits at the Roads End parking area in Cedar Grove, Kings Canyon National Park, between Boulder 3 on the east side and Boulders 4 and 5 to the west. There are nine problems, from very easy up to one V4, with most falling between V0 and V2. The lines are low to the ground, with some slab.",
-    "review": {
-      "sources": [
-        "https://mountainproject.com/area/121301522/boulder-35-mist-area",
-        "https://www.mountainproject.com/area/110650891/northwest-lot"
-      ]
-    }
-  },
   "_skipped": {
     "ca_cunning_rock_northwest_face": "Own page fetched, but no second page names the Northwest Face (parent Jumbo Rock Area page names only Cunning Rock; Jumbo Rock West page lists only the Southeast Face).",
     "ca_boone_s_farm": "No page about the crag itself found after multiple searches; the Sherman Pass Road page lists it by name only with a route count, no description.",
     "ca_cat_walk_rock_nw_face": "No standalone page for the NW Face found; only the whole-formation Cat Walk Rock page, which names it, and a South Face page.",
-    "ca_billy_s_pillar": "crag page is adventure-collective (does not count); only a single-route blog otherwise"
+    "ca_billy_s_pillar": "crag page is adventure-collective (does not count); only a single-route blog otherwise",
+    "ca_boulder_3_5_mist_area": "rewrite: no town"
   }
 }

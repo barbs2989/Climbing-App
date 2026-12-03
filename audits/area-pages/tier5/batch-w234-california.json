@@ -30,7 +30,7 @@
       "name": "Palm Nailer Wall",
       "region": "California"
     },
-    "blurb": "Palm Nailer Wall is a sport wall on Fairview Mountain near Apple Valley, in the High Desert. It sits at the northern end of Middle Earth Valley on the western side. Eight bolted routes run from 5.9 up to 5.12a, with most of them in the 5.10 range and a single 5.11 and 5.12 at the top end. The wall faces north and its base is a deeply shaded niche. A scramble leads into the base, and one line has to be climbed first to reach the start of its neighbour.",
+    "blurb": "Palm Nailer Wall is a north-facing crag near Apple Valley. It has eight roped routes graded from 5.9 to 5.12.",
     "review": {
       "sources": [
         "https://www.mountainproject.com/area/111284677/palm-nailer-wall",
@@ -77,21 +77,9 @@
       ]
     }
   },
-  "ca_ebgb_block_area": {
-    "_expect": {
-      "name": "EBGB Block Area",
-      "region": "California"
-    },
-    "blurb": "The EBGB Block Area is a big square block perched on a shelf at the south end of Echo Rock Proper, in central Joshua Tree. It is reached by walking north from the Echo Tee parking area, as for the rest of Echo Rock, and the block is on your right. It has eight routes, mostly trad with one top-rope line, on steep faces. Grades start at 5.10 and climb through 5.11 into 5.12. Getting onto the block itself can be the hardest part of some lines.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105720795/ebgb-block-area",
-        "https://www.mountainproject.com/area/105720786/echo-rock"
-      ]
-    }
-  },
   "_skipped": {
-    "ca_pernicious_dome": "No fetchable page about the dome itself: the SummitPost page returns 403 / Cloudflare block to WebFetch and curl, the Mountain Project area page never surfaced, and the other pages fetched were different areas (King Dome); only search snippets support it."
+    "ca_pernicious_dome": "No fetchable page about the dome itself: the SummitPost page returns 403 / Cloudflare block to WebFetch and curl, the Mountain Project area page never surfaced, and the other pages fetched were different areas (King Dome); only search snippets support it.",
+    "ca_ebgb_block_area": "rewrite: no town"
   },
   "_conflicts": {
     "ca_otay_mesa": "Stored rock is volcanic rock; https://www.mountainproject.com/area/105913850/otay-mesa says metamorphic rock. Rock left unnamed.",

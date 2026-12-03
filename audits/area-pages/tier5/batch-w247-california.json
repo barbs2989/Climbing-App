@@ -26,19 +26,6 @@
       ]
     }
   },
-  "ca_california_ridge": {
-    "_expect": {
-      "name": "California Ridge",
-      "region": "California"
-    },
-    "blurb": "California Ridge is a mixed sport and trad crag in the western part of Castle Rock State Park in the Santa Cruz Mountains, at about 2,900 feet. It has eight routes: four sport, three trad and one top rope, spanning 5.6 to 5.12 with most around 5.10 and 5.11. The climbing includes an offwidth, some face climbing and a few roofs studded with pockets. Routes are around 50 feet tall.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106388625/california-ridge",
-        "https://www.mountainproject.com/route/106388657/mullah"
-      ]
-    }
-  },
   "ca_south_east_face": {
     "_expect": {
       "name": "South East Face",
@@ -104,7 +91,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_california_ridge": "rewrite: no town"
+  },
   "_conflicts": {
     "ca_sport_boulder_nw_face": "Stored rock is sandstone; the parent Thurman Flat page (https://www.mountainproject.com/v/109396018) says the boulder is polished conglomerate. Stored value left unchanged."
   }

@@ -68,23 +68,10 @@
       ]
     }
   },
-  "az_sleeping_cactus_wall": {
-    "_expect": {
-      "name": "Sleeping Cactus Wall",
-      "region": "Arizona"
-    },
-    "blurb": "One of three crags at the north end of Little Granite Mountain, on its east side in the McDowell Sonoran country north of Phoenix. It has nine routes, six traditional and three bolted, running from about 5.7 to 5.10. The wall gets morning sun and falls into shade around early afternoon, and it is little visited. The last stretch of the approach is steep, brushy and rocky, and a rappel station with chains sits near the middle of the wall.",
-    "parking_note": "Start from the Granite Mountain Trailhead, reached by driving north on 136th Street from Dynamite Road and turning left a short way west near the two-mile mark.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/v/105798925",
-        "https://www.mountainproject.com/area/105787828/little-granite-mountain"
-      ]
-    }
-  },
   "_skipped": {
     "az_f_the_booze_pig_wall_west": "could not fetch a page about the crag itself: only the Drysdale Trail page lists it (9 problems, no detail) and the Booze Pig Wall page (a sibling) mentions it in a photo caption; two further searches found no page for it",
-    "az_lower_religion_wall": "second page never names this crag"
+    "az_lower_religion_wall": "second page never names this crag",
+    "az_sleeping_cactus_wall": "rewrite: Phoenix ~45 km, place unsure"
   },
   "_conflicts": {
     "az_crown_butte": "Stored rock is limestone, but the parent page https://www.mountainproject.com/area/112853706/gibraltar-rock-area describes the surrounding walls as golden sandstone; the Crown Butte page https://www.mountainproject.com/area/112813773/crown-butte names no rock. Rock not changed, not named in the blurb."

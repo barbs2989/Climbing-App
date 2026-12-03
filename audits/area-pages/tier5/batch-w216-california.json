@@ -77,19 +77,6 @@
       ]
     }
   },
-  "ca_practice_boulder": {
-    "_expect": {
-      "name": "Practice Boulder",
-      "region": "California"
-    },
-    "blurb": "Practice Boulder is one of a pair of roughly 12-foot boulders beside the road at the bottom of Mount Woodson, in north San Diego County. The one on the north side of the road carries the name, and the other sits directly opposite. There are eight climbs: mostly short boulder problems, with three in the easiest grade bracket and a couple of much harder ones, plus a 5.10 finger crack that can be led on gear.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106767081/practice-boulder",
-        "https://www.mountainproject.com/area/105791148/mount-woodson"
-      ]
-    }
-  },
   "ca_wavy_gravy_wall": {
     "_expect": {
       "name": "Wavy Gravy Wall",
@@ -105,6 +92,8 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_practice_boulder": "rewrite: no town"
+  },
   "_conflicts": {}
 }

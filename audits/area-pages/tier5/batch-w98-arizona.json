@@ -1,17 +1,4 @@
 {
-  "az_pirate_wall": {
-    "_expect": {
-      "name": "Pirate Wall",
-      "region": "Arizona"
-    },
-    "blurb": "Pirate Wall is a crag near Sedona. It has five roped routes, the hardest graded 5.9.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/125061560/pirate-wall",
-        "https://www.mountainproject.com/area/105808423/midgley-bridge-area"
-      ]
-    }
-  },
   "az_rehab_wall_the": {
     "_expect": {
       "name": "Rehab Wall, The",
@@ -56,6 +43,7 @@
     "az_for_irene": "no fetched page describes this crag itself; only the parent Peavine Trail page lists it (5 climbs, no description); two searches found nothing else",
     "az_the_willow_dome": "two searches found no page naming or describing Willow Dome; only general Granite Dells pages",
     "az_fair_oaks_boulders": "two searches found no page naming or describing Fair Oaks Boulders",
-    "az_black_wall": "two searches found no page about Black Wall itself; only a user shared-areas list and route snippets naming it"
+    "az_black_wall": "two searches found no page about Black Wall itself; only a user shared-areas list and route snippets naming it",
+    "az_pirate_wall": "rewrite: no lowest grade"
   }
 }

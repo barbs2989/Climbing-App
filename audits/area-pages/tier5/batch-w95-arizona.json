@@ -70,7 +70,7 @@
       "name": "Co-op Crack Area",
       "region": "Arizona"
     },
-    "blurb": "Co-op Crack Area is a crag in the Granite Dells, near Prescott. It has five roped routes graded from 5.8 to 5.11.",
+    "blurb": "Co-op Crack Area is a crag near Prescott. It has five roped routes graded from 5.8 to 5.11.",
     "review": {
       "sources": [
         "https://www.mountainproject.com/area/110478822/co-op-crack-area",
@@ -91,19 +91,8 @@
       ]
     }
   },
-  "az_zester_cluster": {
-    "_expect": {
-      "name": "Zester cluster",
-      "region": "Arizona"
-    },
-    "blurb": "Zester Cluster is a bouldering spot on Mount Lemmon, near Tucson. Its problems are graded from V4 to V10.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/118986524/zester-cluster",
-        "https://www.mountainproject.com/area/117753278/entrance-boulders"
-      ]
-    }
+  "_skipped": {
+    "az_zester_cluster": "rewrite: inferred town >25 km, place unsure"
   },
-  "_skipped": {},
   "_conflicts": {}
 }

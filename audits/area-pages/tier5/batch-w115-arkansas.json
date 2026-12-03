@@ -51,19 +51,6 @@
       ]
     }
   },
-  "ar_plaque_wall_the": {
-    "_expect": {
-      "name": "Plaque Wall, The",
-      "region": "Arkansas"
-    },
-    "blurb": "The Plaque Wall is on the southeast side of the Throne area at Sam's Throne in north-central Arkansas, part of the main bluffline rather than the freestanding Throne itself. It faces southeast, so it gets a fair amount of sun. Most of its eight lines are trad, with one sport route and one aid line, and the grades run from 5.7 up to a very hard 5.13. The climbing centres on a raised ledge under an overhanging crack and a roofed ledge about halfway up. A gully on the left can be walked up to set top ropes.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105904894/the-plaque-wall",
-        "https://www.mountainproject.com/area/105901622/the-throne"
-      ]
-    }
-  },
   "ar_nipple_stimulation_alcove": {
     "_expect": {
       "name": "Nipple Stimulation Alcove",
@@ -79,6 +66,7 @@
   },
   "_skipped": {
     "ar_new_roman_wall": "no fetched page about the crag itself; New Roman Wall appears only as a landmark in the Roman Wall page's directions (fetch outage: none; research complete after multiple searches)",
-    "ar_dog_house_the": "only a section of the Gasfields parent page plus a route page; no standalone page"
+    "ar_dog_house_the": "only a section of the Gasfields parent page plus a route page; no standalone page",
+    "ar_plaque_wall_the": "rewrite: no town"
   }
 }

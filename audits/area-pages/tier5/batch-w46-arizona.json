@@ -39,19 +39,6 @@
       ]
     }
   },
-  "az_sahuaro_corners": {
-    "_expect": {
-      "name": "Saguaro Corners",
-      "region": "Arizona"
-    },
-    "blurb": "A small crag in La Milagrosa Canyon, at the foot of the Santa Catalina Mountains outside Tucson, named for a lone saguaro on the ledge where the routes begin. Seven sport lines and two trad routes fill the wall, graded from 5.10 through the 5.11s with one 5.12. It faces more sun than the neighboring Main Wall, and the holds are juggier than next door. Reach it by dropping into the creek bed and following the trail past the Main Wall; getting onto the platform takes a couple of technical moves.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105738158/saguaro-corners",
-        "https://www.mountainproject.com/v/107179638"
-      ]
-    }
-  },
   "az_boat_launch_boulders_the": {
     "_expect": {
       "name": "Boat Launch Boulders, The",
@@ -105,7 +92,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "az_sahuaro_corners": "rewrite: inferred town >25 km, place unsure"
+  },
   "_conflicts": {
     "az_boat_launch_boulders_the": "Stored rock is sandstone, but the Blue Ridge Reservoir page (https://www.mountainproject.com/v/107729153) describes the boulders rimming the lake as limestone; the area page itself (https://www.mountainproject.com/area/107666776/the-boat-launch-boulders) names no rock."
   }

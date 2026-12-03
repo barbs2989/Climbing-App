@@ -55,21 +55,6 @@
       ]
     }
   },
-  "ca_boulder_2_5": {
-    "_expect": {
-      "name": "Boulder 2",
-      "region": "California"
-    },
-    "blurb": "Boulder 2 is a small boulder in the Lonely Stones group of Joshua Tree National Park, just east of Dream Sequence Boulder and Boulder 3. It holds nine easy problems: five at VB, two at V0 and two at V1. The north face carries a dark patina. The boulders in this group are large enough that some side is usually in shade, though the area itself is open and exposed. The walk in is about half a mile.",
-    "parking_note": "Use the first paved turnout on the right once you are in the park, about 0.4 miles along the road.",
-    "approach": "Cross the road to a faint trail and keep right at the fork about 450 feet along. Continue roughly half a mile to the southeast.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/201663758/boulder-2",
-        "https://www.mountainproject.com/area/111132862/lonely-stones-1"
-      ]
-    }
-  },
   "ca_brain_stem_rock": {
     "_expect": {
       "name": "Brain Stem Rock",
@@ -97,7 +82,8 @@
     }
   },
   "_skipped": {
-    "ca_cluster_2": "crag page is a placeholder with no description; blurb would rest on stats only"
+    "ca_cluster_2": "crag page is a placeholder with no description; blurb would rest on stats only",
+    "ca_boulder_2_5": "rewrite: no town"
   },
   "_conflicts": {
     "ca_boulder_2_5": "Boulder 2 page https://www.mountainproject.com/area/201663758/boulder-2 lists 5 problems while the input counts 9; coordinates and Lonely Stones parent agree, so blurb states only the input's grade spread."

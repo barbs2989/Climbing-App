@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ca_south_pole": {
-    "_expect": {
-      "name": "South Pole",
-      "region": "California"
-    },
-    "blurb": "South Pole is a trad cliff on the Negropolis Hillside in the Quail Springs area of Joshua Tree National Park, about two-thirds of the way up the slope between the North Pole and Snooze Rock formations. It has eight routes, seven trad and one top rope, graded from 5.5 up to 5.9, with most between 5.7 and 5.9. The cliffs are generally in shade. From the roadside parking at the west end of the Negropolis, walk around the end of the rockpile on flat ground, continue along the base of the hill for roughly 400 yards, then climb the slope to the wall.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/202219594/south-pole",
-        "https://www.mountainproject.com/area/105789303/negropolis-hillside"
-      ]
-    }
-  },
   "ca_planet_x_pinnacle": {
     "_expect": {
       "name": "Planet X Pinnacle",
@@ -91,6 +78,7 @@
     }
   },
   "_skipped": {
-    "ca_wind_tunnel": "Mountain Project's Wind Tunnel pages are Colorado crags; no standalone page about the Tuolumne Wind Tunnel between West Cottage and DAFF could be fetched (Cottage Domes parent lists no Wind Tunnel, UKC returned 402), so only route-level mentions exist."
+    "ca_wind_tunnel": "Mountain Project's Wind Tunnel pages are Colorado crags; no standalone page about the Tuolumne Wind Tunnel between West Cottage and DAFF could be fetched (Cottage Domes parent lists no Wind Tunnel, UKC returned 402), so only route-level mentions exist.",
+    "ca_south_pole": "rewrite: no town"
   }
 }

@@ -1,17 +1,4 @@
 {
-  "ca_pothole_rock": {
-    "_expect": {
-      "name": "Pothole Rock",
-      "region": "California"
-    },
-    "blurb": "Pothole Rock is a single boulder inside the Hidden Valley Campground bouldering zone of Joshua Tree National Park, between the Intersection Rock parking lot and the west side of Chimney Rock, a short stroll from the Caveman boulder. It has nine problems, every one of them very easy, running from VB up to V0-minus. The stone is monzogranite.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/109792474/pothole-rock",
-        "https://www.mountainproject.com/area/106041688/hvcg-west"
-      ]
-    }
-  },
   "ca_the_castle": {
     "_expect": {
       "name": "The Castle",
@@ -55,7 +42,8 @@
     "ca_ramblin_wall_north": "Parent Williamson Rock is under a closure to all climbing per the only fetched pages (MP Williamson Rock, search results); no page about Ramblin' Wall North itself found.",
     "ca_shipwreck_boulder": "Fetched area page and Turtle Rock Circuit page state climbing there is permanently closed.",
     "ca_samadhi_towers": "second page is a sibling crag page only",
-    "ca_san_jose_communications_hill": "pages describe an artificial wall; stored as a crag (catalog question)"
+    "ca_san_jose_communications_hill": "pages describe an artificial wall; stored as a crag (catalog question)",
+    "ca_pothole_rock": "rewrite: no town"
   },
   "_conflicts": {
     "ca_san_jose_communications_hill": "Stored rock 'serpentinite' conflicts with both pages, which describe an artificial wall (https://mountainproject.com/area/122986649/san-jose-communications-hill, https://mandarin-wedge-33kh.squarespace.com/climbing/william-lewis-manly-park)."

@@ -38,32 +38,6 @@
       ]
     }
   },
-  "ca_8_sun_wall_area": {
-    "_expect": {
-      "name": "Sun Wall Area",
-      "region": "California"
-    },
-    "blurb": "Sun Wall Area is a section at the far end of The Fortress, a cliff in Woodfords Canyon off Highway 88 near Carson Pass in the Lake Tahoe region. It sits between the Winter Prime and Red Pillar walls. All seven routes are trad, with two at 5.9, three in the 5.10 range and two at 5.11. The lines are sustained, with jamming and some offwidth, and one of them is about 95 feet long. Placements go up to 3 or 4 inches. Higher on the wall the rock can be dirty and flaky.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106519890/8-sun-wall-area",
-        "https://www.mountainproject.com/route/106606918/sun-wall-middle"
-      ]
-    }
-  },
-  "ca_4_sunset_wall": {
-    "_expect": {
-      "name": "Sunset Wall",
-      "region": "California"
-    },
-    "blurb": "Sunset Wall is one sector of Marble Caves, a limestone crag on a ridge above the South Fork of the Trinity River in Northwest California. It has seven routes: six sport climbs and one trad line. Grades span 5.8 to 5.12, with three at 5.10, one at 5.11 and two at 5.12, so there is a moderate warm-up and a handful of harder lines. The wall lies just beyond Dream Wall. The way up to it is a steep gully with loose rock, and climbers are advised to go through it one at a time rather than stacked on each other.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108482597/sunset-wall",
-        "https://mountainproject.com/area/106042239/marble-caves"
-      ]
-    }
-  },
   "ca_grand_canyon_of_the_tuolumne_climbs": {
     "_expect": {
       "name": "Grand Canyon of the Tuolumne Routes",
@@ -91,6 +65,8 @@
     }
   },
   "_skipped": {
-    "ca_kirkwood_lake_climbs": "Only the Kirkwood Lake area page (a parent listing sub-boulders, no standalone 'Routes' crag page) plus pages that did not fetch or describe roped climbing (climbhwy88 describes roped routes, kaya empty, climbingaway 404, outdoorproject redirected, adventure-collective does not count); could not fetch two qualifying pages"
+    "ca_kirkwood_lake_climbs": "Only the Kirkwood Lake area page (a parent listing sub-boulders, no standalone 'Routes' crag page) plus pages that did not fetch or describe roped climbing (climbhwy88 describes roped routes, kaya empty, climbingaway 404, outdoorproject redirected, adventure-collective does not count); could not fetch two qualifying pages",
+    "ca_8_sun_wall_area": "rewrite: no town",
+    "ca_4_sunset_wall": "rewrite: no town"
   }
 }

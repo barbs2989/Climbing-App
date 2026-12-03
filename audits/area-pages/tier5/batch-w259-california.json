@@ -64,22 +64,6 @@
       ]
     }
   },
-  "ca_bowling_ball_the": {
-    "_expect": {
-      "name": "Bowling Ball, The",
-      "region": "California"
-    },
-    "blurb": "The Bowling Ball is a separate limestone formation near the main Marble Caves wall in northwest California, perched on a ridge above the South Fork of the Trinity River at about 4,000 feet. It has seven routes, five sport and two trad. Four fall in the 5.10 range, with one each at 5.11, 5.12 and 5.13. The stone is streaked in several colours. It can be seen from the main crag along the ridgeline.",
-    "approach": "From the roadside pullout, follow the climbers' trail steeply downhill for about five minutes to the base of the formation.",
-    "approach_min": 5,
-    "parking_note": "Continue along the main road past the pasture instead of turning for the main Marble Caves wall, and use the small pullout at mile post 10, usually marked by a cairn.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/111375526/the-bowling-ball",
-        "https://mountainproject.com/area/106042239/marble-caves"
-      ]
-    }
-  },
   "ca_conference_boulder": {
     "_expect": {
       "name": "Conference Boulder",
@@ -94,6 +78,7 @@
     }
   },
   "_skipped": {
-    "ca_3_eldorado": "The only page found describes a Swiss granite wall at Grimsel (coordinates 46.679, 8.187), not the stored California location; no page fits the input coordinates."
+    "ca_3_eldorado": "The only page found describes a Swiss granite wall at Grimsel (coordinates 46.679, 8.187), not the stored California location; no page fits the input coordinates.",
+    "ca_bowling_ball_the": "rewrite: no town"
   }
 }

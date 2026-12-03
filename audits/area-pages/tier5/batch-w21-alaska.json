@@ -27,24 +27,12 @@
       ]
     }
   },
-  "ak_birds_of_prey": {
-    "_expect": {
-      "name": "Birds of Prey",
-      "region": "Alaska"
-    },
-    "blurb": "A wall in the Reed Lakes basin of Hatcher Pass, reached on foot along the Reed Lakes trail. Five roped climbs are on record, all between about 5.8 and 5.10, with a mix of trad, bolted and top-rope options. The golden stone catches sun for most of the day and dries fast after rain. It sees little traffic. Reaching the base takes a gully scramble and a stream crossing.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/113091644/birds-of-prey",
-        "https://rakkup.com/guidebook/hatcher-pass-rock-climbing/lower-reed-valley/s22875"
-      ]
-    }
-  },
   "_skipped": {
     "ak_fisherman_boulder": "no fetched page about this boulder itself: the Bird Creek parent page only counts it as a sub-area with 5 problems; the other 'Fisherman Boulder' page found is in New Hampshire",
     "ak_north_wall": "no page about this North Wall found; the only North Wall page is Yosemite, and the Jaw Point page does not list it as a sub-area",
     "ak_zoolander_campus_boulders": "no page found about this boulder; the Zoolander Boulder found is in Virginia, and the Monolith page lists no such sub-area",
     "ak_paradise_boulder": "only one page (a Juneau bouldering blog on the Fish Creek Knob / Paradise area); the Mountain Project Paradise Boulder is in Virginia",
-    "ak_crack_in_the_woods_roadcut": "only a route page; no page about the crag itself"
+    "ak_crack_in_the_woods_roadcut": "only a route page; no page about the crag itself",
+    "ak_birds_of_prey": "rewrite: no town"
   }
 }

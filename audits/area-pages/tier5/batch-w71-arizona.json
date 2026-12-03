@@ -38,23 +38,11 @@
       ]
     }
   },
-  "az_monkey_skull": {
-    "_expect": {
-      "name": "Monkey Skull",
-      "region": "Arizona"
-    },
-    "blurb": "A tiny bouldering patch on Panther Peak, on the west side of the Tucson Mountains. It sits roughly 100 feet downhill from the bigger Beast boulder: two blocks with a small chimney between them, the left one carrying a bulging overhang that resembles a skull from a distance. Six problems, all short of the hard end: one easy, three at V2 and two at V3. The rock is volcanic conglomerate with pebbles from pea to beach-ball size. Getting in from the trailhead is a hike of about 45 minutes.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106592067/monkey-skull",
-        "https://www.mountainproject.com/area/106582735/panther-peak"
-      ]
-    }
-  },
   "_skipped": {
     "az_el_hueco_sucio": "closed: the parent boulders page states private property closed to all climbing; no page about the sub-area itself",
     "az_land_of_spires": "no fetched page about the crag itself (only the Long Canyon parent listing; no dedicated page found in 2 searches)",
     "az_canyon_tree_frog_wall_aka_frog_wall": "no page found naming the wall; Peavine Trail parent page fetched does not mention it (2+ searches, search results were frog species pages)",
-    "az_phallus_the": "no page about this Phallus found; MP area pages fetched were the Utah and California Phallus; only a route page names it under Windy Ridge > School of Rock (the School of Rock area page fetched is in Colorado)"
+    "az_phallus_the": "no page about this Phallus found; MP area pages fetched were the Utah and California Phallus; only a route page names it under Windy Ridge > School of Rock (the School of Rock area page fetched is in Colorado)",
+    "az_monkey_skull": "rewrite: grade floor inferred"
   }
 }

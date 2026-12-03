@@ -51,19 +51,6 @@
       ]
     }
   },
-  "ca_hunk_rock_east_face": {
-    "_expect": {
-      "name": "Hunk Rock - East Face",
-      "region": "California"
-    },
-    "blurb": "This is the side of Hunk Rock that looks toward the Barker Dam parking lots, a squat monzogranite formation on a small hill in Joshua Tree. Nine climbs, nearly all trad plus a single top-rope, span an easy line through to the 5.11 range, with the bulk between 5.9 and 5.10 and a couple at 5.11. The base is a short walk from either lot, and the Barker Dam lot is usually the quicker of the two.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106912769/hunk-rock-east-face",
-        "https://www.mountainproject.com/area/105721355/hunk-rock"
-      ]
-    }
-  },
   "ca_pin_cushion_wall_2": {
     "_expect": {
       "name": "Pin Cushion Wall",
@@ -79,7 +66,8 @@
   },
   "_skipped": {
     "ca_mr_longarm": "Climbing is no longer permitted in Rancho Penasquitos Canyon per its fetched area page (closed to climbing).",
-    "ca_filipino_wall": "No standalone page about the crag found: only sector listings under Hemingway Buttress on thetopo and 27crags (crag URLs 404, MP search and Lost Horse page have no Filipino Wall page); parent Lost Horse page does not list it."
+    "ca_filipino_wall": "No standalone page about the crag found: only sector listings under Hemingway Buttress on thetopo and 27crags (crag URLs 404, MP search and Lost Horse page have no Filipino Wall page); parent Lost Horse page does not list it.",
+    "ca_hunk_rock_east_face": "rewrite: no town"
   },
   "_conflicts": {
     "ca_medicine_boulder": "Stored rock is volcanic rock, but the T J Lake area page (https://www.mountainproject.com/area/107679195/t-j-lake) says the east and south sides of the lake are gneiss-like and the north and west sides are granite; the Medicine Boulder page (https://mountainproject.com/area/107679200/medicine-boulder) states no rock type. Rock left unchanged and unnamed in blurb."

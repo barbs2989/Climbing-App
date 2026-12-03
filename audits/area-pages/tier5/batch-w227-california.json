@@ -1,17 +1,4 @@
 {
-  "ca_hamburger_rock_2": {
-    "_expect": {
-      "name": "Hamburger Rock",
-      "region": "California"
-    },
-    "blurb": "Hamburger Rock is a compact formation of roughly 40 feet off a forest road near the Sonora Pass highway in the central Sierra. Its eight routes are nearly all crack climbs, mostly 5.7 to 5.9 on gear or top rope, with a single 5.11 and one aid line. Top-rope anchors can be reached by walking up either side of the rock, and you can walk or rappel back down to the base.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/125196712/hamburger-rock",
-        "https://www.mountainproject.com/area/125196632/road-5n32"
-      ]
-    }
-  },
   "ca_lower_gibraltar": {
     "_expect": {
       "name": "Lower Gibraltar",
@@ -79,7 +66,8 @@
   },
   "_skipped": {
     "ca_mulla_family_boulder": "no fetched page about the boulder itself: only a single route page that names it in its breadcrumb; searches found nothing else",
-    "ca_east_face_18": "the only page about it is a one-line stub listing 2 routes (stored count is 8), and no second description of the face was found"
+    "ca_east_face_18": "the only page about it is a one-line stub listing 2 routes (stored count is 8), and no second description of the face was found",
+    "ca_hamburger_rock_2": "rewrite: no town"
   },
   "_conflicts": {
     "ca_lower_dinosaur_rock_south_face": "stored aspect S; the area page https://www.mountainproject.com/area/124826993/lower-dinosaur-rock-south-face says southeast facing"

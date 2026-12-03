@@ -51,22 +51,10 @@
       ]
     }
   },
-  "az_ski_jump": {
-    "_expect": {
-      "name": "Ski Jump",
-      "region": "Arizona"
-    },
-    "blurb": "A huge boulder in the Cochise Trail Boulders group of the East Stronghold, visible from the trail and shaped a bit like an iceberg. Its overhanging face is covered in chickenhead holds. Five problems range from a V2 through a V4 and two V6s up to a V8, and a couple carry a risk rating, so the harder lines call for care with pads and spotters. To reach it, drop from the slabs by the trail down to the stream, pass another boulder, climb over a big flat rock on the left side of the creek and head uphill. Sun exposure here has not been described.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/121541663/ski-jump",
-        "https://www.mountainproject.com/area/120036699/cochise-trail-boulders"
-      ]
-    }
-  },
   "_skipped": {
     "az_susurradores": "no fetched page about the boulder itself (thecrag returned 403, MP Council Rocks and Boulders pages do not mention it)",
     "az_cleopatra_s_needle_area": "area is closed: listed for historical purposes only because climbing on the Navajo reservation is illegal",
-    "az_36th_chamber_of_shaolin": "only one page (the parent Gilly Monsters page) describes it; no second page found after two searches"
+    "az_36th_chamber_of_shaolin": "only one page (the parent Gilly Monsters page) describes it; no second page found after two searches",
+    "az_ski_jump": "rewrite: no town"
   }
 }

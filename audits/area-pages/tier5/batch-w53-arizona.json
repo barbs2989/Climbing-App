@@ -25,19 +25,6 @@
       ]
     }
   },
-  "az_3_palisade_west": {
-    "_expect": {
-      "name": "Palisade West",
-      "region": "Arizona"
-    },
-    "blurb": "Palisade West is a little crag high on Mount Lemmon in the Santa Catalina Mountains near Tucson, a couple of hundred yards west of the main Palisade Park cliffs. It holds eight lines, mostly bolted sport with a pair of trad routes. The bulk are moderate, from about 5.6 into the 5.9 range, and a few harder ones near the top end of the 5.11 grades are short. Most of the routes catch the sun for much of the day, while the two on the far left stay shaded until early afternoon. The car-to-crag walk is only a few minutes.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/122905805/3-palisade-west",
-        "https://www.mountainproject.com/area/121622078/palisade-park"
-      ]
-    }
-  },
   "az_upper_wall": {
     "_expect": {
       "name": "Upper Wall",
@@ -80,7 +67,8 @@
   },
   "_skipped": {
     "az_wasteland_the": "placeholder row ('The Wasteland Routes', parent 'Wasteland, The') that only holds another crag's climbs",
-    "az_split_rock_area": "Phoenix South Mountain bouldering area flagged as restricted by the city; only one fetched page describes it and no second fetched page names it"
+    "az_split_rock_area": "Phoenix South Mountain bouldering area flagged as restricted by the city; only one fetched page describes it and no second fetched page names it",
+    "az_3_palisade_west": "rewrite: Tucson 32 km, place unsure"
   },
   "_conflicts": {
     "az_whale_dome": "stored aspect W, but https://www.mountainproject.com/area/105738077/whale-dome says the routes are on the south and east faces; no direction used in blurb"
