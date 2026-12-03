@@ -1,0 +1,32 @@
+{
+  "ns_tolkien_area": {
+    "_expect": {"name": "Tolkien Area", "region": "Nova Scotia"},
+    "blurb": "Tolkien Area is an ice crag near Diligent River. Its ice routes are graded from WI2 to WI4.",
+    "review": {"sources": ["https://www.mountainproject.com/area/120015581/tolkien-area", "https://www.mountainproject.com/area/120015159/the-dr-ice-crag"]}
+  },
+  "ns_3_the_keep": {
+    "_expect": {"name": "The Keep", "region": "Nova Scotia"},
+    "blurb": "The Keep is a crag near Musquodoboit Harbour. It has eight roped routes graded from 5.7 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/114507713/3-the-keep", "https://www.mountainproject.com/area/114338880/castle"]}
+  },
+  "ns_headwall": {
+    "_expect": {"name": "Headwall", "region": "Nova Scotia"},
+    "blurb": "Headwall is a crag near Margaree Valley. It has eight roped routes graded from 5.5 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/124598901/headwall", "https://www.mountainproject.com/area/105894734/cape-clear"]}
+  },
+  "ns_jessie_s_diner": {
+    "_expect": {"name": "Jessie's Diner", "region": "Nova Scotia"},
+    "blurb": "Jessie's Diner is a crag near Musquodoboit Harbour. It has eight roped routes graded from 5.6 to 5.12. The walk in is about twenty minutes.",
+    "review": {"sources": ["https://www.mountainproject.com/area/201331756/jessies-diner", "https://www.mountainproject.com/area/105894393/nova-scotia"]}
+  },
+  "ns_wave_wall": {
+    "_expect": {"name": "Wave Wall", "region": "Nova Scotia"},
+    "blurb": "Wave Wall is a crag near Margaree Valley. It has seven roped routes graded from 5.8 to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/119176963/wave-wall", "https://www.mountainproject.com/area/105894734/cape-clear"]}
+  },
+  "_skipped": {
+    "ns_cfb_fearwater": "name and page place it on a Canadian Forces Base (Shearwater) site; military land, access unsure",
+    "ns_1_headpoint_wall": "parent Columbus Wall carries an Access Issue: Private Property",
+    "ns_6_the_pet_wall": "parent Columbus Wall carries an Access Issue: Private Property"
+  }
+}
