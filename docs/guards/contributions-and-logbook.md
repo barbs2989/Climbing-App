@@ -496,6 +496,21 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `Conditions`, or no tick and no stars) over 5 rows, and fails if `scoutOnly:row.stars==null` or
   `if(row.stars==null)dbConds.push` comes back, or if fewer than 3 places call `isScoutRow(row)`.
   Injected both reverts: each fails naming itself.
+- **`check:log-import`** replays IMPORT CLIMBS' rules (`lib/logImport.js`, theCrag audit
+  2026-12-02) on sample files, with no browser and no database. It checks: quoted CSV cells
+  (Mountain Project writes locations like "Central-East Cascades, Wenatchee, & Leavenworth"; a
+  naive split moves every later column one to the right); MP's real header mapped to the exact
+  columns; dates (ISO as it stands, a slashed column read day- or month-first by the WHOLE column,
+  31 February refused); every tick word the importer writes being in the route's own
+  `tickTypesFor` list, with the vocabulary READ from `ClimbMatchCore.jsx` rather than copied; and
+  `judge()` treating two climbs of one name as a choice, never a guess. In build.
+  - **Injection case** (2026-12-02): renaming the importer's "Top-rope" to "Toprope" fails
+    "MP TR is Top-rope" (got null). The reverse drift, `TICKTYPES` renaming the word, fails the
+    same line, because the list is read from source.
+  - **Cannot see:** the catalog lookup and the write (`findImportCandidates` / `importClimbLogs` in
+    `lib/db-logs.js`), and whether a real site's export still uses the headers guessed here. Only
+    MP's header is known exactly; theCrag and 8a are guessed from their usual names, and the sheet
+    lets the climber correct any column. Routes store no MP id, so matching is by name + place.
 - **`check:suggestion-discs`** asserts that Suggested climbs covers **every** discipline a
   climber logs, and that a climb they merely **looked at** is never described as one they have
   climbed. `suggestionProfile` used to end `Object.keys(byDisc).sort(by count)[0]` — it kept the
