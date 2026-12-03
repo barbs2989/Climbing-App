@@ -129,7 +129,7 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
   const short = items.length - covered;
   // Who can be put down for an item from this card: you, then each confirmed crewmate.
   const people = confirmedMe ? [0].concat(others.map(p => p.id)) : [0];
-  return <div style={{ border: "1px solid " + C.border, borderRadius: 12, padding: "12px 13px", marginBottom: 12 }}>
+  return <div style={{ border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
     <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, marginBottom: 3 }}>
       <div style={{ fontSize: 12.5, fontWeight: 800, color: C.text, textTransform: "uppercase", letterSpacing: 0.5 }}>Crew gear · who's bringing what</div>
       {items.length ? <div style={{ fontSize: 11.5, fontWeight: 700, color: short ? C.amber : C.green, flexShrink: 0 }}>{covered + " of " + items.length + " covered"}</div> : null}
@@ -154,8 +154,8 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
             <div style={{ fontSize: 13, color: C.text, overflowWrap: "anywhere" }}>{g}{want ? <span style={{ color: C.textSub, fontWeight: 700 }}>{" · " + want + " wanted"}</span> : null}</div>
             <div style={{ fontSize: 11.5, color: ids.length ? (ok ? C.green : C.amber) : C.textMuted, fontWeight: ids.length ? 700 : 400 }}>{ids.length ? "Bringing: " + bringing + (want && !ok ? " · " + total(g) + " of " + want : "") : "Nobody yet"}{canRemove(g) ? null : <span style={{ color: C.textMuted, fontWeight: 400 }}>{" · added by a crewmate"}</span>}</div>
           </div>
-          <button onClick={() => toggle(g, 0)} aria-pressed={my} aria-label={"I'll bring it: " + g} style={{ flexShrink: 0, minHeight: 44, padding: "8px 10px", borderRadius: 9, border: "1px solid " + (my ? C.green : C.border), background: my ? C.greenBg : C.surface, color: my ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{my ? <span aria-hidden="true">{"✓ "}</span> : null}{"I'll bring it"}</button>
-          <button onClick={() => setEditing(open ? null : g)} aria-expanded={open} aria-label={open ? "Done editing " + g : "Edit who brings " + g + " and how many"} style={{ flexShrink: 0, minHeight: 44, padding: "8px 10px", borderRadius: 9, border: "1px solid " + (open ? C.blueDim : C.border), background: open ? C.blueBg : C.surface, color: open ? "#fff" : C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{open ? "Done" : "Edit"}</button>
+          <button onClick={() => toggle(g, 0)} aria-pressed={my} aria-label={"I'll bring it: " + g} style={{ flexShrink: 0, minHeight: 44, padding: "8px 10px", borderRadius: 8, border: "1px solid " + (my ? C.green : C.border), background: my ? C.greenBg : C.surface, color: my ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{my ? <span aria-hidden="true">{"✓ "}</span> : null}{"I'll bring it"}</button>
+          <button onClick={() => setEditing(open ? null : g)} aria-expanded={open} aria-label={open ? "Done editing " + g : "Edit who brings " + g + " and how many"} style={{ flexShrink: 0, minHeight: 44, padding: "8px 10px", borderRadius: 8, border: "1px solid " + (open ? C.blueDim : C.border), background: open ? C.blueBg : C.surface, color: open ? "#fff" : C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{open ? "Done" : "Edit"}</button>
           {canRemove(g) ? <button onClick={() => remove(g)} aria-label={"Remove " + g} title={"Remove " + g} className={px.className} style={{ ...POP_REMOVE, ...px.style }}>✕</button> : null}
         </div>
         {open ? <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: "8px 0 2px" }}>
@@ -167,7 +167,7 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
             const on = has(g, id);
             const who = nameOf(id);
             return <div key={String(id)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-              <button onClick={() => toggle(g, id)} aria-pressed={on} aria-label={who + (id === 0 ? " bring " : " brings ") + g} style={{ minHeight: 44, padding: "6px 13px", borderRadius: 22, border: "1px solid " + (on ? C.green : C.border), background: on ? C.greenBg : C.surface, color: on ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{on ? <span aria-hidden="true">{"✓ "}</span> : null}{who}</button>
+              <button onClick={() => toggle(g, id)} aria-pressed={on} aria-label={who + (id === 0 ? " bring " : " brings ") + g} style={{ minHeight: 44, padding: "6px 12px", borderRadius: 22, border: "1px solid " + (on ? C.green : C.border), background: on ? C.greenBg : C.surface, color: on ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{on ? <span aria-hidden="true">{"✓ "}</span> : null}{who}</button>
               {on ? <Stepper label={"how many " + g + (id === 0 ? " you bring" : " " + who + " brings")} value={countOf(g, id)} min={1} onChange={n => setCount(g, id, n || 1)} /> : null}
             </div>;
           })}
