@@ -95,6 +95,27 @@ if (!crew.members.some(m => m.climberId === 0)) failures.push("current user not 
 if (!crew.members.some(m => m.climberId === PARTNER)) failures.push("partner not carried through hydration");
 console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries all crew_members`);
 
+// 0560: the database stores the day everyone ticked (date_auto = true) and works it out again when anyone's order
+// of the days changes. The card must read that flag the same way: a SETTLED day is not the organizer's pick, so the
+// crew's order decides between several agreed days (agreedDate), and the hydration must carry it. Without the flag
+// a settled day would win as a pick here and the card would freeze the order the database still follows.
+// (The database half, against the card's own agreedDate, is check:crew-trip-day.)
+{
+  const two = { ...base, dates: ["2026-08-01", "2026-08-02"], agreed_date: "2026-08-01", date_auto: true,
+    crew_day_acks: ["2026-08-01", "2026-08-02"].flatMap((d) => [UID, PARTNER].map((u) => ({ user_id: u, date: d, rank: d === "2026-08-02" ? 1 : 2 }))) };
+  let got, gotPick;
+  try {
+    const f = new Function("row", "uid", `${extractBraced("function dayRankPos(c)")}\n${extractBraced("function rankAgreedDays(c,days,need)")}\n${extractBraced("function agreedDate(c)")}
+      const __c = (function(){ ${hydrationBody} })(); return { auto: __c.dateAuto, day: agreedDate(__c) };`);
+    got = f(two, UID); gotPick = f({ ...two, date_auto: false }, UID);
+  } catch (e) { failures.push(`0560 settled day — threw: ${e.message}`); }
+  if (got) {
+    const okS = got.auto === true && got.day === "2026-08-02" && gotPick.day === "2026-08-01";
+    if (!okS) failures.push(`0560 settled day — hydration dateAuto=${got.auto}, settled day reads ${got.day} (want the crew's first choice 2026-08-02), picked day reads ${gotPick.day} (want 2026-08-01)`);
+    console.log(`  ${okS ? "ok  " : "FAIL"}  a day the database SETTLED (date_auto) follows the crew's order; a PICKED day wins (0560)`);
+  }
+}
+
 // A crew has ONE place (0302): a route, or an area + the session's discipline. The hydration must carry
 // both halves, and Ready must not care which — the day/meet/confirm rules read neither.
 {
