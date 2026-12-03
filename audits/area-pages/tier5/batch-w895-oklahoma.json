@@ -1,0 +1,28 @@
+{
+  "ok_horses_ass_boulder": {
+    "_expect": {"name": "Horses Ass boulder", "region": "Oklahoma"},
+    "blurb": "Horses Ass boulder is a granite bouldering spot near Medicine Park. It has six problems graded from V0 to V6.",
+    "review": {"sources": [
+      "https://www.mountainproject.com/area/120617079/horses-ass-boulder",
+      "https://www.mountainproject.com/area/118801874",
+      "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"
+    ]}
+  },
+  "ok_crank_boulder": {
+    "_expect": {"name": "Crank Boulder", "region": "Oklahoma"},
+    "blurb": "Crank Boulder is a granite crag near Indiahoma. It has five roped routes graded from 5.7 to 5.11.",
+    "review": {"sources": [
+      "https://www.mountainproject.com/area/112267891/crank-boulder",
+      "https://www.mountainproject.com/area/106426609/charons-gardens",
+      "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"
+    ]}
+  },
+  "_skipped": {
+    "ok_sunshine_wall": "page grade range runs from '5-easy' (ungraded easy 5th) and lists only two of six climbs; mixed/unclear",
+    "ok_carnasaw_slabs_aka_rainbow_slabs": "under McGee Creek, which needs a permit; page says six climbs vs input five",
+    "ok_chicken_boots_wall": "list mixes a boulder problem with roped trad and top-rope routes",
+    "ok_gary_spot": "list holds a placeholder 'V-easy' entry",
+    "ok_lost_city_the": "MP page is Lost City in Tulsa Area (Avery Drive), 17 climbs, ~120 km from input coordinates, and carries a Private Property / No Trespassing access issue",
+    "ok_interstellar_roof": "under McGee Creek, which needs a permit; page has no getting-there (TBD)"
+  }
+}
