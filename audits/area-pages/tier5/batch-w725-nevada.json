@@ -1,0 +1,73 @@
+{
+  "nv_bleu_cheese_boulder": {
+    "_expect": {
+      "name": "Bleu Cheese Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Bleu Cheese Boulder is a bouldering spot near Laughlin. It has five problems graded from V1 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116491689/x",
+        "https://www.mountainproject.com/area/116491684/x"
+      ]
+    }
+  },
+  "nv_east_face_aka_dependent_variable_area": {
+    "_expect": {
+      "name": "East Face(aka Dependent Variable Area)",
+      "region": "Nevada"
+    },
+    "blurb": "East Face, also known as Dependent Variable Area, is an east-facing sandstone crag in Pine Creek Canyon at Red Rocks, near Las Vegas. Its roped routes are graded from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105957037/x",
+        "https://www.mountainproject.com/area/105732081/x"
+      ]
+    }
+  },
+  "nv_key_hole_boulders": {
+    "_expect": {
+      "name": "Key Hole Boulders",
+      "region": "Nevada"
+    },
+    "blurb": "Key Hole Boulders is a bouldering spot near Carson City. It has five problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114428171/x",
+        "https://www.mountainproject.com/area/106303125/x"
+      ]
+    }
+  },
+  "nv_keystone_boulder": {
+    "_expect": {
+      "name": "Keystone Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Keystone Boulder is a bouldering spot near Reno. It has five problems graded from VB to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106307289/x",
+        "https://www.mountainproject.com/area/120027289/x"
+      ]
+    }
+  },
+  "nv_knuckle_buster": {
+    "_expect": {
+      "name": "Knuckle Buster",
+      "region": "Nevada"
+    },
+    "blurb": "Knuckle Buster is a bouldering spot north of Reno. It has five problems graded from V1 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118215153/x",
+        "https://www.mountainproject.com/area/118215108/x"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_bull_market": "unsure identity: only page is 'Bull Market and Satellite Wall' filed under Trophy Area, not Sandstone Quarry directly, 6 climbs vs input 5",
+    "nv_dead_snag_aka_great_white_wall": "own page is a stub (only says it is an old name for Dead Snag in Lamoille Canyon)",
+    "nv_gecko_wall_2": "parent Sandstone Canyon carries an Access Issue: no access through state park, trespass risk"
+  },
+  "_conflicts": {}
+}
