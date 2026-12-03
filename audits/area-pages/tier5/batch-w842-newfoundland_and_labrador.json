@@ -1,0 +1,73 @@
+{
+ "nl_large_boulder_1": {
+  "_expect": {
+   "name": "Large Boulder 1",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Large Boulder 1 is a bouldering spot near Pasadena. It has six problems graded from V2 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108395101/large-boulder-1",
+    "https://www.mountainproject.com/area/108395091/two-large-boulders"
+   ]
+  }
+ },
+ "nl_mordor": {
+  "_expect": {
+   "name": "Mordor",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Mordor is a bouldering spot near Flatrock. It has six problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108095994/mordor",
+    "https://www.mountainproject.com/area/107469993/flatrock"
+   ]
+  }
+ },
+ "nl_two_boulders": {
+  "_expect": {
+   "name": "Two Boulders",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Two Boulders is a bouldering spot near Flatrock. It has six problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108095997/two-boulders",
+    "https://www.mountainproject.com/area/107469993/flatrock"
+   ]
+  }
+ },
+ "nl_doggy_day_care_wall": {
+  "_expect": {
+   "name": "Doggy Day Care Wall",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Doggy Day Care Wall is a bouldering spot near Pouch Cove. It has six problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116676702/doggy-day-care-wall",
+    "https://www.mountainproject.com/area/117016847/pouch-cove"
+   ]
+  }
+ },
+ "nl_jellyfish_wall": {
+  "_expect": {
+   "name": "Jellyfish wall",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Jellyfish wall is a crag near St. John's. It has six roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112084450/jellyfish-wall",
+    "https://www.mountainproject.com/area/112084417/dfo-the-skerries"
+   ]
+  }
+ },
+ "_skipped": {
+  "nl_talc_mines": "grade range rests on Unknown/placeholder entries and an open project; page mixes climbing and bouldering",
+  "nl_the_pump_house": "lowest grade rests on a placeholder 'Unknown' V2-3 entry",
+  "nl_crack_house": "page says location is only a best guess, and the list includes a toprope problem; place unsure"
+ },
+ "_conflicts": {}
+}
