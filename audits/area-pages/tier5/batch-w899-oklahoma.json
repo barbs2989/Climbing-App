@@ -1,0 +1,18 @@
+{
+  "ok_wreck_center_boulder": {
+    "_expect": {"name": "Wreck Center Boulder", "region": "Oklahoma"},
+    "blurb": "Wreck Center Boulder is a limestone bouldering spot near Tulsa. It has five problems graded from V3 to V5.",
+    "review": {"sources": ["https://www.mountainproject.com/area/118770291/wreck-center-boulder", "https://www.mountainproject.com/area/105929121/autobahn-area-main-chandler", "https://www.mountainproject.com/area/105915445/chandler-park"]}
+  },
+  "ok_snake_pit": {
+    "_expect": {"name": "Snake Pit", "region": "Oklahoma"},
+    "blurb": "Snake Pit is a granite crag near Indiahoma. It has five roped routes graded from 5.9 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/105862795/snake-pit", "https://www.mountainproject.com/area/105862784/treasure-cove"]}
+  },
+  "_skipped": {
+    "ok_run_and_jump_boulder": "page files it under Quartz Mountain, which requires climbing registration",
+    "ok_around_the_corner": "parent Zen Pen access: railroad property, hiking along the tracks illegal, access through a private VFW lot by courtesy",
+    "ok_one_arm_boulder": "page mixes a top-rope 5.9 with boulder problems, so a count would mislead",
+    "ok_spite_your_face_wall": "list includes project and ungraded entries plus top-rope lines mixed with trad; count and range would rest on placeholders"
+  }
+}
