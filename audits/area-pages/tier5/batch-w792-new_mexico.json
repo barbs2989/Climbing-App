@@ -1,0 +1,24 @@
+{
+ "nm_styx": {
+  "_expect": {"name": "Styx", "region": "New Mexico"},
+  "blurb": "Styx is a south-facing basalt crag in Diablo Canyon, near Santa Fe. It has six roped routes graded from 5.6 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105867402", "https://www.mountainproject.com/area/105796582"]}
+ },
+ "nm_01_the_entrance": {
+  "_expect": {"name": "The Entrance", "region": "New Mexico"},
+  "blurb": "The Entrance is a limestone crag near Placitas. Its roped routes are graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105877923", "https://www.mountainproject.com/area/105789978"]}
+ },
+ "nm_sugarloaf_s_stepchild": {
+  "_expect": {"name": "Sugarloaf's Stepchild", "region": "New Mexico"},
+  "blurb": "Sugarloaf's Stepchild is a west-facing crag near Las Cruces. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107662782", "https://www.mountainproject.com/area/108254627"]}
+ },
+ "_skipped": {
+  "nm_le_crevasse": "under Aguirre Bouldering (excluded parent)",
+  "nm_mutiny_boulder": "under Aguirre Bouldering (excluded parent)",
+  "nm_gemstone_east": "under La Cueva Canyon (excluded parent)",
+  "nm_sentinel_the": "Chimney Canyon sits under Sandia Mountains (West Side): Sandia west side closure",
+  "nm_probe_1": "page Access Issue says closed to rock climbing; climbing not legal on the Colin Neblett WMA"
+ }
+}
