@@ -25,17 +25,29 @@
 // `fireIsClose`, owner note 2026-11-26): contained fires are left out, a fire counts out to
 // 5 miles of its likely edge when small and up to 35 when it is among the largest, and it
 // is red when an uncontained fire's edge is within 10 miles.
+//
+// FIRE WEATHER (2026-12-02): a Red Flag Warning or Fire Weather Watch whose zone holds the
+// climb's point opens the panel too, red for a warning in effect now, amber otherwise, with
+// the product's own text a tap away (FireAlertSheet). Smoke at the climb is NOT here: the
+// Conditions tab reads it at this point already (air quality / the smoke flag).
 import { knotHead } from "./accents.js";
 import { useState } from "react";
-import { useFiresNear, NEAR_ROUTE_KM, fireMatters, fireIsClose, fireColor, fmtAcres, fmtContained, fmtDiscovered } from "./fire";
+import { useFiresNear, useFireWeatherAt, topFireZone, zoneInEffect, fmtEnds, fmtStarts, NEAR_ROUTE_KM, fireMatters, fireIsClose, fireColor, fmtAcres, fmtContained, fmtDiscovered } from "./fire";
+import FireAlertSheet from "./FireAlertSheet";
 import { TILE_CREDIT } from "./mapKit";
 import Chevron from "../src/components/Chevron.tsx";
 import { TEXT_TAP } from "./buttonStyles.js";
 
 
-export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Math.round(mi) + " mi", onOpenFireMap }) {
+export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Math.round(mi) + " mi", onOpenFireMap, locale = undefined }) {
   const q = useFiresNear(coord, NEAR_ROUTE_KM);
+  // Fire WEATHER over the climb itself (owner, 2026-12-02 fire-map grilling): a Red Flag
+  // Warning or Fire Weather Watch whose zone contains this point. It had reached only the
+  // Fire map's banner, so a climber who never opened the map was never told the climb sat
+  // under one. Same three honesty rules as the fires below.
+  const wq = useFireWeatherAt(coord);
   const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(null);
 
   // Rule 1. No point to measure from → no section at all. An absent section makes no
   // claim; an empty state would.
@@ -44,30 +56,38 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   // Only the fires close enough to matter, by size and containment (the rule and its evidence
   // are in lib/fire.js, at FIRE_REACH_MI). The Fire map still draws every one.
   const fires = ((q.data && q.data.fires) || []).filter(fireMatters);
+  // The headline product, by the Fire map's own ranking (in effect now, then a Warning, then
+  // soonest to end), so the panel and the map's banner can never name different products.
+  const wx = topFireZone((wq.data && wq.data.zones) || []);
+  const wxLive = wx ? zoneInEffect(wx) : false;
+  const wxWhen = wx ? (wxLive ? fmtEnds(wx.ends, locale) : fmtStarts(wx.starts, locale)) : null;
   const wrap = { border: "1px solid " + C.border, background: C.surface, borderRadius: 12, padding: "12px 13px", marginBottom: 12 }; // the route page's ROUTE_GAP
   /* = core's CardHead look (12/800, tracked, a 3px bar), so the first card on Safety reads as one of
      the route page's card titles. The fire-level heading below keeps its tone on text and bar. */
   const hd = { fontSize: 12, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.text, marginBottom: 8, ...knotHead(C.brand), lineHeight: 1.1 };
 
-  if (q.isLoading) {
+  if (q.isLoading || wq.isLoading) {
     return <div style={wrap}><div role="heading" aria-level={2} style={hd}>Fire &amp; smoke</div><div style={{ fontSize: 12, color: C.textMuted }}>Checking federal fire reports…</div></div>;
   }
 
-  // Rule 3.
-  if (q.error) {
+  // Rule 3. Each read that failed is NAMED, because the other one may have answered: a
+  // fire-weather read that failed beside a fire read that found nothing is not "all clear".
+  const failed = [q.error ? "nearby fires" : null, wq.error ? "fire-weather warnings" : null].filter(Boolean);
+  const retry = () => { if (q.error) q.refetch(); if (wq.error) wq.refetch(); };
+  const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+  const notNone = q.error && wq.error ? "not a report that nothing is burning, or that no warning is in effect." : q.error ? "not a report that nothing is burning." : "not a report that no warning is in effect.";
+  const failText = (offline ? "You're offline. This check needs a connection — it is " : "The federal service didn't answer. This is ") + notNone;
+  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "6px 11px", borderRadius: 7, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
+  if (failed.length && !fires.length && !wx) {
     return (
       <div style={{ ...wrap, borderColor: C.amber, background: C.amberBg }}>
         <div role="heading" aria-level={2} style={hd}>Fire &amp; smoke</div>
         <div style={{ fontSize: 12, color: C.text, lineHeight: 1.5, display: "flex", gap: 8 }}>
           <ActionIcon name="alert" size={15} color={C.amber} />
           <span>
-            <b>Couldn&apos;t check for nearby fires.</b>{" "}
-            <span style={{ color: C.textSub }}>
-              {typeof navigator !== "undefined" && navigator.onLine === false
-                ? "You're offline. This check needs a connection — it is not a report that nothing is burning."
-                : "The federal service didn't answer. This is not a report that nothing is burning."}
-            </span>
-            <button onClick={() => q.refetch()} style={{ display: "block", marginTop: 8, padding: "6px 11px", borderRadius: 7, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
+            <b>Couldn&apos;t check for {failed.join(" or ")}.</b>{" "}
+            <span style={{ color: C.textSub }}>{failText}</span>
+            {retryBtn}
           </span>
         </div>
       </div>
@@ -75,15 +95,19 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   }
 
   const closeUncontained = fires.filter(fireIsClose);
-  const tone = closeUncontained.length ? { c: C.red, bg: C.redBg } : fires.length ? { c: C.amber, bg: C.amberBg } : null;
+  // Red for an uncontained fire close by, or a Warning in effect over the climb now; amber for
+  // anything else listed (a farther fire, a Watch, a Warning issued for later).
+  const red = closeUncontained.length > 0 || (!!wx && wxLive && wx.kind === "warning");
+  const tone = red ? { c: C.red, bg: C.redBg } : fires.length || wx ? { c: C.amber, bg: C.amberBg } : null;
 
-  // The genuine empty state: the query succeeded, over a known point, and found none.
+  // The genuine empty state: both queries succeeded, over a known point, and found nothing.
   //
   // This renders NOTHING rather than an affirmative "no active wildfires within 50 miles".
   // The panel is an alert, not a status line: on the overwhelming majority of routes,
   // on the overwhelming majority of days, nothing is burning nearby, and a section that
   // appears on every route to say so is noise that trains people to scroll past the one
-  // time it says something. It fires only when there is a fire near this climb.
+  // time it says something. It fires only when there is a fire near this climb, or fire
+  // weather over it.
   //
   // **Absence stays unambiguous, and that is the whole reason the two branches above
   // this one still render.** A silent nothing is only honest while a failed read is
@@ -93,31 +117,52 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   // Delete either of those branches and this null becomes the exact failure
   // `check:fire` exists to prevent, which is why that guard now asserts this branch
   // returns null AND sits after both of them in source order.
-  if (!fires.length) return null;
+  if (!fires.length && !wx) return null;
 
   // A DROPDOWN (owner, 2026-10-24): closed, it is one tinted row — the heading, how many fires and
-  // how close the nearest is — so the forecast above and the hazards below stay in view. The tone
-  // still colours the closed row, so an uncontained fire close by reads red without opening it.
+  // how close the nearest is, and any fire weather over the climb — so the forecast above and the
+  // hazards below stay in view. The tone still colours the closed row, so an uncontained fire close
+  // by, or a Red Flag Warning now, reads red without opening it.
   // The body is HIDDEN, not unmounted, as AccessFold does: its caveats stay in the markup.
   // 24px above and below is the route page's FOLD_GAP: a closed dropdown sits apart from the cards around it.
   const nearest = fires.reduce((m, f) => Math.min(m, f.originMi), Infinity);
-  const summary = fires.length + " fire" + (fires.length === 1 ? "" : "s") + " · nearest " + uDistMi(Math.round(nearest * 10) / 10);
+  const fireSummary = fires.length ? fires.length + " fire" + (fires.length === 1 ? "" : "s") + " · nearest " + uDistMi(Math.round(nearest * 10) / 10) : null;
+  const wxSummary = wx ? wx.label + (wxLive ? "" : " issued for later") + (wxWhen ? " " + wxWhen : "") : null;
+  const title = closeUncontained.length ? "Active fire nearby" : fires.length ? "Active fire in the area" : wx.label;
   return (
     <div style={{ ...wrap, borderColor: tone.c, background: tone.bg, margin: "24px 0" }}>
       <div role="heading" aria-level={2} style={{ margin: 0 }}>
         <button onClick={() => setOpen(!open)} aria-expanded={open} style={{minHeight:44, display: "flex", alignItems: "center", gap: 8, width: "100%", padding: 0, background: "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ ...hd, color: tone.c, ...knotHead(tone.c), marginBottom: 3, display: "flex", alignItems: "center", gap: 6 }}>
-              <ActionIcon name="fire" size={14} color={tone.c} />
-              <span>{closeUncontained.length ? "Active fire nearby" : "Active fire in the area"}</span>
+              <ActionIcon name={fires.length ? "fire" : "alert"} size={14} color={tone.c} />
+              <span>{title}</span>
             </span>
-            <span style={{ display: "block", fontSize: 12, color: C.textSub }}>{summary}</span>
+            {fireSummary ? <span style={{ display: "block", fontSize: 12, color: C.textSub }}>{fireSummary}</span> : null}
+            {/* The fire-weather line has its own row, as the map's banner does: appended inline it
+                wraps at phone width and strands the separator. Under a fire title it names the
+                product; alone, the title already does, so it says only when. */}
+            {wx ? <span style={{ display: "block", fontSize: 12, color: C.textSub }}>{fires.length ? wxSummary : (wxLive ? "In effect " : "Issued for later, ") + (wxWhen || "")}</span> : null}
           </span>
           <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron open={open} size={15} color={tone.c} /></span>
         </button>
       </div>
 
       <div hidden={!open} style={{ marginTop: 10 }}>
+      {wx ? (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, paddingBottom: fires.length ? 9 : 0, marginBottom: fires.length ? 9 : 0, borderBottom: fires.length ? "1px solid " + C.border : "none" }}>
+          <ActionIcon name="alert" size={15} color={wxLive && wx.kind === "warning" ? C.red : C.amber} />
+          <span style={{ flex: 1, minWidth: 0, fontSize: 12, lineHeight: 1.5, color: C.text }}>
+            <b>{wx.label}</b> over this climb{wxLive ? "" : ", issued for later"}
+            {wxWhen ? <span style={{ display: "block", color: C.textSub }}>{wxWhen}</span> : null}
+            <span style={{ display: "block", color: C.textMuted, fontSize: 11 }}>{wx.kind === "warning" ? "Weather in which a new fire starts easily and spreads fast." : "Red-flag weather may develop. A warning can follow."}</span>
+          </span>
+          <button onClick={() => setSheet(wx)} style={{ fontSize: 12, fontWeight: 700, color: C.blue, background: "none", border: "none", padding: "8px 4px", cursor: "pointer", flexShrink: 0, ...TEXT_TAP }}>Full text →</button>
+        </div>
+      ) : null}
+
+      {fires.length ? (
+      <>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {fires.slice(0, 4).map(f => (
           <div key={f.id} style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
@@ -143,9 +188,21 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
         Listed here: fires not yet contained whose edge is likely within {uDistMi(5)} for a new or small
         fire, up to {uDistMi(35)} for the largest. The map shows every fire.
       </div>
+      </>
+      ) : null}
+
+      {/* A read that failed while the other found something: the found half shows, and the
+          failed half still says it could not look (rule 3). */}
+      {failed.length ? (
+        <div style={{ fontSize: 11.5, color: C.text, lineHeight: 1.5, marginTop: 9, display: "flex", gap: 8 }}>
+          <ActionIcon name="alert" size={14} color={C.amber} />
+          <span><b>Couldn&apos;t check for {failed.join(" or ")}.</b> <span style={{ color: C.textSub }}>{failText}</span>{retryBtn}</span>
+        </div>
+      ) : null}
 
       <Foot C={C} coord={coord} ActionIcon={ActionIcon} onOpenFireMap={onOpenFireMap} />
       </div>
+      {sheet ? <FireAlertSheet zone={sheet} onClose={() => setSheet(null)} C={C} locale={locale} /> : null}
     </div>
   );
 }
