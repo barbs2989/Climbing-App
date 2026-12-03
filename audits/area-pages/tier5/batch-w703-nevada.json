@@ -1,0 +1,33 @@
+{
+ "nv_critical_path_boulder": {
+  "_expect": {"name": "Critical Path Boulder", "region": "Nevada"},
+  "blurb": "Critical Path Boulder is a sandstone bouldering spot in Pine Creek Canyon at Red Rocks in southern Nevada. It has seven problems, graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201991266/critical-path-boulder", "https://www.mountainproject.com/area/114426628/pine-creek-canyon-boulders"]}
+ },
+ "nv_eagle_wall": {
+  "_expect": {"name": "Eagle Wall", "region": "Nevada"},
+  "blurb": "Eagle Wall is a sandstone crag in Oak Creek Canyon at Red Rocks in southern Nevada. It has seven roped routes, graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105732036/eagle-wall", "https://www.mountainproject.com/area/105731965/oak-creek-canyon"]}
+ },
+ "nv_triad_the": {
+  "_expect": {"name": "Triad, The", "region": "Nevada"},
+  "blurb": "The Triad is a sandstone crag in Oak Creek Canyon at Red Rocks in southern Nevada. It has seven roped routes, graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105789478/the-triad", "https://www.mountainproject.com/area/105980043/cactus-flower-tower"]}
+ },
+ "nv_mother_s_crag": {
+  "_expect": {"name": "Mother's Crag", "region": "Nevada"},
+  "blurb": "Mother's Crag is a sandstone crag at Red Rocks in southern Nevada. It has seven roped routes, graded from 5.4 to 5.7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107333262/mothers-crag", "https://www.mountainproject.com/area/105731968/willow-spring"]}
+ },
+ "nv_sport_wall": {
+  "_expect": {"name": "Sport Wall", "region": "Nevada"},
+  "blurb": "Sport Wall is a crag in Lamoille Canyon in the Ruby Mountains, near Elko in eastern Nevada. It has seven routes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110562223/sport-wall", "https://www.mountainproject.com/area/201361379/sport-wall-ice-mixed", "https://www.mountainproject.com/area/105790926/lamoille-canyon"]}
+ },
+ "_skipped": {
+  "nv_walla_walla_wash": "parent Mary Jane Trailhead page is titled temporarily closed (closed until fall 2027)",
+  "nv_velvet_elvis_and_the_climb_bomb": "unsure identity: the page for Velvet Elvis has 4 climbs and Climb Bomb is a separate page, so no single page matches the combined crag",
+  "nv_the_ghetto_bird": "no page for a Ghetto Bird crag or boulder found at Big Sandy or under Henderson Crags (only unrelated California listing)"
+ },
+ "_conflicts": {}
+}
