@@ -301,6 +301,21 @@ const readLedger = async id => {
   if (!res.ok) throw new Error(`ledger read for ${id} -> ${res.status} ${text.slice(0, 160)}`);
   return JSON.parse(text);
 };
+// The routes columns holding an approved climber fix (route_field_confidence reason 'Approved by ClimbMatch',
+// mapped to its column through contribution_fields). null = no service key, so nothing could be checked.
+let fieldColumns = null;
+const readApprovedColumns = async id => {
+  let k; try { k = requireServiceKey(); } catch { return null; }
+  const h = { apikey: k, Authorization: "Bearer " + k };
+  if (!fieldColumns) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/contribution_fields?select=form_key,column_name`, { headers: h });
+    if (!res.ok) throw new Error(`contribution_fields read -> ${res.status}`);
+    fieldColumns = Object.fromEntries((await res.json()).map(r => [r.form_key, r.column_name]));
+  }
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/route_field_confidence?select=field&reason=eq.${encodeURIComponent("Approved by ClimbMatch")}&route_id=eq.${encodeURIComponent(id)}`, { headers: h });
+  if (!res.ok) throw new Error(`approved-fix read for ${id} -> ${res.status}`);
+  return new Set((await res.json()).map(r => fieldColumns[r.field]).filter(Boolean));
+};
 const readColumns = async (id, cols) => {
   if (!cols.length) return {};
   const url = `${SUPABASE_URL}/rest/v1/routes?select=${cols.join(",")}&id=eq.${encodeURIComponent(id)}`;
@@ -551,6 +566,12 @@ for (const id of ids) {
   if (ledgerMissing) console.warn(`warn ${id} — route_field_evidence does not exist yet (0437 not applied); no locks were checked`);
   const locked = lockViolations(body, ledgerRows || [], spec.overturn || {});
   if (locked.length) { locked.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
+  // A climber's fix the owner APPROVED is written into its column at approval (0567) and locked High
+  // ("Approved by ClimbMatch"). A batch must not overwrite it silently: change it through the Review desk.
+  const approvedCols = await readApprovedColumns(id);
+  if (approvedCols === null && !DRY) throw new Error("service key required to read approved climber fixes");
+  const clobbers = Object.keys(body).filter(k => (approvedCols || new Set()).has(k) && JSON.stringify(body[k]) !== JSON.stringify(before[k]));
+  if (clobbers.length) { clobbers.forEach(k => console.error(`REFUSING ${id} — ${k} holds a climber's fix the owner approved; change it on the Review desk, not in a batch`)); process.exitCode = 1; continue; }
   const ledger = Array.isArray(spec.ledger) ? spec.ledger : [];
   if (ledger.length) {
     if (ledgerMissing) { console.error(`REFUSING ${id} — the batch carries evidence but route_field_evidence does not exist yet (apply 0437)`); process.exitCode = 1; continue; }
