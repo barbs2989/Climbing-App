@@ -1,35 +1,75 @@
 {
- "nh_friendly_beaver_boulder": {
-  "_expect": {"name": "Friendly Beaver Boulder", "region": "New Hampshire"},
-  "blurb": "Friendly Beaver Boulder is a bouldering spot near New Boston. It has five problems graded from V1 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/203603369/friendly-beaver-boulder", "https://www.mountainproject.com/area/203668799/new-boston-town-forest"]}
- },
- "nh_cochrain_hill_boulder": {
-  "_expect": {"name": "Cochrain Hill Boulder", "region": "New Hampshire"},
-  "blurb": "Cochrain Hill Boulder is a bouldering spot near New Boston. It has five problems graded from V0 to V5.",
-  "review": {"sources": ["https://www.mountainproject.com/area/203669386/cochrain-hill-boulder", "https://www.mountainproject.com/area/203668799/new-boston-town-forest"]}
- },
- "nh_flatiron_the": {
-  "_expect": {"name": "Flatiron, The", "region": "New Hampshire"},
-  "blurb": "Flatiron, The is a crag in Franconia Notch, near Franconia. It has five roped routes graded from 5.8 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106587648/the-flatiron", "https://www.mountainproject.com/area/105999212/hounds-hump-ridge-eaglet-etc"]}
- },
- "nh_torcher_the": {
-  "_expect": {"name": "Torcher, The", "region": "New Hampshire"},
-  "blurb": "Torcher, The is a bouldering spot in Franconia Notch, near Franconia. It has five problems graded from V0 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/115424812/the-torcher", "https://www.mountainproject.com/area/108349038/franconia-notch-bouldering"]}
- },
- "nh_soggy_bottom_boulder": {
-  "_expect": {"name": "Soggy Bottom Boulder", "region": "New Hampshire"},
-  "blurb": "Soggy Bottom Boulder is a bouldering spot in Franconia Notch, near Franconia. It has five problems graded from V0 to V7.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108349220/soggy-bottom-boulder", "https://www.mountainproject.com/area/108349076/profile-boulders"]}
- },
- "_skipped": {
-  "nh_nate_s_boulder": "Parent The Fang is Massabesic watershed land: page says respect posted signs and bordering private property, land-use hours limited; boulder sits at a property boundary, access unclear",
-  "nh_04_upper_face_upper_tier": "Under Mt. Willard (skip list)",
-  "nh_00_north_bald_cap_bouldering": "Place unsure: fetched pages name no nearby town (only Great North Woods Region)"
- },
- "_conflicts": {
-  "nh_00_north_bald_cap_bouldering": "stored rock sandstone vs page 'large schist boulders' https://www.mountainproject.com/area/123461436/north-bald-cap-bouldering"
- }
+  "nh_friendly_beaver_boulder": {
+    "_expect": {
+      "name": "Friendly Beaver Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Friendly Beaver Boulder is a bouldering spot near New Boston. It has five problems graded from V1 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203603369/friendly-beaver-boulder",
+        "https://www.mountainproject.com/area/203668799/new-boston-town-forest"
+      ]
+    }
+  },
+  "nh_cochrain_hill_boulder": {
+    "_expect": {
+      "name": "Cochrain Hill Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Cochrain Hill Boulder is a bouldering spot near New Boston. It has five problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203669386/cochrain-hill-boulder",
+        "https://www.mountainproject.com/area/203668799/new-boston-town-forest"
+      ]
+    }
+  },
+  "nh_flatiron_the": {
+    "_expect": {
+      "name": "Flatiron, The",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Flatiron is a crag in Franconia Notch, near Franconia. It has five roped routes graded from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106587648/the-flatiron",
+        "https://www.mountainproject.com/area/105999212/hounds-hump-ridge-eaglet-etc"
+      ]
+    }
+  },
+  "nh_torcher_the": {
+    "_expect": {
+      "name": "Torcher, The",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Torcher is a bouldering spot in Franconia Notch, near Franconia. It has five problems graded from V0 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115424812/the-torcher",
+        "https://www.mountainproject.com/area/108349038/franconia-notch-bouldering"
+      ]
+    }
+  },
+  "nh_soggy_bottom_boulder": {
+    "_expect": {
+      "name": "Soggy Bottom Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Soggy Bottom Boulder is a bouldering spot in Franconia Notch, near Franconia. It has five problems graded from V0 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108349220/soggy-bottom-boulder",
+        "https://www.mountainproject.com/area/108349076/profile-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_nate_s_boulder": "Parent The Fang is Massabesic watershed land: page says respect posted signs and bordering private property, land-use hours limited; boulder sits at a property boundary, access unclear",
+    "nh_04_upper_face_upper_tier": "Under Mt. Willard (skip list)",
+    "nh_00_north_bald_cap_bouldering": "Place unsure: fetched pages name no nearby town (only Great North Woods Region)"
+  },
+  "_conflicts": {
+    "nh_00_north_bald_cap_bouldering": "stored rock sandstone vs page 'large schist boulders' https://www.mountainproject.com/area/123461436/north-bald-cap-bouldering"
+  }
 }
