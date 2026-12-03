@@ -1,7 +1,8 @@
 import { tx } from "./tapWords.js";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { loadLeaflet, applyBaseLayer } from "./mapKit";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe } from "./mapKit";
+import { C as APP_C } from "../ClimbMatchCore.jsx";
 import { loadUnits } from "./units-pref";
 import { MIN_RECORDED_PTS } from "./track";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
@@ -353,6 +354,10 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   };
   const api = useRef(null);
   api.current = { append, insertAt, moveAnchor, select: (id) => setSelectedId((s) => (s === id ? null : id)), flushRedraw: () => { if (redrawAfterDrag.current) { redrawAfterDrag.current = false; setZoomN((z) => z + 1); } } };
+  // ONE MAP KIT (owner, 2026-12-02): a trail is often drawn standing at its foot, so the drawer carries the route
+  // map's "Me" button. The kit's controls take the APP palette: `C` here is the cut-down one each host hands the
+  // drawer for its own line and tools, which lacks the keys the shared buttons and the location dot are drawn in.
+  const me = useFollowMe(mapRef, { C: APP_C, zoom: 17 });
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) {} }, 0); };
 
   // The Leaflet map is rebuilt when the drawer goes full screen or comes back (the box it lives in
@@ -460,7 +465,9 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const btn = { padding: "8px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.bg70, color: C.text, fontSize: 13, fontWeight: 600, cursor: "pointer" };
   const off = { opacity: 0.4, cursor: "default" };
   const b = (on) => (on ? btn : Object.assign({}, btn, off));
-  const layerBtns = ready ? <div style={{ position: "absolute", top: 7, left: 7, zIndex: 1000, display: "flex", gap: 3 }}>{[["topo", "Topo"], ["sat", "Satellite"], ["street", "Street"]].map(([k, lbl]) => <button key={k} onClick={() => setBaseLayer(k)} aria-current={baseLayer === k ? "true" : undefined} style={{ padding: "5px 8px", borderRadius: 6, border: "1px solid " + (baseLayer === k ? C.accent : C.border), background: C.bg, color: baseLayer === k ? C.accent : C.text70, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 6px rgba(0,0,0,0.4)" }}>{lbl}</button>)}</div> : null;
+  // The kit's layer row, the one every map carries (it was a smaller hand-drawn copy here, Topo first).
+  const layerBtns = ready ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={APP_C} /> : null;
+  const geoErr = me.err ? <div style={{ fontSize: 12, color: me.asking ? C.text70 : C.warning, marginTop: 6, lineHeight: 1.45 }}>{me.err}</div> : null;
   const status = n ? (n < need ? n + " of at least " + need + " points" : n + " points") + " · " + fmtTrailLen(pathLenM(flat)) + (anyPending ? " · following the trail…" : tx(" · tap to keep going")) : start ? tx("Tap the map along the trail, starting at " + mk.start) : tx("Tap where you park, then along the trail to " + mk.endName);
   const mapBox = (
     <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: fullscreen ? 160 : 0 }}>
@@ -468,10 +475,12 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       {!ready ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.text70, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16 }}>{mapFail ? "The map couldn't load. Upload or paste a recorded track instead." : "Loading map…"}</div> : null}
       {layerBtns}
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, as the area map has it. */}
-      {fullscreen ? null : <button ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 7, right: 7, zIndex: 1000, background: C.bg, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" })}>⤢</button>}
-      {ready ? <div style={{ position: "absolute", bottom: 7, left: 7, right: 7, zIndex: 1000, background: "rgba(18,17,15,0.85)", borderRadius: 7, padding: "4px 8px", fontSize: 12, color: "#fff", textAlign: "center", pointerEvents: "none" }}>{status}</div> : null}
+      {fullscreen ? null : <button ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 10, right: 10, zIndex: 1000, background: C.bg, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" })}>⤢</button>}
+      {ready ? <LocateButton me={me} C={APP_C} /> : null}
     </div>
   );
+  // The status line sits UNDER the map: drawn over its foot it covered the tile credit, which the tile licences require.
+  const statusEl = ready ? <div role="status" style={{ fontSize: 12, color: C.text, textAlign: "center", marginTop: 5, lineHeight: 1.4 }}>{status}</div> : null;
   const tools = (
     <>
       <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
@@ -497,9 +506,11 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
         <button onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
       {mapBox}
+      {statusEl}
+      {geoErr}
       {/* On a short screen (a phone on its side) the tools scroll under a map that keeps at least 160px. */}
       <div style={{ flexShrink: 1, minHeight: 0, maxHeight: "45%", overflowY: "auto", overscrollBehavior: "contain" }}>{tools}</div>
     </div>, document.body);
   }
-  return <div>{mapBox}{tools}</div>;
+  return <div>{mapBox}{statusEl}{geoErr}{tools}</div>;
 }
