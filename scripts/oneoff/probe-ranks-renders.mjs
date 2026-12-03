@@ -177,7 +177,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const prow = { id: Q, name: "Qorvath Plinz", username: "qorvath", show_name: true, disciplines: ["sport", "trad"], sport_grade: "5.10a", trad_grade: "5.9",
     availability: ["Weekends"], avail_week: [], hiking_speed_ft_hr: 1200, climb_grades: {}, discoverable: true };
   const mSeed = [...seed, [["partner-rows-by-ids", Q], { [Q]: prow }], [["match-objectives-of-users", Q], { [Q]: [] }],
-    [["partner-areas-of-users", Q], { [Q]: [{ areaId: "zz_a", name: "Probe Area", path: "zz.zz_a", disciplines: ["sport"] }] }], [["reliability-of", Q], {}], [["reliability-of", ME_ID], {}]];
+    [["partner-areas-of-users", Q], { [Q]: [{ areaId: "zz_a", name: "Probe Area", path: "zz.zz_a", disciplines: ["sport"] }] }], [["reliability-of", Q], {}], [["reliability-of", ME_ID], {}], [["verified-users", Q], new Set()]];
   // The viewer needs a profile to score against: the card's own rule prints no % with 3+ unknown signals.
   Object.assign(ME, { disciplines: ["sport"], sportGrade: "5.10a", availability: ["Weekends"], hikingSpeedFtHr: 1100, partnerAreaPaths: ["zz.zz_a"], objectiveIds: [], matchObjectiveIds: [] });
   const h = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, mSeed));
@@ -197,6 +197,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /Backed Arete/.test(h) && /Gps Groove/.test(h) && /GPS recorded · ×1/.test(h) ? ok("the sheet lists the partner-confirmed and GPS climbs, each ×1") : fail("the backed climbs are missing from the sheet");
   /Not counted here/.test(h) && /Photo Flake/.test(h) && /Solo Slab/.test(h) && /Photo only · not counted here/.test(h) && /Self-logged · not counted here/.test(h) ? ok("unbacked sends are listed under Not counted here, with their backing named") : fail("the unbacked sends are not listed under Not counted here");
   const totalAt = h.indexOf("Total"), notAt = h.indexOf("Not counted here");
+  /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
