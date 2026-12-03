@@ -28,7 +28,7 @@ const ago = (iso) => { const h = (Date.now() - Date.parse(iso)) / 36e5; return h
 const who = (p, id) => (p ? (p.show_name === false && p.username ? "@" + p.username : p.name || (p.username ? "@" + p.username : null)) : null) || (id ? String(id).slice(0, 8) : "unknown");
 const box = { whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 12.5, lineHeight: 1.5, border: "1px solid " + C.border, borderRadius: 8, padding: "7px 9px", maxHeight: 240, overflowY: "auto", background: C.surface, color: C.textSub };
 const Err = ({ e, what }) => e ? <div role="alert" style={{ color: C.red, fontSize: 13, margin: "8px 0" }}>Could not load {what} — {e.message}. This is not a report that there are none.</div> : null;
-const Msg = ({ m }) => m ? <div role={m.ok ? "status" : "alert"} style={{ background: m.ok ? C.greenBg : C.redBg, color: m.ok ? C.green : C.red, border: "1px solid " + (m.ok ? C.greenDim : C.red), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, margin: "8px 0" }}>{m.text}</div> : null;
+const Msg = ({ m }) => m ? <div role={m.ok ? "status" : "alert"} style={{ background: m.ok ? C.greenBg : C.redBg, color: m.ok ? C.green : C.red, border: "1px solid " + (m.ok ? C.greenDim : C.red), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, margin: "8px 0" }}>{m.text}</div> : null;
 const routeLink = (id) => <a href={safeHref(BASE + "?route=" + encodeURIComponent(id))} target="_blank" rel="noopener noreferrer" style={{ color: C.blue, fontWeight: 700, textDecoration: "none" }}>open ↗</a>;
 function useAct() {
   const [busy, setBusy] = useState(null), [msg, setMsg] = useState(null);
@@ -59,7 +59,7 @@ export function WordDiff({ from, to }) {
 export function HealthStrip() {
   const q = useDeskHealth(true);
   const h = q.data;
-  const cell = (label, value, warn) => <div style={{ border: "1px solid " + (warn ? C.amber : C.border), borderRadius: 9, padding: "6px 10px", minWidth: 130 }}>
+  const cell = (label, value, warn) => <div style={{ border: "1px solid " + (warn ? C.amber : C.border), borderRadius: 8, padding: "6px 10px", minWidth: 130 }}>
     <div style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, letterSpacing: 0.3 }}>{label}</div><div style={{ fontSize: 13, fontWeight: 700, color: warn ? C.amber : C.text }}>{value}</div></div>;
   if (q.isLoading) return <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 10 }}>Checking the desk’s health…</div>;
   if (!h) return null;
@@ -201,7 +201,7 @@ export function AppealsSection() {
     <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers whose contributing was paused or closed by strikes, asking for another look. Reverse resets their standing to ok with no strikes; keep leaves it as it is. Your note is kept with the decision.</p>
     <Msg m={msg} /><Err e={q.error} what="appeals" />
     {q.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : !rows.length ? <p style={{ color: C.textMuted }}>No appeals.</p> : rows.map((a) =>
-      <div key={a.id} style={{ border: "1px solid " + C.border, borderRadius: 10, padding: 12, marginBottom: 10 }}>
+      <div key={a.id} style={{ border: "1px solid " + C.border, borderRadius: 12, padding: 12, marginBottom: 10 }}>
         <div style={{ fontSize: 13 }}><b>{who(a.profile, a.appellant)}</b> · {day(a.created_at)} · <b style={{ color: a.status === "open" ? C.amber : C.textSub }}>{a.status}</b></div>
         <div style={{ fontSize: 12.5, color: C.textSub, margin: "4px 0" }}>Standing now: {a.standing ? a.standing.status + " · " + a.standing.strikes + " strikes" + (a.standing.until ? " until " + day(a.standing.until) : "") : "ok"}{a.standing && a.standing.reason ? " — " + a.standing.reason : ""}</div>
         <div style={box}>{a.message}</div>

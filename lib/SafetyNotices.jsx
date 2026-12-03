@@ -30,7 +30,7 @@ export function AccountStandingNotice({ standing, onAppeal }) {
       {"Reason: " + (standing.reason || "breaking the Community Guidelines") + ". "}
       {banned ? "You can’t post, message or sign in again." : "Until then you can read, but you can’t post, message, comment, send friend requests or edit your profile."}
     </div>
-    <button onClick={onAppeal} style={{ marginTop: 9, padding: "8px 13px", borderRadius: 9, border: "1px solid " + C.red, background: "transparent", color: C.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Appeal this decision</button>
+    <button onClick={onAppeal} style={{ marginTop: 9, padding: "8px 13px", borderRadius: 8, border: "1px solid " + C.red, background: "transparent", color: C.red, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Appeal this decision</button>
   </div>;
 }
 
@@ -57,7 +57,7 @@ export function ContributionStandingNotice({ standing, onAppeal, what = "Route e
   }
   const col = banned || restricted ? C.red : C.amber, bg = banned || restricted ? C.redBg : C.amberBg;
   const strikes = standing.strikes || 0;
-  return <div role="status" style={{ margin: "12px 16px 0", padding: "11px 13px", borderRadius: 12, border: "1px solid " + col, background: bg, color: C.text }}>
+  return <div role="status" style={{ margin: "12px 16px 0", padding: "12px 12px", borderRadius: 12, border: "1px solid " + col, background: bg, color: C.text }}>
     <div style={{ fontSize: 13.5, fontWeight: 800, color: col }}>
       {banned ? what + " is closed for your account" : restricted ? what + " is paused" + (untilTxt ? " until " + untilTxt : "") : "One of your contributions was turned down"}
     </div>
@@ -67,7 +67,7 @@ export function ContributionStandingNotice({ standing, onAppeal, what = "Route e
         : restricted ? "Three of your edits were checked and not applied. You can still flag a detail that looks wrong, and you can appeal."
         : strikes + " of 3 — after three turned-down edits, editing is paused for 90 days. Keep edits to what you have seen on the route."}
     </div>
-    {(banned || restricted) && onAppeal ? <button onClick={onAppeal} style={{ marginTop: 9, padding: "7px 12px", borderRadius: 9, border: "1px solid " + col, background: "transparent", color: col, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Appeal this decision</button> : null}
+    {(banned || restricted) && onAppeal ? <button onClick={onAppeal} style={{ marginTop: 9, padding: "8px 12px", borderRadius: 8, border: "1px solid " + col, background: "transparent", color: col, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Appeal this decision</button> : null}
   </div>;
 }
 
@@ -86,9 +86,9 @@ export function AppealSheet({ target, busy, onClose, onSubmit }) {
       </div>
       <div style={{ padding: 16 }}>
         <div style={{ fontSize: 12, color: C.textMuted, fontWeight: 700, marginBottom: 6 }}>WHY SHOULD WE LOOK AGAIN?</div>
-        <textarea aria-label="Why should ClimbMatch Safety look again?" value={text} onChange={e => setText(e.target.value)} maxLength={2000} rows={5} placeholder="What we got wrong, or context we didn’t have." style={{ width: "100%", padding: "9px 11px", borderRadius: 9, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 13, boxSizing: "border-box", resize: "vertical", minHeight: 100, outline: "none", fontFamily: "inherit", lineHeight: 1.5 }} />
+        <textarea aria-label="Why should ClimbMatch Safety look again?" value={text} onChange={e => setText(e.target.value)} maxLength={2000} rows={5} placeholder="What we got wrong, or context we didn’t have." style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 13, boxSizing: "border-box", resize: "vertical", minHeight: 100, outline: "none", fontFamily: "inherit", lineHeight: 1.5 }} />
       </div>
-      <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}><button disabled={!text.trim() || busy} onClick={() => onSubmit(text.trim())} style={{ width: "100%", padding: 12, background: text.trim() && !busy ? C.actionSolid : C.border,boxShadow:(text.trim() && !busy)?SOLID_LEDGE(C):"none", color: text.trim() && !busy ? C.onSolid : C.textSub, border: "none", borderRadius: 11, fontSize: 15, cursor: text.trim() && !busy ? "pointer" : "default", fontWeight: 700 }}>{busy ? "Sending…" : "Send appeal"}</button></div>
+      <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}><button disabled={!text.trim() || busy} onClick={() => onSubmit(text.trim())} style={{ width: "100%", padding: 12, background: text.trim() && !busy ? C.actionSolid : C.border,boxShadow:(text.trim() && !busy)?SOLID_LEDGE(C):"none", color: text.trim() && !busy ? C.onSolid : C.textSub, border: "none", borderRadius: 8, fontSize: 15, cursor: text.trim() && !busy ? "pointer" : "default", fontWeight: 700 }}>{busy ? "Sending…" : "Send appeal"}</button></div>
     </div>
   </div>;
 }

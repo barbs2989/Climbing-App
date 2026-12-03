@@ -18,7 +18,7 @@ import PitchConsensus from "./PitchConsensus.tsx";
 import CardHead from "./CardHead.tsx";
 import PitchPhotos from "./PitchPhotos.tsx";
 import PitchComments from "./PitchComments.tsx";
-import type { PitchCommentsProps, PitchComment } from "./PitchComments.tsx";
+import type { PitchCommentsProps, PitchComment, ThreadApi } from "./PitchComments.tsx";
 import type { PhotoRowItem } from "./PhotoRow.tsx";
 
 /** One row of the breakdown, as lib/breakdownRows.js builds it from a `pitch_detail` entry. */
@@ -61,6 +61,8 @@ export interface RouteBreakdownProps {
   comments?: PitchComment[] | null;
   commentsUnavailable?: boolean;
   onCommentAdd?: PitchCommentsProps["onAdd"];
+  /** Reply, edit, delete, react, report and block on a pitch's thread (the route page's commentApi). */
+  threadApi?: Partial<ThreadApi> | null;
   dbPhotos?: PitchTaggedPhoto[] | null;
   /** Uploads photos for the pitch labelled `n`; without it signed-out climbers are told to sign in. */
   onAddPitchPhoto?: ((files: File[], n: string | number) => unknown) | null;
@@ -94,7 +96,7 @@ function stageRowName(r: BreakdownRow){
    The upload is a route photo tagged with the pitch's label (contributions value.pitch), so the route's Photos tab still
    lists it with the rest. Signed out there is no upload, and the box says so rather than offering a button that does nothing.
    Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
+export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
   const [open,setOpen]=useState<number|null>(null);
   const photosOf=function(r: BreakdownRow){return (dbPhotos||[]).filter(function(p){return p._pitch!=null&&String(p._pitch)===String(r._n);});};
   const {rows,pitchCount,stageCount}=breakdownRows(route) as {rows: BreakdownRow[]; pitchCount: number; stageCount: number};
@@ -137,7 +139,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
           route sees how many pitches still lack one and a button that opens the editor at the first. */}
       {(function(){const _noBelay=rows.filter(function(r){return r._kind==="pitch"&&!String(r.belay||"").trim();});
         if(!logged||!onEdit||!_noBelay.length)return null;
-        return <div data-belay-ask="" style={{background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:10,padding:"10px 12px",marginBottom:10}}>
+        return <div data-belay-ask="" style={{background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"10px 12px",marginBottom:10}}>
           <div style={{fontSize:12.5,fontWeight:700,color:C.onSolid,marginBottom:3}}>You've climbed this</div>
           <div style={{fontSize:12,color:C.onSolid,lineHeight:1.5,marginBottom:8}}>{_noBelay.length+(_noBelay.length===1?" pitch has":" pitches have")+" no belay station yet. Say where you belayed, and the next party will find it."}</div>
           <button onClick={function(){onEdit(_noBelay[0]._i);}} style={{...BTN_SM,...SOLID_FILL(C),color:C.onSolid,border:"none"}}>Add belay stations</button>
@@ -166,7 +168,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
             {last?null:<div data-rope="" style={{flex:1,width:2,background:C.brand,minHeight:14,marginBottom:-10}}/>}
           </div>
           <div style={{flex:1,minWidth:0,paddingBottom:last?0:9}}>
-            <div {...(hasMore?clickable(function(){setOpen(isOpen?null:r._i);}):{})} aria-expanded={hasMore?isOpen:undefined} aria-label={hasMore?(isPitch?pitchRowName(r):stageRowName(r)):undefined} style={{padding:"9px 11px",minHeight:44,boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center",cursor:hasMore?"pointer":"default"}}>
+            <div {...(hasMore?clickable(function(){setOpen(isOpen?null:r._i);}):{})} aria-expanded={hasMore?isOpen:undefined} aria-label={hasMore?(isPitch?pitchRowName(r):stageRowName(r)):undefined} style={{padding:"8px 12px",minHeight:44,boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center",cursor:hasMore?"pointer":"default"}}>
               {(isPitch&&r._title)?<div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:3,wordBreak:"break-word",overflowWrap:"anywhere"}}>{r._title}</div>:null}
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,flexWrap:"wrap",marginBottom:(r._note&&!longTerrain)?5:0}}>
                 <span style={{fontSize:13,fontWeight:700,color:isPitch?C.amber:C.text,minWidth:0,wordBreak:"break-word",overflowWrap:"anywhere"}}>{isPitch?(r.grade?(function(){const sp=splitProtection(r.grade);return <>{sp.grade}{sp.prot?<ProtPill prot={sp.prot}/>:null}</>;})():("Pitch "+r._badge)):r._label}{r.crux?<span style={{...SUB_LABEL,color:C.red,marginLeft:6,whiteSpace:"nowrap"}}>CRUX</span>:null}</span>
@@ -178,8 +180,8 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
                     screen. So this group SHRINKS and WRAPS, and only the ▸ is pinned. Do not
                     restore whiteSpace:nowrap here — that is what a pitch grade wants, and a
                     stage is the other half of pitch_detail. */}
-                <span style={{display:"flex",alignItems:"center",gap:7,flexShrink:1,minWidth:0,flexWrap:"wrap",justifyContent:"flex-end",marginLeft:"auto"}}>
-                  {(!isPitch&&r.grade&&!longTerrain)?<span style={{fontSize:11.5,fontWeight:700,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:6,padding:"2px 7px",minWidth:0,wordBreak:"break-word",overflowWrap:"anywhere"}}>{r.grade}</span>:null}
+                <span style={{display:"flex",alignItems:"center",gap:8,flexShrink:1,minWidth:0,flexWrap:"wrap",justifyContent:"flex-end",marginLeft:"auto"}}>
+                  {(!isPitch&&r.grade&&!longTerrain)?<span style={{fontSize:11.5,fontWeight:700,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:6,padding:"2px 8px",minWidth:0,wordBreak:"break-word",overflowWrap:"anywhere"}}>{r.grade}</span>:null}
                   {(isPitch?hasPitchLen:(hasStageLen&&r.lengthM!=null))?<span style={{fontSize:11.5,color:C.textMuted,whiteSpace:"nowrap"}}>{r.lengthM!=null?uLen(r.lengthM):"—"}</span>:null}
                   {(isPitch&&hasPitchLen&&r._cum)?<span style={{fontSize:11.5,color:C.textMuted,opacity:0.6,whiteSpace:"nowrap"}}>{uLen(r._cum)+" up"}</span>:null}
                   {hasMore?<Chevron open={isOpen} size={16} color={C.blue}/>:null}
@@ -189,11 +191,11 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
               {longTerrain?<div data-terrain="" style={{fontSize:11.5,fontWeight:600,color:C.amber,lineHeight:1.45,margin:"3px 0 "+(r._note?"4px":"0"),wordBreak:"break-word",overflowWrap:"break-word"}}>{r.grade}</div>:null}
               {r._note?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,wordBreak:"break-word",overflowWrap:"break-word"}}>{r._note}</div>:null}
             </div>
-            {isOpen?<div style={{padding:"0 11px 11px"}}>{onEdit?<button onClick={function(e){e.stopPropagation();onEdit(r._i);}} style={{...editBtnStyle(C),marginTop:8}}><EditPencil C={C}/>{isPitch?"Edit this pitch":"Edit this section"}</button>:null}
-              {stageTiles.length?<div style={{marginTop:2,paddingTop:9,borderTop:"1px solid "+C.borderLight,display:"grid",gridTemplateColumns:isPitch?"repeat(2,1fr)":"repeat(3,1fr)",gap:7,marginBottom:isPitch?9:0}}>
+            {isOpen?<div style={{padding:"0 12px 12px"}}>{onEdit?<button onClick={function(e){e.stopPropagation();onEdit(r._i);}} style={{...editBtnStyle(C),marginTop:8}}><EditPencil C={C}/>{isPitch?"Edit this pitch":"Edit this section"}</button>:null}
+              {stageTiles.length?<div style={{marginTop:2,paddingTop:9,borderTop:"1px solid "+C.borderLight,display:"grid",gridTemplateColumns:isPitch?"repeat(2,1fr)":"repeat(3,1fr)",gap:8,marginBottom:isPitch?9:0}}>
                 {stageTiles.map(function(s){return <div key={s[0]} style={{borderLeft:"1px solid "+C.border,padding:"2px 0 2px 10px",minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:s[2],overflowWrap:"anywhere"}}>{s[1]}</div><div style={{fontSize:11,color:C.textMuted,marginTop:2,lineHeight:1.3}}>{s[0]}</div></div>;})}
               </div>:null}
-              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}/>}
+              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/>}
             </div>:null}
           </div>
         </div>;})}

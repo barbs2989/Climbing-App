@@ -18,7 +18,7 @@ export interface NightByNightProps {
 export default function NightByNight({plan,dayCount}: NightByNightProps){
   if(!plan||!plan.length)return null;
   const nm=function(s: CampRow){return String((s&&s.name)||"").trim()+(s&&s.elev!=null?" · "+uElev(s.elev):"");};
-  return <section aria-label="Night by night" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"11px 13px 4px",marginBottom:ROUTE_GAP}}>
+  return <section aria-label="Night by night" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px 4px",marginBottom:ROUTE_GAP}}>
     <div style={{fontSize:11.5,fontWeight:800,color:C.green,letterSpacing:0.6}}>{"NIGHT BY NIGHT"}</div>
     <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:2,marginBottom:6}}>{"Where most parties sleep on the "+dayCount+"-day trip plan, and the other camps they use."}</div>
     {plan.map(function(r,ri){
