@@ -91,7 +91,7 @@ if (!/<PendingAreaEdits /.test(browser)) fail("the pending-edits banner is not m
 // ── 4. Latest from this area is on a PLACE ──
 // Owner, 2026-12-02: not on a state page, and more focused; North Cascades is a good place for it. The card rendered on
 // the world, every country, every state and the filing groupings under a state (Washington's Northwest Region). The
-// mount is gated by showsLatestReports (lib/areaScope.js), which refuses those and an area marked is_grouping (0556).
+// mount is gated by showsLatestReports (lib/areaScope.js), which refuses those and an area marked is_grouping (0569).
 const before = fails;
 const mounts = browser.match(/<AreaLatestReports /g) || [];
 if (mounts.length !== 1) fail(`<AreaLatestReports is mounted ${mounts.length} times on the area page — expected ONE, gated by showsLatestReports`);
@@ -101,7 +101,7 @@ for (const [a, want, what] of [
   [{ area_type: "state" }, false, "a state"], [{ area_type: "country" }, false, "a country"], [{ area_type: "world" }, false, "the world"],
   [{ area_type: "region", is_grouping: true }, false, "a filing grouping (is_grouping)"],
   [{ area_type: "region", is_grouping: false }, true, "a region that is a place (North Cascades)"],
-  [{ area_type: "region" }, true, "a region whose row predates 0556 (no is_grouping)"],
+  [{ area_type: "region" }, true, "a region whose row predates 0569 (no is_grouping)"],
   [{ area_type: "crag" }, true, "a crag"], [{ area_type: "peak" }, true, "a peak"],
 ]) if (showsLatestReports(a) !== want) fail(`showsLatestReports gives ${!want} for ${what} — expected ${want}`);
 if (fails === before) ok("Latest from this area renders on places only: not the world, a country, a state or a filing grouping");

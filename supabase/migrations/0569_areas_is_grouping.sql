@@ -1,4 +1,4 @@
--- 0556: areas.is_grouping. An area that is a FILING GROUPING, not a place.
+-- 0569: areas.is_grouping. An area that is a FILING GROUPING, not a place.
 --
 -- Owner, 2026-12-02: "Latest from this area should not be on the state area page. It needs to be a little bit
 -- more focused ... the North Cascades would be a good area page to have that section." Under several states the

@@ -688,7 +688,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   focused, and North Cascades is a good place for it. The guard requires ONE `<AreaLatestReports` mount, written
   `{showsLatestReports(area) ? <AreaLatestReports …`, and runs `showsLatestReports` (`lib/areaScope.js`) on eight
   rows: false for the world, a country, a state and an `is_grouping` row; true for a region that is a place, a
-  region whose row predates 0556 (no column), a crag and a peak. Injection: replacing the gate with `true` fails
+  region whose row predates 0569 (no column), a crag and a peak. Injection: replacing the gate with `true` fails
   it (checked by hand when it was built). **What it cannot see:** whether `is_grouping` is set on the RIGHT rows.
   That is a reviewed list (`audits/area-groupings/2026-12-02.md`, 134 areas), not a rule. A new catalog import can
   add a grouping nobody has flagged; re-run `scripts/oneoff/area-groupings-census.mjs --snap DIR --fetch` and read

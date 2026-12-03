@@ -72,7 +72,7 @@ export interface AreaPageArea extends Omit<AreaGettingThereArea, "area_type" | "
   elevation_ft?: number | null;
   prominence_ft?: number | null;
   avy_zone?: string | null;
-  /** A filing grouping under a state, not a place (0556): no area-level feed renders on it. */
+  /** A filing grouping under a state, not a place (0569): no area-level feed renders on it. */
   is_grouping?: boolean | null;
   dominant_discipline?: keyof typeof DL | null;
   parent_peak?: string | null;

@@ -7,7 +7,7 @@
 // a compass direction ("Southern Arizona", "Northwest Region"), a catch-all ("Small Areas", "New Mexico, I-40
 // Corridor", "Buildering Sites (statewide)"), or a list of places glued together ("Central-West Cascades & Seattle").
 // A PLACE is somewhere climbers say they are going, however big: North Cascades, Banff, Lake Tahoe, the Adirondacks.
-// Area-level feeds (Latest from this area) render on places and not on groupings; `areas.is_grouping` (0556) holds
+// Area-level feeds (Latest from this area) render on places and not on groupings; `areas.is_grouping` (0569) holds
 // the verdict.
 //
 // Why a reviewed list and not a rule: measured 2026-12-02 over all 61 states, NO geometric cut separates them.
@@ -137,7 +137,7 @@ if (md) {
     "",
     "Owner, 2026-12-02: the card should not be on a state page, and should be more focused; North Cascades is a good place for it.",
     "",
-    "**Rule:** the card renders on every area page except the world, a country, a state, and an area marked `is_grouping` (migration 0556).",
+    "**Rule:** the card renders on every area page except the world, a country, a state, and an area marked `is_grouping` (migration 0569).",
     "A grouping is a filing division under a state: a compass direction, an administrative *Region*, a catch-all, or several places glued",
     "into one name. A place is somewhere climbers say they are going, however big (North Cascades, Banff, Lake Tahoe, the Adirondacks).",
     "Below a grouping, every area keeps the card: in Washington that is Hwy 20 and North Cascades National Park, North Cascades, Leavenworth,",
