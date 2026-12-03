@@ -1,0 +1,33 @@
+{
+ "nh_optimus_boulder": {
+  "_expect": {"name": "Optimus Boulder", "region": "New Hampshire"},
+  "blurb": "Optimus Boulder is a bouldering spot near Nottingham. It has six problems graded from V4 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116228744/optimus-boulder", "https://www.mountainproject.com/area/105946021/blair-woods", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}
+ },
+ "nh_the_diamond": {
+  "_expect": {"name": "The Diamond", "region": "New Hampshire"},
+  "blurb": "The Diamond is a crag near Woodstock. It has six roped routes graded from 5.8 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120800908/the-diamond", "https://www.mountainproject.com/area/120706547/russell-crags-in-merriam-woods"]}
+ },
+ "nh_the_forest_garden": {
+  "_expect": {"name": "The Forest Garden", "region": "New Hampshire"},
+  "blurb": "The Forest Garden is a crag near Woodstock. It has six roped routes graded from 5.5 to 5.7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120732920/the-forest-garden", "https://www.mountainproject.com/area/120706547/russell-crags-in-merriam-woods"]}
+ },
+ "nh_west_side_of_greeley_northern_pond_2": {
+  "_expect": {"name": "West side of Greeley northern pond", "region": "New Hampshire"},
+  "blurb": "West side of Greeley northern pond is a crag in Mad River Notch, near Waterville Valley. It has six ice routes graded from WI3 to WI5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107460786/west-side-of-greeley-northern-pond", "https://www.mountainproject.com/area/106637898/greeley-ponds-mad-river-notch", "https://www.mountainproject.com/area/106477500/greeley-ponds"]}
+ },
+ "nh_rumney_bonsai_crag": {
+  "_expect": {"name": "Rumney Bonsai Crag", "region": "New Hampshire"},
+  "blurb": "Rumney Bonsai Crag is a crag near Rumney. It has six ice routes graded from WI1 to WI4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108016344/rumney-bonsai-crag", "https://www.mountainproject.com/area/107965396/ice-and-mixed-bouldering", "https://www.mountainproject.com/area/120256609/bonsai"]}
+ },
+ "_skipped": {
+  "nh_whitney_gilman_area": "page lists 8 climbs vs 6 input and the lowest stored grade is a class-4 bucket, so a grade range would mislead; no town named on its pages",
+  "nh_02_dna_boulders": "under Kinsman Notch (excluded parent)",
+  "nh_3_grunge_wall": "own page lists only 3 climbs vs 6 input and its grades (5.5-5.6) disagree with the input's 5.6-5.7; unsure identity"
+ },
+ "_conflicts": {}
+}
