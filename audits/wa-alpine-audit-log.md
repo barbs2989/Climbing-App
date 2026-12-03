@@ -41821,3 +41821,48 @@ almost entirely unenriched otherwise, a completeness gap outside this audit's sc
 
 WebSearch only; no WebFetch attempts this batch. Next batch continues id-ascending from
 `wa_mount_rainier_edmunds_headwall` (pass 9).
+
+## 2026-12-03 (batch 608) — pass 9
+
+Eight routes on Mount Rainier: Emmons-Winthrop, Fuhrer Finger, Fuhrer Thumb, Gibraltar Ledges,
+Ingraham Direct, Kautz Glacier, Kautz Headwall, Liberty Ridge.
+
+2 confirmed errors fixed (each touching multiple rows), 0 newly flagged, 1 clean (plus several
+already-adjudicated items left as-is).
+
+**Fixed:**
+- Seven of the eight routes (every one except Liberty Ridge) carried an identical permit
+  sentence: "...overnight high camps also need a wilderness permit." NPS's own climbing page
+  (nps.gov/mora/planyourvisit/climbing.htm) states the opposite of what that implies: "even if
+  you are not camping, or 'single pushing', you are still required to obtain a Wilderness
+  Permit." The old wording could read as "no camp, no permit needed," which is wrong and the
+  kind of thing a single-push climber would actually rely on. Liberty Ridge, in the same batch,
+  already had corrected wording ("...even for a single-push climb") — used as the template to
+  bring the other six in line (see `audits/sql/2026-12-03-batch-608.sql`). This looks like
+  shared boilerplate text likely present on other WA Rainier routes this pass hasn't reached
+  yet; left as a note for a future batch or a human sweep rather than hand-fixed outside this
+  batch's scope.
+- `wa_mount_rainier_kautz_headwall`'s `fa` misspelled "Patrik Callis." Every source found — the
+  AAC's 1964 report on the climb (Callis, Don Gordon, Dan Davis, July 8), an MSU Exponent
+  profile ("Patrick Callis — professor by day, climbing legend by night"), outsidebozeman.com's
+  "My First Time: Pat Callis" — spells it Patrick/Pat, never Patrik. Corrected; the rest of the
+  `fa` (Dan Davis, Don Gordon, July 8, 1963) already matches the AAC report and is unchanged.
+
+**Clean / already-adjudicated, not re-flagged:**
+`wa_mount_rainier_emmons_glacier` (fa matches the 1956 Mountaineers history and a 1935
+Mountaineer reprint of George James's own 1885 account); `wa_mount_rainier_fuhrer_finger` (fa
+matches Molenaar's 1956 route summary and SummitPost); `wa_mount_rainier_fuhrer_thumb` (fa
+matches SummitPost; single-sourced, not contradicted); `wa_mount_rainier_gibraltar_ledges` (fa
+is the mountain's well-documented 1870 FA); `wa_mount_rainier_ingraham_direct` (fa correctly
+states the route's own first ascensionist is unknown while citing the mountain's 1870 FA);
+`wa_mount_rainier_kautz_glacier` (fa party matches sources; the stored text doesn't commit to an
+exact date, so it doesn't collide with sources that disagree with each other — July 28 vs. June
+26-28, 1920). `wa_mount_rainier_liberty_ridge` — clean: its "Jim Borrow" was already confirmed
+in a past batch as an accepted alternate name for Will H. Borrow Jr.; its `alpine_grade` 'IV'
+(sources describe the route as commitment "Grade V") was already flagged for a human with a
+guidebook in a past batch and is unchanged; its 14,112 ft high point is the already-adjudicated
+Liberty Cap figure for this route, not re-litigated.
+
+WebSearch only; WebFetch to publications.americanalpineclub.org and nps.gov was blocked by this
+session's network allowlist (same signature as prior runs). Next batch continues id-ascending
+from `wa_mount_rainier_liberty_ridge` (pass 9).

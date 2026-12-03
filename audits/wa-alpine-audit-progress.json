@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_mount_rainier_edmunds_headwall",
+  "last_processed_id": "wa_mount_rainier_liberty_ridge",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "1 confirmed error fixed this batch (a regression, not a new find), 1 flagged for human review, 6 verified clean. Fixed: wa_mount_rainier_curtis_ridge's high_point_ft had reverted to 13800, the exact pre-fix value this audit corrected to 14406 in batch 433 (2026-10-23) and confirmed still correct in batch 524 (2026-11-12) -- re-applied the same fix (audits/sql/2026-12-03-batch-607.sql); its own summit waypoint (elevFt 14406) never changed and still contradicted the stale high_point_ft. Flagged: that same row's data_quality.gaps still claims 'No public GPS track found for this route' but the row now carries a 611-point gpx track plausibly located in the right place (White River/Winthrop Glacier/Curtis Ridge quadrant, not the ~40-mile-off North Bend track batch 85 once cleared) -- the gaps text is stale against the row's own data, but whether the new track is real/usable needs a human look, not a guess; also noted but not re-fixed: dist_km (29.77) matches the old doubled value batch 85 corrected to 13.7, but the itinerary has since been rewritten as a 3-day loop (6.5+5+5.5 mi) that doesn't cleanly re-derive the old one-way figure, so no replacement number was guessed. 6 verified clean: wa_mount_pilchuck_east_ridge and wa_mount_pilchuck_standard_route (no new issues; the area's still-unresolved elevation figure, already flagged in batches 2/84/85, is unchanged and not re-flagged); wa_mount_price_hester_lake_route (Alpine Lakes Wilderness self-issue permit window, May 15-Oct 31, confirmed current against MBS-NF's own wilderness page); wa_mount_pugh_pika_slab (its pre-existing fa/beta first-ascent contradiction from batch 433 persists unresolved but is not a new finding); wa_mount_rainier_disappointment_cleaver (high_point_ft 14410 is internally consistent with its own summit waypoint -- part of the already-adjudicated 14406-vs-14410 dispute this audit does not re-litigate, not an error); wa_mount_rainier_edmunds_headwall (1957 FA party and 14112 ft Liberty Cap high point both already-confirmed in batch 434, unchanged); wa_mount_rainier_east_success_couloir (FA Senner/Walstrom, July 17 1960, matches Mountain Project; the route remains almost entirely unenriched beyond that, a completeness gap out of this audit's scope). WebSearch only; no WebFetch attempts this batch. Next batch continues id-ascending from wa_mount_rainier_edmunds_headwall (pass 9).",
+  "pass_note": "2 confirmed errors fixed (both affecting multiple rows), 0 flagged as new, 8 clean/already-adjudicated. Fixed: (1) 7 of the 8 routes checked (all but Liberty Ridge, which already had it) shared an identical permit sentence saying a wilderness permit is needed only for 'overnight high camps' -- NPS's own climbing page (nps.gov/mora/planyourvisit/climbing.htm) states a Wilderness Permit is required 'even if you are not camping, or single pushing'; reworded to match, using Liberty Ridge's own already-correct wording as the template (audits/sql/2026-12-03-batch-608.sql). This boilerplate sentence likely appears on other WA Rainier routes not yet reached this pass -- flagged in the log for a future batch or a human sweep rather than hand-fixed outside today's batch. (2) wa_mount_rainier_kautz_headwall's fa misspelled 'Patrik Callis' -- every source found (AAC's 1964 report naming the climb, an MSU Exponent profile, outsidebozeman.com) spells it Patrick/Pat; corrected, rest of the fa (Dan Davis, Don Gordon, July 8, 1963) left as-is, matching the AAC report. Clean/already-adjudicated (8): wa_mount_rainier_emmons_glacier (fa matches the 1956 Mountaineers history and 1935 Mountaineer reprint of George James's own 1885 account); wa_mount_rainier_fuhrer_finger (fa matches Molenaar's 1956 summary and SummitPost); wa_mount_rainier_fuhrer_thumb (fa matches SummitPost, single-sourced but not contradicted); wa_mount_rainier_gibraltar_ledges (fa is the mountain's well-documented 1870 FA, correct); wa_mount_rainier_ingraham_direct (fa correctly states the route's own first ascensionist is unknown while citing the mountain's 1870 FA); wa_mount_rainier_kautz_glacier (fa party matches sources; stored text doesn't commit to an exact date, so it doesn't collide with sources that disagree with each other on day -- July 28 vs June 26-28, 1920); wa_mount_rainier_kautz_headwall (FA date/other names, approach, hazards unchanged beyond the one fix above); wa_mount_rainier_liberty_ridge (fa 'Jim Borrow' already confirmed correct in a past batch as an accepted alternate for Will H. Borrow Jr.; alpine_grade 'IV' vs sources' 'Grade V' already flagged for a human with a guidebook in a past batch, unchanged, not re-flagged; 14112 ft high point is the already-adjudicated Liberty Cap figure, not re-litigated). WebSearch only; WebFetch to publications.americanalpineclub.org and nps.gov was blocked by this session's network allowlist (same signature as prior runs). Next batch continues id-ascending from wa_mount_rainier_liberty_ridge (pass 9).",
   "batches": [
     {
       "batch_number": 1,
@@ -12103,6 +12103,26 @@
       "clean": 6,
       "sql_file": "audits/sql/2026-12-03-batch-607.sql",
       "note": "Fixed a regression: wa_mount_rainier_curtis_ridge's high_point_ft had reverted to the 13800 value this audit already corrected in batch 433 and confirmed in batch 524. Flagged (not fixed): that row's data_quality.gaps claims no GPS track exists, but it now carries a plausible 611-point track -- stale text, not re-written without a human check; dist_km also looks like it reverted to the old doubled value but the itinerary has changed shape since, so no replacement number was guessed."
+    },
+    {
+      "batch_number": 608,
+      "date": "2026-12-03",
+      "pass": 9,
+      "route_ids": [
+        "wa_mount_rainier_emmons_glacier",
+        "wa_mount_rainier_fuhrer_finger",
+        "wa_mount_rainier_fuhrer_thumb",
+        "wa_mount_rainier_gibraltar_ledges",
+        "wa_mount_rainier_ingraham_direct",
+        "wa_mount_rainier_kautz_glacier",
+        "wa_mount_rainier_kautz_headwall",
+        "wa_mount_rainier_liberty_ridge"
+      ],
+      "confirmed_errors_fixed": 2,
+      "flagged_for_human_review": 0,
+      "clean": 1,
+      "sql_file": "audits/sql/2026-12-03-batch-608.sql",
+      "note": "Fixed a stale permit sentence shared by 7 of 8 routes (understated when a wilderness permit is required per NPS's own climbing page) and a misspelled FA name on Kautz Headwall ('Patrik' -> 'Patrick' Callis). Liberty Ridge already had the correct permit wording and its FA/alpine_grade issues were already adjudicated/flagged in past batches."
     }
   ],
   "outage_runs": [
