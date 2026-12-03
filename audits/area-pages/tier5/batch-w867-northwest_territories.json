@@ -1,0 +1,85 @@
+{
+ "nt_staircase_wall_bouldering": {
+  "_expect": {
+   "name": "Staircase Wall Bouldering",
+   "region": "Northwest Territories"
+  },
+  "blurb": "Staircase Wall Bouldering is a bouldering spot near Yellowknife. It has nine problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122755345/staircase-wall-bouldering",
+    "https://www.mountainproject.com/area/122755009/the-hidden-valley"
+   ]
+  }
+ },
+ "nt_the_dominoes": {
+  "_expect": {
+   "name": "The Dominoes",
+   "region": "Northwest Territories"
+  },
+  "blurb": "The Dominoes is a bouldering spot near Yellowknife. It has eight problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122755318/the-dominoes",
+    "https://www.mountainproject.com/area/122755009/the-hidden-valley"
+   ]
+  }
+ },
+ "nt_gilligan_s_island": {
+  "_expect": {
+   "name": "Gilligan's Island",
+   "region": "Northwest Territories"
+  },
+  "blurb": "Gilligan's Island is a bouldering spot near Yellowknife. It has seven problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122755087/gilligans-island",
+    "https://www.mountainproject.com/area/122755009/the-hidden-valley"
+   ]
+  }
+ },
+ "nt_trail_s_end": {
+  "_expect": {
+   "name": "Trail's End",
+   "region": "Northwest Territories"
+  },
+  "blurb": "Trail's End is a bouldering spot near Yellowknife. Its problems are graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122756543/trails-end",
+    "https://www.mountainproject.com/area/122755055/maintrad-wall"
+   ]
+  }
+ },
+ "nt_the_east_side": {
+  "_expect": {
+   "name": "The East Side",
+   "region": "Northwest Territories"
+  },
+  "blurb": "The East Side is a bouldering spot near Yellowknife. It has seven problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122996384/the-east-side",
+    "https://www.mountainproject.com/area/122996363/parking-lot-boulders"
+   ]
+  }
+ },
+ "nt_downtown_sliding_hill": {
+  "_expect": {
+   "name": "Downtown Sliding Hill",
+   "region": "Northwest Territories"
+  },
+  "blurb": "Downtown Sliding Hill is a bouldering spot near Yellowknife. It has seven problems, all graded V0.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123022596/downtown-sliding-hill",
+    "https://www.mountainproject.com/area/117621563/yellowknife"
+   ]
+  }
+ },
+ "_skipped": {
+  "nt_right_across_the_road": "count and grade range would rest on a placeholder 'Unknown' entry",
+  "nt_the_bookshelf": "list mixes trad routes with boulder problems"
+ },
+ "_conflicts": {}
+}

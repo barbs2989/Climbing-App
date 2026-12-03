@@ -1,0 +1,12 @@
+{
+  "nt_can_opener_boulder": {
+    "_expect": {"name": "Can Opener Boulder", "region": "Northwest Territories"},
+    "blurb": "Can Opener Boulder is a bouldering spot near Yellowknife. It has six problems, all graded V0.",
+    "review": {"sources": ["https://www.mountainproject.com/area/122984847/can-opener-boulder", "https://www.mountainproject.com/area/122984821/tin-can-hill"]}
+  },
+  "_skipped": {
+    "nt_short_wall": "all six listed climbs are placeholder 'Unknown' entries, so count and grade range rest on placeholders",
+    "nt_main_wall_2": "grade range includes a placeholder 'Unknown' 5.11c entry",
+    "nt_main_wall": "grade range includes a placeholder 'Unknown' 5.12d entry (School Draw main wall)"
+  }
+}
