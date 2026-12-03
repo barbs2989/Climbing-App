@@ -25,6 +25,14 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Conditions accuracy round 6** (owner-planned 2026-12-02): every Conditions card was audited, 3 routes each across the 11 kinds. Fixes:
+  - A BC or Alberta crag's hours no longer read an hour early on a device with old time-zone rules.
+  - Wind, wind chill, new-snow and freezing-level flags say "the map point" where a route stores no height.
+  - Waterfall ice counts today's snow.
+  - "Past week" means seven days.
+  - An all-snow day raises no "chance of rain" flag.
+
+  The summit-height wind was checked against Colorado station observations and does not overshoot them. Seven rule questions and four data findings are listed in [conditions.md](docs/features/conditions.md) §7.
 - **The route name block has room around it on a phone** (owner, 2026-12-02: "the header for routes is too far bottom left"): the tags, place, name and pitches line sat 14px from the cover's left edge and 14px above the stats strip; they now sit 16px in and 24px clear, and ← Back sits 12px in. `RouteDetail.jsx`; the website layout is unchanged.
 - **★ Top Contributor needs 10 points** (owner, 2026-12-02 grilling): the pill on an area's TOP CONTRIBUTORS card and the profile badge now need first place, a second contributor, AND at least 10 points (one approved new climb, or photos of two routes). Before, 2 points against 1 made someone an area's Top Contributor. Scoring is unchanged. `supabase/migrations/0558_top_contributor_needs_ten_points.sql`, `src/components/TopContributors.tsx`; see [ranks.md](docs/features/ranks.md).
 - **Drawing a crag's approach no longer requires having walked it** (owner, 2026-12-02): on the *Draw* tab of *Add the trail to the crag* (and a line handed over from the desktop drawing tool) the walked date and the *I've walked this trail myself* box are gone and not required; the line is still filed as *Traced on the map* and reviewed. A recorded/pasted track still asks both. `lib/GpsSubmissionModal.jsx`; see `docs/features/route-page.md`.
