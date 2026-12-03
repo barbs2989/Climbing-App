@@ -25,19 +25,6 @@
       ]
     }
   },
-  "nv_recon_wall": {
-    "_expect": {
-      "name": "Recon Wall",
-      "region": "Nevada"
-    },
-    "blurb": "Recon Wall is a crag in Hercules Gap, near Ely in eastern Nevada. It has nine roped routes, graded from 5.4 to 5.9.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/201667523/recon-wall",
-        "https://www.mountainproject.com/area/106520004/hercules-gap"
-      ]
-    }
-  },
   "nv_south_breezeway_dome": {
     "_expect": {
       "name": "South Breezeway Dome",
@@ -48,19 +35,6 @@
       "sources": [
         "https://www.mountainproject.com/area/111125241/south-breezeway-dome",
         "https://www.mountainproject.com/area/111070485/the-moon-aka-knob-hill"
-      ]
-    }
-  },
-  "nv_the_shield": {
-    "_expect": {
-      "name": "The Shield",
-      "region": "Nevada"
-    },
-    "blurb": "The Shield is a northwest-facing limestone crag in Hercules Gap, near Ely in eastern Nevada. It has nine roped routes, graded from 5.9 to 5.13.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/201667821/the-shield",
-        "https://www.mountainproject.com/area/106520004/hercules-gap"
       ]
     }
   },
@@ -103,6 +77,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "nv_recon_wall": "under Hercules Gap, whose access runs on a memorandum/stewardship arrangement",
+    "nv_the_shield": "under Hercules Gap, whose access runs on a memorandum/stewardship arrangement"
+  },
   "_conflicts": {}
 }

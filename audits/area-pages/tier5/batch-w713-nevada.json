@@ -1,22 +1,49 @@
 {
- "nv_contra_canyon_towers": {"_expect":{"name":"Contra Canyon Towers","region":"Nevada"},
-  "blurb":"Contra Canyon Towers is a south-facing crag in Contra Canyon, north of Reno near Pyramid Lake. It has six roped routes graded from 5.8 to 5.12.",
-  "aspect":"S",
-  "review":{"sources":["https://www.mountainproject.com/v/106309032","https://www.mountainproject.com/area/106302538/contra-canyon"]}},
- "nv_raven_haven": {"_expect":{"name":"Raven Haven","region":"Nevada"},
-  "blurb":"Raven Haven is a south-facing crag on Lone Mountain in western Nevada. It has six roped routes graded from 5.6 to 5.11.",
-  "review":{"sources":["https://www.mountainproject.com/area/110418501","https://www.mountainproject.com/area/110236336/lone-mountain"]}},
- "nv_mustang_wall": {"_expect":{"name":"Mustang Wall","region":"Nevada"},
-  "blurb":"Mustang Wall is a crag in Black Velvet Canyon at Red Rocks, near Las Vegas. It has six roped routes graded from 5.10 to 5.12.",
-  "review":{"sources":["https://www.mountainproject.com/area/114107836/mustang-wall","https://www.redrocksguidebook.com/forum/viewtopic.php?p=27"]}},
- "nv_silly_patch_boulders": {"_expect":{"name":"Silly Patch Boulders","region":"Nevada"},
-  "blurb":"Silly Patch Boulders is a bouldering spot at Red Rocks, near Las Vegas. It has six problems graded from V0 to V3, and the walk in takes about 40 minutes.",
-  "review":{"sources":["https://www.mountainproject.com/area/111554910/silly-patch-boulders","https://www.mountainproject.com/area/121926633/beehive-knoll-area"]}},
- "_skipped": {
-  "nv_galena_high_boulders":"Access Issue box on its page asks climbers not to disrupt suburbia (residential neighbours)",
-  "nv_grindhouse_the":"no page found; Sandstone Quarry and Parking Lot Area pages do not list a Grindhouse sub-area",
-  "nv_ice_cubes_the":"its page carries a construction-zone access restriction",
-  "nv_south_face":"no page found tying a South Face to Ballbuster Rock; unsure identity"
- },
- "_conflicts": {}
+  "nv_raven_haven": {
+    "_expect": {
+      "name": "Raven Haven",
+      "region": "Nevada"
+    },
+    "blurb": "Raven Haven is a south-facing crag on Lone Mountain in western Nevada. It has six roped routes graded from 5.6 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110418501",
+        "https://www.mountainproject.com/area/110236336/lone-mountain"
+      ]
+    }
+  },
+  "nv_mustang_wall": {
+    "_expect": {
+      "name": "Mustang Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Mustang Wall is a crag in Black Velvet Canyon at Red Rocks, near Las Vegas. It has six roped routes graded from 5.10 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114107836/mustang-wall",
+        "https://www.redrocksguidebook.com/forum/viewtopic.php?p=27"
+      ]
+    }
+  },
+  "nv_silly_patch_boulders": {
+    "_expect": {
+      "name": "Silly Patch Boulders",
+      "region": "Nevada"
+    },
+    "blurb": "Silly Patch Boulders is a bouldering spot at Red Rocks, near Las Vegas. It has six problems graded from V0 to V3, and the walk in takes about 40 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111554910/silly-patch-boulders",
+        "https://www.mountainproject.com/area/121926633/beehive-knoll-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_galena_high_boulders": "Access Issue box on its page asks climbers not to disrupt suburbia (residential neighbours)",
+    "nv_grindhouse_the": "no page found; Sandstone Quarry and Parking Lot Area pages do not list a Grindhouse sub-area",
+    "nv_ice_cubes_the": "its page carries a construction-zone access restriction",
+    "nv_south_face": "no page found tying a South Face to Ballbuster Rock; unsure identity",
+    "nv_contra_canyon_towers": "Contra Canyon near Pyramid Lake; possible tribal land"
+  },
+  "_conflicts": {}
 }
