@@ -1,0 +1,36 @@
+{
+ "nm_slot_the": {
+  "_expect": {"name": "Slot, The", "region": "New Mexico"},
+  "blurb": "The Slot is a crag in La Cueva Canyon, near Albuquerque. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106520023/the-slot", "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"]}
+ },
+ "nm_tridents": {
+  "_expect": {"name": "Tridents", "region": "New Mexico"},
+  "blurb": "Tridents is a crag in La Cueva Canyon, near Albuquerque. Its roped routes are graded from 5.2 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107717605/tridents", "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"]}
+ },
+ "nm_gemstone_east": {
+  "_expect": {"name": "Gemstone East", "region": "New Mexico"},
+  "blurb": "Gemstone East is a north-facing crag in La Cueva Canyon, near Albuquerque. Its roped routes are graded from 5.7 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105957913/gemstone-east", "https://www.mountainproject.com/area/105933793/la-cueva-canyon-lower"]}
+ },
+ "nm_mixed_arete_area": {
+  "_expect": {"name": "Mixed Arete Area", "region": "New Mexico"},
+  "blurb": "Mixed Arete Area is a bouldering spot near Albuquerque. It has seven problems graded from V4 to V12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202497469/mixed-arete-area", "https://www.mountainproject.com/area/202497445/the-tram"]}
+ },
+ "_skipped": {
+  "nm_windward_wall": "Approach and exit run via the Crest Spur Trail / La Luz from the crest (Nova Canyon sits at the Crest Spur junction): crest access",
+  "nm_pino_wall": "Sits on the crest ridge, reached via the upper tram terminal and crest trail, rappel-in: crest access",
+  "nm_hidden_wall": "Approach is measured from the crest (35-45 min to the saddle): crest access",
+  "nm_watchtower": "Parks at the last hairpin before the Crest and walks the North Crest Trail: crest access",
+  "nm_southern_end": "Reached via Nova Canyon / The Final Frontier, which sits at the Crest Spur/La Luz junction: crest access",
+  "nm_andy_boy_wall": "Page directs access from the Crest Spur Trail at the base of the stairs: crest access (page lists 5 vs input 7)",
+  "nm_sentinel_the": "Page says park in the upper Sandia Crest lot: crest access",
+  "nm_tv_station_the": "Page approach starts at the pull-out before the Crest parking lot and joins the Crest Trail: crest access",
+  "nm_santa_maria": "Approach uses the Tombstone access trail from the crest (Pinnacle Valley, North Crest Trail): crest access",
+  "nm_estrellita": "Page says start at the La Luz trailhead at the south end of the Sandia Crest parking area: crest access",
+  "nm_techweeny_buttress": "Page says start from the crest parking lot down the La Luz: crest access",
+  "nm_el_tecolote": "Approach is via the Muralla Grande trail from the crest; page count 3 vs input 5: crest access"
+ }
+}
