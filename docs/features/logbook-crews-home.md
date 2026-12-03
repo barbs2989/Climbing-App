@@ -97,6 +97,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   off (`research-data/list-pages-2026-11-26/bulgers-reconciled.json`). `audit:list-pages` measures whether each list climb's route
   page is full.
   `Challenges` (`src/components/Challenges.tsx`) has three parts: personal challenges, curated lists, badges.
+  On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.card` / `C.surface` row by row (owner, 2026-12-02).
   **Personal challenges count THIS CALENDAR YEAR** (owner 2026-11-23: *Your challenges · 2026*, starting again on January 1; the
   badges count all time). Every count comes from ONE helper, `challengeStats(logs, routeById, {year})` over `challengeKeys(log, route)`
   in core, which `useBadges` also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier.
