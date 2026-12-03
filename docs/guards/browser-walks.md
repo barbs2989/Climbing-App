@@ -1397,7 +1397,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **BEHAVIOURAL, NOT VISUAL, and the first draft was wrong in the direction that matters.**
     "A sibling row where exactly one control has a different background" also describes a
     **primary action button**: that draft reported `[Accept | Decline]`,
-    `[Edit profile | Settings]` and `[Share profile | View public profile]` as tab bars with an
+    `[Edit profile | Settings]` and `[Edit profile | Preview | Settings]` (once `[Share profile | View public profile]`) as tab bars with an
     unannounced selection. None has a selected state to announce, and a guard that flags correct
     work is one people learn to ignore. The shape is identified by **doing** it — click a
     control, then look at its **siblings**: siblings also changed → a tab bar, wants
