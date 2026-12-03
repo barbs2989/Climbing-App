@@ -934,6 +934,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     else's route is a defect that *"a row exists"* cannot see. `check:message-delivery` proves a DM
     renders in the recipient's inbox and never touches the share control, so this asserts the
     **write** and leaves the render to that guard rather than covering it twice.
+  - **`?zr=1` opens a SEED route the app itself no longer lists (2026-12-03).** #4089 removed the
+    seeded examples, so in a database build `ROUTES` is `[]` and `openRoute(ROUTES[0])` opened
+    nothing: every walk that needs a route page went red together from 2026-11-29 (`check:axe` on all
+    14 route screens, `check:selected-state`, `check:a11y-badges`, `check:pinned-dismiss`,
+    `check:outage`), with the app correct. The seed list is still in the source for the build with
+    no database, so `routeDetailTransform()` now also rewrites `ClimbMatchCore.jsx`
+    (`exposeWalkSeedRoutes`) to hand that list to the walks as `window.__WALK_SEED_ROUTES`, and the
+    opener reads it through `__walkRoutes()` when the app's own list is empty. The app's `ROUTES`
+    is left as it ships, so no list, count or search gains a seed climb. Payloads that were
+    deliberately made to SKIP after #4089 (`invitePrompt`, `listShareFor`, `quickLogFor`) still
+    skip: only the route opener and the two log-report openers use the fallback. The three
+    hand-run configs that rewrite the core file themselves (`camping-expand`, `derived-trailhead`,
+    `journey`) are unchanged; the first two still look for `const ROUTES=[`, an anchor #4089 removed.
   - **THE ROUTE PAGE IS REACHED WITH THE SHARED `?zr=1` OPENER, never by driving the browse
     navigation.** `scripts/journey.config.mjs` gained `buildOpener` for this, and
     `routeDetailTransform` with it because `check:overlay-discovery` requires every config calling
