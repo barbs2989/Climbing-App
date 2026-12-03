@@ -111,6 +111,7 @@ Earlier: #2406 — graded wet-rock caps (`WET_BANDS`) and a faster `DRY_RATE`, f
 - No forecast is saved for offline use (owner, 2026-10-21): offline, every forecast surface says it could not load. Past ~day 11, and for freezing level/UV/low cloud past day 4, the series is the default model (GFS in the US), which swings more.
 - `DRY_HOURS` is published guidance and was left unchanged in #2406; the best fit wanted night to dry faster than day and was not adopted (PR text).
 - No alpine go/no-go standard exists, so alpine is flags only by owner decision (2026-10-07).
+- **Aid has no Conditions tab yet.** The owner decided on 2026-12-02 which card it gets: `aidCard` / `isBigWallAid` in `lib/alpineConditions.js`. A big wall gets the alpine-rock flags (`condKind` gives `alpinerock`): a commitment grade of IV or more, 8+ pitches, or a route on a peak. Every other aid route gets the crag score. Measured on the 603 catalog aid routes: 40 big walls, 563 crag. The route-tab redesign's tab PR wires it into `RouteDetail.jsx`'s tab sets; until then nothing reads it.
 - No published fog/whiteout standard for model visibility in mountains; the card never says "whiteout" (PR #2352).
 - Gauges may be on another stream; no wadeability verdict is given (`lib/streams.js`).
 - #2406 notes a full local build was killed for low memory; CI was the full run.
