@@ -43,6 +43,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const FILE = path.join(ROOT, "RouteDetail.jsx");
 const LOGIC = path.join(ROOT, "lib", "alpineConditions.js");
+const ICEKIND = path.join(ROOT, "lib", "iceKind.js");
 const CARD = path.join(ROOT, "lib", "AlpineConditionsCard.jsx");
 const AVY = path.join(ROOT, "lib", "avalanche.js");
 const SNOTEL = path.join(ROOT, "lib", "snotel.js");
@@ -65,8 +66,9 @@ const CASES = [
   { name: "3. a start is counted back from a Planner floor", file: LOGIC,
     find: "if (L && !L.floor && L.up != null) {", repl: "if (L && L.up != null) {",
     expect: "fail", expectText: "only a FLOOR gives NO start" },
-  { name: "4. roadside waterfall ice is read as alpine ice", file: LOGIC,
-    find: "if (d === \"ice\") return (/\\bAI\\s*\\d/i.test(g) || snowInGrade || isPeak(route) || mountainIce) ? \"alpineice\" : \"waterfall\";", repl: "if (d === \"ice\") return \"alpineice\";",
+  /* The ice/mixed kinds moved to lib/iceKind.js (2026-12-02), which condKind and the route page's layout both read. */
+  { name: "4. roadside waterfall ice is read as alpine ice", file: ICEKIND,
+    find: "if (d === \"ice\") return (/\\bAI\\s*\\d/i.test(g) || snowInGrade || onPeak(route) || mountainIce || long) ? \"alpineice\" : \"waterfall\";", repl: "if (d === \"ice\") return \"alpineice\";",
     expect: "fail", expectText: "roadside WI4 on a crag is WATERFALL ice" },
   { name: "5. the thunder deadline ignores noon", file: LOGIC,
     find: "const noon = noonOf(fc, day), off = Math.min(noon, thunder.at);", repl: "const noon = noonOf(fc, day), off = thunder.at;",
@@ -144,7 +146,7 @@ const CASES = [
     expect: "fail", expectText: "says the split is ASSUMED" },
 ];
 
-const SNAP = new Map([FILE, LOGIC, CARD, AVY, SNOTEL, CORE, FORECAST, SHARED, FCBOX, AVYSEC, SEASON].map((f) => [f, fs.readFileSync(f, "utf8")]));
+const SNAP = new Map([FILE, LOGIC, ICEKIND, CARD, AVY, SNOTEL, CORE, FORECAST, SHARED, FCBOX, AVYSEC, SEASON].map((f) => [f, fs.readFileSync(f, "utf8")]));
 const restoreAll = () => { for (const pair of SNAP) fs.writeFileSync(pair[0], pair[1]); };
 const treeOk = () => [...SNAP].every((pair) => sum(fs.readFileSync(pair[0], "utf8")) === sum(pair[1]));
 let bad = 0;

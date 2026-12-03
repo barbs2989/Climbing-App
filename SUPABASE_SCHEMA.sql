@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 93 tables, 939 columns, 524 keyed/checked constraints (167 foreign keys), 266 RLS policies.
+-- Counts: 94 tables, 943 columns, 527 keyed/checked constraints (169 foreign keys), 270 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -31,6 +31,8 @@
 -- climb_logs (climb_logs_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE SET NULL
 -- climb_logs (climb_logs_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- climber_resumes (climber_resumes_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- comment_likes (comment_likes_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
+-- comment_likes (comment_likes_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- comment_reactions (comment_reactions_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
 -- comment_reactions (comment_reactions_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- comments (comments_parent_id_fkey): FOREIGN KEY (parent_id) REFERENCES comments(id) ON DELETE CASCADE
@@ -348,6 +350,7 @@ CREATE TABLE public.areas (
   walkin_gpx jsonb,
   walkin_kind text,
   walkin_submission_id uuid,
+  is_grouping boolean NOT NULL DEFAULT false,
   CONSTRAINT areas_pkey PRIMARY KEY (id),
   CONSTRAINT areas_approach_len CHECK (((approach IS NULL) OR ((char_length(approach) >= 1) AND (char_length(approach) <= 600)))),
   CONSTRAINT areas_approach_min_range CHECK (((approach_min IS NULL) OR ((approach_min >= 0) AND (approach_min <= 600)))),
@@ -521,6 +524,24 @@ CREATE POLICY "resume owner or public read" ON public.climber_resumes AS PERMISS
    FROM profiles p
   WHERE ((p.id = climber_resumes.user_id) AND p.resume_public)))));
 CREATE POLICY "resume owner update" ON public.climber_resumes AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+
+CREATE TABLE public.comment_likes (
+  comment_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT comment_likes_pkey PRIMARY KEY (comment_id, user_id),
+  CONSTRAINT comment_likes_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
+  CONSTRAINT comment_likes_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.comment_likes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "comment likes delete own" ON public.comment_likes AS PERMISSIVE FOR DELETE TO public USING ((auth.uid() = user_id));
+CREATE POLICY "comment likes insert own" ON public.comment_likes AS PERMISSIVE FOR INSERT TO public WITH CHECK (((auth.uid() = user_id) AND (EXISTS ( SELECT 1
+   FROM comments c
+  WHERE ((c.id = comment_likes.comment_id) AND (NOT profile_owner_blocked_me(c.user_id)))))));
+CREATE POLICY "comment likes read where the comment is" ON public.comment_likes AS PERMISSIVE FOR SELECT TO public USING ((EXISTS ( SELECT 1
+   FROM comments c
+  WHERE (c.id = comment_likes.comment_id))));
+CREATE POLICY "restricted accounts cannot post" ON public.comment_likes AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.comment_reactions (
   comment_id uuid NOT NULL,
@@ -992,6 +1013,7 @@ CREATE TABLE public.crews (
   meet_lat double precision,
   meet_lng double precision,
   open_note text,
+  date_auto boolean NOT NULL DEFAULT false,
   CONSTRAINT crews_pkey PRIMARY KEY (id),
   CONSTRAINT crews_area_needs_discipline CHECK (((area_id IS NULL) OR (discipline IS NOT NULL))),
   CONSTRAINT crews_discipline_values CHECK (((discipline IS NULL) OR (discipline = ANY (ARRAY['sport'::text, 'trad'::text, 'toprope'::text, 'aid'::text, 'bouldering'::text, 'scrambling'::text, 'hiking'::text, 'alpine'::text, 'mountaineering'::text, 'ice'::text, 'mixed'::text])))),
