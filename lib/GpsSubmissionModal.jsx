@@ -137,12 +137,17 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
       return
     }
 
-    if (!climbDate) {
+    // A line TRACED on the map asks nobody to have walked it (owner, 2026-12-02: "for drawing the
+    // approach, i don't think we need to have them be required to have walked it"). Someone who knows
+    // the way from a map, a guidebook or a friend can draw it; review still checks the line, and it is
+    // filed as "Traced on the map", never as a recording. A RECORDED track still asks for the day and
+    // the "walked it myself" box, because a recording is a claim to have been there.
+    if (!drawing && !climbDate) {
       setError(crag ? 'Please select when you last walked it' : 'Please select the climb date')
       return
     }
 
-    if (!confirmations.climbed) {
+    if (!drawing && !confirmations.climbed) {
       setError(crag ? 'Please confirm you have walked this trail yourself' : 'Please confirm you personally climbed this route')
       return
     }
@@ -202,7 +207,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
           climberName: climbName || undefined,
           // A traced line is said to be one, so a reviewer never reads it as a recording.
           deviceType: drawing ? 'Traced on the map' : deviceType,
-          climbDate,
+          climbDate: drawing ? undefined : climbDate,
           notes: notes || undefined
         })
       })
@@ -399,15 +404,17 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
           </div>
         )}
 
-        <div style={{ ...S.section, marginTop: 18 }}>{crag ? 'WHEN YOU WALKED IT' : 'WHEN YOU CLIMBED IT'}</div>
-        <input aria-label={crag ? 'Date you last walked it' : 'Climb date'}
-          type="date"
-          value={climbDate}
-          onChange={(e) => setClimbDate(e.target.value)}
-          style={{ ...S.field, colorScheme: 'dark', marginBottom: 10 }}
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-          {check(confirmations.climbed, crag ? "I've walked this trail myself" : 'I personally climbed this exact route', (v) => setConfirmations({ ...confirmations, climbed: v }))}
+        {!drawing && <>
+          <div style={{ ...S.section, marginTop: 18 }}>{crag ? 'WHEN YOU WALKED IT' : 'WHEN YOU CLIMBED IT'}</div>
+          <input aria-label={crag ? 'Date you last walked it' : 'Climb date'}
+            type="date"
+            value={climbDate}
+            onChange={(e) => setClimbDate(e.target.value)}
+            style={{ ...S.field, colorScheme: 'dark', marginBottom: 10 }}
+          />
+        </>}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: drawing ? 18 : 0 }}>
+          {!drawing && check(confirmations.climbed, crag ? "I've walked this trail myself" : 'I personally climbed this exact route', (v) => setConfirmations({ ...confirmations, climbed: v }))}
           {check(confirmations.isRoute, crag ? 'This is the walk in from parking, not the climb' : 'This is the climbing route, not the approach', (v) => setConfirmations({ ...confirmations, isRoute: v }))}
         </div>
 

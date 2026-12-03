@@ -128,7 +128,7 @@ export default function SummitBriefing({ area, routes, uElev, uDistMi, C }: Summ
   if (!rows || !rows.length) return null;
   const lbl = { fontSize: 11, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.5 };
   return (
-    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "13px 15px", marginBottom: 14 }}>
+    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", marginBottom: 14 }}>
       <CardHead C={C} style={{ marginBottom: 10 }}>ACROSS EVERY ROUTE HERE</CardHead>
       {rows.map(([label, value, note]) => (
         <div key={label} style={{ marginBottom: 10 }}>

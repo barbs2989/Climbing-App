@@ -1,0 +1,300 @@
+
+wa_mcgregor_mountain_scramble beta
+  - From there a talus slope leads to the base of the summit
+  + From there a talus slope rises to the foot of the summit
+
+wa_mcgregor_mountain_scramble access.permit
+  - a single-party site for up to 12 people/stock
+  + a site for a single party of up to 12 people/stock
+
+wa_mcmillan_spire_west_southwest_ridge access.closures
+  - self-issue permits are available outside the station or via email in the off-season
+  + permits can be self-issued outside the station, or by email, in the off-season
+
+wa_mcmillan_spire_west_west_ridge beta
+  - pick a line to the base of the ridge
+  + find a route up to the foot of the ridge
+
+wa_mcmillan_spire_west_west_ridge waypoints[5].directions
+  - granite slabs, trending slightly downhill, to the outlet of the glacial lake
+  + granite slabs that trend slightly downhill toward the outlet of the glacial lake
+
+wa_mcmillan_spire_west_west_ridge pro_tips[3]
+  - use the unmarked trail on the east side of Goodell Creek across from the Visitor Center sign
+  + take the unmarked trail on Goodell Creek's east side, opposite the Visitor Center sign
+
+wa_mcmillan_spire_west_west_ridge pitch_detail[1].notes
+  - pick a line to the base of the West Ridge
+  + find a line up to the foot of the West Ridge
+
+wa_mcmillan_spire_west_west_ridge access.passRequired
+  - there are no trailhead or parking fees for trails that begin on National Park Service land
+  + trails that start on National Park Service land carry no trailhead or parking fees
+
+wa_northwest_ridge access.passRequired
+  - there are no trailhead or parking fees for trails that begin on National Park Service land
+  + trails that start on National Park Service land carry no trailhead or parking fees
+
+wa_sharkfin_tower_southeast_ridge access.passRequired
+  - there are no trailhead or parking fees for trails that begin on National Park Service land
+  + trails that start on National Park Service land carry no trailhead or parking fees
+
+wa_mesahchie_peak_west_ridge approach
+  - cross talus to the base of the first obvious gully leading up the southwest/west ridge
+  + cross talus to the foot of the first obvious gully that climbs the southwest/west ridge
+
+wa_mesahchie_peak_west_ridge approach_variants[0].baseFinding
+  - follow the cairns to the base of the small peak between Mesahchie and Katsuk
+  + follow the cairns to the foot of the small peak lying between Mesahchie and Katsuk
+  - cross talus to the first obvious gully leading up the west ridge
+  + cross talus to the first obvious gully that climbs the west ridge
+
+wa_mesahchie_peak_west_ridge climbing_route[1].notes
+  - cross talus to the base of the first obvious gully leading up the southwest/west ridge
+  + cross talus to the foot of the first obvious gully that climbs the southwest/west ridge
+
+wa_mile_high_club approach
+  - pass just above a large flat-topped boulder near the first stand of trees, thread a natural gap through the trees into a second open talus field, cross open heather and more talus, cross a strip of trees near a rocky bluff
+  + go just uphill of a large flat-topped boulder beside the first stand of trees, slip through a natural gap in the trees into a second open talus field, cross open heather and more talus, then get across a strip of trees by a rocky bluff
+GONE wa_mile_high_club descent_text: no copied clause left in the live string
+ALREADY wa_mile_high_club descent_text
+
+wa_mile_high_club pitch_detail[0].notes
+  - Hero climbing up and left on steep jugs leads to a beautiful face and
+  + Hero climbing leads up and left on steep jugs to a beautiful face and
+
+wa_mile_high_club pitch_detail[1].notes
+  - Continue up the featured face to a belay on the crest.
+  + Carry on up the featured face, belaying on the crest.
+
+wa_mile_high_club pitch_detail[3].notes
+  - Step right and climb a clean face to the base of a dihedral.
+  + Move right and follow a clean face to the foot of a dihedral.
+
+wa_mile_high_club pitch_detail[4].notes
+  - Climb the stunning dihedral and exit up and right to an airy belay.
+  + Follow the stunning dihedral, then leave it up and to the right for an airy belay.
+
+wa_mile_high_club pitch_detail[6].notes
+  - A tricky move or two past bolts on a vertical face, then move right across ledges to the final headwall
+  + One or two tricky moves past bolts on a vertical face, after which you go right across ledges to the final headwall
+
+wa_mile_high_club corrections
+  - Mountain Project route page confirms: 'a 60m rope' is sufficient, 'draws and a 60m rope, a couple alpine draws could be nice to cut back on drag.'
+  + A 60m rope is sufficient; bring quickdraws sized for a 60m rope, plus a couple of alpine draws to reduce rope drag.
+GONE wa_mile_high_club rappel_detail[4].station: no copied clause left in the live string
+GONE wa_mile_high_club rappel_detail[7].station: no copied clause left in the live string
+ALREADY wa_mile_high_club rappel_detail
+
+wa_mile_high_club approach_variants[0].notes
+  - pass just above a large flat-topped boulder near the first stand of trees, thread a natural gap through those trees into a second open talus field, cross heather and more talus, cross a strip of trees near a rocky bluff
+  + go just uphill of a large flat-topped boulder beside the first stand of trees, slip through a natural gap in those trees into a second open talus field, cross heather and more talus, then get across a strip of trees by a rocky bluff
+
+wa_mile_high_club approach_variants[0].baseFinding
+  - scramble up and left on rubble-strewn ledges to a lone fir tree
+  + scramble leftward and up over rubble-strewn ledges to reach a lone fir tree
+
+wa_milk_n_honey waypoints[0].directions
+  - follow the bumpy dirt road 3.7 miles to the Stuart Lake Trailhead at its end
+  + stay on the bumpy dirt road for 3.7 miles to the Stuart Lake Trailhead, where it ends
+
+wa_miracle_ramps overview
+  - up the right side of a central buttress on the South Face
+  + along the right-hand part of a central buttress of the South Face
+
+wa_miracle_ramps detailed_rack
+  - Standard single rack to 3"; anchors are two-bolt stainless in-line chain anchors at every belay.
+  + A standard single rack up to 3" is enough; every belay has two-bolt stainless in-line chain anchors.
+
+wa_mix_up_peak_east_face overview
+  - sits one mile south of Cascade Pass on the Skagit–Chelan county line
+  + sits on the Skagit–Chelan county line, one mile south of Cascade Pass
+GONE wa_mix_up_peak_east_face descent_text: no copied clause left in the live string
+ALREADY wa_mix_up_peak_east_face descent_text
+
+wa_mix_up_peak_east_face itinerary.cal
+  - camping is not allowed at Cascade Pass or on Mixup Arm
+  + you cannot camp at Cascade Pass or on Mixup Arm
+GONE wa_mix_up_peak_east_face rappel_detail[0].station: no copied clause left in the live string
+GONE wa_mix_up_peak_east_face rappel_detail[1].notes: no copied clause left in the live string
+GONE wa_mix_up_peak_east_face rappel_detail[2].station: no copied clause left in the live string
+ALREADY wa_mix_up_peak_east_face rappel_detail
+
+wa_mix_up_peak_east_face approach_variants[0].baseFinding
+  - go up through the U-notch on the left and wrap around the back side to reach the V
+  + pass through the U-notch on the left, then curve around behind it to the V
+  - go west about 100 ft down a side gully, then ascend northwest up a wide, loose gully
+  + descend a side gully heading west for about 100 ft, then climb northwest up a wide, loose gully
+
+wa_mojo_rising pitch_detail[2].notes
+  - From the right side of the ledge, climb a short wide crack (5.10a), then cut back left into an alcove with a steep corner crack above a sloping ledge
+  + Starting on the right side of the ledge, go up a short wide crack (5.10a), then cut back left into an alcove holding a steep corner crack over a sloping ledge
+
+wa_mojo_rising pitch_detail[3].notes
+  - The first ascent tension-traversed and lowered out onto Skywalker ledge (5.8 A0)
+  + The first ascent used a tension traverse, lowering out onto Skywalker ledge (5.8 A0)
+
+wa_monte_cristo_peak_scramble bivy[0].capacity
+  - established pockets on the timbered knoll in the middle of the basin
+  + established pockets sit on the timbered knoll at the basin's center
+
+wa_monument_peak_pasayten_scramble overview
+  - Eureka Creek wraps its north, west, and south sides while Monument Creek drains the east side
+  + Eureka Creek curls around it on the north, west, and south, while Monument Creek drains its east side
+
+wa_morning_star_peak_standard waypoints[0].directions
+  - A Northwest Forest Pass is required to park.
+  + Parking requires a Northwest Forest Pass.
+
+wa_morning_star_peak_standard approach
+  - Climb snow-covered slabs to a notch in Morning Star's southeast ridge at about 5,600 ft
+  + Climb snow-covered slabs up to the notch at about 5,600 ft in Morning Star's southeast ridge
+
+wa_morning_star_peak_standard pitch_detail[2].notes
+  - either climb straight up or go around through the trees
+  + you can climb directly up it or detour through the trees
+
+wa_morning_star_peak_standard pitch_detail[3].notes
+  - Climb the slabs east to a notch in Morning Star's southeast ridge at about 5,600 ft
+  + Climb the slabs east up to the notch at about 5,600 ft in Morning Star's southeast ridge
+
+wa_morning_star_peak_standard climbing_route[2].label
+  - Gully and south ridge to the summit (6,020 ft)
+  + Gully, then the south ridge, to reach the summit (6,020 ft)
+
+wa_mount_adams_adams_glacier beta
+  - More an icefall tumbling between two rock ridges than a true face
+  + Less a true face than an icefall that tumbles between two rock ridges
+  - The upper icefall can be passed on either side before a long traverse of the summit plateau to the true summit
+  + Either side of the upper icefall will do, and a long traverse of the summit plateau then leads to the true summit
+
+wa_mount_adams_lava_glacier_headwall beta
+  - The headwall forms a triangle between the North Ridge and the Lava Ridge
+  + A triangle formed by the headwall sits between the North Ridge and the Lava Ridge
+  - is typically done car-to-car in two or more days
+  + is usually completed in two or more days, car to car
+
+wa_mount_adams_lyman_glacier beta
+  - the route is primarily moderate and steep snow and sometimes alpine ice
+  + the route is mostly moderate and steep snow, with some alpine ice at times
+  - Most of the route can be simul-climbed and is protectable with pickets and a running belay
+  + Pickets and a running belay protect the route, most of which can be simul-climbed
+REFUSED wa_mount_adams_lyman_glacier waypoints[1].directions: no string at this path any more
+
+wa_mount_adams_lyman_glacier approach
+  - across lava fields and around or over the toe of Lava Ridge, crossing the toe of the Lava Glacier, to reach the base of the Lyman Glacier at about 8,000 ft
+  + across lava fields, then around or across the toe of Lava Ridge, passing over the toe of the Lava Glacier, to arrive at the foot of the Lyman Glacier at about 8,000 ft
+
+wa_mount_adams_lyman_glacier approach_variants[0].notes
+  - across lava fields, across the toe of the Lava Glacier and around or over the toe of Lava Ridge, to the base of the Lyman Glacier at about 8,000 ft
+  + over lava fields and across the toe of the Lava Glacier, then around or across the toe of Lava Ridge, to the foot of the Lyman Glacier at about 8,000 ft
+
+wa_mount_adams_lyman_glacier approach_variants[0].baseFinding
+  - go around or over the toe of Lava Ridge
+  + pass around or across the toe of Lava Ridge
+
+wa_mount_adams_mazama_glacier_headwall beta
+  - an optional short technical pitch at the very top
+  + a short technical pitch, optional, right at the top
+GONE wa_mount_adams_north_ridge waypoints[3].directions: no copied clause left in the live string
+ALREADY wa_mount_adams_north_ridge waypoints
+
+wa_mount_adams_north_ridge pitch_detail[4].notes
+  - Walk about a mile across the summit plateau to the true summit
+  + Cross the summit plateau on foot, about a mile, to the true summit
+
+wa_mount_adams_south_climb approach_logistics.trailheadDirection
+  - drive Mount Adams Road north to the V intersection with FR-23
+  + head north on Mount Adams Road to its V intersection with FR-23
+
+wa_mount_adams_south_climb bivy[0].permit
+  - A Mt. Adams Climbing Pass is required from 1 May to 30 September for anyone 16 or older going above 7,000 ft, whether or not they intend to summit
+  + From 1 May to 30 September, anyone 16 or older going above 7,000 ft needs a Mt. Adams Climbing Pass, whether or not they intend to summit
+
+wa_mount_ann_scramble waypoints[0].directions
+  - A Northwest Forest Pass is required to park, and overnight parties
+  + Parking requires a Northwest Forest Pass, and overnight parties
+
+wa_mount_ann_scramble waypoints[3].directions
+  - take the boot path southwest and then south along the ridge crest
+  + follow the boot path southwest, then south, along the ridge crest
+
+wa_mount_ann_scramble approach_variants[0].notes
+  - a saddle at 4,900 ft northwest of Lake Ann
+  + a saddle northwest of Lake Ann at 4,900 ft
+
+wa_mount_appleton_standard approach_logistics.trailheadDirection
+  - head west on US 101 about 29 miles to Sol Duc Road, turn left and go 14 miles, passing the hot springs, to the parking lot at the end of the road
+  + take US 101 west for about 29 miles until Sol Duc Road, where you turn left and drive 14 miles past the hot springs to the parking lot where the road ends
+
+wa_mount_arriva_scramble hazards[3]
+  - avalanche paths on the flanks of Ragged Ridge near Easy Pass in early season
+  + early in the season, avalanche paths along the flanks of Ragged Ridge near Easy Pass
+
+wa_mount_arriva_scramble waypoints[0].directions
+  - on the south side of the highway between mileposts 151 and 152
+  + south of the highway, between mileposts 151 and 152
+
+wa_mount_arriva_scramble waypoints[1].directions
+  - About 300 yards from the trailhead, cross Granite Creek on a footlog
+  + After about 300 yards of walking from the trailhead, a footlog takes you over Granite Creek
+
+wa_mount_arriva_scramble waypoints[2].directions
+  - as the trail leaves the forest for the avalanche paths on the flanks of Ragged Ridge
+  + as the trail exits the forest onto avalanche paths along the flanks of Ragged Ridge
+
+wa_mount_arriva_scramble waypoints[5].directions
+  - then make a rising traverse across a talus bowl to the notch
+  + then climb in a rising traverse over a talus bowl to the notch
+
+wa_mount_arriva_scramble bivy[1].notes
+  - Dogs are not allowed at Easy Pass or anywhere beyond it
+  + No dogs are permitted at Easy Pass or anywhere past it
+
+wa_mount_baker_boulder_glacier gear[3]
+  - used to protect the steeper section between the top of the cleaver and the buttress near 9,500'
+  + used to protect the steeper stretch from the top of the cleaver to the buttress near 9,500'
+
+wa_mount_baker_boulder_glacier pitch_detail[3].notes
+  - keep angling west and up to avoid the upper rock band directly below Grant Peak
+  + keep angling west and up, steering clear of the upper rock band that sits directly under Grant Peak
+
+wa_mount_baker_boulder_glacier access.permit
+  - The Forest Service does not require permits for climbing Mount Baker.
+  + No permits are needed from the Forest Service to climb Mount Baker.
+
+wa_mount_baker_boulder_park_cleaver access.permit
+  - The Forest Service does not require permits for climbing Mount Baker.
+  + No permits are needed from the Forest Service to climb Mount Baker.
+
+wa_mount_baker_cockscomb_ridge access.permit
+  - The Forest Service does not require permits for climbing Mount Baker.
+  + No permits are needed from the Forest Service to climb Mount Baker.
+
+wa_mount_baker_coleman_deming access.permit
+  - The Forest Service does not require permits for climbing Mount Baker.
+  + No permits are needed from the Forest Service to climb Mount Baker.
+
+wa_mount_baker_coleman_headwall access.permit
+  - The Forest Service does not require permits for climbing Mount Baker.
+  + No permits are needed from the Forest Service to climb Mount Baker.
+
+wa_mount_baker_north_ridge access.permit
+  - The Forest Service does not require permits for climbing Mount Baker.
+  + No permits are needed from the Forest Service to climb Mount Baker.
+
+wa_mount_baker_cockscomb_ridge overview
+  - a long, prominent rock-and-ice ridge forming a skyline on the north side of the peak
+  + a long, prominent rock-and-ice ridge that makes up the skyline along the peak's north side
+
+wa_mount_baker_coleman_headwall overview
+  - the route crosses the broken lower Coleman Glacier to the base of the headwall around 8,500 ft
+  + the route crosses the broken lower Coleman Glacier and reaches the foot of the headwall around 8,500 ft
+
+wa_mount_baker_coleman_headwall timing.sectionBreakdown[1].note
+  - to travel up the center of the broken Coleman Glacier to the base of the headwall (~8,500 ft)
+  + to climb through the middle of the broken Coleman Glacier to the foot of the headwall (~8,500 ft)
+
+rollback: audits/copied-prose-live/rollback/rollback-1796247542242.json
+
+WRITTEN and re-read: 61 columns ok, 1 refused, 0 drifted strings spliced, 8 already gone, 82 splices

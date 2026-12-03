@@ -49,7 +49,7 @@ export default function ProfileGradeGrid({ rows }: ProfileGradeGridProps) {
       const cell = { borderTop: i || roped ? "1px solid " + C.borderLight : "none", padding: "8px 5px", minHeight: 22 };
       const followOnly = r.role === "follow";
       return <div key={r.k} style={{ display: "contents" }}>
-        <div style={{ ...cell, display: "flex", alignItems: "center", gap: 7, minWidth: 0, fontSize: 13.5, fontWeight: 700, color: C.text }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><DiscIcon d={r.k === "boulder" ? "bouldering" : r.k} size={15} /></span><span aria-hidden="true" style={{ minWidth: 0 }}>{r.label}</span><span style={SR_ONLY}>{r.label + ": " + gradeRoleText(r)}</span></div>
+        <div style={{ ...cell, display: "flex", alignItems: "center", gap: 8, minWidth: 0, fontSize: 13.5, fontWeight: 700, color: C.text }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><DiscIcon d={r.k === "boulder" ? "bouldering" : r.k} size={15} /></span><span aria-hidden="true" style={{ minWidth: 0 }}>{r.label}</span><span style={SR_ONLY}>{r.label + ": " + gradeRoleText(r)}</span></div>
         {r.k === "boulder"
           ? <div style={{ ...cell, gridColumn: "span 2" }}>{val(r.grade)}</div>
           : <>
