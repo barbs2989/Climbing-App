@@ -1,0 +1,35 @@
+# Region area pages — About text (started 2026-11-26)
+
+## Why
+Census of the nightly static snapshot (`<pages>/states/index.json` + parts; `tools/census.js`), 2026-11-26:
+67,528 areas. Every crag/peak tier from 20+ climbs is nearly described (tiers 10/20/30 passes), but **all
+11,282 `area_type='region'` rows had no `blurb`** — Joshua Tree, Red River Gorge, Yosemite, Squamish… — because
+`area-page-inputs.mjs` / `area-page-next-batch.mjs` read only `area_type in (crag,peak,wall)`.
+A region page renders `blurb` (`showAbout`, src/components/AreaPage.tsx); its facts / Getting there / season
+strip are formation-only, so a region needs only `blurb`.
+
+## How
+- Inputs: `node tools/build-regions.js MIN MAX out.json` over a downloaded snapshot (no DB). Stats are the
+  subtree's own climbs by discipline and whole-grade bucket; `biggest_sub_areas` are its children.
+- Brief: `tools/region-brief.md`. Batches of 6, busiest first: `batch-rNNN.json` (r001 = the 6 busiest).
+- Apply: `scripts/enrich/area-page-apply.mjs --from <batch> --dry`, then for real, inside a dbslot.
+- Verify: re-read `blurb` for every written id.
+
+## Status
+- **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
+- Tier >=100 climbs: 1,494 regions = r001–r249 (inputs rebuilt by `tools/build-regions.cjs 100 1000000000`,
+  split 6 per batch in route_count order; the job tmp copy is gone with the job).
+- Research: COMPLETE 2026-11-26 16:45 — all 249 batches reviewed: 1,392 written, 102 skipped (= all 1,494 regions; full lint clean except the known false positive "Raptor Ridge" in r205). Skips are: no page of the region's own, only the parent's page, closed to climbing (access), wrapper holding one other input region, buildering. The 17 fetch-outage skips were redone (redo/) and merged back. Review rules that grew in waves r129+ are in the agent prompts: scope parent/sub-area/article facts to their place; drop a claim when a page and our stats disagree (style mix, grade concentration, boulder vs crag); no land status ("on national parkland"); no "biggest/busiest/major/quiet" from our counts; sub-area names in natural order ("The Wash", never "Wash, The"); no agent framing or advice. r001–r006 applied 2026-11-26 13:19 (36/36 written, 0 refused) and verified live (`tools/verify-regions.mjs 1 6`).
+- REDO DONE: the 17 r123–r126 skips caused by a WebFetch outage (~13:40 2026-11-26) were redone and merged. Old note: every `_skipped`
+  entry in r123–r126 whose reason says "fetch tool refused", "only search snippets" or "only one page could be
+  fetched" is a tool failure, not a judgement — re-research those once fetching works (list them with
+  `grep -h -A20 _skipped batch-r12[3-6].json`).
+- Skip rule settled: a region whose only pages are about ONE minority sub-area is skipped (Southern WV); one whose
+  pages cover several sub-areas, or a sub-area holding most of its climbs, is kept (Highway 38, SD Desert/Culp).
+- Review step per batch: `node tools/lint-batches.cjs batch-rNNN.json`, then read every sentence the agent says
+  it is unsure of and cut it (fix scripts `tools/fix-wave1.cjs`, `tools/fix-wave2.cjs` record each cut).
+- STOPPED AGAIN 2026-12-02 ~18:30 (low memory, while QUEUED, no slot held): restart run reached r183; 112 of 178 done, 0 refusals. RESTART: `DONE=audits/area-pages/regions/reapply.done LOG=<log> bash audits/area-pages/regions/tools/apply-regions.sh $(seq -f "%03g" 184 249)`, then verify 1 249.
+- (older) STOPPED 2026-12-02 ~13:20 (Claude Code killed the driver for low system memory while it sat QUEUED, holding no slot): 71 of 178 batches done = all 57 re-apply batches + r129–r142 (list: `audits/area-pages/regions/reapply.done`). Refusals: only co_flatirons (already live) + the 2 HELD ids. RESTART from the worktree root: `DONE=audits/area-pages/regions/reapply.done LOG=<log> bash audits/area-pages/regions/tools/apply-regions.sh $(seq -f "%03g" 143 249)`, then verify 1 249.
+- DB writes NEXT (started 2026-12-02 08:55): ONE combined run = the 57 re-apply batches (reapply-list) + r129–r249 (all 640 prechecked clean): `DONE=$CLAUDE_JOB_DIR/tmp/reapply.done LOG=$CLAUDE_JOB_DIR/tmp/apply2.log bash audits/area-pages/regions/tools/apply-regions.sh <reapply batches> $(seq -f "%03g" 129 249)`. When it logs ALL DONE: grep ✗ (expect only the 2 HELD ids), then `node audits/area-pages/regions/tools/verify-regions.mjs 1 249` — expected differ = the 2 held ids + any new refusal.
+- REAPPLY LIST: the r001–r128 run refused 80 entries (ids in $CLAUDE_JOB_DIR/tmp/refused-ids.txt; 72 copy-check runs, 5 SHOUTS = initialisms like SEKI/PSOM, 2 unreadable sources, rest since clean). Reworded 2026-12-02 (agents + hand): precheck now clean for 78 of 80. HELD, not written: ma_western_ma (r045) and or_central_oregon_bouldering (r067) — their source sites (climbgneiss.org, bendmagazine.com) refuse this machine, so the copy check cannot run; re-try or re-source, never --unchecked-ok blind. Two initialisms (PSOM, AFPA) were dropped from sub-area lists rather than guessed; re-check with `node audits/area-pages/regions/tools/precheck-regions.mjs --ids <file> --out hits.json <batches>` (same checks as apply, no DB), then re-run apply on their batches (apply writes only empty columns).
+- DB writes: r001–r007 APPLIED + verified live 2026-11-26 16:19 (41/41, 0 refused). r008–r011 applied 18:34 (22 written, 2 refused → REAPPLY LIST). r008–r128 run FINISHED 2026-11-27 02:04; verified 2026-12-02: 672 of 752 match live, the 80 that differ are exactly the refusals. (apply-regions.sh restarted 15:3x, DONE=$CLAUDE_JOB_DIR/tmp/regions.done; it backs off 10 min when the DB is slow). Earlier note: the chained driver was killed by Claude Code for low system memory (2026-11-26 ~14:20) while still queued, before any write. Restart from the worktree root: `DONE=<file listing 001..006> LOG=<log> bash audits/area-pages/regions/tools/apply-regions.sh $(seq -f "%03g" 7 128)`, then grep the log for ✗, reword, re-apply, and `node audits/area-pages/regions/tools/verify-regions.mjs 7 128`. Lint with INR=<input dir> also checks coverage.
