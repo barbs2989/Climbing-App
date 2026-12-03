@@ -4,6 +4,7 @@ import { tripProfile, apportion } from "../../lib/tripProfile.js";
 import { tripLegGeometry } from "../../lib/tripLegs.js";
 import EditIconButton from "./EditIconButton.tsx";
 import EmptySection from "./EmptySection.tsx";
+import type { ReactNode } from "react";
 
 /** A waypoint at the end of a leg; its name, else its type, is printed. */
 interface TpPin { name?: string | null; type?: string | null }
@@ -23,6 +24,8 @@ export interface TripProfileCardProps {
   onEditWaypoints?: () => void;
   /** Opens the timing editor (a car-to-car time has no split until the time up and down are known). */
   onEditTiming?: () => void;
+  /** The TRIP SHAPE row (out and back, loop or point to point), drawn first under the heading, empty or not: the legs up and down are that shape. */
+  shapeRow?: ReactNode;
 }
 
 /** WHERE AN EMPTY PROFILE IS SHOWN: a route walked to a summit (alpine, mountaineering, scrambling, a walk-up),
@@ -53,13 +56,13 @@ export function tripProfileEmptyCopy(reason: string): { why: string; cta: string
  *
  * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
  */
-export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming}: TripProfileCardProps){
+export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming,shapeRow}: TripProfileCardProps){
   const pt=planTimes(route,calc);const g=tripLegGeometry(route);
   const tp: TripProfile=tripProfile(route,pt,g,calc);
   /* EVERY MOUNTAIN ROUTE SHOWS THE SECTION (owner note, 2026-11-26: "Is trip profile on all routes that it
      should be on? Even if there's no data on it?"). It used to render nothing when it had no legs, so a
      climber who knew the camps and their distances had no way to learn that this was where they went. */
-  if(!tp.legs){if(!tripProfilePertinent(route))return null;const ec=tripProfileEmptyCopy(tp.reason);const fix=ec.fix==="timing"?onEditTiming:onEditWaypoints;return <EmptySection title="TRIP PROFILE" what="No leg-by-leg profile yet" why={ec.why} cta={fix?ec.cta:undefined} onFix={fix}/>;}
+  if(!tp.legs){if(!tripProfilePertinent(route))return null;const ec=tripProfileEmptyCopy(tp.reason);const fix=ec.fix==="timing"?onEditTiming:onEditWaypoints;return <EmptySection title="TRIP PROFILE" what="No leg-by-leg profile yet" why={ec.why} cta={fix?ec.cta:undefined} onFix={fix} lead={shapeRow}/>;}
   const imp=uImp();
   const dispKm=function(k: number){return imp?k*0.621371:k;};
   const dispFt=function(f: number){return imp?f:f/3.28084;};
@@ -96,6 +99,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
   const dnLegs=section("DOWN",tp.legs.down,tp.totals.down,function(l: TpLeg){return l.dropFt;},"Drop",dnHas,tp.totals.down.floor);
   return <div>
     <SL action={onEditWaypoints?<EditIconButton onClick={onEditWaypoints} title="Edit the waypoints that set the legs"/>:null}>{"TRIP PROFILE"}</SL>
+    {shapeRow}
     <div style={{background:C.surface,borderRadius:10,padding:"4px 12px 11px",border:"1px solid "+C.border,marginBottom:12}}>
       {upLegs}{dnLegs}
       {partEnd!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there. Their times are the walk alone, at your pace and pack; the climb is in Full trip time."}</div>:null}
