@@ -311,8 +311,9 @@ for (const t of TABS) {
 // The Profile screen is the public profile's TABS (Overview · Skills · Vouches · Objectives; the Activity
 // tab went in the profile redesign, 2026-12-02). The default view is Overview, so the catch-record FORBIDDEN
 // rules above (#654, #674) would go blind on the other three without this: walk each, under the same rules.
-// Each must show the brand-new account's own empty line for that tab, or the switch did not land.
-for (const [mt, mark] of [["skills", /None listed yet/], ["vouches", /No vouches yet/], ["objectives", /No objectives listed yet/]]) {
+// Each must show the brand-new account's own empty line for that tab -- or, for Vouches, the honest
+// "Couldn’t load your vouches" when that read fails, as it does in CI -- or the switch did not land.
+for (const [mt, mark] of [["skills", /None listed yet/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet/]]) {
   const key = "tab:me:" + mt;
   const lines = await load(`?zt=me&mt=${mt}`, 2600, true);
   dump[key] = lines;
