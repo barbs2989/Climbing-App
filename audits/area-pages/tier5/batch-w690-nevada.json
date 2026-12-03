@@ -1,0 +1,46 @@
+{
+ "nv_shark_fin_wall": {
+  "_expect": {"name": "Shark Fin Wall", "region": "Nevada"},
+  "blurb": "Shark Fin Wall is a crag in Keyhole Canyon, between Boulder City and Searchlight in southern Nevada. It has nine roped routes, from 5.6 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112276848/shark-fin-wall", "https://www.mountainproject.com/area/110918279/lower-canyon"]}
+ },
+ "nv_the_crypt": {
+  "_expect": {"name": "The Crypt", "region": "Nevada"},
+  "blurb": "The Crypt is a crag in Kyle Canyon on Mount Charleston. It has nine roped routes, up to 5.10, and the walk in takes about five minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201037303/the-crypt", "https://www.mountainproject.com/area/105859044/cathedral-rock"]}
+ },
+ "nv_kragle_the": {
+  "_expect": {"name": "Kragle, The", "region": "Nevada"},
+  "blurb": "The Kragle is a southeast-facing sandstone crag in Calico Basin at Red Rocks. It has nine roped routes, from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117060507/the-kragle", "https://www.mountainproject.com/area/123840084/ash-canyon"]}
+ },
+ "nv_wishbone_boulder": {
+  "_expect": {"name": "Wishbone Boulder", "region": "Nevada"},
+  "blurb": "Wishbone Boulder is a bouldering spot in Pine Creek Canyon at Red Rocks. It has nine problems, from V4 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127399832/wishbone-boulder", "https://www.mountainproject.com/area/114426628/pine-creek-canyon-boulders"]}
+ },
+ "nv_twin_towers_2": {
+  "_expect": {"name": "Twin Towers", "region": "Nevada"},
+  "blurb": "Twin Towers is a sandstone bouldering spot in Black Velvet Canyon at Red Rocks. It has nine problems, from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112561002/twin-towers", "https://www.mountainproject.com/area/107529408/black-velvet-canyon-boulders"]}
+ },
+ "nv_the_cactus_wall": {
+  "_expect": {"name": "The Cactus Wall", "region": "Nevada"},
+  "blurb": "The Cactus Wall is a limestone crag on Cheyenne Mountain near Las Vegas. It has nine roped routes, from 5.5 to 5.11, and the walk in takes about ten minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125668081/the-cactus-wall", "https://www.mountainproject.com/area/202929102/cheyenne-mountain"]}
+ },
+ "nv_white_dream": {
+  "_expect": {"name": "White Dream", "region": "Nevada"},
+  "blurb": "White Dream is a west-facing crag in Keyhole Canyon, between Boulder City and Searchlight in southern Nevada. It has nine roped routes, with grades up to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110938086/white-dream", "https://www.mountainproject.com/area/113944686/western-fringe"]}
+ },
+ "nv_right_southwest_wall": {
+  "_expect": {"name": "Right/Southwest Wall", "region": "Nevada"},
+  "blurb": "Right/Southwest Wall is a sandstone crag at Red Rocks in southern Nevada. It has nine roped routes, from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201379688/hackers-crag-right-sw", "https://www.mountainproject.com/area/201379651/hackers-crag"]}
+ },
+ "_skipped": {},
+ "_conflicts": {
+  "nv_wishbone_boulder": "stored approach_min 15 vs page 20-25 minutes (https://www.mountainproject.com/area/127399832/wishbone-boulder); no approach written"
+ }
+}
