@@ -1,32 +1,60 @@
 {
- "ok_western_bacon_steezburger": {
-  "_expect": {"name": "Western Bacon Steezburger", "region": "Oklahoma"},
-  "blurb": "Western Bacon Steezburger is a bouldering spot near Indiahoma. It has seven problems graded from V1 to V4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/120678779/western-bacon-steezburger", "https://www.mountainproject.com/area/120462036/westside-roadside"]}
- },
- "ok_pumbaa_boulder": {
-  "_expect": {"name": "Pumbaa Boulder", "region": "Oklahoma"},
-  "blurb": "Pumbaa Boulder is a bouldering spot near Cache. It has seven problems graded from V0 to V4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118741737/pumbaa-boulder", "https://www.mountainproject.com/area/105862422/the-meadows"]}
- },
- "ok_mothership_the": {
-  "_expect": {"name": "Mothership, The", "region": "Oklahoma"},
-  "blurb": "The Mothership is a bouldering spot near Indiahoma. It has seven problems graded from V0 to V5.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108615923/the-mothership", "https://www.mountainproject.com/area/108227637/desperate-reality-cliff-bouldering"]}
- },
- "ok_refuge_rocks_wall": {
-  "_expect": {"name": "Refuge Rocks Wall", "region": "Oklahoma"},
-  "blurb": "Refuge Rocks Wall is a crag near Indiahoma. Its roped routes are graded from 5.9 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118825250/refuge-rocks-wall", "https://www.mountainproject.com/area/105862784/treasure-cove"]}
- },
- "ok_window_rock_wall": {
-  "_expect": {"name": "Window Rock Wall", "region": "Oklahoma"},
-  "blurb": "Window Rock Wall is a crag near Cache. It has seven roped routes graded from 5.8 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105873121/window-rock-wall", "https://www.mountainproject.com/area/105860046/the-narrows"]}
- },
- "_skipped": {
-  "ok_06_south_america": "under Quartz Mountain (climbing registration required)",
-  "ok_cosmic_corridor": "own page: private property, access not negotiated, trespassing",
-  "ok_rainbow_slab": "page is Carnasaw Slabs under McGee Creek (mandatory permit per earlier batch); list includes a V-easy placeholder-style grade"
- }
+  "ok_western_bacon_steezburger": {
+    "_expect": {
+      "name": "Western Bacon Steezburger",
+      "region": "Oklahoma"
+    },
+    "blurb": "Western Bacon Steezburger is a bouldering spot near Indiahoma. It has seven problems graded from V1 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120678779/western-bacon-steezburger",
+        "https://www.mountainproject.com/area/120462036/westside-roadside"
+      ]
+    }
+  },
+  "ok_pumbaa_boulder": {
+    "_expect": {
+      "name": "Pumbaa Boulder",
+      "region": "Oklahoma"
+    },
+    "blurb": "Pumbaa Boulder is a bouldering spot near Cache. It has seven problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118741737/pumbaa-boulder",
+        "https://www.mountainproject.com/area/105862422/the-meadows"
+      ]
+    }
+  },
+  "ok_mothership_the": {
+    "_expect": {
+      "name": "Mothership, The",
+      "region": "Oklahoma"
+    },
+    "blurb": "The Mothership is a bouldering spot near Indiahoma. It has seven problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108615923/the-mothership",
+        "https://www.mountainproject.com/area/108227637/desperate-reality-cliff-bouldering"
+      ]
+    }
+  },
+  "ok_window_rock_wall": {
+    "_expect": {
+      "name": "Window Rock Wall",
+      "region": "Oklahoma"
+    },
+    "blurb": "Window Rock Wall is a crag near Cache. It has seven roped routes graded from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105873121/window-rock-wall",
+        "https://www.mountainproject.com/area/105860046/the-narrows"
+      ]
+    }
+  },
+  "_skipped": {
+    "ok_06_south_america": "under Quartz Mountain (climbing registration required)",
+    "ok_cosmic_corridor": "own page: private property, access not negotiated, trespassing",
+    "ok_rainbow_slab": "page is Carnasaw Slabs under McGee Creek (mandatory permit per earlier batch); list includes a V-easy placeholder-style grade",
+    "ok_refuge_rocks_wall": "crag name contains \"refuge\""
+  }
 }
