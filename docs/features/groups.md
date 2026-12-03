@@ -6,6 +6,27 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **An event can be at a place the app knows** (owner 2026-12-02, Groups redesign part 2; migration 0570). The event form
+  asks **Where** (`GroupPlaceSearch`: any crag, peak or area in the catalog, stored as `group_events.area_id`) above
+  **Meeting spot**, the free-text `location` it always had; leaving Where empty is for a gym night or a slideshow. With a
+  place, the event sheet shows *At <place> ›* (`GroupEventPlace`; it opens the place's page) and, once the date is
+  within six days, the forecast for that day there (`useEventDayForecast` in `lib/eventForecast.js`): *Snow likely*,
+  *Rain likely*, *Showers possible* or *Looks dry*, with the highest chance of rain over that date's daylight hours in the
+  place's own time zone, read from the crag forecast the route page uses. A failed read says it could not load; it is
+  never read as dry. No temperature is shown. Editing an event, or a series' later events, keeps or changes its place.
+- **A public group's events can be found by anyone signed in** (0570; owner 2026-12-02, Meetup's rule). The
+  `group_events` read policy adds *a public group's events read by any signed-in climber*; a private group's events stay
+  members-and-invitees only. **Who is going is not opened**: RSVPs are read through `can_read_group_event`, still members
+  or invitees, and RSVPing still needs a member. `upcoming_group_events_in_area(aid)` (security invoker) lists the
+  events still ahead at an area or anywhere under it, public groups only, soonest first; `GroupEventsHere` draws them
+  as *Upcoming group events here* on a crag or area page's partners card (`PartnersHereCard`) and in Partners › Find
+  when you search by a place (`PartnerSearch`), and draws nothing when there are none. A tap (`openGroupEvent` in App)
+  opens the event for a member, and the group's page with *Join … to RSVP and see who's going* for anyone else.
+- **Form a crew from who's going** (owner 2026-12-02): on the event sheet, for someone going, before the day is over, once
+  anyone else is going. `GroupCrewPicker` (its `event` mode) lists only who is going, all ticked (you and anyone you
+  blocked left out, 11 at most); with a place it offers *Start a crew at <place> · <day>*, which opens the Start a crew
+  sheet with the place, the day, the people and the group's privacy filled in. A place-less event goes through *Crag
+  session at an area…* with the day filled in. Members › *Form a crew from this group* stays for a trip not tied to an event.
 - **The Discussion draws 10 posts at a time** (`GROUP_POSTS_PAGE` in `GroupDiscussionTab`; owner note 2026-11-26,
   "the screen freezes when I click on groups that I have joined"). Pinned posts always show; under the rest,
   *Show more posts (N more)* adds the next 10. Before, every post was drawn at once: at 150 posts the tab built ~5,000
