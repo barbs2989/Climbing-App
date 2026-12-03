@@ -1,7 +1,9 @@
 // Screens and controls that live in the MENU (the avatar button at the top left), not on the
 // bottom bar. Profile left the bar when the Menu arrived and came back as its right-most tab on
 // 2026-10-24; walks still open it from the Menu's "You" card, which leads to the same screen. The footer link strip (Settings, Feedback,
-// Privacy, Rate app, About us, How ClimbMatch works) moved into the Menu at the same time.
+// Privacy, Rate app, About us, How ClimbMatch works) moved into the Menu at the same time. Since the
+// 2026-12-02 Menu redesign its rows are Settings, Your conditions, How your data is used, How ClimbMatch
+// works, Send feedback and About us, and its tiles only reach screens the bar does not (Friends, Requests, Groups...).
 //
 // A walk that taps a bar label by its text finds nothing named "Profile" any more, so every
 // walk routes those labels through here instead -- one implementation, so the walks cannot

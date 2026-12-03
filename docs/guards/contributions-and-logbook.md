@@ -291,6 +291,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   section measures that it holds. It expands **every** list card in turn (Discipline Quiver
   excepted: it draws discipline chips, not rows) at **390 and 320px**, and compares the box of
   every text run in a row with every other run in that row and with the row's right edge.
+  - **Blind from about 2026-11-26 to 2026-12-02, and how it went blind.** The chip it clicks to open the
+    panel was found with `find()` over every span/div whose text starts "The Bulgers": the first hit was the
+    STRIP wrapping every chip, whose click opens nothing, so every later step measured nothing (0 cards, "added
+    no text"). It now takes the smallest `role="button"` match. Rows are found by `data-list-row`, not by their
+    inline style: the old `padding: 8px 6px` selector would have matched nothing once rows became bordered
+    boxes (2026-12-02), and would have counted every row as a CARD in the card list.
   - **It reads boxes, not text.** Overlapping text is still all there in `innerText`, so a text
     assertion cannot see this class at all.
   - **Fails closed:** a card that expands to no new rows, fewer than 5 cards, or a Fifty Classics
