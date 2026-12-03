@@ -501,7 +501,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
               <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{fire}</div>
-              {logChoice && onLog ? <CommentMenu label={"Log a climb at " + area.name} items={[["Quick log: tick, date and stars", () => onLog(area, "quick")], ["Full log: partners, notes and a report", () => onLog(area, "full")]]} onClose={() => setLogChoice(false)} /> : null}
+              {logChoice && onLog ? <CommentMenu buttons label={"Log a climb at " + area.name} items={[["Quick log: tick, date and stars", () => onLog(area, "quick")], ["Full log: partners, notes and a report", () => onLog(area, "full")]]} onClose={() => setLogChoice(false)} /> : null}
             </div>
           );
         })()}
