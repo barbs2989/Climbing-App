@@ -5,6 +5,9 @@ import { useWideScreen } from "../../lib/wideLayout.js";
 import { subdivisionNoun, countryOfArea } from "../../lib/countries";
 import { SL } from "../../lib/areaBrowserParts.jsx";
 import LoadingRows from "./LoadingRows.tsx";
+import Chevron from "./Chevron.tsx";
+import { FONT_DISPLAY, FONT_MONO } from "../../lib/fonts.js";
+import { TYPE, RADIUS } from "../../lib/scale.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 // ── state picker: exact match for the static "Pick a state" AreaBrowse ──
@@ -25,6 +28,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   // competitor opens on a list). Canada is one tap away in the select. Clicking the chosen country
   // still clears it (""), as before.
   const [countryId, setCountryId] = useState<string | null>(null);
+  const [sort, setSort] = useState<"az" | "most">("az");
   const wide = useWideScreen();
   const usId = countries ? (countries.find(c => c.name === "United States") || { id: "" }).id : "";
   // One country is not a choice, it is a dead tap — so skip the step until there are two.
@@ -69,55 +73,66 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
       </div>
     );
   }
-  const phoneGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 };
-  const phoneCard: CSSProperties = { textAlign: "left", minWidth: 0, minHeight: 56, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "10px 12px", cursor: "pointer", color: C.text, fontFamily: "inherit" };
-  const phoneCardName: CSSProperties = { fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" };
-  const phoneCardSub = { fontSize: 12, color: C.textMuted, marginTop: 2 };
-  const selStyle: CSSProperties = { width: "100%", WebkitAppearance: "none", appearance: "none", background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: 12, padding: "13px 34px 13px 13px", fontSize: 15, fontWeight: 600 };
+  // THE PHONE LIST (owner, 2026-12-02: "make it not look like AI slop"; mock-up approved). Fifty
+  // identical bordered tiles two across became ONE ruled list: a name, a bar for how much climbing
+  // the place holds (its route_count against the largest on the list -- nothing new is read), the
+  // count in the mono face and a chevron. A to Z or Most climbs, the climber's pick. The two selects
+  // stay, because check:ui drives them and the country one is the only way to another country, but
+  // as one compact row instead of two headed blocks.
+  const selStyle: CSSProperties = { width: "100%", minWidth: 0, minHeight: 44, WebkitAppearance: "none", appearance: "none", background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: RADIUS.md, padding: "10px 28px 10px 12px", fontSize: TYPE.base, fontWeight: 600, fontFamily: "inherit" };
+  const head: CSSProperties = { fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, lineHeight: 1.15, letterSpacing: 0.7, textTransform: "uppercase", color: C.text };
+  const rowStyle: CSSProperties = { width: "100%", minHeight: 48, display: "grid", gridTemplateColumns: "minmax(0,1fr) 72px 58px 14px", alignItems: "center", gap: 10, padding: "10px 2px", background: "none", border: "none", borderBottom: "1px solid " + C.borderLight, borderRadius: 0, cursor: "pointer", color: C.text, textAlign: "left", fontFamily: "inherit" };
+  const sortBtn = (on: boolean): CSSProperties => ({ minHeight: 44, padding: "0 2px", background: "none", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, color: on ? C.text : C.textMuted, fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" });
+  const rows = (list: StatePickerState[], pick: (x: StatePickerState) => void) => {
+    const max = list.reduce((m, x) => Math.max(m, x.route_count || 0), 0);
+    const sorted = sort === "most" ? list.slice().sort((x, y) => (y.route_count || 0) - (x.route_count || 0) || x.name.localeCompare(y.name)) : list;
+    return <div style={{ borderTop: "1px solid " + C.borderLight }}>{sorted.map(x => (
+      <button key={x.id} onClick={() => pick(x)} aria-label={x.name + (x.route_count != null ? ", " + x.route_count.toLocaleString() + (x.route_count === 1 ? " climb" : " climbs") : "")} style={rowStyle}>
+        <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "anywhere" }}>{x.name}</span>
+        <span aria-hidden="true" style={{ height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{max && x.route_count ? <span style={{ display: "block", height: "100%", width: Math.max(3, Math.round(x.route_count / max * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>
+        <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textSub, textAlign: "right", whiteSpace: "nowrap" }}>{x.route_count != null ? x.route_count.toLocaleString() : ""}</span>
+        <span aria-hidden="true" style={{ display: "flex" }}><Chevron size={14} color={C.textMuted}/></span>
+      </button>
+    ))}</div>;
+  };
+  const here = (countries || []).find(c => c.id === country);
+  const sortRow = <div role="group" aria-label="Sort" style={{ display: "flex", gap: 18, marginTop: 6 }}>
+    <button onClick={() => setSort("az")} aria-pressed={sort === "az"} style={sortBtn(sort === "az")}>A to Z</button>
+    <button onClick={() => setSort("most")} aria-pressed={sort === "most"} style={sortBtn(sort === "most")}>Most climbs</button>
+  </div>;
   return (
     <div style={{ marginBottom: 14 }}>
-      {only ? null : (
-        <div style={{ marginBottom: 10 }}>
-          <SL C={C}>Pick a country</SL>
+      <div role="heading" aria-level={2} style={head}>{here ? here.name : `Pick a ${noun}`}</div>
+      {here && here.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted, marginTop: 3 }}><span style={{ color: C.brand, fontWeight: 600 }}>{here.route_count.toLocaleString()}</span>{(here.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + noun + (inCountry.length === 1 ? "" : "s") : "")}</div> : null}
+      <div style={{ display: "grid", gridTemplateColumns: only ? "minmax(0,1fr)" : "repeat(2, minmax(0, 1fr))", gap: 8, marginTop: 10 }}>
+        {only ? null : (
           <select aria-label="Select a country" value={country} disabled={lc || !countries}
             onChange={e => setCountryId(e.target.value)}
             style={{ ...selStyle, cursor: lc || !countries ? "default" : "pointer" }}>
             <option value="">{lc ? "Loading countries…" : (countries && countries.length) ? "Select a country…" : ec ? "Couldn’t load countries" : "No countries found"}</option>
-            {(countries || []).map(c => <option key={c.id} value={c.id}>{c.name + (c.route_count != null ? ` — ${c.route_count.toLocaleString()} climb${c.route_count === 1 ? "" : "s"}` : "")}</option>)}
+            {(countries || []).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-        </div>
-      )}
-      <SL C={C}>{`Pick a ${noun}`}</SL>
-      {/* The placeholder used to fall back on `isLoading || !states`, so a FAILED load -- where
-          isLoading is false but states is undefined -- left the control reading "Loading states…"
-          forever, directly above the error message saying it could not load. Two statements
-          contradicting each other, and the app looks hung rather than broken. This is the
-          poor-signal path, which for a climbing app is not an edge case. */}
-      <select aria-label={`Select a ${noun}`} value="" disabled={isLoading || !states || (!country && !noCountryStep)} onChange={e => { const s = (states || []).find((x: StatePickerState) => x.id === e.target.value); if (s) onPick(s); }} style={{ ...selStyle, opacity: (country || noCountryStep) ? 1 : 0.55, cursor: isLoading || !states || (!country && !noCountryStep) ? "default" : "pointer" }}>
-        {/* Data outranks error. A failed REFETCH leaves the previous list intact, so the
-            options below are still listed and still work — saying "Couldn’t load states"
-            above a populated dropdown contradicts what the user can plainly see, and
-            hides a list that is genuinely usable. Only claim failure when there is
-            nothing to show. Offline this is the common case, not a rare one: the refetch
-            cannot succeed, and the list it already has is exactly what was wanted. */}
-        <option value="">{!country ? "Choose a country first" : isLoading ? `Loading ${noun}s…` : inCountry.length ? `Select a ${noun}…` : error ? `Couldn’t load ${noun}s` : `No ${noun}s found`}</option>
-        {inCountry.map((s: StatePickerState) => <option key={s.id} value={s.id}>{s.name}</option>)}
-      </select>
-      {/* THE SAME LIST AS CARDS under the selects (2026-10-24). On a phone this screen was two
-          dropdowns over a screen of empty dark space; the website already lays the countries and
-          regions out as cards, the way Mountain Project's directory does. Same data and same
-          onPick/setCountryId as the selects above, which stay (check:ui drives them), so the
-          cards add a way in and take none away. Nothing new is loaded. */}
+        )}
+        {/* The placeholder used to fall back on `isLoading || !states`, so a FAILED load -- where
+            isLoading is false but states is undefined -- left the control reading "Loading states…"
+            forever, directly above the error message saying it could not load. Data outranks
+            error: a failed REFETCH leaves the previous list intact, so only claim failure when
+            there is nothing to show. Offline that is the common case, not a rare one. */}
+        <select aria-label={`Select a ${noun}`} value="" disabled={isLoading || !states || (!country && !noCountryStep)} onChange={e => { const s = (states || []).find((x: StatePickerState) => x.id === e.target.value); if (s) onPick(s); }} style={{ ...selStyle, opacity: (country || noCountryStep) ? 1 : 0.55, cursor: isLoading || !states || (!country && !noCountryStep) ? "default" : "pointer" }}>
+          <option value="">{!country && !noCountryStep ? "Choose a country first" : isLoading ? `Loading ${noun}s…` : inCountry.length ? `Select a ${noun}…` : error ? `Couldn’t load ${noun}s` : `No ${noun}s found`}</option>
+          {inCountry.map((s: StatePickerState) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+      </div>
       {!country && !noCountryStep && countries && countries.length > 1 ? (
-        <div style={{ marginTop: 16 }}>
-          <SL C={C}>Countries</SL>
-          <div style={phoneGrid}>{countries.map(c => <button key={c.id} onClick={() => setCountryId(c.id)} style={phoneCard}><div style={phoneCardName}>{c.name}</div>{c.route_count != null ? <div style={phoneCardSub}>{c.route_count.toLocaleString() + (c.route_count === 1 ? " climb" : " climbs")}</div> : null}</button>)}</div>
+        <div style={{ marginTop: 14 }}>
+          {sortRow}
+          {rows(countries, c => setCountryId(c.id))}
         </div>
       ) : null}
       {(country || noCountryStep) && inCountry.length ? (
-        <div style={{ marginTop: 16 }}>
-          <SL C={C}>{`All ${noun}s`}</SL>
-          <div style={phoneGrid}>{inCountry.map((s: StatePickerState) => <button key={s.id} onClick={() => onPick(s)} style={phoneCard}><div style={phoneCardName}>{s.name}</div>{s.route_count != null ? <div style={phoneCardSub}>{s.route_count.toLocaleString() + (s.route_count === 1 ? " climb" : " climbs")}</div> : null}</button>)}</div>
+        <div style={{ marginTop: 14 }}>
+          {sortRow}
+          {rows(inCountry, onPick)}
         </div>
       ) : null}
       {isLoading ? <LoadingRows C={C} label="Loading states…" style={{marginTop: 8}}/> : null}

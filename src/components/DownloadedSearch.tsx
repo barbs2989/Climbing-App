@@ -10,6 +10,8 @@ import ActionIcon from "./ActionIcon.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
 import { POP_REMOVE } from "../../lib/popupChrome.js";
+import { SOLID_FILL } from "../../lib/buttonStyles.js";
+import { TYPE, RADIUS } from "../../lib/scale.js";
 import RouteRow from "./RouteRow.tsx";
 import SearchModeHint, { AREAS_PLACEHOLDER, ROUTES_PLACEHOLDER } from "./SearchModeHint.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
@@ -82,13 +84,16 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
   const q0 = mode === "areas" ? areasQ : routesQ;
   const res = q0.data;
   const busy = !!qq && (q0.isLoading || q0.isPlaceholderData);
-  const nearMe = <button onClick={onNearMe} style={{ ...row, borderBottom: "none", padding: "8px 2px" }}><ActionIcon name="pin" size={17} color={C.blue}/><span style={{ fontSize: 14, fontWeight: 700, color: C.blue }}>Near me</span><span style={{ fontSize: 12, color: C.textMuted }}>climbs around you, on the map</span></button>;
+  // NEAR ME IS A BUTTON, as it is on Home (owner, 2026-12-02 restyle): it was a blue text link with a caption trailing it.
+  const act: CSSProperties = { flex: 1, minWidth: 0, minHeight: 52, display: "flex", alignItems: "center", gap: 10, padding: "0 14px", borderRadius: RADIUS.md, border: "none", fontSize: TYPE.base, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", textAlign: "left" };
+  const nearMe = <button onClick={onNearMe} aria-label="Near me: climbs around you, on the map" style={{ ...act, ...SOLID_FILL(C), color: C.onSolid }}><ActionIcon name="pin" size={20} color={C.onSolid}/>Near me</button>;
   if (nothing) return (
-    <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 14, padding: "14px 14px 12px" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14.5, fontWeight: 800, color: C.text, marginBottom: 6 }}><ActionIcon name="search" size={17} color={C.textMuted}/>Search your downloaded climbs</div>
-      <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>Search finds the areas and climbs you’ve downloaded to this phone, and works with no signal. Pin a state to download it.</div>
-      <button onClick={onManageAreas} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 22, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Manage areas</button>
-      {nearMe}
+    <div>
+      <div style={{ fontSize: TYPE.md, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>Search works on the areas and climbs you’ve downloaded to this phone, with no signal. Pin a state to download it.</div>
+      <div style={{ display: "flex", gap: 8 }}>
+        {nearMe}
+        <button onClick={onManageAreas} style={{ ...act, background: C.card, color: C.text }}><ActionIcon name="download" size={20} color={C.brand}/>Manage areas</button>
+      </div>
     </div>
   );
   return (
@@ -104,7 +109,7 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
       </div>
       {/* What it covers, and the way to change that: with a state downloaded nothing else on this screen leads to Manage areas. */}
       {covers ? <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "2px 2px 0" }}><span style={{ flex: 1, minWidth: 0, fontSize: 11.5, color: C.textMuted, lineHeight: 1.4, overflowWrap: "anywhere" }}>{covers}</span><button onClick={onManageAreas} aria-label="Manage downloaded areas" style={{ flexShrink: 0, minHeight: 36, padding: "4px 2px 4px 8px", border: "none", background: "transparent", color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Manage</button></div> : null}
-      {!qq ? nearMe : (
+      {!qq ? <div style={{ display: "flex", marginTop: 10 }}>{nearMe}</div> : (
         // The hits run down the page, as the area page's do: no inner scroll box.
         <div style={{ marginTop: 6 }} aria-busy={busy || undefined}>
           {mode === "routes" && areasQ.data && !areasQ.isPlaceholderData ? <SearchModeHint C={C} q={qq} areas={areasQ.data.rows as DownloadedSearchArea[]} total={areasQ.data.total} onSearchAreas={() => setMode("areas")} /> : null}
