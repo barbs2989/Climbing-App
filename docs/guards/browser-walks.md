@@ -198,6 +198,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - Case-tested 7/7 against REAL captures, no browser needed
       (`scripts/oneoff/inject-screen-count-cases.mjs`). Case 2 is not synthetic — it is the actual
       pre-#1203 recording, the standard `check:rls` case 1 is held to.
+    - **The objectives pair is RETIRED (2026-12-02, profile redesign).** The Profile's *My objectives ·
+      N active* lived on its Activity tab, which is gone; the Profile no longer states that count, so
+      there is no second statement to fork, and only the friends pair remains. The suite's two #1203
+      cases went with it; its two *never silent* cases (heading moved, screen never captured) now run
+      on the friends pair (4 cases). Bring a pair back the day a second screen states that count.
   - **The sample route detail is pinned by name** (`North Ridge (Complete)` in Washington
     under `USE_DB`, `West Slabs` in Utah on seed), so a rename or delete in the live DB
     turns this red on a PR whose author changed nothing. The failure separates the two
@@ -1392,7 +1397,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **BEHAVIOURAL, NOT VISUAL, and the first draft was wrong in the direction that matters.**
     "A sibling row where exactly one control has a different background" also describes a
     **primary action button**: that draft reported `[Accept | Decline]`,
-    `[Edit profile | Settings]` and `[Share profile | View public profile]` as tab bars with an
+    `[Edit profile | Settings]` and `[Edit profile | Preview | Settings]` (once `[Share profile | View public profile]`) as tab bars with an
     unannounced selection. None has a selected state to announce, and a guard that flags correct
     work is one people learn to ignore. The shape is identified by **doing** it — click a
     control, then look at its **siblings**: siblings also changed → a tab bar, wants

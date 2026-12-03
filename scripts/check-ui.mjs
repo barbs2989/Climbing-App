@@ -104,9 +104,12 @@ const LANDMARKS = {
   // unreachable and nothing said so. check:dead-flag-gates catches a re-gating onto a dead
   // constant; this catches the banner simply disappearing. Any year: the banner names the
   // latest year with a climb in it (YearInClimbing.tsx recapYear), which in January is last year.
-  // It lives on the Profile screen's ACTIVITY tab (Profile · Activity · Review), walked by the
-  // profile-tabs-switch flow below; the default Profile view no longer carries it.
-  "Profile:Activity": [/^Your \d{4} Year in Climbing$/],
+  // It lives in the evidence section of the Profile screen's Overview (profile redesign 2026-12-02:
+  // the Activity tab it sat on is gone, and the Profile tab draws the public profile's own order).
+  "Profile": [/^Your \d{4} Year in Climbing$/],
+  // The Skills tab of the same page, walked by the profile-tabs-switch flow below. Certifications
+  // is the heading that tab always draws, filled or not.
+  "Profile:Skills": [/^Certifications$/i],
   // The Crew sub-views, unreachable to this check until #740/#755 named their buttons.
   //
   // "PEOPLE YOU'VE CLIMBED WITH" is the surface #713 revived: it used to map over
@@ -796,17 +799,15 @@ try {
     }
   });
 
-  // THE PROFILE SCREEN'S OWN TABS (Profile · Activity · Review for admins). The main walk captures
-  // Profile; Activity holds the logbook and the Year in Climbing banner, so it is
-  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts the banner). Profile is
-  // tapped last so the screen is left where a visit starts.
+  // THE PROFILE SCREEN'S OWN TABS (Overview · Skills · Vouches · Objectives, the public profile's,
+  // since the redesign of 2026-12-02). The main walk captures Overview as "Profile"; Skills is
+  // captured here under the same rules (LANDMARKS["Profile:Skills"]). Overview is tapped last so
+  // the screen is left where a visit starts.
   await flow("profile-tabs-switch", async () => {
     if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
-    if (!(await tap("Activity"))) throw new Error("the Profile tab \"Activity\" is not present");
-    await capture("Profile:Activity");
-    // Opening Profile from the Menu lands on its Profile tab (Review only when an admin has items
-    // waiting, which the fixture account does not), so this one tap is the way back.
-    if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
+    if (!(await tap("Skills"))) throw new Error("the Profile tab \"Skills\" is not present");
+    await capture("Profile:Skills");
+    if (!(await tap("Overview"))) throw new Error("the Profile tab \"Overview\" is not present");
     const back = await settledText(page, { min: 30, timeout: 45000 });
     if (screens.Profile && back !== screens.Profile) {
       throw new Error("returning to the Profile tab did not restore the Profile screen -- the tab strip navigates one way only");

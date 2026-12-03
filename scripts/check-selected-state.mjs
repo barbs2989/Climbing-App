@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 //
 // Selecting "a sibling row where exactly one control has a different background" also
 // describes a PRIMARY ACTION button. That draft reported [Accept | Decline],
-// [Edit profile | Settings] and [Share profile | View public profile] as tab bars with an
+// [Edit profile | Settings] and [Edit profile | Preview | Settings] as tab bars with an
 // unannounced selection. None of them has a selected state to announce, and a guard that
 // flags correct work is one people learn to ignore. So the shape is identified by DOING it —
 // click a control, then look at its SIBLINGS:
