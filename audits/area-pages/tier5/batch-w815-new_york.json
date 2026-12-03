@@ -1,33 +1,61 @@
 {
- "ny_north_face_of_first_brother": {
-  "_expect": {"name": "North face of First Brother", "region": "New York"},
-  "blurb": "North face of First Brother is an ice crag near Keene Valley. It has eight ice routes graded from WI2 to WI4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/123652226/north-face-of-first-brother", "https://www.mountainproject.com/area/112488276/keene-valley-and-chapel-pond"]}
- },
- "ny_knob_lock": {
-  "_expect": {"name": "Knob Lock", "region": "New York"},
-  "blurb": "Knob Lock is an ice crag near Keene. Its ice routes are graded from WI3 to WI4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108044227/knob-lock", "https://www.mountainproject.com/area/112488276/keene-valley-and-chapel-pond"]}
- },
- "ny_round_pond_trailhead_area": {
-  "_expect": {"name": "Round Pond Trailhead Area", "region": "New York"},
-  "blurb": "Round Pond Trailhead Area is an ice crag near Keene Valley. Its ice routes are graded from WI2 to WI4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112462123/round-pond-trailhead-area", "https://www.mountainproject.com/area/112488276/keene-valley-and-chapel-pond"]}
- },
- "ny_starbuck_central": {
-  "_expect": {"name": "Starbuck Central", "region": "New York"},
-  "blurb": "Starbuck Central is an ice crag near North River. Its ice routes are graded from WI2 to WI4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108015720/starbuck-central", "https://www.mountainproject.com/area/108015691/starbuck-mountain"]}
- },
- "ny_southwest_slopes": {
-  "_expect": {"name": "Southwest Slopes", "region": "New York"},
-  "blurb": "Southwest Slopes is an ice crag near Johnsburg. Its ice routes are graded from WI1 to WI3.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106625430/southwest-slopes", "https://www.mountainproject.com/area/106624548/crane-mountain"]}
- },
- "_skipped": {
-  "ny_jumping_rock": "reached by paddleboard/tidal water with a fixed jumping rope; unusual water-access bouldering, cannot state a plain count",
-  "ny_the_reef": "under Thacher (waiver/permit/registration)",
-  "ny_rods_n_guns_wall": "page notes private hunting-club property a stone's throw from the cliffs; access unclear"
- },
- "_conflicts": {}
+  "ny_north_face_of_first_brother": {
+    "_expect": {
+      "name": "North face of First Brother",
+      "region": "New York"
+    },
+    "blurb": "North face of First Brother is an ice crag near Keene Valley. It has eight ice routes graded from WI2 to WI4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123652226/north-face-of-first-brother",
+        "https://www.mountainproject.com/area/112488276/keene-valley-and-chapel-pond"
+      ]
+    }
+  },
+  "ny_knob_lock": {
+    "_expect": {
+      "name": "Knob Lock",
+      "region": "New York"
+    },
+    "blurb": "Knob Lock is an ice crag near Keene. Its ice routes are graded from WI3 to WI4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108044227/knob-lock",
+        "https://www.mountainproject.com/area/112488276/keene-valley-and-chapel-pond"
+      ]
+    }
+  },
+  "ny_round_pond_trailhead_area": {
+    "_expect": {
+      "name": "Round Pond Trailhead Area",
+      "region": "New York"
+    },
+    "blurb": "Round Pond Trailhead Area is an ice crag near Keene Valley. Its ice routes are graded from WI2 to WI4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112462123/round-pond-trailhead-area",
+        "https://www.mountainproject.com/area/112488276/keene-valley-and-chapel-pond"
+      ]
+    }
+  },
+  "ny_southwest_slopes": {
+    "_expect": {
+      "name": "Southwest Slopes",
+      "region": "New York"
+    },
+    "blurb": "Southwest Slopes is an ice crag near Johnsburg. Its ice routes are graded from WI1 to WI3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106625430/southwest-slopes",
+        "https://www.mountainproject.com/area/106624548/crane-mountain"
+      ]
+    }
+  },
+  "_skipped": {
+    "ny_jumping_rock": "reached by paddleboard/tidal water with a fixed jumping rope; unusual water-access bouldering, cannot state a plain count",
+    "ny_the_reef": "under Thacher (waiver/permit/registration)",
+    "ny_rods_n_guns_wall": "page notes private hunting-club property a stone's throw from the cliffs; access unclear",
+    "ny_starbuck_central": "Starbuck Mountain parent page notes private land close to either side of the approach"
+  },
+  "_conflicts": {}
 }

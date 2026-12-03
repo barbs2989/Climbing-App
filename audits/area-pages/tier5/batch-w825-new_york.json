@@ -1,0 +1,21 @@
+{
+ "ny_purple_rain_wall": {
+  "_expect": {"name": "Purple Rain Wall", "region": "New York"},
+  "blurb": "Purple Rain Wall is a crag near Wilmington. It has six roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107866167/purple-rain-wall", "https://www.mountainproject.com/area/107667101/silver-lake"]}
+ },
+ "ny_alien": {
+  "_expect": {"name": "Alien", "region": "New York"},
+  "blurb": "Alien is a bouldering spot near Saranac Lake. Its problems are graded from V1 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107455705/alien", "https://www.mountainproject.com/area/107414193/mckenzie-pond-boulders"]}
+ },
+ "_skipped": {
+  "ny_mean_street_block": "Long Island parent page says areas may be on private property, keep a low profile",
+  "ny_edwards_avenue": "Long Island parent page says areas may be on private property, keep a low profile",
+  "ny_history_of_flight_lower_tier": "under Powerlinez; page lists no climbs",
+  "ny_panther_ridge": "under Platte Clove",
+  "ny_starbuck_right_2": "Starbuck Mountain parent page notes private land close to either side of the approach",
+  "ny_triple_threat_ghost_boulder": "Ice Pond parent page: sensitive access, locals unhappy with parking"
+ },
+ "_conflicts": {}
+}
