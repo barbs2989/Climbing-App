@@ -81,7 +81,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Who comes back (0379, 0568)**: the server values every board the tab offers (every
   Climbing type × every Ranking) and returns each climber who places in the TOP 100 of any of them, plus you — so each
   board's top 100 is exact however many climbers a scope holds. Your row carries `stats.standing`,
-  `{"<all|backed>|<type>|<board>": [your rank or null, climbers ranked]}`; the app reads it for *You're #N of M*, your
+  `{"all|<type>|<board>": [your rank or null, climbers ranked]}` (one set since 0568); the app reads it for *You're #N of M*, your
   pinned row's number and *The top 100 of N*, and falls back to counting the rows when it is absent. Checked with
   `scripts/oneoff/probe-ranks-0379.sql` (130 test climbers: exactly the 100 that belong come back; the caller reads #121 of 131).
 - **Which logs count**: `rankable_logs()` (0203/0208/0269/0504) — catalog routes only, no future dates, one log per route per
@@ -99,7 +99,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Vert 1yr**: for SENT logs in the last 365 days, the route's `gain_ft`, else its length (`length_m`).
 - **Days 1yr**: different dates with a counted log. (`logged`, counted logs with attempts, stays in `stats` for the discipline eligibility test; its board is gone.)
 - **Classic climbs**: different classic routes sent.
-- **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.<all|backed>.by.<type>`
+- **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.all.by.<type>`
   (sport and trad also roll up as `rock`), so the Bouldering board's Days are bouldering days.
 - **Vouched** distinct vouchers (the Belay board was removed 2026-11-05 with the rest of belay catches),
   **Contributions** points from `contribution_points()` (0333) — all server-side.
