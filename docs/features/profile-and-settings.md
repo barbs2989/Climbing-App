@@ -44,6 +44,7 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   is not drawn (only you see it), nor the zip (nobody does). Until then it stopped at the grades.
   **Years climbing on the profile header** (2026-11-23): `FullProfile`'s header line reads *home · Nyr exp · gender ·
   distance*, from `climbing_since` (`yearsSince`), as the Profile tab's own header, the résumé and the partner card do.
+  Gender and pronouns on that line come from `FullProfile`'s own `useFullProfile` read, not the call site's copy (2026-12-02): the near-me search (`partners_near`) returns neither, so a profile opened from it used to print no gender.
   - **Home city is PICKED from a town catalog (0544), and is still a LABEL, never geocoded.** `src/components/HomeTownField.tsx`
     lists matching towns as you type (`useHomeTowns` → the `places_search` RPC over `places`: ~199k rows — every US
     Census place (2025 Gazetteer, incorporated + CDP), the USGS GNIS populated places the Census does not draw (Mazama
