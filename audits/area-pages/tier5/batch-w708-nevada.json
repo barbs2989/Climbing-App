@@ -1,0 +1,37 @@
+{
+ "nv_comedy_crag_left": {
+  "_expect": {"name": "Comedy Crag Left", "region": "Nevada"},
+  "blurb": "Comedy Crag Left is a west-facing limestone crag at Mount Potosi, west of Las Vegas. It has seven roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120483538/comedy-crag-left", "https://www.mountainproject.com/area/120464550/comedy-crags", "https://www.mountainproject.com/area/107690045/mount-potosi"]}
+ },
+ "nv_lost_city_west": {
+  "_expect": {"name": "Lost City West", "region": "Nevada"},
+  "blurb": "Lost City West is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123730034/lost-city-west", "https://www.mountainproject.com/area/123730002/the-lost-city-area", "https://www.mountainproject.com/area/107046340/west-shoulder-of-kraft-mountain"]}
+ },
+ "nv_lost_city_east": {
+  "_expect": {"name": "Lost City East", "region": "Nevada"},
+  "blurb": "Lost City East is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123730289/lost-city-east", "https://www.mountainproject.com/area/123730002/the-lost-city-area", "https://www.mountainproject.com/area/107046340/west-shoulder-of-kraft-mountain"]}
+ },
+ "nv_demonstrator_wall": {
+  "_expect": {"name": "Demonstrator Wall", "region": "Nevada"},
+  "blurb": "Demonstrator Wall is a quartz monzonite crag in Keyhole Canyon, between Boulder City and Searchlight. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110949725/demonstrator-wall", "https://www.mountainproject.com/area/110918279/lower-canyon", "https://www.mountainproject.com/area/105941578/keyhole-canyon"]}
+ },
+ "nv_california_12a": {
+  "_expect": {"name": "California 12a", "region": "Nevada"},
+  "blurb": "California 12a is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105991689/california-12a", "https://www.mountainproject.com/area/105731980/second-pullout-calico-ii"]}
+ },
+ "nv_tiger_stripe_wall": {
+  "_expect": {"name": "Tiger Stripe Wall", "region": "Nevada"},
+  "blurb": "Tiger Stripe Wall is a sandstone crag at Red Rocks, near Las Vegas. Its roped routes are graded from 5.9 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105732048/tiger-stripe-wall", "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"]}
+ },
+ "_skipped": {
+  "nv_the_croupier": "Under Kraft Boulders (closure rule)",
+  "nv_sundial_the": "Unsure identity: own page is a two-route stub (2 routes vs 6 incl. boulder problems); nothing safe to write"
+ },
+ "_conflicts": {}
+}
