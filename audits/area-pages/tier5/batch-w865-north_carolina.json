@@ -1,0 +1,39 @@
+{
+  "nc_shady_grove": {
+    "_expect": {
+      "name": "Shady Grove",
+      "region": "North Carolina"
+    },
+    "blurb": "Shady Grove is a bouldering spot near Lake Lure. It has five problems graded from V2 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106924364/shady-grove",
+        "https://www.mountainproject.com/area/106924359/hull-area"
+      ]
+    }
+  },
+  "nc_45_degree_boulder": {
+    "_expect": {
+      "name": "45 degree boulder",
+      "region": "North Carolina"
+    },
+    "blurb": "45 Degree Boulder is a bouldering spot near Lake Lure. It has five problems graded from V5 to V11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109929505/45-degree-boulder",
+        "https://www.mountainproject.com/area/106286581/west-side-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nc_eighth_dome": "grade range would rest on a V-easy (placeholder-style) entry; page lists V-easy to V3+",
+    "nc_devil_s_chimney": "under Cook's Wall (excluded)",
+    "nc_gym_rat_kevin_boulder": "under Hanging Rock / Moore's Wall (excluded)",
+    "nc_wonderland_boulder": "on Lees-McRae College land",
+    "nc_moonshine_canyon": "Linville Gorge cliff ~1.5 km from Table Rock (seasonal peregrine closures); both crags share one coordinate, so place unsure",
+    "nc_south_wall": "Linville Gorge cliff ~1.5 km from Table Rock (seasonal peregrine closures); both crags share one coordinate, so place unsure"
+  },
+  "_conflicts": {
+    "nc_45_degree_boulder": "input has two V10s, page lists V5, V6, V8, V10, V11; range written from the page (V5 to V11)"
+  }
+}
