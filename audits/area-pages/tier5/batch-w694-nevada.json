@@ -1,0 +1,87 @@
+{
+  "nv_funk_rock": {
+    "_expect": {
+      "name": "Funk Rock",
+      "region": "Nevada"
+    },
+    "blurb": "Funk Rock is a north-facing sandstone crag near Calico Basin in southern Nevada. It has nine roped routes, with grades running from 5.9 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202442374",
+        "https://www.mountainproject.com/area/200505967"
+      ]
+    }
+  },
+  "nv_whiskey_peak_east": {
+    "_expect": {
+      "name": "Whiskey Peak - East",
+      "region": "Nevada"
+    },
+    "blurb": "Whiskey Peak - East is a sandstone crag at Red Rocks, southern Nevada. It has nine roped routes, with grades running from 5.5 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732192",
+        "https://www.mountainproject.com/area/105732066"
+      ]
+    }
+  },
+  "nv_necromancer_wall": {
+    "_expect": {
+      "name": "Necromancer Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Necromancer Wall is a sandstone crag in Icebox Canyon at Red Rocks, southern Nevada. The roped routes here run from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732111",
+        "https://www.mountainproject.com/area/105731945"
+      ]
+    }
+  },
+  "nv_aquarium_wall": {
+    "_expect": {
+      "name": "Aquarium Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Aquarium Wall is a north-facing sandstone crag in Juniper Canyon at Red Rocks, southern Nevada. It has nine roped routes, with grades running from 5.7 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106067892",
+        "https://www.mountainproject.com/area/105731974"
+      ]
+    }
+  },
+  "nv_ledger_crags_the": {
+    "_expect": {
+      "name": "Ledger Crags, The",
+      "region": "Nevada"
+    },
+    "blurb": "Ledger Crags is a south-facing sandstone crag at Red Rocks, southern Nevada. It has nine roped routes, with grades running from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732221",
+        "https://www.mountainproject.com/area/105731983"
+      ]
+    }
+  },
+  "nv_the_twinkie": {
+    "_expect": {
+      "name": "The Twinkie",
+      "region": "Nevada"
+    },
+    "blurb": "The Twinkie is a sandstone crag at Red Rocks, southern Nevada, with roped routes from 5.8 to 5.12. The walk in takes about 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118227578",
+        "https://www.mountainproject.com/area/122199256"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_north_castle": "Own page (area 112135301) carries a partial seasonal raptor closure that names North Castle as possibly covered",
+    "nv_burnout_boulder": "Kraft Boulders parent carries a BLM considering-closures alert; access unsettled"
+  },
+  "_conflicts": {
+    "nv_necromancer_wall": "stored aspect W, but https://www.mountainproject.com/area/105732111 says the wall faces NNW; aspect left out. Page lists 10 climbs vs 9 stored; no count given"
+  }
+}

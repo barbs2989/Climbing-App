@@ -1,0 +1,85 @@
+{
+  "nv_amber_oasis_the": {
+    "_expect": {
+      "name": "Amber Oasis, The",
+      "region": "Nevada"
+    },
+    "blurb": "The Amber Oasis is a crag in First Creek Canyon at Red Rocks, near Las Vegas, Nevada. It has nine roped routes on sandstone, with grades from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118288737/the-amber-oasis",
+        "https://www.mountainproject.com/area/105731971/first-creek-canyon"
+      ]
+    }
+  },
+  "nv_black_hole_the": {
+    "_expect": {
+      "name": "Black Hole, The",
+      "region": "Nevada"
+    },
+    "blurb": "The Black Hole is a crag at Red Rocks, near Las Vegas, Nevada. It has nine roped routes on sandstone, with grades from 5.8 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105926150/the-black-hole",
+        "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"
+      ]
+    }
+  },
+  "nv_mudterm_area": {
+    "_expect": {
+      "name": "Mudterm Area",
+      "region": "Nevada"
+    },
+    "blurb": "Mudterm Area is a crag in First Creek Canyon at Red Rocks, near Las Vegas, Nevada. It has nine roped routes on sandstone, with grades from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732150/mudterm-area",
+        "https://www.mountainproject.com/area/105731971/first-creek-canyon"
+      ]
+    }
+  },
+  "nv_out_of_control_area": {
+    "_expect": {
+      "name": "Out of Control Area",
+      "region": "Nevada"
+    },
+    "blurb": "Out of Control Area is a south-facing crag in Pine Creek Canyon at Red Rocks, near Las Vegas, Nevada. It has nine roped routes on sandstone, with grades from 5.5 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105888705/out-of-control-area",
+        "https://www.mountainproject.com/area/105731962/pine-creek-canyon"
+      ]
+    }
+  },
+  "nv_outhouse_wall": {
+    "_expect": {
+      "name": "Outhouse Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Outhouse Wall is a crag at Red Rocks, near Las Vegas, Nevada. It has nine roped routes on sandstone, with grades from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105925505/outhouse-wall",
+        "https://www.mountainproject.com/area/105731968/willow-spring"
+      ]
+    }
+  },
+  "nv_starter_crag": {
+    "_expect": {
+      "name": "Starter Crag",
+      "region": "Nevada"
+    },
+    "blurb": "Starter Crag is an east-facing limestone crag on Mount Charleston, near Las Vegas, Nevada. It has nine roped routes with grades from 5.4 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107550047/starter-crag",
+        "https://www.mountainproject.com/area/121348879/route-158"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_comstock_quarry": "Own page describes homeless camping and tire burning, mentions private land and a private road with hostile residents, and sits in a quarry on the edge of Reno; access unclear",
+    "nv_600_boulder": "Kraft Boulders parent carries a BLM considering-closures alert; access unsettled"
+  },
+  "_conflicts": {}
+}
