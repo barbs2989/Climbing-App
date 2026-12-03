@@ -1,0 +1,25 @@
+{
+  "nc_driver_boulder": {
+    "_expect": {"name": "Driver Boulder", "region": "North Carolina"},
+    "blurb": "Driver Boulder is a bouldering spot near Lake Lure. It has six problems graded from V2 to V11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/113830113/driver-boulder", "https://www.mountainproject.com/area/113828546/east-side-boulders"]}
+  },
+  "nc_playground_the": {
+    "_expect": {"name": "Playground, The", "region": "North Carolina"},
+    "blurb": "The Playground is a bouldering spot near Lake Lure. It has six problems graded from V1 to V9.",
+    "review": {"sources": ["https://www.mountainproject.com/area/113830224/the-playground", "https://www.mountainproject.com/area/113828546/east-side-boulders"]}
+  },
+  "nc_overlook_area": {
+    "_expect": {"name": "Overlook area", "region": "North Carolina"},
+    "blurb": "Overlook area is a crag in Linville Gorge, near Linville Falls. Its roped routes are graded from 5.7 to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107716780/overlook-area", "https://www.mountainproject.com/area/107716590/wisemans-view"]}
+  },
+  "_skipped": {
+    "nc_creepy_corridor": "Under Hanging Rock state park: climbers must register",
+    "nc_trailside_boulder_3": "Under Hanging Rock state park (Two Mile Boulderfield): climbers must register",
+    "nc_jack_smith_park": "Neighborhood-park playground boulders under a Raleigh parent described as urban/buildering areas; artificial-structure risk, page is one line",
+    "nc_decepticon_boulder": "Under Crowders Mountain state park: climbers must register (parent page says permits required); page also lists 5 climbs vs 6",
+    "nc_section_4b": "Parent Rocky Face page carries a towing/ban/trespassing notice; page lists 7 climbs vs 6 and the crag is a former quarry"
+  },
+  "_conflicts": {}
+}
