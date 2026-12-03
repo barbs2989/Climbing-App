@@ -1,20 +1,36 @@
 {
- "ok_pyromania_area": {
-  "_expect": {"name": "Pyromania Area", "region": "Oklahoma"},
-  "blurb": "Pyromania Area is a crag near Medicine Park. It has seven roped routes graded from 5.6 to 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106117862/pyromania-area", "https://www.mountainproject.com/area/105862784/treasure-cove"]}
- },
- "ok_juji_fruit": {
-  "_expect": {"name": "Juji Fruit", "region": "Oklahoma"},
-  "blurb": "Juji Fruit is a crag near Medicine Park. It has seven roped routes graded from 5.4 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106587247/juji-fruit", "https://www.mountainproject.com/area/105862428/mount-scott"]}
- },
- "_skipped": {
-  "ok_wizard_wall": "page says its map location is a best guess",
-  "ok_black_pearl": "page says its map location is a best guess; access crosses BNSF railroad property",
-  "ok_gill_boulder_the": "list mixes boulder problems with a top-rope line; parent is Quartz Mountain",
-  "ok_crux_wall": "page says its map location is a best guess",
-  "ok_power_wall": "place unsure: crag is about 16 km from Pawhuska and 18 km from Bartlesville, no fetched page names a nearer town",
-  "ok_constrictor_walls": "parent McGee Creek page requires a mandatory permit at the ranger station; access tentative"
- }
+  "ok_pyromania_area": {
+    "_expect": {
+      "name": "Pyromania Area",
+      "region": "Oklahoma"
+    },
+    "blurb": "Pyromania Area is a crag near Indiahoma. It has seven roped routes graded from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106117862/pyromania-area",
+        "https://www.mountainproject.com/area/105862784/treasure-cove"
+      ]
+    }
+  },
+  "ok_juji_fruit": {
+    "_expect": {
+      "name": "Juji Fruit",
+      "region": "Oklahoma"
+    },
+    "blurb": "Juji Fruit is a crag near Medicine Park. It has seven roped routes graded from 5.4 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106587247/juji-fruit",
+        "https://www.mountainproject.com/area/105862428/mount-scott"
+      ]
+    }
+  },
+  "_skipped": {
+    "ok_wizard_wall": "page says its map location is a best guess",
+    "ok_black_pearl": "page says its map location is a best guess; access crosses BNSF railroad property",
+    "ok_gill_boulder_the": "list mixes boulder problems with a top-rope line; parent is Quartz Mountain",
+    "ok_crux_wall": "page says its map location is a best guess",
+    "ok_power_wall": "place unsure: crag is about 16 km from Pawhuska and 18 km from Bartlesville, no fetched page names a nearer town",
+    "ok_constrictor_walls": "parent McGee Creek page requires a mandatory permit at the ranger station; access tentative"
+  }
 }
