@@ -41,7 +41,7 @@ import { rappelsAreNone, rappelNoteText, rappelHeadingCount } from "../../lib/ra
 import { pitchCountOf, multiPitchByLength, estPitchesByLength } from "../../lib/pitchCount.js";
 import RappelTable from "./RappelTable.tsx";
 import ItineraryView from "./ItineraryView.tsx";
-import TripProfileCard from "./TripProfileCard.tsx";
+import TripProfileCard, { tripProfilePertinent } from "./TripProfileCard.tsx";
 import Calculator from "./Calculator.tsx";
 import { campingGate } from "../../lib/campingGate.js";
 import { fieldScope, scopeCtx } from "../../lib/fieldScope.js";
@@ -188,7 +188,8 @@ export type PlanSection = "road" | "trailhead" | "access" | "map" | "waypoints" 
 /* THE ORDERS (owner, 2026-11-18). alpine: the Plan tab of an alpine, mountaineering or scrambling route,
    following the trip from the car. cragClimb + cragGetThere: a crag has no Plan tab, so its Overview draws
    the climb sections under the gear and the way in after them. itin/shape/camp stay in the crag list for
-   what they still draw there: CLIMATE & SEASON on a crag with no Conditions tab (aid), and their own gates. */
+   what they still draw there: CLIMATE & SEASON on a crag with no Conditions tab (aid), and their own gates.
+   "shape" draws nothing where TRIP PROFILE is drawn: the trip shape is that section's first row (2026-12-02). */
 export const PLAN_ORDER: { alpine: readonly PlanSection[]; cragClimb: readonly PlanSection[]; cragGetThere: readonly PlanSection[] } = {
   alpine: ["road", "trailhead", "access", "map", "waypoints", "approach", "climb", "gearGap", "gear", "shape", "profile", "calc", "itin", "camp", "crowds", "tracks"],
   cragClimb: ["climb"],
@@ -290,8 +291,9 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
     forecast: it is the weather a climber should EXPECT, read beside the weather coming. It sat here
     on Plan (and on a crag's Overview) since #2049; it renders here now only for a discipline with
     no Conditions tab, so no route loses it. */}{condTab?null:climateEl}</>;
-  const profileEl=()=><>{!cragOnly?<Capped><TripProfileCard route={route} calc={calcInputs} onEditWaypoints={()=>{openFix("waypoints");}} onEditTiming={()=>{openFix("timing");}}/></Capped>:null}</>;
-  const shapeEl=()=><>{/* TRIP SHAPE (owner, 2026-11-18): out and back, loop or point to point decides how Full trip time and the distance tile count the walk, and the edit sheet offers it on every mountain discipline, so the Plan tab names it — and says when it is not on file — instead of using it unseen. */}{fieldScope("outingShape",scopeCtx(route,catOf(route)))?(()=>{const _shp=recShapeOf(route);const _shpLbl=_shp?(OUTING_SHAPE_LABEL as Record<string,string>)[_shp]||null:null;return <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:"8px 12px",marginTop:ROUTE_GAP,marginBottom:10}}><div><div style={SUB_LABEL}>TRIP SHAPE</div><div style={{fontSize:13,color:_shpLbl?C.text:C.textMuted,fontStyle:_shpLbl?"normal":"italic",marginTop:2}}>{_shpLbl||"Not on file yet"}</div></div>{_shpLbl?<EditIconButton onClick={()=>{openFix("outingShape");}} title="Edit the trip shape"/>:<button onClick={()=>{openFix("outingShape");}} style={{background:"none",border:"none",color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer",padding:"6px 0",minHeight:44}}>Add the trip shape</button>}</div>;})():null}</>;
+  const profileEl=()=><>{!cragOnly?<Capped><TripProfileCard route={route} calc={calcInputs} shapeRow={tripProfilePertinent(route)?shapeRowEl():null} onEditWaypoints={()=>{openFix("waypoints");}} onEditTiming={()=>{openFix("timing");}}/></Capped>:null}</>;
+  const shapeRowEl=()=><>{/* TRIP SHAPE (owner, 2026-11-18): out and back, loop or point to point decides how Full trip time and the distance tile count the walk, and the edit sheet offers it on every mountain discipline, so the Plan tab names it — and says when it is not on file — instead of using it unseen. Since 2026-12-02 (owner: the box "needs a better placement", with padding and spacing) the row is the FIRST ROW of TRIP PROFILE, whose legs up and down are the shape, right above Full trip time; shapeEl below draws it as its own section only where there is no TRIP PROFILE to sit in. */}{fieldScope("outingShape",scopeCtx(route,catOf(route)))?(()=>{const _shp=recShapeOf(route);const _shpLbl=_shp?(OUTING_SHAPE_LABEL as Record<string,string>)[_shp]||null:null;return <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:"10px 12px",marginBottom:8}}><div><div style={SUB_LABEL}>TRIP SHAPE</div><div style={{fontSize:13,color:_shpLbl?C.text:C.textMuted,fontStyle:_shpLbl?"normal":"italic",marginTop:2}}>{_shpLbl||"Not on file yet"}</div></div>{_shpLbl?<EditIconButton onClick={()=>{openFix("outingShape");}} title="Edit the trip shape"/>:<button onClick={()=>{openFix("outingShape");}} style={{background:"none",border:"none",color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer",padding:"6px 0",minHeight:44}}>Add the trip shape</button>}</div>;})():null}</>;
+  const shapeEl=()=>!cragOnly&&tripProfilePertinent(route)?null:(()=>{const row=shapeRowEl();return fieldScope("outingShape",scopeCtx(route,catOf(route)))?<div style={{marginTop:ROUTE_GAP,marginBottom:ROUTE_GAP}}><SL>TRIP SHAPE</SL>{row}</div>:null;})();
   const calcEl=()=><>{!cragOnly?<Calculator route={route} activity={condActivity||activity} calc={calcInputs} onCalc={setCalcInputs} onEditTiming={()=>{openFix("timing");}}/>:null}</>;
   const campEl=()=><>{/* CAMPING & BIVY, moved off the Safety tab (see the note on the safety line). It sits directly
     after the time estimate because the two answer one question together — how long this takes,

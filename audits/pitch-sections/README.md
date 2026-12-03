@@ -61,7 +61,10 @@ The plan, rollbacks and apply logs are kept beside the MP crawl in `~/dev/mp-dat
 - 2026-12-02: rows 6,020-6,219 written (200, no errors, each re-read by `fillBlanks`). The gate then read slow,
   and the resume driver was killed for low memory while it waited for the slot. `--apply` no longer parses
   the MP exports (it reads only `plan.json`), so a resumed run holds far less memory.
-- **Total: 6,220 of 13,007 written. Left: plan rows 6,220-13,006 (6,787 rows).** Rollbacks:
+- 2026-12-02 (later): rows 6,220-8,819 written by `drive.sh` (2,598 of 2,600: 999 + 600 + 999; each
+  `wrote pitches` line is a `fillBlanks` re-read). Two rows were refused because they were no longer blank. The gate
+  read slow twice, and the driver was then killed for low memory while it slept between batches.
+- **Total: 8,820 of 13,007 rows done (8,818 written). Left: plan rows 8,820-13,006 (4,187 rows).** Rollbacks:
   `~/dev/mp-data/_mp/_pitches/rollback-*.json`.
 - DIFFERS (358) decision: **left as stored.** A stored count can be a researched one, and a mismatch with MP is
   a fingerprint, not proof (standing rule). The list stays in `differs-and-conflicts.json`.
@@ -71,7 +74,7 @@ The plan, rollbacks and apply logs are kept beside the MP crawl in `~/dev/mp-dat
    and only continue once `node ~/dev/db-throttle/dbslot.mjs check` exits 0.
 2. Pilot: `MP_DIR=~/dev/mp-data/_mp node scripts/pipeline/fill-pitches-from-mp.mjs --apply --limit 20`.
    It writes from the saved `~/dev/mp-data/_mp/_pitches/plan.json` (no catalog re-read). Then re-read those 20 ids.
-3. Batches: `--apply --offset K --limit 1000`, starting at K = 6220 and continuing to 13,007. Run `dbslot check` between
+3. Batches: `--apply --offset K --limit 1000`, starting at K = 8820 and continuing to 13,007. Run `dbslot check` between
    batches. The script stops by itself when the gate says slow, and prints the offset to resume from. Each write
    goes through `fillBlanks` (area asserted, the value must still be blank or 0, re-read reconciled), and the
    rollback is written before the first write.
