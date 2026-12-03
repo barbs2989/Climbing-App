@@ -103,14 +103,17 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
   const offLine = <div style={{ fontSize: 10.5, color: C.amber, fontWeight: 700, marginTop: 1 }}>off the models</div>;
   // A cell the trim set aside: dimmed, so the eye goes to the middle of the models first.
   const isOut = function (k: string, m: string) { return !!mid[k] && mid[k].out.indexOf(m) >= 0; };
-  const dim = function (out: boolean) { return out ? { opacity: 0.55 } : {}; };
+  // Dimmed by COLOUR, not opacity (2026-12-02): opacity 0.55 put the blue rain and snow figures at 3.0:1 and the amber
+  // gust at 3.5:1 (axe color-contrast), and a red gust warning cannot be dimmed at all without dropping under 4.5:1.
+  // So a set-aside cell's plain text goes muted, and a coloured figure keeps its colour: a warning is never dimmed.
+  const dim = function (out: boolean) { return out ? { color: C.textMuted } : {}; };
   const snowLine = function (v: number | null | undefined) { return showFl && v != null && v >= 0.05 ? <div style={{ fontSize: 10.5, color: C.blue, marginTop: 1 }}>{uSnowfall(v) + " snow"}</div> : null; };
   const row = function (key: string, name: string, r: ForecastModelRow, bold: boolean) {
     const w = bold ? 800 : 400, m = r.model;
     return <tr key={key}>
       <th scope="row" style={{ ...td, fontWeight: bold ? 800 : 600, textAlign: "left" }}>{name}</th>
       <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("hi", m)) }}>{temp(r)}{bold && off("high") ? offLine : null}</td>
-      <td style={{ ...td, fontWeight: w, color: gustColor(r.gust), ...dim(!bold && isOut("gust", m)) }}>{r.gust != null ? uWind(r.gust) : dash}{bold && off("gust") ? offLine : null}</td>
+      <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("gust", m)), ...(gustColor(r.gust) !== C.text ? { color: gustColor(r.gust) } : {}) }}>{r.gust != null ? uWind(r.gust) : dash}{bold && off("gust") ? offLine : null}</td>
       <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("rain", m)) }}><span style={{ color: wetColor(r.rain) }}>{r.rain != null ? uPrecip(r.rain) : dash}</span>{snowLine(r.snow)}{bold && off("rain") ? offLine : null}</td>
       {showFl ? <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("fl", m)) }}>{r.fl != null ? fl(r.fl) : dash}</td> : null}
     </tr>;
