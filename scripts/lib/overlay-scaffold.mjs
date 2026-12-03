@@ -29,6 +29,22 @@
 import { readFileSync, existsSync } from "node:fs";
 import { readCoreSource, readParentSource, MOVED, movedAsParentText } from "./guard-sources.mjs";
 
+// THE PROBE ROUTE: the real catalog route every browser walk opens when it needs "a route".
+//
+// The walks used to take ROUTES[0], the first SEED route. #4089 (owner: the app shows only database
+// data) emptied ROUTES in a database build, which is what CI walks. With nothing to pick, no route
+// page opened, and one cause turned a third of render-guards red for six days: check:axe reported the
+// seven route tabs NOT REACHED at both widths, check:outage could not click a route sub-tab,
+// check:a11y-badges had no pitched route, and the log-report openers threw on `ROUTES[0].id`.
+//
+// So the scaffold fetches ONE route through the app's own reader (fetchRouteRow + dbRouteToCamel, the
+// pair a shared `?route=` link uses) and opens that: the path a real climber's browser takes, not a
+// fixture object. Liberty Ridge is chosen for what its row holds: pitch detail with a crux, eight
+// waypoints, an approach, a descent, a trip plan and a recorded track, so the Plan tab and the pitch
+// table both render. If the row is ever thinned, check:a11y-badges says so (`__zrNoPitched`).
+// A build with seed routes (no database) still takes ROUTES[0], as before.
+export const PROBE_ROUTE_ID = "wa_mount_rainier_liberty_ridge";
+
 // Overlays whose RENDERER is gated on state beyond their own flag, so flipping the flag
 // alone cannot mount them. These are correct code, not bugs: the walk simply cannot reach
 // them by name, and failing on them would train everyone to ignore the failure.
@@ -74,9 +90,9 @@ export const EXTRA_STATE_OPENERS = {
 // `open` runs inside App after the same 1200ms the other openers wait.
 export const TOP_PROBES = {
   logReportNew: { expect: "top", what: "Add trip report on a climb with no write-up",
-    open: 'setLogEditData({_idx:0,routeId:ROUTES[0].id,date:"2026-01-01"});setLogModalFocus("report");setLogModal(ROUTES[0]);' },
+    open: 'var _r0=(ROUTES[0]||window.__probeRoute);setLogEditData({_idx:0,routeId:_r0.id,date:"2026-01-01"});setLogModalFocus("report");setLogModal(_r0);' },
   logReportEdit: { expect: "target", what: "Edit report on a climb that has a write-up (lands on the write-up box)",
-    open: 'setLogEditData({_idx:0,routeId:ROUTES[0].id,date:"2026-01-01",text:"Overlay probe write-up."});setLogModalFocus("report");setLogModal(ROUTES[0]);' },
+    open: 'var _r0=(ROUTES[0]||window.__probeRoute);setLogEditData({_idx:0,routeId:_r0.id,date:"2026-01-01",text:"Overlay probe write-up."});setLogModalFocus("report");setLogModal(_r0);' },
 };
 
 // ---------------------------------------------------------------------------------------
@@ -195,19 +211,20 @@ export const OVERLAY_PAYLOADS = {
   resumeFor: { expr: "ME" },
 
   // A route object.
-  logModal: { expr: "ROUTES[0]" },
-  sunCorrectFor: { expr: "ROUTES[0]" },
+  // "The first seed route", or the PROBE ROUTE when the seed list is empty (see PROBE_ROUTE_ID above).
+  logModal: { expr: "(ROUTES[0]||window.__probeRoute)", needsData: "a route: the seed list is empty (#4089) and the probe route did not load" },
+  sunCorrectFor: { expr: "(ROUTES[0]||window.__probeRoute)", needsData: "a route: the seed list is empty (#4089) and the probe route did not load" },
 
   // Composites, copied from the setter call sites verbatim. Each is NULL when a part it needs is missing, as a bare
   // ROUTES[0] already is: a composite built around undefined opened the popup half-filled, and the walk then reported
   // the guard's own payload as an app crash (check:zero red on main 2026-11-29 to 2026-12-02, after #4089 emptied ROUTES/CLIMBERS).
-  invitePrompt: { expr: "(CLIMBERS[0]&&ROUTES[0]?{climber:CLIMBERS[0],route:ROUTES[0]}:null)", needsData: "a seed climber AND a seed route; both lists are empty since the examples were removed (#4089)" },
+  invitePrompt: { expr: "(CLIMBERS[0]&&(ROUTES[0]||window.__probeRoute)?{climber:CLIMBERS[0],route:(ROUTES[0]||window.__probeRoute)}:null)", needsData: "a seed climber; CLIMBERS is empty since the examples were removed (#4089), and no walk has a real climber to hand it" },
   // Share a list: ListsManager's onShareList passes the list, its [{id,r}] items and whether it is public.
-  listShareFor: { expr: '(ROUTES[0]?{ul:{id:"l1",name:"Sample list",routeIds:[ROUTES[0].id]},items:[{id:ROUTES[0].id,r:ROUTES[0]}],pub:false}:null)', needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
+  listShareFor: { expr: '((ROUTES[0]||window.__probeRoute)?{ul:{id:"l1",name:"Sample list",routeIds:[(ROUTES[0]||window.__probeRoute).id]},items:[{id:(ROUTES[0]||window.__probeRoute).id,r:(ROUTES[0]||window.__probeRoute)}],pub:false}:null)', needsData: "a route: the seed list is empty (#4089) and the probe route did not load" },
   // Start a crew at an AREA (0302): the sheet renders for any payload; the lifted shape is what the area
   // page's "Start a crew here" builds, on a seed area so it resolves without the database.
   startCrew: { expr: '{mode:"area",area:{id:"lcc_hellgate",name:"Hellgate",areaType:"crag",disciplines:["sport"]},partners:[]}' },
-  quickLogFor: { expr: "(ROUTES[0]?{route:ROUTES[0],crewId:undefined,partners:[]}:null)", needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
+  quickLogFor: { expr: "((ROUTES[0]||window.__probeRoute)?{route:(ROUTES[0]||window.__probeRoute),crewId:undefined,partners:[]}:null)", needsData: "a route: the seed list is empty (#4089) and the probe route did not load" },
 
   // Blank drafts — exactly what the "create" buttons open.
   eventForm: { expr: '{groupId:(createdGroups.concat(GROUPS)[0]||{}).id,title:"",date:"",time:"",location:"",desc:"",capacity:""}' },
@@ -686,11 +703,18 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
       // not the question any guard is asking.
       "var __rdOv=" + rdSet + ";" +
       "var _zrpParam=new URLSearchParams(location.search).get('zrp');" +
-      "function __zrPick(){if(!_zrpParam)return ROUTES[0];" +
-      "for(var i=0;i<ROUTES.length;i++){var _pd=ROUTES[i].pitchDetail;if(Array.isArray(_pd)&&_pd.length&&_pd.some(function(x){return x&&x.crux;}))return ROUTES[i];}" +
+      // With no seed route, every pick is the probe route (which has pitches and a crux; __zrNoPitched says so if it stops having them).
+      "var __hasCrux=function(r){var _pd=r&&r.pitchDetail;return Array.isArray(_pd)&&_pd.length&&_pd.some(function(x){return x&&x.crux;});};" +
+      "function __zrPick(){if(!ROUTES.length){var _p=window.__probeRoute;if(_zrpParam&&!__hasCrux(_p))window.__zrNoPitched=true;return _p;}if(!_zrpParam)return ROUTES[0];" +
+      "for(var i=0;i<ROUTES.length;i++){if(__hasCrux(ROUTES[i]))return ROUTES[i];}" +
       "window.__zrNoPitched=true;return ROUTES[0];}" +
-      "__ovOpen.current=function(z){if(__rdOv.indexOf(z)>=0){openRoute(__zrPick());return;}var M={" + map + "};if(M[z])M[z]();};" +
+      "__ovOpen.current=function(z){if(__rdOv.indexOf(z)>=0){var _r=__zrPick();if(_r)openRoute(_r);return;}var M={" + map + "};if(M[z])M[z]();};" +
       "useEffect(function(){window.__overlays=[" + names + "];" +
+      // THE PROBE ROUTE. `__prP` settles once the route is in window.__probeRoute, or has failed (the reason is in
+      // window.__probeRouteError, and every payload that needs a route then resolves empty and is reported skipped).
+      // 20s cap: a database that never answers must not hang each guard on its own 60s wait.
+      "var __prP=(ROUTES.length||!USE_DB)?Promise.resolve():Promise.race([fetchRouteRow(" + JSON.stringify(PROBE_ROUTE_ID) + ").then(function(row){if(!row)throw new Error(\"no such route\");window.__probeRoute=dbRouteToCamel(row);}),new Promise(function(_r,rej){setTimeout(function(){rej(new Error(\"no answer in 20s\"));},20000);})]).catch(function(e){window.__probeRouteError=String(e&&e.message||e);});" +
+      "var __after=function(fn,ms){__prP.then(function(){setTimeout(fn,ms);});};" +
       "var p=new URLSearchParams(location.search);var t=p.get('zt');var z=p.get('z');" +
       "if(t)setTab(t);" +
       // `?mt=<profile|activity>` picks the Profile screen's tab, so a walk can reach the sections
@@ -711,11 +735,12 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
       "var _zr=p.get('zr');" +
       // `?zx=` opens an EXTRA_STATE_OPENERS entry, asked for by name (see that registry).
       "var zx=p.get('zx');var __X={" + Object.entries(EXTRA_STATE_OPENERS).map(([n, e]) => JSON.stringify(n) + ":function(){" + e.open + "}").join(",") + "};" +
-      "if(zx&&__X[zx])setTimeout(function(){try{__X[zx]();}catch(e){(window.__overlayOpenErrors=window.__overlayOpenErrors||{})[zx]=String(e&&e.message||e);}window.__overlaysReady=true;},1200);" +
+      "if(zx&&__X[zx])__after(function(){try{__X[zx]();}catch(e){(window.__overlayOpenErrors=window.__overlayOpenErrors||{})[zx]=String(e&&e.message||e);}window.__overlaysReady=true;},1200);" +
       // `?zp=` opens a TOP_PROBES entry (see that registry).
       "var zp=p.get('zp');var __P={" + Object.entries(TOP_PROBES).map(([n, e]) => JSON.stringify(n) + ":function(){" + e.open + "}").join(",") + "};" +
-      "if(zp&&__P[zp])setTimeout(function(){try{__P[zp]();}catch(e){(window.__overlayOpenErrors=window.__overlayOpenErrors||{})[zp]=String(e&&e.message||e);}window.__overlaysReady=true;},1200);" +
-"if(_zr){setTimeout(function(){openRoute(__zrPick());window.__routeOpen=true;window.__overlaysReady=true;},900);}" +
+      "if(zp&&__P[zp])__after(function(){try{__P[zp]();}catch(e){(window.__overlayOpenErrors=window.__overlayOpenErrors||{})[zp]=String(e&&e.message||e);}window.__overlaysReady=true;},1200);" +
+// No route to open (the probe route failed) is NOT "the route is open": __routeOpen stays unset and the guard reports the page unreached, with the reason in __probeRouteError.
+      "if(_zr){__after(function(){var _r=__zrPick();if(_r){openRoute(_r);window.__routeOpen=true;}window.__overlaysReady=true;},900);}" +
       // __overlaysReady means "the opener has RUN", not "the effect mounted". Every guard
       // waits on this flag and then asks what happened; setting it synchronously while the
       // opener fires 1200ms later meant they were asking before there was an answer. The
@@ -734,7 +759,7 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
       // broken RouteDetail opener would hang each guard on its 60s waitForFunction, six tabs
       // deep, and turn one defect into a half-hour run. Tripping the floor lets the guard
       // judge the screen and fail properly, which is the useful outcome.
-      "if(z)setTimeout(function(){var _rd=__rdOv.indexOf(z)>=0;__ovOpen.current(z);" +
+      "if(z)__after(function(){var _rd=__rdOv.indexOf(z)>=0;__ovOpen.current(z);" +
       "if(_rd)setTimeout(function(){window.__overlaysReady=true;},2500);" +
       "else window.__overlaysReady=true;},1200);" +
       "else if(!_zr&&!zx&&!zp)window.__overlaysReady=true;},[]);",
