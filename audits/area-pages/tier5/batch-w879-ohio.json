@@ -1,0 +1,20 @@
+{
+ "oh_road_410_boulders": {
+  "_expect": {"name": "Road 410 Boulders", "region": "Ohio"},
+  "blurb": "Road 410 Boulders is a sandstone bouldering spot near New Matamoras. It has seven problems graded from V2 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121806914/road-410-boulders", "https://www.mountainproject.com/area/116370636/wayne-national-forest-marietta-unit"]}
+ },
+ "oh_jackson_run_trailhead_boulders": {
+  "_expect": {"name": "Jackson Run Trailhead Boulders", "region": "Ohio"},
+  "blurb": "Jackson Run Trailhead Boulders is a sandstone bouldering spot near New Matamoras. It has seven problems graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121815060/jackson-run-trailhead-boulders", "https://www.mountainproject.com/area/116370636/wayne-national-forest-marietta-unit"]}
+ },
+ "_skipped": {
+  "oh_shipwreck_area": "parent is Hocking Hills State Forest (state forest; climbing restricted); also mixes boulder problems with top-rope routes",
+  "oh_kiedaisch_point_climbs": "parent page notes routes on private property not open, and has no page for a 'Routes' crag (identity unsure)",
+  "oh_upper_wall": "stub page ('more information to come') under Beaver Creek State Park",
+  "oh_left_side": "parent is a 'Generic area' catch-all page with no identifiable place",
+  "oh_broken_boulder_the": "under Mill Creek Metro Parks (metro park)",
+  "oh_eastern_slabs": "under Mad River Gorge Nature Preserve (nature preserve); stub-level page"
+ }
+}
