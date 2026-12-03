@@ -74,9 +74,9 @@ export const EXTRA_STATE_OPENERS = {
 // `open` runs inside App after the same 1200ms the other openers wait.
 export const TOP_PROBES = {
   logReportNew: { expect: "top", what: "Add trip report on a climb with no write-up",
-    open: 'setLogEditData({_idx:0,routeId:ROUTES[0].id,date:"2026-01-01"});setLogModalFocus("report");setLogModal(ROUTES[0]);' },
+    open: 'var _wr=__walkRoutes()[0];setLogEditData({_idx:0,routeId:_wr.id,date:"2026-01-01"});setLogModalFocus("report");setLogModal(_wr);' },
   logReportEdit: { expect: "target", what: "Edit report on a climb that has a write-up (lands on the write-up box)",
-    open: 'setLogEditData({_idx:0,routeId:ROUTES[0].id,date:"2026-01-01",text:"Overlay probe write-up."});setLogModalFocus("report");setLogModal(ROUTES[0]);' },
+    open: 'var _wr=__walkRoutes()[0];setLogEditData({_idx:0,routeId:_wr.id,date:"2026-01-01",text:"Overlay probe write-up."});setLogModalFocus("report");setLogModal(_wr);' },
 };
 
 // ---------------------------------------------------------------------------------------
@@ -587,8 +587,35 @@ export function buildRouteDetailOpener(rdCode, label) {
 // prevent, reintroduced as per-config boilerplate. Anything a config has to remember is
 // something a config will forget.
 export function routeDetailTransform(code, id, label) {
+  if (id.endsWith("/ClimbMatchCore.jsx")) return exposeWalkSeedRoutes(code, label);
   if (!id.endsWith("/RouteDetail.jsx")) return null;
   return buildRouteDetailOpener(code, label).code;
+}
+
+// THE WALKS' ROUTE, SINCE THE APP HAS NONE OF ITS OWN.
+//
+// #4089 removed the seeded examples: in a database build `ROUTES` is `[]`, so `openRoute(ROUTES[0])`
+// opened nothing and every walk that needs a ROUTE PAGE went red together on 2026-11-29 (check:axe
+// "the route page never rendered its tab bar" on all 14 route screens, check:selected-state "no
+// <button> with text Plan", check:a11y-badges "no seed route carries a crux pitch any more",
+// check:pinned-dismiss "its opener threw: Cannot read properties of undefined (reading 'id')",
+// check:outage "a tab or sub-tab click did not land"). The app was right each time.
+//
+// The seed routes are still in the source, for the build with no database. This hands that SAME
+// list to the walks as `window.__WALK_SEED_ROUTES`, and leaves the app's own `ROUTES` exactly as
+// it ships: empty with a database, so no list, count or search on any screen gains a seed climb.
+// Only the scaffold's opener reads it (`__walkRoutes()` in buildOpener's inject).
+const SEED_OPEN = "const ROUTES=(DEMO_FILLERS||!USE_DB)?[";
+const SEED_CLOSE = "\n]:[];";
+export function exposeWalkSeedRoutes(code, label) {
+  const n = code.split(SEED_OPEN).length - 1;
+  if (n !== 1) throw new Error(`${label}: ANCHOR LOST in ClimbMatchCore.jsx: expected exactly 1 occurrence of\n  ${SEED_OPEN}\nbut found ${n}. Without it the walks have no route to open, and every route-page screen goes unwalked. Update SEED_OPEN in scripts/lib/overlay-scaffold.mjs.`);
+  const at = code.indexOf(SEED_OPEN);
+  const end = code.indexOf(SEED_CLOSE, at);
+  if (end < 0) throw new Error(`${label}: ANCHOR LOST in ClimbMatchCore.jsx: the seed route list no longer ends with ${JSON.stringify(SEED_CLOSE)}. Update SEED_CLOSE in scripts/lib/overlay-scaffold.mjs.`);
+  return code.slice(0, at) + "const __WALK_SEED_ROUTES=[" + code.slice(at + SEED_OPEN.length, end) +
+    "\n ];if(typeof window!==\"undefined\")window.__WALK_SEED_ROUTES=__WALK_SEED_ROUTES;const ROUTES=(DEMO_FILLERS||!USE_DB)?__WALK_SEED_ROUTES:[];" +
+    code.slice(end + SEED_CLOSE.length);
 }
 
 // Same reasoning, the other half: the names DEFAULT to the ones on disk, so a config that does
@@ -686,9 +713,12 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
       // not the question any guard is asking.
       "var __rdOv=" + rdSet + ";" +
       "var _zrpParam=new URLSearchParams(location.search).get('zrp');" +
-      "function __zrPick(){if(!_zrpParam)return ROUTES[0];" +
-      "for(var i=0;i<ROUTES.length;i++){var _pd=ROUTES[i].pitchDetail;if(Array.isArray(_pd)&&_pd.length&&_pd.some(function(x){return x&&x.crux;}))return ROUTES[i];}" +
-      "window.__zrNoPitched=true;return ROUTES[0];}" +
+      // The app's own ROUTES when it has any (the build with no database), else the seed list the core
+      // transform hands over (exposeWalkSeedRoutes): a database build ships none since #4089.
+      "function __walkRoutes(){return ROUTES.length?ROUTES:((typeof window!==\"undefined\"&&window.__WALK_SEED_ROUTES)||[]);}" +
+      "function __zrPick(){var _R=__walkRoutes();if(!_zrpParam)return _R[0];" +
+      "for(var i=0;i<_R.length;i++){var _pd=_R[i].pitchDetail;if(Array.isArray(_pd)&&_pd.length&&_pd.some(function(x){return x&&x.crux;}))return _R[i];}" +
+      "window.__zrNoPitched=true;return _R[0];}" +
       "__ovOpen.current=function(z){if(__rdOv.indexOf(z)>=0){openRoute(__zrPick());return;}var M={" + map + "};if(M[z])M[z]();};" +
       "useEffect(function(){window.__overlays=[" + names + "];" +
       "var p=new URLSearchParams(location.search);var t=p.get('zt');var z=p.get('z');" +
