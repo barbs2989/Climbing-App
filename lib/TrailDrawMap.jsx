@@ -358,6 +358,8 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   // map's "Me" button. The kit's controls take the APP palette: `C` here is the cut-down one each host hands the
   // drawer for its own line and tools, which lacks the keys the shared buttons and the location dot are drawn in.
   const me = useFollowMe(mapRef, { C: APP_C, zoom: 17 });
+  // The GPS sheet keeps the drawer mounted, hidden, while Record or Paste is open (`active` false): stop the watch then.
+  useEffect(() => { if (active === false) me.halt(); }, [active]); // eslint-disable-line react-hooks/exhaustive-deps -- runs when the drawer is hidden or shown; `me` is a new object every render and halt reads only refs and setters
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) {} }, 0); };
 
   // The Leaflet map is rebuilt when the drawer goes full screen or comes back (the box it lives in

@@ -341,8 +341,10 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
    Full screen, with a colour key under it when on, stacked in one column with the Snow stepper. Only the route map (`GPXMap`) opts in. `on3d` ends the row with a **3D** button (route map and area map); a five-button row says "Sat" below a 285px row and tightens its padding below 215px (`index.html`, `.cm-lyr-3d`).
    **One map kit** (owner, 2026-12-02): what each map carries, and why. Layer row (`BaseLayerToggle`): every interactive map.
    *Me* (`LocateButton`, the one location button; it reads `useFollowMe` and stands above `.leaflet-control-attribution`
-   however tall the credit wraps): every map a climber stands on (route, area, Fire, Getting there, waypoint picker, trail
-   drawer), but not the Shade map, which is sun geometry. Slope (`useSlopeOverlay(map, on)` adds and removes the overlay
+   however tall the credit wraps, through `useCreditLift`, which the route map's *Reset view* and its dot-in-sight
+   padding read too): every map a climber stands on (route, area, Fire, Getting there, waypoint picker, trail drawer,
+   and the seed path's `OverviewMap`), but not the Shade map, which is sun geometry. A map kept mounted out of sight
+   stops its watch with `useFollowMe`'s `halt` (the trail drawer behind the GPS sheet's other tabs). Slope (`useSlopeOverlay(map, on)` adds and removes the overlay
    on the map held as state): where its key has room, meaning the route map (300px) and, in full screen only, Getting
    there and the area map (inline at 180-260px the key ran onto *Me*). 3D: the route map, the area map and Getting
    there. Full screen: every map larger than a thumbnail; the waypoint picker's full screen (z 100001, over the
@@ -388,7 +390,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `src/components/AddHereFooter.tsx` | `AddHereFooter`, the add-a-climb footer |
 | `lib/nearbyPeaks.js` | `nearbyPeaksBounds`, `nearbyPeaksRows`, `nearbyPeaksLive` |
 | `lib/areaBrowserShared.js` | `rowGrade`, `placeOf`, `haversineMi`, `ATYPE`, `DISCIPLINES` (shared by the area browser's components) |
-| `lib/mapKit.jsx` | `MAP_TILE_URLS`, `TILE_CREDIT`, `loadLeaflet`, `baseTileLayer`, `applyBaseLayer`, `BaseLayerToggle`, `ViewToggle`, `pinHtml`, `useFollowMe`, `LocateButton`, `useSlopeOverlay`, `acceptFix`, `searchPlaces` |
+| `lib/mapKit.jsx` | `MAP_TILE_URLS`, `TILE_CREDIT`, `loadLeaflet`, `baseTileLayer`, `applyBaseLayer`, `BaseLayerToggle`, `ViewToggle`, `pinHtml`, `useFollowMe`, `LocateButton`, `useCreditLift`, `useSlopeOverlay`, `acceptFix`, `searchPlaces` |
 | `lib/AreaPageSections.jsx` | `AboutCard`, `AreaFactsCard`, `ClimbsChart`, `GradeSpread`, `GradeSpreadDisclosure`, `gradeFinderFilters`, `areaSheet`, `MonthStrip`, `PendingAreaEdits`, `bucketLabel` |
 | `src/components/ManageAreasSheet.tsx` | `ManageAreasSheet`, Manage areas (pin and download a state; lifted from App, PR62). No intro paragraph for a signed-in climber (owner 2026-11-25); a guest sees one line on what a download saves and that signing in pins it |
 | `src/components/RoutesTab.tsx` | `RoutesTab`, the Climbs tab body (the live `DbAreaBrowser` and the seed-path browser), lifted from App in PR61 |

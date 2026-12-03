@@ -54,7 +54,8 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
       else if(peakCoord&&peakCoord.lat!=null){map.setView([peakCoord.lat,peakCoord.lng],15);}
       else{map.setView([39.5,-98.5],4);}
       map.on("click",function(e: LeafletAny){pickRef.current?.(e.latlng.lat,e.latlng.lng);});
-      mapRef.current=map;setMapObj(map);
+      /* A map that did build clears a failure an earlier, slower build (or its 9 s timer) recorded. */
+      mapRef.current=map;setMapObj(map);setMapFail(false);
       setTimeout(function(){try{map.invalidateSize();}catch{/* the map is already gone */}},150);
     };
     loadLeaflet(init,function(){setMapFail(true);});

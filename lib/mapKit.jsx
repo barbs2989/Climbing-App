@@ -660,8 +660,11 @@ export function useFollowMe(mapRef, { C, zoom = 15, onFix } = {}) {
       navigator.permissions.query({ name: "geolocation" }).then((p) => { if (p && p.state === "granted") locate(true); }, () => {});
     } catch (e) {}
   };
+  // Stop listening altogether, for a map that is still mounted but out of sight (the trail drawer behind another tab
+  // of its sheet): no GPS kept awake, no re-centring a hidden map. The dot stays where it was; Me starts again.
+  const halt = () => { stop(); centredRef.current = false; autoRef.current = false; setLocating(false); setFollowing(false); };
   // `asking`: err is the browser's-question line, an instruction and not a failure, so a map can draw it calmly.
-  return { locate: () => locate(false), showDot, release, locating, following, acc, lost, err, asking: err === ASK_MSG, at };
+  return { locate: () => locate(false), showDot, release, halt, locating, following, acc, lost, err, asking: err === ASK_MSG, at };
 }
 // The locate button's words. Once following, the label IS the accuracy, in the climber's units, so
 // "a little off" is something the screen states rather than something you discover at the crag.
@@ -681,16 +684,19 @@ export function locateLabel(st, idle) {
 // palette's solid fill, a pin and the word (the accuracy once following, see locateLabel). `me` is useFollowMe's
 // return. `bottom` lets a map with a caption strip along its foot lift the button above it; `onClick` replaces
 // me.locate for a map that says something first (the Fire map, when its map never loaded).
-/** @param {{ me: { locate: () => void, locating: boolean, following: boolean, acc: number|null, lost: boolean, asking: boolean }, C: Record<string, string>, bottom?: number, onClick?: () => void }} props */
-export function LocateButton({ me, C, bottom = 26, onClick }) {
-  // CLEAR OF THE TILE CREDIT, however tall it is. A fixed 26px cleared a one-line credit only: Esri's satellite
-  // credit and any credit with Slope's beside it wrap to two lines on a phone, and the button sat on them (seen on the
-  // waypoint picker and Getting there, 2026-12-02; the route map did it too). It watches the credit of the map it
-  // sits on (the Leaflet container beside it in the same box) and stands 6px above it.
-  const ref = useRef(null);
+// CLEAR OF THE TILE CREDIT, however tall it is. A fixed 26px cleared a one-line credit only: Esri's satellite credit
+// and any credit with Slope's beside it wrap to two lines on a phone, and a control along the map's foot sat on them
+// (seen on the waypoint picker and Getting there, 2026-12-02; the route map did it too). Returns the height a control
+// set from the bottom must stand at to clear the credit (its height + 6px), 0 while there is none. `getBox` returns the
+// element the map's Leaflet container sits in; `key` re-runs the watch when that element is replaced (a map moved into
+// a full-screen portal is a new box).
+/** @param {() => Element | null} getBox @param {unknown} [key] @returns {number} */
+export function useCreditLift(getBox, key) {
   const [lift, setLift] = useState(0);
+  const getRef = useRef(getBox);
+  getRef.current = getBox;
   useEffect(() => {
-    const box = ref.current && ref.current.parentElement;
+    const box = getRef.current();
     if (!box || typeof ResizeObserver === "undefined") return undefined;
     let seen = null;
     const ro = new ResizeObserver(() => { setLift(seen && seen.isConnected ? Math.ceil(seen.getBoundingClientRect().height) + 6 : 0); });
@@ -701,7 +707,14 @@ export function LocateButton({ me, C, bottom = 26, onClick }) {
     mo.observe(box, { childList: true, subtree: true });
     find();
     return () => { mo.disconnect(); ro.disconnect(); if (raf) cancelAnimationFrame(raf); };
-  }, []);
+  }, [key]);
+  return lift;
+}
+/** @param {{ me: { locate: () => void, locating: boolean, following: boolean, acc: number|null, lost: boolean, asking: boolean }, C: Record<string, string>, bottom?: number, onClick?: () => void }} props */
+export function LocateButton({ me, C, bottom = 26, onClick }) {
+  // It stands above the credit of the map it sits on: the Leaflet container beside it in the same box.
+  const ref = useRef(null);
+  const lift = useCreditLift(() => ref.current && ref.current.parentElement);
   return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label="Show my location on the map" style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
 }
 
