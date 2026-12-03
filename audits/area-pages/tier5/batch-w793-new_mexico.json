@@ -1,0 +1,48 @@
+{
+ "nm_sportsman_boulder_rendija_canyon": {
+  "_expect": {"name": "Sportsman Boulder - Rendija Canyon", "region": "New Mexico"},
+  "blurb": "Sportsman Boulder - Rendija Canyon is a bouldering spot near Los Alamos. It has six problems graded from V2 to V7.",
+  "review": {"sources": [
+   "https://www.mountainproject.com/area/119900448/sportsman-boulder-rendija-canyon",
+   "https://www.mountainproject.com/area/106114019/los-alamos-crags"
+  ]}
+ },
+ "nm_streambed": {
+  "_expect": {"name": "Streambed", "region": "New Mexico"},
+  "blurb": "Streambed is a rhyolite bouldering spot in Box Canyon, near Socorro. It has six problems graded from V1 to V6.",
+  "review": {"sources": [
+   "https://www.mountainproject.com/area/111455300/streambed",
+   "https://www.mountainproject.com/area/105791039/the-box-climbing-areas"
+  ]}
+ },
+ "nm_main_boulder_north": {
+  "_expect": {"name": "Main Boulder North", "region": "New Mexico"},
+  "blurb": "Main Boulder North is a bouldering spot near Chimayo. It has six problems graded from V1 to V4.",
+  "review": {"sources": [
+   "https://www.mountainproject.com/area/202557314/main-boulder-north",
+   "https://www.mountainproject.com/area/123389185/bouldering-cundiyochimayo"
+  ]}
+ },
+ "nm_main_boulder_low": {
+  "_expect": {"name": "Main Boulder Low", "region": "New Mexico"},
+  "blurb": "Main Boulder Low is a bouldering spot near Chimayo. It has six problems graded from V2 to V6.",
+  "review": {"sources": [
+   "https://www.mountainproject.com/area/202557506/main-boulder-low",
+   "https://www.mountainproject.com/area/123389185/bouldering-cundiyochimayo"
+  ]}
+ },
+ "nm_orchard_wall": {
+  "_expect": {"name": "Orchard Wall", "region": "New Mexico"},
+  "blurb": "Orchard Wall is a sandstone crag in Mills Canyon, near Roy. It has six roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": [
+   "https://www.mountainproject.com/area/127211628/orchard-wall",
+   "https://www.mountainproject.com/area/127211593/lower-mills-canyon"
+  ]}
+ },
+ "_skipped": {
+  "nm_tv_station_the": "filed under Sandia Mountains West Side, whose page carries the Sandia Crest closure alert (Sandia Crest / West Side closure)",
+  "nm_beaver_moon": "under Aguirre Bouldering (on the skip list)",
+  "nm_monkey_spire_area_3": "its page says all climbs are on private property and to ask permission"
+ },
+ "_conflicts": {}
+}
