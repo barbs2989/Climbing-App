@@ -99,6 +99,33 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
     - The 1-star "Sandstone still wet" cap applies to Red River Gorge and the New, whose sandstone is hard and quartz-cemented. Changing it would split sandstone by region, which is the owner's call.
     - Borah SW Ridge is stored as "alpine 3rd".
     - Free-air wind and wind chill run harsher than NWS on Colorado 14ers. The arithmetic matched an independent pressure-level read.
+- **Review round 6 (2026-12-02, owner-planned in a grilling session).** Every card was audited, not a region: 3 routes for each of the 11 cards (sport, trad, top-rope, bouldering; glacier, snow, scramble, alpine rock, alpine ice, waterfall, crag mixed; 33 routes in 16 states and provinces). Each card's 7 days were computed with the real lib code against live Open-Meteo and checked against NWS and MET Norway, plus a read of whether each flag or factor suits the discipline.
+  - **Fixed:**
+    - **Stale zone data on the crag card.** `scoreForecast` passes `localFn` an instant inside the forecast's hours, as the alpine card's `zoneCheckAt` does. A BC or Alberta crag on a device with old zone rules had its best windows, dry-from time and day's rain an hour early.
+    - **"Summit" on a route with no stored height.** The wind, wind chill, new snow and freezing-level flags say *the map point* (`atPoint`, from `ctx.noHeight`). On a waterfall or crag mixed, the plain gust flag no longer says "Summit".
+    - **Waterfall snow.** `ice-snow` takes the larger of yesterday's and today's snow, as the summer kinds do.
+    - **"Past week."** `ice-not-in` counts the seven days before (it counted six).
+    - **Showers.** The flag is not raised on a day whose precipitation is all snow: Longs' Keyhole at a 14 F high read "80% chance of rain … downclimbing wet rock" over 11.5 in of snow.
+  - **Hard sandstone** became a researched rock in its own PR (family `hardsandstone`).
+  - **Summit-height wind vs observations** (owner asked: keep unless it overshoots). Open-Meteo's historical forecast was run against NWS station observations at four Colorado ridge and pass stations from 11,759 to 12,477 ft, plus Mt Washington, 11-27 to 12-02. In Colorado the free-air wind ran -3 to +8 mph against the observed sustained wind and matched the observed gusts (median ratios 0.75-1.09). The day flag matched the observed level on 13 of 24 station-days, was one level low on 9 and high on 2. It does NOT overshoot: round 5's "harsher than NWS" is NWS running low. At Mt Washington the free air ran 8 mph low; the card's 3 high days there come from the blend's 10 m gust.
+  - **Measured, not changed:**
+    - Highs vs NWS at the card's height: median +0.1 F, mean absolute error 2.0 F (168 route-days).
+    - Gusts vs NWS: median +0.3 mph.
+    - Wet days: no day wet on the card while both services were dry, or the reverse.
+    - The Front Range summits' rain runs about 2x NWS's. That is NBM's own forecast, not a card artifact.
+  - **Rule questions for the owner** (not changed):
+    - Crag mixed gets only the turf line: no thaw, rain or warm-night flags, even beside a waterfall that warns.
+    - Alpine ice, glacier and snow have no rain flag.
+    - The noon back-by rule gives evening-before starts on long winter alpine-ice routes when the snow never softens.
+    - The summit-height wind starts at 850 hPa, so points below about 5,000 ft get none.
+    - Snow on a crag's rock melts only in air above 32 F, never in sun.
+    - Scrambling defaults to "no avalanche terrain" with no evidence.
+    - Top-rope scores the same as sport.
+  - **Data, reported:**
+    - 32 Bugaboos big walls get the crag score: their areas are typed crag.
+    - 73 one-pitch Hatcher Pass routes are filed alpine.
+    - Seneca Rocks is filed as quartzite on 298 routes' areas and as sandstone on 90.
+    - Huntington Ravine gullies and several alpine routes store no height.
 - **Follow-ups (2026-12-02, "do all that you recommend").**
   - **Panel hour labels:** Open-Meteo labels every hour at the offset in force when it is asked. On 2026-11-01 in Washington, "00:00" was really 1 AM PDT. `zoneLocalTimes` rewrites the panel's hour labels on the point's real clock, so the days after a clock change are no longer an hour off.
   - **MET Norway on Today:** its "differs" line compares this forecast at the SAME local hours MET covers (`omMid`). MET starts now and turns 6-hourly, and Today's comparison had set a part day against a whole day.
