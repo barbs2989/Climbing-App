@@ -98,6 +98,18 @@ const apLine = await draw(B, ap, "zz_r2");
 ok(!apLine.error, "6: an area page's photo takes a line for a route filed in that area" + (apLine.error ? " — " + apLine.error : ""));
 const apFar = await draw(B, ap, "zz_r3");
 ok(!!apFar.error, "6: ...and refuses one filed elsewhere");
+// 7 (code review of #4174): a HELD photo is invisible to another climber, and the check must not pass it unread
+await db.exec(`begin; set local session_replication_role = replica; update topos set moderation = 'held' where id = '${T}'; commit;`); // fixture only: moderation is written by ClimbMatch Safety alone
+const held = await draw(B, T, "zz_r3");
+ok(!!held.error, "7: a line for a far route on another climber's HELD photo is refused too" + (held.error ? " (" + held.error.slice(0, 60) + ")" : " — it was STORED"));
+await db.exec(`begin; set local session_replication_role = replica; update topos set moderation = 'visible' where id = '${T}'; commit;`);
+// 8: the uploader cannot move the photo away from the climbs drawn on it
+const mvT = await as(A, "update topos set area_id = 'zz_far' where id = $1 returning id", [T]);
+ok(!!mvT.error && /cannot move/.test(mvT.error), "8: the uploader cannot move a photo with lines on it to another area" + (mvT.error ? "" : " — it MOVED"));
+// 9: deleting the photo's own route (a fold) still works: route_id goes null, its lines go with it
+const del = await db.query("delete from routes where id = 'zz_r1' returning id").then(() => null, (e) => e.message);
+const after = (await db.query("select route_id from topos where id = $1", [T])).rows[0];
+ok(!del && after && after.route_id === null, "9: deleting the photo's own route is not blocked (route_id -> null)" + (del ? " — " + del : ""));
 
 console.log(`\nverify-0557: ${passes} passed, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

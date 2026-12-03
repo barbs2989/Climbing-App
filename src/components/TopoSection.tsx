@@ -103,7 +103,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
      crag, the peak on an alpine route) that do not carry this climb's line yet, before the file picker. Read only
      for a signed-in climber: a guest cannot draw. */
   const areaTopos=useAreaTopos(USE_DB&&_topoUid?areaId:null,!!(USE_DB&&_topoUid));
-  const [choosing,setChoosing]=useState(false);
+  const [choosing,setChoosing]=useState(false);const areaToposPending=!!(USE_DB&&_topoUid&&areaTopos.isPending);
   const shownIds=new Set(photos.map(function(p){return String(p.id);}));
   const candidates: TopoSectionPhoto[]=(areaTopos.data||[]).filter(function(t: TopoRow){return !shownIds.has(String(t.id))&&!(t.topo_lines||[]).some(function(l){return String(l.route_id)===String(route.id);});})
     .map(function(t: TopoRow){return {id:t.id,url:topoPhotoUrl(t.storage_path) as string,db:true,storagePath:t.storage_path,alt:t.alt||null,caption:t.caption||null,lines:[],neighbours:topoNeighbours(t.topo_lines,route.id)};});
@@ -113,7 +113,8 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
     if(busy)return;
     /* Asked BEFORE the photo is chosen: a signed-out climber used to pick a photo and only then be told. */
     if(USE_DB&&!_topoUid){setErr("Sign in to add a topo photo.");return;}
-    if(candidates.length){setErr(null);setChoosing(true);return;}
+    /* Still reading the wall's photos: open the chooser, which says so, rather than the file picker. */
+    if(candidates.length||areaToposPending){setErr(null);setChoosing(true);return;}
     openPicker();
   };
   /* The file picker itself. Called straight from a tap (the chooser's Upload button included): a browser opens a
@@ -236,8 +237,10 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
     {toposSavedOnly?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.45,marginTop:8}}>{"No signal — showing the "+photos.length+" topo"+(photos.length!==1?"s":"")+" you saved on this device. Any others need a connection."}</div>:null}
     {photos.some(function(p){return p.lines[0]&&((p.lines[0].pins&&p.lines[0].pins.length)||(p.lines[0].variants&&p.lines[0].variants.length));})?<TopoPinLegend style={{marginTop:8}}/>:null}
     {(viewerIdx!=null&&photos[viewerIdx])?<TopoPhotoModal key={photos[viewerIdx].id} photo={photos[viewerIdx]} pos={{i:viewerIdx,n:photos.length,onPrev:function(){setViewerIdx((viewerIdx+photos.length-1)%photos.length);},onNext:function(){setViewerIdx((viewerIdx+1)%photos.length);}}} onClose={function(){setViewerIdx(null);}} onDraw={function(p){setDrawFor(p as TopoSectionPhoto);}} onDescribe={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?function(p,d){return updateTopoAlt(p.id,d).then(function(){return dbTopos.refetch();});}:undefined} onCaption={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?saveCaption:undefined} onEditLine={USE_DB?editLine:undefined} onDeleteLine={USE_DB?removeLine:undefined} onDeletePhoto={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?removePhoto:undefined} onReport={photos[viewerIdx].db?report:undefined} onAppeal={photos[viewerIdx].db?appeal:undefined} onOpenRoute={onOpenRoute}/>:null}
-    {drawFor?createPortal(<div onClick={closeDraw} tabIndex={-1} onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();closeDraw();}}} role="dialog" aria-modal="true" aria-label={drawFor.editLine?"Edit your line":"Draw this "+climbNoun(route)+"'s line"} style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:9500,display:"flex",justifyContent:"center",overflowY:"auto",overscrollBehavior:"contain"}}>
+    {/* ONE SHEET, two contents: the drawing editor, or (0557) THE CHOOSER — photos already posted at this place, then a new upload. They are never open together, so they share one backdrop. Escape is App's useDialogA11y: it clicks this backdrop, after letting a text field or the editor's held point (data-keeps-escape) have it first. */}
+    {(drawFor||choosing)?createPortal(<div onClick={drawFor?closeDraw:function(){setChoosing(false);}} role="dialog" aria-modal="true" aria-label={drawFor?(drawFor.editLine?"Edit your line":"Draw this "+climbNoun(route)+"'s line"):"Add a topo"} style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:9500,display:"flex",justifyContent:"center",overflowY:"auto",overscrollBehavior:"contain"}}>
       <div onClick={function(e){e.stopPropagation();}} style={{background:C.bg,borderTopLeftRadius:18,borderTopRightRadius:18,width:"100%",maxWidth:520,marginTop:"auto",padding:"16px 16px 22px",border:"1px solid "+C.border,maxHeight:"calc(100dvh - 12px)",overflowY:"auto",overscrollBehavior:"contain",boxSizing:"border-box"}}>
+        {drawFor?<>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
           <div style={{fontSize:14,fontWeight:800}}>{drawFor.editLine?"Edit your line":"Draw this "+climbNoun(route)+"'s line"}</div>
           <button onClick={closeDraw} style={POP_CLOSE} aria-label="Close">✕</button>
@@ -248,20 +251,20 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         {(!drawFor.editLine&&drawFor.neighbours&&drawFor.neighbours.length)?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{"Already drawn on this photo: "+drawFor.neighbours.map(function(nb){return nb.name;}).join(", ")+". Draw this "+climbNoun(route)+"'s line on its own."}</div>:null}
         <TopoDrawer key={drawFor.id+":"+(drawFor.editLine?drawFor.editLine.id:"new")} dirtyRef={drawDirty} initial={drawFor.editLine?{photoUrl:drawFor.url,points:drawFor.editLine.points,variants:(drawFor.editLine.variants||[]) as TopoPoint[][],variantLabels:drawFor.editLine.variant_labels||[],pins:(drawFor.editLine.pins||[]) as TopoDrawerPin[],label:drawFor.editLine.label||""}:{photoUrl:drawFor.url}} discardAsk={(drawFor.fresh&&drawFor.db)?freshAsk:null} emptyLabel={(drawFor.fresh&&drawFor.db)?"Post photo without a line":null} saving={saving} onCancel={dropDraw} onSubmit={function(data: TopoDrawerResult){submitLine(drawFor,data);}}/>
         {drawErr?<div role="alert" ref={function(el: HTMLDivElement|null){if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}} style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:10,padding:"9px 12px",marginTop:10,fontSize:12.5,color:C.red,lineHeight:1.45}}>{drawErr}</div>:null}
-      </div>
-    </div>,document.body):null}
-    {/* THE CHOOSER (0557): photos already posted at this place, then a new upload. Drawing on one adds this climb's line to it, and the photo then shows on this page too. */}
-    {choosing?createPortal(<div onClick={function(){setChoosing(false);}} tabIndex={-1} onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();setChoosing(false);}}} role="dialog" aria-modal="true" aria-label="Add a topo" style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:9500,display:"flex",justifyContent:"center",overflowY:"auto",overscrollBehavior:"contain"}}>
-      <div onClick={function(e){e.stopPropagation();}} style={{background:C.bg,borderTopLeftRadius:18,borderTopRightRadius:18,width:"100%",maxWidth:520,marginTop:"auto",padding:"16px 16px 22px",border:"1px solid "+C.border,maxHeight:"calc(100dvh - 12px)",overflowY:"auto",overscrollBehavior:"contain",boxSizing:"border-box"}}>
+        </>:<>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
           <div style={{fontSize:14,fontWeight:800}}>Add a topo</div>
           <button onClick={function(){setChoosing(false);}} style={POP_CLOSE} aria-label="Close">✕</button>
         </div>
-        <div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:12}}>{"Climbers have posted "+(candidates.length===1?"a photo":"these photos")+" here. Draw this "+climbNoun(route)+"'s line on "+(candidates.length===1?"it":"one")+", and the photo shows on this page with the lines already on it."}</div>
-        <div style={{display:"flex",gap:9,flexWrap:"wrap",marginBottom:14}}>
+        {/* Opened before the wall's photos had loaded (a tap straight after the page opened): say so, and keep Upload live, rather than skipping to the file picker and missing the photo already up. */}
+        {candidates.length
+          ?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:12}}>{"Climbers have posted "+(candidates.length===1?"a photo":"these photos")+" here. Draw this "+climbNoun(route)+"'s line on "+(candidates.length===1?"it":"one")+", and the photo shows on this page with the lines already on it."}</div>
+          :<div role="status" style={{fontSize:12.5,color:C.textMuted,lineHeight:1.5,marginBottom:12}}>{areaToposPending?"Checking for photos already posted here…":areaTopos.isError?"Couldn't check for photos already posted here. You can still upload one.":"No photos posted here yet."}</div>}
+        {candidates.length?<div style={{display:"flex",gap:9,flexWrap:"wrap",marginBottom:14}}>
           {candidates.map(function(c){return <TopoThumb key={c.id} p={c} label="Draw on this photo" onOpen={function(){setChoosing(false);setDrawFor(c);}}/>;})}
-        </div>
+        </div>:null}
         <button onClick={function(){setChoosing(false);openPicker();}} style={{...BTN,width:"100%",border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Upload a new photo</button>
+        </>}
       </div>
     </div>,document.body):null}
   </div>;
