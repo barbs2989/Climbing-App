@@ -10,13 +10,16 @@ export interface RouteTagRowProps {
   /** Drawn first in the same wrapping row: the header's Classic / discipline / grade pills (the chips moved into the
       header beside them, owner note 2026-11-26: "put that chip in the header"). With no tags only the lead draws. */
   lead?: ReactNode;
+  /** Tag slugs NOT to draw: the header passes "classic", because its ★ Classic pill already says it (owner note,
+      2026-12-02: "We already mention if it's a classic in the header, remove the second mention"). */
+  skip?: string[];
 }
 
 /**
  * The route's tag chips in one wrapping row, and the blurb of the one that is open beneath it. Reads `C` at render
  * time. Moved verbatim from RouteDetail.jsx; only the types were added.
  */
-export default function RouteTagRow({route,lead}: RouteTagRowProps){const tags=routeTags(route);const [open,setOpen]=useState<number|null>(null);
+export default function RouteTagRow({route,lead,skip}: RouteTagRowProps){const tags=routeTags(route).filter(function(t){return !skip||!skip.includes(t.slug);});const [open,setOpen]=useState<number|null>(null);
   if(!tags.length)return lead?<div style={{display:"flex",alignItems:"center",gap:4,flexWrap:"wrap"}}>{lead}</div>:null;
   const shown=open!=null?tags[open]:null;
   return <div>
