@@ -1,0 +1,49 @@
+{
+  "on_the_anvil": {
+    "_expect": {
+      "name": "The Anvil",
+      "region": "Ontario"
+    },
+    "blurb": "The Anvil is a crag near Collingwood. It has nine roped routes graded from 5.6 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110910466/the-anvil",
+        "https://www.mountainproject.com/area/109509888/metcalfe-rock"
+      ]
+    }
+  },
+  "on_the_anvil_gully": {
+    "_expect": {
+      "name": "The Anvil Gully",
+      "region": "Ontario"
+    },
+    "blurb": "The Anvil Gully is a crag near Collingwood. It has nine roped routes graded from 5.5 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124587618/the-anvil-gully",
+        "https://www.mountainproject.com/area/109509888/metcalfe-rock"
+      ]
+    }
+  },
+  "on_boiler_plate_wall": {
+    "_expect": {
+      "name": "Boiler Plate Wall",
+      "region": "Ontario"
+    },
+    "blurb": "Boiler Plate Wall is a crag near Collingwood. It has nine roped routes graded from 5.5 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110910588/boiler-plate-wall",
+        "https://www.mountainproject.com/area/109509888/metcalfe-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "on_9f_swept_away_wall": "under Lion's Head: tolerated access, low-profile/do-not-disturb-cottagers note; also a 5.0 'Project' placeholder entry",
+    "on_2_the_monster_ledge": "under Lion's Head: tolerated access, low-profile/do-not-disturb-cottagers note",
+    "on_fortress": "Algoma Riverside Cliffs parent: reached by private farm roads through a locked farm gate with a fee",
+    "on_alexander_the_great_boulder": "place unsure: no page names a town; nearest town (Elliot Lake) ~32 km",
+    "on_thunder_boulder": "place unsure: no page names a town; nearest town (Elliot Lake) ~32 km"
+  },
+  "_conflicts": {}
+}
