@@ -360,7 +360,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
   console.log(`  ${ok ? "ok  " : "FAIL"}  proposing a day on the crew card does not set the agreed day`);
 }
 
-// WHO CAN BE REMOVED HOW (0566, owner 2026-12-02): someone INVITED who has not said they are in gets
+// WHO CAN BE REMOVED HOW (0590, owner 2026-12-02): someone INVITED who has not said they are in gets
 // Withdraw invite and never a removal vote; someone who is IN gets the vote and never Withdraw invite. The
 // roster drew Remove for every row once the crew passed two (`inCrew.length>2`), invitees included.
 {

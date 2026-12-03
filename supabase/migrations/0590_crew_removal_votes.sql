@@ -1,4 +1,4 @@
--- 0566 — removing someone from a crew is a VOTE of the crew, and only for someone who is IN (owner, 2026-12-02).
+-- 0590 — removing someone from a crew is a VOTE of the crew, and only for someone who is IN (owner, 2026-12-02).
 --
 -- Owner: "When people have been invited but haven't declared they are in ... only offer the withdraw invite.
 -- Once they have declared they are in, then that is where you can vote to remove. Once they are in, the
@@ -42,7 +42,7 @@ create table if not exists public.crew_removal_votes (
 );
 create index if not exists crew_removal_votes_crew_idx on public.crew_removal_votes(crew_id);
 comment on table public.crew_removal_votes is
-  'One row per confirmed member agreeing that another confirmed member should leave the crew (0566). Written only by crew_vote_remove / crew_unvote_remove; read by the crew''s confirmed members.';
+  'One row per confirmed member agreeing that another confirmed member should leave the crew (0590). Written only by crew_vote_remove / crew_unvote_remove; read by the crew''s confirmed members.';
 
 alter table public.crew_removal_votes enable row level security;
 revoke all on table public.crew_removal_votes from anon, authenticated;
@@ -116,7 +116,7 @@ begin
 end;
 $$;
 comment on function public.crew_vote_remove(uuid, uuid) is
-  'A confirmed member agrees that another confirmed member (not the organizer) should leave the crew; at a majority of the confirmed members other than them, they are removed. Returns {removed, votes, needed} (0566).';
+  'A confirmed member agrees that another confirmed member (not the organizer) should leave the crew; at a majority of the confirmed members other than them, they are removed. Returns {removed, votes, needed} (0590).';
 revoke all on function public.crew_vote_remove(uuid, uuid) from public, anon;
 grant execute on function public.crew_vote_remove(uuid, uuid) to authenticated;
 
@@ -136,7 +136,7 @@ begin
 end;
 $$;
 comment on function public.crew_unvote_remove(uuid, uuid) is
-  'Takes back the caller''s own vote to remove a crew member (0566).';
+  'Takes back the caller''s own vote to remove a crew member (0590).';
 revoke all on function public.crew_unvote_remove(uuid, uuid) from public, anon;
 grant execute on function public.crew_unvote_remove(uuid, uuid) to authenticated;
 
