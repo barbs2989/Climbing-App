@@ -1083,6 +1083,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     has its own list (MISSING) and no two ways in on one route share identical text (IDENTICAL). It reads
     with keyset paging — an offset-paged filter over the 315k-row table returns 500. It cannot say whether
     a list is RIGHT for its way in; the apply run's `unsure` flags are the reading job.
+    **That reading job is done (2026-12-02):** all 67 flagged lists (58 routes) plus four borderline
+    routes were researched against outside pages, one way in at a time, and rewritten or confirmed;
+    decisions, before/after text and what stays open are in `audits/approach-hazards-unsure/`. Lessons:
+    a list written from stored text alone inherits the stored text's mistakes (a wrong basin name, a
+    glacier the way in never touches, a ford the "ford-free" way in still makes), and a dated closure
+    is not a hazard — it belongs to the road and closure notes, where `audit:expiring-closures` reads it.
   - **A VARIATION (2026-10-24, Boving Roofs on the Southwest Rib)** is a via route the climb leaves
     and REJOINS (`viaPitches`). The guard asserts it keeps its OWN `itinerary` — the parent's narrated
     "7 pitches of 5.6–5.8" on Boving Roofs' page — while still taking the parent's walk, that a plain
