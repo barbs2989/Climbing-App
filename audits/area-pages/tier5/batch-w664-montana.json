@@ -1,0 +1,43 @@
+{
+ "mt_shipwreck_rock": {
+  "_expect": {"name": "Shipwreck Rock", "region": "Montana"},
+  "blurb": "Shipwreck Rock is a limestone wall in the Natural Bridge and Falls canyon of south-central Montana, reached by a short walk down into the canyon. It has nine roped routes, graded from 5.11 to 5.13.",
+  "rock": "limestone",
+  "review": {"sources": ["https://www.mountainproject.com/area/108070317/shipwreck-rock", "https://www.mountainproject.com/area/107524256/natural-bridge-and-falls"]}
+ },
+ "mt_neat_rock_main_formation": {
+  "_expect": {"name": "Neat Rock Main Formation", "region": "Montana"},
+  "blurb": "Neat Rock Main Formation is a gneiss formation beside the Madison River in the Neat Rock Area, west of Bozeman. It has nine climbs: roped routes from 5.6 to 5.12 plus one boulder problem.",
+  "rock": "gneiss",
+  "approach": "The main parking area sits at the foot of the formation, so there is almost no walk.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106554827/neat-rock-main-formation", "https://www.mountainproject.com/area/115434133/neat-rock-area", "https://www.mountainproject.com/area/106554823/madison-river-area"]}
+ },
+ "mt_magic_mountain": {
+  "_expect": {"name": "Magic Mountain", "region": "Montana"},
+  "blurb": "Magic Mountain is a wall in Avalanche Gulch, in the Big Belt Mountains east of Helena. It has nine roped routes, graded 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203848413/magic-mountain", "https://www.mountainproject.com/area/107984946/avalanche-gulch", "https://www.mountainproject.com/area/107984916/big-belt-mountains"]}
+ },
+ "mt_trapper_wall": {
+  "_expect": {"name": "Trapper Wall", "region": "Montana"},
+  "blurb": "Trapper Wall is a limestone wall in the Red Lodge Creek area near Red Lodge, Montana. It has nine roped routes, graded from 5.11 to 5.13.",
+  "rock": "limestone",
+  "approach": "Walk the trail from the Red Lodge Creek trailhead up to a gate; the wall lies just south of it.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201632193/trapper-wall", "https://www.mountainproject.com/area/201632189/red-lodge-creek"]}
+ },
+ "mt_m_in_bozeman_the": {
+  "_expect": {"name": "\"M\" in Bozeman, The", "region": "Montana"},
+  "blurb": "The \"M\" in Bozeman is a climbing area in the Bridger Range, about five miles north of downtown Bozeman. It has nine climbs: roped routes from 5.8 to 5.11 and two boulder problems up to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106597077/the-m-in-bozeman", "https://www.mountainproject.com/area/107113434/bridger-range"]}
+ },
+ "mt_october_wall": {
+  "_expect": {"name": "October Wall", "region": "Montana"},
+  "blurb": "October Wall is a southwest-facing crag in the Point of Rocks area of northwest Montana, near Whitefish and Eureka. It has nine routes, graded 5.10 to 5.11. The walk in is about a third of a mile.",
+  "aspect": "SW",
+  "review": {"sources": ["https://www.mountainproject.com/area/118838536/october-wall", "https://www.mountainproject.com/area/118838463/point-of-rocks"]}
+ },
+ "_skipped": {
+  "mt_rockwood_circle": "own page is a stub (1 climb, 'technically part of Gregory'), far from the input count of 9",
+  "mt_massif_the": "parent Little McGregor Massifs page says private property, keep a low profile"
+ },
+ "_conflicts": {}
+}
