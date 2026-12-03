@@ -1,0 +1,37 @@
+{
+  "nc_et_wall": {
+    "_expect": {
+      "name": "ET Wall",
+      "region": "North Carolina"
+    },
+    "blurb": "ET Wall is a crag near Linville Falls. It has eight roped routes graded from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106451808/et-wall",
+        "https://www.mountainproject.com/area/106451802/lettered-rock-ridge"
+      ]
+    }
+  },
+  "nc_come_out_play_blocks": {
+    "_expect": {
+      "name": "Come Out & Play Blocks",
+      "region": "North Carolina"
+    },
+    "blurb": "Come Out & Play Blocks is a bouldering spot near Lake Lure. It has eight problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113828684/come-out-play-blocks",
+        "https://www.mountainproject.com/area/113828546/east-side-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nc_tang_area": "Hanging Rock State Park (registration required)",
+    "nc_upper_wall": "Hanging Rock State Park (registration required)",
+    "nc_pimp_n_wall_the": "Hanging Rock State Park (registration required)",
+    "nc_cheers_ledge": "page says tree farm at the base is private property; access only by rappel from the top",
+    "nc_big_rock_nature_preserve": "mixes boulder problems with a roped route, count would mislead",
+    "nc_gateway_boulders": "input coordinates (35.349,-82.163) are about 11 km from the page's location (35.450,-82.218); place unsure"
+  },
+  "_conflicts": {}
+}
