@@ -1,0 +1,24 @@
+{
+ "nh_laboratory_area_the": {
+  "_expect": {"name": "Laboratory Area, The", "region": "New Hampshire"},
+  "blurb": "The Laboratory Area is a granite bouldering spot near Waterville Valley. It has seven problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107901872/the-laboratory-area", "https://www.mountainproject.com/area/107901613/central-davis", "https://www.mountainproject.com/area/107554121/davis-boulders"]}
+ },
+ "nh_chinos_slab_the": {
+  "_expect": {"name": "Chinos Slab, The", "region": "New Hampshire"},
+  "blurb": "The Chinos Slab is a crag near Bartlett. It has seven roped routes graded from 5.5 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107661036/the-chinos-slab", "https://www.mountainproject.com/area/107661012/cmc-crag"]}
+ },
+ "nh_simond_s_rock": {
+  "_expect": {"name": "Simond's Rock", "region": "New Hampshire"},
+  "blurb": "Simond's Rock is a bouldering spot near Merrimack. It has seven problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110627834/simonds-rock", "https://www.mountainproject.com/area/110926634/merrimack-valley"]}
+ },
+ "_skipped": {
+  "nh_old_old_wooden_ship_the": "page mixes bouldering with trad/top-rope routes (two grade systems) so count and range would mislead",
+  "nh_fort_rock_boulder": "sits under Exeter Area Bouldering (excluded parent)",
+  "nh_stone_arch_bridge": "a railroad-era masonry bridge (artificial structure, top-rope from mason bolts)",
+  "nh_little_quarry_aka_fish_quarry": "parent page says the quarries are not fully legal to use, posted no trespassing",
+  "nh_big_quarry_aka_tadpole_quarry": "parent page says the quarries are not fully legal to use, posted no trespassing"
+ }
+}
