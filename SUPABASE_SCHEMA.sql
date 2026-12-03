@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 94 tables, 942 columns, 527 keyed/checked constraints (169 foreign keys), 270 RLS policies.
+-- Counts: 95 tables, 947 columns, 529 keyed/checked constraints (170 foreign keys), 274 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -130,6 +130,7 @@
 -- moderation_appeals (moderation_appeals_appellant_fkey): FOREIGN KEY (appellant) REFERENCES auth.users(id) ON DELETE CASCADE
 -- moderation_appeals (moderation_appeals_decided_by_fkey): FOREIGN KEY (decided_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- notification_state (notification_state_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- objective_target_days (objective_target_days_user_id_route_id_fkey): FOREIGN KEY (user_id, route_id) REFERENCES objectives(user_id, route_id) ON DELETE CASCADE
 -- objectives (objectives_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- partner_areas (partner_areas_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- partner_areas (partner_areas_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -350,6 +351,7 @@ CREATE TABLE public.areas (
   walkin_gpx jsonb,
   walkin_kind text,
   walkin_submission_id uuid,
+  is_grouping boolean NOT NULL DEFAULT false,
   CONSTRAINT areas_pkey PRIMARY KEY (id),
   CONSTRAINT areas_approach_len CHECK (((approach IS NULL) OR ((char_length(approach) >= 1) AND (char_length(approach) <= 600)))),
   CONSTRAINT areas_approach_min_range CHECK (((approach_min IS NULL) OR ((approach_min >= 0) AND (approach_min <= 600)))),
@@ -1012,7 +1014,6 @@ CREATE TABLE public.crews (
   meet_lat double precision,
   meet_lng double precision,
   open_note text,
-  date_auto boolean NOT NULL DEFAULT false,
   CONSTRAINT crews_pkey PRIMARY KEY (id),
   CONSTRAINT crews_area_needs_discipline CHECK (((area_id IS NULL) OR (discipline IS NOT NULL))),
   CONSTRAINT crews_discipline_values CHECK (((discipline IS NULL) OR (discipline = ANY (ARRAY['sport'::text, 'trad'::text, 'toprope'::text, 'aid'::text, 'bouldering'::text, 'scrambling'::text, 'hiking'::text, 'alpine'::text, 'mountaineering'::text, 'ice'::text, 'mixed'::text])))),
@@ -1572,6 +1573,20 @@ CREATE POLICY "delete own notification state" ON public.notification_state AS PE
 CREATE POLICY "insert own notification state" ON public.notification_state AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "read own notification state" ON public.notification_state AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "update own notification state" ON public.notification_state AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+
+CREATE TABLE public.objective_target_days (
+  user_id uuid NOT NULL DEFAULT auth.uid(),
+  route_id text NOT NULL,
+  target_day date NOT NULL,
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT objective_target_days_pkey PRIMARY KEY (user_id, route_id),
+  CONSTRAINT objective_target_days_user_id_route_id_fkey FOREIGN KEY (user_id, route_id) REFERENCES objectives(user_id, route_id) ON DELETE CASCADE
+);
+ALTER TABLE public.objective_target_days ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own target days delete" ON public.objective_target_days AS PERMISSIVE FOR DELETE TO public USING ((auth.uid() = user_id));
+CREATE POLICY "own target days insert" ON public.objective_target_days AS PERMISSIVE FOR INSERT TO public WITH CHECK ((auth.uid() = user_id));
+CREATE POLICY "own target days read" ON public.objective_target_days AS PERMISSIVE FOR SELECT TO public USING ((auth.uid() = user_id));
+CREATE POLICY "own target days update" ON public.objective_target_days AS PERMISSIVE FOR UPDATE TO public USING ((auth.uid() = user_id)) WITH CHECK ((auth.uid() = user_id));
 
 CREATE TABLE public.objectives (
   user_id uuid NOT NULL,
