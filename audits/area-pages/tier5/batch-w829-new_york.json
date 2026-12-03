@@ -1,48 +1,36 @@
 {
- "ny_green_lakes_state_park": {
-  "_expect": {
-   "name": "Green Lakes State Park",
-   "region": "New York"
+  "ny_uberfall_problems": {
+    "_expect": {
+      "name": "Uberfall problems",
+      "region": "New York"
+    },
+    "blurb": "Uberfall problems is a bouldering spot near New Paltz. It has six problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106528561/uberfall-problems",
+        "https://www.mountainproject.com/area/106510895/trapps-bouldering"
+      ]
+    }
   },
-  "blurb": "Green Lakes State Park is a bouldering spot near Fayetteville. It has six problems graded from V0 to V2.",
-  "review": {
-   "sources": [
-    "https://www.mountainproject.com/area/120467767/green-lakes-state-park",
-    "https://www.mountainproject.com/route/120489319/classic-dog"
-   ]
-  }
- },
- "ny_uberfall_problems": {
-  "_expect": {
-   "name": "Uberfall problems",
-   "region": "New York"
+  "ny_sweeper_wall": {
+    "_expect": {
+      "name": "Sweeper Wall",
+      "region": "New York"
+    },
+    "blurb": "Sweeper Wall is a crag near Johnsburg. It has five roped routes graded from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108967743/sweeper-wall",
+        "https://www.mountainproject.com/route/108967752/opplevelsen"
+      ]
+    }
   },
-  "blurb": "Uberfall problems is a bouldering spot near New Paltz. It has six problems graded from V0 to V5.",
-  "review": {
-   "sources": [
-    "https://www.mountainproject.com/area/106528561/uberfall-problems",
-    "https://www.mountainproject.com/area/106510895/trapps-bouldering"
-   ]
+  "_skipped": {
+    "ny_high_electricity_boulder": "under Powerlinez (skip list)",
+    "ny_snake_rock": "under The Blockhouse, NYC city park land (skip list)",
+    "ny_recycle_rock": "private property, unknown owner policy (Access Issue box)",
+    "ny_l_cuckoo_s_nest_and_the_crevice": "under Peterskill (permit/registration)",
+    "ny_haven_wall": "under Thacher State Park (waiver/permit/registration skip)",
+    "ny_green_lakes_state_park": "whole-park catch-all named for a state park; climbing permission in that park unconfirmed"
   }
- },
- "ny_sweeper_wall": {
-  "_expect": {
-   "name": "Sweeper Wall",
-   "region": "New York"
-  },
-  "blurb": "Sweeper Wall is a crag near Johnsburg. It has five roped routes graded from 5.7 to 5.10.",
-  "review": {
-   "sources": [
-    "https://www.mountainproject.com/area/108967743/sweeper-wall",
-    "https://www.mountainproject.com/route/108967752/opplevelsen"
-   ]
-  }
- },
- "_skipped": {
-  "ny_high_electricity_boulder": "under Powerlinez (skip list)",
-  "ny_snake_rock": "under The Blockhouse, NYC city park land (skip list)",
-  "ny_recycle_rock": "private property, unknown owner policy (Access Issue box)",
-  "ny_l_cuckoo_s_nest_and_the_crevice": "under Peterskill (permit/registration)",
-  "ny_haven_wall": "under Thacher State Park (waiver/permit/registration skip)"
- }
 }
