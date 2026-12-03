@@ -6,8 +6,10 @@ import type { TopoPoint } from "./TopoLineOverlay.tsx";
 export interface TopoNeighbour {
   routeId: string;
   name: string;
-  /** Its number on this photo, counted left to right at the base of each line. */
+  /** Its place on this photo, counted left to right at the base of each line (1-based). */
   n: number;
+  /** What the photo and its key print for it: a LETTER (A, B, C...), never a number, so it cannot be read as one of this route's numbered belays (code review of #4174). */
+  tag: string;
   points: TopoPoint[];
 }
 export interface TopoNeighbourLinesProps {
@@ -34,7 +36,7 @@ export interface TopoNeighbourSource {
 
 /**
  * The other climbs on a photo, for the page of `routeId`: each one's NEWEST visible line (as this route's own first
- * line is its newest), numbered left to right by where it starts, which is how a printed wall topo counts its lines.
+ * line is its newest), counted left to right by where it starts, as a printed wall topo counts its lines, and LETTERED.
  */
 export function topoNeighbours(lines: TopoNeighbourSource[] | null | undefined, routeId: string | number): TopoNeighbour[] {
   const latest: Record<string, TopoNeighbourSource> = {};
@@ -45,15 +47,15 @@ export function topoNeighbours(lines: TopoNeighbourSource[] | null | undefined, 
     const k=String(l.route_id);const cur=latest[k];
     if(!cur||(l.created_at||"")>(cur.created_at||""))latest[k]=l;
   });
-  return Object.keys(latest).map(function(k){const l=latest[k];return {routeId:k,name:(l.routes&&l.routes.name)||"Another climb",n:0,points:l.points as TopoPoint[]};})
+  return Object.keys(latest).map(function(k){const l=latest[k];return {routeId:k,name:(l.routes&&l.routes.name)||"Another climb",n:0,tag:"",points:l.points as TopoPoint[]};})
     .sort(function(a,b){return topoBase(a.points).x-topoBase(b.points).x;})
-    .map(function(o,i){return Object.assign(o,{n:i+1});});
+    .map(function(o,i){return Object.assign(o,{n:i+1,tag:i<26?String.fromCharCode(65+i):String(i+1)});});
 }
 
 /**
- * The OTHER climbs drawn on a shared topo photo: thin pale lines under this route's red one, each numbered at its
+ * The OTHER climbs drawn on a shared topo photo: thin pale lines under this route's red one, each lettered at its
  * base when `numbered`. Fills its container, which must be the painted photo (see `useImgAspect`). Decorative: the
- * key under the enlarged topo names every number.
+ * key under the enlarged topo names every letter.
  */
 export default function TopoNeighbourLines({lines,numbered,lineW}: TopoNeighbourLinesProps){
   const ls=(lines||[]).filter(function(l){return l.points&&l.points.length>=2;});
@@ -63,6 +65,6 @@ export default function TopoNeighbourLines({lines,numbered,lineW}: TopoNeighbour
     <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}>
       {ls.map(function(l){return <TopoStroke key={l.routeId} points={l.points} color={TOPO_NEIGHBOUR} w={lw}/>;})}
     </svg>
-    {numbered?ls.map(function(l){const b=topoBase(l.points);return <span key={"n"+l.routeId} aria-hidden="true" style={{position:"absolute",left:b.x+"%",top:b.y+"%",transform:"translate(-50%,-50%)",display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:16,height:16,padding:"0 4px",borderRadius:8,background:TOPO_NEIGHBOUR,color:"#111",border:"1px solid #111",fontSize:10,fontWeight:800,lineHeight:1,boxSizing:"border-box",pointerEvents:"none"}}>{l.n}</span>;}):null}
+    {numbered?ls.map(function(l){const b=topoBase(l.points);return <span key={"n"+l.routeId} aria-hidden="true" style={{position:"absolute",left:b.x+"%",top:b.y+"%",transform:"translate(-50%,-50%)",display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:16,height:16,padding:"0 4px",borderRadius:8,background:TOPO_NEIGHBOUR,color:"#111",border:"1px solid #111",fontSize:10,fontWeight:800,lineHeight:1,boxSizing:"border-box",pointerEvents:"none"}}>{l.tag}</span>;}):null}
   </>;
 }

@@ -27,7 +27,7 @@ export interface TopoSectionProps {
   /** The route page the topos belong to; the area is the peak or crag it hangs under. */
   route: {id: string; mountainId: string; /** bouldering calls its line a PROBLEM (lib/discLabels climbNoun) */ discipline?: string | null; };
   /** Opens another climb drawn on the same photo, from the enlarged topo's key (0557). */
-  onOpenRoute?: ((route: {id: string; name: string}) => void) | null;
+  onOpenRoute?: ((route: {id: string; name: string; /** App fetches the full row (openRoute), as for a Climbs-list row. */ _thin?: boolean}) => void) | null;
 }
 /** A line as a `topo_lines` row carries it, with its route's name embedded. */
 interface TopoDbLine extends TopoModalLine {
@@ -103,7 +103,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
      crag, the peak on an alpine route) that do not carry this climb's line yet, before the file picker. Read only
      for a signed-in climber: a guest cannot draw. */
   const areaTopos=useAreaTopos(USE_DB&&_topoUid?areaId:null,!!(USE_DB&&_topoUid));
-  const [choosing,setChoosing]=useState(false);const areaToposPending=!!(USE_DB&&_topoUid&&areaTopos.isPending);
+  const [choosing,setChoosing]=useState(false);/* FETCHING, not isPending: React Query v5 holds a DISABLED query (no area on the route) pending forever, and the chooser said "Checking…" for good (code review of #4174). */const areaToposPending=!!(USE_DB&&_topoUid&&areaId&&areaTopos.fetchStatus==="fetching"&&!areaTopos.data);
   const shownIds=new Set(photos.map(function(p){return String(p.id);}));
   const candidates: TopoSectionPhoto[]=(areaTopos.data||[]).filter(function(t: TopoRow){return !shownIds.has(String(t.id))&&!(t.topo_lines||[]).some(function(l){return String(l.route_id)===String(route.id);});})
     .map(function(t: TopoRow){return {id:t.id,url:topoPhotoUrl(t.storage_path) as string,db:true,storagePath:t.storage_path,alt:t.alt||null,caption:t.caption||null,lines:[],neighbours:topoNeighbours(t.topo_lines,route.id)};});
@@ -200,10 +200,10 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   };
   const closeDraw=function(){/* Mid-save, closing would take a new photo down while its line is being stored. */if(saving)return;const fresh=!!(drawFor&&drawFor.fresh&&drawFor.db);if(!drawDirty.current&&!fresh)return dropDraw();askConfirm(fresh?freshAsk:{title:"Discard this drawing?",body:"The points and markers you placed are not saved.",confirmLabel:"Discard"}).then(function(ok){if(ok)dropDraw();});};
   const editLine=function(p: TopoModalPhoto,l: TopoModalLine){setViewerIdx(null);setDrawFor(Object.assign({},p,{editLine:l}) as TopoSectionPhoto);};
-  const removeLine=function(_p: TopoModalPhoto,l: TopoModalLine){
+  const removeLine=function(p: TopoModalPhoto,l: TopoModalLine){
     return askConfirm({title:"Delete your line?",body:"Your line and its markers come off this photo for everyone. The photo stays.",confirmLabel:"Delete line"}).then(function(ok){
       if(!ok)return false;setErr(null);
-      return deleteTopoLine(l.id).then(function(){return dbTopos.refetch();}).then(function(){return true;}).catch(function(e){setErr((e&&e.message)||"Couldn't delete that line.");return false;});
+      return deleteTopoLine(l.id).then(function(){return dbTopos.refetch();}).then(function(r){/* A photo from another climb is here only through THIS climb's line (0557): with its last one gone the photo leaves the list, and the viewer, kept at the same index, would show a different photo (code review of #4174). */if(!((r&&r.data)||[]).some(function(t: TopoRow){return String(t.id)===String(p.id);}))setViewerIdx(null);return true;}).catch(function(e){setErr((e&&e.message)||"Couldn't delete that line.");return false;});
     });
   };
   const removePhoto=function(p: TopoModalPhoto){

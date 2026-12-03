@@ -138,15 +138,19 @@ try {
   ok("the wall's photo now shows in this route's strip", await thumb.isVisible());
   await thumb.click();
   const viewer = page.getByRole("dialog", { name: "Topo" }); await viewer.waitFor({ timeout: 10000 });
-  const keyRow = viewer.getByRole("button", { name: new RegExp("Line 1: " + NB.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) });
+  const keyRow = viewer.getByRole("button", { name: new RegExp("Line A: " + NB.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) });
   await page.waitForTimeout(600); await shot("4-viewer");
   await keyRow.scrollIntoViewIfNeeded(); await shot("4b-viewer-key");
-  ok("the enlarged topo's key names the neighbour as line 1", await viewer.getByText("ALSO ON THIS PHOTO").isVisible() && await keyRow.isVisible());
+  ok("the enlarged topo's key names the neighbour as line A", await viewer.getByText("ALSO ON THIS PHOTO").isVisible() && await keyRow.isVisible());
   ok("this route's own line is offered for editing (you drew it)", await viewer.getByRole("button", { name: "Edit your line" }).isVisible());
 
   // 5. the key opens the neighbour
-  await keyRow.click(); await page.waitForTimeout(2500);
+  const rowReads = []; page.on("request", (r) => { const u = r.url(); if (u.includes("/rest/v1/routes") && u.includes("id=eq.")) rowReads.push(u); });
+  await keyRow.click(); await page.waitForTimeout(3500);
   ok("the key's row opens the neighbour's page", (await viewer.count()) === 0 && await page.getByRole("heading", { name: NB.name }).first().isVisible().catch(() => false), "heading: " + NB.name);
+  // ...as a FULL page: App reads the whole row for a `_thin` stub; a bare {id,name} rendered every field as missing (code review of #4174)
+  ok("...and reads the neighbour's FULL route row", rowReads.some((u) => u.includes(encodeURIComponent(NB.id)) || u.includes(NB.id)), rowReads.length + " routes reads after the tap");
+  ok("...which renders its page body (not only the name)", await page.getByText(/TOPO/).first().isVisible().catch(() => false));
   await shot("5-neighbour");
 } catch (e) {
   console.log("PROBE ERROR:", e.message); await shot("error").catch(() => {});

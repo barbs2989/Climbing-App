@@ -110,6 +110,12 @@ ok(!!mvT.error && /cannot move/.test(mvT.error), "8: the uploader cannot move a 
 const del = await db.query("delete from routes where id = 'zz_r1' returning id").then(() => null, (e) => e.message);
 const after = (await db.query("select route_id from topos where id = $1", [T])).rows[0];
 ok(!del && after && after.route_id === null, "9: deleting the photo's own route is not blocked (route_id -> null)" + (del ? " — " + del : ""));
+// 10: a catalog fold (postgres, not a climber) still moves a photo with its area
+const fold = await db.query("update topos set area_id = 'zz_far' where id = $1 returning id", [ap]).then(() => null, (e) => e.message);
+ok(!fold, "10: a catalog fold run as postgres can move a photo with lines on it" + (fold ? " — " + fold : ""));
+// 11: a line for a climb that does not exist says so
+const ghost = await draw(B, T, "zz_no_such_route");
+ok(!!ghost.error && /does not exist/.test(ghost.error), "11: a line for a missing climb is refused as missing, not as the wrong place" + (ghost.error ? " (" + ghost.error.slice(0, 50) + ")" : ""));
 
 console.log(`\nverify-0557: ${passes} passed, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

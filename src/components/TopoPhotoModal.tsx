@@ -68,7 +68,7 @@ export interface TopoPhotoModalProps {
   /** Opens the appeal sheet for the climber's own held or removed photo or line. */
   onAppeal?: ((kind: "topo" | "topo_line", id: string | number, label: string) => void) | null;
   /** Opens another climb's page from the photo's key; without it the key names them only. */
-  onOpenRoute?: ((route: {id: string; name: string}) => void) | null;
+  onOpenRoute?: ((route: {id: string; name: string; /** App fetches the full row (openRoute), as for a Climbs-list row. */ _thin?: boolean}) => void) | null;
 }
 
 /**
@@ -115,9 +115,9 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         {/* ALSO ON THIS PHOTO (0557): the other climbs drawn on a shared wall photo, numbered as they are on it, each opening its own page. */}
         {(photo.neighbours&&photo.neighbours.length)?<div style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}>
           <div style={{fontSize:11.5,fontWeight:700,color:C.label,letterSpacing:0.3,marginBottom:4}}>ALSO ON THIS PHOTO</div>
-          {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:10.5,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.n}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
+          {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:10.5,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.tag}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
             return onOpenRoute
-              ?<button key={nb.routeId} onClick={function(){onClose();onOpenRoute({id:nb.routeId,name:nb.name});}} aria-label={"Line "+nb.n+": "+nb.name+", open its page"} style={{display:"flex",alignItems:"center",gap:9,width:"100%",minHeight:44,background:"none",border:"none",padding:"0",color:C.blue,fontSize:12.5,fontWeight:700,textAlign:"left",cursor:"pointer"}}>{row}</button>
+              ?<button key={nb.routeId} onClick={function(){onClose();onOpenRoute({id:nb.routeId,name:nb.name,_thin:true});}} aria-label={"Line "+nb.tag+": "+nb.name+", open its page"} style={{display:"flex",alignItems:"center",gap:9,width:"100%",minHeight:44,background:"none",border:"none",padding:"0",color:C.blue,fontSize:12.5,fontWeight:700,textAlign:"left",cursor:"pointer"}}>{row}</button>
               :<div key={nb.routeId} style={{display:"flex",alignItems:"center",gap:9,minHeight:32,color:C.textSub,fontSize:12.5,fontWeight:600}}>{row}</div>;})}
         </div>:null}
         {!photo.lines.length?<div style={{fontSize:12.5,color:C.textMuted,marginBottom:10}}>No one has drawn this route's line on this photo yet.</div>:null}
