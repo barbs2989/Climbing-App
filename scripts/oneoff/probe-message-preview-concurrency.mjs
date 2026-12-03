@@ -42,7 +42,7 @@ const MINE = "111", THEIRS = "222";
 const scenarios = [
   { n: "alone — only my run's message",        inbox: `Robin\n${body(MINE)}`,   want: true },
   { n: "raced — the other run's is newest",    inbox: `Robin\n${body(THEIRS)}`, want: true },
-  { n: "empty inbox",                          inbox: "No friend chats yet\nMessage a partner…", want: false },
+  { n: "empty inbox",                          inbox: "No chats yet\nMessage a partner…", want: false },
   { n: "a different conversation entirely",    inbox: "Robin\nSee you at the crag at nine.",     want: false },
 ];
 
