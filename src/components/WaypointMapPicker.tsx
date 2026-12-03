@@ -1,7 +1,9 @@
 import { tx } from "../../lib/tapWords.js";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { C, wpDivIcon, wpPlaced, wpType } from "../../ClimbMatchCore.jsx";
-import { applyBaseLayer, layerSharpZoom, loadLeaflet } from "../../lib/mapKit";
+import { BaseLayerToggle, LocateButton, applyBaseLayer, layerSharpZoom, loadLeaflet, useFollowMe } from "../../lib/mapKit";
+import { POP_CLOSE, POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import type { Coord, Waypoint } from "./GPXMap.tsx";
 
 export interface WaypointMapPickerProps {
@@ -15,13 +17,23 @@ export interface WaypointMapPickerProps {
   tapHint?: string;
 }
 
-/** The waypoint editor's map: tap to place the active waypoint; existing pins, the peak ring and a Sat/Topo/Street toggle. Leaflet is CDN-loaded (`loadLeaflet`), so the map may fail and say so. */
+/** The waypoint editor's map: tap to place the active waypoint; existing pins, the peak ring, and the map kit's
+ *  controls (owner, 2026-12-02: "one map kit everywhere"): the shared Street / Satellite / Topo row, the "Me" button,
+ *  and a ⤢ that opens the same picker full screen, where a pin can be put down at the zoom it deserves. Leaflet is
+ *  CDN-loaded (`loadLeaflet`), so the map may fail and say so. */
 export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,tapHint}: WaypointMapPickerProps){
   const mapDiv=useRef<HTMLDivElement | null>(null),mapRef=useRef<LeafletAny>(null),markersRef=useRef<LeafletAny[]>([]),tileRef=useRef<LeafletAny>(null);
-  const [ready,setReady]=useState(false),[mapFail,setMapFail]=useState(false);
+  const dialogRef=useRef<HTMLDivElement | null>(null),expandBtn=useRef<HTMLButtonElement | null>(null);
+  const [mapObj,setMapObj]=useState<LeafletAny>(null),[mapFail,setMapFail]=useState(false);
+  const ready=!!mapObj;
   const [baseLayer,setBaseLayer]=useState("sat");
+  const [fullscreen,setFullscreen]=useState(false);
+  /* The view the climber had, carried across the rebuild into and out of full screen: a precise zoom on one ledge
+     must not snap back to the whole route. */
+  const viewRef=useRef<{lat:number,lng:number,zoom:number}|null>(null);
   const coop=typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   const pickRef=useRef(onPick);pickRef.current=onPick;
+  const me=useFollowMe(mapRef,{C,zoom:17});
   useEffect(function(){
     let cancelled=false;
     const init=function(){
@@ -31,26 +43,30 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
          climb, sometimes get stuck when you were trying to scroll"). The map is a 190px band across the edit
          sheet, and a one-finger drag that landed on it panned the map instead of the form. Google Maps calls
          this "cooperative" gesture handling and uses it for every map inside a scrolling page; Mapbox has
-         cooperativeGestures. A TAP still places the pin, and a mouse still drags. */
-      const map=L.map(mapDiv.current,{attributionControl:false,dragging:!coop});
+         cooperativeGestures. A TAP still places the pin, and a mouse still drags. In FULL SCREEN there is no
+         sheet under the finger to scroll, so one finger moves the map there. */
+      const map=L.map(mapDiv.current,{attributionControl:false,dragging:!coop||fullscreen});
       applyBaseLayer(map,tileRef,baseLayer);
+      const v=viewRef.current;
       const withCoords=(waypoints||[]).filter(function(w){return wpPlaced(w)&&w.lng!=null&&!isNaN(Number(w.lat))&&!isNaN(w.lng);});
-      if(withCoords.length){map.fitBounds(L.latLngBounds(withCoords.map(function(w){return [w.lat,w.lng];})).pad(0.35),{maxZoom:layerSharpZoom(baseLayer)});}
+      if(v){map.setView([v.lat,v.lng],v.zoom,{animate:false});}
+      else if(withCoords.length){map.fitBounds(L.latLngBounds(withCoords.map(function(w){return [w.lat,w.lng];})).pad(0.35),{maxZoom:layerSharpZoom(baseLayer)});}
       else if(peakCoord&&peakCoord.lat!=null){map.setView([peakCoord.lat,peakCoord.lng],15);}
       else{map.setView([39.5,-98.5],4);}
       map.on("click",function(e: LeafletAny){pickRef.current?.(e.latlng.lat,e.latlng.lng);});
-      mapRef.current=map;setReady(true);
+      /* A map that did build clears a failure an earlier, slower build (or its 9 s timer) recorded. */
+      mapRef.current=map;setMapObj(map);setMapFail(false);
       setTimeout(function(){try{map.invalidateSize();}catch{/* the map is already gone */}},150);
     };
     loadLeaflet(init,function(){setMapFail(true);});
     const ft=setTimeout(function(){if(!cancelled&&!mapRef.current)setMapFail(true);},9000);
-    return function(){cancelled=true;clearTimeout(ft);if(mapRef.current){try{mapRef.current.remove();}catch{/* the map is already gone */}mapRef.current=null;tileRef.current=null;}};
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is built ONCE, by design: the base layer, waypoints and peak are read at build time here and then kept current by the two effects below, which redraw the layer and the pins without rebuilding the map
-  },[]);
+    return function(){cancelled=true;clearTimeout(ft);const m=mapRef.current;if(m){try{const c=m.getCenter();viewRef.current={lat:c.lat,lng:c.lng,zoom:m.getZoom()};}catch{/* never laid out */}try{m.remove();}catch{/* the map is already gone */}mapRef.current=null;tileRef.current=null;markersRef.current=[];}setMapObj(null);};
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is built once per mode (inline, full screen), by design: the base layer, waypoints and peak are read at build time here and then kept current by the two effects below, which redraw the layer and the pins without rebuilding the map
+  },[fullscreen]);
   useEffect(function(){if(!mapRef.current)return;applyBaseLayer(mapRef.current,tileRef,baseLayer);},[baseLayer]);
   useEffect(function(){
-    if(!mapRef.current||!window.L)return;
-    const L=window.L,map=mapRef.current;
+    if(!mapObj||!window.L)return;
+    const L=window.L,map=mapObj;
     markersRef.current.forEach(function(m){try{map.removeLayer(m);}catch{/* the map is already gone */}});markersRef.current=[];
     if(peakCoord&&peakCoord.lat!=null){
       const pk=L.circleMarker([peakCoord.lat,peakCoord.lng],{radius:5,color:C.orange,weight:2,fillColor:C.orange,fillOpacity:0.15,dashArray:"2,2"});
@@ -62,11 +78,33 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
       const mk=L.marker([w.lat,w.lng],{icon:wpDivIcon(L,wpType(w),isActive?28:20,isActive?C.blue:null),keyboard:false});
       mk.bindTooltip((w.type||"")+(w.name?": "+w.name:""),{direction:"top"});mk.addTo(map);markersRef.current.push(mk);
     });
-  },[waypoints,activeIdx,peakCoord]);
-  return <div style={{position:"relative",marginBottom:10}}>
-    <div ref={mapDiv} style={{height:190,borderRadius:8,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}}/>
+  },[mapObj,waypoints,activeIdx,peakCoord]);
+  /* Full screen takes focus, so Escape and a screen reader start inside it; leaving hands it back to the ⤢. */
+  useEffect(function(){if(fullscreen){try{dialogRef.current?.focus({preventScroll:true});}catch{/* not focusable yet */}}},[fullscreen]);
+  const exitFullscreen=function(){setFullscreen(false);setTimeout(function(){try{expandBtn.current?.focus({preventScroll:true});}catch{/* the sheet moved on */}},0);};
+  const hint=(tapHint||(tx("Tap the map to place Waypoint ")+((activeIdx!=null?activeIdx:0)+1)))+(coop&&!fullscreen?" · two fingers move the map":"");
+  const box=<div style={fullscreen?{position:"relative",flex:"1 1 auto",display:"flex",flexDirection:"column",minHeight:0}:{position:"relative"}}>
+    <div ref={mapDiv} style={fullscreen?{flex:"1 1 auto",minHeight:160,borderRadius:8,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}:{height:190,borderRadius:8,border:"1px solid "+C.border,overflow:"hidden",background:"#0e0d0b",cursor:"crosshair"}}/>
     {!ready?<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",color:C.textMuted,fontSize:12,pointerEvents:"none",textAlign:"center",padding:16}}>{mapFail?"Map couldn't load — enter coordinates manually below.":"Loading map…"}</div>:null}
-    {ready?<div style={{position:"absolute",top:7,left:7,zIndex:1000,display:"flex",gap:4}}>{[["street","Street"],["sat","Satellite"],["topo","Topo"]].map(([k,lbl])=><button key={k} onClick={()=>setBaseLayer(k)} aria-current={baseLayer===k?"true":undefined} style={{padding:"8px 10px",minHeight:34,borderRadius:8,border:"1px solid "+(baseLayer===k?C.blue:C.border),background:baseLayer===k?C.blueBg:C.surface,color:baseLayer===k?"#fff":C.textSub,fontSize:11.5,fontWeight:700,cursor:"pointer",boxShadow:"0 2px 6px rgba(0,0,0,0.4)"}}>{lbl}</button>)}</div>:null}
-    {ready?<div style={{position:"absolute",bottom:7,left:7,right:7,background:"rgba(18,17,15,0.85)",borderRadius:8,padding:"4px 8px",fontSize:11,color:C.text,textAlign:"center",pointerEvents:"none"}}>{(tapHint||(tx("Tap the map to place Waypoint ")+((activeIdx!=null?activeIdx:0)+1)))+(coop?" · two fingers move the map":"")}</div>:null}
+    {ready?<BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C}/>:null}
+    {ready&&!fullscreen?<button type="button" ref={expandBtn} onClick={function(){setFullscreen(true);}} aria-label="Full screen" title="Full screen" style={{...POP_CLOSE_MEDIA,position:"absolute",top:10,right:10,zIndex:1000}}>⤢</button>:null}
+    {ready?<LocateButton me={me} C={C}/>:null}
   </div>;
+  /* The caption is a line UNDER the map. Drawn over its foot it had no zIndex, so Leaflet's tile panes covered it and
+     it was never seen; lifted above them, it would cover the satellite credit, which wraps to two lines on a phone. */
+  const caption=ready?<div style={{fontSize:11.5,color:C.textSub,textAlign:"center",marginTop:5,lineHeight:1.4}}>{hint}</div>:null;
+  const geoErr=me.err?<div style={{fontSize:11.5,color:me.asking?C.textSub:C.amber,marginTop:6}}>{me.err}</div>:null;
+  if(fullscreen){
+    /* Over the edit sheet it opens from (those sit at 100000), under the toast (Z_TOAST). */
+    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Place the pin" onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();exitFullscreen();}}} style={{position:"fixed",inset:0,zIndex:100001,background:C.bg,padding:12,display:"flex",flexDirection:"column",boxSizing:"border-box",overscrollBehavior:"contain",outline:"none"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:9}}>
+        <span style={{fontSize:14,fontWeight:700,color:C.text}}>Place the pin</span>
+        <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
+      </div>
+      {box}
+      {caption}
+      {geoErr}
+    </div>,document.body);
+  }
+  return <div style={{marginBottom:10}}>{box}{caption}{geoErr}</div>;
 }

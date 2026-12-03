@@ -76,6 +76,8 @@ for (const g of groups.values()) {
     await patchRow(g.table, g.id, { [g.col]: wrap[g.col] }, { filter: "select=id" });
     const chk = await (await fetch(`${SUPABASE_URL}/rest/v1/${g.table}?id=eq.${encodeURIComponent(g.id)}&select=${g.col}`, { headers: headers(key), signal: AbortSignal.timeout(15000) })).json();
     if (JSON.stringify(chk[0][g.col]) !== JSON.stringify(wrap[g.col])) throw new Error(`${g.id}.${g.col}: re-read does not match what was written`);
+    // owner's rule for bulk prod writes: at least 1000 ms per write, so a long batch never crowds the live app's reads
+    await new Promise((res) => setTimeout(res, 1200));
   }
   ok++;
 }

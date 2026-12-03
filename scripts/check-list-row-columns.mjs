@@ -50,11 +50,9 @@ const ENTRIES = [
   { file: "RouteDetail.jsx", fn: "approachFinishes" },
   { file: "RouteDetail.jsx", fn: "approachSibOpts" },
   { file: "RouteDetail.jsx", fn: "ApproachPicker", rows: ["sibs"] },
-  // NEXT DOOR (WallNeighbours) and ON THIS BOULDER (BoulderNeighbours) read the crag's thin rows to order them; the
-  // header pill they both draw (HeaderNeighbourPill, top right beside Back since 2026-11-26) reads each neighbour `r`.
+  // NEXT DOOR (WallNeighbours, the thin strip under the header facts) and ON THIS BOULDER (BoulderNeighbours) read the crag's thin rows.
   { file: "RouteDetail.jsx", fn: "WallNeighbours", rows: ["rows"] },
   { file: "RouteDetail.jsx", fn: "BoulderNeighbours", rows: ["rows"] },
-  { file: "RouteDetail.jsx", fn: "HeaderNeighbourPill", rows: ["r"] },
   { file: "RouteDetail.jsx", enclosing: "sibs" },
 ];
 const EMBED_MUST = ["name", "area_type"];
