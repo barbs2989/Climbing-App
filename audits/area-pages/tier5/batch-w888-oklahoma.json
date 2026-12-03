@@ -1,0 +1,22 @@
+{
+ "ok_frogtown": {"_expect": {"name": "Frogtown", "region": "Oklahoma"},
+  "blurb": "Frogtown is a granite bouldering spot near Medicine Park. It has nine problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125686487/frogtown", "https://www.mountainproject.com/area/125686471/quetone-point", "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"]}},
+ "ok_hidden_wall": {"_expect": {"name": "Hidden Wall", "region": "Oklahoma"},
+  "blurb": "Hidden Wall is a granite crag near Indiahoma. It has eight roped routes graded from 5.9 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105986328/hidden-wall", "https://www.mountainproject.com/area/106426609/charons-gardens", "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"]}},
+ "ok_wapiti_bouldering": {"_expect": {"name": "Wapiti Bouldering", "region": "Oklahoma"},
+  "blurb": "Wapiti Bouldering is a granite bouldering spot near Indiahoma. Its problems are graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108117557/wapiti-bouldering", "https://www.mountainproject.com/area/106426609/charons-gardens", "https://www.mountainproject.com/route/108617984/shoulders-project", "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"]}},
+ "ok_pepsi_wall": {"_expect": {"name": "Pepsi Wall", "region": "Oklahoma"},
+  "blurb": "Pepsi Wall is a limestone bouldering spot near Tulsa. It has eight problems graded from V2 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105929232/pepsi-wall", "https://www.mountainproject.com/area/105929121/autobahn-area-main-chandler", "https://www.mountainproject.com/area/105915445/chandler-park"]}},
+ "ok_romper_room": {"_expect": {"name": "Romper Room", "region": "Oklahoma"},
+  "blurb": "Romper Room is a granite crag near Medicine Park. It has eight roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105873198/romper-room", "https://www.mountainproject.com/area/105862428/mount-scott", "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge"]}},
+ "_skipped": {
+  "ok_casino_blocs_aka_the_seven_deadly_sends": "stub own page, and parent McGee Creek page requires a mandatory permit to climb",
+  "ok_stack_boulder": "list rests on a 'V-easy' grade entry, page count (nine) and parent name differ from input (unsure identity)",
+  "ok_top_shelf_area": "list includes a placeholder entry (Buena Vista (Placeholder)); parent carries a seasonal hunting-area warning"
+ }
+}
