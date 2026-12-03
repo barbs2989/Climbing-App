@@ -1,0 +1,73 @@
+{
+ "nv_south_face_3": {
+  "_expect": {
+   "name": "South Face",
+   "region": "Nevada"
+  },
+  "blurb": "South Face is a south-facing sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115004554/south-face",
+    "https://www.mountainproject.com/area/105732159/mescalito"
+   ]
+  }
+ },
+ "nv_boulder_beach_wall": {
+  "_expect": {
+   "name": "Boulder Beach Wall",
+   "region": "Nevada"
+  },
+  "blurb": "Boulder Beach Wall is a crag near Boulder City. It has seven roped routes, graded from 5.2 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117029086/boulder-beach-wall",
+    "https://www.mountainproject.com/area/117028944/rock-islands"
+   ]
+  }
+ },
+ "nv_anasazi_walls": {
+  "_expect": {
+   "name": "Anasazi Walls",
+   "region": "Nevada"
+  },
+  "blurb": "Anasazi Walls is a west-facing crag in Keyhole Canyon, near Boulder City. It has seven roped routes, graded from 5.7 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113779430/anasazi-walls",
+    "https://www.mountainproject.com/area/110918330/above-the-first-waterfall"
+   ]
+  }
+ },
+ "nv_spit_roasted_wall": {
+  "_expect": {
+   "name": "Spit Roasted Wall",
+   "region": "Nevada"
+  },
+  "blurb": "Spit Roasted Wall is a limestone crag at Mount Potosi, near Las Vegas. It has seven routes, graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112559859/spit-roasted-wall",
+    "https://www.mountainproject.com/area/112559426/upper-cliffs"
+   ]
+  }
+ },
+ "nv_lay_it_down_wall": {
+  "_expect": {
+   "name": "Lay it Down Wall",
+   "region": "Nevada"
+  },
+  "blurb": "Lay it Down Wall is a limestone crag at Mount Potosi, near Las Vegas. It has seven roped routes, graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112559733/lay-it-down-wall",
+    "https://www.mountainproject.com/area/112559286/lower-cliffs"
+   ]
+  }
+ },
+ "_skipped": {
+  "nv_icehouse_the": "Icehouse page carries an Access Issue: the historical approach crosses private property and a landowner has asked climbers to find another way",
+  "nv_south_central": "under The Hood (Mount Charleston), a closure area",
+  "nv_dirty_wall": "Arrow Canyon page: access is sensitive, past access trouble, private land and landowner problems"
+ },
+ "_conflicts": {}
+}

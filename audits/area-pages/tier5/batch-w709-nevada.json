@@ -1,0 +1,41 @@
+{
+  "nv_universal_city": {
+    "_expect": {"name": "Universal City", "region": "Nevada"},
+    "blurb": "Universal City is a sandstone crag at Red Rocks, near Las Vegas. It has roped routes graded up to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107527149/universal-city", "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"]}
+  },
+  "nv_uss_crag": {
+    "_expect": {"name": "USS Crag", "region": "Nevada"},
+    "blurb": "USS Crag is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes, graded from 5.7 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106475229/uss-crag", "https://www.mountainproject.com/area/105731980"]}
+  },
+  "nv_trundle_wall": {
+    "_expect": {"name": "Trundle Wall", "region": "Nevada"},
+    "blurb": "Trundle Wall is a southwest-facing sandstone crag at Red Rocks, near Las Vegas. It has six roped routes, graded from 5.11 to 5.13.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106585731/trundle-wall", "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"]}
+  },
+  "nv_2_b_owl_obstruction_wall": {
+    "_expect": {"name": "B'Owl Obstruction Wall", "region": "Nevada"},
+    "blurb": "B'Owl Obstruction Wall is a north-facing crag near Reno. It has six roped routes, graded from 5.9 to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/120382230/bowl-obstruction-wall", "https://mountainproject.com/area/106307303/owl-rock"]}
+  },
+  "nv_1_prairie_fire_sector": {
+    "_expect": {"name": "Prairie Fire Sector", "region": "Nevada"},
+    "blurb": "Prairie Fire Sector is a crag in the Mormon Mountains of southern Nevada. It has six roped routes, graded from 5.12 to 5.13.",
+    "review": {"sources": ["https://www.mountainproject.com/area/118165768/1-prairie-fire-sector", "https://www.mountainproject.com/area/116368805/wall-of-misfortune"]}
+  },
+  "nv_labyrinth_wall": {
+    "_expect": {"name": "Labyrinth Wall", "region": "Nevada"},
+    "blurb": "Labyrinth Wall is a north-facing sandstone crag at Red Rocks, near Las Vegas. It has six roped routes, graded from 5.10 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106063511/labyrinth-wall", "https://www.mountainproject.com/area/105731971/first-creek-canyon"]}
+  },
+  "nv_shining_path": {
+    "_expect": {"name": "Shining Path", "region": "Nevada"},
+    "blurb": "Shining Path is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has six problems, graded from V1 to V12.",
+    "review": {"sources": ["https://mountainproject.com/area/125246442/shining-path", "https://www.mountainproject.com/area/125246798/south-fork"]}
+  },
+  "_skipped": {
+    "nv_the_walrus": "no page about this crag found: absent from its parent page and from every search; could not fetch two pages"
+  },
+  "_conflicts": {}
+}
