@@ -21,7 +21,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const DRY = process.argv.includes("--dry");
 const key = requireServiceKey();
 const COLS = ["glacier_travel", "snow_in_season", "snow_free_from"];
-const rows = JSON.parse(fs.readFileSync(path.join(ROOT, "research-data", "glacier-travel-2026-11-23", "seasonal", "final-seasonal.json"), "utf8"));
+// --state <slug> loads seasonal/<slug>/final-seasonal.json (merge-state.mjs); without it, Washington's seasonal/final-seasonal.json.
+const SI = process.argv.indexOf("--state"), STATE = SI >= 0 ? process.argv[SI + 1] : null;
+if (SI >= 0 && !/^[a-z]{2}$/.test(String(STATE))) { console.error("--state needs a two-letter slug"); process.exit(2); }
+const rows = JSON.parse(fs.readFileSync(path.join(ROOT, "research-data", "glacier-travel-2026-11-23", "seasonal", ...(STATE ? [STATE] : []), "final-seasonal.json"), "utf8"));
 const want = new Map();
 for (const r of rows) {
   if (r.snow_free_from != null && !/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(r.snow_free_from)) throw new Error(r.id + ": bad date " + r.snow_free_from);
@@ -53,7 +56,7 @@ console.log(`in the catalog: ${before.size}; no longer there: ${missing.length}$
 if (DRY) { for (const id of todo.slice(0, 12)) console.log("  ", id, JSON.stringify(before.get(id)), "->", JSON.stringify(want.get(id))); console.log("--dry: nothing written."); process.exit(0); }
 
 if (todo.length) {
-  const rb = path.join(ROOT, "scripts", "oneoff", `rollback-snow-free-from-${Date.now()}.json`);
+  const rb = path.join(ROOT, "scripts", "oneoff", `rollback-snow-free-from-${STATE ? STATE + "-" : ""}${Date.now()}.json`);
   fs.writeFileSync(rb, JSON.stringify(todo.map((id) => ({ id, before: Object.fromEntries(COLS.map((c) => [c, before.get(id)[c] ?? null])), after: want.get(id) })), null, 1));
   console.log("rollback:", path.relative(ROOT, rb));
   let n = 0;
