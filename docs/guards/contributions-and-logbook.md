@@ -692,6 +692,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   chip row on nearly every discipline. The guard holds the bar at 5% or lower and requires the share
   to be measured against the picked discipline's own total.
 
+  **Section 4 (2026-12-02): Latest from this area is on a PLACE.** Owner: not on the state page, more
+  focused, and North Cascades is a good place for it. The guard requires ONE `<AreaLatestReports` mount, written
+  `{showsLatestReports(area) ? <AreaLatestReports …`, and runs `showsLatestReports` (`lib/areaScope.js`) on eight
+  rows: false for the world, a country, a state and an `is_grouping` row; true for a region that is a place, a
+  region whose row predates 0569 (no column), a crag and a peak. Injection: replacing the gate with `true` fails
+  it (checked by hand when it was built). **What it cannot see:** whether `is_grouping` is set on the RIGHT rows.
+  That is a reviewed list (`audits/area-groupings/2026-12-02.md`, 134 areas), not a rule. A new catalog import can
+  add a grouping nobody has flagged; re-run `scripts/oneoff/area-groupings-census.mjs --snap DIR --fetch` and read
+  any name it proposes. **Measured non-finding, do not re-derive:** no size cut separates groupings from places.
+  North Cascades spans 118 km, as does Washington's *Central-East Cascades, Wenatchee & Leavenworth* grouping;
+  Connecticut's *Western Coastal Slope* grouping is 79 km, and one stray coordinate makes *Northeast Ohio*
+  9,352 km.
+
 - **`check:route-prose-format` (2026-11-25): a route field the edit sheet FORMATS is READ as
   formatting.** Owner note: "When edited climb, especially for sections that can be long paragraphs
   we should allow formatting options ... descriptions, approaches, descents". The audit of the sheet's
