@@ -21,5 +21,5 @@ export default function RouteTagRow({route,lead}: RouteTagRowProps){const tags=r
   const shown=open!=null?tags[open]:null;
   return <div>
     <div style={{display:"flex",alignItems:"center",columnGap:lead?4:7,rowGap:lead?4:0,flexWrap:"wrap"}}>{lead}{tags.map(function(t,i){return <TagChip key={t.kind+":"+t.slug} t={t} open={open===i} onToggle={function(){setOpen(open===i?null:i);}}/>;})}</div>
-    {shown&&shown.blurb?<div style={{marginTop:8,background:C.surface,border:"1px solid "+C.border,borderRadius:10,padding:"8px 11px",fontSize:12,color:C.textSub,lineHeight:1.5}}>{shown.blurb}</div>:null}
+    {shown&&shown.blurb?<div style={{marginTop:8,background:C.surface,border:"1px solid "+C.border,borderRadius:12,padding:"8px 12px",fontSize:12,color:C.textSub,lineHeight:1.5}}>{shown.blurb}</div>:null}
   </div>;}

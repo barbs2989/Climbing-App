@@ -62,7 +62,7 @@ export default function AddArea({ parent, defaultName, C, onClose, onSubmit, onO
       {sent ? <div style={{ padding: 16 }}>
         <div style={{ fontSize: 40, textAlign: "center", marginBottom: 8 }}>{"✓"}</div>
         <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{nm + " sent for review"}</div>
-        <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 11, padding: "11px 13px", fontSize: 12.5, color: C.text, lineHeight: 1.55, marginBottom: 12 }}>{"Every new area is checked before it shows. Once it’s live under " + (p.name || "its area") + ", you can add its climbs."}</div>
+        <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "12px 12px", fontSize: 12.5, color: C.text, lineHeight: 1.55, marginBottom: 12 }}>{"Every new area is checked before it shows. Once it’s live under " + (p.name || "its area") + ", you can add its climbs."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color:C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ minHeight: 0, padding: 16, overflowY: "auto", overscrollBehavior: "contain", flex: 1 }}>
         <MyContributionStandingNotice />
@@ -71,8 +71,8 @@ export default function AddArea({ parent, defaultName, C, onClose, onSubmit, onO
         <div style={{ marginBottom: 14 }}>
           <div style={lbl}>Name</div>
           <input value={name} onChange={e => setName(e.target.value)} maxLength={NAME_MAX} placeholder="What climbers call it" aria-label="Area name" style={input} />
-          {dups.length ? <div style={{ marginTop: 8, border: "1px solid " + C.amber + "55", borderRadius: 10, overflow: "hidden" }}>
-            <div style={{ fontSize: 12, color: C.text, background: C.amberBg, padding: "7px 10px", lineHeight: 1.45 }}>{"Already in the catalog? Open it rather than adding it twice:"}</div>
+          {dups.length ? <div style={{ marginTop: 8, border: "1px solid " + C.amber + "55", borderRadius: 12, overflow: "hidden" }}>
+            <div style={{ fontSize: 12, color: C.text, background: C.amberBg, padding: "8px 10px", lineHeight: 1.45 }}>{"Already in the catalog? Open it rather than adding it twice:"}</div>
             {dups.map(a => <div key={a.id} {...clickable(() => onOpenArea && onOpenArea(a))} style={{ padding: "8px 10px", cursor: "pointer", borderTop: "1px solid " + C.borderLight, background: C.surface }}>
               <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>{a.name}</div>
               <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 1 }}>{(a.trail || []).join(" › ") + (a.route_count ? " · " + a.route_count + " climb" + (a.route_count !== 1 ? "s" : "") : "")}</div>

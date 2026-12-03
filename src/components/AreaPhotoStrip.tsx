@@ -72,7 +72,7 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
       {view.caption ? <div style={{ maxWidth: 480, width: "100%", maxHeight: "22vh", overflowY: "auto", overscrollBehavior: "contain", color: "#fff", fontSize: 13, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{view.caption}</div> : null}
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", justifyContent: "center", color: "#fff", fontSize: 13 }}>
         <span>{view.route_name ? view.route_name + (view.area_name ? " · " + view.area_name : "") : view.area_name || area.name}</span>
-        {view.route_id && onOpenRoute ? <button onClick={() => { const r = { id: view.route_id as string, name: view.route_name || undefined }; setView(null); onOpenRoute(r); }} style={{ minHeight: 40, padding: "0 14px", borderRadius: 9, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontWeight: 700, cursor: "pointer" }}>Open climb</button> : null}
+        {view.route_id && onOpenRoute ? <button onClick={() => { const r = { id: view.route_id as string, name: view.route_name || undefined }; setView(null); onOpenRoute(r); }} style={{ minHeight: 40, padding: "0 14px", borderRadius: 8, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontWeight: 700, cursor: "pointer" }}>Open climb</button> : null}
       </div>
       <button onClick={() => setView(null)} style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 16, right: 16 })} aria-label="Close">✕</button>
     </div>, document.body) : null}

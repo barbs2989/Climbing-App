@@ -117,7 +117,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
           const first = i === 0, last = i === order.length - 1;
           const isNew = !start.includes(id);
           const shifted = start[i] !== id;
-          return <li key={id} style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 0", borderTop: i ? "1px solid " + C.border : "none" }}>
+          return <li key={id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", borderTop: i ? "1px solid " + C.border : "none" }}>
             <input inputMode="numeric" value={typing && typing.id === id ? typing.text : String(i + 1)} onFocus={e => { setTyping({ id, text: String(i + 1) }); e.target.select(); }} onChange={e => setTyping({ id, text: e.target.value.replace(/[^0-9]/g, "").slice(0, 4) })} onBlur={() => act(o => o)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); act(o => o); } }} aria-label={"Place of " + r.name + ", counted from the left, of " + order.length} style={{ ...INPUT(C), width: 50, flexShrink: 0, height: 44, padding: "0 4px", textAlign: "center", fontWeight: 700, borderColor: shifted ? C.blue : C.field }} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{r.name}</div>
@@ -135,7 +135,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
             const r = wall.byId.get(id);
             if (!r) return null;
             const grade = rowGrade(r);
-            return <li key={id} style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 0", borderTop: i ? "1px solid " + C.border : "none" }}>
+            return <li key={id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", borderTop: i ? "1px solid " + C.border : "none" }}>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{r.name}</div>
                 {grade && grade !== "—" ? <div style={{ fontSize: 11, color: C.textMuted }}>{grade}</div> : null}
@@ -148,7 +148,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
           <div style={lbl}>Anything we should know? (optional)</div>
           <textarea value={note} onChange={e => setNote(e.target.value)} rows={2} maxLength={MAX_NOTE} aria-label="A note about this order, optional" placeholder="e.g. The two routes right of the arete were swapped." style={{ ...INPUT(C), resize: "vertical", minHeight: 60 }} />
         </div>
-        {needSignIn ? <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 11, padding: "10px 12px", fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 12 }}>
+        {needSignIn ? <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "10px 12px", fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 12 }}>
           {"Sign in to send this. Nothing was sent."}
           {onSignIn ? <button onClick={onSignIn} style={{ ...BTN, width: "100%", marginTop: 8, ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Sign in</button> : null}
         </div> : null}

@@ -406,7 +406,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
           onChange={(e) => setClimbDate(e.target.value)}
           style={{ ...S.field, colorScheme: 'dark', marginBottom: 10 }}
         />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {check(confirmations.climbed, crag ? "I've walked this trail myself" : 'I personally climbed this exact route', (v) => setConfirmations({ ...confirmations, climbed: v }))}
           {check(confirmations.isRoute, crag ? 'This is the walk in from parking, not the climb' : 'This is the climbing route, not the approach', (v) => setConfirmations({ ...confirmations, isRoute: v }))}
         </div>
