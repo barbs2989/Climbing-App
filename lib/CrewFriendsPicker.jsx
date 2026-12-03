@@ -25,7 +25,7 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
   const rankOf = f => (disc && f.disciplines && f.disciplines.indexOf(disc) >= 0 ? 0 : 10) + (function () { const x = fitOf(f); return x ? FIT_RANK[x.fit] : FIT_RANK.unknown; })();
   const list = (friends || []).map((f, i) => [f, i]).sort((a, b) => (rankOf(a[0]) - rankOf(b[0])) || (a[1] - b[1])).map(x => x[0]);
   if (!list.length) {
-    return <div style={{ background: C.card, border: "1px dashed " + C.border, borderRadius: 10, padding: "11px 12px", marginBottom: 10 }}>
+    return <div style={{ background: C.card, border: "1px dashed " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 10 }}>
       <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 3 }}>{allAlreadyIn ? "All your friends are on this crew" : "No friends to invite yet"}</div>
       <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{allAlreadyIn ? "Search below to invite anyone else on ClimbMatch." : "Friends you add from Crews › Find show here, ready to invite in one tap. Search below for anyone on ClimbMatch."}</div>
     </div>;
@@ -56,7 +56,7 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
         const g = disc ? (profileDiscGrades(f).find(x => x[0] === disc) || [])[1] : null;
         const fit = fitOf(f);
         const fitTxt = fit && fit.fit !== "unknown" ? crewFitLabel(fit, place) : "";
-        return <button key={f.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(f.id)} aria-disabled={!on && atLimit ? true : undefined} style={{ opacity: !on && (atLimit || (capped && room <= 0)) ? 0.5 : 1, width: "100%", display: "flex", alignItems: "center", gap: 10, minHeight: 52, boxSizing: "border-box", padding: "7px 10px", marginBottom: 6, borderRadius: 10, cursor: "pointer", textAlign: "left", background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), color: C.text }}>
+        return <button key={f.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(f.id)} aria-disabled={!on && atLimit ? true : undefined} style={{ opacity: !on && (atLimit || (capped && room <= 0)) ? 0.5 : 1, width: "100%", display: "flex", alignItems: "center", gap: 10, minHeight: 52, boxSizing: "border-box", padding: "8px 10px", marginBottom: 6, borderRadius: 8, cursor: "pointer", textAlign: "left", background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), color: C.text }}>
           <span aria-hidden="true" style={{ width: 22, height: 22, flexShrink: 0, borderRadius: 6, border: "2px solid " + (on ? C.blue : C.textMuted), background: on ? C.blue : "transparent", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{on ? <ActionIcon name="check" size={13} color={C.onSolid} /> : null}</span>
           <Av src={f.avatar} size={32} />
           <span style={{ flex: 1, minWidth: 0 }}>
@@ -72,7 +72,7 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
     </div>
     {chosen.length ? <div style={{ marginTop: 4 }}>
       {showNote ? <div style={{ marginBottom: 8 }}>
-        <textarea aria-label="Note to the friends you invite" value={note} onChange={e => setNote(e.target.value.slice(0, 300))} rows={3} placeholder="Add a note (optional)" style={{ width: "100%", boxSizing: "border-box", padding: "9px 11px", borderRadius: 9, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 13, resize: "vertical", fontFamily: "inherit" }} />
+        <textarea aria-label="Note to the friends you invite" value={note} onChange={e => setNote(e.target.value.slice(0, 300))} rows={3} placeholder="Add a note (optional)" style={{ width: "100%", boxSizing: "border-box", padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 13, resize: "vertical", fontFamily: "inherit" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 3 }}>
           <button type="button" onClick={() => setNote(suggested)} style={{ ...BTN_LINK(C), ...TEXT_TAP_INLINE, fontSize: 12.5 }}>Use suggested note</button>
           <span style={{ fontSize: 11.5, color: C.textMuted }}>{note.length + "/300"}</span>

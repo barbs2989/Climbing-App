@@ -31,12 +31,12 @@ export default function ClimbingRouteTable({route,onEdit}: ClimbingRouteTablePro
   if(!segs.length)return null;
   const list=segs.map((s: ClimbSection,i: number)=>({...s,_n:s.n!=null?s.n:i+1})).sort((a,b)=>a._n-b._n);
   return <><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit the climbing route"/>:null}>{"CLIMBING ROUTE · "+list.length+" section"+(list.length!==1?"s":"")}</SL><div style={{background:C.card,borderRadius:12,padding:"12px 14px",border:`1px solid ${C.border}`}}>
-    {list.map((s,idx)=><div key={s._n+"-"+idx} style={{display:"flex",gap:10,padding:"9px 11px",alignItems:"flex-start",border:"1px solid "+C.border,borderRadius:10,marginBottom:8}}>
-      <div style={{width:26,height:26,borderRadius:7,background:C.surface,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:12,fontWeight:700,color:C.textSub}}>{s._n}</div>
+    {list.map((s,idx)=><div key={s._n+"-"+idx} style={{display:"flex",gap:10,padding:"8px 12px",alignItems:"flex-start",border:"1px solid "+C.border,borderRadius:12,marginBottom:8}}>
+      <div style={{width:26,height:26,borderRadius:8,background:C.surface,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:12,fontWeight:700,color:C.textSub}}>{s._n}</div>
       <div style={{flex:1,minWidth:0}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:s.notes?3:0}}>
           <span style={{fontSize:13,fontWeight:700,color:C.text,minWidth:0,wordBreak:"break-word"}}>{s.label||("Section "+s._n)}</span>
-          {s.class?<span style={{flexShrink:0,fontSize:11,fontWeight:800,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:20,padding:"2px 9px",whiteSpace:"nowrap"}}>{s.class}</span>:null}
+          {s.class?<span style={{flexShrink:0,fontSize:11,fontWeight:800,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:20,padding:"2px 8px",whiteSpace:"nowrap"}}>{s.class}</span>:null}
         </div>
         {s.notes?renderProse(s.notes,{fontSize:12,color:C.textSub,lineHeight:1.55}):null}
       </div>

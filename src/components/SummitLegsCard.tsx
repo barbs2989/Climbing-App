@@ -56,7 +56,7 @@ export default function SummitLegsCard({route,calc}: SummitLegsCardProps){
     +(whole&&gainFt&&!pt.publishedIsWholeDay?" The whole outing gains "+uElev(gainFt)+".":"")
     +(!pt.publishedIsWholeDay&&hasKm&&!legKm?" This route does not come back the way it goes: "+fmtLegKm(km)+" for the whole outing.":"")
     +(days>1?" Usually done over "+days+" days — the Trip plan below splits it by day.":"")).trim();
-  return <div style={{background:C.surface,borderRadius:10,padding:"4px 12px 11px",border:"1px solid "+C.border,marginBottom:12}}>
+  return <div style={{background:C.surface,borderRadius:10,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
     {shown.map(function(l,i){return <div key={l[0]} style={{padding:"8px 0",borderTop:i===0?"none":"1px solid "+C.borderLight}}>
       <div style={{...SUB_LABEL,marginBottom:5}}>{l[0]}</div>
       <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{l[1].map(function(s){return <div key={s[0]} style={{minWidth:0}}><div style={{fontSize:14,fontWeight:700,color:C.text,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}>{s[1]}</div><div style={{fontSize:11,color:C.textMuted}}>{s[0]}</div></div>;})}</div>

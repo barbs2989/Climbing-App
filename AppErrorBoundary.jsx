@@ -54,8 +54,8 @@ export default class AppErrorBoundary extends Component {
             Nothing you had saved to your account is affected — anything
             entered on this screen and not yet saved is lost.
           </div>
-          <div style={{ marginTop: 12, padding: "9px 11px", background: "#12110f", border: "1px solid #514a41",
-            borderRadius: 9, fontSize: 12, color: "#c9c1b5", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+          <div style={{ marginTop: 12, padding: "8px 12px", background: "#12110f", border: "1px solid #514a41",
+            borderRadius: 8, fontSize: 12, color: "#c9c1b5", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
             wordBreak: "break-word", maxHeight: 120, overflowY: "auto" }}>{msg}</div>
           <button style={BTN} onClick={() => window.location.reload()}>Reload ClimbMatch</button>
         </div>
