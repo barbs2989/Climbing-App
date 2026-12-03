@@ -27,7 +27,7 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
   if (!list.length) {
     return <div style={{ background: C.card, border: "1px dashed " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 10 }}>
       <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 3 }}>{allAlreadyIn ? "All your friends are on this crew" : "No friends to invite yet"}</div>
-      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{allAlreadyIn ? "Search below to invite anyone else on ClimbMatch." : "Friends you add from Partners show here, ready to invite in one tap. Search below for anyone on ClimbMatch."}</div>
+      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{allAlreadyIn ? "Search below to invite anyone else on ClimbMatch." : "Friends you add from Crews › Find show here, ready to invite in one tap. Search below for anyone on ClimbMatch."}</div>
     </div>;
   }
   const isOn = id => picked.indexOf(id) >= 0;
