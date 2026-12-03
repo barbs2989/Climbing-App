@@ -123,7 +123,7 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{climb}</span>
-            {outcome ? <span style={{ fontSize: 10.5, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 7px" }}>{outcome}</span> : null}
+            {outcome ? <span style={{ fontSize: 10.5, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 8px" }}>{outcome}</span> : null}
             {haz ? <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10.5, color: C.red, fontWeight: 800 }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={11} color="currentColor" /></span>Hazard</span> : null}
           </div>
           <div style={{ fontSize: 11.5, color: C.textMuted }}>{[isReport ? "Trip report" : "Logged climb", a.user, fmtDate(a.date), dl].filter(Boolean).join(" · ")}</div>
@@ -138,10 +138,10 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
   };
 
   return (
-    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 14, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 13px" }}>
+    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 14, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 12px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: rows.length || totalAll > FIRST || hazardTags.length ? 8 : 0 }}>
         <CardHead C={C} style={{}}>Latest from this area</CardHead>
-        {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11.5, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 9px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
+        {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11.5, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 8px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
       </div>
       {hazardTags.length ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.45, marginBottom: 8, overflowWrap: "anywhere" }}>
         <span style={{ color: C.text, fontWeight: 700 }}>{"Hazards reported: "}</span>

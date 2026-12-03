@@ -45,12 +45,12 @@ export default function GroupCustomizeFields({ draft, onChange }: GroupCustomize
     <textarea aria-label="Welcome message" value={draft.welcomeText || ""} maxLength={600} rows={3} onChange={(e) => onChange({ welcomeText: e.target.value })} placeholder="Say hi, read the rules, and post where you want to climb." style={{ ...box, resize: "vertical", fontFamily: "inherit" }} />
     {count(draft.welcomeText || "", 600)}
     {sub("Links", "Up to " + GROUP_LINK_MAX + ", shown on About: a website, Instagram, a sign-up form.")}
-    {links.map((l, ix) => <div key={ix} style={{ display: "flex", gap: 7, alignItems: "center", marginBottom: 7 }}>
+    {links.map((l, ix) => <div key={ix} style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 7 }}>
       <input aria-label={"Link " + (ix + 1) + " label"} value={l.label} maxLength={40} onChange={(e) => setLink(ix, { label: e.target.value })} placeholder="Label" style={{ ...box, flex: "0 0 34%" }} />
       <input aria-label={"Link " + (ix + 1) + " address"} value={l.url} maxLength={300} inputMode="url" autoCapitalize="none" onChange={(e) => setLink(ix, { url: e.target.value })} placeholder="https://" style={{ ...box, flex: 1, minWidth: 0 }} />
       <button type="button" aria-label={"Remove link " + (ix + 1)} onClick={() => onChange({ links: links.filter((_, i) => i !== ix) })} style={POP_REMOVE}>{"✕"}</button>
     </div>)}
-    {links.length < GROUP_LINK_MAX ? <button type="button" onClick={() => onChange({ links: links.concat([{ label: "", url: "" }]) })} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 12px", borderRadius: 10, border: "1px dashed " + C.border, background: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}><ActionIcon name="link" size={14} color={C.blue} />Add a link</button> : null}
+    {links.length < GROUP_LINK_MAX ? <button type="button" onClick={() => onChange({ links: links.concat([{ label: "", url: "" }]) })} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 12px", borderRadius: 8, border: "1px dashed " + C.border, background: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}><ActionIcon name="link" size={14} color={C.blue} />Add a link</button> : null}
     {sub("What to call moderators", "Shown on Members in place of Moderator, e.g. Crew lead or Route setter.")}
     <input aria-label="What to call moderators" value={draft.modTitle || ""} maxLength={24} onChange={(e) => onChange({ modTitle: e.target.value })} placeholder="Moderator" style={box} />
   </div>;

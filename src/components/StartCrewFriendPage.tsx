@@ -59,8 +59,8 @@ export default function StartCrewFriendPage<F extends StartCrewFriend>({ friends
         {friends.length > 1 ? <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 12.5, fontWeight: 700, color: C.textSub }}>Sort
           <select aria-label="Sort friends" value={sort} onChange={e => setSort(e.target.value as FriendSort)} style={{ ...field, flex: 1, padding: "0 10px", fontSize: 13, cursor: "pointer" }}>{FRIEND_SORTS.map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
         </label> : null}
-        <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-          {rows.map(x => <div key={x.f.id} style={{ display: "flex", alignItems: "center", gap: 11, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "10px 12px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {rows.map(x => <div key={x.f.id} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "10px 12px" }}>
             <Av src={x.f.avatar} size={38} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{pubName(x.f)}</div>
@@ -71,7 +71,7 @@ export default function StartCrewFriendPage<F extends StartCrewFriend>({ friends
         </div>
         {!rows.length ? <EmptyState C={C} icon="search" style={{ padding: "28px 14px" }}>{"No friends match “" + q.trim() + "”."}</EmptyState> : null}
       </> : unavailable ? <EmptyState C={C} icon="alert" style={{ padding: "28px 14px" }}>Couldn’t load your friends. This list is unread, not empty. Try again in a moment.</EmptyState>
-        : <EmptyState C={C} icon="partners" style={{ padding: "28px 14px" }} action={<button onClick={onFindPartners} style={{ marginTop: 3, minHeight: 44, padding: "0 16px", borderRadius: 10, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>Find partners</button>}>No friends yet. Start a crew with someone once you are connected.</EmptyState>}
+        : <EmptyState C={C} icon="partners" style={{ padding: "28px 14px" }} action={<button onClick={onFindPartners} style={{ marginTop: 3, minHeight: 44, padding: "0 16px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>Find partners</button>}>No friends yet. Start a crew with someone once you are connected.</EmptyState>}
     </div>
   </div>, document.body);
 }
