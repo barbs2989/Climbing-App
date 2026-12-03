@@ -4,7 +4,6 @@ import { FONT_MONO } from "../../lib/fonts.js";
 import type { CSSProperties, ReactNode } from "react";
 import { getAvailableItineraries, itinDaysToDraft, blankItinDay, itinDraftToStructured, C, RSL as SL, catOf, ROUTE_GAP, uElev, uDistMi, uMass, SUB_LABEL, shareOrCopy, itinShareText, printSheet, itinSheetHtml, shortDate, hoursNum } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
-import { seasonShort, seasonTidy } from "../../lib/seasonText.js";
 import { BTN, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import ItineraryEditor from "./ItineraryEditor.tsx";
 import type { Itinerary } from "./ItineraryEditor.tsx";
@@ -185,12 +184,9 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
   // No confidence chip here: the TRIP PLAN heading already shows the level, and the page said it twice (owner, 2026-11-19).
   const chipRow=<div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
         {repN?<span {...clickable(()=>onSeeReports&&onSeeReports())} style={{cursor:"pointer"}} title="Jump to trip reports">{chip(repN+(repN===1?" trip report":" trip reports")+" →",C.blue,undefined,C.onSolid)}</span>:chip("0 trip reports",C.textMuted)}
-        {route.season&&peakish?chip("Season: "+seasonShort(route.season),C.teal,<ActionIcon name="calendar" size={12} color={C.teal}/>):null}
-        {/* The month-by-month guide, as a chip that GOES there (owner note 2026-10-28). */}
-        {route.seasonalGuidance&&onSeeSeason&&peakish?<span {...clickable(onSeeSeason)} style={{cursor:"pointer"}} title="Open the month-by-month season guide">{chip(seasonOnConditions?"Month by month · Conditions tab →":"Month by month →",C.blue)}</span>:null}
+        {/* NO season here (owner, 2026-12-02: each field once): the SEASON section on the Conditions tab states the window, the month calendar and When to go. This chip GOES there. */}
+        {(route.season||route.seasonalGuidance||route.bestSeason)&&onSeeSeason&&peakish?<span {...clickable(onSeeSeason)} style={{cursor:"pointer"}} title="Open the season on the Conditions tab">{chip(seasonOnConditions?"Season · Conditions tab →":"Season →",C.blue,<ActionIcon name="calendar" size={12} color={C.blue}/>)}</span>:null}
       </div>;
-  const seasonLong=route.season&&peakish&&seasonShort(route.season)!==seasonTidy(route.season)?route.season:null;
-  const whenToGo=route.bestSeason&&!route.seasonalGuidance&&peakish?route.bestSeason:null;
   const caveat=flagged?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.5,marginTop:2}}>{"Climbers have flagged "+flagged+" hazard"+(flagged!==1?"s":"")+" not in the official info. Check Safety."}</div>:null;
   return <div>
     <SL>Trip plan</SL>
@@ -208,13 +204,11 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       </div>:null}
       {chipRow}
     </div>:<div style={{marginBottom:ROUTE_GAP}}>{chipRow}</div>}
-    {/* "Before you go": the season sentence, When to go, and `cal` — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
-    {(seasonLong||whenToGo||(it&&it.cal))?<div style={{display:"flex",gap:10,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"10px 12px",marginBottom:ROUTE_GAP}}>
+    {/* "Before you go": `cal` only since 2026-12-02 (the season sentence and When to go are SEASON's, on the Conditions tab) — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
+    {(it&&it.cal)?<div style={{display:"flex",gap:10,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"10px 12px",marginBottom:ROUTE_GAP}}>
       <span style={{flexShrink:0,paddingTop:1}}><ActionIcon name="info" size={16} color={C.teal}/></span>
       <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:4}}>
         <div style={{...SUB_LABEL,color:C.teal}}>Before you go</div>
-        {seasonLong?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}>{seasonLong}</div>:null}
-        {whenToGo?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}><b style={{color:C.text}}>When to go: </b>{whenToGo}</div>:null}
         {it&&it.cal?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}>{it.cal}</div>:null}
       </div>
     </div>:null}
