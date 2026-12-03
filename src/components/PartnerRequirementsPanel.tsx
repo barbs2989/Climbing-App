@@ -1,7 +1,7 @@
 import Head from "./Head.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { SKILLS, skillKeyOf } from "../../ClimbMatchCore.jsx";
-import { requiredSkillKeys, splitSkillList } from "../../lib/requiredSkills.js";
+import { requiredSkillKeys, splitSkillList, hasPartnerRequirements } from "../../lib/requiredSkills.js";
 import type ActionIconType from "./ActionIcon.tsx";
 import SkillGuideLink from "./SkillGuideLink.tsx";
 import EditIconButton from "./EditIconButton.tsx";
@@ -26,7 +26,7 @@ function fitnessText(t: string): string { return String(t).replace(/\b([a-z]+[A-
 
 export default function PartnerRequirementsPanel({route, C, ActionIcon, mySkills, onEdit, title}: PartnerRequirementsPanelProps) {
   const LBL={fontSize:10,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.6}; /* = core's SUB_LABEL, from this panel's own C prop */
-  if (!route.partnerRequirements) return null;
+  if (!route.partnerRequirements || !hasPartnerRequirements(route.partnerRequirements)) return null;
   const {experienceLevel, fitnessSpec, approachTime} = route.partnerRequirements;
   /* A list on every stored row, a string after a climber's edit typed before the sheet split it: one reader (lib/requiredSkills.js). */
   const requiredSkills = splitSkillList(route.partnerRequirements.requiredSkills);
