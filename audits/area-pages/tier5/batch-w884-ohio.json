@@ -1,0 +1,18 @@
+{
+ "oh_shipwreck_block_the": {"_expect": {"name": "Shipwreck Block, The", "region": "Ohio"},
+  "blurb": "The Shipwreck Block is a bouldering spot near Springfield. It has six problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114126807/the-shipwreck-block", "https://www.mountainproject.com/area/114126798/yacht-club-cluster"]}},
+ "oh_color_wheel": {"_expect": {"name": "Color Wheel", "region": "Ohio"},
+  "blurb": "Color Wheel is a bouldering spot near Springfield. It has six problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118690028/color-wheel", "https://www.mountainproject.com/area/114091540/rusty-ravine"]}},
+ "oh_dirty_little_boulder": {"_expect": {"name": "Dirty Little Boulder", "region": "Ohio"},
+  "blurb": "Dirty Little Boulder is a bouldering spot near Springfield. It has five problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114175261/dirty-little-boulder", "https://www.mountainproject.com/area/114142010/mrg-southeast-aka-darkside"]}},
+ "_skipped": {
+  "oh_yellow_wall": "list mixes boulder problems (V3) with roped routes; sits in a park",
+  "oh_lower_left_dungeon": "own page is a stub (description is just '...'), and page count 5 differs from input 6",
+  "oh_west_wall_the": "Eden Park old reservoir wall (artificial structure); mixes boulder problems and roped routes; parent says no proper right to climb in the city",
+  "oh_cabin_area_problems": "under Mill Creek MetroParks (metro park; bouldering only inside a designated zone, and the page does not show the cabin area is inside it); own page is thin",
+  "oh_f_electric_rain_boulders": "land status of Raven Rocks not shown as open to climbing on any page; no trail, off-trail only, one-line description"
+ }
+}
