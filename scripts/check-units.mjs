@@ -639,7 +639,7 @@ async function runReports() {
     // relabelled LAST REPORTED CONDITIONS -- so fixed dates aged this anchor out from under it.
     activity: [act(50, new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)), act(60, new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10))],
   };
-  const shot = (u) => { M.__set_UNITS(u); const h = M.renderRoute(route, "conditions"); M.__set_UNITS("imperial"); return h; };
+  const shot = (u) => { M.__set_UNITS(u); const h = M.renderRoute(route, "forecast"); M.__set_UNITS("imperial"); return h; };
   const impT = strip(shot("imperial")), metT = strip(shot("metric"));
 
   // Fails CLOSED: with no chip on screen every assertion below passes vacuously. The chip read
