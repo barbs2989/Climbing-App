@@ -227,7 +227,7 @@ try {
   must(/Messages/i.test(inbox), "the Inbox opened");
   // The populated inbox is SHORTER than the empty one — the empty state carries the explanatory
   // copy — so this is asserted on text, never on length.
-  must(!/No friend chats yet/i.test(inbox), 'the inbox does not say "No friend chats yet" with a message waiting in it');
+  must(!/No (friend |direct )?chats yet/i.test(inbox), 'the inbox does not say "No chats yet" with a message waiting in it');
   // IDENTIFIED, not NAMED. The Inbox renders the sender through `pubName`, which falls back to the
   // handle unless `showName` is set.
   //
@@ -270,7 +270,7 @@ try {
   // list without anything being opened.
   must(inbox.includes(BODY_PROSE), "a message body is previewed in the thread list");
 
-  if (/No friend chats yet/i.test(inbox) || !identified) {
+  if (/No (friend |direct )?chats yet/i.test(inbox) || !identified) {
     log("\n  --- the inbox, with a message waiting (first 700 chars) ---");
     log(inbox.slice(0, 700).replace(/\n{2,}/g, "\n"));
     log("  --- end ---\n");
