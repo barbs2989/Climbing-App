@@ -27,8 +27,8 @@ import { tx } from "./tapWords.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
-import { TEXT_TAP, SOLID_FILL } from "./buttonStyles.js";
-import { loadLeaflet, applyBaseLayer, BaseLayerToggle, useFollowMe, locateLabel } from "./mapKit";
+import { TEXT_TAP } from "./buttonStyles.js";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, useFollowMe, LocateButton } from "./mapKit";
 import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, useFireAlert, nwsPointPage, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, fireDistMi } from "./fire";
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import { safeHref } from "./safeUrl.js";
@@ -481,10 +481,8 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             {/* Inside the map branch, so it is not offered when the map failed to load —
                 there is nothing to centre, and a button whose only outcome is an apology
                 is worse than absent. Styled exactly as GPXMap's. */}
-            {/* The area map's button, exactly: "📍 Me". It was a line-drawn pin icon in
-                the same white as its word, which read as decoration, not "where am I". */}
-            <button onClick={locate} disabled={me.locating} aria-label="Show my location on the map"
-              style={{ position: "absolute", bottom: 26, right: 10, zIndex: 1000, ...SOLID_FILL(C), color:C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>
+            {/* The map kit's one "Me" button, as every map draws it (lib/mapKit.jsx LocateButton). */}
+            <LocateButton me={me} C={C} onClick={locate} />
             {fullscreen ? null : <button onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 10, right: 10, zIndex: 1000 })}>⤢</button>}
             {/* Top-right under the zoom buttons (which end ~140px down, below the ⤢), not
                 GPXMap's bottom-left: that corner holds the layer chips here. */}
