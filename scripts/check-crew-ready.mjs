@@ -381,6 +381,24 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
   console.log(`  ${ok ? "ok  " : "FAIL"}  proposing a day on the crew card does not set the agreed day`);
 }
 
+// WHO CAN BE REMOVED HOW (0590, owner 2026-12-02): someone INVITED who has not said they are in gets
+// Withdraw invite and never a removal vote; someone who is IN gets the vote and never Withdraw invite. The
+// roster drew Remove for every row once the crew passed two (`inCrew.length>2`), invitees included.
+{
+  const { crew: voted } = mod({ ...base, crew_removal_votes: [{ target_id: PARTNER, voter_id: UID }] }, UID);
+  const okH = JSON.stringify((voted.removeVotes || {})[PARTNER]) === JSON.stringify([0]);
+  if (!okH) failures.push("crew_removal_votes does not hydrate as removeVotes {memberId:[voterIds]} with you as 0");
+  console.log(`  ${okH ? "ok  " : "FAIL"}  removal votes (crew_removal_votes) hydrate, your own vote as 0`);
+  const card = readOpt(new URL("../lib/CrewCard.jsx", import.meta.url));
+  const wi = card.indexOf(">Withdraw invite</button>"), pr = card.indexOf(">Propose removal</button>");
+  const wGate = wi > 0 && /!conf&&p\._status==="invited"&&meOrganizer&&onWithdrawInvite\?<button[^]*$/.test(card.slice(Math.max(0, wi - 900), wi));
+  const voteAt = card.lastIndexOf("conf&&_meIn&&p.id!==stage.organizerId?", pr);
+  const vGate = pr > 0 && voteAt > 0 && pr - voteAt < 3000 && !/>Remove<\/button>/.test(card.slice(voteAt, pr + 30));
+  if (!wGate) failures.push("CrewCard: Withdraw invite is no longer gated on an unanswered invite (status \"invited\") and the organizer");
+  if (!vGate) failures.push("CrewCard: the removal vote is no longer gated on a member who is IN (conf), a voter who is in, and not the organizer");
+  console.log(`  ${wGate && vGate ? "ok  " : "FAIL"}  roster: an invitee gets Withdraw invite only; only a member who is in can be voted out`);
+}
+
 if (failures.length) {
   console.error(`\n${failures.length} crew-ready check failure(s):\n`);
   failures.forEach(f => console.error("  - " + f));
