@@ -1,4 +1,4 @@
-// HAND-RUN PROBE (topo grilling, 2026-12-02; 0568): draw a climb's line on a photo ANOTHER climb at the same
+// HAND-RUN PROBE (topo grilling, 2026-12-02; 0578): draw a climb's line on a photo ANOTHER climb at the same
 // wall already posted, in the real app, with NOTHING written to the database. Every topo read and every
 // write is answered in the browser; other reads go through with the public key.
 //   1. + Add photo offers the photo of the wall that is already up (the chooser), and Escape closes it;

@@ -8,7 +8,7 @@ import TopoLineOverlay, { type TopoLine } from "./TopoLineOverlay.tsx";
 import TopoNeighbourLines, { type TopoNeighbour } from "./TopoNeighbourLines.tsx";
 
 export interface TopoZoomPhotoProps {
-  photo: { url: string; alt?: string | null; /** The other climbs drawn on the same photo (0568), numbered to match the key. */ neighbours?: TopoNeighbour[] | null };
+  photo: { url: string; alt?: string | null; /** The other climbs drawn on the same photo (0578), numbered to match the key. */ neighbours?: TopoNeighbour[] | null };
   /** The line drawn over the photo (the latest, or the alternative picked); none draws the photo alone. */
   active: TopoLine | null;
   /** What a screen reader calls the frame and the photo; the topo's own wording when unset. */

@@ -2,7 +2,7 @@ import { TOPO_NEIGHBOUR } from "../../lib/topoMarks.jsx";
 import TopoStroke from "./TopoStroke.tsx";
 import type { TopoPoint } from "./TopoLineOverlay.tsx";
 
-/** Another climb's line on a shared topo photo (0568), as the route page draws and names it. */
+/** Another climb's line on a shared topo photo (0578), as the route page draws and names it. */
 export interface TopoNeighbour {
   routeId: string;
   name: string;

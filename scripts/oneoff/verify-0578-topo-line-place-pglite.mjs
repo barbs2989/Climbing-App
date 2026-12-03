@@ -1,4 +1,4 @@
-// One-off: is a line on a topo photo held to a climb AT THE PLACE the photo was posted from (0568)?
+// One-off: is a line on a topo photo held to a climb AT THE PLACE the photo was posted from (0578)?
 //
 // Replays every migration into PGlite with Supabase's default grants (no network, no production),
 // then acts as two real client roles, A (posts the photo) and B (draws a neighbour's line on it):
@@ -8,8 +8,8 @@
 //   4. B cannot move their line to a route filed in a different area by an update;
 //   5. the route page's read finds A's photo from B's route, through B's line (useRouteTopos's 2nd read);
 //   6. a photo posted on an AREA page (area_photo, no route) takes a line for a route filed in that area.
-// Run it WITHOUT 0568 in supabase/migrations and 3-4 fail: that is the gap.
-//   node scripts/oneoff/verify-0568-topo-line-place-pglite.mjs
+// Run it WITHOUT 0578 in supabase/migrations and 3-4 fail: that is the gap.
+//   node scripts/oneoff/verify-0578-topo-line-place-pglite.mjs
 import fs from "node:fs";
 import path from "node:path";
 
@@ -17,7 +17,7 @@ const ROOT = process.cwd();
 const DIR = path.join(ROOT, "supabase", "migrations");
 let failures = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (c) passes++; else failures++; };
-const dead = (m) => { console.error(`verify-0568 FAILED: ${m}. Nothing below was checked.`); process.exit(1); };
+const dead = (m) => { console.error(`verify-0578 FAILED: ${m}. Nothing below was checked.`); process.exit(1); };
 
 let PGlite, ltree, pg_trgm, pgcrypto, uuid_ossp;
 try {
@@ -47,7 +47,7 @@ for (const f of files) {
   try { await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit"); }
   catch (e) { await db.exec("rollback").catch(() => {}); dead(`${f} did not replay: ${e.message}`); }
 }
-console.log(`verify-0568: ${files.length} migrations replayed${files.some((f) => f.startsWith("0568_")) ? "" : " (0568 is NOT among them: expect 3-4 to fail)"}.`);
+console.log(`verify-0578: ${files.length} migrations replayed${files.some((f) => f.startsWith("0578_")) ? "" : " (0578 is NOT among them: expect 3-4 to fail)"}.`);
 
 const A = "00000000-0000-4000-8000-00000000000a", B = "00000000-0000-4000-8000-00000000000b";
 try {
@@ -117,5 +117,5 @@ ok(!fold, "10: a catalog fold run as postgres can move a photo with lines on it"
 const ghost = await draw(B, T, "zz_no_such_route");
 ok(!!ghost.error && /does not exist/.test(ghost.error), "11: a line for a missing climb is refused as missing, not as the wrong place" + (ghost.error ? " (" + ghost.error.slice(0, 50) + ")" : ""));
 
-console.log(`\nverify-0568: ${passes} passed, ${failures} failed.`);
+console.log(`\nverify-0578: ${passes} passed, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

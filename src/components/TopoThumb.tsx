@@ -11,7 +11,7 @@ export interface TopoThumbPhoto {
   alt?: string | null;
   /** Its drawn lines; the first is the one shown. */
   lines: TopoLine[];
-  /** The other climbs drawn on the same photo (0568), faint under this route's line. */
+  /** The other climbs drawn on the same photo (0578), faint under this route's line. */
   neighbours?: TopoNeighbour[] | null;
 }
 export interface TopoThumbProps {

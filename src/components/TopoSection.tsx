@@ -26,7 +26,7 @@ import { BTN } from "../../lib/buttonStyles.js";
 export interface TopoSectionProps {
   /** The route page the topos belong to; the area is the peak or crag it hangs under. */
   route: {id: string; mountainId: string; /** bouldering calls its line a PROBLEM (lib/discLabels climbNoun) */ discipline?: string | null; };
-  /** Opens another climb drawn on the same photo, from the enlarged topo's key (0568). */
+  /** Opens another climb drawn on the same photo, from the enlarged topo's key (0578). */
   onOpenRoute?: ((route: {id: string; name: string; /** App fetches the full row (openRoute), as for a Climbs-list row. */ _thin?: boolean}) => void) | null;
 }
 /** A line as a `topo_lines` row carries it, with its route's name embedded. */
@@ -86,7 +86,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         lines:(t.topo_lines||[]).filter(function(l){return l.route_id===route.id;}).slice().sort(function(a,b){return (b.created_at||"").localeCompare(a.created_at||"");}).map(function(l){return Object.assign({},l,{mine:!!(_topoUid&&l.created_by===_topoUid)});}),
         /* Lines on this photo by anyone else, for ANY route: deleting the photo would take theirs with it (cascade). */
         othersDrew:(t.topo_lines||[]).some(function(l){return l.created_by!==_topoUid;}),
-        /* The other climbs drawn on a shared wall photo (0568), faint and numbered. */
+        /* The other climbs drawn on a shared wall photo (0578), faint and numbered. */
         neighbours:topoNeighbours(t.topo_lines,route.id)};})
     :localPhotos.map(function(p){return {id:p.id,url:p.url,db:false,
         lines:(localLines[p.id]||[]).slice().sort(function(a,b){return b.ts-a.ts;})};});
@@ -97,7 +97,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   const [drawErr,setDrawErr]=useState<string|null>(null);
   /* The caption typed over a photo just posted and not yet saved (TopoCaptionBox writes it). */
   const capDraft=useRef<string|null>(null);
-  /* A PHOTO OF THIS WALL MAY ALREADY BE UP (topo audit, 2026-12-02; 0568). Mountain Project and theCrag draw every
+  /* A PHOTO OF THIS WALL MAY ALREADY BE UP (topo audit, 2026-12-02; 0578). Mountain Project and theCrag draw every
      climb of a wall on one photo; here each climb's page posted its own, so a crag of twelve routes wanted twelve
      uploads of the same rock. "+ Add photo" now offers the photos already posted at this place (the wall at a
      crag, the peak on an alpine route) that do not carry this climb's line yet, before the file picker. Read only
@@ -203,7 +203,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   const removeLine=function(p: TopoModalPhoto,l: TopoModalLine){
     return askConfirm({title:"Delete your line?",body:"Your line and its markers come off this photo for everyone. The photo stays.",confirmLabel:"Delete line"}).then(function(ok){
       if(!ok)return false;setErr(null);
-      return deleteTopoLine(l.id).then(function(){return dbTopos.refetch();}).then(function(r){/* A photo from another climb is here only through THIS climb's line (0568): with its last one gone the photo leaves the list, and the viewer, kept at the same index, would show a different photo (code review of #4174). */if(!((r&&r.data)||[]).some(function(t: TopoRow){return String(t.id)===String(p.id);}))setViewerIdx(null);return true;}).catch(function(e){setErr((e&&e.message)||"Couldn't delete that line.");return false;});
+      return deleteTopoLine(l.id).then(function(){return dbTopos.refetch();}).then(function(r){/* A photo from another climb is here only through THIS climb's line (0578): with its last one gone the photo leaves the list, and the viewer, kept at the same index, would show a different photo (code review of #4174). */if(!((r&&r.data)||[]).some(function(t: TopoRow){return String(t.id)===String(p.id);}))setViewerIdx(null);return true;}).catch(function(e){setErr((e&&e.message)||"Couldn't delete that line.");return false;});
     });
   };
   const removePhoto=function(p: TopoModalPhoto){
@@ -237,7 +237,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
     {toposSavedOnly?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.45,marginTop:8}}>{"No signal — showing the "+photos.length+" topo"+(photos.length!==1?"s":"")+" you saved on this device. Any others need a connection."}</div>:null}
     {photos.some(function(p){return p.lines[0]&&((p.lines[0].pins&&p.lines[0].pins.length)||(p.lines[0].variants&&p.lines[0].variants.length));})?<TopoPinLegend style={{marginTop:8}}/>:null}
     {(viewerIdx!=null&&photos[viewerIdx])?<TopoPhotoModal key={photos[viewerIdx].id} photo={photos[viewerIdx]} pos={{i:viewerIdx,n:photos.length,onPrev:function(){setViewerIdx((viewerIdx+photos.length-1)%photos.length);},onNext:function(){setViewerIdx((viewerIdx+1)%photos.length);}}} onClose={function(){setViewerIdx(null);}} onDraw={function(p){setDrawFor(p as TopoSectionPhoto);}} onDescribe={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?function(p,d){return updateTopoAlt(p.id,d).then(function(){return dbTopos.refetch();});}:undefined} onCaption={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?saveCaption:undefined} onEditLine={USE_DB?editLine:undefined} onDeleteLine={USE_DB?removeLine:undefined} onDeletePhoto={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?removePhoto:undefined} onReport={photos[viewerIdx].db?report:undefined} onAppeal={photos[viewerIdx].db?appeal:undefined} onOpenRoute={onOpenRoute}/>:null}
-    {/* ONE SHEET, two contents: the drawing editor, or (0568) THE CHOOSER — photos already posted at this place, then a new upload. They are never open together, so they share one backdrop. Escape is App's useDialogA11y: it clicks this backdrop, after letting a text field or the editor's held point (data-keeps-escape) have it first. */}
+    {/* ONE SHEET, two contents: the drawing editor, or (0578) THE CHOOSER — photos already posted at this place, then a new upload. They are never open together, so they share one backdrop. Escape is App's useDialogA11y: it clicks this backdrop, after letting a text field or the editor's held point (data-keeps-escape) have it first. */}
     {(drawFor||choosing)?createPortal(<div onClick={drawFor?closeDraw:function(){setChoosing(false);}} role="dialog" aria-modal="true" aria-label={drawFor?(drawFor.editLine?"Edit your line":"Draw this "+climbNoun(route)+"'s line"):"Add a topo"} style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:9500,display:"flex",justifyContent:"center",overflowY:"auto",overscrollBehavior:"contain"}}>
       <div onClick={function(e){e.stopPropagation();}} style={{background:C.bg,borderTopLeftRadius:18,borderTopRightRadius:18,width:"100%",maxWidth:520,marginTop:"auto",padding:"16px 16px 22px",border:"1px solid "+C.border,maxHeight:"calc(100dvh - 12px)",overflowY:"auto",overscrollBehavior:"contain",boxSizing:"border-box"}}>
         {drawFor?<>
@@ -247,7 +247,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         </div>
         {/* The photo was just posted: ask for its caption here, while the climber still remembers why they took it. Cancelling the drawer takes the photo (and its caption) down — see closeDraw. */}
         {(drawFor.fresh&&drawFor.db)?<TopoCaptionBox key={drawFor.id} initial={null} draftRef={capDraft} onSave={function(t){return saveCaption(drawFor,t);}} style={{marginBottom:12}}/>:null}
-        {/* Drawing on a photo other climbs are already on (0568): say whose lines are there, so a climber does not trace one of them by mistake. */}
+        {/* Drawing on a photo other climbs are already on (0578): say whose lines are there, so a climber does not trace one of them by mistake. */}
         {(!drawFor.editLine&&drawFor.neighbours&&drawFor.neighbours.length)?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{"Already drawn on this photo: "+drawFor.neighbours.map(function(nb){return nb.name;}).join(", ")+". Draw this "+climbNoun(route)+"'s line on its own."}</div>:null}
         <TopoDrawer key={drawFor.id+":"+(drawFor.editLine?drawFor.editLine.id:"new")} dirtyRef={drawDirty} initial={drawFor.editLine?{photoUrl:drawFor.url,points:drawFor.editLine.points,variants:(drawFor.editLine.variants||[]) as TopoPoint[][],variantLabels:drawFor.editLine.variant_labels||[],pins:(drawFor.editLine.pins||[]) as TopoDrawerPin[],label:drawFor.editLine.label||""}:{photoUrl:drawFor.url}} discardAsk={(drawFor.fresh&&drawFor.db)?freshAsk:null} emptyLabel={(drawFor.fresh&&drawFor.db)?"Post photo without a line":null} saving={saving} onCancel={dropDraw} onSubmit={function(data: TopoDrawerResult){submitLine(drawFor,data);}}/>
         {drawErr?<div role="alert" ref={function(el: HTMLDivElement|null){if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}} style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:12,padding:"8px 12px",marginTop:10,fontSize:12.5,color:C.red,lineHeight:1.45}}>{drawErr}</div>:null}
