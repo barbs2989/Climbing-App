@@ -1,0 +1,28 @@
+{
+ "nl_plaza_slabs": {
+  "_expect": {"name": "Plaza Slabs", "region": "Newfoundland and Labrador"},
+  "blurb": "Plaza Slabs is a crag near Corner Brook. It has six roped routes graded from 5.9 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119173853/plaza-slabs", "https://www.mountainproject.com/area/118871267/corner-brook"]}
+ },
+ "nl_dark_continent_boulder": {
+  "_expect": {"name": "Dark Continent Boulder", "region": "Newfoundland and Labrador"},
+  "blurb": "Dark Continent Boulder is a bouldering spot near St. John's. It has five problems graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111443599/dark-continent-boulder", "https://www.mountainproject.com/area/108094426/freshwater-bay"]}
+ },
+ "nl_woolly_wolf_boulder": {
+  "_expect": {"name": "Woolly Wolf Boulder", "region": "Newfoundland and Labrador"},
+  "blurb": "Woolly Wolf Boulder is a bouldering spot near St. John's. Its problems are graded from V2 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120609193/woolly-wolf-boulder", "https://www.mountainproject.com/area/108094426/freshwater-bay"]}
+ },
+ "nl_dead_moms_club": {
+  "_expect": {"name": "Dead Moms Club", "region": "Newfoundland and Labrador"},
+  "blurb": "Dead Moms Club is a bouldering spot near Pouch Cove. It has five problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127378292/dead-moms-club", "https://www.mountainproject.com/area/127378268/the-hideout"]}
+ },
+ "_skipped": {
+  "nl_uv_ray": "own page lists only two climbs against an input count of six",
+  "nl_avalon_wilderness_reserve_cape_pond_head": "name is a reserve name, which cannot be written; page also carries a reserve permit note",
+  "nl_sandman_boulder": "town unsure: no fetched page names a town and the coordinates do not plainly point to one",
+  "nl_stumpy_rock": "town unsure: parent only says North Shore Highway; no page names a town"
+ }
+}
