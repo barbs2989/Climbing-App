@@ -1,0 +1,85 @@
+{
+  "nv_heat_wave_wall_upper_upper_level": {
+    "_expect": {
+      "name": "Heat Wave Wall (Upper-Upper Level)",
+      "region": "Nevada"
+    },
+    "blurb": "Heat Wave Wall (Upper-Upper Level) is an east-facing sandstone crag at Red Rocks, near Las Vegas. It has six roped routes graded from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127075594/heat-wave-wall-upper-upper-level",
+        "https://www.mountainproject.com/area/105732030/the-black-corridor"
+      ]
+    }
+  },
+  "nv_red_rock_elementary_school": {
+    "_expect": {
+      "name": "Red Rock Elementary School",
+      "region": "Nevada"
+    },
+    "blurb": "Red Rock Elementary School is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes graded from 5.4 to 5.8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200708526/red-rock-elementary-school",
+        "https://www.mountainproject.com/area/200506045/red-spring"
+      ]
+    }
+  },
+  "nv_tailpipe_boulder": {
+    "_expect": {
+      "name": "Tailpipe Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Tailpipe Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has six problems graded from V1 to V10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123537658/tailpipe-boulder",
+        "https://www.mountainproject.com/area/107385792/gateway-canyon-boulders"
+      ]
+    }
+  },
+  "nv_vaya_con_queso": {
+    "_expect": {
+      "name": "Vaya con Queso",
+      "region": "Nevada"
+    },
+    "blurb": "Vaya con Queso is a sandstone climbing spot in the Calico Hills at Red Rocks, near Las Vegas. It has six climbs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200799428/vaya-con-queso-boulders",
+        "https://www.mountainproject.com/area/110127324/vaya-con-queso-cliff"
+      ]
+    }
+  },
+  "nv_moderate_mecca_lower": {
+    "_expect": {
+      "name": "Moderate Mecca Lower",
+      "region": "Nevada"
+    },
+    "blurb": "Moderate Mecca Lower is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes graded up to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118764538/moderate-mecca-lower",
+        "https://www.mountainproject.com/area/105732021/moderate-mecca"
+      ]
+    }
+  },
+  "nv_mr_smiley_boulders": {
+    "_expect": {
+      "name": "Mr. Smiley Boulders",
+      "region": "Nevada"
+    },
+    "blurb": "Mr. Smiley Boulders is a bouldering spot at Red Rocks, near Las Vegas. It has six problems graded from VB to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116666529/mr-smiley-boulders",
+        "https://www.mountainproject.com/area/116139055/ash-canyon-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_omashu": "Under West Cluster of Kraft Boulders (Calico Basin), a closure area",
+    "nv_double_d_boulders": "page lists 1 climb vs 6, two-sentence page; too thin to confirm"
+  },
+  "_conflicts": {}
+}
