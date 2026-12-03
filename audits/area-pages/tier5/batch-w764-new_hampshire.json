@@ -1,0 +1,36 @@
+{
+  "nh_rainshadow": {
+    "_expect": {
+      "name": "Rainshadow",
+      "region": "New Hampshire"
+    },
+    "blurb": "Rainshadow is a crag near Waterville Valley. It has five roped routes graded from 5.9 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201097475/rainshadow",
+        "https://www.mountainproject.com/area/201069304/exile-crag"
+      ]
+    }
+  },
+  "nh_rift_boulder_the": {
+    "_expect": {
+      "name": "Rift Boulder, The",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Rift Boulder is a bouldering spot near Rumney. It has five problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120041918/the-rift-boulder",
+        "https://www.mountainproject.com/area/120041884/block-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_existential_reckoning_boulder": "under Oak Mountain (banned parent)",
+    "nh_splitting_wedge_boulder": "under Oak Mountain (banned parent)",
+    "nh_ossipee_triangle_boulder": "Ossipee Mountains/Oak Mountain-Bayle area, pages flag private land (banned parent)",
+    "nh_footless_boulder": "under Kinsman Notch (banned parent)",
+    "nh_roots": "no NH page found for Roots under High Watch Tower (only NJ/VT pages of the same name); could not fetch two pages",
+    "nh_polarized_boulder": "parent Power Street page notes parking near residences and being mindful of neighbours; access unsure"
+  }
+}
