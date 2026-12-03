@@ -4,6 +4,32 @@ Crews, groups, connections and presence: who is on a crew, how a climber is name
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
+- **`check:push-rules` — WHO A PHONE NOTIFICATION REACHES, executed (0562, owner 2026-12-02).** The owner's rollout
+  rule: push stays on the allow-list until a guard proves a BLOCK and the climber's own SWITCHES silence it. Replays
+  every migration into PGlite, builds an admin, three example accounts and a stranger, and writes the rows each action
+  writes, counting the `push_outbox` rows the triggers queue per recipient: 52 checks. In CI on any PR that touches a
+  migration (build-check.yml, beside `check:profile-privacy`).
+  - **What it proves:** each of the seven events pushes exactly whom it should, with the title, body, tag and tap target
+    the app reads; the allow-list and `push_open`; no device, held content and the actor get nothing; a block in either
+    direction (including inside a crew chat, where the database does NOT refuse the message, so `push_enqueue`'s block
+    clause is the only defence); each category switch mutes only its own category; a crew chat buzzes once until
+    `crew_reads` moves, an `@mention` always, and `@sammy` is not `@sam`; 60 an hour; a signed-in climber cannot read
+    the queue, call the gate, write a subscription directly, read another's devices or remove one, and `push_subscribe`
+    refuses an address that is not a push service (the SSRF door: `send-push` POSTs to it).
+  - **A refused fixture write FAILS** unless the case expects one (the block cases). The first draft let "Requests off:
+    no push" pass because the database had refused the request for a different reason (a 30-day cooldown on asking
+    again): a case whose write never landed proves nothing.
+  - **Measured non-findings:** removing the block clause, the switch clause, the allow-list line or the once-per-chat
+    test from 0562 each fails it (2-3 named FAILs apiece, 2026-12-02).
+  - **Cannot see:** the delivery itself (`send-push`, the push services, the service worker). That half is
+    `check:push-crypto` (the bytes) and a real phone.
+- **`check:push-crypto` — the push sender speaks the standard (in build).** Push encryption fails SILENTLY: the push
+  service answers 201 to bytes the phone then cannot decrypt and drops. So `_shared/webpush.ts` is checked against
+  RFC 8291 Appendix A byte for byte (the RFC's keys, salt and plaintext must give its header and ciphertext), a fresh
+  message must decrypt with the receiver's key, the VAPID JWT must verify with the public key (ES256, `aud` = the
+  service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
+  hosts. Pure WebCrypto under Node, no network.
+
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like

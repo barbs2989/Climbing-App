@@ -315,6 +315,8 @@ npm run check:profile-privacy # PGlite replay, then profiles read as anon/authen
 npm run check:trip-reports # PGlite replay, then RELIABILITY (0519) driven as each climber: one report counts, hidden until the climber files or 7 days pass, "I was there" takes it out, called off marks nobody, leaving stays reportable (hand-run)
 npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys (in build)
 npm run check:hook-signature # does the screen-content hook signature (0429) agree between pgcrypto in the trigger and the edge function, and refuse stale/forged calls? (in build)
+npm run check:push-rules # PGlite replay, then PHONE NOTIFICATIONS (0562) driven as each climber: every event pushes whom it should, a block either way, a muted switch and the allow-list each silence it, a crew chat buzzes once until opened, no climber can read the queue or push anyone (CI on a PR touching a migration)
+npm run check:push-crypto # the push sender encrypts to RFC 8291's own example byte for byte, round-trips, signs a valid VAPID JWT, and refuses any address that is not a push service (in build)
 ```
 
 There is no unit test suite; `check:types` type-checks `src/` (strict TypeScript), `lint` runs
