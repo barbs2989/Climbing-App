@@ -12,7 +12,7 @@ import { useRankBreakdown } from "./db";
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 
-// What backs a climb on Send and Onsight points (0556): a partner or a GPS recording, in full; nothing else.
+// What backs a climb on Send and Onsight points (0557): a partner or a GPS recording, in full; nothing else.
 const TIER = { confirmed: "Partner confirmed · ×1", gps: "GPS recorded · ×1", photo: "Photo only · not counted here", self: "Self-logged · not counted here" };
 // The keys a log ranks under, as leaderboard()'s vkeys: sport and trad also rank as rock.
 const keysOf = (d) => (d === "sport" || d === "trad") ? [d, "rock"] : [d];

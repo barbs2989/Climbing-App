@@ -1,4 +1,4 @@
--- 0556: Ranks redesign (owner grilling, 2026-12-02).
+-- 0557: Ranks redesign (owner grilling, 2026-12-02).
 --
 -- 1. SEND POINTS and ONSIGHT POINTS count only BACKED climbs: one a tagged partner confirmed, or one
 --    with a recorded GPS track of the climb (log_track_backs_climb, 0208). Both score in full (×1).
@@ -81,7 +81,7 @@ begin
        and lower(coalesce(rl.tick_type, '')) <> 'conditions'
   ),
   -- w: what a climb is worth on Send and Onsight points -- 1 when a partner confirmed it or a GPS
-  -- recording backs it, else 0 (0556). The effort boards count every climb and never read w.
+  -- recording backs it, else 0 (0557). The effort boards count every climb and never read w.
   counted as (
     select c.*,
            (c.tt not in ('attempt', 'turned around', 'fell', 'hung', 'project')) as sent,

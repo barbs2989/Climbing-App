@@ -65,7 +65,7 @@ const seed = [[["leaderboard", "overall", null, null, ""], ROWS], [["leaderboard
   [["leaderboard-top-climbs", "overall", null, "all", null, ""], [{ route: { id: "probe_route_x", name: "Zyxwv Arete", grade: "5.9", discipline: "alpine", area_id: "probe_area" }, area_name: "Probe Crag", climbers: 3, avg_stars: 4.3 }]]];
 
 // No "catches": the Belay board went 2026-11-05 with the rest of belay catches.
-// No "active" (Logged) or "sendsLife": both boards went 2026-12-02 (0556).
+// No "active" (Logged) or "sendsLife": both boards went 2026-12-02 (0557).
 const BOARDS = ["vouched", "points", "onsight", "vert", "days", "peaksLife", "climbs", "classics_b", "contribs"];
 // 1. The real board, every board id.
 for (const b of BOARDS) {

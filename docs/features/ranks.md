@@ -53,7 +53,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   ranked; equal scores share a rank (1, 2, 2, 4). The list shows 15 at a time up to the **top 100**, and your own
   row is pinned under it whenever the visible part does not include you. *You're #N of M* sits above the table, or
   *You're not ranked on this board yet* when nothing you logged counts toward it.
-- **Send points and Onsight points count only BACKED climbs** (0556, owner 2026-12-02): one a tagged partner confirmed,
+- **Send points and Onsight points count only BACKED climbs** (0557, owner 2026-12-02): one a tagged partner confirmed,
   or one with a recorded GPS track of the climb, each in full (×1). A self-logged climb, or one backed only by a photo,
   scores nothing there (any new photo passes 0208's first-use test, so it proves a picture, not the climb). Every
   other board counts every logged climb. The *Backed climbs only* switch is gone. With nothing backed, your row on
@@ -78,7 +78,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 
 ## 2. How it works — the scoring (audited 2026-10-15, 0323)
 Every number for a real climber comes from `leaderboard()` on the server; the client only picks a column and sorts.
-- **Who comes back (0379, 0556)**: the server values every board the tab offers (every
+- **Who comes back (0379, 0557)**: the server values every board the tab offers (every
   Climbing type × every Ranking) and returns each climber who places in the TOP 100 of any of them, plus you — so each
   board's top 100 is exact however many climbers a scope holds. Your row carries `stats.standing`,
   `{"<all|backed>|<type>|<board>": [your rank or null, climbers ranked]}`; the app reads it for *You're #N of M*, your
@@ -86,10 +86,10 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
   `scripts/oneoff/probe-ranks-0379.sql` (130 test climbers: exactly the 100 that belong come back; the caller reads #121 of 131).
 - **Which logs count**: `rankable_logs()` (0203/0208/0269/0504) — catalog routes only, no future dates, one log per route per
   day, 30 a day, a climb a tagged partner denied is dropped; each log is tiered confirmed (1.0) / evidence (0.75) /
-  self (0.5) — those weights are leaderboard()'s no longer: since 0556 a log scores points (w = 1) when it is
+  self (0.5) — those weights are leaderboard()'s no longer: since 0557 a log scores points (w = 1) when it is
   confirmed, or 'evidence' whose own track passes `log_track_backs_climb` (`gps`), else w = 0. **Confirmed** = a tagged partner said they were there; ONE partner is enough (0504, owner 2026-11-23 — 0208 to 0504 needed two different partners). That partner must be an accepted friend, unblocked, with a confirmed email (no account-age wait since 0507, owner 2026-11-23), and any one partner backs at most 12 of your climbs a calendar year. A **Conditions** tick (a scouting report) is not a climb and counts on no board.
 - **Sent** = any tick except Attempt, Turned around, Fell, Hung, Project (case-insensitive).
-- **Send points**: per DIFFERENT sent route, its best log scores `(8 + g² × 0.35) × w` (w = 1 backed, 0 not; 0556), where g is the route's
+- **Send points**: per DIFFERENT sent route, its best log scores `(8 + g² × 0.35) × w` (w = 1 backed, 0 not; 0557), where g is the route's
   grade on ONE scale (`rank_grade()` / `rankGrade()`: 5.10a = 10, a letter = 0.25; V, WI and M converted; class,
   snow and aid grades 0). A Top-rope or Follow tick scores one letter lower (`styleGrade`).
 - **Onsight points**: an Onsight/Flash that is your FIRST log on the route and is backed, `(10 + g² × 0.3) × w`; sport, trad
@@ -127,7 +127,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 | `lib/Help.jsx` | `Help` (its `topic` prop opens one section) |
 | `lib/db.js` | `useLeaderboard`, `useTopClimbs`, `useRankBreakdown` |
 | `ClimbMatchCore.jsx` | `HELP_FEATS` (the Ranks section holds the scoring text), `tickTypesFor`, `NONCOMPLETION_TICKS`, `lbRowName` |
-| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0556 (points count backed climbs only; no backed set; Logged and Total sends gone) |
+| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0557 (points count backed climbs only; no backed set; Logged and Total sends gone) |
 | `lib/db-partners.js` | `usePartnerRowsByIds` (the partner columns the row's match % scores) |
 
 ## 4. Data
@@ -145,7 +145,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 `check:grade-parser` holds `lib/rankGrade.js` equal to `rank_grade()` in the newest migration that defines it.
 Hand-run probes: `scripts/oneoff/probe-ranks-anti-padding.sql`, `probe-ranks-anti-collusion.sql`,
 `probe-ranks-0323.sql`, `probe-ranks-0379.sql`; `scripts/oneoff/probe-ranks-renders.mjs`;
-`scripts/oneoff/probe-ranks-0556.mjs` (replays the migrations offline; a partner-confirmed, a GPS, a photo-only and a
+`scripts/oneoff/probe-ranks-0557.mjs` (replays the migrations offline; a partner-confirmed, a GPS, a photo-only and a
 self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 16/16);
 `scripts/oneoff/probe-top-contributors-0486.mjs` (replays the migrations offline, then reads the area card, the badge and Ranks By area as each role with a climber hidden and with a block: 36/36).
 
@@ -164,7 +164,7 @@ self-logged climb: only the first two score points, every board else counts all 
   `supabase/migrations/`, extracts 14 scoring rules from both and fails on any difference; it also fails when
   `RankBreakdown`'s sentences (HOW, TIER) state a constant the SQL no longer uses, and when the boards and types in
   0379's `metric` CTE are not `B`'s and `DISCS`' in `lib/Leaderboards.jsx`. `--selftest` proves each rule can fail.
-- (The leftover `catches` board this list used to name was already gone from 0434's `leaderboard()`; 0556 leaves no
+- (The leftover `catches` board this list used to name was already gone from 0434's `leaderboard()`; 0557 leaves no
   server-only board, and `check:rank-breakdown` allows none.)
 - The per-board VALUE mapping (`scored`'s CASE against each `B[...].val`) is not compared, only the board ids;
   the browser probes and the live 8 = 8 check cover the values.

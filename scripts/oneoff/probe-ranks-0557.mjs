@@ -1,4 +1,4 @@
-// One-off: do Send and Onsight points count ONLY partner-confirmed and GPS-recorded climbs (0556)?
+// One-off: do Send and Onsight points count ONLY partner-confirmed and GPS-recorded climbs (0557)?
 //
 // Replays every migration into PGlite with Supabase's default grants (as probe-top-contributors-0486
 // does; no network, no production). Climber A logs four sends at one crag, each backed differently:
@@ -13,7 +13,7 @@
 //   4. rank_breakdown's lines add up to the row, and name each backing: confirmed, gps, photo, self;
 //   5. stats carry one set ('all'), no 'backed' half, and the standing keys exist for days / points;
 //   6. a climber with only self-logged climbs is not ranked on Send points but is on Days.
-//   node scripts/oneoff/probe-ranks-0556.mjs
+//   node scripts/oneoff/probe-ranks-0557.mjs
 import fs from "node:fs";
 import path from "node:path";
 
@@ -21,7 +21,7 @@ const ROOT = process.cwd();
 const DIR = path.join(ROOT, "supabase", "migrations");
 let failures = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (c) passes++; else failures++; };
-const dead = (m) => { console.error(`probe-ranks-0556 FAILED: ${m}. Nothing below was checked.`); process.exit(1); };
+const dead = (m) => { console.error(`probe-ranks-0557 FAILED: ${m}. Nothing below was checked.`); process.exit(1); };
 
 let PGlite, ltree, pg_trgm, pgcrypto, uuid_ossp;
 try {
@@ -49,7 +49,7 @@ for (const f of files) {
   try { await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit"); }
   catch (e) { await db.exec("rollback").catch(() => {}); dead(`${f} did not replay: ${e.message}`); }
 }
-console.log(`probe-ranks-0556: ${files.length} migrations replayed${files.some((f) => f.startsWith("0556_")) ? "" : " (0556 is NOT among them: expect failures)"}.`);
+console.log(`probe-ranks-0557: ${files.length} migrations replayed${files.some((f) => f.startsWith("0557_")) ? "" : " (0557 is NOT among them: expect failures)"}.`);
 
 const A = "00000000-0000-4000-8000-00000000000a", P = "00000000-0000-4000-8000-00000000000b", S = "00000000-0000-4000-8000-00000000000c";
 const LAT = 47.6, LNG = -121.5;
@@ -119,5 +119,5 @@ ok(sumSend === st.points.all, `4: the breakdown's Send lines add up to the row (
 ok(sumOs === st.onsightPts.sport, `4: the breakdown's Onsight lines add up to the row (${sumOs} = ${st.onsightPts.sport})`);
 ok(br.filter((r) => r.sp > 0).length === 2, "4: only two climbs carry Send points in the breakdown");
 
-console.log(`\nprobe-ranks-0556: ${passes} ok, ${failures} failed.`);
+console.log(`\nprobe-ranks-0557: ${passes} ok, ${failures} failed.`);
 process.exit(failures ? 1 : 0);
