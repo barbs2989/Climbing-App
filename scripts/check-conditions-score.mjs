@@ -97,6 +97,21 @@ console.log("check:conditions-score");
   const wet = at(scoreForecast(fixture({ rainAt: [78] }), WALL, null, NOW), 12); // rained 06:00 today
   if (dry && wet && dry.stars > wet.stars && wet.factors.dry.pts < dry.factors.dry.pts) ok(`a dry day (${dry.stars.toFixed(2)}) beats the same day six hours after rain (${wet.stars.toFixed(2)})`);
   else fail("rain six hours ago did not lower the score");
+  // SNOW ON THE ROCK (audit 2026-12-02): City of Rocks' 8.5 in of forecast snow read as rain, and the next cold day
+  // scored 2.7 stars with the rock buried. Snow that fell yesterday at 28 F still lies at noon today: capped at 1,
+  // "Snow on the rock", no drying credit; the same snow in 60 F air melts and the rock dries as after rain.
+  {
+    const snowy = (temp) => { const f = fixture({ temp, rainAt: [54, 55, 56, 57], rainAmt: 0.1 }); f.hourly.snowfall = f.hourly.precipitation.map((p) => p * 12); return f; };
+    const cold = scoreForecast(snowy(28), WALL, null, NOW), warm = scoreForecast(snowy(60), WALL, null, NOW);
+    const cNoon = at(cold, 12), wNoon = at(warm, 12), fell = cold.days.flatMap((d) => d.hours).find((h) => h.factors.dry && h.factors.dry.raining);
+    const capOf = (h) => (h.caps || []).map((c) => c.why).join("|");
+    if (cNoon && cNoon.stars <= 1 && /Snow on the rock/.test(capOf(cNoon)) && cNoon.factors.dry.snowLies && cNoon.factors.dry.frac === 0 && wNoon && !wNoon.factors.dry.snowLies && !/Snow/.test(capOf(wNoon)) && (!fell || /Snow in the past hour/.test(capOf(fell))))
+      ok(`snow that fell yesterday at 28 F still lies at noon (${cNoon.stars.toFixed(2)} stars, "Snow on the rock"); at 60 F it melts and the rock dries`);
+    else fail(`snow on the rock: cold noon ${cNoon && cNoon.stars} [${cNoon && capOf(cNoon)}], warm noon [${wNoon && capOf(wNoon)}], the snowing hour [${fell && capOf(fell)}]`);
+    const fcS = readAppFile(path.join(ROOT, "lib", "forecast.js")), cragFn = (fcS.match(/export function fetchCragForecast\([\s\S]*?\n}\n/) || [""])[0];
+    if (/precipitation,snowfall,/.test(cragFn) && /return capSnowToWater\(j\)/.test(cragFn)) ok("the crag read asks for snowfall and holds it to its own water");
+    else fail("fetchCragForecast no longer asks for snowfall, or no longer holds it to its water (capSnowToWater)");
+  }
   // 30 h after rain: granite (12 h) is dry, sandstone (48 h) is not.
   const fx = fixture({ rainAt: [54] }); // 06:00 yesterday -> 30 h before 12:00 today
   const gr = at(scoreForecast(fx, WALL, null, NOW), 12), ss = at(scoreForecast(fx, { ...WALL, family: "sandstone" }, null, NOW), 12);
