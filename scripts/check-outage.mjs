@@ -148,7 +148,6 @@ import { SPINNER_RE } from "./lib/render-settle.mjs";
 import { tapByName } from "./lib/tap-by-name.mjs";
 import { tapByText } from "./lib/tap-by-text.mjs";
 import { tapMenuItem } from "./lib/menu-screens.mjs";
-import { PROBE_ROUTE_ID } from "./lib/overlay-scaffold.mjs";
 
 const claim = (start) => new Promise((res, rej) => {
   let p = start;
@@ -163,7 +162,7 @@ const claim = (start) => new Promise((res, rej) => {
 });
 
 // The labels are `NAV[].label` verbatim, which are also the buttons' aria-labels.
-const TABS = ["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks", "Profile", "Groups"];
+const TABS = ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"];
 const ONLY = (process.env.ONLY || "").trim();
 const SUBTAB = "Logbook:Completed";
 // `isError` is FALSE while react-query is still retrying -- the property that makes an
@@ -433,13 +432,6 @@ async function walk(browser, base, session, fail) {
     // also fail requests aimed at a different table entirely.
     const only = (process.env.ONLY || "").trim();
     await page.route("**/rest/v1/**", async (route) => {
-      // THE PROBE ROUTE'S OWN ROW is the walk's stand-in for the seed route `?zr=1` used to open (the
-      // seed list is empty since #4089). A seed route arrived with no network at all, so failing its
-      // fixture read would not test the app: the route page would never open and this stop would
-      // report DID NOT RUN (2026-12-02). That one read passes; every other read the page makes --
-      // its reports, photos, conditions -- is still failed, which is what this stop measures.
-      const u = route.request().url();
-      if (/\/rest\/v1\/routes\?/.test(u) && u.includes("id=eq." + PROBE_ROUTE_ID)) { passed++; return route.continue(); }
       if (only) {
         const m = /\/rest\/v1\/([^?/]+)/.exec(route.request().url());
         if (!m || m[1] !== only) { passed++; return route.continue(); }
