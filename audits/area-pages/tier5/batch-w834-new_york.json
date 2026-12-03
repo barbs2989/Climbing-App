@@ -1,0 +1,12 @@
+{
+ "ny_basecamp_boulder": {"_expect": {"name": "Basecamp Boulder", "region": "New York"}, "blurb": "Basecamp Boulder is a bouldering spot near Canada Lake. It has five problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/122813424", "https://www.mountainproject.com/area/122813361"]}},
+ "ny_wave_boulder": {"_expect": {"name": "Wave Boulder", "region": "New York"}, "blurb": "Wave Boulder is a bouldering spot near Canada Lake. It has five problems graded from V3 to V9.", "review": {"sources": ["https://www.mountainproject.com/area/126008060", "https://www.mountainproject.com/area/106502803"]}},
+ "ny_roadside_boulders": {"_expect": {"name": "Roadside Boulders", "region": "New York"}, "blurb": "Roadside Boulders is a bouldering spot near Canada Lake. It has five problems graded from V0 to V2.", "review": {"sources": ["https://www.mountainproject.com/area/122813667", "https://www.mountainproject.com/area/122813361"]}},
+ "ny_toilet_bowl_rock": {"_expect": {"name": "Toilet Bowl Rock", "region": "New York"}, "blurb": "Toilet Bowl Rock is a bouldering spot near Little Falls. It has five problems graded from V1 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/123498194", "https://www.mountainproject.com/area/122575633"]}},
+ "ny_phillips_boulder": {"_expect": {"name": "Phillips Boulder", "region": "New York"}, "blurb": "Phillips Boulder is a bouldering spot near Little Falls. It has five problems graded from V1 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/126125766", "https://www.mountainproject.com/area/122575633"]}},
+ "_skipped": {
+  "ny_the_fortress": "Peterskill (Gunks) Dickie Barre; Peterskill is a skip per rules",
+  "ny_d0g_s_roof": "place unsure: nearest hamlet to coordinates (Oregon) not supported by a fetched page",
+  "ny_lunch_rock": "place unsure: same as d0g's Roof (Shanty Cliff, Indian Lake region)"
+ }
+}
