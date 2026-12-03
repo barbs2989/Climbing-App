@@ -1,0 +1,931 @@
+{
+ "state": "wa",
+ "batch": 12,
+ "clusters": [
+  [
+   {
+    "id": "wa_hoodoo_peak_sawtooth_raven_ridge_traverse",
+    "name": "Raven Ridge Traverse",
+    "peak": "Hoodoo Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Libby Lake Trailhead",
+    "camps": [],
+    "approach": "Hike the trail toward Libby Lake, then leave the trail and climb a loose talus/scree gully to gain the crest of Raven Ridge; a helmet is worthwhile given loose rock in the gully.",
+    "at": [
+     48.2518,
+     -120.343
+    ]
+   },
+   {
+    "id": "wa_hoodoo_peak_sawtooth_scramble",
+    "name": "Standard Scramble",
+    "peak": "Hoodoo Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Libby Lake Trailhead",
+    "camps": [
+     "Libby Lake",
+     "Old cabin camp, Libby Creek trail",
+     "North Fork Libby Creek crossing"
+    ],
+    "approach": "From the Libby Lake Trailhead (a.k.a. Libby Creek Trailhead, ~4,430 ft; no parking fee or pass required at this trailhead) at the end of Libby Creek Road, follow Libby Creek Trail No. 415 southwest into the Lake Chelan–Sawtooth Wilderness. The trail climbs gra…",
+    "at": [
+     48.2518,
+     -120.343
+    ]
+   },
+   {
+    "id": "wa_raven_ridge_southeast_ridge_crater_lake",
+    "name": "Southeast Ridge (Crater Lake Approach)",
+    "peak": "Raven Ridge",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Crater Creek Trailhead",
+    "camps": [
+     "Crater Lakes, Crater Creek trail"
+    ],
+    "approach": "From Twisp, take Highway 20 south ~2 miles to WA-153, then south on WA-153 to County Rd 1029 (Gold Creek Loop), continuing onto County Rd 1034 (Gold Creek Road), which becomes Forest Road 4340 after about 6 miles. Turn onto FR 4340-300 (Crater Creek Road) and …",
+    "at": [
+     48.2379,
+     -120.332
+    ]
+   },
+   {
+    "id": "wa_raven_ridge_standard_route",
+    "name": "Raven Ridge Standard Route (Libby Lake Gully-Ridge)",
+    "peak": "Raven Ridge",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Libby Lake Trailhead",
+    "camps": [
+     "Libby Lake"
+    ],
+    "approach": "From Twisp, drive WA-20 east a short distance to WA-153, then south on WA-153 to Libby Creek Road (County Road 1045), about 1.4 miles south of Carlton. Turn right and follow Libby Creek Road about 2.5 miles, turn left onto Forest Road 43 for about 5.1 miles, l…",
+    "at": [
+     48.2379,
+     -120.332
+    ]
+   },
+   {
+    "id": "wa_mount_bigelow_scramble",
+    "name": "Standard Scramble",
+    "peak": "Mount Bigelow",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Crater Creek Trailhead",
+    "camps": [
+     "Upper Eagle Lake and Horsehead Pass",
+     "Eagle Lakes Trail backcountry camp"
+    ],
+    "approach": "Drive to the Crater Creek Trailhead (4,750 ft): from Twisp, take WA-20 east 2 miles to WA-153, then south 12 miles to County Rd 1029/1034 (signed for Foggy Dew Campground) and follow it about 6 miles as it becomes FR 4340 - pavement ends around mile 4 (bear ri…",
+    "at": [
+     48.2186,
+     -120.3539
+    ]
+   },
+   {
+    "id": "wa_mount_bigelow_tribute_to_richard",
+    "name": "Tribute to Richard",
+    "peak": "Mount Bigelow",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "trailhead": "Crater Creek Trailhead (Eagle Lakes Trail #431)",
+    "camps": [
+     "Upper Eagle Lake"
+    ],
+    "approach": "Drive to the Crater Creek Trailhead (4,750 ft, 48.2205 / -120.26801). From Twisp take SR 20 south 2 miles to the SR 153 junction, then SR 153 south about 12 miles to County Road 1029 and on to CR 1034 (Gold Creek Road). CR 1034 becomes Forest Road 4340 after r…",
+    "at": [
+     48.2186,
+     -120.3539
+    ]
+   },
+   {
+    "id": "wa_martin_peak_methow_north_ridge",
+    "name": "North Ridge from Martin Lakes",
+    "peak": "Martin Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Twisp River valley take Gold Creek road to Forest Road 4340 and its 4340-300 spur, ending at the Crater Creek trailhead near 4,760 ft. Follow the Eagle Creek and then the Martin Creek trails to the Martin Lakes basin, about 7 miles in. Pass both lakes…",
+    "at": [
+     48.1885,
+     -120.3509
+    ]
+   },
+   {
+    "id": "wa_switchback_mountain_scramble",
+    "name": "Standard Scramble",
+    "peak": "Switchback Mountain",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Foggy Dew Trailhead (FR 4340-200, Trail #417)",
+    "camps": [
+     "Cooney Lake",
+     "Upper Eagle Lake and Horsehead Pass"
+    ],
+    "approach": "Two trailheads reach Cooney Lake and the SE Ridge. (1) Foggy Dew Trailhead (end of FR 4340-200, 3,400 ft) — from Twisp, take SR 20 east ~2 mi, then SR 153 south ~12 mi, then Gold Creek Loop Rd/County Rd 1034 and FR 4340 to the FR 4340-200 spur. Hike Foggy Dew …",
+    "at": [
+     48.1758,
+     -120.3583
+    ]
+   },
+   {
+    "id": "wa_switchback_mountain_west_ridge",
+    "name": "West Ridge / West Face (via Boiling Lake)",
+    "peak": "Switchback Mountain",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Crater Creek Trailhead",
+    "camps": [],
+    "approach": "Reached from the same Crater Creek/Eagle Lakes Trailhead system, branching toward the Boiling Lake basin rather than continuing to Cooney Lake.",
+    "at": [
+     48.1758,
+     -120.3583
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_whitehorse_mountain_nw_shoulder",
+    "name": "Northwest Shoulder",
+    "peak": "Whitehorse Mountain",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Old Mine Road gate (parking for Niederprum Trail #653)",
+    "camps": [
+     "Whitehorse Ridge platform above Lone Tree Pass",
+     "Moose Creek bridge roadhead",
+     "Below High Pass at the first running water"
+    ],
+    "approach": "Drive Old Mine Road to its dead end at a steel gate (about 540 ft); the Niederprum Trailhead (Trail #653, ~918 ft) is about 1.25 miles farther up the old road on foot. Because the Moose Creek bridge just past the gate has been closed and barricaded with boulde…",
+    "at": [
+     48.2109,
+     -121.6774
+    ]
+   },
+   {
+    "id": "wa_concerto_in_c_for_drill_and_hammer",
+    "name": "Concerto in C for Drill and Hammer",
+    "peak": "South Face",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "trailhead": "Squire Creek Trailhead (Trail #654, end of FS Rd 2040)",
+    "camps": [
+     "Squire Creek Park & Campground, Snohomish County",
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Wall on-route ledges",
+     "Grassy saddle (South Face routes)"
+    ],
+    "approach": "From Highway 530 in Darrington, go south on Madison Avenue to the T, turn right on Darrington Street and follow it as it becomes Squire Creek Road (FS 2040) to the washout that blocks it. Walk or bike the old roadbed past the landslide crossing to the Squire C…",
+    "at": [
+     48.1957,
+     -121.6548
+    ]
+   },
+   {
+    "id": "wa_doorway_flake",
+    "name": "Doorway Flake",
+    "peak": "South Face",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Squire Creek Road washout parking (FS Rd 2040)",
+    "camps": [
+     "Squire Creek Park & Campground, Snohomish County",
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Wall on-route ledges",
+     "Grassy saddle (South Face routes)"
+    ],
+    "approach": "South Face is another wall within the same Squire Creek Walls complex as Waterfall Basin, reached from the same Darrington trailhead: I-5 to the Arlington exit, SR 530 east through Oso to Darrington, then Squire Creek Road to the washout-blocked parking area. …",
+    "at": [
+     48.1957,
+     -121.6548
+    ]
+   },
+   {
+    "id": "wa_primal_scream",
+    "name": "Primal Scream",
+    "peak": "South Face",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the grassy saddle bivy, cross class 4 ramps to a shallow dihedral with a small tree, then continue to a dirt ledge at the base of a short wall marking the start.",
+    "at": [
+     48.1957,
+     -121.6548
+    ]
+   },
+   {
+    "id": "wa_skeena26",
+    "name": "Skeena26",
+    "peak": "South Face",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Squire Creek Road washout parking (FS Rd 2040)",
+    "camps": [
+     "Squire Creek Park & Campground, Snohomish County",
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Wall on-route ledges",
+     "Grassy saddle (South Face routes)"
+    ],
+    "approach": "South Face is another wall within the same Squire Creek Walls complex as Waterfall Basin, reached via the same Darrington-area approach: I-5 to the Arlington exit, SR 530 east through Oso to Darrington, then Squire Creek Road to the washout-blocked parking are…",
+    "at": [
+     48.1957,
+     -121.6548
+    ]
+   },
+   {
+    "id": "wa_western_dihedral",
+    "name": "Western Dihedral",
+    "peak": "South Face",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Squire Creek Road washout parking (Trail #654)",
+    "camps": [
+     "Squire Creek Park & Campground, Snohomish County",
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Wall on-route ledges",
+     "Grassy saddle (South Face routes)"
+    ],
+    "approach": "South Face is the southwest-facing slab wall around the corner west of the Illusion Wall, with its own approach separate from Waterfall Basin. Take I-5 to the Arlington exit, SR 530 east through Oso to Darrington, then Squire Creek Road to the washout-blocked …",
+    "at": [
+     48.1957,
+     -121.6548
+    ]
+   },
+   {
+    "id": "wa_flight_of_the_falcon",
+    "name": "Flight of the Falcon",
+    "peak": "Waterfall Basin",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "trailhead": "Squire Creek Road Trailhead",
+    "camps": [
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Park & Campground, Snohomish County"
+    ],
+    "approach": "From Seattle, drive I-5 north to the Arlington exit, then SR 530 east through Oso to Darrington, and turn onto Squire Creek Road at the west end of town, following it to the parking area where it's gated off by washout damage. From there the approach is long a…",
+    "at": [
+     48.1724,
+     -121.6725
+    ]
+   },
+   {
+    "id": "wa_roan_wall_center_stage",
+    "name": "Roan Wall - Center Stage",
+    "peak": "Waterfall Basin",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "trailhead": "Squire Creek Road Trailhead",
+    "camps": [
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Park & Campground, Snohomish County",
+     "Martha's Place"
+    ],
+    "approach": "From Seattle, drive I-5 north to the Arlington exit, then SR 530 east through Oso to Darrington, and turn onto Squire Creek Road at the west end of town, following it to the parking area where it's gated off by washout damage. From there the approach is long a…",
+    "at": [
+     48.1724,
+     -121.6725
+    ]
+   },
+   {
+    "id": "wa_roan_wall_stage_right",
+    "name": "Roan Wall - Stage Right",
+    "peak": "Waterfall Basin",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "trailhead": "Squire Creek Road Trailhead",
+    "camps": [
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Park & Campground, Snohomish County"
+    ],
+    "approach": "From Seattle, drive I-5 north to the Arlington exit, then SR 530 east through Oso to Darrington, and turn onto Squire Creek Road at the west end of town, following it to the parking area where it's gated off by washout damage. From there the approach is long a…",
+    "at": [
+     48.1724,
+     -121.6725
+    ]
+   },
+   {
+    "id": "wa_waterfall_buttress",
+    "name": "Waterfall Buttress",
+    "peak": "Waterfall Basin",
+    "region": "Squire Creek Walls",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "Squire Creek Road Trailhead",
+    "camps": [
+     "Squire Creek road end / trailhead bivouac",
+     "Squire Creek Park & Campground, Snohomish County"
+    ],
+    "approach": "From Seattle, drive I-5 north to the Arlington exit, then SR 530 east through Oso to Darrington, and turn onto Squire Creek Road at the west end of town, following it to the parking area where it's gated off by washout damage. From there the approach is long a…",
+    "at": [
+     48.1724,
+     -121.6725
+    ]
+   },
+   {
+    "id": "wa_three_fingers_r1",
+    "name": "North Peak",
+    "peak": "Three Fingers",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Saddle Lake / Three Fingers Trailhead (Trail #641)",
+    "camps": [
+     "Goat Flats",
+     "Tin Can Gap high camp",
+     "Saddle Lake"
+    ],
+    "approach": "FR 41 is closed to vehicles at the Canyon Creek bridge, so first walk or bike roughly 8-9 miles of road to the trailhead. The climb starts at the Tupso Pass trailhead on the Three Fingers-Goat Flats-Saddle Lake Trail #641. The trail climbs through forest, cros…",
+    "at": [
+     48.1699,
+     -121.6879
+    ]
+   },
+   {
+    "id": "wa_three_fingers_r2",
+    "name": "Middle Peak (South Face)",
+    "peak": "Three Fingers",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Three Fingers / Goat Flats Trailhead (Tin Can Gap approach)",
+    "camps": [
+     "Tin Can Gap high camp",
+     "Goat Flats",
+     "Saddle Lake"
+    ],
+    "approach": "FR 41 is closed to vehicles at the Canyon Creek bridge, so first walk or bike roughly 8-9 miles of road to the trailhead. Then follow the same approach as the other two summits: Trail #641 from Tupso Pass over Saddle Lake (2.5 mi) and Goat Flats (~4.5 mi) to T…",
+    "at": [
+     48.1699,
+     -121.6879
+    ]
+   },
+   {
+    "id": "wa_three_fingers_south_peak_lookout",
+    "name": "South Peak via Lookout",
+    "peak": "Three Fingers",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Three Fingers / Goat Flats Trailhead (Tupso Pass Rd)",
+    "camps": [
+     "Goat Flats",
+     "Three Fingers Lookout",
+     "Saddle Lake",
+     "Tin Can Gap"
+    ],
+    "approach": "FR 41 is closed to vehicles at the Canyon Creek bridge, so first walk or bike roughly 8-9 miles of road to the trailhead. From the Tupso Pass trailhead, follow Three Fingers Trail #641 through forest to Saddle Lake (~2.5 mi, last easy water — no fires or campi…",
+    "at": [
+     48.1699,
+     -121.6879
+    ]
+   },
+   {
+    "id": "wa_safe_sex",
+    "name": "Safe Sex",
+    "peak": "Green Giant Buttress",
+    "region": "Darrington",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "A long slab and corner climb on Green Giant Buttress, just right of Dreamer. It begins at Dreamer's start and meets it again at the third belay, then goes straight up a big corner system toward the large roof while Dreamer wanders off to the left. Parties can …",
+    "at": [
+     48.1476,
+     -121.6625
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_copper_peak_south_route",
+    "name": "South Route",
+    "peak": "Copper Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Holden Village / Holden Campground",
+    "camps": [
+     "Copper Creek basin camp",
+     "Holden Village",
+     "Holden Ballpark Campground"
+    ],
+    "approach": "Copper Peak has no drivable trailhead — access is via the Lake Chelan ferry from Fields Point/Chelan to Lucerne Landing, then the Holden Village shuttle bus up to Holden Village (~3,300 ft) in the Railroad Creek valley, Glacier Peak Wilderness. From the villag…",
+    "at": [
+     48.1746,
+     -120.804
+    ]
+   },
+   {
+    "id": "wa_mount_fernow_southeast_face",
+    "name": "Southeast Face / Leroy Basin",
+    "peak": "Mount Fernow",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Leroy Basin"
+    ],
+    "approach": "From the Phelps Creek Trailhead (3,500 ft, at the end of the Phelps Creek spur off Chiwawa River Road/FR-62), follow Phelps Creek Trail #1511 north up the valley. The tread is in generally good maintained shape, with only occasional overgrown brush in late sum…",
+    "at": [
+     48.1625,
+     -120.8074
+    ]
+   },
+   {
+    "id": "wa_seven_fingered_jack_southwest_slopes",
+    "name": "Southwest Slopes",
+    "peak": "Seven Fingered Jack",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Leroy Basin",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "From the Phelps Creek Trailhead (3,500 ft, end of FR 6211 off Chiwawa River Road), start on Phelps Creek Trail #1511. At about a quarter mile the Carne Mountain Trail splits off steeply to the right (skip it); stay on Phelps Creek Trail as it climbs gently thr…",
+    "at": [
+     48.1505,
+     -120.8143
+    ]
+   },
+   {
+    "id": "wa_mount_maude_r1",
+    "name": "North Face",
+    "peak": "Mount Maude",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Leroy Basin",
+     "Upper Ice Lake"
+    ],
+    "approach": "Long approach into the Entiat Mountains, via one of two options: from the Phelps Creek Trailhead, hike ~3.5 miles to the Leroy Creek crossing, then continue cross-country up to Leroy Basin and over the Seven Fingered Jack-Maude col; or drive Entiat River Road …",
+    "at": [
+     48.1377,
+     -120.8037
+    ]
+   },
+   {
+    "id": "wa_mount_maude_r2",
+    "name": "Entiat Ice Fall",
+    "peak": "Mount Maude",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Leroy Basin",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds",
+     "Ice Lakes bivy"
+    ],
+    "approach": "Same trailhead and lower approach as the North Face: Phelps Creek Trailhead (3,500 ft) via FR 6211, up the Phelps Creek Trail to the Leroy Creek crossing, then the climber's trail into Leroy Creek Basin (~6,100-6,200 ft, ~5 miles). From camp, continue toward t…",
+    "at": [
+     48.1377,
+     -120.8037
+    ]
+   },
+   {
+    "id": "wa_mount_maude_r3",
+    "name": "Nothing Couloir",
+    "peak": "Mount Maude",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Leroy Basin",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "Same lower approach as the North Face/Entiat Icefall routes: Phelps Creek Trailhead (3,500 ft) via FR 6211, up the Phelps Creek Trail to the Leroy Creek crossing, then the climber's trail into Leroy Creek Basin (~6,100-6,200 ft, ~5 miles), continuing onto the …",
+    "at": [
+     48.1377,
+     -120.8037
+    ]
+   },
+   {
+    "id": "wa_spectacle_buttes_west_route",
+    "name": "West Route",
+    "peak": "Spectacle Buttes",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Leroy Basin camp"
+    ],
+    "approach": "The standard approach is a long, mostly cross-country line from the Phelps Creek Trailhead at the end of Phelps Creek Road (FR 6211), about 3,500 ft. Follow Phelps Creek Trail #1511 up the east side of the valley — a gentle, well-graded grade of roughly 275 ft…",
+    "at": [
+     48.1265,
+     -120.76
+    ]
+   },
+   {
+    "id": "wa_carne_mountain_trail_route",
+    "name": "Carne Mountain Trail",
+    "peak": "Carne Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Carne Basin",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "From the Phelps Creek Trailhead (~3,500 ft, end of FR 6211), start on the wide, gently graded Phelps Creek Trail #1511 heading north/upstream along Phelps Creek through open forest. In roughly 0.25–0.4 mile, watch for a signed junction and bear right (steeply …",
+    "at": [
+     48.0885,
+     -120.8032
+    ]
+   },
+   {
+    "id": "wa_swiss_peak_standard_route",
+    "name": "Standard Route (Southwest Face)",
+    "peak": "Swiss Peak",
+    "region": "Northern Pickets",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Ross Dam Trailhead (SR 20, MP 134)",
+    "camps": [
+     "Luna Col bivy, Luna cross-country zone",
+     "Luna Camp, Big Beaver Trail",
+     "Luna Cirque floor"
+    ],
+    "approach": "Drive WA-20 (North Cascades Highway) to the Ross Dam Trailhead (MP 134). Descend about 1 mile on the Ross Dam trail/service road to Ross Lake, then cross via the Ross Lake Resort water taxi (on-demand, ~$4-5/person) or by hiking/paddling around, and pick up th…",
+    "at": null
+   }
+  ],
+  [
+   {
+    "id": "wa_buckskin_mountain_southwest_slopes",
+    "name": "Southwest Slopes",
+    "peak": "Buckskin Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Entiat River Trailhead",
+    "camps": [
+     "Entiat Meadows camp (5,100' clearing)"
+    ],
+    "approach": "From the Entiat River Trailhead (3,150 ft, end of Entiat River Road), follow the Entiat River Trail #1400, a well-graded but increasingly rough valley trail that parallels the Entiat River the entire way. At 2.2 miles (3,480 ft) the Anthem Creek Trail #1435 sp…",
+    "at": [
+     48.1649,
+     -120.7659
+    ]
+   },
+   {
+    "id": "wa_fifth_of_july_mountain_scramble",
+    "name": "Standard Scramble",
+    "peak": "Fifth of July Mountain",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Entiat River Trailhead",
+    "camps": [
+     "Cow Creek Meadows",
+     "Larch Lakes meadow camps",
+     "Cottonwood Camp and the Entiat River road campgrounds",
+     "Myrtle Lake"
+    ],
+    "approach": "Start at the Entiat River Trailhead (elev. ~3,150 ft) at the end of Entiat River Road (FS Road 51), where a Northwest Forest Pass is required. Follow the Entiat River Trail No. 1400 upstream through mixed forest, gently graded, for about 4 miles. At roughly th…",
+    "at": [
+     48.0484,
+     -120.7416
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_chiwawa_mountain_southwest",
+    "name": "Southwest Route / Standard",
+    "peak": "Chiwawa Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Trinity Trailhead",
+    "camps": [
+     "Chiwawa Basin high camp benches",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "Park at Trinity Trailhead (~2,800 ft), at the end of Chiwawa River Road/FR-6200 by the old Trinity mine site. From the trailhead, hike the Buck Creek Trail #1513 up the valley; at roughly 1.4–1.5 miles, bear right (northeast) at the junction onto the Chiwawa R…",
+    "at": [
+     48.1634,
+     -120.9076
+    ]
+   },
+   {
+    "id": "wa_fortress_mountain_east_ridge",
+    "name": "East Ridge",
+    "peak": "Fortress Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Trinity Trailhead",
+    "camps": [
+     "Chiwawa Basin bench",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "From Trinity Trailhead, hike the Buck Creek Trail about 1.4 mi to the Chiwawa River Trail (#1550), then follow it north up the valley, staying left at the Red Mountain junction near 5 mi, to a ford of the Chiwawa River; beyond it a faint path leads to an avala…",
+    "at": [
+     48.1598,
+     -120.9332
+    ]
+   },
+   {
+    "id": "wa_fortress_mountain_northeast_face",
+    "name": "Northeast Face",
+    "peak": "Fortress Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Trinity Trailhead (Buck Creek Trailhead)",
+    "camps": [
+     "Chiwawa Basin bench",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "Same Trinity Trailhead approach as the East Ridge (via Buck Creek/Chiwawa River Trails); this line is normally climbed or descended as part of a link-up with the East Ridge or Southwest Slope rather than approached independently.",
+    "at": [
+     48.1598,
+     -120.9332
+    ]
+   },
+   {
+    "id": "wa_fortress_mountain_southwest_face",
+    "name": "Southwest Face",
+    "peak": "Fortress Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Trinity Trailhead",
+    "camps": [
+     "Basin below Pass No Pass",
+     "Buck Creek Pass",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "From Trinity Trailhead (2,800 ft) at the end of Chiwawa River Road/FR 6200, follow the Buck Creek Trail (#1513) roughly 9-9.5 miles, climbing through forest, an old avalanche debris field (~4,500 ft), and past an unmarked junction with the Pass No Pass way-tra…",
+    "at": [
+     48.1598,
+     -120.9332
+    ]
+   },
+   {
+    "id": "wa_helmet_butte_standard_route",
+    "name": "Helmet Butte Standard Route",
+    "peak": "Helmet Butte",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Trinity Trailhead",
+    "camps": [
+     "Buck Creek Pass and the High Pass camps"
+    ],
+    "approach": "From Coles Corner on US-2 (about 20 miles east of Stevens Pass), take WA-207 north 4.4 miles, turn right onto Chiwawa Loop Road for 1.3 miles, then left onto Chiwawa River Road (Forest Road 6200) and follow it roughly 23 miles to its end at the Trinity / Buck …",
+    "at": [
+     48.1495,
+     -120.9554
+    ]
+   },
+   {
+    "id": "wa_massie_peak_west_route",
+    "name": "West Route",
+    "peak": "Massie Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Trinity Trailhead",
+    "camps": [
+     "Massie Lake basin",
+     "Trinity trailhead roadhead",
+     "The Chiwawa River trail camps above the bridge",
+     "The benches above Massie Lake — no established camp",
+     "Massie Lake"
+    ],
+    "approach": "From the Trinity Trailhead (~2,820 ft, at the end of Chiwawa River/Chiwawa Valley Road, Forest Road 6200, reached via Coles Corner and Hwy 207), pick up the Chiwawa River Trail #1550 and follow it upstream through forest for roughly 4 miles. Watch the left (we…",
+    "at": [
+     48.1363,
+     -120.9123
+    ]
+   },
+   {
+    "id": "wa_mount_berge_east_ridge",
+    "name": "East Ridge",
+    "peak": "Mount Berge",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Trinity Trailhead (Buck Creek)",
+    "camps": [
+     "Buck-Berge basin bench camp"
+    ],
+    "approach": "From the Buck Creek/Trinity Trailhead, hike roughly 6 miles through old burn/fireweed forest on the Buck Creek Trail, ford Buck Creek, then climb Mount Cleator's east ridge through logged forest. Contour left around 5,500 ft onto a boot path through an 'alder …",
+    "at": [
+     48.1048,
+     -120.9426
+    ]
+   },
+   {
+    "id": "wa_mount_berge_southwest_route",
+    "name": "Southwest Route",
+    "peak": "Mount Berge",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Little Giant Trailhead (Chiwawa River Road, Trail #1518)",
+    "camps": [
+     "Buck Creek Pass and the High Pass camps"
+    ],
+    "approach": "From Trinity Trailhead (end of Chiwawa River Road/FR-6200, about 23 miles up-road from WA-207 near Lake Wenatchee), three approaches reach Mount Berge's flanks within the Glacier Peak Wilderness. (1) Southwest approach: via the Little Giant Trail #1518, whose …",
+    "at": [
+     48.1048,
+     -120.9426
+    ]
+   },
+   {
+    "id": "wa_buck_mountain_south_ridge",
+    "name": "South Ridge",
+    "peak": "Buck Mountain",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Trinity Trailhead",
+    "camps": [
+     "Buck Creek Pass and the High Pass camps",
+     "Buck Creek Pass",
+     "Louis Creek Basin camp"
+    ],
+    "approach": "From the Trinity Trailhead (Glacier Peak Wilderness, self-issue wilderness permit at the kiosk) at the end of the Chiwawa River Road/FR-6200 (~2,800 ft), follow Buck Creek Trail #1513. The trail splits from the Chiwawa River Trail #1550 within the first mile a…",
+    "at": [
+     48.0936,
+     -120.9122
+    ]
+   },
+   {
+    "id": "wa_tenpeak_mountain_north_couloir",
+    "name": "North Couloir",
+    "peak": "Tenpeak Mountain",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "White River Trailhead (FR-6400, Lake Wenatchee)",
+    "camps": [
+     "Boulder Pass and Thunder Basin, White River",
+     "Glacier Gap"
+    ],
+    "approach": "From the White River Trailhead (see Southeast Route access), reach the upper Whitechuck/Suiattle Glacier basin via the PCT and cross to the Honeycomb Glacier, or descend the Honeycomb Glacier northward from a high camp on Kololo Peaks (8,220 ft) further west a…",
+    "at": [
+     48.0772,
+     -121.0343
+    ]
+   },
+   {
+    "id": "wa_tenpeak_mountain_southeast",
+    "name": "Southeast Route / Standard",
+    "peak": "Tenpeak Mountain",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "White River Trailhead",
+    "camps": [
+     "Thunder Basin high camp",
+     "Old camp at Thunder Creek"
+    ],
+    "approach": "Primary approach (White River side): From Hwy 2 at Coles Corner, follow Hwy 207 toward Lake Wenatchee, then White River Road (Forest Road 6400) to its end at the White River/Indian Creek Trailhead (~2,300 ft). Hike the White River Trail #1507 about 6 miles to …",
+    "at": [
+     48.0772,
+     -121.0343
+    ]
+   },
+   {
+    "id": "wa_chalangin_peak_little_giant_pass_luahna_col",
+    "name": "Little Giant Pass – Luahna Col Route",
+    "peak": "Chalangin Peak",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Little Giant Trailhead",
+    "camps": [
+     "Butterfly Butte and the Pilz Glacier basin camps",
+     "Napeequa Valley floor near Louis Creek"
+    ],
+    "approach": "From the Little Giant Trailhead (2,600 ft) on Chiwawa River Road/FR 62, ford the Chiwawa River (no functional bridge; knee-to-thigh-deep, colder and higher earlier in the season) and climb the Little Giant Pass Trail through steep forest and meadows to the 6,4…",
+    "at": [
+     48.0643,
+     -120.9925
+    ]
+   },
+   {
+    "id": "wa_chalangin_peak_southwest_face",
+    "name": "Southwest Face",
+    "peak": "Chalangin Peak",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "White River Trailhead",
+    "camps": [],
+    "approach": "From the White River Trailhead (2,300 ft, end of White River Road/FR 6400), follow White River Trail #1507 to the Boulder Creek Trail junction, then continue toward Thunder Creek. Leave the trail and bushwhack up the Thunder Creek drainage (a thigh-deep creek …",
+    "at": [
+     48.0643,
+     -120.9925
+    ]
+   },
+   {
+    "id": "wa_luahna_peak_east_slopes",
+    "name": "East Slopes",
+    "peak": "Luahna Peak",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "White River Trailhead",
+    "camps": [
+     "Boulder Pass and Thunder Basin, White River",
+     "Boulder Creek ford camp",
+     "Upper Boulder Basin high camp"
+    ],
+    "approach": "From the White River Trailhead (~2,300 ft, at the end of White River Road/FR 6400, reached via WA-207 and White River Road from Coles Corner off US-2), follow the White River Trail (#1507) upstream along a mostly level grade through old-growth forest for about…",
+    "at": [
+     48.0606,
+     -120.9849
+    ]
+   },
+   {
+    "id": "wa_luahna_peak_southwest_slope_southeast_ridge",
+    "name": "Southwest Slope - Southeast Ridge",
+    "peak": "Luahna Peak",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "White River Trailhead (FR-6400, Lake Wenatchee)",
+    "camps": [
+     "Boulder Pass and Thunder Basin, White River"
+    ],
+    "approach": "From the White River Trailhead (~2,300 ft) follow the White River Trail and Boulder Creek to a ford/camp around 3,700 ft, then continue up into Boulder Basin to a high camp near 5,800 ft. From high camp, traverse via Clark Basin and Luahna Basin (crossing a fa…",
+    "at": [
+     48.0606,
+     -120.9849
+    ]
+   },
+   {
+    "id": "wa_clark_mountain_west_ridge",
+    "name": "Walrus Glacier",
+    "peak": "Clark Mountain",
+    "region": "Chiwawa Ridge / DaKobed Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "White River Trailhead",
+    "camps": [
+     "Boulder Basin camp",
+     "Boulder Pass and Thunder Basin, White River"
+    ],
+    "approach": "Start at the White River Trailhead (~2,300 ft, end of White River Road/FR-6400). Follow White River Trail #1507 south along the flat valley floor for about 4 miles - easy grade but notoriously buggy/mosquito-heavy in early-to-mid summer - to its junction with …",
+    "at": [
+     48.05,
+     -120.9686
+    ]
+   },
+   {
+    "id": "wa_mount_saul_se_route",
+    "name": "East Slopes (via Airplane Lake)",
+    "peak": "Mount Saul",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "White River / Indian Creek Trailhead",
+    "camps": [
+     "Airplane Lake",
+     "White River road end trailhead",
+     "The Indian Creek valley camps and the Airplane Lake junction site",
+     "The east slope above Airplane Lake — no established camp"
+    ],
+    "approach": "Drive to the White River Trailhead (also called the Indian Creek Trailhead) at the end of White River Road/FS-6400: from Leavenworth take US-2 west 15 miles to Coles Corner, turn onto SR-207 (Lake Wenatchee Highway) for 10.5 miles, then continue on White River…",
+    "at": [
+     48.0018,
+     -121.0233
+    ]
+   }
+  ]
+ ]
+}
