@@ -29,9 +29,8 @@ import { createPortal } from "react-dom";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 import { TEXT_TAP } from "./buttonStyles.js";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, useFollowMe, LocateButton } from "./mapKit";
-import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, useFireAlert, nwsPointPage, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, fireDistMi } from "./fire";
-import LoadingRows from "../src/components/LoadingRows.tsx";
-import { safeHref } from "./safeUrl.js";
+import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, topFireZone, fireDistMi } from "./fire";
+import FireAlertSheet from "./FireAlertSheet";
 
 const Z = 3000;
 // Continental US, the honest default when we have nothing better to centre on.
@@ -355,22 +354,11 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
     setMapMsg(""); me.locate();
   };
 
-  // Which product to headline. Priority order, and each step is load-bearing:
-  //   1. in effect NOW beats one issued for later — a warning that starts tomorrow
-  //      lunchtime is not current danger and must not be banner-ed as though it were
-  //   2. a Warning beats a Watch
-  //   3. soonest to expire, so the banner tracks the nearest deadline
-  // The end-time fallback is `Infinity`, not 0. Written as `Date.parse(z.ends || 0)`
-  // it stringified null to "0" and parsed as the year 2000, so a product with no end
-  // time sorted ahead of every real one and became the headline — the least
-  // informative zone winning, and then rendering with no "until" line at all.
+  // Which product to headline: lib/fire.js's topFireZone, the ONE ranking the route panel
+  // uses too (in effect now first, then a Warning over a Watch, then soonest to expire).
   const inEffect = useMemo(() => zones.filter(z => zoneInEffect(z)), [zones]);
   const upcoming = useMemo(() => zones.filter(z => !zoneInEffect(z)), [zones]);
-  const topZone = useMemo(() => {
-    const rank = pool => pool.slice().sort((a, b) => (Date.parse(a.ends) || Infinity) - (Date.parse(b.ends) || Infinity))[0];
-    const nowW = inEffect.filter(z => z.kind === "warning");
-    return rank(nowW.length ? nowW : inEffect.length ? inEffect : upcoming.filter(z => z.kind === "warning").length ? upcoming.filter(z => z.kind === "warning") : upcoming) || null;
-  }, [inEffect, upcoming]);
+  const topZone = useMemo(() => topFireZone(zones), [zones]);
   const topIsUpcoming = topZone ? !zoneInEffect(topZone) : false;
   // How many others share the headline's footing, so "and N more" counts comparable
   // things rather than lumping tomorrow's watch in with tonight's warning.
@@ -670,52 +658,9 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
         </div>
       </div>
 
-      {wxOpen ? <FireAlertSheet zone={wxOpen} onClose={() => setWxOpen(null)} C={C} locale={locale} /> : null}
+      {wxOpen ? <FireAlertSheet zone={wxOpen} onClose={() => setWxOpen(null)} C={C} locale={locale} zIndex={Z + 100} /> : null}
     </div>,
     document.body
   );
 }
 
-// One fire-weather product, in its own words, over the fire map. Read from the
-// product's api.weather.gov record rather than linking to it (that record is JSON, and
-// gone once the product expires). Every state says what it is: loading, the text, a
-// product NWS no longer publishes, and a failed read — and every one of them offers
-// weather.gov's own page for the place, which lists whatever is in effect there now.
-function FireAlertSheet({ zone, onClose, C, locale }) {
-  const q = useFireAlert(zone.url);
-  // ✕ or Escape closes the sheet (not the map under it).
-  useEffect(() => { const k = e => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }; window.addEventListener("keydown", k, true); return () => window.removeEventListener("keydown", k, true); }, [onClose]);
-  const live = zoneInEffect(zone);
-  const when = live ? fmtEnds(zone.ends, locale) : fmtStarts(zone.starts, locale);
-  const d = q.data;
-  const para = { fontSize: 12.5, color: C.text, lineHeight: 1.6, whiteSpace: "pre-wrap", overflowWrap: "anywhere" };
-  return (
-    <div role="dialog" aria-label={zone.label}
-      style={{ position: "fixed", inset: 0, zIndex: Z + 100, background:C.scrim, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
-      <div style={{ width: "100%", maxWidth: 520, maxHeight: "85%", background: C.surface, borderTop: "1px solid " + C.border, borderRadius: "16px 16px 0 0", display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 800, color: zone.kind === "warning" ? C.red : C.amber }}>{zone.label}</div>
-            {when ? <div style={{ fontSize: 11.5, color: C.textSub, marginTop: 2 }}>{(live ? "In effect " : "Issued for later, ") + when}</div> : null}
-          </div>
-          <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>
-        </div>
-        <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "12px 14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
-          {!zone.url ? <div style={{ fontSize: 12.5, color: C.textSub }}>No text was published with this product.</div>
-            : q.error ? <div style={{ fontSize: 12.5, color: C.textSub }}>Couldn&apos;t load the text — the weather service didn&apos;t answer.</div>
-            : !d ? <LoadingRows C={C} label="Loading…"/>
-            : d.gone ? <div style={{ fontSize: 12.5, color: C.textSub }}>This product has expired or been replaced, so its text is no longer published.</div>
-            : (
-              <>
-                {d.headline ? <div style={{ fontSize: 13, fontWeight: 700, color: C.text, lineHeight: 1.45 }}>{d.headline}</div> : null}
-                {d.areaDesc ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5 }}>{d.areaDesc}</div> : null}
-                {d.description ? <div style={para}>{d.description}</div> : null}
-                {d.instruction ? <div><div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: C.label, marginBottom: 4 }}>What to do</div><div style={para}>{d.instruction}</div></div> : null}
-              </>
-            )}
-          <a href={safeHref(nwsPointPage(zone.pt))} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, fontWeight: 700, color: C.blue, textDecoration: "none", marginTop: 4 }}>Forecast and alerts for this area on weather.gov →</a>
-        </div>
-      </div>
-    </div>
-  );
-}
