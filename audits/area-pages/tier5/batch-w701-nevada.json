@@ -1,0 +1,72 @@
+{
+  "nv_ice_giants": {
+    "_expect": {
+      "name": "Ice Giants",
+      "region": "Nevada"
+    },
+    "blurb": "Ice Giants is a bouldering spot in Ice Box Canyon at Red Rocks. It has seven sandstone problems, graded from V0 to V4. The walk in takes roughly 20 to 30 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200436735/ice-giants",
+        "https://www.mountainproject.com/area/116494893/ice-box-canyon-boulders"
+      ]
+    }
+  },
+  "nv_jessica_s_wall": {
+    "_expect": {
+      "name": "Jessica's Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Jessica's Wall is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.8 to 5.10. The walk in takes about 15 to 20 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109868499/jessicas-wall",
+        "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"
+      ]
+    }
+  },
+  "nv_lost_and_found_crag": {
+    "_expect": {
+      "name": "Lost And Found Crag",
+      "region": "Nevada"
+    },
+    "blurb": "Lost And Found Crag is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.4 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108446423/lost-and-found-crag",
+        "https://www.mountainproject.com/area/105731968/willow-spring"
+      ]
+    }
+  },
+  "nv_scramblers_wall": {
+    "_expect": {
+      "name": "Scramblers Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Scramblers Wall is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded up to 5.6. The walk in takes about 10 to 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108771570/scramblers-wall",
+        "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"
+      ]
+    }
+  },
+  "nv_the_mass_production_wall": {
+    "_expect": {
+      "name": "The Mass Production Wall",
+      "region": "Nevada"
+    },
+    "blurb": "The Mass Production Wall is a northwest-facing sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.8 to 5.11. The walk in takes about 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105865597/the-mass-production-wall",
+        "https://www.mountainproject.com/area/122201765/calico-tanks-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_hound_dog_arete": "under Kraft Boulders (Calico Basin), parent's unsettled access alert",
+    "nv_dickies_cliff": "page files it under Guardian Angel East (input: Calico Basin) and counts disagree (6 vs 7): unsure identity",
+    "nv_existential_wall": "page files it under Red Spring (input: Calico Basin) and counts disagree (5 vs 7): unsure identity"
+  }
+}
