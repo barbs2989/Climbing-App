@@ -529,6 +529,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     "yes"`, and one known only from its text), Class 4, Class 3-4 and a 5.6 alpine route keep
     ROPEWORK, the Harness and the ropework editor; a Class 2 route that STORES a rope note shows no ROPEWORK and is offered no rope
     editor (106 live routes store one, nearly all "no rope needed"). A reviewed `glacierTravel: "no"` beats a glacier word in the text ("views of the glacier").
+  - **`check:bare`: a sport or trad route on a PEAK (2026-12-02).** `catOf` reads a trad line that climbs a peak as alpine,
+    so its Plan tab mounted the alpine GEAR group: the stock alpine rack, GEAR & ESSENTIALS, and a
+    *No gear or rack listed* note in a section of its own. The crag rack assertions in `check:bare` could not see it,
+    because their probe area is a crag. The block renders a trad route under an `areaType: "peak"` area and
+    asserts RACK alone with the prompt inside the card, that the route's own rack and essentials still print,
+    and (as the anchor) that a true alpine route still renders the GEAR group, ending its stock rack with
+    *No rack recorded for this route*. Trap met building it: `RouteRackBox` falls back to `gearReadout`'s
+    per-discipline labels when handed an EMPTY rack, so "no stock rack" needs `ownOnly`, not just `rack={[]}`.
 - **`check:access-checked-line`** asserts the road/access **CHECKED DATE** reaches a screen, and that
   a route without one says **nothing**. Static (one esbuild bundle, two SSR renders), so it sits in
   `npm run build`.
