@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ca_main_wall_aka_the_gorilla_head_buttress": {
-    "_expect": {
-      "name": "Main Wall (aka The Gorilla Head Buttress)",
-      "region": "California"
-    },
-    "blurb": "The Gorilla Head Buttress is the main wall of Old Castle Crag in north San Diego County, and it stands a full 100 feet tall. It has eight routes: six trad, one sport and one top-rope. Grades start at 5.6, but seven of the eight are 5.10 or harder, topping out at 5.12, so this is mostly a place for climbers already comfortable leading on gear. A climbers' trail leads straight to the base, and a fixed line across the central ledge helps with the exposure on the way to the starts.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108806751/main-wall-aka-the-gorilla-head-buttress",
-        "https://www.mountainproject.com/area/108806696/old-castle"
-      ]
-    }
-  },
   "ca_indian_country": {
     "_expect": {
       "name": "Indian Country",
@@ -103,7 +90,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_main_wall_aka_the_gorilla_head_buttress": "access sweep: Old Castle: private lots, keep a low profile"
+  },
   "_conflicts": {
     "ca_earth_first_rock": "Stored aspect is E, but the area page describes a southwest-facing rock: https://www.mountainproject.com/area/105851206/earth-first-rock"
   }

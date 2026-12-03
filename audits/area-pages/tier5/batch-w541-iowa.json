@@ -68,22 +68,10 @@
       ]
     }
   },
-  "ia_decorah": {
-    "_expect": {
-      "name": "Decorah",
-      "region": "Iowa"
-    },
-    "blurb": "Decorah is a small climbing area in and around the town of Decorah, in northeast Iowa. It has six climbs: five boulder problems near the Lower Dam area, graded from V1 to V4, and one sport route on a lone buttress of solid stone at the Decorah fish hatchery, graded 5.7. The hatchery route is vertical.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/112792148/decorah",
-        "https://www.mountainproject.com/area/124426395/chuck-gipp-decorah-fish-hatchery-wall"
-      ]
-    }
-  },
   "_skipped": {
     "ia_toofun_wall": "no page about this crag found: Ropes page lists no Toofun Wall; only a user area-list snippet mentions a Toofun Wall under an unrelated 'Ozark Wildlife' entry",
-    "ia_d_no_fly_zone": "only page describing it is an advcollective article (not allowed); no Mountain Project page found, and it places it at Backbone State Park, not under the stated parent"
+    "ia_d_no_fly_zone": "only page describing it is an advcollective article (not allowed); no Mountain Project page found, and it places it at Backbone State Park, not under the stated parent",
+    "ia_decorah": "access sweep: Permission to climb uncertain"
   },
   "_conflicts": {
     "ia_quantum_chromodynamics_area": "Page lists V0- to V3 while catalog stats show buckets V0 to V4 (https://www.mountainproject.com/area/112892591/quantum-chromodynamics-area)",

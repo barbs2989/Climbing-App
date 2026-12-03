@@ -64,32 +64,6 @@
       ]
     }
   },
-  "ca_reef_rock": {
-    "_expect": {
-      "name": "Reef Rock",
-      "region": "California"
-    },
-    "blurb": "Reef Rock is one of the formations in the Towers of Uncertainty group in Joshua Tree, found by walking west from Crow's Nest. Its face is crossed by several horizontal cracks, and the monzogranite is compact. There are eight routes, seven trad and one top-rope, from about 5.7 to 5.10, with half of them at 5.10. The group is reached from a pullout on Geology Tour Road followed by a short walk.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105915560/reef-rock?print=1",
-        "https://www.mountainproject.com/area/105720615/towers-of-uncertainty"
-      ]
-    }
-  },
-  "ca_scot_rock_west_face": {
-    "_expect": {
-      "name": "Scot Rock (West Face)",
-      "region": "California"
-    },
-    "blurb": "This wall is the lower of the two faces of Scot Rock, near Lake Arrowhead on the southern edge of the San Bernardino Mountains. It stands about 80 feet tall and carries eight routes, five trad and three sport, mostly from 5.7 to 5.9, plus one very easy line. The lines mix crack, face and slab climbing. Climbers get to the base by rappelling in, or by scrambling down steep but easy ground beside the routes.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120381898/scot-rock-west-face",
-        "https://www.mountainproject.com/area/106465227/scot-rock?print=1"
-      ]
-    }
-  },
   "ca_sector_f": {
     "_expect": {
       "name": "Sector F",
@@ -103,5 +77,8 @@
       ]
     }
   },
-  "_skipped": {}
+  "_skipped": {
+    "ca_reef_rock": "access sweep: Towers of Uncertainty closed to public use seasonally (Mar-Jun), crag is in that group",
+    "ca_scot_rock_west_face": "access sweep: Trail starts from a residential area"
+  }
 }

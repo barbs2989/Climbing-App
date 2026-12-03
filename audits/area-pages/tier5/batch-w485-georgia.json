@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ga_ray_s_on_the_rocks_area": {
-    "_expect": {
-      "name": "Ray's on the Rocks Area",
-      "region": "Georgia"
-    },
-    "blurb": "Ray's on the Rocks Area is a string of boulders plus a short cliff face along the Chattahoochee River in The Palisades, north of Atlanta, lying between the Mangler Area and the area called Rays on the River. It has nine bouldering problems at about 780 feet of elevation. Six run from VB through V3, and three are at V8, V8 and V10. The Palisades as a whole is a collection of boulders and small outcrops spread along the river.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/116848489/rays-on-the-rocks-area",
-        "https://www.mountainproject.com/area/107134105/the-palisades"
-      ]
-    }
-  },
   "ga_sparrow_boulder": {
     "_expect": {
       "name": "Sparrow Boulder",
@@ -80,7 +67,8 @@
   },
   "_skipped": {
     "ga_red_top_mountain_boulder": "only one fetched page describes it (its own); no second page found that mentions it",
-    "ga_hanging_garden": "the only page found covers a combined Gumby Slab / Hanging Garden cliff on Mount Yonah (17 routes: trad, sport and top-rope), which does not match this 8-route trad crag; no page for Hanging Garden alone"
+    "ga_hanging_garden": "the only page found covers a combined Gumby Slab / Hanging Garden cliff on Mount Yonah (17 routes: trad, sport and top-rope), which does not match this 8-route trad crag; no page for Hanging Garden alone",
+    "ga_ray_s_on_the_rocks_area": "access sweep: Trail entrance is on private property"
   },
   "_conflicts": {
     "ga_sparrow_boulder": "stored rock is amphibolite, but the parent page (https://www.mountainproject.com/area/106103518/parking-lot-boulders) calls the Parking Lot Boulders rough granite; rock left unchanged"

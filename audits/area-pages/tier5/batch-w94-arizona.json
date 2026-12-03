@@ -38,19 +38,6 @@
       ]
     }
   },
-  "az_elephant_dome": {
-    "_expect": {
-      "name": "Elephant Dome",
-      "region": "Arizona"
-    },
-    "blurb": "Elephant Dome is a large granite dome in Mendoza Canyon, also called the Coyote Domes, west of Tucson. The five routes are all trad, from 5.7 up to a 5.11 with a runout rating, with three of them in the 5.10 range. Routes are long, with some running to six pitches. This is backcountry climbing, with grass and cactus on many ledges. Descents are often by rappel, and bolted anchors may lack chains. The approach follows cairns and can be hard to track.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106109478/elephant-dome",
-        "https://www.mountainproject.com/area/105738040/mendoza-canyon-aka-coyote-domes"
-      ]
-    }
-  },
   "az_pyramid_the_2": {
     "_expect": {
       "name": "Pyramid, The",
@@ -66,6 +53,7 @@
   },
   "_skipped": {
     "az_river_crag": "no fetched page about the crag itself; only the Upper Canyon parent page names it (and it lists bouldering counts, not a crag page)",
-    "az_the_bean_field": "no page found naming The Bean Field; Council Rocks page lists other sub-areas only"
+    "az_the_bean_field": "no page found naming The Bean Field; Council Rocks page lists other sub-areas only",
+    "az_elephant_dome": "access sweep: Mendoza Canyon: access via private ranch land and may be CLOSED"
   }
 }

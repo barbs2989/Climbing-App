@@ -64,19 +64,6 @@
       ]
     }
   },
-  "ca_castle_rock_2": {
-    "_expect": {
-      "name": "Castle Rock",
-      "region": "California"
-    },
-    "blurb": "Castle Rock is a long, pointed sandstone formation in Pine Canyon, in Mount Diablo State Park above Walnut Creek. The south side holds most of the top-rope problems, on lines up to about 100 feet, while the back side is shorter at 25 to 50 feet and a little less loose. Seven climbs mix top-rope, sport, trad and one boulder problem, mostly from 5.5 through 5.7 with a few 5.10s and a 5.11. The rock here is very loose. The hike in takes about half an hour and needs some route-finding.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107988847/castle-rock",
-        "https://www.mountainproject.com/area/105734096/pine-canyon"
-      ]
-    }
-  },
   "ca_sphinx_the": {
     "_expect": {
       "name": "Sphinx, The",
@@ -104,6 +91,8 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_castle_rock_2": "access sweep: Castle Rock in Pine Canyon closed for peregrine nesting each Feb-Jul (Mt Diablo)"
+  },
   "_conflicts": {}
 }

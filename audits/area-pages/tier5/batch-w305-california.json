@@ -77,19 +77,6 @@
       ]
     }
   },
-  "ca_main_wall_cave_routes": {
-    "_expect": {
-      "name": "Main Wall Cave Routes",
-      "region": "California"
-    },
-    "blurb": "This is a long, open-ended cave about 75 yards across in a crag east of Redding, near Burney in northeast California. It stays shaded all day and is dark until mid-morning, with the sun creeping in through the west exit in the afternoon. The wall is full of pockets, rails and tufa. Seven lines combine sport routes in the 5.10s and low 5.11s with a few hard boulder problems. Seepage can linger for days after rain.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/v/111630563",
-        "https://www.mountainproject.com/area/107305069/burney-limestone-aka-the-shredding"
-      ]
-    }
-  },
   "ca_4_ad_seg_wall": {
     "_expect": {
       "name": "Ad-Seg Wall",
@@ -103,7 +90,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_main_wall_cave_routes": "access sweep: Burney Limestone is on private property (Bear Gulch Quarry); keep a low profile"
+  },
   "_conflicts": {
     "ca_4_ad_seg_wall": "Stored rock is andesite; the parent page (https://www.mountainproject.com/area/106940043/pigeon-cliff) calls Pigeon Cliff columnar basalt. Stored value left unchanged and rock not named in the blurb."
   }

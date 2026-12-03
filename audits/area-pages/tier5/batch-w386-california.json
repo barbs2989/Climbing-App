@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ca_black_bluff_west_face": {
-    "_expect": {
-      "name": "Black Bluff - West Face",
-      "region": "California"
-    },
-    "blurb": "Black Bluff - West Face is a small crag on the western side of Black Bluff, at about 7,600 feet in the San Bernardino Mountains near Big Bear Lake. The bluff sits on the edge of a mesa, with views over Bear Creek toward Mount Baldy, and is mostly cracks on granite around 80 feet high. This face has five routes, one at 5.10, two at 5.11 and two at 5.12, and the climbing is a mix of trad, sport and top-rope lines. The much larger north face of the bluff lies around the corner.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107190387/black-bluff-west-face",
-        "https://www.mountainproject.com/area/107186938/black-bluff"
-      ]
-    }
-  },
   "ca_boulder_south_of_chouinard_s_hole": {
     "_expect": {
       "name": "Boulder South of Chouinard's Hole",
@@ -91,7 +78,8 @@
     }
   },
   "_skipped": {
-    "ca_bigcone_canyon": "No fetchable page about Bigcone Canyon itself: thecrag blocked (403/Cloudflare), Mountain Project has no area page found, only a promotional guide page (not allowed) and route pages."
+    "ca_bigcone_canyon": "No fetchable page about Bigcone Canyon itself: thecrag blocked (403/Cloudflare), Mountain Project has no area page found, only a promotional guide page (not allowed) and route pages.",
+    "ca_black_bluff_west_face": "access sweep: Black Bluff and surrounding area closed due to the Line Fire"
   },
   "_conflicts": {}
 }

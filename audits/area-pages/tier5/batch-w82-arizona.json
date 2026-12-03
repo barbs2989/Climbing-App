@@ -1,17 +1,4 @@
 {
-  "az_waves_of_rock": {
-    "_expect": {
-      "name": "Waves of Rock",
-      "region": "Arizona"
-    },
-    "blurb": "Waves of Rock is a large, easily spotted slab on the southwestern side of the Granite Basin area near Prescott. A gully divides the formation into two slabs. It holds six routes, mostly two pitches long, with grades from about 5.4 up to 5.8. The climbing is smeary slab rather than steep pulling. At least some lines are fully bolted with two-bolt anchors, while others suit a trad rack. A walk-off down the right side of the slab, with second- and easy third-class steps, brings you back to the base.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105956507/waves-of-rock",
-        "https://www.mountainproject.com/route/111292396/banzai"
-      ]
-    }
-  },
   "az_waning_wall_the": {
     "_expect": {
       "name": "Waning Wall, The",
@@ -22,20 +9,6 @@
       "sources": [
         "https://www.mountainproject.com/area/116507850/the-waning-wall",
         "https://www.mountainproject.com/area/116496885/granite-gardens"
-      ]
-    }
-  },
-  "az_yarnell_wall": {
-    "_expect": {
-      "name": "Yarnell Wall",
-      "region": "Arizona"
-    },
-    "blurb": "Yarnell Wall is a remote, southwest-facing granite face in central Arizona, near the town of Yarnell. The main face is about 55 meters tall and mixes slab with steeper slab, plenty of cracks and a band of overhangs near the top. Six traditional routes climb it, mostly 5.8 and 5.9 with one or two harder, including two-pitch lines on a standard rack. The walk in is long, about a couple of hours each way along a memorial trail and an old mining road.",
-    "parking_note": "Leave the car at the Granite Mountain Hotshot Memorial trailhead off Highway 89, then follow the memorial trail.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/123784821/yarnell-wall",
-        "https://www.mountainproject.com/route/123786360/mish-mash"
       ]
     }
   },
@@ -68,6 +41,8 @@
   "_skipped": {
     "az_pipeline_trail_boulders": "no fetched page about this crag itself (Mt. Elden Crags page lists no such sub-area; two searches found nothing)",
     "az_rappel_rock_2_climbs": "placeholder row (Rappel Rock Routes) holding another crag's climbs",
-    "az_insomnia_canyon_climbs": "placeholder row (Insomnia Canyon Routes) holding another crag's climbs"
+    "az_insomnia_canyon_climbs": "placeholder row (Insomnia Canyon Routes) holding another crag's climbs",
+    "az_waves_of_rock": "access sweep: Granite Mountain closed Feb 1-Jul 15 for peregrine nesting",
+    "az_yarnell_wall": "access sweep: Access from Yarnell is private and closed"
   }
 }

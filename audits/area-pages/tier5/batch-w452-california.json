@@ -12,19 +12,6 @@
       ]
     }
   },
-  "ca_dihedral_wall_the": {
-    "_expect": {
-      "name": "Dihedral Wall, The",
-      "region": "California"
-    },
-    "blurb": "The Dihedral Wall is a section of Old Castle, a crag in north San Diego County reached from Interstate 15 near the Gopher Canyon exit. It is attached to the left side of the Main Wall and is made up of dihedrals, an arete and face lines. The wall is steep, though it is less sustained than its neighbour. There are five routes: three trad lines from 5.7 to 5.10, one of them two pitches, and two top-rope problems at 5.11 and 5.12. The wall sits at about 900 feet elevation.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108807631/the-dihedral-wall",
-        "https://www.mountainproject.com/area/108806696/old-castle"
-      ]
-    }
-  },
   "ca_stubbe_rocks": {
     "_expect": {
       "name": "Stubbe Rocks",
@@ -91,6 +78,7 @@
     }
   },
   "_skipped": {
-    "ca_tech_n9ne_cliff": "No page about this crag found: it is not listed under Sheep Pass Area, Sheep Pass Group CG Area or Group Campsite pages, and searches return only the rapper"
+    "ca_tech_n9ne_cliff": "No page about this crag found: it is not listed under Sheep Pass Area, Sheep Pass Group CG Area or Group Campsite pages, and searches return only the rapper",
+    "ca_dihedral_wall_the": "access sweep: Old Castle: private lots, keep a low profile"
   }
 }

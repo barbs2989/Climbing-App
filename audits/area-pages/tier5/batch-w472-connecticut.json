@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ct_glacial_park": {
-    "_expect": {
-      "name": "Glacial Park",
-      "region": "Connecticut"
-    },
-    "blurb": "Glacial Park is a small, heavily wooded park in Ledyard, near where Sandy Hollow Road meets Whalehead Road, and part of the Ledyard group of roadside boulder areas. There are six boulder problems, from a problem graded below V0 up to V6. The middle of the range holds a V1, a V2 with a sit-start variation that is harder, two problems at V5 and one at V6. The boulders sit among trees close to the road.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108215146/glacial-park",
-        "https://www.mountainproject.com/area/108216843/ledyard-areas"
-      ]
-    }
-  },
   "ct_walls_the": {
     "_expect": {
       "name": "Walls, The",
@@ -103,7 +90,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ct_glacial_park": "access sweep: Ledyard Areas: do not climb on weekends, patrolled by Groton Utilities"
+  },
   "_conflicts": {
     "ct_iron_galaxy": "Stored aspect is W, but the crag's own page (https://www.mountainproject.com/area/107405251/iron-galaxy) says it gets morning and early afternoon sun."
   }

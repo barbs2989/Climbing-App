@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ca_wappo_tower": {
-    "_expect": {
-      "name": "Wappo Tower",
-      "region": "California"
-    },
-    "blurb": "Wappo Tower is the smallest of the sub-areas on Mount St. Helena, a crag near the north summit at about 3,800 feet. It holds six sport routes, all between 5.10 and 5.12: two at 5.10, three at 5.11 and one at 5.12. Temperatures here run cooler than at the lower crags. The base is reached by a climbers' trail along the ridge that starts from a short dead-end dirt road near the summit.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/114383856/wappo-tower",
-        "https://www.mountainproject.com/area/105733881/mount-st-helena"
-      ]
-    }
-  },
   "ca_wawona_tunnel_west": {
     "_expect": {
       "name": "Wawona Tunnel West",
@@ -68,7 +55,8 @@
   "_skipped": {
     "ca_rump_roast": "No fetched page about the Rump Roast boulder itself (only parent Saddle Boulders and Nut Tree pages that list it); stored sandstone also conflicts with basalt on the Nut Tree page.",
     "ca_tres_frijoles_boulder": "Name appears on no page found after several searches; the Mount Tamalpais pages fetched do not list it.",
-    "ca_waterway_east": "Only parent Labyrinth and Columbia pages name Waterway East; no page about the sub-area itself could be fetched."
+    "ca_waterway_east": "Only parent Labyrinth and Columbia pages name Waterway East; no page about the sub-area itself could be fetched.",
+    "ca_wappo_tower": "access sweep: Seasonal raptor closure on Wappo Tower"
   },
   "_conflicts": {
     "ca_sport_rock_aka_north_pointed_rock": "Stored rock greywacke; pages say schist: https://www.mountainproject.com/v/sport-rock-aka-north-pointed-rock/105734360 and https://mountainproject.com/area/105733992/twin-coves",

@@ -39,19 +39,6 @@
       ]
     }
   },
-  "ca_roshambo_ledge": {
-    "_expect": {
-      "name": "Roshambo Ledge",
-      "region": "California"
-    },
-    "blurb": "Roshambo Ledge is a small section of the big east-facing Ramona Wall in the Poway crags, on the flank of Iron Mountain above Ramona. There are seven routes, mixing trad, sport and one top-rope, running from about 5.7 to 5.10. Most of the lines start from a wide ledge reached by easy fourth-class scrambling, and the wall has a two-pitch 5.10a trad route. The wall faces east.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/106346803/roshambo-ledge",
-        "https://www.mountainproject.com/v/106914055"
-      ]
-    }
-  },
   "ca_knob_wall": {
     "_expect": {
       "name": "Knob Wall",
@@ -69,6 +56,7 @@
   "_skipped": {
     "ca_neowise_boulder_2": "Only page about Neowise Boulder places it in Desolation Wilderness near Lake Tahoe (38.88, -120.17), not at the input's Big Bear coordinates; no second page.",
     "ca_lower_wash_boulder_2": "Parent Rattlesnake Canyon page fetched: it lists no Lower Wash Boulder 2 sub-area, and no other page about the boulder itself was found.",
-    "ca_main_ukraine_dome": "Parent pages fetched (guidebook listing only names Ukraine Dome as a bonus crag); no page with a description of Main Ukraine Dome itself exists."
+    "ca_main_ukraine_dome": "Parent pages fetched (guidebook listing only names Ukraine Dome as a bonus crag); no page with a description of Main Ukraine Dome itself exists.",
+    "ca_roshambo_ledge": "access sweep: Part of Ramona Wall: Ramona Wall and Miller Time Walls closed Dec 1-Jul 31"
   }
 }

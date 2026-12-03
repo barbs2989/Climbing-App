@@ -12,19 +12,6 @@
       ]
     }
   },
-  "ca_wonderland": {
-    "_expect": {
-      "name": "Wonderland",
-      "region": "California"
-    },
-    "blurb": "Wonderland is a small sport crag in the Redding area of northeastern California, tucked behind the outer walls of the Burney cliffs, which lie about 26 miles east of Redding along Highway 299. It has six sport routes spread widely in difficulty: one 5.6, two 5.8s, a 5.9, a 5.11 and a 5.13. Reaching the routes means threading through a low gap beneath one wall, passing another, or scrambling around the left side of a third, depending on the line.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/110386062",
-        "https://www.mountainproject.com/area/107305069/burney-limestone-aka-the-shredding"
-      ]
-    }
-  },
   "ca_rusty_wall": {
     "_expect": {
       "name": "Rusty Wall",
@@ -82,7 +69,8 @@
   },
   "_skipped": {
     "ca_roof_area_the": "Only a Dixon Lake parent page and a route page (Triple D) were fetched; no page about the Roof Area itself could be found after several searches.",
-    "ca_coyote_cove": "No page about Coyote Cove or Treasure Island Cluster in Riverside found (searches only turned up Laguna Beach Treasure Island and other Box Springs areas); not two pages."
+    "ca_coyote_cove": "No page about Coyote Cove or Treasure Island Cluster in Riverside found (searches only turned up Laguna Beach Treasure Island and other Box Springs areas); not two pages.",
+    "ca_wonderland": "access sweep: Burney Limestone is on private property (Bear Gulch Quarry); keep a low profile"
   },
   "_conflicts": {
     "ca_wonderland": "Stored rock is siltstone but the parent Burney crag page describes limestone (https://www.mountainproject.com/area/107305069/burney-limestone-aka-the-shredding); Wonderland's own page (https://www.mountainproject.com/area/110386062) states no rock."

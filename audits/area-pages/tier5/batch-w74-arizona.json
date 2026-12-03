@@ -1,17 +1,4 @@
 {
-  "az_right_dome": {
-    "_expect": {
-      "name": "Right Dome",
-      "region": "Arizona"
-    },
-    "blurb": "Right Dome is a granite dome in the Coyote Domes group of Mendoza Canyon in southern Arizona, northeast of Elephant Dome. It has six trad routes, from moderate climbs around 5.7 up to 5.10. It has mostly slabby face climbing on compact stone with chickenheads and plates. One side of the dome is sunny, while another face stays shaded through most of the usual climbing season and sits out of the wind. The valley is remote. The base is reached by following cairns up to a saddle, then a short easy scramble over boulders.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/125957516/right-dome",
-        "https://www.mountainproject.com/area/105738040/mendoza-canyon-aka-coyote-domes"
-      ]
-    }
-  },
   "az_face_of_god_the": {
     "_expect": {
       "name": "Face of God, The",
@@ -67,7 +54,8 @@
   "_skipped": {
     "az_east_face_union_wall": "no fetched page about this crag itself (Ravens page lists one route only; the other East Face page is Raven A)",
     "az_outfrumunders": "only one fetched page names it; Thumb Butte page does not mention it and the Upper Outfromunder page is a sibling",
-    "az_sine_wall_the": "no fetched page about the Sine Wall itself; Paradise Forks and The Prow pages only name it in passing"
+    "az_sine_wall_the": "no fetched page about the Sine Wall itself; Paradise Forks and The Prow pages only name it in passing",
+    "az_right_dome": "access sweep: Mendoza Canyon: access via private ranch land and may be CLOSED"
   },
   "_conflicts": {
     "az_outfrumunders": "stored rock granodiorite, but https://www.mountainproject.com/area/106224004/outfrumunders and https://mountainproject.com/area/105944337/thumb-butte say basalt"

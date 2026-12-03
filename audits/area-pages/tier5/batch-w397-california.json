@@ -77,19 +77,6 @@
       ]
     }
   },
-  "ca_hot_shots_area": {
-    "_expect": {
-      "name": "Hot Shots Area",
-      "region": "California"
-    },
-    "blurb": "Hot Shots Area is a small group of formations in the El Cariso section of the Santa Ana Mountains, at about 3,100 feet, in the hills of the Los Angeles basin. The climbing is mainly cracks and chimneys with a little face climbing. There are five routes, from an easy chimney and a flake at the low end, through a wide offwidth and a face line around 5.8 to 5.9, up to Space Walk at 5.10. Anchors are bolted, and a three-bolt rappel station sits on top.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/117086414/hot-shots-area",
-        "https://www.mountainproject.com/area/107763061/el-cariso"
-      ]
-    }
-  },
   "ca_illicit_sweetie_boulder": {
     "_expect": {
       "name": "Illicit Sweetie Boulder",
@@ -103,7 +90,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_hot_shots_area": "access sweep: El Cariso: access sensitive, private property, no established trail"
+  },
   "_conflicts": {
     "ca_little_hunk_ne_face_left": "Stored aspect is SW, but the crag is on the northeast face of Little Hunk: https://www.mountainproject.com/area/105721175/little-hunk-ne-face and https://www.mountainproject.com/v/106661077"
   }

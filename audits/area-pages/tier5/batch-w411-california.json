@@ -26,32 +26,6 @@
       ]
     }
   },
-  "ca_4_black_wall_upper_right": {
-    "_expect": {
-      "name": "Black Wall - Upper Right",
-      "region": "California"
-    },
-    "blurb": "Black Wall - Upper Right is a small section of Black Wall on Donner Summit, off the I-80 corridor near Lake Tahoe, at about 6,800 feet. It sits directly above one of the bigger routes on the main wall. It has five trad lines, running from 5.7 up to 5.10, with three of the five in the 5.10 range. Black Wall itself is a large formation where routes commonly stretch 400 to 600 feet. To get there, take the right-side approach for the main wall, then bear right toward a slanting slab, follow it, cross the creek bed, and work back up and left on a trail.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/115791126/black-wall-upper-right",
-        "https://www.mountainproject.com/area/105734552/black-wall"
-      ]
-    }
-  },
-  "ca_2_black_wall_center": {
-    "_expect": {
-      "name": "Black Wall - Center",
-      "region": "California"
-    },
-    "blurb": "Black Wall - Center is the middle stretch of Black Wall on Donner Summit, beside the I-80 corridor near Lake Tahoe, at about 6,700 feet. Climbers pass it while walking between the left and right sides of the wall. It has five routes. Four are trad lines and one is a sport route that can also be top-roped. Difficulty ranges from 5.8 up through 5.10 and 5.11 to a single 5.12. Both the left-hand and right-hand approach trails lead to it, followed by a traverse along the base of the wall. Black Wall as a whole is a large formation with seventy climbs in total, most of them on the left side.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/115791051/black-wall-center",
-        "https://www.mountainproject.com/area/105734552/black-wall"
-      ]
-    }
-  },
   "ca_behind_the_scenes": {
     "_expect": {
       "name": "Behind the Scenes",
@@ -62,19 +36,6 @@
       "sources": [
         "https://www.mountainproject.com/area/106449704/behind-the-scenes",
         "https://www.mountainproject.com/route/109996417/lucifers-tooth"
-      ]
-    }
-  },
-  "ca_50_cal_tower": {
-    "_expect": {
-      "name": ".50 Cal Tower",
-      "region": "California"
-    },
-    "blurb": "The .50 Cal Tower is a two-pitch rock tower in the high desert near Barstow, within the Ft. Irwin area, at about 3,750 feet. It is one of three formations in that area and has five trad routes, all at 5.7 or 5.8, including a linkup that continues to a neighbouring tower. The tower has several walk-off options. The rock in this district is granite, and the terrain remains largely undeveloped.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/119077015/50-cal-tower",
-        "https://www.mountainproject.com/area/119076445/ft-irwin"
       ]
     }
   },
@@ -93,7 +54,10 @@
     }
   },
   "_skipped": {
-    "ca_onigiri": "The only page naming Onigiri places it as a V0 problem in Kung Fu Canyon at the Tramway (San Jacinto), about 33.81,-116.65, not at the input's Menifee coordinates; no fetched page is about this crag at that location."
+    "ca_onigiri": "The only page naming Onigiri places it as a V0 problem in Kung Fu Canyon at the Tramway (San Jacinto), about 33.81,-116.65, not at the input's Menifee coordinates; no fetched page is about this crag at that location.",
+    "ca_2_black_wall_center": "access sweep: Black Wall seasonal raptor closure names this wall",
+    "ca_4_black_wall_upper_right": "access sweep: Black Wall seasonal raptor closure names this wall",
+    "ca_50_cal_tower": "access sweep: Fort Irwin military reservation"
   },
   "_conflicts": {}
 }

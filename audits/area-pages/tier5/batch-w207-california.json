@@ -67,21 +67,6 @@
       ]
     }
   },
-  "ca_skyline_boulder": {
-    "_expect": {
-      "name": "Skyline Boulder",
-      "region": "California"
-    },
-    "blurb": "Skyline Boulder is a lone, tall boulder in the Snow Summit group above Big Bear Lake in the San Bernardino Mountains, at roughly 8,000 feet. It faces south and is covered in knobs, which carry most of the climbing. There are nine problems, all in the beginner to lower-moderate range: six at VB or V0, two at V1 and one V2. Some knobs have broken off. The way down is an easy downclimb off the back.",
-    "approach": "A level trail of roughly 70 meters leads to the boulder from the road; the walk takes about a minute.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120574190/skyline-boulder",
-        "https://www.mountainproject.com/area/120574127/skyline-slab",
-        "https://www.mountainproject.com/route/120580342/skyline"
-      ]
-    }
-  },
   "ca_shooting_gallery_the": {
     "_expect": {
       "name": "Shooting Gallery, The",
@@ -97,7 +82,8 @@
     }
   },
   "_skipped": {
-    "ca_roadside_crag_south_face": "no fetched page is about the south face itself: the only dedicated 'South Face' page found is a different wall with two routes, and the Roadside Crag parent page plus the New Jack City page only name it"
+    "ca_roadside_crag_south_face": "no fetched page is about the south face itself: the only dedicated 'South Face' page found is a different wall with two routes, and the Roadside Crag parent page plus the New Jack City page only name it",
+    "ca_skyline_boulder": "access sweep: Radford Fire closure (2N10): no entry, even on foot"
   },
   "_conflicts": {
     "ca_skyline_boulder": "stored rock is gneiss, but the area page calls it a granite boulder (https://www.mountainproject.com/area/120574190/skyline-boulder) and the neighbouring slab page also says granite (https://www.mountainproject.com/area/120574127/skyline-slab)"

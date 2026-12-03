@@ -12,19 +12,6 @@
       ]
     }
   },
-  "ca_3_awol_tower": {
-    "_expect": {
-      "name": "Awol Tower",
-      "region": "California"
-    },
-    "blurb": "Awol Tower is one of the limestone towers at New Earth Towers in northwest California, sitting at about 3,600 feet. It has six routes, five of them bolted and one trad line, running from an easy 5.7 up to a 5.13, with the bulk of the climbing in the 5.10 to 5.12 range. The wider crag is known for steep faces, overhangs and big jugs.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/119237788/awol-tower",
-        "https://www.mountainproject.com/area/119237646/new-earth-towers"
-      ]
-    }
-  },
   "ca_helluland": {
     "_expect": {
       "name": "Helluland",
@@ -91,6 +78,7 @@
     }
   },
   "_skipped": {
-    "ca_new_sub_area_1_2": "own page has no description"
+    "ca_new_sub_area_1_2": "own page has no description",
+    "ca_3_awol_tower": "access sweep: Private property behind locked gates, organized trips only"
   }
 }

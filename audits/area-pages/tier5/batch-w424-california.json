@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ca_el_chorizo": {
-    "_expect": {
-      "name": "El Chorizo",
-      "region": "California"
-    },
-    "blurb": "El Chorizo is a small bouldering area on Aid Hill in the El Cariso region of the Santa Ana Mountains, at about 2,900 feet. It has five problems, all between V4 and V7: two at V4, then one each at V5, V6 and V7. The namesake problem stands about eight feet tall, with a start on a crimp and an undercling, a run of underclings, a long move to the lip and a mantel to finish. Pads are the protection. The boulders sit up the slope above an arete slab, and the walk includes a short scramble.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/116381817/el-chorizo",
-        "https://www.mountainproject.com/route/107961707/el-chorizo"
-      ]
-    }
-  },
   "ca_cracked_boulder": {
     "_expect": {
       "name": "Cracked Boulder",
@@ -81,7 +68,8 @@
   },
   "_skipped": {
     "ca_hobbit_boulder": "No page found for a Hobbit boulder in the Running Springs / Snow Valley area; the only fetched Hobbit Boulder page is in Alaska, and the Snow Valley and Arrowbear parent pages do not list it.",
-    "ca_kelloggii_boulder": "No page found: searches and the Snow Valley Bouldering and Arrowbear Boulders area pages do not name Kelloggii Boulder or an Arrowbear South area."
+    "ca_kelloggii_boulder": "No page found: searches and the Snow Valley Bouldering and Arrowbear Boulders area pages do not name Kelloggii Boulder or an Arrowbear South area.",
+    "ca_el_chorizo": "access sweep: El Cariso: access sensitive, private property, no established trail"
   },
   "_conflicts": {}
 }

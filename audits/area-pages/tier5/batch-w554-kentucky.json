@@ -52,19 +52,6 @@
       ]
     }
   },
-  "ky_hellcat_crag": {
-    "_expect": {
-      "name": "Hellcat Crag",
-      "region": "Kentucky"
-    },
-    "blurb": "Hellcat Crag is a south-facing sport wall in the southern part of the Red River Gorge area in eastern Kentucky, off Hell Creek Road near Miller Fork. It has six routes, graded 5.10 to 5.11. From a clearing beside the road, an old logging road and ATV track leads about a quarter mile and crosses two creeks, then a second old logging road climbs the hillside to a trail that reaches the base of the wall.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/125377172/hellcat-crag",
-        "https://www.mountainproject.com/area/118244264/southern-region-crags-misc"
-      ]
-    }
-  },
   "ky_backstreet_left": {
     "_expect": {
       "name": "Backstreet-Left",
@@ -105,6 +92,8 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ky_hellcat_crag": "access sweep: Private property, access sensitive"
+  },
   "_conflicts": {}
 }

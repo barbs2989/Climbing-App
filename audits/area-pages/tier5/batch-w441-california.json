@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ca_slash_x": {
-    "_expect": {
-      "name": "Slash 'X'",
-      "region": "California"
-    },
-    "blurb": "Slash 'X' is a sport crag in New Bob City, a cluster of crags on the southwest side of Stoddard Ridge (also called Sawtooth Ridge) in the high desert near Barstow, at about 3,900 feet. It holds five bolted routes, the most of any sub-area in New Bob City. The grades run from 5.7 up to 5.10a, with two at 5.9. The whole New Bob City area carries only nineteen climbs in total.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/111795125/slash-x",
-        "https://www.mountainproject.com/area/111795072/new-bob-city"
-      ]
-    }
-  },
   "ca_chew_tooth": {
     "_expect": {
       "name": "Chew Tooth",
@@ -91,7 +78,8 @@
     }
   },
   "_skipped": {
-    "ca_sick_wall": "Williamson Rock is under a climbing closure"
+    "ca_sick_wall": "Williamson Rock is under a climbing closure",
+    "ca_slash_x": "access sweep: All of New Bob City is private property"
   },
   "_conflicts": {
     "ca_billy_goat_rock": "Area page lists 6 routes (https://www.mountainproject.com/area/105734339/billy-goat-rock); stored data has 5."

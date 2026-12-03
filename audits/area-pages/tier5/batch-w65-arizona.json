@@ -1,17 +1,4 @@
 {
-  "az_free_university_wall_e_face": {
-    "_expect": {
-      "name": "Free University Wall (E Face)",
-      "region": "Arizona"
-    },
-    "blurb": "A small cluster of seven routes on Mount Lemmon in the Santa Catalina Mountains, tucked on the east side of the Gumby Wall formation at roughly 7,700 feet. The climbing is a mix of bolted lines and gear routes, with four sport climbs and three trad climbs. Grades run only from 5.6 to the 5.7 range. One of the lines is a multi-pitch outing, while the rest are single pitches. Reach the base by the same short walk used for the main Gumby Wall.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/123254443/free-university-wall-e-face",
-        "https://www.mountainproject.com/area/105796663/gumby-wall"
-      ]
-    }
-  },
   "az_lost_wall_2": {
     "_expect": {
       "name": "Lost Wall",
@@ -79,6 +66,7 @@
   },
   "_skipped": {
     "az_hippy_boulders": "no fetched page is about the crag itself; only the Stewart Pocket parent page lists it (7 problems, no description) and a second search found nothing naming it",
-    "az_hook_wall": "no fetched page is about the crag itself: only the Euro Dog Valley parent page and a Love in the Ruins route page were fetched; the page about Hook Wall (rockclimbing.com) failed to connect on two attempts (connection refused, not a domain refusal)"
+    "az_hook_wall": "no fetched page is about the crag itself: only the Euro Dog Valley parent page and a Love in the Ruins route page were fetched; the page about Hook Wall (rockclimbing.com) failed to connect on two attempts (connection refused, not a domain refusal)",
+    "az_free_university_wall_e_face": "access sweep: Gumby Wall notice: closed to climbing Feb 1-Aug 31 for nesting peregrine falcons"
   }
 }

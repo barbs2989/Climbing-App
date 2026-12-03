@@ -55,19 +55,6 @@
       ]
     }
   },
-  "ca_elysia": {
-    "_expect": {
-      "name": "Elysia",
-      "region": "California"
-    },
-    "blurb": "Elysia is a small cluster of boulders called First Hill in the El Cariso area of the Santa Ana Mountains, a short drive from Lake Elsinore. It is one of the first blocks you reach along the trail, branching left where the path to Aid Hill goes right, roughly thirty yards on. There are six problems, mostly easy to moderate between V1 and V3 with a couple at V4, plus one hard line near V7. The namesake problem starts sitting and works up three slots to a mantel.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/113882928/elysia",
-        "https://www.mountainproject.com/route/107763489/elysia"
-      ]
-    }
-  },
   "ca_little_saigon_boulder": {
     "_expect": {
       "name": "Little Saigon Boulder",
@@ -107,5 +94,11 @@
         "https://www.mountainproject.com/area/121936987/jurupa-hills"
       ]
     }
-  }
+  },
+  "_skipped": [
+    {
+      "id": "ca_elysia",
+      "reason": "access sweep: El Cariso: access sensitive, private property, no established trail"
+    }
+  ]
 }

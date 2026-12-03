@@ -54,19 +54,6 @@
       ]
     }
   },
-  "az_delusions_of_grandeur_boulder": {
-    "_expect": {
-      "name": "Delusions of Grandeur Boulder",
-      "region": "Arizona"
-    },
-    "blurb": "A single desert boulder in the Equestrian Area of South Mountain in Phoenix, visible from the Desert Classic trail. Seven problems run around most of its sides, from the easiest grades up to V6, with a couple of hard lines at the top end and plenty lower down. Conditions are hot and exposed, typical of the Phoenix desert.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/116209625/delusions-of-grandeur-boulder",
-        "https://www.mountainproject.com/area/116186271/equestrian-area-closures-in-effect"
-      ]
-    }
-  },
   "az_limestone_bluff": {
     "_expect": {
       "name": "Limestone Bluff",
@@ -82,21 +69,10 @@
       ]
     }
   },
-  "az_dog_leg_area": {
-    "_expect": {
-      "name": "Dog Leg Area",
-      "region": "Arizona"
-    },
-    "blurb": "One of the sections of Thumb Butte, the butte overlooking Prescott in central Arizona. It has seven routes, mostly traditional with a single sport line, in a range from 5.8 to about 5.12, with most of them sitting around 5.10 and 5.11. The wall stays shady in the morning and turns cold through winter. Protection can be tricky across the butte. To top out, a ridge walk leads toward the summit, where rappel anchors sit in a corner just short of the top.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/109021357/dog-leg-area",
-        "https://mountainproject.com/area/105944337/thumb-butte"
-      ]
-    }
-  },
   "_skipped": {
-    "az_musicians_wall": "Only listed (about seven climbs) as a name under the Hairpin Turn Area page; no fetched page is about the wall itself, and two searches found no other page naming it."
+    "az_musicians_wall": "Only listed (about seven climbs) as a name under the Hairpin Turn Area page; no fetched page is about the wall itself, and two searches found no other page naming it.",
+    "az_delusions_of_grandeur_boulder": "access sweep: Phoenix South Mountain: climbing restricted by the City of Phoenix (Closures in Effect)",
+    "az_dog_leg_area": "access sweep: Thumb Butte: all climbing closed Feb 1-Jul 15 for peregrine nesting"
   },
   "_conflicts": {
     "az_dog_leg_area": "Stored rock is granodiorite, but https://mountainproject.com/area/105944337/thumb-butte describes Thumb Butte as a basalt butte; the Dog Leg Area page itself gives no rock. Stored value left unchanged and rock not named in the blurb."

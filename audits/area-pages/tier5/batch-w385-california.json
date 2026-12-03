@@ -12,19 +12,6 @@
       ]
     }
   },
-  "ca_aspen_boulders": {
-    "_expect": {
-      "name": "Aspen boulders",
-      "region": "California"
-    },
-    "blurb": "Aspen boulders is a small cluster in the June Lake area of the Eastern Sierra, at about 7,250 feet. It holds five problems, roughly V1 to V4, with a couple of V1s and V2s and one V3-4. The faces stay in shade through the morning and then pick up the sun as the afternoon goes on. The first boulder is reached by a faint path, and more boulders sit further up the slope.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/108389304/aspen-boulders",
-        "https://www.mountainproject.com/area/106047126/june-lake-bouldering"
-      ]
-    }
-  },
   "ca_alisters_cave": {
     "_expect": {
       "name": "Alisters Cave",
@@ -55,7 +42,8 @@
     "ca_5th_boulder": "No page about 5th Boulder itself at Geothermal Boulders found; only the parent area page lists it (the other '5th Boulder' hit is a different June Lake area).",
     "ca_afro_blues_wall_northwest_face": "Only a classics list for this face; the other page found describes the Southeast Face, a sibling section, so no second page that covers this face.",
     "ca_super_slab_the": "The only page found places The Super Slab about 3 km from the input coordinates (34.0701,-116.1520 vs 34.0437,-116.1341), so it cannot be confirmed as the same place.",
-    "ca_atlantis_boulder_2": "The Mountain Project area page for 'Atlantis Boulder' that came up is in Texas; no area page for the Joshua Tree boulder exists beyond a route page and the parent Lost Horse Bouldering list."
+    "ca_atlantis_boulder_2": "The Mountain Project area page for 'Atlantis Boulder' that came up is in Texas; no area page for the Joshua Tree boulder exists beyond a route page and the parent Lost Horse Bouldering list.",
+    "ca_aspen_boulders": "access sweep: Reached by a private road through a housing tract"
   },
   "_conflicts": {
     "ca_aspen_boulders": "Stored rock granodiorite; the parent June Lake Bouldering page says mostly volcanic tuff with some granite near town (https://www.mountainproject.com/area/106047126/june-lake-bouldering). Rock left unnamed in the blurb."

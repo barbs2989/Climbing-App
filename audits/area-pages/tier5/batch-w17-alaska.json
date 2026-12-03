@@ -12,21 +12,6 @@
       ]
     }
   },
-  "ak_captain_kaboom_boulders": {
-    "_expect": {
-      "name": "Captain Kaboom Boulders",
-      "region": "Alaska"
-    },
-    "blurb": "A small cluster of granite boulders in the Hatcher Pass valley near the old Independence Mine, reached on foot past the mine ruins and then off the trail toward the creek. These are the first chalked blocks you meet on the way in. It has six problems, mostly easy to moderate, running from the lowest grades up through V2 and with one around V6. It has little traffic apart from hikers, and the stone is granite. Other boulders lie further up the valley.",
-    "rock": "granite",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107267919/captain-kaboom-boulders",
-        "https://www.mountainproject.com/area/106931730/independence-mine-bouldering-and-climbing",
-        "https://thetopo.com/crags/hatcher-pass-ak/topos/captain-kaboom-boulder"
-      ]
-    }
-  },
   "ak_dragonfly_creek": {
     "_expect": {
       "name": "Dragonfly Creek",
@@ -58,6 +43,7 @@
     "ak_1st_tower_west_tower": "no fetched page about the crag itself (only the Mendenhall Towers parent page, which lists it with no description, and route/news pages)",
     "ak_4_mile_crag": "only one fetched page names it (Skagway parent page, no description); the OpenBeta page returned 404",
     "ak_asgard_tor": "no fetched page about Asgard Tor itself; only the Granite Tors parent page and route pages mention it",
-    "ak_fred_s_sport_routes": "no page found that names this crag; the Juneau Road System Climbs page does not list it"
+    "ak_fred_s_sport_routes": "no page found that names this crag; the Juneau Road System Climbs page does not list it",
+    "ak_captain_kaboom_boulders": "access sweep: Private property closed: refrain from climbing pending landowner conflicts"
   }
 }

@@ -64,19 +64,6 @@
       ]
     }
   },
-  "ca_chimney_rock_north_face": {
-    "_expect": {
-      "name": "Chimney Rock - North Face",
-      "region": "California"
-    },
-    "blurb": "This face belongs to Chimney Rock, a large jumbled formation near Lucerne Valley in California's High Desert, on quartz monzonite. It has nine routes, seven of them bolted and two traditional. The grades lean easy: several climbs fall between 5.6 and 5.9, with a single 5.11 as the hardest. Most of the lines are slabs, and a few cracks add variety. Reaching the base means walking around either end of the formation and then heading uphill, which takes a short while from the parking area.",
-    "review": {
-      "sources": [
-        "https://mountainproject.com/area/119561033/chimney-rock-north-face",
-        "https://www.mountainproject.com/area/107895848/chimney-rock"
-      ]
-    }
-  },
   "ca_chuckwalla_wall": {
     "_expect": {
       "name": "Chuckwalla Wall",
@@ -91,6 +78,7 @@
     }
   },
   "_skipped": {
-    "ca_campground_boulder_2": "No fetched page describes this boulder itself: the Mountain Project parent page lists it without text, and the thetopo page for a 'Campground Boulder' places it at 37.51,-118.71, a different location from the input coordinates."
+    "ca_campground_boulder_2": "No fetched page describes this boulder itself: the Mountain Project parent page lists it without text, and the thetopo page for a 'Campground Boulder' places it at 37.51,-118.71, a different location from the input coordinates.",
+    "ca_chimney_rock_north_face": "access sweep: Chimney Rock: area within a quarter mile closed Apr-Aug 15 for falcons"
   }
 }

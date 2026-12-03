@@ -78,19 +78,6 @@
       ]
     }
   },
-  "ca_summit_boulder": {
-    "_expect": {
-      "name": "Summit Boulder",
-      "region": "California"
-    },
-    "blurb": "Summit Boulder is a long, low block near the top of the hill in the Snow Summit Boulders West group above the Upper Santa Ana River Canyon near Big Bear. It faces west and is ringed by trees, so it gets both sun and shade through the day. About six problems go up it, mostly very easy to V3, including straight-up lines and a traverse. It sits on the back side of Timber Ridge and The Snow Globe.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120859597",
-        "https://www.mountainproject.com/area/120831601"
-      ]
-    }
-  },
   "ca_the_claw_aka_chipmonk": {
     "_expect": {
       "name": "The Claw (aka Chipmonk)",
@@ -103,5 +90,11 @@
         "https://www.mountainproject.com/area/120912959"
       ]
     }
-  }
+  },
+  "_skipped": [
+    {
+      "id": "ca_summit_boulder",
+      "reason": "access sweep: Radford Fire closure (2N10): no entry, even on foot"
+    }
+  ]
 }

@@ -39,19 +39,6 @@
       ]
     }
   },
-  "ca_two_bolt_rock": {
-    "_expect": {
-      "name": "Two Bolt Rock",
-      "region": "California"
-    },
-    "blurb": "A small east-facing crag in the Towers of Uncertainty group of Queen Valley, Joshua Tree National Park, about 4,260 feet up and a short way southeast of Demon Dome. Six short routes, mostly traditional with one top-rope, climb from 5.6 up to 5.11. Two climbs sit around 5.9. The routes are low in height.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105900817/two-bolt-rock",
-        "https://www.mountainproject.com/route/105931577/leather-community"
-      ]
-    }
-  },
   "ca_satellite_boulder": {
     "_expect": {
       "name": "Satellite Boulder",
@@ -108,5 +95,11 @@
   "_conflicts": {
     "ca_seitch_the": "Crag page puts it at 34.05293,-116.18672 (about 1 km west of input coordinates); same name and parent, written anyway: https://www.mountainproject.com/area/106058711/the-seitch",
     "ca_pygmy_pillars": "Crag page calls the pillars basalt while stored rock and the parent page say andesite; blurb names no rock: https://www.mountainproject.com/area/119242902/pygmy-pillars vs https://www.mountainproject.com/area/107040562/columns-of-the-giants"
-  }
+  },
+  "_skipped": [
+    {
+      "id": "ca_two_bolt_rock",
+      "reason": "access sweep: Towers of Uncertainty closed to public use seasonally (Mar-Jun), crag is in that group"
+    }
+  ]
 }

@@ -1,37 +1,65 @@
 {
- "ca_summit": {
-  "_expect": {"name": "Summit", "region": "California"},
-  "blurb": "Summit is a small sport crag on Cerro San Luis Obispo, the hill that overlooks the town of San Luis Obispo. The blocks sit on the north side of the mountain, roughly 200 feet downhill from the true top, and are reached by following the marked summit trail. There are five routes, all bolted, with one at 5.10, one at 5.11 and three at 5.12. Several of them can also be used as top-rope lines. Poison oak grows around the blocks. The base of the hill sits at about 1,300 feet, and the group of blocks can be seen from much of the town.",
-  "review": {"sources": ["https://www.mountainproject.com/area/110271451/summit", "https://mountainproject.com/area/110271448/cerro-san-luis-obispo"]}
- },
- "ca_split_rocks": {
-  "_expect": {"name": "Split Rocks", "region": "California"},
-  "blurb": "Split Rocks is a cluster of large boulders on the hillside of Mt Rubidoux above Riverside, within the Wild West area. The blocks once formed a single mass and now make slabs, walls and clean arêtes. Most lines are tall. There are five climbs: four boulder problems between V4 and V6, and one top-rope line at 5.11. The cluster lies below a metal bench on the southern access path, and you reach it by dropping down the ridge from that bench. Poison oak grows at the base of many climbs in the surrounding area.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106659756/split-rocks", "https://www.mountainproject.com/area/106659697/wild-west-area"]}
- },
- "ca_statue_lake": {
-  "_expect": {"name": "Statue Lake", "region": "California"},
-  "blurb": "Statue Lake is a small alpine lake in the Russian Wilderness of northwest California, at about 7,200 feet. Towers rise near the water, with boulders at the lake's entrance and slabs on the far side. There are five climbs: four trad lines, from 5.7 up to a 5.13 minus, with a pair at 5.10, plus one boulder problem at V2. The walls here are short, and the surrounding range has seen little climbing development.",
-  "review": {"sources": ["https://www.mountainproject.com/area/202027136/statue-lake", "https://www.mountainproject.com/area/202026781/russian-wilderness"]}
- },
- "ca_swimming_hole_wall": {
-  "_expect": {"name": "Swimming Hole Wall", "region": "California"},
-  "blurb": "Swimming Hole Wall is one of five sections of the Lost Eagle area on North Shuteye Ridge, in the western Sierra foothills off Highway 41 near Fresno Dome. It sits at about 6,400 feet beside a creek with a pool. There are five routes: three trad and two bolted lines. Grades run from an easy 5.6 gully through 5.8 and a pair of 5.10s to a 5.11 crack. The two sport lines are rated 5.10a and 5.10b. The route to the wall follows cairns from the creek.",
-  "review": {"sources": ["https://mountainproject.com/area/114575614/swimming-hole-wall", "https://www.mountainproject.com/area/110905161/lost-eagle"]}
- },
- "ca_sweet_relief": {
-  "_expect": {"name": "Sweet Relief", "region": "California"},
-  "blurb": "Sweet Relief is a single slab boulder in the Serengeti section of the Lion's Den bouldering zone, in the Menifee area of the Inland Empire. It sits at about 1,565 feet, slightly uphill from the neighbouring Cubana Boulder. There are five problems, one at each grade from V0 to V4, including an arete line at V2 on the left side of the boulder. The stone is dense and fine-grained, with a number of xenoliths in it, and the face is slabby.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112465578/sweet-relief", "https://www.mountainproject.com/area/116557828/serengeti", "https://www.mountainproject.com/route/112514818/relative-peace?print=1"]}
- },
- "_skipped": {
-  "ca_south_astro_dome_southwest_face": "No fetched page about this face: the parent South Astro Dome and Astro Domes pages list only East Face and Northeast Face for S Astro Dome (the Southwest Face found was North Astro Dome's, a different wall).",
-  "ca_south_shore_of_donner_lake_boulder": "Only the China Cove parent page names it; no page of its own found (searches and Donner Memorial State Park page give none), so no second page.",
-  "ca_south_wall_2": "No page found for a South Wall at a Hidden Valley near Lucerne Valley; the Hidden Valley pages are Joshua Tree and list no South Wall, and the South Wall page found is in Arizona."
- },
- "_conflicts": {
-  "ca_split_rocks": "Stored rock is granite; a fetched page (https://www.madboulder.org/mount-rubidoux) calls Mt Rubidoux quartz monzonite. Rock left unnamed in the blurb.",
-  "ca_sweet_relief": "Stored rock granodiorite; https://www.mountainproject.com/route/112514818/relative-peace says granite. Rock left unnamed.",
-  "ca_statue_lake": "Stored rock diorite; https://www.mountainproject.com/area/202026781/russian-wilderness says granite. Rock left unnamed."
- }
+  "ca_summit": {
+    "_expect": {
+      "name": "Summit",
+      "region": "California"
+    },
+    "blurb": "Summit is a small sport crag on Cerro San Luis Obispo, the hill that overlooks the town of San Luis Obispo. The blocks sit on the north side of the mountain, roughly 200 feet downhill from the true top, and are reached by following the marked summit trail. There are five routes, all bolted, with one at 5.10, one at 5.11 and three at 5.12. Several of them can also be used as top-rope lines. Poison oak grows around the blocks. The base of the hill sits at about 1,300 feet, and the group of blocks can be seen from much of the town.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110271451/summit",
+        "https://mountainproject.com/area/110271448/cerro-san-luis-obispo"
+      ]
+    }
+  },
+  "ca_split_rocks": {
+    "_expect": {
+      "name": "Split Rocks",
+      "region": "California"
+    },
+    "blurb": "Split Rocks is a cluster of large boulders on the hillside of Mt Rubidoux above Riverside, within the Wild West area. The blocks once formed a single mass and now make slabs, walls and clean arêtes. Most lines are tall. There are five climbs: four boulder problems between V4 and V6, and one top-rope line at 5.11. The cluster lies below a metal bench on the southern access path, and you reach it by dropping down the ridge from that bench. Poison oak grows at the base of many climbs in the surrounding area.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106659756/split-rocks",
+        "https://www.mountainproject.com/area/106659697/wild-west-area"
+      ]
+    }
+  },
+  "ca_statue_lake": {
+    "_expect": {
+      "name": "Statue Lake",
+      "region": "California"
+    },
+    "blurb": "Statue Lake is a small alpine lake in the Russian Wilderness of northwest California, at about 7,200 feet. Towers rise near the water, with boulders at the lake's entrance and slabs on the far side. There are five climbs: four trad lines, from 5.7 up to a 5.13 minus, with a pair at 5.10, plus one boulder problem at V2. The walls here are short, and the surrounding range has seen little climbing development.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202027136/statue-lake",
+        "https://www.mountainproject.com/area/202026781/russian-wilderness"
+      ]
+    }
+  },
+  "ca_swimming_hole_wall": {
+    "_expect": {
+      "name": "Swimming Hole Wall",
+      "region": "California"
+    },
+    "blurb": "Swimming Hole Wall is one of five sections of the Lost Eagle area on North Shuteye Ridge, in the western Sierra foothills off Highway 41 near Fresno Dome. It sits at about 6,400 feet beside a creek with a pool. There are five routes: three trad and two bolted lines. Grades run from an easy 5.6 gully through 5.8 and a pair of 5.10s to a 5.11 crack. The two sport lines are rated 5.10a and 5.10b. The route to the wall follows cairns from the creek.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/114575614/swimming-hole-wall",
+        "https://www.mountainproject.com/area/110905161/lost-eagle"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_south_astro_dome_southwest_face": "No fetched page about this face: the parent South Astro Dome and Astro Domes pages list only East Face and Northeast Face for S Astro Dome (the Southwest Face found was North Astro Dome's, a different wall).",
+    "ca_south_shore_of_donner_lake_boulder": "Only the China Cove parent page names it; no page of its own found (searches and Donner Memorial State Park page give none), so no second page.",
+    "ca_south_wall_2": "No page found for a South Wall at a Hidden Valley near Lucerne Valley; the Hidden Valley pages are Joshua Tree and list no South Wall, and the South Wall page found is in Arizona.",
+    "ca_sweet_relief": "access sweep: Private property"
+  },
+  "_conflicts": {
+    "ca_split_rocks": "Stored rock is granite; a fetched page (https://www.madboulder.org/mount-rubidoux) calls Mt Rubidoux quartz monzonite. Rock left unnamed in the blurb.",
+    "ca_sweet_relief": "Stored rock granodiorite; https://www.mountainproject.com/route/112514818/relative-peace says granite. Rock left unnamed.",
+    "ca_statue_lake": "Stored rock diorite; https://www.mountainproject.com/area/202026781/russian-wilderness says granite. Rock left unnamed."
+  }
 }

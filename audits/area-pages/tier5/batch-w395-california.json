@@ -78,22 +78,9 @@
       ]
     }
   },
-  "ca_burn_victim": {
-    "_expect": {
-      "name": "Burn Victim",
-      "region": "California"
-    },
-    "blurb": "Burn Victim is a small boulder pile on First Hill at El Cariso, a bouldering area of granite boulders in the Santa Ana Mountains, in the Los Angeles Basin, at roughly 3,100 feet. It has five problems from the easiest grade up to about V3, with most falling between V0 and V1. Several are short cracks, including a hand crack and an off-width on opposite sides of the same block. Pads are the protection.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/116562110/burn-victim",
-        "https://www.mountainproject.com/v/warm-up-crack/107764138",
-        "https://www.mountainproject.com/v/107964310"
-      ]
-    }
-  },
   "_skipped": {
-    "ca_blue_nubian_wall": "no fetched page is about the crag itself: no Mountain Project area page exists for it, and the only page naming it is an adventure-collective listing, which is not allowed"
+    "ca_blue_nubian_wall": "no fetched page is about the crag itself: no Mountain Project area page exists for it, and the only page naming it is an adventure-collective listing, which is not allowed",
+    "ca_burn_victim": "access sweep: El Cariso: access sensitive, private property, no established trail"
   },
   "_conflicts": {}
 }

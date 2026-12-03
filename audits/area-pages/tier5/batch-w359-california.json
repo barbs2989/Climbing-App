@@ -38,19 +38,6 @@
       ]
     }
   },
-  "ca_skyline_slab": {
-    "_expect": {
-      "name": "Skyline Slab",
-      "region": "California"
-    },
-    "blurb": "Skyline Slab is a clean, light-colored slab above Big Bear Lake in the San Bernardino Mountains, around 8,000 feet up and facing south. Six easy problems cover the face, none harder than V1. The slab is hidden until you reach it: from the road a short, level walk of about a minute leads to a neighbouring boulder, and the slab lies a little farther on, slightly downhill. It sits under the Snow Summit Boulders East group.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120574127/skyline-slab",
-        "https://www.mountainproject.com/route/120579836/pirates"
-      ]
-    }
-  },
   "ca_somewhere_n00b": {
     "_expect": {
       "name": "Somewhere n00b",
@@ -79,6 +66,7 @@
   },
   "_skipped": {
     "ca_still_water_area": "No fetched page about this crag itself; searches found only Columbia bouldering parent pages and Upper Arboretum, none naming Still-Water Area.",
-    "ca_gods_the": "own page thin and second page names it only as a landmark"
+    "ca_gods_the": "own page thin and second page names it only as a landmark",
+    "ca_skyline_slab": "access sweep: Radford Fire closure (2N10): no entry, even on foot"
   }
 }

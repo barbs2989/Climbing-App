@@ -51,19 +51,6 @@
       ]
     }
   },
-  "ca_north_lump": {
-    "_expect": {
-      "name": "North Lump",
-      "region": "California"
-    },
-    "blurb": "A small sport crag in Mount Diablo State Park in the East Bay, reached just beyond South Lump on the approach trail as part of the Wanna Get Away Crag. It has six bolted routes, four in the 5.10 range and two at 5.11. One route is a sixty-foot slab on the east face with a thin start and smeary sections, clipping glue-in bolts to a chain anchor. The elevation is around 1,850 feet; the face climbing is steady and technical rather than steep.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/111408381/north-lump",
-        "https://www.mountainproject.com/route/111950494/happy-hour"
-      ]
-    }
-  },
   "ca_northwest_face": {
     "_expect": {
       "name": "Northwest Face",
@@ -79,7 +66,8 @@
   },
   "_skipped": {
     "ca_north_dakota_dome": "Only one fetched page names this dome; the Comic Book Area parent page does not list it and the sibling South Dakota Dome page is not about this crag.",
-    "ca_old_perve_cove": "The only page found about it is an adventure-collective page, which is not allowed; no second page names the crag."
+    "ca_old_perve_cove": "The only page found about it is an adventure-collective page, which is not allowed; no second page names the crag.",
+    "ca_north_lump": "access sweep: Inside Wanna Get Away Crag, closed for peregrine nesting each Feb-Jul"
   },
   "_conflicts": {
     "ca_no_hope_boulder": "Stored rock is granodiorite, but https://www.mountainproject.com/area/108162038/hartley-springs describes Hartley Springs rock as volcanic tuff.",

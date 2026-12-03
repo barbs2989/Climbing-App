@@ -64,19 +64,6 @@
       ]
     }
   },
-  "ca_pomo_canyon": {
-    "_expect": {
-      "name": "Pomo Canyon",
-      "region": "California"
-    },
-    "blurb": "A small bouldering area in the creek bed within Sonoma Coast State Park, in the wine country north of the Bay Area. The boulders are schist, and there are five problems from V3 to V8. A cave sits just past the campgrounds, with several smaller boulders around it. The approach takes 10 to 15 minutes: leave the main trail south of the campgrounds and follow the creek up a steep hill. The creek setting means the rock can be damp.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/117601564/pomo-canyon",
-        "https://www.mountainproject.com/area/107131982/sonoma-coast-state-park"
-      ]
-    }
-  },
   "ca_ponderosa_boulder": {
     "_expect": {
       "name": "Ponderosa Boulder",
@@ -103,7 +90,9 @@
       ]
     }
   },
-  "_skipped": {},
+  "_skipped": {
+    "ca_pomo_canyon": "access sweep: Access unknown"
+  },
   "_conflicts": {
     "ca_unnamed_boulder_4": "Input lists 5 problems (VB-V1); the area page https://www.mountainproject.com/area/109964673/unnamed-boulder lists 2 (V-easy, V0). Coordinates match.",
     "ca_radial_rocks": "Input parent is Deep Center Crags; the page https://www.mountainproject.com/area/121654221/radial-rocks lists parents New Jack City / Pipeline Pass / Ordinance Crags. Coordinates match.",

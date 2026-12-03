@@ -90,19 +90,8 @@
       ]
     }
   },
-  "ca_aztec_creek": {
-    "_expect": {
-      "name": "Aztec Creek",
-      "region": "California"
-    },
-    "blurb": "A tiny urban bouldering spot in San Diego, tucked along Upper Alvarado Creek beside Alvarado Road at about 300 feet. The boulders stand only eight to ten feet tall, and the six problems are easy: two at VB, two at V0, then one each at V1 and V2. The rock can shed small chips and flakes.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/118342237/aztec-creek",
-        "https://www.mountainproject.com/area/111860940/south-san-diego-county"
-      ]
-    }
+  "_skipped": {
+    "ca_aztec_creek": "access sweep: SDSU property, trespass risk, keep a low profile"
   },
-  "_skipped": {},
   "_conflicts": {}
 }

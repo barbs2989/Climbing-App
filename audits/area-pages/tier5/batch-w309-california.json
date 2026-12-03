@@ -25,19 +25,6 @@
       ]
     }
   },
-  "ca_cave_rock_west_face": {
-    "_expect": {
-      "name": "Cave Rock - West Face",
-      "region": "California"
-    },
-    "blurb": "The west face of Cave Rock is a small formation in Queen Valley, Joshua Tree National Park, set between Sunlight Rock and Gravity Rock. It is a face of moderate cracks with seven routes, mostly trad plus a couple of top-rope lines. Grades start around 5.4 and go to about 5.10, with several in the easy range. Gear-protected crack climbing is the main event, and the lines are short.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/105900785/cave-rock-west-face",
-        "https://www.mountainproject.com/area/105900781/cave-rock"
-      ]
-    }
-  },
   "ca_roaches_boulder_the": {
     "_expect": {
       "name": "Roaches Boulder, The",
@@ -67,6 +54,7 @@
   "_skipped": {
     "ca_unknown_boulder_a": "No fetched page describes this boulder itself beyond a bare 7-problem listing; only the parent area page has content.",
     "ca_roadside_boulder_2": "Could not find a page about this Roadside Boulder itself; only general Buttermilk pages.",
-    "ca_upper_northeast_buttress": "Could not fetch a page for an 'Upper Northeast Buttress'; the nearby Northeast Buttress page is at a different coordinate (Suicide Rock), so location is not confirmed."
+    "ca_upper_northeast_buttress": "Could not fetch a page for an 'Upper Northeast Buttress'; the nearby Northeast Buttress page is at a different coordinate (Suicide Rock), so location is not confirmed.",
+    "ca_cave_rock_west_face": "access sweep: Towers of Uncertainty closed to public use seasonally (Mar-Jun), crag is in that group"
   }
 }
