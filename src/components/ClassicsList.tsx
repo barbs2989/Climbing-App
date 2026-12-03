@@ -66,7 +66,7 @@ export default function ClassicsList({ rows, total, withWall, dense, onOpen, C, 
             {dense
               ? <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>{marks}<div style={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: "anywhere" }}>{name}{sub ? <span style={{ fontSize: 11, color: C.textMuted, marginLeft: 8 }}>{sub}</span> : null}</div>{starEl}{grade}</div>
               : <>
-                <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>{marks}{name}{starEl}{grade}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>{marks}{name}{starEl}{grade}</div>
                 {sub ? <div style={{ fontSize: 11, color: C.textMuted, overflowWrap: "anywhere" }}>{sub}</div> : null}
               </>}
           </div>;

@@ -65,6 +65,6 @@ export default function Capped({children}: CappedProps){const outer=useRef<HTMLD
       <div ref={inner}>{children}</div>
       {shut?<div aria-hidden="true" style={{position:"absolute",left:0,right:0,bottom:0,height:72,background:"linear-gradient(to bottom, transparent, "+C.bg+")",pointerEvents:"none"}}/>:null}
     </div>
-    {tall?<button ref={btn} onClick={toggle} aria-expanded={open} style={{minHeight:44,display:"block",width:"100%",margin:"6px 0 14px",padding:"8px",background:"transparent",color:C.blue,border:"1px solid "+C.border,borderRadius:9,fontSize:13,fontWeight:700,cursor:"pointer"}}>{open?"Show less ":"Show more "}<Chevron inline open={open} size={14} color={C.blue}/></button>:null}
+    {tall?<button ref={btn} onClick={toggle} aria-expanded={open} style={{minHeight:44,display:"block",width:"100%",margin:"6px 0 14px",padding:"8px",background:"transparent",color:C.blue,border:"1px solid "+C.border,borderRadius:8,fontSize:13,fontWeight:700,cursor:"pointer"}}>{open?"Show less ":"Show more "}<Chevron inline open={open} size={14} color={C.blue}/></button>:null}
   </div>;
 }

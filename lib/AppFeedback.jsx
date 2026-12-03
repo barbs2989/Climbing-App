@@ -79,14 +79,14 @@ export function FeedbackForm({ uid }) {
   const copy = () => { try { navigator.clipboard.writeText(text).then(() => setMsg("Copied to your clipboard. "), () => setMsg("Couldn’t copy — your browser blocked clipboard access. ")); } catch (_e) { setMsg("Couldn’t copy — your browser blocked clipboard access. "); } };
   return <form onSubmit={(e) => { e.preventDefault(); send(); }} aria-label="Send feedback">
     <div style={{ fontSize: 13, color: C.textSub, marginBottom: 12, lineHeight: 1.5 }}>Found a bug or have an idea? It goes straight to the ClimbMatch team, and we read every one.</div>
-    <div role="radiogroup" aria-label="What is it about" style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
+    <div role="radiogroup" aria-label="What is it about" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {KINDS.map(([k, label]) => <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} style={{ minHeight: 40, padding: "8px 13px", borderRadius: 20, border: "1px solid " + (kind === k ? C.blue : C.border), background: kind === k ? C.blueBg : C.bg, color: kind === k ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{label}</button>)}
     </div>
     <label htmlFor="fb-text" style={lbl}>{kind === "bug" ? "What happened, and on which screen?" : kind === "idea" ? "What would make ClimbMatch better?" : "What’s on your mind?"}</label>
     <textarea id="fb-text" value={text} onChange={(e) => { setText(e.target.value); if (state !== "sending") setState("idle"); }} rows={5} maxLength={4000} style={{ ...field, resize: "vertical" }} />
     {uid ? null : <GuestEmail id="fb-email" email={email} setEmail={setEmail} />}
     <button type="submit" disabled={!ready} style={primary(ready)}>{state === "sending" ? "Sending…" : "Send feedback"}</button>
-    {state === "failed" && text.trim() ? <button type="button" onClick={copy} style={{ width: "100%", marginTop: 8, padding: 10, minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 11, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Copy my note</button> : null}
+    {state === "failed" && text.trim() ? <button type="button" onClick={copy} style={{ width: "100%", marginTop: 8, padding: 10, minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Copy my note</button> : null}
     <div role={state === "failed" ? "alert" : "status"} style={{ fontSize: 12.5, lineHeight: 1.5, marginTop: state === "sent" || state === "failed" || msg ? 9 : 0, color: state === "failed" ? C.red : C.green }}>
       {state === "sent" ? (uid ? "Sent — thank you. If we need to ask you something, we’ll write to the email on your account." : "Sent — thank you.") : state === "failed" ? msg + "Couldn’t send that — nothing was saved. Your note is still here; try again." : msg}
     </div>
@@ -111,7 +111,7 @@ export function RateForm({ uid, onFeedback }) {
     <div aria-hidden="true" style={{ fontSize: 30, color: "#e3b341", letterSpacing: 4 }}>{"★".repeat(stars)}</div>
     <div style={{ fontSize: 14, color: C.text, fontWeight: 700, marginTop: 8 }}>Thanks — your rating reached the ClimbMatch team.</div>
     {uid ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, lineHeight: 1.5 }}>Rate again any time; your newest rating replaces this one.</div> : null}
-    {onFeedback ? <button type="button" onClick={onFeedback} style={{ marginTop: 12, padding: "9px 14px", minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 11, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Tell us more in Feedback</button> : null}
+    {onFeedback ? <button type="button" onClick={onFeedback} style={{ marginTop: 12, padding: "8px 14px", minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Tell us more in Feedback</button> : null}
   </div>;
   return <form onSubmit={(e) => { e.preventDefault(); send(); }} aria-label="Rate ClimbMatch">
     {store ? <>
@@ -160,7 +160,7 @@ export function AppFeedbackQueue({ notify }) {
       : !data || !data.length ? <div style={{ fontSize: 12.5, color: C.textMuted, padding: "10px 2px" }}>No unread feedback.</div>
       : data.map((r) => {
         const mail = r.reply_to ? "mailto:" + encodeURIComponent(r.reply_to) + "?subject=" + encodeURIComponent("Your ClimbMatch feedback") : null;
-        return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "11px 12px" }}>
+        return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: 11.5, fontWeight: 800, color: C.blue, textTransform: "uppercase", letterSpacing: 0.3 }}>{KIND_LABEL[r.kind] || r.kind}{r.stars ? " · " + r.stars + "★" : ""}</span>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{r.from_guest ? "From a visitor (not signed in)" : "From " + (r.sender_name || "a climber")}</span>
@@ -168,9 +168,9 @@ export function AppFeedbackQueue({ notify }) {
           </div>
           {r.message ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.message}</div> : null}
           <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6 }}>{[r.platform, r.app_version ? "v" + r.app_version : null, r.reply_to ? "Reply to " + r.reply_to : "No address to reply to"].filter(Boolean).join(" · ")}</div>
-          <div style={{ display: "flex", gap: 7, marginTop: 9, flexWrap: "wrap" }}>
-            {mail ? <a href={safeHref(mail)} style={{ padding: "7px 11px", borderRadius: 9, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
-            <button disabled={busy === r.id} onClick={() => done(r)} style={{ padding: "7px 11px", borderRadius: 9, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as read"}</button>
+          <div style={{ display: "flex", gap: 8, marginTop: 9, flexWrap: "wrap" }}>
+            {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
+            <button disabled={busy === r.id} onClick={() => done(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as read"}</button>
           </div>
         </div>;
       })}

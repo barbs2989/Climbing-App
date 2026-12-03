@@ -35,7 +35,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   A **conditions-only report** has *View report* beside *Edit report* (`onViewCond`; the opened report carries `_condIdx`, an index into `condReports`, never `_idx`, which App matches against `logs`).
   The **website table** sits in a sideways-scrolling pane and is sized to fit the 669px column (5px cell padding, stars as *4 ★*, a two-word style wraps); where the column is narrower (windows 1280 to about 1390px wide, `useNarrowColumn` in `lib/wideLayout.js`: 561px at 1280) the Discipline column is dropped and the discipline shows as its icon beside the grade, as on the cards, so all seven columns fit; the pane still scrolls rather than clips if a long name pushes it wider. A partner tagged on a log answers it in Notifications, not here (`LogTagRow`, `lib/LogTagConfirmations.jsx`; see Home below).
   - **Climbed with** offers your friends and everyone confirmed on a crew with you, past crews included (`logCrewMates` in App), as chips, each named through `pubName` (the @handle when they hide their real name, never "Climber"). The search box matches those people first, by the name or @handle the chip shows (`localHits`), then the rest of ClimbMatch (`useProfileSearch`: @handle, or real name only where shown). Enter on a name that is exactly one of your people tags them instead of adding a plain typed name.
-- **Quick log** (`QuickLog`, `src/components/QuickLog.tsx`; App state `quickLogFor`): the short way to log — style/outcome (no default, so nothing claims an onsight by accident), date, optional rating. The route page's header and the area page's header each have ONE *Log* button (owner 2026-11-25) that asks *Quick log* or *Full log* (a `CommentMenu` sheet); on the route page it calls `onLog(route,"quick")` or `onLog(route)`, and on an area page it opens `LogRoutePicker` AT that area (`start`, App state `logPickCtx` holding the area and the choice) and the picked climb goes to Quick log or to `LogAscent`. A crew card also opens it for sport/trad/bouldering crews (`openCrewLog`). It saves a normal `climb_logs` row through `syncLogToDb`; *Add more details* opens `LogAscent` pre-filled with what was picked, and the log can be filled in later from Completed.
+- **Quick log** (`QuickLog`, `src/components/QuickLog.tsx`; App state `quickLogFor`): the short way to log — style/outcome (no default, so nothing claims an onsight by accident), date, optional rating. The route page's header and the area page's header each have ONE *Log* button (owner 2026-11-25) that asks *Quick log* or *Full log* (a `CommentMenu` sheet); on the route page it calls `onLog(route,"quick")` or `onLog(route)`, and on an area page it opens `LogRoutePicker` AT that area (`start`, App state `logPickCtx` holding the area and the choice) and the picked climb goes to Quick log or to `LogAscent`. A crew card also opens it for sport/trad/bouldering crews (`openCrewLog`). It saves a normal `climb_logs` row through `syncLogToDb`, with `visibilityFromSetting` as the full form has, so the 0272 insert trigger applies your STORED trip-report setting rather than this device's copy (which reads Everyone until the profile loads; fixed 2026-12-02); *Add more details* opens `LogAscent` pre-filled with what was picked, and the log can be filled in later from Completed.
   `TripReport` shows ONLY what the reporter entered, in the form's own seven sections and order (The climb, Getting there, On the route,
   Hazards, The descent, The write-up, Climbed with — plus the recorded track); a section with nothing in it is not drawn, and no
   route fact (grade, gain, distance, the route's GPS line) stands in for the reporter's. The reporter's own track is read
@@ -97,7 +97,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   off (`research-data/list-pages-2026-11-26/bulgers-reconciled.json`). `audit:list-pages` measures whether each list climb's route
   page is full.
   `Challenges` (`src/components/Challenges.tsx`) has three parts: personal challenges, curated lists, badges.
-  On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.card` / `C.surface` row by row (owner, 2026-12-02).
+  On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.surface` / `C.rowAlt` row by row (owner, 2026-12-02; `rowAlt` added so the two shades are 1.3:1 apart — `card`/`surface` were 1.07:1, too faint to see). Each row carries `data-list-row`, which `check:challenge-rows` finds it by.
   **Personal challenges count THIS CALENDAR YEAR** (owner 2026-11-23: *Your challenges · 2026*, starting again on January 1; the
   badges count all time). Every count comes from ONE helper, `challengeStats(logs, routeById, {year})` over `challengeKeys(log, route)`
   in core, which `useBadges` also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier.
@@ -113,7 +113,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   saved (`setLogs`; the logged route's row arrives through `useRoutesByIds`), and nothing is stored. Another climber's profile sheet
   (`FullProfile`) renders the same component with their logs (`__theirLogs`, read by `useClimberReports`, so only what their trip-report
   visibility lets you read) and `self={false}`: *Their challenges* shows the log-derived rows, never the vouch or log-conditions rows, which are only
-  drawn where the caller passed them, nor the partners row (`resumeLogs` carries no partners). `pitchesClimbed` counts a log's route
+  drawn where the caller passed them, nor the partners row (`resumeLogs` carries no partners). Which of another climber's rows count as climbs is `isScoutRow` (`lib/tripReportRow.js`), the same rule as your own: a *Conditions* tick, or no tick AND no stars, is a report; a starless Summit is a climb (it used to test `stars!=null` and dropped it from their profile and résumé, fixed 2026-12-02). `pitchesClimbed` counts a log's route
   pitches, so a 5-pitch route finished counts 5, each lap again; Attempt/Turned around/Project add 0, a route with no count is 1 pitch
   only on a roped crag discipline, an unresolved route adds 0. **Pitches climbed on a climb not finished** (0500,
   `climb_logs.pitches_climbed`, owner 2026-11-23): `LogAscent` asks *PITCHES CLIMBED* on an Attempt, Turned around, Fell or Hung log of
@@ -256,6 +256,18 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     window has a day of slack each side (local date vs UTC). Both alerts obey Settings › Notifications › *Crew
     updates*; *Who showed up* goes once you have filed (or there is nobody to mark), and *A crewmate marked you* stays
     until you have said *I was there*, a note included. A crewmate's chips wait while their answer saves.
+  - **The day everyone ticks is STORED (0560, found 2026-12-02).** Every read above starts from `crews.agreed_date`, but
+    it was written only by *Pick this day* (offered only when two or more days agree) or *Lock this day anyway*. A
+    crew that all ticked ONE day read *Locked in* on its card (`agreedDate`) with no day in the database, so its
+    reports were refused (*this crew has no agreed day*), departures went unrecorded and *Who showed up?* never came.
+    Now the database keeps the stored day equal to the card's: `crew_settled_day` is `agreedDate` in SQL (a day the
+    organizer picked wins while everyone can still make it; else the one agreed day; several: the crew's order, 0483,
+    ties to the earliest; none: no day), run by triggers on `crew_day_acks`, `crew_members` and the crew's own days.
+    `crews.date_auto` marks a day the database SETTLED, which a change in anyone's order still moves; *Pick this day*
+    writes `date_auto = false` and its button reads *Pick this day* on a settled day so the organizer can still make it
+    theirs. It never touches a day locked anyway, or a stored day that has COME (the crew's own date, 0527), and a day
+    written by hand stands until the ticks change. The three crews already agreed with no stored day were filled in
+    (one trip of 2026-11-18, whose reports opened). `check:crew-trip-day` compares the two after every write.
   - It replaced a Trip recap sheet of Showed / No-show buttons that wrote nothing (`relLedger`, a device-only "honored" ratio
     seeded at 23 of 24, and an unread `ME.reliability`).
 - **Crew safety check** (`SafetyTab`, 0314): the pre-climb questionnaire and "mark me safety-ready" are stored per crew for real crews (`saveCrewSafetyAnswers`, `markCrewSafetyReady`) in `crew_safety_answers`, readable by their owner alone. The crew's Team Alignment comes from `crew_alignment()` (`useCrewAlignment` → `alignmentFromServer`): counts per risk level and per flag, never anyone's answers, as the questionnaire promises. Flags are anonymous on every path (`alignmentFromCounts`). The crew card's per-member "reviewed the safety plan" mark reads `crew_ready_ids()` (`useCrewReadyIds`). Example crews keep the local path.
