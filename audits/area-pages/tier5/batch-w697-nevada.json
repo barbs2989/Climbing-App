@@ -1,0 +1,40 @@
+{
+ "nv_voyage_boulder": {
+  "_expect": {"name": "Voyage Boulder", "region": "Nevada"},
+  "blurb": "Voyage Boulder is a sandstone bouldering spot in Gateway Canyon at Red Rocks. It has eight problems, from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120321083/voyage-boulder", "https://www.mountainproject.com/area/120183669/south-seas-bouldering"]}
+ },
+ "nv_rock_n_roll_boulders": {
+  "_expect": {"name": "Rock-n-Roll Boulders", "region": "Nevada"},
+  "blurb": "Rock-n-Roll Boulders is a bouldering spot near Henderson in southern Nevada. It has eight problems, from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125590614/rock-n-roll-boulders", "https://www.mountainproject.com/area/125590582/rattlesnake-boulders", "https://www.mountainproject.com/area/113373969/henderson-crags"]}
+ },
+ "nv_pier_42_far_left": {
+  "_expect": {"name": "Pier 42 Far Left", "region": "Nevada"},
+  "blurb": "Pier 42 Far Left is a crag at Red Rocks, near Las Vegas. It has eight roped routes, from 5.5 to 5.7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201441850/pier-42-far-left", "https://www.mountainproject.com/area/201441822/pier-42"]}
+ },
+ "nv_front_wall": {
+  "_expect": {"name": "Front Wall", "region": "Nevada"},
+  "blurb": "Front Wall is a crag at La Madre in southern Nevada. It has eight roped routes, from 5.8 to 5.12, and the walk in takes about five minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202926772/front-wall", "https://www.mountainproject.com/area/202926733/btown"]}
+ },
+ "nv_first_creek_peak_area": {
+  "_expect": {"name": "First Creek Peak Area", "region": "Nevada"},
+  "blurb": "First Creek Peak Area is a sandstone bouldering spot in First Creek Canyon at Red Rocks. It has eight problems, from VB to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122982624/first-creek-peak-area", "https://www.mountainproject.com/area/122982609/first-creek-canyon-boulders"]}
+ },
+ "nv_battle_wall": {
+  "_expect": {"name": "Battle Wall", "region": "Nevada"},
+  "blurb": "Battle Wall is a crag in the Calico Hills at Red Rocks. It has eight roped routes, from 5.7 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126001017/battle-wall", "https://www.mountainproject.com/area/105731980/second-pullout-calico-ii"]}
+ },
+ "nv_upper_case": {
+  "_expect": {"name": "Upper Case", "region": "Nevada"},
+  "blurb": "Upper Case is a crag at Red Rocks, near Las Vegas. Its roped routes go up to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127257364/upper-case", "https://www.mountainproject.com/area/105731968/willow-spring"]}
+ },
+ "_skipped": {
+  "nv_the_castaways": "its own page says access is difficult because a housing development sits between the boulders and town and the dirt-road options are dwindling (limited access)"
+ }
+}
