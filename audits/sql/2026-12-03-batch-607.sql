@@ -1,0 +1,15 @@
+-- wa_mount_rainier_curtis_ridge: high_point_ft is stored as 13800 (the top of the
+-- technical ridge, not the true summit), which directly contradicts this same row's
+-- own waypoints array -- its final waypoint, "Columbia Crest," lists elev/elevFt =
+-- 14406 and describes continuing "up the upper Emmons-Winthrop slopes to the crater
+-- rim and Columbia Crest" past the 13,800 ft point. 14406 also matches
+-- areas.elevation_ft for Mount Rainier and every other summit-reaching route on this
+-- peak (Disappointment Cleaver, Fuhrer Thumb, Ingraham Direct, Kautz Headwall,
+-- Nisqually Icefall, Tahoma Glacier all currently store 14406 or 14410 for the true
+-- summit, never 13800).
+--
+-- This exact defect was already identified and fixed once before (see
+-- audits/sql/2026-10-23-batch-433.sql), and a later audit pass (batch 524,
+-- 2026-11-12) confirmed the row read 14406 at that time. The live row has since
+-- reverted to the pre-fix value of 13800 -- re-applying the same correction.
+UPDATE routes SET high_point_ft = 14406 WHERE id = 'wa_mount_rainier_curtis_ridge';
