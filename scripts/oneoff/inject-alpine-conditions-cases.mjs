@@ -68,7 +68,7 @@ const CASES = [
     expect: "fail", expectText: "only a FLOOR gives NO start" },
   /* The ice/mixed kinds moved to lib/iceKind.js (2026-12-02), which condKind and the route page's layout both read. */
   { name: "4. roadside waterfall ice is read as alpine ice", file: ICEKIND,
-    find: "if (d === \"ice\") return (/\\bAI\\s*\\d/i.test(g) || snowInGrade || onPeak(route) || mountainIce) ? \"alpineice\" : \"waterfall\";", repl: "if (d === \"ice\") return \"alpineice\";",
+    find: "if (d === \"ice\") return (/\\bAI\\s*\\d/i.test(g) || snowInGrade || onPeak(route) || mountainIce || long) ? \"alpineice\" : \"waterfall\";", repl: "if (d === \"ice\") return \"alpineice\";",
     expect: "fail", expectText: "roadside WI4 on a crag is WATERFALL ice" },
   { name: "5. the thunder deadline ignores noon", file: LOGIC,
     find: "const noon = noonOf(fc, day), off = Math.min(noon, thunder.at);", repl: "const noon = noonOf(fc, day), off = thunder.at;",
