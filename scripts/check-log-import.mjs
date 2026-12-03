@@ -103,5 +103,19 @@ eq(judge("outer  space", parts, [osw]).route?.id, "a", "case and spacing do not 
 eq(judge("Inner Space", parts, [osw, osc, near]).status, "none", "a different name is not found");
 eq(judge("Outer Space", [], [osw]).status, "matched", "one route of that name and no place given: found");
 
+// 7. The catalog lookup's select is a string PostgREST parses at request time: an unbalanced
+// embed there (7 opening, 6 closing, the first build) fails EVERY lookup with a 400, and every
+// row of every import then reads "Couldn't be checked". No type-check or lint can see it.
+{
+  const db = fs.readFileSync(path.join(ROOT, "lib/db-logs.js"), "utf8");
+  const sel = /const IMPORT_CAND_SEL = "([^"]+)"/.exec(db);
+  if (!sel) fail("IMPORT_CAND_SEL not found in lib/db-logs.js — the select check would be vacuous");
+  else {
+    let depth = 0, bad = false;
+    for (const ch of sel[1]) { if (ch === "(") depth++; else if (ch === ")") { depth--; if (depth < 0) bad = true; } }
+    bad || depth !== 0 ? fail("IMPORT_CAND_SEL's parentheses do not balance (depth " + depth + ") — PostgREST refuses every lookup") : ok("IMPORT_CAND_SEL's embeds balance");
+  }
+}
+
 console.log(failures ? `\ncheck:log-import FAILED — ${failures} finding(s).` : "\ncheck:log-import passed.");
 process.exit(failures ? 1 : 0);

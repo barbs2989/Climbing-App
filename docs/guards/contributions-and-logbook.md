@@ -714,3 +714,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   and `proseHasMarkup` against seven sentences; 7 injection cases. **What it cannot see:** a NEW
   reader of these columns elsewhere (the printed route sheet, `lib/routeSheet.js`, reads them through
   its own escaped `para`); grep `route.overview`, `route.approach`, `descentBeta(` when adding one.
+
+
+**The lookup select (added 2026-12-02, audit).** Section 7 counts the parentheses of `IMPORT_CAND_SEL`. The first build shipped 7 opening and 6 closing: PostgREST answered every lookup with 400 PGRST100, so every row of every import would have read "Couldn't be checked". Type-check, lint and all of CI passed it; only a live read found it. Injection: drop the last `)` of the string and the check fails at depth 1.
