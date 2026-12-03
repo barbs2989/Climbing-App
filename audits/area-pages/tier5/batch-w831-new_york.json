@@ -1,0 +1,64 @@
+{
+ "ny_2_main_face": {
+  "_expect": {
+   "name": "Main Face",
+   "region": "New York"
+  },
+  "blurb": "Main Face is a crag near Johnsburg. It has five roped routes graded from 5.6 to 5.8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107920213",
+    "https://www.mountainproject.com/area/107920204",
+    "https://www.mountainproject.com/area/106172924"
+   ]
+  }
+ },
+ "ny_under_the_measles_wall": {
+  "_expect": {
+   "name": "Under the Measles Wall",
+   "region": "New York"
+  },
+  "blurb": "Under the Measles Wall is a crag near Johnsburg. It has five roped routes graded from 5.0 to 5.2.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106729000",
+    "https://www.mountainproject.com/area/106594262",
+    "https://www.mountainproject.com/area/106172924"
+   ]
+  }
+ },
+ "ny_rick_ross_boulder": {
+  "_expect": {
+   "name": "Rick Ross Boulder",
+   "region": "New York"
+  },
+  "blurb": "Rick Ross Boulder is a bouldering spot near Pierrepont. It has five problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114539968",
+    "https://www.mountainproject.com/area/114539527",
+    "https://www.mountainproject.com/area/111962674"
+   ]
+  }
+ },
+ "ny_shippee_s_slab": {
+  "_expect": {
+   "name": "Shippee’s Slab",
+   "region": "New York"
+  },
+  "blurb": "Shippee’s Slab is a bouldering spot near Pierrepont. Its problems are graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114539530",
+    "https://www.mountainproject.com/area/114539527",
+    "https://www.mountainproject.com/area/111962674"
+   ]
+  }
+ },
+ "_skipped": {
+  "ny_6_the_ear": "under Powerlinez (waiver/permit/registration)",
+  "ny_7_army_rampart": "under Powerlinez (waiver/permit/registration)",
+  "ny_pete_s_prow": "under Powerlinez (waiver/permit/registration)",
+  "ny_strategic_air_command": "under Powerlinez (waiver/permit/registration)"
+ }
+}
