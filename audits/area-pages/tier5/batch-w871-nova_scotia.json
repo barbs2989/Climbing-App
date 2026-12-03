@@ -1,0 +1,72 @@
+{
+  "ns_hayes_wall": {
+    "_expect": {
+      "name": "Hayes Wall",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Hayes Wall is a crag near Stillwater. Its roped routes are graded from 5.6 to 5.11. The walk-in takes about fifteen minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202610819/hayes-wall-8-phase-1",
+        "https://www.mountainproject.com/area/202610700/legacy-walls"
+      ]
+    }
+  },
+  "ns_barrett_wall": {
+    "_expect": {
+      "name": "Barrett Wall",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Barrett Wall is a crag near Stillwater. It has seven roped routes graded from 5.5 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202610745/barrett-wall-1-phase-1",
+        "https://www.mountainproject.com/area/202610700/legacy-walls"
+      ]
+    }
+  },
+  "ns_punshon_wall": {
+    "_expect": {
+      "name": "Punshon Wall",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Punshon Wall is a crag near Stillwater. It has six roped routes graded from 5.6 to 5.10. The walk-in takes about twenty minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202610848/punshon-wall-10-phase-1",
+        "https://www.mountainproject.com/area/202610700/legacy-walls"
+      ]
+    }
+  },
+  "ns_poly_s_cove": {
+    "_expect": {
+      "name": "Poly's Cove",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Poly's Cove is a bouldering spot near Peggy's Cove. It has seven problems graded from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203555839/polys-cove",
+        "https://www.mountainproject.com/area/105894393/nova-scotia"
+      ]
+    }
+  },
+  "ns_cape_split": {
+    "_expect": {
+      "name": "Cape Split",
+      "region": "Nova Scotia"
+    },
+    "blurb": "Cape Split is a crag near Scots Bay. Its ice routes are graded from WI3 to WI6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120256811/cape-split",
+        "https://www.mountainproject.com/area/105894393/nova-scotia"
+      ]
+    }
+  },
+  "_skipped": {
+    "ns_big_bald_brook_to_carey_brook": "page is a stretch of remote coastline within a park reached by snowmobile/kayak, Mi'kmaq-language route names and cultural-significance note; no town to place it",
+    "ns_3a_nate_s_nook": "parent Mainface page: access granted only to Climb Nova Scotia members, landowner may ask to see card (landowner-dependent access)",
+    "ns_6_flanking_tower": "list mixes top-rope WI3 ice routes with roped rock routes"
+  }
+}
