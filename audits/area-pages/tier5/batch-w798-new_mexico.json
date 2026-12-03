@@ -1,0 +1,32 @@
+{
+ "nm_upper_simms": {
+  "_expect": {"name": "Upper Simms", "region": "New Mexico"},
+  "blurb": "Upper Simms is a north-facing granite bouldering spot near Albuquerque. It has six problems graded from V0 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106568115/upper-simms", "https://www.mountainproject.com/area/106568045/simms-park-elena-gallegos-picnic-area"]}
+ },
+ "nm_the_45": {
+  "_expect": {"name": "The 45", "region": "New Mexico"},
+  "blurb": "The 45 is a bouldering spot near Vallecitos. It has six problems graded from V1 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124949691/the-45", "https://www.mountainproject.com/area/124949655/north-outcrop"]}
+ },
+ "nm_vista_del_sol": {
+  "_expect": {"name": "Vista del Sol", "region": "New Mexico"},
+  "blurb": "Vista del Sol is a south-facing crag near Las Cruces. It has six roped routes graded from 5.8 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116149280/vista-del-sol", "https://www.mountainproject.com/area/105800591/dona-ana-mountains"]}
+ },
+ "nm_ultimate_boulder": {
+  "_expect": {"name": "Ultimate Boulder", "region": "New Mexico"},
+  "blurb": "Ultimate Boulder is a bouldering spot near Socorro. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107116646/ultimate-boulder", "https://www.mountainproject.com/area/107116187/waterfall-area-bouldering"]}
+ },
+ "nm_wine_wall": {
+  "_expect": {"name": "Wine Wall", "region": "New Mexico"},
+  "blurb": "Wine Wall is a crag near Socorro. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107065588/wine-wall", "https://www.mountainproject.com/area/105791881/northern-box-areas"]}
+ },
+ "_skipped": {
+  "nm_boulder_a": "under First Step, under Manitoba/Montgomery Trailhead (skip list)",
+  "nm_the_cluster": "under Upper Deck, under The Pond (skip list)",
+  "nm_the_gateway_wall": "Snow Play Area is reached via NM 536 (Crest Road); skipped under the Crest Road rule"
+}
+}
