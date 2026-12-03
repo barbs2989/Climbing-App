@@ -1,0 +1,111 @@
+{
+  "nv_thanksgiving_wall": {
+    "_expect": {
+      "name": "Thanksgiving Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Thanksgiving Wall is a crag near Ely, in eastern Nevada. It has seven roped routes, graded from 5.5 to 5.8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201171824/thanksgiving-wall",
+        "https://www.mountainproject.com/area/201171821/turkey-rock-and-thanksgiving-wall"
+      ]
+    }
+  },
+  "nv_b_red_book_point": {
+    "_expect": {
+      "name": "Red Book Point",
+      "region": "Nevada"
+    },
+    "blurb": "Red Book Point is a sandstone peak at Red Rocks, near Las Vegas. It has seven routes, graded from Class 4 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112487882/red-book-point",
+        "https://www.mountainproject.com/area/112487877/calico-peaks"
+      ]
+    }
+  },
+  "nv_c_calico_peak": {
+    "_expect": {
+      "name": "Calico Peak",
+      "region": "Nevada"
+    },
+    "blurb": "Calico Peak is a peak at Red Rocks, near Las Vegas. It has seven routes, graded from Class 4 to 5.8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113065116/calico-peak",
+        "https://www.mountainproject.com/area/112487877/calico-peaks"
+      ]
+    }
+  },
+  "nv_graduate_cliff": {
+    "_expect": {
+      "name": "Graduate Cliff",
+      "region": "Nevada"
+    },
+    "blurb": "Graduate Cliff is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732171/graduate-cliff",
+        "https://www.mountainproject.com/area/105731968/willow-spring"
+      ]
+    }
+  },
+  "nv_jewel_boulder": {
+    "_expect": {
+      "name": "Jewel Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Jewel Boulder is a bouldering spot in Evans Canyon, near Reno. It has seven problems, graded from VB to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118689446/jewel-boulder",
+        "https://www.mountainproject.com/area/118689308/evans-canyon"
+      ]
+    }
+  },
+  "nv_jet_stream_wall": {
+    "_expect": {
+      "name": "Jet Stream Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Jet Stream Wall is a sandstone crag at Red Rocks, near Las Vegas. It has seven roped routes, graded from 5.11 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732215/jet-stream-wall",
+        "https://www.mountainproject.com/area/105731962/pine-creek-canyon"
+      ]
+    }
+  },
+  "nv_lower_formation": {
+    "_expect": {
+      "name": "Lower Formation",
+      "region": "Nevada"
+    },
+    "blurb": "Lower Formation is a south-facing crag at Lone Mountain, in western Nevada. It has seven roped routes, graded from 5.5 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110245160/lower-formation",
+        "https://www.mountainproject.com/area/110236336/lone-mountain"
+      ]
+    }
+  },
+  "nv_arborist": {
+    "_expect": {
+      "name": "Arborist",
+      "region": "Nevada"
+    },
+    "blurb": "Arborist is a bouldering spot in northwestern Nevada. It has seven problems, graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122868779/arborist",
+        "https://www.mountainproject.com/area/122828031/sheldon-national-wildlife-refuge"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "nv_thanksgiving_wall": "stored rock sandstone, page says limestone: https://www.mountainproject.com/area/201171824/thanksgiving-wall",
+    "nv_arborist": "stored rock rhyolite, parent page says granite: https://www.mountainproject.com/area/122828031/sheldon-national-wildlife-refuge"
+  }
+}
