@@ -17,6 +17,8 @@ import { headerValue } from "../../lib/headerValue.js";
 import ClassicsList from "./ClassicsList.tsx";
 import SavedHereList from "./SavedHereList.tsx";
 import { BTN_LG, CHIP, BTN } from "../../lib/buttonStyles.js";
+import { FONT_MONO } from "../../lib/fonts.js";
+import { TYPE } from "../../lib/scale.js";
 import Chevron from "./Chevron.tsx";
 import AreaGettingThere from "./AreaGettingThere.tsx";
 import PartnersHereCard from "./PartnersHereCard.tsx";
@@ -445,7 +447,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           on the left, Save area, Area tree and Fire map on the right. SAVE lives in the foot row, left of Area tree
           (owner, 2026-11-25: "move save area to the left of area tree. That would give us more space for the area
           name"): the title row is the name alone, full width, so a long name wraps less. */}
-      <ScreenHero C={C} title={area.name}>
+      <ScreenHero C={C} title={area.name} bleed={!wide}>
         {headerNav ? <div style={{ marginTop: 6 }}>{headerNav.path}</div> : null}
         <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
@@ -456,7 +458,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           {/* A jump from the Route finder's wall heading hands over { id, name } and hydrates the full row first; when
               that read FAILS the narrow row arrives with no route_count, and this line threw ("This section hit a bug",
               2026-11-26). An unknown count is left out, never printed as 0. */}
-          <span style={{ color: C.text, fontWeight: 800 }}>{[children && children.length ? children.length + " " + noun : "", typeof area.route_count === "number" ? area.route_count.toLocaleString() + " climb" + (area.route_count !== 1 ? "s" : "") : ""].filter(Boolean).join(" · ")}</span>
+          {/* The counts read as one figure in the mono face, the total first in the brand colour (2026-12-02 restyle): "49,196 climbs in 23 areas". It was "23 areas · 49,196 climbs" in bold body text. */}
+          <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.text }}>{typeof area.route_count === "number" ? <><span style={{ color: C.brand, fontWeight: 600 }}>{area.route_count.toLocaleString()}</span>{" climb" + (area.route_count !== 1 ? "s" : "")}</> : null}{children && children.length ? (typeof area.route_count === "number" ? " in " : "") + children.length + " " + noun : null}</span>
           {metaParts.length ? " · " + metaParts.join(" · ") : null}
         </div>
         {parentPeak ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 3 }}>{"Parent peak — " + parentPeak}</div> : null}

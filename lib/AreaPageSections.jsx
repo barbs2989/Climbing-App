@@ -16,7 +16,6 @@ import { AREA_EDIT_FIELDS, MONTH_ABBR, monthsLabel, myPendingAreaEdits } from ".
 import { DISC_COLORS } from "./disciplines";
 import { DISC_LABELS as DL, DISC_SHORT as DS } from "./discLabels";
 import { EditIconButton } from "./areaChrome";
-import { CHIP } from "./buttonStyles.js";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 import Chevron from "../src/components/Chevron.tsx";
@@ -278,8 +277,10 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
   const last = full.length - 1, showLabel = i => i === last || (i % every === 0 && !(every > 1 && last % every !== 0 && i === last - 1));
   const desc = full.filter(c => c.n).map(c => label(c) + ": " + c.n).join(", ");
   const named = discs.some(k => k);
-  const chip = on => ({ ...CHIP, flexShrink: 0, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub });
-  const chipRow = { display: "flex", gap: 6, overflowX: "auto", paddingBottom: 3, marginBottom: 8 };
+  // UNDERLINED TEXT, NOT OUTLINED PILLS (owner, 2026-12-02 restyle): the picked one is the text colour over an orange rule, the
+  // look of the Climbs list's sort control. Still buttons that say aria-pressed, still one scrolling row.
+  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 40, padding: "8px 2px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  const chipRow = { display: "flex", gap: 16, overflowX: "auto", marginBottom: 8, borderBottom: "1px solid " + C.borderLight };
   return <div style={bare ? null : standalone ? card(C) : { marginTop: 12, paddingTop: 10, borderTop: "1px solid " + C.border }}>
     <div style={{ ...headRow, marginBottom: 6 }}><Head C={C}>Grade spread</Head>{scales.length > 1 ? null : <span style={{ fontSize: 11.5, color: C.textMuted }}>{SYS_NAME[sys] || sys}</span>}</div>
     {named ? <div role="group" aria-label="Grade spread discipline" className="cm-hscroll" style={chipRow}>
