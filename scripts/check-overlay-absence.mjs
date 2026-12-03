@@ -232,6 +232,7 @@ const CHECKED = {
   eventForm: '"No climbs on this list yet." (SharedListView) sits after its `(!given&&q.isError)` branch ("Couldn’t load this list…") and the missing-list branch, so a failed read cannot reach it; ListsManager\'s empty copy sits after its error branch ("Couldn’t load your objectives…")',
   areaTreeOpen: "AreaTree is gated on `selArea`, which is written only on the SEED catalog path — dead in production (VITE_USE_DB=true renders DbAreaBrowser)",
   logPickOpen: "LogRoutePicker filters the seed ROUTES/MOUNTAINS module constants; no DB read to fail",
+  logImportOpen: "LogImportSheet: \"no climbs\" describes the UPLOADED FILE, not a read; \"No climb by this name\" is set only when findImportCandidates RETURNED (a thrown lookup is status error, \"Couldn’t be checked\"); and LogbookTab disables Import climbs while logsUnavailable, so the repeat check never runs on an empty logbook that failed to load",
   eventInvite: "renders FullProfile; its vouches/objectives come from `climber.vouches` and `climber.objectiveIds`, which a DB-derived profile NEVER carries — empty always, not because of an outage",
   /* The Help FAQ answers "Can I see other people's recorded GPX tracks?" and has to say that
      almost none exist -- `communityTracks` is a SEED-ONLY field and `routes` has no track column

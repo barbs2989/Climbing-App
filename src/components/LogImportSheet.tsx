@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, catOf, tickTypesFor, shortDate } from "../../ClimbMatchCore.jsx";
+import { C, catOf, tickTypesFor, shortDate, localYmd } from "../../ClimbMatchCore.jsx";
 import { knotHead } from "../../lib/accents.js";
 import { SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
@@ -36,7 +36,10 @@ export interface LogImportSheetProps {
 
 const COLS: ReadonlyArray<[string, string]> = [["route", "Climb name"], ["date", "Date"], ["place", "Where"], ["place2", "Where, more detail"], ["style", "Style"], ["leadStyle", "Lead style"], ["notes", "Notes"]];
 const placeLine = (c: ImportCand) => [...c.chain, c.state].filter(Boolean).join(" › ");
-const today = () => new Date().toISOString().slice(0, 10);
+// The climber's own calendar day: UTC is already tomorrow for an American evening and still
+// yesterday for an Asian morning, which would turn a climb done today into "dated in the future".
+const today = () => localYmd();
+const logKey = (routeId: unknown, date: unknown) => String(routeId) + "|" + String(date || "");
 
 export default function LogImportSheet({ uid, logs, onClose, onImported, showToast }: LogImportSheetProps) {
   const [step, setStep] = useState<"pick" | "matching" | "review" | "saving" | "done">("pick");
@@ -68,9 +71,9 @@ export default function LogImportSheet({ uid, logs, onClose, onImported, showToa
 
   const cell = (r: string[], k: string) => (cols[k] >= 0 ? String(r[cols[k]] || "").trim() : "");
 
+  const have = new Set(logs.map((l) => logKey(l.routeId, l.date)));
   const findClimbs = async () => {
     const kind = exportKind(header);
-    const have = new Set(logs.map((l) => String(l.routeId) + "|" + String(l.date || "")));
     const base: ImportItem[] = body.map((r, i) => {
       const date = readDate(cell(r, "date"), dayFirst);
       const placeText = [cell(r, "place"), cell(r, "place2")].filter(Boolean).join(" › ");
@@ -96,7 +99,7 @@ export default function LogImportSheet({ uid, logs, onClose, onImported, showToa
       if (cands == null) return { ...it, status: "error" as const };
       const v = judge(it.name, placeParts(cell(body[it.i], "place"), cell(body[it.i], "place2")), cands);
       if (v.status === "matched" && v.route) {
-        const key = v.route.id + "|" + it.date;
+        const key = logKey(v.route.id, it.date);
         if (have.has(key) || seen.has(key)) return { ...it, status: "dupe" as const, route: v.route };
         seen.add(key);
         return { ...it, status: "matched" as const, route: v.route as ImportCand, options: v.options as ImportCand[], include: true };
@@ -106,14 +109,20 @@ export default function LogImportSheet({ uid, logs, onClose, onImported, showToa
     setItems(out); setStep("review");
   };
 
+  // A climb PICKED here gets the same repeat check an automatic match had: one already in the
+  // logbook on that day, or already queued from this file, moves to Skipped instead of adding twice.
   const choose = (i: number, id: string) => setItems((xs) => xs.map((x) => {
     if (x.i !== i) return x;
     const r = x.options.find((o) => o.id === id) || null;
-    return { ...x, route: r, include: !!r };
+    if (!r) return { ...x, route: null, include: false };
+    const key = logKey(r.id, x.date);
+    if (have.has(key) || xs.some((y) => y.i !== i && y.include && y.route && logKey(y.route.id, y.date) === key)) return { ...x, status: "dupe" as const, route: r, include: false };
+    return { ...x, route: r, include: true };
   }));
   const toggle = (i: number) => setItems((xs) => xs.map((x) => (x.i === i ? { ...x, include: !x.include } : x)));
 
-  const chosen = items.filter((x) => x.include && x.route);
+  // One log per climb per day, whatever order the boxes were ticked and picked in.
+  const chosen = items.filter((x) => x.include && x.route).filter((x, k, xs) => !have.has(logKey(x.route && x.route.id, x.date)) && xs.findIndex((y) => logKey(y.route && y.route.id, y.date) === logKey(x.route && x.route.id, x.date)) === k);
   const save = async () => {
     if (!uid || !chosen.length) return;
     setStep("saving"); setProgress([0, chosen.length]);
