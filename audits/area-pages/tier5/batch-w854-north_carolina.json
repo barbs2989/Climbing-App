@@ -1,0 +1,21 @@
+{
+ "nc_two_move_rock": {
+  "_expect": {"name": "Two-move rock", "region": "North Carolina"},
+  "blurb": "Two-move rock is a bouldering spot near Huntersville. It has seven problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118340448/two-move-rock", "https://www.mountainproject.com/area/118340382/wash-rock", "https://www.mountainproject.com/area/118340316/latta-nature-preserve"]}
+ },
+ "nc_bold_moon_preserve_boulder": {
+  "_expect": {"name": "Bold Moon preserve boulder", "region": "North Carolina"},
+  "blurb": "Bold Moon preserve boulder is a bouldering spot near McLeansville. It has seven problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118750511/bold-moon-preserve-boulder", "https://www.mountainproject.com/area/118317154/piedmont-region"]}
+ },
+ "_skipped": {
+  "nc_stone_mountain_bouldering": "inside Stone Mountain State Park (climbers must register)",
+  "nc_upper_tier_3": "parent Rocky Face page carries a towing / trespassing / permanent-ban notice from the park director",
+  "nc_circus_wall": "inside Hanging Rock State Park (registration)",
+  "nc_stigmata_boulder": "inside Hanging Rock State Park (registration)",
+  "nc_circus_roof_boulder": "inside Hanging Rock State Park (registration)",
+  "nc_sky_pilot_area": "inside Hanging Rock State Park (registration)"
+ },
+ "_conflicts": {}
+}
