@@ -41,7 +41,7 @@ function derivedTrailheadScaffold() {
     name: "derived-trailhead-scaffold",
     enforce: "pre",
     transform(code, id) {
-      const _rd = routeDetailTransform(code, id, "derived-trailhead probe");
+      const _rd = id.endsWith("/ClimbMatchCore.jsx") ? null : routeDetailTransform(code, id, "derived-trailhead probe"); // this config rewrites the core file itself, below
       if (_rd !== null) return _rd;
 
       if (id.endsWith("/ClimbMatchCore.jsx")) {
