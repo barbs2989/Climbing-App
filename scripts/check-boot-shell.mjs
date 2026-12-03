@@ -83,7 +83,24 @@ if (end < 0) fail("the `HELP_FEATS` array in ClimbMatchCore.jsx does not close �
 const tourTitles = [...core.slice(open, end + 1).matchAll(/\["","([^"]+)"/g)].map((m) => m[1]);
 if (tourTitles.length < 5) fail(`parsed only ${tourTitles.length} Help tour entr(ies) — the tour's shape changed, so this check is not reading it.`);
 
-const missing = realLabels.filter((l) => !tourTitles.includes(l));
+// A NAV entry marked `view:"<id>"` is a VIEW of another tab, not a tab of its own: Find
+// ("discover") is the Crews tab's second view since Partners left the bar (owner 2026-12-02).
+// The tour explains it inside its parent's entry, so the parent's entry must exist AND name the
+// view, word for word -- a view nobody mentions is as lost as a tab with no entry.
+const navEntries = [...navDecl[1].matchAll(/{[^{}]*}/g)].map((m) => ({ id: (/id:"([^"]+)"/.exec(m[0]) || [])[1], label: (/label:"([^"]+)"/.exec(m[0]) || [])[1], view: (/view:"([^"]+)"/.exec(m[0]) || [])[1] }));
+const tourText = core.slice(open, end + 1);
+const entryText = (title) => { const i = tourText.indexOf('["","' + title + '"'); if (i < 0) return ""; const j = tourText.indexOf('["","', i + 4); return tourText.slice(i, j < 0 ? tourText.length : j); };
+const viewGaps = [];
+const coverLabels = realLabels.map((l) => {
+  const e = navEntries.find((n) => n.label === l);
+  if (!e || !e.view) return l;
+  const parent = navEntries.find((n) => n.id === e.view);
+  if (!parent) { viewGaps.push(`${l} says it is a view of "${e.view}", which is not a NAV id`); return l; }
+  if (tourTitles.includes(parent.label) && !new RegExp("\\b" + l + "\\b").test(entryText(parent.label))) viewGaps.push(`the "${parent.label}" entry never names its view "${l}"`);
+  return parent.label;
+});
+if (viewGaps.length) fail("the Help tour does not explain a VIEW of a tab: " + viewGaps.join("; ") + ". Name the view in its parent tab's HELP_FEATS entry.");
+const missing = coverLabels.filter((l) => !tourTitles.includes(l));
 if (missing.length) {
   console.error("check:boot FAILED — the Help modal's tour does not cover every tab.\n");
   console.error("  ClimbMatch.jsx NAV :", realLabels.join(" | "));

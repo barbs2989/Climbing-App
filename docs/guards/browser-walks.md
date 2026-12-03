@@ -259,6 +259,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     a `role="dialog"` with a ✕ *Close*), so a walk that needs one opens it by its row
     (`button[data-crew-step="crew"|"day"|"meet"|"ready"|"gear"|"itin"]`) and closes it before
     reading the card again. There is no *View plan* any more.
+  - **CREWS AND FIND ARE TWO VIEWS OF ONE BAR TAB (2026-12-02): Partners left the bar; `discover` is the
+    Crews tab's Find view (`bar:false, view:"crew"`, label "Find").** The bar's Crews button opens Mine for an
+    account with a crew and Find for one without, so a walk that tapped it would capture whatever the ACCOUNT
+    decides, and a zero-state walk would capture Find twice in a row (the identical-screen rule). So both labels
+    go through `MENU_SCREENS` (`{ crewsView: "Mine" | "Find" }`): `openCrewsView` taps the bar's Crews, then the
+    *Mine · Find* switch (`[role="group"][aria-label="Crews view"]`). The route page's own sub-tab is ALSO labelled
+    "Find"; no walk reaches it through this map (check:axe looks only inside `[data-cm-route-tabs]`, the others
+    use their own sub-tab tap), and one must not start to.
   - **GROUPS IS A SCREEN OF ITS OWN (2026-10-14, Step 2 of the Facebook-style groups plan): NAV id
     `groups`, `bar:false` like Profile, opened by the Menu's "Groups" tile.** So it is in every
     guard's tab list (`check:screen-lists` demanded all twelve), and `MENU_SCREENS` maps it —

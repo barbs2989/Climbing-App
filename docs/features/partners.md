@@ -1,6 +1,6 @@
-# Partners — the Discover tab
+# Partners — the Crews tab's Find view
 
-`tab==="discover"` in `ClimbMatch.jsx`. A two-way switch on `partnersMode` (`useState("partners")`):
+`tab==="discover"` in `ClimbMatch.jsx`. **Not a bar tab since 2026-12-02** (owner, grilling session: the crew is the unit, a partner is how you fill one): Partners and Crews are ONE bar tab, *Crews*, with two views, **Mine** (`tab==="crew"`) and **Find** (this screen). NAV keeps `discover` as a screen marked `bar:false, view:"crew"` (label "Find"); the bar lights Crews on both (`_navOn`); `CrewsViewSwitch` (`src/components/CrewsViewSwitch.tsx`) draws *Mine · Find* at the top of both; a tap on Crews from another tab opens Mine with a crew and Find without one, never while crews are loading (`_crewsTarget`). Every hand-off that set `tab` to `"discover"` (Home, onboarding, Logbook objectives, invite mode, a crew share link) now lands on Crews › Find unchanged. The next steps (one search with crews then climbers, the route/area pages sharing it, Home's next-climb card, Friends as a choice) are planned PRs, not built. A two-way switch on `partnersMode` (`useState("partners")`):
 `"partners"` (Find partners), anything else = crews (Join a crew). The third mode, Hire a guide, was removed with the
 whole guide feature on 2026-11-14 (owner). This doc covers the partners mode (`lib/PartnerSearch.jsx`); crews are only noted under Connections.
 
