@@ -40,6 +40,8 @@ interface WxPart {
   wind: number;
   dir: string | null;
   rain: number;
+  /** the snow that fell in the part (in), for its precipitation line */
+  snow: number | null;
   pop: number | null;
 }
 /** One hour of a forecast day; a series the source did not publish arrives as null. */
@@ -52,6 +54,8 @@ interface WxHour {
   pop: number | null;
   gustMph: number | null;
   precipIn: number | null;
+  /** the snow of the hour before the stamp (in); the box says Snow, not Rain, from SNOW_SHOWS_IN */
+  snowIn: number | null;
 }
 /** A secondary source's high/low/wind/weather for a day. */
 interface WxSecondary {
@@ -59,6 +63,8 @@ interface WxSecondary {
   hi: number;
   wind: number | null;
   wx: string | null;
+  /** The middle of THIS forecast over the same hours the second opinion covers (MET: today from now on, 6-hourly later). */
+  omMid?: number | null;
 }
 /** One forecast day. */
 interface WxDay {
@@ -113,6 +119,7 @@ interface PartBucket {
   winds: number[];
   dirs: number[];
   precips: number[];
+  snows: number[];
   pops: number[];
   /** the precipitation of the SAME hours as `codes`, so the part's label can follow its rain (lib/wxDayLabel.js) */
   codeRain: number[];
@@ -155,6 +162,9 @@ function modeOf<T extends string | number>(arr: T[] | null | undefined){if(!arr|
 /* WHEN a day's rain falls, Mountain-Forecast style: " · mostly at night" when one part of the day holds 60% or more of
    the rain its parts carry. The parts' night runs on to 6 AM, so this names a part, never a share of the day total. */
 const RAIN_PART_WORD: Record<string,string>={AM:"in the morning",PM:"in the afternoon",Night:"at night"};
+/* SNOW, NOT RAIN (review 2026-12-02): a summit hour well below freezing read "Rain 0.04 in". An hour or part whose snowfall
+   reaches this says Snow and its depth (0.05 in, the alpine card's hour-tile floor). */
+const SNOW_SHOWS_IN=0.05;
 function rainMostly(dy: {parts?: WxPart[] | null; precipIn: number}){const ps=(dy.parts||[]).filter(function(p){return p.rain>0;});const tot=ps.reduce(function(a,p){return a+p.rain;},0);if(!(dy.precipIn>0)||!ps.length||tot<0.01)return "";const top=ps.reduce(function(a,p){return p.rain>a.rain?p:a;});return top.rain>=0.6*tot&&RAIN_PART_WORD[top.label]?" · mostly "+RAIN_PART_WORD[top.label]:"";}
 function gustWorthShowing(dy: {wind10Max?: number | null; gustMax: number}){const surf=dy.wind10Max;return !(typeof surf==="number"&&isFinite(surf))||dy.gustMax>surf;}
 function wxCondColor(code: number | null | undefined){if(code==null)return C.blue;if(code>=95)return C.red;if(code===0||code===1)return C.green;if(code===2||code===3||code===45||code===48)return C.textSub;return C.blue;}
@@ -296,17 +306,17 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
              wind (and its direction) is the 10 m one too. The 80 m figure in that box read a calm-looking 10 m gust as
              weaker than its own wind. The day tile's headline stays at 80 m (check:units says why). An older saved
              forecast without the 10 m series shows "Not measured", never an 80 m figure under a 10 m label. */
-          dd.hours.push({hr:hr,tempF:h.temperature_2m[i],code:h.weather_code[i],windMph:h.wind_speed_10m?h.wind_speed_10m[i]:null,dir:h.wind_direction_10m?h.wind_direction_10m[i]:null,pop:h.precipitation_probability[i],gustMph:h.wind_gusts_10m[i],precipIn:h.precipitation[i]});
+          dd.hours.push({hr:hr,tempF:h.temperature_2m[i],code:h.weather_code[i],windMph:h.wind_speed_10m?h.wind_speed_10m[i]:null,dir:h.wind_direction_10m?h.wind_direction_10m[i]:null,pop:h.precipitation_probability[i],gustMph:h.wind_gusts_10m[i],precipIn:h.precipitation[i],snowIn:h.snowfall?h.snowfall[i]:null});
           const partKey=hr<6?"night":hr<12?"am":hr<18?"pm":"night";
           const partDate=hr<6?prevDayStr(date):date;
           const pk=partDate+"_"+partKey;
-          if(!byPart[pk])byPart[pk]={temps:[],codes:[],winds:[],dirs:[],precips:[],pops:[],codeRain:[]};
+          if(!byPart[pk])byPart[pk]={temps:[],codes:[],winds:[],dirs:[],precips:[],snows:[],pops:[],codeRain:[]};
           /* RAIN BY PART OF THE DAY. precipitation[T] is the rain of the hour BEFORE T, so it belongs to the part that
              hour BEGAN in: the 6 AM value is the night's, the noon value the morning's. */
           const bHr=hr===0?23:hr-1,bDate=hr===0?prevDayStr(date):date;
           const rk=(bHr<6?prevDayStr(bDate):bDate)+"_"+(bHr<6?"night":bHr<12?"am":bHr<18?"pm":"night");
-          if(!byPart[rk])byPart[rk]={temps:[],codes:[],winds:[],dirs:[],precips:[],pops:[],codeRain:[]};
-          if(h.precipitation[i]!=null)byPart[rk].precips.push(h.precipitation[i]);
+          if(!byPart[rk])byPart[rk]={temps:[],codes:[],winds:[],dirs:[],precips:[],snows:[],pops:[],codeRain:[]};
+          if(h.precipitation[i]!=null)byPart[rk].precips.push(h.precipitation[i]);if(h.snowfall&&h.snowfall[i]!=null)byPart[rk].snows.push(h.snowfall[i]);
           if(h.precipitation_probability[i]!=null)byPart[rk].pops.push(h.precipitation_probability[i]);
           byPart[pk].temps.push(h.temperature_2m[i]);
           byPart[pk].codes.push(h.weather_code[i]);byPart[pk].codeRain.push(h.precipitation[i]);
@@ -315,7 +325,7 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
         });
         const sum=function(arr: number[]){return arr.reduce(function(s,v){return s+(v||0);},0);};
         const avg=function(arr: number[]){return arr.length?sum(arr)/arr.length:0;};
-        const buildPart=function(label: string,pk: string){const b=byPart[pk];if(!b||!b.temps.length)return null;const pCode=labelCodeOf(b.codes,b.codeRain);return {label:label,temp:Math.round(avg(b.temps)),wx:WX_CODE_LABEL[pCode as number]||null,wxCode:pCode,wind:Math.round(avg(b.winds)),dir:degToCompass(circMeanDeg(b.dirs)),rain:b.precips.length?Math.round(sum(b.precips)*1000)/1000:null,pop:b.pops.length?Math.round(Math.max.apply(null,b.pops)):null};};
+        const buildPart=function(label: string,pk: string){const b=byPart[pk];if(!b||!b.temps.length)return null;const pCode=labelCodeOf(b.codes,b.codeRain);return {label:label,temp:Math.round(avg(b.temps)),wx:WX_CODE_LABEL[pCode as number]||null,wxCode:pCode,wind:Math.round(avg(b.winds)),dir:degToCompass(circMeanDeg(b.dirs)),rain:b.precips.length?Math.round(sum(b.precips)*1000)/1000:null,snow:b.snows.length?Math.round(sum(b.snows)*100)/100:null,pop:b.pops.length?Math.round(Math.max.apply(null,b.pops)):null};};
         // Secondary-source extras (wind + one weather label per day) — a
         // lighter read than Open-Meteo's per-part/hourly breakdown, by design.
         const nwsByDay: Record<string,number[]>={},nwsWindByDay: Record<string,number[]>={},nwsWxByDay: Record<string,string[]>={};
@@ -335,7 +345,14 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
           const xvals=nwsJson.properties.weather&&nwsJson.properties.weather.values;
           if(xvals)xvals.forEach(function(v: NwsWeatherValue){const w0=v.value&&v.value[0]&&v.value[0].weather;if(!w0)return;const day=toLocalDay(v.validTime.split("/")[0]);if(!nwsWxByDay[day])nwsWxByDay[day]=[];nwsWxByDay[day].push(w0);});
         }
-        const metByDay: Record<string,number[]>={},metWindByDay: Record<string,number[]>={},metWxByDay: Record<string,string[]>={};
+        const metByDay: Record<string,number[]>={},metWindByDay: Record<string,number[]>={},metWxByDay: Record<string,string[]>={},metKeys: Record<string,string[]>={};
+        /* SAME HOURS ON BOTH SIDES (review 2026-12-02): MET Norway's series starts NOW and turns 6-hourly after two days,
+           while this forecast's day runs midnight to midnight, so Today's "differs" set the morning low it no longer had
+           against a whole day. MET is compared with this forecast's temperatures at the SAME local hours. */
+        const hourFmt=(function(){try{return json.timezone?new Intl.DateTimeFormat("en-CA",{timeZone:json.timezone,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit"}):null;}catch(e){return null;}})();
+        const toLocalKey=function(utcIso: string){const ms=new Date(utcIso).getTime();if(hourFmt){const p: Record<string,string>={};hourFmt.formatToParts(ms).forEach(function(x){p[x.type]=x.value;});return p.year+"-"+p.month+"-"+p.day+"T"+String(parseInt(p.hour,10)%24).padStart(2,"0")+":00";}return new Date(ms+offsetSec*1000).toISOString().slice(0,13)+":00";};
+        const omAt: Record<string,number>={};
+        h.time.forEach(function(t: string,i: number){const v=h.temperature_2m[i];if(typeof v==="number"&&!(t in omAt))omAt[t]=v;});
         if(metJson&&metJson.properties&&metJson.properties.timeseries){
           metJson.properties.timeseries.forEach(function(e: MetEntry){
             const det=e&&e.data&&e.data.instant&&e.data.instant.details;
@@ -343,6 +360,8 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
             const day=toLocalDay(e.time);
             if(!metByDay[day])metByDay[day]=[];
             metByDay[day].push(det.air_temperature*9/5+32);
+            if(!metKeys[day])metKeys[day]=[];
+            metKeys[day].push(toLocalKey(e.time));
             if(typeof det.wind_speed==="number"){if(!metWindByDay[day])metWindByDay[day]=[];metWindByDay[day].push(det.wind_speed*2.23694);}
             const sym=(e.data.next_1_hours&&e.data.next_1_hours.summary&&e.data.next_1_hours.summary.symbol_code)||(e.data.next_6_hours&&e.data.next_6_hours.summary&&e.data.next_6_hours.summary.symbol_code);
             if(sym){if(!metWxByDay[day])metWxByDay[day]=[];metWxByDay[day].push(sym);}
@@ -360,7 +379,8 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
           const nd=nwsByDay[date];
           const nws=(nd&&nd.length>=3)?{adj:nwsShift,lo:Math.round(Math.min.apply(null,nd)),hi:Math.round(Math.max.apply(null,nd)),wind:nwsWindByDay[date]?Math.round(Math.max.apply(null,nwsWindByDay[date])):null,wx:nwsWxLabel(modeOf(nwsWxByDay[date]))}:null;
           const md=metByDay[date];
-          const met=(md&&md.length>=3)?{lo:Math.round(Math.min.apply(null,md)),hi:Math.round(Math.max.apply(null,md)),wind:metWindByDay[date]?Math.round(Math.max.apply(null,metWindByDay[date])):null,wx:metWxLabel(modeOf(metWxByDay[date]))}:null;
+          const omSame=(metKeys[date]||[]).map(function(k){return omAt[k];}).filter(function(v){return typeof v==="number";});
+          const met=(md&&md.length>=3)?{omMid:omSame.length>=3?(Math.min.apply(null,omSame)+Math.max.apply(null,omSame))/2:null,lo:Math.round(Math.min.apply(null,md)),hi:Math.round(Math.max.apply(null,md)),wind:metWindByDay[date]?Math.round(Math.max.apply(null,metWindByDay[date])):null,wx:metWxLabel(modeOf(metWxByDay[date]))}:null;
           const wxCode=labelCodeOf(d.codes,d.codeRain);
           return {date:date,tempLo:Math.round(Math.min.apply(null,d.temps)),tempHi:Math.round(Math.max.apply(null,d.temps)),feelsLo:Math.round(Math.min.apply(null,d.feels)),feelsHi:Math.round(Math.max.apply(null,d.feels)),wx:WX_CODE_LABEL[wxCode as number]||null,wxCode:wxCode,windMax:Math.round(Math.max.apply(null,d.winds)),wind10Max:d.winds10.length?Math.round(Math.max.apply(null,d.winds10)):null,gustMax:Math.round(Math.max.apply(null,d.gusts)),popMax:Math.round(Math.max.apply(null,d.pops)),precipIn:Math.round(sum(d.precips)*1000)/1000,snowIn:Math.round(sum(d.snows)*100)/100,freezeMax:Math.round(Math.max.apply(null,d.fz)),uvMax:Math.round(Math.max.apply(null,d.uvs)*10)/10,parts:parts,hours:d.hours,nws:nws,met:met};
         });
@@ -398,7 +418,8 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
         const nwsMid=dy.nws?(dy.nws.hi+dy.nws.lo)/2:null;
         const diverges=nwsMid!=null&&Math.abs(nwsMid-omMid)>=6;
         const metMid=dy.met?(dy.met.hi+dy.met.lo)/2:null;
-        const metDiverges=metMid!=null&&Math.abs(metMid-omMid)>=6;
+        const omMetMid=dy.met&&dy.met.omMid!=null?dy.met.omMid:null;
+        const metDiverges=metMid!=null&&omMetMid!=null&&Math.abs(metMid-omMetMid)>=6;
         const isExpanded=allHourly;
         const condColor=wxCondColor(dy.wxCode);
         /* Days three to sixteen sit off to the right of a 390 px phone until the row is scrolled, so the browser skips laying them out until then (content-visibility; their text stays in the page for search and screen readers). Measured 2026-11-25 at a phone's CPU speed: the Conditions tab drew ~12% sooner. The placeholder height is low on purpose: the row stretches every tile to its tallest drawn one, so a placeholder never makes the row taller. */
@@ -418,7 +439,7 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
             <div style={{display:"flex",alignItems:"center",gap:3,fontSize:9.5,color:C.textSub,marginBottom:5,minHeight:11,overflowWrap:"anywhere"}}><WeatherIcon code={p.wxCode} color={C.textMuted} size={11}/>{p.wx||"—"}</div>
             <div style={{fontSize:13.5,fontWeight:800,color:wxTempColor(p.temp)}}>{uTemp(p.temp)}</div>
             <div style={{fontSize:9,fontWeight:600,color:wxWindColor(p.wind),marginTop:2}}>{uWind(p.wind)+(p.dir?" "+p.dir:"")}</div>
-            <div style={{fontSize:9.5,fontWeight:700,color:p.rain>0?C.blue:C.textMuted,marginTop:3}}>{p.rain==null?"Rain —":p.rain>0?uPrecip(p.rain)+(p.pop!=null?" · "+p.pop+"%":""):"No rain"+(p.pop?" · "+p.pop+"%":"")}</div>
+            <div style={{fontSize:9.5,fontWeight:700,color:p.rain>0?C.blue:C.textMuted,marginTop:3}}>{p.rain==null?"Rain —":p.snow!=null&&p.snow>=SNOW_SHOWS_IN?uSnowfall(p.snow)+" snow"+(p.pop!=null?" · "+p.pop+"%":""):p.rain>0?uPrecip(p.rain)+(p.pop!=null?" · "+p.pop+"%":""):"No rain"+(p.pop?" · "+p.pop+"%":"")}</div>
           </div>;})}</div>:null}
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:6,marginBottom:diverges||metDiverges?10:0}}>
             <div style={{borderLeft:"1px solid "+C.border,padding:"1px 0 1px 8px",minWidth:0}}><div style={{fontSize:9,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:2}}>Wind</div><div style={{fontSize:13,fontWeight:800,color:wxWindColor(dy.windMax)}}>{uWind(dy.windMax)}</div>{gustWorthShowing(dy)?<div style={{fontSize:9.5,color:C.textMuted,marginTop:1}}>{"gusts to "+uWind(dy.gustMax)+", any hour"}</div>:null}</div>
@@ -429,7 +450,7 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
           </div>
           {diverges||metDiverges?<div style={{display:"flex",flexDirection:"column",gap:4}}>
             {diverges?<div style={{display:"flex",alignItems:"flex-start",gap:6,fontSize:10.5}}><span style={{flexShrink:0,fontSize:9,fontWeight:800,color:C.textMuted,background:C.card,border:"1px solid "+C.border,borderRadius:5,padding:"1.5px 5px",marginTop:1}}>NWS</span><span style={{color:C.amber,lineHeight:1.4}}>{"High "+uTemp((dy.nws as NonNullable<WxDay["nws"]>).hi)+" · Low "+uTemp((dy.nws as NonNullable<WxDay["nws"]>).lo)+" — differs "+uTempDelta(Math.abs(nwsMid-omMid))+"°"+(Math.abs((dy.nws as NonNullable<WxDay["nws"]>).adj)>=1?" · adjusted "+uTempDelta(Math.abs((dy.nws as NonNullable<WxDay["nws"]>).adj))+"° "+((dy.nws as NonNullable<WxDay["nws"]>).adj<0?"colder":"warmer")+" for this height":"")}</span></div>:null}
-            {metDiverges?<div style={{display:"flex",alignItems:"flex-start",gap:6,fontSize:10.5}}><span style={{flexShrink:0,fontSize:9,fontWeight:800,color:C.textMuted,background:C.card,border:"1px solid "+C.border,borderRadius:5,padding:"1.5px 5px",marginTop:1}}>MET</span><span style={{color:C.amber,lineHeight:1.4}}>{"High "+uTemp((dy.met as WxSecondary).hi)+" · Low "+uTemp((dy.met as WxSecondary).lo)+" — differs "+uTempDelta(Math.abs(metMid-omMid))+"°"}</span></div>:null}
+            {metDiverges?<div style={{display:"flex",alignItems:"flex-start",gap:6,fontSize:10.5}}><span style={{flexShrink:0,fontSize:9,fontWeight:800,color:C.textMuted,background:C.card,border:"1px solid "+C.border,borderRadius:5,padding:"1.5px 5px",marginTop:1}}>MET</span><span style={{color:C.amber,lineHeight:1.4}}>{"High "+uTemp((dy.met as WxSecondary).hi)+" · Low "+uTemp((dy.met as WxSecondary).lo)+" — differs "+uTempDelta(Math.abs(metMid-(omMetMid as number)))+"°"}</span></div>:null}
           </div>:null}
           </div>
           {dy.hours&&dy.hours.length?<div style={{marginTop:"auto",paddingTop:10}}>
@@ -441,7 +462,7 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
                 <span style={dayBox as CSSProperties}><span style={dayLbl}>Temp</span><span style={Object.assign({},dayVal,{color:t!=null?wxTempColor(t):C.textMuted}) as CSSProperties}>{t!=null?uTemp(t):"Not measured"}</span><span style={daySub}>{"At "+clockHr(hh.hr)}</span></span>
                 <span style={dayBox as CSSProperties}><span style={dayLbl}>Wind</span><span style={Object.assign({},dayVal,{color:wm!=null?wxWindColor(wm):C.textMuted}) as CSSProperties}>{wm!=null?uWind(wm):"Not measured"}</span><span style={daySub}>{"At "+clockHr(hh.hr)+", 10 m up"+(wm!=null&&compass(hh.dir)?", from the "+compass(hh.dir):"")}</span></span>
                 <span style={dayBox as CSSProperties}><span style={dayLbl}>Gusts</span><span style={Object.assign({},dayVal,{color:gm!=null?wxWindColor(gm):C.textMuted}) as CSSProperties}>{gm!=null?uWind(gm):"Not measured"}</span><span style={daySub}>{"During "+spanEnding(hh.hr)}</span></span>
-                <span style={dayBox as CSSProperties}><span style={dayLbl}>Rain</span><span style={Object.assign({},dayVal,{color:(hh.precipIn as number)>0?C.blue:C.text}) as CSSProperties}>{hh.precipIn==null?"Not measured":hh.precipIn>0?uPrecip(hh.precipIn):"None"}</span><span style={daySub}>{(hh.pop!=null?hh.pop+"% chance, ":"")+"during "+spanEnding(hh.hr)}</span></span>
+                <span style={dayBox as CSSProperties}><span style={dayLbl}>{hh.snowIn!=null&&hh.snowIn>=SNOW_SHOWS_IN?"Snow":"Rain"}</span><span style={Object.assign({},dayVal,{color:(hh.precipIn as number)>0?C.blue:C.text}) as CSSProperties}>{hh.precipIn==null?"Not measured":hh.snowIn!=null&&hh.snowIn>=SNOW_SHOWS_IN?uSnowfall(hh.snowIn):hh.precipIn>0?uPrecip(hh.precipIn):"None"}</span><span style={daySub}>{(hh.pop!=null?hh.pop+"% chance, ":"")+"during "+spanEnding(hh.hr)}</span></span>
               </div></div>;})}</div></div>:null}
           </div>:null}
         </div>;
