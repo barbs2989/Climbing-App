@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 94 tables, 942 columns, 527 keyed/checked constraints (169 foreign keys), 270 RLS policies.
+-- Counts: 94 tables, 943 columns, 527 keyed/checked constraints (169 foreign keys), 270 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -350,6 +350,7 @@ CREATE TABLE public.areas (
   walkin_gpx jsonb,
   walkin_kind text,
   walkin_submission_id uuid,
+  is_grouping boolean NOT NULL DEFAULT false,
   CONSTRAINT areas_pkey PRIMARY KEY (id),
   CONSTRAINT areas_approach_len CHECK (((approach IS NULL) OR ((char_length(approach) >= 1) AND (char_length(approach) <= 600)))),
   CONSTRAINT areas_approach_min_range CHECK (((approach_min IS NULL) OR ((approach_min >= 0) AND (approach_min <= 600)))),

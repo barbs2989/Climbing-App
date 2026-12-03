@@ -2,8 +2,9 @@
 // browser: the signed-out demo board, and the signed-in board fed by leaderboard() rows seeded
 // straight into the query cache (the shape 0194 returns). Written 2026-09-24 when the box was too
 // oversubscribed for a browser walk. Asserts every board renders, real rows reach the screen,
-// no report button sits on a row (since 2026-11-18), the backed switch appears only where it should, and no example
-// profile is mixed into the real board.
+// no report button sits on a row (since 2026-11-18), no Backed-climbs-only switch or "N of M backed" line (gone 2026-12-02),
+// a real row prints your match % with that climber, the signed-in board opens on Near me, and no example profile is
+// mixed into the real board.
 //   node scripts/oneoff/probe-ranks-renders.mjs
 import { build } from "esbuild";
 import { createRequire } from "module";
@@ -19,6 +20,17 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Leaderboards from ${JSON.stringify(path.join(ROOT, "lib/Leaderboards.jsx"))};
+import RankBreakdown from ${JSON.stringify(path.join(ROOT, "lib/RankBreakdown.jsx"))};
+import ReactDOM from "react-dom";
+export function renderSheet(target, seed) {
+  ReactDOM.createPortal = (el) => el;  // server render: draw the sheet in place
+  if (typeof globalThis.document === "undefined") globalThis.document = { body: null };
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  (seed || []).forEach(([k, v]) => qc.setQueryData(k, v));
+  return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: qc }, React.createElement(RankBreakdown, { target, onClose: () => {} })));
+}
+import { ME } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
+export const me = ME;
 export function render(props, seed) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   (seed || []).forEach(([k, v]) => qc.setQueryData(k, v));
@@ -30,7 +42,15 @@ const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-ranks-")), "bund
 await build({ stdin: { contents: ENTRY, resolveDir: ROOT, loader: "js" }, bundle: true, format: "cjs",
   platform: "node", jsx: "automatic", loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" },
   outfile: out, logLevel: "error" });
-const { render } = require_(out);
+const { render: render0, me: ME, renderSheet } = require_(out);
+// The signed-in board opens on Near me (2026-12-02): every Overall seed is mirrored under the Near-me key (radius 120),
+// so a section written for Overall still reads its rows.
+// The signed-in scope is derived from the climber's own zip (["my-zip", uid]); a seed that names none gets one, so the
+// board opens on Near me as it does for a climber with a home zip.
+const render = (props, seed) => { const s = seed && seed.flatMap(([k, v]) => k[1] !== "overall" ? [[k, v]]
+  : [[k, v], [k[0] === "leaderboard" ? ["leaderboard", "near", k[2], 120, k[4]] : [k[0], "near", k[2], k[3], 120, k[5]], v]]);
+  if (s && props.uid && !s.some(([k]) => k[0] === "my-zip")) s.push([["my-zip", props.uid], { zip: "98225", lat: 48.75, lng: -122.48 }]);
+  return render0(props, s); };
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 let failures = 0;
@@ -54,11 +74,12 @@ const ROWS = [
     show_name: true, avatar: "", location: "Bellingham", disciplines: ["sport"], dist_mi: null, no_origin: false,
     trust: 17, catches: 7, vouches: 3, contribs: 9, stats: { all: st(13, 4, 5173), backed: st(4, 4, 2911) } },
 ];
-const seed = [[["leaderboard", "overall", null, null, ""], ROWS],
+const seed = [[["leaderboard", "overall", null, null, ""], ROWS], [["leaderboard", "near", null, 120, ""], ROWS],
   [["leaderboard-top-climbs", "overall", null, "all", null, ""], [{ route: { id: "probe_route_x", name: "Zyxwv Arete", grade: "5.9", discipline: "alpine", area_id: "probe_area" }, area_name: "Probe Crag", climbers: 3, avg_stars: 4.3 }]]];
 
 // No "catches": the Belay board went 2026-11-05 with the rest of belay catches.
-const BOARDS = ["vouched", "active", "points", "onsight", "vert", "days", "peaksLife", "climbs", "classics_b", "contribs"];
+// No "active" (Logged) or "sendsLife": both boards went 2026-12-02 (0568).
+const BOARDS = ["vouched", "points", "onsight", "vert", "days", "peaksLife", "climbs", "classics_b", "contribs"];
 // 1. The real board, every board id.
 for (const b of BOARDS) {
   let h; try { h = text(render({ ...base, rankBoard: b, uid: "11111111-1111-1111-1111-111111111111", useDb: true }, seed)); }
@@ -67,11 +88,11 @@ for (const b of BOARDS) {
   if (!h.includes("Qorvath Plinz") && !h.includes("@qorvath")) fail(`real/${b}: the real climber is not on the board`);
   if (/Example profiles/.test(h)) fail(`real/${b}: the example-profile caveat renders on a real board`);
   if (/Alex Rivera|Sam Chen|Jordan/.test(h)) fail(`real/${b}: a seed climber appears on the real board`);
-  const want = { points: "5,173", catches: "7", vouched: "3", contribs: "9", trust: "17", active: "13" }[b];
+  const want = { points: "5,173", vouched: "3", contribs: "9" }[b];
   if (want && !h.includes(want)) fail(`real/${b}: expected the server value ${want}`);
   const logBoard = !["trust", "catches", "vouched", "contribs"].includes(b);
-  if (logBoard !== h.includes("Backed climbs only")) fail(`real/${b}: backed switch ${logBoard ? "missing" : "shown on a non-log board"}`);
-  if (logBoard && !h.includes("4 of 13 backed")) fail(`real/${b}: the "N of M backed" line is missing`);
+  if (h.includes("Backed climbs only")) fail(`real/${b}: the Backed-climbs-only switch is back (removed 2026-12-02)`);
+  if (/ of \d+ backed/.test(h)) fail(`real/${b}: the "N of M backed" line is back (the row prints the match % now)`);
   // No ⚑ on the board since 2026-11-18 (owner: the signed-out board "looks cleaner"): Report is on the profile.
   const raw = render({ ...base, rankBoard: b, uid: "11111111-1111-1111-1111-111111111111", useDb: true }, seed);
   if (/Report .*climbs or ranking/.test(raw)) fail(`real/${b}: a report control is back on the row`);
@@ -79,7 +100,6 @@ for (const b of BOARDS) {
   if (/dashed/.test(raw.match(/<button[^>]*aria-label="How [^"]*"[^>]*>/)?.[0] || "")) fail(`real/${b}: the value is boxed again`);
   ok(`real/${b} renders`);
 }
-// 2. Backed only swaps to stats.backed -- checked through the data, since the switch is state.
 // 3. The demo board: still renders, still labels its examples, offers no Contributions board.
 for (const b of BOARDS.filter((x) => x !== "contribs")) {
   let h; try { h = text(render({ ...base, rankBoard: b, uid: null, useDb: false })); }
@@ -87,9 +107,9 @@ for (const b of BOARDS.filter((x) => x !== "contribs")) {
   if (/Report .*climbs or ranking|Backed climbs only|Qorvath/.test(h)) fail(`demo/${b}: a real-mode control leaked into the demo board`);
   ok(`demo/${b} renders`);
 }
-const demoOptions = render({ ...base, rankBoard: "catches", uid: null, useDb: false });
+const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false });
 /value="contribs"/.test(demoOptions) ? fail("demo offers a Contributions board it cannot fill") : ok("demo does not offer Contributions");
-/value="contribs"/.test(render({ ...base, rankBoard: "catches", uid: "u", useDb: true }, seed)) ? ok("real offers Contributions") : fail("real board lacks Contributions");
+/value="contribs"/.test(render({ ...base, rankBoard: "days", uid: "u", useDb: true }, seed)) ? ok("real offers Contributions") : fail("real board lacks Contributions");
 // 4. A failed read says so instead of rendering an empty board.
 {
   const h = text(render({ ...base, rankBoard: "points", uid: "u", useDb: true }, []));
@@ -131,6 +151,53 @@ const demoOptions = render({ ...base, rankBoard: "catches", uid: null, useDb: fa
   /aria-label="#250, /.test(h) ? ok("your pinned row carries your true rank") : fail("your pinned row shows a rank counted from the returned rows");
   const old = text(render({ ...base, rankBoard: "points", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, seed));
   /You’re #2 of 2/.test(old) ? ok("without stats.standing (before 0379) the board still counts its rows") : fail("the pre-0379 fallback broke");
+}
+// 7. 2026-12-02: the signed-in board opens on Near me (seeded only under the near key, it still lists the climber), the
+//    signed-out one on Overall, and neither offers Logged or Total sends.
+{
+  const nearOnly = [[["leaderboard", "near", null, 120, ""], ROWS]];
+  const h = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, nearOnly);
+  /Qorvath Plinz/.test(text(h)) ? ok("the signed-in board opens on Near me") : fail("the signed-in board did not read the Near me scope first");
+  /aria-current="true"[^>]*>Near me</.test(h) ? ok("...and marks Near me as the scope") : fail("Near me is not the selected scope");
+  /aria-current="true"[^>]*>Overall</.test(render({ ...base, rankBoard: "days", uid: null, useDb: false })) ? ok("signed out it opens on Overall") : fail("the signed-out board does not open on Overall");
+  // No home zip: straight to Overall, never a Near-me board of one first (review #4161).
+  const noZip = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["my-zip", "11111111-1111-1111-1111-111111111111"], null], ...nearOnly.map(([k]) => [["leaderboard", "overall", null, null, ""], ROWS])]);
+  /aria-current="true"[^>]*>Overall</.test(noZip) && !/no home zip code yet/.test(noZip) ? ok("a climber with no home zip opens straight on Overall") : fail("a climber with no home zip did not open on Overall");
+  // A zip the centroid table cannot place has nothing to measure from: Overall too (review #4161).
+  const unplaced = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["my-zip", "11111111-1111-1111-1111-111111111111"], { zip: "00000" }], [["leaderboard", "overall", null, null, ""], ROWS]]);
+  /aria-current="true"[^>]*>Overall</.test(unplaced) ? ok("a zip with no coordinate opens on Overall") : fail("a zip with no coordinate opened on Near me");
+  // Zip not read yet: the board waits, it does not show a scope it may leave.
+  const waiting = text(render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, [[["leaderboard", "near", null, 120, ""], ROWS], [["my-zip", "x"], null]]));
+  /Loading rankings/.test(waiting) && !/Qorvath/.test(waiting) ? ok("while the zip is unread the board says it is loading") : fail("the board drew a scope before knowing the zip");
+  /value="active"|value="sendsLife"/.test(h + render({ ...base, rankDisc: "sport", rankBoard: "days", uid: "u", useDb: true }, seed)) ? fail("Logged or Total sends is still offered") : ok("Logged and Total sends are not offered");
+}
+// 8. A real row prints YOUR MATCH % with that climber (Find partners' realMatchPct), once its reads have landed.
+{
+  const Q = "22222222-2222-2222-2222-222222222222", ME_ID = "11111111-1111-1111-1111-111111111111";
+  const prow = { id: Q, name: "Qorvath Plinz", username: "qorvath", show_name: true, disciplines: ["sport", "trad"], sport_grade: "5.10a", trad_grade: "5.9",
+    availability: ["Weekends"], avail_week: [], hiking_speed_ft_hr: 1200, climb_grades: {}, discoverable: true };
+  const mSeed = [...seed, [["partner-rows-by-ids", Q], { [Q]: prow }], [["match-objectives-of-users", Q], { [Q]: [] }],
+    [["partner-areas-of-users", Q], { [Q]: [{ areaId: "zz_a", name: "Probe Area", path: "zz.zz_a", disciplines: ["sport"] }] }], [["reliability-of", Q], {}], [["reliability-of", ME_ID], {}]];
+  // The viewer needs a profile to score against: the card's own rule prints no % with 3+ unknown signals.
+  Object.assign(ME, { disciplines: ["sport"], sportGrade: "5.10a", availability: ["Weekends"], hikingSpeedFtHr: 1100, partnerAreaPaths: ["zz.zz_a"], objectiveIds: [], matchObjectiveIds: [] });
+  const h = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, mSeed));
+  /Bellingham · \d{2}% match/.test(h) ? ok(`a real row prints the match % ("${(h.match(/Bellingham · \d{2}% match/) || [""])[0]}")`) : fail("a real row with every read landed prints no match %");
+  const hid = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, mSeed.map(([k, v]) => k[0] === "partner-rows-by-ids" ? [k, { [Q]: { ...prow, discoverable: false } }] : [k, v])));
+  /% match/.test(hid) ? fail("a climber not listed for partners still shows a match %") : ok("a climber not listed for partners shows no match %");
+  const h0 = text(render({ ...base, rankBoard: "days", uid: ME_ID, useDb: true }, seed));
+  /% match/.test(h0) ? fail("a row prints a match % before its reads have landed") : ok("no match % while the reads are pending");
+}
+// 9. The Send points sheet (0568): backed climbs score and add up to the total; unbacked sends are LISTED under
+//    "Not counted here" with their backing named, so a climber sees which climbs did not count and why.
+{
+  const L = (id, name, tier, sp) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-20", tick_type: "Redpoint", tier, disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-20", peak_key: null });
+  const rowsB = [L("a1", "Backed Arete", "confirmed", 43), L("a2", "Gps Groove", "gps", 36.35), L("a3", "Photo Flake", "photo", 0), L("a4", "Solo Slab", "self", 0)];
+  let h; try { h = text(renderSheet({ userId: "u1", areaId: null, version: "", board: "points", disc: "all", name: "Ada", isMe: true, label: "Send points", total: "79", fmt: "79 pts" }, [[["rank_breakdown", "u1", null, ""], rowsB]])); }
+  catch (e) { fail("the Send points sheet threw: " + e.message.split("\n")[0]); h = ""; }
+  /Backed Arete/.test(h) && /Gps Groove/.test(h) && /GPS recorded · ×1/.test(h) ? ok("the sheet lists the partner-confirmed and GPS climbs, each ×1") : fail("the backed climbs are missing from the sheet");
+  /Not counted here/.test(h) && /Photo Flake/.test(h) && /Solo Slab/.test(h) && /Photo only · not counted here/.test(h) && /Self-logged · not counted here/.test(h) ? ok("unbacked sends are listed under Not counted here, with their backing named") : fail("the unbacked sends are not listed under Not counted here");
+  const totalAt = h.indexOf("Total"), notAt = h.indexOf("Not counted here");
+  totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
 process.exit(failures ? 1 : 0);
