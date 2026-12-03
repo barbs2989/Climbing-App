@@ -1,0 +1,73 @@
+{
+ "nl_large_boulder_2": {
+  "_expect": {
+   "name": "Large Boulder 2",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Large Boulder 2 is a bouldering spot near Pasadena. It has nine problems graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108395107/large-boulder-2",
+    "https://www.mountainproject.com/area/108395091/two-large-boulders"
+   ]
+  }
+ },
+ "nl_spirit_wall": {
+  "_expect": {
+   "name": "Spirit wall",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Spirit wall is a crag near St. John's. It has eight roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112084432/spirit-wall",
+    "https://www.mountainproject.com/area/112084417/dfo-the-skerries"
+   ]
+  }
+ },
+ "nl_kelligrews": {
+  "_expect": {
+   "name": "Kelligrews",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Kelligrews is a bouldering spot near Conception Bay South. Its problems are graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110654670/kelligrews",
+    "https://www.mountainproject.com/area/117016627/conception-bay-south"
+   ]
+  }
+ },
+ "nl_flight_path": {
+  "_expect": {
+   "name": "Flight Path",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Flight Path is a crag near Logy Bay. It has eight roped routes graded from 5.3 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110726760/flight-path",
+    "https://www.mountainproject.com/area/117016573/logy-bay-middle-cove-outer-cove"
+   ]
+  }
+ },
+ "nl_sunwall": {
+  "_expect": {
+   "name": "Sunwall",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Sunwall is a crag near Corner Brook. It has eight roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118868825/sunwall",
+    "https://www.mountainproject.com/area/118868673/humber-valley"
+   ]
+  }
+ },
+ "_skipped": {
+  "nl_extinction_boulder": "place unsure: no fetched page names a town near the coordinates (parent says only 'just outside St. John's', far away)",
+  "nl_grand_falls_windsor_gorge_park": "town park catch-all page; description mixes scrambles with roped climbs",
+  "nl_cemetery_face": "list mixes ungraded 'Easy 5th' top-rope lines with graded routes (12 on page vs 8 input)"
+ },
+ "_conflicts": {}
+}
