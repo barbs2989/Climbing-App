@@ -1,0 +1,85 @@
+{
+  "nh_rgc_open_spaces_area": {
+    "_expect": {
+      "name": "RGC - Open Spaces Area",
+      "region": "New Hampshire"
+    },
+    "blurb": "RGC - Open Spaces Area is a granite crag near Bartlett. It has seven roped routes graded from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106923131/rgc-open-spaces-area",
+        "https://www.mountainproject.com/area/106752126/owls-cliff"
+      ]
+    }
+  },
+  "nh_alaskan_wall_the": {
+    "_expect": {
+      "name": "Alaskan Wall, The",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Alaskan Wall is a granite crag near Bartlett. Its roped routes are graded from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106923135/the-alaskan-wall",
+        "https://www.mountainproject.com/area/106752126/owls-cliff"
+      ]
+    }
+  },
+  "nh_9_the_dream_wall": {
+    "_expect": {
+      "name": "The Dream Wall",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Dream Wall is a crag in Franconia Notch, near Franconia. It has seven roped routes graded from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106586061/the-dream-wall",
+        "https://www.mountainproject.com/area/105947922/echo-crag"
+      ]
+    }
+  },
+  "nh_1_main_slab_area": {
+    "_expect": {
+      "name": "Main Slab Area",
+      "region": "New Hampshire"
+    },
+    "blurb": "Main Slab Area is a crag near Berlin. It has seven roped routes graded from 5.7 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112006079/main-slab-area",
+        "https://www.mountainproject.com/area/111628659/north-bald-cap"
+      ]
+    }
+  },
+  "nh_3_madigan_area": {
+    "_expect": {
+      "name": "Madigan Area",
+      "region": "New Hampshire"
+    },
+    "blurb": "Madigan Area is a crag near Berlin. It has seven roped routes graded from 5.6 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112027456/madigan-area",
+        "https://www.mountainproject.com/area/111983873/mount-forist"
+      ]
+    }
+  },
+  "nh_the_imaginarium": {
+    "_expect": {
+      "name": "The Imaginarium",
+      "region": "New Hampshire"
+    },
+    "blurb": "The Imaginarium is a crag near Woodstock. It has seven roped routes graded from 5.8 to 5.13. The walk-in is about five minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122325665/the-imaginarium",
+        "https://www.mountainproject.com/area/120706547/russell-crags-in-merriam-woods"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_7_the_playground_upper_level": "under Woodchuck Ledge (raptor closure rule)",
+    "nh_parking_lot_boulders": "no own page for Parking Lot Boulders found under Sundown Bouldering; only the parent page mentions it"
+  },
+  "_conflicts": {}
+}
