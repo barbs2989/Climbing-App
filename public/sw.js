@@ -268,7 +268,9 @@ self.addEventListener("push", (event) => {
   event.waitUntil((async () => {
     if (!isWebKit) {
       const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-      if (wins.some((w) => w.visibilityState === "visible")) return;
+      // Only a window of THIS app counts: barbs2989.github.io serves other projects too, and any page of the
+      // origin is a client here, so an open tab of another one used to silence ClimbMatch (review 2026-12-09).
+      if (wins.some((w) => w.visibilityState === "visible" && w.url.startsWith(self.registration.scope))) return;
     }
     await self.registration.showNotification(title, opts);
   })());
