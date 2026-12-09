@@ -313,7 +313,9 @@ for (const t of TABS) {
 // rules above (#654, #674) would go blind on the other three without this: walk each, under the same rules.
 // Each must show the brand-new account's own empty line for that tab -- or, for Vouches, the honest
 // "Couldn’t load your vouches" when that read fails, as it does in CI -- or the switch did not land.
-for (const [mt, mark] of [["skills", /None listed yet/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet/]]) {
+// Skills reads the PROFILE row, and this walk forces a uid no session backs, so that read always fails
+// here: the honest line is "Couldn’t load this just now" (2026-12-09), never "None listed yet".
+for (const [mt, mark] of [["skills", /None listed yet|Couldn’t load this just now/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet/]]) {
   const key = "tab:me:" + mt;
   const lines = await load(`?zt=me&mt=${mt}`, 2600, true);
   dump[key] = lines;
