@@ -1074,6 +1074,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Objective fire alerts (2026-12-09).** Home's Notifications now carry fire trouble at a saved
+    objective (`fireAlertsFor` / `firePlaces` / `useObjectiveFireAlerts`, wired as `_fireNotifs` in
+    `ClimbMatch.jsx`). The guard runs 8 fixtures through `fireAlertsFor` (only the panel's RED cases
+    alert: a listed-but-amber fire, a contained one, a watch, a warning issued for later and a read
+    with no answer make none), checks `firePlaces` groups one spot and caps at `FIRE_ALERT_PLACES`,
+    and that App gates the reads on the Objectives switch, files the rows under it, and adds them to
+    the list. Injection-tested, 4/4: gate removed, rule loosened to `fireMatters`, rows not listed,
+    an upcoming warning alerting.
   - **Fire weather over the climb (2026-12-02).** The panel has a SECOND read, `useFireWeatherAt`
     (Red Flag Warnings / Fire Weather Watches whose zone holds the climb's point), so the silent
     branch is now `if (!fires.length && !wx) return null;` and the guard accepts that form. Two new
