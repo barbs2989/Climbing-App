@@ -1,4 +1,4 @@
--- 0602: a climber's objectives are readable by that climber alone (owner, 2026-12-09).
+-- 0615: a climber's objectives are readable by that climber alone (owner, 2026-12-09).
 --
 -- 0031 opened `objectives` to every reader, signed in or not ("objectives public read", USING (true)), to back the
 -- partner search's "N want this" count. An objective says where a climber means to go, and the open policy let

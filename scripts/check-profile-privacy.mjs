@@ -365,15 +365,15 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   if (failures === before) ok(`${fns.length} invoker function(s) a guest can call that read climb_logs run signed out`);
 }
 
-// ── 9. objectives: readable by their owner alone; everybody else gets a COUNT (0602) ──────────────
+// ── 9. objectives: readable by their owner alone; everybody else gets a COUNT (0615) ──────────────
 // 0031 let every reader, signed out included, list who wants which climb, past the Discoverable
-// switch and a block. 0602 dropped that policy and put the "N want this" figure behind
+// switch and a block. 0615 dropped that policy and put the "N want this" figure behind
 // objective_counts(). A stored function that reads objectives as the CALLER would now see only the
 // caller's rows and report everyone else as wanting nothing, so none may be SECURITY INVOKER.
 {
   await db.exec(`insert into objectives (user_id, route_id) values ('${A}', 'priv_r1'), ('${B}', 'priv_r1'), ('${B}', 'priv_r2')`);
   const anon = await as("anon", null, `select user_id from objectives`);
-  if (anon.error || anon.rows.length) fail(`signed out can list objectives: ${anon.error || anon.rows.length + " row(s)"} — 0602 is undone`);
+  if (anon.error || anon.rows.length) fail(`signed out can list objectives: ${anon.error || anon.rows.length + " row(s)"} — 0615 is undone`);
   else ok("signed out: no objective row is readable");
   const other = await as("authenticated", A, `select user_id, route_id from objectives order by route_id`);
   if (other.error || other.rows.length !== 1 || other.rows[0].user_id !== A) fail(`signed in, a climber reads objectives that are not their own: ${JSON.stringify(other.error || other.rows)}`);
@@ -395,7 +395,7 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   if (inv.length) fail(`SECURITY INVOKER function(s) read objectives and so see only the caller's rows: ${inv.map((r) => r.sig).join(", ")}`);
   else ok("no stored function reads objectives as the caller");
   // A PROFILE's Objectives tab (second audit, 2026-12-09). FullProfile read the table directly for the
-  // climber being viewed, and 0602 as first written would have emptied that tab for everybody as a 200
+  // climber being viewed, and 0615 as first written would have emptied that tab for everybody as a 200
   // with no rows. objectives_of_user() is its door. Here A (discoverable, has blocked C) and B hold
   // objectives: priv_r1 for A, priv_r1 + priv_r2 for B.
   {
