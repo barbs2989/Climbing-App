@@ -55,11 +55,12 @@ check(!rows.some((x) => x.user_id === B), "a banned climber's logs count nowhere
 check(!rows.some((x) => x.user_id === S), "a climber inside a suspension counts nowhere");
 check(has(E, "probe_r1"), "a suspension that has ended counts again");
 
-// area_top_contributors: a log shared with Everyone earns a contribution point (0338). B's ban did
-// not remove their content, so the ledger still holds B's point; the card must not show B.
+// area_top_contributors: a public TRIP REPORT earns contribution points (0338; since 0559 a bare log earns
+// none, so each log gets a write-up). B's ban did not remove their content, so the ledger still holds B's
+// points; the card must not show B.
 await run(`
   set app.moderation_bypass = 'on';
-  update climb_logs set trip_report_visibility = 'public' where route_id = 'probe_r1';
+  update climb_logs set trip_report_visibility = 'public', notes = 'Probe write-up.' where route_id = 'probe_r1';
   reset app.moderation_bypass;
 `);
 const ledger = (await db.query(`select distinct contributor from contribution_points()`)).rows.map((r) => r.contributor);

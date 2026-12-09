@@ -72,7 +72,7 @@ export default function GroupCrewPicker({groupName,groupPrivate,people,meId,bloc
           {shown.map(p=>{const on=isOn(p.id);const off=!on&&full;return <button key={String(p.id)} type="button" aria-pressed={on} disabled={off} onClick={()=>toggle(p.id)} style={{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",padding:"8px 12px",borderRadius:8,border:"1px solid "+(on?C.blueDim:C.border),background:on?C.blueBg:C.card,color:off?C.textMuted:C.text,cursor:off?"default":"pointer"}}>
             <Av src={p.avatar} size={30} online={p.online}/>
             <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13.5,fontWeight:700,overflowWrap:"anywhere"}}>{pubName(p)}</span><span style={{display:"block",fontSize:11.5,color:on?C.textSub:C.textMuted,overflowWrap:"anywhere"}}>{climberLine(p)}</span></span>
-            <span aria-hidden="true" style={{flexShrink:0,width:20,height:20,borderRadius:8,border:"1.5px solid "+(on?C.blue:C.border),background:on?C.blue:"transparent",color:C.onSolid,fontSize:13,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":""}</span>
+            <span aria-hidden="true" style={{flexShrink:0,width:20,height:20,borderRadius:4,border:"1.5px solid "+(on?C.blue:C.border),background:on?C.blue:"transparent",color:C.onSolid,fontSize:13,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":""}</span>
           </button>;})}
           {ql&&!shown.length?<div style={{fontSize:12,color:C.textMuted}}>No member by that name.</div>:null}
         </div>

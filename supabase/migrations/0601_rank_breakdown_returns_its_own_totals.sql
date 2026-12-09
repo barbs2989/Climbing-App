@@ -1,4 +1,4 @@
--- 0600: "How N points add up" gets what private climbs add FROM THE SERVER, in the same query as its lines (owner,
+-- 0601: "How N points add up" gets what private climbs add FROM THE SERVER, in the same query as its lines (owner,
 -- 2026-12-09: "move it to the server").
 --
 -- Since 0599 rank_breakdown() sends only the logs the viewer may read, and the phone worked out what private climbs add
@@ -153,7 +153,7 @@ begin
              0 as o0, c.date_climbed as o1, c.created_at as o2
         from scored c where c.visible
       union all
-      -- the summary: every board's number and what the visible lines add, from this same snapshot (0600)
+      -- the summary: every board's number and what the visible lines add, from this same snapshot (0601)
       select null::uuid, true, null::text, null::text, null::text, null::text, null::date, null::text, null::text, null::text,
              null::text, null::boolean, null::boolean, null::boolean, null::numeric, null::numeric, null::numeric, null::text,
              null::text, null::text, coalesce((select j from summary), '{}'::jsonb),

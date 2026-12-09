@@ -124,7 +124,7 @@ ok(sumSend === st.points.all, `4: the breakdown's Send lines add up to the row (
 ok(sumOs === st.onsightPts.sport, `4: the breakdown's Onsight lines add up to the row (${sumOs} = ${st.onsightPts.sport})`);
 ok(br.filter((r) => r.sp > 0).length === 2, "4: only two climbs carry Send points in the breakdown");
 
-const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1) where not hidden", [G]); // 0600: not the summary row
+const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1) where not hidden", [G]); // 0601: not the summary row
 ok(gb.length === 1 && gb[0].tier === "gps" && gb[0].sp > 0, `7: photo log first, GPS log second: the GPS log is kept and scores (${JSON.stringify(gb)})`);
 const gRow = (await as(G, "select stats from leaderboard('overall') where is_me")).at(0);
 ok(gRow && gRow.stats.all.points.all === Math.round(send("zz_r1")), `7: ...and leaderboard() gives G ${Math.round(send("zz_r1"))} Send points (${gRow && gRow.stats.all.points.all})`);
@@ -169,7 +169,7 @@ ok(closed, "8: a banned climber's breakdown cannot be read by others");
   const bd = all.filter((x) => !x.hidden), sums = all.filter((x) => x.hidden);
   ok(bd.length === 4 && sums.length === 1 && sums[0].summary && sums.every((x) => x.route_key == null && x.disc == null), `9: the viewer is sent M's 4 public logs and ONE summary row, no private log (${bd.length} lines, ${sums.length} summary)`);
   const S = sums[0].summary;
-  // 0600: the summary's TOTAL is the board's own number, for every board the sheet opens on
+  // 0601: the summary's TOTAL is the board's own number, for every board the sheet opens on
   const by = (k) => (k === "all" ? st : (st.by[k] || {}));
   const boardNum = {
     points: (k) => Number((st.points || {})[k] || 0), sendsYr: (k) => Number(((st.sends || {})[k] || {}).yr || 0),
