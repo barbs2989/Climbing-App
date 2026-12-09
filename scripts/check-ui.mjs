@@ -79,9 +79,16 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // screens: Groups measured 219 ("You haven’t joined a group yet. Discover groups ›"), Your groups 244,
 // Friends 236 ("No friends yet…"), Profile's Activity tab 361 (a logbook of zeros). Each floor below
 // sits under the measured empty state; a landmark still proves which screen it is.
-const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 200,
-  "Groups:Your groups": 200, "Groups:Your activity": 245, "Groups:Discover": 245, "Groups:Events": 245,
-  "Crew:Friends": 200, "Profile:Activity": 300 };
+// 2026-12-09, reviewing those floors a week on: they were set a few characters under the measurement,
+// and the measurement moves with the chrome. The bottom bar lost "Partners" (2026-12-02) and every
+// screen measured 9 fewer: Groups 210 against 200, Events 249 against 245. One trimmed word would have
+// failed a working screen again. A floor is only "something drew"; WHICH thing drew is the landmark's
+// job, so each empty-state floor now sits about a quarter under its measurement, and Groups (For you)
+// proves its body by its own line instead of by length. Measured 2026-12-09: Groups 210, Your groups
+// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352.
+const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
+  "Groups:Your groups": 170, "Groups:Your activity": 245, "Groups:Discover": 200, "Groups:Events": 185,
+  "Crew:Friends": 170, "Profile:Activity": 260 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -138,7 +145,9 @@ const LANDMARKS = {
   // (uppercase: innerText returns the CSS-transformed text). Those headings carry their count
   // ("ALL YOUR GROUPS · 3"), so capture() also matches a line with a trailing " · N" removed,
   // and the landmark stays the descriptive part the rule above asks for.
-  Groups: ["Communities with their own events and members."],
+  //   The second line is the BODY for a climber in no group (this walk's guest since #4089). The first
+  // is the header, which every Groups tab draws, so alone it proved the header and nothing under it.
+  Groups: ["Communities with their own events and members.", "You haven’t joined a group yet. Discover groups ›"],
   "Groups:Your groups": ["ALL YOUR GROUPS"],
   "Groups:Your activity": ["EVENTS YOU’RE GOING TO", "YOUR POSTS"],
   "Groups:Discover": ["GROUPS TO JOIN"],
@@ -438,6 +447,13 @@ async function capture(name) {
 // does not: the live-site check failed every run from 2026-10-23 to 2026-11-13 on a
 // healthy site, because it waited two minutes for a "Home" button behind a gate it never
 // opened. So take the gate's own way in, "View as guest", whenever it is what is on screen.
+// A REAL GUEST (entered through "View as guest", which only a deployment walked with --url shows) has
+// a SHORT Menu by design since the Menu redesign (2026-12-02, docs/features/profile-and-settings.md):
+// the "Browsing as guest · Sign in" card and only what works without an account. Groups, Friends and
+// Requests need an account, so for this visitor their absence is correct, and the Live site check
+// failed every run for a week reading it as "not reachable". The walk skips those screens for a guest
+// and asserts the short Menu itself instead (guest-menu-is-short), so a broken guest Menu still fails.
+let enteredAsGuest = false;
 async function waitForApp(timeoutMs) {
   const t0 = Date.now();
   while (Date.now() - t0 < timeoutMs) {
@@ -445,10 +461,12 @@ async function waitForApp(timeoutMs) {
       [...document.querySelectorAll('button,[role="button"]')].some((e) => (e.textContent || "").trim() === "Home")
     ).catch(() => false);
     if (up) return true;
-    await page.evaluate(() => {
+    const clicked = await page.evaluate(() => {
       const g = [...document.querySelectorAll('button,[role="button"]')].find((e) => (e.textContent || "").trim() === "View as guest");
       if (g) g.click();
-    }).catch(() => {});
+      return !!g;
+    }).catch(() => false);
+    if (clicked) enteredAsGuest = true;
     await page.waitForTimeout(1000);
   }
   return false;
@@ -461,6 +479,7 @@ try {
 
   log("main tabs:");
   for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
+    if (tab === "Groups" && enteredAsGuest) { log("  Groups: skipped — a guest's Menu has no Groups tile (needs an account; see guest-menu-is-short)"); continue; }
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
     await capture(tab);
   }
@@ -769,7 +788,23 @@ try {
   // their buttons -- see tapByName above. That is four screens of a six-tab app that no
   // render guard had ever opened, and it is where #569 (a populated crew reading "You + 0
   // climbers") and #688 lived.
-  await flow("crew-subviews-switch", async () => {
+  if (enteredAsGuest) await flow("guest-menu-is-short", async () => {
+    const seen = await page.evaluate(async () => {
+      const b = document.querySelector('[role="banner"] button[aria-label^="Menu"]');
+      if (!b) return null;
+      b.click();
+      await new Promise((r) => setTimeout(r, 800));
+      const d = document.querySelector('[role="dialog"][aria-label="Menu"]');
+      const t = d ? d.innerText : "";
+      return { guestCard: /Browsing as guest/.test(t), signIn: /Sign in/.test(t), accountOnly: ["Friends", "Requests", "Groups"].filter((w) => new RegExp("^" + w + "$", "m").test(t)) };
+    });
+    await page.keyboard.press("Escape").catch(() => {});
+    await page.waitForTimeout(300);
+    if (!seen) throw new Error("the Menu button is not on the page");
+    if (!seen.guestCard || !seen.signIn) throw new Error("a guest's Menu does not show its \"Browsing as guest · Sign in\" card");
+    if (seen.accountOnly.length) throw new Error("a guest's Menu offers account-only tiles: " + seen.accountOnly.join(", "));
+  });
+  if (!enteredAsGuest) await flow("crew-subviews-switch", async () => {
     await tap("Crews");
     // Only three are captured. `crewView` defaults to "crews", so the Crews sub-view IS the
     // Crew screen already captured in the main walk -- capturing it again would be a
@@ -797,7 +832,7 @@ try {
   // Events). The main walk captures the first; each of the others is captured here under the same
   // min-length / FORBIDDEN / LANDMARKS / twin rules, so a tab that renders nothing, or silently
   // renders a sibling, fails. For you is tapped last so the screen is left where a visit starts.
-  await flow("groups-tabs-switch", async () => {
+  if (!enteredAsGuest) await flow("groups-tabs-switch", async () => {
     if (!(await tap("Groups"))) throw new Error("the Menu's Groups tile is not present");
     for (const sub of ["Your groups", "Your activity", "Discover", "Events"]) {
       if (!(await tap(sub))) throw new Error(`the Groups tab ${JSON.stringify(sub)} is not present`);
@@ -812,7 +847,8 @@ try {
 
   // THE PROFILE SCREEN'S OWN TABS (Profile · Activity · Review for admins). The main walk captures
   // Profile; Activity holds the logbook and the Year in Climbing banner, so it is
-  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts the banner). Profile is
+  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts its first heading; the
+  // banner needs a logged climb, which this guest lacks, and is asserted by check:signed-in). Profile is
   // tapped last so the screen is left where a visit starts.
   await flow("profile-tabs-switch", async () => {
     if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
@@ -850,6 +886,9 @@ try {
 // assertion above passed: the numbers were well-formed, the screens rendered, nothing was NaN.
 // Nobody was comparing them. Runs on the text already captured, so it costs no extra walk.
 for (const r of checkScreenCounts(screens)) {
+  // A guest's walk never opens Friends (account-only, see guest-menu-is-short), so its count pair
+  // has nothing to compare there; it is still compared on every walk that captured the screen.
+  if (enteredAsGuest && r.group === "friends" && !screens["Crew:Friends"]) { log("  counts:friends: skipped — a guest has no Friends screen"); continue; }
   fail("counts:" + r.group, (r.kind === "unmeasured" ? "NOT COMPARED — " : "") + r.msg);
 }
 
