@@ -49,6 +49,7 @@ fs.writeFileSync(entry, [
   /* RELATIVE to the entry, which sits in the repo root: esbuild does not resolve file:// URLs */
   `export * from "./lib/climberHazards.js";`,
   `export { buildConsensus } from "./ClimbMatchCore.jsx";`,
+  `export { statesHazard } from "./lib/routeKw.js";`,
 ].join("\n"));
 try {
   execFileSync(NPX, [...NPX_PRE, "esbuild", entry,
@@ -62,7 +63,8 @@ const mod = await import(fileHref(out) + "?t=" + Date.now());
 for (const name of ["climberFlaggedHazards", "isClimberFlagged", "isReportsHazardRow", "withoutRoadTags", "buildConsensus"]) {
   if (typeof mod[name] !== "function") dead(`${name} is not exported any more — ANCHOR LOST`);
 }
-const { climberFlaggedHazards, isClimberFlagged, isReportsHazardRow, withoutRoadTags, buildConsensus } = mod;
+const { climberFlaggedHazards, isClimberFlagged, isReportsHazardRow, withoutRoadTags, buildConsensus, statesHazard } = mod;
+if (typeof statesHazard !== "function") dead("lib/routeKw.js does not export statesHazard — ANCHOR LOST");
 
 const DAY = 864e5;
 const localDay = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
@@ -113,6 +115,16 @@ for (const entry of ["Rockfall in the lower gully", "Rockfall, especially in the
 check(labels([rep(day(2), "Loose rock everywhere on the ledges.")], { id: "r1", hazards: ["Loose rock; no bail options above P3"] }) === "(none)", "'Loose rock; no bail options' states loose rock (the 'no' is another clause)");
 check(labels([rep(day(2), "Crevasse fell in to the knee.")], { id: "r1", hazards: [], objHaz: ["Crevasses are not always visible"] }) === "(none)", "'Crevasses are not always visible' states crevasses");
 check(labels([rep(day(2), "Avalanche debris below the col.")], { id: "r1", hazards: ["Avalanche terrain; low-angle slopes above can still slide"] }) === "(none)", "'low-angle' is not 'low': the entry states avalanche");
+/* ...and the other side (review of #4344): an entry that PLAYS IT DOWN anywhere in the occurrence's clause — before
+   the word as well as after — does NOT state it, so a fresh report of that hazard SHOWS. Looking only after the word
+   let "Low avalanche danger" count as stating avalanche and hid the report. */
+const PLAYED_DOWN = [["Low avalanche danger after July", "Avalanche"], ["Minimal rockfall", "Rockfall"], ["Rare rockfall", "Rockfall"], ["Little rockfall", "Rockfall"],
+  ["Avalanches seldom occur after June", "Avalanche"], ["Cornices usually gone by July", "Cornice"], ["Rockfall is not common", "Rockfall"], ["Rockfall: low", "Rockfall"],
+  ["Avalanche risk minor", "Avalanche"], ["Avalanche danger is usually low by July", "Avalanche"], ["No cornices after July", "Cornice"]];
+for (const [entry, label] of PLAYED_DOWN) check(statesHazard(entry, label) === false, `"${entry}" does NOT state ${label} (a report of it shows, and it is never "✓ confirmed")`);
+const STATED = [["Rockfall in the lower gully", "Rockfall"], ["Loose rock; no bail options above P3", "Loose rock"], ["Rockfall from parties above, usually in the afternoon", "Rockfall"],
+  ["Rockfall - do not linger below the face", "Rockfall"], ["Crevasses are not always visible", "Crevasse"], ["Cornice on the summit ridge", "Cornice"]];
+for (const [entry, label] of STATED) check(statesHazard(entry, label) === true, `"${entry}" DOES state ${label}`);
 check(labels([]) === "(none)" && labels(null) === "(none)", "no reports, or no list at all: nothing flagged, no crash");
 const stripped = withoutRoadTags([{ date: day(1), condTags: ["Road: washout", "Cornice"] }, { date: day(1), condTags: ["Cornice"] }]);
 check(stripped[0].condTags.join() === "Cornice" && stripped[1].condTags.join() === "Cornice", "withoutRoadTags takes road tags off and leaves the rest");

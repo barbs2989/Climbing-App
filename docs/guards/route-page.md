@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
   bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
-  source for the wiring. In the build. 40 cases.
+  source for the wiring. In the build. 57 cases.
   - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
     nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
     (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
@@ -598,9 +598,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and a "gone" tally passed anyway changes nothing; `buildConsensus` has no "cleared" list; nothing calls
     a `hazardCleared`; the row's *reported recently* mark is the report's date alone; the tally is still
     drawn on each row. "Not in the route info" = an entry of the route's hazards or objective hazards
-    STATES it (`statesHazard`: per occurrence of the hazard word, by its own clause — not negated just before,
-    not said gone just after, not played down in its clause; words elsewhere in the entry do not count, so
-    "Rockfall in the lower gully" states rockfall) — **not watch-outs**: "Avalanche danger is usually low by July"
+    STATES it (`statesHazard`: per occurrence of the hazard word, by that occurrence's CLAUSE ON BOTH SIDES —
+    a play-down or negation anywhere in the clause ("Low avalanche danger", "Minimal rockfall", "Rockfall: low")
+    means it does not; words in another clause do not count, so "Rockfall in the lower gully" states rockfall) — **not watch-outs**: "Avalanche danger is usually low by July"
     names avalanche and hid a fresh avalanche report. Every flagged hazard is a HAZARDS row
     (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
     draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
@@ -609,7 +609,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     prose as "in the route info" failed 1; the first "plays it down" rule (a whole-entry veto on
     any softening word) was put back and failed 6 cases; a vote-like read in Safety's count failed 1; feeding
     the list `activity` instead of `condActivity` failed 1. Section 3 (every flagged hazard is a row) holds by
-    construction; the check that all three readers take `condActivity` is the one that can fail. Earlier, for the vote-timing rule this replaced: write a
+    construction; the check that all three readers take `condActivity` is the one that can fail. Looking only AFTER the
+    word (the #4344 draft) fails 7 cases: the play-downs before it ("Low avalanche danger"). Earlier, for the vote-timing rule this replaced: write a
     sabotage that replaces the WHOLE branch — a first attempt left the tie branch behind it in place,
     which restored the right answer and read as a miss.
   - **DATES IN THE CASES ARE LOCAL DAYS** (a climb date is the climber's local calendar day); built from
