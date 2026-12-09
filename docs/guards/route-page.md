@@ -1224,6 +1224,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     note the following."). The classifier stays two regexes on purpose: the reader leaves a neither
     sentence on the card either way, so widening the regex would only hide the backlog. The fixer
     paces itself at one write a second past 50 rows and stops when `dbslot.mjs check` fails.
+    - **Third pass, 2026-12-09**: the fill runs had added 385 more neither sentences on 371 routes.
+      290 were read as rack and joined the reviewed list; 96 were rewritten (69 to DESCENT, 18 to
+      beta, 9 empty fragments such as "Gear." dropped, one of them a split). A rope length ("Lowering
+      needs a 70m.", "Use two 60's to rap the route.") was read as RACK, not descent, so the
+      one-rope rule for the RAPPELS section is not fed a two-rope sentence. The list grows with
+      every fill run; expect to repeat this pass.
   - **Trap: `rackFromText` splits on "Mt." and "Mr."** — "Nothing demands a rappel, though Mt." is
     one "sentence". A rewrite keyed on the head of such a split must also handle its tail.
 
