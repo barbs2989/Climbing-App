@@ -79,7 +79,6 @@ export default function CampSite({b,i,first,calc,dayCount,slept,prev,hideWhy}: C
   /* Its place in the walk in: the stretch from the site above it in the list, and what parties use it for. */
   const step=campFromPrev(b,prev);
   const use=campRoleLabel(b&&b.role);
-  const label=nm+(b&&b.elev!=null?", "+uElev(b.elev):"")+(b&&b.kind?", "+b.kind:"")+(fromTh?", "+fromTh:"")+(step?", "+step:"")+(walk?", "+walk:"")+(night?", "+night:"")+(sleptLine?", "+sleptLine:"")+(use?", "+use:"");
   /* Each kind gets its own accent so a scan down the list tells a camp from a bivy from a hut
      before reading a word; the three detail fields get theirs so WATER is findable at a glance in
      an open card — it is the field a party most needs and the longest one to wade through. */
@@ -87,7 +86,7 @@ export default function CampSite({b,i,first,calc,dayCount,slept,prev,hideWhy}: C
   const DTONE={"Why here":C.green,Capacity:tone,Water:C.blue,Permit:C.amber};
   const chip=function(c: string,bd: string){return {fontSize:11,fontWeight:700,color:c,background:C.surface,border:"1px solid "+bd,borderRadius:20,padding:"2px 9px"};};
   return <div style={{background:C.card,...glowCard(tone,C.card),borderRadius:12,marginBottom:ROUTE_GAP,overflow:"hidden"}}>
-    <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} aria-label={more?((open?"Hide":"Show")+" camping detail for "+label):undefined} style={{minHeight:44,boxSizing:"border-box",padding:"12px 12px",cursor:more?"pointer":"default"}}>
+    <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} style={{minHeight:44,boxSizing:"border-box",padding:"12px 12px",cursor:more?"pointer":"default"}}>
       <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
         <div aria-hidden="true" style={{width:30,height:30,borderRadius:8,background:tone+"22",color:tone,display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,flexShrink:0}}>{"☾"}</div>
         <div style={{flex:1,minWidth:0}}>
