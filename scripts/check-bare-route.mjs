@@ -501,11 +501,13 @@ for (const d of [...CRAG, "alpine"]) {
     if ((text(render(r, "overview")).match(/ZZPITCHONEZZ/g) || []).length) fail("crag route: ROUTE BREAKDOWN is left on Overview as well");
     else ok("crag route: ROUTE BREAKDOWN is not repeated on Overview");
     // The climate (part of the one SEASON section since 2026-11-25): exactly once across the whole page, and that once on Conditions.
-    for (const [d, g, plan] of [["trad", "5.9", "overview"], ["alpine", "5.6", "planner"]]) {
+    // A crag's trip plan, shape and camps are its PLAN tab's since 2026-12-02 (they drew it on Overview before), so a trad
+    // route is counted on Plan AND Overview: a climate left on either is a second copy (review of #4238).
+    for (const [d, g, tabs] of [["trad", "5.9", ["planner", "overview"]], ["alpine", "5.6", ["planner"]]]) {
       const rr = { ...bare(d, g), approach: "Walk the trail.", climate: { typical: "ZZCLIMATEZZ dry summers." } };
       const onCond = (text(render(rr, "forecast")).match(/ZZCLIMATEZZ/g) || []).length;
-      const elsewhere = (text(render(rr, plan)).match(/ZZCLIMATEZZ/g) || []).length;
-      if (onCond !== 1 || elsewhere !== 0) fail(`${d}: CLIMATE & SEASON x${onCond} on Conditions, x${elsewhere} on ${plan} — it belongs once, on Conditions`);
+      const elsewhere = tabs.reduce((n, t) => n + (text(render(rr, t)).match(/ZZCLIMATEZZ/g) || []).length, 0);
+      if (onCond !== 1 || elsewhere !== 0) fail(`${d}: CLIMATE & SEASON x${onCond} on Conditions, x${elsewhere} on ${tabs.join(" + ")} — it belongs once, on Conditions`);
       else ok(`${d}: climate (in SEASON) renders once, on the Conditions tab`);
     }
     // AID gained a Conditions tab when Reports merged into it (owner, 2026-12-02): its SEASON (and climate) moved

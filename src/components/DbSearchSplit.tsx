@@ -73,7 +73,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
     // while it is pinned, so at rest it does not draw a dark band across the card.
     <div>
       <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Search " + scope.name}</h2>
-      <div ref={wrapRef} style={{ margin: "0 -14px", height: pin ? pin.height : undefined }}>
+      <div ref={wrapRef} style={{ margin: "0 -16px", height: pin ? pin.height : undefined }}>
       <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)", borderBottom: "1px solid " + C.borderLight } : {}), boxSizing: "border-box", background: pin ? C.bg : "transparent", padding: "8px 16px 8px" }}>
       <div style={{ display: "flex", gap: 4, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: 3, marginBottom: 8 }}>
         <div {...clickable(() => setMode("areas"))} aria-pressed={mode === "areas"} style={tab(mode === "areas")}>Areas</div>
