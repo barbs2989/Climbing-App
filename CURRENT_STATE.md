@@ -26,6 +26,15 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Conditions round 6: the four rule decisions** (owner, 2026-12-09):
+  - A crag mixed line with a WI part gets the waterfall's flags, and the turf line shows only where the route names turf.
+  - Alpine ice, glacier and snow routes get a rain flag.
+  - A winter push on snow that never softens starts at 2 AM that day, not the evening before.
+  - Summits below ~5,000 ft get a summit-height wind (925 hPa).
+  - Sun on a crag wall melts its snow.
+  - A scramble keeps its Avalanche section unless something rules avalanche terrain out.
+
+  See [conditions.md](docs/features/conditions.md) §7.
 - **No "Confirm a day" for days that have passed** (2026-12-09, found checking the live Calendar): a crew whose proposed days were all behind it (North Buttress: four November days) still asked you to *Confirm a day* in Notifications and Home. `crewsNeedingMyDay` now looks only at days still ahead. See [app-shell-and-layout.md](docs/features/app-shell-and-layout.md).
 - **The Calendar is an agenda of what you're doing, and when** (owner, 2026-12-02 Calendar grilling, step 2 of 2): one timeline under day headers holds settled crew days, forming crews' proposed days (dashed, *Pick a day* when it waits on you), your objective target days and the events you are going to, with *Other events* at the bottom; firm plans get *Add to calendar* (.ics). The month grid now shows on the phone too (marks only; tap a day to filter), and marks every kind. *+ Create an event* left the page, and the header badge counts settled crew days and events you are going to in the next 3 days. A crew still waiting on you had been drawn as *Ready*. `lib/calendarAgenda.js`; see [app-shell-and-layout.md](docs/features/app-shell-and-layout.md).
 - **Rack card: 17 routes no longer list a helmet, headlamp, tape or the water under RACK** (2026-12-09, data applied): the daily route-data check had been red for 12 days on 17 sport and trad routes in nine states whose rack text named packing-list gear or described a deep-water landing. Twelve sentences moved to What to bring and five to beta through the paced fixer, 17 of 17 reconciled, and `audit:rack-items` reports 0 findings. The 363 sentences that name neither rack nor gear stay listed as a backlog; they do not fail the check.
