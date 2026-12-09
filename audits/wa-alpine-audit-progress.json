@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_north_early_winter_spire_christianson_roskelley",
+  "last_processed_id": "wa_north_peak_southeast_buttress",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_mutchler_peak_scramble through wa_north_early_winter_spire_christianson_roskelley (Mutchler Peak, Navaho Peak, Cathedral Peak Pasayten, Bonanza Peak via the Needle Peak traverse, and three on North Early Winters Spire). No confirmed errors this batch -- no SQL file. One flagged for human review: wa_north_early_winter_spire_christianson_roskelley is a nearly-bare row naming a route 'Christianson-Roskelley' on North Early Winters Spire that a dedicated research pass could not corroborate anywhere (Mountain Project, SummitPost, SuperTopo, AAC) -- the peak's real documented 5.9 lines are Northwest Corner (Boving-Pollack) and West Face (Beckey-Beckstead, 1965), with no Roskelley connection found; left as stored since this is a structural/identity question, not a field patch, and no source confirmed or debunked it either way. Also noted but not SQL'd: wa_mutchler_peak's area elevation_ft (7150) is ~6 ft off a single WebSearch snippet of Peakbagger's LiDAR figure (7,144.49 ft) -- WebFetch to peakbagger.com was blocked, so this single-source, sub-rounding-error gap did not clear the audit's two-source bar for a fix. Clean (6): wa_mutchler_peak_scramble (internally consistent, no FA/coords claimed), wa_navaho_peak_south_slopes (7223 ft matches Wikipedia exactly), wa_ne_ridge (Cathedral Peak NE Ridge FA '08/1973, party not recorded' matches Mountain Project exactly), wa_needle_peak_north_ridge (the Needle-Dark-Bonanza traverse via Mary Green Glacier is a real AAC/Cascade-Climbers-documented line, V 5.8 matching our stored grade), wa_news_nw_corner (Boving-Pollack FA and Sept 25 1976 date confirmed; 'Pollack' spelling matches Mountain Project), wa_nooksack_tower_beckey_route (AAC's own 1947 report confirms Beckey/Schmidtke, July 5 1946, exactly), and wa_nooksack_tower_south_face (Klubberud/Manfredi, July 2001, triangulated from two independent trip-report sources). WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org remained blocked by this session's network allowlist throughout; WebSearch snippets were the only source available. No coordinates looked implausible. The live in-scope count was not re-verified this pass (not re-run in full to avoid the statement-timeout the live table hits on an unindexed full scan). Next batch continues id-ascending from wa_north_early_winter_spire_christianson_roskelley (next in-scope id: wa_north_early_winter_spire_twitch_of_the_death_nerve).",
+  "pass_note": "Eight routes id-ascending from wa_north_early_winter_spire_twitch_of_the_death_nerve through wa_north_peak_southeast_buttress (two more North Early Winters Spire lines, Lexington Tower, Castle Peak Pasayten, Concord Tower, North Gardner Mountain, and two on North Peak/Gunsight Range); wa_north_face_of_the_mole was skipped mid-range -- its area (Hook Creek Drainage) is area_type='crag', out of this audit's peak-only scope. One confirmed error, fixed: wa_north_face_var_right_directisimo's high_point_ft (7560) contradicted its own stored summit waypoint (7611), the parent areas.wa_concord_tower row (elevation_ft 7611), and Peakbagger's LiDAR summit figure (7,610.6 ft) at the exact same coordinates -- the row's own corrections field had wrongly claimed the waypoint already read 7560. Fixed high_point_ft to 7611 and corrected the stale corrections text (audits/sql/2026-12-09-batch-615.sql). Four flagged for human review, unable to corroborate from any source found: wa_north_early_winter_spire_twitch_of_the_death_nerve and wa_north_early_winter_spire_vulcan_death_grip (neither route name, nor the claimed Greg Olson 1987 solo FA, appears in Mountain Project's, SummitPost's, or AAC's route lists for North Early Winters Spire, which instead document West Face, Northwest Corner (two variants), Southwest Face, Labor Pains, and Chockstone Route -- no corroboration either way); wa_north_peak_north_ridge and wa_north_peak_southeast_buttress on North Peak (Gunsight Range) -- no source found names Risse/McBain or Gardner/Lingley on this specific peak (a Risse/McBain pair did climb a Northwest Corner variant on North Early Winters Spire in 1988, a plausible but unconfirmed near-miss given the 1989 date on this row, not grounds to flag as wrong). Also noted, not SQL'd: wa_north_face_left_buttress ('Fight or Flight', Castle Peak) -- FA (Herrington/Hirst, Aug 3 2008), grade (IV 5.10+/5.10d), and length (1,400 ft) all confirmed, but Mountain Project's own route page for this exact route gives 12 pitches against this row's stored 14 -- single-source conflict, left as stored. Clean (2): wa_north_face_3 (Lexington Tower North Face) -- FA (Kelley/McGowan, July 5 1954), crux, descent and rappel-anchor style (unfixed slung horns) all independently confirmed. wa_north_gardner_mountain_nw_couloir -- elevation (8,956 ft) matches the area row exactly, and the Cedar Creek ford / Shelokum Creek approach and May-June season window match a 2009 trip report closely. WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org remained blocked by this session's network allowlist throughout; WebSearch snippets were the only source available. No coordinates looked implausible (most routes in this batch store no lat/lng of their own). Next batch continues id-ascending from wa_north_peak_southeast_buttress (next in-scope id: wa_north_ridge_3).",
   "batches": [
     {
       "batch_number": 1,
@@ -12242,6 +12242,25 @@
       "flagged_for_human_review": 1,
       "clean": 6,
       "note": "No confirmed errors; no SQL file this batch -- nothing cleared the bar for a fix. Flagged: wa_north_early_winter_spire_christianson_roskelley names a route on North Early Winters Spire that no source (Mountain Project, SummitPost, SuperTopo, AAC) corroborates -- possibly miscatalogued, needs human judgment rather than a field fix. Also noted (not flagged as an error): wa_mutchler_peak's area elevation_ft is ~6 ft off a single-source Peakbagger snippet, below the two-source confirmation bar. See audits/wa-alpine-audit-log.md for full detail."
+    },
+    {
+      "batch_number": 615,
+      "date": "2026-12-09",
+      "route_ids": [
+        "wa_north_early_winter_spire_twitch_of_the_death_nerve",
+        "wa_north_early_winter_spire_vulcan_death_grip",
+        "wa_north_face_3",
+        "wa_north_face_left_buttress",
+        "wa_north_face_var_right_directisimo",
+        "wa_north_gardner_mountain_nw_couloir",
+        "wa_north_peak_north_ridge",
+        "wa_north_peak_southeast_buttress"
+      ],
+      "confirmed_errors_fixed": 1,
+      "flagged_for_human_review": 4,
+      "clean": 2,
+      "sql_file": "audits/sql/2026-12-09-batch-615.sql",
+      "note": "wa_north_face_of_the_mole (id-range between left_buttress and var_right_directisimo) skipped: its area is area_type='crag' (Hook Creek Drainage), out of this audit's peak-only scope."
     }
   ],
   "outage_runs": [

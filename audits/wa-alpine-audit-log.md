@@ -42150,3 +42150,56 @@ their named ranges, cross-checked against each peak's parent region in the `area
 
 Next batch continues id-ascending from `wa_north_early_winter_spire_christianson_roskelley`
 (next in-scope id: `wa_north_early_winter_spire_twitch_of_the_death_nerve`).
+
+## 2026-12-09 — Pass 9, Batch 615
+
+Eight routes id-ascending from `wa_north_early_winter_spire_twitch_of_the_death_nerve` through
+`wa_north_peak_southeast_buttress`: two more North Early Winters Spire lines, Lexington Tower's
+North Face, Castle Peak (Pasayten)'s "Fight or Flight", Concord Tower, North Gardner Mountain, and
+two on North Peak (Gunsight Range). `wa_north_face_of_the_mole`, which falls between two of these
+ids, was skipped — its area (Hook Creek Drainage) is `area_type = 'crag'`, out of this audit's
+peak-only scope.
+
+**Confirmed error, fixed (1):** `wa_north_face_var_right_directisimo` (Concord Tower) stored
+`high_point_ft` as 7560, but that contradicted three agreeing figures: this same route's own
+"Concord Tower Summit" waypoint (which has always read `elev: 7611`), the parent
+`areas.wa_concord_tower` row (`elevation_ft: 7611`), and Peakbagger's LiDAR-surveyed summit figure
+(7,610.6 ft) at the exact coordinates the waypoint and the area row both use. The row's own
+`corrections` field had wrongly claimed the waypoint already read 7560 — it never has. 7560 is an
+older Mountain Project/SummitPost listing. Fixed `high_point_ft` to 7611 and corrected the stale
+`corrections` text.
+
+SQL: `audits/sql/2026-12-09-batch-615.sql`
+
+**Flagged, unresolved (4):** `wa_north_early_winter_spire_twitch_of_the_death_nerve` and
+`wa_north_early_winter_spire_vulcan_death_grip` — neither route name, nor the claimed Greg Olson
+1987 solo FA, turned up anywhere in Mountain Project's, SummitPost's, or AAC's coverage of North
+Early Winters Spire, which instead documents West Face, Northwest Corner (Boving-Pollack and
+Risse-McBain variants), Southwest Face, Labor Pains, and Chockstone Route — no source either
+confirms or debunks these two. `wa_north_peak_north_ridge` and `wa_north_peak_southeast_buttress`
+(North Peak, Gunsight Range) — no source found names Risse/McBain or Gardner/Lingley on this
+specific peak. (A Risse/McBain pair did climb a Northwest Corner variant on North Early Winters
+Spire in 1988 — a real party active in the area the year before this row's claimed 1989 date, a
+plausible near-miss but not grounds to flag the North Peak row as wrong on its own.)
+
+**Noted, not SQL'd:** `wa_north_face_left_buttress` ("Fight or Flight", Castle Peak) — the FA
+(Blake Herrington and Peter Hirst, August 3, 2008), grade (IV 5.10+ / our stored 5.10d), and
+length (1,400 ft) are all independently confirmed (Alpinist, AAC). But Mountain Project's own
+route page for this exact route gives 12 pitches against this row's stored 14 — a single-source
+conflict, left as stored rather than guessed at.
+
+**Clean (2):** `wa_north_face_3` (Lexington Tower, North Face) — FA (Tim Kelley and Dick McGowan,
+July 5, 1954), the 5.7 crux near the base, the rappel descent, and the unfixed-slung-horn anchor
+style are all independently confirmed across Mountain Project, SummitPost, and Mountaineers.org.
+`wa_north_gardner_mountain_nw_couloir` — elevation (8,956 ft) matches the area row exactly, and
+the Cedar Creek ford / Shelokum Creek drainage approach and May-June season window match a 2009
+Cascade Climbers trip report closely.
+
+WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org
+remained blocked by this session's network allowlist throughout; WebSearch snippets were the only
+source available. No coordinates looked implausible — most routes in this batch store no lat/lng
+of their own, and the ones that do (Castle Peak, Concord Tower, North Gardner, Lexington Tower)
+match their parent areas' coordinates.
+
+Next batch continues id-ascending from `wa_north_peak_southeast_buttress` (next in-scope id:
+`wa_north_ridge_3`).
