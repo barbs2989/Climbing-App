@@ -283,14 +283,21 @@ console.log("check:conditions-score");
   const hS = at(sS, 12);
   if (hS && hS.dryFrac < 1 && hS.stars <= 1 && hS.caps.some((c) => /sandstone/i.test(c.why)) && sS.dryFrom && sS.dryFrom.utc > NOW) ok(`sandstone 30 h after rain is capped at 1 star, likely dry from ${sS.dryFrom.date} ${sS.dryFrom.hr}:00`);
   else fail(`wet sandstone is not held down or has no dry-from time: ${hS && hS.stars} ${sS.dryFrom && sS.dryFrom.time}`);
-  // Hard eastern sandstone (Red River Gorge, 37.8 N 83.7 W): sandstone's drying, the ordinary wet caps, no "weak" cap;
-  // the desert (Red Rock, 36.1 N 115.4 W) keeps it (audit 2026-12-02).
+  // HARD SANDSTONE is a RESEARCHED rock, not a region (owner, 2026-12-02): an area named "quartz-cemented sandstone"
+  // (Red River Gorge, the New...) dries in 24 h with the ordinary wet caps and no "weak" cap; plain sandstone keeps
+  // the cap WHEREVER it is -- a meridian rule (#4156) also freed Wisconsin's soft Cambrian sandstone.
   {
-    const rrg = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 37.8, lng: -83.7 }, null, NOW), rr = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 36.1, lng: -115.4 }, null, NOW);
-    const hE = at(rrg, 12);
-    if (!rrg.sandstone && rr.sandstone && hE && !hE.caps.some((c) => /sandstone/i.test(c.why)) && hE.dryFrac < 1 && hE.caps.length > 0 && rr.days.flatMap((d) => d.hours).some((h) => h.caps.some((c) => /sandstone/i.test(c.why))))
-      ok(`Red River Gorge sandstone dries on sandstone's clock with the ordinary caps (${hE.caps.map((c) => c.why).join(", ")}); Red Rock keeps the weak-when-wet cap`);
-    else fail(`eastern/desert sandstone: RRG weak=${rrg.sandstone} caps ${hE && hE.caps.map((c) => c.why)}; Red Rock weak=${rr.sandstone}`);
+    const hardRk = routeRock({ rock: "sandstone", _dbArea: { rock: "quartz-cemented sandstone", rockBasis: "researched" } });
+    const ownRk = routeRock({ rock: "Navajo sandstone", _dbArea: { rock: "quartz-cemented sandstone", rockBasis: "researched" } });
+    const softRk = routeRock({ rock: "sandstone", _dbArea: { rock: "sandstone", rockBasis: "mapped" } });
+    const hard = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: hardRk && hardRk.family, rock: hardRk && hardRk.rock, lat: 37.8, lng: -83.7 }, null, NOW);
+    const soft = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 37.8, lng: -83.7 }, null, NOW);
+    const hH = at(hard, 12), hO = at(soft, 12);
+    if (hardRk && hardRk.family === "hardsandstone" && ownRk && ownRk.family === "sandstone" && softRk && softRk.family === "sandstone"
+      && DRY_HOURS.hardsandstone < DRY_HOURS.sandstone && !hard.sandstone && soft.sandstone && hH && hO
+      && !hH.caps.some((c) => /sandstone/i.test(c.why)) && hH.dryFrac > hO.dryFrac && hO.caps.some((c) => /sandstone/i.test(c.why)))
+      ok(`quartz-cemented sandstone dries in ${DRY_HOURS.hardsandstone} h (${Math.round(hH.dryFrac * 100)}% vs ${Math.round(hO.dryFrac * 100)}%) with no weak-when-wet cap; plain sandstone at the same spot keeps it; a route saying "sandstone" on a hard crag reads hard`);
+    else fail(`hard sandstone: route->${hardRk && hardRk.family} own->${ownRk && ownRk.family} soft->${softRk && softRk.family}; weak hard=${hard.sandstone} soft=${soft.sandstone}; dry ${hH && hH.dryFrac} vs ${hO && hO.dryFrac}; caps ${hH && hH.caps.map((c) => c.why)}`);
   }
   // STALE ZONE DATA on the crag card (round 6, 2026-12-02): when the device's rules for the named zone disagree with the
   // forecast's own offset NOW, the score places its hours by the offset, as the alpine card does. Asia/Tokyo never

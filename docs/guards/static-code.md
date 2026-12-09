@@ -27,6 +27,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `NAV`, and **"Safety & Trust" appeared exactly ONCE in the whole codebase — inside that
     modal**, so it named no surface). Help is the one screen somebody opens *because* they are
     already lost.
+  - **A NAV entry marked `view:"<id>"` is a VIEW, covered by its parent's entry** (2026-12-02: Find, the
+    Crews tab's second view, replaced the Partners bar tab). The parent tab's tour entry must exist AND name the
+    view word for word, and a view whose parent id is not in NAV fails. Injection cases 6 and 7 in
+    `scripts/oneoff/inject-help-tour-cases.mjs` prove both.
   - **The rule is a SUPERSET test, not section 1's equality**, and that distinction is what keeps it
     honest: the tour may legitimately describe sections that are not tabs and may order them its own
     way. What it may not do is omit a tab, or spell one differently from the nav bar the reader is

@@ -33,10 +33,10 @@ const CASES = [
   },
   {
     file: SITE,
-    name: "3. drop the aria-label (prose reachable only by mouse, announced as nothing)",
-    edit: s => s.replace('aria-label={more?((open?"Hide":"Show")+" camping detail for "+label):undefined}', ""),
-    want: /no aria-labelled expand control names the site/,
-    wantLabel: "the collapsed row carries a labelled expand control",
+    name: "3. drop aria-expanded (the row stops being a disclosure: prose behind no announced door)",
+    edit: s => s.replace(' aria-expanded={more?open:undefined}', ""),
+    want: /no expand control \(aria-expanded\) whose own text names the site/,
+    wantLabel: "the site row is an expand control (aria-expanded) whose own text names the site",
   },
   {
     file: CAMPS,
