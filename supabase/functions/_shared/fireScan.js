@@ -15,6 +15,7 @@ import { firePlaces, fireAlertsFor, fmtContained } from "./fireData.js";
 // One read per distinct PLACE across every climber, so a peak many people saved costs one pair of
 // requests. Bounded: a run reads at most this many places, gently, one after another.
 export const FIRE_SCAN_MAX_PLACES = 200;
+export const FIRE_SCAN_CONCURRENCY = 8;
 
 // The words on the phone. No times (the server does not know the climber's time zone or date
 // setting) and the distance in both units (nor their unit setting); the route page has the rest.
@@ -40,7 +41,7 @@ export function firePushMessage(a) {
 // fetchFires(lat, lng) -> { fires }, fetchWx(lat, lng) -> { zones }: the app's own readers.
 // send(userId, alertId, message) -> Promise<boolean>: push_fire_alert (true when it was queued).
 // A read that FAILS makes no alert for that place this hour; the next run asks again.
-export async function runFireScan({ targets, fetchFires, fetchWx, send, now = Date.now(), maxPlaces = FIRE_SCAN_MAX_PLACES }) {
+export async function runFireScan({ targets, fetchFires, fetchWx, send, now = Date.now(), maxPlaces = FIRE_SCAN_MAX_PLACES, concurrency = FIRE_SCAN_CONCURRENCY }) {
   const byUser = new Map();
   for (const t of targets || []) {
     // A missing coordinate is skipped, never read as 0: Number(null) is 0, which would put the
@@ -54,12 +55,20 @@ export async function runFireScan({ targets, fetchFires, fetchWx, send, now = Da
   for (const [, ps] of userPlaces) for (const p of ps) if (!places.has(p.key) && places.size < maxPlaces) places.set(p.key, p);
   const read = new Map();
   let failedReads = 0;
-  for (const p of places.values()) {
-    let fires = null, zones = null;
-    try { fires = (await fetchFires(p.lat, p.lng)).fires; } catch (_e) { failedReads++; }
-    try { zones = (await fetchWx(p.lat, p.lng)).zones; } catch (_e) { failedReads++; }
-    read.set(p.key, { fires, zones });
-  }
+  // CONCURRENT reads, a few places at a time (review 2026-12-09): one after another took ~0.3 s a place
+  // against the live feeds (15 places: 4.4 s), so 200 places would be about a minute — and every send
+  // waits for every read. FIRE_SCAN_CONCURRENCY at once keeps a full run near 15 s and stays gentle on
+  // the federal services.
+  const queue = [...places.values()];
+  const readOne = async (p) => {
+    const [f, w] = await Promise.allSettled([fetchFires(p.lat, p.lng), fetchWx(p.lat, p.lng)]);
+    if (f.status === "rejected") failedReads++;
+    if (w.status === "rejected") failedReads++;
+    read.set(p.key, { fires: f.status === "fulfilled" ? f.value.fires : null, zones: w.status === "fulfilled" ? w.value.zones : null });
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    while (queue.length) await readOne(queue.shift());
+  }));
   let alerts = 0, sent = 0;
   for (const [u, ps] of userPlaces) {
     const results = ps.filter(p => read.has(p.key)).map(p => ({ place: p, ...read.get(p.key) }));
