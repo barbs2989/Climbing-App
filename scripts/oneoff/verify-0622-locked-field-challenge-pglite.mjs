@@ -139,5 +139,29 @@ const c5 = (await edit("other", "angle", 85)).r;
 const r5 = await as("owner", () => q("select public.reject_field_contribution($1, 'The wall is a slab, measured at 70 degrees')", [c5]));
 ok(!r5.e && (await strikes("other")) === 1, "an ORDINARY edit turned down with no choice made is still a strike", errOf(r5));
 
+console.log("\n4. the review autopilot's account is held to the lock (it files its own edit to fix a flag)");
+const bn = await edit("bot", "name", "A Better Name", WHY);
+ok(/flag it instead/.test(errOf(bn)), "it cannot rename a route", errOf(bn) || "accepted");
+ok(/Say why it is wrong/.test(errOf(await edit("bot", "pitchCount", 7))), "its edit to a locked field with no reason is refused");
+const bmX = await edit("bot", "pitchCount", 7, WHY);
+ok(!!bmX.r && (await row(bmX.r)).challenges_lock === true, "with a reason its edit is HELD and marked, like a climber's", errOf(bmX));
+const bmA = await as("bot", () => q("select public.approve_field_contribution($1)", [bmX.r]));
+ok(/only the owner approves/.test(errOf(bmA)) && (await row(bmX.r)).status === "pending", "and it cannot approve its own correction", errOf(bmA) || "approved");
+ok((await lvl("crux")) !== "high", "(the crux is an open field)");
+const bo = await edit("bot", "crux", "The bulge above the third bolt.");
+const boA = bo.r ? await as("bot", () => q("select public.approve_field_contribution($1)", [bo.r])) : bo;
+ok(!!bo.r && !boA.e, "it still files and approves an edit to an OPEN field", errOf(bo) || errOf(boA));
+
+console.log("\n5. sent while the field was open, locked since");
+const early = await edit("climber", "angle", 80);
+ok(!!early.r && (await row(early.r)).challenges_lock === false && (await lvl("angle")) !== "high", "an edit to an open field is not marked", errOf(early));
+await q("insert into public.route_field_confidence (route_id, field, level, reason) values ($1, 'angle', 'high', 'research: agree-2') on conflict (route_id, field) do update set level = 'high'", [R.id]);
+const eR = await as("rev", () => q("select public.approve_field_contribution($1)", [early.r]));
+ok(/only the owner approves/.test(errOf(eR)) && (await row(early.r)).status === "pending", "a reviewer cannot approve it once the field is locked", errOf(eR) || "approved");
+const eB = await as("bot", () => q("select public.approve_field_contribution($1)", [early.r]));
+ok(/only the owner approves/.test(errOf(eB)) && (await row(early.r)).status === "pending", "nor can the autopilot's account", errOf(eB) || "approved");
+const eO = await as("owner", () => q("select public.approve_field_contribution($1)", [early.r]));
+ok(!eO.e && (await row(early.r)).status === "approved", "the owner can", errOf(eO));
+
 console.log(fails ? `\nverify-0622: ${fails} FAILED` : "\nverify-0622: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
 process.exit(fails ? 1 : 0);

@@ -81,12 +81,21 @@ Triggers on `contributions` now keep the ledger in step, for the column the edit
 - Either way the previous state is pushed onto `history` with `overturned_by: <contribution id>`.
 - **`withdraw_approval`** pops that entry and restores the row, skipping an owner state whose own approval
   has since been taken back.
+- **One approval call over several climbers' rows** (`p_also`; the desk groups close values, not only
+  identical ones): only the row that wins the column (the latest approved) speaks for the ledger, so
+  there is one history entry and the row stays locked. Taking that row back while another approval of
+  the field still stands turns the ledger row into THAT approval's, matching the column.
+- **A hand-set `owner` row** (no contribution in its evidence) is a state to return to; only owner
+  states that name a contribution are treated as an approval's own and re-derived.
 - A route with no ledger row for the field gets none; `route_field_confidence`'s *Approved by ClimbMatch*
   row locks it, and `enrich:apply` refuses to overwrite an approved fix (0623).
 - **A locked row is re-mirrored** when the owner-set `route_field_confidence` row that hid its mirror is
   deleted (taking an approval back, or *Unlock* on the desk). Before 0624 such a field read as unlocked.
 
-Proof: `scripts/oneoff/verify-0624-ledger-overturn-pglite.mjs` (27 checks).
+Only an OWNER-set row's deletion re-mirrors: deleting the mirror row itself is the owner's Unlock of a
+research lock on the desk, and stays unlocked until the ledger row next changes.
+
+Proof: `scripts/oneoff/verify-0624-ledger-overturn-pglite.mjs` (37 checks).
 
 ## Before 0437 is applied
 

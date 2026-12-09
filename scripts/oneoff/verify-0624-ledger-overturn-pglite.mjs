@@ -174,5 +174,38 @@ console.log("\n8. the ledger stays private");
 const peek = await as("climber", () => q("select count(*)::int n from public.route_field_evidence"));
 ok(!!peek.e || peek.r.rows[0].n === 0, "a climber still reads nothing from the ledger");
 
+console.log("\n9. ONE approval call over two climbers' differing values (the desk groups close values)");
+const x1 = await must(await edit("climber", "pitchCount", 4, WHY), "send");
+const x2 = await must(await edit("other", "pitchCount", 5, WHY), "send");
+await must(await as("owner", () => q("select public.approve_field_contribution($1, null, $2::uuid[])", [x1, [x2]])), "approve both");
+l = await L("pitches");
+ok((await col("pitches")) === 5, "the column holds the latest of the two");
+ok(l.value === 5 && l.method === "owner" && l.level === "locked" && l.history.length === 1 && l.evidence[0].contribution === x2, "the ledger row is that approval's, still LOCKED, with one history entry", JSON.stringify(l));
+await must(await takeBack(x2), "take back");
+l = await L("pitches");
+ok((await col("pitches")) === 4 && l.value === 4 && l.method === "owner" && l.level === "locked" && l.evidence[0].contribution === x1, "taking that one back leaves the OTHER approval, in the column and the ledger", JSON.stringify(l));
+ok(l.history.length === 1 && l.history[0].method === "agree-2", "with the research record still underneath it");
+await must(await takeBack(x1), "take back");
+l = await L("pitches");
+ok((await col("pitches")) === 3 && l.value === 3 && l.method === "agree-2" && l.level === "locked" && l.history.length === 0, "taking both back returns to the research record", JSON.stringify(l));
+
+console.log("\n10. a ledger row the owner set by hand (method 'owner', no approval behind it)");
+await db.exec("set session_replication_role = replica");
+await q("update public.routes set max_angle = 80 where id = $1", [R.id]);
+await db.exec("set session_replication_role = origin");
+await led("max_angle", 80, "owner", "locked", [{ owner: true, fact: "measured on the wall by the owner" }]);
+const h1 = await must(await edit("climber", "angle", 85, WHY), "send"); await must(await approve(h1), "approve");
+l = await L("max_angle");
+ok(l.value === 85 && l.evidence[0].contribution === h1 && l.history.length === 1, "an approval overturns it");
+await must(await takeBack(h1), "take back");
+l = await L("max_angle");
+ok((await col("max_angle")) === 80 && l.value === 80 && l.method === "owner" && l.level === "locked" && !l.evidence[0].contribution && l.history.length === 0, "taking it back returns to the hand-set row", JSON.stringify(l));
+
+console.log("\n11. Unlock on the desk's Locks tab");
+ok((await lvl("pitchCount")) === "high" && /^research:/.test((await conf("pitchCount")) || ""), "the pitch count is locked by the ledger's mirror");
+const un = await as("owner", () => q("select public.set_route_field_confidence($1, 'pitchCount', null, null)", [R.id]));
+ok(!un.e && (await conf("pitchCount")) === null && (await lvl("pitchCount")) !== "high", "the owner's Unlock really unlocks a research lock", errOf(un) || ("still " + (await conf("pitchCount"))));
+ok((await L("pitches")).level === "locked", "and the ledger's own record is untouched");
+
 console.log(fails ? `\nverify-0624: ${fails} FAILED` : "\nverify-0624: ok — an approval overturns the ledger and the column; taking it back restores both");
 process.exit(fails ? 1 : 0);

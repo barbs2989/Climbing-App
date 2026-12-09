@@ -64,7 +64,11 @@ begin
   end if;
 
   -- 0622: a locked field takes a held challenge with a reason; identity fields stay flag-only.
-  if new.route_id is not null and new.field is not null and not is_admin(uid)
+  -- The review autopilot's account is an admin, and it files its own edit to fix a flag: without this it
+  -- walked through the lock unmarked and approved itself, renaming a route in the independent review's
+  -- test. It is held to the climber's rule here, so its edit to a locked field is refused or marked.
+  if new.route_id is not null and new.field is not null
+     and (not is_admin(uid) or _is_review_bot(uid))
      and route_field_level(new.route_id, new.field) = 'high' then
     if new.field in ('name', 'discipline', 'rockStyle') then
       raise exception 'This detail is locked; flag it instead if it is wrong.';
@@ -117,9 +121,14 @@ begin
       old.status, new.status;
   end if;
   -- 0622: a challenge to a locked field is the owner's alone to approve.
-  if new.kind = 'field' and old.challenges_lock
+  -- The lock is re-asked NOW, as 0553 re-asks a removal: an edit sent while the field was open is not
+  -- marked, and a research batch (or another approval) may have locked the field since.
+  if new.kind = 'field'
      and new.status = 'approved' and old.status is distinct from 'approved'
-     and (not is_admin(auth.uid()) or _is_review_bot(auth.uid())) then
+     and (not is_admin(auth.uid()) or _is_review_bot(auth.uid()))
+     and (old.challenges_lock
+          or (new.route_id is not null and new.field is not null
+              and route_field_level(new.route_id, new.field) = 'high')) then
     raise exception 'this edit corrects a detail that was locked; only the owner approves one'
       using errcode = '42501';
   end if;

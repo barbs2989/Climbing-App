@@ -44,6 +44,13 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     guard): a rename or a re-filing changes the row itself, and discipline was locked on purpose (0406).
   - **Only the owner approves one.** `guard_contribution_status` refuses the approval (42501) from a reviewer and
     from the autopilot's account, as it does a removal. Either may turn one down.
+    The lock is **re-asked at approval** (`route_field_level` then), so an edit sent while the field was open and
+    locked since is the owner's too, marked or not. And the **autopilot's own account is held to the lock** when it
+    files an edit (it is an admin, and it files one to fix a flag): its edit to a locked field is refused or marked,
+    so a flag on a locked detail is left for the owner instead of being fixed by the AI. Both came out of an
+    independent review on 2026-12-09, which renamed a locked route through the bot before the fix.
+    **Known gap:** taking back or replacing an edit removes its row, and the 20-a-day cap counts rows that remain,
+    so a climber can re-send one field more than 20 times in a day; only one row ever waits.
   - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now
     defaults to unset: an ordinary edit still strikes, a marked one does not. On the desk the tick is inverted for
     these rows (*Reckless — count it as a strike*), the row says *This corrects a locked detail*, and it is left out
@@ -60,8 +67,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     and its sources kept as history), or marks a locked row `disputed` when the field is overlay-only. Taking the
     approval back restores the row and the column. The mechanics are in
     [research-ledger.md](../codebase/research-ledger.md); `scripts/oneoff/verify-0624-ledger-overturn-pglite.mjs`
-    (27 checks). 0622, 0623 and 0624 go live together.
-  - `scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs` (20 checks); the autopilot's `--selftest` (35).
+    (37 checks). 0622, 0623 and 0624 go live together.
+  - `scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs` (30 checks); the autopilot's `--selftest` (35).
 - **A removal always waits for the owner (0351, owner note 2026-10-22: "people shouldn't be able to
   delete waypoints when editing").** An edit *removes something* when the page holds a value and the
   edit is empty, or both are lists and the edit has fewer rows, or fewer rows with a map pin
