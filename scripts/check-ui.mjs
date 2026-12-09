@@ -85,10 +85,10 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // failed a working screen again. A floor is only "something drew"; WHICH thing drew is the landmark's
 // job, so each empty-state floor now sits about a quarter under its measurement, and Groups (For you)
 // proves its body by its own line instead of by length. Measured 2026-12-09: Groups 210, Your groups
-// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352 (gone in the profile redesign; its Skills tab measured ~320 on the zero walk, 2026-12-02).
+// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352 (gone in the profile redesign; its Skills tab measured ~320 on the zero walk, 2026-12-02, and 218 empty on this walk, 2026-12-09).
 const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
   "Groups:Your groups": 170, "Groups:Your activity": 245, "Groups:Discover": 200, "Groups:Events": 185,
-  "Crew:Friends": 170, "Profile:Skills": 240 };
+  "Crew:Friends": 170, "Profile:Skills": 165 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -121,8 +121,9 @@ const LANDMARKS = {
   // Year in Climbing banner needs a logged climb, and since #4089 this walk's guest has none, so no
   // landmark asserts it here: check:signed-in's account has a climb and is where it belongs.
   // The Skills tab of the same page, walked by the profile-tabs-switch flow below. Certifications
-  // is the heading that tab always draws, filled or not.
-  "Profile:Skills": [/^Certifications$/i],
+  // is the heading that tab always draws, filled or not; an exact LINE, as drawn (uppercase), never a regex: a
+  // regex here can never equal a line, which is how this landmark failed every run from #4164 on.
+  "Profile:Skills": ["CERTIFICATIONS"],
   // The Crew sub-views, unreachable to this check until #740/#755 named their buttons.
   //
   // "PEOPLE YOU'VE CLIMBED WITH" is the surface #713 revived: it used to map over
