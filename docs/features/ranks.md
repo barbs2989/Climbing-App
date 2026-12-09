@@ -147,7 +147,12 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 Hand-run probes: `scripts/oneoff/probe-ranks-anti-padding.sql`, `probe-ranks-anti-collusion.sql`,
 `probe-ranks-0323.sql`, `probe-ranks-0379.sql`; `scripts/oneoff/probe-ranks-renders.mjs`;
 `scripts/oneoff/probe-ranks-0568.mjs` (replays the migrations offline; a partner-confirmed, a GPS, a photo-only and a
-self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 16/16);
+self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 20/20);
+`scripts/oneoff/probe-ranks-live-0568.mjs` (LIVE, a throwaway signed-in account through the API: every climber's Send points,
+Onsight points and Days equal their `rank_breakdown`, and no self-logged or photo-only log scores; all ok on 2026-12-09);
+`scripts/oneoff/probe-ranks-live-ui-0568.mjs` (LIVE site in Chrome, signed in: no Backed switch, no Logged or Total sends,
+opens on Days, rows print a match %, and a Send points sheet lists only partner/GPS lines whose Total is the row's number;
+no axe, since the production CSP refuses an injected script; all ok on 2026-12-09);
 `scripts/oneoff/probe-top-contributors-0486.mjs` (replays the migrations offline, then reads the area card, the badge and Ranks By area as each role with a climber hidden and with a block: 36/36).
 
 ## 7. Last significant change
