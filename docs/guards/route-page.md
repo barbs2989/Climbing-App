@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **only votes cast after its newest report** can clear it.
   Static: bundles `lib/climberHazards.js`, `lib/routeKw.js` and `buildConsensus` with esbuild and runs
-  them; then reads the readers' source for the wiring. In the build. 44 cases.
+  them; then reads the readers' source for the wiring. In the build. 50 cases.
   - **WHY IT EXISTS: three reviews in one week each found a bug in this rule that nothing ran.**
     Safety and the banner scanned reports with road tags ON while the list scanned them OFF, so a
     count could name a hazard the list lacked (#4170). Undated reports read "may have changed"
@@ -597,13 +597,18 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **THE VOTE RULE IT HOLDS** (`hazardCleared(v, newest)` in `lib/routeKw.js`): only votes cast
     after the hazard's newest report count, and two *Gone now* among them, more than *Still there*,
     clear it. "After" compares the report's FILED time (`_postedAt`, `climb_logs.created_at`) as an
-    instant, so no time zone moves it; a report with only a climb date is read against the vote's
-    LOCAL day. Votes with no times against a dated report never clear it (erring toward showing).
+    instant, so no time zone moves it; a report with only a climb date is answered only from the vote's
+    NEXT local day. The newest report's date and filed time come from ONE report. Votes with no times against a dated report never clear it (erring toward showing).
   - **THE PROMISE IT HOLDS:** every hazard the banner and Safety count is a row of the HAZARDS list
     (`isReportsHazardRow`, which `isClimberFlagged` starts from), so the jump always has a row to land
     on; and both jumps go to a tab whose block draws a component that mounts `ConsensusPanel`.
-  - **INJECTION-TESTED (2026-12-09):** putting back all-time tallies failed 8 cases; putting back
-    `official` from `hazards` alone failed the objective-hazard and watch-out cases.
+  - **INJECTION-TESTED (2026-12-09):** putting back all-time tallies failed 8 cases; `official` from
+    `hazards` alone failed the objective-hazard cases; the newest date paired with an older report's
+    filed time failed 1; same-day votes answering a date-only report failed 2; the Overview card judging
+    raw tags from tagged reports failed 3. **Write the sabotage to replace the WHOLE branch**: a first
+    attempt left the tie branch behind it in place, which restored the right answer and read as a miss.
+  - **WATCH-OUTS ARE NOT "IN THE ROUTE INFO"** on purpose (#4295 review): "Avalanche danger is usually low
+    by July" names avalanche and says nothing a fresh avalanche report should be hidden by.
   - **WHAT IT CANNOT SEE:** a vote actually cast on the live database (guests cannot vote), the ring
     and scroll of the landing (a browser walk), and the re-confirm gap: a climber whose *Gone now*
     predates a fresh report must withdraw and vote again, since tapping the lit button withdraws.

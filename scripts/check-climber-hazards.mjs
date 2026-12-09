@@ -16,7 +16,7 @@ import { NPX, NPX_PRE } from "./lib/npx.mjs";
 //
 // Static: bundles the real modules with esbuild and executes them. No browser, no database.
 //   1. hazardCleared: only votes cast after the newest report count; two needed; filed time; local day.
-//   2. climberFlaggedHazards / isClimberFlagged: official (hazards, objective hazards, watch-outs) out, votes, road tags.
+//   2. climberFlaggedHazards / isClimberFlagged: official (hazards, objective hazards — not watch-out prose) out, votes, road tags.
 //   3. THE PROMISE: every flagged hazard is a row of the HAZARDS list (isReportsHazardRow), on every case.
 //   4. buildConsensus: one verdict per tag, never both a current hazard and reported cleared.
 //   5. WIRING: each reader calls the shared rule, and the jump lands on a tab that mounts the list.
@@ -46,7 +46,7 @@ const dead = (what) => {
 fs.writeFileSync(entry, [
   /* RELATIVE to the entry, which sits in the repo root: esbuild does not resolve file:// URLs */
   `export * from "./lib/climberHazards.js";`,
-  `export { hazardCleared, voteAnswersReport, HAZARD_CLEAR_MIN_VOTES } from "./lib/routeKw.js";`,
+  `export { hazardCleared, voteAnswersReport, hazardCategory, HAZARD_CLEAR_MIN_VOTES } from "./lib/routeKw.js";`,
   `export { buildConsensus } from "./ClimbMatchCore.jsx";`,
 ].join("\n"));
 try {
@@ -61,7 +61,7 @@ const mod = await import(fileHref(out) + "?t=" + Date.now());
 for (const name of ["climberFlaggedHazards", "isClimberFlagged", "isReportsHazardRow", "withoutRoadTags", "hazardVoteFor", "newestReportOf", "hazardCleared", "voteAnswersReport", "buildConsensus"]) {
   if (typeof mod[name] !== "function") dead(`${name} is not exported any more — ANCHOR LOST`);
 }
-const { climberFlaggedHazards, isReportsHazardRow, withoutRoadTags, hazardVoteFor, hazardCleared, voteAnswersReport, buildConsensus, HAZARD_CLEAR_MIN_VOTES } = mod;
+const { climberFlaggedHazards, isReportsHazardRow, withoutRoadTags, hazardVoteFor, hazardCleared, voteAnswersReport, hazardCategory, buildConsensus, HAZARD_CLEAR_MIN_VOTES } = mod;
 if (HAZARD_CLEAR_MIN_VOTES !== 2) dead(`HAZARD_CLEAR_MIN_VOTES is ${HAZARD_CLEAR_MIN_VOTES}, not 2 — re-derive the vote cases before changing it`);
 
 const DAY = 864e5;
@@ -96,7 +96,8 @@ check(hazardCleared(tally(["gone", new Date(Date.parse(filed) + 60e3).toISOStrin
 // A date-only report is read against the vote's LOCAL day, not its UTC one.
 const evening = new Date(); evening.setHours(23, 30, 0, 0); evening.setDate(evening.getDate() - 2);
 check(voteAnswersReport(evening.toISOString(), localDay(evening.getTime() + DAY)) === false, "a vote late in the evening does not answer a report dated the NEXT local day (#4275 time-zone bug)");
-check(voteAnswersReport(evening.toISOString(), localDay(evening.getTime())) === true, "a vote answers a date-only report from its own local day");
+check(voteAnswersReport(evening.toISOString(), localDay(evening.getTime())) === false, "a vote does NOT answer a date-only report from its own local day: it may predate the filing (your own report has no filed time on your screen — #4295 review)");
+check(voteAnswersReport(evening.toISOString(), localDay(evening.getTime() - DAY)) === true, "a vote answers a date-only report from an earlier day");
 
 // ---- 2. which hazards are flagged ----
 console.log("2. climberFlaggedHazards — what the banner and the Safety line count");
@@ -107,8 +108,15 @@ check(labels([rep(day(400), "Cornice."), rep(day(500), "Cornice again.")]) === "
 check(labels([rep(day(4), "Rockfall all morning.")]) === "(none)", "a hazard in the route's hazards list (official) is never flagged");
 check(labels([rep(day(4), "A cornice hangs over the gully.")], null, { id: "r1", hazards: [], objHaz: ["Cornice on the summit ridge"] }) === "(none)",
   "...nor one the route lists as an OBJECTIVE hazard (#4275 audit: Safety printed it and called it 'not in the route info')");
-check(labels([rep(day(4), "A cornice hangs over the gully.")], null, { id: "r1", hazards: [], watchOut: "Watch for the cornice late in the day" }) === "(none)",
-  "...nor one in its WATCH-OUTS (a string, not a list)");
+check(labels([rep(day(2), "Avalanche debris and wind slab cracking below the col.")], null, { id: "r1", hazards: [], watchOut: "Avalanche danger is usually low by July" }) === "Avalanche",
+  "a WATCH-OUT sentence naming a hazard does not hide a fresh report of it (#4295 review: 'danger is usually low' hid avalanche debris)");
+check(labels([rep(day(4), "A cornice hangs over the gully.")], null, { id: "r1", hazards: [], objHaz: ["No cornice danger after June"] }) === "Cornice",
+  "an objective hazard that NEGATES it does not count as stating it");
+// The newest report's date and filed time come from ONE report.
+check(labels([rep(day(30), "A cornice over the gully.", [], at(30)), rep(day(0), "Cornice still hanging today.")], V(tally(["gone", at(10)], ["gone", at(11)]))) === "Cornice",
+  "newest report today with no filed time, votes 10 days ago: still flagged (#4295 review: paired with an OLDER report's filed time it read cleared)");
+check(labels([rep(day(0), "Cornice hanging over the gully, filed just now.")], V(tally(["gone", new Date(Date.now() - 60e3).toISOString()], ["gone", new Date(Date.now() - 120e3).toISOString()]))) === "Cornice",
+  "your own report from today (no filed time on your screen), votes earlier today: still flagged (#4295 review)");
 check(labels([rep(day(4), "No cornice this year.")]) === "(none)", "a NEGATED mention is not a report of the hazard");
 check(labels(fresh, V(tally(["gone", at(400)], ["gone", at(401)]))) === "Cornice", "old Gone votes do not silence last week's report");
 check(labels(fresh, V(tally(["gone", at(1)], ["gone", at(2)]))) === "(none)", "two Gone votes cast after the reports clear it");
@@ -149,6 +157,11 @@ check(before && before.hazards.length > 0 && !(before.clearedTags || []).include
 const straddle = buildConsensus([rep(day(1), "x", ["Cornice"]), rep(day(20), "x", ["Cornice"])], () => tally(["gone", at(10)], ["gone", at(11)]));
 const inHaz = straddle.hazards.some((r) => (r.tags || []).includes("Cornice")), inCleared = (straddle.clearedTags || []).includes("Cornice");
 check(inHaz && !inCleared, "votes BETWEEN an old and a new report: a current hazard, and NOT also 'reported cleared' (#4275: the card printed both)");
+const byCat = (cat, t) => (tag) => (hazardCategory(tag) === cat ? t : null);
+const twoTags = buildConsensus([rep(day(20), "x", ["Loose rock"]), rep(day(1), "x", ["Loose blocks"])], byCat("Loose rock", tally(["gone", at(10)], ["gone", at(11)])));
+check(!(twoTags.clearedTags || []).length && twoTags.hazards.length > 0, "two tags of ONE category share its newest report: neither reads cleared while the other is current (#4295 review)");
+const textOnly = buildConsensus([rep(day(20), "x", ["Cornice fall / large cornices"]), rep(day(1), "A huge cornice over the gully today.")], byCat("Cornice", tally(["gone", at(10)], ["gone", at(11)])));
+check(!(textOnly.clearedTags || []).includes("Cornice fall / large cornices"), "a newer report naming the hazard only in its TEXT keeps the card from calling it cleared, as it keeps the banner (#4295 review)");
 
 // ---- 5. wiring: every reader calls the shared rule; the jump lands on a tab that mounts the list ----
 console.log("5. wiring");
@@ -166,10 +179,10 @@ check(/flaggedHaz=kcon\.hazards\.filter\(h=>isClimberFlagged\(h,\{routeId:route\
 check(/hazRows=\(k\.hazards as [^;]*?\.filter\(isReportsHazardRow\)/.test(cp) && /withoutRoadTags<ConsensusReport>\(/.test(cp), "the HAZARDS list rows by isReportsHazardRow over withoutRoadTags(reports)");
 check(/hazardCleared\(voteFor\(h\.label\),\{date:h\.lastDate,postedAt:/.test(cp) && /return hazardVoteFor\(hzVotes,route\.id,label\)/.test(cp), "the list's 'reported recently' mark uses the shared lookup and the newest report's date and filed time");
 check(/return hazardVoteFor\(hzVotes,route\.id,label\)/.test(rd), "the Overview card's vote lookup is the shared hazardVoteFor");
-check(/hazardCleared\(voteFor\(t\),_tagNewest\[t\]\)/.test(core), "buildConsensus decides each tag once, from its newest report");
+check(/hazardCleared\(voteFor\(t\),_kwNewest\[c\]\|\|_tagNewest\[t\]\)/.test(core) && /routeKw\(\{hazards:\[\],activity:activity\}\)/.test(core), "buildConsensus takes each category's newest report from routeKw, the banner's own scan");
 check(/!hazardCleared\(hazardVoteFor\(hzVotes,route\.id,h\.label\),newestReportOf\(h\)\)/.test(sm), "Safety's '✓ confirmed' chip is withheld while current votes say gone (#4275 audit)");
 check(/out\[k\]\.votes\.push\(\{ vote: r\.vote, at: r\.updated_at/.test(logs) && /select\("hazard_label, user_id, vote, updated_at"\)/.test(logs), "useRouteHazardVotes keeps every vote with when it was cast");
-check(/_next=\{\.\.\.cur,still:st,gone:gn,mine,votes:_vs\}/.test(app), "the optimistic vote keeps every vote's time (#4275 audit: a Still-there tap hid a fresh hazard)");
+check(/_next=\{\.\.\.cur,still:st,gone:gn,mine,votes:_vs\}/.test(app) && /_vs\.push\(\{vote:mine,at:null,me:true\}\)/.test(app), "the optimistic vote keeps every vote's time, and its own waits for the server's (#4275 audit, #4295 review: phone clock skew)");
 check(/_postedAt:r\.created_at/.test(trr), "a trip report carries when it was filed (_postedAt)");
 check(/id="climber-hazards"/.test(cp), "the HAZARDS list carries the landing id climber-hazards");
 // Where the jump goes: both links switch to the same tab, and that tab mounts ConsensusPanel.
