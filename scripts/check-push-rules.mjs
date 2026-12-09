@@ -292,6 +292,27 @@ await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
 await db.exec(`delete from notification_state`);
+// LOGGED MEANS DONE (0605). An objective its owner has climbed is over: no "somebody climbed it" push and no
+// fire push for it, until Still want it stamps it live again. Each is asked both ways, and E (who has not
+// climbed it) is the control that the push still goes out at all.
+await db.exec(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, created_at) values ('${O}', '${R}', 'alpine', current_date, 'Summit', 'private', now() + interval '1 minute')`);
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(g[O] === 0 && g[E] === 1, "a climber who has climbed the objective is not pushed when somebody else logs it; one who has not still is (0605)");
+if (area) {
+  await db.query(`update areas set lat = 47.0, lng = -121.0 where id = $1`, [area.id]);
+  if (!(await q(`select 1 from push_subscriptions where user_id = '${O}'`)).length) await device(O);
+  if (!(await q(`select 1 from push_subscriptions where user_id = '${E}'`)).length) await device(E);
+  let ft = (await q(`select user_id from push_fire_targets() where route_id = '${R}'`)).map((x) => x.user_id);
+  ok(ft.includes(E) && !ft.includes(O), "fire pushes leave out an objective its owner has climbed, and keep one still wanted (0605)");
+  await db.exec(`update objectives set revived_at = now() + interval '2 minutes' where user_id = '${O}' and route_id = '${R}'`);
+  ft = (await q(`select user_id from push_fire_targets() where route_id = '${R}'`)).map((x) => x.user_id);
+  ok(ft.includes(O), "Still want it puts the objective back among the fire targets");
+} else {
+  await db.exec(`update objectives set revived_at = now() + interval '2 minutes' where user_id = '${O}' and route_id = '${R}'`);
+}
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(g[O] === 1, "Still want it: the climber is pushed about that objective again");
+await db.exec(`delete from climb_logs where user_id = '${O}' and route_id = '${R}'; update objectives set revived_at = null where route_id = '${R}'`);
 
 console.log("\nA reply and an @mention in a discussion (h, i — 0595; queued until screening has answered, 0603)");
 const FLUSH = "select push_comment_flush('0 seconds')";

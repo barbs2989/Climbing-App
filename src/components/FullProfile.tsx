@@ -11,7 +11,7 @@ import { HERO_BG, HERO_SHEEN } from "../../lib/ScreenHero";
 import { POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import { askConfirm } from "../../lib/ConfirmSheet.jsx";
 import { clickable } from "../../lib/clickable";
-import { dbRouteToCamel, useClimberVouches, useFullProfile, useMatchObjectivesOfUsers, useMyObjectives, usePartnerAreasOfUsers, useProfilesByIds, usePublicLists, useReliabilityOf, useRoutesByIds, useVerifiedUsers } from "../../lib/db";
+import { dbRouteToCamel, useClimberVouches, useFullProfile, useMatchObjectivesOfUsers, useObjectivesOfUser, usePartnerAreasOfUsers, useProfilesByIds, usePublicLists, useReliabilityOf, useRoutesByIds, useVerifiedUsers } from "../../lib/db";
 import { displayGrade, gradeNumFor } from "../../lib/grade.js";
 import ActionIcon from "./ActionIcon.tsx";
 import SkillGuideLink from "./SkillGuideLink.tsx";
@@ -224,9 +224,10 @@ export default function FullProfile({restricted,onRestrict,notify,climber,onClos
   const pubListsQ=usePublicLists(_realId);const [openList,setOpenList]=useState<SharedList | null>(null);
   /* A real climber's OBJECTIVES. Every door into this screen (friends, partner rows, route viewers,
      Ranks) builds a real climber with objectiveIds:[], and the tab below resolved ids against the
-     seed ROUTES only -- so a real profile always read "No objectives listed yet". `objectives` is
-     public read (0031); the routes are read by id, because a DB route is not in ROUTES. */
-  const realObjQ=useMyObjectives(_realId);/* THE SCORE'S INPUTS ARE THE PARTNER ROW'S, whichever door opened this sheet (compat audit 2026-11-18): the objectives that still count for a match (crag routes are a tick list, 0300) and their LISTED AREAS. The tab below keeps every objective; only the match % reads these. Only the partner row carried listed areas, so a profile opened from Friends, a chat, a crew or a link said "Areas: not listed by both of you" and scored up to 10 points lower than the same profile opened from Partners. */const matchObjQ=useMatchObjectivesOfUsers(_realId?[_realId]:[]);const partnerAreasQ=usePartnerAreasOfUsers(_realId?[_realId]:[]);const _objIds=useMemo(()=>(_realId&&realObjQ.data)?realObjQ.data:[],[_realId,realObjQ.data]);
+     seed ROUTES only -- so a real profile always read "No objectives listed yet". The table is readable
+     by its owner alone (0602), so this asks objectives_of_user(), which answers for a climber who has not
+     blocked you and is discoverable or your friend; the routes are read by id, because a DB route is not in ROUTES. */
+  const realObjQ=useObjectivesOfUser(_realId);/* THE SCORE'S INPUTS ARE THE PARTNER ROW'S, whichever door opened this sheet (compat audit 2026-11-18): the objectives that still count for a match (crag routes are a tick list, 0300) and their LISTED AREAS. The tab below keeps every objective; only the match % reads these. Only the partner row carried listed areas, so a profile opened from Friends, a chat, a crew or a link said "Areas: not listed by both of you" and scored up to 10 points lower than the same profile opened from Partners. */const matchObjQ=useMatchObjectivesOfUsers(_realId?[_realId]:[]);const partnerAreasQ=usePartnerAreasOfUsers(_realId?[_realId]:[]);const _objIds=useMemo(()=>(_realId&&realObjQ.data)?realObjQ.data:[],[_realId,realObjQ.data]);
   const objRoutesQ=useRoutesByIds(_objIds.filter(id=>!ROUTES.some(r=>r.id===id)));
   const _objRoute=useMemo(()=>{const m: Record<string, ProfileRoute>={};(objRoutesQ.data||[]).forEach((r: { id: string | number })=>{m[r.id]=dbRouteToCamel(r);});return function(id: string | number): ProfileRoute | null{return ROUTES.find(x=>x.id===id)||m[id]||(routeById?routeById(id):null)||null;};},[objRoutesQ.data,routeById]);
   /* Whether THEY are verified. verification_records is owner-read only, so until 0232 every real climber
