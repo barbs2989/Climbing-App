@@ -331,9 +331,23 @@ try {
   log(`signed in as the fixture owner (${fixture.owner.id.slice(0, 8)}), real auth gate live`);
 
   log("main tabs:");
-  for (const tab of ["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks", "Profile", "Groups"]) {
+  for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
-    await capture(tab);
+    // GROUPS HAS A LOWER FLOOR, AND A HEADING INSTEAD (2026-12-03). The default 400 was being met
+    // by content this account does not own: the "RECOMMENDED FOR YOU" example groups, and the
+    // group of the outage job running beside this one. Once the example groups stopped coming
+    // back, the complete screen for an account in ONE group (its group, and "No posts in your
+    // groups yet") measured 346 characters and failed as "blank or broken" (run 47034511289).
+    // The floor now sits under that, and the screen must say YOUR GROUPS, which is what proves
+    // the account's own group list rendered.
+    // HOME takes the same 300 floor, as in check:ui: on 2026-12-03 it measured 386 with every section drawn
+    // (greeting, Notifications · 10 new, FIND, JUMP BACK IN, the list prompt, PINNED STATES) once the fixture
+    // crew's day had passed and COMING UP fell away (run 47039292239). Short is not blank; 300 catches a blank one.
+    const text = await capture(tab, tab === "Groups" || tab === "Home" ? { min: 300 } : {});
+    if (tab === "Groups") {
+      asserted++;
+      if (!/^YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the YOUR GROUPS · N heading is absent for an account that owns a group");
+    }
   }
 
   // --- The crew roster: #569's ground. ------------------------------------------------
@@ -548,6 +562,71 @@ try {
     }
   } else {
     fail("Group:detail", "could not open the group the fixture owns — it is not listed for its own owner");
+  }
+
+  // --- Friends, and the Profile's Activity tab. ---------------------------------------
+  //
+  // Three sections need a friend or a logged climb to render at all: "PEOPLE YOU'VE CLIMBED WITH"
+  // and "FRIENDS' RECENT ACTIVITY" on Friends, and the Year in Climbing banner on Activity.
+  // check:ui used to assert them on the seeded demo. #4089 removed the seed, check:ui's climber
+  // became a guest with nothing, and those sections were rendered by no walk at all -- the hole
+  // #713 closed, open again. This account has a friend and a climb, so they belong here.
+  //   WHAT THIS ACCOUNT REALLY SHOWS was read from a CI run first (47027361254, 2026-12-03), since
+  // its credentials exist only there: one friend ("See all friends (1)", one row), one logged climb,
+  // and the Year in Climbing banner. Those are asserted. The two Friends sections are NOT on its
+  // screen, and correctly so:
+  //   * "PEOPLE YOU'VE CLIMBED WITH" lists past partners who are NOT yet friends ("N to add"). The
+  //     account's only partner is already its friend. It needs a third account to render.
+  //   * "FRIENDS' RECENT ACTIVITY" needs a FRIEND's logged climb. The mate has logged none.
+  // So both are still rendered by no walk. They are logged as observed below, never asserted absent:
+  // the day the fixture gains that data the line flips, and the assertion can be written then.
+  log("\nfriends and the profile's activity tab:");
+  await reset();
+  {
+    const opened = await tapMenuItem(page, "Friends");
+    asserted++;
+    if (!opened) fail("Crew:Friends", "could not find the Friends tile in the Menu");
+    else {
+      await page.waitForFunction(() => /Your climbing partners/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      const ft = await capture("Crew:Friends", { min: 200 });
+      const lines = ft.split("\n").map((l) => l.trim());
+      asserted++;
+      // An account WITH a friend must not be told it has none (a failed or dropped connections read
+      // would draw exactly this line).
+      if (/No friends yet/.test(ft)) fail("Crew:Friends", "an account that has a friend is told \"No friends yet\" — its connections did not reach the screen");
+      asserted++;
+      // The count and the list under it, on a real account: one "Message" button per friend row,
+      // between the count link and "Find more friends". The list draws at most five.
+      const seeAll = /See all friends \((\d+)\)/.exec(ft);
+      if (!seeAll || Number(seeAll[1]) < 1) fail("Crew:Friends", "the \"See all friends (N)\" link is absent or counts zero for an account that has a friend");
+      else {
+        const from = lines.findIndex((l) => /^See all friends \(\d+\)/.test(l));
+        const to = lines.findIndex((l, i) => i > from && /^Find more friends/.test(l));
+        const rows = lines.slice(from + 1, to < 0 ? undefined : to).filter((l) => l === "Message").length;
+        const want = Math.min(Number(seeAll[1]), 5);
+        if (rows !== want) fail("Crew:Friends", `the link says ${seeAll[1]} friend(s) but ${rows} row(s) are listed under it (expected ${want})`);
+      }
+      for (const s of ["PEOPLE YOU’VE CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY"]) log(`    observed, not asserted  ${JSON.stringify(s)}: ${lines.includes(s) ? "on screen" : "absent"}`);
+    }
+  }
+  await reset();
+  {
+    // Your Profile tab IS your public profile since the redesign (2026-12-02): no Activity tab; the Year
+    // in Climbing banner sits in Overview's evidence section, which is where the tab opens.
+    const onProfile = await tap("Profile");
+    asserted++;
+    if (!onProfile) fail("Profile", "the Menu's profile card is not present");
+    else {
+      await page.waitForFunction(() => /Year in Climbing/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      const at = await capture("Profile", { min: 300 });
+      const lines = at.split("\n").map((l) => l.trim());
+      asserted++;
+      // The banner needs a logged climb; this account has one. check:ui asserted it on the seeded
+      // demo until #4089, and its guest can no longer show it.
+      if (!lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l))) fail("Profile", "the Year in Climbing banner is absent for an account with a logged climb");
+      asserted++;
+      if (!lines.some((l) => /^What your match % can read$/i.test(l))) fail("Profile", "the \"What your match % can read\" card is absent — this is not your own Profile tab");
+    }
   }
 
   // --- Every overlay, as an account that owns things. --------------------------------

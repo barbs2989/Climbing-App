@@ -715,7 +715,9 @@ export function LocateButton({ me, C, bottom = 26, onClick }) {
   // It stands above the credit of the map it sits on: the Leaflet container beside it in the same box.
   const ref = useRef(null);
   const lift = useCreditLift(() => ref.current && ref.current.parentElement);
-  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label="Show my location on the map" style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
+  // THE NAME STARTS WITH THE WORDS ON THE BUTTON (WCAG 2.5.3, check:axe 2026-12-03). It was the bare sentence, so a
+  // climber using voice control who said the word they could see ("Me") matched nothing, on every map.
+  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label={locateLabel(me, "Me") + ". Show my location on the map"} style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
 }
 
 // The Slope overlay on a map, for BaseLayerToggle's `slope` button: added while `on`, removed when not. `map` is the
