@@ -33,6 +33,31 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   is not drawn, so `RouteDetail.jsx` also prints one line above the facts card (*Your edit to this climb is waiting
   for review* / *N of your edits…*, `data-edits-waiting`) with a button that opens the sheet at the first of them.
   Nobody else sees either.
+- **A locked field takes a held correction, with a reason (0604, owner 2026-12-09).** High used to mean "refuses
+  every edit; flag it instead", and a flag carries a note but no value. The research ledger locks more fields with
+  every batch, so a growing share of the catalog could only be flagged. Now:
+  - `guard_field_contribution` accepts an edit to a high field when `contributions.reason` holds 10+ characters, and
+    marks the row `challenges_lock` (the database's to set; a value sent by the client is overwritten). It is pending
+    and private like every edit. Without a reason: *This detail is locked. Say why it is wrong (at least 10
+    characters) to send a correction.*
+  - **Name, discipline and rock style stay flag-only** (`ID_LOCKED` in `SuggestFix.tsx`, the same three in the
+    guard): a rename or a re-filing changes the row itself, and discipline was locked on purpose (0406).
+  - **Only the owner approves one.** `guard_contribution_status` refuses the approval (42501) from a reviewer and
+    from the autopilot's account, as it does a removal. Either may turn one down.
+  - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now
+    defaults to unset: an ordinary edit still strikes, a marked one does not. On the desk the tick is inverted for
+    these rows (*Reckless — count it as a strike*), the row says *This corrects a locked detail*, and it is left out
+    of *Approve all the AI confirmed*. The climber's notice says *This is not a strike* whenever none was counted.
+  - **The edit sheet opens locked rows** (`_isLocked`, `_locked`): a note says the detail is locked, the field's
+    normal input takes the value, the *Why* box at the bottom becomes required, and **Flag it** opens the flag sheet
+    for a climber with no value to give. The pencil on a locked field opens the sheet at that row (`openFix`); only
+    the three identity fields still go straight to the flag sheet.
+  - **The autopilot** (`decide()`): for a marked edit it acts in one case, two sources supporting the page exactly
+    as it is (turned down, no strike). Everything else is *Needs you*. `review-queue-export.mjs` carries
+    `challenges_lock`, and reads without it while the column does not exist yet.
+  - `scripts/oneoff/verify-0604-locked-field-challenge-pglite.mjs` (20 checks); the autopilot's `--selftest` (35).
+  - **Not built yet:** an approved correction does not rewrite the research ledger's record or the `routes` column
+    (the page shows it through the overlay). That is the next step, and 0604 must not be applied before it.
 - **A removal always waits for the owner (0351, owner note 2026-10-22: "people shouldn't be able to
   delete waypoints when editing").** An edit *removes something* when the page holds a value and the
   edit is empty, or both are lists and the edit has fewer rows, or fewer rows with a map pin
@@ -62,7 +87,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   (rewritten `apply_agreed_grade`).
 - **Every field has a confidence level** — high / medium / low — computed from the route row
   (`route_field_level`) unless the owner set it by hand (`route_field_confidence`). **High = locked**:
-  the database refuses an edit to it ("This detail is locked at high confidence; flag it instead").
+  until 0604 the database refused every edit to it; since 0604 it takes a held correction with a reason (above),
+  except name, discipline and rock style, which are flag-only.
   Identity fields, crag-discipline grades and guidebook-verified fields start high; empty fields,
   inferred gear and auto-written prose start low; everything else medium. **Discipline is high once
   it is on file** (0406, owner 2026-11-05: "locked and not allowed to be edited; they can only flag it
@@ -450,6 +476,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `scripts/check-contrib-field-columns.mjs` | the guard that keeps `contribution_fields` equal to the form |
 | `supabase/migrations/0307_route_quality_control_tables.sql` | `contribution_fields`, `route_field_confidence`, `contribution_standing`, `route_flags`, `user_notices`, `applied_value` |
 | `supabase/migrations/0603_a_climber_takes_back_their_own_waiting_edit.sql`, `scripts/oneoff/verify-0603-own-waiting-edit-pglite.mjs` | `withdraw_my_field_edit`, `contribution_replaces_own_waiting` and its trigger; and the offline proof |
+| `supabase/migrations/0604_a_locked_field_takes_a_held_challenge.sql`, `scripts/oneoff/verify-0604-locked-field-challenge-pglite.mjs` | `contributions.challenges_lock`, the guard's locked-field branch, owner-only approval, the strike default; and the offline proof |
 | `supabase/migrations/0553_a_removal_is_rechecked_at_approval.sql` | `_is_review_bot`, `guard_contribution_status` refusing a removal (against the page now) from a reviewer or the autopilot |
 | `lib/editRemoves.js` | `editRemoves`, the JS copy of `_edit_removes` the desk and the autopilot's export use |
 | `supabase/migrations/0351_a_removal_waits_for_the_owner.sql` | `contributions.reason`, `route_field_page_value`, `_edit_removes`, `contribution_consensus` with the removal exit |
@@ -496,10 +523,10 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 ## 7. Last significant change
 
 2026-12-09 (0603, owner after a design review of route-field editing): a climber takes back or replaces their own
-waiting edit, with no strike; the sender sees *Your edit is waiting* on the page. Decided the same day and NOT built
-yet: a locked field (all but name, area and discipline) accepts a held edit with a required reason and an optional
-value, no strike by default, approved by the owner alone, and an approval overturns the research ledger's record.
-Other climbers' waiting edits stay private and the hold itself is unchanged.
+waiting edit, with no strike; the sender sees *Your edit is waiting* on the page. 0604, the same review: a locked
+field (all but name, discipline and rock style) accepts a held edit with a required reason, no strike by default,
+approved by the owner alone. Decided and NOT built yet: an approval of one overturns the research ledger's record
+and writes the column. Other climbers' waiting edits stay private and the hold itself is unchanged.
 
 2026-11-24 (0530, owner after the quality-control audit, "do all"): waiting and turned-down edits are private; values
 are checked and screened when sent; flag notes need 5 characters; approvals can be taken back; a reviewer role; the

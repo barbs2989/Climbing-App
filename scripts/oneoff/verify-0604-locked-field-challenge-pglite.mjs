@@ -1,0 +1,143 @@
+// verify-0604-locked-field-challenge-pglite.mjs: replays every migration into PGlite and proves 0604. A field locked at
+// high confidence takes a HELD edit when it carries a reason of 10+ characters, and refuses it without; name, discipline
+// and rock style stay flag-only; the mark (challenges_lock) is the database's to set; only the owner approves one (not a
+// reviewer, not the review autopilot's account); turning one down is not a strike unless the reviewer says so, and an
+// ordinary edit still strikes by default. No production database:
+// node scripts/oneoff/verify-0604-locked-field-challenge-pglite.mjs. Exits 1 on failure.
+import fs from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { ltree } from "@electric-sql/pglite/contrib/ltree";
+import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { uuid_ossp } from "@electric-sql/pglite/contrib/uuid_ossp";
+
+const DIR = path.join(process.cwd(), "supabase", "migrations");
+const db = new PGlite({ extensions: { ltree, pg_trgm, pgcrypto, uuid_ossp } });
+// Same stand-ins as scripts/check-migration-replay.mjs, plus Supabase's default grants.
+await db.exec(`
+  create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
+  create role authenticator noinherit; create role supabase_admin;
+  create schema extensions; create schema auth; create schema storage;
+  create extension pgcrypto with schema extensions; create extension "uuid-ossp" with schema extensions;
+  create table auth.users (id uuid primary key default gen_random_uuid(), email text, phone text,
+    raw_user_meta_data jsonb default '{}', raw_app_meta_data jsonb default '{}', email_confirmed_at timestamptz,
+    last_sign_in_at timestamptz, created_at timestamptz default now(), updated_at timestamptz default now(),
+    is_anonymous boolean default false, deleted_at timestamptz, banned_until timestamptz);
+  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  create function auth.role() returns text language sql stable as $$ select current_setting('request.jwt.claim.role', true) $$;
+  create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+  create table storage.buckets (id text primary key, name text not null, owner uuid, public boolean default false,
+    file_size_limit bigint, allowed_mime_types text[], avif_autodetection boolean default false,
+    created_at timestamptz default now(), updated_at timestamptz default now());
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id),
+    name text, owner uuid, owner_id text, metadata jsonb, path_tokens text[], version text,
+    created_at timestamptz default now(), updated_at timestamptz default now(), last_accessed_at timestamptz);
+  alter table storage.objects enable row level security;
+  create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+  create function storage.filename(name text) returns text language sql immutable as $$ select (string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)] $$;
+  create publication supabase_realtime;
+  grant usage on schema public, auth, storage, extensions to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+  alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+`);
+for (const f of fs.readdirSync(DIR).filter((f) => /^\d+_.*\.sql$/.test(f)).sort()) {
+  await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit");
+}
+
+const U = { owner: "00000000-0000-4000-8000-0000000000d1", climber: "00000000-0000-4000-8000-0000000000d2", other: "00000000-0000-4000-8000-0000000000d3" };
+for (const [k, id] of Object.entries(U)) {
+  await db.query("insert into auth.users (id, email) values ($1, $2)", [id, k + "@example.invalid"]);
+  await db.query("insert into public.profiles (id, name) values ($1, $2) on conflict (id) do nothing", [id, "Climber " + k]);
+}
+await db.exec("set session_replication_role = replica");
+await db.query("update public.profiles set is_admin = true where id = $1", [U.owner]);
+await db.query("update public.profiles set created_at = now() - interval '30 days'");
+await db.exec("set session_replication_role = origin");
+
+let fails = 0;
+const ok = (cond, msg, extra) => { console.log((cond ? "  ok    " : "  FAIL  ") + msg + (cond || !extra ? "" : "  -- " + extra)); if (!cond) fails++; };
+async function as(who, fn) {
+  await db.exec("begin");
+  try {
+    if (who) { await db.query("select set_config('request.jwt.claim.sub', $1, true)", [U[who]]); await db.exec("set local role authenticated"); }
+    else { await db.query("select set_config('request.jwt.claim.sub', '', true)"); await db.exec("set local role anon"); }
+    const r = await fn(); await db.exec("commit"); return { r };
+  } catch (e) { await db.exec("rollback"); return { e }; }
+}
+const q = (sql, p) => db.query(sql, p);
+const errOf = (x) => (x.e ? x.e.message : "");
+
+// A reviewer (0530) and the review autopilot's account (0534: an admin whose email is review-bot@climbmatch.app).
+Object.assign(U, { rev: "00000000-0000-4000-8000-0000000000d4", bot: "00000000-0000-4000-8000-0000000000d5" });
+await db.query("insert into auth.users (id, email) values ($1, 'rev@example.invalid'), ($2, 'review-bot@climbmatch.app')", [U.rev, U.bot]);
+await db.query("insert into public.profiles (id, name) values ($1, 'Climber rev'), ($2, 'ClimbMatch AI review') on conflict (id) do nothing", [U.rev, U.bot]);
+await db.exec("set session_replication_role = replica");
+await db.query("update public.profiles set is_reviewer = true where id = $1", [U.rev]);
+await db.query("update public.profiles set is_admin = true where id = $1", [U.bot]);
+await db.query("update public.profiles set created_at = now() - interval '30 days'");
+await db.exec("set session_replication_role = origin");
+
+const R = (await q("select id, area_id from public.routes where area_id is not null limit 1")).rows[0];
+if (!R) throw new Error("the replay seeded no route with an area");
+await db.exec("set session_replication_role = replica");
+await q("update public.routes set lat = 48.0, lng = -121.0, discipline = 'sport', grade = '5.9', watch_out = null where id = $1", [R.id]);
+await db.exec("set session_replication_role = origin");
+// Lock the pitch count by hand, as the owner's Locks tab and the research ledger's mirror trigger do.
+await q("insert into public.route_field_confidence (route_id, field, level, reason) values ($1, 'pitchCount', 'high', 'test lock') on conflict (route_id, field) do update set level = 'high'", [R.id]);
+const lvl = async (f) => (await q("select public.route_field_level($1, $2) l", [R.id, f])).rows[0].l;
+const edit = (who, field, value, reason, extra) => as(who, async () => (await q(
+  "insert into public.contributions (kind, route_id, field, value, contributor, reason" + (extra ? ", challenges_lock" : "") + ") values ('field', $1, $2, $3::jsonb, $4, $5" + (extra ? ", true" : "") + ") returning id",
+  [R.id, field, JSON.stringify(value), U[who], reason || null])).rows[0].id);
+const row = async (id) => (await q("select status, challenges_lock from public.contributions where id = $1", [id])).rows[0] || null;
+const strikes = async (who) => Number((await q("select coalesce((select strikes from public.contribution_standing where user_id = $1), 0) n", [U[who]])).rows[0].n);
+const WHY = "The 2024 guidebook and the topo both show four pitches.";
+
+console.log("\n1. sending a correction to a locked field");
+ok((await lvl("pitchCount")) === "high" && (await lvl("name")) === "high", "the pitch count and the name are locked");
+const noWhy = await edit("climber", "pitchCount", 4);
+ok(/Say why it is wrong/.test(errOf(noWhy)), "a locked field refuses an edit with no reason", errOf(noWhy) || "accepted");
+ok(/Say why it is wrong/.test(errOf(await edit("climber", "pitchCount", 4, "too short"))), "and one with a reason under 10 characters");
+const chX = await edit("climber", "pitchCount", 4, WHY);
+const ch = chX.r;
+ok(!!ch && (await row(ch)).status === "pending" && (await row(ch)).challenges_lock === true, "with a reason it is HELD, and marked as correcting a locked detail", errOf(chX));
+ok((await q("select public.route_field_page_value($1, 'pitchCount') v", [R.id])).rows[0].v !== 4, "the page value has not changed");
+for (const f of ["name", "discipline", "rockStyle"]) {
+  const v = f === "name" ? "A Better Name" : f === "discipline" ? "trad" : "slab";
+  const x = await edit("climber", f, v, WHY);
+  ok(/flag it instead/.test(errOf(x)), f + " stays flag-only, reason or not", errOf(x) || "accepted");
+}
+const bad = await edit("climber", "pitchCount", 0, WHY);
+ok(!!bad.e && !/Say why/.test(errOf(bad)), "a correction's value is still checked (zero pitches)", errOf(bad) || "accepted");
+const plainX = await edit("climber", "watchOut", "Loose block near the second bolt.", null, true);
+ok(!!plainX.r && (await row(plainX.r)).challenges_lock === false, "an edit to an OPEN field is not marked, even when the client sends the mark", errOf(plainX));
+
+console.log("\n2. only the owner approves one");
+const revA = await as("rev", () => q("select public.approve_field_contribution($1)", [ch]));
+ok(/only the owner approves/.test(errOf(revA)) && (await row(ch)).status === "pending", "a reviewer cannot approve it", errOf(revA) || "approved");
+const botA = await as("bot", () => q("select public.approve_field_contribution($1)", [ch]));
+ok(/only the owner approves/.test(errOf(botA)) && (await row(ch)).status === "pending", "the review autopilot's account cannot approve it", errOf(botA) || "approved");
+ok(!(await as("rev", () => q("select public.approve_field_contribution($1)", [plainX.r]))).e, "a reviewer still approves an ordinary edit");
+const ownA = await as("owner", () => q("select public.approve_field_contribution($1)", [ch]));
+ok(!ownA.e && (await row(ch)).status === "approved" && (await row(ch)).challenges_lock === true, "the owner approves it, and the mark stays on the row", errOf(ownA));
+
+console.log("\n3. turning one down");
+const c2 = (await edit("climber", "pitchCount", 5, WHY)).r;
+const r2 = await as("rev", () => q("select public.reject_field_contribution($1, 'Three guidebooks agree on four pitches')", [c2]));
+ok(!r2.e && (await row(c2)).status === "rejected", "a reviewer turns a correction down", errOf(r2));
+ok((await strikes("climber")) === 0, "and by default it is NOT a strike");
+const note = (await q("select body from public.user_notices where user_id = $1 and kind = 'contribution_rejected' order by created_at desc limit 1", [U.climber])).rows[0];
+ok(!!note && /This is not a strike/.test(note.body), "the climber's notice says so", note && note.body);
+const c3 = (await edit("climber", "pitchCount", 99, WHY)).r;
+const r3 = await as("bot", () => q("select public.reject_field_contribution($1, 'No source describes more than four pitches', '{}', false)", [c3]));
+ok(!r3.e && (await strikes("climber")) === 0, "the autopilot turns one down, with no strike", errOf(r3));
+const c4 = (await edit("climber", "pitchCount", 150, WHY)).r;
+const r4 = await as("owner", () => q("select public.reject_field_contribution($1, 'A reckless number sent three times running', '{}', true)", [c4]));
+ok(!r4.e && (await strikes("climber")) === 1, "the owner can still count a reckless one as a strike", errOf(r4));
+const c5 = (await edit("other", "angle", 85)).r;
+const r5 = await as("owner", () => q("select public.reject_field_contribution($1, 'The wall is a slab, measured at 70 degrees')", [c5]));
+ok(!r5.e && (await strikes("other")) === 1, "an ORDINARY edit turned down with no choice made is still a strike", errOf(r5));
+
+console.log(fails ? `\nverify-0604: ${fails} FAILED` : "\nverify-0604: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
+process.exit(fails ? 1 : 0);

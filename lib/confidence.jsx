@@ -53,7 +53,7 @@ export function headKey(text) {
 export { firstEditable } from "./firstEditable.js";
 export const LEVEL_LABEL = { high: "High", medium: "Medium", low: "Low" };
 const LEVEL_HELP = {
-  high: "High confidence — checked and locked. If it has changed, flag it.",
+  high: "High confidence — checked and locked. If it is wrong, send a correction with your reason, or flag it.",
   medium: "Medium confidence — on file, not yet checked by a climber or ClimbMatch. You can suggest an edit.",
   low: "Low confidence — missing, inferred, or flagged. Please add or correct what you know.",
 };
