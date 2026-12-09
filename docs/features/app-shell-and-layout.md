@@ -203,6 +203,9 @@ room for side-panel ads later. The phone app keeps its own look.
     proposal. A target day counts only while its climb is still in My Objectives (`objectiveIds`; skipped
     while objectives load or fail, so nothing vanishes). When the crews read fails (`crewsUnavailable`), the
     Calendar says *Couldn't load your crew days just now* instead of drawing an empty calendar.
+    Second review (2026-12-09): only a day still AHEAD waits on you, so a crew whose agreed-by-everyone-else
+    day has passed is not *Can you make it?*; and with the crews read failed, a picked day no longer says
+    *Nothing of yours on this day*.
   - **No "Plan the day" on an upcoming climb** (owner note, 2026-11-25: "Remove the plan the day from
     your events feature on app for upcoming climbs"): each climb card in the Calendar is the crew, its
     day, meet time and place and who is going, and opens the crew; the drive-time, daylight and

@@ -34,7 +34,7 @@ import ReportContentSheet from "./lib/ReportContentSheet";
 import { useDialogA11y } from "./lib/dialogA11y";
 import { calendarAgenda, calendarBadgeCount, railUpcoming } from "./lib/calendarAgenda.js";
 import { downloadStateOffline, offlineDownloads, removeStateOffline, refreshDownloadedStates, savedAreaIds, saveAreaIds, savedAreasSynced, savedObjDates, saveObjDates, objDatesSynced, markObjDatesSynced } from "./lib/offline";
-import { overlayPendingTargetDays } from "./lib/targetDayWrites.js";
+import { overlayPendingTargetDays, noteAccountTargetDays, runTargetWrite, hasPendingTargetWrite } from "./lib/targetDayWrites.js";
 import { signOut, getProfile, saveProfile, usePasswordRecovery, inboxProofFresh, markGuest, wasGuest } from "./lib/auth";
 import { usernameSaveError } from "./lib/username";
 import { useSession } from "./src/AuthContext.tsx";
@@ -1351,7 +1351,7 @@ if(prev!=null){setVerified(false);setCrews(function(cs){return cs.filter(functio
      holding it — so it is re-read as-is. Saved areas are keyed by account inside lib/offline.js.
      Both are best-effort: a browser that refuses IndexedDB (private mode, cleared site data)
      gets today's behaviour rather than a broken screen. */
-  const savedAreasFromAccountRef=useRef(false);/* true once the account list has landed for this uid: a slower device read must not overwrite it */const objDatesFromAccountRef=useRef(false);/* the same, for the objective target days */const targetUploadRef=useRef(false);/* true while the first-sync upload of target days runs */
+  const savedAreasFromAccountRef=useRef(false);/* true once the account list has landed for this uid: a slower device read must not overwrite it */const objDatesFromAccountRef=useRef(false);/* the same, for the objective target days */const targetUploadRef=useRef(null);/* the uid whose first-sync upload of target days is running, else null */const targetServerRef=useRef(null);/* {uid, days}: the newest account copy of the target days, for an upload that finishes after a refetch */
   useEffect(function(){var live=true;savedAreasFromAccountRef.current=false;savedAreaIds(uid).then(function(ids){if(live&&ids&&!savedAreasFromAccountRef.current)setBookmarks(ids);}).catch(function(){});
     objDatesFromAccountRef.current=false;savedObjDates(uid).then(function(d){if(live&&!objDatesFromAccountRef.current)setObjDates(d||{});}).catch(function(){});
     return function(){live=false;};},[uid]);
@@ -1360,10 +1360,12 @@ if(prev!=null){setVerified(false);setCrews(function(cs){return cs.filter(functio
      days only this device holds (set before 0561) are uploaded; a climb that is no longer an
      objective (23503) is dropped. A failed upload keeps the day, unsynced, and retries next load. */
   /* Review 2026-12-09: ONE upload at a time (targetUploadRef), and its rows do not refetch, or each refetch re-ran the upload while synced was still false (up to N x N upserts); the synced flag is set only after a complete upload, in its own row; and a refetch lays this tab's in-flight writes over the account's copy (overlayPendingTargetDays), or the day just picked vanished until its write landed. */
-  useEffect(function(){var server=myTargetDaysQ.data;if(!uid||!server||typeof server!=="object"||targetUploadRef.current)return;var live=true;
-    objDatesSynced(uid).then(function(done){if(done)return {days:server,sent:false,ok:true};targetUploadRef.current=true;return savedObjDates(uid).then(function(local){var loc=local||{};var extra=Object.keys(loc).filter(function(k){return loc[k]&&!server[k];});
-      return Promise.all(extra.map(function(k){return setTargetDayRow(uid,k,loc[k],{refresh:false}).then(function(){return "sent";}).catch(function(e){return e&&e.code==="23503"?"gone":"failed";});})).then(function(up){var days=Object.assign({},server);extra.forEach(function(k,i){if(up[i]!=="gone")days[k]=loc[k];});return {days:days,sent:true,ok:up.indexOf("failed")<0};});}).finally(function(){targetUploadRef.current=false;});})
-    .then(function(r){if(r.sent&&r.ok)markObjDatesSynced(uid).catch(function(){});if(!live)return;objDatesFromAccountRef.current=true;var shown=overlayPendingTargetDays(r.days);setObjDates(shown);saveObjDates(uid,shown).catch(function(){});}).catch(function(){});
+  /* Second review 2026-12-09: a refetch DURING the upload no longer loses both results (the re-run returned early and its cleanup silenced the upload): the upload applies the NEWEST account copy (targetServerRef) when it ends, for as long as the same uid is signed in. Its rows go through runTargetWrite, queued behind and ahead of the climber's own writes of the same climb, and a climb with a write already in flight is not uploaded at all (its old device day would land after the new one). */
+  useEffect(function(){var server=myTargetDaysQ.data;if(!uid||!server||typeof server!=="object"){targetServerRef.current=null;return;}
+    noteAccountTargetDays(uid,server);targetServerRef.current={uid:uid,days:server};if(targetUploadRef.current===uid)return;var live=true;
+    function apply(extra){var cur=targetServerRef.current;if(!cur||cur.uid!==uid)return;objDatesFromAccountRef.current=true;var shown=overlayPendingTargetDays(uid,Object.assign({},cur.days,extra||{}));setObjDates(shown);saveObjDates(uid,shown).catch(function(){});}
+    objDatesSynced(uid).then(function(done){if(done){if(live)apply(null);return;}targetUploadRef.current=uid;return savedObjDates(uid).then(function(local){var loc=local||{};var extra=Object.keys(loc).filter(function(k){return loc[k]&&!server[k]&&!hasPendingTargetWrite(uid,k);});
+      return Promise.all(extra.map(function(k){return runTargetWrite(uid,k,loc[k],function(){return setTargetDayRow(uid,k,loc[k],{refresh:false});});})).then(function(res){var kept={};var ok=true;extra.forEach(function(k,i){var gone=!!(res[i].error&&res[i].error.code==="23503");if(!gone)kept[k]=loc[k];if(!res[i].ok&&!gone)ok=false;});if(ok)markObjDatesSynced(uid).catch(function(){});apply(kept);});}).finally(function(){if(targetUploadRef.current===uid)targetUploadRef.current=null;});}).catch(function(){});
     return function(){live=false;};},[uid,myTargetDaysQ.data]);
   /* Saved areas: the ACCOUNT decides (0322), and the device list above is its offline mirror —
      it fills the screen first, and with no signal it is all there is (a failed read keeps it; it
