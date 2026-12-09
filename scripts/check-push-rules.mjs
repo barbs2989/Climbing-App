@@ -357,6 +357,20 @@ ok(g[F] === 1 && g.last[F].body.startsWith("On a trip report: "), "...a friend o
 await db.query(`update climb_logs set trip_report_visibility = 'public' where id = $1`, [TRL]);
 g = await comment(F, "tr_" + TRL, "@owen public now");
 ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
+g = await comment(F, R, "see you there @avery", null, null, false);
+await db.query("update comments set text = 'EDITED words the model has not judged', edited = true where id = $1", [g.id]);
+g = await pushes(FLUSH, []);
+ok(g[E] === 1 && g.last[E].body.includes("see you there") && !g.last[E].body.includes("EDITED"), "an edit inside the wait pushes the words AS QUEUED, never the unscreened edit (0608)");
+await db.exec("set app.moderation_bypass = 'on'");
+await db.query("update climb_logs set moderation = 'removed' where id = $1", [TRL]);
+await db.exec("set app.moderation_bypass = 'off'");
+g = await comment(O, "tr_" + TRL, "@casey still there?");
+ok(g[F] === 0, "a mention on a TAKEN-DOWN trip report pushes nobody (0608)");
+await db.exec("set app.moderation_bypass = 'on'");
+await db.query("update group_posts set moderation = 'held' where id = $1", [GP]);
+await db.exec("set app.moderation_bypass = 'off'");
+g = await comment(O, "gp_" + GP, "@casey held post?");
+ok(g[F] === 0, "a mention on a HELD group post pushes nobody (0608)");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);
