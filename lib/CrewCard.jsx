@@ -21,7 +21,7 @@ import CrewFriendsPicker from "./CrewFriendsPicker.jsx";
 import CrewRides from "../src/components/CrewRides.tsx";
 import { useAreaAccessPoint, useCrewAlignment, useCrewEmailInvites, useProfileSearch, useProfilesByIds, resolveMapLink } from "./db";
 import { parseMeetPin, parseMapsLink, isMapsLink, hasMeetPin, meetPinText, meetPinLinks } from "./meetPin.js";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { RouteLookupCtx } from "./RouteLookupStatus.jsx";
 import { downloadIcs } from "./ics.js";
 import { useWideScreen } from "./wideLayout.js";
@@ -74,7 +74,7 @@ function CrewItinDay({d,i,startOpen}){
     </div>:null}
   </div>;
 }
-export default function CrewCard({onRecap,num,pendingTag,showToast,blocked,crew,areaById,onOpenArea,onDisband,onLeave,onDismiss,onOpenClimb,onLog,onMessage,onInviteMember,onInviteMany,onProposeDay,onUnproposeDay,connections,onSafety,onViewMember,onRemoveMember,onSetDate,onForceDate,onSetFloatPlan,onUpdateCrew,onMeRank,onAckDay,joinReqs,onAcceptJoin,onDeclineJoin,meRisk,logged,vouched,onFindPartners,onNudge,hasMessages,myItin,onShareMyItin,routeById,onInviteByEmail,onReshareEmailInvite,onRemoveEmailInvite,meOrganizer,onShareLink,onToggleShare,onTogglePrivate,onWithdrawInvite,onMakeOrganizer,myWeek,onSetMyWeek,floatInline}){
+export default function CrewCard({openSheet,onSheetTaken,onSheetBack,onRecap,num,pendingTag,showToast,blocked,crew,areaById,onOpenArea,onDisband,onLeave,onDismiss,onOpenClimb,onLog,onMessage,onInviteMember,onInviteMany,onProposeDay,onUnproposeDay,connections,onSafety,onViewMember,onRemoveMember,onSetDate,onForceDate,onSetFloatPlan,onUpdateCrew,onMeRank,onAckDay,joinReqs,onAcceptJoin,onDeclineJoin,meRisk,logged,vouched,onFindPartners,onNudge,hasMessages,myItin,onShareMyItin,routeById,onInviteByEmail,onReshareEmailInvite,onRemoveEmailInvite,meOrganizer,onShareLink,onToggleShare,onTogglePrivate,onWithdrawInvite,onMakeOrganizer,myWeek,onSetMyWeek,floatInline}){
   const [fpOpen,setFpOpen]=useState(false),[showItinPick,setShowItinPick]=useState(false);const [showMyItinBuilder,setShowMyItinBuilder]=useState(false);const [itinDraft,setItinDraft]=useState(null);/* The builder is editing the CREW’s plan (true) or YOUR OWN plan for this place (false). */const [itinFromCrew,setItinFromCrew]=useState(false);/* YOUR row of the typical-week grid IS your profile's week (avail_week): a tap saves it through App's onSetMyWeek, so crewmates, partner search and the match % all see the change. It used to be a local Set that reset on remount and reached nobody. */const _myWeek=Array.isArray(myWeek)?myWeek:weekOf(ME);const slotOn=(m,d,p)=>m._me?_myWeek.indexOf(d+"_"+p)>=0:hasSlot(m,d,p);const toggleMy=(d,p)=>{const k=d+"_"+p;onSetMyWeek(_myWeek.indexOf(k)>=0?_myWeek.filter(x=>x!==k):_myWeek.concat([k]));};const [invQ,setInvQ]=useState("");const [openMember,setOpenMember]=useState(null);
   const realInvSearch=useProfileSearch(USE_DB&&invQ.trim().length>=2?invQ:"");const emailInvitesQ=useCrewEmailInvites(crew._dbId||null);/* An unclaimed email invite HOLDS A SPOT (0415: the database refuses past the limit counting it), so every "room for N more" counts it too -- a crew with one email invite out said "room for 2 more" when the database had room for one (second pass, 2026-11-18). */const _emailHeld=(emailInvitesQ.data||[]).filter(function(ei){return ei&&!ei.claimed_by;}).length;/* The crew's questionnaire answers as group counts (crew_alignment, 0314) -- the ONLY source a real crew's risk tolerance has. */const alignQ=useCrewAlignment(USE_DB?(crew._dbId||null):null);const _invEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invQ.trim());
   /* Join requests past the first two wait behind Show more: three full request cards ran a screen and a half before the crew's own steps (owner note: the Crews tab felt like a lot at once). */const [allReqs,setAllReqs]=useState(false);
@@ -82,7 +82,8 @@ export default function CrewCard({onRecap,num,pendingTag,showToast,blocked,crew,
      The meeting spot used to PATCH the crew on every keystroke, and each reply overwrote what was
      being typed ("Cascade Pass Trailhead" saved as "Cascade Pass Trai"). A draft is held while the
      field is being edited and saved once, on blur, on Enter, or when the sheet closes. */
-  const [sheet,setSheet]=useState(null);const [showWeek,setShowWeek]=useState(false);
+  const [sheet,setSheet]=useState(null);const fromChatRef=useRef(false);useEffect(function(){if(!openSheet)return;fromChatRef.current=!!onSheetBack;setSheet(openSheet);if(onSheetTaken)onSheetTaken();},[openSheet]);// eslint-disable-line react-hooks/exhaustive-deps -- runs once per request; the callbacks are new every App render
+  const [showWeek,setShowWeek]=useState(false);
   const [placeDraft,setPlaceDraft]=useState(null);const [noteDraft,setNoteDraft]=useState(null);/* The map-pin box (0484): what is being typed or pasted, whether a short link is being expanded, and why the last try was refused. */const [pinDraft,setPinDraft]=useState("");const [pinBusy,setPinBusy]=useState(false);const [pinErr,setPinErr]=useState("");/* The tap map under the pin box (owner 2026-11-23): open or not, and the point tapped but not yet saved. */const [mapOpen,setMapOpen]=useState(false);const [mapPick,setMapPick]=useState(null);
   const _unknownMemberIds=crew.members.filter(m=>m.climberId!==0&&!CLIMBERS.find(x=>x.id===m.climberId)).map(m=>m.climberId);const memberProfilesQ=useProfilesByIds(_unknownMemberIds);
   /* ONE PLACE, a route or an area (0301): crewPlace resolves either. `null` is an area card still
@@ -197,10 +198,11 @@ export default function CrewCard({onRecap,num,pendingTag,showToast,blocked,crew,
   const applyPin=async raw=>{const t=String(raw||"").trim();if(!t||pinBusy||!onUpdateCrew)return;setPinErr("");let r=parseMeetPin(t);if(r&&r.kind==="short"){if(!(USE_DB&&crew._dbId)){setPinErr("A short link can only be opened for a crew saved to your account. Paste the coordinates instead (47.5201, -121.8203).");return;}setPinBusy(true);try{const full=await resolveMapLink(r.url);r=parseMapsLink(full);if(!r||r.kind!=="pin")r={kind:"unreadable"};}catch(_e){r={kind:"failed"};}setPinBusy(false);}if(r&&r.kind==="pin"){const patch={meetLat:r.lat,meetLng:r.lng};if(!(crew.meetPlace||"").trim())patch.meetPlace=r.name||"Pinned spot";onUpdateCrew(crew.id,patch);setPinDraft("");return;}setPinErr(r&&r.kind==="failed"?"Couldn’t open that link just now. Try again, or paste the coordinates instead (47.5201, -121.8203).":"Couldn’t read a location from that. Paste a Google or Apple Maps link to a dropped pin, or the coordinates (47.5201, -121.8203).");};
   const commitDrafts=()=>{if(placeDraft!==null){const v=placeDraft.trim();/* A maps link pasted into the NAME box is the pin, not a name. */if(isMapsLink(v)){setPlaceDraft(null);applyPin(v);}else{if(v!==(crew.meetPlace||"")&&onUpdateCrew)onUpdateCrew(crew.id,{meetPlace:v});setPlaceDraft(null);}}if(noteDraft!==null){if(noteDraft!==(crew.openNote||"")&&onUpdateCrew)onUpdateCrew(crew.id,{openNote:noteDraft});setNoteDraft(null);}};
   const goSheet=k=>{commitDrafts();setSheet(k);};
-  const closeSheet=()=>{commitDrafts();setSheet(null);};
+  /* OPENED FROM THE CREW CHAT (owner 2026-12-02): the chat's plan strip asks for one step; the card opens that sheet once, and closing it goes back to the chat. Moving on to another screen (leave) does not. */
+  const closeSheet=()=>{commitDrafts();setSheet(null);if(fromChatRef.current){fromChatRef.current=false;if(onSheetBack)onSheetBack(crew.id);}};
   /* An action that opens ANOTHER screen or popup closes this sheet first: the sheet is portalled last in
      <body>, so lib/dialogA11y.js would keep treating it as the top dialog (Tab and Escape) under the new one. */
-  const leave=fn=>{commitDrafts();setSheet(null);if(fn)fn();};
+  const leave=fn=>{commitDrafts();setSheet(null);fromChatRef.current=false;if(fn)fn();};
   const ST={fontSize:12.5,fontWeight:800,color:C.text,textTransform:"uppercase",letterSpacing:0.5,marginBottom:8};
   const HINT={fontSize:12,color:C.textMuted,lineHeight:1.45};
   const BOX={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"11px 12px",marginBottom:12};

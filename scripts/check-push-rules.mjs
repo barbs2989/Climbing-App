@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+// check:push-rules — who gets a PHONE NOTIFICATION, proved on the real migrations (0562, owner 2026-12-02).
+//
+// The owner's rollout rule: push stays on the allow-list until a guard proves that a BLOCK and the climber's own
+// SWITCHES really silence it. This is that guard. It replays every migration into PGlite (as check:trip-reports does),
+// then plays the climbers: each case writes the row a climber's action writes, and counts the push_outbox rows the
+// triggers queued for each recipient. A push that should not have been queued is a buzz on a stranger's lock screen.
+//
+//   allow-list  — only the admin and the example accounts until push_open; push_open opens it to everyone
+//   block       — either direction silences every kind
+//   switches    — the bell's own category switch mutes that category, and only that one
+//   devices     — no subscription, no push; held content, no push; never to the actor
+//   crew chat   — once until the chat is opened; an @mention always pushes
+//   each event  — DM, crew chat, friend request, crew invite + join request, a proposed day, group invite + join
+//                 request, an objective logged (named only when the recipient could read the log)
+//   access      — a climber cannot read the queue, call the gate, write a subscription directly, or read another's;
+//                 push_subscribe refuses an address that is not a push service
+//
+// No network, no credentials: hand-run, and in CI on a PR that touches a migration (with check:profile-privacy).
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const DIR = path.join(ROOT, "supabase", "migrations");
+let failures = 0, ran = 0;
+const ok = (c, m) => { ran++; if (c) console.log("  ok    " + m); else { failures++; console.log("  FAIL  " + m); } };
+const dead = (m) => { console.error(`check:push-rules FAILED — ${m}. Nothing below was checked.`); process.exit(1); };
+
+let PGlite, ltree, pg_trgm, pgcrypto, uuid_ossp;
+try {
+  ({ PGlite } = await import("@electric-sql/pglite"));
+  ({ ltree } = await import("@electric-sql/pglite/contrib/ltree"));
+  ({ pg_trgm } = await import("@electric-sql/pglite/contrib/pg_trgm"));
+  ({ pgcrypto } = await import("@electric-sql/pglite/contrib/pgcrypto"));
+  ({ uuid_ossp } = await import("@electric-sql/pglite/contrib/uuid_ossp"));
+} catch { dead("@electric-sql/pglite is not installed (npm install)"); }
+
+const replaySrc = fs.readFileSync(path.join(ROOT, "scripts", "check-migration-replay.mjs"), "utf8");
+const preStart = replaySrc.indexOf("await db.exec(`");
+if (preStart < 0) dead("could not find check:migration-replay's setup block");
+const pre = replaySrc.slice(preStart + 15, replaySrc.indexOf("`);", preStart));
+
+const db = new PGlite({ extensions: { ltree, pg_trgm, pgcrypto, uuid_ossp } });
+await db.exec(pre);
+await db.exec(`
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+`);
+const files = fs.readdirSync(DIR).filter((f) => /^\d+_.*\.sql$/.test(f)).sort();
+if (!files.some((f) => /^0562_/.test(f))) dead("migration 0562 (phone notifications) is not in supabase/migrations");
+for (const f of files) {
+  try { await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit"); }
+  catch (e) { await db.exec("rollback").catch(() => {}); dead(`${f} did not replay: ${e.message}`); }
+}
+console.log(`check:push-rules: ${files.length} migrations replayed.`);
+
+// ── Climbers ──
+const U = (c) => `00000000-0000-4000-8000-0000000000${c}`;
+const O = U("01"), E = U("02"), S = U("03"), X = U("04"), F = U("05");   // admin, example, stranger, example w/o device, example
+const q = async (sql, params) => (await db.query(sql, params)).rows;
+await db.exec(`
+  insert into auth.users (id, email, raw_user_meta_data) values
+    ('${O}', 'owner@example.test', '{"name":"Owen"}'), ('${E}', 'avery@climbmatch-manual.invalid', '{"name":"Avery"}'),
+    ('${S}', 'sam@example.test', '{"name":"Sam"}'),     ('${X}', 'blake@climbmatch-manual.invalid', '{"name":"Blake"}'),
+    ('${F}', 'casey@climbmatch-manual.invalid', '{"name":"Casey"}');
+  set session_replication_role = replica;  -- prevent_self_admin(): only an admin may make an admin
+  update profiles set is_admin = true where id = '${O}';
+  set session_replication_role = origin;
+  update profiles set username = 'owen' where id = '${O}';
+  update profiles set username = 'avery', name = 'Avery Example', show_name = true where id = '${E}';
+  update profiles set username = 'sam' where id = '${S}';
+  update profiles set username = 'casey' where id = '${F}';
+`);
+if ((await q(`select count(*)::int n from profiles where id in ('${O}','${E}','${S}','${X}','${F}')`))[0].n !== 5) dead("the fixture climbers have no profiles");
+// Devices: everyone but X. Written directly, as the service role would: push_subscribe is tested separately.
+let dev = 0;
+const device = (uid) => db.query(`insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ($1, $2, $3, $4)`,
+  [uid, "https://fcm.googleapis.com/fcm/send/dev" + (++dev), "B".padEnd(87, "x"), "a".padEnd(22, "b")]);
+for (const u of [O, E, S, F]) await device(u);
+
+const counts = async () => Object.fromEntries((await q(`select user_id, count(*)::int n from push_outbox group by user_id`)).map((r) => [r.user_id, r.n]));
+// Runs `sql`, returns how many pushes each climber got from it, and the newest row for each.
+async function pushes(sql, params, opts = {}) {
+  const before = await counts();
+  // A write the database itself refuses (a message across a block) queues nothing: counted as no push.
+  // Any other refusal is a broken FIXTURE, not a pass: a case whose write never landed proves nothing.
+  try { await db.query(sql, params); } catch (e) { if (!opts.mayRefuse) ok(false, "fixture write refused: " + e.message); }
+  const after = await counts();
+  const got = {};
+  for (const u of [O, E, S, X, F]) got[u] = (after[u] || 0) - (before[u] || 0);
+  got.last = Object.fromEntries((await q(`select distinct on (user_id) user_id, title, body, url, tag from push_outbox order by user_id, created_at desc`)).map((r) => [r.user_id, r]));
+  return got;
+}
+const dm = (from, to, body = "hi", extra = "", opts = {}) => pushes(`insert into messages (sender_id, recipient_id, body${extra ? ", moderation" : ""}) values ($1, $2, $3${extra ? ", $4" : ""})`, extra ? [from, to, body, extra] : [from, to, body], opts);
+
+console.log("\nA direct message (a)");
+let g = await dm(S, O, "Are you still up for Saturday? I can drive and leave at 5am from the park and ride near the highway exit");
+ok(g[O] === 1, "a stranger's message reaches the allow-listed owner");
+ok(g.last[O] && g.last[O].title === "@sam" && g.last[O].url === `?push=dm&id=${S}` && g.last[O].tag === `dm-${S}`, "titled with the sender's public name, opens that chat, one tag per chat");
+ok(g.last[O] && g.last[O].body.length <= 80 && g.last[O].body.endsWith("…"), "a long message is a preview of at most 80 characters");
+g = await dm(E, O);
+ok(g[O] === 1 && g.last[O].title === "Avery Example", "a climber who shows their name is named by it");
+await db.exec("set app.moderation_bypass = 'on'");  // 0263: how a screening hold lands
+g = await dm(S, O, "held for review", "held");
+await db.exec("set app.moderation_bypass = 'off'");
+ok(g[O] === 0, "a HELD message pushes nothing");
+
+console.log("\nThe allow-list");
+g = await dm(O, S);
+ok(g[S] === 0, "a climber off the allow-list gets nothing, though their device is subscribed");
+await db.exec(`insert into app_settings (key, value) values ('push_open', 'true')`);
+g = await dm(O, S);
+ok(g[S] === 1, "push_open = 'true' opens it to everyone");
+await db.exec(`delete from app_settings where key = 'push_open'`);
+g = await dm(O, X);
+ok(g[X] === 0, "an allow-listed climber with no device gets nothing queued");
+
+console.log("\nA block, either way");
+await db.exec(`insert into blocked_users (blocker, blocked) values ('${O}', '${S}')`);
+g = await dm(S, O, 'hi', '', { mayRefuse: true });
+ok(g[O] === 0, "someone the owner blocked cannot push to them");
+g = await pushes(`insert into connections (requester, addressee) values ($1, $2)`, [S, O], { mayRefuse: true });
+ok(g[O] === 0, "...not with a friend request either");
+await db.exec(`delete from connections; delete from blocked_users; insert into blocked_users (blocker, blocked) values ('${S}', '${O}')`);
+g = await dm(S, O, 'hi', '', { mayRefuse: true });
+ok(g[O] === 0, "someone who blocked the owner cannot push to them");
+await db.exec(`delete from blocked_users`);
+
+console.log("\nThe category switches (notification_state.prefs, the bell's own)");
+await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '{"crew": false}')`);
+g = await dm(S, O);
+ok(g[O] === 0, "Crew updates off: no message push");
+g = await pushes(`insert into connections (requester, addressee) values ($1, $2)`, [S, O]);
+ok(g[O] === 1 && g.last[O].body === "Sent you a friend request" && g.last[O].url === "?push=requests", "...but a friend request (Requests) still pushes, and opens Requests (c)");
+await db.exec(`update notification_state set prefs = '{"crew": true, "requests": false}' where user_id = '${O}'`);
+g = await dm(S, O);
+ok(g[O] === 1, "Crew updates back on: messages push again");
+g = await pushes(`insert into connections (requester, addressee) values ($1, $2)`, [F, O]);
+ok(g[O] === 0, "Requests off: no friend-request push");
+await db.exec(`delete from connections; delete from notification_state`);
+
+console.log("\nA crew chat (b): once until opened, an @mention always");
+const CREW = "10000000-0000-4000-8000-000000000001";
+await db.exec(`
+  insert into crews (id, route_id, created_by) values ('${CREW}', 'r_liberty', '${O}');
+  insert into crew_members (crew_id, user_id, status, invited_by, confirmed_at) values
+    ('${CREW}', '${O}', 'confirmed', '${O}', now() - interval '1 day'), ('${CREW}', '${E}', 'confirmed', '${O}', now() - interval '1 day'),
+    ('${CREW}', '${S}', 'confirmed', '${O}', now() - interval '1 day')
+    on conflict (crew_id, user_id) do update set status = 'confirmed', confirmed_at = excluded.confirmed_at, joined_at = now() - interval '1 day';  -- the organiser is added by the crew's own trigger
+`);
+// AN EXPLICIT CLOCK. The rule compares a message's created_at with crew_reads.last_read_at, strictly. On a fast runner
+// a read and the next message can land on the same clock tick, and the case then fails for a reason no climber can
+// meet (CI, 2026-12-09: "an @mention pushes…" failed on Linux, passed on Windows). So every message is one second
+// after the last, and a read sits half a second after the message before it.
+let tick = 0;
+const say = (who, body) => pushes(`insert into crews_messages (crew_id, user_id, body, created_at) values ($1, $2, $3, now() + make_interval(secs => $4))`, [CREW, who, body, ++tick]);
+const readNow = (...uids) => db.exec(`insert into crew_reads (crew_id, user_id, last_read_at) values ${uids.map((u) => `('${CREW}', '${u}', now() + make_interval(secs => ${tick + 0.5}))`).join(", ")}
+  on conflict (crew_id, user_id) do update set last_read_at = excluded.last_read_at`);
+g = await say(S, "leaving at 5");
+ok(g[O] === 1 && g[E] === 1 && g[S] === 0, "the first message pushes every other confirmed member, never the sender");
+ok(g.last[O] && /^@sam in /.test(g.last[O].title) && g.last[O].url === `?push=crewchat&id=${CREW}`, "titled '<who> in <crew>', opens the crew chat");
+g = await say(S, "bring the rope");
+ok(g[O] === 0 && g[E] === 0, "a second message before they open the chat does not buzz again");
+await readNow(O);
+g = await say(S, "and the rack");
+ok(g[O] === 1 && g[E] === 0, "once the owner opens the chat, the next message pushes them again (and only them)");
+g = await say(S, "@avery can you bring the stove?");
+ok(g[E] === 1 && g[O] === 0, "an @mention pushes the climber named, even with the chat unread");
+g = await say(O, "@sammy is not sam");
+ok(g[S] === 0, "an @mention of a longer name is not a mention of 'sam'");
+// The database refuses a DM across a block, but two climbers who blocked each other can still share a crew: this
+// is where push_enqueue's own block clause is the only thing between a blocked climber and a lock screen.
+await readNow(E, O);
+await db.exec(`insert into blocked_users (blocker, blocked) values ('${E}', '${S}')`);
+g = await say(S, "anyone want the tent?");
+ok(g[E] === 0 && g[O] === 1, "in a crew chat, a climber who blocked the sender is not pushed; the others are");
+await db.exec(`delete from blocked_users`);
+
+console.log("\nA crew invite and a join request (d)");
+const C2 = "10000000-0000-4000-8000-000000000002";
+await db.exec(`insert into crews (id, route_id, created_by) values ('${C2}', 'r_liberty', '${O}')`);
+g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by) values ($1, $2, 'invited', $3)`, [C2, E, O]);
+ok(g[E] === 1 && g.last[E].title === "@owen" && /^Invited you to the .* crew$/.test(g.last[E].body) && g.last[E].url === "?push=requests", "an invite pushes the climber invited, and opens Requests");
+g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by) values ($1, $2, 'pending', $2)`, [C2, F]);
+ok(g[O] === 1 && /^Asked to join your .* crew$/.test(g.last[O].body) && g.last[O].url === `?push=crew&id=${C2}`, "a join request pushes the organiser, and opens the crew");
+g = await pushes(`update crew_members set status = 'confirmed' where crew_id = $1 and user_id = $2`, [C2, F]);
+ok(g[O] === 0 && g[F] === 0, "accepting it pushes nothing");
+
+console.log("\nA proposed day (e)");
+const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+g = await pushes(`update crews set dates = dates || to_jsonb($2::text), date_proposers = date_proposers || jsonb_build_object($2::text, $3::text) where id = $1`, [CREW, day(10), S]);
+ok(g[O] === 1 && g[E] === 1 && g[S] === 0, "every member and the organiser hear of it, never the climber who proposed it");
+ok(g.last[E] && /^Proposed .+ for the .* crew\. Can you make it\?$/.test(g.last[E].body) && g.last[E].url === `?push=crew&id=${CREW}`, "says the day and asks, opens the crew");
+g = await pushes(`update crews set meet_place = 'the park and ride' where id = $1`, [CREW]);
+ok(g[O] === 0 && g[E] === 0, "any other change to the crew pushes nothing");
+g = await pushes(`update crews set agreed_date = $2, dates = dates || to_jsonb($3::text) where id = $1`, [CREW, day(10), day(11)]);
+ok(g[O] === 0 && g[E] === 0, "once the crew has its day, another proposal pushes nothing");
+
+console.log("\nA group invite and a join request (f)");
+const G = "20000000-0000-4000-8000-000000000001";
+await db.exec(`insert into groups (id, name, created_by) values ('${G}', 'Cascade Alpine Club', '${O}')`);
+if (!(await q(`select 1 from group_members where group_id = '${G}' and user_id = '${O}'`)).length)
+  await db.exec(`insert into group_members (group_id, user_id, role, status) values ('${G}', '${O}', 'owner', 'active')`);
+g = await pushes(`insert into group_members (group_id, user_id, status, invited_by) values ($1, $2, 'invited', $3)`, [G, E, O]);
+ok(g[E] === 1 && g.last[E].body === "Invited you to join Cascade Alpine Club", "a group invite pushes the climber invited");
+g = await pushes(`insert into group_members (group_id, user_id, status) values ($1, $2, 'pending')`, [G, F]);
+ok(g[O] === 1 && g.last[O].body === "Asked to join Cascade Alpine Club", "a join request pushes the group's owner");
+
+console.log("\nA climb on your objectives (g)");
+const R = "wa_push_rules_test_route";
+const area = (await q(`select id from areas limit 1`))[0];
+try { await db.query(`insert into routes (id, name${area ? ", area_id" : ""}) values ($1, 'Liberty Ridge'${area ? ", $2" : ""})`, area ? [R, area.id] : [R]); }
+catch (e) { dead("could not insert a fixture route: " + e.message); }
+await db.exec(`insert into objectives (user_id, route_id) values ('${O}', '${R}'), ('${E}', '${R}')`);
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(g[O] === 1 && g.last[O].title === "Liberty Ridge" && g.last[O].body.startsWith("@sam logged it") && g.last[O].url === `?route=${R}`, "a public log names the climber, and opens the climb");
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'private')`, [S, R]);
+ok(g[O] === 1 && g.last[O].body.startsWith("A climber logged it"), "a private log is anonymous (as 0368 puts it in the bell)");
+await db.exec(`insert into connections (requester, addressee, status) values ('${S}', '${E}', 'accepted')`);
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'friends')`, [S, R]);
+ok(g[E] === 1 && g.last[E].body.startsWith("@sam logged it") && g[O] === 1 && g.last[O].body.startsWith("A climber logged it"), "a friends-only log names the climber to a friend, and to nobody else");
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date - 40, 'public')`, [S, R]);
+ok(g[O] === 0, "an old climb logged late is not news");
+await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '{"objectives": false}')`);
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
+await db.exec(`delete from notification_state`);
+
+console.log("\nVolume");
+await db.exec(`delete from push_outbox where user_id = '${O}'`);
+for (let i = 0; i < 65; i++) await db.query(`insert into messages (sender_id, recipient_id, body) values ($1, $2, 'x')`, [E, O]);
+ok((await q(`select count(*)::int n from push_outbox where user_id = '${O}'`))[0].n === 60, "at most 60 an hour per climber");
+
+console.log("\nWhat a climber can and cannot touch");
+async function as(uid, sql, params = []) {
+  try {
+    await db.exec("begin");
+    await db.query("select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true)", [uid]);
+    await db.exec("set local role authenticated");
+    const r = await db.query(sql, params);
+    await db.exec("commit");
+    return { rows: r.rows };
+  } catch (e) { await db.exec("rollback").catch(() => {}); return { error: e.message }; }
+}
+let r = await as(O, `select * from push_outbox`);
+ok(!!r.error, "the queue is unreadable to a signed-in climber");
+r = await as(O, `select push_enqueue($1, 'crew', $2, 't', 'b', '?', 't')`, [E, O]);
+ok(!!r.error, "a signed-in climber cannot call the gate to push someone");
+r = await as(O, `insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ($1, 'https://fcm.googleapis.com/x', 'k', 'a')`, [E]);
+ok(!!r.error, "a subscription cannot be written directly, for anyone");
+r = await as(E, `select user_id from push_subscriptions`);
+ok(!r.error && r.rows.length === 1 && r.rows[0].user_id === E, "a climber reads their own devices and nobody else's");
+const KEY = "B".padEnd(87, "y"), AUTH = "c".padEnd(22, "d");
+r = await as(S, `select push_subscribe('https://fcm.googleapis.com/fcm/send/s2', $1, $2)`, [KEY, AUTH]);
+ok(!!r.error && /not open yet/.test(r.error), "push_subscribe refuses a climber off the allow-list");
+for (const bad of ["https://evil.example/collect", "http://fcm.googleapis.com/x", "https://fcm.googleapis.com.evil.example/x", "https://169.254.169.254/"]) {
+  r = await as(F, `select push_subscribe($1, $2, $3)`, [bad, KEY, AUTH]);
+  ok(!!r.error, "push_subscribe refuses " + bad);
+}
+r = await as(F, `select push_subscribe('https://web.push.apple.com/QF2', $1, $2, 'iPhone')`, [KEY, AUTH]);
+ok(!r.error && (await q(`select count(*)::int n from push_subscriptions where user_id = '${F}'`))[0].n === 2, "an allow-listed climber can add an Apple device");
+r = await as(E, `select push_subscribe('https://web.push.apple.com/QF2', $1, $2, 'iPhone')`, [KEY, AUTH]);
+ok(!r.error && (await q(`select user_id from push_subscriptions where endpoint = 'https://web.push.apple.com/QF2'`))[0].user_id === E, "a device signed in as someone else is handed to whoever subscribes on it now");
+r = await as(F, `select push_unsubscribe('https://fcm.googleapis.com/fcm/send/dev2')`);
+ok(!r.error && (await q(`select count(*)::int n from push_subscriptions where endpoint = 'https://fcm.googleapis.com/fcm/send/dev2'`))[0].n === 1, "push_unsubscribe cannot remove another climber's device");
+r = await as(E, `select push_unsubscribe('https://web.push.apple.com/QF2')`);
+ok(!r.error && (await q(`select count(*)::int n from push_subscriptions where endpoint = 'https://web.push.apple.com/QF2'`))[0].n === 0, "...and removes your own");
+r = await as(S, `select push_config() as c`);
+ok(!r.error && r.rows[0].c.allowed === false, "push_config tells a climber off the allow-list it is not theirs yet");
+r = await as(O, `select push_config() as c`);
+ok(!r.error && r.rows[0].c.allowed === true, "...and tells the admin it is");
+
+console.log(failures ? `\ncheck:push-rules FAILED: ${failures} of ${ran}` : `\ncheck:push-rules passed: ${ran} checks`);
+process.exit(failures ? 1 : 0);
