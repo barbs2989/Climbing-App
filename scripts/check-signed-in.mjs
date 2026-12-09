@@ -417,8 +417,26 @@ try {
   // near-empty screen, which the floor above catches.
   let chatOpened = false;
   let chatText = "";
-  for (const label of ["Crew chat", "Chat", "Messages"]) {
-    if (await clickText(label)) { chatOpened = true; chatText = await capture("Crew:chat", { min: 200 }); break; }
+  // THE FIXTURE'S OWN CREW, BY ITS CARD. This used to press the FIRST "Crew chat" on the tab. The CI
+  // accounts are shared, so another job's World Wall crew could be first, and mid-teardown it holds
+  // only the owner: the header read "Just you so far" and this walk failed on a crew it never made
+  // (run 48378558768, green re-run alone). The assertions below are unchanged; they are now about
+  // the crew the fixture seated two climbers in. The text search stays as the fallback for a
+  // fixture that hands back no id, or whose card carries no button.
+  const ownChat = fixture.crew?.id ? await page.evaluate((id) => {
+    const card = document.getElementById("crewcard-" + id);
+    const btn = card && [...card.querySelectorAll('button,[role="button"],a')].find((e) => /^Crew chat\s*\d*$/.test((e.textContent || "").trim()));
+    if (!btn) return false;
+    btn.scrollIntoView({ block: "center" });
+    btn.click();
+    return true;
+  }, fixture.crew.id) : false;
+  if (ownChat) { chatOpened = true; chatText = await capture("Crew:chat", { min: 200 }); log("  opened the chat from the fixture's own crew card"); }
+  else {
+    if (fixture.crew?.id) log("  the fixture's own crew card carried no Crew chat button — falling back to the first one on the tab");
+    for (const label of ["Crew chat", "Chat", "Messages"]) {
+      if (await clickText(label)) { chatOpened = true; chatText = await capture("Crew:chat", { min: 200 }); break; }
+    }
   }
   asserted++;
   if (!chatOpened) fail("Crew:chat", "could not open the crew chat — the screen that blanked in #569 went unwalked");
