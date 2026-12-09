@@ -200,16 +200,22 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
-// 10. 0596: a route the climber logged openly AND privately comes back as ONE key, its points on the private log
-//     and 0 on the open one. The sheet counts it once, inside the private line, and does NOT list the open log under
-//     "Not counted here" (it did count: privately).
+// 10. 0597: a route logged openly AND privately. The open log keeps its own points; the private log (its own key, never
+//     the open one's) adds nothing here, so no private line appears and the lines add up to the row. A private log on a
+//     date an open log already counts has no day_key, so Days does not list that date twice. (0596's "sharing a key"
+//     version linked private logs to open ones; the owner chose never to link them.)
 {
-  const L = (id, name, hidden, sp, key) => ({ log_id: id, hidden, route_id: hidden ? null : "r" + id, route_name: hidden ? null : name, grade: hidden ? null : "5.10a", area_name: hidden ? null : "Probe Crag", date_climbed: hidden ? null : "2026-11-20", tick_type: hidden ? null : "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: key, day_key: id, peak_key: null });
-  const rowsM = [L("m1", "Mixed Arete", false, 0, "K1"), L("m2", null, true, 43, "K1"), L("m3", "Open Slab", false, 36.35, "r3")];
-  let h; try { h = text(renderSheet({ userId: "u2", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "Send points", total: "79", fmt: "79 pts" }, [[["rank_breakdown", "u2", null, ""], rowsM]])); }
-  catch (e) { fail("the mixed sheet threw: " + e.message.split("\n")[0]); h = ""; }
-  /1 more climb they keep private/.test(h) && /Open Slab/.test(h) ? ok("a route logged openly and privately counts once, inside the private line") : fail("the mixed route is not counted once inside the private line");
-  !/Mixed Arete/.test(h) ? ok("its open log is not listed (not as a scored line, not under Not counted here)") : fail("the mixed route's open log is listed on the sheet");
+  const L = (id, name, hidden, sp, key, extra) => ({ log_id: id, hidden, route_id: hidden ? null : "r" + id, route_name: hidden ? null : name, grade: hidden ? null : "5.10a", area_name: hidden ? null : "Probe Crag", date_climbed: hidden ? null : "2026-11-20", tick_type: hidden ? null : "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: key, day_key: id, peak_key: null, route_dup: false, ...extra });
+  const rowsM = [L("m1", "Mixed Arete", false, 43, "r1", { day_key: "2026-11-20" }), L("m2", null, true, 0, "K1", { route_dup: true, day_key: null }), L("m3", "Open Slab", false, 36.35, "r3", { day_key: "2026-11-20" })];
+  const seedM = [[["rank_breakdown", "u2", null, ""], rowsM]];
+  const sheet = (board, total) => text(renderSheet({ userId: "u2", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total, fmt: total }, seedM));
+  const pts = sheet("points", "79 pts");
+  /Mixed Arete/.test(pts) && /Open Slab/.test(pts) && !/keep private/.test(pts) ? ok("the mixed route's open log keeps its points; the private log adds nothing, so no private line") : fail("the mixed route is not counted once on its open line");
+  const days = sheet("days", "1 days out");
+  !/keep private/.test(days) ? ok("a private log on a date an open log already counts does not add a day") : fail("Days lists the shared date twice (a private day line)");
+  const sends = sheet("sendsYr", "2 sends");
+  !/keep private/.test(sends) ? ok("Sends 1yr skips the private log of a route its open log already counts") : fail("Sends 1yr counts the mixed route twice");
 }
+
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
 process.exit(failures ? 1 : 0);
