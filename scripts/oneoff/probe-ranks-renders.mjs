@@ -221,6 +221,17 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const osRows = [L("o1", "Rock Onsight", 0, { onsight_pts: 10.6, disc: "sport" }), L("o2", "Boulder Flash", 0, { onsight_pts: 10.6, disc: "bouldering", raw_disc: "bouldering" })];
   const os = text(renderSheet({ userId: "u4", areaId: null, version: "", board: "onsight", disc: "all", name: "Mia", isMe: false, label: "onsight", total: "22", fmt: "22 pts", totalNum: 22 }, [[["rank_breakdown", "u4", null, ""], osRows]]));
   !/keep private/.test(os) ? ok("Onsight on All rounds rock and bouldering apart, as the board does: no phantom private point") : fail("Onsight on All shows a private line the board's rounding made");
+  // When the private line is held back, the gap is still SAID -- never an empty account, never a silent column.
+  const held = (extra, rows) => text(renderSheet({ userId: "u5", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "107", fmt: "107 pts", totalNum: 107, ...extra }, [[["rank_breakdown", "u5", null, ""], rows]]));
+  const allPrivate = held({ boardFresh: false, boardChecking: true }, []);
+  /Checking what private climbs add/.test(allPrivate) && !/No logged climb counts/.test(allPrivate) ? ok("while the board is re-read, an all-private climber's sheet says it is checking, not that nothing counts") : fail("a held-back private line reads as an empty account");
+  const failed = held({ boardFresh: false, boardError: true }, rowsV);
+  /Couldn’t check what private climbs add/.test(failed) ? ok("a failed board re-read says it couldn't check what private climbs add") : fail("a failed re-read leaves the gap between the lines and the Total unexplained");
+  const gone = held({ boardFresh: false, gone: true }, rowsV);
+  /No longer on this board/.test(gone) ? ok("a climber who left the board is said to have left") : fail("a climber who left the board shows a stale Total with no word");
+  // Float sums: 0.01 + 2.05 + 1.44 is exactly 3.5 in Postgres (rounds to 4) but 3.4999999999999996 as JS floats (rounds to 3).
+  const fl93 = text(renderSheet({ userId: "u6", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "4", fmt: "4 pts", totalNum: 4 }, [[["rank_breakdown", "u6", null, ""], [L("f1", "A", 0.01), L("f2", "B", 2.05), L("f3", "C", 1.44)].map((r) => ({ ...r, route_key: r.log_id }))]]));
+  !/keep private/.test(fl93) ? ok("lines summing to exactly 3.5 round to the board's 4 (JS floats say 3.4999...): no phantom private point") : fail("float error made a phantom private point");
   const exact = sheet("points", 79, "79 pts");
   !/keep private/.test(exact) ? ok("a sheet whose visible lines already make the number has no private line") : fail("a private line shows when nothing is private");
 }

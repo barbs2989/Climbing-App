@@ -1272,6 +1272,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       needs a 70m.", "Use two 60's to rap the route.") was read as RACK, not descent, so the
       one-rope rule for the RAPPELS section is not fed a two-rope sentence. The list grows with
       every fill run; expect to repeat this pass.
+    - **Fourth sweep, 2026-12-09 (later the same day)**: 3 more, all Utah trad, all rack (fixed rings
+      on the top ledges, a cam list, "Fingers to fists."); added to the reviewed list. The audit
+      read 0 neither and 0 non-rack across 20,376 routes afterwards.
   - **Trap: `rackFromText` splits on "Mt." and "Mr."** — "Nothing demands a rappel, though Mt." is
     one "sentence". A rewrite keyed on the head of such a split must also handle its tail.
 

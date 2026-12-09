@@ -72,7 +72,11 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   fallback), and no private line is drawn until both reads have landed after the sheet opened -- not while either runs, not
   if either failed, not if the climber has left the board. Whether a remainder exists is judged as the board rounds (one
   round per key; Onsight on All rounds rock and bouldering apart), and a points remainder shows to a tenth so the column adds
-  up to the Total. On your own sheet the line says "you". Modelled on 8a.nu's
+  up to the Total. On your own sheet the line says "you". While the private line
+  is held back the gap is still SAID: "Checking what private climbs add…" while a read runs, "Couldn’t check what private
+  climbs add" after one failed, "No longer on this board" when the climber left it -- never the empty state, never a column
+  that silently fails to add up. Sums are taken in whole thousandths, so a float total like 3.4999… rounds as Postgres' exact
+  3.5 does. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
