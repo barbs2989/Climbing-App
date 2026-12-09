@@ -217,8 +217,11 @@ ok(g[E] === 0, "a second message moments later, while the first one's answer may
 await ageE("2 minutes");
 g = await say(S, "third, two minutes on, nothing shown");
 ok(g[E] === 0, "an unshown push still holds the chat 2 minutes on (0610: a phone out of signal is not sent one per message)");
-await ageE("4 minutes");
-g = await say(S, "fourth, six minutes on, nothing shown");
+await ageE("150 seconds");
+g = await say(S, "fourth, four and a half minutes on, nothing shown");
+ok(g[E] === 0, "...and still at 4.5 minutes: the grace is 5, not 3 (pins the number from below)");
+await ageE("90 seconds");
+g = await say(S, "fifth, six minutes on, nothing shown");
 ok(g[E] === 1, "a push the phone never showed stops silencing the chat after 5 minutes");
 await ageE("10 minutes", true);
 g = await say(S, "fifth, one was shown");
@@ -396,6 +399,12 @@ async function as(uid, sql, params = []) {
 }
 let r = await as(O, `select * from push_outbox`);
 ok(!!r.error, "the queue is unreadable to a signed-in climber");
+// 0632: a climber's read mark is the database's time, whatever the phone's clock says.
+r = await as(E, `insert into crew_reads (crew_id, user_id, last_read_at) values ($1, $2, now() + interval '1 day')
+  on conflict (crew_id, user_id) do update set last_read_at = excluded.last_read_at returning last_read_at <= now() + interval '1 second' as fair`, [CREW, E]);
+ok(!r.error && r.rows[0] && r.rows[0].fair === true, "a phone clock a day ahead cannot put a crew read in the future (0632)" + (r.error ? ": " + r.error : ""));
+r = await as(E, `update crew_reads set last_read_at = now() - interval '1 day' where crew_id = $1 and user_id = $2 returning last_read_at > now() - interval '1 minute' as fair`, [CREW, E]);
+ok(!r.error && r.rows[0] && r.rows[0].fair === true, "...nor a day behind, into the past" + (r.error ? ": " + r.error : ""));
 r = await as(O, `select push_enqueue($1, 'crew', $2, 't', 'b', '?', 't')`, [E, O]);
 ok(!!r.error, "a signed-in climber cannot call the gate to push someone");
 r = await as(O, `insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ($1, 'https://fcm.googleapis.com/x', 'k', 'a')`, [E]);
