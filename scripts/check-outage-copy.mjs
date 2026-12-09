@@ -5,7 +5,7 @@ import { NPX, NPX_PRE } from "./lib/npx.mjs";
 // Two surfaces were shipped saying the wrong thing when a read failed, and both are behind an
 // OVERLAY, which `check:outage` never opens:
 //
-//   Inbox         "No friend chats yet"   over "Message a partner from their profile and your
+//   Inbox         "No chats yet"          over "Message a partner from their profile and your
 //                 chats will live here." -- `fetchMyDirectMessages` throws and the caller's catch
 //                 releases the retry latch, but neither told the screen. (#1276)
 //   FriendsList   "No friends yet."       -- `connectionsUnavailable` had existed since #1224 and
@@ -84,7 +84,7 @@ try {
         onOpenDM() {}, onOpenCrew() {}, onClose() {}, onDeleteDM() {}, onDeleteCrew() {},
         onAcceptReq() {},
       },
-      empty: "No friend chats yet",
+      empty: "No chats yet",
       outageProps: { dmUnavailable: true },
       outage: "load your chats",
       // id 0 is ME: a numeric id names a SEED climber, and the seed climbers are gone (2026-11-26).
