@@ -103,7 +103,7 @@ export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, on
       {askWhoCanJoin ? <div role="radiogroup" aria-label="Who can join this crew?" style={{ marginBottom: 16 }}>
         <SL>Who can join?</SL>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          {([[true, "Just people I invite", "Not listed. Only climbers you invite see it."], [false, "Let others ask to join", "Listed under Join a crew. You approve each request."]] as const).map(([v, label, sub]) => {
+          {([[true, "Just people I invite", "Not listed. Only climbers you invite see it."], [false, "Let others ask to join", "Listed in Crews › Find. You approve each request."]] as const).map(([v, label, sub]) => {
             const on = invitesOnly === v;
             return <button key={label} type="button" role="radio" aria-checked={on} onClick={() => setInvitesOnly(v)} style={{ ...ROW, display: "block", textAlign: "left", minHeight: 64, background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), cursor: "pointer", color: C.text }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 800 }}>{(on ? "● " : "○ ") + label}</span><span style={SUB}>{sub}</span></button>;
           })}
