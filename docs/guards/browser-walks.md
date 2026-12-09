@@ -167,6 +167,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - `cancel-in-progress: true` is right **here and nowhere near a push-to-main guard**: a
       superseded production walk asks about a site that has since been redeployed, so it has
       no value. `check:ci-cancel` governs the push-triggered workflows; this is not one.
+    - **A `--url` walk is a REAL guest, and a real guest's Menu is short** (Menu redesign,
+      2026-12-02): the *Browsing as guest · Sign in* card and nothing account-only. So it has no
+      Groups tile and no Friends / Requests, which the local walk (auto-signed-in) does reach.
+      The Live site check failed every run from 2026-12-02 to 12-09 on a healthy site reading that
+      as "not reachable". Since then the walk records when it entered through *View as guest* and,
+      for that visitor only, skips Groups, the crew sub-views, the Groups tabs and the friends
+      count pair, and runs `guest-menu-is-short` instead: the guest card and Sign in are on the
+      Menu, and Friends, Requests and Groups are not. A broken guest Menu still fails.
   - **Its climber is a guest with NOTHING since #4089 removed the seeded examples (2026-12-03).** The
     floors and landmarks were seed-era, so correct empty states failed for six days: Groups 219 chars
     against a floor of 245, Friends 236 with neither of its two sections, the Profile Activity tab
