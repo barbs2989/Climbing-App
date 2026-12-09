@@ -151,14 +151,15 @@ await db.exec(`
     ('${CREW}', '${S}', 'confirmed', '${O}', now() - interval '1 day')
     on conflict (crew_id, user_id) do update set status = 'confirmed', confirmed_at = excluded.confirmed_at, joined_at = now() - interval '1 day';  -- the organiser is added by the crew's own trigger
 `);
-// AN EXPLICIT CLOCK. The rule compares a message's created_at with crew_reads.last_read_at, strictly. On a fast runner
-// a read and the next message can land on the same clock tick, and the case then fails for a reason no climber can
-// meet (CI, 2026-12-09: "an @mention pushes…" failed on Linux, passed on Windows). So every message is one second
-// after the last, and a read sits half a second after the message before it.
-let tick = 0;
-const say = (who, body) => pushes(`insert into crews_messages (crew_id, user_id, body, created_at) values ($1, $2, $3, now() + make_interval(secs => $4))`, [CREW, who, body, ++tick]);
-const readNow = (...uids) => db.exec(`insert into crew_reads (crew_id, user_id, last_read_at) values ${uids.map((u) => `('${CREW}', '${u}', now() + make_interval(secs => ${tick + 0.5}))`).join(", ")}
-  on conflict (crew_id, user_id) do update set last_read_at = excluded.last_read_at`);
+// A REAL CLOCK, WITH A GAP. Since 0598 the rule compares crew_reads.last_read_at with when the last push was QUEUED
+// (push_outbox.created_at, the database's clock), strictly. On a fast runner a read and the next push can land on the
+// same clock tick (CI, 2026-12-09: "an @mention pushes…" failed on Linux, passed on Windows), and a fake clock for the
+// messages no longer helps because the outbox stamps the real one. So every step waits 10 ms (more than the coarsest
+// tick measured) and the read is stamped clock_timestamp(), the same clock the queue uses.
+const gap = () => new Promise((r) => setTimeout(r, 10));
+const say = async (who, body) => { await gap(); const r = await pushes(`insert into crews_messages (crew_id, user_id, body) values ($1, $2, $3)`, [CREW, who, body]); await gap(); return r; };
+const readNow = async (...uids) => { await gap(); await db.exec(`insert into crew_reads (crew_id, user_id, last_read_at) values ${uids.map((u) => `('${CREW}', '${u}', clock_timestamp())`).join(", ")}
+  on conflict (crew_id, user_id) do update set last_read_at = excluded.last_read_at`); await gap(); };
 g = await say(S, "leaving at 5");
 ok(g[O] === 1 && g[E] === 1 && g[S] === 0, "the first message pushes every other confirmed member, never the sender");
 ok(g.last[O] && /^@sam in /.test(g.last[O].title) && g.last[O].url === `?push=crewchat&id=${CREW}`, "titled '<who> in <crew>', opens the crew chat");
@@ -178,6 +179,44 @@ await db.exec(`insert into blocked_users (blocker, blocked) values ('${E}', '${S
 g = await say(S, "anyone want the tent?");
 ok(g[E] === 0 && g[O] === 1, "in a crew chat, a climber who blocked the sender is not pushed; the others are");
 await db.exec(`delete from blocked_users`);
+
+// 0598 — what the 2026-12-09 review found. Each case failed on 0562's code.
+console.log("\nThe review fixes (0598)");
+// "Once until opened" counts what was PUSHED, not what is unread: the blocked sender's message above reached E as no
+// push, so it must not silence the next message from someone else.
+g = await say(O, "who has the stove?");
+ok(g[E] === 1, "a blocked sender's unpushed message does not silence the next one (once-per-chat counts PUSHES)");
+await readNow(E, O, S);
+// 0422: a muted chat sends no alert.
+await db.exec(`insert into conversation_state (user_id, kind, target_id, muted_until) values ('${E}', 'crew', '${CREW}', now() + interval '1 day')`);
+g = await say(S, "leaving at 6 now");
+ok(g[E] === 0 && g[O] === 1, "a crew chat E muted does not push E; O still hears");
+await db.exec(`delete from conversation_state`);
+await readNow(E, O, S);
+// One member's malformed switch value no longer costs everyone else their push.
+await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '{"crew": "x"}')`);
+g = await say(S, "parking is full");
+ok(g[E] === 1, "one member's malformed switch value (\"x\") does not silence the rest of the crew");
+ok(g[O] === 1, "...and reads as the default, on, for that member");
+await db.exec(`delete from notification_state`);
+await readNow(E, O, S);
+g = await dm(S, O, "muted thread test");
+ok(g[O] === 1, "(control) an unmuted DM pushes");
+await db.exec(`insert into conversation_state (user_id, kind, target_id, muted_until) values ('${O}', 'dm', '${S}', 'infinity')`);
+g = await dm(S, O, "muted thread test 2");
+ok(g[O] === 0, "a DM thread muted until turned back on does not push");
+await db.exec(`update conversation_state set muted_until = now() - interval '1 minute' where user_id = '${O}'`);
+g = await dm(S, O, "muted thread test 3");
+ok(g[O] === 1, "a mute that has run out pushes again");
+await db.exec(`delete from conversation_state`);
+// 0270: a restricted climber reaches you quietly.
+await db.exec(`insert into restricted_users (restrictor, restricted) values ('${O}', '${S}')`);
+g = await dm(S, O, "restricted test");
+ok(g[O] === 0, "a DM from a climber O restricted does not push O");
+g = await say(S, "restricted in the crew too");
+ok(g[O] === 0 && g[E] === 1, "...nor their crew chat message; the rest of the crew still hears");
+await db.exec(`delete from restricted_users`);
+await readNow(E, O, S);
 
 console.log("\nA crew invite and a join request (d)");
 const C2 = "10000000-0000-4000-8000-000000000002";
@@ -224,6 +263,8 @@ g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_cl
 ok(g[E] === 1 && g.last[E].body.startsWith("@sam logged it") && g[O] === 1 && g.last[O].body.startsWith("A climber logged it"), "a friends-only log names the climber to a friend, and to nobody else");
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date - 40, 'public')`, [S, R]);
 ok(g[O] === 0, "an old climb logged late is not news");
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date + 5, 'public')`, [S, R], { mayRefuse: true });
+ok(g[O] === 0, "a climb dated in the future is not news either (0598)");
 await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '{"objectives": false}')`);
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");

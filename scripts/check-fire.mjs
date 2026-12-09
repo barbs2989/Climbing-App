@@ -597,6 +597,17 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
   const rfwIds = new Set(sent.filter(s => s.u === "u1" && s.id.startsWith("rfw")).map(s => s.id));
   if (z2.sent !== 1 || rfwIds.size !== 1) fail(`${SCAN}: a re-issued warning (new URL) made a NEW alert id — it would buzz the phone again on every update`);
   else ok(`${SCAN}: a re-issued warning keeps its alert id, so it is pushed once`);
+  // Speed (review 2026-12-09): pg_net stops waiting after 5 s, and one-place-at-a-time reads took ~0.3 s a place.
+  // The scan must read places CONCURRENTLY, and send-push must let a long scan finish after replying.
+  let inFlight = 0, peak = 0;
+  const slow = async () => { inFlight++; peak = Math.max(peak, inFlight); await new Promise(r => setTimeout(r, 15)); inFlight--; return { fires: [], zones: [] }; };
+  const many = Array.from({ length: 20 }, (_, i) => ({ user_id: "u", route_id: "r" + i, route_name: "R", lat: 40 + i * 0.3, lng: -110 }));
+  await S.runFireScan({ targets: many, fetchFires: slow, fetchWx: slow, send: async () => true, now });
+  if (peak < 4) fail(`${SCAN}: runFireScan reads at most ${peak} request(s) at once — one place at a time is ~0.3 s each, and pg_net gives up after 5 s`);
+  else ok(`${SCAN}: places are read concurrently (${peak} requests in flight at peak)`);
+  const fnSrc = fs.readFileSync(path.join(ROOT, FN), "utf8");
+  if (!/EdgeRuntime[\s\S]{0,120}waitUntil\(work\)/.test(fnSrc)) fail(`${FN}: a long fire scan is not handed to EdgeRuntime.waitUntil — when pg_net stops waiting, the scan can be cut short before it sends`);
+  else ok(`${FN}: a long scan finishes after the reply (EdgeRuntime.waitUntil)`);
   // The migration: safe on a database without the push tables, and unable to abort a deploy.
   const mig = fs.readFileSync(path.join(ROOT, MIG), "utf8");
   if (/create or replace function[^;]*language\s+sql/i.test(mig.replace(/--[^\n]*/g, ""))) fail(`${MIG}: a function is LANGUAGE SQL — its body is checked at creation and fails where the push tables do not exist yet`);
