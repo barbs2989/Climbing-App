@@ -50,7 +50,7 @@ export default function RankBreakdown({ target, onClose }) {
   const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version });
   if (!target) return null;
   const { board, disc, name, isMe, label, total, fmt, suffix } = target;
-  /* 0600: the server sends, with the lines, ONE summary row (hidden) holding every board's number and what the visible
+  /* 0601: the server sends, with the lines, ONE summary row (hidden) holding every board's number and what the visible
      lines add, from the same snapshot with exact numerics. The Total, the title and the private line all come from it,
      so the sheet adds up whatever the board on screen last read; a private log itself is never sent (0599). */
   const data = q.data || [];
