@@ -179,6 +179,11 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
     [false, false, false, false, true, true]);
   // REAL TEXT (2026-12-09 census of the 32 crag-mixed routes that mention it): a NAME is not evidence, "turfy" is turf.
   // REVIEW OF #4315: the name is removed WHEREVER the text repeats it; "turfed" and "turfs" are turf.
+  // Second review (#4342): a ONE-word name is not stripped (it would take real words with it), and the strip keeps to whole words.
+  eq("...a route NAMED 'Turf' whose text says 'steep frozen turf' IS turf; a route named 'A' keeps the denial in 'lacking turf'",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "Turf", description: "Pitch 2 climbs steep frozen turf to the anchors." }).turf,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "A", description: "A bolted line lacking turf." }).turf],
+    [true, false]);
   eq("...'Turf Wars is a steep bolted line' (the name repeated in the text) is not turf; 'the turfed corner' and 'the turfs above' ARE",
     [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Turf Wars is a steep bolted dry-tooling line." }).turf, tf("Climb the turfed corner to the ledge."), tf("Swing into the turfs above.")],
     [false, true, true]);
@@ -439,9 +444,23 @@ eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution",
     // REVIEW OF #4305: SHOWERS are rain; the warm run must reach TODAY; a turf route keeps only its turf line.
     const showery = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { showers: 0.1, t: 36 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
     const warmThenFrozen = run(forecast((d, h) => (d >= T - 6 && d <= T - 4 ? { t: 40 } : { t: 15 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    // Second review (#4342): a turf route loses the thaw line only when its OWN turf line showed. A fortnight mostly frozen
+    // keeps the turf line quiet, so 4 warm days must still raise mixed-thaw; 7 warm days out of 14 raise the turf line,
+    // and then the thaw line stays away.
     const warmTurf = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
-    eq("...SHOWERS raise mixed-rain; a warm spell that froze hard since does NOT raise mixed-thaw; a turf route gets no second thaw line",
-      [has(showery, "mixed-rain"), has(warmThenFrozen, "mixed-thaw"), has(warmTurf, "mixed-thaw")], [true, false, false]);
+    const longWarmTurf = run(forecast((d, h) => (d >= T - 6 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
+    eq("...SHOWERS raise mixed-rain; a warm spell that froze hard since does NOT raise mixed-thaw; a turf route whose turf line is quiet still gets the thaw line, one whose turf line shows does not",
+      [has(showery, "mixed-rain"), has(warmThenFrozen, "mixed-thaw"), has(warmTurf, "mixed-thaw"), has(longWarmTurf, "mixed-not-frozen"), has(longWarmTurf, "mixed-thaw")], [true, false, true, true, false]);
+    // Second review (#4346) + live audit: the FROZEN wording needs this day below 32 F (32 itself is not), and says
+    // "anything still wet has frozen" -- true after a drying day too, so the drying day is frozen wording, never "wet rock"
+    // on a 17-25 F day (Canmore read "wet rock and dripping ice" at a 17 F high). Freezing rain on the day is frozen too.
+    const glazeOf = (fn) => { const r = run(forecast(fn), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS }); const f = fl(r, "mixed-rain"); return f ? !!f.v.frozen : null; };
+    eq("...frozen wording: rain then a frozen day yes; a 32 F day no; rain, a warm drying day, then frozen yes ('anything still wet'); freezing rain on the frozen day yes",
+      [glazeOf((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 })),
+        glazeOf((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 32 } : { t: 25 })),
+        glazeOf((d, h) => (d === T - 2 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T - 1 ? { t: 48 } : d === T ? { t: 25 } : { t: 25 })),
+        glazeOf((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.05, t: 30 } : d === T ? { t: 28 } : { t: 25 }))],
+      [true, false, true, true]);
     // LIVE AUDIT (2026-12-09): rain the day before, then a day frozen solid (Canmore, 17 F) is a GLAZE, not wet rock.
     const rainThenFreeze = run(forecast((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
     const rf = fl(rainThenFreeze, "mixed-rain");
