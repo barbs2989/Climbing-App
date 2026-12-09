@@ -103,6 +103,16 @@ check(labels([rep(day(4), "A huge cornice over the gully.")], { id: "r1", hazard
 check(labels([rep(day(2), "Avalanche debris and wind slab cracking below the col.")], { id: "r1", hazards: [], watchOut: "Avalanche danger is usually low by July" }) === "Avalanche",
   "a WATCH-OUT sentence naming a hazard does not hide a fresh report of it ('danger is usually low' hid avalanche debris)");
 check(labels([rep(day(4), "No cornice this year.")]) === "(none)", "a NEGATED mention is not a report of the hazard");
+/* Entries that STATE the hazard although a softening word sits ELSEWHERE in them: the first version vetoed the whole
+   entry on any such word, and Safety printed the entry with "a hazard not in the route info" under it (audit of #4295,
+   each measured). Decided per occurrence of the hazard word, by its own clause. */
+const RF = [rep(day(2), "Rockfall all morning below the face."), rep(day(9), "More rockfall.")];
+for (const entry of ["Rockfall in the lower gully", "Rockfall, especially in the lower couloir", "Rockfall from parties above, usually in the afternoon", "Rockfall - do not linger below the face"]) {
+  check(labels(RF, { id: "r1", hazards: [entry] }) === "(none)", `the route's "${entry}" STATES rockfall, so a rockfall report is not 'not in the route info'`);
+}
+check(labels([rep(day(2), "Loose rock everywhere on the ledges.")], { id: "r1", hazards: ["Loose rock; no bail options above P3"] }) === "(none)", "'Loose rock; no bail options' states loose rock (the 'no' is another clause)");
+check(labels([rep(day(2), "Crevasse fell in to the knee.")], { id: "r1", hazards: [], objHaz: ["Crevasses are not always visible"] }) === "(none)", "'Crevasses are not always visible' states crevasses");
+check(labels([rep(day(2), "Avalanche debris below the col.")], { id: "r1", hazards: ["Avalanche terrain; low-angle slopes above can still slide"] }) === "(none)", "'low-angle' is not 'low': the entry states avalanche");
 check(labels([]) === "(none)" && labels(null) === "(none)", "no reports, or no list at all: nothing flagged, no crash");
 const stripped = withoutRoadTags([{ date: day(1), condTags: ["Road: washout", "Cornice"] }, { date: day(1), condTags: ["Cornice"] }]);
 check(stripped[0].condTags.join() === "Cornice" && stripped[1].condTags.join() === "Cornice", "withoutRoadTags takes road tags off and leaves the rest");
@@ -141,6 +151,18 @@ check(/flaggedHaz=kcon\.hazards\.filter\(isClimberFlagged\)/.test(sm) && /routeK
 check(/hazRows=\(k\.hazards as [^;]*?\.filter\(isReportsHazardRow\)/.test(cp) && /withoutRoadTags<ConsensusReport>\(/.test(cp), "the HAZARDS list rows by isReportsHazardRow over withoutRoadTags(reports)");
 check(/const fresh=!!h\.lastDate&&isRecent\(h\.lastDate\);/.test(cp), "the list's 'reported recently' mark is the report's date alone");
 check(!/export function hazardCleared|hazardCleared\(/.test(kw + rd + sm + cp + ov) && !/Reported cleared/.test(ov), "nothing clears a hazard by votes: hazardCleared is gone, and the card prints no 'Reported cleared'");
+/* ...and nothing that decides an announcement READS votes under any name (the check above only knew one name). */
+const core = readAppFile(path.join(ROOT, "ClimbMatchCore.jsx"));
+const bcAt = core.indexOf("function buildConsensus(");
+const bcBody = bcAt < 0 ? "" : core.slice(bcAt, core.indexOf("\nfunction ", bcAt + 10) > 0 ? core.indexOf("\nfunction ", bcAt + 10) : bcAt + 20000);
+const rkLine = (rd.match(/rkFlagged=useMemo\([^;]*;/) || [""])[0];
+const smDecide = (sm.match(/const flaggedHaz=[^;]*;/) || [""])[0] + (sm.match(/const confHaz=[^;]*;/) || [""])[0];
+check(bcAt >= 0 && !/hzVotes|voteFor|\.gone\b|\.still\b/.test(bcBody) && !/hzVotes|\.gone\b/.test(rkLine) && rkLine && smDecide && !/hzVotes|\.gone\b/.test(smDecide) && !/hzVotes/.test(sm),
+  "no vote is read where an announcement is decided: buildConsensus, the banner's rkFlagged, Safety's flaggedHaz / confHaz");
+/* The jump lands only if the list is fed the SAME reports the banner counts (condActivity, private ones included). */
+const rrt = readAppFile(path.join(ROOT, "src/components/RouteReportsTab.tsx"));
+check(/<ConsensusPanel route=\{route\} activity=\{condActivity\}/.test(rrt) && /<RouteSafetyTab activity=\{condActivity\}/.test(rd) && /climberFlaggedHazards\(route,condActivity\)/.test(rd),
+  "the banner, the Safety line and the HAZARDS list all read condActivity, so a counted hazard always has a row");
 check(/onVote\(routeId,item\.label,"gone"\)/.test(crow) && /"Gone now"\+\(v\.gone\?/.test(crow) && /<CRow\b[^>]*hzVotes=\{hzVotes\}/.test(cp),
   "the votes are still SHOWN: each HAZARDS row carries the Still there / Gone now tally");
 check(/delete row\.created_at;/.test(logs) && !/created_at: new Date\(\)\.toISOString\(\)/.test(logs), "a report's filed time is the database's, never the phone's clock");
