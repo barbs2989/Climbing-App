@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Fire alerts skip stale and unlisted fires** (2026-12-09, found testing the live push): an alert (bell or phone) now needs a fire the route panel LISTS and that is CURRENT (found in the last 14 days, or still reporting containment), so federal records never closed out, and small far fires the page does not show, no longer buzz a phone. The route panel itself is unchanged. `fireIsCurrent`, `fireAlertsFor` in `supabase/functions/_shared/fireData.js`.
 - **Fire alerts reach phones (allow-list)** (owner, 2026-12-09: "turn on phone notifications"): with push live, `send-push` was redeployed with the fire scan and 0592 applied, so the hourly `push-fire-scan` job now pushes fire trouble at a saved objective to allow-listed climbers who turned phone notifications on. Push stays allow-list only until the owner opens it (`push_open`). `SUPABASE_SCHEMA.sql` regenerated. See `docs/features/notifications-push.md` §2b.
 - **Conditions round 6: the four rule decisions** (owner, 2026-12-09):
   - A crag mixed line with a WI part gets the waterfall's flags, and the turf line shows only where the route names turf.

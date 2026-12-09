@@ -73,7 +73,7 @@ days, not a feed anything reads back.
 The one push with no row behind it. The bell shows fire trouble at a saved objective (`_fireNotifs`, docs/features/logbook-crews-home.md);
 this sends the same alerts to the phone for climbers whose app is closed.
 - **What:** an uncontained fire whose likely edge is within 10 mi of an objective, or a Red Flag WARNING in effect over it:
-  exactly the bell's rule, `fireAlertsFor`, because both run `supabase/functions/_shared/fireData.js` (`lib/fire.js` re-exports
+  exactly the bell's rule, `fireAlertsFor` (listed, red AND current: a fire found in the last 14 days or still reporting containment, so a record never closed out does not buzz a phone), because both run `supabase/functions/_shared/fireData.js` (`lib/fire.js` re-exports
   it and keeps only the React hooks). Category *objectives*: the same switch mutes the bell row and the push. The phone reads
   *<objective name>* / *Red Flag Warning over it (and N more of your objectives). …* or *Active fire near it: Pine Fire, 10% contained,
   6 mi (10 km) from where it started.* No times (the server knows neither time zone nor date setting), both units; it opens the route.
