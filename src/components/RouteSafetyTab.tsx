@@ -19,7 +19,7 @@ export interface RouteSafetyTabProps {
   /** The route's float plan, drawn in place on the Safety tab (scope, account, prefill, filing). */
   floatInlineFor?: ((route: RouteSafetyTabProps["route"]) => FloatInline) | null;
   hzVotes?: SafetyMatrixProps["hzVotes"];
-  /** Opens the Reports tab at its HAZARDS (climber-reported hazards live there since 2026-12-02). */
+  /** Opens the Conditions tab at its HAZARDS (climber-reported hazards live there: Reports since 2026-12-02, merged into Conditions the same day). */
   onSeeReports?: SafetyMatrixProps["onSeeReports"];
   /** Opens the route editor on a field. */
   openFix: (field: string) => void;

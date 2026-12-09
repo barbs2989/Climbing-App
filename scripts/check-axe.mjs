@@ -60,7 +60,7 @@ const APP = fs.readFileSync(ROOT + "ClimbMatch.jsx", "utf8");
 const NAV = APP.match(/const NAV=\[(.*?)\];/);
 if (!NAV) { console.error("check:axe: could not read NAV from ClimbMatch.jsx — its declaration moved"); process.exit(1); }
 const TABS = [...NAV[1].matchAll(/label:"([^"]+)"/g)].map((m) => m[1]);
-const SUBTABS = ["Overview", "Plan", "Conditions", "Reports", "Safety", "Find", "Photos"];
+const SUBTABS = ["Overview", "Plan", "Conditions", "Safety", "Find", "Photos"];
 const OVERLAYS = overlayStates(APP).map((s) => s.name).filter((n) => !NEEDS_EXTRA_STATE[n]);
 if (!OVERLAYS.length) { console.error("check:axe: discovered no overlays — the scaffold's discovery has drifted"); process.exit(1); }
 
@@ -185,7 +185,7 @@ if (want("tabs") || want("routes") || want("overlays")) {
         if (st !== "Overview") {
           const got = await page.evaluate((t) => {
             const tabs = [...document.querySelectorAll("[data-cm-route-tabs] button")];
-            // A crag route's Reports tab reads "Send Reports" (RouteDetail.jsx), so the end of the label is matched.
+            // The end of the label is matched, so a label with a leading count or icon still matches.
             const b = tabs.find((x) => { const s = x.textContent.trim(); return s === t || s.endsWith(" " + t); });
             if (b) { b.click(); return "opened"; }
             // A crag climb has no Plan tab, by design. The tab bar being there (Overview is) while this

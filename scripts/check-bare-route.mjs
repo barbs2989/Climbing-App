@@ -70,7 +70,7 @@ const bare = (discipline, grade) => ({
 // that they fell into the alpine layout and a bare one printed "Season TBD" under its name.
 const CRAG = ["trad", "sport", "toprope", "aid", "bouldering"];
 const ALPINE = ["alpine", "mountaineering", "ice", "mixed"];
-const TABS = ["overview", "forecast", "conditions", "photos", "partners", "planner", "safety"];
+const TABS = ["overview", "forecast", "photos", "partners", "planner", "safety"];
 const GREEN_BG = "#0f2419"; // C.greenBg — the "you're fine" affirmation
 
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, " ")
@@ -228,8 +228,8 @@ for (const d of [...CRAG, "alpine"]) {
   else ok("nearby fire: renders on the Safety tab");
   if (hits(located("alpine"), "overview")) fail("nearby fire: still on Overview for a route that has a Safety tab");
   else ok("nearby fire: not left behind on Overview");
-  if (hits(located("alpine"), "conditions")) fail("nearby fire: duplicated onto the Reports tab");
-  else ok("nearby fire: not on Reports");
+  if (hits(located("alpine"), "forecast")) fail("nearby fire: duplicated onto the Conditions tab");
+  else ok("nearby fire: not on Conditions");
   // The bare crag route is the case the whole design turns on — it is 99.5% of the catalog, and
   // it is the one that had nowhere to put a wildfire while the Safety tab was gated on content.
   for (const d of CRAG) {
@@ -362,9 +362,9 @@ for (const d of [...CRAG, "alpine"]) {
   const FACT_LABELS = ["Reputation", "Bolts", "Descent", "Aspect", "Season", "Also called", "Variations", "First Free Ascent", "First Winter Ascent", "Sun", "Wet", "Rock quality", "Fixed gear"];
   const segs = (h) => h.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, "\n").split("\n").map((x) => x.trim()).filter(Boolean);
   // ROCK, the old CONDITIONS section (Wet, Rock quality) sits on the CONDITIONS TAB on a discipline that has one
-  // (owner, 2026-11-14: "remove the CONDITIONS section, we already have a conditions subtab"). Aid has no
-  // Conditions tab (CRAG_SCORE_DISCIPLINES), so it keeps the section on Overview.
-  const COND_TAB = ["sport", "trad", "toprope", "bouldering"];
+  // (owner, 2026-11-14: "remove the CONDITIONS section, we already have a conditions subtab"). Every route has
+  // a Conditions tab since Reports merged into it (owner, 2026-12-02), aid included, so aid's ROCK left Overview too.
+  const COND_TAB = ["sport", "trad", "toprope", "bouldering", "aid"];
   // Aspect, Sun and Season left it on 2026-11-25 (owner note: "season is redundant in some sections on conditions tab?
   // Same with sun aspect? Can we combine"): ASPECT & SUN and the one SEASON section state them, so a facts row would
   // say them again. FACT_LABELS still lists them, so a row that comes back is a STRAY.
@@ -462,7 +462,8 @@ for (const d of [...CRAG, "alpine"]) {
     else if (!t.includes("★★★☆") || !t.includes("ZZALTNAMEZZ") || !t.includes("ZZVARIATIONZZ 5.11a") || !t.includes("B. Free 1980") || !t.includes("C. Winter 1990"))
       fail(`enriched ${d} route: a ROUTE FACTS label rendered without its value`);
     else ok(`enriched ${d} route: every ROUTE FACTS row renders with its value`);
-    if (!t.includes("Apr-Oct")) fail(`enriched ${d} route: season missing`);
+    // Aid's SEASON moved to its Conditions tab with the merge (owner, 2026-12-02); it used to sit on Overview.
+    if (!(d === "aid" ? text(render(r, "forecast")) : t).includes("Apr-Oct")) fail(`enriched ${d} route: season missing`);
   }
   // NO season in the header strap, on any discipline (owner, 2026-11-18: "Remove the dates ie Oct-Apr from the
   // header"). Until then this asserted the opposite. The season is still on the page: the ROUTE FACTS row above.
@@ -500,12 +501,14 @@ for (const d of [...CRAG, "alpine"]) {
       if (onCond !== 1 || elsewhere !== 0) fail(`${d}: CLIMATE & SEASON x${onCond} on Conditions, x${elsewhere} on ${plan} — it belongs once, on Conditions`);
       else ok(`${d}: climate (in SEASON) renders once, on the Conditions tab`);
     }
-    // AID has no Conditions tab: it keeps the SEASON section (and its climate) on Overview rather than losing it.
+    // AID gained a Conditions tab when Reports merged into it (owner, 2026-12-02): its SEASON (and climate) moved
+    // there from Overview, once, and must not be left behind on Overview as well.
     {
       const rr = { ...bare("aid", "C2"), climate: { typical: "ZZCLIMATEZZ dry summers." } };
-      const n = (text(render(rr, "overview")).match(/ZZCLIMATEZZ/g) || []).length;
-      if (n !== 1) fail(`aid (no Conditions tab): CLIMATE & SEASON x${n} on Overview — it must not vanish`);
-      else ok("aid (no Conditions tab): SEASON and its climate stay on Overview");
+      const onCond = (text(render(rr, "forecast")).match(/ZZCLIMATEZZ/g) || []).length;
+      const ov = (text(render(rr, "overview")).match(/ZZCLIMATEZZ/g) || []).length;
+      if (onCond !== 1 || ov !== 0) fail(`aid: CLIMATE & SEASON x${onCond} on Conditions, x${ov} on Overview — it belongs once, on Conditions`);
+      else ok("aid: SEASON and its climate render once, on the Conditions tab");
     }
     // ONE SEASON SECTION (owner note 2026-11-25: "season is redundant in some sections on conditions tab? Same with sun
     // aspect? Can we combine if so"). The Conditions tab said the season three times (SEASONAL GUIDANCE, the Season row
@@ -602,7 +605,7 @@ for (const d of [...CRAG, "alpine"]) {
     sport: { overview: CRAG_OV("ROUTE DESCRIPTION", ["ROUTE BREAKDOWN", "DESCENT", "RAPPELS"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
     toprope: { overview: CRAG_OV("ROUTE DESCRIPTION", []), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
     bouldering: { overview: CRAG_OV("PROBLEM DESCRIPTION", []), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
-    aid: { overview: CRAG_OV("ROUTE DESCRIPTION", ["DESCENT", "SEASON"]), safety: ["KNOWN HAZARDS"] },
+    aid: { overview: CRAG_OV("ROUTE DESCRIPTION", ["DESCENT"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
     alpine: { overview: ALP_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
     mountaineering: { overview: ALP_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
     ice: { overview: MTN_OV, planner: PLAN(true), safety: MTN_SAFE, forecast: ["SEASON"] },

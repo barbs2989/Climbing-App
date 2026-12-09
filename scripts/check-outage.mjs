@@ -613,16 +613,16 @@ async function walk(browser, base, session, fail) {
     // tapByText skips fixed/sticky chrome, which is the load-bearing half: a route sub-tab name
     // collides with the bottom nav, so a global text match does not miss -- it silently NAVIGATES
     // AWAY and returns true, and the caller then measures a tab believing it is on the route page.
-    // THE SUB-TAB ID IS NOT ITS LABEL: the bar is
-    //   ["conditions", cragOnly ? "Send Reports" : "Reports"]
-    // so there is no control reading "Conditions", and the label depends on the discipline.
+    // THE SUB-TAB ID IS NOT ITS LABEL: what climbers reported now lives on the tab whose id is
+    // "forecast" and whose label is "Conditions", on every discipline (owner, 2026-12-02: the
+    // Reports / Send Reports tab was merged into it).
     // ORDER MATTERS: this must run from OVERVIEW. Clicking it after Photos does not take --
     // tapByText returns TRUE and the page stays on Photos, so the capture comes back
     // byte-identical (678ch both) and reads as a screen with nothing wrong. check:overflow has
     // driven these six in this order since #818; a click that returns true is not evidence it
     // navigated, so the capture is required to DIFFER from Overview's.
     let ct = "";
-    for (const label of ["Reports", "Send Reports"]) {
+    for (const label of ["Conditions"]) {
       if (!(await tapByText(page, label))) continue;
       let t = await waitOutFetch(page, fail);
       if (fail) {
