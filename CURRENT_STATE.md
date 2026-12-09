@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Fire alerts reach phones (allow-list)** (owner, 2026-12-09: "turn on phone notifications"): with push live, `send-push` was redeployed with the fire scan and 0592 applied, so the hourly `push-fire-scan` job now pushes fire trouble at a saved objective to allow-listed climbers who turned phone notifications on. Push stays allow-list only until the owner opens it (`push_open`). `SUPABASE_SCHEMA.sql` regenerated. See `docs/features/notifications-push.md` §2b.
 - **Conditions round 6: four rule decisions, six changes** (owner, 2026-12-09):
   - A crag mixed line with a WI part gets the waterfall's flags, and the turf line shows only where the route names turf.
   - Alpine ice, glacier and snow routes get a rain flag.

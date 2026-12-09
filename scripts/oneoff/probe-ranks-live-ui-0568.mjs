@@ -42,8 +42,9 @@ try {
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "live-days.png") });
 
   await page.locator('select[aria-label="Ranking board"]').selectOption("points");
-  await page.locator('[aria-label^="#1, "]').first().waitFor({ timeout: 30000 });
-  const btn = page.locator('button[aria-label^="How "]').first();
+  // The Days board already has a "#1" row; wait for a value button of the POINTS board (its name ends in "pts").
+  const btn = page.locator('button[aria-label^="How "][aria-label$=" pts"]').first();
+  await btn.waitFor({ timeout: 30000 });
   const rowVal = Number((await btn.innerText()).trim().replace(/,/g, ""));
   await btn.click();
   const sheet = page.locator('[role="dialog"]').first();
@@ -51,19 +52,22 @@ try {
   const sheetText = await sheet.innerText();
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "live-breakdown.png") });
   // Only the part ABOVE the Total scores; "Not counted here" sits below it.
-  const head = sheetText.slice(0, sheetText.lastIndexOf("Total"));
+  const totalRow = sheetText.search(/(^|\n)Total[\t ]*\n?[\t ]*[\d,]+ pts/);
+  if (totalRow < 0) throw new Error("the sheet has no Total row");
+  const head = sheetText.slice(0, totalRow);
   const scored = head.match(/(Partner confirmed|GPS recorded) · /g) || [];
   const unbackedAbove = head.match(/(Photo only|Self-logged) · /g) || [];
   ok(scored.length > 0 && unbackedAbove.length === 0, `3: above the Total, ${scored.length} Partner confirmed / GPS recorded line(s) and ${unbackedAbove.length} Photo only / Self-logged`);
-  const lineSum = (head.match(/([\d,]+(?:\.\d+)?) pts/g) || []).reduce((a, m) => a + Number(m.replace(/[^\d.]/g, "")), 0);
-  ok(rowVal > 0 && Math.abs(Math.round(lineSum) - rowVal) <= 1, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}`);
+  const lineVals = (head.match(/([\d,]+(?:\.\d+)?) pts/g) || []).map((m) => Number(m.replace(/[^\d.]/g, "")));
+  const lineSum = lineVals.reduce((a, b) => a + b, 0);
+  ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}`);
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
 } catch (e) {
   ok(false, "threw: " + e.message.split("\n")[0]);
 } finally {
-  if (browser) await browser.close().catch(() => { /* a crashed browser must not keep the fixture alive */ });
   const leaked = await fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]);
   if (leaked && leaked.length) console.log("  cleanup: " + leaked.join("; "));
+  if (browser) await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 15000))]);
 }
 console.log(fails ? `\nprobe-ranks-live-ui-0568: ${fails} failed.` : "\nprobe-ranks-live-ui-0568: all ok");
 process.exit(fails ? 1 : 0);
