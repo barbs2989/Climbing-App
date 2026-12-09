@@ -26,7 +26,7 @@ import { hasMeetPin, meetPinText } from "./lib/meetPin.js";
 import {countryOfArea, countryName, regionWords, KNOWN_COUNTRIES, CA_PROVINCES} from "./lib/countries";
 import {searchMatches} from "./lib/search";
 import { clickable } from "./lib/clickable";
-import { patchQueries } from "./lib/queryClientRef";
+import { patchQueries, invalidateKeys } from "./lib/queryClientRef";
 import { rackEditValue } from "./lib/rack";
 import { setContentReportOpener, setAppealOpener, setFlagOpener, isDbRowId } from "./lib/reportBus";
 import { AccountStandingNotice, AppealSheet } from "./lib/SafetyNotices";
@@ -34,7 +34,7 @@ import ReportContentSheet from "./lib/ReportContentSheet";
 import { useDialogA11y } from "./lib/dialogA11y";
 import { calendarAgenda, calendarBadgeCount, railUpcoming } from "./lib/calendarAgenda.js";
 import { downloadStateOffline, offlineDownloads, removeStateOffline, refreshDownloadedStates, savedAreaIds, saveAreaIds, savedAreasSynced, savedObjDates, saveObjDates, objDatesSynced, markObjDatesSynced } from "./lib/offline";
-import { overlayPendingTargetDays, noteAccountTargetDays, runTargetWrite, hasPendingTargetWrite, keepUnsyncedTargetDay, setTargetDayAccount } from "./lib/targetDayWrites.js";
+import { overlayPendingTargetDays, noteAccountTargetDays, runTargetWrite, hasPendingTargetWrite, keepUnsyncedTargetDay, setTargetDayAccount, confirmedTargetDay } from "./lib/targetDayWrites.js";
 import { signOut, getProfile, saveProfile, usePasswordRecovery, inboxProofFresh, markGuest, wasGuest } from "./lib/auth";
 import { usernameSaveError } from "./lib/username";
 import { useSession } from "./src/AuthContext.tsx";
@@ -1351,7 +1351,7 @@ if(prev!=null){setVerified(false);setCrews(function(cs){return cs.filter(functio
      holding it — so it is re-read as-is. Saved areas are keyed by account inside lib/offline.js.
      Both are best-effort: a browser that refuses IndexedDB (private mode, cleared site data)
      gets today's behaviour rather than a broken screen. */
-  const savedAreasFromAccountRef=useRef(false);/* true once the account list has landed for this uid: a slower device read must not overwrite it */const objDatesFromAccountRef=useRef(false);/* the same, for the objective target days */const targetUploadRef=useRef(null);/* the uid whose first-sync upload of target days is running, else null */const targetServerRef=useRef(null);/* {uid, days}: the newest account copy of the target days, for an upload that finishes after a refetch */
+  const savedAreasFromAccountRef=useRef(false);/* true once the account list has landed for this uid: a slower device read must not overwrite it */const objDatesFromAccountRef=useRef(false);/* the same, for the objective target days */const targetUploadRef=useRef(null);/* {uid}: the token of the first-sync upload of target days that is running, else null */const targetTriedRef=useRef(new Set());/* uids whose first-sync upload already ran this session */const targetServerRef=useRef(null);/* {uid, days}: the newest account copy of the target days, for an upload that finishes after a refetch */
   useEffect(function(){var live=true;setTargetDayAccount(uid);savedAreasFromAccountRef.current=false;savedAreaIds(uid).then(function(ids){if(live&&ids&&!savedAreasFromAccountRef.current)setBookmarks(ids);}).catch(function(){});
     objDatesFromAccountRef.current=false;savedObjDates(uid).then(function(d){if(live&&!objDatesFromAccountRef.current)setObjDates(d||{});}).catch(function(){});
     return function(){live=false;};},[uid]);
@@ -1362,14 +1362,15 @@ if(prev!=null){setVerified(false);setCrews(function(cs){return cs.filter(functio
   /* Review 2026-12-09: ONE upload at a time (targetUploadRef), and its rows do not refetch, or each refetch re-ran the upload while synced was still false (up to N x N upserts); the synced flag is set only after a complete upload, in its own row; and a refetch lays this tab's in-flight writes over the account's copy (overlayPendingTargetDays), or the day just picked vanished until its write landed. */
   /* Second review 2026-12-09: a refetch DURING the upload no longer loses both results (the re-run returned early and its cleanup silenced the upload): the upload applies the NEWEST account copy (targetServerRef) when it ends, for as long as the same uid is signed in. Its rows go through runTargetWrite, queued behind and ahead of the climber's own writes of the same climb, and a climb with a write already in flight is not uploaded at all (its old device day would land after the new one). */
   useEffect(function(){var server=myTargetDaysQ.data;if(!uid||!server||typeof server!=="object"){targetServerRef.current=null;return;}
-    noteAccountTargetDays(uid,server);targetServerRef.current={uid:uid,days:server};if(targetUploadRef.current===uid)return;
-    /* Claimed SYNCHRONOUSLY, before the first await: a refetch landing while objDatesSynced is still reading would otherwise start a second run, find every climb queued by the first, send nothing and mark the device synced before the first run's sends had failed or landed (third review). Whichever run holds the claim applies the NEWEST account copy when it ends (apply reads targetServerRef), so a re-run that returned early loses nothing. */
-    targetUploadRef.current=uid;
+    noteAccountTargetDays(uid,server);targetServerRef.current={uid:uid,days:server};var held=targetUploadRef.current;if(held&&held.uid===uid)return;
     function apply(extra){var cur=targetServerRef.current;if(!cur||cur.uid!==uid)return;objDatesFromAccountRef.current=true;var shown=overlayPendingTargetDays(uid,Object.assign({},cur.days,extra||{}));setObjDates(shown);saveObjDates(uid,shown).catch(function(){});}
-    objDatesSynced(uid).then(function(done){if(done){apply(null);return;}return savedObjDates(uid).then(function(local){var loc=local||{};var missing=Object.keys(loc).filter(function(k){return loc[k]&&!server[k];});
-      /* A climb with a write already in flight is not uploaded (its old device day would land after the new one), and it leaves the device UNSYNCED, so the next load looks again if that write fails. A device day that fails to send stays on screen and is what a failed later write of it rolls back to (keepUnsyncedTargetDay). */
-      var extra=missing.filter(function(k){return !hasPendingTargetWrite(uid,k);});var skipped=missing.length-extra.length;
-      return Promise.all(extra.map(function(k){return runTargetWrite(uid,k,loc[k],function(){return setTargetDayRow(uid,k,loc[k],{refresh:false});});})).then(function(res){var kept={};var ok=skipped===0;extra.forEach(function(k,i){var gone=!!(res[i].error&&res[i].error.code==="23503");if(!gone)kept[k]=loc[k];if(!res[i].ok&&!gone){ok=false;keepUnsyncedTargetDay(uid,k,loc[k]);}});if(ok)markObjDatesSynced(uid).catch(function(){});apply(kept);});});}).catch(function(){}).finally(function(){if(targetUploadRef.current===uid)targetUploadRef.current=null;});
+    /* Fourth review: the upload runs ONCE per account per session (targetTriedRef); every later read only applies, laying over the account's copy the writes in flight AND the device days that failed to send (overlayPendingTargetDays), so a refetch neither re-sends days another device cleared nor drops the unsent ones. A device left unsynced tries again on the next LOAD. The claim is a per-run token, taken before the first await, so no second run can start beside it (third review) and an older run of the same uid (A, B, A again) cannot release a newer run's claim. When the upload ends it shows, for each row it saved, what the account now CONFIRMS for that climb (confirmedTargetDay), never the device day it read at the start, so it cannot put an old day over one the climber set meanwhile; then one fresh read of the account follows. */
+    if(targetTriedRef.current.has(uid)){apply();return;}
+    var token={uid:uid};targetUploadRef.current=token;
+    objDatesSynced(uid).then(function(done){targetTriedRef.current.add(uid);if(done){apply();return;}return savedObjDates(uid).then(function(local){var loc=local||{};var missing=Object.keys(loc).filter(function(k){return loc[k]&&!server[k];});
+      /* A climb with a write already in flight is not uploaded (its old device day would land after the new one), and leaves the device UNSYNCED. A device day that fails to send is recorded the moment its row settles, and only while it is still the latest write of that climb (keepUnsyncedTargetDay): it stays on screen and is what a failed later write rolls back to, until a write of the climb saves or the account holds a day for it. */
+      var extra=missing.filter(function(k){return !hasPendingTargetWrite(uid,k);});var ok=extra.length===missing.length;
+      return Promise.all(extra.map(function(k){return runTargetWrite(uid,k,loc[k],function(){return setTargetDayRow(uid,k,loc[k],{refresh:false});}).then(function(r){var gone=!!(r.error&&r.error.code==="23503");if(!r.ok&&!gone){ok=false;if(r.latest)keepUnsyncedTargetDay(uid,k,loc[k]);}return r;});})).then(function(res){if(ok)markObjDatesSynced(uid).catch(function(){});/* the rows it SAVED go on screen as what the account now confirms for them (never loc[k]: a later saved pick replaces it), and one fresh read follows */var saved={};extra.forEach(function(k,i){if(res[i].ok){var d=confirmedTargetDay(uid,k);if(d)saved[k]=d;}});apply(saved);if(Object.keys(saved).length)invalidateKeys([["my-target-days",uid]]);});});}).catch(function(){}).finally(function(){if(targetUploadRef.current===token)targetUploadRef.current=null;});
   },[uid,myTargetDaysQ.data]);
   /* Saved areas: the ACCOUNT decides (0322), and the device list above is its offline mirror —
      it fills the screen first, and with no signal it is all there is (a failed read keeps it; it
