@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Ice and mixed Overview, two review rounds** (2026-12-02 and 12-09, after #4197): DIFFICULTY BREAKDOWN no longer draws twice on a waterfall; **Is it in?** reads the mixed report tags too, is red when a report says detached/dangerous (however old), never green beside Thin, Thin ice, Forming, Verglas, Not in or No ice, and loses its colour past RECENT_DAYS with "may have changed since"; `iceKind` lets an AI grade in `alpine_grade` or `rock_grade` make alpine ice, while a commitment column's "III 5.7" no longer turns a flow into a mountain line; the headline carries only a rating written right after the ice grade ("WI4 (R)", "WI5, R"; upper case only). `src/components/IceFormationLine.tsx`, `lib/iceKind.js`, `lib/grade.js`; see [route-page.md](docs/features/route-page.md).
 - **Conditions accuracy round 6** (owner-planned 2026-12-02): every Conditions card was audited, 3 routes each across the 11 kinds. Fixes:
   - A BC or Alberta crag's hours no longer read an hour early on a device with old time-zone rules.
   - Wind, wind chill, new-snow and freezing-level flags say "the map point" where a route stores no height.
