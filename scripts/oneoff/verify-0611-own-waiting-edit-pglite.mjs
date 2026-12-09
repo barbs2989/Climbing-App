@@ -1,7 +1,7 @@
-// verify-0603-own-waiting-edit-pglite.mjs: replays every migration into PGlite and proves 0603. A climber takes back
+// verify-0611-own-waiting-edit-pglite.mjs: replays every migration into PGlite and proves 0611. A climber takes back
 // their OWN waiting field edit and nobody else's; a decided edit cannot be taken back; a new value for a field replaces
 // the same climber's waiting one and leaves other climbers' rows, other fields and decided rows alone; the table still
-// refuses a direct DELETE. No production database: node scripts/oneoff/verify-0603-own-waiting-edit-pglite.mjs. Exits 1 on failure.
+// refuses a direct DELETE. No production database: node scripts/oneoff/verify-0611-own-waiting-edit-pglite.mjs. Exits 1 on failure.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -120,5 +120,5 @@ ok(n === 1, "one waiting row per climber per field", "found " + n);
 const ar2 = (await edit("climber", "blurb", "A second description of this area that is long enough.", true)).r;
 ok(!!ar2 && (await there(ar)) === null && (await there(p2)) === "pending", "an area edit replaces the waiting area edit, not the route's");
 
-console.log(fails ? `\nverify-0603: ${fails} FAILED` : "\nverify-0603: ok — own waiting edit taken back or replaced; nothing else removed");
+console.log(fails ? `\nverify-0611: ${fails} FAILED` : "\nverify-0611: ok — own waiting edit taken back or replaced; nothing else removed");
 process.exit(fails ? 1 : 0);

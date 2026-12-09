@@ -1,4 +1,4 @@
--- 0603: a climber can take back, or replace, their OWN waiting edit.
+-- 0611: a climber can take back, or replace, their OWN waiting edit.
 --
 -- Owner, 2026-12-09 (design review of route-field editing): "a climber can withdraw or replace their own
 -- waiting edit, with no strike. A new value for the same field replaces the waiting one."
@@ -41,7 +41,7 @@ $$;
 revoke all on function public.withdraw_my_field_edit(uuid) from public, anon;
 grant execute on function public.withdraw_my_field_edit(uuid) to authenticated;
 comment on function public.withdraw_my_field_edit(uuid) is
-  '0603: the caller takes back ONE of their own waiting field edits (kind field, status pending). No strike.';
+  '0611: the caller takes back ONE of their own waiting field edits (kind field, status pending). No strike.';
 
 create or replace function public.contribution_replaces_own_waiting() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$

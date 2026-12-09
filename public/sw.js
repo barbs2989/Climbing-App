@@ -279,7 +279,7 @@ self.addEventListener("push", (event) => {
       if (answers.some(Boolean)) return;
     }
     await self.registration.showNotification(title, opts);
-    if (m.ack && typeof m.ack.u === "string" && /^https:\/\/[a-z0-9.-]+\/functions\/v1\/send-push$/.test(m.ack.u)) {
+    if (m.ack && typeof m.ack.u === "string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/send-push$/.test(m.ack.u)) {
       // text/plain and no-cors: a simple request, so no preflight the function would have to answer.
       try { await fetch(m.ack.u, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ kind: "shown", id: m.ack.id, ack: m.ack.t }) }); }
       catch (_e) { /* offline: the next message in that chat buzzes too */ }

@@ -275,6 +275,23 @@ export async function createFixture(log = () => {}) {
     await insert("crew_members", { crew_id: crew.id, user_id: mate.id, status: "confirmed", invited_by: owner.id });
     log(`  crew ${crew.id.slice(0, 8)} with 2 confirmed members`);
 
+    // THE SEATS PREDATE THE TRIP. "On the trip" (crew_trip_was_on, 0527) needs a member CONFIRMED
+    // before the trip day ended, and the confirm trigger stamps confirmed_at = now(), so seats made
+    // today for a day locked to yesterday were never on it: crew_recap returned nothing and the
+    // recap said "There's nothing for you to report here" on every LOCAL run (CI's durable crew was
+    // seated weeks ago, which is why only CI passed). Backdate both seats to two days before the
+    // trip. The trigger fires on `update of status` only, so this PATCH keeps the value; teardown
+    // still deletes the crew, as crew_keep_while_reportable lets a call with no signed-in user through.
+    {
+      const before = new Date(Date.parse(fixtureTripDay() + "T12:00:00Z") - 2 * 86400000).toISOString();
+      const back = await rest(`crew_members?crew_id=eq.${crew.id}&status=eq.confirmed`, {
+        method: "PATCH",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ confirmed_at: before, joined_at: before }),
+      });
+      if (back.status >= 300 || !Array.isArray(back.body) || back.body.length !== 2) throw new Error(`backdating the main crew's seats failed (${back.status}): ${JSON.stringify(back.body).slice(0, 200)}`);
+    }
+
     // A SECOND crew, owned by the MATE, with the owner left INVITED rather than confirmed.
     //
     // This exists because of a blind spot check:outage documented about itself. "No crew

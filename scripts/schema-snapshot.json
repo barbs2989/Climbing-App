@@ -813,6 +813,40 @@
       "username_changes",
       "username_set_at"
     ],
+    "push_comment_pending": [
+      "comment_id",
+      "created_at",
+      "kind",
+      "user_id"
+    ],
+    "push_fire_sent": [
+      "alert_id",
+      "sent_at",
+      "user_id"
+    ],
+    "push_outbox": [
+      "ack",
+      "body",
+      "created_at",
+      "id",
+      "sent_at",
+      "shown_at",
+      "tag",
+      "title",
+      "url",
+      "user_id"
+    ],
+    "push_subscriptions": [
+      "auth",
+      "channel",
+      "created_at",
+      "endpoint",
+      "id",
+      "last_ok_at",
+      "p256dh",
+      "user_agent",
+      "user_id"
+    ],
     "restricted_users": [
       "created_at",
       "id",
