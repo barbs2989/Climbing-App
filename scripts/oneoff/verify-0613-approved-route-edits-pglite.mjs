@@ -1,8 +1,8 @@
-// verify-0605-approved-route-edits-pglite.mjs: replays every migration into PGlite and proves 0605. An approved ROUTE
+// verify-0613-approved-route-edits-pglite.mjs: replays every migration into PGlite and proves 0613. An approved ROUTE
 // edit is written into its routes column in the column's units and shape; a field left overlay-only is not; a value
 // the column refuses leaves the approval standing; taking approvals back puts the column back (and never undoes
 // someone else's later write); the grade write-back reaches alpine and mountaineering.
-// No production database: node scripts/oneoff/verify-0605-approved-route-edits-pglite.mjs. Exits 1 on failure.
+// No production database: node scripts/oneoff/verify-0613-approved-route-edits-pglite.mjs. Exits 1 on failure.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -141,7 +141,7 @@ await db.exec("set session_replication_role = replica");
 const old = (await q("insert into public.contributions (kind, route_id, field, value, contributor, status, reviewed_by, reviewed_at) values ('field', $1, 'rock', '\"granite\"', $2, 'approved', $3, now()) returning id", [R.id, U.climber, U.owner])).rows[0].id;
 await q("update public.routes set rock = 'gneiss' where id = $1", [R.id]);
 await db.exec("set session_replication_role = origin");
-ok(!(await withdraw(old)).e && (await col("rock")) === "gneiss", "an approval from before 0605 (it never wrote the column) is taken back without touching it");
+ok(!(await withdraw(old)).e && (await col("rock")) === "gneiss", "an approval from before 0613 (it never wrote the column) is taken back without touching it");
 
 console.log("\n4. the grade reaches alpine and mountaineering");
 async function gradeOn(disc, sys, g0, g1v) {
@@ -160,5 +160,5 @@ ok(!t.e && t.row.grade === "Mod. Snow" && +t.row.snow_grade_num === 2, "a snow s
 t = await gradeOn("mountaineering", "class", "Class 2", "5.7");
 ok(!t.e && t.row.grade === "Class 2", "a 5.x on a mountaineering row is not written (a discipline change, not a grade)", errOf(t) || JSON.stringify(t.row));
 
-console.log(fails ? `\nverify-0605: ${fails} FAILED` : "\nverify-0605: ok — approved route edits reach the column, undo restores it, alpine/mountaineering grades written");
+console.log(fails ? `\nverify-0613: ${fails} FAILED` : "\nverify-0613: ok — approved route edits reach the column, undo restores it, alpine/mountaineering grades written");
 process.exit(fails ? 1 : 0);

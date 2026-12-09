@@ -193,7 +193,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   }else if(iceCrag){
     /* WATERFALL ICE AND CRAG MIXED: what a climber at the base needs. Its length and pitches, which way it faces and how
        high it starts (sun and elevation decide whether a flow is in), and the walk. No Total ascent, Max slope or Prominence:
-       those describe a mountain, and this page has no Plan tab to explain them. high_point_ft is the BASE of a climb. */
+       those describe a mountain, and a waterfall or crag-mixed line's Plan tab (every route has one since 2026-12-02) walks a crag approach, not a peak, so nothing there explains them. high_point_ft is the BASE of a climb. */
     stats=[];
     if(climbDisp)stats.push(["Route length",climbDisp,C.teal]);
     if((route.pitches as number)>0)stats.push(["Pitches",route.pitches,C.blue]);

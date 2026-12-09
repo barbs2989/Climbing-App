@@ -175,7 +175,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
         <div style={{ fontSize: 17, fontWeight: 800, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</div>
       </div>
       <div style={{ padding: "16px 16px calc(env(safe-area-inset-bottom) + 40px)" }}>
-        {discoverable === false ? <div style={{ fontSize: 12.5, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "8px 12px", marginBottom: 12, lineHeight: 1.5 }}>You’re off the Partners list, so your areas aren’t shown to anyone. {onOpenPrivacy ? <button onClick={onOpenPrivacy} style={{ background: "none", border: "none", color: C.blue, fontWeight: 700, cursor: "pointer", padding: 0, fontSize: 12.5 }}>Turn it on in Privacy &amp; safety</button> : "Turn it on in Settings → Privacy & safety."}</div> : null}
+        {discoverable === false ? <div style={{ fontSize: 12.5, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "8px 12px", marginBottom: 12, lineHeight: 1.5 }}>You’re hidden from partner search, so your areas aren’t shown to anyone. {onOpenPrivacy ? <button onClick={onOpenPrivacy} style={{ background: "none", border: "none", color: C.blue, fontWeight: 700, cursor: "pointer", padding: 0, fontSize: 12.5 }}>Turn it on in Privacy &amp; safety</button> : "Turn it on in Settings → Privacy & safety."}</div> : null}
         {draft ? <div>
           <div style={{ ...card, padding: "12px 16px", marginBottom: 6 }}>
             <div style={{ fontSize: 16, fontWeight: 800, color: C.text }}>{draft.name}</div>

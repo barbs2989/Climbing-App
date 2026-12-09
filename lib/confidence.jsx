@@ -10,7 +10,7 @@
 //   WaitingMark    — "Your edit is waiting", shown to the SENDER alone beside the heading of a field they
 //                    have an edit waiting on (ctx.waiting, from the route's own _pendingEdits). The page's
 //                    value does not change; the mark opens the edit sheet at that field, where the edit can
-//                    be taken back or replaced (0603).
+//                    be taken back or replaced (0611).
 //   ConfChip       — the level, and a ⚑ Flag button. High = "locked": the edit pencil for that
 //                    field opens the flag sheet instead of the editor (openFix in RouteDetail).
 //

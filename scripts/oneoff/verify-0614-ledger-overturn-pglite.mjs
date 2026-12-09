@@ -1,9 +1,9 @@
-// verify-0606-ledger-overturn-pglite.mjs: replays every migration into PGlite and proves 0606. An edit the owner
+// verify-0614-ledger-overturn-pglite.mjs: replays every migration into PGlite and proves 0614. An edit the owner
 // approves rewrites the research ledger's row for that column (value, method 'owner', still locked, the old value and
-// its sources kept as history) once 0605 has written the column; a field the page only overlays leaves the ledger's
+// its sources kept as history) once 0613 has written the column; a field the page only overlays leaves the ledger's
 // value and marks a locked row disputed; taking the approval back restores the row, in either order when two
 // approvals are stacked; the field stays High throughout; the ledger stays unreadable to a climber.
-// No production database: node scripts/oneoff/verify-0606-ledger-overturn-pglite.mjs. Exits 1 on failure.
+// No production database: node scripts/oneoff/verify-0614-ledger-overturn-pglite.mjs. Exits 1 on failure.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -174,5 +174,5 @@ console.log("\n8. the ledger stays private");
 const peek = await as("climber", () => q("select count(*)::int n from public.route_field_evidence"));
 ok(!!peek.e || peek.r.rows[0].n === 0, "a climber still reads nothing from the ledger");
 
-console.log(fails ? `\nverify-0606: ${fails} FAILED` : "\nverify-0606: ok — an approval overturns the ledger and the column; taking it back restores both");
+console.log(fails ? `\nverify-0614: ${fails} FAILED` : "\nverify-0614: ok — an approval overturns the ledger and the column; taking it back restores both");
 process.exit(fails ? 1 : 0);

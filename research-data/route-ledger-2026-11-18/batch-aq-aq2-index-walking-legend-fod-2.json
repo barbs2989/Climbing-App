@@ -1,0 +1,938 @@
+{
+ "wa_field_of_dreams_stolen": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121374177/stolen",
+    "https://www.mountainproject.com/route/121374177/stolen?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.7",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374177/stolen",
+      "fact": "5.7 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 23,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374177/stolen",
+      "fact": "Sport, 75 ft (23 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374177/stolen",
+      "fact": "one length to one anchor; pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stolen",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stolen",
+    "column": "bolts",
+    "from": null,
+    "to": 10,
+    "why": "bolts is null. MP protection states '10 bolts and chains'. Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/121374177/stolen"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stolen",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is null. MP protection: '10 bolts and chains', anchor shared with Stumps Out. House spelling 'Chain anchor'. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/121374177/stolen"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Doug Teague 2021. One source; a blank FA needs two."
+  ],
+  "disputed": [],
+  "notes": "MP: starts just right of Stumps Out in the corner, then straight up the arete; shares its top anchor with Stumps Out (wa_field_of_dreams_stumps_out). Commenters (2023, 2026) and a photo note an optional second anchor about 10 ft below and right of the shared anchor, on a big ledge, usable for top-roping. The last hanger was missing for about a month and was replaced 2024-08-03 (MP comment). An alpine draw helps where the line moves right. Sentry Box (wa_field_of_dreams_sentry_box) starts from two bolts about three-quarters of the way up Stolen. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_big_scary_block": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121374325/big-scary-block",
+    "https://www.mountainproject.com/route/121374325/big-scary-block?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.7",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374325/big-scary-block",
+      "fact": "5.7 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 21,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374325/big-scary-block",
+      "fact": "Sport, 70 ft (21 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374325/big-scary-block",
+      "fact": "one length to one anchor; pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_big_scary_block",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "anchor: MP says the route finishes 'at perma-draws'; not a house anchor spelling, not proposed.",
+   "bolts: MP gives only 'Bolts', no count."
+  ],
+  "disputed": [],
+  "notes": "MP: starts on a block in the corner off the main ledge, clips a bolt, climbs onto the big block, then face to an off-width finish at fixed draws. A photo caption says the block is indeed scary; no source says the block is loose or has moved, so no SAFETY claim. FA listed as unknown on MP. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_under_moss": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/124351621/under-moss",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.7",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/124351621/under-moss",
+      "fact": "5.7 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 14,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/124351621/under-moss",
+      "fact": "Sport, 45 ft (14 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/124351621/under-moss",
+      "fact": "one length to one anchor; pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_under_moss",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_under_moss",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is null. MP protection: 'Bolts and chains'. House spelling 'Chain anchor'. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/124351621/under-moss"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP gives only \"Bolts\", no count."
+  ],
+  "disputed": [
+   "grade: MP's grade field says 5.7, but its own description says the developer's Field of Dreams topo calls it 5.8 and the writer feels it is nearer 5.6. Locked at the stored 5.7 on MP's grade field only; no change proposed."
+  ],
+  "notes": "MP: on the Main Ledge between Big Scary Block and Summer Begins, easy to mistake for the start of Summer Begins; the anchors sit under moss but are visible from the ground. FA unknown on MP. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_stumps_out": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121374131/stumps-out",
+    "https://www.mountainproject.com/route/121374177/stolen",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.8",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374131/stumps-out",
+      "fact": "5.8 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 23,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374131/stumps-out",
+      "fact": "Sport, 75 ft (23 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374131/stumps-out",
+      "fact": "one length to one anchor; pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stumps_out",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stumps_out",
+    "column": "bolts",
+    "from": null,
+    "to": 10,
+    "why": "bolts is null. MP protection states '10 Bolts. Shares an anchor with Stolen.' Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/121374131/stumps-out"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stumps_out",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is null. MP: Stumps Out shares its anchor with Stolen, and Stolen's page gives that anchor as chains ('10 bolts and chains. Anchor shared with Stumps Out'). House spelling 'Chain anchor'. Single publisher.",
+    "evidence": [
+     "https://www.mountainproject.com/route/121374131/stumps-out",
+     "https://www.mountainproject.com/route/121374177/stolen"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Marty Gunderson, 2021. One source; a blank FA needs two."
+  ],
+  "disputed": [],
+  "notes": "MP: same start as Stolen at the left side of the belay ledge; bolts go left of the stump a few bolts up, then a crack to the anchor shared with Stolen (wa_field_of_dreams_stolen). Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_stick_clip": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126570555/stick-clip",
+    "https://www.mountainproject.com/route/126570555/stick-clip?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9+",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126570555/stick-clip",
+      "fact": "5.9+ YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126570555/stick-clip",
+      "fact": "Sport, 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "fa",
+    "value": "Doug Teague",
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126570555/stick-clip",
+      "fact": "FA: Doug Teague",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_stick_clip",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "length_m (null): MP gives no length. One commenter (2025) estimates both pitches together at about 65 m; an estimate, not proposed.",
+   "bolts: MP says 'Bolts many', no count. A 2024 commenter needed about 15 quickdraws for P2 alone."
+  ],
+  "disputed": [],
+  "notes": "MP: starts just left of Sauna Time; the first clip is a fixed draw and it is high (stick clip it, or clip Sauna Time's first bolts and back-clean); straight up for two pitches, clipping the stump. Commenters: P1 is dirty; P2 route-finding is confusing because stray bolts left and right belong to ongoing projects; a 70 m rope advised for linking. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_sentry_box": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121407127/sentry-box",
+    "https://www.mountainproject.com/route/121407127/sentry-box?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121407127/sentry-box",
+      "fact": "5.10a YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 24,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121407127/sentry-box",
+      "fact": "Trad, 80 ft (24 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121407127/sentry-box",
+      "fact": "one length given; starts from two bolts high on Stolen; pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_sentry_box",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_sentry_box",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "gear to 3 in"
+    ],
+    "why": "gear is empty. MP protection: 'Gear to 3\"'. Short item list. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/121407127/sentry-box"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives FA Don Brooks; FFA Jim Yoder, Matt Kerns, Bill Crawford. One source; a blank FA/FFA needs two.",
+   "anchor: not stated on MP."
+  ],
+  "disputed": [],
+  "notes": "Scope: MP puts the crack just right of Billy's Corner, starting at two bolts about three-quarters of the way up Stolen (wa_field_of_dreams_stolen); it can be joined to Stolen as one long pitch. It is an older crack (FA Don Brooks) inside the bolted wall; kept as its own line. MP and a 2023 comment say it is still dirty. Scope note for an3: MP files Billy's Corner in Field of Dreams (route 121374274), but our row is wa_beetle_bailey_slab_billy_s_corner under Beetle Bailey Slab; possible misfile, report only. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_project_petzl": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123474963/project-petzl",
+    "https://www.mountainproject.com/route/123474963/project-petzl?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123474963/project-petzl",
+      "fact": "5.10b YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123474963/project-petzl",
+      "fact": "one lead from a belay anchor after a scramble; pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_project_petzl",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_project_petzl",
+    "column": "bolts",
+    "from": null,
+    "to": 14,
+    "why": "bolts is null. MP protection states '14 bolts.' Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/123474963/project-petzl"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Marty Gunderson, 2022. One source; a blank FA needs two."
+  ],
+  "disputed": [
+   "length_m 34: MP header says 110 ft (33 m), but its description says a 70 m rope is REQUIRED and commenters (2023) say the lead is 35 m from the belay anchor reached after a 3rd/4th-class scramble of about 40 ft. Stored 34 neither locked nor changed."
+  ],
+  "notes": "A finished route, not a project: MP gives an FA (Marty Gunderson 2022), 14 bolts and a described finish; 'Project' is just part of the name. MP: far right side of the cliff; scramble 3rd/4th class about 40 ft to a belay anchor, or start on Sauna Time and traverse over; at the top take the direct finish over bolts or bail into the gully. SAFETY: loose rock near the top. A 250-300 lb loose block near the last two bolts was knocked down in Aug 2023 (MP comments), but a 2025 comment still reports a good amount of loose rock near the top. A 70 m rope is required, and the unroped scramble to the belay is exposed. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_summer_begins": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121382456/summer-begins",
+    "https://www.mountainproject.com/route/121382456/summer-begins?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121382456/summer-begins",
+      "fact": "5.10b YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121382456/summer-begins",
+      "fact": "Sport, 185 ft (56 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 56,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121382456/summer-begins",
+      "fact": "Sport, 185 ft (56 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "fa",
+    "value": "Marty Gunderson 2021",
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121382456/summer-begins",
+      "fact": "FA: Marty Gunderson, 2021",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_summer_begins",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP gives only \"Bolts\"; a commenter counted about 16 draws from the P1 anchor to the top of P2. Not proposed.",
+   "anchor: P1 and the top have chains (MP description, 2026 comment) but the rappel goes to a tree-root/stump anchor; mixed, not proposed."
+  ],
+  "disputed": [],
+  "notes": "Stored overview and location checked against MP: the 5.8 P1 past a tree root then right to chains, the 5.10b P2 left along corners passing an anchor on the right, and the 34 m rappel to a tree-root anchor all match; nothing wrong. A commenter notes a midway anchor on P2 (three-pitch option). SAFETY: the 34 m rappel needs a 70 m rope, which a 2026 commenter found reached only just to the stopper knots; tie stoppers. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone."
+ },
+ "wa_field_of_dreams_sensation_station": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121374101/sensation-station",
+    "https://www.mountainproject.com/route/121374101/sensation-station?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b/c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374101/sensation-station",
+      "fact": "5.10b/c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 3,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374101/sensation-station",
+      "fact": "Sport, 3 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "fa",
+    "value": "Doug Teague, 2021",
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374101/sensation-station",
+      "fact": "FA: Doug Teague 2021",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_sensation_station",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "length_m (null): MP gives no length; not filled.",
+   "bolts: MP gives only \"Bolts\"; not filled."
+  ],
+  "disputed": [],
+  "notes": "MP: farthest route on the left side wall; P1 ends at hanging chains; P2 has a bouldery start. Commenters quoting the developer's topo: P1 5.8 to hanging chains, P2 5.10c to the second chains, P3 short (5.8). A 70 m rope links P1-P2 (a 60 m does not); an 80 m only just lowers from the top of P3. Stored 3 pitches matches MP. A 2025 commenter mentions disconnected blocks left of P3; tie stopper knots when linking and lowering. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ },
+ "wa_field_of_dreams_keep_it_simple": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123474870/keep-it-simple",
+    "https://www.mountainproject.com/route/123474870/keep-it-simple?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123474870/keep-it-simple",
+      "fact": "5.10c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123474870/keep-it-simple",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 61,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123474870/keep-it-simple",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "fa",
+    "value": "Jenny Nichols, Marty Gunderson 2022",
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123474870/keep-it-simple",
+      "fact": "FA: Jenny Nichols, Marty Gunderson, 2022",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_keep_it_simple",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_keep_it_simple",
+    "column": "bolts",
+    "from": null,
+    "to": 16,
+    "why": "bolts is null. MP protection states '16 bolts.' Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/123474870/keep-it-simple"
+    ]
+   }
+  ],
+  "held": [],
+  "disputed": [],
+  "notes": "Stored overview checked against MP: 70 m rope required; P1 35 m 5.9, forks halfway (stay right), ends with a stem then mantle; P2 30 m 5.10c with balance moves, easy ground to the pedestal top, then right up a groove over a hard bulge. All match; nothing wrong. Starts from a dirt ledge built with a log right of a fir tree, just right of Trick or Treat. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone."
+ },
+ "wa_field_of_dreams_a_frame_in_the_woods": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121377922/a-frame-in-the-woods",
+    "https://www.mountainproject.com/route/121377922/a-frame-in-the-woods?print=1",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c/d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121377922/a-frame-in-the-woods",
+      "fact": "5.10c/d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121377922/a-frame-in-the-woods",
+      "fact": "description: 'single-pitch climb'",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_a_frame_in_the_woods",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: Field of Dreams (47.81783,-121.57528) reads Forks of the Sky, State Park Property on the WA State Parks boundary layer, and Snohomish County parcel 27101900200100, owner WASHINGTON STATE (PO Box 42650 Olympia, the State Parks headquarters box), use code 913 Recreational Lot (read 2026-12-09, per the brief). Object copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Marty Gunderson 2021. One source; a blank FA needs two.",
+   "bolts: MP gives only \"Bolts\"; commenters used 13-16 draws. Not proposed."
+  ],
+  "disputed": [
+   "length_m 29: MP header says 95 ft (29 m), but MP's own description says it takes two rappels to reach the ground, and commenters (2022, 2023, 2026) say a 70 m rope does not reach the ground when lowering and an 80 m ends 3-4 ft short. The stored 29 m is likely too short; not locked, not changed on one self-contradicting source."
+  ],
+  "notes": "MP: centre of the wall, going left of the roof. Bolt lines criss-cross: breaking right under the small roof leads onto Infinity, higher up onto Battle of the Dougs; long runners help the rightward wander. SAFETY: despite the listed 95 ft, lowering from the top on a 70 m or even an 80 m rope leaves the climber off the ground; tie a stopper knot and use the Stolen/Stumps Out anchor as an intermediate station, or rappel twice. A 2022 comment reports a loose block pulled off. Sources: theCrag returned 403 Forbidden on its search page (at Index it mirrors MP and would not count as independent anyway); Field of Dreams (developed 2021-2022) is newer than the Rakkup Index guide, and Sharp End's Index Here & Now is not out until July 2026. Every value here rests on Mountain Project alone. No stored prose."
+ }
+}

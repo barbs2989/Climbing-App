@@ -270,7 +270,7 @@ function EditsTable({ admin }) {
           // Removal is re-asked against the page AS IT IS NOW, not only read off the note 0351 stamped when the edit was sent:
           // the page may have gained rows since, and approving a stale edit then wipes them (0553 refuses that from a reviewer).
           removes: g.some((x) => x.review_note === REMOVAL_NOTE) || (cur !== undefined && editRemoves(cur, r0.value)), climbers: new Set(g.map((x) => x.contributor)).size,
-          challenge: g.some((x) => x.challenges_lock === true),   // 0604: sent against a locked detail
+          challenge: g.some((x) => x.challenges_lock === true),   // 0612: sent against a locked detail
           created_at: r0.created_at, ai: verdict,
         });
       });
@@ -470,7 +470,7 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   }, [keyCmd]); // eslint-disable-line react-hooks/exhaustive-deps -- runs once per key press; busy, mode, act and r are read at that moment on purpose
   const textDiff = r.kind === "edit" && typeof r.said === "string" && typeof r.cur === "string" && r.cur.trim() && r.said.trim();
   const [reason, setReason] = useState(ai && ai.verdict === "disagree" ? ai.reasoning.slice(0, 500) : "");
-  // A correction to a locked detail (0604) is not a strike unless the reviewer says it was reckless: the tick is inverted for those rows.
+  // A correction to a locked detail (0612) is not a strike unless the reviewer says it was reckless: the tick is inverted for those rows.
   const [noStrike, setNoStrike] = useState(!!r.challenge);
   const [draft, setDraft] = useState(() => { const v = ai && !isEmpty(ai.ai_value) ? ai.ai_value : r.said; return isPrim(v) ? String(v == null ? "" : v) : JSON.stringify(v, null, 1); });
   const [note, setNote] = useState("");
