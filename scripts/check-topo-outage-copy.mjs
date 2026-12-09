@@ -215,6 +215,8 @@ const pcMarkup = (unavailable, comments) => {
   try {
     return renderToStaticMarkup(React.createElement(PitchComments, {
       targetId: "probe_pitch", comments, commentsUnavailable: unavailable,
+      // a climber who CAN post: the invitation to add the first beta is theirs (a signed-out reader is told to sign in instead)
+      onAdd: () => {},
     }));
   } catch (e) { dead("PitchComments threw: " + (e && e.message)); return ""; }
 };
@@ -263,7 +265,7 @@ else fail("pitch comments: the flag suppressed a comment that had already loaded
    check:dead-props covers "a call site passes a prop nothing destructures" and the exact opposite --
    a prop destructured and referenced that no call site passes -- is covered by neither direction. */
 const CHAIN = [
-  ["ClimbMatch.jsx", "const commentsUnavailable=!!(cmOn&&dbComments&&dbComments.isError);",
+  ["ClimbMatch.jsx", "const commentsUnavailable=!!(USE_DB&&dbComments&&dbComments.isError);",
    "App no longer computes the flag from the comments query"],
   ["ClimbMatch.jsx", "commentsUnavailable={commentsUnavailable}",
    "App no longer hands the flag to RouteDetail"],
