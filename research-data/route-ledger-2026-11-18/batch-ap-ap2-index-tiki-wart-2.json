@@ -1,0 +1,814 @@
+{
+ "wa_tiki_heads_hula_boys": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201545506/hula-boys",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863103151",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.8+",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201545506/hula-boys",
+      "fact": "5.8+ YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201545506/hula-boys",
+      "fact": "Sport, 60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201545506/hula-boys",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_hula_boys",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_hula_boys",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "10 quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 10 quickdraws. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/201545506/hula-boys"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Emily Croharé, Doug Taylor, Gabe Shank, no year. One source; a blank FA needs two. theCrag lists no FA.",
+   "bolts / anchor: MP gives quickdraws, not a bolt count, and no anchor type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "MP: starts from the Tiki Heads platform at the shared start of Twist My Tea (wa_tiki_heads_twist_my_tea_short / _full), then takes the first face left of the gully. theCrag's sector lists it (5.8, 60 ft, 10), with the same length and draw count as MP, so it looks copied from MP and is not counted as independent. The row has no stored prose, so nothing on the page is wrong."
+ },
+ "wa_tiki_heads_hyperbole_will_kill_us_all": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126578548/hyperbole-will-kill-us-all",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863244505",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9-",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126578548/hyperbole-will-kill-us-all",
+      "fact": "5.9- YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126578548/hyperbole-will-kill-us-all",
+      "fact": "Sport, 60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126578548/hyperbole-will-kill-us-all",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_hyperbole_will_kill_us_all",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_hyperbole_will_kill_us_all",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "9 quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 9 quickdraws. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/126578548/hyperbole-will-kill-us-all"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Ben Kopsa, Gabe Smith, Doug Taylor, Marilina Kim, no year. One source; a blank FA needs two.",
+   "bolts / anchor: MP gives quickdraws, not a bolt count; it describes a scramble up to a belay bolt at the start but no top-anchor type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "MP: shares its start with Lying Lycra Piggies (wa_tiki_heads_lying_lycra_piggies) and The Scariest Most Dangerous Climb in the World (wa_tiki_heads_the_scariest_most_dangerous_climb_in_the_world, ap1), reached by a short scramble to a belay bolt above the rockery platform. theCrag lists it as 5.9, 60 ft, 9 (matches MP; not counted as independent). Climbers should know: MP says the slabby upper half is the harder part. No stored prose."
+ },
+ "wa_tiki_heads_hoein_and_blowin": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201226292/hoein-and-blowin",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863103250",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226292/hoein-and-blowin",
+      "fact": "5.9 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 15,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226292/hoein-and-blowin",
+      "fact": "Sport, 50 ft (15 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226292/hoein-and-blowin",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_hoein_and_blowin",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_hoein_and_blowin",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "quickdraws"
+    ],
+    "why": "gear is empty. MP protection: quickdraws (no count). Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/201226292/hoein-and-blowin"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Gabe Shank, Doug Taylor, Chase Hughes, no year. One source; a blank FA needs two.",
+   "bolts / anchor: no bolt count; MP places the anchor under a roof but gives no type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: MP says it starts at the base of the Tiki Heads gully on the shared start of Twist My Tea (Short), and calls it an optional first pitch for Humuhumunukunukua'pua'a (wa_tiki_heads_humuhumunukunukua_pua_a) and Maka Ihe (wa_tiki_heads_maka_ihe_tip_of_the_spear). It ends at the roof anchor that Maka Ihe P1 also reaches. MP and theCrag both list it as its own route, so it stays a route; flagged only. Climbers should know: MP notes a stretch of mediocre rock. No stored prose."
+ },
+ "wa_tiki_heads_maka_ihe_tip_of_the_spear": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201226197/maka-ihe-tip-of-the-spear",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863244202",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226197/maka-ihe-tip-of-the-spear",
+      "fact": "5.10a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 61,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226197/maka-ihe-tip-of-the-spear",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226197/maka-ihe-tip-of-the-spear",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "fa",
+    "value": "Chase Hughes, Gabe Shank, Doug Taylor",
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201226197/maka-ihe-tip-of-the-spear",
+      "fact": "FA: Chase Hughes, Gabe Shank, Doug Taylor (no year)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_maka_ihe_tip_of_the_spear",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_maka_ihe_tip_of_the_spear",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "quickdraws",
+     "slings"
+    ],
+    "why": "gear is empty. MP protection: quickdraws and some runners. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/201226197/maka-ihe-tip-of-the-spear"
+    ]
+   }
+  ],
+  "held": [
+   "bolts / anchor: no bolt count; the P1 anchor is under a roof, type not stated. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "PITCHES (brief AP 4): the stored 2 pitches / 61 m match MP (2 pitches, 200 ft) and theCrag's sector (200 ft, 2); theCrag's figures look copied from MP, so this stays single-source. A real two-pitch sport line. SCOPE / OVERLAP: P1 starts up Twist My Tea (Short) (wa_tiki_heads_twist_my_tea_short), or Hoein' and Blowin' (wa_tiki_heads_hoein_and_blowin) as an alternative, to the roof anchor; P2 follows the Yellow Fever corner (wa_tiki_heads_yellow_fever). MP says strong parties can link both pitches. Totally Worth It (wa_tiki_heads_totally_worth_it) suggests Maka Ihe as its finish. So much of the 61 m is shared with other rows, but MP and theCrag list it as its own route; flagged only. fa stored matches MP; recorded unconfirmed (one source; an FA never locks on one source). Climbers should know: MP warns P1 scrambles over mediocre rock. No stored prose."
+ },
+ "wa_tiki_heads_totally_worth_it": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201420001/totally-worth-it",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863244103",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201420001/totally-worth-it",
+      "fact": "5.10a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 15,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201420001/totally-worth-it",
+      "fact": "Sport, 50 ft (15 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201420001/totally-worth-it",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_totally_worth_it",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_totally_worth_it",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "10 quickdraws",
+     "anchor-building gear"
+    ],
+    "why": "gear is empty. MP protection: 10 quickdraws plus your own anchor system. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/201420001/totally-worth-it"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives 2025, Doug Taylor and Gabe Shank. One source; a blank FA needs two.",
+   "anchor: MP says to bring an anchor system but names no anchor type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: MP starts it from the Twist My Tea (Short) anchor (wa_tiki_heads_twist_my_tea_short) and suggests Maka Ihe (wa_tiki_heads_maka_ihe_tip_of_the_spear) above as a finish, for about 200 ft of climbing. So it is a second-pitch line reached from another route's anchor, not a ground-up single pitch. MP and theCrag (5.10a, 50 ft, 10) list it as its own route, so it stays a route; flagged. pitches 1 left as stored (its own pitch above the TMT anchor), unconfirmed. No stored prose."
+ },
+ "wa_tiki_heads_maka_tiki_the_tiki_face": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201381014/maka-tiki-the-tiki-face",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863103349",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b/c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201381014/maka-tiki-the-tiki-face",
+      "fact": "5.10b/c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201381014/maka-tiki-the-tiki-face",
+      "fact": "Sport, 60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201381014/maka-tiki-the-tiki-face",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_maka_tiki_the_tiki_face",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_maka_tiki_the_tiki_face",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "5 quickdraws",
+     "5 extended quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 5 quickdraws and 5 extended quickdraws. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/201381014/maka-tiki-the-tiki-face"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives 2025, Gabe Shank, Doug Taylor, Chase Hughes. One source; a blank FA needs two.",
+   "bolts / anchor: draws only, no bolt count or anchor type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: MP reaches it from the roof anchor at the top of Hoein' and Blowin' or Hula Boys (wa_tiki_heads_hoein_and_blowin, wa_tiki_heads_hula_boys); a photo caption calls it a third lead. So it is an upper pitch above other rows, not a ground-up line. Listed as its own route on MP and theCrag (theCrag grades it 5.10c, the upper half of the slash grade, which agrees under the tolerance). Aoʻao Hema o ka Maka Tiki (wa_tiki_heads_ao_ao_hema_o_ka_maka_tiki) is graded the same and sits beside it; MP does not say they share an anchor. Climbers should know: MP warns of overhanging moves on awkward edges. No stored prose."
+ },
+ "wa_tiki_heads_ao_ao_hema_o_ka_maka_tiki": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201381146/aoao-hema-o-ka-maka-tiki",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863103454",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b/c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201381146/aoao-hema-o-ka-maka-tiki",
+      "fact": "5.10b/c YDS, Sport, Top Rope",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201381146/aoao-hema-o-ka-maka-tiki",
+      "fact": "60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201381146/aoao-hema-o-ka-maka-tiki",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_ao_ao_hema_o_ka_maka_tiki",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Gabe Shank, Doug Taylor, Chase Hughes, no year. One source; a blank FA needs two.",
+   "discipline: stored sport with disciplines [sport, toprope]. MP types it Sport, Top Rope; theCrag lists it as Top rope only and gives no bolts. Discipline never changes on one source (theCrag's data looks copied from MP), so it stays; reported for the owner. If it is a top-rope-only line, discipline toprope would fit better.",
+   "gear / bolts / anchor: MP gives no protection, bolt count or anchor. Nothing proposed."
+  ],
+  "disputed": [],
+  "notes": "Probably a top-rope line beside Maka Tiki (wa_tiki_heads_maka_tiki_the_tiki_face): MP gives no protection and theCrag types it Top rope. MP does not say it shares Maka Tiki's anchor. Flagged for the owner (discipline); nothing changed except access. No stored prose."
+ },
+ "wa_tiki_heads_lying_lycra_piggies": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126708552/lying-lycra-piggies",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863244604",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126708552/lying-lycra-piggies",
+      "fact": "5.10c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 27,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126708552/lying-lycra-piggies",
+      "fact": "Sport, 90 ft (27 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126708552/lying-lycra-piggies",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_lying_lycra_piggies",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP says 9 bolts plus anchor gear; theCrag's route page says Bolts: 11. Two different counts, so held.",
+   "fa (null): MP gives Fred Grafton and Dave Russell, 1988. One source; a blank FA needs two. theCrag says there is no known route history.",
+   "gear: not proposed while the bolt count is disputed."
+  ],
+  "disputed": [
+   "bolts: MP 9 bolts; theCrag 11 bolts"
+  ],
+  "notes": "OLDER LINE: unlike the 2020s Tiki lines, MP dates its FA to 1988 (Grafton, Russell) and says the upper slab is bolted on the original line, also called Old School. The catalog has wa_larry_s_gaily_colored_lycra on Beetle Bailey Slab (trad 5.10b/c, FFA Grafton, Gerberding); the similar name, grade and FA climber suggest a possible link, but no source read ties the two, so it is reported only, not called a duplicate. Shares its start with Hyperbole WILL KILL US ALL!!! and The Scariest Most Dangerous Climb in the World. Climbers should know: MP warns a fall from the upper slab lands on smooth slab. No stored prose."
+ },
+ "wa_tiki_heads_the_big_kahuna": {
+  "area": "wa_tiki_heads",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201580184/the-big-kahuna",
+    "https://www.mountainproject.com/area/126578417/tiki-heads",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/14863085553",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/14863103652",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201580184/the-big-kahuna",
+      "fact": "5.11a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 14,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201580184/the-big-kahuna",
+      "fact": "Sport, 45 ft (14 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201580184/the-big-kahuna",
+      "fact": "one length and one anchor listed, pitch count not stated",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_the_big_kahuna",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AP section 2: Tiki Heads (47.81683,-121.57769) sits 30 m from Beetle Bailey Slab, whose own coordinate (47.81692,-121.57748) reads Forks of the Sky State Park on the WA State Parks boundary layer and parcel 27101900203000 owned by WA State Parks on the Snohomish County parcel layer (batches O and AN). The owner-approved object is copied field for field from the live wa_godzilla row, as already live on the sibling wa_tiki_heads_yellow_fever; not re-read per the brief. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tiki_heads_the_big_kahuna",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "10 quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 10 quickdraws. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/201580184/the-big-kahuna"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Gabe Shank, Doug Taylor, Chase Hughes, no year. One source; a blank FA needs two.",
+   "anchor: MP says it shares the Humuhumunukunukua'pua'a anchor, type not stated. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: MP starts it from the top anchor of Yellow Fever (wa_tiki_heads_yellow_fever) and finishes at the Humuhumunukunukua'pua'a anchor (wa_tiki_heads_humuhumunukunukua_pua_a), so it is an upper pitch between two other rows' anchors. MP and theCrag (5.11a, 45 ft, 10) list it as its own route, so it stays a route; flagged. Climbers should know: MP notes a sharp mono crimp at the crux. No stored prose."
+ }
+}

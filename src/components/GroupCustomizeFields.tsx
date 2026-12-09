@@ -28,14 +28,14 @@ interface GroupCustomizeFieldsProps {
 export default function GroupCustomizeFields({ draft, onChange }: GroupCustomizeFieldsProps) {
   const accent = draft.accent || "";
   const links = draft.links || [];
-  const box = { width: "100%", boxSizing: "border-box" as const, padding: "10px 12px", borderRadius: 10, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, outline: "none" };
+  const box = { width: "100%", boxSizing: "border-box" as const, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, outline: "none" };
   const sub = (t: string, hint?: string) => <div style={{ margin: "12px 0 6px" }}><div style={{ fontSize: 12.5, fontWeight: 700, color: C.textSub }}>{t}</div>{hint ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>{hint}</div> : null}</div>;
   const count = (v: string, max: number) => <div style={{ fontSize: 11, color: v.length > max * 0.9 ? C.amber : C.textMuted, textAlign: "right", marginTop: 3 }}>{v.length + " / " + max}</div>;
   const setLink = (ix: number, patch: Partial<GroupLinkDraft>) => onChange({ links: links.map((l, i) => i === ix ? { ...l, ...patch } : l) });
   return <div>
     {sub("Colour", "Tints the group's band and initial when it has no photos.")}
     <div role="group" aria-label="Group colour" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      <button type="button" aria-pressed={!accent} aria-label="Colour: picked from the name" onClick={() => onChange({ accent: "" })} style={{ minWidth: 44, minHeight: 44, padding: "0 10px", borderRadius: 22, border: "2px solid " + (!accent ? C.text : C.border), background: C.surface, color: C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Auto</button>
+      <button type="button" aria-pressed={!accent} aria-label="Colour: picked from the name" onClick={() => onChange({ accent: "" })} style={{ minWidth: 44, minHeight: 44, padding: "0 12px", borderRadius: 22, border: "2px solid " + (!accent ? C.text : C.border), background: C.surface, color: C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Auto</button>
       {GROUP_ACCENTS.map(([hex, name]) => { const on = accent.toLowerCase() === String(hex).toLowerCase(); return <button key={hex} type="button" aria-pressed={on} aria-label={"Colour: " + name} onClick={() => onChange({ accent: hex })} style={{ width: 44, height: 44, borderRadius: 22, border: "2px solid " + (on ? C.text : "transparent"), background: C.surface, padding: 4, cursor: "pointer" }}><span aria-hidden="true" style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", background: hex }} /></button>; })}
     </div>
     {sub("Announcement", "A banner at the top of the group's page, for anyone who opens it. Leave it empty for none.")}
@@ -50,7 +50,7 @@ export default function GroupCustomizeFields({ draft, onChange }: GroupCustomize
       <input aria-label={"Link " + (ix + 1) + " address"} value={l.url} maxLength={300} inputMode="url" autoCapitalize="none" onChange={(e) => setLink(ix, { url: e.target.value })} placeholder="https://" style={{ ...box, flex: 1, minWidth: 0 }} />
       <button type="button" aria-label={"Remove link " + (ix + 1)} onClick={() => onChange({ links: links.filter((_, i) => i !== ix) })} style={POP_REMOVE}>{"✕"}</button>
     </div>)}
-    {links.length < GROUP_LINK_MAX ? <button type="button" onClick={() => onChange({ links: links.concat([{ label: "", url: "" }]) })} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 12px", borderRadius: 8, border: "1px dashed " + C.border, background: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}><ActionIcon name="link" size={14} color={C.blue} />Add a link</button> : null}
+    {links.length < GROUP_LINK_MAX ? <button type="button" onClick={() => onChange({ links: links.concat([{ label: "", url: "" }]) })} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 8, border: "1px dashed " + C.border, background: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}><ActionIcon name="link" size={14} color={C.blue} />Add a link</button> : null}
     {sub("What to call moderators", "Shown on Members in place of Moderator, e.g. Crew lead or Route setter.")}
     <input aria-label="What to call moderators" value={draft.modTitle || ""} maxLength={24} onChange={(e) => onChange({ modTitle: e.target.value })} placeholder="Moderator" style={box} />
   </div>;

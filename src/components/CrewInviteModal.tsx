@@ -49,7 +49,7 @@ export default function CrewInviteModal({climber,climbers,route,onClose,onSend}:
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>
       </div>
-      <div style={{display:"flex",alignItems:"center",gap:10,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"8px 12px",marginBottom:14}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"8px 12px",marginBottom:14}}>
         <div style={{width:40,height:40,borderRadius:8,overflow:"hidden",flexShrink:0}}><img loading="lazy" decoding="async" src={route.cover||undefined} className="cover-x" alt="" style={{width:"100%",height:"100%",objectFit:"cover"}} onError={onImgErr(FALLBACK_COVER)}/></div>
         <div style={{minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:C.text,overflowWrap:"anywhere"}}>{route.name}</div><div style={{fontSize:11.5,color:"#fff",fontWeight:600}}>{withProtection(route.grade,route)}</div></div>
       </div>

@@ -120,6 +120,11 @@ const GATE = [];
    escape above fires by itself, with no bookkeeping at all. */
 const REVIEWED_SEEN = new Set();
 const REVIEWED = new Map([
+  ["2dad5a4d02f3ff4a41bc17a476422c310e2a2a4e",
+    "#4187 replaced #4156's east-of-100 W rule with a researched rock family (owner, 2026-12-02: hard " +
+    "sandstone is a rock, not a region). Its message says it replaces that rule but does not name the " +
+    "function, hardEastSandstone, that held it. Deliberate: rockFamily() returns \"hardsandstone\" instead " +
+    "and check:conditions-score asserts it. Verified 2026-12-09; nothing in lib/ or scripts/ references the old name."],
   ["002aec2f9e564368a614c6a50fbc121fdbd6b39e",
     "#3706 moved suggested wall orders from a Menu queue to the Review desk (owner, 2026-11-23). Its message " +
     "names WallOrderQueue as removed but not WallOrderCard, the row component only that queue rendered. " +
