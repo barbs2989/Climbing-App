@@ -62,7 +62,8 @@
 - Settings/Menu: `CondPrefsControls` (`only="temp"` on the alpine card).
 - Units: displays through `uTemp/uWind/uElev/uSnowfall/uTempDelta`; `check:units` covers it.
 - Reports: separate tab; alpine card shows report freshness from trip reports.
-- Crag routes have no Plan tab (conditions live on Overview/Conditions, per project notes).
+- Every route has a Plan tab and a Conditions tab since 2026-12-02 (crags and aid included). What climbers reported, the trip reports and the road reports are on Conditions; Overview keeps one line that links there.
+- **What the merged tab holds (route-page redesign stage 2, owner 2026-12-02, each field once):** under the consensus, a link to the hazards the route always has (*The hazards this climb always has are on Safety →*); **Typical conditions · the general picture** (`TypicalConditions`, drawn as a card) on every route that is not a crag; the road reports; then the ASPECT & SUN, SEASON (with the route's *Conditions window* line, `SeasonalGuidancePanel`) and ROCK facts; the trip-report list last. Photos in the consensus are only the recent ones, each dated (*Photos from the last N days*); every photo is on the Photos tab.
 
 ## 6. Guards
 `check:conditions-score`, `check:alpine-conditions` (both in build; entries in `docs/guards/honesty-claims.md`), plus `check:units`, `check:untracked-factors`, `check:date-locale`, `check:no-sources`, `check:a11y-names`, `check:clickable`.
