@@ -13,6 +13,8 @@
 //   crew chat   — once until the chat is opened; an @mention always pushes
 //   each event  — DM, crew chat, friend request, crew invite + join request, a proposed day, group invite + join
 //                 request, an objective logged (named only when the recipient could read the log)
+//   discussion  — a reply pushes its parent's author, an @handle pushes the climber named, once each; the Discussion
+//                 switch and a block silence it; a group post's thread reaches only its active members (0595)
 //   access      — a climber cannot read the queue, call the gate, write a subscription directly, or read another's;
 //                 push_subscribe refuses an address that is not a push service
 //
@@ -226,6 +228,50 @@ await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
 await db.exec(`delete from notification_state`);
+
+console.log("\nA reply and an @mention in a discussion (h, i — 0595)");
+let cmtN = 0;
+const CM = (n) => `30000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const comment = (who, target, text, parent = null, moderation = null) => {
+  const id = CM(++cmtN);
+  return pushes(`insert into comments (id, target_id, user_id, text, parent_id${moderation ? ", moderation" : ""}) values ($1, $2, $3, $4, $5${moderation ? ", $6" : ""})`,
+    moderation ? [id, target, who, text, parent, moderation] : [id, target, who, text, parent]).then((g) => Object.assign(g, { id }));
+};
+g = await comment(E, R, "Is the bergschrund still passable?");
+const Q = g.id;
+ok(g[O] === 0 && g[E] === 0 && g[F] === 0, "a top-level comment nobody is named in pushes nobody");
+g = await comment(F, R, "Went **Saturday** — left side, see [the topo](https://example.test/t). Easy.", Q);
+ok(g[E] === 1 && g[F] === 0, "a reply pushes the author of the comment answered, never the replier");
+ok(g.last[E] && g.last[E].title === "@casey replied to you" && g.last[E].url === `?push=comment&id=${g.id}` && g.last[E].tag === `comment-${R}`, "titled '<who> replied to you', opens that comment, one tag per thread");
+ok(g.last[E] && g.last[E].body.startsWith("On Liberty Ridge: Went Saturday — left side, see the topo.") && !/[*\[\]]/.test(g.last[E].body), "the body names the climb and quotes the words without the format bar's marks");
+g = await comment(E, R, "thanks, following up", Q);
+ok(g[E] === 0, "replying in your own thread does not push you");
+g = await comment(O, R + "__planner", "@casey. and @averyx — who has a rope?");
+ok(g[F] === 1 && g.last[F].title === "@owen mentioned you" && g.last[F].body.startsWith("On Liberty Ridge: "), "an @mention pushes the climber named (a trailing full stop is not part of the handle; an old per-tab thread is the climb's)");
+ok(g[E] === 0, "an @mention of a longer handle is not a mention of 'avery'");
+g = await comment(F, R, "@avery yes, it goes", Q);
+ok(g[E] === 1, "a reply that also @names its author pushes them once, not twice");
+await db.exec(`insert into notification_state (user_id, prefs) values ('${E}', '{"discussion": false}')`);
+g = await comment(F, R, "one more thing", Q);
+ok(g[E] === 0, "Discussion off: no reply push");
+g = await dm(F, E);
+ok(g[E] === 1, "...and only that switch: a message still pushes");
+await db.exec(`delete from notification_state`);
+await db.exec(`insert into blocked_users (blocker, blocked) values ('${E}', '${F}')`);
+g = await comment(F, R, "are you ignoring me", Q);
+ok(g[E] === 0, "a reply from a climber you blocked pushes nothing");
+await db.exec(`delete from blocked_users`);
+await db.exec("set app.moderation_bypass = 'on'");
+g = await comment(F, R, "held reply", Q, "held");
+await db.exec("set app.moderation_bypass = 'off'");
+ok(g[E] === 0, "a HELD comment pushes nothing");
+const GP = "40000000-0000-4000-8000-000000000001";
+await db.exec(`insert into group_posts (id, group_id, author, body) values ('${GP}', '${G}', '${O}', 'Meetup Saturday?')`);
+g = await comment(O, "gp_" + GP, "@avery @casey are you in?");
+ok(g[E] === 0 && g[F] === 0, "a group post's thread does not reach climbers who are not active members (invited, pending)");
+await db.exec(`update group_members set status = 'active' where group_id = '${G}' and user_id = '${F}'`);
+g = await comment(O, "gp_" + GP, "@casey you in?");
+ok(g[F] === 1 && g.last[F].body.startsWith("On Cascade Alpine Club: "), "...an active member is reached, and the body names the group");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);
