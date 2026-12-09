@@ -200,5 +200,16 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
+// 10. 0596: a route the climber logged openly AND privately comes back as ONE key, its points on the private log
+//     and 0 on the open one. The sheet counts it once, inside the private line, and does NOT list the open log under
+//     "Not counted here" (it did count: privately).
+{
+  const L = (id, name, hidden, sp, key) => ({ log_id: id, hidden, route_id: hidden ? null : "r" + id, route_name: hidden ? null : name, grade: hidden ? null : "5.10a", area_name: hidden ? null : "Probe Crag", date_climbed: hidden ? null : "2026-11-20", tick_type: hidden ? null : "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: key, day_key: id, peak_key: null });
+  const rowsM = [L("m1", "Mixed Arete", false, 0, "K1"), L("m2", null, true, 43, "K1"), L("m3", "Open Slab", false, 36.35, "r3")];
+  let h; try { h = text(renderSheet({ userId: "u2", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "Send points", total: "79", fmt: "79 pts" }, [[["rank_breakdown", "u2", null, ""], rowsM]])); }
+  catch (e) { fail("the mixed sheet threw: " + e.message.split("\n")[0]); h = ""; }
+  /1 more climb they keep private/.test(h) && /Open Slab/.test(h) ? ok("a route logged openly and privately counts once, inside the private line") : fail("the mixed route is not counted once inside the private line");
+  !/Mixed Arete/.test(h) ? ok("its open log is not listed (not as a scored line, not under Not counted here)") : fail("the mixed route's open log is listed on the sheet");
+}
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
 process.exit(failures ? 1 : 0);

@@ -8,6 +8,8 @@ import { BTN_LINK, BTN } from "../../lib/buttonStyles.js";
 import type { ComponentType } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import type { PartnerRow, RealClimberRowProps } from "./RealClimberRow.tsx";
+import PlaceFind from "./PlaceFind.tsx";
+import type { PlaceFindKit } from "./PlaceFind.tsx";
 
 export interface PartnersHereCardArea { id: string; name: string; area_type?: string | null; disciplines?: string[] | null }
 export interface PartnersHereCardListing { areaId?: string; [column: string]: unknown }
@@ -29,16 +31,20 @@ export interface PartnersHereCardProps {
   /** Opens Groups Discover listing the groups near this area (0396). */
   onGroupsHere?: (area: PartnersHereCardArea) => void;
   openCrewCountAt?: (areaId: string) => number;
+  /** Crews › Find's search, minus the place (App's findKit); signed in only. With it the card draws that search set to this area in place of its three rows, See all and the crew buttons. */
+  findKit?: PlaceFindKit | null;
 }
 
 const CRAG_FAMILY = ["trad", "sport", "toprope", "aid", "bouldering"];
-export default function PartnersHereCard({ area, C, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, PartnerRow, notify, onStartCrew, onCrewsHere, onGroupsHere, openCrewCountAt }: PartnersHereCardProps) {
+export default function PartnersHereCard({ area, C, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, PartnerRow, notify, onStartCrew, onCrewsHere, onGroupsHere, openCrewCountAt, findKit }: PartnersHereCardProps) {
   // CREWS HERE (0302): a crag session is a crew bound to this area. Start one from the page you are on, or
   // see the open ones in Join a crew → By Area, preset to this area.
   const crewN = openCrewCountAt ? openCrewCountAt(area.id) : 0;
   const on = !!uid;
+  /* CREWS › FIND, SET TO THIS AREA (owner 2026-12-02, PR 3 of the Crews redesign): signed in, the card keeps List me here on top and then draws the Crews tab's own search locked here -- open crews, climbers (the first five), Start a crew here -- with See more in Crews for the rest. */
+  const _pf = on && !!findKit;
   const countQ = usePartnerAreaCount(area.id, on);
-  const rowsQ = usePartnersInArea(area.id, null, null, on, 3);
+  const rowsQ = usePartnersInArea(area.id, null, null, on && !_pf, 3);
   const [busy, setBusy] = useState(false);
   // OPTIMISTIC: the tap flips the button and the count at once; `optListed` holds the guess until the
   // refetched listings agree (the effect drops it then), and a failed write drops it straight away.
@@ -94,8 +100,8 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
           {onViewProfile ? <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span> : null}
         </div>
       ) : null}
-      {on && rows.length && PartnerRow ? <div style={{ marginTop: 6 }}>{rows.map((p: PartnerRow) => <PartnerRow key={p.id} p={p} listing={lstQ.data ? (lstQ.data as Record<string, RealClimberRowProps["listing"]>)[p.id] : undefined} objIds={objQ.data ? (objQ.data as Record<string, string[]>)[p.id] || [] : undefined} objErr={objQ.isError} onOpen={onViewProfile} />)}</div> : null}
-      {on && (count > 0 || rows.length) ? <button onClick={openAll} style={{ ...BTN_LINK(C), padding: "8px 0 0", fontSize: 12.5 }}>{"See all at " + area.name + " →"}</button> : null}
+      {!_pf && on && rows.length && PartnerRow ? <div style={{ marginTop: 6 }}>{rows.map((p: PartnerRow) => <PartnerRow key={p.id} p={p} listing={lstQ.data ? (lstQ.data as Record<string, RealClimberRowProps["listing"]>)[p.id] : undefined} objIds={objQ.data ? (objQ.data as Record<string, string[]>)[p.id] || [] : undefined} objErr={objQ.isError} onOpen={onViewProfile} />)}</div> : null}
+      {!_pf && on && (count > 0 || rows.length) ? <button onClick={openAll} style={{ ...BTN_LINK(C), padding: "6px 0 0", fontSize: 12.5 }}>{"See all at " + area.name + " →"}</button> : null}
       {/* ACTIONS (owner 2026-11-23): List me here is a full-width button on its own line, ABOVE Start a crew here / Crews here. */}
       {on || onStartCrew || onCrewsHere ? <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid " + C.border }}>
       {on ? <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : "#fff", fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button> : null}
@@ -118,11 +124,12 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
           <span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span>
         </button>
       ) : null}
-      {onStartCrew || onCrewsHere ? <div style={{ display: "flex", gap: 8, marginTop: on ? 8 : 0 }}>
+      {!_pf && (onStartCrew || onCrewsHere) ? <div style={{ display: "flex", gap: 8, marginTop: on ? 8 : 0 }}>
         {onStartCrew ? <button onClick={() => onStartCrew(area)} style={{ ...BTN, flex: 1, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid }}>Start a crew here</button> : null}
         {onCrewsHere ? <button onClick={() => onCrewsHere(area)} style={{ ...BTN, flex: 1, border: "1px solid " + C.border, background: C.surface, color: C.textSub }}>{"Crews here" + (crewN ? " · " + crewN : "")}</button> : null}
       </div> : null}
       </div> : null}
+      {_pf && findKit ? <div style={{ marginTop: 12 }}><PlaceFind kit={findKit} place={{ mode: "area", area: { id: area.id, name: area.name, areaType: area.area_type || null }, limit: 5 }} onStartHere={onStartCrew ? () => onStartCrew(area) : null} onSeeMore={onFindPartnersInArea ? openAll : null} /></div> : null}
       {/* GROUPS NEAR HERE (0396): a climber looking at a crag they are travelling to can find the local groups from it. */}
       {onGroupsHere ? <button onClick={() => onGroupsHere(area)} style={{ ...BTN_LINK(C), padding: "12px 0 0", fontSize: 12.5 }}>{"Climbing groups near " + area.name + " →"}</button> : null}
     </div>
