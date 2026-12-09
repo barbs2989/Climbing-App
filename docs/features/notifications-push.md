@@ -88,9 +88,15 @@ this sends the same alerts to the phone for climbers whose app is closed.
   pushed that claims a place is clear.
 - **Safe before push is live:** every 0592 function is plpgsql (names resolve at run time) and the scan returns at once without the
   push tables, so 0592 applies on a database where 0562 is not live; creating `pg_cron` and the schedule cannot abort the migration.
-- **Going live** rides on push's own go-live (0562 applied, `send-push` deployed, `{ "kind": "setup" }`, `push_hook_url`): nothing
-  extra. After the deploy, confirm the schedule exists: `select jobname, schedule from cron.job where jobname = 'push-fire-scan';` and,
-  an hour later, `select status, return_message from cron.job_run_details order by start_time desc limit 3;`.
+- **LIVE on production since 2026-12-09** (owner: "turn on phone notifications"), for the allow-list like every other push.
+  Push itself went live that morning (0562 applied by hand and recorded, `send-push` deployed; PR #4245's delivery probe, 16 of 16).
+  Then `send-push` was REDEPLOYED from main with the fire scan (the first deploy predated it; check that `supabase/functions/_shared/fireData.js` and
+  `supabase/functions/_shared/fireScan.js` are in its assets after any redeploy), 0592 was applied by hand and recorded, and `pg_cron` holds
+  `push-fire-scan` at `17 * * * *`, active. Verified the same day: an unsigned `push` or `fire-scan` call is refused (401), and a
+  signed `fire-scan` call made from the database (the signature computed in SQL, the secret never leaving it) came back 200 with
+  `{"ok":true,"climbers":0,...}` (no device was subscribed then, so nothing to read or send).
+  To check it later: `select jobname, schedule, active from cron.job where jobname = 'push-fire-scan';` and
+  `select status, return_message, start_time from cron.job_run_details order by start_time desc limit 3;`.
 - Guard: `check:fire` runs `runFireScan` in Node with fake feeds (one read per shared place, a failed read sends nothing, no times,
   a re-issued warning keeps its id) and checks 0592's safety properties; injection-tested 4/4.
 
