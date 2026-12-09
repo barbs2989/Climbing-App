@@ -67,7 +67,12 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Since 0599 the sheet is sent ONLY the logs the viewer may read under climb_logs' own select policy; a private
   log never leaves the server. What private climbs add is the row's number (`totalNum`, passed from the ranking row) minus
   what the visible lines add up to, shown as one line: "Climbs they keep private add the rest" with a value on Send points,
-  Onsight and Vert, "N more days / climbs they keep private" on the count boards. Modelled on 8a.nu's
+  Onsight and Vert, "N more days / climbs they keep private" on the count boards. Opening the sheet re-reads BOTH the board
+  and the sheet's climbs; the title, Total and private line come from the board row as re-read (the tap's values are only a
+  fallback), and no private line is drawn until both reads have landed after the sheet opened -- not while either runs, not
+  if either failed, not if the climber has left the board. Whether a remainder exists is judged as the board rounds (one
+  round per key; Onsight on All rounds rock and bouldering apart), and a points remainder shows to a tenth so the column adds
+  up to the Total. On your own sheet the line says "you". Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
@@ -178,6 +183,13 @@ CSP refuses an injected script);
 - The per-board VALUE mapping (`scored`'s CASE against each `B[...].val`) is not compared, only the board ids;
   the browser probes and the live 8 = 8 check cover the values.
 - Grade conversions between systems are approximate by nature (theCrag and 8a.nu publish their own tables).
+- **Onsight: an open Onsight tick can score nothing on the sheet** when an EARLIER private log of the same route exists,
+  because an onsight counts only as your first log on a climb (`nth_on_route` over all your logs, the board's own rule).
+  That tells a viewer an earlier log of that climb exists. Left as is on purpose (review of #4282): the board's NUMBER
+  already reflects it, so the sheet reveals nothing the board and the climber's open logs did not.
+- **0599 left dead branches** in `rank_breakdown()`: since `where c.visible`, the salted-key and masking `case` arms and
+  the `hidden` column (always false) cannot run. Harmless; remove them the next time the function is rewritten, and do NOT
+  relax the WHERE to bring hidden rows back -- 0596 and 0597 showed every hidden row can be tied to an open one.
 - **FIXED in 0599 — "How N points add up" over-counted for a climber who keeps SOME logs private** (found by the
   2026-12-09 probe review; there since `rank_breakdown` shipped in 0357, which salted hidden route and day keys per call). A hidden log's route and day keys are salted once per call, so it never
   grouped with a visible log of the same route or day: a route logged both openly and privately was listed twice (its own
