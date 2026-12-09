@@ -28,7 +28,7 @@ const fT = (t) => { if (!t) return ""; const s = String(t); if (s.indexOf(":") <
 const rel = (d) => { const n = daysUntil(d); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"; };
 const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 10, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 };
 
-function Pill({ color, bg, children }) {
+function StatusPill({ color, bg, children }) {
   return <span style={{ marginLeft: "auto", flexShrink: 0, fontSize: 11.5, fontWeight: 700, color, background: bg, padding: "1px 8px", borderRadius: 20 }}>{children}</span>;
 }
 
@@ -57,7 +57,7 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
       const who = ["You"].concat((c.members || []).filter((m) => m.status === "confirmed" && m.climberId !== 0).map((m) => nm(m.climberId)).filter(Boolean));
       return <div key={x.key} style={{ background: C.card, ...glowCard(C.green, C.card), borderRadius: 12, marginBottom: 10, display: "flex", alignItems: "center", gap: 8, padding: "4px 10px 4px 0", flexWrap: "wrap" }}>
         <div {...clickable(() => onOpenCrew(c))} style={{ cursor: "pointer", padding: "8px 4px 8px 14px", flex: "1 1 220px", minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm /><Pill color={C.green} bg={C.greenBg}>{x.locked ? "Locked in" : "Day agreed"}</Pill></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm /><StatusPill color={C.green} bg={C.greenBg}>{x.locked ? "Locked in" : "Day agreed"}</StatusPill></div>
           <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{c.meetTime ? <span>{fT(c.meetTime)}</span> : null}{c.meetPlace ? <span><Lbl s={"📍 " + c.meetPlace} /></span> : null}<span>{who.join(", ")}</span></div>
         </div>
         <button onClick={() => downloadIcs({ title: "Climb " + r.name, date: x.date, location: r.name, description: (c.meetPlace ? "Meet at " + c.meetPlace + (c.meetTime ? " at " + fT(c.meetTime) : "") + ". " : "") + "Your ClimbMatch crew day.", uid: "crew-" + c.id + "-" + x.date })} aria-label={"Add " + r.name + " on " + fD(x.date) + " to your calendar"} style={addBtn}><ActionIcon name="download" size={14} color={C.text} />Add to calendar</button>
@@ -66,7 +66,7 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
     if (x.kind === "tentative") {
       const c = x.crew, r = x.route;
       return <div key={x.key} {...clickable(() => onOpenCrew(c))} style={{ background: C.bg, border: "1px dashed " + C.borderHi, borderRadius: 12, marginBottom: 10, padding: "10px 14px", cursor: "pointer" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm />{x.waitingOnMe ? <Pill color={C.amber} bg={C.amberBg}>Pick a day</Pill> : <Pill color={C.textMuted} bg={C.surface}>Not settled</Pill>}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm />{x.waitingOnMe ? <StatusPill color={C.amber} bg={C.amberBg}>Pick a day</StatusPill> : <StatusPill color={C.textMuted} bg={C.surface}>Not settled</StatusPill>}</div>
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{(x.also || []).length ? <span>{"Proposed · or " + x.also.map(fShort).join(", ")}</span> : <span>Proposed</span>}<span>{x.confirmedN + "/" + x.rosterN + " confirmed"}</span></div>
       </div>;
     }
