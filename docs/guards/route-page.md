@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
   bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
-  source for the wiring. In the build. 34 cases.
+  source for the wiring. In the build. 46 cases.
   - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
     nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
     (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
@@ -604,7 +604,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
     draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
     (`createClimbLog` sends no `created_at`).
-  - **INJECTION-TESTED (2026-12-09), final rule:** letting route text decide again (excluding `official`)
+  - **ALSO HELD (audit of #4344):** a recent hazard TAG no category covers ("Snow/ice on route") is announced, built
+    by the same `uncategorisedRecentHazards` the HAZARDS list uses; the banner counts RECENT reports and says
+    "A climber" for one reporter (`recentReportCount`, `recentReporterCount`); the Overview card's recent line is the
+    banner's list; `isRecent` counts whole LOCAL days (a report exactly RECENT_DAYS old is recent). Sabotage: each of
+    the three put back fails 1.
+- **INJECTION-TESTED (2026-12-09), final rule:** letting route text decide again (excluding `official`)
     fails 4 cases; announcing two OLD reports fails 1; a vote read in Safety's count fails 1; `activity`
     instead of `condActivity` fails 1. Earlier rules this replaced, for the record: letting votes hide a hazard again failed 2 cases; counting watch-out
     prose as "in the route info" failed 1; the first "plays it down" rule (a whole-entry veto on
