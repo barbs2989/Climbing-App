@@ -32,6 +32,7 @@
 // USAGE (local, once):
 //   node scripts/oneoff/create-ci-test-accounts.mjs            # create/repair, print secrets
 //   node scripts/oneoff/create-ci-test-accounts.mjs --dry-run  # say what it would do
+//   node scripts/oneoff/create-ci-test-accounts.mjs --partner-only  # only the third profile (see PARTNER)
 //
 // Idempotent: re-running repairs drift (a missing profile flag, a lost crew member) rather
 // than making a second pair. Passwords are generated once and printed ONLY on creation — if
@@ -42,13 +43,24 @@ import { randomBytes } from "node:crypto";
 
 const DRY = process.argv.includes("--dry-run");
 const RESET = process.argv.includes("--reset-password");
+// --partner-only: create or repair ONLY the third profile and write nothing to the other two. The
+// profile write below sets location "CI" on every account it touches, and the two original accounts
+// have since been given the profile of a climber who has onboarded (durable-fixture.mjs: Bellingham,
+// disciplines, a grade). Re-running the whole script to add the partner would have undone that.
+const PARTNER_ONLY = process.argv.includes("--partner-only");
+if (PARTNER_ONLY && RESET) { console.error("--partner-only and --reset-password do not combine: the partner never signs in, so it has no password to hand out."); process.exit(1); }
 const SERVICE = requireServiceKey();
 
 // Stable, self-describing, and obviously not a person. If either of these ever shows up in a
 // product surface, the discoverable=false contract has broken and that is worth noticing.
 const OWNER = "climbmatch-ci-owner@ci.invalid";
 const MATE = "climbmatch-ci-mate@ci.invalid";
-const NAMES = { [OWNER]: "CI Fixture Owner", [MATE]: "CI Fixture Mate" };
+// A THIRD profile, added 2026-12-09: the climber the owner's log names as its partner, who is NOT
+// its friend. Friends' "PEOPLE YOU'VE CLIMBED WITH" lists exactly that and nothing else draws it.
+// It never signs in: its password is generated, never printed and never stored, and CI gets no
+// secret for it. scripts/lib/durable-fixture.mjs finds it by its username.
+const PARTNER = "climbmatch-ci-partner@ci.invalid";
+const NAMES = { [OWNER]: "CI Fixture Owner", [MATE]: "CI Fixture Mate", [PARTNER]: "CI Fixture Partner" };
 const ROUTE_ID = "wa_mount_baker_north_ridge"; // what ui-fixture.mjs pins; see check-signed-in.
 
 const admin = (path, init = {}) => fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
@@ -95,17 +107,20 @@ async function ensureUser(email) {
 async function run() {
   say(`${DRY ? "[dry-run] " : ""}target ${SUPABASE_URL}`);
 
-  const owner = await ensureUser(OWNER);
-  const mate = await ensureUser(MATE);
-  say(`  owner ${OWNER} ${owner.created ? "CREATED" : "exists"} (${owner.user.id})`);
-  say(`  mate  ${MATE} ${mate.created ? "CREATED" : "exists"} (${mate.user.id})`);
+  const owner = PARTNER_ONLY ? null : await ensureUser(OWNER);
+  const mate = PARTNER_ONLY ? null : await ensureUser(MATE);
+  if (owner) say(`  owner ${OWNER} ${owner.created ? "CREATED" : "exists"} (${owner.user.id})`);
+  if (mate) say(`  mate  ${MATE} ${mate.created ? "CREATED" : "exists"} (${mate.user.id})`);
+  const partner = await ensureUser(PARTNER);
+  say(`  past partner ${PARTNER} ${partner.created ? "CREATED" : "exists"} (${partner.user.id}) — never signs in`);
   if (DRY) { say("\n[dry-run] stopping before any profile or fixture write."); return; }
 
   // discoverable:false is the safety contract, so it is written explicitly rather than left
   // to a column default that could change. show_on_ranks:false is the other half (2026-11-23): with
   // it on, the owner account sat at #2 of the real Send points board for every climber. Off keeps
   // both accounts out of Ranks and off every TOP CONTRIBUTORS card (0486); each still sees its own row.
-  for (const u of [owner, mate]) {
+  const touched = PARTNER_ONLY ? [partner] : [owner, mate, partner];
+  for (const u of touched) {
     const { status, body } = await rest(`profiles?on_conflict=id`, {
       method: "POST",
       body: JSON.stringify({
@@ -119,13 +134,14 @@ async function run() {
 
   // Verify the safety contract by READING IT BACK. A 200 on the write is not evidence the
   // flag landed, and this is the one property that keeps a permanent account acceptable.
-  const ids = [owner.user.id, mate.user.id];
+  const ids = touched.map((u) => u.user.id);
   const { body: check } = await rest(`profiles?id=in.(${ids.join(",")})&select=id,name,discoverable,show_on_ranks`);
   const bad = (check || []).filter((p) => p.discoverable !== false || p.show_on_ranks !== false);
-  if ((check || []).length !== 2 || bad.length) {
-    throw new Error(`SAFETY CHECK FAILED — expected 2 profiles with discoverable=false and show_on_ranks=false, read back ${JSON.stringify(check)}. These accounts could appear in partner browse or on the leaderboards; fix before using them.`);
+  if ((check || []).length !== ids.length || bad.length) {
+    throw new Error(`SAFETY CHECK FAILED — expected ${ids.length} profile(s) with discoverable=false and show_on_ranks=false, read back ${JSON.stringify(check)}. These accounts could appear in partner browse or on the leaderboards; fix before using them.`);
   }
-  say("  verified: both profiles read back discoverable=false, show_on_ranks=false");
+  say(`  verified: ${ids.length} profile(s) read back discoverable=false, show_on_ranks=false`);
+  if (PARTNER_ONLY) { say("\n--partner-only: the owner and mate were not read or written, and there is no secret to add."); return; }
 
   say("\nAdd these to GitHub Actions secrets (Settings > Secrets > Actions):");
   say(`  CI_TEST_OWNER_EMAIL     ${OWNER}`);

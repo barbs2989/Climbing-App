@@ -39,10 +39,13 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. A push is not shown while a
   ClimbMatch window is visible on Chrome, Edge or Firefox (`public/sw.js`); Safari on an iPhone always shows it, because
   WebKit revokes the subscription of a site whose pushes show nothing.
-- **Allow-list first** (decision 8): only the admin account and the four example accounts (`@climbmatch-manual.invalid`)
-  can turn it on or be pushed (`push_allowed`). Everyone else sees nothing about it. To open it to all signed-in
-  climbers, once the owner says go:
-  `insert into app_settings (key, value) values ('push_open', 'true') on conflict (key) do update set value = 'true';`
+- **Open to every signed-in climber since 2026-12-09** (decision 8, the rollout). It started on an allow-list (the
+  admin account and the four `@climbmatch-manual.invalid` example accounts, `push_allowed`) and was opened by
+  `app_settings.push_open = 'true'` once `check:push-rules` and `scripts/oneoff/probe-push-delivery.mjs` (16 of 16
+  against production) had passed. Deleting that row, or setting it to anything else, puts it back on the allow-list:
+  everyone else then sees nothing about it, and their devices stop being pushed.
+- **A redeploy of `send-push` must come from a checkout at `main`.** It carries the core delivery and the fire scan
+  (0592) together: deploying an older checkout silently drops whichever half it predates.
 - **Signing out** removes this device (`forgetThisDevice` in `lib/push.js`, called from `signOut`), so a shared phone
   stops getting the last climber's pushes.
 
@@ -73,7 +76,7 @@ days, not a feed anything reads back.
 The one push with no row behind it. The bell shows fire trouble at a saved objective (`_fireNotifs`, docs/features/logbook-crews-home.md);
 this sends the same alerts to the phone for climbers whose app is closed.
 - **What:** an uncontained fire whose likely edge is within 10 mi of an objective, or a Red Flag WARNING in effect over it:
-  exactly the bell's rule, `fireAlertsFor`, because both run `supabase/functions/_shared/fireData.js` (`lib/fire.js` re-exports
+  exactly the bell's rule, `fireAlertsFor` (listed, red AND current: a fire found in the last 14 days or still reporting containment, so a record never closed out does not buzz a phone), because both run `supabase/functions/_shared/fireData.js` (`lib/fire.js` re-exports
   it and keeps only the React hooks). Category *objectives*: the same switch mutes the bell row and the push. The phone reads
   *<objective name>* / *Red Flag Warning over it (and N more of your objectives). …* or *Active fire near it: Pine Fire, 10% contained,
   6 mi (10 km) from where it started.* No times (the server knows neither time zone nor date setting), both units; it opens the route.
