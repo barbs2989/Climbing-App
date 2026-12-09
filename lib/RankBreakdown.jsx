@@ -1,14 +1,16 @@
 // "How N points add up" (0357): the climbs behind one climber's number on one Ranks board.
 //
 // Opened from the value column of a ranking row. Reads rank_breakdown(), which since 0599 returns ONLY the logs the
-// viewer may read, each scored by leaderboard()'s own SQL rules. A private log never reaches this file: what private
-// climbs add is the row's number (totalNum, re-read from the board as the sheet opens) minus what these lines add up
-// to, shown as one line and never named. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
+// viewer may read, each scored by leaderboard()'s own SQL rules, and since 0601 one summary row holding every board's
+// number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
+// add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
 import { useRankBreakdown } from "./db";
+import { supabase } from "./supabase";
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 
@@ -28,7 +30,7 @@ const HOW = {
 };
 
 // One line per scoring item for this board: {key, r | day, val}. Since 0599 every row is one the viewer may read;
-// private logs never reach the client, and what they add is the board's number minus these lines (below).
+// private logs never reach the client, and what they add comes from the summary row (0601, below).
 function itemsFor(board, rows) {
   const sent = rows.filter((r) => r.sent);
   const bestPer = (list, score) => { const m = new Map(); list.forEach((r) => { const o = m.get(r.route_key); if (!o || score(r) > score(o)) m.set(r.route_key, r); }); return [...m.values()]; };
@@ -48,12 +50,19 @@ function itemsFor(board, rows) {
 
 export default function RankBreakdown({ target, onClose }) {
   const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version });
+  /* The server's number for this board and type, once this opening's read has landed; when it differs from the number
+     the board showed at the tap, the board is asked to re-read so the row behind the sheet catches up. */
+  const fresh = !supabase || (!!q.isFetchedAfterMount && !q.isFetching); // no database (a render probe): nothing to re-read
+  const sumNow = fresh && q.data ? q.data.find((r) => r.hidden && r.summary) : null;
+  const serverTotal = sumNow && target && sumNow.summary[target.disc] && sumNow.summary[target.disc][target.board] ? Number(sumNow.summary[target.disc][target.board].total) : null;
+  const tapped = target ? target.totalNum : null, onNewer = target ? target.onNewer : null;
+  useEffect(() => { if (serverTotal != null && typeof tapped === "number" && Math.round(serverTotal) !== Math.round(tapped) && onNewer) onNewer(); }, [serverTotal, tapped, onNewer]);
   if (!target) return null;
   const { board, disc, name, isMe, label, total, fmt, suffix } = target;
   /* 0601: the server sends, with the lines, ONE summary row (hidden) holding every board's number and what the visible
      lines add, from the same snapshot with exact numerics. The Total, the title and the private line all come from it,
      so the sheet adds up whatever the board on screen last read; a private log itself is never sent (0599). */
-  const data = q.data || [];
+  const data = fresh ? (q.data || []) : [];
   const sumRow = data.find((r) => r.hidden && r.summary);
   const S = sumRow && sumRow.summary && sumRow.summary[disc] ? sumRow.summary[disc][board] : null;
   const rows = data.filter((r) => !r.hidden && (disc === "all" || keysOf(r.disc).includes(disc)));
@@ -67,7 +76,7 @@ export default function RankBreakdown({ target, onClose }) {
   const privAdd = S && S.priv ? Number(S.total) - Number(S.vis) : 0;
   const showPriv = countBoard ? privAdd >= 1 : privAdd >= 0.05;
   const totalNum = S ? Number(S.total) : null;
-  const totalText = totalNum == null ? total : board === "vert" ? uElev(totalNum) : totalNum.toLocaleString();
+  const totalText = totalNum == null ? total : board === "vert" ? uElev(totalNum) : countBoard ? String(totalNum) : totalNum.toLocaleString();
   const totalFmt = totalNum == null ? fmt : totalText + (suffix ? " " + suffix : "");
 
   const title = "How " + (isMe ? "you got " : name + " got ") + totalText + " " + label.toLowerCase();
@@ -92,7 +101,7 @@ export default function RankBreakdown({ target, onClose }) {
       <div style={{ padding: "12px 16px 16px" }}>
         {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 6 }}>{HOW[board]}</div> : null}
         {q.isError ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number. Try again in a moment.</div>
-          : q.isPending ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
+          : (q.isPending || !fresh) ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
           : !items.length && !unscored.length && !showPriv ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
             {items.map(line)}
