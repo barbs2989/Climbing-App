@@ -519,13 +519,19 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
   const F = await import(pathToFileURL(path.join(ROOT, DATA)).href);
   const now = Date.parse("2026-08-10T18:00:00Z"), H = 3600e3;
   const place = { key: "47.5,-121.0", lat: 47.5, lng: -121.0, routes: [{ id: "r1", name: "A Route" }] };
-  const fire = (id, originMi, acres, contained) => ({ id, name: id, originMi, acres, contained });
+  // `daysAgo` is when the fire was discovered (default yesterday). An ALERT needs a CURRENT fire (fireIsCurrent):
+  // discovered in the last FIRE_ALERT_FRESH_DAYS, or still reporting containment under 100%.
+  const fire = (id, originMi, acres, contained, daysAgo = 1) => ({ id, name: id, originMi, acres, contained, discovered: now - daysAgo * 24 * H });
   const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn });
   const kinds = r => F.fireAlertsFor([{ place, ...r }], now).map(a => a.kind).sort().join(",");
   const acases = [
     [{ fires: [fire("near", 3, null, null)], zones: [] }, "fire", "an uncontained new fire 3 mi off"],
     [{ fires: [fire("far", 20, 5000, 20)], zones: [] }, "", "a fire the panel LISTS but does not paint red (5,000 acres, 20 mi)"],
     [{ fires: [fire("done", 4, 3000, 100)], zones: [] }, "", "a contained fire 4 mi off"],
+    [{ fires: [fire("stale", 2, 0.3, null, 19)], zones: [] }, "", "a fire found 19 days ago that reports NO containment (a record never closed out)"],
+    [{ fires: [fire("old-but-worked", 3, 5000, 20, 60)], zones: [] }, "fire", "a 60-day-old fire whose crews still report 20% contained"],
+    [{ fires: [fire("no-date", 3, 50, null, NaN)], zones: [] }, "", "an unreported fire with no discovery date"],
+    [{ fires: [fire("unlisted", 7, null, null, 1)], zones: [] }, "", "a fresh fire of unknown size 7 mi off — red by distance, but the panel does not LIST it (5 mi reach)"],
     [{ fires: [], zones: [zone("warning", -1, 6)] }, "rfw", "a Red Flag Warning in effect now"],
     [{ fires: [], zones: [zone("warning", 10, 20)] }, "", "a Red Flag Warning issued for later"],
     [{ fires: [], zones: [zone("watch", -1, 6)] }, "", "a Fire Weather Watch in effect"],
@@ -570,7 +576,7 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
     { user_id: "u2", route_id: "d", route_name: "Nowhere", lat: null, lng: null },
   ];
   const reads = [], sent = [];
-  const fetchFires = async (lat) => { reads.push("fires@" + lat); if (lat < 45) throw new Error("feed down"); return { fires: [{ id: "F1", name: "Pine Fire", originMi: 3, acres: null, contained: null }] }; };
+  const fetchFires = async (lat) => { reads.push("fires@" + lat); if (lat < 45) throw new Error("feed down"); return { fires: [{ id: "F1", name: "Pine Fire", originMi: 3, acres: null, contained: null, discovered: now - H }] }; };
   const fetchWx = async (lat) => { reads.push("wx@" + lat); return { zones: lat < 45 ? [] : [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "u" }] }; };
   const send = async (u, id, m) => { sent.push({ u, id, m }); return true; };
   const r = await S.runFireScan({ targets, fetchFires, fetchWx, send, now });

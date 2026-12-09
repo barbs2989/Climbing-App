@@ -418,10 +418,29 @@ export function firePlaces(objectives) {
 
 // The rule, pure, so check:fire can run it on fixtures. results: [{ place, fires, zones }],
 // where a null `fires` / `zones` is a read that has not answered (or failed): no alert from it.
+// An ALERT also needs the fire to be CURRENT (2026-12-09, found testing the push against live feeds):
+// the federal "current incidents" layer keeps fires that were never closed out, and on that day all
+// 109 of its uncontained fires had NO containment figure, 75 of them discovered more than two weeks
+// earlier (51 over 60 days: July fires in the Sierra, a 0.3-acre Wisconsin fire from 19 days before).
+// The route panel still lists them, with their age ("burning 137 days"), because an unreported fire
+// must not be flattered there; but a bell row or a phone buzz claims "this is happening now", so it
+// waits for a fire discovered in the last FIRE_ALERT_FRESH_DAYS, or one whose crews still report a
+// containment figure under 100%.
+// And it must be a fire the panel LISTS (fireMatters) as well as paints red (fireIsClose): the panel
+// tests red only among listed fires, and the first alert rule skipped that, so on the same live run
+// three of five alerts were for LA County fires of unknown size 5.7-9.5 mi off, which the route page
+// does not show at all.
+export const FIRE_ALERT_FRESH_DAYS = 14;
+export function fireIsCurrent(f, now = Date.now()) {
+  if (f && f.contained != null && f.contained < 100) return true;
+  const d = f && f.discovered != null ? (typeof f.discovered === "number" ? f.discovered : Date.parse(f.discovered)) : NaN;
+  return Number.isFinite(d) && now - d <= FIRE_ALERT_FRESH_DAYS * 86400000;
+}
+
 export function fireAlertsFor(results, now = Date.now()) {
   const out = [];
   for (const r of results || []) {
-    for (const f of (r.fires || []).filter(fireIsClose)) out.push({ kind: "fire", id: "fire_" + f.id + "_" + r.place.key, place: r.place, fire: f });
+    for (const f of (r.fires || []).filter(f => fireMatters(f) && fireIsClose(f) && fireIsCurrent(f, now))) out.push({ kind: "fire", id: "fire_" + f.id + "_" + r.place.key, place: r.place, fire: f });
     const warnings = (r.zones || []).filter(z => z.kind === "warning" && zoneInEffect(z, now));
     const z = topFireZone(warnings, now);
     // The id is the PLACE and the day the warning began, not the product's URL: the weather
