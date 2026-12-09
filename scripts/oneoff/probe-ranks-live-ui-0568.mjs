@@ -63,11 +63,17 @@ try {
   const scored = head.match(/(Partner confirmed|GPS recorded) · /g) || [];
   const unbackedAbove = head.match(/(Photo only|Self-logged) · /g) || [];
   ok(scored.length > 0 && unbackedAbove.length === 0, `3: above the Total, ${scored.length} Partner confirmed / GPS recorded line(s) and ${unbackedAbove.length} Photo only / Self-logged`);
-  const lineVals = (head.match(/([\d,]+(?:\.\d+)?) pts/g) || []).map((m) => Number(m.replace(/[^\d.]/g, "")));
-  const lineSum = lineVals.reduce((a, b) => a + b, 0);
-  // Since 0596 a climber who keeps SOME logs private adds up too: a route logged openly and privately is one key, its
-  // points on the private line. So the sum is compared for every sheet, mixed ones included.
-  ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}${/keep private/.test(head) ? " (a private line included)" : ""}`);
+  // Since 0599 the sheet is sent only the logs this account may read, and its private line ("Climbs they keep private
+  // add the rest") is the row's number minus the visible lines -- so a sum that includes it proves nothing. Instead: the
+  // VISIBLE lines alone never exceed the row, and a private line, when there is one, is exactly the difference.
+  const privAt = head.search(/Climbs they keep private add the rest/);
+  const visHead = privAt >= 0 ? head.slice(0, privAt) : head;
+  const valsIn = (t) => (t.match(/([\d,]+(?:\.\d+)?) pts/g) || []).map((m) => Number(m.replace(/[^\d.]/g, "")));
+  const lineVals = valsIn(visHead), visSum = lineVals.reduce((a, b) => a + b, 0);
+  const tol = 0.5 + 0.05 * lineVals.length;
+  ok(rowVal > 0 && visSum <= rowVal + tol, `3: the visible lines add up to ${visSum.toFixed(1)}, no more than the row's ${rowVal}`);
+  if (privAt >= 0) { const pv = valsIn(head.slice(privAt))[0]; ok(pv != null && Math.abs(visSum + pv - rowVal) <= tol + 0.1, `3: the private line (${pv}) is the row minus the visible lines (${(rowVal - visSum).toFixed(1)})`); }
+  else ok(Math.abs(visSum - rowVal) <= tol, `3: with no private line, the visible lines make the row's number (${visSum.toFixed(1)} vs ${rowVal})`);
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
 } catch (e) {
   ok(false, "threw: " + e.message.split("\n")[0]);
