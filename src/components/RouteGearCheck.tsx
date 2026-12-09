@@ -33,13 +33,15 @@ export interface RouteGearCheckProps {
   essentials?: string[] | null;
   /** The rack shown is the discipline's standard one, not this route's own. */
   rackGeneric?: boolean;
+  /** A sport or trad route: the RACK card alone, with no stock packing list and no empty ropework prompt. */
+  rackOnly?: boolean;
   onEditRopeNote?: (() => void) | null;
 }
 
 /* Moved verbatim from RouteDetail.jsx; only the types were added.
    WALK-IN: the crag's own approach (`areas.approach`, 0247) — the walk from the trail to the base,
    written once per crag and shown on every route there. Never roads, parking, permits or closures. */
-export default function RouteGearCheck({route,activity,onSeeReports,rack,onEditRack,onEditEssentials,essentials,rackGeneric,onEditRopeNote}: RouteGearCheckProps){
+export default function RouteGearCheck({route,activity,onSeeReports,rack,onEditRack,onEditEssentials,essentials,rackGeneric,rackOnly,onEditRopeNote}: RouteGearCheckProps){
   /* Mounted only OFF CRAG_CATS (alpine, mountaineering, ice, mixed, scrambling). It used to open with a
      `bouldering` return and a `sport` branch (a computed quickdraw note plus "Rack beta"), and neither
      could run: a crag route draws CragRack instead. The sport branch was also the second of two copies
@@ -92,5 +94,10 @@ function RopeworkBox({route,onEdit}: {route: RopeworkRoute; onEdit?: (() => void
   /* No ROPEWORK card on a Class 1-3 route that crosses no glacier (lib/rack.js isNoRopeClass): no rope
      placeholder, no rope length. A glacier walk keeps it, because it is crossed as a rope team. */
   const noRope=isNoRopeClass(route);
+  /* RACK ONLY on a sport or trad route (owner, 2026-12-02): no GEAR & ESSENTIALS card and no stock kit. What the
+     route's OWN record names beyond the rack (its essentials, and the non-rack gear filed in a rack column) prints
+     at the foot of the RACK card, so nothing the route states is dropped. ROPEWORK stays only when it has a fact
+     to show: three rows quoted from the route, never an empty prompt. */
+  if(rackOnly){const own=(essentials||[]).concat(rackLeftovers(route)).concat(ownRack);const rf=ropeworkFacts(route);return <>{noRack&&!own.length?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={false} alsoBring={own} ownOnly={true}/>}{noRope||!(rf.length||rf.link||rf.simul)?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}</>;}
   return <><SL>GEAR</SL>{noRack?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={rackGeneric}/>}{noRope?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}<RouteGearEssentialsBox route={route} essentials={(essentials||[]).concat(rackLeftovers(route)).concat(ownRack)} onEdit={onEditEssentials}/></>;
 }

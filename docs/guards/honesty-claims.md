@@ -884,6 +884,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     licence credit only where one is required (Canada's CDEM, not US 3DEP). RULE 2 failed on that
     protocol key, so a string literal that is the argument of `<x>.headers.get(...)` is skipped. The
     literal count fell by exactly one (46,329 → 46,328), so nothing else left the scan.
+  - **A CSS selector is not screen text (2026-12-02).** The map kit's `LocateButton` finds the map's
+    tile credit with `box.querySelector(".leaflet-control-attribution")` so it can stand above it,
+    and RULE 2 failed on the word "attribution". A string literal that is the FIRST argument of
+    `<x>.querySelector(...)` / `<x>.querySelectorAll(...)` is skipped: it finds an element and is
+    never drawn. Only that position is skipped, so a selector built by concatenating screen words
+    would still be read.
 - **`check:preview-claims`** asserts that **no toast describes the app as a preview, a demo or a
   simulation**. Static (one read of every app source, string-aware paren balancing — no Babel), so it
   sits in `npm run build`.

@@ -162,7 +162,7 @@ const claim = (start) => new Promise((res, rej) => {
 });
 
 // The labels are `NAV[].label` verbatim, which are also the buttons' aria-labels.
-const TABS = ["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks", "Profile", "Groups"];
+const TABS = ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"];
 const ONLY = (process.env.ONLY || "").trim();
 const SUBTAB = "Logbook:Completed";
 // `isError` is FALSE while react-query is still retrying -- the property that makes an

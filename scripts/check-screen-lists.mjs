@@ -54,7 +54,7 @@ const rel = (f) => path.relative(ROOT, f).replace(/\\/g, "/");
 const PARTIAL_ON_PURPOSE = [
   {
     file: "scripts/check-anniversary.mjs", kind: "nav-id", values: "me,today,crew,logbook",
-    why: "the tabs the notifications PANEL can be opened from; Climbs and Partners host no notification surface, and Ranks none either",
+    why: "the tabs the notifications PANEL can be opened from; Climbs and Find host no notification surface, and Ranks none either",
   },
   {
     file: "scripts/check-camping-section.mjs", kind: "subtab-id", values: "overview,planner,safety,conditions",
@@ -62,7 +62,7 @@ const PARTIAL_ON_PURPOSE = [
   },
   {
     file: "scripts/check-ui.mjs", kind: "nav-label", values: "Home,Crews,Logbook,Ranks,Profile",
-    why: "the second, INTERACTIVE sweep. Climbs and Partners are walked in the full pass above; neither has a one-interaction-deep state this sweep knows how to drive",
+    why: "the second, INTERACTIVE sweep. Climbs and Find are walked in the full pass above; neither has a one-interaction-deep state this sweep knows how to drive",
   },
 ];
 

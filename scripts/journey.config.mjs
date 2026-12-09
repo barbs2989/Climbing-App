@@ -61,7 +61,7 @@ function routeOpener() {
     name: "journey-route-opener",
     enforce: "pre", // before @vitejs/plugin-react compiles the JSX away
     transform(code, id) {
-      const _rd = routeDetailTransform(code, id, "check:new-climber-journey");
+      const _rd = id.endsWith("/ClimbMatchCore.jsx") ? null : routeDetailTransform(code, id, "check:new-climber-journey"); // this config rewrites the core file itself, below
       if (_rd !== null) return _rd;
       if (!id.endsWith("/ClimbMatch.jsx")) return null;
       const n = code.split(OPENER_ANCHOR).length - 1;

@@ -14,7 +14,7 @@ export default function RouteWrongSpotButton({ route, areaName, C }) {
   if (!route || !route.id) return null;
   const area = { id: route.mountainId || null, name: areaName || null };
   return <>
-    <button onClick={() => setOpen(true)} aria-label={"Wrong place? Tell us where " + (route.name || "this climb") + " belongs"}
+    <button onClick={() => setOpen(true)} aria-label={"Wrong place? Tell us where this climb belongs" + (route.name ? " (" + route.name + ")" : "")}
       style={{ ...BTN, width: "100%", marginTop: 10, border: "1px solid " + C.border, background: C.surface, color: C.textSub }}>
       {"Wrong place? Tell us where this climb belongs"}
     </button>
