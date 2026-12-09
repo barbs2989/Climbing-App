@@ -38,6 +38,7 @@ import { CRAG_SCORE_DISCIPLINES } from "../../lib/conditionsScore.js";
 import WallOrderSuggest from "./WallOrderSuggest.tsx";
 import DbSuggestedClimbs from "./DbSuggestedClimbs.tsx";
 import AreaLatestReports from "./AreaLatestReports.tsx";
+import { showsLatestReports } from "../../lib/areaScope.js";
 import NearbyPeaks from "./NearbyPeaks.tsx";
 import type { ComponentType, ReactNode } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
@@ -71,6 +72,8 @@ export interface AreaPageArea extends Omit<AreaGettingThereArea, "area_type" | "
   elevation_ft?: number | null;
   prominence_ft?: number | null;
   avy_zone?: string | null;
+  /** A filing grouping under a state, not a place (0569): no area-level feed renders on it. */
+  is_grouping?: boolean | null;
   dominant_discipline?: keyof typeof DL | null;
   parent_peak?: string | null;
   blurb?: string | null;
@@ -501,7 +504,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
               <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{fire}</div>
-              {logChoice && onLog ? <CommentMenu label={"Log a climb at " + area.name} items={[["Quick log: tick, date and stars", () => onLog(area, "quick")], ["Full log: partners, notes and a report", () => onLog(area, "full")]]} onClose={() => setLogChoice(false)} /> : null}
+              {logChoice && onLog ? <CommentMenu buttons label={"Log a climb at " + area.name} items={[["Quick log: tick, date and stars", () => onLog(area, "quick")], ["Full log: partners, notes and a report", () => onLog(area, "full")]]} onClose={() => setLogChoice(false)} /> : null}
             </div>
           );
         })()}
@@ -597,8 +600,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
 
       {/* Tail order is the owner's (2026-10-15): nearby peaks, then Top contributors LAST (Suggested climbs sat
           here until 2026-11-19; it is under Classic climbs now, suggestedEl) —
-          App mounts the area Discussion directly after this component, so Discussion ends the page. */}
-      <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} />
+          App mounts the area Discussion directly after this component, so Discussion ends the page.
+          Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as
+          Washington's Northwest Region (owner, 2026-12-02; lib/areaScope.js). */}
+      {showsLatestReports(area) ? <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null}
 
       <NearbyPeaks area={area} onJumpToArea={onJumpToArea} C={C} uDistMi={uDistMi} />
 

@@ -4,6 +4,26 @@ Crews, groups, connections and presence: who is on a crew, how a climber is name
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
+- **`check:crew-trip-day` — THE STORED DAY IS THE CARD'S DAY (0560, 2026-12-02).** The card says *Locked in* by
+  `agreedDate()`, worked out from the ticks on every render; trip reports, departures, the day lock and *Who showed
+  up?* read only the stored `crews.agreed_date`. They disagreed in the commonest case (one day, everyone ticked it),
+  so no crew's reports ever opened. The guard replays every migration into PGlite, drives crews through ticks,
+  un-ticks, an invited climber, a member confirming and leaving, three agreed days with members' orders (0483), *Pick
+  this day* and its undo, picking the settled day itself, *Lock anyway* and its removal, a day taken off the list, a
+  day written by hand, and a day that has come (it settles, `crew_trip_day()` returns it, `submit_trip_report` and
+  `crew_recap` accept it, an un-tick afterwards does not move it), then a seeded 300-step random walk. After every
+  write it compares the stored day with `agreedDate()` **extracted from ClimbMatchCore.jsx**, not reimplemented, with
+  the same `mid()` mapping the hydration uses. Hand-run (~10-40 s, no credential); declared in `check:guard-wiring`'s
+  EXCLUDED. `check:crew` (in build) holds the client half: the hydration carries `date_auto`, and a settled day
+  follows the crew's order while a picked one wins.
+  - **Measured:** reversing the SQL tie-break (`desc`) fails it twice; with 0560 absent it refuses to run (triggers
+    missing). The card's viewer is a confirmed member (A); a viewer who is NOT confirmed is still counted in the card's
+    `need` (agreedDate adds `0` always) while the database counts only confirmed members — not walked, and it does not
+    reach trip reports, which only confirmed members file.
+  - **Cannot see:** a day the organizer locked anyway is the organizer's (`date_forced`), so the guard only checks it is
+    left alone; and a stored day that has come is frozen by design, so after it the card (which re-reads the ticks) and
+    the database can differ — the trip's day is the database's.
+
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like
@@ -251,7 +271,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     *"N/M confirmed"* denominator, the *"Usually free for everyone"* / *"No weekly slot works for the
     whole crew yet"* banner, *"Nudge N to pick a day"*, and the `roster.length>2` gate that decides
     whether a two-person crew is offered a removal **vote** instead of *"Just the two of you — use
-    Leave below instead of voting someone out."*
+    Leave below instead of voting someone out."* (Since 0590, 2026-12-02, that gate counts CONFIRMED
+    members, and the vote is drawn only on a confirmed row, for a voter who is in, never on the
+    organizer; an invitee gets *Withdraw invite* only. `check:crew` asserts both gates from
+    `lib/CrewCard.jsx`, and `crew_vote_remove` refuses a vote on anyone not confirmed.)
   - **A NON-ORGANISER SEES THE WRONG NUMBERS WITH NO WAY TO UNDERSTAND THEM.** `dbJoinReqs` only
     surfaces the Accept/Decline card on crews **I organise**, while the pending roster row and every
     one of these counts renders for **every** member. So an ordinary member read *"3/4 confirmed"*

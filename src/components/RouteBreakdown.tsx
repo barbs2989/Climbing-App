@@ -8,6 +8,7 @@ import { BTN_SM, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { uLen } from "../../lib/uLen.js";
 import { clickable } from "../../lib/clickable";
 import Chevron from "./Chevron.tsx";
+import { SR_ONLY } from "../../lib/srOnly.js";
 import { FONT_MONO } from "../../lib/fonts.js";
 import { splitProtection } from "../../lib/grade.js";
 /* A pitch's protection rating, split off its grade and drawn as the route header draws one: PG13 amber, R / X red. */
@@ -18,7 +19,7 @@ import PitchConsensus from "./PitchConsensus.tsx";
 import CardHead from "./CardHead.tsx";
 import PitchPhotos from "./PitchPhotos.tsx";
 import PitchComments from "./PitchComments.tsx";
-import type { PitchCommentsProps, PitchComment } from "./PitchComments.tsx";
+import type { PitchCommentsProps, PitchComment, ThreadApi } from "./PitchComments.tsx";
 import type { PhotoRowItem } from "./PhotoRow.tsx";
 
 /** One row of the breakdown, as lib/breakdownRows.js builds it from a `pitch_detail` entry. */
@@ -61,6 +62,8 @@ export interface RouteBreakdownProps {
   comments?: PitchComment[] | null;
   commentsUnavailable?: boolean;
   onCommentAdd?: PitchCommentsProps["onAdd"];
+  /** Reply, edit, delete, react, report and block on a pitch's thread (the route page's commentApi). */
+  threadApi?: Partial<ThreadApi> | null;
   dbPhotos?: PitchTaggedPhoto[] | null;
   /** Uploads photos for the pitch labelled `n`; without it signed-out climbers are told to sign in. */
   onAddPitchPhoto?: ((files: File[], n: string | number) => unknown) | null;
@@ -76,25 +79,15 @@ export interface RouteBreakdownProps {
    its own label instead, which announces the state to a screen reader and to nothing else — no
    automation, and no user agent that offers "expand" as an action. So the attribute carries it
    and the name stops repeating it: with both, a reader hears "collapsed" twice. */
-function pitchRowName(p: BreakdownRow){
-  const bits=["Pitch "+p._badge];
-  if(p.grade)bits.push(String(p.grade));
-  const st=pitchStyles(p);if(st.length)bits.push(st.join(" and ").toLowerCase());
-  if(p.crux)bits.push("crux");
-  if(p._title)bits.push(String(p._title));
-  return bits.join(", ");
-}
-function stageRowName(r: BreakdownRow){
-  const bits=["Section "+r._seq,r._label];
-  if(r.crux)bits.push("crux");
-  if(r.grade)bits.push(String(r.grade));
-  return bits.filter(Boolean).join(", ");
-}
+/* NO aria-label ON THE ROW (2026-12-02): its name is the words it shows, with a hidden ", " (lib/srOnly.js) where two
+   inline fragments would otherwise weld into one token ("5.5CRUX", check:a11y-badges). A summary label ("Section 1, Carbon Glacier
+   approach, Glacier, crevassed") dropped the row's visible description, which WCAG 2.5.3 refuses (axe
+   label-content-name-mismatch, on Liberty Ridge's Plan tab once the walks reached a real route). */
 /* A PITCH'S PHOTOS, WITH AN ADD BUTTON ON THE PITCH ITSELF (owner's note, 2026-10-25: "a photo right there of the pitch").
    The upload is a route photo tagged with the pitch's label (contributions value.pitch), so the route's Photos tab still
    lists it with the rest. Signed out there is no upload, and the box says so rather than offering a button that does nothing.
    Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
+export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
   const [open,setOpen]=useState<number|null>(null);
   const photosOf=function(r: BreakdownRow){return (dbPhotos||[]).filter(function(p){return p._pitch!=null&&String(p._pitch)===String(r._n);});};
   const {rows,pitchCount,stageCount}=breakdownRows(route) as {rows: BreakdownRow[]; pitchCount: number; stageCount: number};
@@ -166,10 +159,10 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
             {last?null:<div data-rope="" style={{flex:1,width:2,background:C.brand,minHeight:14,marginBottom:-10}}/>}
           </div>
           <div style={{flex:1,minWidth:0,paddingBottom:last?0:9}}>
-            <div {...(hasMore?clickable(function(){setOpen(isOpen?null:r._i);}):{})} aria-expanded={hasMore?isOpen:undefined} aria-label={hasMore?(isPitch?pitchRowName(r):stageRowName(r)):undefined} style={{padding:"8px 12px",minHeight:44,boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center",cursor:hasMore?"pointer":"default"}}>
+            <div {...(hasMore?clickable(function(){setOpen(isOpen?null:r._i);}):{})} aria-expanded={hasMore?isOpen:undefined}  style={{padding:"8px 12px",minHeight:44,boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center",cursor:hasMore?"pointer":"default"}}>
               {(isPitch&&r._title)?<div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:3,wordBreak:"break-word",overflowWrap:"anywhere"}}>{r._title}</div>:null}
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,flexWrap:"wrap",marginBottom:(r._note&&!longTerrain)?5:0}}>
-                <span style={{fontSize:13,fontWeight:700,color:isPitch?C.amber:C.text,minWidth:0,wordBreak:"break-word",overflowWrap:"anywhere"}}>{isPitch?(r.grade?(function(){const sp=splitProtection(r.grade);return <>{sp.grade}{sp.prot?<ProtPill prot={sp.prot}/>:null}</>;})():("Pitch "+r._badge)):r._label}{r.crux?<span style={{...SUB_LABEL,color:C.red,marginLeft:6,whiteSpace:"nowrap"}}>CRUX</span>:null}</span>
+                <span style={{fontSize:13,fontWeight:700,color:isPitch?C.amber:C.text,minWidth:0,wordBreak:"break-word",overflowWrap:"anywhere"}}>{isPitch?(r.grade?(function(){const sp=splitProtection(r.grade);return <>{sp.grade}{sp.prot?<><span style={SR_ONLY}>, </span><ProtPill prot={sp.prot}/></>:null}</>;})():("Pitch "+r._badge)):r._label}{r.crux?<><span style={SR_ONLY}>, </span><span style={{...SUB_LABEL,color:C.red,marginLeft:6,whiteSpace:"nowrap"}}>CRUX</span></>:null}</span>
                 {/* A stage's `grade` is TERRAIN PROSE, not a grade token: measured across the
                     live catalog it runs to 51 characters ("Class 2-3 rock scramble (easy snow
                     ridge in winter)", "Glacier travel to a bergschrund/moat"). Drawn as a
@@ -193,7 +186,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
               {stageTiles.length?<div style={{marginTop:2,paddingTop:9,borderTop:"1px solid "+C.borderLight,display:"grid",gridTemplateColumns:isPitch?"repeat(2,1fr)":"repeat(3,1fr)",gap:8,marginBottom:isPitch?9:0}}>
                 {stageTiles.map(function(s){return <div key={s[0]} style={{borderLeft:"1px solid "+C.border,padding:"2px 0 2px 10px",minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:s[2],overflowWrap:"anywhere"}}>{s[1]}</div><div style={{fontSize:11,color:C.textMuted,marginTop:2,lineHeight:1.3}}>{s[0]}</div></div>;})}
               </div>:null}
-              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}/>}
+              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/>}
             </div>:null}
           </div>
         </div>;})}

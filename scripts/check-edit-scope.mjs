@@ -102,7 +102,28 @@ else ok(`all ${PAGE_SIDE.length} page-side surfaces name, open or hide what the 
 }
 // The header cells and the trip-shape row lean on these rules.
 for (const cat of CRAG) for (const k of ["dist", "gain", "outingShape"]) if (fieldScope(k, scopeCtx({ pitches: 3 }, cat))) fail(`${k} is offered on ${cat}: its header cell / trip-shape row is hidden there as uneditable`);
-for (const cat of MOUNTAIN) if (!fieldScope("outingShape", scopeCtx({ pitches: 3 }, cat))) fail(`outingShape is not offered on ${cat}, but its Plan tab draws a TRIP SHAPE row with an Add button`);
+/* Ice and mixed are asked on a PEAK: a bare ice row with no grade is a waterfall (lib/iceKind.js) and takes the crag page. */
+const ON_PEAK = { _dbArea: { areaType: "peak" } };
+for (const cat of MOUNTAIN) if (!fieldScope("outingShape", scopeCtx({ pitches: 3, ...ON_PEAK }, cat))) fail(`outingShape is not offered on ${cat}, but its Plan tab draws a TRIP SHAPE row with an Add button`);
+/* WATERFALL ICE AND CRAG MIXED take the crag page (owner, 2026-12-02; ClimbMatchCore cragShaped): no Plan tab, so no trip
+   shape, published times, trip plan or GEAR & ESSENTIALS, and TECHNICAL STATS draws no gain or slope tile. What that page
+   still draws stays offered: the approach and its ways in, CLIMBING ROUTE, DESCENT, CAMPING & BIVY, the Distance tile and
+   the base elevation. And the two kinds must be told apart the way the Conditions tab tells them (lib/iceKind.js). */
+{
+  const WATERFALL = [["ice", { pitches: 2, grade: "WI4" }], ["mixed", { pitches: 1, grade: "M6" }]];
+  const ALPINE_ICE = [["ice", { pitches: 6, grade: "AI3" }], ["mixed", { pitches: 2, grade: "M5", ...ON_PEAK }]];
+  const NO_PLAN = ["outingShape", "timing", "itinerary", "whatToBring", "gain", "loss", "angle"];
+  const STILL_DRAWN = ["approach", "approachVariants", "climbingRoute", "descentText", "bivy", "dist", "highPointFt", "screws"];
+  for (const [cat, r] of WATERFALL) {
+    if (!scopeCtx(r, cat).iceCrag) fail(`${cat} ${r.grade} is not read as a crag day (scopeCtx iceCrag) — lib/iceKind.js drifted from the page`);
+    for (const k of NO_PLAN) if (fieldScope(k, scopeCtx(r, cat))) fail(`${k} is offered on ${cat} ${r.grade} — a crag-shaped ice page has no Plan tab or tile for it`);
+    for (const k of STILL_DRAWN) if (!fieldScope(k, scopeCtx(r, cat))) fail(`${k} is not offered on ${cat} ${r.grade} — its crag page still draws that section`);
+  }
+  for (const [cat, r] of ALPINE_ICE) {
+    if (scopeCtx(r, cat).iceCrag) fail(`${cat} ${r.grade} is read as a crag day — alpine ice and alpine mixed keep the alpine page`);
+    for (const k of NO_PLAN) if (!fieldScope(k, scopeCtx(r, cat))) fail(`${k} is not offered on alpine ${cat} — its Plan tab draws it`);
+  }
+}
 
 // ── 4. page facts ──
 const PLANNER_ONLY = ["outingShape", "timing", "itinerary", "bivy", "whatToBring", "approachVariants", "dist", "gain", "loss", "seasonalHazards", "climbingRoute"];

@@ -34,7 +34,7 @@ import ClimbingRouteTable from "./ClimbingRouteTable.tsx";
 import BreakdownHandoff from "./BreakdownHandoff.tsx";
 import { isPitched } from "../../lib/breakdownRows.js";
 import RouteBreakdown from "./RouteBreakdown.tsx";
-import { gapPitches, _gapDist, gapTrack, gapGear } from "../../lib/routeGaps.js";
+import { gapPitches, _gapDist, gapTrack } from "../../lib/routeGaps.js";
 import DescentLegStrip from "./DescentLegStrip.tsx";
 import { descentBeta } from "../../lib/descentBeta.js";
 import { rappelsAreNone, rappelNoteText, rappelHeadingCount } from "../../lib/rappelText.js";
@@ -55,7 +55,7 @@ import { navTarget, navLinks } from "../../lib/navLinks";
 import { LOGGED_ONLY_CATS } from "../../lib/RouteTracksPanel.jsx";
 import WaypointList from "./WaypointList.tsx";
 import RouteGearCheck from "./RouteGearCheck.tsx";
-import { routeRackFor, rackRows, DISC_RACK, isNoRopeClass } from "../../lib/rack";
+import { routeRackFor, rackRows, DISC_RACK, isNoRopeClass, isRackOnlyDisc } from "../../lib/rack";
 import { scrollBelowPinned } from "../../lib/pinnedTop.js";
 import { walkInOf } from "../../lib/areaInherit.js";
 import { safeHref } from "../../lib/safeUrl.js";
@@ -136,7 +136,7 @@ export interface RoutePlanTabProps {
   /** CLIMATE & SEASON, shown here only for a discipline with no Conditions tab. */
   climateEl: ReactNode;
   /** The page's comment actions; `canPost` false hides the pitch comment box. */
-  commentApi: { canPost?: boolean; onAdd: RouteBreakdownProps["onCommentAdd"] };
+  commentApi: { canPost?: boolean; onAdd: RouteBreakdownProps["onCommentAdd"] } & NonNullable<RouteBreakdownProps["threadApi"]>;
   comments: RouteBreakdownProps["comments"];
   commentsUnavailable: RouteBreakdownProps["commentsUnavailable"];
   /** The crowds, sun and season panels the page mounts. */
@@ -184,14 +184,14 @@ export interface RoutePlanTabProps {
 /* planBody — the body of that closure of RouteDetail, lifted verbatim by extract-from-parent.mjs (closure mode);
    its parameters (atTabTop) and every binding it read from RouteDetail are props of the same name.
    Lifted verbatim from RouteDetail.jsx (PR60); only the types were added. */
-export type PlanSection = "road" | "trailhead" | "access" | "map" | "waypoints" | "approach" | "climb" | "gearGap" | "gear" | "shape" | "profile" | "calc" | "itin" | "camp" | "crowds" | "parking" | "where" | "base" | "tracks";
+export type PlanSection = "road" | "trailhead" | "access" | "map" | "waypoints" | "approach" | "climb" | "gear" | "shape" | "profile" | "calc" | "itin" | "camp" | "crowds" | "parking" | "where" | "base" | "tracks";
 /* THE ORDERS (owner, 2026-11-18). alpine: the Plan tab of an alpine, mountaineering or scrambling route,
    following the trip from the car. cragClimb + cragGetThere: a crag has no Plan tab, so its Overview draws
    the climb sections under the gear and the way in after them. itin/shape/camp stay in the crag list for
    what they still draw there: CLIMATE & SEASON on a crag with no Conditions tab (aid), and their own gates.
    "shape" draws nothing where TRIP PROFILE is drawn: the trip shape is that section's first row (2026-12-02). */
 export const PLAN_ORDER: { alpine: readonly PlanSection[]; cragClimb: readonly PlanSection[]; cragGetThere: readonly PlanSection[] } = {
-  alpine: ["road", "trailhead", "access", "map", "waypoints", "approach", "climb", "gearGap", "gear", "shape", "profile", "calc", "itin", "camp", "crowds", "tracks"],
+  alpine: ["road", "trailhead", "access", "map", "waypoints", "approach", "climb", "gear", "shape", "profile", "calc", "itin", "camp", "crowds", "tracks"],
   cragClimb: ["climb"],
   cragGetThere: ["itin", "shape", "camp", "map", "road", "parking", "access", "approach", "where", "base", "tracks"],
 };
@@ -254,7 +254,7 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
     is matched to a pitch — nothing in the record says which pitches a section spans, and
     guessing from words would be a claim the record never made. */}
 {route.discipline!=="bouldering"&&(route.climbingRoute||[]).length?<div id="climbing-route" style={{marginBottom:14,scrollMarginTop:"80px"}}><Capped><ClimbingRouteTable route={route} onEdit={()=>{openFix("climbingRoute");}}/></Capped>{route.pitchDetail&&route.pitchDetail.length?<BreakdownHandoff route={route}/>:null}</div>:(fieldScope("climbingRoute",scopeCtx(route,catOf(route)))&&route.discipline!=="bouldering"?<EmptySection title="CLIMBING ROUTE" what="No climbing route breakdown" why="Nothing describes the climbing section by section — where it steepens, where it gets exposed, where the crux is." cta="Describe the climbing" onFix={()=>{openFix("climbingRoute");}}/>:null)}
-{route.discipline!=="bouldering"&&route.pitchDetail&&route.pitchDetail.length?<Capped><RouteBreakdown route={route} logged={logged} comments={comments} commentsUnavailable={commentsUnavailable} onCommentAdd={commentApi.canPost===false?null:commentApi.onAdd}dbPhotos={dbPhotos} onAddPitchPhoto={onAddPhotos?function(files,n){return onAddPhotos(files,files.map(function(){return "";}),n);}:null} onEdit={(pIdx)=>{setFixFocusPitch(typeof pIdx==="number"?pIdx:null);openFix("pitchDetail");}}/></Capped>:(gapPitches(route)?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={route.pitches+" pitches are listed, but none of them are described — no per-pitch grades, belays or crux."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:(fieldScope("pitchDetail",scopeCtx(route,catOf(route)))&&route.discipline!=="bouldering"?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={multiPitchByLength(route)?"No pitch count is on file, but at "+uElev(route.routeFt)+" this climb is longer than one rope reaches, so it takes more than one pitch (about "+estPitchesByLength(route)+" at 35 m each). Nothing describes them yet.":isPitched(route)?"Nothing records how many pitches this climbs or what each one asks of you.":"Nothing breaks this climb into its pitches or legs yet: where it gets steep, exposed or roped."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:null))}
+{route.discipline!=="bouldering"&&route.pitchDetail&&route.pitchDetail.length?<Capped><RouteBreakdown route={route} logged={logged} comments={comments} commentsUnavailable={commentsUnavailable} onCommentAdd={commentApi.canPost===false?null:commentApi.onAdd} threadApi={commentApi} dbPhotos={dbPhotos} onAddPitchPhoto={onAddPhotos?function(files,n){return onAddPhotos(files,files.map(function(){return "";}),n);}:null} onEdit={(pIdx)=>{setFixFocusPitch(typeof pIdx==="number"?pIdx:null);openFix("pitchDetail");}}/></Capped>:(gapPitches(route)?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={route.pitches+" pitches are listed, but none of them are described — no per-pitch grades, belays or crux."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:(fieldScope("pitchDetail",scopeCtx(route,catOf(route)))&&route.discipline!=="bouldering"?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={multiPitchByLength(route)?"No pitch count is on file, but at "+uElev(route.routeFt)+" this climb is longer than one rope reaches, so it takes more than one pitch (about "+estPitchesByLength(route)+" at 35 m each). Nothing describes them yet.":isPitched(route)?"Nothing records how many pitches this climbs or what each one asks of you.":"Nothing breaks this climb into its pitches or legs yet: where it gets steep, exposed or roped."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:null))}
 {/* No DESCENT on a single-pitch sport, trad or top-rope line, or a boulder (owner, 2026-11-11: "We don't need descent section for sport, trad and bouldering routes on overview"): you lower off, walk off or step down, so the section was a blank or a stub. A MULTI-pitch sport or trad line gets it back (owner, 2026-11-18), and so does any crag line that already stores a descent, so it is shown whole and stays editable. The rule is the edit sheet's own (lib/fieldScope.js), so the section shows exactly where the sheet offers "Descent detail". Rappels below are unchanged. */}{!fieldScope("descentText",scopeCtx(route,catOf(route)))?null:(route.descent||route.descentText)?<div style={{marginBottom:ROUTE_GAP}}><SL action={<EditIconButton onClick={()=>{openFix("descentText");}} title="Edit descent information"/>}>DESCENT</SL><Capped><DescentLegStrip route={route} calc={calcInputs}/></Capped><Capped>{[["Descent",descentBeta(route)]].filter(x=>x[1]).map(x=><div key={x[0]} style={{background:C.card,borderRadius:12,padding:"10px 12px",marginBottom:8,border:`1px solid ${C.border}`}}><div style={{fontSize:12,fontWeight:700,color:C.blue,marginBottom:5}}>{x[0]}</div>{renderProse(x[1],{fontSize:13,color:C.textSub,lineHeight:1.7})}</div>)}</Capped></div>:(route.discipline==="bouldering"?null:<><DescentLegStrip route={route} calc={calcInputs}/><EmptySection title="DESCENT" what="No descent recorded" why="Nothing says how you get off this route." cta="Describe the descent" onFix={()=>{openFix("descentText");}}/></>)}{/* The rappel table and its prose/count summary, immediately after the descent they belong
     to. Both were on Overview; keeping them adjacent is what matters — see the note where
     they used to sit. */}
@@ -309,11 +309,17 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
   const baseEl=()=><>{BASE_CHECKIN_CATS.includes(catOf(route))?<BaseCheckinPanel route={route} who={who} spots={baseSpots} q={baseQ} onLogClimb={onLogClimb} logged={logged}/>:null}</>;
   const tracksEl=()=><><div data-section="tracks" style={{marginTop:14}}>{!loggedOnly?<SL>Recent tracks & trip reports</SL>:<SL>Recent logged climbs</SL>}{_tracksPanel}{/* The no-trail note belongs to this section (owner, 2026-11-11: combine recent tracks with the section above). The route's Download GPX moved up beside Save map offline, under the map (owner, 2026-11-13). */}{gapTrack(route)?(cragOnly?<GapNote mt={10} what="No trail to the crag yet" why="Nobody has shared the walk in from parking. Know the way? Trace it on the map from the parking to the crag, and it can follow the mapped footpaths for you; or add a recording from your phone or watch. Either way the next party finds the crag first time." cta="Add the trail" onFix={()=>setShowGpsModal(true)}/>:<GapNote mt={10} what="No recorded GPS track" why="There is no line on this map to follow — just the waypoints, if any were added. Recorded a GPX up here?" cta="Submit a track" onFix={()=>setShowGpsModal(true)}/>):null}</div></>;
   const waypointsEl=()=><>{noWaypoints?null:<div style={{marginTop:12}}><SL action={<EditIconButton onClick={()=>{openFix("waypoints");}} title="Edit waypoints"/>}>WAYPOINTS</SL>{(function(){const _wpCav=waypointCaveat(route.id,route.waypoints);return _wpCav?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:8}}>{_wpCav}</div>:null;})()}{<Capped><WaypointList waypoints={route.waypoints} onFocus={focusWaypoint} emptyCopy={"No named waypoints yet — the track above is a raw GPS line with no key points marked. Add the trailhead, camps, junctions and summit to unlock a turn-by-turn list here and per-point weather forecasts on the Safety tab."} onAdd={function(){openFix("waypoints");}}/></Capped>}</div>}</>;
-  const gearEl=()=><>{!CRAG_CATS.includes(catOf(route))?<RouteGearCheck route={route} activity={activity} rack={routeRackFor(route)||(rackRows(route).length?[]:((DISC_RACK as Record<string, typeof DISC_RACK["sport"]>)[catOf(route)]||[]))} rackGeneric={!routeRackFor(route)&&!rackRows(route).length} essentials={route.whatToBring} onEditEssentials={function(){openFix("whatToBring");}} onEditRopeNote={function(){openFix("ropeNote");}} onEditRack={cur=>{setFixPrefill(cur?{rack:{note:cur}}:null);openFix("rack");}} onSeeReports={()=>{setTab("conditions");setTimeout(()=>{if(typeof document!=="undefined"){const el=document.getElementById("trip-reports-section");scrollBelowPinned(el,{behavior:"smooth"});}},60);}}/>:null}</>;
+  /* A SPORT OR TRAD ROUTE SHOWS ITS RACK AND NOTHING ELSE (owner's note, 2026-12-02: "For sport and trad routes, remove gear
+     and essentials section. Just keep rack. Also rack is generic for every route."). At a crag that was already so (CragRack).
+     But catOf() reads a trad line that climbs a PEAK as alpine, so that page mounted this GEAR group: the alpine stock rack
+     ("Light rack: cams #0.3-#2") on every such route, and the whole GEAR & ESSENTIALS packing list. isRackOnlyDisc asks
+     the route's OWN discipline, so those pages now draw the route's own rack, or the add-the-rack prompt inside the card. */
+  const _rackOnly=isRackOnlyDisc(route);
+  const gearEl=()=><>{!CRAG_CATS.includes(catOf(route))?<RouteGearCheck route={route} activity={activity} rackOnly={_rackOnly} rack={routeRackFor(route)||((rackRows(route).length||_rackOnly)?[]:((DISC_RACK as Record<string, typeof DISC_RACK["sport"]>)[catOf(route)]||[]))} rackGeneric={!_rackOnly&&!routeRackFor(route)&&!rackRows(route).length} essentials={route.whatToBring} onEditEssentials={function(){openFix("whatToBring");}} onEditRopeNote={function(){openFix("ropeNote");}} onEditRack={cur=>{setFixPrefill(cur?{rack:{note:cur}}:null);openFix("rack");}} onSeeReports={()=>{setTab("conditions");setTimeout(()=>{if(typeof document!=="undefined"){const el=document.getElementById("trip-reports-section");scrollBelowPinned(el,{behavior:"smooth"});}},60);}}/>:null}</>;
   /* EVERY SECTION BY NAME, and the page draws a LIST of names (owner, 2026-11-18). The orders themselves are
      PLAN_ORDER, exported above, so reading or changing what a page shows first is editing one list, never a
-     branch of this return. No gap prompt sat in GEAR itself, so "No gear or rack listed" is its own section,
-     drawn right above GEAR. */
+     branch of this return. The missing-rack prompt is drawn INSIDE the RACK card (RouteRackBox), not as a
+     section of its own: it used to sit above GEAR, apart from the rack it was about (owner, 2026-12-02). */
   const SECTIONS: Record<PlanSection, () => ReactNode>={
     road:roadEl,
     trailhead:()=><Capped><TrailheadCard route={route} onEdit={()=>{openFix("approach");}}/><SummitLegsCard route={route} calc={calcInputs}/></Capped>,
@@ -322,7 +328,6 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
     waypoints:waypointsEl,
     approach:approachEl,
     climb:climbEl,
-    gearGap:()=>gapGear(route)&&catOf(route)!=="bouldering"?<GapNote what="No gear or rack listed" why="Nothing says what to bring — rack sizes, draws, screws or anchor material are all unrecorded." cta="Add the rack" onFix={()=>{openFix("rack");}}/>:null,
     gear:gearEl,
     shape:shapeEl,
     profile:profileEl,
