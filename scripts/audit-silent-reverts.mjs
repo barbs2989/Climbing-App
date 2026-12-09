@@ -328,18 +328,38 @@ const HEAD = commits[0];
    back to `git grep` at that sha. Slower, and honest about which tree it asked. */
 const headSha = git("rev-parse", "HEAD").trim();
 const fastPath = headSha === HEAD;
-let headBlob = "", present;
+/* TWO BLOBS, CODE AND JSON, AND A PRESENCE PATTERN (`ere`) IS ASKED OF THE CODE ONLY (2026-12-09).
+   It was one blob of every .js/.jsx/.mjs/.json file, and by this date the JSON half was 315 MB of
+   catalog, audit and rollback data against 19 MB of code. The outage-flag pattern's second
+   alternative, `\[[^=]*name`, restarts at every `[` and runs until the next `=`; JSON is full of
+   the first and nearly empty of the second (54,833 in 315 M chars). Measured: 19 ms over the code,
+   2.8 s over the first 3 MB of JSON. So ONE tracked flag cost minutes, the walk took 11 to 16
+   minutes, and 76 of the last 100 runs on main were cancelled at the 15-minute limit, which
+   reports no failure.
+
+   Narrowing the pattern to code is the honest test and not only the fast one: it asks "is this flag
+   ASSIGNED", an assignment is code, and the pattern only collects from .js/.jsx/.mjs in the first
+   place. A bare token (no `ere`) is still searched in both, code first, so a name a JSON file
+   carries still counts as present exactly as before. Both backends narrow the same way.
+
+   Two strings also keep each one clear of V8's string ceiling (about 536 M chars); the single blob
+   was at 334 M and growing with every data file. */
+let codeBlob = "", jsonBlob = "", present;
 if (fastPath) {
   const headFiles = git("ls-files").trim().split("\n")
     .filter((f) => /\.(jsx?|mjs|json)$/.test(f) && !f.startsWith("node_modules") && f !== SELF);
-  for (const f of headFiles) { try { headBlob += readFileSync(join(ROOT, f), "utf8") + "\n"; } catch { /* gone */ } }
-  if (headBlob.length < 100000) { console.error(`FAIL — read only ${headBlob.length} chars across ${headFiles.length} files; a broken read, not a small repo.`); process.exit(1); }
-  present = (tok, ere) => (ere ? new RegExp(ere).test(headBlob) : headBlob.includes(tok));
+  for (const f of headFiles) {
+    let t = "";
+    try { t = readFileSync(join(ROOT, f), "utf8") + "\n"; } catch { continue; /* gone */ }
+    if (f.endsWith(".json")) jsonBlob += t; else codeBlob += t;
+  }
+  if (codeBlob.length < 100000) { console.error(`FAIL — read only ${codeBlob.length} chars of code across ${headFiles.length} files; a broken read, not a small repo.`); process.exit(1); }
+  present = (tok, ere) => (ere ? new RegExp(ere).test(codeBlob) : (codeBlob.includes(tok) || jsonBlob.includes(tok)));
 } else {
   console.log(`note: ${REF} (${HEAD.slice(0, 8)}) is not this checkout (${headSha.slice(0, 8)}) — asking git directly, which is slower.`);
   /* Fail closed: if git grep cannot find a token that certainly exists, the backend is broken and
      EVERY token would read as reverted. Probe with something the repo has always had. */
-  const probe = (t, ere) => { try { git("grep", "-q", ere ? "-E" : "-F", ere || t, HEAD, "--", "*.json", "*.jsx", "*.mjs", "*.js", `:!${SELF}`); return true; } catch { return false; } };
+  const probe = (t, ere) => { try { git("grep", "-q", ere ? "-E" : "-F", ere || t, HEAD, "--", ...(ere ? [] : ["*.json"]), "*.jsx", "*.mjs", "*.js", `:!${SELF}`); return true; } catch { return false; } };
   if (!probe("\"scripts\"")) { console.error(`FAIL — the git-grep backend found nothing at ${HEAD.slice(0, 8)}; nothing below was checked.`); process.exit(1); }
   const memo = new Map();
   present = (tok, ere) => { const k = ere || tok; if (!memo.has(k)) memo.set(k, probe(tok, ere)); return memo.get(k); };
