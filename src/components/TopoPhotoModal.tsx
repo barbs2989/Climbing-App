@@ -39,7 +39,7 @@ export interface TopoModalPhoto {
   mine?: boolean;
   /** visible / held / removed (0263). */
   moderation?: string | null;
-  /** The other climbs drawn on this photo (0578), numbered left to right; the key names them. */
+  /** The other climbs drawn on this photo (0578), lettered A, B, C left to right; the key names them. */
   neighbours?: TopoNeighbour[] | null;
 }
 /** Where this topo sits among the route's topos, and the buttons that step through them. */
@@ -112,7 +112,7 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         {active?<TopoVariantKey variants={active.variants} labels={active.variant_labels}/>:null}
         {active?<TopoPinKey pins={active.pins}/>:null}
         {(active&&((active.pins&&active.pins.length)||(active.variants&&active.variants.length)))?<TopoPinLegend style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}/>:null}
-        {/* ALSO ON THIS PHOTO (0578): the other climbs drawn on a shared wall photo, numbered as they are on it, each opening its own page. */}
+        {/* ALSO ON THIS PHOTO (0578): the other climbs drawn on a shared wall photo, lettered as they are on it, each opening its own page. */}
         {(photo.neighbours&&photo.neighbours.length)?<div style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}>
           <div style={{fontSize:11.5,fontWeight:700,color:C.label,letterSpacing:0.3,marginBottom:4}}>ALSO ON THIS PHOTO</div>
           {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:10.5,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.tag}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
