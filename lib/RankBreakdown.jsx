@@ -34,12 +34,13 @@ function itemsFor(board, rows) {
   const one = (r, val) => ({ key: r.log_id, r, val, hidden: r.hidden });
   if (board === "points") return bestPer(sent, (r) => +r.send_pts).filter((r) => +r.send_pts > 0).map((r) => one(r, +r.send_pts)).sort((a, b) => b.val - a.val);
   if (board === "onsight") return rows.filter((r) => +r.onsight_pts > 0).map((r) => one(r, +r.onsight_pts)).sort((a, b) => b.val - a.val);
-  if (board === "sendsYr") return bestPer(sent.filter((r) => r.recent), (r) => r.date_climbed || "").map((r) => one(r, 1));
-  if (board === "classics_b") return bestPer(sent.filter((r) => r.classic), (r) => r.date_climbed || "").map((r) => one(r, 1));
+  /* route_dup (0597): a private log of a route already counted on an open line; it would count the route twice. */
+  if (board === "sendsYr") return bestPer(sent.filter((r) => r.recent && !r.route_dup), (r) => r.date_climbed || "").map((r) => one(r, 1));
+  if (board === "classics_b") return bestPer(sent.filter((r) => r.classic && !r.route_dup), (r) => r.date_climbed || "").map((r) => one(r, 1));
   if (board === "vert") return sent.filter((r) => r.recent && +r.climb_ft > 0).map((r) => one(r, +r.climb_ft));
   if (board === "peaksYr" || board === "peaksLife") { const m = new Map(); rows.filter((r) => r.peak_key && (board === "peaksLife" || r.recent)).forEach((r) => { if (!m.has(r.peak_key)) m.set(r.peak_key, r); }); return [...m.values()].map((r) => one(r, 1)); }
   if (board === "days") {
-    const m = new Map(); rows.filter((r) => r.recent).forEach((r) => { const o = m.get(r.day_key) || { key: r.day_key, rs: [], hidden: true }; o.rs.push(r); if (!r.hidden) o.hidden = false; m.set(r.day_key, o); });
+    const m = new Map(); /* a private log on a date an open log already counts has no day_key (0597): skip it, never list the date twice */rows.filter((r) => r.recent && r.day_key).forEach((r) => { const o = m.get(r.day_key) || { key: r.day_key, rs: [], hidden: true }; o.rs.push(r); if (!r.hidden) o.hidden = false; m.set(r.day_key, o); });
     return [...m.values()].map((o) => ({ key: o.key, day: o, val: 1, hidden: o.hidden }));
   }
   return [];
