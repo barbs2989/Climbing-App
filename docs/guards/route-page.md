@@ -1074,6 +1074,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Alerts need a LISTED, CURRENT fire (2026-12-09).** A dry run of the push against the live feeds found two
+    false alarms the fixtures had not: every "uncontained" federal fire that day reported NO containment and most were
+    weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so
+    it alerted on fires of unknown size 5.7-9.5 mi off that the route page does not show. `fireAlertsFor` now needs
+    `fireMatters && fireIsClose && fireIsCurrent`; 4 new fixtures, each injection-tested.
   - **Objective fire PUSH (0592, 2026-12-09).** The data layer is now TWO files, `lib/fire.js` (hooks) and
     `supabase/functions/_shared/fireData.js` (readers + rules, no React, so the `send-push` edge function runs them);
     the guard reads them as ONE text and fails if `lib/fire.js` stops re-exporting the core. It runs `runFireScan`
