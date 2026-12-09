@@ -1,6 +1,6 @@
 {
   "note": "Generated from the live database by scripts/refresh-schema-snapshot.mjs. Do not hand-edit.",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-09",
   "tables": {
     "accessibility_reports": [
       "assistive",
@@ -79,6 +79,7 @@
       "elevation",
       "elevation_ft",
       "id",
+      "is_grouping",
       "lat",
       "lng",
       "name",
@@ -431,6 +432,7 @@
       "cap",
       "created_at",
       "created_by",
+      "date_auto",
       "date_forced",
       "date_proposers",
       "dates",
@@ -534,6 +536,7 @@
       "user_id"
     ],
     "group_events": [
+      "area_id",
       "capacity",
       "created_at",
       "descr",
@@ -702,6 +705,12 @@
       "dismissed_ids",
       "prefs",
       "seen_ids",
+      "updated_at",
+      "user_id"
+    ],
+    "objective_target_days": [
+      "route_id",
+      "target_day",
       "updated_at",
       "user_id"
     ],
