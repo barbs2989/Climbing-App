@@ -130,3 +130,13 @@ export function allowedPushEndpoint(url: string): boolean {
     return u.protocol === "https:" && !u.username && !u.password && !u.port && PUSH_HOSTS.some((re) => re.test(u.hostname));
   } catch (_e) { return false; }
 }
+
+/* A push service can answer 404/410 ("not registered") to a subscription made seconds ago, while the browser is still
+   registering it. send-push deletes a device on 404/410 — except one that has never received a push and is under this
+   age, which is kept for the next try (measured 2026-12-09: 2 of 6 brand-new devices were deleted for good). */
+export const YOUNG_DEVICE_MS = 10 * 60 * 1000;
+export function isYoungAndUnproven(createdAt: string | null | undefined, lastOkAt: string | null | undefined, nowMs = Date.now()): boolean {
+  if (lastOkAt) return false;
+  const t = Date.parse(String(createdAt || ""));
+  return Number.isFinite(t) && nowMs - t >= 0 && nowMs - t < YOUNG_DEVICE_MS;
+}

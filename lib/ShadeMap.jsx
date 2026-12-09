@@ -177,7 +177,7 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
     if (spans) spanEl = <div style={{ marginTop: 6 }}>{pts.map(function (p, k) {
       const sp = spans[k];
       const txt = sp === undefined ? "Too far from the climb for the terrain here" : sp === null ? "No height on file at this pin" : sp.length ? "Sun " + spanText(sp) : "In the terrain’s shade from sunrise to sunset";
-      return <div key={p.key} style={{ display: "grid", gridTemplateColumns: "104px minmax(0,1fr)", gap: 10, padding: "6px 0", borderTop: "1px solid " + C.borderLight, fontSize: 12.5, lineHeight: 1.45 }}><span style={{ color: C.textMuted, fontSize: 12 }}>{p.label}</span><span style={{ color: sp && sp.length ? C.yellow : C.textSub }}>{txt}</span></div>;
+      return <div key={p.key} style={{ display: "grid", gridTemplateColumns: "104px minmax(0,1fr)", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight, fontSize: 12.5, lineHeight: 1.45 }}><span style={{ color: C.textMuted, fontSize: 12 }}>{p.label}</span><span style={{ color: sp && sp.length ? C.yellow : C.textSub }}>{txt}</span></div>;
     })}</div>;
   }
   /* The badges beside the clock. The slider's aria-valuetext says the time AND these, so a screen reader hears one
@@ -198,7 +198,7 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
     </div> : null}
     <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px" }}>
       <span style={{ fontSize: 26, fontWeight: 800, color: C.text, letterSpacing: -0.3, lineHeight: 1.1 }}>{clock(t)}</span>
-      {readouts.map(function (r) { return <span key={r.key} style={{ fontSize: 14, fontWeight: 800, color: r.col, background: r.bg, border: "1px solid " + r.col + "55", borderRadius: 8, padding: "3px 10px" }}>{r.text}</span>; })}
+      {readouts.map(function (r) { return <span key={r.key} style={{ fontSize: 14, fontWeight: 800, color: r.col, background: r.bg, border: "1px solid " + r.col + "55", borderRadius: 8, padding: "3px 12px" }}>{r.text}</span>; })}
     </div>
     {sun.alt > 0 || pinLine ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginTop: 3 }}>{(sun.alt > 0 ? sunLine : "") + (sun.alt > 0 ? pinLine : pinLine.replace(/^ · /, ""))}</div> : null}
     <div style={{ marginTop: 8 }}>

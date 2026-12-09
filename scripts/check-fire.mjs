@@ -522,7 +522,7 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
   // `daysAgo` is when the fire was discovered (default yesterday). An ALERT needs a CURRENT fire (fireIsCurrent):
   // discovered in the last FIRE_ALERT_FRESH_DAYS, or still reporting containment under 100%.
   const fire = (id, originMi, acres, contained, daysAgo = 1) => ({ id, name: id, originMi, acres, contained, discovered: now - daysAgo * 24 * H });
-  const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn });
+  const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn, eventKey: "KSEW.FW." + (kind === "warning" ? "W" : "A") + ".00" + (40 + startsIn) });
   const kinds = r => F.fireAlertsFor([{ place, ...r }], now).map(a => a.kind).sort().join(",");
   const acases = [
     [{ fires: [fire("near", 3, null, null)], zones: [] }, "fire", "an uncontained new fire 3 mi off"],
@@ -541,6 +541,23 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
   let bad = 0;
   for (const [r, want, what] of acases) { const got = kinds(r); if (got !== want) { bad++; fail(`${DATA}: fireAlertsFor — ${what}: alerts "${got}", expected "${want}"`); } }
   if (!bad) ok(`${DATA}: fireAlertsFor decides ${acases.length} concrete cases as the rule says`);
+  // One alert per EVENT across all of a climber's places (review 2026-12-09: a warning over twelve peaks was twelve pushes),
+  // named for the nearest objective and counting the rest; an id that survives an update; an ended warning is over.
+  const placeB = { key: "47.9,-121.4", lat: 47.9, lng: -121.4, routes: [{ id: "r2", name: "B Route" }, { id: "r3", name: "C Route" }] };
+  const w = zone("warning", -1, 6);
+  const both = F.fireAlertsFor([{ place, fires: [], zones: [w] }, { place: placeB, fires: [], zones: [{ ...w, url: "other-url" }] }], now);
+  if (both.length !== 1 || both[0].place.routes.length !== 3) fail(`${DATA}: one warning over two places made ${both.length} alert(s) naming ${both[0] && both[0].place.routes.length} route(s) — expected ONE alert counting all 3 objectives`);
+  else ok(`${DATA}: one warning over several places is ONE alert, counting every objective it covers`);
+  const fNear = fire("F9", 2, null, null), fFar = { ...fire("F9", 4, null, null) };
+  const nearFirst = F.fireAlertsFor([{ place: placeB, fires: [fFar], zones: [] }, { place, fires: [fNear], zones: [] }], now);
+  if (nearFirst.length !== 1 || nearFirst[0].place.routes[0].id !== "r1" || nearFirst[0].fire.originMi !== 2) fail(`${DATA}: one fire near two places is not ONE alert named for the NEAREST objective (${JSON.stringify(nearFirst.map(a => [a.place.routes[0].id, a.fire.originMi]))})`);
+  else ok(`${DATA}: one fire near several places is ONE alert, named for the nearest objective at its distance`);
+  const upd = F.fireAlertsFor([{ place, fires: [], zones: [{ ...w, starts: new Date(now + 20 * H).toISOString(), ends: new Date(now + 30 * H).toISOString(), url: "updated" }] }], now + 22 * H);
+  if (!upd.length || upd[0].id !== both[0].id) fail(`${DATA}: an update to the same warning (new URL, onset the next day) changed its id ${both[0] && both[0].id} -> ${upd[0] && upd[0].id} — the phone would buzz again`);
+  else ok(`${DATA}: a warning keeps its id through an update that crosses midnight (VTEC event, not onset)`);
+  const ended = F.fireAlertsFor([{ place, fires: [], zones: [zone("warning", -8, -1)] }], now);
+  if (ended.length) fail(`${DATA}: a warning whose end has passed still alerts`);
+  else ok(`${DATA}: a warning past its end makes no alert`);
   // Places: objectives on one spot share ONE pair of requests, and the count is capped.
   const objs = [{ id: "a", name: "A", lat: 47.501, lng: -121.001 }, { id: "b", name: "B", lat: 47.502, lng: -121.002 }, { id: "c", name: "C", lat: 46.8, lng: -121.7 }, { id: "x", name: "no coordinate" }];
   const ps = F.firePlaces(objs);
@@ -577,7 +594,7 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
   ];
   const reads = [], sent = [];
   const fetchFires = async (lat) => { reads.push("fires@" + lat); if (lat < 45) throw new Error("feed down"); return { fires: [{ id: "F1", name: "Pine Fire", originMi: 3, acres: null, contained: null, discovered: now - H }] }; };
-  const fetchWx = async (lat) => { reads.push("wx@" + lat); return { zones: lat < 45 ? [] : [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "u" }] }; };
+  const fetchWx = async (lat) => { reads.push("wx@" + lat); return { zones: lat < 45 ? [] : [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "u", eventKey: "KSEW.FW.W.0042" }] }; };
   const send = async (u, id, m) => { sent.push({ u, id, m }); return true; };
   const r = await S.runFireScan({ targets, fetchFires, fetchWx, send, now });
   const peakReads = reads.filter(x => x.startsWith("fires@47.5")).length;
@@ -593,10 +610,21 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
   if (sent.some(s => /\b\d{1,2}:\d{2}\b|until |from (Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(s.m.body))) fail(`${SCAN}: a push states a TIME — the server does not know the climber's time zone or date setting`);
   else ok(`${SCAN}: no push states a time the server cannot localise`);
   // The rfw id must not follow the product URL (re-issued several times a day): a new URL, the same alert.
-  const z2 = await S.runFireScan({ targets: targets.slice(0, 1), fetchFires: async () => ({ fires: [] }), fetchWx: async () => ({ zones: [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "another-url" }] }), send: async (u, id) => { sent.push({ u, id, m: {} }); return true; }, now });
+  const z2 = await S.runFireScan({ targets: targets.slice(0, 1), fetchFires: async () => ({ fires: [] }), fetchWx: async () => ({ zones: [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "another-url", starts: new Date(now + 20 * H).toISOString(), ends: new Date(now + 30 * H).toISOString(), eventKey: "KSEW.FW.W.0042" }] }), send: async (u, id) => { sent.push({ u, id, m: {} }); return true; }, now: now + 22 * H });
   const rfwIds = new Set(sent.filter(s => s.u === "u1" && s.id.startsWith("rfw")).map(s => s.id));
   if (z2.sent !== 1 || rfwIds.size !== 1) fail(`${SCAN}: a re-issued warning (new URL) made a NEW alert id — it would buzz the phone again on every update`);
   else ok(`${SCAN}: a re-issued warning keeps its alert id, so it is pushed once`);
+  // Speed (review 2026-12-09): pg_net stops waiting after 5 s, and one-place-at-a-time reads took ~0.3 s a place.
+  // The scan must read places CONCURRENTLY, and send-push must let a long scan finish after replying.
+  let inFlight = 0, peak = 0;
+  const slow = async () => { inFlight++; peak = Math.max(peak, inFlight); await new Promise(r => setTimeout(r, 15)); inFlight--; return { fires: [], zones: [] }; };
+  const many = Array.from({ length: 20 }, (_, i) => ({ user_id: "u", route_id: "r" + i, route_name: "R", lat: 40 + i * 0.3, lng: -110 }));
+  await S.runFireScan({ targets: many, fetchFires: slow, fetchWx: slow, send: async () => true, now });
+  if (peak < 4) fail(`${SCAN}: runFireScan reads at most ${peak} request(s) at once — one place at a time is ~0.3 s each, and pg_net gives up after 5 s`);
+  else ok(`${SCAN}: places are read concurrently (${peak} requests in flight at peak)`);
+  const fnSrc = fs.readFileSync(path.join(ROOT, FN), "utf8");
+  if (!/EdgeRuntime[\s\S]{0,120}waitUntil\(work\)/.test(fnSrc)) fail(`${FN}: a long fire scan is not handed to EdgeRuntime.waitUntil — when pg_net stops waiting, the scan can be cut short before it sends`);
+  else ok(`${FN}: a long scan finishes after the reply (EdgeRuntime.waitUntil)`);
   // The migration: safe on a database without the push tables, and unable to abort a deploy.
   const mig = fs.readFileSync(path.join(ROOT, MIG), "utf8");
   if (/create or replace function[^;]*language\s+sql/i.test(mig.replace(/--[^\n]*/g, ""))) fail(`${MIG}: a function is LANGUAGE SQL — its body is checked at creation and fails where the push tables do not exist yet`);

@@ -19,7 +19,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkHook } from "../_shared/hooksig.ts";
-import { encryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u } from "../_shared/webpush.ts";
+import { encryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, isYoungAndUnproven } from "../_shared/webpush.ts";
 import { fetchFiresNear, fetchFireWeatherAt } from "../_shared/fireData.js";
 import { runFireScan } from "../_shared/fireScan.js";
 
@@ -81,10 +81,17 @@ serve(async (req) => {
   // (push_fire_targets, push_fire_alert -> push_enqueue); the rule is the app's own (fireScan.js).
   // A replay inside the signature's 10 minutes re-reads the feeds and sends nothing new.
   if (kind === "fire-scan") {
-    const { data: targets, error: tErr } = await sb.rpc("push_fire_targets");
-    if (tErr) throw tErr;
-    const summary = await runFireScan({
-      targets: targets || [],
+    // Every target, a page at a time: the API answers at most 1000 rows a call, and a cut list would
+    // silently drop the climbers who sort last (review 2026-12-09).
+    const targets: unknown[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error: tErr } = await sb.rpc("push_fire_targets").range(from, from + 999);
+      if (tErr) throw tErr;
+      targets.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    const work = runFireScan({
+      targets,
       fetchFires: (lat: number, lng: number) => fetchFiresNear(lat, lng),
       fetchWx: (lat: number, lng: number) => fetchFireWeatherAt(lat, lng),
       send: async (userId: string, alertId: string, m: { title: string; body: string; url: string; tag: string }) => {
@@ -92,8 +99,22 @@ serve(async (req) => {
         if (error) { console.warn("push_fire_alert failed", error.message); return false; }
         return data === true;
       },
-    });
-    return json({ ok: true, ...summary });
+    }).then((s) => { console.log("fire-scan", JSON.stringify(s)); return s; },
+             (e) => { console.error("fire-scan failed", String(e)); return null; });
+    // The caller is pg_net, which stops waiting after 5 s (review 2026-12-09: a scan reads two feeds per place,
+    // ~4 s for 15 places). A quick scan answers with its summary; a longer one is handed to the runtime to FINISH
+    // after the reply (EdgeRuntime.waitUntil), so a caller giving up can never cut a scan short before it sends.
+    // Handed to the runtime FIRST, before any waiting: the 3 s race below starts after a cold start, the
+    // secret read and the target pages, which together can already pass pg_net's 5 s (review 2026-12-09).
+    // deno-lint-ignore no-explicit-any
+    const rt = (globalThis as any).EdgeRuntime;
+    const background = !!(rt && typeof rt.waitUntil === "function");
+    if (background) rt.waitUntil(work);
+    const quick = await Promise.race([work, new Promise((r) => setTimeout(() => r("pending"), 3000))]);
+    if (quick !== "pending") return json({ ok: quick !== null, ...(quick || {}) });
+    if (background) return json({ ok: true, accepted: true }, 202);
+    const s = await work;
+    return json({ ok: s !== null, ...(s || {}) });
   }
 
   // Claim it: a second delivery of the same call finds sent_at set and sends nothing.
@@ -105,12 +126,16 @@ serve(async (req) => {
 
   const keys = await vapidKeys(sb, false);
   if (!keys) return json({ ok: true });
-  const { data: subs, error: subErr } = await sb.from("push_subscriptions").select("id,endpoint,p256dh,auth").eq("user_id", msg.user_id).eq("channel", "web");
+  const { data: subs, error: subErr } = await sb.from("push_subscriptions").select("id,endpoint,p256dh,auth,created_at,last_ok_at").eq("user_id", msg.user_id).eq("channel", "web");
   if (subErr) throw subErr;
 
   const body = new TextEncoder().encode(JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag }));
   await Promise.all((subs || []).map(async (s) => {
     if (!allowedPushEndpoint(s.endpoint)) { await sb.from("push_subscriptions").delete().eq("id", s.id); return; }
+    // Keys that cannot even be encrypted to (a malformed p256dh or auth) never will be: the device is unusable.
+    let payload: Uint8Array;
+    try { payload = await encryptPushPayload(body, s.p256dh, s.auth); }
+    catch (_e) { await sb.from("push_subscriptions").delete().eq("id", s.id); return; }
     try {
       const res = await fetch(s.endpoint, {
         method: "POST",
@@ -121,9 +146,15 @@ serve(async (req) => {
           TTL: "86400",
           Urgency: "high",
         },
-        body: await encryptPushPayload(body, s.p256dh, s.auth),
+        body: payload,
       });
-      if (res.status === 404 || res.status === 410) await sb.from("push_subscriptions").delete().eq("id", s.id);
+      if (res.status === 404 || res.status === 410) {
+        // A BRAND-NEW subscription can be answered "not registered" for its first seconds while the browser finishes
+        // registering with the push service (measured 2026-12-09: a message 2 s after subscribing deleted the device for
+        // good in 2 runs of 6; 15 s later, 3 of 3 delivered). So a device that has never received a push and is under
+        // 10 minutes old is kept; any other is gone and is deleted.
+        if (!isYoungAndUnproven(s.created_at, s.last_ok_at)) await sb.from("push_subscriptions").delete().eq("id", s.id);
+      }
       else if (res.ok) await sb.from("push_subscriptions").update({ last_ok_at: new Date().toISOString() }).eq("id", s.id);
       else console.warn("push refused", res.status, new URL(s.endpoint).host, (await res.text()).slice(0, 200));
     } catch (e) {
