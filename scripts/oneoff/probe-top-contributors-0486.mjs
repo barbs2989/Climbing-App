@@ -11,7 +11,8 @@
 //   4. the people on an area's board are the people Ranks By area gives contribution points there;
 //   5. two climbers level on points at the top BOTH hold the badge (0495).
 // Since 0558 the badge also needs 10 points, so the badge assertions here (3 points) fail by design;
-// the floor is probed by scripts/oneoff/probe-top-contributor-floor-0558.mjs.
+// Since 0559 a bare log scores nothing at all, so its boards read empty too.
+// The floor is probed by scripts/oneoff/probe-top-contributor-floor-0558.mjs.
 // Run it WITHOUT 0486 in supabase/migrations and steps 2 and 3 fail: that is the bug.
 //   node scripts/oneoff/probe-top-contributors-0486.mjs
 import fs from "node:fs";

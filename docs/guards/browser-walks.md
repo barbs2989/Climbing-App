@@ -174,12 +174,27 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     is a line the empty screen itself draws. **What no walk renders any more:** "PEOPLE YOU’VE
     CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY" and the Year in Climbing banner, all of which need
     a friend or a logged climb. `check:signed-in` has an account with both and is where they belong.
+    (Since #4209 it asserts the banner; the two Friends sections still need fixture data, see its entry.)
+  - **A floor sits about a quarter under the measurement, never a few characters under it**
+    (2026-12-09, review of the bullet above). Those floors were set 4 to 27 characters under what
+    each screen measured, and the measurement moves with the chrome: the bottom bar lost "Partners"
+    on 2026-12-02 and every screen measured 9 fewer, leaving Groups at 210 against 200 and Events at
+    249 against 245. One trimmed word would have failed a working screen, which is the fault the
+    bullet above repaired. A floor only says something drew; the landmark says what. So the floors
+    moved down (Groups 150, Your groups 170, Discover 200, Events 185, Friends 170, Activity 260) and
+    Groups (For you) gained a BODY landmark, "You haven’t joined a group yet. Discover groups ›":
+    its only landmark was the header line every Groups tab draws, so its body was proved by length
+    alone. That line is the guest's; a walk whose climber joins a group must change it.
   - **A count group reads a screen’s own empty-state line as ZERO** (`zero` on a read in
     `scripts/lib/screen-counts.mjs`, 2026-12-03). A list with nothing in it prints no number, so both
     groups reported NOT COMPARED on every guest run. The line makes one read 0; the pair is still
     compared, so a Profile that says 3 over a Logbook that says "Nothing here yet" fails, and a
     screen with neither the number nor the line stays unmeasured. Tested on the captured guest
-    snapshot and four mutations of it.
+    snapshot and four mutations of it. **Its limit:** the friends group compares two reads of ONE
+    screen, and at zero both reads come from the same "No friends yet" line, so that pair cannot
+    disagree at zero; it says only that the screen stated none. The objectives pair is two screens
+    and still compares. A failed friends read prints "Couldn’t load your friends", not the empty
+    line, so an outage stays unmeasured rather than reading as zero.
   - **It also asserts that two screens counting the SAME list agree** (`scripts/lib/screen-counts.mjs`),
     on the text it has already captured, so it costs no extra walk. #1203 is why: the Profile said
     *"My objectives · 3 active"* while the Logbook said *"4 climbs to go"* about one list, because the
