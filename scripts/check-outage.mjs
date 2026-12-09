@@ -248,9 +248,9 @@ const ROUTE = "RouteDetail";
 const ROUTE_PHOTOS = "RouteDetail:Photos";
 // Conditions, for reportsUnavailable AT ITS OWN RENDER SITE. This file used to say the other four
 // sub-tabs were a COST decision, "and no flag lives on them. Click one when a flag lands on it."
-// One does: <ConsensusPanel ... reportsUnavailable={reportsUnavailable}/> renders behind
-// tab==="conditions", so the Overview walk proves the FLAG flips while leaving that panel's own
-// copy unexercised.
+// One does: <ConsensusPanel ... reportsUnavailable={reportsUnavailable}/> renders on the Conditions
+// tab (sub-tab `forecast`; it was behind tab==="conditions", the Reports tab, until the two merged on
+// 2026-12-02), so the Overview walk proves the FLAG flips while leaving that panel's own copy unexercised.
 const ROUTE_CONDITIONS = "RouteDetail:Conditions";
 // ONE name for the page-load budget, used at BOTH gotos, and that is a merge defence rather
 // than tidiness. It was written as two bare 180000 literals and a stale-base squash reverted

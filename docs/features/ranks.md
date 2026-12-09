@@ -73,9 +73,11 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   private" on the count boards ("you keep private" on your own sheet). Nothing is worked out on the phone any more: the
   freshness, rounding and float handling #4291-#4297 added for a phone-side subtraction are gone with it. A server before
   0601 sends no summary, and then the sheet draws no private line. Every opening reads afresh (`useRankBreakdown`:
-  staleTime 0, refetch on mount; the sheet shows its loading state until this opening's read lands), so a climb made private
+  refetch on mount; the sheet shows its loading state until this opening's FIRST read lands, then keeps its list on
+  screen; it is not re-read on focus or reconnect), so a climb made private
   a moment ago never comes back from cache; and when the server's total differs from the number the row showed at the tap,
-  the board is asked to re-read so the row behind the sheet catches up. Modelled on 8a.nu's
+  the board is asked to re-read, once per opening, so the row behind the sheet catches up (a failed background re-read
+  keeps the board's rows rather than showing an error). Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
