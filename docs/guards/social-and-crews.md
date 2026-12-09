@@ -40,6 +40,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     again): a case whose write never landed proves nothing.
   - **Measured non-findings:** removing the block clause, the switch clause, the allow-list line or the once-per-chat
     test from 0562 each fails it (2-3 named FAILs apiece, 2026-12-02).
+  - **The 0598 cases (review, 2026-12-09):** restricted actor, muted DM and crew chat, one member's malformed switch
+    value, and once-per-chat counting PUSHES (a blocked sender's unpushed message must not silence the next). With 0598
+    moved aside, exactly those 7 fail. The future-dated-log case passes either way — the database already refuses a log
+    dated in the future — so 0598's date bound is a backstop the guard cannot prove.
+  - **Clock trap:** the once-per-chat rule compares `crew_reads.last_read_at` with `push_outbox.created_at`, strictly.
+    A fake future clock for messages (the first fix for a Linux-only flake) broke once the outbox decided it; the fixture
+    now stamps reads with `clock_timestamp()` and waits 10 ms around each step.
   - **Cannot see:** the delivery itself (`send-push`, the push services, the service worker). That half is
     `check:push-crypto` (the bytes) and a real phone.
 - **`check:push-crypto` — the push sender speaks the standard (in build).** Push encryption fails SILENTLY: the push

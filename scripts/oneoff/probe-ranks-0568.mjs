@@ -145,5 +145,31 @@ try {
 await db.exec("rollback").catch(() => {});
 ok(closed, "8: a banned climber's breakdown cannot be read by others");
 
+// 9. 0597 (0596 fixed): a climber who keeps SOME logs private, read by a viewer who is not their friend. M logs r1
+//    public then private, r2 public and r3 private on one day, and r4 public with GPS then private UNBACKED -- all but
+//    that last one GPS-backed. The sheet must add up to M's board number WITHOUT a private log ever sharing a key
+//    with an open one, and an unbacked private log must score nothing.
+{
+  const M = "00000000-0000-4000-8000-00000000000e";
+  await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${M}', 'm@example.test', '{"name":"Mia Mixed"}');`);
+  const lg = (route, days, vis, gps = true) => db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, gpx_track) values ($1, $2, 'sport', current_date - ${days}, 'Redpoint', $3, $4::jsonb)`,
+    [M, route, vis, gps ? JSON.stringify({ ...track, startedAt: new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) + "T17:00:00Z" }) : null]);
+  await lg("zz_r1", 9, "public"); await lg("zz_r1", 7, "private"); await lg("zz_r2", 5, "public"); await lg("zz_r3", 5, "private");
+  await lg("zz_r4", 11, "public"); await lg("zz_r4", 10, "private", false);
+  const mRow = (await as(M, "select stats from leaderboard('overall') where is_me")).at(0);
+  const pts = mRow.stats.all.points.all, daysYr = mRow.stats.all.daysYr, sendsYr = mRow.stats.all.sends.sport.yr;
+  const bd = await as(A, "select hidden, tier, route_key, day_key, sent, recent, route_dup, send_pts::float8 as sp from rank_breakdown($1)", [M]);
+  const vis = bd.filter((x) => !x.hidden), hid = bd.filter((x) => x.hidden);
+  ok(vis.length === 3 && hid.length === 3, `9: the viewer sees 3 of M's 6 logs (${vis.length} visible)`);
+  const visKeys = new Set(vis.flatMap((x) => [x.route_key, x.day_key]));
+  ok(hid.every((x) => !visKeys.has(x.route_key) && (x.day_key == null || !visKeys.has(x.day_key))), "9: no private log shares a route or day key with an open one (nothing links them)");
+  const best = new Map(); bd.filter((x) => x.sent && x.sp > 0).forEach((x) => { if (!best.has(x.route_key) || x.sp > best.get(x.route_key)) best.set(x.route_key, x.sp); });
+  const sum = Math.round([...best.values()].reduce((q, v) => q + v, 0));
+  ok(sum === pts, `9: the sheet's Send lines add up to M's board number (${sum} = ${pts})`);
+  ok(hid.filter((x) => x.tier === "self").every((x) => x.sp === 0), "9: the unbacked private log of r4 scores 0 (r4's points stay on its GPS-backed open log)");
+  ok(new Set(bd.filter((x) => x.recent && x.day_key).map((x) => x.day_key)).size === daysYr, `9: the shared day counts once (${new Set(bd.filter((x) => x.recent && x.day_key).map((x) => x.day_key)).size} = ${daysYr})`);
+  ok(new Set(bd.filter((x) => x.sent && x.recent && !x.route_dup).map((x) => x.route_key)).size === sendsYr, `9: Sends 1yr counts r1 and r4 once (${new Set(bd.filter((x) => x.sent && x.recent && !x.route_dup).map((x) => x.route_key)).size} = ${sendsYr})`);
+}
+
 console.log(`\nprobe-ranks-0568: ${passes} ok, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

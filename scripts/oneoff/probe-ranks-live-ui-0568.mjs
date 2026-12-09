@@ -22,7 +22,8 @@ const fixture = await createFixture(() => {});
 let browser = null;
 try {
   browser = await chromium.launch({ channel: "chrome" });
-  const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  // en-US, so numbers print as 1,234 whatever this box's Chrome locale is
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 }, locale: "en-US" });
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.addInitScript(({ key, value }) => { try { localStorage.setItem(key, value); } catch { /* storage refused */ } }, { key: STORAGE_KEY, value: JSON.stringify(sessionForStorage(fixture.session)) });
   await page.goto(URL, { waitUntil: "domcontentloaded" });
@@ -42,9 +43,11 @@ try {
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "live-days.png") });
 
   await page.locator('select[aria-label="Ranking board"]').selectOption("points");
-  // The Days board already has a "#1" row; wait for a value button of the POINTS board (its name ends in "pts").
-  const btn = page.locator('button[aria-label^="How "][aria-label$=" pts"]').first();
-  await btn.waitFor({ timeout: 30000 });
+  // The Days board already has a "#1" row; wait for the POINTS board's own value button (its name ends in " pts"),
+  // then take THE #1 ROW's button: the one beside the "#1, ..." profile button, not any row's.
+  await page.locator('button[aria-label^="How "][aria-label$=" pts"]').first().waitFor({ timeout: 30000 });
+  const btn = page.locator('xpath=//button[starts-with(@aria-label, "#1, ")]/following-sibling::button[starts-with(@aria-label, "How ") and substring(@aria-label, string-length(@aria-label) - 3) = " pts"]').first();
+  if (!(await btn.count())) throw new Error("the #1 Send points row has no breakdown button");
   const rowVal = Number((await btn.innerText()).trim().replace(/,/g, ""));
   await btn.click();
   const sheet = page.locator('[role="dialog"]').first();
@@ -52,22 +55,32 @@ try {
   const sheetText = await sheet.innerText();
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "live-breakdown.png") });
   // Only the part ABOVE the Total scores; "Not counted here" sits below it.
-  const totalRow = sheetText.search(/(^|\n)Total[\t ]*\n?[\t ]*[\d,]+ pts/);
-  if (totalRow < 0) throw new Error("the sheet has no Total row");
+  // the LAST "Total" + number: a climb named "Total" above it cannot cut the sheet early
+  const totals = [...sheetText.matchAll(/(^|\n)Total[\t ]*\n?[\t ]*[\d,]+ pts/g)];
+  if (!totals.length) throw new Error("the sheet has no Total row");
+  const totalRow = totals[totals.length - 1].index;
   const head = sheetText.slice(0, totalRow);
   const scored = head.match(/(Partner confirmed|GPS recorded) · /g) || [];
   const unbackedAbove = head.match(/(Photo only|Self-logged) · /g) || [];
   ok(scored.length > 0 && unbackedAbove.length === 0, `3: above the Total, ${scored.length} Partner confirmed / GPS recorded line(s) and ${unbackedAbove.length} Photo only / Self-logged`);
   const lineVals = (head.match(/([\d,]+(?:\.\d+)?) pts/g) || []).map((m) => Number(m.replace(/[^\d.]/g, "")));
   const lineSum = lineVals.reduce((a, b) => a + b, 0);
-  ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}`);
+  // Since 0596 a climber who keeps SOME logs private adds up too: a route logged openly and privately is one key, its
+  // points on the private line. So the sum is compared for every sheet, mixed ones included.
+  ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}${/keep private/.test(head) ? " (a private line included)" : ""}`);
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
 } catch (e) {
   ok(false, "threw: " + e.message.split("\n")[0]);
 } finally {
-  const leaked = await fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]);
-  if (leaked && leaked.length) console.log("  cleanup: " + leaked.join("; "));
-  if (browser) await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 15000))]);
+  // Delete the fixture and close the browser side by side. The DELETE is awaited to the end -- stopping at a time
+  // limit would let process.exit() kill it halfway and leave the account in production -- while the browser close is
+  // cut off after 15 s, so a hung Chrome cannot hold the delete back. A leak fails the run.
+  const within = (pr, ms) => { let t; return Promise.race([pr, new Promise((r) => { t = setTimeout(r, ms); })]).finally(() => clearTimeout(t)); };
+  const [leaked] = await Promise.all([
+    (() => { const slow = setTimeout(() => console.log("  ...  the fixture delete is taking over 60 s; still waiting (it must finish)"), 60000); return fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]).finally(() => clearTimeout(slow)); })(),
+    browser ? within(browser.close().catch(() => {}), 15000) : null,
+  ]);
+  if (leaked && leaked.length) { fails++; console.log("  FAIL  cleanup left rows in production: " + leaked.join("; ") + " (run sweepOrphans)"); }
 }
 console.log(fails ? `\nprobe-ranks-live-ui-0568: ${fails} failed.` : "\nprobe-ranks-live-ui-0568: all ok");
 process.exit(fails ? 1 : 0);

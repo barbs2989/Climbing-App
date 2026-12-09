@@ -185,7 +185,10 @@ for (const f of FILES) {
 // check:refs, and it drops that file's views silently. Reformatting ClimbMatchCore alone takes
 // 24 -> 17 views, so the view floor trips on it.
 //
-// The floor is 26 against today's 28 (36 against 38 until the guide screens were removed on
+// The floor is 34 against today's 36, and the fixed-style floor 110 against 124 (2026-12-09:
+// views grew from 28 to 36 with the floors left behind, so a reformat of ClimbMatch.jsx -- now 6
+// views and 22 fixed styles -- left 30 and 102 and passed green; inject-overlay-width-cap-cases
+// caught it as brokenscan + brokenscan-firstdraft MISSED). Before that it was 26 against 28 (36 against 38 until the guide screens were removed on
 // 2026-11-14, taking ten views with them; it was 20 against 24 until the views moved out of core into
 // src/components/*.tsx). Injection-found blind spot: with the views spread over ~30 files, the
 // old floor of 20 let a whole-file reformat of ClimbMatch.jsx (-4 views) or of core (-2) pass
@@ -197,13 +200,13 @@ for (const f of FILES) {
 // lib/DbAreaBrowser.jsx) can be reformatted without tripping either floor. A per-file expectation
 // would catch it and would be hand-maintained bookkeeping that rots, which this repo has been
 // burned by more than once; the floors are the cheaper trade.
-if (views < 26) {
-  console.error(`check:overlay-width-cap: found only ${views} opaque full-screen view(s) — expected at least 26.`);
+if (views < 34) {
+  console.error(`check:overlay-width-cap: found only ${views} opaque full-screen view(s) — expected at least 34.`);
   console.error("The scan is broken, the style shape moved, or views were deleted. NOT a clean result.");
   process.exit(1);
 }
-if (anyFixed < 70) {
-  console.error(`check:overlay-width-cap: matched only ${anyFixed} position:fixed style object(s) — expected at least 70.`);
+if (anyFixed < 110) {
+  console.error(`check:overlay-width-cap: matched only ${anyFixed} position:fixed style object(s) — expected at least 110.`);
   console.error("The style-object scan itself is broken (a `style={{` reformat does this silently). NOT a clean result.");
   process.exit(1);
 }

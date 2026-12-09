@@ -1,0 +1,54 @@
+{
+ "note": "Values replaced by the owner-approved batch-ao scalar fixes, 2026-12-09",
+ "rollback": [
+  {
+   "table": "routes",
+   "id": "wa_index_archeology",
+   "before": {
+    "length_m": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_index_archeology",
+   "before": {
+    "bolts": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_index_archeology",
+   "before": {
+    "anchor": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_village_idiot",
+   "before": {
+    "bolts": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_village_idiot",
+   "before": {
+    "anchor": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tommy_dutra_memorial_route_short",
+   "before": {
+    "bolts": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_master_wong_short",
+   "before": {
+    "bolts": null
+   }
+  }
+ ]
+}
