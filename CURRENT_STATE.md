@@ -28,7 +28,7 @@ the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 ## Recent changes
 - **Calendar review fixes** (2026-12-09, code review of #4199/#4208): a target day no longer stays on the Calendar after its climb leaves My Objectives; the website's *Coming up* rail reads the Calendar's own agenda (it left out organiser-locked crews and dated waiting crews differently); a crew waiting on you sits under the day that waits on you; a failed crews read says so instead of showing an empty Calendar; target-day saves no longer flicker, re-upload in a loop, lose a newer day to an older failure, or blame the connection for an unsaved climb. See [app-shell-and-layout.md](docs/features/app-shell-and-layout.md) and [logbook-crews-home.md](docs/features/logbook-crews-home.md).
 - **Fire alerts reach phones (allow-list)** (owner, 2026-12-09: "turn on phone notifications"): with push live, `send-push` was redeployed with the fire scan and 0592 applied, so the hourly `push-fire-scan` job now pushes fire trouble at a saved objective to allow-listed climbers who turned phone notifications on. Push stays allow-list only until the owner opens it (`push_open`). `SUPABASE_SCHEMA.sql` regenerated. See `docs/features/notifications-push.md` §2b.
-- **Conditions round 6: the four rule decisions** (owner, 2026-12-09):
+- **Conditions round 6: four rule decisions, six changes** (owner, 2026-12-09):
   - A crag mixed line with a WI part gets the waterfall's flags, and the turf line shows only where the route names turf.
   - Alpine ice, glacier and snow routes get a rain flag.
   - A winter push on snow that never softens starts at 2 AM that day, not the evening before.
