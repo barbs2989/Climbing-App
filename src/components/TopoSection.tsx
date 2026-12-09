@@ -86,7 +86,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         lines:(t.topo_lines||[]).filter(function(l){return l.route_id===route.id;}).slice().sort(function(a,b){return (b.created_at||"").localeCompare(a.created_at||"");}).map(function(l){return Object.assign({},l,{mine:!!(_topoUid&&l.created_by===_topoUid)});}),
         /* Lines on this photo by anyone else, for ANY route: deleting the photo would take theirs with it (cascade). */
         othersDrew:(t.topo_lines||[]).some(function(l){return l.created_by!==_topoUid;}),
-        /* The other climbs drawn on a shared wall photo (0578), faint and numbered. */
+        /* The other climbs drawn on a shared wall photo (0578), faint and lettered. */
         neighbours:topoNeighbours(t.topo_lines,route.id)};})
     :localPhotos.map(function(p){return {id:p.id,url:p.url,db:false,
         lines:(localLines[p.id]||[]).slice().sort(function(a,b){return b.ts-a.ts;})};});
