@@ -7,16 +7,22 @@ run from the repo root. Rules and their reasons are in `.claude/skills/route-res
 `docs/codebase/research-ledger.md`; the coverage measure is `npm run audit:coverage` (notes in
 `docs/guards/route-prose.md`).
 
-## Where it stands (updated 2026-12-09, after IC5)
+## Where it stands (updated 2026-12-09, after IC6)
 
-- **Applied:** Indian Creek's 630 most-used routes (IC1 30, IC2–IC5 150 each), every batch owner-approved.
-  Coverage after IC5 (`audits/coverage/2026-12-09-after-ic5.json`): Indian Creek 59.9% stored, 18.34% sourced,
-  9.69% locked; still the #1 destination (1,083 routes left).
+- **Applied:** Indian Creek's 780 most-used routes (IC1 30, IC2–IC6 150 each), every batch owner-approved.
+  Coverage after IC6 (`audits/coverage/2026-12-09-after-ic6.json`): Indian Creek 62.8% stored, 22.76% sourced,
+  12.03% locked; still the #1 destination (~933 routes left).
+- **Rules added in IC6:** `hold-closed.json` — a route Mountain Project marks [Closed] (cultural site, anchors
+  removed: Anasazi, Dawn of an Age, Moon Goddess Revenge) gets no beta, owner decides; no RACK card for a
+  bouldering row; `retrieved_at` is the date the pages were read (`RETRIEVED_AT`, default today — IC5's ledger
+  rows carry a stale hard-coded 2026-11-24). A researcher that truncates sections (IC6 chunk 2 read ~100 chars)
+  is re-run, not verified. The copy check is run on the whole batch AFTER rewrites; the ledger dry run before the
+  SQL refuses exactly the SQL-owned fields (access, rack, length, pitches) — compare the counts.
 - **Done:** the numeric retro re-check for IC1/IC2 (9 published strings corrected, #4151) and IC3 (2, #3917).
 - **Rules added in IC5:** pace Mountain Project (`PACED.md`: ≤3 agents, one page per agent at least 4 s apart, stop
   on repeated 429s — 8 parallel agents got rate-limited); verifiers set `rack_complete` and `stage.mjs` holds any
   rack that omits gear the page lists; read the page's Descent section.
-- **Next:** IC6 (Indian Creek's next 150) or Clear Creek Canyon (#2), which needs its own official access research.
+- **Next:** IC7 (Indian Creek's next 150) or Clear Creek Canyon (#2), which needs its own official access research.
 
 ## Where it stopped earlier (paused by the owner, 2026-11-24)
 
