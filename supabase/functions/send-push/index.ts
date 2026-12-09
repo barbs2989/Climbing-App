@@ -104,8 +104,9 @@ serve(async (req) => {
     // The caller is pg_net, which stops waiting after 5 s (review 2026-12-09: a scan reads two feeds per place,
     // ~4 s for 15 places). A quick scan answers with its summary; a longer one is handed to the runtime to FINISH
     // after the reply (EdgeRuntime.waitUntil), so a caller giving up can never cut a scan short before it sends.
-    // Handed to the runtime FIRST, before any waiting: the 3 s race below starts after a cold start, the
-    // secret read and the target pages, which together can already pass pg_net's 5 s (review 2026-12-09).
+    // Handed to the runtime as soon as the scan starts, before the 3 s race (review 2026-12-09). The secret read,
+    // the signature check and the target pages are awaited first; they are quick, but they do count against
+    // pg_net's 5 s, which is why the race is 3 s and not 5.
     // deno-lint-ignore no-explicit-any
     const rt = (globalThis as any).EdgeRuntime;
     const background = !!(rt && typeof rt.waitUntil === "function");
