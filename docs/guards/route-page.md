@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **only votes cast after its newest report** can clear it.
   Static: bundles `lib/climberHazards.js`, `lib/routeKw.js` and `buildConsensus` with esbuild and runs
-  them; then reads the readers' source for the wiring. In the build. 50 cases.
+  them; then reads the readers' source for the wiring. In the build. 53 cases.
   - **WHY IT EXISTS: three reviews in one week each found a bug in this rule that nothing ran.**
     Safety and the banner scanned reports with road tags ON while the list scanned them OFF, so a
     count could name a hazard the list lacked (#4170). Undated reports read "may have changed"
@@ -609,9 +609,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     attempt left the tie branch behind it in place, which restored the right answer and read as a miss.
   - **WATCH-OUTS ARE NOT "IN THE ROUTE INFO"** on purpose (#4295 review): "Avalanche danger is usually low
     by July" names avalanche and says nothing a fresh avalanche report should be hidden by.
-  - **WHAT IT CANNOT SEE:** a vote actually cast on the live database (guests cannot vote), the ring
-    and scroll of the landing (a browser walk), and the re-confirm gap: a climber whose *Gone now*
-    predates a fresh report must withdraw and vote again, since tapping the lit button withdraws.
+  - **THE FILED TIME IS THE DATABASE'S** (`createClimbLog` sends no `created_at`; the column default stamps it):
+    from the phone's clock, a clock days slow made a new report look older than the votes before it.
+  - **A VOTE CAST BEFORE THE NEWEST REPORT** is not drawn as your current answer (`CRow` `staleMine`), a line
+    says *Reported again since your vote*, and tapping it casts it again (`voteHazard` `recast`) instead of
+    withdrawing it.
+  - **DATES IN THE CASES ARE LOCAL DAYS.** Built from the UTC date, a same-day case failed east of UTC
+    between local and UTC midnight. Measured: with `process.env.TZ` set INSIDE node (Windows ignores a
+    `TZ=` prefix), 53/53 in UTC+14, +9, -8 and -11; the old UTC `day()` failed 1 in UTC+14.
+  - **WHAT IT CANNOT SEE:** a vote actually cast on the live database (guests cannot vote), and the ring
+    and scroll of the landing (a browser walk).
 - **`check:pitch-split`** asserts that every `pitch_detail` entry is a row of **ROUTE BREAKDOWN**,
   in the record's own order, drawn as the kind of ground it actually is. Static SSR, in the build.
   - **IT USED TO READ THE VERDICT OFF THE HEADING**, because there were two: roped pitches under

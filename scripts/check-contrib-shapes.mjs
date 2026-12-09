@@ -195,7 +195,7 @@ if (!rows.length) die("found 0 array-only readers among the submittable fields. 
 // bookkeeping rather than silently shrinking the sweep — the rule check:field-renders' KNOWN
 // map and check:zero's NEEDS_EXTRA_STATE both follow.
 /* `haz` LEFT (2026-12-09, check:climber-hazards PR): its one array-only reader was routeKw's
-   `(route.hazards||[]).map(...)`, which now reads hazards, objective hazards and watch-outs through `_asList`, so a
+   `(route.hazards||[]).map(...)`, which now reads hazards and objective hazards through `_asList`, so a
    STRING hazards value becomes a one-item list instead of throwing. No reader of `haz` crashes on a string any more,
    so there is nothing left to pin; CONV.haz still turns a submitted string into an array. */
 const MUST_COVER = ["beta"];

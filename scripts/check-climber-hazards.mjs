@@ -31,6 +31,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const entry = path.join(ROOT, `.climber-hazards-entry-${process.pid}.mjs`);
 const out = path.join(ROOT, `.climber-hazards-${process.pid}.mjs`);
 const clean = () => { fs.rmSync(entry, { force: true }); fs.rmSync(out, { force: true }); };
+/* however the run ends — a case that throws included — the two generated files leave the repo root */
+process.on("exit", clean);
 
 let failures = 0, cases = 0;
 const ok = (m) => console.log("  ok    " + m);
@@ -65,9 +67,11 @@ const { climberFlaggedHazards, isReportsHazardRow, withoutRoadTags, hazardVoteFo
 if (HAZARD_CLEAR_MIN_VOTES !== 2) dead(`HAZARD_CLEAR_MIN_VOTES is ${HAZARD_CLEAR_MIN_VOTES}, not 2 — re-derive the vote cases before changing it`);
 
 const DAY = 864e5;
-const day = (n) => new Date(Date.now() - n * DAY).toISOString().slice(0, 10);
-const at = (n) => new Date(Date.now() - n * DAY).toISOString();
 const localDay = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
+/* a climb date is the climber's LOCAL calendar day: built from the UTC date, "today" was yesterday east of UTC
+   between local and UTC midnight, and a same-day case failed the build there (code review of #4295) */
+const day = (n) => localDay(Date.now() - n * DAY);
+const at = (n) => new Date(Date.now() - n * DAY).toISOString();
 const ROUTE = { id: "r1", hazards: ["Rockfall on the approach gully"] }; // Rockfall is OFFICIAL on this route
 const rep = (date, text, condTags = [], filedAt = null) => ({ user: "A climber", date, text, condTags, _postedAt: filedAt });
 const labels = (acts, votes, route = ROUTE) => climberFlaggedHazards(route, acts, votes).map((h) => h.label).sort().join(",") || "(none)";
@@ -184,6 +188,12 @@ check(/!hazardCleared\(hazardVoteFor\(hzVotes,route\.id,h\.label\),newestReportO
 check(/out\[k\]\.votes\.push\(\{ vote: r\.vote, at: r\.updated_at/.test(logs) && /select\("hazard_label, user_id, vote, updated_at"\)/.test(logs), "useRouteHazardVotes keeps every vote with when it was cast");
 check(/_next=\{\.\.\.cur,still:st,gone:gn,mine,votes:_vs\}/.test(app) && /_vs\.push\(\{vote:mine,at:null,me:true\}\)/.test(app), "the optimistic vote keeps every vote's time, and its own waits for the server's (#4275 audit, #4295 review: phone clock skew)");
 check(/_postedAt:r\.created_at/.test(trr), "a trip report carries when it was filed (_postedAt)");
+check(/delete row\.created_at;/.test(logs) && !/created_at: new Date\(\)\.toISOString\(\)/.test(logs), "a report's filed time is the DATABASE's, never the phone's clock (#4295 review: a slow clock made a new report look older than the votes)");
+const crow = readAppFile(path.join(ROOT, "src/components/CRow.tsx"));
+check(/staleMine=!!\(v\.mine&&_myV&&_myV\.at&&!voteAnswersReport\(/.test(crow) && /onVote\(routeId,item\.label,"gone",staleMine\)/.test(crow) && /if\(mine===val&&!recast\)/.test(app),
+  "a vote cast before the newest report is not drawn as current, and tapping it casts it again (#4295 review)");
+const pin = fs.readFileSync(path.join(ROOT, "lib/pinnedTop.js"), "utf8");
+check(/if \(!wasFolded\) \{ unhook\(\); ringIt\(el\); return; \}/.test(pin), "landOn takes its listeners off on every ending, an open section included");
 check(/id="climber-hazards"/.test(cp), "the HAZARDS list carries the landing id climber-hazards");
 // Where the jump goes: both links switch to the same tab, and that tab mounts ConsensusPanel.
 const targets = [...(rd + ov).matchAll(/setTab\("([a-z]+)"\);landOn\("climber-hazards"/g)].map((m) => m[1]);
