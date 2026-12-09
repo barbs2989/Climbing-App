@@ -4,6 +4,51 @@ Crews, groups, connections and presence: who is on a crew, how a climber is name
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
+- **`check:crew-trip-day` — THE STORED DAY IS THE CARD'S DAY (0560, 2026-12-02).** The card says *Locked in* by
+  `agreedDate()`, worked out from the ticks on every render; trip reports, departures, the day lock and *Who showed
+  up?* read only the stored `crews.agreed_date`. They disagreed in the commonest case (one day, everyone ticked it),
+  so no crew's reports ever opened. The guard replays every migration into PGlite, drives crews through ticks,
+  un-ticks, an invited climber, a member confirming and leaving, three agreed days with members' orders (0483), *Pick
+  this day* and its undo, picking the settled day itself, *Lock anyway* and its removal, a day taken off the list, a
+  day written by hand, and a day that has come (it settles, `crew_trip_day()` returns it, `submit_trip_report` and
+  `crew_recap` accept it, an un-tick afterwards does not move it), then a seeded 300-step random walk. After every
+  write it compares the stored day with `agreedDate()` **extracted from ClimbMatchCore.jsx**, not reimplemented, with
+  the same `mid()` mapping the hydration uses. Hand-run (~10-40 s, no credential); declared in `check:guard-wiring`'s
+  EXCLUDED. `check:crew` (in build) holds the client half: the hydration carries `date_auto`, and a settled day
+  follows the crew's order while a picked one wins.
+  - **Measured:** reversing the SQL tie-break (`desc`) fails it twice; with 0560 absent it refuses to run (triggers
+    missing). The card's viewer is a confirmed member (A); a viewer who is NOT confirmed is still counted in the card's
+    `need` (agreedDate adds `0` always) while the database counts only confirmed members — not walked, and it does not
+    reach trip reports, which only confirmed members file.
+  - **Cannot see:** a day the organizer locked anyway is the organizer's (`date_forced`), so the guard only checks it is
+    left alone; and a stored day that has come is frozen by design, so after it the card (which re-reads the ticks) and
+    the database can differ — the trip's day is the database's.
+- **`check:push-rules` — WHO A PHONE NOTIFICATION REACHES, executed (0562, owner 2026-12-02).** The owner's rollout
+  rule: push stays on the allow-list until a guard proves a BLOCK and the climber's own SWITCHES silence it. Replays
+  every migration into PGlite, builds an admin, three example accounts and a stranger, and writes the rows each action
+  writes, counting the `push_outbox` rows the triggers queue per recipient: 52 checks. In CI on any PR that touches a
+  migration (build-check.yml, beside `check:profile-privacy`).
+  - **What it proves:** each of the seven events pushes exactly whom it should, with the title, body, tag and tap target
+    the app reads; the allow-list and `push_open`; no device, held content and the actor get nothing; a block in either
+    direction (including inside a crew chat, where the database does NOT refuse the message, so `push_enqueue`'s block
+    clause is the only defence); each category switch mutes only its own category; a crew chat buzzes once until
+    `crew_reads` moves, an `@mention` always, and `@sammy` is not `@sam`; 60 an hour; a signed-in climber cannot read
+    the queue, call the gate, write a subscription directly, read another's devices or remove one, and `push_subscribe`
+    refuses an address that is not a push service (the SSRF door: `send-push` POSTs to it).
+  - **A refused fixture write FAILS** unless the case expects one (the block cases). The first draft let "Requests off:
+    no push" pass because the database had refused the request for a different reason (a 30-day cooldown on asking
+    again): a case whose write never landed proves nothing.
+  - **Measured non-findings:** removing the block clause, the switch clause, the allow-list line or the once-per-chat
+    test from 0562 each fails it (2-3 named FAILs apiece, 2026-12-02).
+  - **Cannot see:** the delivery itself (`send-push`, the push services, the service worker). That half is
+    `check:push-crypto` (the bytes) and a real phone.
+- **`check:push-crypto` — the push sender speaks the standard (in build).** Push encryption fails SILENTLY: the push
+  service answers 201 to bytes the phone then cannot decrypt and drops. So `_shared/webpush.ts` is checked against
+  RFC 8291 Appendix A byte for byte (the RFC's keys, salt and plaintext must give its header and ciphertext), a fresh
+  message must decrypt with the receiver's key, the VAPID JWT must verify with the public key (ES256, `aud` = the
+  service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
+  hosts. Pure WebCrypto under Node, no network.
+
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like
@@ -251,7 +296,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     *"N/M confirmed"* denominator, the *"Usually free for everyone"* / *"No weekly slot works for the
     whole crew yet"* banner, *"Nudge N to pick a day"*, and the `roster.length>2` gate that decides
     whether a two-person crew is offered a removal **vote** instead of *"Just the two of you — use
-    Leave below instead of voting someone out."*
+    Leave below instead of voting someone out."* (Since 0590, 2026-12-02, that gate counts CONFIRMED
+    members, and the vote is drawn only on a confirmed row, for a voter who is in, never on the
+    organizer; an invitee gets *Withdraw invite* only. `check:crew` asserts both gates from
+    `lib/CrewCard.jsx`, and `crew_vote_remove` refuses a vote on anyone not confirmed.)
   - **A NON-ORGANISER SEES THE WRONG NUMBERS WITH NO WAY TO UNDERSTAND THEM.** `dbJoinReqs` only
     surfaces the Accept/Decline card on crews **I organise**, while the pending roster row and every
     one of these counts renders for **every** member. So an ordinary member read *"3/4 confirmed"*

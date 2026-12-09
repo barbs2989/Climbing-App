@@ -884,6 +884,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     licence credit only where one is required (Canada's CDEM, not US 3DEP). RULE 2 failed on that
     protocol key, so a string literal that is the argument of `<x>.headers.get(...)` is skipped. The
     literal count fell by exactly one (46,329 → 46,328), so nothing else left the scan.
+  - **A CSS selector is not screen text (2026-12-02).** The map kit's `LocateButton` finds the map's
+    tile credit with `box.querySelector(".leaflet-control-attribution")` so it can stand above it,
+    and RULE 2 failed on the word "attribution". A string literal that is the FIRST argument of
+    `<x>.querySelector(...)` / `<x>.querySelectorAll(...)` is skipped: it finds an element and is
+    never drawn. Only that position is skipped, so a selector built by concatenating screen words
+    would still be read.
 - **`check:preview-claims`** asserts that **no toast describes the app as a preview, a demo or a
   simulation**. Static (one read of every app source, string-aware paren balancing — no Babel), so it
   sits in `npm run build`.
@@ -974,9 +980,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - A wet day is ≥ 1 mm, the ETCCDI convention.
     - Wet sandstone "can lose up to 75% of its strength" (Access Fund). Conglomerate keeps
       sandstone's drying but NOT that cap: quartz-cemented conglomerate (the Gunks, 1,548 areas)
-      is hard rock, and the guard pins this. So does the hard, quartz-cemented sandstone of eastern
-      North America (`hardEastSandstone`, east of 100 W: Red River Gorge, the New, Chattanooga), which the
-      cap held at 1 star for days after a trace of rain (audit 2026-12-02); the desert and Europe keep it.
+      is hard rock, and the guard pins this. So does quartz-cemented sandstone (family `hardsandstone`,
+      DRY_HOURS 24, owner 2026-12-02), which the cap held at 1 star for days after a trace of rain at Red
+      River Gorge and the New. It is a RESEARCHED area rock, never a region: the east-of-100 W rule that
+      came first (#4156) also freed Wisconsin's soft Cambrian sandstone. The guard pins that plain
+      sandstone at Red River Gorge's coordinate keeps the cap, and that a route saying "sandstone" on a
+      hard crag reads hard.
     - Still conventions, NOT measured: the friction thresholds (no peer-reviewed study fixes one),
       the drying-rate multipliers, and the 12/16 wet-day month cut-offs. Stars are `min(5 × points / measured, lowest cap)`; every cap carries
     its reason, the card prints it under the factor rows with "The factors alone would give x", and

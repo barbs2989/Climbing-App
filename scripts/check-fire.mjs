@@ -197,14 +197,15 @@ for (const f of [MAP, PANEL]) {
 console.log("\n--- the per-route query never carries the previous route's answer ---");
 // placeholderData is correct for the map's viewport queries (it stops a pan blinking)
 // and catastrophic for a per-route query, where the key IS the route's coordinate.
-{
-  const at = code[DATA].indexOf("useFiresNear");
-  if (at < 0) fail(`${DATA}: useFiresNear is gone — the per-route panel has no query`);
+// Both per-route reads: the fires near the climb, and (2026-12-02) the fire weather over it.
+for (const [hook, what] of [["useFiresNear", "fires list"], ["useFireWeatherAt", "Red Flag Warning"]]) {
+  const at = code[DATA].indexOf("export function " + hook + "(");
+  if (at < 0) fail(`${DATA}: ${hook} is gone — the per-route panel has no ${what} query`);
   else {
     const body = span(code[DATA], code[DATA].indexOf("{", at), "{", "}");
     if (/placeholderData|keepPreviousData/.test(body)) {
-      fail(`${DATA}:${lineOf(DATA, at)} useFiresNear carries placeholderData — switching routes would show the PREVIOUS route's fires under this route's heading`);
-    } else ok("useFiresNear has no placeholderData, so a route switch cannot show stale fires");
+      fail(`${DATA}:${lineOf(DATA, at)} ${hook} carries placeholderData — switching routes would show the PREVIOUS route's ${what} under this route's heading`);
+    } else ok(`${hook} has no placeholderData, so a route switch cannot show a stale ${what}`);
   }
 }
 
@@ -255,7 +256,10 @@ console.log("\n--- an empty result and a failed read cannot render alike ---");
 {
   const s = raw[PANEL];
   const b = blank(s);
-  const nullAt = b.search(/if\s*\(\s*!\s*fires\.length\s*\)\s*return\s+null\s*;/);
+  // Since 2026-12-02 the panel also opens for FIRE WEATHER over the climb, so the silent branch
+  // is `if (!fires.length && !wx) return null;` — empty only when BOTH reads found nothing.
+  const nullAt = b.search(/if\s*\(\s*!\s*fires\.length\s*(?:&&\s*!\s*wx\s*)?\)\s*return\s+null\s*;/);
+  const wxErrAt = b.search(/\bwq\.error\b/);
   const claim = s.match(/No active wildfire[^"'<]*/);
   if (claim) {
     fail(`${PANEL}:${lineOf(PANEL, s.indexOf(claim[0]))} the panel makes an affirmative "no wildfires" claim again — it is alert-only, so an empty result must render nothing`);
@@ -271,6 +275,13 @@ console.log("\n--- an empty result and a failed read cannot render alike ---");
       fail(`${PANEL}:${lineOf(PANEL, nullAt)} the silent empty branch is not preceded by an error branch — a failed fetch would fall through to rendering nothing`);
     } else if (dataAt < 0 || dataAt > nullAt) {
       fail(`${PANEL}:${lineOf(PANEL, nullAt)} the silent empty branch is not preceded by a read of the query's .data — it cannot know the query settled`);
+    } else if (/useFireWeatherAt/.test(b) && (wxErrAt < 0 || wxErrAt > nullAt)) {
+      // The fire-weather read is the panel's SECOND query. If its error is not read before the
+      // silent branch, a failed warning lookup beside a fire lookup that found nothing renders
+      // an absent panel: "no Red Flag Warning here", said by a read that never answered.
+      fail(`${PANEL}:${lineOf(PANEL, nullAt)} the silent empty branch is not preceded by the fire-weather read's error (wq.error) — a failed warning lookup would render as no warning`);
+    } else if (/useFireWeatherAt/.test(b) && !/not a report that no warning is in effect/.test(s)) {
+      fail(`${PANEL}: the fire-weather error copy is gone — a failed warning lookup must say it is not a report that no warning is in effect`);
     } else {
       ok(`${PANEL}: the silent empty branch sits after both an error branch (line ${lineOf(PANEL, errAt)}) and a .data read (line ${lineOf(PANEL, dataAt)})`);
     }
@@ -488,6 +499,49 @@ if (/networkMode\s*:\s*["']online["']/.test(code[DATA])) {
   const needKm = (widest + F.fireRadiusMi(1e6)) * 1.609344;
   if (F.NEAR_ROUTE_KM < needKm) fail(`${DATA}: NEAR_ROUTE_KM ${F.NEAR_ROUTE_KM} km cannot reach a large fire the rule lists (needs ${Math.ceil(needKm)} km)`);
   else ok(`${DATA}: the ${F.NEAR_ROUTE_KM} km query reaches every fire the ${widest} mi rule can list`);
+}
+
+console.log("\n--- objective alerts fire on the RED cases only, and never on a read that did not answer ---");
+// 2026-12-09: Home's Notifications say when a saved objective has fire trouble (fireAlertsFor in
+// lib/fire.js, wired as _fireNotifs in ClimbMatch.jsx). Only what the route panel paints red: an
+// uncontained fire close by, or a Red Flag WARNING in effect now. A watch, a warning issued for
+// later, a farther or contained fire, and a read with no answer (null) make no alert.
+{
+  const F = await import(pathToFileURL(path.join(ROOT, DATA)).href);
+  const now = Date.parse("2026-08-10T18:00:00Z"), H = 3600e3;
+  const place = { key: "47.5,-121.0", lat: 47.5, lng: -121.0, routes: [{ id: "r1", name: "A Route" }] };
+  const fire = (id, originMi, acres, contained) => ({ id, name: id, originMi, acres, contained });
+  const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn });
+  const kinds = r => F.fireAlertsFor([{ place, ...r }], now).map(a => a.kind).sort().join(",");
+  const acases = [
+    [{ fires: [fire("near", 3, null, null)], zones: [] }, "fire", "an uncontained new fire 3 mi off"],
+    [{ fires: [fire("far", 20, 5000, 20)], zones: [] }, "", "a fire the panel LISTS but does not paint red (5,000 acres, 20 mi)"],
+    [{ fires: [fire("done", 4, 3000, 100)], zones: [] }, "", "a contained fire 4 mi off"],
+    [{ fires: [], zones: [zone("warning", -1, 6)] }, "rfw", "a Red Flag Warning in effect now"],
+    [{ fires: [], zones: [zone("warning", 10, 20)] }, "", "a Red Flag Warning issued for later"],
+    [{ fires: [], zones: [zone("watch", -1, 6)] }, "", "a Fire Weather Watch in effect"],
+    [{ fires: null, zones: null }, "", "two reads that did not answer"],
+    [{ fires: [fire("near", 3, null, null)], zones: [zone("warning", -1, 6), zone("warning", -2, 3)] }, "fire,rfw", "a close fire AND two warnings: one alert each kind"],
+  ];
+  let bad = 0;
+  for (const [r, want, what] of acases) { const got = kinds(r); if (got !== want) { bad++; fail(`${DATA}: fireAlertsFor — ${what}: alerts "${got}", expected "${want}"`); } }
+  if (!bad) ok(`${DATA}: fireAlertsFor decides ${acases.length} concrete cases as the rule says`);
+  // Places: objectives on one spot share ONE pair of requests, and the count is capped.
+  const objs = [{ id: "a", name: "A", lat: 47.501, lng: -121.001 }, { id: "b", name: "B", lat: 47.502, lng: -121.002 }, { id: "c", name: "C", lat: 46.8, lng: -121.7 }, { id: "x", name: "no coordinate" }];
+  const ps = F.firePlaces(objs);
+  if (ps.length !== 2 || ps[0].routes.length !== 2) fail(`${DATA}: firePlaces grouped ${objs.length} objectives into ${ps.length} places (${ps.map(p => p.routes.length).join("/")}), expected 2 places with 2 + 1 routes`);
+  else ok(`${DATA}: firePlaces groups objectives on one spot into one place, and skips one with no coordinate`);
+  const many = Array.from({ length: 40 }, (_, i) => ({ id: "m" + i, name: "M", lat: 40 + i * 0.2, lng: -110 }));
+  if (F.firePlaces(many).length !== F.FIRE_ALERT_PLACES) fail(`${DATA}: firePlaces is not capped at FIRE_ALERT_PLACES (${F.FIRE_ALERT_PLACES})`);
+  else ok(`${DATA}: firePlaces caps the reads at ${F.FIRE_ALERT_PLACES} places`);
+  // Wiring: App derives the rows through the hook, under the Objectives switch, and fetches nothing when muted.
+  const app = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
+  if (!/useObjectiveFireAlerts\(\s*_firePlaces\s*,[^;]*notifPrefs\.objectives\s*!==\s*false/.test(app)) fail(`ClimbMatch.jsx: useObjectiveFireAlerts is not gated on the Objectives switch — a muted alert would still fetch, or the alerts are gone`);
+  else ok("ClimbMatch.jsx: objective fire alerts are read only while the Objectives switch is on");
+  if (!/_fireNotifs=useMemo\([\s\S]{0,1400}?cat:"objectives"[\s\S]{0,40}?\},\[_fireAlerts/.test(app)) fail(`ClimbMatch.jsx: _fireNotifs rows are not filed under cat:"objectives" — the Settings switch would not mute them`);
+  else ok("ClimbMatch.jsx: the rows are filed under the Objectives switch");
+  if (!/\.\.\._fireNotifs\b/.test(app)) fail(`ClimbMatch.jsx: _fireNotifs is never added to the notification list — the alerts are computed and shown nowhere`);
+  else ok("ClimbMatch.jsx: _fireNotifs reaches the notification list");
 }
 
 console.log("");
