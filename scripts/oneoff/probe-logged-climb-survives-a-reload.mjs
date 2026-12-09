@@ -197,6 +197,22 @@ try {
   await settledText(page);
   must(!(await page.$(DLG)), "the form closed");
 
+  // ---- 2c. ONE climb on screen, not one per save ----
+  // The database can hold one row while the SCREEN holds two: when a save lands, the app re-reads the
+  // account's logs and adds any row it does not already hold by id, so a log that had not yet learned
+  // its row id would be listed beside its own stored copy until a reload. The row check below cannot
+  // see that. Count Completed in THIS tab now, and compare it with the count after the reload.
+  const completedCount = async () => {
+    await tap("Logbook"); await settledText(page);
+    await tap("Completed"); await settledText(page);
+    const t = await page.evaluate(() => document.body.innerText);
+    const m = t.match(/(\d+) logged climbs?/);
+    return m ? Number(m[1]) : null;
+  };
+  await new Promise((r) => setTimeout(r, 4000)); // long enough for the save's own re-read to come back
+  const countSameTab = await completedCount();
+  must(countSameTab != null, `Completed states a count in this tab (${countSameTab})`);
+
   // ---- 3. THE QUESTION: reload, and does Logbook › Completed still show it? ----
   // addInitScript re-applies on navigation, so the session survives; only the ENTRY is in doubt.
   const routeName = ROUTE_NAME;
@@ -208,6 +224,9 @@ try {
   const afterReload = await page.evaluate(() => document.body.innerText);
   must(afterReload.length > 200, "the logbook rendered after the reload");
   must(afterReload.includes(routeName), `THIS climb ("${routeName}") is in Completed after a reload`);
+  const mReload = afterReload.match(/(\d+) logged climbs?/);
+  const countReload = mReload ? Number(mReload[1]) : null;
+  must(countReload != null && countReload === countSameTab, `Completed counts the same before and after the reload (${countSameTab} then ${countReload}): the climb was not listed twice`);
   if (!afterReload.includes(routeName)) {
     // Say WHERE it looked. A red assertion here is as likely to be the probe reading the wrong
     // surface as a real persistence defect, and the text is what separates the two.
