@@ -26,7 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
-- **Conditions round 6: the four rule decisions** (owner, 2026-12-09):
+- **Conditions round 6: four rule decisions, six changes** (owner, 2026-12-09):
   - A crag mixed line with a WI part gets the waterfall's flags, and the turf line shows only where the route names turf.
   - Alpine ice, glacier and snow routes get a rain flag.
   - A winter push on snow that never softens starts at 2 AM that day, not the evening before.

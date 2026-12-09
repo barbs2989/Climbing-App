@@ -113,7 +113,7 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
     - Gusts vs NWS: median +0.3 mph.
     - Wet days: no day wet on the card while both services were dry, or the reverse.
     - The Front Range summits' rain runs about 2x NWS's. That is NBM's own forecast, not a card artifact.
-  - **Rule questions, decided by the owner on 2026-12-09** (all four as recommended):
+  - **Rule questions, decided by the owner on 2026-12-09** (four approved choices covering the six changes below, each as recommended):
     - **Crag mixed.**
       - A line whose grade has a WI part gets the waterfall's thaw, rain, warm-night and new-snow flags (`routeTerrain().iceGrade`).
       - The "turf needs weeks of cold" line shows only where the route's own text names turf (`turf`). Bolted dry-tooling no longer reads it.
