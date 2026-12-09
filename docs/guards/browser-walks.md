@@ -138,6 +138,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `.github/workflows/render-guards.yml` (~5m35s). It stays **out of `deploy.yml`** and
   out of `npm run build` — browser automation is too slow and flaky to sit in front of
   a production deploy, and a flake must not read as "the build is broken".
+  - **Walked with `--url` it is a GUEST, and a guest's Menu is short on purpose (2026-12-09).** The
+    server this script spawns signs a climber in; a deployment is entered through "View as guest".
+    Since the Menu redesign (2026-12-02) Friends, Requests and Groups open only for a climber the
+    app knows, so the live-site check said "production is broken" on every run from 2026-11-26 to
+    2026-12-09 while looking for rows a guest is not offered. The walk now records that it came in
+    as a guest (`asGuest`), opens the Menu and requires it to list NONE of those three rows, then
+    skips the Groups tab, `crew-subviews-switch`, `groups-tabs-switch` and the friends count, each
+    with a logged line. A Menu that will not open, or that lists one of the rows the walk cannot
+    tap, still fails. What the live check therefore does not see: Friends, Requests and Groups on
+    production. `check:signed-in` and the local walk cover those screens on a build of main.
   - It was hand-run only until 2026-08-09, for a reason that no longer holds: it was too
     flaky to gate on. Both causes are fixed rather than tolerated — #464 made it claim a
     genuinely free port instead of adopting whatever answered 5190 (it had reported a

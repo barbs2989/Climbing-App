@@ -438,6 +438,27 @@ async function capture(name) {
 // does not: the live-site check failed every run from 2026-10-23 to 2026-11-13 on a
 // healthy site, because it waited two minutes for a "Home" button behind a gate it never
 // opened. So take the gate's own way in, "View as guest", whenever it is what is on screen.
+// Set when the walk came in through "View as guest" (a deployment walked with --url; the server this
+// script spawns signs a climber in). A GUEST'S MENU IS SHORT ON PURPOSE since the Menu redesign
+// (2026-12-02): Friends, Requests and Groups open only for a climber the app knows (`known` in
+// ClimbMatch.jsx), so a guest has no way into those screens. The live-site check reported "production
+// is broken" on every run from 2026-11-26 to 2026-12-09 because it kept looking for those rows.
+let asGuest = false;
+// The absence has to be the DESIGNED one. A guest's Menu must still open, and must offer none of the
+// signed-in rows: a Menu that will not open, or that shows one of them while the walk cannot tap it,
+// is a real finding and stays one.
+async function guestMenuIsTheShortOne() {
+  const opened = await page.evaluate(() => { const b = document.querySelector('[role="banner"] button[aria-label^="Menu"]'); if (!b) return false; b.click(); return true; }).catch(() => false);
+  if (!opened) return { ok: false, why: "the Menu button is not on the page" };
+  await page.waitForTimeout(500);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"][aria-label="Menu"] button')].map((e) => (e.innerText || "").trim().split("\n")[0].trim())).catch(() => []);
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.waitForTimeout(300);
+  if (!rows.length) return { ok: false, why: "the Menu opened with no rows in it" };
+  const leaked = rows.filter((r) => /^(Friends|Requests|Groups)( ·|$)/.test(r));
+  if (leaked.length) return { ok: false, why: "a guest's Menu lists " + leaked.join(", ") + ", yet the walk could not open it" };
+  return { ok: true, rows };
+}
 async function waitForApp(timeoutMs) {
   const t0 = Date.now();
   while (Date.now() - t0 < timeoutMs) {
@@ -447,8 +468,9 @@ async function waitForApp(timeoutMs) {
     if (up) return true;
     await page.evaluate(() => {
       const g = [...document.querySelectorAll('button,[role="button"]')].find((e) => (e.textContent || "").trim() === "View as guest");
-      if (g) g.click();
-    }).catch(() => {});
+      if (g) { g.click(); return true; }
+      return false;
+    }).then((clicked) => { if (clicked) asGuest = true; }).catch(() => {});
     await page.waitForTimeout(1000);
   }
   return false;
@@ -460,7 +482,14 @@ try {
   await page.waitForTimeout(2500);
 
   log("main tabs:");
+  let guestSkips = false;
+  if (asGuest) {
+    const g = await guestMenuIsTheShortOne();
+    if (g.ok) { guestSkips = true; log("  walking as a GUEST: the Menu offers " + g.rows.length + " row(s), none of Friends / Requests / Groups, so those screens are not walked (a guest has no way in)"); }
+    else fail("Menu", "walking as a guest, but " + g.why);
+  }
   for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
+    if (tab === "Groups" && guestSkips) { log("  Groups: skipped, not reachable for a guest"); continue; }
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
     await capture(tab);
   }
@@ -769,7 +798,8 @@ try {
   // their buttons -- see tapByName above. That is four screens of a six-tab app that no
   // render guard had ever opened, and it is where #569 (a populated crew reading "You + 0
   // climbers") and #688 lived.
-  await flow("crew-subviews-switch", async () => {
+  if (guestSkips) log("  crew-subviews-switch: skipped, Friends and Requests are not reachable for a guest");
+  else await flow("crew-subviews-switch", async () => {
     await tap("Crews");
     // Only three are captured. `crewView` defaults to "crews", so the Crews sub-view IS the
     // Crew screen already captured in the main walk -- capturing it again would be a
@@ -797,7 +827,8 @@ try {
   // Events). The main walk captures the first; each of the others is captured here under the same
   // min-length / FORBIDDEN / LANDMARKS / twin rules, so a tab that renders nothing, or silently
   // renders a sibling, fails. For you is tapped last so the screen is left where a visit starts.
-  await flow("groups-tabs-switch", async () => {
+  if (guestSkips) log("  groups-tabs-switch: skipped, Groups is not reachable for a guest");
+  else await flow("groups-tabs-switch", async () => {
     if (!(await tap("Groups"))) throw new Error("the Menu's Groups tile is not present");
     for (const sub of ["Your groups", "Your activity", "Discover", "Events"]) {
       if (!(await tap(sub))) throw new Error(`the Groups tab ${JSON.stringify(sub)} is not present`);
@@ -850,6 +881,8 @@ try {
 // assertion above passed: the numbers were well-formed, the screens rendered, nothing was NaN.
 // Nobody was comparing them. Runs on the text already captured, so it costs no extra walk.
 for (const r of checkScreenCounts(screens)) {
+  // The friends count is read off Crew:Friends, which a guest cannot open; with no such screen there is nothing to compare.
+  if (r.group === "friends" && r.kind === "unmeasured" && asGuest && !screens["Crew:Friends"]) { log("  counts:friends: skipped, Crew:Friends is not reachable for a guest"); continue; }
   fail("counts:" + r.group, (r.kind === "unmeasured" ? "NOT COMPARED — " : "") + r.msg);
 }
 
