@@ -182,7 +182,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const logBoard=!cur.routes&&!["vouched","contribs"].includes(cur.id);
   // A real row's number opens the climbs behind it (0357), on every board counted from logs.
   const canBreak=pp=>real&&logBoard&&!!pp._uid;
-  /* The sheet gets its Total and private line from rank_breakdown()'s own summary row (0600); the tap only says which
+  /* The sheet gets its Total and private line from rank_breakdown()'s own summary row (0601); the tap only says which
      climber, board and type, and the board's unit. */
   const openBreak=pp=>setBreakFor({userId:pp._uid,areaId:scope==="area"?areaId:null,version,board:cur.id,disc,name:pubName(pp),isMe:pp.id===0,label:cur.label,total:disp(pp),fmt:disp(pp)+" "+cur.suffix,suffix:cur.suffix});
   const _reg=real&&scope==="area"&&areaId&&regularQ.data?regularQ.data:null;
