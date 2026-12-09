@@ -19,6 +19,7 @@ import { askConfirm } from "../../lib/ConfirmSheet.jsx";
 import FullProfile, { type ProfileClimber, type ProfileRoute } from "./FullProfile.tsx";
 import MatchReadinessCard, { type MatchReadinessRow } from "./MatchReadinessCard.tsx";
 
+import { useEffect } from "react";
 import type { Dispatch, MutableRefObject, ReactNode, SetStateAction } from "react";
 import { usePaneTop } from "../../lib/usePaneTop.js";
 import { recapYear } from "./YearInClimbing.tsx";
@@ -116,8 +117,10 @@ export interface MeTabProps {
    Logbook shortcuts duplicated the bar's Logbook tab, and its sends moved into the shared order. */
 export default function MeTab({MeEdit,avaAdding,filedReportsUnavailable,givenVouches,logs,logsUnavailable,meTabOn,myAvail,myAreasN,myAreasFailed,objectivesUnavailable,openMyAreas,onSignIn,vouchesLoading,myFiledQ,myPublic,mySpeedFtHr,myWeek,openEdit,openMyPublicProfile,openRoute,photoAddErr,photoAdding,profileLoaded,profilePhotoAlts,profilePhotos,profileReadFailed,profRouteById,routeById,session,setAvaAdding,setGiveVouchWith,setGivenVouches,setMeTab,setMySpeedFtHr,setPhotoAddErr,setPhotoAdding,setProfile,setProfilePhotoAlts,setProfilePhotos,setRecapOpen,setReport,setResumeFor,setSettingsOpen,setTab,setVerified,setVouchesGivenOpen,showToast,toggleAvail,uid,verifHydratedRef,verificationUnavailable,verified,verifyNudge,vouchesGivenOpen,vouchesInUnavailable,wishlist}: MeTabProps){
   /* Each tab is a new page: it opens at the top. "profile" and "activity" are the old names, kept so a link or a stored state still lands. */
-  const tab=(meTabOn==="profile"||meTabOn==="activity")?"overview":meTabOn;
+  const tab=["overview","skills","vouches","objectives"].includes(meTabOn)?meTabOn:"overview";
   usePaneTop(null,tab);
+  /* The Vouches-you've-given page is drawn from the Vouches tab: leaving that tab must close it, or App's flag stays on and it reopens the next time Vouches is opened. */
+  useEffect(()=>{if(tab!=="vouches")setVouchesGivenOpen(false);},[tab,setVouchesGivenOpen]);
   /* WHAT YOUR MATCH % CAN READ: compat()'s inputs on YOUR side of a pair, each with where it is set. */
   const _mo: unknown=(ME as { matchObjectiveIds?: unknown }).matchObjectiveIds;const _objN=Array.isArray(_mo)?_mo.length:wishlist.length;
   const _pace=mySpeedFtHr!=null?mySpeedFtHr:(Number(ME.hikingSpeedFtHr)||null);
