@@ -1,4 +1,4 @@
--- 0605: an objective you have CLIMBED is done (owner, 2026-12-09: "logged means done").
+-- 0616: an objective you have CLIMBED is done (owner, 2026-12-09: "logged means done").
 --
 -- An objective is an intent: the app finds partners for it, warns about it and says when somebody else climbs it.
 -- Logging the climb did not end any of that. The row gained a Logged pill in the Logbook and nothing else changed,
@@ -24,7 +24,7 @@
 --   * my_done_objectives(): the caller's objectives that are done, so the app shows what the server decided
 --     and keeps no second copy of the rule.
 --
--- The climber's OWN reads of their list (the table, under the owner-only policy of 0602) are untouched.
+-- The climber's OWN reads of their list (the table, under the owner-only policy of 0615) are untouched.
 
 begin;
 
@@ -318,7 +318,7 @@ begin
 end;
 $$;
 
--- objective_counts: as 0602, counting only objectives still live.
+-- objective_counts: as 0615, counting only objectives still live.
 create or replace function public.objective_counts(p_route_ids text[])
 returns table(route_id text, n integer)
 language plpgsql stable security definer set search_path = public, pg_temp as $$
@@ -333,7 +333,7 @@ begin
 end;
 $$;
 
--- objectives_of_user: as 0602, and another climber's profile lists only the objectives still live.
+-- objectives_of_user: as 0615, and another climber's profile lists only the objectives still live.
 -- Your own list comes back whole: the Logbook shows what you have done, the profile says what you want.
 create or replace function public.objectives_of_user(p_user uuid)
 returns table(route_id text, created_at timestamptz)

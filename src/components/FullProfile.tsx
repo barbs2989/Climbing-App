@@ -225,7 +225,7 @@ export default function FullProfile({restricted,onRestrict,notify,climber,onClos
   /* A real climber's OBJECTIVES. Every door into this screen (friends, partner rows, route viewers,
      Ranks) builds a real climber with objectiveIds:[], and the tab below resolved ids against the
      seed ROUTES only -- so a real profile always read "No objectives listed yet". The table is readable
-     by its owner alone (0602), so this asks objectives_of_user(), which answers for a climber who has not
+     by its owner alone (0615), so this asks objectives_of_user(), which answers for a climber who has not
      blocked you and is discoverable or your friend; the routes are read by id, because a DB route is not in ROUTES. */
   const realObjQ=useObjectivesOfUser(_realId);/* THE SCORE'S INPUTS ARE THE PARTNER ROW'S, whichever door opened this sheet (compat audit 2026-11-18): the objectives that still count for a match (crag routes are a tick list, 0300) and their LISTED AREAS. The tab below keeps every objective; only the match % reads these. Only the partner row carried listed areas, so a profile opened from Friends, a chat, a crew or a link said "Areas: not listed by both of you" and scored up to 10 points lower than the same profile opened from Partners. */const matchObjQ=useMatchObjectivesOfUsers(_realId?[_realId]:[]);const partnerAreasQ=usePartnerAreasOfUsers(_realId?[_realId]:[]);const _objIds=useMemo(()=>(_realId&&realObjQ.data)?realObjQ.data:[],[_realId,realObjQ.data]);
   const objRoutesQ=useRoutesByIds(_objIds.filter(id=>!ROUTES.some(r=>r.id===id)));
