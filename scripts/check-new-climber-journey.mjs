@@ -455,18 +455,20 @@ try {
     await settledText(mp);
     if (!(await mateClick("Find"))) dead("no Find view on the Crews tab");
     await settledText(mp);
-    if (!(await mateClick("Join a crew"))) dead("no 'Join a crew' control on Crews › Find");
+    // One search since 2026-12-02: no Join a crew switch; open crews are listed above the climbers.
+    // "My climbs & areas" is the default and filters to the VIEWER's objectives; the mate has
+    // none on this route, so a crew correctly absent there would read as a defect. Ask "Everyone".
+    if (!(await mateClick("Everyone"))) dead("no 'Everyone' choice under Search by on Crews › Find");
     await settledText(mp);
-    // "My Objectives" is the default mode and filters to the VIEWER's objectives; the mate has
-    // none on this route, so a crew correctly absent there would read as a defect. Ask "Any Crew".
-    if (!(await mateClick("Any Crew"))) dead("no 'Any Crew' mode button in CrewFinder");
+    // The crews section shows three until asked; open it so every crew is on the page.
+    await mp.evaluate(() => { const b = [...document.querySelectorAll("[data-cm-open-crews] button")].find((e) => /^Show all \d+ crews$/.test((e.textContent || "").trim())); if (b) b.click(); });
     await settledText(mp);
 
     const seenByMate = await mp.evaluate(() => document.body.innerText || "");
-    if (seenByMate.includes(JOURNEY_AREA_NAME)) ok(`the mate FINDS the owner's AREA crew ("${JOURNEY_AREA_NAME}") in Join a crew`);
-    else bad(`the mate cannot find the owner's AREA crew — "${JOURNEY_AREA_NAME}" is absent from Join a crew, so a crag session is invisible to another real climber`);
-    if (seenByMate.includes(JOURNEY_ROUTE_NAME)) ok(`the mate FINDS the owner's crew ("${JOURNEY_ROUTE_NAME}") in Join a crew`);
-    else bad(`the mate cannot find the owner's crew — "${JOURNEY_ROUTE_NAME}" is absent from Join a crew, so a real climber's crew is invisible to another real climber`);
+    if (seenByMate.includes(JOURNEY_AREA_NAME)) ok(`the mate FINDS the owner's AREA crew ("${JOURNEY_AREA_NAME}") in Open crews on Crews › Find`);
+    else bad(`the mate cannot find the owner's AREA crew — "${JOURNEY_AREA_NAME}" is absent from Open crews on Crews › Find, so a crag session is invisible to another real climber`);
+    if (seenByMate.includes(JOURNEY_ROUTE_NAME)) ok(`the mate FINDS the owner's crew ("${JOURNEY_ROUTE_NAME}") in Open crews on Crews › Find`);
+    else bad(`the mate cannot find the owner's crew — "${JOURNEY_ROUTE_NAME}" is absent from Open crews on Crews › Find, so a real climber's crew is invisible to another real climber`);
     if (/undefined/.test(seenByMate)) { const at = seenByMate.indexOf("undefined"); bad("the crew list contains the word undefined — a row resolved against the wrong store: …" + seenByMate.slice(Math.max(0, at - 120), at + 40).replace(/\s+/g, " ") + "…"); }
     else ok("no undefined in the mate's crew list");
     await mp.close().catch(() => {});
