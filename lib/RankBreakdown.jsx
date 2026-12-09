@@ -5,6 +5,7 @@
 // climbs add is the row's number (totalNum, re-read from the board as the sheet opens) minus what these lines add up
 // to, shown as one line and never named. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -48,8 +49,15 @@ function itemsFor(board, rows) {
 
 export default function RankBreakdown({ target, onClose }) {
   const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version });
+  /* Re-read the climbs as the sheet opens too: rows cached from an earlier opening may hold a log since made private. */
+  const openedAt = target && target.openedAt, refetchRows = q.refetch;
+  useEffect(() => { if (openedAt) refetchRows(); }, [openedAt, refetchRows]);
   if (!target) return null;
   const { board, disc, name, isMe, label, total, fmt, totalNum, boardFresh } = target;
+  /* both reads must postdate the opening: the board (boardFresh) and these rows (not still fetching, not failed, updated
+     since the sheet opened) */
+  const rowsUnavailable = q.isError;
+  const rowsFresh = !q.isFetching && !rowsUnavailable && (!openedAt || q.dataUpdatedAt >= openedAt);
   const rows = (q.data || []).filter((r) => disc === "all" || keysOf(r.disc).includes(disc));
   const items = itemsFor(board, rows);
   /* Send points: the climbs sent that scored nothing here (no partner confirmation and no GPS track), named so a climber sees why. */
@@ -61,9 +69,16 @@ export default function RankBreakdown({ target, onClose }) {
   /* The board's points are a rounded whole number, so they are compared with the visible lines ROUNDED: a remainder is
      shown only when it is a whole point or more, never a half point that rounding made. While the board is being
      re-read (the sheet just opened), no private line is drawn from a number that may be stale. */
-  const roundsTo = (board === "points" || board === "onsight") ? Math.round(visSum) : visSum;
-  const rawPriv = boardFresh !== false && typeof totalNum === "number" && isFinite(totalNum) ? totalNum - roundsTo : 0;
-  const privVal = Math.max(0, Math.round(rawPriv));
+  /* Rounded the way the BOARD rounds: one round per key, so Onsight on All (rock + bouldering, rounded apart, 0568)
+     rounds the two sums apart too, never a phantom 1 point. */
+  const sumOf = (pred) => items.filter((x) => x.r && pred(x.r)).reduce((s, x) => s + x.val, 0);
+  const roundsTo = board === "onsight" && disc === "all"
+    ? Math.round(sumOf((r) => r.disc === "sport" || r.disc === "trad" || r.disc === "rock")) + Math.round(sumOf((r) => r.disc === "bouldering"))
+    : (board === "points" || board === "onsight") ? Math.round(visSum) : visSum;
+  const known = boardFresh !== false && rowsFresh && typeof totalNum === "number" && isFinite(totalNum);
+  const privVal = known ? Math.max(0, Math.round(totalNum - roundsTo)) : 0;
+  /* shown to a tenth (points, onsight) so the column adds up to the Total exactly; drawn only when it is a whole unit */
+  const privShown = (board === "points" || board === "onsight") ? totalNum - visSum : privVal;
   const countBoard = board !== "points" && board !== "onsight" && board !== "vert";
   const valText = (v) => v == null ? "" : board === "points" || board === "onsight" ? (Math.round(v * 10) / 10).toLocaleString() + " pts" : board === "vert" ? uElev(v) : "";
   const title = "How " + (isMe ? "you got " : name + " got ") + total + " " + label.toLowerCase();
@@ -92,7 +107,7 @@ export default function RankBreakdown({ target, onClose }) {
           : !items.length && !unscored.length && !privVal ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
             {items.map(line)}
-            {privVal > 0 ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privVal + " more " + (board === "days" ? (privVal === 1 ? "day" : "days") : (privVal === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privVal)}</div>}</div> : null}
+            {privVal > 0 ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privVal + " more " + (board === "days" ? (privVal === 1 ? "day" : "days") : (privVal === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privShown)}</div>}</div> : null}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{fmt}</span></div>
             {unscored.length ? <div style={{ marginTop: 16 }}><div style={{ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.4, textTransform: "uppercase" }}>Not counted here</div><div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 3 }}>No partner confirmed these logs and no GPS track backs them, so they score nothing on Send points. They still count on the other boards.</div>{unscored.map((r) => line({ key: "u" + r.log_id, r, val: null, hidden: false }))}</div> : null}
           </div>}
