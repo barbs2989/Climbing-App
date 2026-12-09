@@ -196,6 +196,13 @@ room for side-panel ads later. The phone app keeps its own look.
     filters the timeline to it, with *Show all*. This replaced the earlier "crew days and events only" rule.
   - **The header's calendar badge** counts FIRM plans in the next 3 days (`calendarBadgeCount`): a settled
     crew day or an event you are going to. A forming crew asks in Notifications instead.
+  - **One agenda, four readers** (review fixes, 2026-12-09): the website rail's *Coming up* reads
+    `railUpcoming(calAgenda)` too (settled crew days, and a forming crew only when it waits on you, *Can you
+    make it?*), so it can no longer leave out a crew the organiser locked or date a waiting crew differently.
+    A crew waiting on you is filed under the day that waits on you (`dayWaitingOnMe`), not its earliest
+    proposal. A target day counts only while its climb is still in My Objectives (`objectiveIds`; skipped
+    while objectives load or fail, so nothing vanishes). When the crews read fails (`crewsUnavailable`), the
+    Calendar says *Couldn't load your crew days just now* instead of drawing an empty calendar.
   - **No "Plan the day" on an upcoming climb** (owner note, 2026-11-25: "Remove the plan the day from
     your events feature on app for upcoming climbs"): each climb card in the Calendar is the crew, its
     day, meet time and place and who is going, and opens the crew; the drive-time, daylight and

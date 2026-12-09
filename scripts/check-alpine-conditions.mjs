@@ -152,6 +152,27 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
   eq("...a route REVIEWED no glacier stays off the card even when snowy", k({ discipline: "alpine", grade: "5.8" }, Object.assign({}, held, { glacierReviewed: "no" }), "alpine"), "alpinerock");
   const { routeTerrain } = await import(pathToFileURL(path.join(ROOT, "lib", "terrain.js")).href);
   eq("routeTerrain hands condKind the two reviewed columns on their own", [routeTerrain({ id: "x", discipline: "alpine", grade: "5.8", snow_in_season: "yes" }).snowReviewed, routeTerrain({ id: "x", discipline: "alpine", grade: "5.8", snow_in_season: "yes" }).glacierReviewed, routeTerrain({ id: "x", discipline: "alpine", glacier_travel: "no" }).glacierReviewed], ["yes", null, "no"]);
+  // A SCRAMBLE IS NOT RULED OUT OF AVALANCHE TERRAIN BY SILENCE (owner, 2026-12-09, round 6): Borah's SW Ridge lost its
+  // Avalanche section on no evidence. Silent text -> "unknown" (the section stays); a REVIEWED dry season, or the route's
+  // own "no avalanche terrain", is the evidence for "no". `snow` itself is unchanged.
+  const silent = routeTerrain({ id: "x", discipline: "scrambling", grade: "3rd", description: "Follow the ridge over Chicken Out Ridge to the summit." });
+  const reviewedDry = routeTerrain({ id: "x", discipline: "scrambling", grade: "3rd", snow_in_season: "no", description: "Follow the ridge to the summit." });
+  eq("a scramble whose text is silent about snow keeps avalanche 'unknown' (the section stays), while its snow reading stays 'no'; a reviewed dry season says 'no'",
+    [silent.avalanche, silent.snow, reviewedDry.avalanche], ["unknown", "no", "no"]);
+  // CRAG MIXED facts (owner, 2026-12-09): turf from the route's own text, an ice part from a WI grade.
+  eq("routeTerrain reads TURF from the route's text and an ICE part from a WI grade",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5", description: "Frozen turf and moss up the corner." }).turf, routeTerrain({ id: "x", discipline: "mixed", grade: "M7", description: "Bolted limestone drytooling." }).turf, routeTerrain({ id: "x", discipline: "mixed", grade: "WI4 M5" }).iceGrade, routeTerrain({ id: "x", discipline: "mixed", grade: "M7" }).iceGrade],
+    [true, false, true, false]);
+  // REVIEW OF #4250: the WI part can sit in ice_grade, and a DENIAL of turf is not turf.
+  eq("...a WI grade in the ICE grade column counts, and 'no turf' / 'turf-free' is not turf",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5", ice_grade: "WI4" }).iceGrade, routeTerrain({ id: "x", discipline: "mixed", grade: "M5", iceGrade: "WI3" }).iceGrade,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M6", description: "Bolted limestone, no turf." }).turf, routeTerrain({ id: "x", discipline: "mixed", grade: "M6", description: "A turf-free dry-tooling crag." }).turf],
+    [true, true, false, false]);
+  // SECOND REVIEW (#4259): more denials, and an AFFIRMATION that used to be stripped ("never free of frozen moss").
+  const tf = (d) => routeTerrain({ id: "x", discipline: "mixed", grade: "M6", description: d }).turf;
+  eq("...'little turf', 'not a turf route', 'turfless' are not turf; 'never free of frozen moss' IS",
+    [tf("Bolted limestone; there is little turf."), tf("This is not a turf route."), tf("A turfless crag."), tf("The upper corner is never free of frozen moss.")],
+    [false, false, false, true]);
 }
 /* SNOW-FREE FROM A DATE (owner, 2026-11-24): Forbidden West Ridge's couloir is a snow climb until it melts out,
    then parties take the Cat Scratch gullies. routes.snow_free_from (0532) makes the card read the route as dry from
@@ -257,6 +278,32 @@ eq("...but a glacier on a frozen night still gets one: back off the snow by NOON
 const eastonCold = run(forecast(() => ({ fl: 4000 })), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10781, snowFt: 6000, legs: { up: 5, down: 3, fromCamp: true, floor: false } });
 eq("Easton's shape, from high camp on a cold day: back to camp by noon after 5 h up x 1.69 -> leave camp 03:33, not mid-morning", eastonCold.start && [Math.round(clock(eastonCold.start.at) * 100) / 100, eastonCold.start.why], [Math.round((12 - 5 * (1 + A.LIMITS.descentShareOfPush)) * 100) / 100, "snow-noon"]);
 eq("when the forecast's snow deadline is EARLIER than noon it still decides (23:00 the night before beats 02:00)", gl.start && gl.start.why, "snow");
+// A LONG WINTER PUSH on a day the snow never softens (owner, 2026-12-09, round 6): Gerber-Sink, 10 h up from camp, read
+// "leave camp 7:06 PM the evening before". On a day the freezing level stays below the snow the start is floored at
+// LIMITS.preDawnFloor (2 AM) on the day itself, and says so; on a day it thaws the noon rule stands.
+{
+  const longLegs = { up: 10, down: 0, fromCamp: true, floor: false };
+  const winter = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  const thawing = run(forecast((d, h) => ({ fl: h >= 11 && h < 17 ? 7000 : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  eq("a 10 h winter push on snow that never softens starts at the 2 AM floor ON THE DAY, marked frozenDay; a thawing day still counts back from noon (the evening before)",
+    [winter.start && clock(winter.start.at), winter.start && winter.start.frozenDay, !!(thawing.start && thawing.start.frozenDay), thawing.start && thawing.start.at < winter.start.at],
+    [A.LIMITS.preDawnFloor, true, false, true]);
+  // REVIEW OF #4250: a push counted back TWO days stays as it is ("Too long for one push"), never a 2 AM start nobody can
+  // finish; a day with no freezing-level read is not "stays frozen", so it is not floored either; a floored start says
+  // when the party is back.
+  const twoDay = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: { up: 30, down: 0, fromCamp: true, floor: false } });
+  const noFl = run(forecast((d, h) => ({ fl: h >= 6 && h < 20 ? null : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  eq("...but a push counted back 2+ days is NOT floored, and a day with no freezing-level read is not floored either; a floored start carries its return time",
+    [!!(twoDay.start && twoDay.start.frozenDay), !!(noFl.start && noFl.start.frozenDay), winter.start && winter.start.returnAt === winter.start.at + 10 * (1 + A.LIMITS.descentShareOfPush) * 3600],
+    [false, false, true]);
+  // SECOND REVIEW (#4259): a 20 h push from camp (x1.69 = 34 h) counts back to the night before, but from 2 AM it would end
+  // the NEXT morning -- not floored; a read missing only the warm midday hours is not "frozen all day" either.
+  const twentyH = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: { up: 20, down: 0, fromCamp: true, floor: false } });
+  const midGap = run(forecast((d, h) => ({ fl: h >= 11 && h < 16 ? null : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  eq("...a push that would not end the same day from 2 AM is NOT floored, nor is a day whose midday freezing level is missing; a floored push always ends that day",
+    [!!(twentyH.start && twentyH.start.frozenDay), !!(midGap.start && midGap.start.frozenDay), !!(winter.start && winter.start.returnAt < winter.start.at + 22 * 3600)],
+    [false, false, true]);
+}
 const nfPractice = run(forecast(() => ({ fl: 9000 })), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
 eq("no practice start after a night that never froze: no frozen window to be back in", nfPractice.start, null);
 const scPractice = run(forecast(() => ({ fl: 4000 })), { kind: "scramble", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
@@ -348,8 +395,24 @@ const iceRain = run(forecast((d, h) => (d === T - 1 && h === 12 ? { rain: 0.2, t
 eq("...rain on the ice is a warning", keys(iceRain).includes("ice-rain:warn"), true);
 const steady = run(forecast(() => ({ t: 20 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
 eq("...a steady cold spell raises no ice flag at all", steady.flags.length, 0);
-const thawMixed = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
-eq("crag mixed: too few frozen days in the last two weeks is a caution", has(thawMixed, "mixed-not-frozen"), true);
+const thawMixed = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
+eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution", has(thawMixed, "mixed-not-frozen"), true);
+// ROUND 6 RULES (owner, 2026-12-09): the turf line only where the route names turf; a WI part brings the waterfall's flags.
+{
+  const thawNoTurf = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+  eq("...but bolted dry-tooling with NO turf named gets no turf line", has(thawNoTurf, "mixed-not-frozen"), false);
+  const warmMixedWI = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { iceGrade: true }, highFt: 6000, legs: LEGS });
+  const warmMixedM = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+  eq("crag mixed with a WI part gets the waterfall's thaw flags; an M-only line does not",
+    [warmMixedWI.flags.some((f) => /^ice-/.test(f.key)), warmMixedM.flags.some((f) => /^ice-/.test(f.key))], [true, false]);
+  const rainy = (kind, terrain) => run(forecast((d, h) => (d === T && h >= 10 && h < 14 ? { rain: 0.05, fl: 9000 } : { fl: 9000 })), { kind, terrain, highFt: 8000, snowFt: 6000, legs: LEGS });
+  const rAI = rainy("alpineice", {}), rSnow = rainy("snow", { glacierTravel: "no", glacier: "no" }), rGl = rainy("glacier", { glacierTravel: "yes" }), rRock = rainy("alpinerock", { snow: "no" });
+  eq("rain on alpine ice, a snow climb and a glacier is a RAIN-ON-SNOW caution; alpine rock keeps its own showers flag instead",
+    [has(rAI, "rain-on-snow"), has(rSnow, "rain-on-snow"), has(rGl, "rain-on-snow"), has(rRock, "rain-on-snow")], [true, true, true, false]);
+  const ft = (r) => { const f = r.flags.find((x) => x.key === "rain-on-snow"); return f ? A.flagText(f) : ""; };
+  eq("...worded for the ice on ice, and naming bridges only on reviewed glacier travel",
+    [/rots the ice/.test(ft(rAI)), /bridge/.test(ft(rSnow)), /bridges weaken/.test(ft(rGl))], [true, false, true]);
+}
 eq("...and a thaw is NEVER a warm-spell warning on mixed (thaw-freeze builds snow-ice)", thawMixed.flags.filter((f) => /^ice-/.test(f.key)).length, 0);
 eq("...and crag mixed gets no start time", thawMixed.start, null);
 
@@ -508,8 +571,11 @@ eq("a route with outcome reports shows them, with the reason and the note", [/Re
 const glHtml = strip(A.render(Object.assign({}, BASE, { discipline: "mountaineering" }), "forecast"));
 eq("...and one with none has no outcomes section at all (not 'no one summited')", /Recent outcomes|0 of /.test(glHtml), false);
 eq("a snow route mounts the avalanche AND snow sections", [/Avalanche today/.test(glHtml), /Snow on the ground/.test(glHtml)], [true, true]);
-const dryScr = strip(A.render(Object.assign({}, BASE, { discipline: "scrambling" }), "forecast"));
+// Evidence, not silence, rules a scramble out of avalanche terrain (owner, 2026-12-09, round 6): here a REVIEWED dry season.
+const dryScr = strip(A.render(Object.assign({}, BASE, { discipline: "scrambling", snowInSeason: "no" }), "forecast"));
 eq("a scramble whose own data rules avalanche terrain out gets snow but no avalanche section", [/Avalanche today/.test(dryScr), /Snow on the ground/.test(dryScr)], [false, true]);
+const silentScr = strip(A.render(Object.assign({}, BASE, { discipline: "scrambling" }), "forecast"));
+eq("...while a scramble whose data says nothing about snow KEEPS the avalanche section", /Avalanche today/.test(silentScr), true);
 eq("a failed avalanche read says it is not a rating", /st\.error\) return[\s\S]{0,300}Couldn’t load the avalanche forecast\. This is not a rating\./.test(card), true);
 eq("...off season, no rating and outside every zone each say 'That is not a rating'", (card.match(/That is not a rating/g) || []).length, 3);
 eq("a failed snow-station read says it says nothing about the snow", /st\.error\) return[\s\S]{0,300}Couldn’t load the snow station\. This says nothing about the snow\./.test(card), true);
@@ -1041,7 +1107,13 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   const pl = (unit) => ({ hourly_units: { geopotential_height_700hPa: unit }, hourly: { time: [0], wind_speed_850hPa: [10], geopotential_height_850hPa: [unit === "ft" ? 4921 : 1500], wind_speed_700hPa: [20], geopotential_height_700hPa: [unit === "ft" ? 9843 : 3000], wind_speed_600hPa: [40], geopotential_height_600hPa: [unit === "ft" ? 13780 : 4200], wind_speed_500hPa: [60], geopotential_height_500hPa: [unit === "ft" ? 18701 : 5700] } });
   eq("free-air wind at 11,811 ft (3,600 m) is halfway from 700 hPa's 20 mph to 600 hPa's 40, with heights in metres or in feet; below 850 hPa it is null, never guessed",
     [Math.round(A.freeAirSeries(pl("m"), 11811)[0]), Math.round(A.freeAirSeries(pl("ft"), 11811)[0]), A.freeAirSeries(pl("m"), 3000), A.freeAirSeries(pl("m"), null)], [30, 30, null, null]);
-  eq("...and ABOVE the highest level it is null too, not that level's wind (review 2026-12-02); 400 and 300 hPa are read", [A.freeAirSeries(pl("m"), 20000), /FREE_AIR_LEVELS = \[850, 700, 600, 500, 400, 300\]/.test(fcSrc)], [null, true]);
+  eq("...and ABOVE the highest level it is null too, not that level's wind (review 2026-12-02); 400 and 300 hPa are read", [A.freeAirSeries(pl("m"), 20000), /FREE_AIR_LEVELS = \[925, 850, 700, 600, 500, 400, 300\]/.test(fcSrc)], [null, true]);
+  // 925 hPa (owner, 2026-12-09, round 6): a 4,000 ft summit (Huntington Ravine) sits between 925 hPa (~2,400 ft) and 850 hPa
+  // (~4,900 ft); with 925 read it gets an interpolated free-air wind, where it used to get none.
+  {
+    const low = { hourly_units: { geopotential_height_850hPa: "ft" }, hourly: { time: [0], wind_speed_925hPa: [10], geopotential_height_925hPa: [2400], wind_speed_850hPa: [30], geopotential_height_850hPa: [4900] } };
+    eq("a 4,000 ft summit between 925 and 850 hPa reads the free-air wind between them (10 to 30 mph -> 23)", Math.round(A.freeAirSeries(low, 4000)[0]), 23);
+  }
   {
     // THE MIDDLE OF THREE MODELS (audit 2026-12-02: GFS alone said 68 mph where ECMWF said 48 and ICON 39).
     const tri = (winds) => { const j = { hourly_units: {}, hourly: { time: [100, 200] } }; ["gfs_seamless", "ecmwf_ifs025", "icon_seamless"].forEach((m, k) => { if (winds[k] == null) return; j.hourly_units["geopotential_height_700hPa_" + m] = "m"; j.hourly["wind_speed_700hPa_" + m] = [winds[k], winds[k]]; j.hourly["geopotential_height_700hPa_" + m] = [3000, 3000]; j.hourly["wind_speed_500hPa_" + m] = [winds[k], winds[k]]; j.hourly["geopotential_height_500hPa_" + m] = [5700, 5700]; j.hourly["temperature_700hPa_" + m] = [10 + k, 10 + k]; j.hourly["temperature_500hPa_" + m] = [10 + k, 10 + k]; }); return j; };
