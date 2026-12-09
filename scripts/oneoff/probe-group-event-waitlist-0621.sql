@@ -1,5 +1,5 @@
--- PROBE for 0611 (a full group event takes a waitlist; each event has its own thread).
--- Run: npx supabase db query --linked -f scripts/oneoff/probe-group-event-waitlist-0611.sql
+-- PROBE for 0621 (a full group event takes a waitlist; each event has its own thread).
+-- Run: npx supabase db query --linked -f scripts/oneoff/probe-group-event-waitlist-0621.sql
 -- It ENDS IN AN ERROR ON PURPOSE: the findings are the error message, so the whole transaction -- the test
 -- event and its RSVPs -- is rolled back and nothing persists. Expected message:
 --   PROBE first=going second=waitlist after_leave=going promoted=t third=waitlist after_raise=going
@@ -18,7 +18,7 @@ begin
    limit 1;
 
   insert into group_events (group_id, host, title, event_date, capacity)
-    values (g, owner, 'probe 0611', current_date + 3, 1) returning id into ev;
+    values (g, owner, 'probe 0621', current_date + 3, 1) returning id into ev;
 
   insert into group_event_rsvps (event_id, user_id) values (ev, owner) returning status into s1;
   insert into group_event_rsvps (event_id, user_id) values (ev, m2) returning status into s2;
