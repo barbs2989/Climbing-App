@@ -200,40 +200,26 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
-// 10. 0599: the sheet is sent only the logs the viewer may read; what private climbs add is the board's number
-//     (totalNum, from the row) minus the visible lines. Points show it as a value, the count boards as "N more ...", and a
-//     sheet whose lines already make the number shows no private line.
+// 10. 0600: the sheet's Total and private line come from rank_breakdown()'s own summary row (hidden), one snapshot with
+//     exact numerics -- not from the board's number on the phone. A private log is never sent (0599).
 {
-  const L = (id, name, sp, extra) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-2" + id.slice(-1), tick_type: "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-2" + id.slice(-1), peak_key: null, ...extra });
+  const L = (id, name, sp, extra) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-2" + id.slice(-1), tick_type: "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-2" + id.slice(-1), peak_key: null, summary: null, ...extra });
+  const SUM = (summary) => ({ log_id: null, hidden: true, route_id: null, route_name: null, grade: null, area_name: null, date_climbed: null, tick_type: null, tier: null, disc: null, raw_disc: null, sent: null, recent: null, classic: null, climb_ft: null, send_pts: null, onsight_pts: null, route_key: null, day_key: null, peak_key: null, summary });
   const rowsV = [L("v1", "Open Arete", 43), L("v2", "Open Slab", 36.35)];
-  const seedV = [[["rank_breakdown", "u3", null, ""], rowsV]];
-  const sheet = (board, totalNum, fmt) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: String(totalNum), fmt, totalNum }, seedV));
-  const pts = sheet("points", 107, "107 pts");
-  /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) ? ok("Send points: the private line is the board minus the visible lines, to a tenth, so the column adds up (107 - 79.35 = 27.65, shown 27.7)") : fail("Send points' private line is not the board minus the visible lines");
-  const days = sheet("days", 5, "5 days out");
-  /3 more days they keep private/.test(days) ? ok("Days: 3 more days they keep private (5 on the board, 2 visible)") : fail("Days' private line is not the board minus the visible days");
-  const stale = text(renderSheet({ userId: "u3", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "107", fmt: "107 pts", totalNum: 107, boardFresh: false }, seedV));
-  !/keep private/.test(stale) ? ok("while the board is being re-read, no private line is drawn from a number that may be stale") : fail("a private line was drawn from a board still being re-read");
-  const mine = text(renderSheet({ userId: "u3", areaId: null, version: "", board: "days", disc: "all", name: "You", isMe: true, label: "days", total: "5", fmt: "5 days out", totalNum: 5 }, seedV));
+  const sheet = (board, summary, extra = {}, rows = rowsV) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: "100", fmt: "100 pts", suffix: "pts", ...extra }, [[["rank_breakdown", "u3", null, ""], rows.concat([SUM(summary)])]]));
+  const pts = sheet("points", { all: { points: { total: 107, vis: 79.35, priv: true } } });
+  /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) && /Total\s*107 pts/.test(pts) ? ok("Send points: private line = the server's total minus what the visible lines add (107 - 79.35 = 27.65, shown 27.7), Total 107") : fail("the points sheet does not take its Total and private line from the summary");
+  /Total\s*100 pts/.test(pts) ? fail("the Total came from the tap's (stale) number, not the summary") : ok("a stale number from the tap (100) is not the Total; the summary's 107 is");
+  const days = sheet("days", { all: { days: { total: 5, vis: 2, priv: true } } }, { fmt: "5 days out", suffix: "days out" });
+  /3 more days they keep private/.test(days) ? ok("Days: 3 more days they keep private (summary 5, 2 visible)") : fail("Days' private line is not the summary's total minus vis");
+  const none = sheet("points", { all: { points: { total: 79, vis: 79.35, priv: false } } });
+  !/keep private/.test(none) ? ok("when the server says private logs add nothing, there is no private line (the board's rounding is not one)") : fail("a private line shows where the server says nothing is private");
+  const mine = sheet("days", { all: { days: { total: 5, vis: 2, priv: true } } }, { isMe: true, name: "You" });
   /3 more days you keep private/.test(mine) && !/they keep private/.test(mine) ? ok("on your own sheet the line says you, not they") : fail("your own sheet speaks of they");
-  // Onsight on All: the board rounds rock and bouldering apart (10.6 -> 11, 10.6 -> 11 = 22); so must the sheet, or a
-  // climber with nothing private gets a phantom 1-point private line
-  const osRows = [L("o1", "Rock Onsight", 0, { onsight_pts: 10.6, disc: "sport" }), L("o2", "Boulder Flash", 0, { onsight_pts: 10.6, disc: "bouldering", raw_disc: "bouldering" })];
-  const os = text(renderSheet({ userId: "u4", areaId: null, version: "", board: "onsight", disc: "all", name: "Mia", isMe: false, label: "onsight", total: "22", fmt: "22 pts", totalNum: 22 }, [[["rank_breakdown", "u4", null, ""], osRows]]));
-  !/keep private/.test(os) ? ok("Onsight on All rounds rock and bouldering apart, as the board does: no phantom private point") : fail("Onsight on All shows a private line the board's rounding made");
-  // When the private line is held back, the gap is still SAID -- never an empty account, never a silent column.
-  const held = (extra, rows) => text(renderSheet({ userId: "u5", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "107", fmt: "107 pts", totalNum: 107, ...extra }, [[["rank_breakdown", "u5", null, ""], rows]]));
-  const allPrivate = held({ boardFresh: false, boardChecking: true }, []);
-  /Checking what private climbs add/.test(allPrivate) && !/No logged climb counts/.test(allPrivate) ? ok("while the board is re-read, an all-private climber's sheet says it is checking, not that nothing counts") : fail("a held-back private line reads as an empty account");
-  const failed = held({ boardFresh: false, boardError: true }, rowsV);
-  /Couldn’t check what private climbs add/.test(failed) ? ok("a failed board re-read says it couldn't check what private climbs add") : fail("a failed re-read leaves the gap between the lines and the Total unexplained");
-  const gone = held({ boardFresh: false, gone: true }, rowsV);
-  /No longer on this board/.test(gone) ? ok("a climber who left the board is said to have left") : fail("a climber who left the board shows a stale Total with no word");
-  // Float sums: 0.01 + 2.05 + 1.44 is exactly 3.5 in Postgres (rounds to 4) but 3.4999999999999996 as JS floats (rounds to 3).
-  const fl93 = text(renderSheet({ userId: "u6", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "4", fmt: "4 pts", totalNum: 4 }, [[["rank_breakdown", "u6", null, ""], [L("f1", "A", 0.01), L("f2", "B", 2.05), L("f3", "C", 1.44)].map((r) => ({ ...r, route_key: r.log_id }))]]));
-  !/keep private/.test(fl93) ? ok("lines summing to exactly 3.5 round to the board's 4 (JS floats say 3.4999...): no phantom private point") : fail("float error made a phantom private point");
-  const exact = sheet("points", 79, "79 pts");
-  !/keep private/.test(exact) ? ok("a sheet whose visible lines already make the number has no private line") : fail("a private line shows when nothing is private");
+  const allPrivate = sheet("points", { all: { points: { total: 107, vis: 0, priv: true } } }, {}, []);
+  /Climbs they keep private add the rest/.test(allPrivate) && !/No logged climb counts/.test(allPrivate) ? ok("an all-private climber's sheet shows what private climbs add, not that nothing counts") : fail("an all-private climber's sheet reads as an empty account");
+  const old = sheet("points", undefined, { fmt: "79 pts" }, rowsV).replace(/undefined/g, "");
+  !/keep private/.test(old) && /Total\s*79 pts/.test(old) ? ok("without a summary (a server before 0600) the sheet draws no private line and keeps the tap's Total") : fail("the sheet guesses a private line with no summary");
 }
 
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
