@@ -200,6 +200,27 @@ ok(g[E] === 1, "one member's malformed switch value (\"x\") does not silence the
 ok(g[O] === 1, "...and reads as the default, on, for that member");
 await db.exec(`delete from notification_state`);
 await readNow(E, O, S);
+
+// 0600 — only a push the phone SHOWED counts as the chat's one push (owner, 2026-12-09). The service worker hides a
+// push about the chat already on screen, and a new device can lose its first one; neither may silence the chat.
+console.log("\nOnly a SHOWN push silences a crew chat (0600)");
+// A clean start: E's earlier pushes about this chat are cleared, and E last read it ten minutes ago, so pushes moved a minute into the past still fall after that read.
+await db.exec(`delete from push_outbox where user_id = '${E}' and tag = 'crewchat-${CREW}'; update crew_reads set last_read_at = now() - interval '10 minutes' where user_id = '${E}'`);
+g = await say(S, "first, never shown");
+ok(g[E] === 1, "(control) the first message pushes E");
+g = await say(S, "second, a moment later");
+ok(g[E] === 0, "a second message within 30 s, while the first one's answer may be on its way, does not buzz again");
+await db.exec(`update push_outbox set created_at = created_at - interval '1 minute' where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
+g = await say(S, "third, the first never shown");
+ok(g[E] === 1, "a push the phone never showed does not silence the chat once its 30 s are up");
+await db.exec(`update push_outbox set created_at = created_at - interval '1 minute', shown_at = now() where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
+g = await say(S, "fourth, one was shown");
+ok(g[E] === 0, "a push that was SHOWN silences the chat until it is opened, however long ago");
+const ackCol = await db.query("select count(*)::int n from push_outbox where ack is null");
+ok(ackCol.rows[0].n === 0, "every queued push carries an ack token for the phone to answer with");
+const acks = await db.query("select count(distinct ack)::int d, count(*)::int n from push_outbox");
+ok(acks.rows[0].d === acks.rows[0].n, "...and no two share one");
+await readNow(E, O, S);
 g = await dm(S, O, "muted thread test");
 ok(g[O] === 1, "(control) an unmuted DM pushes");
 await db.exec(`insert into conversation_state (user_id, kind, target_id, muted_until) values ('${O}', 'dm', '${S}', 'infinity')`);

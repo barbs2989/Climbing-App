@@ -645,16 +645,23 @@ if (goneFiles.length) {
    at `--commits 20` the adding commits are out of frame, the finding is correctly not reported,
    and a fatal rule would then fail a clean tree for bookkeeping — a guard arguing with correct
    work, which is the failure this file spends a dozen paragraphs on. "Not flagged" and "not in
-   frame" are indistinguishable from here, so the honest thing is to say so and not gate on it. */
-for (const [sha, why] of REVIEWED) {
-  if (REVIEWED_SEEN.has(sha)) continue;
-  console.log(`\n   note: REVIEWED entry ${sha.slice(0, 8)} matched nothing in this run — either its`);
-  console.log(`   finding is gone, or the ${commits.length}-commit window does not reach it. Not gated`);
-  console.log(`   either way: the entry names one sha, so it can no longer excuse anything.`);
-  console.log(`   It said: ${why.slice(0, 110)}`);
+   frame" are indistinguishable from here, so the honest thing is to say so and not gate on it.
+
+   CALLED ONCE EVERYTHING HAS BEEN JUDGED, not here: an entry can be matched by a FILE removal above or by
+   a DEFINITION removal in the loop below, and printed between the two this note called a definition-only
+   entry unmatched a few lines before the loop matched it (seen on 2dad5a4d, 2026-12-09). */
+function noteUnmatchedReviewed() {
+  for (const [sha, why] of REVIEWED) {
+    if (REVIEWED_SEEN.has(sha)) continue;
+    console.log(`\n   note: REVIEWED entry ${sha.slice(0, 8)} matched nothing in this run — either its`);
+    console.log(`   finding is gone, or the ${commits.length}-commit window does not reach it. Not gated`);
+    console.log(`   either way: the entry names one sha, so it can no longer excuse anything.`);
+    console.log(`   It said: ${why.slice(0, 110)}`);
+  }
 }
 
 if (!missing.length) {
+  noteUnmatchedReviewed();
   if (!goneFiles.length) console.log(`ok — nothing added in the last ${commits.length} commits has since vanished.`);
   console.log(`\nWhat this does NOT prove: that no BEHAVIOUR was reverted. It tracks named`);
   console.log(`definitions and whole files, not the bodies of functions — a merge that kept a name`);
@@ -705,6 +712,7 @@ for (const [tok, info] of missing) {
   console.log(`      removed   ${removedBy ? removedBy.slice(0, 8) : "(not found)"}  ${removedSubject.slice(0, 96)}`);
 }
 
+noteUnmatchedReviewed();
 console.log(`\n${silent} of ${missing.length} vanished in a commit that does NOT name them — read those.`);
 console.log(`A removal is not a defect. This separates "deleted on purpose" from "deleted by a merge`);
 console.log(`that was about something else", which is the shape #776 had when it reverted #778.`);
