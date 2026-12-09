@@ -83,7 +83,7 @@ serve(async (req) => {
   if (kind === "fire-scan") {
     const { data: targets, error: tErr } = await sb.rpc("push_fire_targets");
     if (tErr) throw tErr;
-    const summary = await runFireScan({
+    const work = runFireScan({
       targets: targets || [],
       fetchFires: (lat: number, lng: number) => fetchFiresNear(lat, lng),
       fetchWx: (lat: number, lng: number) => fetchFireWeatherAt(lat, lng),
@@ -92,8 +92,18 @@ serve(async (req) => {
         if (error) { console.warn("push_fire_alert failed", error.message); return false; }
         return data === true;
       },
-    });
-    return json({ ok: true, ...summary });
+    }).then((s) => { console.log("fire-scan", JSON.stringify(s)); return s; },
+             (e) => { console.error("fire-scan failed", String(e)); return null; });
+    // The caller is pg_net, which stops waiting after 5 s (review 2026-12-09: a scan reads two feeds per place,
+    // ~4 s for 15 places). A quick scan answers with its summary; a longer one is handed to the runtime to FINISH
+    // after the reply (EdgeRuntime.waitUntil), so a caller giving up can never cut a scan short before it sends.
+    const quick = await Promise.race([work, new Promise((r) => setTimeout(() => r("pending"), 3000))]);
+    if (quick !== "pending") return json({ ok: quick !== null, ...(quick || {}) });
+    // deno-lint-ignore no-explicit-any
+    const rt = (globalThis as any).EdgeRuntime;
+    if (rt && typeof rt.waitUntil === "function") { rt.waitUntil(work); return json({ ok: true, accepted: true }, 202); }
+    const s = await work;
+    return json({ ok: s !== null, ...(s || {}) });
   }
 
   // Claim it: a second delivery of the same call finds sent_at set and sends nothing.
