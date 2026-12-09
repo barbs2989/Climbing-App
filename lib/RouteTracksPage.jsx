@@ -23,12 +23,12 @@ const GROUP = { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 };
  *   shown: string[], colorOf: (id: string) => string|null, onToggle: (id: string) => void,
  *   onOpenReport?: ((report: any) => void) | null, onLog?: (() => void) | null,
  *   onViewMap: () => void, onClear: () => void, onLoadMore: () => void, canLoadMore: boolean, loadingMore: boolean,
- *   routeName: string, crag?: boolean, loggedOnly?: boolean }} props
+ *   routeName: string, crag?: boolean, loggedOnly?: boolean, gpsFirst?: boolean }} props
  */
-export default function RouteTracksPage({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onViewMap, onClear, onLoadMore, canLoadMore, loadingMore, routeName, crag, loggedOnly }) {
+export default function RouteTracksPage({ gpsFirst, reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onViewMap, onClear, onLoadMore, canLoadMore, loadingMore, routeName, crag, loggedOnly }) {
   const [sort, setSort] = useState("latest");
   const [season, setSeason] = useState("all");
-  const [gpsOnly, setGpsOnly] = useState(false);
+  const [gpsOnly, setGpsOnly] = useState(!!gpsFirst); // opened from the route page's RECORDED TRACKS (2026-12-02), it starts on the GPS tracks it counted
   const [outcome, setOutcome] = useState("all");
   const [year, setYear] = useState("all");
   const [openKey, setOpenKey] = useState(null);

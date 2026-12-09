@@ -521,7 +521,9 @@ for (const d of [...CRAG, "alpine"]) {
       const cs = segs(render(rr, "forecast"));
       const heads = cs.filter((x) => x === "SEASON").length;
       const old = ["SEASONAL GUIDANCE", "CLIMATE &amp; SEASON", "ROCK &amp; SEASON"].filter((h) => cs.includes(h));
-      const t = text(render(rr, "forecast"));
+      /* The tab BODY only: since 2026-12-02 the header above every tab carries a Season VALUE that links here (owner: "Overview keeps the value, not the section"), so the page as a whole states it twice by design. */
+      const _fh = render(rr, "forecast"), _bi = _fh.indexOf("data-cm-route-tabs");
+      const t = text(_bi >= 0 ? _fh.slice(_bi) : _fh);
       const seasonOnce = d === "alpine" ? (t.match(/ZZSEASONZZ/g) || []).length : (t.match(/Apr–May, Sep–Oct|Apr-May, Sep-Oct/g) || []).length;
       const si = cs.indexOf("SEASON"), ci = cs.findIndex((x) => /ZZCLIMATEZZ/.test(x));
       if (heads !== 1) fail(`${d}: the Conditions tab has ${heads} SEASON section headings — expected exactly one`);
