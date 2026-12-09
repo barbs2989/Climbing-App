@@ -42203,3 +42203,66 @@ match their parent areas' coordinates.
 
 Next batch continues id-ascending from `wa_north_peak_southeast_buttress` (next in-scope id:
 `wa_north_ridge_3`).
+
+## 2026-12-09 — Pass 9, Batch 616
+
+Eight routes id-ascending from `wa_north_ridge_3` through `wa_northwest_buttress`: Cutthroat
+Peak's North Ridge, Primus Peak's North Ridge, North Star Mountain's East Route, Colchuck Peak's
+Northeast Buttress, Mount Formidable's Northeast Face Direct, Johannesburg Mountain's Northeast
+Ridge (1963 Route), Argonaut Peak's Northwest Arete, and Sloan Peak's Northwest Buttress.
+`wa_north_ridge_7` (Aiguille de l'M), `wa_north_ridge_west_side` (Molar Tooth),
+`wa_north_tower_ridge_route` (North Face Tiffany Mountain), and `wa_northwest_face` (Vasiliki
+Tower) were skipped — all four sit on `area_type = 'crag'` areas, out of this audit's peak-only
+scope.
+
+**Confirmed errors, fixed (0):** none this batch — nothing cleared the two-source bar for a SQL
+fix. All eight routes' `high_point_ft` already matched their parent area's `elevation_ft` exactly
+(Cutthroat Peak 8,065; Primus Peak 8,508; North Star Mountain 8,096; Colchuck Peak 8,705; Mount
+Formidable 8,325; Johannesburg Mountain 8,200; Argonaut Peak 8,457; Sloan Peak 7,835), and
+`gain_ft` was consistent with each route's own stored trailhead waypoint on every route that
+shares a single, undivided approach.
+
+**Flagged, unresolved (2), both reaffirming an existing on-file gap rather than a new finding:**
+`wa_northeast_ridge_1963_route` (Johannesburg) — this row's own `data_quality.gaps` already notes
+the "1963" FA is sourced only to a 2020 crowdsourced Mountain Project submission, not a primary
+source. A fresh search didn't resolve it either way: an AAJ note describes a *Northeast Face*
+first climbed August 29, 1963 by Jim Stuart, Dave Beckstead and a third party, explicitly
+describing that face as lying *between* "the northeast-ridge route" and the standard east ridge —
+implying our Northeast Ridge route predates or is distinct from that 1963 face climb, not the same
+line. A separate AAC piece dates a "Northeast Rib" to 1957. Three different 1963/1957
+northeast-side features are now in play and no source cleanly maps "1963" onto this specific
+ridge route; left as stored. `wa_north_star_mountain_east_route` — this row's own `corrections`
+field already flags that no source specifically documents an "East Route"; still true after this
+pass (WTA/SummitPost describe only a Class 2 south-side/Lyman-Lake approach). Also noted but below
+the confirmation bar: this row's `gain_ft` (4,500) is about 370 ft less than the simple
+trailhead-to-summit difference (Holden Village trailhead 3,228 ft → summit 8,096 ft = 4,868 ft),
+which is backwards for a cumulative-gain figure on a route with no net descent on approach — but
+with no GPS track and a since-closed access road making the "standard" approach itself unsettled,
+this isn't verifiable against an authoritative source either way.
+
+**Clean (6):** `wa_north_ridge_3` (Cutthroat Peak) — FA (Beckey/Crooks/Kenney, Aug 19 1940)
+already correctly flagged in `data_quality` as MP-only/uncorroborated; nothing new found either
+way. `wa_north_ridge_4` (Primus Peak) — the 1986 Mark Bebie FA is now corroborated by a second,
+independent, primary source: Bebie's own first-hand account in the American Alpine Journal (1987)
+of climbing Primus Peak's North Ridge via an approach he says was "unlikely to have been used
+before," agreeing with SummitPost's existing attribution. `wa_northeast_buttress_4` (Colchuck
+Peak) — FA (Weigelt/Brugger, 1970) remains single-source (OpenBeta only); unchanged from the
+row's existing gap note. `wa_northeast_face_direct` (Mount Formidable) — no new issues; FA,
+grade, and hazard text are consistent with prior research noted in the row's own `corrections`.
+`wa_northwest_arete` (Argonaut Peak) — no new issues. `wa_northwest_buttress` (Sloan Peak) — the
+row's own `data_quality.gaps` already flags a 2000-vs-2020 FA date conflict (Mountain Project says
+2000; an OpenBeta mirror says 2020); a CascadeClimbers forum trip report titled literally "TR
+Central Cascades NW Buttress Sloan Peak FA 09/23/2000," describing a party of two (one partner's
+name shortened to "Mark B.") making what the title calls the first ascent, corroborates the
+stored 2000 date against OpenBeta's probable data-entry error. No SQL needed since the stored
+value (2000) was already correct.
+
+WebFetch to mountainproject.com, cascadeclimbers.com, americanalpineclub.org, and
+publications.americanalpineclub.org remained blocked by this session's network allowlist
+throughout (same restriction noted in prior batches); WebSearch snippets were the only source
+available, so the Sloan Peak and Johannesburg items above rest on search-result text rather than
+the full page.
+
+Next batch continues id-ascending from `wa_northwest_buttress` (next in-scope id in this pass:
+to be determined by querying `routes` for the next `area_type = 'peak'` alpine/mountaineering row
+after this id).

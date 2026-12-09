@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_north_peak_southeast_buttress",
+  "last_processed_id": "wa_northwest_buttress",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_north_early_winter_spire_twitch_of_the_death_nerve through wa_north_peak_southeast_buttress (two more North Early Winters Spire lines, Lexington Tower, Castle Peak Pasayten, Concord Tower, North Gardner Mountain, and two on North Peak/Gunsight Range); wa_north_face_of_the_mole was skipped mid-range -- its area (Hook Creek Drainage) is area_type='crag', out of this audit's peak-only scope. One confirmed error, fixed: wa_north_face_var_right_directisimo's high_point_ft (7560) contradicted its own stored summit waypoint (7611), the parent areas.wa_concord_tower row (elevation_ft 7611), and Peakbagger's LiDAR summit figure (7,610.6 ft) at the exact same coordinates -- the row's own corrections field had wrongly claimed the waypoint already read 7560. Fixed high_point_ft to 7611 and corrected the stale corrections text (audits/sql/2026-12-09-batch-615.sql). Four flagged for human review, unable to corroborate from any source found: wa_north_early_winter_spire_twitch_of_the_death_nerve and wa_north_early_winter_spire_vulcan_death_grip (neither route name, nor the claimed Greg Olson 1987 solo FA, appears in Mountain Project's, SummitPost's, or AAC's route lists for North Early Winters Spire, which instead document West Face, Northwest Corner (two variants), Southwest Face, Labor Pains, and Chockstone Route -- no corroboration either way); wa_north_peak_north_ridge and wa_north_peak_southeast_buttress on North Peak (Gunsight Range) -- no source found names Risse/McBain or Gardner/Lingley on this specific peak (a Risse/McBain pair did climb a Northwest Corner variant on North Early Winters Spire in 1988, a plausible but unconfirmed near-miss given the 1989 date on this row, not grounds to flag as wrong). Also noted, not SQL'd: wa_north_face_left_buttress ('Fight or Flight', Castle Peak) -- FA (Herrington/Hirst, Aug 3 2008), grade (IV 5.10+/5.10d), and length (1,400 ft) all confirmed, but Mountain Project's own route page for this exact route gives 12 pitches against this row's stored 14 -- single-source conflict, left as stored. Clean (2): wa_north_face_3 (Lexington Tower North Face) -- FA (Kelley/McGowan, July 5 1954), crux, descent and rappel-anchor style (unfixed slung horns) all independently confirmed. wa_north_gardner_mountain_nw_couloir -- elevation (8,956 ft) matches the area row exactly, and the Cedar Creek ford / Shelokum Creek approach and May-June season window match a 2009 trip report closely. WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org remained blocked by this session's network allowlist throughout; WebSearch snippets were the only source available. No coordinates looked implausible (most routes in this batch store no lat/lng of their own). Next batch continues id-ascending from wa_north_peak_southeast_buttress (next in-scope id: wa_north_ridge_3).",
+  "pass_note": "Eight routes id-ascending from wa_north_ridge_3 through wa_northwest_buttress (Cutthroat Peak, Primus Peak, North Star Mountain, Colchuck Peak, Mount Formidable, Johannesburg Mountain, Argonaut Peak, Sloan Peak). Four routes skipped as area_type=crag (wa_north_ridge_7/Aiguille de l'M, wa_north_ridge_west_side/Molar Tooth, wa_north_tower_ridge_route/North Face Tiffany Mountain, wa_northwest_face/Vasiliki Tower). No confirmed errors -- all eight high_point_ft values already matched their area elevation_ft exactly. Flagged (both reaffirming existing on-file gaps, not new): wa_northeast_ridge_1963_route (Johannesburg) -- the 1963 FA still cannot be pinned to this specific ridge line vs. a separate 1963 NE Face climb or a 1957 NE Rib found this pass; wa_north_star_mountain_east_route -- no source documents an East Route by that name, and its gain_ft (4500) runs slightly below the simple trailhead-to-summit difference (4868), though unverifiable without a GPS track. Also newly corroborated (no fix needed, already correct): wa_northwest_buttress (Sloan Peak) FA 2000 confirmed by a CascadeClimbers TR literally titled \"FA 09/23/2000\", resolving the row's own flagged 2000-vs-2020 conflict in favor of the stored value; wa_north_ridge_4 (Primus Peak) FA Mark Bebie 1986 corroborated by his own AAJ 1987 account. WebFetch to mountainproject.com/cascadeclimbers.com/americanalpineclub.org blocked by network allowlist all run; WebSearch snippets only.",
   "batches": [
     {
       "batch_number": 1,
@@ -12261,6 +12261,25 @@
       "clean": 2,
       "sql_file": "audits/sql/2026-12-09-batch-615.sql",
       "note": "wa_north_face_of_the_mole (id-range between left_buttress and var_right_directisimo) skipped: its area is area_type='crag' (Hook Creek Drainage), out of this audit's peak-only scope."
+    },
+    {
+      "batch_number": 616,
+      "date": "2026-12-09",
+      "pass": 9,
+      "route_ids": [
+        "wa_north_ridge_3",
+        "wa_north_ridge_4",
+        "wa_north_star_mountain_east_route",
+        "wa_northeast_buttress_4",
+        "wa_northeast_face_direct",
+        "wa_northeast_ridge_1963_route",
+        "wa_northwest_arete",
+        "wa_northwest_buttress"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 2,
+      "clean": 6,
+      "note": "Eight routes id-ascending from wa_north_ridge_3 through wa_northwest_buttress (Cutthroat Peak, Primus Peak, North Star Mountain, Colchuck Peak, Mount Formidable, Johannesburg Mountain, Argonaut Peak, Sloan Peak). Four routes skipped as area_type=crag (wa_north_ridge_7/Aiguille de l'M, wa_north_ridge_west_side/Molar Tooth, wa_north_tower_ridge_route/North Face Tiffany Mountain, wa_northwest_face/Vasiliki Tower). No confirmed errors -- all eight high_point_ft values already matched their area elevation_ft exactly. Flagged (both reaffirming existing on-file gaps, not new): wa_northeast_ridge_1963_route (Johannesburg) -- the 1963 FA still cannot be pinned to this specific ridge line vs. a separate 1963 NE Face climb or a 1957 NE Rib found this pass; wa_north_star_mountain_east_route -- no source documents an East Route by that name, and its gain_ft (4500) runs slightly below the simple trailhead-to-summit difference (4868), though unverifiable without a GPS track. Also newly corroborated (no fix needed, already correct): wa_northwest_buttress (Sloan Peak) FA 2000 confirmed by a CascadeClimbers TR literally titled \"FA 09/23/2000\", resolving the row's own flagged 2000-vs-2020 conflict in favor of the stored value; wa_north_ridge_4 (Primus Peak) FA Mark Bebie 1986 corroborated by his own AAJ 1987 account. WebFetch to mountainproject.com/cascadeclimbers.com/americanalpineclub.org blocked by network allowlist all run; WebSearch snippets only."
     }
   ],
   "outage_runs": [
