@@ -53,8 +53,9 @@ export async function runFireScan({ targets, fetchFires, fetchWx, send, now = Da
   const userPlaces = [...byUser].map(([u, objs]) => [u, firePlaces(objs)]);
   const places = new Map();
   // Places past the cap are COUNTED (`skippedPlaces`, in the summary and the function log), never dropped silently.
-  let skippedPlaces = 0;
-  for (const [, ps] of userPlaces) for (const p of ps) if (!places.has(p.key)) { if (places.size < maxPlaces) places.set(p.key, p); else skippedPlaces++; }
+  const skipped = new Set();
+  for (const [, ps] of userPlaces) for (const p of ps) if (!places.has(p.key)) { if (places.size < maxPlaces) places.set(p.key, p); else skipped.add(p.key); }
+  const skippedPlaces = skipped.size; // distinct places, not one per climber who saved one
   const read = new Map();
   let failedReads = 0;
   // CONCURRENT reads, a few places at a time (review 2026-12-09): one after another took ~0.3 s a place
