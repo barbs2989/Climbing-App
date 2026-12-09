@@ -202,7 +202,7 @@ room for side-panel ads later. The phone app keeps its own look.
     A crew waiting on you is filed under the day that waits on you (`dayWaitingOnMe`), not its earliest
     proposal. A target day counts only while its climb is still in My Objectives (`objectiveIds`; skipped
     while objectives load or fail, so nothing vanishes). When the crews read fails (`crewsUnavailable`), the
-    Calendar says *Couldn't load your crew days just now* instead of drawing an empty calendar.
+    Calendar says *Couldn't load your crew days just now* instead of drawing an empty calendar. While crews, objectives or target days are still being READ (`loading`: `crewsLoading`, `objectivesLoading`, `myTargetDaysQ.isPending`), it says *Loading your calendar…* rather than *Nothing on the calendar yet* (owner, 2026-12-09, after a slow database showed an empty calendar to a climber with a crew day and a target day).
     Second and third reviews (2026-12-09): only a day still AHEAD waits on you (`dayWaitingOnMe` itself skips
     passed days, so the Calendar, the rail, the CrewCard and `upcomingClimbs` agree): a crew whose
     agreed-by-everyone-else day has passed is not *Can you make it?*, and one with a later such day still is (the EARLIEST such day ahead, whatever order the crew listed its days in); and with the crews read failed, a picked day no longer says

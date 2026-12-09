@@ -37,7 +37,7 @@ function EventDate({ e, date }) {
   return <div style={{ flexShrink: 0, width: 46, textAlign: "center", borderRadius: 8, overflow: "hidden", border: "1px solid " + C.border }}><div style={{ background: e.accent || C.actionSolid, color: C.onBright, fontSize: 11, fontWeight: 800, letterSpacing: 0.4, padding: "2px 0", textTransform: "uppercase" }}>{MON[(+dd[1]) - 1]}</div><div style={{ fontSize: 18, fontWeight: 800, background: C.surface, padding: "3px 0" }}>{+dd[2]}</div></div>;
 }
 
-export default function Calendar({ items, unavailable, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
+export default function Calendar({ items, unavailable, loading, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
   /* A real crew member's id is a uuid, which the seed CLIMBERS never match -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */
   const nm = (id) => id === 0 ? "You" : ((memberName && memberName(id)) || null);
   const wide = useWideScreen();
@@ -102,7 +102,7 @@ export default function Calendar({ items, unavailable, onClose, onOpenCrew, onOp
       {days.length ? days.map((k) => <section key={k} aria-label={fD(k)} style={{ marginBottom: 8 }}>
         {day ? null : <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><span style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6 }}>{fD(k)}</span><span style={{ fontSize: 11.5, fontWeight: 700, color: daysUntil(k) <= 1 ? C.red : C.textMuted }}>{rel(k)}</span></div>}
         {byDay[k].map(row)}
-      </section>) : unavailable ? null : <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}
+      </section>) : unavailable ? null : loading ? <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{/* a read still on its way is not an empty calendar (owner, 2026-12-09: on a slow database it said "Nothing on the calendar yet" for a climber with a crew day and a target day) */}Loading your calendar…</EmptyState> : <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}
       {others.length ? <div style={{ marginTop: 10 }}><div style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>Other events</div>{others.map((x) => eventRow(x, false))}</div> : null}
       {anyFirm ? <div style={{ marginTop: 8, fontSize: 11.5, color: C.textMuted, display: "flex", alignItems: "center", gap: 8 }}><span style={{ flexShrink: 0, display: "inline-flex" }}><ActionIcon name="info" size={15} color={C.textMuted} /></span><span>ClimbMatch doesn’t send reminders.</span></div> : null}
     </div>
