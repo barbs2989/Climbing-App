@@ -1,0 +1,428 @@
+{
+ "wa_blues_cliff_the_bb_cling": {
+  "area": "wa_blues_cliff_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105808013/the-blues-cliff",
+    "https://www.mountainproject.com/route/119444895/blues-riff",
+    "https://rakkup.com/guidebook/index-rock-climbing/blues-cliff/s11510",
+    "https://rakkup.com/guidebook/index-rock-climbing/mid-wall/s11509",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775971",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/19185739",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_bb_cling",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: copy the Forks of the Sky object field for field from the live wa_godzilla row (same object already on the researched Blues Cliff rows, e.g. wa_number_9, wa_cry_baby). Fills null. Re-read 2026-12-02 at the Blues Cliff point (47.81993,-121.5696): State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. parks.wa.gov release (2026-03-13) unchanged, states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_bb_cling",
+    "column": "grade",
+    "from": "5.12a",
+    "to": "5.11d",
+    "why": "Mountain Project's Blues Riff page names the bolt line continuing up and right above the roofs as 'BB Cling' 11d; theCrag's BB Cling page assigns 5.11d. But theCrag's own grade citation lists 5.12a from the guidebook 'Rock Climbing Washington', which is what the row stores. MP's figure is a passing mention on a neighbour's page, and theCrag's assigned grade may not be independent of MP. Held for the owner (grade_num would go 12.25 -> 11.9 by gradeNumFrom).",
+    "evidence": [
+     "https://www.mountainproject.com/route/119444895/blues-riff",
+     "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/route/19185739"
+    ]
+   },
+   "guide_stars: stored 2. The Index guide (rakkup) does not list BB Cling in its Blues Cliff (12) or Mid Wall (17) lists; theCrag shows 1 star from 'Rock Climbing Washington'. Existing nonzero value, no source gives 2: reported, not changed.",
+   "pitches: stored null. No source states a count or an anchor; left null."
+  ],
+  "disputed": [
+   "grade: stored 5.12a (= Rock Climbing Washington via theCrag's citation) vs 5.11d (MP mention on Blues Riff page; theCrag assigned grade)."
+  ],
+  "notes": "No Mountain Project route page and not in the Index guide (rakkup). theCrag lists it as a sport route between Written in Stone and Etch-a-Sketch (theCrag route page, 0 ratings, no length, no history). MP's Blues Riff page: the bolt line that continues up and right above the roofs from Blues Riff. POSSIBLE DUPLICATE (owner check, not settled): wa_blues_cliff_the_blue_collar_aka_blues_roof is also a 5.11d sport line through the roofs above Rhythm and Bolts (immediately right of Blues Riff). They may be the same bolts under two names; no source links them, so both rows kept. theCrag went to a bot-check page on the next route page, so it was not read further. 2023 rockfall: Middle Town Walls, not below Great Northern Slab; nothing reported."
+ },
+ "wa_blues_cliff_the_previously_exposed": {
+  "area": "wa_blues_cliff_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121668306/previously-exposed",
+    "https://www.mountainproject.com/area/105808013/the-blues-cliff",
+    "https://rakkup.com/guidebook/index-rock-climbing/previously-exposed/c39478",
+    "https://rakkup.com/guidebook/index-rock-climbing/blues-cliff/s11510",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775971",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "discipline",
+    "value": "trad",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121668306/previously-exposed",
+      "fact": "Type: Trad",
+      "retrieved_at": "2026-12-02"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/previously-exposed/c39478",
+      "fact": "Type: Trad, 5.12a, 2 stars",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121668306/previously-exposed",
+      "fact": "Trad, 60 ft (18 m)",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_previously_exposed",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: copy the Forks of the Sky object field for field from the live wa_godzilla row (same object already on the researched Blues Cliff rows, e.g. wa_number_9, wa_cry_baby). Fills null. Re-read 2026-12-02 at the Blues Cliff point (47.81993,-121.5696): State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. parks.wa.gov release (2026-03-13) unchanged, states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_previously_exposed",
+    "column": "guide_stars",
+    "from": null,
+    "to": 2,
+    "why": "guide_stars is null. The Index guide's own climb page (and its Blues Cliff list) gives 2 stars. Filling from null on the guide alone is allowed (brief AI).",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/previously-exposed/c39478",
+     "https://rakkup.com/guidebook/index-rock-climbing/blues-cliff/s11510"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored '5.12a PG13'. MP gives 5.12a PG13, the Index guide 5.12a, theCrag's Blues Cliff list 5.12a: the difficulty agrees, but the PG13 part has one source (MP) and the grade text carries it, so the grade is not locked. If the owner moves PG13 to prot_rating, '5.12a' locks agree-2 on MP + the guide.",
+   "fa: null. MP gives Greg Collum, Matt Kerns (no date); one source, an FA needs two: held.",
+   "anchor: MP says the route likely needs new anchor bolts; type not stated. Not proposed.",
+   "pitches: stored 1, not stated by any source; left as is."
+  ],
+  "disputed": [],
+  "notes": "Own line: the thin crack right of Color of Pain (guide), between Color of Pain and Wedgie where the slab meets the south-facing face (MP). Listed by MP, the guide and theCrag. SAFETY (report only): MP says the route is currently very mossy and likely needs new anchor bolts; first done on preplaced gear, protection unclear (small nuts and cams). No stored prose on the row (description, gear, overview all null), so nothing to correct. 2023 rockfall: not affected."
+ },
+ "wa_blues_cliff_the_the_dogulator": {
+  "area": "wa_blues_cliff_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/203830760/the-dogulator",
+    "https://www.mountainproject.com/area/105808013/the-blues-cliff",
+    "https://rakkup.com/guidebook/index-rock-climbing/blues-cliff/s11510",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775971",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.14b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203830760/the-dogulator",
+      "fact": "5.14b YDS, Sport",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 30,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203830760/the-dogulator",
+      "fact": "Sport, 100 ft (30 m)",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_the_dogulator",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: copy the Forks of the Sky object field for field from the live wa_godzilla row (same object already on the researched Blues Cliff rows, e.g. wa_number_9, wa_cry_baby). Fills null. Re-read 2026-12-02 at the Blues Cliff point (47.81993,-121.5696): State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. parks.wa.gov release (2026-03-13) unchanged, states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_the_dogulator",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "Mountain Project: easier climbing leads to chains. House spelling 'Chain anchor' (115 routes live). Single source: locked-1src after apply.",
+    "evidence": [
+     "https://www.mountainproject.com/route/203830760/the-dogulator"
+    ]
+   }
+  ],
+  "held": [
+   "fa: null. MP: Matt Carroll, September 2026, bolted by Stamati. One source; an FA needs two: held.",
+   "bolts: no count stated. Not proposed.",
+   "discipline: sport per MP only (never locks from MP alone)."
+  ],
+  "disputed": [],
+  "notes": "Own line, new (FA Sept 2026, so not in the Index guide or theCrag's list). MP: just left of Blue in the Face, sharing Cry Baby's start; hanging slab, seam, then a smooth arete, chains on lower-quality rock. Big Dawg Industries (wa_blues_cliff_the_big_dawg_industries) finishes on this route's upper arete. theCrag blocked (bot check). 2023 rockfall: not affected."
+ },
+ "wa_blues_cliff_the_big_dawg_industries": {
+  "area": "wa_blues_cliff_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/203887232/big-dawg-industries",
+    "https://www.mountainproject.com/area/105808013/the-blues-cliff",
+    "https://www.mountainproject.com/route/203830760/the-dogulator",
+    "https://rakkup.com/guidebook/index-rock-climbing/blues-cliff/s11510",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775971",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_big_dawg_industries",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: copy the Forks of the Sky object field for field from the live wa_godzilla row (same object already on the researched Blues Cliff rows, e.g. wa_number_9, wa_cry_baby). Fills null. Re-read 2026-12-02 at the Blues Cliff point (47.81993,-121.5696): State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. parks.wa.gov release (2026-03-13) unchanged, states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa: null. MP: Will Sharp ('The Big Dawg'), no date. One source: held.",
+   "grade 5.13-, length 30 m: match MP (100 ft); one publisher and a link-up row, so not locked."
+  ],
+  "disputed": [],
+  "notes": "SCOPE / clean-up candidate: a LINK-UP. MP calls it a link up between Blue in the Face (wa_blue_in_the_face_2) and The Dogulator (wa_blues_cliff_the_the_dogulator): the lower corner of Blue in the Face, one independent bolt, a dynamic move left, then The Dogulator's upper arete/corner. Only MP lists it (not the Index guide or theCrag). Access only, per the scope rule. Slings useful for drag (MP). 2023 rockfall: not affected."
+ },
+ "wa_blues_cliff_the_blue_collar_aka_blues_roof": {
+  "area": "wa_blues_cliff_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126985691/blue-collar-aka-blues-roof",
+    "https://www.mountainproject.com/area/105808013/the-blues-cliff",
+    "https://www.mountainproject.com/route/105808017/rhythm-and-bolts",
+    "https://www.mountainproject.com/route/119444895/blues-riff",
+    "https://rakkup.com/guidebook/index-rock-climbing/blues-cliff/s11510",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775971",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_blues_cliff_the_blue_collar_aka_blues_roof",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: copy the Forks of the Sky object field for field from the live wa_godzilla row (same object already on the researched Blues Cliff rows, e.g. wa_number_9, wa_cry_baby). Fills null. Re-read 2026-12-02 at the Blues Cliff point (47.81993,-121.5696): State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. parks.wa.gov release (2026-03-13) unchanged, states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5696,47.81993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP '11 bolts (extend five of them)'. It is an extension of Rhythm and Bolts (6 bolts to chains), and whether 11 counts the whole line or only the extension is not stated: not proposed.",
+   "fa: null. MP: Stamati Anagnostou, Randy Ladowski, Ian Mayer & ?. One source, party incomplete: held.",
+   "length_m: stored 34; MP 110 ft (33.5 m) - agrees, one publisher, extension row: not locked."
+  ],
+  "disputed": [],
+  "notes": "SCOPE / clean-up candidate: an EXTENSION of Rhythm and Bolts (wa_rhythm_and_bolts) up through the roofs above its chains (MP only; not in the Index guide or theCrag's list). Access only. POSSIBLE DUPLICATE of wa_blues_cliff_the_bb_cling (see that row): both 5.11d sport lines through the roofs above Blues Riff / Rhythm and Bolts. Owner/climber check. 2023 rockfall: not affected."
+ },
+ "wa_upper_rhythm_act_natural": {
+  "area": "wa_upper_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119613842/act-natural",
+    "https://www.mountainproject.com/area/120718904/upper-rhythm",
+    "https://www.mountainproject.com/route/119463108/unnatural-act",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://rakkup.com/guidebook/index-rock-climbing/unnatural-act/c25508",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_act_natural",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: Rhythm Cliff is new, so checked at Upper Rhythm's own area coordinate (47.82061,-121.56993) on 2026-12-02: State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. Both say State Parks, so the wa_godzilla object is copied field for field. Fills null. parks.wa.gov release (2026-03-13) states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa: null. MP: Nate Redon. One source: held.",
+   "grade 5.11b: MP route and area pages; an MP photo caption says .11a. One publisher, variation row: not locked."
+  ],
+  "disputed": [],
+  "notes": "NOT A DUPLICATE of Unnatural Act: two rows, two finishes. MP: a two-bolt direct finish to Unnatural Act; at the big jug below the upper roof go left (Unnatural Act goes right) and boulder out the roof to the arete, to an anchor with rings. Unnatural Act's page also offers this as its alternative finish. Only MP lists Act Natural (the Index guide lists Unnatural Act and Stud Farm only). Keep wa_unnatural_act as the main row; Act Natural is a variation finish (clean-up candidate: could become a variation note on Unnatural Act). Access only. pitches 1 left (it has its own anchor). MP notes the last bolt was to be moved higher. 2023 rockfall: not affected."
+ },
+ "wa_unnatural_act": {
+  "area": "wa_upper_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119463108/unnatural-act",
+    "https://www.mountainproject.com/area/120718904/upper-rhythm",
+    "https://rakkup.com/guidebook/index-rock-climbing/unnatural-act/c25508",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://rakkup.com/guidebook/index-rock-climbing/stud-farm/c25507",
+    "https://www.mountainproject.com/route/119613842/act-natural",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "discipline",
+    "value": "sport",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119463108/unnatural-act",
+      "fact": "Type: Sport, 10 bolts",
+      "retrieved_at": "2026-12-02"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/unnatural-act/c25508",
+      "fact": "Type: Sport, 5.11c, 4 stars",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_unnatural_act",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Brief AM: Rhythm Cliff is new, so checked at Upper Rhythm's own area coordinate (47.82061,-121.56993) on 2026-12-02: State Parks boundary layer returns Forks of the Sky, State Park Property; Snohomish County parcel 27101900102500 owner WA STATE OF PARKS & REC. Both say State Parks, so the wa_godzilla object is copied field for field. Replaces the LEGACY object (Mt. Baker-Snoqualmie NF, Northwest Forest Pass, Mount Rainier NP fee line, Persis/Gunn/Baring note), which names the wrong manager. parks.wa.gov release (2026-03-13) states no pass rule. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_unnatural_act",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: one sport line, 10 bolts, lower off the anchor (one length to one anchor). Count implied, not stated: unconfirmed after apply.",
+    "evidence": [
+     "https://www.mountainproject.com/route/119463108/unnatural-act"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_unnatural_act",
+    "column": "bolts",
+    "from": null,
+    "to": 10,
+    "why": "Mountain Project protection: 10 bolts (stated as bolts). Single source: locked-1src after apply.",
+    "evidence": [
+     "https://www.mountainproject.com/route/119463108/unnatural-act"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored 5.11b = MP 5.11b; the Index guide gives 5.11c. Disagreement, no third source read (theCrag blocked by a bot check). Not locked, not changed.",
+   "guide_stars: stored 3; the guide's climb page and Rhythm Cliff list give 4. Existing nonzero value, one source: held.",
+   "anchor: MP says the anchors now have mussy hooks to lower off. 'Mussy hook anchor' is stored on only 1 route (not a house spelling): not proposed.",
+   "fa: stored 'Greg Collum, Matt Kerns' matches MP word for word; MP only, no date: not locked."
+  ],
+  "disputed": [
+   "grade: 5.11b (MP, stored) vs 5.11c (Index guide)."
+  ],
+  "notes": "KEEPER of the Act Natural / Unnatural Act pair (see wa_upper_rhythm_act_natural, its two-bolt direct finish). The guide says it shares the first four bolts of Stud Farm, then traverses right; MP: boulder-problem start off the ground (a 10+ high step shared by most Upper Rhythm routes), up and right to a blank stance, over a roof onto a hanging slab, then right through a techy corner (or left via Act Natural). CLEAN-UP: Stud Farm (5.11c sport, guide 3 stars) sits in Upper Rhythm on MP and in Rhythm Cliff in the guide, but its only row is wa_little_elvis_stud_farm (area wa_little_elvis): likely misfiled. 2023 rockfall: not affected."
+ }
+}
