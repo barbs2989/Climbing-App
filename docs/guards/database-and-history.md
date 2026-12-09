@@ -4,6 +4,11 @@ Guards over the schema, RLS, stored functions and history: rls, migration claims
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
+- **`check:merge-survival` matches a token on IDENTIFIER characters, not `\b`** (2026-12-09, #4258). Its
+  tokenizer keeps `$`, so `aria-label$=" pts"` yields the token `label$`; `\blabel\$\b` can never match
+  there (no word boundary between `$` and `=`), and the guard reported a token the merge KEPT as
+  dropped. `tokenRe()` escapes the token and bounds it with `(?<![A-Za-z0-9_$])…(?![A-Za-z0-9_$])`;
+  use it for any new "is this token still here" test in the file.
 - **`audit:silent-reverts`** asks the question `check:merge-survival` structurally cannot: **did a
   SQUASH silently delete what an earlier PR added?** **It RUNS on every push to main now**
   (`.github/workflows/silent-reverts.yml`), which it did not for most of its life — see the
