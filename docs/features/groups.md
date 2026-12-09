@@ -6,7 +6,7 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
-- **A full event takes a waitlist** (owner 2026-12-02, Groups redesign part 3; migration 0606). An RSVP to a capped
+- **A full event takes a waitlist** (owner 2026-12-02, Groups redesign part 3; migration 0611). An RSVP to a capped
   event that is full is no longer refused: the database files it as `group_event_rsvps.status = 'waitlist'` (it decides,
   never the app; `guard_group_event_capacity` counts *going* under the event's row lock), and the sheet's button reads
   *Join the waitlist*, then *#N on the waitlist · Leave*; the count line adds *· N on the waitlist*, and the toast says
@@ -15,7 +15,7 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
   `promoted_at`; the bell then says *A spot opened — you're going to …* for a fortnight while the event is ahead
   (`_eventWaitNotifs`). Lowering a cap moves nobody out. *Form a crew from who's going* and every going count read
   going only. Who is going, and who waits, stay readable only by members and invitees.
-- **Every event has its own thread** (0606). The sheet's *About this event* is ordinary comments on target
+- **Every event has its own thread** (0611). The sheet's *About this event* is ordinary comments on target
   `ge_<event id>` (as a post's are `gp_<post id>`), so it has the comments' replies, reactions, moderation and reports;
   `comment_target_readable` lets whoever can read the event (members and invitees) read and post. From the day before
   an event you're going to, each new message in its thread from someone else is a bell row (`geCommentTargets` reads
