@@ -1,4 +1,3 @@
-import { fileHref } from "../lib/file-href.mjs";
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 // Log a climb, reload the page, and see whether it is still there.
 //
@@ -18,9 +17,13 @@ import { NPX, NPX_PRE } from "../lib/npx.mjs";
 // not the write landed, and #1213's blob: URLs are the same shape — it renders, so it looks saved.
 // Only a reload separates "in this tab" from "in your account".
 //
-// WHAT THIS PROBE IS NOT: a claim that the whole log form works. It clicks "✓ Log it" with the
-// defaults, which is the minimum a climber can do, and follows THAT entry. Filling every field is
-// a different test.
+// WHAT THIS PROBE IS NOT: a claim that the whole log form works. It picks an outcome, presses
+// "✓ Log it", answers the How was it? card, waits for the form to save by itself, presses Done,
+// and follows THAT entry. Filling every section is a different test.
+//
+// SINCE 2026-12-09 THE FORM SAVES ONE LOG SEVERAL TIMES IN A VISIT (the tick, then each answer a
+// moment after it is given), so the row check below is also the test that those saves reach ONE
+// climb_logs row carrying the answers, not a row per save and not a row holding only the tick.
 //
 // It writes to the live project, so it uses the same per-run fixture as check:signed-in, deletes
 // the rows it created, and reports anything teardown could not remove.
@@ -95,25 +98,12 @@ function claimPort(start, span = 40) {
   });
 }
 
-// WHAT ?z=logModal ACTUALLY OPENS. Its payload is ROUTES[0], so the name is knowable before the
-// browser starts. Two attempts to read it from the DOM returned null and the assertion that names
-// this specific climb skipped ITSELF in silence — the vacuous-pass shape this repo keeps
-// recording. Read the seed instead.
-const bundle = path.join(ROOT, `.flowroute-${process.pid}.mjs`);
-let ROUTE_NAME = null, ROUTE_ID = null;
-try {
-  const { execFileSync } = await import("node:child_process");
-  execFileSync(NPX, [...NPX_PRE, "esbuild", path.join(ROOT, "ClimbMatchCore.jsx"),
-    "--bundle", "--format=esm", "--platform=node", "--jsx=automatic",
-    "--define:import.meta.env={}",
-    "--external:react", "--external:react-dom", "--external:@tanstack/react-query",
-    "--log-level=error", "--outfile=" + bundle], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
-  const mod = await import(fileHref(bundle + "?t=" + Date.now()));
-  ROUTE_NAME = mod.ROUTES && mod.ROUTES[0] && mod.ROUTES[0].name;
-  ROUTE_ID = mod.ROUTES && mod.ROUTES[0] && mod.ROUTES[0].id;
-} catch {} finally { fs.rmSync(bundle, { force: true }); }
-if (!ROUTE_NAME || !ROUTE_ID) { console.error("could not resolve ROUTES[0] — the assertion naming the logged climb could not run, so this would pass vacuously."); process.exit(1); }
-console.log(`  ?z=logModal opens: ${ROUTE_NAME} (${ROUTE_ID})`);
+// THE CLIMB IT LOGS: a real catalog climb, opened by its own link and logged from its page's Log
+// button, as a climber does. It used to open ?z=logModal on ROUTES[0], the first example climb;
+// the examples were removed in #4089, so that payload is empty and the probe stopped before it
+// tested anything. An alpine route, so the card asks snow, road, car-to-car and crowds.
+const ROUTE_ID = "wa_mount_baker_coleman_deming", ROUTE_NAME = "Deming Glacier";
+console.log(`  logs: ${ROUTE_NAME} (${ROUTE_ID})`);
 
 let fixture = null, server = null, browser = null;
 
@@ -154,7 +144,7 @@ try {
     headers: { apikey: ANON, Authorization: `Bearer ${fixture.session.access_token}`, "Content-Type": "application/json", ...(init.headers || {}) },
   });
   const logRows = async () => {
-    const r = await asUser(`climb_logs?user_id=eq.${uid}&select=id,route_id`);
+    const r = await asUser(`climb_logs?user_id=eq.${uid}&select=id,route_id,tick_type,crowd_level,snow_condition,car_to_car_minutes,cond_tags`);
     return r.ok ? await r.json() : null;
   };
   const baseline = await logRows();
@@ -165,57 +155,63 @@ try {
   await page.addInitScript(({ key, value }) => { try { window.localStorage.setItem(key, value); } catch {} },
     { key: STORAGE_KEY, value: JSON.stringify(sessionForStorage(fixture.session)) });
 
-  // ---- 1. open the log form on a known route ----
-  // ?z=logModal is the shared overlay opener, whose payload is ROUTES[0]. climb_logs.route_id is
-  // `text not null` and 0054 DELIBERATELY dropped the FK to routes(id), so a seed id is a valid
-  // row — which is what makes this reachable without depending on catalog contents.
-  await page.goto(base + "?z=logModal", { waitUntil: "domcontentloaded" });
+  // ---- 1. open the log form from the climb's own page ----
+  await page.goto(base + "?route=" + ROUTE_ID, { waitUntil: "domcontentloaded" });
   await settledText(page);
-  // routeName comes from the seed data, resolved before the walk — see ROUTE_NAME above.
-  const routeName = ROUTE_NAME;
-  const before = await page.evaluate(() => document.body.innerText);
-  must(/Log it|Report conditions/.test(before), "the log form opened");
-  if (!/Log it/.test(before)) { console.error("\nthe log form did not open — nothing below was tested."); process.exit(1); }
-
-  // ---- 2. log it with the defaults ----
-  const clicked = await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button')].find((e) => (e.textContent || "").trim() === "✓ Log it");
+  const tap = (label, scope) => page.evaluate(({ label, scope }) => {
+    const root = scope ? document.querySelector(scope) : document;
+    if (!root) return false;
+    const b = [...root.querySelectorAll("button")].find((e) => (e.getAttribute("aria-label") || e.textContent || "").trim() === label);
     if (!b) return false; b.click(); return true;
-  });
+  }, { label, scope });
+  const DLG = '[role="dialog"][aria-label="Log a climb"]';
+  const dlgText = () => page.evaluate((q) => { const d = document.querySelector(q); return d ? d.innerText : ""; }, DLG);
+  must(await tap("Log this climb"), "the climb's Log button was found and pressed");
+  await page.waitForSelector(DLG, { timeout: 60000 }).catch(() => {});
+  await settledText(page);
+  const before = await dlgText();
+  must(/Log it/.test(before), "the log form opened on its first screen");
+  if (!/Log it/.test(before)) { console.error("\nthe log form did not open — nothing below was tested."); process.exit(1); }
+  must(!/SNOW ON ROUTE|Getting there/.test(before), "the first screen asks only for the tick (no conditions, no sections)");
+
+  // ---- 2. the tick saves first ----
+  must(await tap("Summit", DLG), "an outcome was picked");
+  const clicked = await tap("✓ Log it", DLG);
   must(clicked, 'the "✓ Log it" button was found and clicked');
   if (!clicked) { console.error("\ncould not press the save control — nothing below was tested."); process.exit(1); }
   await settledText(page);
+  const afterSave = await dlgText();
+  // The form's own promise: it stays open and says the climb is logged, in place of a toast.
+  must(/Logged: Summit/.test(afterSave), 'the form stayed open and says "Logged: Summit"');
+  must(/How was it\?/.test(afterSave), "the How was it? card is offered next");
 
-  const afterSave = await page.evaluate(() => document.body.innerText);
-  // The toast is the app's own promise. It says "saved to your logbook" only when signed in.
-  must(/Logged ✓/.test(afterSave), `the app claimed success ("Logged ✓ …")`);
-
-  // ---- 3. it is in the logbook in THIS tab (local state — proves nothing about the write) ----
-  await page.goto(base + "?zt=logbook", { waitUntil: "domcontentloaded" });
+  // ---- 2b. answers given after the tick save THEMSELVES ----
+  must(await tap("Patchy", DLG), "answered snow on route");
+  must(await tap("Busy", DLG), "answered crowds");
+  await page.fill(DLG + ' input[aria-label="Car-to-car time in hours"]', "9:30").catch(() => {});
+  // no button is pressed: the form writes a saved log again a moment after its last change
+  await page.waitForFunction((q) => { const d = document.querySelector(q); return !!d && /\bSaved\b/.test(d.innerText.slice(0, 200)); }, DLG, { timeout: 15000 }).catch(() => {});
+  must(/\bSaved\b/.test((await dlgText()).slice(0, 200)), 'the form says "Saved" without a button being pressed');
+  await new Promise((r) => setTimeout(r, 2500)); // let the write itself land before Done
+  must(await tap("Done", DLG), "Done was pressed");
   await settledText(page);
-  const sameTab = await page.evaluate(() => document.body.innerText);
-  must(sameTab.length > 200, "the logbook rendered");
+  must(!(await page.$(DLG)), "the form closed");
 
-  // ---- 4. THE QUESTION: reload, and does the RESUME still show it? ----
-  // NOT the Logbook. Its default view is objectives, custom lists, itineraries and condition
-  // reports — there is no feed of logged climbs on it at all, so asserting the route name there
-  // failed for the WRONG REASON, and only dumping the screen showed that. Logged ascents live
-  // under the Climbs tab's `routeView === "ascents"`, which ?zt= cannot reach, and on the RESUME,
-  // which ?z=resumeFor can. Resume maps logs to rows carrying `r.name`, so this is the
-  // "log a climb -> see it on your resume" hop, end to end.
-  //
+  // ---- 3. THE QUESTION: reload, and does Logbook › Completed still show it? ----
   // addInitScript re-applies on navigation, so the session survives; only the ENTRY is in doubt.
-  await page.goto(base + "?z=resumeFor", { waitUntil: "domcontentloaded" });
+  const routeName = ROUTE_NAME;
+  await page.goto(base + "?zt=logbook", { waitUntil: "domcontentloaded" });
   await page.reload({ waitUntil: "domcontentloaded" });
   await settledText(page);
+  await tap("Completed");
+  await settledText(page);
   const afterReload = await page.evaluate(() => document.body.innerText);
-
-  must(afterReload.length > 200, "the resume rendered after the reload");
-  must(afterReload.includes(routeName), `THIS climb ("${routeName}") is on the resume after a reload`);
+  must(afterReload.length > 200, "the logbook rendered after the reload");
+  must(afterReload.includes(routeName), `THIS climb ("${routeName}") is in Completed after a reload`);
   if (!afterReload.includes(routeName)) {
     // Say WHERE it looked. A red assertion here is as likely to be the probe reading the wrong
     // surface as a real persistence defect, and the text is what separates the two.
-    log("\n  --- resume text after reload (first 900 chars) ---");
+    log("\n  --- logbook text after reload (first 900 chars) ---");
     log(afterReload.slice(0, 900).replace(/\n{2,}/g, "\n"));
     log("  --- end ---\n");
   }
@@ -229,7 +225,15 @@ try {
     const baseIds = new Set(baseline.map((x) => x.id));
     const fresh = after.filter((x) => !baseIds.has(x.id));
     must(fresh.length === 1, `exactly one NEW climb_logs row exists (${baseline.length} -> ${after.length})`);
-    if (fresh.length) must(fresh[0].route_id === ROUTE_ID, `the new row is THIS route (${fresh[0].route_id})`);
+    if (fresh.length) {
+      const f = fresh[0];
+      must(f.route_id === ROUTE_ID, `the new row is THIS route (${f.route_id})`);
+      must(f.tick_type === "Summit", `it holds the tick (${f.tick_type})`);
+      // what was answered AFTER the first save: these reach the row only if the later saves updated it
+      must(f.snow_condition === "Patchy", `...and the snow answer given after the tick (${f.snow_condition})`);
+      must(f.crowd_level === "Busy", `...and the crowds answer (${f.crowd_level})`);
+      must(f.car_to_car_minutes === 570, `...and the one car-to-car total, 9:30 = 570 min (${f.car_to_car_minutes})`);
+    }
   }
 
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
