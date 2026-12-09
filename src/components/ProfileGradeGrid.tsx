@@ -35,7 +35,7 @@ export default function ProfileGradeGrid({ rows }: ProfileGradeGridProps) {
   if (!shown.length) return null;
   const roped = shown.some(r => r.k !== "boulder");
   const col = "minmax(64px,auto)";
-  const head = { fontSize: 10.5, fontWeight: 800, letterSpacing: 0.6, textTransform: "uppercase" as const, color: C.textMuted, textAlign: "center" as const, padding: "2px 5px 6px" };
+  const head = { fontSize: 10.5, fontWeight: 800, letterSpacing: 0.6, textTransform: "uppercase" as const, color: C.textMuted, textAlign: "center" as const, padding: "2px 5px 8px" };
   const gradeStyle = { fontSize: 15, fontWeight: 800, color: C.text, textAlign: "center" as const, lineHeight: 1.2 };
   const dash = <div aria-hidden="true" style={{ ...gradeStyle, color: C.textMuted, fontWeight: 600 }}>–</div>;
   const val = (g: string) => g ? <div aria-hidden="true" style={gradeStyle}>{g}</div> : dash;

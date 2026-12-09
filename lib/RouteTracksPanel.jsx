@@ -137,17 +137,17 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
   const canRead = !!(a && onOpenReport && !r.seedOnly);
   return (
     <div style={{ background: C.card, border: `1px solid ${on && col ? col : C.border}`, borderRadius: 12, marginBottom: 8, overflow: "hidden" }}>
-      <div {...clickable(onOpen)} aria-expanded={op} aria-label={rowLabel} style={{ minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", cursor: "pointer" }}>
+      <div {...clickable(onOpen)} aria-expanded={op} aria-label={rowLabel} style={{ minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, padding: "12px 12px", cursor: "pointer" }}>
         <Av src={r.avatar} size={30}/>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 600, overflowWrap: "anywhere" }}>{r.who}</div>{" "}
-          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 1, display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 6 }}>
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 1, display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 8 }}>
             <div>{shortDate(r.date)}</div>{" "}
             {a && a.stars ? <div role="img" aria-label={a.stars + " of 5 stars"}><Stars n={a.stars} size={11}/></div> : null}{" "}
             {outcome ? <div style={{ color: outcome === "Turned back" ? C.amber : C.textSub }}>{outcome}</div> : null}{" "}
             {c2c ? <div>{c2c}</div> : null}
           </div>{" "}
-          {trackFacts ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
+          {trackFacts ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2, display: "flex", alignItems: "center", gap: 8 }}>
             <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, flexShrink: 0, background: on && col ? col : "transparent", border: "2px solid " + (on && col ? col : C.blue) }}/>
             <span>{trackFacts}{on ? " · on the map" : ""}</span>
           </div> : null}

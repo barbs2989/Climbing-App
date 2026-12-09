@@ -25,7 +25,7 @@ export interface GroupPlaceFieldsProps {
   onChange: (patch: Partial<GroupPlaceDraft> & { err?: string }) => void;
 }
 
-const LINK: CSSProperties = { display: "block", minHeight: 44, padding: "10px 0", background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textAlign: "left" };
+const LINK: CSSProperties = { display: "block", minHeight: 44, padding: "12px 0", background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textAlign: "left" };
 
 /* WHERE A GROUP CLIMBS, asked first and as a place the app knows (0516). A catalog area gives the
    group a state (Discover's chips) and a point (Near a place) that no typing can get wrong; a place

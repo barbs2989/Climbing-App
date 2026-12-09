@@ -26,7 +26,7 @@ const fD = (d) => { try { return new Date(d+"T12:00:00").toLocaleDateString(DLOC
 const fShort = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }); } catch (e) { return d; } };
 const fT = (t) => { if (!t) return ""; const s = String(t); if (s.indexOf(":") < 0) return s; const p = s.split(":"); let H = +p[0]; if (isNaN(H)) return s; const ap = H >= 12 ? "PM" : "AM"; H = H % 12 || 12; return H + ":" + (p[1] || "00") + " " + ap; };
 const rel = (d) => { const n = daysUntil(d); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"; };
-const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 10, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 };
+const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8 };
 
 function StatusPill({ color, bg, children }) {
   return <span style={{ marginLeft: "auto", flexShrink: 0, fontSize: 11.5, fontWeight: 700, color, background: bg, padding: "1px 8px", borderRadius: 20 }}>{children}</span>;
@@ -55,8 +55,8 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
     if (x.kind === "crew") {
       const c = x.crew, r = x.route;
       const who = ["You"].concat((c.members || []).filter((m) => m.status === "confirmed" && m.climberId !== 0).map((m) => nm(m.climberId)).filter(Boolean));
-      return <div key={x.key} style={{ background: C.card, ...glowCard(C.green, C.card), borderRadius: 12, marginBottom: 10, display: "flex", alignItems: "center", gap: 8, padding: "4px 10px 4px 0", flexWrap: "wrap" }}>
-        <div {...clickable(() => onOpenCrew(c))} style={{ cursor: "pointer", padding: "8px 4px 8px 14px", flex: "1 1 220px", minWidth: 0 }}>
+      return <div key={x.key} style={{ background: C.card, ...glowCard(C.green, C.card), borderRadius: 12, marginBottom: 10, display: "flex", alignItems: "center", gap: 8, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
+        <div {...clickable(() => onOpenCrew(c))} style={{ cursor: "pointer", padding: "8px 4px 8px 16px", flex: "1 1 220px", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm /><StatusPill color={C.green} bg={C.greenBg}>{x.locked ? "Locked in" : "Day agreed"}</StatusPill></div>
           <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{c.meetTime ? <span>{fT(c.meetTime)}</span> : null}{c.meetPlace ? <span><Lbl s={"📍 " + c.meetPlace} /></span> : null}<span>{who.join(", ")}</span></div>
         </div>
@@ -65,14 +65,14 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
     }
     if (x.kind === "tentative") {
       const c = x.crew, r = x.route;
-      return <div key={x.key} {...clickable(() => onOpenCrew(c))} style={{ background: C.bg, border: "1px dashed " + C.borderHi, borderRadius: 12, marginBottom: 10, padding: "10px 14px", cursor: "pointer" }}>
+      return <div key={x.key} {...clickable(() => onOpenCrew(c))} style={{ background: C.bg, border: "1px dashed " + C.borderHi, borderRadius: 12, marginBottom: 10, padding: "12px 16px", cursor: "pointer" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm />{x.waitingOnMe ? <StatusPill color={C.amber} bg={C.amberBg}>Pick a day</StatusPill> : <StatusPill color={C.textMuted} bg={C.surface}>Not settled</StatusPill>}</div>
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{(x.also || []).length ? <span>{"Proposed · or " + x.also.map(fShort).join(", ")}</span> : <span>Proposed</span>}<span>{x.confirmedN + "/" + x.rosterN + " confirmed"}</span></div>
       </div>;
     }
     if (x.kind === "target") {
       const r = x.route;
-      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "10px 12px", cursor: "pointer" }}>
+      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "12px 12px", cursor: "pointer" }}>
         <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><ActionIcon name="target" size={18} color={C.textMuted} /></span>
         <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{r.name}</div><div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{(r.grade ? r.grade + " · " : "") + "Your target day"}</div></div>
         <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span>
@@ -83,7 +83,7 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
 
   const eventRow = (x, going) => {
     const e = x.event, gc = (e.going || []).length, cap = e.capacity || 0;
-    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "4px 10px 4px 0", flexWrap: "wrap" }}>
+    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
       <div {...clickable(() => onOpenEvent && onOpenEvent(e.groupId, e.id))} style={{ display: "flex", gap: 12, alignItems: "center", flex: "1 1 220px", minWidth: 0, padding: "8px 4px 8px 12px", cursor: "pointer" }}>
         <EventDate e={e} date={x.date} />
         <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{e.title}</div><div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>{(going ? "You’re going · " : "") + e.groupName + (e.time ? " · " + e.time : "") + " · " + gc + (cap ? " / " + cap : "") + " going"}</div></div>
@@ -94,10 +94,10 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
   };
 
   return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>
-    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 10, zIndex: 2 }}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
-    <div style={{ maxWidth: 560, margin: "0 auto", padding: "14px 16px 40px", color: C.text }}>
+    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
+    <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px", color: C.text }}>
       {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}
-      {day ? <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{fD(day)}</span><button onClick={() => setDay(null)} aria-label="Show every day" style={{ minHeight: 44, padding: "0 14px", borderRadius: 20, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Show all</button></div> : null}
+      {day ? <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{fD(day)}</span><button onClick={() => setDay(null)} aria-label="Show every day" style={{ minHeight: 44, padding: "0 16px", borderRadius: 20, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Show all</button></div> : null}
       {days.length ? days.map((k) => <section key={k} aria-label={fD(k)} style={{ marginBottom: 8 }}>
         {day ? null : <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><span style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6 }}>{fD(k)}</span><span style={{ fontSize: 11.5, fontWeight: 700, color: daysUntil(k) <= 1 ? C.red : C.textMuted }}>{rel(k)}</span></div>}
         {byDay[k].map(row)}

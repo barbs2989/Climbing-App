@@ -30,8 +30,8 @@ export default function ClimbingRouteTable({route,onEdit}: ClimbingRouteTablePro
   const segs=Array.isArray(route.climbingRoute)?route.climbingRoute:[];
   if(!segs.length)return null;
   const list=segs.map((s: ClimbSection,i: number)=>({...s,_n:s.n!=null?s.n:i+1})).sort((a,b)=>a._n-b._n);
-  return <><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit the climbing route"/>:null}>{"CLIMBING ROUTE · "+list.length+" section"+(list.length!==1?"s":"")}</SL><div style={{background:C.card,borderRadius:12,padding:"12px 14px",border:`1px solid ${C.border}`}}>
-    {list.map((s,idx)=><div key={s._n+"-"+idx} style={{display:"flex",gap:10,padding:"8px 12px",alignItems:"flex-start",border:"1px solid "+C.border,borderRadius:12,marginBottom:8}}>
+  return <><SL action={onEdit?<EditIconButton onClick={onEdit} title="Edit the climbing route"/>:null}>{"CLIMBING ROUTE · "+list.length+" section"+(list.length!==1?"s":"")}</SL><div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`}}>
+    {list.map((s,idx)=><div key={s._n+"-"+idx} style={{display:"flex",gap:12,padding:"8px 12px",alignItems:"flex-start",border:"1px solid "+C.border,borderRadius:12,marginBottom:8}}>
       <div style={{width:26,height:26,borderRadius:8,background:C.surface,border:"1px solid "+C.border,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:12,fontWeight:700,color:C.textSub}}>{s._n}</div>
       <div style={{flex:1,minWidth:0}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:s.notes?3:0}}>

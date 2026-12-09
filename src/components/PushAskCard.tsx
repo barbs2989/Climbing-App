@@ -24,8 +24,8 @@ export interface PushAskCardProps {
    Not a dialog: it covers nothing that matters for long and is dismissed in one tap, so it sits at the bottom like
    the policy notice, without that notice's space reservation (check:bottom-panels declares it as dismissible). */
 export default function PushAskCard({variant,busy,onTurnOn,onLater,z}: PushAskCardProps){
-  const btn={flex:"1 1 auto",padding:"10px 12px",borderRadius:12,fontSize:13,fontWeight:700,cursor:busy?"default":"pointer"} as const;
-  return <div role="region" aria-label="Phone notifications" style={{position:"fixed",left:0,right:0,bottom:"calc(72px + env(safe-area-inset-bottom))",zIndex:z,maxWidth:496,margin:"0 auto",boxSizing:"border-box",background:C.surface,border:"1px solid "+C.border,borderRadius:12,boxShadow:"0 10px 40px rgba(0,0,0,0.45)",padding:"14px 16px"}}>
+  const btn={flex:"1 1 auto",padding:"12px 12px",borderRadius:12,fontSize:13,fontWeight:700,cursor:busy?"default":"pointer"} as const;
+  return <div role="region" aria-label="Phone notifications" style={{position:"fixed",left:0,right:0,bottom:"calc(72px + env(safe-area-inset-bottom))",zIndex:z,maxWidth:496,margin:"0 auto",boxSizing:"border-box",background:C.surface,border:"1px solid "+C.border,borderRadius:12,boxShadow:"0 10px 40px rgba(0,0,0,0.45)",padding:"16px 16px"}}>
     <div style={{fontSize:14.5,fontWeight:700,color:C.text,marginBottom:4}}>Get a buzz when someone replies?</div>
     {variant==="ask"
       ?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:12}}>Messages, crew invites, a day to confirm and friend requests, on this device, even with ClimbMatch closed. Choose which kinds in Settings › Notifications.</div>

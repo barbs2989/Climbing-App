@@ -320,8 +320,8 @@ export function finderChips(af: RouteFinderPanelFilters, setAf: (fn: (a: RouteFi
     rows of the pinned bar; AllTrails and Airbnb keep their filter chips on one swipeable line. */
 export function FinderChipLine({ chips, onClearAll, C }: { chips: RouteFinderPanelChip[]; onClearAll: () => void; C: typeof Palette }) {
   if (!chips.length) return null;
-  return <div role="group" aria-label="Applied filters" className="cm-hscroll" style={{ display: "flex", gap: 6, alignItems: "center", overflowX: "auto", overscrollBehaviorX: "contain", paddingBottom: 3, marginBottom: 6 }}>
-    {chips.map(c => <button key={c.k} onClick={c.clear} aria-label={"Remove filter: " + c.label} style={{ ...CHIP, flexShrink: 0, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 10px 8px 12px", border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid }}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>✕</span></button>)}
+  return <div role="group" aria-label="Applied filters" className="cm-hscroll" style={{ display: "flex", gap: 8, alignItems: "center", overflowX: "auto", overscrollBehaviorX: "contain", paddingBottom: 3, marginBottom: 6 }}>
+    {chips.map(c => <button key={c.k} onClick={c.clear} aria-label={"Remove filter: " + c.label} style={{ ...CHIP, flexShrink: 0, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 12px 8px 12px", border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid }}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>✕</span></button>)}
     {/* Clears the FILTERS; the order is not a filter, so it stays. */}
     <button onClick={onClearAll} style={{ ...BTN_LINK(C), flexShrink: 0, whiteSpace: "nowrap", padding: "8px 8px", color: C.textMuted, textDecoration: "underline" }}>Clear all</button>
   </div>;
@@ -417,9 +417,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
 
   // FILTERS beside the search box, not a full-width row of its own (owner, 2026-11-14: "on my phone, the filters
   // button takes a lot of screen space"). Still 44px tall to tap.
-  const rowBtn = (on: unknown) => ({ ...BTN_LG, flexShrink: 0, minHeight: 44, padding: "0 13px", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text });
+  const rowBtn = (on: unknown) => ({ ...BTN_LG, flexShrink: 0, minHeight: 44, padding: "0 13px", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13.5, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text });
 
-  const savePill = (on: boolean) => ({ ...CHIP, flexShrink: 0, padding: "5px 10px", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub });
+  const savePill = (on: boolean) => ({ ...CHIP, flexShrink: 0, padding: "5px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub });
   const nRes = total != null ? total : all.length;
 
   return (
@@ -438,7 +438,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
           to the top of the page"): the box, Filters | Sort and the applied chips pin under the
           app's top bar (usePinnedBar) while the results scroll under them. */}
       <div ref={barWrap} style={{ margin: "0 -14px", height: pin ? pin.height : undefined }}>
-      <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)" } : {}), boxSizing: "border-box", background: C.bg, padding: "8px 14px 2px", borderBottom: "1px solid " + C.borderLight }}>
+      <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)" } : {}), boxSizing: "border-box", background: C.bg, padding: "8px 16px 2px", borderBottom: "1px solid " + C.borderLight }}>
       {/* THE BOX HAS THE WHOLE WIDTH, and Filters sits under it BESIDE SORT (owner note, 2026-11-25: "the filter needs to be
           below the search box so that the search box fills the screen more ... put the filter button right next to the sort
           button ... remove the sorting options on the filter page"). The pair is the phone shop's Filter | Sort bar (Amazon,
@@ -481,7 +481,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         : !areaHits || !areaHits.length ? <EmptyState C={C} icon="search" action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>
         : <>
           {areaHits.map(a => (
-            <div key={a.id} {...clickable(() => onJumpToArea(a))} style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer" }}>
+            <div key={a.id} {...clickable(() => onJumpToArea(a))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer" }}>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14.5, fontWeight: 700, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{a.name}</div>
                 <div style={{ fontSize: 11.5, color: C.textMuted, overflowWrap: "anywhere" }}>{[ATYPE[a.area_type] || a.area_type, a.parent_name].filter(Boolean).join(" · ")}</div>
@@ -489,7 +489,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               {a.route_count > 0 ? <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>{a.route_count + " climb" + (a.route_count !== 1 ? "s" : "")}</span> : null}
             </div>
           ))}
-          {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "10px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
+          {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
         </>
       ) : <>
       {/* PICK AN AREA FIRST on a state (FINDER_NEEDS_AREA). The filters still apply once one is
@@ -500,7 +500,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         {lk ? <LoadingRows C={C} label="Loading…"/> : null}
         {ek && !(locKids && locKids.length) ? <div style={{ color: C.red, fontSize: 12.5 }}>{"Couldn't load the areas in " + loc.name + " — check your connection and try again."}</div> : null}
         {(locKids || []).filter(a => a.route_count > 0).map(a => (
-          <div key={a.id} {...clickable(() => setLoc(a))} style={{ display: "flex", alignItems: "center", gap: 10, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer" }}>
+          <div key={a.id} {...clickable(() => setLoc(a))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer" }}>
             <span style={{ flex: 1, minWidth: 0, fontSize: 14.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{a.name}</span>
             <span style={{ fontSize: 12, color: C.blue, fontWeight: 600, flexShrink: 0 }}>{a.route_count.toLocaleString() + " climb" + (a.route_count !== 1 ? "s" : "") + " →"}</span>
           </div>
@@ -524,7 +524,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={savePill(booked)}>{booked ? "★ Saved" : "☆ Save area"}</button> : null}
             </div>
           ) : null}
-          <div style={{ display: "flex", gap: 6, alignItems: "stretch" }}>
+          <div style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
             <RouteRow r={r} onOpen={onOpen} C={C} areaName={GROUPED_SORTS[af.sortBy] ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} savedMark={!onToggleWish} dense={wide && compact} />
             {onToggleWish ? <button onClick={() => openSave({ ...r, wall })} aria-haspopup="dialog" aria-label={"Save " + r.name + (saved ? ", saved" : "")} style={{ ...CHIP, flexShrink: 0, width: 44, marginBottom: 8, padding: 0, fontSize: 17, cursor: "pointer", border: "1px solid " + (saved ? C.blue : C.border), background: saved ? C.blueBg : C.card, color: saved ? C.onSolid : C.textSub }}><span aria-hidden="true">{saved ? "★" : "☆"}</span></button> : null}
           </div>
@@ -554,14 +554,14 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               mouse-only div; the ✕ and Done are the keyboard's way out. */}
           <button onClick={() => openSave(null)} aria-label="Close" tabIndex={-1} style={{ position: "absolute", inset: 0, background: "transparent", border: "none", padding: 0, cursor: "default" }} />
           <div style={{ position: "relative", background: C.bg, width: "100%", maxWidth: 440, borderRadius: "16px 16px 0 0", maxHeight: "80vh", display: "flex", flexDirection: "column" }}>
-            <div style={{ borderBottom: "1px solid " + C.border, flexShrink: 0, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "16px 16px 12px" }}>
+            <div style={{ borderBottom: "1px solid " + C.border, flexShrink: 0, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px 12px" }}>
               <div style={{ fontSize: 16, fontWeight: 700, minWidth: 0, overflowWrap: "anywhere" }}>{"Save " + saveFor.name}</div>
               <button onClick={() => openSave(null)} aria-label="Close" style={POP_CLOSE}>✕</button>
             </div>
-            <div style={{ padding: "6px 16px 18px", overflowY: "auto", overscrollBehavior: "contain", flex: 1, minHeight: 0 }}>
+            <div style={{ padding: "8px 16px 18px", overflowY: "auto", overscrollBehavior: "contain", flex: 1, minHeight: 0 }}>
               {(() => {
                 const row = (key: string, label: string, sub: string | null, on: boolean, fn: () => void) => (
-                  <button key={key} onClick={fn} aria-pressed={on} style={{ ...BTN_LG, width: "100%", display: "flex", alignItems: "center", gap: 10, textAlign: "left", marginTop: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: C.text }}>
+                  <button key={key} onClick={fn} aria-pressed={on} style={{ ...BTN_LG, width: "100%", display: "flex", alignItems: "center", gap: 12, textAlign: "left", marginTop: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: C.text }}>
                     <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700 }}>{label}</span>{sub ? <span style={{ display: "block", fontSize: 11.5, color: C.textMuted, fontWeight: 500, marginTop: 2, lineHeight: 1.4 }}>{sub}</span> : null}</span>
                     <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: on ? C.green : C.textSub }}>{on ? "✓ Saved" : "+ Add"}</span>
                   </button>
@@ -575,11 +575,11 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
                       AllTrails' Save to list and Mountain Project's To-Do each end their list of lists in "New list", which names
                       the list and saves the item into it in one step; so does this. A name you already have adds to that list. */}
                   {onCreateListWith ? (newList == null
-                    ? <button onClick={() => setNewList("")} style={{ ...BTN_LG, width: "100%", display: "flex", alignItems: "center", gap: 10, textAlign: "left", marginTop: 8, border: "1px dashed " + C.border, background: "transparent", color: C.blue, fontSize: 14, fontWeight: 700 }}>+ New list</button>
+                    ? <button onClick={() => setNewList("")} style={{ ...BTN_LG, width: "100%", display: "flex", alignItems: "center", gap: 12, textAlign: "left", marginTop: 8, border: "1px dashed " + C.border, background: "transparent", color: C.blue, fontSize: 14, fontWeight: 700 }}>+ New list</button>
                     : (() => {
                       const nm = newList.trim();
                       const make = () => { if (!nm) return; const same = customLists.find(l => (l.name || "").trim().toLowerCase() === nm.toLowerCase()); if (same && onToggleListRoute) { if (!inList(same, saveFor.id)) onToggleListRoute(same.id, saveFor.id); } else onCreateListWith(nm, saveFor.id); setNewList(null); };
-                      return <div style={{ marginTop: 8, border: "1px solid " + C.blue, borderRadius: 12, padding: 10, background: C.surface }}>
+                      return <div style={{ marginTop: 8, border: "1px solid " + C.blue, borderRadius: 12, padding: 12, background: C.surface }}>
                         <input autoFocus aria-label="New list name" value={newList} maxLength={60} onChange={e => setNewList(e.target.value)} onKeyDown={e => { if (e.key === "Enter") make(); }} placeholder="Name the list, e.g. Summer trad" style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 14, boxSizing: "border-box", outline: "none" }} />
                         <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
                           <button onClick={() => setNewList(null)} style={{ ...BTN_SECONDARY(C), flex: 1, minHeight: 44 }}>Cancel</button>
@@ -658,7 +658,7 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
               const dropRow = (s: string) => setDf(d => { return withRanges(d, Object.fromEntries(Object.entries(opened(d)).filter(e => e[0] !== s))); });
               const sel = (label: string, scale: string, val: string, opts: RouteFinderPanelGrade[], set: (v: string) => void) => (
                 <label style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4, fontSize: 11.5, color: C.textMuted, fontWeight: 700 }}>{label}
-                  <select aria-label={label + " " + (scales.length > 1 ? (SCALE_NAMES[scale] || scale) + " " : "") + "grade"} value={val} onChange={e => set(e.target.value)} style={{ padding: "10px 10px", borderRadius: 8, border: "1px solid " + (val ? C.blue : C.field), background: val ? C.blueBg : C.surface, color: val ? C.onSolid : C.text, fontSize: 14, fontWeight: 700 }}>
+                  <select aria-label={label + " " + (scales.length > 1 ? (SCALE_NAMES[scale] || scale) + " " : "") + "grade"} value={val} onChange={e => set(e.target.value)} style={{ padding: "12px 12px", borderRadius: 8, border: "1px solid " + (val ? C.blue : C.field), background: val ? C.blueBg : C.surface, color: val ? C.onSolid : C.text, fontSize: 14, fontWeight: 700 }}>
                     <option value="">Any</option>
                     {opts.map(o => <option key={o[0]} value={o[0]}>{o[0]}</option>)}
                   </select>
@@ -673,11 +673,11 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
                     return <div key={s} style={{ marginTop: i ? 12 : 0 }}>
                       {scales.length > 1 ? <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                         <span style={{ fontSize: 12.5, fontWeight: 700, color: C.textSub }}>{SCALE_NAMES[s] || s}</span>
-                        {i ? <button onClick={() => dropRow(s)} aria-label={"Remove the " + (SCALE_NAMES[s] || s) + " grade"} style={{ ...BTN_LINK(C), fontSize: 12, color: C.textMuted, textDecoration: "underline", padding: "6px 4px" }}>Remove</button> : null}
+                        {i ? <button onClick={() => dropRow(s)} aria-label={"Remove the " + (SCALE_NAMES[s] || s) + " grade"} style={{ ...BTN_LINK(C), fontSize: 12, color: C.textMuted, textDecoration: "underline", padding: "8px 4px" }}>Remove</button> : null}
                       </div> : null}
                       {/* Each end only offers grades on its own side of the other, so the pair can never
                           describe an empty range. */}
-                      <div style={{ display: "flex", gap: 10 }}>
+                      <div style={{ display: "flex", gap: 12 }}>
                         {sel("From", s, cur[0], iHi >= 0 ? sc.slice(0, iHi + 1) : sc, v => setRange(s, v, cur[1]))}
                         {sel("To", s, cur[1], iLo >= 0 ? sc.slice(iLo) : sc, v => setRange(s, cur[0], v))}
                       </div>

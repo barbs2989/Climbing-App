@@ -75,7 +75,7 @@ export default function ListMeOnRouteBox({ routeId, noun, C, uid, myListings, li
   /* DATES THAT HAVE PASSED are not "free": the search hands other climbers no window for them, so this box must not print one either. */
   const ended = !!(mine && mine.freeTo && mine.freeTo < today);
   const win = ended ? "" : routeListingWindow(mine);
-  const field = { width: "100%", boxSizing: "border-box" as const, minHeight: 44, padding: "9px 12px", borderRadius: 10, border: "1px solid " + C.field, background: C.bg, color: C.text, fontFamily: "inherit", fontSize: 13.5 };
+  const field = { width: "100%", boxSizing: "border-box" as const, minHeight: 44, padding: "9px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontFamily: "inherit", fontSize: 13.5 };
   return (
     <div role="region" aria-label={"List yourself as a partner for this " + noun} style={{ ...CARD(C, listed ? C.green : C.blueDim), marginBottom: 12 }}>
       <div style={EYEBROW(listed ? C.green : C.blue)}>Your listing</div>
@@ -96,7 +96,7 @@ export default function ListMeOnRouteBox({ routeId, noun, C, uid, myListings, li
         </div>
         <input value={note} maxLength={140} onChange={(e) => setNote(e.target.value)} placeholder="A line for climbers who find you (optional)" aria-label="A note on your listing" style={{ ...field, marginBottom: 10 }} />
         <div style={{ display: "flex", gap: 8 }}>
-          <button type="button" onClick={saveDetails} disabled={busy} style={{ flex: 1, minHeight: 44, borderRadius: 10, border: "none", ...SOLID_FILL(C), color: C.onSolid, fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>Save</button>
+          <button type="button" onClick={saveDetails} disabled={busy} style={{ flex: 1, minHeight: 44, borderRadius: 12, border: "none", ...SOLID_FILL(C), color: C.onSolid, fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>Save</button>
           <button type="button" onClick={() => setEditing(false)} style={{ flex: 1, minHeight: 44, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Cancel</button>
         </div>
       </div> : null}

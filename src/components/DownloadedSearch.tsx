@@ -63,7 +63,7 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
   const packs = scope ? scope.packs : 0;
   const nothing = !!scope && !states.length && !packs;
   const tab = (on: boolean): CSSProperties => ({ flex: 1, minHeight: 40, padding: "7px 0", textAlign: "center", fontSize: 13, fontWeight: 700, cursor: "pointer", borderRadius: 7, border: "none", background: on ? C.actionSolid : "transparent", color: on ? C.onSolid : C.textSub });
-  const row: CSSProperties = { width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "10px 4px", minHeight: 44, cursor: "pointer", border: "none", borderBottom: "1px solid " + C.borderLight, background: "transparent", color: C.text, textAlign: "left" };
+  const row: CSSProperties = { width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "12px 4px", minHeight: 44, cursor: "pointer", border: "none", borderBottom: "1px solid " + C.borderLight, background: "transparent", color: C.text, textAlign: "left" };
   const covers = states.length || packs
     ? "Searching what’s on this phone: " + [states.join(", "), packs ? packs + (packs === 1 ? " saved climb" : " saved climbs") : ""].filter(Boolean).join(" · ")
     : "";
@@ -84,7 +84,7 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
   const busy = !!qq && (q0.isLoading || q0.isPlaceholderData);
   const nearMe = <button onClick={onNearMe} style={{ ...row, borderBottom: "none", padding: "8px 2px" }}><ActionIcon name="pin" size={17} color={C.blue}/><span style={{ fontSize: 14, fontWeight: 700, color: C.blue }}>Near me</span><span style={{ fontSize: 12, color: C.textMuted }}>climbs around you, on the map</span></button>;
   if (nothing) return (
-    <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "14px 14px 12px" }}>
+    <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "16px 16px 12px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14.5, fontWeight: 800, color: C.text, marginBottom: 6 }}><ActionIcon name="search" size={17} color={C.textMuted}/>Search your downloaded climbs</div>
       <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>Search finds the areas and climbs you’ve downloaded to this phone, and works with no signal. Pin a state to download it.</div>
       <button onClick={onManageAreas} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 22, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Manage areas</button>
@@ -108,11 +108,11 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
         // The hits run down the page, as the area page's do: no inner scroll box.
         <div style={{ marginTop: 6 }} aria-busy={busy || undefined}>
           {mode === "routes" && areasQ.data && !areasQ.isPlaceholderData ? <SearchModeHint C={C} q={qq} areas={areasQ.data.rows as DownloadedSearchArea[]} total={areasQ.data.total} onSearchAreas={() => setMode("areas")} /> : null}
-          {q0.isError ? <div role="alert" style={{ fontSize: 13, color: C.red, padding: "14px 4px", textAlign: "center" }}>{mode === "areas" ? "Couldn’t search your downloaded areas — try again." : "Couldn’t search your downloaded routes — try again."}</div>
+          {q0.isError ? <div role="alert" style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>{mode === "areas" ? "Couldn’t search your downloaded areas — try again." : "Couldn’t search your downloaded routes — try again."}</div>
             // An EMPTY answer held from the last words is not an answer for these: still searching, say so.
-            : !res || (busy && !res.rows.length) ? <LoadingRows C={C} label="Searching your downloads…" style={{ padding: "14px 4px" }}/>
+            : !res || (busy && !res.rows.length) ? <LoadingRows C={C} label="Searching your downloads…" style={{ padding: "16px 4px" }}/>
             : !res.rows.length && finderRows.length ? <div>{finderRows}</div>
-            : !res.rows.length ? <EmptyState C={C} icon="search" action={<button onClick={onManageAreas} style={{ minHeight: 40, padding: "6px 14px", borderRadius: 20, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Manage areas</button>}>{(mode === "areas" ? "No downloaded areas match “" : "No downloaded routes match “") + qq + "”. Places you haven’t downloaded don’t show here."}</EmptyState>
+            : !res.rows.length ? <EmptyState C={C} icon="search" action={<button onClick={onManageAreas} style={{ minHeight: 40, padding: "8px 16px", borderRadius: 20, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Manage areas</button>}>{(mode === "areas" ? "No downloaded areas match “" : "No downloaded routes match “") + qq + "”. Places you haven’t downloaded don’t show here."}</EmptyState>
             : <div style={{ opacity: busy ? 0.5 : 1 }}>
               {finderRows}
               {mode === "areas"
@@ -126,7 +126,7 @@ export default function DownloadedSearch({ C, downloaded, onOpenArea, onOpenRout
                   </button>
                 ))
                 : (res.rows as DownloadedSearchRoute[]).map(r => <RouteRow key={r.id} r={r} onOpen={() => onOpenRoute(r)} C={C} highlight={qq} areaName={r.areaName || null}/>)}
-              {res.total > res.rows.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "10px 4px", textAlign: "center" }}>{"Closest " + res.rows.length + " of " + res.total.toLocaleString() + " — keep typing to narrow."}</div> : null}
+              {res.total > res.rows.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + res.rows.length + " of " + res.total.toLocaleString() + " — keep typing to narrow."}</div> : null}
             </div>}
         </div>
       )}
