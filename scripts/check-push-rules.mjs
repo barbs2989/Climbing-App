@@ -14,7 +14,8 @@
 //   each event  — DM, crew chat, friend request, crew invite + join request, a proposed day, group invite + join
 //                 request, an objective logged (named only when the recipient could read the log)
 //   discussion  — a reply pushes its parent's author, an @handle pushes the climber named, once each; the Discussion
-//                 switch and a block silence it; a group post's thread reaches only its active members (0595)
+//                 switch and a block silence it; a group post's thread reaches only its active members (0595); queued
+//                 until screening has answered and dropped if held; a trip report's thread only its readers (0603)
 //   access      — a climber cannot read the queue, call the gate, write a subscription directly, or read another's;
 //                 push_subscribe refuses an address that is not a push service
 //
@@ -88,6 +89,7 @@ async function pushes(sql, params, opts = {}) {
   // A write the database itself refuses (a message across a block) queues nothing: counted as no push.
   // Any other refusal is a broken FIXTURE, not a pass: a case whose write never landed proves nothing.
   try { await db.query(sql, params); } catch (e) { if (!opts.mayRefuse) ok(false, "fixture write refused: " + e.message); }
+  if (opts.then) await db.query(opts.then);   // e.g. flush the queued comment pushes (0603)
   const after = await counts();
   const got = {};
   for (const u of [O, E, S, X, F]) got[u] = (after[u] || 0) - (before[u] || 0);
@@ -291,13 +293,14 @@ g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_cl
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
 await db.exec(`delete from notification_state`);
 
-console.log("\nA reply and an @mention in a discussion (h, i — 0595)");
+console.log("\nA reply and an @mention in a discussion (h, i — 0595; queued until screening has answered, 0603)");
+const FLUSH = "select push_comment_flush('0 seconds')";
 let cmtN = 0;
 const CM = (n) => `30000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-const comment = (who, target, text, parent = null, moderation = null) => {
+const comment = (who, target, text, parent = null, moderation = null, flush = true) => {
   const id = CM(++cmtN);
   return pushes(`insert into comments (id, target_id, user_id, text, parent_id${moderation ? ", moderation" : ""}) values ($1, $2, $3, $4, $5${moderation ? ", $6" : ""})`,
-    moderation ? [id, target, who, text, parent, moderation] : [id, target, who, text, parent]).then((g) => Object.assign(g, { id }));
+    moderation ? [id, target, who, text, parent, moderation] : [id, target, who, text, parent], flush ? { then: FLUSH } : {}).then((g) => Object.assign(g, { id }));
 };
 g = await comment(E, R, "Is the bergschrund still passable?");
 const Q = g.id;
@@ -334,6 +337,26 @@ ok(g[E] === 0 && g[F] === 0, "a group post's thread does not reach climbers who 
 await db.exec(`update group_members set status = 'active' where group_id = '${G}' and user_id = '${F}'`);
 g = await comment(O, "gp_" + GP, "@casey you in?");
 ok(g[F] === 1 && g.last[F].body.startsWith("On Cascade Alpine Club: "), "...an active member is reached, and the body names the group");
+g = await comment(F, R, "queued reply", Q, null, false);
+ok(g[E] === 0, "a reply is NOT pushed at insert: it waits in the queue for screening (0603)");
+g = await pushes(FLUSH, []);
+ok(g[E] === 1 && g.last[E].title === "@casey replied to you", "...and the flush sends it");
+g = await comment(F, R, "this one screening will hold", Q, null, false);
+await db.exec("set app.moderation_bypass = 'on'");
+await db.query("update comments set moderation = 'held' where id = $1", [g.id]);
+await db.exec("set app.moderation_bypass = 'off'");
+g = await pushes(FLUSH, []);
+ok(g[E] === 0, "a comment the screening MODEL holds after the insert is never pushed");
+ok((await q(`select count(*)::int n from push_comment_pending`))[0].n === 0, "...and leaves nothing queued");
+const TRL = (await q(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ('${E}', '${R}', 'alpine', current_date - 60, 'friends') returning id`))[0].id;
+g = await comment(O, "tr_" + TRL, "@casey were you on this one?");
+ok(g[F] === 0, "a mention on a FRIENDS-ONLY trip report does not push a climber who cannot open it");
+await db.exec(`insert into connections (requester, addressee, status) values ('${E}', '${F}', 'accepted') on conflict do nothing`);
+g = await comment(O, "tr_" + TRL, "@casey and now?");
+ok(g[F] === 1 && g.last[F].body.startsWith("On a trip report: "), "...a friend of its author is pushed");
+await db.query(`update climb_logs set trip_report_visibility = 'public' where id = $1`, [TRL]);
+g = await comment(F, "tr_" + TRL, "@owen public now");
+ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);
