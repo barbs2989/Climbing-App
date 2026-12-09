@@ -1759,3 +1759,9 @@ reading 0596's body and passed. `latestBody()` now matches `create [or replace] 
 definition's OWN dollar-quote from its `AS` clause (`$$` in old migrations, `$function$` in later ones), because looking for
 the next `$function$` let an old `$$` definition borrow the following function's body. Check the header line it prints
 ("rank_breakdown() from 0597_...") after any migration that drops and recreates one of the two functions.
+
+**0599 (2026-12-09): the sheet's private line is not a server value.** `rank_breakdown()` returns only visible logs since
+0599, and RankBreakdown derives "what private climbs add" as the row's number minus the visible lines. This guard still
+holds the visible lines' scoring equal to `leaderboard()`'s; it cannot hold the private line, which is arithmetic on the
+client -- `probe-ranks-0568.mjs` section 9 checks that arithmetic against what the private logs really add. `latestBody()`
+also now skips a `create function` inside a `--` comment and refuses a body whose AS comes after the next `create`.

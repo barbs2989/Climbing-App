@@ -200,21 +200,20 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
-// 10. 0597: a route logged openly AND privately. The open log keeps its own points; the private log (its own key, never
-//     the open one's) adds nothing here, so no private line appears and the lines add up to the row. A private log on a
-//     date an open log already counts has no day_key, so Days does not list that date twice. (0596's "sharing a key"
-//     version linked private logs to open ones; the owner chose never to link them.)
+// 10. 0599: the sheet is sent only the logs the viewer may read; what private climbs add is the board's number
+//     (totalNum, from the row) minus the visible lines. Points show it as a value, the count boards as "N more ...", and a
+//     sheet whose lines already make the number shows no private line.
 {
-  const L = (id, name, hidden, sp, key, extra) => ({ log_id: id, hidden, route_id: hidden ? null : "r" + id, route_name: hidden ? null : name, grade: hidden ? null : "5.10a", area_name: hidden ? null : "Probe Crag", date_climbed: hidden ? null : "2026-11-20", tick_type: hidden ? null : "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: key, day_key: id, peak_key: null, route_dup: false, ...extra });
-  const rowsM = [L("m1", "Mixed Arete", false, 43, "r1", { day_key: "2026-11-20" }), L("m2", null, true, 0, "K1", { route_dup: true, day_key: null }), L("m3", "Open Slab", false, 36.35, "r3", { day_key: "2026-11-20" })];
-  const seedM = [[["rank_breakdown", "u2", null, ""], rowsM]];
-  const sheet = (board, total) => text(renderSheet({ userId: "u2", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total, fmt: total }, seedM));
-  const pts = sheet("points", "79 pts");
-  /Mixed Arete/.test(pts) && /Open Slab/.test(pts) && !/keep private/.test(pts) ? ok("the mixed route's open log keeps its points; the private log adds nothing, so no private line") : fail("the mixed route is not counted once on its open line");
-  const days = sheet("days", "1 days out");
-  !/keep private/.test(days) ? ok("a private log on a date an open log already counts does not add a day") : fail("Days lists the shared date twice (a private day line)");
-  const sends = sheet("sendsYr", "2 sends");
-  !/keep private/.test(sends) ? ok("Sends 1yr skips the private log of a route its open log already counts") : fail("Sends 1yr counts the mixed route twice");
+  const L = (id, name, sp, extra) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-2" + id.slice(-1), tick_type: "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-2" + id.slice(-1), peak_key: null, ...extra });
+  const rowsV = [L("v1", "Open Arete", 43), L("v2", "Open Slab", 36.35)];
+  const seedV = [[["rank_breakdown", "u3", null, ""], rowsV]];
+  const sheet = (board, totalNum, fmt) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: String(totalNum), fmt, totalNum }, seedV));
+  const pts = sheet("points", 107, "107 pts");
+  /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) ? ok("Send points: private climbs add the board's number minus the visible lines (107 - 79.35 = 27.65, shown as 27.7)") : fail("Send points' private line is not the board minus the visible lines");
+  const days = sheet("days", 5, "5 days out");
+  /3 more days they keep private/.test(days) ? ok("Days: 3 more days they keep private (5 on the board, 2 visible)") : fail("Days' private line is not the board minus the visible days");
+  const exact = sheet("points", 79, "79 pts");
+  !/keep private/.test(exact) ? ok("a sheet whose visible lines already make the number has no private line") : fail("a private line shows when nothing is private");
 }
 
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");

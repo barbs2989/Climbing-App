@@ -23,7 +23,10 @@ if (step === "claims") {
   const HOLD = new Set(JSON.parse(fs.existsSync(new URL("hold.json", D)) ? fs.readFileSync(new URL("hold.json", D), "utf8") : "[]"));
   // Racks only partly read (tool output cut): a partial rack would under-state the gear.
   const HOLD_RACK = new Set(JSON.parse(fs.existsSync(new URL("hold-rack.json", D)) ? fs.readFileSync(new URL("hold-rack.json", D), "utf8") : "[]"));
+  // Routes the page marks CLOSED (cultural site, anchors removed): no beta published; owner decides (IC6).
+  const HOLD_CLOSED = new Set(JSON.parse(fs.existsSync(new URL("hold-closed.json", D)) ? fs.readFileSync(new URL("hold-closed.json", D), "utf8") : "[]"));
   for (const [id, r] of Object.entries(R)) {
+    if (HOLD_CLOSED.has(id)) { held.push({ route: id, field: "*", claim: stored[id].name, verdict: "closed on page", page_says: "" }); continue; }
     if (HOLD.has(id)) { held.push({ route: id, field: "*", claim: stored[id].name, verdict: "identity not certain", page_says: "" }); continue; }
     if (HOLD_RACK.has(id) && r.facts) { if (r.facts.rack) held.push({ route: id, field: "rack", claim: "partly read", verdict: "incomplete", page_says: "" }); delete r.facts.rack; }
     if (!r.url) { held.push({ route: id, field: "*", claim: "no page", verdict: "not found", page_says: "" }); continue; }
