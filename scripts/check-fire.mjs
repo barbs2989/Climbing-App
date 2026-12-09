@@ -501,6 +501,49 @@ if (/networkMode\s*:\s*["']online["']/.test(code[DATA])) {
   else ok(`${DATA}: the ${F.NEAR_ROUTE_KM} km query reaches every fire the ${widest} mi rule can list`);
 }
 
+console.log("\n--- objective alerts fire on the RED cases only, and never on a read that did not answer ---");
+// 2026-12-09: Home's Notifications say when a saved objective has fire trouble (fireAlertsFor in
+// lib/fire.js, wired as _fireNotifs in ClimbMatch.jsx). Only what the route panel paints red: an
+// uncontained fire close by, or a Red Flag WARNING in effect now. A watch, a warning issued for
+// later, a farther or contained fire, and a read with no answer (null) make no alert.
+{
+  const F = await import(pathToFileURL(path.join(ROOT, DATA)).href);
+  const now = Date.parse("2026-08-10T18:00:00Z"), H = 3600e3;
+  const place = { key: "47.5,-121.0", lat: 47.5, lng: -121.0, routes: [{ id: "r1", name: "A Route" }] };
+  const fire = (id, originMi, acres, contained) => ({ id, name: id, originMi, acres, contained });
+  const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn });
+  const kinds = r => F.fireAlertsFor([{ place, ...r }], now).map(a => a.kind).sort().join(",");
+  const acases = [
+    [{ fires: [fire("near", 3, null, null)], zones: [] }, "fire", "an uncontained new fire 3 mi off"],
+    [{ fires: [fire("far", 20, 5000, 20)], zones: [] }, "", "a fire the panel LISTS but does not paint red (5,000 acres, 20 mi)"],
+    [{ fires: [fire("done", 4, 3000, 100)], zones: [] }, "", "a contained fire 4 mi off"],
+    [{ fires: [], zones: [zone("warning", -1, 6)] }, "rfw", "a Red Flag Warning in effect now"],
+    [{ fires: [], zones: [zone("warning", 10, 20)] }, "", "a Red Flag Warning issued for later"],
+    [{ fires: [], zones: [zone("watch", -1, 6)] }, "", "a Fire Weather Watch in effect"],
+    [{ fires: null, zones: null }, "", "two reads that did not answer"],
+    [{ fires: [fire("near", 3, null, null)], zones: [zone("warning", -1, 6), zone("warning", -2, 3)] }, "fire,rfw", "a close fire AND two warnings: one alert each kind"],
+  ];
+  let bad = 0;
+  for (const [r, want, what] of acases) { const got = kinds(r); if (got !== want) { bad++; fail(`${DATA}: fireAlertsFor — ${what}: alerts "${got}", expected "${want}"`); } }
+  if (!bad) ok(`${DATA}: fireAlertsFor decides ${acases.length} concrete cases as the rule says`);
+  // Places: objectives on one spot share ONE pair of requests, and the count is capped.
+  const objs = [{ id: "a", name: "A", lat: 47.501, lng: -121.001 }, { id: "b", name: "B", lat: 47.502, lng: -121.002 }, { id: "c", name: "C", lat: 46.8, lng: -121.7 }, { id: "x", name: "no coordinate" }];
+  const ps = F.firePlaces(objs);
+  if (ps.length !== 2 || ps[0].routes.length !== 2) fail(`${DATA}: firePlaces grouped ${objs.length} objectives into ${ps.length} places (${ps.map(p => p.routes.length).join("/")}), expected 2 places with 2 + 1 routes`);
+  else ok(`${DATA}: firePlaces groups objectives on one spot into one place, and skips one with no coordinate`);
+  const many = Array.from({ length: 40 }, (_, i) => ({ id: "m" + i, name: "M", lat: 40 + i * 0.2, lng: -110 }));
+  if (F.firePlaces(many).length !== F.FIRE_ALERT_PLACES) fail(`${DATA}: firePlaces is not capped at FIRE_ALERT_PLACES (${F.FIRE_ALERT_PLACES})`);
+  else ok(`${DATA}: firePlaces caps the reads at ${F.FIRE_ALERT_PLACES} places`);
+  // Wiring: App derives the rows through the hook, under the Objectives switch, and fetches nothing when muted.
+  const app = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
+  if (!/useObjectiveFireAlerts\(\s*_firePlaces\s*,[^;]*notifPrefs\.objectives\s*!==\s*false/.test(app)) fail(`ClimbMatch.jsx: useObjectiveFireAlerts is not gated on the Objectives switch — a muted alert would still fetch, or the alerts are gone`);
+  else ok("ClimbMatch.jsx: objective fire alerts are read only while the Objectives switch is on");
+  if (!/_fireNotifs=useMemo\([\s\S]{0,1400}?cat:"objectives"[\s\S]{0,40}?\},\[_fireAlerts/.test(app)) fail(`ClimbMatch.jsx: _fireNotifs rows are not filed under cat:"objectives" — the Settings switch would not mute them`);
+  else ok("ClimbMatch.jsx: the rows are filed under the Objectives switch");
+  if (!/\.\.\._fireNotifs\b/.test(app)) fail(`ClimbMatch.jsx: _fireNotifs is never added to the notification list — the alerts are computed and shown nowhere`);
+  else ok("ClimbMatch.jsx: _fireNotifs reaches the notification list");
+}
+
 console.log("");
 if (fails) {
   console.error(`${GUARD}: ${fails} problem(s) — a wildfire surface is claiming something it cannot support.\n`);
