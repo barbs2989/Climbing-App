@@ -69,8 +69,12 @@ try {
   const sw = page.getByRole("switch", { name: "Phone notifications on this device" });
   await sw.waitFor({ timeout: 20000 });
   ok(await sw.getAttribute("aria-checked") === "false", "Avery's Phone notifications row is offered, and off");
+  const tOn = Date.now();
   await sw.click();
-  await page.waitForFunction(() => document.body.innerText.includes("Phone notifications are on for this device") || document.body.innerText.includes("Couldn’t turn notifications on"), null, { timeout: 30000 }).catch(() => {});
+  // Chrome's first registration with its push service can take a minute on a fresh profile; the switch sits
+  // dimmed and disabled until it settles, then a toast says how it went. 30 s was too short (review 2026-12-09).
+  await page.waitForFunction(() => document.body.innerText.includes("Phone notifications are on for this device") || document.body.innerText.includes("Couldn’t turn notifications on"), null, { timeout: 120000 }).catch(() => {});
+  step("turning it on took " + Math.round((Date.now() - tOn) / 1000) + "s");
   const toast = await page.evaluate(() => (document.body.innerText.match(/Phone notifications are on for this device|Couldn’t turn notifications on[^\n]*|Notifications are blocked[^\n]*/) || [""])[0]);
   ok(/are on/.test(toast), "turning it on says so: " + JSON.stringify(toast));
   const subs = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=id,endpoint,created_at`);
