@@ -763,12 +763,29 @@ try {
     if (shown === 0 && total > 0) throw new Error(`${total} climbers found but none are shown`);
   });
 
-  await flow("partners-mode-switch", async () => {
+  // ONE SEARCH (owner 2026-12-02, PR 2 of the Crews redesign): Find has no Find partners / Join a crew switch any
+  // more. The place picked lists OPEN CREWS first, then climbers -- so the crews section must be on the page, and
+  // ABOVE the climbers' results heading, and Everyone (once "Any Crew") must keep it there.
+  await flow("find-one-search", async () => {
     await tap("Find");
-    const before = await page.innerText("body");
-    if (!(await tap("Join a crew"))) throw new Error("the 'Join a crew' mode button is not present");
-    const after = await page.innerText("body");
-    if (after === before) throw new Error("switching to 'Join a crew' left the screen byte-identical");
+    const order = async () => page.evaluate(() => {
+      const crews = document.querySelector("[data-cm-open-crews]");
+      const heads = [...document.querySelectorAll('[role="heading"][aria-level="2"]')].map((h) => (h.textContent || "").trim());
+      const climbers = [...document.querySelectorAll('[role="heading"][aria-level="2"]')].find((h) => /climbers/i.test(h.textContent || ""));
+      return {
+        crews: !!crews,
+        above: !!(crews && climbers && (crews.compareDocumentPosition(climbers) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        oldSwitch: [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Join a crew"),
+        heads,
+      };
+    });
+    let o = await order();
+    if (o.oldSwitch) throw new Error("the old 'Join a crew' switch is still on Find");
+    if (!o.crews) throw new Error("no Open crews section on Find (headings: " + o.heads.join(" | ") + ")");
+    if (!o.above) throw new Error("Open crews is not above the climbers' results (headings: " + o.heads.join(" | ") + ")");
+    if (!(await tap("Everyone"))) throw new Error("no 'Everyone' choice under Search by");
+    o = await order();
+    if (!o.crews || !o.above) throw new Error("under Everyone, Open crews is missing or not above the climbers (headings: " + o.heads.join(" | ") + ")");
   });
 
   await flow("logbook-subtabs-switch", async () => {

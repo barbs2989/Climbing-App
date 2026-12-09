@@ -80,7 +80,7 @@ export default function GroupCrewPicker({groupName,groupPrivate,people,meId,bloc
       </>}
       <div style={{display:"flex",alignItems:"center",gap:10,margin:"10px 0 12px"}}>
         <button type="button" aria-pressed={priv} onClick={()=>setPriv(v=>!v)} style={{...CHIP,flexShrink:0,border:"1px solid "+(priv?C.blueDim:C.border),background:priv?C.blueBg:C.surface,color:priv?C.onSolid:C.textSub}}>{priv?"Private":"Listed"}</button>
-        <span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4}}>{priv?"Only the people invited can see who’s in it. It won’t be listed under Join a crew.":"Climbers can find it under Join a crew and ask to join."}</span>
+        <span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4}}>{priv?"Only the people invited can see who’s in it. It won’t be listed in Crews › Find.":"Climbers can find it in Crews › Find and ask to join."}</span>
       </div>
       {none?<div style={{fontSize:11.5,color:C.amber,marginBottom:10}}>Pick who first, then where.</div>:null}
       {/* Where, in the order + Create a crew uses: a crag session, then your saved climbs (the shared SavedClimbList). */}
