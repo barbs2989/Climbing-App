@@ -20,6 +20,8 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   | A day proposed in your crew (not once it has its day) | `crews.dates` gains a day | Crew updates | the crew |
   | A group invite / a join request to a group you run | `group_members` → invited / pending | Requests & vouches | Requests |
   | Someone logs a climb on your objectives (named only if you could read the log, as 0368 does in the bell) | `climb_logs` insert | Your objectives | the climb |
+  | Someone **replies to your comment** (0595) | `comments` insert with a `parent_id` | Discussion | that thread |
+  | Someone writes your **@handle** in a comment (0595; the handle only, never a first name) | `comments` insert | Discussion | that thread |
 
   Everything else (vouches, "X joined your crew", condition reports, back-in-season, anniversaries, GPS review) stays
   in the in-app list only.
@@ -30,10 +32,10 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
 - **Settings › Notifications** has a **Phone notifications · On this device** switch above the category switches
   (or the Home Screen steps, or "Blocked in this browser" when the climber said no to the browser).
 - **Switches** (decision 5): *on* is per device (this browser's subscription). The category switches the bell
-  already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* (replies and
-  @mentions, added the same week) has no push event, so it changes nothing on the phone.
+  already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* mutes the
+  reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
-  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). Everything else is name + action.
+  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members (`push_comment_readable_by`, the comments policy's 0258 rule asked for the recipient). Everything else is name + action.
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. A push is not shown while a
   ClimbMatch window is visible on Chrome, Edge or Firefox (`public/sw.js`); Safari on an iPhone always shows it, because
   WebKit revokes the subscription of a site whose pushes show nothing.
@@ -109,7 +111,9 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch |
-| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push) |
+| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `openCommentThread` (a bell alert and a comment push open the same place) |
+| `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
+| `lib/db-comments.js` | `fetchCommentPlace` (where a pushed comment lives; `?push=comment&id=`), shared with the bell's `commentThreadOf` |
 | `scripts/check-push-rules.mjs` | PGlite replay; every event, the allow-list, blocks, switches, once-per-chat, what a climber cannot touch |
 | `scripts/check-push-crypto.mjs` | RFC 8291's own example byte for byte, a round trip, the VAPID JWT, the endpoint allow-list |
 | `scripts/oneoff/probe-push-delivery.mjs` | END TO END against production, hand-run: a local production build in an installed Chrome (Google's push service), the example account Avery turns it on in Settings, Blake messages her; checks the push is queued, delivered, NOT shown over the open app, shown once the app is hidden, opens the chat (and `?push=requests` Requests), and that switching it off removes the device. 16 checks, all passing 2026-12-09 |

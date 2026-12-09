@@ -75,7 +75,7 @@ Conditions accuracy pass (2026-11-26 audit of 15 routes across sport, trad, boul
 - The panel's Freezing level tile says *Day's highest*; the models table's column is *Freezing level, avg*.
 Summit height (back-test 2026-12-02: 12 stations from 5,151 to 12,073 ft, Nov 2026, plus weather-balloon soundings at Rainier and Mt Elbert):
 - `heightRead` / `shiftToHeight` (`lib/forecast.js`): a point above `NBM_TOP_M` (3,500 m) is read at 3,500 m and every temperature series is cooled by 6.5 C/km for the rest, the lapse Open-Meteo already applies to ECMWF, ICON, GEM and the UK model. NBM itself got 1.5 C WARMER from 3,500 to 4,392 m at Rainier (+5.8 F bias at 14,409 ft vs soundings); below 3,500 m it had the lowest error of every candidate and the least run-to-run swing, so it still leads there. Both the panel (`fetchForecastRaw`) and the alpine card (`fetchAlpineForecast`) do this; the freezing level is untouched.
-- `freeAirSeries`: the alpine read asks for wind and geopotential height at 850/700/600/500 hPa (heights arrive in FEET under `precipitation_unit=inch`) and interpolates the wind at the route's height as `hourly.wind_free_air`. `dayFlags`' wind flag takes the larger of it and the 10 m gust (not on waterfall ice or crag mixed), worded *Wind at the summit's height* when the free air leads; the readout and HourByHour show it beside the gusts. Measured: at Mt Washington's summit the models' 10 m wind was 28-34 mph low and the free air 13 mph low; at exposed 11-12,000 ft passes observed gusts were about 1.0 x the free-air wind.
+- `freeAirSeries`: the alpine read asks for wind and geopotential height at 925/850/700/600/500/400/300 hPa (925 added 2026-12-09 for summits below ~5,000 ft; heights arrive in FEET under `precipitation_unit=inch`) and interpolates the wind at the route's height as `hourly.wind_free_air`. `dayFlags`' wind flag takes the larger of it and the 10 m gust (not on waterfall ice or crag mixed), worded *Wind at the summit's height* when the free air leads; the readout and HourByHour show it beside the gusts. Measured: at Mt Washington's summit the models' 10 m wind was 28-34 mph low and the free air 13 mph low; at exposed 11-12,000 ft passes observed gusts were about 1.0 x the free-air wind.
 Ensemble confidence (plan PR 4, measured 2026-12-02):
 - `fetchEnsemble` (`lib/forecast.js`) reads ECMWF's 50-member and GFS's 30-member ensembles plus both control runs (82 forecasts, ~225 KB, every member answering all 168 hours), at the six models' height. `fetchAlpineSpread` reads it in parallel and attaches it as `sp.ens`; a failed read leaves it null and the table loads anyway, with no confidence line.
 - `ensembleDay(ens, date)` (`lib/alpineConditions.js`): per member the day's high, top gust and rain (`accumIdx`), then P10/P50/P90 of each, `wet` = % of members with `LIMITS.ensWetIn` (0.1") or more, and `level` = the worst of three tests: the high's P10-P90 over 5 F (Medium) / 9 F (Low), the gust's over 15 / 25 mph, the wet share inside 20-80% / 40-60%. `why` names what pulled it down. Null under 10 members. Cut-offs measured at 12 summits and crags x 6 days: days 0-1 read High 13 of 24, days 4-5 High 0 and Low 11 of 24.
@@ -113,14 +113,16 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
     - Gusts vs NWS: median +0.3 mph.
     - Wet days: no day wet on the card while both services were dry, or the reverse.
     - The Front Range summits' rain runs about 2x NWS's. That is NBM's own forecast, not a card artifact.
-  - **Rule questions for the owner** (not changed):
-    - Crag mixed gets only the turf line: no thaw, rain or warm-night flags, even beside a waterfall that warns.
-    - Alpine ice, glacier and snow have no rain flag.
-    - The noon back-by rule gives evening-before starts on long winter alpine-ice routes when the snow never softens.
-    - The summit-height wind starts at 850 hPa, so points below about 5,000 ft get none.
-    - Snow on a crag's rock melts only in air above 32 F, never in sun.
-    - Scrambling defaults to "no avalanche terrain" with no evidence.
-    - Top-rope scores the same as sport.
+  - **Rule questions, decided by the owner on 2026-12-09** (all four as recommended):
+    - **Crag mixed.**
+      - A line whose grade has a WI part gets the waterfall's thaw, rain, warm-night and new-snow flags (`routeTerrain().iceGrade`).
+      - The "turf needs weeks of cold" line shows only where the route's own text names turf (`turf`). Bolted dry-tooling no longer reads it.
+    - **Rain on snow and ice.** Alpine ice, glacier and snow get `rain-on-snow` (`LIMITS.rainOnSnow`, 0.02 in of rain on the day). It names snow bridges only by `bridgeWord`.
+    - **Winter starts.** On a day the freezing level never reaches the snow, the noon back-by start is floored at `LIMITS.preDawnFloor` (2 AM) on the day itself, marked `frozenDay`, and the card says it is a pre-dawn start rather than one back by noon. Gerber-Sink read "leave camp 7:06 PM the evening before".
+    - **Low summits.** `FREE_AIR_LEVELS` adds 925 hPa (~2,500 ft), so summits below ~5,000 ft (Huntington, much of the Northeast) get a summit-height wind.
+    - **Snow on crag rock.** Each hour the wall is lit at 20 F or more melts `SNOW_SUN_MELT` (0.5 in; a convention). A wall with no aspect gets none.
+    - **Scrambles and avalanche terrain.** A scramble whose text is silent about snow reads avalanche "unknown", so the Avalanche section stays. "No" needs evidence: the route reads as rock, its own data says no avalanche terrain, or its snow in season was reviewed "no". Its `snow` reading is unchanged.
+  - **Kept as is:** top-rope scores the same as sport.
   - **Data, reported:**
     - 32 Bugaboos big walls get the crag score: their areas are typed crag.
     - 73 one-pitch Hatcher Pass routes are filed alpine.
