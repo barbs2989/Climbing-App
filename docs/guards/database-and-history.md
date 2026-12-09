@@ -263,6 +263,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   what a Supabase preview branch does on every migration PR since the GitHub integration went on
   (2026-09-26) — and, with `--compare-live`, whether what it builds **is the live schema**.
   Hand-run (~30s, PGlite WASM, no Docker), because it only matters for a change under `supabase/`.
+  - **A CHECK constraint can break `supabase/seed.sql` (2026-12-09).** 0549 made `areas.avy_zone` a NAME
+    (`areas_avy_zone_is_a_name`: ≤ 50 chars, no em dash) and fixed the live rows, but the seed still wrote
+    `'UAC — Salt Lake'`-style values, so every migration PR's "Supabase Preview" failed AFTER all migrations
+    applied, on main too, for about two weeks. A new constraint on a table the seed fills must fix the seed in
+    the same PR; this replay is what shows it (it loads the seed last). Fixed: the seed's 11 zones are now the
+    forecast map's polygon names (`Salt Lake`, `Uintas`, `Northern San Juan`, `Vail & Summit County`, and
+    `West Slopes North` for Mount Baker, as 0549 files the Baker peaks), and the no-backend `MOUNTAINS` with them.
   - **The first PR that added a migration after the integration went on (#1992) failed "Supabase
     Preview" in 13s, and the preview's logs are not reachable from a session.** This replay is how
     the cause was found, and it was not one cause but five, each of which reads as fine on production

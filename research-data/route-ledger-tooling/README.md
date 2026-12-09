@@ -7,7 +7,18 @@ run from the repo root. Rules and their reasons are in `.claude/skills/route-res
 `docs/codebase/research-ledger.md`; the coverage measure is `npm run audit:coverage` (notes in
 `docs/guards/route-prose.md`).
 
-## Where it stopped (paused by the owner, 2026-11-24)
+## Where it stands (updated 2026-12-09, after IC5)
+
+- **Applied:** Indian Creek's 630 most-used routes (IC1 30, IC2–IC5 150 each), every batch owner-approved.
+  Coverage after IC5 (`audits/coverage/2026-12-09-after-ic5.json`): Indian Creek 59.9% stored, 18.34% sourced,
+  9.69% locked; still the #1 destination (1,083 routes left).
+- **Done:** the numeric retro re-check for IC1/IC2 (9 published strings corrected, #4151) and IC3 (2, #3917).
+- **Rules added in IC5:** pace Mountain Project (`PACED.md`: ≤3 agents, one page per agent at least 4 s apart, stop
+  on repeated 429s — 8 parallel agents got rate-limited); verifiers set `rack_complete` and `stage.mjs` holds any
+  rack that omits gear the page lists; read the page's Descent section.
+- **Next:** IC6 (Indian Creek's next 150) or Clear Creek Canyon (#2), which needs its own official access research.
+
+## Where it stopped earlier (paused by the owner, 2026-11-24)
 
 - **Applied:** Indian Creek's 480 most-used routes (IC1 30, IC2–IC4 150 each), every batch owner-approved
   before apply. Coverage after IC4 (`audits/coverage/2026-11-24-after-ic4.json`): Indian Creek 57.1% stored,

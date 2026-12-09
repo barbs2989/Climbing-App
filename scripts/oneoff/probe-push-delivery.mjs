@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// probe-push-delivery — does a phone notification REALLY arrive? End to end, against production (0562, #4192).
+//
+//   1. a production build served locally (the service worker only registers in a PROD build);
+//   2. an installed Chrome (Google's push service, the same one an Android phone uses), signed in as the example
+//      account Avery (on the rollout allow-list) — never the owner's account;
+//   3. Settings › Notifications › Phone notifications, switched on through the real UI;
+//   4. the app tab hidden (the worker shows nothing over a visible app, decision 7);
+//   5. a real direct message from the example account Blake, written with Blake's own session;
+//   6. the outcome read from the database (push_outbox delivered) and from the browser (a notification shown).
+// Then the switch is turned back off through the UI, which removes the device again.
+//
+//   npm run preview -- --port 4317 --strictPort   (in another shell, after npm run build)
+//   node scripts/oneoff/probe-push-delivery.mjs [--base http://localhost:4317/Climbing-App/] [--anyway]
+//
+// Needs .env (+ the service key, for the reads), the manual-test-accounts file (MANUAL_ACCOUNTS_FILE), and Chrome.
+// Writes to production: one message Blake -> Avery, and Avery's own subscription row (removed at the end).
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { chromium } from "playwright-core";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
+import { sessionForStorage, STORAGE_KEY } from "../lib/ui-fixture.mjs";
+import { tapMenuItem } from "../lib/menu-screens.mjs";
+
+assertQuietBox("probe-push-delivery");
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const BASE = arg("--base", "http://localhost:4317/Climbing-App/");
+const ACCOUNTS = process.env.MANUAL_ACCOUNTS_FILE || "manual-test-accounts.local"; // the main checkout keeps it; from a worktree set MANUAL_ACCOUNTS_FILE
+const acct = Object.fromEntries(JSON.parse(fs.readFileSync(ACCOUNTS, "utf8")).accounts.map((a) => [a.name.split(" ")[0], a]));
+const AVERY = acct.Avery, BLAKE = acct.Blake;
+if (!AVERY || !BLAKE) throw new Error("Avery and Blake are not both in " + ACCOUNTS);
+
+const ANON = anonKey(), SERVICE = requireServiceKey();
+const step = (m) => console.log("· " + m);
+let failures = 0;
+const ok = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (!c) failures++; };
+
+async function signIn(a) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email: a.email, password: a.password }) });
+  if (!r.ok) throw new Error(`sign-in failed for ${a.email}: ${r.status}`);
+  return r.json();
+}
+const svc = (p) => fetch(`${SUPABASE_URL}/rest/v1/${p}`, { headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).then((r) => r.json());
+
+const avery = await signIn(AVERY), blake = await signIn(BLAKE);
+step("signed in Avery and Blake (password grant)");
+
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "cm-push-probe-"));
+const ctx = await chromium.launchPersistentContext(profile, {
+  channel: "chrome", headless: false, viewport: { width: 420, height: 860 },
+  // Playwright turns these off by default; Chrome's push registration rides on them.
+  ignoreDefaultArgs: ["--disable-background-networking", "--disable-component-update", "--disable-sync"],
+});
+try {
+  await ctx.grantPermissions(["notifications"], { origin: new URL(BASE).origin });
+  const page = ctx.pages()[0] || await ctx.newPage();
+  await page.addInitScript(({ key, value }) => { try { if (!localStorage.getItem(key)) localStorage.setItem(key, value); } catch (_e) { /* storage blocked */ } },
+    { key: STORAGE_KEY, value: JSON.stringify(sessionForStorage(avery)) });
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 });
+  const swReady = await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 20000))]));
+  ok(swReady, "the service worker is installed (production build)");
+
+  step("Menu › Settings › Notifications");
+  ok(await tapMenuItem(page, "Settings"), "opened Settings from the Menu");
+  await page.getByRole("button", { name: /^Notifications/ }).first().click();
+  const sw = page.getByRole("switch", { name: "Phone notifications on this device" });
+  await sw.waitFor({ timeout: 20000 });
+  ok(await sw.getAttribute("aria-checked") === "false", "Avery's Phone notifications row is offered, and off");
+  await sw.click();
+  await page.waitForFunction(() => document.body.innerText.includes("Phone notifications are on for this device") || document.body.innerText.includes("Couldn’t turn notifications on"), null, { timeout: 30000 }).catch(() => {});
+  const toast = await page.evaluate(() => (document.body.innerText.match(/Phone notifications are on for this device|Couldn’t turn notifications on[^\n]*|Notifications are blocked[^\n]*/) || [""])[0]);
+  ok(/are on/.test(toast), "turning it on says so: " + JSON.stringify(toast));
+  const subs = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=id,endpoint,created_at`);
+  ok(Array.isArray(subs) && subs.length >= 1, `the device is stored for Avery (${Array.isArray(subs) ? subs.length : "?"} row)`);
+  if (Array.isArray(subs) && subs[0]) step("push service: " + new URL(subs[0].endpoint).host);
+
+  const send = async (text) => {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+      method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + blake.access_token, "Content-Type": "application/json", Prefer: "return=representation" },
+      body: JSON.stringify({ sender_id: BLAKE.id, recipient_id: AVERY.id, body: text }),
+    });
+    const rows = await r.json().catch(() => null);
+    ok(r.status === 201 && Array.isArray(rows) && rows.length === 1, "Blake's message was written (HTTP " + r.status + ")");
+  };
+  const shownNow = () => page.evaluate(async () => {
+    const r = await navigator.serviceWorker.getRegistration();
+    return r ? (await r.getNotifications()).map((n) => ({ title: n.title, body: n.body, tag: n.tag, url: n.data && n.data.url })) : [];
+  });
+
+  // Decision 7: nothing pops up over the app while it is on screen. (Playwright tells the PAGE every tab is visible;
+  // the service worker sees the real window, which is what this asks about.)
+  step("app in FRONT: Blake sends a message — it must be delivered but not shown");
+  const t0 = new Date().toISOString().slice(11, 19);
+  await send(`Push test ${t0} (app open)`);
+  let delivered = null;
+  for (let i = 0; i < 20 && !delivered; i++) {
+    await page.waitForTimeout(1000);
+    const q = await svc(`push_outbox?user_id=eq.${AVERY.id}&body=eq.${encodeURIComponent(`Push test ${t0} (app open)`)}&select=sent_at`);
+    delivered = Array.isArray(q) && q[0] && q[0].sent_at ? q[0] : null;
+  }
+  await page.waitForTimeout(4000);
+  ok(!!delivered, "delivered to the device while the app was open");
+  ok(!(await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t0}`)), "...and NOT shown over the open app");
+
+  step("app HIDDEN (a second tab in front): Blake sends Avery a message");
+  const other = await ctx.newPage();
+  await other.goto("about:blank");
+  await other.bringToFront();
+  await page.waitForTimeout(800);
+  const stamp = new Date().toISOString().slice(11, 19);
+  const body = `Push test ${stamp}: are you still up for Saturday?`;
+  await send(body);
+
+  let row = null, shown = [];
+  for (let i = 0; i < 30 && !(row && row.sent_at && shown.length); i++) {
+    await page.waitForTimeout(1000);
+    const q = await svc(`push_outbox?user_id=eq.${AVERY.id}&order=created_at.desc&limit=1&select=title,body,url,tag,created_at,sent_at`);
+    row = Array.isArray(q) && q[0] && q[0].body === body.slice(0, 80) ? q[0] : (Array.isArray(q) && q[0] && Date.parse(q[0].created_at) > Date.now() - 120000 ? q[0] : null);
+    shown = await shownNow();
+  }
+  ok(!!row, "the trigger queued a push for Avery" + (row ? `: "${row.title}" / "${row.body}"` : ""));
+  ok(!!(row && row.sent_at), "send-push claimed and delivered it (sent_at " + (row && row.sent_at) + ")");
+  const mine = shown.find((n) => n.body && n.body.startsWith("Push test " + stamp));
+  ok(!!mine, "Chrome received it and the service worker showed the notification" + (mine ? `: "${mine.title}" — "${mine.body}"` : ` (shown: ${JSON.stringify(shown)})`));
+  ok(!!(mine && mine.url === `?push=dm&id=${BLAKE.id}` && mine.tag === `dm-${BLAKE.id}`), "tapping it opens the chat with Blake (url + tag)");
+  const devices = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=last_ok_at`);
+  ok(Array.isArray(devices) && devices.some((d) => d.last_ok_at), "the push service accepted it (last_ok_at set on the device)");
+
+  // A TAP. Chrome will not let a script click an OS notification, but all a tap does is open the app at the
+  // notification's address (sw.js notificationclick, a closed app) — so open exactly that address and see where it lands.
+  step("a tap, as the app opens it cold: " + (mine ? mine.url : "?push=dm&id=<Blake>"));
+  const tap = await ctx.newPage();
+  await tap.addInitScript(({ key, value }) => { try { if (!localStorage.getItem(key)) localStorage.setItem(key, value); } catch (_e) { /* storage blocked */ } },
+    { key: STORAGE_KEY, value: JSON.stringify(sessionForStorage(avery)) });
+  await tap.goto(BASE + `?push=dm&id=${BLAKE.id}`, { waitUntil: "domcontentloaded" });
+  const chatOpen = await tap.waitForFunction((t) => {
+    const box = [...document.querySelectorAll("textarea,input")].find((e) => /message/i.test(e.getAttribute("placeholder") || "") || /message/i.test(e.getAttribute("aria-label") || ""));
+    return !!box && document.body.innerText.includes(t);
+  }, `Push test ${stamp}`, { timeout: 30000 }).then(() => true).catch(() => false);
+  ok(chatOpen, "it opens Avery's chat with Blake, showing the message the push was about");
+  ok(!(await tap.evaluate(() => location.search)).includes("push="), "and the address bar is cleaned (a reload does not reopen it)");
+  await tap.goto(BASE + "?push=requests", { waitUntil: "domcontentloaded" });
+  const reqOpen = await tap.waitForFunction(() => /Requests/.test((document.querySelector('[role="main"]') || document.body).innerText.slice(0, 400)), null, { timeout: 30000 }).then(() => true).catch(() => false);
+  ok(reqOpen, "?push=requests opens Requests");
+  await tap.close();
+
+  step("turn it back off through the UI");
+  await page.bringToFront();
+  await sw.click();
+  await page.waitForTimeout(3000);
+  const left = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=id`);
+  ok(Array.isArray(left) && left.length === 0, "turning it off removes the device (" + (Array.isArray(left) ? left.length : "?") + " left)");
+} finally {
+  await ctx.close().catch(() => {});
+  fs.rmSync(profile, { recursive: true, force: true });
+}
+console.log(failures ? `\nprobe-push-delivery: ${failures} FAILED` : "\nprobe-push-delivery: delivered end to end");
+process.exit(failures ? 1 : 0);
