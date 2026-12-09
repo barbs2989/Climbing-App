@@ -526,9 +526,11 @@ const safetyHike = A.render(Object.assign({}, BASE, { discipline: "hiking" }), "
 /* 2026-11-11 the owner took the forecast back OFF Safety where the Conditions tab already carries it
    ("Forecast at key points should be removed from safety tab since it's already on the conditions tab.
    Same with WEATHER & MOUNTAIN FORECASTS"), superseding 2026-10-24's "at the top of safety tab". A route
-   with NO Conditions tab keeps it on Safety, or it would render nowhere. */
+   with no Conditions tab kept it on Safety until 2026-12-02, when Reports merged into Conditions and EVERY route
+   got the tab (owner): weather now lives once, on Conditions, for a hike or an aid line as well. */
 eq("the weather panel stays off Safety on an alpine route (its Conditions tab carries it)", [/Weather &amp; mountain forecasts/.test(safetyAlp), /Forecast at key points/.test(safetyAlp)], [false, false]);
-eq("...and on Safety for a discipline with no Conditions tab", /Weather &amp; mountain forecasts/.test(safetyHike), true);
+eq("...and off Safety on a hike too, which has a Conditions tab since the merge", /Weather &amp; mountain forecasts/.test(safetyHike), false);
+eq("...where the hike's Conditions tab carries it instead", /Weather &amp; mountain forecasts/.test(A.render(Object.assign({}, BASE, { discipline: "hiking" }), "forecast")), true);
 const fcHtml = A.render(Object.assign({}, BASE, { discipline: "mountaineering", waypoints: [] }), "forecast");
 eq("a route with NO waypoints still gets a weather panel (its area's point), not 'No forecast yet'", /No forecast yet/.test(fcHtml), false);
 const noLoc = A.render(Object.assign({}, BASE, { discipline: "mountaineering", _dbArea: Object.assign({}, BASE._dbArea, { lat: null, lng: null }) }), "forecast");
