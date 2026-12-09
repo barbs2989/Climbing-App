@@ -145,30 +145,44 @@ try {
 await db.exec("rollback").catch(() => {});
 ok(closed, "8: a banned climber's breakdown cannot be read by others");
 
-// 9. 0597 (0596 fixed): a climber who keeps SOME logs private, read by a viewer who is not their friend. M logs r1
-//    public then private, r2 public and r3 private on one day, and r4 public with GPS then private UNBACKED -- all but
-//    that last one GPS-backed. The sheet must add up to M's board number WITHOUT a private log ever sharing a key
-//    with an open one, and an unbacked private log must score nothing.
+// 9. 0599: a climber who keeps SOME logs private, read by a viewer who is not their friend. rank_breakdown() returns
+//    only the logs the viewer may read; the sheet's private line is the board's number minus the visible lines. M logs:
+//    r1 public AND private (a mixed route); r2 public and an ICE climb private on one day (a mixed-discipline day);
+//    r4 public 400 days ago and private 10 days ago (an old open send, a recent private one); and a summit public 500
+//    days ago and private 20 days ago. All GPS-backed. 0597's sheet added up to LESS than the board on Sends 1yr, Peaks
+//    1yr and the Ice Days board for exactly these; here every board's private line is what the private logs really add.
 {
   const M = "00000000-0000-4000-8000-00000000000e";
-  await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${M}', 'm@example.test', '{"name":"Mia Mixed"}');`);
-  const lg = (route, days, vis, gps = true) => db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, gpx_track) values ($1, $2, 'sport', current_date - ${days}, 'Redpoint', $3, $4::jsonb)`,
-    [M, route, vis, gps ? JSON.stringify({ ...track, startedAt: new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) + "T17:00:00Z" }) : null]);
-  await lg("zz_r1", 9, "public"); await lg("zz_r1", 7, "private"); await lg("zz_r2", 5, "public"); await lg("zz_r3", 5, "private");
-  await lg("zz_r4", 11, "public"); await lg("zz_r4", 10, "private", false);
-  const mRow = (await as(M, "select stats from leaderboard('overall') where is_me")).at(0);
-  const pts = mRow.stats.all.points.all, daysYr = mRow.stats.all.daysYr, sendsYr = mRow.stats.all.sends.sport.yr;
-  const bd = await as(A, "select hidden, tier, route_key, day_key, sent, recent, route_dup, send_pts::float8 as sp from rank_breakdown($1)", [M]);
-  const vis = bd.filter((x) => !x.hidden), hid = bd.filter((x) => x.hidden);
-  ok(vis.length === 3 && hid.length === 3, `9: the viewer sees 3 of M's 6 logs (${vis.length} visible)`);
-  const visKeys = new Set(vis.flatMap((x) => [x.route_key, x.day_key]));
-  ok(hid.every((x) => !visKeys.has(x.route_key) && (x.day_key == null || !visKeys.has(x.day_key))), "9: no private log shares a route or day key with an open one (nothing links them)");
+  await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${M}', 'm@example.test', '{"name":"Mia Mixed"}');
+    insert into areas (id, name, path, parent_id, lat, lng, area_type) values ('zz_peak', 'Probe Peak', 'zz_state.zz_peak', 'zz_state', ${LAT}, ${LNG}, 'peak');
+    insert into routes (id, area_id, name, discipline, grade, grade_system, grade_num, lat, lng) values
+      ('zz_ice', 'zz_crag', 'Probe Ice', 'ice', 'WI3', 'wi', 3, ${LAT}, ${LNG}),
+      ('zz_sum', 'zz_peak', 'Probe Summit', 'mountaineering', 'Class 2', 'class', 2, ${LAT}, ${LNG});`);
+  const lg = (route, disc, days, vis, tick = "Redpoint") => db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, gpx_track) values ($1, $2, $3, current_date - ${days}, $4, $5, $6::jsonb)`,
+    [M, route, disc, tick, vis, JSON.stringify({ ...track, startedAt: new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) + "T17:00:00Z" })]);
+  await lg("zz_r1", "sport", 9, "public"); await lg("zz_r1", "sport", 7, "private");
+  await lg("zz_r2", "sport", 5, "public"); await lg("zz_ice", "ice", 5, "private");
+  await lg("zz_r4", "sport", 400, "public"); await lg("zz_r4", "sport", 10, "private");
+  await lg("zz_sum", "mountaineering", 500, "public", "Summit"); await lg("zz_sum", "mountaineering", 20, "private", "Summit");
+  const st = (await as(M, "select stats from leaderboard('overall') where is_me")).at(0).stats.all;
+  const bd = await as(A, "select hidden, disc, route_key, day_key, peak_key, sent, recent, send_pts::float8 as sp from rank_breakdown($1)", [M]);
+  ok(bd.length === 4 && bd.every((x) => !x.hidden), `9: the viewer is sent only M's 4 public logs, no private one (${bd.length} rows, ${bd.filter((x) => x.hidden).length} hidden)`);
+  // the sheet's arithmetic: visible lines, and the private line = board - visible
+  const keysOf = (d) => (d === "sport" || d === "trad") ? [d, "rock"] : [d];
+  const rowsFor = (disc) => bd.filter((x) => disc === "all" || keysOf(x.disc).includes(disc));
+  const distinct = (rs, k) => new Set(rs.map((x) => x[k]).filter((v) => v != null)).size;
   const best = new Map(); bd.filter((x) => x.sent && x.sp > 0).forEach((x) => { if (!best.has(x.route_key) || x.sp > best.get(x.route_key)) best.set(x.route_key, x.sp); });
-  const sum = Math.round([...best.values()].reduce((q, v) => q + v, 0));
-  ok(sum === pts, `9: the sheet's Send lines add up to M's board number (${sum} = ${pts})`);
-  ok(hid.filter((x) => x.tier === "self").every((x) => x.sp === 0), "9: the unbacked private log of r4 scores 0 (r4's points stay on its GPS-backed open log)");
-  ok(new Set(bd.filter((x) => x.recent && x.day_key).map((x) => x.day_key)).size === daysYr, `9: the shared day counts once (${new Set(bd.filter((x) => x.recent && x.day_key).map((x) => x.day_key)).size} = ${daysYr})`);
-  ok(new Set(bd.filter((x) => x.sent && x.recent && !x.route_dup).map((x) => x.route_key)).size === sendsYr, `9: Sends 1yr counts r1 and r4 once (${new Set(bd.filter((x) => x.sent && x.recent && !x.route_dup).map((x) => x.route_key)).size} = ${sendsYr})`);
+  const visPts = [...best.values()].reduce((q, v) => q + v, 0);
+  const iceG = Number((await db.query("select rank_grade('wi', 3)::float8 as g")).rows[0].g), icePts = 8 + iceG * iceG * 0.35;
+  ok(Math.abs(st.points.all - visPts - icePts) <= 0.6, `9: Send points' private line (${(st.points.all - visPts).toFixed(1)}) is what the private ice climb adds (${icePts.toFixed(1)}); every other private log adds nothing over its open twin`);
+  const sendsYr = st.sends.sport.yr, visSends = distinct(rowsFor("sport").filter((x) => x.sent && x.recent), "route_key");
+  ok(sendsYr - visSends === 1, `9: Sends 1yr's private line is 1 (the recent private send of r4, whose open send is 400 days old): ${sendsYr} - ${visSends}`);
+  const peaksYr = st.peaks.yr, visPeaks = distinct(bd.filter((x) => x.recent), "peak_key");
+  ok(peaksYr - visPeaks === 1, `9: Peaks 1yr's private line is 1 (the recent private summit; the open one is 500 days old): ${peaksYr} - ${visPeaks}`);
+  const iceDays = (st.by.ice || {}).daysYr || 0, visIce = distinct(rowsFor("ice").filter((x) => x.recent), "day_key");
+  ok(iceDays === 1 && iceDays - visIce === 1, `9: the Ice Days board's private line is 1 (the private ice climb shares its date with an open sport climb): ${iceDays} - ${visIce}`);
+  const allDays = st.daysYr, visDays = distinct(bd.filter((x) => x.recent), "day_key");
+  ok(allDays - visDays === 3, `9: Days' private line is the 3 dates only private logs hold: ${allDays} - ${visDays}`);
 }
 
 console.log(`\nprobe-ranks-0568: ${passes} ok, ${failures} failed.`);
