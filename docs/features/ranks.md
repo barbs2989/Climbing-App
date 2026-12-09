@@ -77,7 +77,9 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   screen; it is not re-read on focus or reconnect), so a climb made private
   a moment ago never comes back from cache; and when the server's total differs from the number the row showed at the tap,
   the board is asked to re-read, once per opening, so the row behind the sheet catches up (a failed background re-read
-  keeps the board's rows rather than showing an error). Modelled on 8a.nu's
+  keeps the board's rows rather than showing an error, Top climbs included; the sheet then says the row may be behind).
+  A failed read shows "Couldn’t load the climbs behind this number" with a Try again (the sheet is not re-read on reconnect),
+  and only when nothing has loaded: a failed later refetch keeps the list. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
