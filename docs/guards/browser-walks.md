@@ -732,6 +732,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   not. `FLAG_PREP` in `scripts/lib/overlay-scaffold.mjs` now puts the app on that tab in the same
   render as the flag. **A flag that only one sub-view draws needs an entry there**, and "added a
   line" is evidence a screen changed, not that the named overlay is what changed it.
+  **A known race, NOT fixed:** `check:signed-in` opens the FIRST *Crew chat* on the Crews tab, and
+  the durable accounts are shared, so another job's World Wall crew (`check:message-delivery`
+  makes one per run and tears it down, and a second run in flight doubles that) can be first, and
+  mid-teardown it holds only the owner: the header reads *Just you so far* and the walk fails
+  *the "You + N climbers" header is not on screen* (run 48378558768; it passed re-run alone). The
+  assertion must not be relaxed, since *Just you so far* is also what a dropped uuid member (#569)
+  would print. The repair is to open the fixture's OWN crew; until then, do not dispatch two walk
+  runs at once, and re-run the one job before believing this failure.
 - **`check:message-delivery`** is the **first guard here that involves two people**. Every other
   browser guard signs in as at most one account and reads its own screens — `check:ui` walks the
   demo logged out, `check:zero` a new account with nothing, `check:signed-in` and `check:outage` a
