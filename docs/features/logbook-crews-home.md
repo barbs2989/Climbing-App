@@ -252,8 +252,9 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     in flight together. Signed out, the profile no longer reads reliability (it is signed-in only).
   - **Crew card (#3887):** *How did it go?* shows from the crew's set day to 14 days after, the same rule as the alert
     and the database, not the card's own stage (which also wants every member's ack or a lock).
-  - **Punctuality (0521):** a vouch's retired "punctuality" stars count as its Reliability rating when it has none of
-    its own, in `reliability_of_users` and in the app's `relRecordOf`.
+  - **No vouch stars (0604, owner 2026-12-09):** `reliability_of_users` returns crew-trip counts only, and the app's
+    `relRecordOf` reads only those. Vouch Reliability stars (and 0521's "punctuality" fallback) left the record when a
+    receiver became able to hide a vouch; they still show on the vouch itself.
   - **Review fixes (0522, 2026-11-24):** only leaving ON OR BEFORE the day is a departure (leaving after the trip is
     tidying up); reports keep their trip (`trip_crew`) when the crew is deleted, so two reports about one trip still
     count once and a crewmate's *called off* still holds; a note added after *I was there* keeps the dispute; the

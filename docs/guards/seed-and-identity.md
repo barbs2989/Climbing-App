@@ -140,6 +140,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       that stayed invisible while the copy was doing the deciding.
       `scripts/oneoff/probe-home-friend-feed-name-match.mjs` now executes the predicate from source
       and is injection-tested: removing `seedIdentity(c)` fails it, restoring passes.
+  - **SUPERSEDED 2026-12-09 (migration 0604): the picker below no longer exists.** A vouch rests on a climb the two
+    climbers share, so the sheet lists only those (`vouch_climbs_with`), with no catalog search and no `suggest`
+    list, and the database refuses any other climb. `check:seed-history`'s vouch section now holds that
+    `lib/GiveVouch.jsx` reads neither `ROUTES` nor the catalog search, and that the no-shared-climb branch is still
+    there. The two one-off scripts named below target code that is gone; they are history. The rules themselves are
+    `check:vouch-rules` ([social-and-crews.md](social-and-crews.md)).
   - **AND THE MIRROR: THE VOUCH PICKER *OFFERED* A REAL CLIMBER THE SEED CATALOG.** Everything above
     asks whether seed history is ATTRIBUTED to a real account. `GiveVouch` asks *"which climb did
     you two do together?"* and its list was `ROUTES.filter(...)` — the seed demo catalog — while

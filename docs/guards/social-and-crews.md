@@ -62,6 +62,27 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
   hosts. Pure WebCrypto under Node, no network.
 
+- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0604, owner 2026-12-09).** Replays every migration into
+  PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
+  who would try to break it: 42 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
+  `check:guard-wiring`'s EXCLUDED with its trigger.
+  - **What it proves:** signed out reads nothing; a vouch is refused with no climb, off a log that does not name the
+    receiver, off someone else's log, off a trip that has not happened or they were not on, and when it says nothing;
+    one per pair; a reader gets the climb and its MONTH; the voucher cannot move it or touch hidden/moderation; a vouch
+    never stops its own log being deleted, and with the log gone, the partner untagged, the partner's "I wasn't on
+    this climb" or a take-down it leaves the function, the TABLE and the count until re-pointed; only the receiver
+    hides it, and the voucher's own read does not say so; a block either way, a ban and a live suspension silence it
+    and lifting each brings it back; it can be reported and taken down; and the one-time pass in the migration attaches
+    an older vouch to a log or a crew trip and leaves one with no shared climb uncounted.
+  - **Every state is asserted three ways** (`shown`): `vouches_about`, a direct read of the table, and
+    `partner_counts`. A rule the function applied and the read policy did not would leave a hidden vouch one REST
+    call away.
+  - **The bug it caught while being written:** the says-something test was `not (a or b or c)` with `b` comparing a
+    key the vouch did not carry. That is `not (false or NULL)`, which is NULL, which a PL/pgSQL `IF` reads as "do not
+    raise", so an empty vouch was written. Every term is now coalesced.
+  - **What it cannot see:** the screens. Nothing here proves the sheet lists the shared climbs, that Hide is drawn, or
+    that the feed leaves the button out; and `leaderboard()` still counts every vouch for a board the app no longer
+    draws.
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like

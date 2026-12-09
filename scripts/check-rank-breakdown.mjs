@@ -179,7 +179,13 @@ function check({ lb, rb, ui, boards }) {
     if (same(sqlDiscs, boards.discs)) ok(`Climbing types agree (${sqlDiscs.length})`);
     else fail(`Climbing types: leaderboard() ranks [${sqlDiscs}] but the tab offers [${boards.discs}]`);
     // Boards ranked only on the server, each with why that is harmless; any other difference fails.
-    const SERVER_ONLY = {};
+    const SERVER_ONLY = {
+      // The Vouched board came off the screen on 2026-12-09 (owner; migration 0604's header): a board made a vouch
+      // something to collect. leaderboard() still ranks it because restating that function from main's body would
+      // undo whatever the Ranks redesign has in flight; nothing draws it, so its top 100 misleads nobody. Take this
+      // entry out when leaderboard() next drops the board.
+      vouched: "retired on screen 2026-12-09; leaderboard() drops it with its next restatement",
+    };
     const missing = boards.ids.filter((x) => !sqlBoards.includes(x));
     const extra = sqlBoards.filter((x) => !boards.ids.includes(x) && !SERVER_ONLY[x]);
     if (!missing.length && !extra.length) ok(`boards agree (${boards.ids.length}${Object.keys(SERVER_ONLY).length ? "; server-only: " + Object.keys(SERVER_ONLY).join(", ") : ""})`);

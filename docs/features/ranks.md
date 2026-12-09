@@ -34,7 +34,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   found by that probe): the row is a plain container, and rank + avatar + name are ONE real `<button>` that opens the
   profile and carries the row's `lbRowName` name ("#1, …", which probes find rows by). The points button (*How X got
   N pts*, drawn as plain text) sits BESIDE it, so each is reached and announced on its own. Where a row has no points
-  button (signed out, Vouched, Contributions) the number stays inside the profile button, so the whole row still opens
+  button (signed out, Contributions) the number stays inside the profile button, so the whole row still opens
   the profile. `scripts/oneoff/probe-ranks-row-a11y.mjs` drives it signed in and as a guest, with axe (13/13).
 - **Climbing type** (All, Sport, Trad, Top rope, Bouldering, Alpine, Mountaineering, Scrambling, Ice, Mixed, Aid)
   and **Ranking**, grouped Performance · Lists · Reliability · Community. Which boards a type offers is the `ids`
@@ -58,7 +58,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   scores nothing there (any new photo passes 0208's first-use test, so it proves a picture, not the climb). Every
   other board counts every logged climb. The *Backed climbs only* switch is gone. With nothing backed, your row on
   those two boards reads *Have a partner confirm a climb, or record it with GPS, to place here.*
-- **The climbs behind a number (0357)**: on every board counted from logs (not Vouched, Contributions
+- **The climbs behind a number (0357)**: on every board counted from logs (not Contributions
   or Top climbs), a real row's value is a button, drawn as plain text like the guest board's numbers, that opens `RankBreakdown`, *How N points add up*: a sentence on
   how that board scores, then one line per counted climb — name, grade, date, tick, area, its backing tier
   (Partner confirmed ×1 · GPS recorded ×1 · Photo only, not counted here · Self-logged, not counted here) on the points boards, and what it added. On Send points the sends that scored nothing (photo only, or self-logged) are listed under **Not counted here**, below the Total, so a climber sees which climbs did not count and why. Send
@@ -110,8 +110,8 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Classic climbs**: different classic routes sent.
 - **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.all.by.<type>`
   (sport and trad also roll up as `rock`), so the Bouldering board's Days are bouldering days.
-- **Vouched** distinct vouchers (the Belay board was removed 2026-11-05 with the rest of belay catches),
-  **Contributions** points from `contribution_points()` (0333) — all server-side.
+- **No Vouched board** (removed 2026-12-09, owner: a board made a vouch something to collect, and it was the one board ranking what other people said about a climber; the Belay board went 2026-11-05 with belay catches). `Leaderboards` no longer lists it; `leaderboard()` still computes the figure until the Ranks redesign restates that function.
+- **Contributions** points from `contribution_points()` (0333) — all server-side.
 - **Contribution points (0333)**: ONE ledger, `contribution_points()`, feeds this board, every area's and route's
   TOP CONTRIBUTORS (`area_top_contributors`, rendered by `TopContributors` in `src/components/TopContributors.tsx`) and the profile's
   ★ Top Contributor badge (`user_top_contributor_areas`). Only live work scores: an approved new climb 10, a photo of

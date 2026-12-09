@@ -270,8 +270,9 @@ else fail("signed out can read reliability counts");
       ('${C}', '${D}', 'Great partner, plain text from before vouches had ratings');
   `);
   const d = (await rel(A, [D]))[D];
-  if (d.rel_n === 2 && Number(d.rel_avg) === 4.5 && d.trips === 0) ok("vouch Reliability stars are averaged (5 and \"4\" -> 4.5 from 2), and a plain-text vouch is skipped, not an error");
-  else fail(`D's vouch reliability reads ${JSON.stringify(d)}`);
+  // 0604 (owner 2026-12-09): vouch stars left the reliability record. Vouches, whatever they rate, make no record.
+  if (d && d.trips === 0 && !("rel_n" in d) && !("rel_avg" in d)) ok("vouches with Reliability stars add nothing to reliability_of_users: it returns crew-trip counts only (0604)");
+  else fail(`D's reliability with only vouches reads ${JSON.stringify(d)}`);
   // 0521: an older vouch rated the retired "punctuality", and it counts when the vouch has no reliability rating;
   // a vouch that has both counts its reliability rating.
   await db.exec(`
@@ -280,8 +281,8 @@ else fail("signed out can read reliability counts");
       ('${C}', '${A}', '{"ratings":{"punctuality":1,"reliability":5}}');
   `);
   const a = (await rel(B, [A]))[A];
-  if (a.rel_n === 2 && Number(a.rel_avg) === 4) ok("a punctuality-only vouch counts as reliability (3), and a vouch with both counts its reliability rating (5, not 1): 4.0 from 2");
-  else fail(`A's vouch reliability with a punctuality-only vouch reads ${JSON.stringify(a)}`);
+  if (a && !("rel_n" in a) && !("rel_avg" in a)) ok("nor do older vouches that rated \"punctuality\" (0521's fallback went with the stars)");
+  else fail(`A's reliability with punctuality vouches reads ${JSON.stringify(a)}`);
 }
 
 // ── 10. the two reviews of 2026-11-24 (0522, 0523) ─────────────────────────────────────────────────────────────
