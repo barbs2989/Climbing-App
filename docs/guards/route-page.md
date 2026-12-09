@@ -1074,6 +1074,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Objective fire PUSH (0592, 2026-12-09).** The data layer is now TWO files, `lib/fire.js` (hooks) and
+    `supabase/functions/_shared/fireData.js` (readers + rules, no React, so the `send-push` edge function runs them);
+    the guard reads them as ONE text and fails if `lib/fire.js` stops re-exporting the core. It runs `runFireScan`
+    with fakes and checks 0592 is plpgsql-only, scan-gated on the push tables, and cannot be aborted by `pg_cron`.
+    Injection-tested 4/4. A fixture found a real bug on the way: a target with no coordinate became 0,0 (`Number(null)`).
+    The per-do-block scope of the pg_cron check is deliberate: a whole-file search let the NEXT block's handler vouch
+    for a block that had none (an injection proved it).
   - **Objective fire alerts (2026-12-09).** Home's Notifications now carry fire trouble at a saved
     objective (`fireAlertsFor` / `firePlaces` / `useObjectiveFireAlerts`, wired as `_fireNotifs` in
     `ClimbMatch.jsx`). The guard runs 8 fixtures through `fireAlertsFor` (only the panel's RED cases
