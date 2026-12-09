@@ -35,9 +35,9 @@ const CASES = [
     repl: "const CHECKED = {\n  friendsOpen: 'INJECTED -- this overlay is gated by connectionsUnavailable',",
     needs: /STALE: friendsOpen/ },
   { name: "2. a genuinely needed CHECKED entry removed",
-    find: "  calOpen: 'Calendar",
-    repl: "  _calOpenRemoved: 'Calendar",
-    needs: /NOT YET READ[\s\S]*calOpen|calOpen[\s\S]*no flag and no recorded reason/ },
+    find: "  rateOpen: 'the \"no route",
+    repl: "  _rateOpenRemoved: 'the \"no route",
+    needs: /NOT YET READ[\s\S]*rateOpen|rateOpen[\s\S]*no flag and no recorded reason/ },
 ];
 
 /* Case 3 is RETIRED (2026-11-14). It stripped DbGuideDashboard's own read-error branch to prove a
