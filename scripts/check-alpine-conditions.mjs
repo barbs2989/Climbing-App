@@ -442,6 +442,11 @@ eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution",
     const warmTurf = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
     eq("...SHOWERS raise mixed-rain; a warm spell that froze hard since does NOT raise mixed-thaw; a turf route gets no second thaw line",
       [has(showery, "mixed-rain"), has(warmThenFrozen, "mixed-thaw"), has(warmTurf, "mixed-thaw")], [true, false, false]);
+    // LIVE AUDIT (2026-12-09): rain the day before, then a day frozen solid (Canmore, 17 F) is a GLAZE, not wet rock.
+    const rainThenFreeze = run(forecast((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const rf = fl(rainThenFreeze, "mixed-rain");
+    eq("...rain before a day that stays frozen says a GLAZE of ice, not wet rock; a thawed rain day still says wet rock",
+      [!!rf && /glaze of ice/.test(A.flagText(rf)) && !/wet rock/.test(A.flagText(rf)), /wet rock/.test(A.flagText(fl(rainyM, "mixed-rain") || { key: "x" }))], [true, true]);
   }
   eq("crag mixed with a WI part gets the waterfall's thaw flags; an M-only line does not",
     [warmMixedWI.flags.some((f) => /^ice-/.test(f.key)), warmMixedM.flags.some((f) => /^ice-/.test(f.key))], [true, false]);
