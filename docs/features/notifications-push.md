@@ -43,10 +43,18 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   climber's malformed setting can no longer abort the push for everyone else in the same crew or fire scan. Crew chat's
   *once until opened* counts what was actually **pushed** to you since your last read (a `push_outbox` row with the
   chat's tag), not what is unread, so a message you were never pushed (a blocked sender's, one sent while your switch
-  was off) no longer silences the next one.
-- **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. A push is not shown while a
-  ClimbMatch window is visible on Chrome, Edge or Firefox (`public/sw.js`); Safari on an iPhone always shows it, because
-  WebKit revokes the subscription of a site whose pushes show nothing.
+  was off) no longer silences the next one. **Since 0600 (owner, 2026-12-09) only a push the phone SHOWED counts:** a
+  push carries a random `ack` token inside its encrypted payload, and `public/sw.js`, after showing it, posts
+  `{ kind: "shown", id, ack }` back to `send-push`, which sets `push_outbox.shown_at`. A push hidden over the open chat,
+  lost by a brand-new device, or refused by the push service no longer silences the rest of the chat. One queued in the
+  last 30 seconds also counts while its answer may still be on its way, so two quick messages do not buzz twice.
+- **A muted crew chat still hears a proposed day** (owner, 2026-12-09): muting silences the conversation; a day put
+  forward is a plan that waits on your answer, so it still pushes (category *Crew updates* off silences it).
+- **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. **Narrowed 2026-12-09 (owner):**
+  a push is hidden only when a visible ClimbMatch window is showing **the very chat it is about** (a DM or crew chat):
+  `public/sw.js` asks each visible window over a MessageChannel (`cm-push-showing`, answered in `ClimbMatch.jsx` from
+  `pushViewRef`); anything else shows, the app open or not. Safari on an iPhone always shows it, because WebKit revokes
+  the subscription of a site whose pushes show nothing.
 - **Open to every signed-in climber since 2026-12-09** (decision 8, the rollout). It started on an allow-list (the
   admin account and the four `@climbmatch-manual.invalid` example accounts, `push_allowed`) and was opened by
   `app_settings.push_open = 'true'` once `check:push-rules` and `scripts/oneoff/probe-push-delivery.mjs` (16 of 16
@@ -109,6 +117,14 @@ this sends the same alerts to the phone for climbers whose app is closed.
   before waiting at all, and reports places past the 200 cap as `skippedPlaces`.
   Known and accepted: where climbers share a 0.01° cell the push measures from the first one's coordinate (up to ~0.5 mi off), and a
   warning issued for later joins the BELL at the next refresh of its feed (5 min), not the minute it starts.
+- **Same alerts everywhere, every year (second review 2026-12-09):** `firePlaces` sorts places and routes before its 15-place cap,
+  so the bell (objectives in database order) and the phone (date saved) keep the SAME places and name the same first route; a route
+  read twice is kept once. A warning's key carries the issuance YEAR (VTEC numbers restart each January; without it next year's
+  #0001 was this year's, dismissed or "sent"); event 0000 is no number. Every warning in effect over a place is its own event, not
+  only the top one. `skippedPlaces` counts distinct places.
+- **Randomized invariants in `check:fire`:** 500 seeded scenarios (some past the 15-place cap, the bell's objectives shuffled, a
+  target row repeated) check one alert per event, every alert justified, every qualifying event alerted with all its objectives,
+  order-independence, and that the phone sends the same ids AND the same words as the bell. Each was shown to catch its bug.
 - **A failed feed read** sends nothing for that place this hour and is counted in the scan's reply (`failedReads`); nothing is ever
   pushed that claims a place is clear.
 - **Safe before push is live:** every 0592 function is plpgsql (names resolve at run time) and the scan returns at once without the
@@ -130,25 +146,26 @@ this sends the same alerts to the phone for climbers whose app is closed.
 |---|---|
 | `supabase/migrations/0562_phone_notifications.sql` | `push_subscriptions`, `push_outbox`, `push_allowed`, `push_name`, `push_crew_place`, `push_enqueue`, `push_preview`, `push_config`, `push_subscribe`, `push_unsubscribe`, `push_on_message`, `push_on_crew_message`, `push_on_connection`, `push_on_crew_member`, `push_on_crew_day`, `push_on_group_member`, `push_on_climb_log` |
 | `supabase/migrations/0598_push_review_fixes.sql` | `push_enqueue` (restricted, JSON-false switches), `push_muted`, `push_on_message`, `push_on_crew_message` (once per chat by pushes, mute), `push_on_climb_log` (no future dates), `push_fire_targets` |
-| `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup` and `push` calls |
+| `supabase/migrations/0600_push_counts_shown.sql` | `push_outbox.ack` / `shown_at`, `push_on_crew_message` (only a shown push counts), `push_on_crew_day` and `push_on_group_member` (one failing recipient is skipped) |
+| `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup`, `push` and `shown` calls |
 | `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
-| `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit` |
+| `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit`, `askShowing` |
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch |
-| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `openCommentThread` (a bell alert and a comment push open the same place) |
+| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
 | `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
 | `lib/db-comments.js` | `fetchCommentPlace` (where a pushed comment lives; `?push=comment&id=`), shared with the bell's `commentThreadOf` |
 | `scripts/check-push-rules.mjs` | PGlite replay; every event, the allow-list, blocks, switches, once-per-chat, what a climber cannot touch |
 | `scripts/check-push-crypto.mjs` | RFC 8291's own example byte for byte, a round trip, the VAPID JWT, the endpoint allow-list |
-| `scripts/oneoff/probe-push-delivery.mjs` | END TO END against production, hand-run: a local production build in an installed Chrome (Google's push service), the example account Avery turns it on in Settings, Blake messages her; checks the push is queued, delivered, NOT shown over the open app, shown once the app is hidden, opens the chat (and `?push=requests` Requests), and that switching it off removes the device. 16 checks, all passing 2026-12-09 |
+| `scripts/oneoff/probe-push-delivery.mjs` | END TO END against production, hand-run: a local production build in an installed Chrome (Google's push service), the example account Avery turns it on in Settings, Blake messages her; checks the push is queued, delivered, SHOWN and reported shown over another screen of the app, NOT shown over the chat it is about, shown once the app is hidden, opens the chat (and `?push=requests` Requests), and that switching it off removes the device. 16 checks, all passing 2026-12-09 |
 
 ## 4. Data
 `push_subscriptions` (one row per device: `user_id`, `channel`, `endpoint`, `p256dh`, `auth`, `last_ok_at`; a climber
 reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push_outbox` (no client access),
-`notification_state.prefs` (the category switches), `app_settings` (`push_hook_url`, `push_vapid_public`, `push_open`),
+`notification_state.prefs` (the category switches), `push_outbox.ack` / `shown_at` (0600, the phone's shown report), `app_settings` (`push_hook_url`, `push_vapid_public`, `push_open`),
 `app_secrets` (`push_hook_secret`, `push_vapid`).
 
 ## 5. Known gaps
@@ -158,7 +175,10 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
 - The "once until opened" rule reads `crew_reads.last_read_at`; a member who reads the chat on a device that never
   writes that row is pushed for the next message after their last recorded read. That row's time comes from the
   phone's clock (`markCrewRead`), so a badly wrong phone clock bends the rule.
-- Safari on an iPhone always shows the push, even with ClimbMatch open (see decision 7 above).
+- Safari on an iPhone always shows the push, even over the chat it is about (see decision 7 above).
+- A lost "shown" report (the phone went offline between showing and reporting) only means the next crew message
+  buzzes too: the safe direction. Turning it on can take most of a minute the first time Chrome registers with its
+  push service (58 s in a fresh test profile, 2026-12-09); the switch is dimmed until it settles and a toast says how it went.
 - The inbox setting *Messages from friends & crew only* lives on the device, so the server cannot honour it: a
   stranger's DM still pushes (it lands in Message requests in the app).
 - The 60-an-hour cap is per recipient, across senders: someone logging one popular climb over and over could use up

@@ -120,6 +120,11 @@ const GATE = [];
    escape above fires by itself, with no bookkeeping at all. */
 const REVIEWED_SEEN = new Set();
 const REVIEWED = new Map([
+  ["2dad5a4d02f3ff4a41bc17a476422c310e2a2a4e",
+    "#4187 replaced #4156's east-of-100 W rule with a researched rock family (owner, 2026-12-02: hard " +
+    "sandstone is a rock, not a region). Its message says it replaces that rule but does not name the " +
+    "function, hardEastSandstone, that held it. Deliberate: rockFamily() returns \"hardsandstone\" instead " +
+    "and check:conditions-score asserts it. Verified 2026-12-09; nothing in lib/ or scripts/ references the old name."],
   ["002aec2f9e564368a614c6a50fbc121fdbd6b39e",
     "#3706 moved suggested wall orders from a Menu queue to the Review desk (owner, 2026-11-23). Its message " +
     "names WallOrderQueue as removed but not WallOrderCard, the row component only that queue rendered. " +
@@ -323,18 +328,38 @@ const HEAD = commits[0];
    back to `git grep` at that sha. Slower, and honest about which tree it asked. */
 const headSha = git("rev-parse", "HEAD").trim();
 const fastPath = headSha === HEAD;
-let headBlob = "", present;
+/* TWO BLOBS, CODE AND JSON, AND A PRESENCE PATTERN (`ere`) IS ASKED OF THE CODE ONLY (2026-12-09).
+   It was one blob of every .js/.jsx/.mjs/.json file, and by this date the JSON half was 315 MB of
+   catalog, audit and rollback data against 19 MB of code. The outage-flag pattern's second
+   alternative, `\[[^=]*name`, restarts at every `[` and runs until the next `=`; JSON is full of
+   the first and nearly empty of the second (54,833 in 315 M chars). Measured: 19 ms over the code,
+   2.8 s over the first 3 MB of JSON. So ONE tracked flag cost minutes, the walk took 11 to 16
+   minutes, and 76 of the last 100 runs on main were cancelled at the 15-minute limit, which
+   reports no failure.
+
+   Narrowing the pattern to code is the honest test and not only the fast one: it asks "is this flag
+   ASSIGNED", an assignment is code, and the pattern only collects from .js/.jsx/.mjs in the first
+   place. A bare token (no `ere`) is still searched in both, code first, so a name a JSON file
+   carries still counts as present exactly as before. Both backends narrow the same way.
+
+   Two strings also keep each one clear of V8's string ceiling (about 536 M chars); the single blob
+   was at 334 M and growing with every data file. */
+let codeBlob = "", jsonBlob = "", present;
 if (fastPath) {
   const headFiles = git("ls-files").trim().split("\n")
     .filter((f) => /\.(jsx?|mjs|json)$/.test(f) && !f.startsWith("node_modules") && f !== SELF);
-  for (const f of headFiles) { try { headBlob += readFileSync(join(ROOT, f), "utf8") + "\n"; } catch { /* gone */ } }
-  if (headBlob.length < 100000) { console.error(`FAIL — read only ${headBlob.length} chars across ${headFiles.length} files; a broken read, not a small repo.`); process.exit(1); }
-  present = (tok, ere) => (ere ? new RegExp(ere).test(headBlob) : headBlob.includes(tok));
+  for (const f of headFiles) {
+    let t = "";
+    try { t = readFileSync(join(ROOT, f), "utf8") + "\n"; } catch { continue; /* gone */ }
+    if (f.endsWith(".json")) jsonBlob += t; else codeBlob += t;
+  }
+  if (codeBlob.length < 100000) { console.error(`FAIL — read only ${codeBlob.length} chars of code across ${headFiles.length} files; a broken read, not a small repo.`); process.exit(1); }
+  present = (tok, ere) => (ere ? new RegExp(ere).test(codeBlob) : (codeBlob.includes(tok) || jsonBlob.includes(tok)));
 } else {
   console.log(`note: ${REF} (${HEAD.slice(0, 8)}) is not this checkout (${headSha.slice(0, 8)}) — asking git directly, which is slower.`);
   /* Fail closed: if git grep cannot find a token that certainly exists, the backend is broken and
      EVERY token would read as reverted. Probe with something the repo has always had. */
-  const probe = (t, ere) => { try { git("grep", "-q", ere ? "-E" : "-F", ere || t, HEAD, "--", "*.json", "*.jsx", "*.mjs", "*.js", `:!${SELF}`); return true; } catch { return false; } };
+  const probe = (t, ere) => { try { git("grep", "-q", ere ? "-E" : "-F", ere || t, HEAD, "--", ...(ere ? [] : ["*.json"]), "*.jsx", "*.mjs", "*.js", `:!${SELF}`); return true; } catch { return false; } };
   if (!probe("\"scripts\"")) { console.error(`FAIL — the git-grep backend found nothing at ${HEAD.slice(0, 8)}; nothing below was checked.`); process.exit(1); }
   const memo = new Map();
   present = (tok, ere) => { const k = ere || tok; if (!memo.has(k)) memo.set(k, probe(tok, ere)); return memo.get(k); };
@@ -620,16 +645,23 @@ if (goneFiles.length) {
    at `--commits 20` the adding commits are out of frame, the finding is correctly not reported,
    and a fatal rule would then fail a clean tree for bookkeeping — a guard arguing with correct
    work, which is the failure this file spends a dozen paragraphs on. "Not flagged" and "not in
-   frame" are indistinguishable from here, so the honest thing is to say so and not gate on it. */
-for (const [sha, why] of REVIEWED) {
-  if (REVIEWED_SEEN.has(sha)) continue;
-  console.log(`\n   note: REVIEWED entry ${sha.slice(0, 8)} matched nothing in this run — either its`);
-  console.log(`   finding is gone, or the ${commits.length}-commit window does not reach it. Not gated`);
-  console.log(`   either way: the entry names one sha, so it can no longer excuse anything.`);
-  console.log(`   It said: ${why.slice(0, 110)}`);
+   frame" are indistinguishable from here, so the honest thing is to say so and not gate on it.
+
+   CALLED ONCE EVERYTHING HAS BEEN JUDGED, not here: an entry can be matched by a FILE removal above or by
+   a DEFINITION removal in the loop below, and printed between the two this note called a definition-only
+   entry unmatched a few lines before the loop matched it (seen on 2dad5a4d, 2026-12-09). */
+function noteUnmatchedReviewed() {
+  for (const [sha, why] of REVIEWED) {
+    if (REVIEWED_SEEN.has(sha)) continue;
+    console.log(`\n   note: REVIEWED entry ${sha.slice(0, 8)} matched nothing in this run — either its`);
+    console.log(`   finding is gone, or the ${commits.length}-commit window does not reach it. Not gated`);
+    console.log(`   either way: the entry names one sha, so it can no longer excuse anything.`);
+    console.log(`   It said: ${why.slice(0, 110)}`);
+  }
 }
 
 if (!missing.length) {
+  noteUnmatchedReviewed();
   if (!goneFiles.length) console.log(`ok — nothing added in the last ${commits.length} commits has since vanished.`);
   console.log(`\nWhat this does NOT prove: that no BEHAVIOUR was reverted. It tracks named`);
   console.log(`definitions and whole files, not the bodies of functions — a merge that kept a name`);
@@ -680,6 +712,7 @@ for (const [tok, info] of missing) {
   console.log(`      removed   ${removedBy ? removedBy.slice(0, 8) : "(not found)"}  ${removedSubject.slice(0, 96)}`);
 }
 
+noteUnmatchedReviewed();
 console.log(`\n${silent} of ${missing.length} vanished in a commit that does NOT name them — read those.`);
 console.log(`A removal is not a defect. This separates "deleted on purpose" from "deleted by a merge`);
 console.log(`that was about something else", which is the shape #776 had when it reverted #778.`);

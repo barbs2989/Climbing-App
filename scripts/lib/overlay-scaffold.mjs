@@ -676,6 +676,11 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
   //     open it about" rather than a failure — measured per fixture, not declared;
   //   * an overlay with no payload at all (exempt in NEEDS_EXTRA_STATE) still appears in
   //     window.__overlays, so the guards enumerate and skip it rather than losing the row.
+  // A FLAG THAT ONLY ONE SUB-VIEW DRAWS needs that sub-view first: `name: 'setTab(..);'` here. Prefer
+  // fixing the app instead. `vouchesGivenOpen` had an entry (me + the Vouches tab) until the modal
+  // was drawn over ANY profile tab: the entry made the Vouches tab's own lines, absent from the
+  // Overview baseline, count as the overlay opening, so a broken modal still passed.
+  const FLAG_PREP = {};
   const map = usable.map((s) => {
     const q = JSON.stringify(s.name);
     // Any NON-FLAG kind without a payload is a no-op opener, not just a dialog. Shape 3
@@ -685,7 +690,7 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
     if (s.kind !== "flag" && !OVERLAY_PAYLOADS[s.name]) return q + ":function(){}";
     const arg = s.kind === "flag" ? "true" : payloadExpr(s.name, code);
     const why = JSON.stringify(s.kind === "flag" ? "" : (OVERLAY_PAYLOADS[s.name].needsData || "its payload resolved empty in this fixture"));
-    const prep = (s.kind === "flag" ? "" : (OVERLAY_PAYLOADS[s.name].prep || ""));
+    const prep = (s.kind === "flag" ? (FLAG_PREP[s.name] || "") : (OVERLAY_PAYLOADS[s.name].prep || ""));
     // `prep` builds the screen a nested modal lives inside, before its payload is evaluated.
     return q + ":function(){try{" + prep + "var v=(" + arg + ");" +
       "if(v==null||v===\"\"){(window.__overlayNoPayload=window.__overlayNoPayload||{})[" + q + "]=" + why + ";return;}" +

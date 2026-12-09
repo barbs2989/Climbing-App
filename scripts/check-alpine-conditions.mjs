@@ -177,6 +177,10 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
   eq("...'free of turf', 'lacking turf', 'not much turf', 'hardly any turf' are not turf; 'a little frozen turf' and plain 'turf on the top pitch' ARE",
     [tf("Bolted limestone, completely free of turf."), tf("Bolted line lacking turf."), tf("There is not much turf."), tf("Hardly any turf left."), tf("Mostly rock with a little frozen turf in the top groove."), tf("Thin ice and turf on the top pitch.")],
     [false, false, false, false, true, true]);
+  // FOURTH REVIEW (#4271): words that are not denials, denied denials, and "turf" followed by a separate word.
+  eq("...'not only turf', 'not all turf', 'barely frozen turf', 'not without turf', 'no lack of frozen moss', 'turf less frozen', 'turf free of snow' all NAME turf",
+    [tf("The crux is not only turf but thin ice."), tf("It is not all turf."), tf("Thin ice over barely frozen turf."), tf("Not without turf, either."), tf("There is no lack of frozen moss."), tf("Thin ice over turf less frozen than below."), tf("The turf free of snow by March.")],
+    [true, true, true, true, true, true, true]);
 }
 /* SNOW-FREE FROM A DATE (owner, 2026-11-24): Forbidden West Ridge's couloir is a snow climb until it melts out,
    then parties take the Cat Scratch gullies. routes.snow_free_from (0532) makes the card read the route as dry from
@@ -415,6 +419,16 @@ eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution",
   eq("...but bolted dry-tooling with NO turf named gets no turf line", has(thawNoTurf, "mixed-not-frozen"), false);
   const warmMixedWI = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { iceGrade: true }, highFt: 6000, legs: LEGS });
   const warmMixedM = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+  // EVERY CRAG MIXED LINE (owner, 2026-12-09): an M-only line, no turf, gets RAIN and a RUN OF WARM DAYS, worded for rock
+  // and ice; a WI line gets the waterfall's own flags instead (no doubling); a cold, dry week says nothing.
+  {
+    const rainyM = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.1, t: 30 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const coldDry = run(forecast(() => ({ t: 20 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const fl = (r, key) => r.flags.find((f) => f.key === key);
+    eq("an M-only crag mixed line with no turf gets 'mixed-thaw' after 3 warm days and 'mixed-rain' on rain; a WI line gets the waterfall's instead; a cold dry week gets neither",
+      [has(warmMixedM, "mixed-thaw"), has(warmMixedWI, "mixed-thaw"), has(rainyM, "mixed-rain"), has(coldDry, "mixed-rain") || has(coldDry, "mixed-thaw")], [true, false, true, false]);
+    eq("...worded for rock and ice, never turf", [/frozen in place/.test(A.flagText(fl(warmMixedM, "mixed-thaw") || { key: "x" })), /turf/i.test(A.flagText(fl(rainyM, "mixed-rain") || { key: "x" }))], [true, false]);
+  }
   eq("crag mixed with a WI part gets the waterfall's thaw flags; an M-only line does not",
     [warmMixedWI.flags.some((f) => /^ice-/.test(f.key)), warmMixedM.flags.some((f) => /^ice-/.test(f.key))], [true, false]);
   const rainy = (kind, terrain) => run(forecast((d, h) => (d === T && h >= 10 && h < 14 ? { rain: 0.05, fl: 9000 } : { fl: 9000 })), { kind, terrain, highFt: 8000, snowFt: 6000, legs: LEGS });
@@ -526,9 +540,11 @@ const safetyHike = A.render(Object.assign({}, BASE, { discipline: "hiking" }), "
 /* 2026-11-11 the owner took the forecast back OFF Safety where the Conditions tab already carries it
    ("Forecast at key points should be removed from safety tab since it's already on the conditions tab.
    Same with WEATHER & MOUNTAIN FORECASTS"), superseding 2026-10-24's "at the top of safety tab". A route
-   with NO Conditions tab keeps it on Safety, or it would render nowhere. */
+   with no Conditions tab kept it on Safety until 2026-12-02, when Reports merged into Conditions and EVERY route
+   got the tab (owner): weather now lives once, on Conditions, for a hike or an aid line as well. */
 eq("the weather panel stays off Safety on an alpine route (its Conditions tab carries it)", [/Weather &amp; mountain forecasts/.test(safetyAlp), /Forecast at key points/.test(safetyAlp)], [false, false]);
-eq("...and on Safety for a discipline with no Conditions tab", /Weather &amp; mountain forecasts/.test(safetyHike), true);
+eq("...and off Safety on a hike too, which has a Conditions tab since the merge", /Weather &amp; mountain forecasts/.test(safetyHike), false);
+eq("...where the hike's Conditions tab carries it instead", /Weather &amp; mountain forecasts/.test(A.render(Object.assign({}, BASE, { discipline: "hiking" }), "forecast")), true);
 const fcHtml = A.render(Object.assign({}, BASE, { discipline: "mountaineering", waypoints: [] }), "forecast");
 eq("a route with NO waypoints still gets a weather panel (its area's point), not 'No forecast yet'", /No forecast yet/.test(fcHtml), false);
 const noLoc = A.render(Object.assign({}, BASE, { discipline: "mountaineering", _dbArea: Object.assign({}, BASE._dbArea, { lat: null, lng: null }) }), "forecast");

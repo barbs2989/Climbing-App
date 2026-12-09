@@ -107,7 +107,7 @@ const CRAG = (extra) => ROUTE(Object.assign({ discipline: "sport", areaType: "cr
    that list, which is why a crag Overview can never carry a drive control — see section 1. */
 const BARE = { road: undefined, approach: undefined, approachLogistics: undefined, waypoints: [], descent: undefined, descentText: undefined, rappels: undefined, driveMinSLC: undefined };
 
-let plan, tilesProbe, factsProbe, noCoord, cragOv, cragDup, gateOnly, itinOutback, rawKm100, rawKm40, estPoint;
+let plan, tilesProbe, factsProbe, noCoord, cragOv, cragOvOnly, cragDup, gateOnly, itinOutback, rawKm100, rawKm40, estPoint;
 try {
   plan = render(ROUTE(), "planner");
   // No coordinate anywhere: no pin, no logistics lat/lng. trailheadPoint() resolves nothing.
@@ -118,11 +118,14 @@ try {
      cragDup below. Measured on the pre-#1493 tree, the same crag rendered GETTING THERE and a
      drive control on BOTH tabs — one destination offered twice on one page, the #1437 defect one
      level out. */
-  cragOv = render(CRAG(BARE), "overview");   // no plan content: Overview owns the panel
+  /* SINCE 2026-12-02 EVERY CRAG HAS A PLAN TAB (owner): GETTING THERE renders there, bare or not, and Overview no longer
+     draws it (cragOvOnly below). The two fixtures keep their names: the crag with no plan content, and the one with it. */
+  cragOv = render(CRAG(BARE), "planner");   // no plan content: the crag Plan tab still draws the panel
   /* SINCE 2026-10-07 A CRAG HAS NO PLAN TAB AT ALL (showPlan is `!cragOnly`): the user asked for
      everything about getting to a crag on its Overview, so the Plan body renders there and the tab
      is never offered. cragDup is now the crag WITH plan content, on the one tab that hosts it. */
-  cragDup = render(CRAG(), "overview");      // has plan content: Overview is still its only home
+  cragDup = render(CRAG(), "planner");      // has plan content: Plan is its only home
+  cragOvOnly = render(CRAG(), "overview");  // ...and Overview must not repeat it
   // A seasonal gate with NO road status — the one shape that could have lost the gate when
   // TrailheadCard's own road line was dropped.
   gateOnly = render(ROUTE({ road: { name: "Probe River Road (FR 99)", seasonalGate: "Gated 1 Nov to 1 Jun" } }), "planner");
@@ -170,7 +173,9 @@ const driveControls = (html) => [...html.matchAll(/<(a|button)\b[^>]*>([^<]*)<\/
 
 // The panels must exist, or every count below is a statement about a page that never rendered.
 if (!/GETTING THERE/.test(pTxt)) dead("the Plan tab's GETTING THERE panel did not render — ANCHOR LOST");
-if (!/GETTING THERE/.test(coTxt)) dead("a plan-content-free crag's Overview GETTING THERE panel did not render — ANCHOR LOST");
+if (!/GETTING THERE/.test(coTxt)) dead("a plan-content-free crag's Plan GETTING THERE panel did not render — ANCHOR LOST");
+if (/GETTING THERE/.test(text(cragOvOnly))) fail("a crag's GETTING THERE renders on Overview as well as Plan — one destination offered twice on one page");
+else ok("a crag's GETTING THERE is on its Plan tab only");
 if (!/GETTING THERE/.test(cpTxt)) dead("a crag with plan content rendered no GETTING THERE on Overview — ANCHOR LOST");
 if (!/TRAILHEAD/.test(pTxt)) dead("TrailheadCard did not render — ANCHOR LOST, and the duplication assertions below would be vacuous");
 if (!/APPROACH/.test(pTxt)) dead("the APPROACH heading did not render — ANCHOR LOST, nothing bounds the panel");

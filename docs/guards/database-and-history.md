@@ -135,6 +135,23 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       - **It would not have cleared on its own.** The six adding commits sat at depth 8, 14, 30, 90,
         107 and 117, and the fingerprint needs only **two** to survive — so it persists until the
         shallowest leaves the 120-commit window, i.e. ~112 further merges.
+      - **The workflow's limit is 30 minutes, not 15 (2026-12-09).** The walk takes 11 to 13
+        minutes when it finishes, and 76 of the last 100 runs on main hit the 15-minute limit and
+        were cancelled. A cancelled run reports no failure and `ops:status` reads the latest
+        COMPLETED run, so the workflow looked answered while mostly not answering. Locally on
+        Windows the same command took about 25 minutes.
+      - **The cause was ONE presence pattern, and neither obvious suspect.** `git show` over the
+        120 commits is 7 s (16 MB of diff) and a `git log -S` is 0.6 s. The time went to the
+        outage-flag presence pattern: its second alternative, `\[[^=]*name`, restarts at every `[`
+        and runs to the next `=`, and the tree blob it searched was 315 MB of JSON (11,944 files)
+        with 54,833 `=` in it. Measured 19 ms over the 19 MB of code, 2.8 s over the first 3 MB of
+        JSON. **Fix (2026-12-09):** two blobs, code and JSON; a presence PATTERN is asked of the
+        code only (an assignment is code, and the pattern only collects from code), a bare name is
+        still searched in both. `git grep -E` on the slow backend drops `*.json` the same way.
+        Whole run: 10 s locally. Checked against 47c238f5, where CI had failed: still 1 absent of
+        128, `hardEastSandstone`. That was through BOTH backends: `git grep` from another checkout,
+        and on disk with the tree checked out at that commit. On CI the job is 28 s. The single blob was also at 334 M
+        chars against V8's ceiling of about 536 M, so it would have started THROWING within months.
       - **`REVIEWED` is the escape for a commit already merged**, keyed on the **FULL sha** so an
         entry can never reach a commit that has not happened yet. It **suppresses the gate and not
         the row**: the finding still prints with its reason, because this rule is documented as
