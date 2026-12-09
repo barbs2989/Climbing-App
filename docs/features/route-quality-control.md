@@ -16,7 +16,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   shown on the page (there is no Agree button); they are the owner's to weigh. 0325 (2026-10-15 →
   2026-10-28) approved an empty-field edit or a two-climber match at insert; rows it approved then
   (review note *Added to an empty field* / *Agreed by 2 climbers*) stay live.
-- **A climber can take back or replace their own waiting edit (0603, owner 2026-12-09).** In the edit sheet the
+- **A climber can take back or replace their own waiting edit (0611, owner 2026-12-09).** In the edit sheet the
   *You suggested …* box carries **Take back** (`onWithdraw` → `withdrawEdit` in `ClimbMatch.jsx` →
   `withdrawMyFieldEdit` → the `withdraw_my_field_edit(id)` function): it deletes that one row, only while it is the
   caller's own, kind `field` and still `pending`. It is not a strike and sends no notice; a decided edit (approved or
@@ -25,8 +25,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   pending rows for that field of that route or area, so the desk holds one waiting row per climber per field. The
   sheet had said "Sending another value replaces it" since 0351 while both rows stayed in the queue. Other climbers'
   rows are never touched, so the desk's clustering of independent agreement is unchanged, and a climber still cannot
-  DELETE a field row from the table directly. `scripts/oneoff/verify-0603-own-waiting-edit-pglite.mjs` (19 checks).
-- **The sender sees that an edit is waiting, on the page (0603).** The page's VALUE does not change before review.
+  DELETE a field row from the table directly. `scripts/oneoff/verify-0611-own-waiting-edit-pglite.mjs` (19 checks).
+- **The sender sees that an edit is waiting, on the page (0611).** The page's VALUE does not change before review.
   A heading that names the field wears **Your edit is waiting** (`WaitingMark` in `lib/confidence.jsx`, rendered by
   `SL` and `CardHead` from `ConfidenceCtx.waiting`, which `_confCtxW` in `ClimbMatch.jsx` fills from the route's
   `_pendingEdits`); tapping it opens the edit sheet at that field. Most facts have no heading and an empty section
@@ -449,7 +449,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `lib/db.js` | `submitContribution`, `useRouteContributions`, `useRouteFieldConfidence`, `setRouteFieldConfidence`, `useFieldContributions`, `approveFieldContribution`, `rejectFieldContribution`, `useMyContributionStanding`, `useContributionStandings`, `setContributionStanding`, `fileRouteFlag`, `useOpenRouteFlags`, `resolveRouteFlag`, `useMyNotices`, `markNoticeRead`, `useAdminQueueCounts`, `useContributionFields`, `useRouteRowsByIds` |
 | `scripts/check-contrib-field-columns.mjs` | the guard that keeps `contribution_fields` equal to the form |
 | `supabase/migrations/0307_route_quality_control_tables.sql` | `contribution_fields`, `route_field_confidence`, `contribution_standing`, `route_flags`, `user_notices`, `applied_value` |
-| `supabase/migrations/0603_a_climber_takes_back_their_own_waiting_edit.sql`, `scripts/oneoff/verify-0603-own-waiting-edit-pglite.mjs` | `withdraw_my_field_edit`, `contribution_replaces_own_waiting` and its trigger; and the offline proof |
+| `supabase/migrations/0611_a_climber_takes_back_their_own_waiting_edit.sql`, `scripts/oneoff/verify-0611-own-waiting-edit-pglite.mjs` | `withdraw_my_field_edit`, `contribution_replaces_own_waiting` and its trigger; and the offline proof |
 | `supabase/migrations/0553_a_removal_is_rechecked_at_approval.sql` | `_is_review_bot`, `guard_contribution_status` refusing a removal (against the page now) from a reviewer or the autopilot |
 | `lib/editRemoves.js` | `editRemoves`, the JS copy of `_edit_removes` the desk and the autopilot's export use |
 | `supabase/migrations/0351_a_removal_waits_for_the_owner.sql` | `contributions.reason`, `route_field_page_value`, `_edit_removes`, `contribution_consensus` with the removal exit |
@@ -495,7 +495,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 
 ## 7. Last significant change
 
-2026-12-09 (0603, owner after a design review of route-field editing): a climber takes back or replaces their own
+2026-12-09 (0611, owner after a design review of route-field editing): a climber takes back or replaces their own
 waiting edit, with no strike; the sender sees *Your edit is waiting* on the page. Decided the same day and NOT built
 yet: a locked field (all but name, area and discipline) accepts a held edit with a required reason and an optional
 value, no strike by default, approved by the owner alone, and an approval overturns the research ledger's record.
