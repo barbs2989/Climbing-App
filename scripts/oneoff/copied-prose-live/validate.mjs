@@ -5,7 +5,7 @@ import { fileHref } from "../../lib/file-href.mjs";
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto";
 const WT = process.cwd();
 const { sourceIndex, copiedRuns } = await import(fileHref(`${WT}/scripts/lib/source-overlap.mjs`));
-const b = process.argv[2], D = "audits/copied-prose-live", CACHE = process.env.PAGE_CACHE || "/tmp/copied-prose-pages";
+const b = process.argv[2], D = (process.env.CP_DIR || "audits/copied-prose-live"), CACHE = process.env.PAGE_CACHE || "/tmp/copied-prose-pages";
 const queue = JSON.parse(fs.readFileSync(`${D}/queue/${b}.json`, "utf8"));
 const out = JSON.parse(fs.readFileSync(`${D}/out/${b}.json`, "utf8"));
 const cites = JSON.parse(fs.readFileSync(`${D}/cites.json`, "utf8"));

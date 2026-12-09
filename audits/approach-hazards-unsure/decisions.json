@@ -1,0 +1,2829 @@
+{
+ "note": "Per-approach hazard lists researched 2026-12-02. `applied` = written to production and re-read. `kept` = confirmed as stored. Sources are for this record only; none is named in the app.",
+ "applied": [
+  {
+   "id": "wa_amphitheater_mountain_north_ridge",
+   "way": 0,
+   "wayName": "Andrews Creek over Andrews Pass",
+   "what": "Added the old-burn brush and blowdown on the lower Andrews Creek trail.",
+   "evidence": "Trip reports describe the lower Andrews Creek drainage as old burn with overgrown tread, standing and fallen snags and brush that needs periodic clearing; the pass itself opens to parkland. Nothing found on fords on this side.",
+   "sources": [
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-09-29.173342743491",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-07-31-7707193321"
+   ],
+   "before": [
+    "Loose rock along the ridge",
+    "Exposure on the steeper steps",
+    "Afternoon thunderstorms typical in summer",
+    "Long backpack over Andrews Pass to Upper Cathedral Lake, far from help",
+    "Route-finding along the ridge from Cathedral Pass to the base"
+   ],
+   "after": [
+    "Loose rock along the ridge",
+    "Exposure on the steeper steps",
+    "Afternoon thunderstorms typical in summer",
+    "Lower Andrews Creek trail runs through old burn: little shade, brushy tread, blowdown",
+    "Long backpack over Andrews Pass to Upper Cathedral Lake, far from help",
+    "Route-finding along the ridge from Cathedral Pass to the base"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "exposed climbing",
+    "weather",
+    "burn area",
+    "remote",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_amphitheater_mountain_north_ridge",
+   "way": 1,
+   "wayName": "Chewuch River trail from Thirtymile",
+   "what": "Replaced the generic long-walk line with the burn, blowdown and stream crossings of the Chewuch trail.",
+   "evidence": "Trip reports on the Chewuch trail describe a 2001 burn, minor to moderate blowdown, about three stream crossings (logs or wading) and stretches with no water above the river. Lesamiz trail links up to the Cathedral basin.",
+   "sources": [
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-28-2215800332",
+    "https://www.wta.org/go-hiking/hikes/chewuch",
+    "https://www.wta.org/go-hiking/hikes/cathedral-pass-loop"
+   ],
+   "before": [
+    "Loose rock along the ridge",
+    "Exposure on the steeper steps",
+    "Afternoon thunderstorms typical in summer",
+    "Longer walk-in up the Chewuch River trail before the climb to Cathedral Pass",
+    "Route-finding along the ridge from Cathedral Pass to the base"
+   ],
+   "after": [
+    "Loose rock along the ridge",
+    "Exposure on the steeper steps",
+    "Afternoon thunderstorms typical in summer",
+    "Chewuch River trail crosses an old burn with blowdown",
+    "A few small stream crossings on logs or by wading, higher in early season",
+    "Long walk-in before the climb to Cathedral Pass",
+    "Route-finding along the ridge from Cathedral Pass to the base"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "exposed climbing",
+    "weather",
+    "burn area",
+    "creek fords",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_amphitheater_mountain_west_route",
+   "way": 1,
+   "wayName": "Chewuch River trail from Thirtymile",
+   "what": "Tied the crossing hazard to the Chewuch trail and added the burn and blowdown.",
+   "evidence": "Reports on the Chewuch/Lesamiz trails give about three crossings of small streams (logs or water shoes), a 2001 burn and some blowdown. The loose-talus and snow items are climb hazards that apply either way.",
+   "sources": [
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-28-2215800332",
+    "https://www.wta.org/go-hiking/hikes/chewuch"
+   ],
+   "before": [
+    "Loose talus and scree on the upper slopes and summit plateau",
+    "Snow lingering in the access gullies and upper basin into July",
+    "Stream crossings can be hazardous in high early-season runoff",
+    "Open, treeless plateau with no shelter from afternoon storms",
+    "Considerably longer walk-in from Thirtymile, far from the road"
+   ],
+   "after": [
+    "Loose talus and scree on the upper slopes and summit plateau",
+    "Snow lingering in the access gullies and upper basin into July",
+    "Chewuch trail has a few stream crossings on logs or by wading, harder in early runoff",
+    "Old burn along the Chewuch trail with blowdown and little shade",
+    "Open, treeless plateau with no shelter from afternoon storms",
+    "Considerably longer walk-in from Thirtymile, far from the road"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "lingering snow",
+    "creek fords",
+    "burn area",
+    "weather",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_argonaut_peak_east_ridge",
+   "way": 1,
+   "wayName": "Esmeralda over Longs Pass into Ingalls Creek",
+   "what": "Confirmed the ford applies on this way in too; added Longs Pass regain and snow, and made the bushwhack explicit.",
+   "evidence": "Climbers using Esmeralda and Longs Pass reach the Ingalls Creek trail and still ford near the Fourth Creek junction (one found it easy, another found it fast and deep and used logs). Route page calls the off-trail climb above Ingalls Creek a long strenuous bushwhack.",
+   "sources": [
+    "https://mountaineers.org/activities/routes-places/argonaut%20peak-southeast-ridge",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-05-28.8192866799",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-06-25.6941365081"
+   ],
+   "before": [
+    "Ingalls Creek valley is brushy, with brush between the trail and open slopes the real work of the approach",
+    "Long trail out over Longs Pass with no water on the climb over the pass",
+    "Ingalls Creek ford is difficult and cold in early-season high water",
+    "Loose rock on the towers and lichen-covered, hard-to-protect blocks on the lower pitches",
+    "Route-finding on the crest between the SE spire false summit and the true summit",
+    "Afternoon thunderstorms; long tiring exit"
+   ],
+   "after": [
+    "Climb back over Longs Pass on the way out, with snow on the pass early in the season",
+    "No water on the climb over Longs Pass",
+    "Ingalls Creek must still be crossed to reach Argonaut's side; fast, deep and cold in early-season high water",
+    "Long, strenuous bushwhack between the Ingalls Creek trail and the open slopes",
+    "Loose rock on the towers and lichen-covered, hard-to-protect blocks on the lower pitches",
+    "Route-finding on the crest between the SE spire false summit and the true summit",
+    "Afternoon thunderstorms; long tiring exit"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "route-finding",
+    "weather",
+    "river crossing",
+    "brush",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_azurite_peak_southeast",
+   "way": 1,
+   "wayName": "Harts Pass and the Pacific Crest Trail south",
+   "what": "Added the overgrown Mill Creek tread with Jet Creek crossings and the rough Harts Pass road; the West Fork Methow brush is not claimed for this start.",
+   "evidence": "Climbing pages say the Mill Creek trail above Horse Heaven Camp crosses Jet Creek several times, is poorly maintained and dry high up. The overgrown-trail warnings in the bivy text describe the West Fork Methow valley, which this start avoids. Harts Pass road is described as high clearance only. Sources give little on the PCT miles themselves.",
+   "sources": [
+    "https://mountaineers.org/activities/routes-places/azurite-peak",
+    "https://www.summitpost.org/azurite-peak/154496",
+    "https://fs.usda.gov/r06/okanogan-wenatchee/recreation/harts-pass-trailhead"
+   ],
+   "before": [
+    "Long approach on the Pacific Crest Trail with a sustained climb to Azurite Pass",
+    "Loose, disintegrating rock on the traverse and in the final gully",
+    "Final gully often holds steep snow into midsummer; axe, crampons if icy",
+    "Exposed class 3 on the west-face traverse and summit gully",
+    "Route-finding among ribs and gullies on the upper slopes",
+    "Afternoon thunderstorm exposure on the open upper ridge"
+   ],
+   "after": [
+    "Long Pacific Crest Trail approach from Harts Pass, with a sustained climb to Azurite Pass",
+    "Old Mill Creek trail above Horse Heaven Camp is overgrown and faint, with repeated Jet Creek crossings and no reliable water high up",
+    "Harts Pass road is rough and narrow, high clearance only",
+    "Loose, disintegrating rock on the traverse and in the final gully",
+    "Final gully often holds steep snow into midsummer; axe, crampons if icy",
+    "Exposed class 3 on the west-face traverse and summit gully",
+    "Afternoon thunderstorm exposure on the open upper ridge"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "lingering snow",
+    "exposed climbing",
+    "route-finding",
+    "brush",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_blackcap_mountain_scramble",
+   "way": 1,
+   "wayName": "Robinson Creek over Robinson Pass",
+   "what": "Added the old burn along the northern Middle Fork Pasayten trail.",
+   "evidence": "Trail page notes the northern four miles of the Middle Fork Pasayten trail lie in the 2006 Tatoosh Fire area; Robinson Pass is a 6,220 ft forested pass, so the walk is a pass crossing both ways. A river ford is mentioned on a side route near Buckskin Lake. Other items carried over unchanged.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/middle-fork-pasayten-river",
+    "https://adminonly.wta.org/go-hiking/hikes/robinson-creek"
+   ],
+   "before": [
+    "Loose scree and talus cover the east face, worse descending than ascending",
+    "Exposure and loose blocks near the top of the northeast ridge",
+    "Steep snowfield below Shellrock Pass can persist into early summer",
+    "High, cold fords of Eureka Creek and the Middle Fork Pasayten in runoff",
+    "Multi-day approach over Robinson Pass, with the return regaining the pass",
+    "Days from the nearest road with no cell coverage"
+   ],
+   "after": [
+    "Loose scree and talus cover the east face, worse descending than ascending",
+    "Exposure and loose blocks near the top of the northeast ridge",
+    "Steep snowfield below Shellrock Pass can persist into early summer",
+    "High, cold fords of Eureka Creek and the Middle Fork Pasayten in runoff",
+    "Northern Middle Fork Pasayten trail passes through old burn with standing dead trees",
+    "Multi-day approach over Robinson Pass, with the return regaining the pass",
+    "Days from the nearest road with no cell coverage"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "lingering snow",
+    "river crossing",
+    "burn area",
+    "remote",
+    "exposed climbing"
+   ]
+  },
+  {
+   "id": "wa_blackcap_mountain_scramble",
+   "way": 2,
+   "wayName": "Monument Creek and the Monument-Blackcap basin",
+   "what": "Added the Eureka Creek washout and unmaintained trail; dropped the winter avalanche and cornice item.",
+   "evidence": "Trail page: the first four miles are maintained, the bridge is out at Eureka Creek, and the trail beyond has gone unmaintained for decades, extremely difficult for hikers. It is about 25 miles one way. Winter terrain is not a normal approach for this trail.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/monument-creek",
+    "https://www.summitpost.org/blackcap-mountain/151504"
+   ],
+   "before": [
+    "Slow going in the lower Monument-Blackcap basin",
+    "Loose scree and talus on the climb; descending is worse",
+    "Exposure and loose blocks near the top of the northeast ridge",
+    "Exposed 5th-class ridge toward Monument Peak; avoid it as a route",
+    "Avalanche and cornice terrain on winter approaches",
+    "Long, remote approach with no quick escape"
+   ],
+   "after": [
+    "Monument Creek trail loses its bridge at Eureka Creek and is effectively unmaintained beyond it",
+    "Very long approach, about 25 trail miles one way, with no quick escape",
+    "Slow going in the lower Monument-Blackcap basin",
+    "Loose scree and talus on the climb; descending is worse",
+    "Exposure and loose blocks near the top of the northeast ridge",
+    "Ridge toward Monument Peak is exposed fifth class; avoid it as a route"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "river crossing",
+    "route-finding",
+    "remote",
+    "exposed climbing"
+   ]
+  },
+  {
+   "id": "wa_cannon_mountain_south_slopes",
+   "way": 1,
+   "wayName": "Stuart Lake trailhead and the Cannon Creek basin — the shorter, rougher side",
+   "what": "Reworded the lower hazard around the Coney Lake gully and old logging road start.",
+   "evidence": "Route pages describe the north approach as the old logging road from the Stuart Lake trailhead, then cross-country to Coney Lake and up a snow-prone gully southwest of the lake onto the Druid Plateau. The stored Mountaineer Creek and Cannon Creek wording does not match.",
+   "sources": [
+    "https://www.summitpost.org/cannon-mountain-wa/151408",
+    "https://www.mountaineers.org/activities/routes-places/cannon-mountain-northslope-approach"
+   ],
+   "before": [
+    "Brushy lower cross-country with cliff bands to negotiate and no trail at all",
+    "No cairns or tread anywhere on the upper mountain; landmarks of the other approach do not apply",
+    "Steep gully below the plateau can hold snow into July; verglas on shaded ground",
+    "Exposed, holdless friction ramp on the summit block, harder to downclimb",
+    "No shelter on high ground: lightning and afternoon storms",
+    "Loose talus and scree on the slopes; benches can cliff out on descent"
+   ],
+   "after": [
+    "No trail anywhere above the logging road; cross-country with dense brush on the north slopes",
+    "Gully above Coney Lake leading to the Druid Plateau holds snow into July",
+    "No cairns or tread on the plateau; route-finding on benches and cliff bands",
+    "Exposed, holdless friction ramp on the summit block, harder to downclimb",
+    "No shelter on high ground: lightning and afternoon storms",
+    "Loose talus and scree on the slopes"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "route-finding",
+    "lightning",
+    "lingering snow and ice",
+    "bushwhacking"
+   ]
+  },
+  {
+   "id": "wa_cathedral_peak_last_rites",
+   "way": 2,
+   "wayName": "Thirtymile Trailhead and the Chewuch River trail toward Remmel Lake",
+   "what": "Added the Chewuch burn, blowdown and stream crossings.",
+   "evidence": "Reports on the Chewuch River trail describe a 2001 burn, blowdown of varying size, about three stream crossings and little water on some stretches; the Lesamiz trail climbs from it to the Cathedral basin.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/chewuch",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-28-2215800332",
+    "https://www.wta.org/go-hiking/hikes/cathedral-pass-loop"
+   ],
+   "before": [
+    "Long valley approach on the Chewuch trail, longer than Andrews Creek",
+    "No climbers' trail to the base; identify it by landform",
+    "Rockfall from parties above and loose blocks on the face",
+    "Afternoon storms and lightning; snow and verglas on the upper face early or late season",
+    "Walk-off crux is a no-fall step across a gap near the summit",
+    "No cell coverage and a long trail evacuation"
+   ],
+   "after": [
+    "Long Chewuch valley walk through an old burn with blowdown and little shade",
+    "A few stream crossings on logs or by wading, higher in early season",
+    "Limited water on stretches above the river",
+    "No climbers' trail to the base; identify it by landform",
+    "Rockfall from parties above and loose blocks on the face",
+    "Afternoon storms and lightning; snow and verglas on the upper face early or late season",
+    "Walk-off crux is a no-fall step across a gap near the summit",
+    "No cell coverage and a long trail evacuation"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "afternoon thunderstorms",
+    "remote - long self-rescue",
+    "burn area",
+    "creek fords"
+   ]
+  },
+  {
+   "id": "wa_cathedral_peak_pasayten_se_buttress",
+   "way": 2,
+   "wayName": "Thirtymile Trailhead and the Chewuch River trail toward Remmel Lake",
+   "what": "Replaced the generic valley line with the burn-scar deadfall and loose trail rock on the Chewuch approach.",
+   "evidence": "Trail pages and trip reports describe the upper Chewuch trail crossing a large old burn where falling dead trees and blowdown cover the tread, plus long sections of heavy loose rock; no ford hazard found on this stretch (logs used). Mosquitoes bad near Remmel/Cathedral Lakes late season. Free wilderness permit at trailhead.",
+   "sources": [
+    "https://www.wta.org/go-outside/seasonal-hikes/go-hiking/hikes/chewuch",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2012-09-03.6140461535",
+    "https://adminonly.wta.org/go-hiking/trip-reports/trip_report.2022-09-05.5144960219"
+   ],
+   "before": [
+    "Longest valley approach; trail follows the Chewuch River",
+    "No climbers' trail to the base",
+    "Exposed roped climbing; loose, grainy rock on P1 and upper pitches",
+    "Hanging belay between P8 and P9 if not linked",
+    "Afternoon thunderstorms; remote, with a slow retreat"
+   ],
+   "after": [
+    "Chewuch valley trail runs through an old burn with standing dead trees and deadfall across the tread",
+    "Heavy loose rock on stretches of the trail, and little shade on the long walk",
+    "Long valley walk each way, so a retreat from the basin is slow",
+    "No climbers' trail to the base; navigate by the gully dividing the peak from the tower",
+    "Exposed roped climbing; loose, grainy rock on P1 and upper pitches",
+    "Hanging belay between P8 and P9 if not linked",
+    "Afternoon thunderstorms; remote, with a slow retreat"
+   ],
+   "objHazAfter": [
+    "burn area",
+    "loose rock",
+    "long remote approach",
+    "afternoon thunderstorms",
+    "exposed climbing",
+    "grizzly bear habitat"
+   ]
+  },
+  {
+   "id": "wa_cathedral_peak_southwest_route",
+   "way": 2,
+   "wayName": "Thirtymile Trailhead and the Chewuch River trail toward Remmel Lake",
+   "what": "Added the old-burn deadfall and loose trail rock of the Chewuch valley; replaced the vague longer-walk line.",
+   "evidence": "Same Chewuch trail findings as the Southeast Buttress entry: large burn, deadfall, loose trail rock, late-season mosquitoes. Summit-block hazards unchanged.",
+   "sources": [
+    "https://www.wta.org/go-outside/seasonal-hikes/go-hiking/hikes/chewuch",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2012-09-03.6140461535"
+   ],
+   "before": [
+    "Longer valley walk on the Chewuch trail",
+    "Severe fall exposure at the summit chasm step-across; harder descending",
+    "Loose blocks and sandy slopes between Cathedral Pass and the summit; route marked by ducks and cairns only",
+    "Snow, verglas or fresh snow possible in any month",
+    "Lightning on the local high point in afternoon convection",
+    "No cell coverage and a long evacuation; bears and mosquitoes in the basin"
+   ],
+   "after": [
+    "Chewuch valley trail passes through an old burn with falling dead trees and deadfall on the tread",
+    "Stretches of heavy loose rock on the trail; little shade",
+    "Severe fall exposure at the summit chasm step-across; harder descending",
+    "Loose blocks and sandy slopes between Cathedral Pass and the summit; route marked by ducks and cairns only",
+    "Snow, verglas or fresh snow possible in any month",
+    "Lightning on the local high point in afternoon convection",
+    "No cell coverage and a very long evacuation; bears and mosquitoes in the basin"
+   ],
+   "objHazAfter": [
+    "burn area",
+    "loose blocks",
+    "afternoon thunderstorms",
+    "route-finding",
+    "remote - long self-rescue",
+    "exposed climbing"
+   ]
+  },
+  {
+   "id": "wa_cloudy_peak_southwest_slopes",
+   "way": 1,
+   "wayName": "Buck Creek Trail from Trinity, over Buck Creek Pass",
+   "what": "Dropped the Lyman Glacier axe-and-traction item, which belongs to the Spider Gap way; added overgrown tread, junction and water issues on the Buck Creek line.",
+   "evidence": "Trip reports on the Buck Creek/Cloudy Pass corridor mention overgrown trail sections, a wrong-fork trap near Middle Ridge, thin water above ~6,000 ft near Cloudy Pass, a rough Trinity road and heavy bugs. The Buck Creek line does not cross the Lyman Glacier basin.",
+   "sources": [
+    "https://adminonly.wta.org/go-hiking/trip-reports/trip_report.2018-07-23.3724834481",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-07-08.6314417709",
+    "https://www.mountaineers.org/activities/trip-reports/backpack-spider-gap-lyman-lakes-buck-creek-pass"
+   ],
+   "before": [
+    "Long multi-day approach over Buck Creek Pass",
+    "Ice axe and traction advised near the Lyman Glacier basin even in August",
+    "Loose scree and shifting talus off the ridgeline; early-season snow on slopes",
+    "Exposed, unprotected Class 3-4 summit block with steep drop-off"
+   ],
+   "after": [
+    "Long multi-day approach over Buck Creek Pass with sections of overgrown tread",
+    "Trail junctions near Middle Ridge are easy to misread; the obvious eastward tread is the wrong one",
+    "Water is scarce on the high ground near Cloudy Pass, so fill at the creeks below",
+    "Rough road to the Trinity trailhead; heavy mosquitoes in some seasons",
+    "Loose scree and shifting talus off the ridgeline; early-season snow on slopes",
+    "Exposed, unprotected Class 3-4 summit block with steep drop-off"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "exposed climbing",
+    "route-finding",
+    "remote",
+    "snow"
+   ]
+  },
+  {
+   "id": "wa_dome_peak_dome_glacier",
+   "way": 1,
+   "wayName": "Ptarmigan Traverse from Cascade Pass",
+   "what": "Named the glaciers crossed on the traverse and added the route-finding hazard; folded the camp-water item into the remote line.",
+   "evidence": "Traverse descriptions list Middle Cascade, South Cascade, LeConte and Dana Glaciers, with Dome reached by a low traverse left from Dana; route-finding skill stressed throughout.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ptarmigan_Traverse",
+    "https://www.mountaineers.org/activities/trip-reports/extended-ptarmigan-traverse",
+    "https://www.alpineinstitute.com/catalog/the-ptarmigan-traverse-technical-backpacking-and-climbing"
+   ],
+   "before": [
+    "Multi-day committing traverse with several glacier crossings before Dome is reached",
+    "Crevasses on the Dome Glacier and a bergschrund below the notch",
+    "Narrow, exposed rock arete near the summit; many parties belay or rappel part of it",
+    "Cornices on the upper ridge",
+    "Remote terrain, long evacuation if injured",
+    "Camp at the Dome-Dana col has snowmelt water only"
+   ],
+   "after": [
+    "Multi-day committing traverse from Cascade Pass with no easy bail-out",
+    "Several glacier crossings on the way south, including the Middle Cascade, South Cascade and Dana Glaciers",
+    "Constant route-finding on unmarked ridges, cols and glacier benches; map and compass needed in cloud",
+    "Crevasses on the Dome Glacier and a bergschrund below the notch",
+    "Narrow, exposed rock arete near the summit; many parties belay or rappel part of it",
+    "Cornices on the upper ridge",
+    "Remote terrain, long evacuation if injured; high camps have snowmelt water only"
+   ],
+   "objHazAfter": [
+    "glacier travel",
+    "crevasses",
+    "route-finding",
+    "exposed climbing",
+    "cornices",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_earl_peak_southwest_ridge",
+   "way": 1,
+   "wayName": "Standup Creek trail",
+   "what": "Added lower-trail blowdown, scarce water, the off-trail ridge leg and the rough road.",
+   "evidence": "Trip reports mention heavy blowdown on the lower Standup Creek trail, no water on the upper section, a rough road, and a trailless ridge leg from about 4,840 ft toward the pass southeast of the peak. Bean Creek ford items correctly absent.",
+   "sources": [
+    "https://yellowleaf.org/scramble/g/r/2005-11-19-earl.html",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2017-07-03.0478252061",
+    "https://mountaineers.org/activities/trip-reports/earl-peak-1"
+   ],
+   "before": [
+    "Sustained loose scree, sand and broken rock on the final ridge that is easy to kick onto a party below",
+    "Steep, icy south-facing snow on spring ascents",
+    "Afternoon heat on the exposed ridge",
+    "Boot path on the upper southwest ridge; descent on loose sandy scree is more error-prone"
+   ],
+   "after": [
+    "Blowdown across the lower Standup Creek trail",
+    "Rough, snow-holding road to the trailhead early in the season",
+    "Water is scarce on the upper trail; carry what you need",
+    "Leaving the trail partway to climb a ridge cross-country, with a sandy boot path above",
+    "Sustained loose scree, sand and broken rock on the final ridge that is easy to kick onto a party below",
+    "Steep, icy south-facing snow on spring ascents",
+    "Afternoon heat on the exposed ridge; descent on loose sandy scree is more error-prone"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "blowdown",
+    "dry stretches",
+    "early-season snow",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_east_face",
+   "way": 1,
+   "wayName": "From Stehekin up Agnes and Spruce Creeks",
+   "what": "Added the Chickamin Glacier crossing from the Icy-Spruce col; the stored list had no glacier hazard on this way.",
+   "evidence": "Gunsight-area trip reports and an Agnes-Spruce route guide describe roping up to descend through the col onto a heavily crevassed Chickamin Glacier, with parties turned back by crevasses or a soft bergschrund snow bridge.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/74323-tr-gunsight-peak-s-face-6172010",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2002071410",
+    "https://stephabegg.com/?p=8693"
+   ],
+   "before": [
+    "Roughly ten miles up Agnes Creek with two log creek crossings",
+    "Dense brush on the cross-country climb toward the Icy-Spruce col",
+    "Reaching Stehekin needs a boat or floatplane, so the trip is multi-day and committing",
+    "Bergschrund or moat at the route base may need boulder-hopping or a bypass",
+    "Exposed alpine climbing on the east face with significant fall consequence",
+    "Afternoon rockfall on the south-facing rappel descent",
+    "Remote, self-rescue-only terrain"
+   ],
+   "after": [
+    "Roughly ten miles up Agnes Creek with two log creek crossings",
+    "Dense brush on the cross-country climb toward the Icy-Spruce col",
+    "Reaching Stehekin needs a boat or floatplane, so the trip is multi-day and committing",
+    "Roped glacier travel from the col onto the Chickamin Glacier; heavily crevassed, snow bridges needed early",
+    "Bergschrund or moat at the route base may need boulder-hopping or a bypass",
+    "Exposed alpine climbing on the east face with significant fall consequence",
+    "Afternoon rockfall on the south-facing rappel descent",
+    "Remote, self-rescue-only terrain"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "route-finding",
+    "exposed climbing",
+    "rockfall",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_flora_mountain_southwest_slope",
+   "way": 1,
+   "wayName": "Holden Village over Tenmile Pass",
+   "what": "Added the Tenmile Creek start, Devore/Riddle route-finding and the Class 3-4 saddle crux that the Holden way actually crosses.",
+   "evidence": "Route description for the Holden approach calls the line beyond Tenmile Pass tortuous, with a Class 3/4 crux on the steep east side of Point 7990 (alternative drops into Castle Creek to avoid steep rocky ground); another trip notes the pass trail was destroyed. Water sources not documented.",
+   "sources": [
+    "https://www.summitpost.org/flora-mountain/155323",
+    "https://www.turns-all-year.com/trip-reports/may-1-2011-riddle-peaks-flora-mt-via-holden",
+    "https://adminonly.wta.org/go-hiking/trip-reports/tripreport-2007070608"
+   ],
+   "before": [
+    "Long, involved route over Tenmile Pass and down into upper Riddle Creek before traversing to Castle Creek basin",
+    "Loose rubbly gneiss and shifting talus on the summit slopes",
+    "Remote wilderness; long evacuation if injured",
+    "Lingering snow and cornices early season; whiteout navigation",
+    "Rockfall from parties above"
+   ],
+   "after": [
+    "Boot-worn start up Tenmile Creek is unmapped, with a creek crossing near 4,600 ft",
+    "Tortuous route-finding beyond Tenmile Pass: a mile down Devore Creek, then east into the basin below Riddle Peaks",
+    "Steep, rocky crossing of the Riddle saddle, Class 3-4 on the east side of Point 7990",
+    "Long day with roughly 6,000 ft of total gain; remote, long evacuation if injured",
+    "Loose rubbly gneiss and shifting talus on the summit slopes",
+    "Lingering snow and cornices early season; whiteout navigation",
+    "Rockfall from parties above"
+   ],
+   "objHazAfter": [
+    "route-finding",
+    "loose rock",
+    "steep rock",
+    "creek crossing",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_gunsight_peak_standard",
+   "way": 0,
+   "wayName": "Chickamin Glacier up to the snow finger that lies between the main and south spires",
+   "what": "Added the Downey Creek trail/brush items the flag noted, and removed the double-rope wording from the rappel item (single rope only).",
+   "evidence": "Gunsight trip reports confirm a heavily crevassed Chickamin Glacier (parties turned back) and a soft bergschrund snow bridge late season. Downey Creek/Bachelor Creek items come from the route's own stored approach text; no additional outside source dry-checked them.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/74323-tr-gunsight-peak-s-face-6172010",
+    "https://stephabegg.com/?p=8693",
+    "https://wenatcheeoutdoors.org/?p=9272"
+   ],
+   "before": [
+    "Crevasses on the Dome and Chikamin Glaciers, with the Chikamin crossing done to and from the base of the climb; hairline to open late season",
+    "Descending traverse from the Chikamin-Dome col onto the Chikamin Glacier bench below the west face needs a rope",
+    "Loose rock in the basalt dike and upper gully; the dike is softer than the granite around it",
+    "Exposed narrow summit ridge, and a barstool-sized summit horn that holds one climber at a time",
+    "Gendarmed multi-summit ridge: route-finding errors are easy in cloud or fog",
+    "Over 7,000 ft of gain and a multi-day approach from Downey Creek: no cell coverage, self-rescue only",
+    "Rappel descent in two double-rope stages; natural anchors only, black dihedral rock loose in spots"
+   ],
+   "after": [
+    "Downey Creek approach: blowdown, a brushy unmaintained Bachelor Creek path and a possible spring high-water ford",
+    "Crevasses on the Dome and Chickamin Glaciers; the Chickamin can be heavily crevassed and hairline-to-open late season",
+    "Descending traverse from the Chickamin-Dome col onto the Chickamin Glacier bench needs a rope",
+    "Loose rock in the basalt dike and upper gully; the dike is softer than the granite around it",
+    "Exposed narrow summit ridge, and a barstool-sized summit horn that holds one climber at a time",
+    "Gendarmed multi-summit ridge: route-finding errors are easy in cloud or fog",
+    "Two-stage rappel descent from natural anchors; black dihedral rock loose in spots",
+    "Over 7,000 ft of gain and a multi-day approach: no cell coverage, self-rescue only"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "loose rock",
+    "exposed climbing",
+    "route-finding",
+    "bergschrund"
+   ]
+  },
+  {
+   "id": "wa_jack_mountain_north_ridge",
+   "way": 1,
+   "wayName": "East Bank Trail on foot to May Creek",
+   "what": "Stated the eight-mile trail length and added the winter highway gate and no winter water taxi.",
+   "evidence": "Route page and NPS page give East Bank trailhead near milepost 138, about 8 miles to May Creek; winter gate at about milepost 134 and no winter taxi. Cliff-banded timber above May Creek confirmed in recent climbing reports.",
+   "sources": [
+    "https://mountaineers.org/activities/routes-places/jack-mountain-nohokomeen-headwall",
+    "https://home.nps.gov/noca/planyourvisit/east-bank-trail.htm",
+    "https://cascadeclimbers.com/forum/topic/108005-tr-jack-mountain-nohokomeen-headwall-01262025"
+   ],
+   "before": [
+    "Several flat miles of lake trail each way before the climb begins: a long, committing trip with no quick way out",
+    "Steep forest with cliff bands above May Creek, hard to navigate in the dark and far worse to descend",
+    "Serac fall off the Nohokomeen Glacier onto the ground below its toe; crevasses low on the glacier",
+    "Loose, fractured rock on the ridge with little that holds protection",
+    "Big exposure on the knife-edge crest and the snow traverse below the summit tower",
+    "Very remote with no realistic quick rescue"
+   ],
+   "after": [
+    "About eight miles of lake trail each way before the climb begins: a long, committing trip",
+    "Highway 20 is gated shut in winter and the resort water taxi does not run, adding miles to early-season trips",
+    "Steep forest with cliff bands above May Creek, hard to navigate in the dark and far worse to descend",
+    "Serac fall off the Nohokomeen Glacier onto the ground below its toe; crevasses low on the glacier",
+    "Loose, fractured rock on the ridge with little that holds protection",
+    "Big exposure on the knife-edge crest and the snow traverse below the summit tower",
+    "Very remote with no realistic quick rescue"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "loose rock",
+    "exposure",
+    "crevasses",
+    "route-finding",
+    "steep timber and cliff bands"
+   ]
+  },
+  {
+   "id": "wa_kololo_peaks_standard",
+   "way": 0,
+   "wayName": "North Fork Sauk Trail #649 to White Pass, then the Foam Basin traverse and the White Chuck Glacier",
+   "what": "Dropped Lightning Creek (White River side only), added the long gain to White Pass and the off-trail traverse.",
+   "evidence": "The Sauk line crosses Red Creek (about 3.5 mi) and reaches the PCT/White Pass in roughly 8-9 mi; Lightning Creek and the White River brush belong to the east approach only. Glacier crevassing is the main noted hazard; late season brings open cracks and ice.",
+   "sources": [
+    "https://www.summitpost.org/view_object.php?object_id=154753",
+    "https://www.mountaineers.org/activities/trip-reports/kololo-peaks-white-chuck-glacier"
+   ],
+   "before": [
+    "Open crevasses and a roughly 200-yard band of exposed blue ice on the White River Glacier, worse late season",
+    "Snow bridges over the White Chuck Glacier are unreadable under early-season cover",
+    "Red Creek and Lightning Creek run high and fast in snowmelt",
+    "Twelve-plus miles one way with the last stretch off maintained trail: navigation errors cost hours",
+    "Road washouts and closures on FR 49 and the Mountain Loop Highway can block this approach",
+    "Whiteout and weather exposure on the open glacier plateau; loose talus on the summit scramble",
+    "Remote: no cell coverage, self-rescue only"
+   ],
+   "after": [
+    "Open crevasses on the White Chuck and White River Glaciers, with blue ice and more open cracks late in the season",
+    "Snow bridges on the White Chuck Glacier are hard to read under early-season cover",
+    "Red Creek crossing runs high and fast in snowmelt or after rain",
+    "Roughly nine miles and 4,800 ft to White Pass, then boot path with dips and re-climbs and little trail beyond",
+    "Road washouts on FR 49 and the Mountain Loop Highway can block this approach",
+    "Whiteout and weather exposure on the open glacier plateau; loose talus on the summit scramble",
+    "Remote: no cell coverage, self-rescue only"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "creek fords",
+    "loose rock",
+    "weather",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_kololo_peaks_standard",
+   "way": 1,
+   "wayName": "White River trail from the east",
+   "what": "Replaced the blanket 'dense brush, unmaintained' claim with the stated crossings; kept Lightning Creek, added the Boulder Creek bridge loss.",
+   "evidence": "Approach leaves the trail at the 3,200 ft Lightning Creek crossing and climbs its west side to a 6,000 ft shoulder. White River trail has a washed-out Boulder Creek bridge (log/ford); older reports mention several difficult fords, but trail brushing has since been done, so the brush claim is not firm.",
+   "sources": [
+    "https://www.summitpost.org/view_object.php?object_id=154753",
+    "https://www.wta.org/news/go-hiking/hikes/white-river"
+   ],
+   "before": [
+    "Roughly ten miles up the White River valley, the lower sections effectively unmaintained with dense brush",
+    "Lightning Creek crossing runs high and fast during snowmelt",
+    "Cross-country travel in the Lightning Creek drainage with serious route-finding, little trail",
+    "Open crevasses and blue ice on the White River Glacier, more exposed late in the season",
+    "Whiteout and weather exposure on the open glacier plateau; loose talus near the summit",
+    "Remote: many hours from help, no reliable cell coverage"
+   ],
+   "after": [
+    "About ten miles up the White River valley before leaving the trail, with creek crossings along the way",
+    "Boulder Creek bridge is gone; cross on a log or ford, and expect high water early in the season",
+    "Lightning Creek crossing near 3,200 ft can run high and fast in snowmelt",
+    "Trailless climb up the west side of Lightning Creek to a high shoulder, with route-finding and brush on the way",
+    "Open crevasses and blue ice on the White River Glacier, more exposed late in the season",
+    "Whiteout and weather exposure on the open glacier plateau; loose talus near the summit",
+    "Remote: many hours from help, no reliable cell coverage"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "creek fords",
+    "route-finding",
+    "loose rock",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_lake_mountain_pasayten_scramble",
+   "way": 1,
+   "wayName": "Slate Pass and the Pasayten side",
+   "what": "Kept the Middle Fork ford, added the Eureka Creek crossing and maintenance/junction hazards; trimmed duplicates.",
+   "evidence": "The Slate Pass approach does ford the Middle Fork near the Whistler Cutoff; the Ferguson Lake trail is sporadically maintained, drops about seven miles to Eureka Creek, and Eureka Creek must be crossed to reach the peak's basin, so the stored 'avoids the Eureka ford' is not supported. Eureka Creek trail is abandoned in the middle.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/ferguson-lake",
+    "https://www.wta.org/go-hiking/hikes/eureka-creek",
+    "https://www.summitpost.org/mountain/151494"
+   ],
+   "before": [
+    "Long trail approach from Slate Pass to Robinson Creek, then an unmaintained, hard-to-follow Ferguson Lake trail",
+    "High-water fords of the Middle Fork Pasayten River during snowmelt, dangerous in June",
+    "Open avalanche chute on the Ferguson Lake trail",
+    "Loose talus near the summit and on the ridge crest",
+    "Short exposed class 3 blocky granite on the east ridge; steep north wall and northeast face off the standard line",
+    "No cell service, bear habitat, multi-day self-rescue distance"
+   ],
+   "after": [
+    "Long trail approach from Slate Pass down to the Middle Fork Pasayten, then the Ferguson Lake trail",
+    "Middle Fork Pasayten ford near the Whistler Cutoff, cold and high in snowmelt",
+    "Ferguson Lake trail is only sporadically maintained, with logs to cross, and its junction is easy to miss",
+    "About seven miles on the Ferguson Lake trail down to Eureka Creek, which still has to be crossed to reach the basin",
+    "Slide path on the Ferguson Lake trail crosses an open avalanche chute",
+    "Loose talus near the summit and on the ridge crest",
+    "Short exposed class 3 blocky granite on the east ridge; steep north wall and northeast face off the standard line",
+    "No cell service, bear habitat, multi-day self-rescue distance"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "remote terrain",
+    "exposure",
+    "river crossing",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_lichtenberg_mountain_se_route",
+   "way": 1,
+   "wayName": "Crest trail north from Stevens Pass",
+   "what": "Removed the unverified 'overgrown west-shore boot path'; stated the 6.5 mile trail length and the drop to the lake.",
+   "evidence": "Stevens Pass lot to Lake Valhalla is about 6.5 mi on the crest trail; there is no path beyond the outlet and the lake descent and climb back had brush/blowdown. The 'west shore boot path' wording was not found in any source; the shore is boulders.",
+   "sources": [
+    "https://summitpost.org/mountain/431462",
+    "https://stevensong.com/usa/washington/lichtenberg-mountain/",
+    "https://www.mountaineers.org/activities/trip-reports/alpine-scramble-lichtenberg-mountain-7"
+   ],
+   "before": [
+    "Long start from Stevens Pass along the crest trail, a few miles longer than the Smithbrook start",
+    "No trail beyond the lake: leave the crest trail on arrival and work around the lake to the scramble",
+    "Unmaintained, overgrown boot path along the lake's west shore",
+    "More than one gully on this side and the true summit is hidden behind a lower sub-summit that parties climb by mistake",
+    "Short cliff bands that can cliff out parties climbing directly toward the summit",
+    "Loose talus and scree in the gully with rockfall onto anyone below; lingering snow in the gully",
+    "Afternoon thunderstorms on the open ridge"
+   ],
+   "after": [
+    "Long start from Stevens Pass: about 6.5 miles of crest trail each way before the scramble begins",
+    "Leaving the trail to drop to Lake Valhalla means a steep dirt path, brush and blowdown, then boulders along the shore",
+    "No path past the lake outlet; real tread only reappears on the summit ridge",
+    "More than one gully on this side and the true summit hides behind a lower sub-summit",
+    "Short cliff bands that force backtracking",
+    "Loose talus and scree in the gully with rockfall onto anyone below",
+    "The gully often holds snow into early summer; firm morning snow",
+    "Afternoon thunderstorms on the open ridge"
+   ],
+   "objHazAfter": [
+    "loose talus/rockfall",
+    "route-finding",
+    "lingering snow",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_lichtenberg_mountain_west_face_west_rib",
+   "way": 0,
+   "wayName": "Smith Brook road trailhead via Union Gap",
+   "what": "Replaced the invented 'Lichtenberg Pass' trail leg with the real lake-shore and scree approach; added the roped difficulty.",
+   "evidence": "The only documented ascent of the west face skirts Lake Valhalla on the south side, climbs steep scree, a short fourth-class scramble to a ledge, then roped pitches (friction slab, overhanging move) rated about 5.8. This contradicts the stored 'Class 4' grade.",
+   "sources": [
+    "https://americanalpineclub.org/publications/alpine-journal/north-america-united-states-washington-lichtenberg-mountain-west-face/"
+   ],
+   "before": [
+    "Loose, lightly-traveled alpine rock: test holds before weighting them",
+    "Off-trail route-finding to Lichtenberg Pass from the crest trail, with no path anywhere on the mountain",
+    "Almost no modern trip-report or grade documentation: unknown rock quality and committing route-finding",
+    "Steep heather and slide-prone slopes, brush, and exposure on the west rib",
+    "Descent by the northeast slope is easy to lose; cliff bands above Lake Valhalla in poor visibility",
+    "Sandy chutes on the rib are unpleasant to downclimb"
+   ],
+   "after": [
+    "Technical rock on the face, with friction slab, a chimney and a short steep move; bring a rope",
+    "Loose, lightly traveled alpine rock: test holds before weighting them",
+    "Almost no modern documentation: unknown rock quality and committing route-finding",
+    "No path past the lake outlet; skirt the south shore on boulders then climb steep scree to a fourth-class step and the base",
+    "Steep heather, slide-prone slopes, brush and exposure on the west rib",
+    "Descent by the northeast slope is easy to lose; cliff bands above Lake Valhalla in poor visibility"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "rockfall",
+    "exposure",
+    "route-finding",
+    "no trail",
+    "brush"
+   ]
+  },
+  {
+   "id": "wa_lichtenberg_mountain_west_face_west_rib",
+   "way": 1,
+   "wayName": "Crest trail north from Stevens Pass",
+   "what": "Stated the real PCT length and the roped difficulty; clarified the lake-shore approach.",
+   "evidence": "Crest trail from Stevens Pass to Lake Valhalla is about 6.5 mi; the documented ascent starts by skirting the lake on the south and climbing scree.",
+   "sources": [
+    "https://summitpost.org/mountain/431462",
+    "https://americanalpineclub.org/publications/alpine-journal/north-america-united-states-washington-lichtenberg-mountain-west-face/"
+   ],
+   "before": [
+    "Long start from Stevens Pass along the crest trail, a few miles longer than the Smith Brook start",
+    "Off-trail route-finding below the west face on arrival at Lake Valhalla, with no path on the mountain",
+    "Loose, lightly-traveled alpine rock: test holds before weighting them",
+    "Almost no modern documentation: unknown rock quality and committing route-finding",
+    "Steep heather, slide-prone slopes, brush and exposure on the west rib",
+    "Easy to end up above cliff bands over Lake Valhalla in poor visibility on the way down"
+   ],
+   "after": [
+    "Long start from Stevens Pass: about 6.5 miles of crest trail each way before the climb",
+    "Technical rock on the face, with friction slab, a chimney and a short steep move; bring a rope",
+    "Loose, lightly traveled alpine rock: test holds before weighting them",
+    "Almost no modern documentation: unknown rock quality and committing route-finding",
+    "No path past the lake outlet; steep descent to the lake, boulders along the shore, then steep scree and a fourth-class step",
+    "Steep heather, slide-prone slopes, brush and exposure on the west rib",
+    "Easy to end up above cliff bands over Lake Valhalla in poor visibility on the way down"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "rockfall",
+    "exposure",
+    "route-finding",
+    "no trail",
+    "brush"
+   ]
+  },
+  {
+   "id": "wa_lincoln_peak_standard",
+   "way": 1,
+   "wayName": "Heliotrope Ridge and the Thunder Glacier cirque",
+   "what": "Replaced the awkward last item with the steep climb to the ridge and the glacier return; otherwise light edits.",
+   "evidence": "Sources agree Rankin Creek is the more direct line and Heliotrope Ridge is the alternative, reached by about a 3,000 ft climb up Grouse Creek and crossing the lower Thunder Glacier. Little detail exists on this line for the X Couloir; confidence moderate.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/87349-tr-lincoln-peak-x-couloir-2nd-descent-782012/",
+    "https://cascadeclimbers.com/forum/topic/96920-tr-lincoln-peak-wilkes-booth-route-nw-face-grade-4-ai4-3132015"
+   ],
+   "before": [
+    "Roped glacier travel across the lower glaciers into the Thunder Glacier cirque, with more glacier travel than the Rankin Creek line",
+    "Crevasse and serac hazard on the approach glaciers",
+    "Bergschrund crossing (AI3+ on 70-85 degree snow and ice) that must be done cold and early",
+    "About 1,500 ft of 30-40 degree snow with a steep serac step above a long runout",
+    "Notoriously loose, rotten volcanic rock; the gully funnels rockfall and spindrift after storms",
+    "Wet-snow instability and rapid softening on the southwest-facing line as it warms",
+    "Descent is a real rappel sequence; going back north toward Heliotrope Ridge from a Rankin camp puts a glacier between you and camp"
+   ],
+   "after": [
+    "Steep climb of roughly 3,000 ft from the trailhead to Heliotrope Ridge before any glacier",
+    "Roped glacier travel across the lower Thunder Glacier into the cirque, with crevasse and serac hazard",
+    "Bergschrund crossing (AI3+ on 70-85 degree snow and ice) that must be done cold and early",
+    "About 1,500 ft of 30-40 degree snow with a steep serac step above a long runout",
+    "Notoriously loose, rotten volcanic rock; the gully funnels rockfall and spindrift after storms",
+    "Wet-snow instability and rapid softening on the southwest-facing line as it warms",
+    "Descent is a real rappel sequence, with the glacier crossing to reverse afterward"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "crevasses",
+    "glacier travel",
+    "bergschrund",
+    "steep snow/ice",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_monument_peak_pasayten_scramble",
+   "way": 1,
+   "wayName": "From Slate Pass by Robinson Creek and the Ferguson Lake trail",
+   "what": "Added the Middle Fork ford, the maintenance and junction hazard, and the overgrown Eureka Creek tread.",
+   "evidence": "Ferguson Lake trail descends about seven miles to Eureka Creek just south of the peak; the Eureka Creek trail is abandoned in the middle and overgrown; the Slate Pass line fords the Middle Fork near the Whistler Cutoff.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/ferguson-lake",
+    "https://www.wta.org/go-hiking/hikes/eureka-creek",
+    "https://www.summitpost.org/mountain/151494"
+   ],
+   "before": [
+    "Long approach via Slate Pass, the Robinson Creek trail and the Ferguson Lake trail to Eureka Creek, remote with no cell service",
+    "Eureka Creek crossing near the peak, cold and high in early-season melt",
+    "Loose blocky talus on the upper mountain",
+    "Exposed scrambling on the final summit block",
+    "Snowfield below the summit into midsummer",
+    "Afternoon thunderstorms common in this climate"
+   ],
+   "after": [
+    "Long approach via Slate Pass, the Buckskin Ridge and Whistler Cutoff trails and the Ferguson Lake trail, remote with no cell service",
+    "Middle Fork Pasayten ford, cold and high in early-season melt",
+    "Ferguson Lake trail is only sporadically maintained, with logs to cross, and its junction is easy to miss",
+    "Eureka Creek crossing near the peak, cold and high in early-season melt, with overgrown abandoned tread on the creek trail",
+    "Loose blocky talus on the upper mountain",
+    "Exposed scrambling on the final summit block",
+    "Snowfield below the summit into midsummer",
+    "Afternoon thunderstorms common in this climate"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "exposed climbing",
+    "snow",
+    "river crossings",
+    "route-finding",
+    "weather",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_adams_mazama_glacier_headwall",
+   "way": 1,
+   "wayName": "Cold Springs and the Round the Mountain trail",
+   "what": "Corrected permit wording: parking needs a regular pass, the climbing pass is for above 7,000 ft, and the tribal permit is for Yakama land.",
+   "evidence": "Cold Springs is the South Climb start and has its own climbing-pass rule above 7,000 ft; the Tract D tribal-use permit covers Yakama-side routes and the whole Round the Mountain trail, with a restricted July-to-October window for non-members.",
+   "sources": [
+    "https://eyehike.com/Adams/Adams_Logistics.htm",
+    "https://www.fs.usda.gov/r06/giffordpinchot/recreation/trails/trail-183-south-climb",
+    "https://www.summitpost.org/mount-adams/150198"
+   ],
+   "before": [
+    "Long approach across lava flows on the Round the Mountain trail; the moraine turnoff is farther along than many descriptions suggest",
+    "Recreation pass and tribal-use permit rules apply entering Yakama land; area closed in some years",
+    "Route-finding through moraine and scree to locate Sunrise Camp",
+    "Rockfall off the glacier onto Sunrise Camp, extreme wind at camp",
+    "Crevasses on the Mazama Glacier and bergschrunds around 9,500 ft",
+    "Steep optional exit variation near the top; Piker's Peak can be mistaken for the summit"
+   ],
+   "after": [
+    "Long approach from Cold Springs over lava flows on the Round the Mountain trail; the moraine turnoff is easy to pass",
+    "Climbing pass needed above 7,000 ft in season, and a tribal-use permit applies to Yakama land; area closed in some years",
+    "Route-finding through moraine and scree to locate Sunrise Camp",
+    "Rockfall off the glacier onto Sunrise Camp, extreme wind at camp",
+    "Crevasses on the Mazama Glacier and bergschrunds around 9,500 ft",
+    "Steep optional exit variation near the top; Piker's Peak can be mistaken for the summit"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "rockfall",
+    "route-finding",
+    "weather",
+    "access"
+   ]
+  },
+  {
+   "id": "wa_mount_adams_mount_adams_circumnavigation",
+   "way": 0,
+   "wayName": "Start and finish at Killen Creek",
+   "what": "Added the named creeks, rockfall/moraine detail, slow pace and wind; tightened the glacier hazard.",
+   "evidence": "The Gap took one party about nine hours for five miles; the Rusk is a calf-deep silty creek; the Big Muddy was raging and hard to cross for others. Only one source named Big Muddy; the second named the Rusk.",
+   "sources": [
+    "https://www.sixmoondesigns.com/blogs/newsletter/mount-adams-circumnavigation-navigating-the-gap-by-kirsten-anderson",
+    "https://www.mountaineers.org/activities/routes-places/mount-adams-round-the-mountain"
+   ],
+   "before": [
+    "Trailless east-side stretch (about 4-5 miles, 'The Gap') crossing the Mazama, Klickitat and Rusk glaciers",
+    "Unstable moraine and talus on the gap crossing",
+    "Glacial rivers such as the Big Muddy to cross",
+    "Gap open only a few weeks a year; needs glacier skills and route-finding",
+    "East side is Yakama Nation land: permit required and the area can be closed"
+   ],
+   "after": [
+    "Trailless east-side stretch (about 5 miles, 'The Gap') over glaciers, moraine and talus; progress can be a mile every two hours",
+    "Glacier ice with open crevasses and meltwater; microspikes alone are marginal",
+    "Unstable moraine and rotten rock where footing slides out from under you",
+    "Silty glacial creeks including the Rusk and the Big Muddy; flows rise through the afternoon",
+    "Route-finding is hard; tracks and goat trails lead toward dangerous ground",
+    "Gap open only a few weeks a year; needs glacier skills",
+    "East side is Yakama Nation land: permit required and the area can be closed",
+    "Strong wind at high camps"
+   ],
+   "objHazAfter": [
+    "glacier travel",
+    "crevasses",
+    "river crossings",
+    "loose rock",
+    "route-finding",
+    "access"
+   ]
+  },
+  {
+   "id": "wa_mount_adams_mount_adams_circumnavigation",
+   "way": 1,
+   "wayName": "Start and finish at Cold Springs",
+   "what": "Added the climbing-pass rule and the logistics of getting the tribal permit before starting.",
+   "evidence": "A counter-clockwise Cold Springs start requires first driving to the east side for the Tract D permit and backtracking; same Gap hazards as the other start.",
+   "sources": [
+    "https://www.sixmoondesigns.com/blogs/newsletter/mount-adams-circumnavigation-navigating-the-gap-by-kirsten-anderson",
+    "https://eyehike.com/Adams/Adams_Logistics.htm"
+   ],
+   "before": [
+    "Steep climb on the South Climb trail from Cold Springs toward Sunrise Camp",
+    "Circuit mostly between 7,000 and 8,000 ft across many glaciers and moraines",
+    "Unstable moraine and glacial river crossings on the east side",
+    "Trailless Gap on the Yakama side open only a few weeks a year; needs glacier skills and route-finding",
+    "East side is Yakama Nation land: permit required and the area can be closed"
+   ],
+   "after": [
+    "Steep climb on the South Climb trail from Cold Springs, with a climbing pass needed above 7,000 ft in season",
+    "Circuit mostly between 7,000 and 8,000 ft across many glaciers and moraines",
+    "Trailless Gap on the Yakama side over glaciers and moraine; slow, easy to lose the way, open only a few weeks a year",
+    "Silty glacial creek crossings on the east side, including the Rusk and the Big Muddy",
+    "Unstable moraine and rotten rock",
+    "East side is Yakama Nation land: tribal-use permit needed, obtained on the east side first, and the area can be closed"
+   ],
+   "objHazAfter": [
+    "glacier travel",
+    "crevasses",
+    "river crossings",
+    "loose rock",
+    "route-finding",
+    "access"
+   ]
+  },
+  {
+   "id": "wa_mount_angeles_standard",
+   "way": 1,
+   "wayName": "Switchback Trail up to Klahhane Ridge",
+   "what": "Added the pullout parking and no-water items; otherwise the existing list was right.",
+   "evidence": "Switchback trail gains about 700 ft in 0.6 mi to the Klahhane Ridge trail; trailhead is a small pullout about 15 mi from Port Angeles that fills early. No water found beyond. Approach-specific hazards are otherwise thin.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/switchback",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-08-25.151830104552"
+   ],
+   "before": [
+    "Steep, short trail from the road up to the Klahhane Ridge trail",
+    "Fractured, rotten rock on the summit block with holds that break",
+    "Rockfall funnelling down the crux gully onto anyone below",
+    "Rotten snow in the summit notch into July and August",
+    "Exposed Class 3 moves with a long fall",
+    "Fast-building afternoon storms on a fully exposed ridge"
+   ],
+   "after": [
+    "Steep trail from a roadside pullout, about 700 ft in 0.6 miles",
+    "Fractured, rotten rock on the summit block with holds that break",
+    "Rockfall funnelling down the crux gully onto anyone below",
+    "Rotten snow in the summit notch into July and August",
+    "Exposed Class 3 moves with a long fall",
+    "Fast-building afternoon storms on a fully exposed ridge; no dependable water past the junction"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "rockfall",
+    "exposed climbing",
+    "snow",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_mount_angeles_standard",
+   "way": 2,
+   "wayName": "Heather Park trail from Heart O' the Hills",
+   "what": "Added the steep early-season snow above Heather Park and the length; dropped nothing that applied.",
+   "evidence": "The park describes Heather Park trail as 6.3 mi, 2,850 to 6,000 ft, with several steep snow slopes above the camp early in the season. Trip reports describe a disappearing upper tread and a washout. It meets the Klahhane Ridge trail at Victor Pass, not the climbers' path directly.",
+   "sources": [
+    "https://www.nps.gov/olym/planyourvisit/heather-park-trail.htm",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-26-7030620124"
+   ],
+   "before": [
+    "Long approach on the Heather Park trail from Heart O' the Hills, around the west side of the peak",
+    "Fractured, rotten rock on the summit block with holds that break",
+    "Rockfall funnelling down the crux gully onto anyone below",
+    "Rotten snow in the summit notch and shaded gullies into July",
+    "Exposed Class 3 moves with a long fall",
+    "Fast-building afternoon storms on exposed terrain"
+   ],
+   "after": [
+    "Long, steep trail from low on the road: about 6.3 miles and 3,000 ft up the Heather Park trail to the ridge",
+    "Steep snow slopes above Heather Park into early summer need an ice axe and self-arrest skills",
+    "Rocky tread that thins to a climbers' path with washouts; snow hides it",
+    "Fractured, rotten rock on the summit block with holds that break",
+    "Rockfall funnelling down the crux gully onto anyone below",
+    "Exposed Class 3 moves with a long fall",
+    "Fast-building afternoon storms on exposed terrain"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "rockfall",
+    "exposed climbing",
+    "steep snow",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_mount_appleton_standard",
+   "way": 1,
+   "wayName": "Boulder Creek from the Elwha",
+   "what": "Made the road washout concrete (8 miles each way) and added the Boulder Creek ford.",
+   "evidence": "The Olympic Hot Springs Road is closed beyond Madison Falls after a washout, adding about 8 miles each way; the trail page says the North Fork Boulder Creek footlog is gone and the ford has rolling rocks.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/appleton-pass",
+    "https://www.nps.gov/olym/planyourvisit/boulder-creek-trail.htm"
+   ],
+   "before": [
+    "Longer approach since the road below the Boulder Creek trailhead may have to be walked or biked",
+    "Exposed Class 3 through a heathery gully above Appleton Pass with vegetation holds",
+    "Narrow goat ramp near the true summit",
+    "Loose rock and talus on the upper ridge",
+    "Lingering snow near the pass and in the basin into July",
+    "Braided climbers' path above the pass that wanders onto steeper ground in fog",
+    "Remote with unreliable cell coverage; black bear activity in the drainages"
+   ],
+   "after": [
+    "Olympic Hot Springs Road is washed out; about 8 miles of road walk or bike each way before the trail",
+    "North Fork Boulder Creek footlog is gone; ford on rolling rocks, then the grade steepens",
+    "Exposed Class 3 through a heathery gully above Appleton Pass with vegetation holds",
+    "Narrow goat ramp near the true summit",
+    "Loose rock and talus on the upper ridge",
+    "Lingering snow near the pass and in the basin into July",
+    "Braided climbers' path above the pass that wanders onto steeper ground in fog",
+    "Remote with unreliable cell coverage; black bear activity in the drainages"
+   ],
+   "objHazAfter": [
+    "exposed climbing",
+    "loose rock",
+    "snow",
+    "creek fords",
+    "route-finding",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_baker_cockscomb_ridge",
+   "way": 1,
+   "wayName": "Artist Point and Ptarmigan Ridge to the Park Glacier",
+   "what": "Added the Ptarmigan Ridge snow, water and distance hazards; kept the Park/Rainbow crevasses and ridge hazards.",
+   "evidence": "Route is a roughly 22 mile round trip from the ski area via Artist Point and Ptarmigan Ridge to the Portals, then onto the Rainbow and Park Glaciers, finding a line through crevasses. Ptarmigan Ridge hikers describe snow patches hiding tread, an ice axe being useful, a steep scree-bypassed section near Camp Kiser, and Goat Lake as the last dependable water. Cockscomb is best early season because of loose rock, with the Park Glacier headwall (AI3) as the late-season alternative.",
+   "sources": [
+    "https://www.mountainproject.com/route/120834763/park-glacier",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-08-25.122348214290",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-1998081505"
+   ],
+   "before": [
+    "Rainbow and Park Glacier crossings, crevassed, from Camp Kiser",
+    "Much longer approach: Chain Lakes trail, Ptarmigan Ridge to Camp Kiser, then onto the glacier",
+    "Bergschrunds below and on the ridge",
+    "Loose rock on the ridge, worse as the snow melts out",
+    "Icefall on the ramps that skirt the towers",
+    "Rockfall potential below the Cockscomb Tower; late-season Park Glacier AI3 headwall bypass of the Tower"
+   ],
+   "after": [
+    "Very long approach: roughly 22 miles round trip from the ski area over Artist Point, Table Mountain and Ptarmigan Ridge",
+    "Ptarmigan Ridge tread is lost under late snow patches and needs an axe early in the season",
+    "Water is scarce past Goat Lake; the high camps rely on snowmelt that can dry up late summer",
+    "Crevasses on the Rainbow and Park Glaciers between the Portals camp and the ridge",
+    "Bergschrunds below and on the ridge",
+    "Loose rock on the ridge, worse as the snow melts out",
+    "Icefall and rockfall below the Cockscomb Tower; late-season bypass is the Park Glacier AI3 headwall"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "icefall",
+    "rockfall",
+    "loose rock",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_ballard_south",
+   "way": 2,
+   "wayName": "West Fork Methow and the PCT",
+   "what": "Swapped the Canyon Creek-side alder hazard for the West Fork Methow ford, brush, burn and PCT approach hazards.",
+   "evidence": "West Fork Methow trail loses maintenance past Trout Creek (about 2.4 mi); the bridge there collapsed in 2017, leaving a spring ford or late-summer rock-hop; beyond it brush and deadfall are heavy and the middle section is a 2003 burn. PCT junction at Brush Creek is about 8 miles from the trailhead, then 1.5 miles to Horse Heaven Camp. A 2020 peakbagger-style report found the Methow side recently cleared until the last mile or two, with the final stretch to the pass rough.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/west-fork-methow-river",
+    "https://mountaineers.org/activities/routes-places/azurite-peak",
+    "https://www.summitpost.org/mountain/rock/154496/azurite-peak.html"
+   ],
+   "before": [
+    "Long approach up the West Fork Methow to the Pacific Crest Trail and over to the Mill Creek side",
+    "Slide alder and downed timber on the unmaintained Mill Creek approach",
+    "Route-finding through brush pockets and broken gullies on the flank",
+    "Loose, rotten rock and exposure near the summit ridge",
+    "Snowfields into July that can require an ice axe",
+    "Full lightning exposure; very remote with a long, difficult evacuation"
+   ],
+   "after": [
+    "Long approach of about 8 miles up the West Fork Methow to the PCT, then south to Horse Heaven Camp and up Mill Creek",
+    "Trout Creek crossing on the West Fork trail has no bridge: a hazardous ford in spring, a rock-hop late summer",
+    "Dense brush and downed logs beyond Trout Creek on a trail with little maintenance",
+    "Old burn along the valley with little shade or shelter, plus rockslides and scree crossings",
+    "Brushy, faint tread on the final stretch of the Mill Creek trail to Azurite Pass",
+    "Loose, rotten rock and exposure near the summit ridge; snowfields into July that can need an ice axe",
+    "Full lightning exposure and a very remote, long evacuation"
+   ],
+   "objHazAfter": [
+    "creek fords",
+    "brush",
+    "burn area",
+    "loose rock",
+    "snow",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_crowder_southwest_route",
+   "way": 1,
+   "wayName": "Baker River Trail and the Pioneer Ridge high route",
+   "what": "Replaced the one-season road closure with the Baker River ford, vanishing trail and brush hazards.",
+   "evidence": "Baker River trail is maintained only to Sulphide Creek; past it hikers lose the trail, and the bank near Lake Creek has collapsed in places. A 2021 Pickets trip describes the Baker River approach as a late-season option with shin-to-knee-deep fords and the wooded spur above the Mineral/Picket Creek confluence as the approach crux, with a Pioneer Ridge variant. No Crowder-specific write-up of this line found, so the Pioneer Ridge conditions stay thin.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/104177-tr-northern-pickets-via-baker-river-mt-challenger-middle-peak-fa-of-sw-ridge-of-challenger-5-peak-7696-08182021",
+    "https://www.wta.org/news/go-hiking/hikes/baker-river"
+   ],
+   "before": [
+    "Long trailless travel on a rough ridge walled by cliff bands and slabs",
+    "No recorded water or camps along Pioneer Ridge",
+    "Baker Lake Road construction closure from Shannon Creek Bridge to the trailhead since mid-July 2026",
+    "Loose gneiss rock and steep heather, dangerous when wet",
+    "No cell coverage; multi-day self-rescue distance"
+   ],
+   "after": [
+    "Maintained trail ends near Sulphide Creek about a mile into the park; beyond it the tread disappears",
+    "Baker River must be forded, passable only when low in late season, then a steep wooded spur above the Picket Creek confluence",
+    "Long trailless travel on a rough ridge walled by cliff bands and slabs above the Baker River and Picket Creek",
+    "Riverbank washouts and heavy brush on the valley approach",
+    "No known water or camps along Pioneer Ridge",
+    "Loose gneiss rock and steep heather, dangerous when wet",
+    "No cell coverage; multi-day self-rescue distance"
+   ],
+   "objHazAfter": [
+    "creek fords",
+    "brush",
+    "loose rock",
+    "route-finding",
+    "remote/difficult self-rescue"
+   ]
+  },
+  {
+   "id": "wa_mount_fernow_southeast_face",
+   "way": 1,
+   "wayName": "Holden Village and Copper Basin",
+   "what": "Added the trail-end, swampy talus and east ridge rock-step details specific to the Copper Basin side.",
+   "evidence": "From Holden the Copper Creek trail climbs steeply then follows the creek, ending around 4,750 ft; from there talus (possibly swampy) leads to the Copper-Entiat divide, then the east ridge about a mile to the summit, mostly on south side talus at class 3. A winter report mentions fourth class moves and a notch before the summit block.",
+   "sources": [
+    "https://www.summitpost.org/mount-fernow/152494",
+    "https://www.countryhighpoints.com/mt-fernow-winter-ascent/"
+   ],
+   "before": [
+    "Loose scree and talus throughout the upper basin and on Fernow itself",
+    "Rockfall in gullies and benches, worse with other parties above",
+    "Exposed, unavoidable class 4 (occasionally low 5th) moves on the final summit block",
+    "Complex cross-country route-finding on the final approach",
+    "Afternoon thunderstorms on the open upper ridge",
+    "Boat-dependent access via Lake Chelan to Holden"
+   ],
+   "after": [
+    "Access depends on the Lake Chelan boat to Holden; a missed or cancelled boat strands the trip",
+    "Copper Creek trail ends near 4,750 ft; beyond it comes talus and swampy ground to the 7,200 ft divide",
+    "Exposed, unavoidable class 4 (occasionally low 5th) moves on the final summit block",
+    "Loose scree and talus on the ridge, with rockfall onto parties below",
+    "Route-finding on cliff bands and gullies if the climbers' path is missed",
+    "Afternoon thunderstorms on the open upper ridge"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "scree/talus",
+    "exposure",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_mount_fernow_southeast_face",
+   "way": 2,
+   "wayName": "Entiat River from Cottonwood",
+   "what": "Dropped the unconfirmed Entiat Glacier crevasse claim and added the long burned valley and saddle route-finding hazards.",
+   "evidence": "Entiat River Trail runs 14-15 miles from Cottonwood through meadows to morainal debris, then a climbers' path leads to the 7,200 ft Fernow-Buckskin saddle and class 3 steps up the south side of the east ridge. A winter ascent passed through a large burn zone and reached the base of the Entiat Glacier, then took slopes and the ridge crest; no crevasse crossing or ford described by either source.",
+   "sources": [
+    "https://www.summitpost.org/mount-fernow/152494",
+    "https://www.countryhighpoints.com/mt-fernow-winter-ascent/"
+   ],
+   "before": [
+    "Longest way in, with a long Entiat valley walk before the glacier",
+    "Entiat Glacier crossing; crevasses and glacier recession can change conditions (unconfirmed for this variant)",
+    "Loose scree and talus throughout the upper basin and on Fernow itself",
+    "Rockfall in gullies and benches, worse with other parties above",
+    "Exposed, unavoidable class 4 (occasionally low 5th) moves on the final summit block",
+    "Complex cross-country route-finding on the final approach"
+   ],
+   "after": [
+    "Very long Entiat River trail walk of about 14 to 15 miles, much of it through a large open burn with little shade",
+    "Standing dead trees and blowdown risk in the burned valley",
+    "Climbers' path to the 7,200 ft saddle can be hard to find, leaving cliff bands and gullies",
+    "Exposed, unavoidable class 4 (occasionally low 5th) moves on the final summit block",
+    "Loose scree and talus, with rockfall onto parties below",
+    "Snow and ice slopes below the ridge early in the season"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "scree/talus",
+    "exposure",
+    "burn area",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_mount_lago_south_slope_south_face",
+   "way": 1,
+   "wayName": "From Slate Pass down the Middle Fork Pasayten",
+   "what": "Added Middle Fork Pasayten blowdown and burn patches; kept the rest.",
+   "evidence": "Trips from Slate Pass down the Middle Fork Pasayten to Fred's Lake and Shellrock describe blowdown on most of the valley trails and old burn on its northern miles, with crews clearing very slowly; the faint Shellrock tread is noted. Mountaineers route description confirms the Eureka Creek gully line to the Carru-Lago saddle. Fred's Lake specifics not found; sources otherwise thin.",
+   "sources": [
+    "https://mountaineers.org/blog/Traversing-Blowdowns-in-the-Pasayten-Wilderness",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2017-07-24.5157031684",
+    "https://www.mountaineers.org/activities/routes-places/osceola-carru-lago-blackcap-lost-traverse"
+   ],
+   "before": [
+    "Notoriously loose, crumbly rock throughout the upper mountain; rockfall onto parties below",
+    "Enormous cliff on the north side of the summit ridge",
+    "Awkward crossing of upper Eureka Creek when swollen with snowmelt on the way to camp",
+    "Long walk down the Middle Fork Pasayten then back up to Fred's Lake or Shellrock Basin",
+    "Open talus and crest give no shelter from thunderstorms; grizzly and black bear country",
+    "Unmarked cross-country travel; lingering early-season snow"
+   ],
+   "after": [
+    "Notoriously loose, crumbly rock throughout the upper mountain; rockfall onto parties below",
+    "Enormous cliff on the north side of the summit ridge",
+    "Blowdown and old burn patches on the Middle Fork Pasayten trail, slowing the walk in",
+    "Awkward crossing of upper Eureka Creek when swollen with snowmelt on the way to camp",
+    "Long walk down the Middle Fork then back up to Fred's Lake or Shellrock Basin, with a dry high camp",
+    "Open talus and crest give no shelter from thunderstorms; grizzly and black bear country",
+    "Unmarked cross-country travel; lingering early-season snow in couloirs"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "loose rock",
+    "blowdown",
+    "route-finding",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_mount_logan_r1",
+   "way": 1,
+   "wayName": "Thunder Creek and Fisher Creek",
+   "what": "Added the long Thunder-Fisher approach, avalanche debris and trail brush; sharpened the col and bushwhack hazards.",
+   "evidence": "Fisher Creek trail has dozens of downed trees between Fisher Camp and the junction and a brushy tread, and the valley is described as an avalanche collector. Climbers report the Christmas Tree Col gully as loose and steep with the descent scree tedious, and the bushwhack to the 5,160 ft lake as much harder than the description. Thunder Creek trail specifics themselves not found.",
+   "sources": [
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2013-08-26.1641077919",
+    "https://www.mountaineers.org/activities/trip-reports/basic-alpine-climb-mount-logan-banded-glacier-2",
+    "https://www.nps.gov/noca/planyourvisit/easy-pass-trail.htm"
+   ],
+   "before": [
+    "Major crevasse crossed on a narrow snow bridge on the Banded Glacier; snow bridge collapse near Christmas Tree Col",
+    "Christmas Tree Col may need a rope for steep snow or a short glacier section",
+    "Talus lying on bullet-hard glacier ice is treacherous, especially in a whiteout descent",
+    "Cliff bands above the lake camp; loose chossy rock on the summit ridge; rockfall in approach gullies",
+    "Sustained off-trail goat-path route-finding on the upper two-thirds; scree much harder to descend",
+    "Heavy mosquitoes in the lake basin through June and July"
+   ],
+   "after": [
+    "Very long approach: about 9 miles on Thunder Creek, then more up Fisher Creek",
+    "Fisher Creek valley collects avalanche debris, and downed trees block the trail in places",
+    "Bushwhack from the trail to the lake camp is harder than it looks on the map",
+    "Christmas Tree Col: loose gully below it, steep snow that may need a rope, and party-caused rockfall",
+    "Major crevasse crossed on a narrow snow bridge on the Banded Glacier; talus on hard ice is treacherous in whiteout",
+    "Cliff bands above the lake camp; loose summit ridge; scree much harder to descend than climb",
+    "Heavy mosquitoes in the lake basin through June and July"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "loose rock",
+    "avalanche debris",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_mount_logan_r1",
+   "way": 0,
+   "wayName": "Easy Pass and Fisher Basin",
+   "what": "The flagged note described the pass crossing, so I treated way 0 too: added the pass avalanche paths and lost tread, and the bushwhack.",
+   "evidence": "Park Service trail description: upper trail traverses avalanche paths and steep rock slopes, trail can be lost in lingering snowfields, ice axe advised through early summer. Climbers describe the Christmas Tree Col gully as loose and the bushwhack from Fisher Creek as harder than described.",
+   "sources": [
+    "https://www.nps.gov/noca/planyourvisit/easy-pass-trail.htm",
+    "https://www.mountaineers.org/activities/trip-reports/basic-alpine-climb-mount-logan-banded-glacier-2"
+   ],
+   "before": [
+    "Gated trailhead tied to SR-20 seasonal closure limits when this way in is open",
+    "Crossing of a 6,500 ft pass into Fisher Basin before dropping to the lake camp",
+    "Christmas Tree Col may need a rope for steep snow; snow bridge collapse risk on the Banded Glacier",
+    "Crevasses on the Banded Glacier; talus over hard glacier ice is treacherous in a whiteout",
+    "Cliff bands above the lake camp; loose chossy summit ridge and rockfall in approach gullies",
+    "Sustained off-trail route-finding; heavy mosquitoes in the lake basin early season"
+   ],
+   "after": [
+    "Highway 20 winter closure gates the trailhead; the pass is often snowbound until July",
+    "Upper Easy Pass trail crosses avalanche paths and steep rock slopes, and the tread can vanish under snow; axe advised early summer",
+    "Descent from the 6,500 ft pass into Fisher Basin, then trail brush and downed trees on Fisher Creek",
+    "Bushwhack from the Fisher Creek trail to the lake camp is harder than expected",
+    "Christmas Tree Col: loose gully below, steep snow that may need a rope, party-caused rockfall",
+    "Crevasses and a narrow snow bridge on the Banded Glacier; talus on hard ice is treacherous in whiteout",
+    "Cliff bands above camp and loose summit ridge; heavy mosquitoes at the lake early season"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "loose rock",
+    "steep snow",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_mount_spickard_southwest",
+   "way": 1,
+   "wayName": "From Ross Lake by boat and up Silver Creek to the lake basin",
+   "what": "Removed the southwest glacier snow-bridge item (that belongs to the south side) and described the north Silver Glacier climb from this camp.",
+   "evidence": "The Silver Creek way ends at Silver Lake on the north side of the peak, below the Silver (north) glacier, which needs glacier travel and class 3/4 rock; the southwest glacier route starts from the Depot Creek side. Stored text equates the two lakes and cols; they are different places.",
+   "sources": [
+    "https://www.summitpost.org/mount-spickard/153525",
+    "https://www.countryhighpoints.com/international-glacier-attempt/"
+   ],
+   "before": [
+    "Boat access must be booked; no road out",
+    "Slide alder and unmarked cross-country above the old cabin at 2,900 ft",
+    "Long carry to a high camp at about 6,763 ft",
+    "Crevasses on the glaciers either side of the divide, including a marginal snow bridge on the southwest glacier",
+    "Short steep loose rock gully at the glacier head and loose Class 2-3 rock near the summit",
+    "Camp is on the opposite side from Depot Creek, so col-based descriptions can mislead"
+   ],
+   "after": [
+    "Boat access must be arranged on Ross Lake, with a long, costly ride and submerged stumps; no road out",
+    "Old trail up the north side of Silver Creek ends at a cabin near 2,900 ft, then slide slopes and cliffs",
+    "Cross-country in slide alder and forest above the cabin; stay by the Silver Lake outflow and avoid cliffs",
+    "Crevasses on the glaciers either side of the divide",
+    "Short steep loose rock gully at the glacier head and loose Class 2-3 rock near the summit",
+    "Fog makes the open slopes above 4,000 ft hard to navigate",
+    "Camp is on the opposite side from Depot Creek, so col-based descriptions can mislead; no cell coverage"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "loose rock",
+    "brush",
+    "route-finding",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_stuart_stuart_glacier_couloir",
+   "way": 1,
+   "wayName": "Esmeralda, Ingalls Lake and Stuart Pass to Goat Pass",
+   "what": "Sharpened the Goat Pass items: the snow descent to the glacier, falling ice and rock, and water only at Ingalls Lake.",
+   "evidence": "Mountaineers route text: from Goat Pass descend snow or ice 100-200 ft to the Stuart Glacier and traverse toward the North Ridge; the glacier passes above large crevasses and falling ice and rock are a hazard. A 2018 party noted no running water past Ingalls Lake. SummitPost confirms the Goat Pass option and crevasses visible even in spring.",
+   "sources": [
+    "https://mountaineers.org/activities/routes-places/ingalls-stuart-area/mt-stuart-n-ridge",
+    "https://www.summitpost.org/route/168438/stuart-glacier-couloir.html"
+   ],
+   "before": [
+    "Traverse on the Stuart Glacier passes above some large crevasses",
+    "Snow crossings under the glacier well into summer; the Goat Pass camp is dry late in the season",
+    "Narrow couloir funnels rockfall; bergschrund at the base",
+    "Rockfall and wet-snow avalanche in the couloir as the day warms",
+    "Steep firm snow and ice, turning to mixed dry-tooling in early season",
+    "Rockfall on the West Ridge finish"
+   ],
+   "after": [
+    "Descent of 100 to 200 ft of snow or ice from Goat Pass onto the Stuart Glacier",
+    "Traverse across the Stuart Glacier passes above large crevasses; rope up and stay high",
+    "Falling ice and rock along the traverse beneath the North Ridge",
+    "No running water beyond Ingalls Lake; the Goat Pass camp is dry late in the season and exposed to wind",
+    "Narrow couloir funnels rockfall; bergschrund at the base",
+    "Rockfall and wet-snow avalanche in the couloir as the day warms",
+    "Steep firm snow and ice, turning to mixed dry-tooling in early season"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "rockfall",
+    "avalanche",
+    "bergschrund",
+    "icefall"
+   ]
+  },
+  {
+   "id": "wa_mount_townsend_standard",
+   "way": 1,
+   "wayName": "Little Quilcene Trail over Little River Summit",
+   "what": "Replaced the exposed-ridge-last-mile framing with the steep grade and early-season road and fly issues.",
+   "evidence": "WTA lists the Little Quilcene route at 6.8 miles round trip with 2,180 ft of gain, joining the Mount Townsend Trail after about two miles. Trip reports describe steep going to Little River Summit at about 0.9 mi through clearcut and second growth, then a traverse to the junction near 1.9 mi, biting flies, and early-season snow blocking the road short of the trailhead. Stored note about a dry open ridge for the last mile and meeting near the summit does not match.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/little-quilcene-river",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2002091802",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2003090302"
+   ],
+   "before": [
+    "Open, exposed, dry ridge for the last mile, with no water",
+    "Wind-scoured, lightning-exposed summit ridge in summer storms",
+    "Snow and ice on the upper trail and summit ridge into June in heavy years",
+    "Route-finding confusion at the Silver Lakes junction in fog"
+   ],
+   "after": [
+    "Very steep, sustained climb of roughly 2,180 ft in under 2 miles to the junction with the main trail",
+    "Dry, sunny stretches with no reliable water; carry all you need",
+    "Snow and ice on the upper trail and summit ridge into June in heavy years",
+    "Wind-scoured, lightning-exposed summit ridge in summer storms",
+    "Junctions near the top are easy to misread in fog",
+    "Biting flies in warm weather; access road can be blocked by snow in early season"
+   ],
+   "objHazAfter": [
+    "weather",
+    "steep snow",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_ne_ridge",
+   "way": 1,
+   "wayName": "Cathedral Driveway trail #510A from Loomis via Toats Coulee",
+   "what": "Added the Windy Creek and Chewuch fords and trail blowdown specific to the Driveway/Chewuch way in.",
+   "evidence": "The Driveway trail drops to the Chewuch trail and crosses Windy Creek; recent trip accounts for the Chewuch and Boundary trails near Cathedral describe logs down and tributary fords (Horseshoe, Tungsten) that are harder in high water. Detail specific to this exact trailhead is thin, so the list stays conservative.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/cathedral-driveway",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-06-29.1833517019"
+   ],
+   "before": [
+    "Very remote, multi-day approach with no easy rescue access",
+    "Loose rock on a long broken ridge",
+    "Afternoon thunderstorms on the exposed ridge",
+    "Continuing north along the crest leads toward the Canadian border"
+   ],
+   "after": [
+    "Windy Creek crossing and fords on the Chewuch trail that run higher early in the season",
+    "Fallen logs across the Chewuch and Boundary trails in places, slowing a long backpack",
+    "Very remote, multi-day approach with no easy rescue access",
+    "Loose rock on a long broken ridge",
+    "Afternoon thunderstorms on the exposed ridge",
+    "Continuing north along the crest leads toward the Canadian border"
+   ],
+   "objHazAfter": [
+    "creek fords",
+    "blowdown",
+    "loose rock",
+    "weather",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_ne_ridge",
+   "way": 2,
+   "wayName": "Thirtymile Trailhead and the Chewuch River trail toward Remmel Lake",
+   "what": "Added the burned Chewuch corridor with snags, fords and blowdown; trail length stressed.",
+   "evidence": "The Chewuch trail from Thirtymile goes directly through the 2001 burn and is a 37-mile round trip deep in the Pasayten; accounts of the Chewuch/Boundary loop describe blowdown and several fords.",
+   "sources": [
+    "https://www.wta.org/go-outside/seasonal-hikes/go-hiking/hikes/chewuch",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-06-29.1833517019"
+   ],
+   "before": [
+    "Very remote, longer multi-day approach with no easy rescue access",
+    "Loose rock on a long broken ridge",
+    "Afternoon thunderstorms on the exposed ridge",
+    "Continuing north along the crest leads toward the Canadian border"
+   ],
+   "after": [
+    "Chewuch trail runs through old burn with standing dead trees that can come down in wind",
+    "Creek fords and logs down on the valley trail, harder in early-season high water",
+    "Longest of the approaches, with a multi-day walk and no easy rescue access",
+    "Loose rock on a long broken ridge",
+    "Afternoon thunderstorms on the exposed ridge",
+    "Continuing north along the crest leads toward the Canadian border"
+   ],
+   "objHazAfter": [
+    "burn area",
+    "creek fords",
+    "loose rock",
+    "weather",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_north_ridge_3",
+   "way": 1,
+   "wayName": "Rainy Pass and Porcupine Creek into the basin northwest of the peak",
+   "what": "Replaced the 'no stored protection details' filler with the real hazards of the Rainy Pass side: variable low-fifth/scramble ground, off-trail timber, the 5.6 slab, loose lower ridge.",
+   "evidence": "One route page says 2-3 short low-fifth pitches reach the notch from Rainy Pass; a 2022 report says class 3 only; a Mountaineers page confirms a PCT start of about 20 minutes. The PG13 label belongs to the south-side notch pitch, not this approach.",
+   "sources": [
+    "https://www.mountainproject.com/route/114788795/north-ridge",
+    "https://mountaineers.org/activities/routes-places/cutthroat-peak-north-ridge"
+   ],
+   "before": [
+    "Two or three short low-fifth-class pitches to gain the notch from the north, on terrain that has no stored protection details",
+    "Off-trail climb through timber into the basin northwest of the peak, leaving the PCT before the Porcupine Creek bridge",
+    "Loose rock on the lower pitches of the ridge, with the worst quality in the first two pitches above the notch",
+    "Descent still goes to the notch and down the south-side rappel line, a long way around to the Rainy Pass trailhead",
+    "Considerably longer approach than the south basin"
+   ],
+   "after": [
+    "Short low-fifth-class pitches, or in some lines only scrambling, to gain the notch from the north; difficulty depends on the line chosen",
+    "Leaving the Pacific Crest Trail before the Porcupine Creek bridge and climbing through timber and brush into the basin",
+    "Unprotected 5.6 slab low on the ridge once the notch is reached",
+    "Loose rock on the lower ridge, worst in the first two pitches above the notch",
+    "Descent from the notch is either back the way you came or down the south-side rappel line, a long way around",
+    "Considerably longer approach than the south basin"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "route-finding",
+    "runout climbing",
+    "brush"
+   ]
+  },
+  {
+   "id": "wa_pinnacle_mountain_entiat_scramble",
+   "way": 1,
+   "wayName": "Entiat River trail and Snow Brushy Creek to Borealis Pass",
+   "what": "Dropped the dated trailhead road closure and duplicated burn line; added the obscure pass tread, snow-hidden tread, and the water pattern.",
+   "evidence": "Snow Brushy Creek at about mile 5 is the reliable water; tread to Borealis Pass is obscure and was hidden by snow on the east side; the main river trail is cleared but burn and fallen timber persist. Distance and gain agree between two descriptions.",
+   "sources": [
+    "https://wenatcheeoutdoors.org/?p=2339",
+    "https://summitpost.org/mountain/152313"
+   ],
+   "before": [
+    "Burned valley with downed timber and a faint, sometimes hard-to-follow trail to Borealis Pass",
+    "Wildfire burn-zone deadfall and obscured tread on the lower approach",
+    "Fire closure and landslide near the river trailhead can block the drive; confirm access",
+    "Scarce water above the last creek crossings",
+    "Loose talus and scree on the class 2-3 summit slopes",
+    "Long, remote approach with little cell coverage"
+   ],
+   "after": [
+    "Burned valley with fallen snags and downed timber along the Entiat River and Snow Brushy Creek trails",
+    "Faint trail up to Borealis Pass that is easy to miss where it leaves the creek trail",
+    "Snow on the east side of Borealis Ridge can hide the already obscure tread",
+    "Scarce water above the Snow Brushy Creek crossing; the high basin may be dry late in the season",
+    "Loose rock on the slopes of the final climb to the summit",
+    "Long, remote approach, about 13 miles and 4,600 ft to the pass, with little cell coverage"
+   ],
+   "objHazAfter": [
+    "burn area",
+    "route-finding",
+    "loose rock",
+    "remote",
+    "scarce water"
+   ]
+  },
+  {
+   "id": "wa_point_success_south_side",
+   "way": 0,
+   "wayName": "Longmire, the Wonderland Trail and Indian Henry's Hunting Ground",
+   "what": "Added the low-fifth final rock band and headwall traverse that the stored hazards omitted for this way in.",
+   "evidence": "Two route descriptions call the last rock band below Point Success low class 5 (about 15 ft of 5.4), with the alternative a traverse left across the exposed Tahoma headwall under falling debris.",
+   "sources": [
+    "https://summitpost.org/success-cleaver/467582",
+    "https://www.mountaineers.org/activities/routes-places/mount-rainier-success-cleaver"
+   ],
+   "before": [
+    "Kautz Creek crossing periodically washed out by debris flows off the Kautz Glacier; a failure forces a long reroute",
+    "Rockfall from parties above on the loose lower cleaver",
+    "Sustained loose scree and choss with no established line and sparse cairns",
+    "Knife-edge crest section, exposed once the snow melts off",
+    "Rockfall and icefall in the chutes crossed to reach the Kautz Cleaver junction, worst once the sun warms the mountain",
+    "Steepening snow and ice to roughly 45 degrees near the top; sun-softened snow by mid-morning",
+    "Very long approach with no bail-out; no cell coverage or fixed rescue on this side"
+   ],
+   "after": [
+    "Kautz Creek crossing periodically washed out by debris flows off the Kautz Glacier; a failure forces a long reroute",
+    "Rockfall from parties above on the loose lower cleaver",
+    "Sustained loose scree and choss with no established line and sparse cairns",
+    "Knife-edge crest section, exposed once the snow melts off",
+    "Rockfall and icefall in the chutes and headwall crossed to reach the Kautz Cleaver junction, worst once the sun warms the mountain",
+    "Low fifth-class rock band below Point Success, avoided by an exposed traverse left or climbed at about 5.4",
+    "Steepening snow and ice to roughly 45 degrees near the top; sun-softened snow by mid-morning",
+    "Very long approach with no bail-out; no cell coverage or fixed rescue on this side"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "icefall",
+    "avalanche",
+    "exposed climbing",
+    "steep scree",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_point_success_south_side",
+   "way": 1,
+   "wayName": "Kautz Creek Trail to Indian Henry's",
+   "what": "Added the low-fifth final rock band, which applies whichever trailhead is used.",
+   "evidence": "Summit-side hazards are shared by both ways in; the band is confirmed low class 5 by two sources. Sources describe only the Longmire/Wonderland approach in detail, so approach text for Kautz Creek is kept as stored.",
+   "sources": [
+    "https://summitpost.org/success-cleaver/467582",
+    "https://www.mountaineers.org/activities/routes-places/mount-rainier-success-cleaver"
+   ],
+   "before": [
+    "Kautz Creek log-bridge crossing is periodically damaged by debris flows; ask about its status before going",
+    "Steep climb through old growth, about 5.75 miles and 3,000 ft to Indian Henry's",
+    "Rockfall from parties above on the loose lower cleaver",
+    "Sustained loose scree and choss with no established line and sparse cairns",
+    "Knife-edge crest section, exposed once the snow melts off",
+    "Rockfall and icefall in the chutes crossed to reach the Kautz Cleaver junction, worst once the sun warms the mountain",
+    "Steepening snow and ice near the top; no cell coverage or fixed rescue on this side"
+   ],
+   "after": [
+    "Kautz Creek log-bridge crossing is periodically damaged by debris flows; check its status before going",
+    "Steep, nearly all-uphill walk through old growth, about 5.75 miles and 3,000 ft to Indian Henry's",
+    "Rockfall from parties above on the loose lower cleaver",
+    "Sustained loose scree and choss with no established line and sparse cairns",
+    "Knife-edge crest section, exposed once the snow melts off",
+    "Rockfall and icefall in the chutes and headwall crossed to reach the Kautz Cleaver junction, worst once the sun warms the mountain",
+    "Low fifth-class rock band below Point Success, avoided by an exposed traverse left or climbed at about 5.4",
+    "Steepening snow and ice near the top; no cell coverage or fixed rescue on this side"
+   ],
+   "objHazAfter": [
+    "rockfall",
+    "icefall",
+    "avalanche",
+    "exposed climbing",
+    "steep scree",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_prusik_peak_sail_away",
+   "way": 0,
+   "wayName": "Colchuck Lake and Aasgard Pass",
+   "what": "Added the return over Aasgard Pass, storms, and snow as a hazard tag; kept the rest.",
+   "evidence": "Aasgard is the usual alternative to Snow Lakes and is described as the steeper, harder one on tired legs; sources on the Prusik approach agree on loose terrain and snow early season. Climb-specific danger info on this 5.11 line is thin.",
+   "sources": [
+    "https://www.mountainproject.com/area/105808510/prusik-peak",
+    "https://www.summitpost.org/prusik-peak/150823"
+   ],
+   "before": [
+    "Aasgard Pass is steep loose boulders and scree and can hold snow into early summer",
+    "Hidden creek and moat under lingering snow on the pass",
+    "Sustained 5.11 climbing with increasingly steep flakes and an overhanging headwall crack finish",
+    "Rappels use the shared Solid Gold anchors, two rappels, then a walk-off down the north side and scramble back to the south face base"
+   ],
+   "after": [
+    "Aasgard Pass is steep loose boulders and scree and can hold snow into early summer",
+    "Hidden creek and moat under lingering snow on the pass",
+    "Long approach with several thousand feet of gain over Aasgard Pass, and the same pass to descend on the return",
+    "Sustained 5.11 climbing with increasingly steep flakes and an overhanging headwall crack finish",
+    "Rappels use the shared Solid Gold anchors, two rappels, then a walk-off down the north side and scramble back to the south face base",
+    "Afternoon thunderstorms on exposed granite high in the Enchantments"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "steep snow",
+    "exposed climbing",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_prusik_peak_sail_away",
+   "way": 1,
+   "wayName": "Snow Lakes and the lower Enchantments",
+   "what": "Added the primitive cairned trail beyond the Snow Lakes and the boulder route-finding to the base.",
+   "evidence": "Route pages give ten miles, 5,000+ ft; trip accounts describe trail-finding trouble and snow after the dam and a primitive cairned stretch past Upper Snow Lake.",
+   "sources": [
+    "https://www.mountainproject.com/area/105808510/prusik-peak",
+    "https://www.mountaineers.org/activities/trip-reports/intermediate-alpine-climb-prusik-peak-west-ridge"
+   ],
+   "before": [
+    "Long approach: about ten miles and well over 5,000 ft of gain on the Snow Lakes trail to Lake Viviane",
+    "Unmarked travel past the upper lakes to the base of the south face",
+    "Sustained 5.11 climbing with increasingly steep flakes and an overhanging headwall crack finish",
+    "Rappels use the shared Solid Gold anchors, two rappels, then a walk-off down the north side and scramble back to the south face base"
+   ],
+   "after": [
+    "Long approach: about ten miles and over 5,000 ft of gain on the Snow Lakes trail to Lake Viviane",
+    "Trail turns primitive and cairned beyond Upper Snow Lake; it is hard to follow and gets sporadic snow in spring",
+    "Climbers' paths and boulders from Lake Viviane past Temple Lake to the south face base, with little tread",
+    "Sustained 5.11 climbing with increasingly steep flakes and an overhanging headwall crack finish",
+    "Rappels use the shared Solid Gold anchors, two rappels, then a walk-off down the north side and scramble back to the south face base"
+   ],
+   "objHazAfter": [
+    "route-finding",
+    "long approach",
+    "snow",
+    "exposed climbing"
+   ]
+  },
+  {
+   "id": "wa_ptarmigan_peak_pasayten_scramble",
+   "way": 1,
+   "wayName": "Eightmile Creek, Eightmile Pass and the Hidden Lakes",
+   "what": "Added the Diamond Creek burn, lost Drake Creek bridge, deadfall and pass snow; replaced the vague 'little maintenance' line.",
+   "evidence": "Hidden Lakes trail page lists fords, the missing bridge, burn and blowdown, lingering pass snow; a 2022 work party found a huge number of trees across the trail. The peak's own page gives 15 miles then 2-3 cross-country miles.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/hidden-lakes",
+    "https://www.summitpost.org/ptarmigan-peak/151489"
+   ],
+   "before": [
+    "Rough, brushy cross-country of two to three miles beyond Ptarmigan Creek to reach the base",
+    "Long trail approach from below 3,500 ft with little maintenance",
+    "Loose talus and scree underfoot on the summit slopes",
+    "Sheer north face; stay on the south and southeast side",
+    "Afternoon thunderstorms; extreme remoteness with no fast rescue"
+   ],
+   "after": [
+    "Drake Creek bridge was lost in the 2017 Diamond Creek fire, so it is a ford",
+    "Burned forest with standing snags and many trees across the Hidden Lakes trail",
+    "Snow can linger on Eightmile Pass early in the season",
+    "Long trail approach of about 15 miles, then two to three miles of brushy cross-country to the base",
+    "Loose talus and scree underfoot on the summit slopes",
+    "Sheer north face; stay on the south and southeast side",
+    "Afternoon thunderstorms; extreme remoteness with no fast rescue"
+   ],
+   "objHazAfter": [
+    "creek fords",
+    "burn area",
+    "brush",
+    "remote",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_reynolds_peak_scramble",
+   "way": 0,
+   "wayName": "Williams Lake and War Creek Ridge",
+   "what": "Added late-season water scarcity; dropped the generic exposed-climbing tag.",
+   "evidence": "Williams Creek trail page warns water is at a premium late summer and fall; snow on War Creek Ridge must melt out near 6,000 ft in spring. Little hazard detail exists for the boulder break itself, so it stays as stored. Note: the flag key was 1 but its basis describes this Williams way (index 0), so I handled both ways.",
+   "sources": [
+    "https://adminonly.wta.org/go-hiking/hikes/williams-creek",
+    "https://adminonly.wta.org/go-hiking/hikes/war-creek"
+   ],
+   "before": [
+    "Longer day with big elevation gain via Williams Lake and over Williams Butte and War Creek Ridge",
+    "Drop through a cliff-band boulder break into the upper South Fork basin; route-finding needed",
+    "Avalanche terrain on the summit gully whenever it holds snow",
+    "Loose rock and talus on the upper gully and Class 3-4 summit block",
+    "Lingering snow in the summit gully through early summer",
+    "Afternoon thunderstorms on this dry east-side peak"
+   ],
+   "after": [
+    "Longer day with big elevation gain via Williams Lake, Williams Butte and War Creek Ridge",
+    "Water is scarce on the ridge late in the season",
+    "Drop through a cliff-band boulder break into the upper South Fork basin; route-finding needed",
+    "Avalanche terrain on the summit gully whenever it holds snow",
+    "Loose rock and talus on the upper gully and Class 3-4 summit block",
+    "Lingering snow in the summit gully through early summer",
+    "Afternoon thunderstorms on this dry east-side peak"
+   ],
+   "objHazAfter": [
+    "avalanche",
+    "loose rock",
+    "route-finding",
+    "scarce water",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_reynolds_peak_scramble",
+   "way": 1,
+   "wayName": "Reynolds Creek Trail and the South Fork drainage",
+   "what": "Dropped the 2018 fire blowdown sentence, which I could not confirm; added the log-crossing/ford at the South Fork confluence.",
+   "evidence": "Log crossings were called the hardest part of one spring trip, and an older trip describes ascending a ravine from the South Fork to the basin. No source I found confirms a fire in the Reynolds Creek drainage, so that line was removed.",
+   "sources": [
+    "https://www.mountaineers.org/activities/trip-reports/basic-alpine-climb-reynolds-peak",
+    "https://turns-all-year.com/trip-reports/may-30-2010-reynolds-peak"
+   ],
+   "before": [
+    "About two miles of intermittent bushwhack above the confluence through slide alder and downed timber, with a boot path that comes and goes",
+    "Deadfall and heavy brush on the lower unmaintained trail",
+    "Avalanche terrain on the approach slopes and summit gully whenever they hold snow",
+    "Loose rock and real exposure on the summit block",
+    "Breakable crust and postholing on spring ascents",
+    "Afternoon thunderstorms on this dry east-side peak",
+    "Since the 2018 fire the lower trail is largely buried in blowdown and brush and is often lost"
+   ],
+   "after": [
+    "About two miles of intermittent bushwhack above the confluence through slide alder and downed timber, with a boot path that comes and goes",
+    "Creek crossing on a downed log that becomes a real ford in high early-season flow",
+    "Lower unmaintained trail crosses an old burn, with blowdown and brush that often hide the tread",
+    "Avalanche terrain on the approach slopes and summit gully whenever they hold snow",
+    "Loose rock and real exposure on the summit block",
+    "Breakable crust and postholing on spring ascents",
+    "Afternoon thunderstorms on this dry east-side peak"
+   ],
+   "objHazAfter": [
+    "avalanche",
+    "loose rock",
+    "brush",
+    "creek fords",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_rock_mountain_west_route",
+   "way": 1,
+   "wayName": "Snowy Creek trail from Smith Brook road",
+   "what": "Replaced road-closure-only list with the real trail hazards: brush, buried tread, no water, steep slopes, cornices.",
+   "evidence": "The trail page lists these specifics (brush, avalanche debris in the meadow, no water after about 2.25 miles, 40-degree slopes, cornices). The 2026 road closure is dated and omitted.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/rock-mountain-via-snowy-creek",
+    "https://www.hikeoftheweek.com/2019/08/21/snowy-creek/"
+   ],
+   "before": [
+    "Narrow, brushy Snowy Creek road is long and has been closed by storm damage; trailhead parking is very limited",
+    "Joins the main route about half a mile short of the summit; no reliable water",
+    "Loose rock and jumbled talus on the upper ridge and final scramble",
+    "Lingering snow on north-facing terrain and a cornice or residual snow on the narrow connecting ridge into early summer",
+    "Afternoon thunderstorms on an exposed crest",
+    "Habituated mountain goats near the summit; keep your distance"
+   ],
+   "after": [
+    "Narrow, brushy Snowy Creek road is long, and trailhead parking is very limited",
+    "Very brushy trail section about three-quarters of a mile up, hiding the tread under salmonberry and willow",
+    "Avalanche debris has buried the trail in the meadow; scattered social paths make it easy to lose",
+    "No water after the meadow at about 2.25 miles",
+    "North-facing snow lingers into summer, and the meadow is boggy early",
+    "Open slopes near the top at 40 degrees or more, with cornices on the ridge into early summer",
+    "Loose rock and jumbled talus on the upper ridge and final scramble",
+    "Afternoon thunderstorms on an exposed crest; habituated goats near the summit"
+   ],
+   "objHazAfter": [
+    "brush",
+    "avalanche debris",
+    "snow",
+    "loose rock",
+    "weather",
+    "road access"
+   ]
+  },
+  {
+   "id": "wa_saska_peak_emerald_saska_col",
+   "way": 1,
+   "wayName": "Lake Chelan: Lucerne and Emerald Park to Milham Pass",
+   "what": "Added pass snow and late-season basin water; removed the knife-edge crest line that does not belong to this approach.",
+   "evidence": "The Emerald Park trail is a 13-mile, 6,250 ft thru trail reached by boat, topping out at Milham Pass at 6,700 ft; crews found consistent snow up to the pass in June. Basin tarns dry out by late August (stored camp note). The Little Giant fire closure is dated and left out.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/emerald-park",
+    "https://adminonly.wta.org/go-hiking/trip-reports/trip_report.2022-07-02.5648126807"
+   ],
+   "before": [
+    "Boat access up Lake Chelan, then a long, remote approach of about 6.5 miles to Emerald Park and two more to Milham Pass",
+    "Drop from the pass into the basin between Emerald and Saska; route-finding needed",
+    "Loose rock and rockfall in the Emerald-Saska col basin and along the summit ridge; helmet advised",
+    "Lingering snow and ice in the col and summit gullies into early-to-mid July",
+    "Cliff bands below the south-west face have caught descending parties in icy or snowy conditions",
+    "Narrow, sometimes knife-edged connecting crest to be avoided rather than followed"
+   ],
+   "after": [
+    "Boat to Lucerne is the only access, then a long hard approach of about 6.5 miles to Emerald Park and two more to Milham Pass",
+    "Snow persists on the trail up to Milham Pass into early summer",
+    "Drop from the pass into the basin between Emerald and Saska; route-finding needed",
+    "Loose rock and rockfall in the Emerald-Saska col basin and along the summit ridge; helmet advised",
+    "Lingering snow and ice in the col and summit gullies into early-to-mid July",
+    "Cliff bands below the south-west face have caught descending parties in icy or snowy conditions",
+    "Water in the high basin can dry up late in the season"
+   ],
+   "objHazAfter": [
+    "snow",
+    "loose rock",
+    "rockfall",
+    "remote",
+    "route-finding",
+    "scarce water"
+   ]
+  },
+  {
+   "id": "wa_sentinel_peak_standard",
+   "way": 1,
+   "wayName": "Downey Creek and the south end of the traverse",
+   "what": "Added the Bachelor Creek crossing, overgrown old path, Dana Glacier access and Suiattle road washout risk; kept the glacier, rock step and remoteness items.",
+   "evidence": "Itinerary pages for the south end of the Ptarmigan Traverse describe the Bachelor Creek crossing (high log, mid-thigh wade or log dam), recent trail work on the Downey Creek trail but an overgrown older Bachelor Creek path, and the Dana Glacier reached by a snow/scree gully and a short class 3 scramble to a col. Another page notes a washed-out Suiattle road adds miles. Crevasse detail on Dana and South Cascade glaciers was not stated; kept from the route's own glacier hazards.",
+   "sources": [
+    "https://www.alpineinstitute.com/itinerary-bakw00-26r-ptarmtraverse/",
+    "https://www.summitpost.org/mountain/rock/154644/Ptarmigan-Traverse.html"
+   ],
+   "before": [
+    "Several days of off-trail and glacier travel from Downey Creek via the brushy Bachelor Creek path, Cub Lake and Itswoot Ridge",
+    "Crevasses on the Dana and South Cascade Glaciers",
+    "Whiteout route-finding across glaciated basins",
+    "Short low-5th-class rock step above the snow ramp on the west ridge; can be wet or icy",
+    "Extreme remoteness: no cell coverage, long self-rescue times"
+   ],
+   "after": [
+    "Bachelor Creek crossing is a high log, a thigh-deep wade or a log dam; risky when the creek runs high",
+    "Old Bachelor Creek path is overgrown and slow below Itswoot Ridge",
+    "Dana Glacier is reached by a snow and scree gully, then a short class 3 scramble to the col",
+    "Crevasses and moats on the Dana and South Cascade Glaciers",
+    "Whiteout route-finding across glaciated basins and along Itswoot Ridge",
+    "Short low-5th-class rock step above the snow ramp on the west ridge; can be wet or icy",
+    "Suiattle River Road is prone to washouts that add road miles before Downey Creek",
+    "Extreme remoteness: no cell coverage, long self-rescue times"
+   ],
+   "objHazAfter": [
+    "crevasses",
+    "glacier travel",
+    "creek crossing",
+    "whiteout",
+    "route-finding",
+    "remoteness"
+   ]
+  },
+  {
+   "id": "wa_silver_star_ne_ridge",
+   "way": 1,
+   "wayName": "Silver Star Creek from the north",
+   "what": "Added avalanche risk in the upper basin and the burn and deadfall in the valley; tightened the talus item.",
+   "evidence": "SummitPost route text lists avalanche risk in the upper basin when snow is present and says later in summer the approach is brush, scree and steep talus; the trail runs about 2 miles up the east side then fades. Trip-report summaries describe the Silver Star Creek valley as burn zone with many fallen trees.",
+   "sources": [
+    "https://summitpost.org/silver-star-creek-silver-star-glacier/159208",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2004052400"
+   ],
+   "before": [
+    "Valley turns brushy and swampy once the snow melts out; best on continuous spring snow",
+    "Tread fades near 4,850 ft; cross the valley and climb open talus toward Burgundy Spire",
+    "Crevasses on the Silver Star Glacier approach",
+    "Loose alpine rock on the summit"
+   ],
+   "after": [
+    "Upper basin can slide when snow-loaded, the main spring danger on this approach",
+    "Tread fades near 4,850 ft; cross the valley and climb open talus toward Burgundy Spire",
+    "Burned valley floor with fallen trees, brushy and swampy once the snow melts out",
+    "Steep loose talus and scree below the glacier in summer; best on continuous spring snow",
+    "Crevasses on the Silver Star Glacier approach",
+    "Loose alpine rock on the ridge and summit"
+   ],
+   "objHazAfter": [
+    "avalanche",
+    "crevasses",
+    "loose rock",
+    "route-finding",
+    "brush"
+   ]
+  },
+  {
+   "id": "wa_south_face_10",
+   "way": 2,
+   "wayName": "Thirtymile Trailhead and the Chewuch River trail toward Remmel Lake",
+   "what": "Replaced the vague very-long-approach item with the real distance (about 18 miles), the burn with falling snags and blowdown, and the Cathedral Creek crossing.",
+   "evidence": "The Chewuch trail listing gives about 37 miles round trip to the lakes and runs through burn from 2001, 2003 and 2006 fires with a warning about charred trees falling in wind; a trip account describes the trail vanishing in a burn scar with fallen trees past the Four Point Lake junction. Cathedral Creek is crossed on this trail; whether it is a ford or a log is not stated, so the item is worded loosely.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/chewuch",
+    "https://www.wta.org/go-hiking/hikes/cathedral-pass-loop"
+   ],
+   "before": [
+    "Very long approach: Chewuch River trail nearly to Remmel Lake, then a climb to the Cathedral Lakes basin",
+    "Loose rock and grainy granite in places; rockfall from parties above",
+    "Walk-off descent to the west whose crux is a no-fall step across a gap",
+    "No cell coverage and a multi-day walk; far from rescue",
+    "Afternoon thunderstorms; grizzly bear habitat"
+   ],
+   "after": [
+    "Roughly 18 miles one way up the Chewuch River trail and across to Cathedral Lakes",
+    "Burned stretches on the Chewuch trail: charred snags fall in wind and blowdown can bury the tread",
+    "Cathedral Creek and other river crossings can run high in early-season melt",
+    "Loose rock and grainy granite in places; rockfall from parties above",
+    "Walk-off descent to the west whose crux is a no-fall step across a gap",
+    "No cell coverage and a multi-day walk out; far from rescue",
+    "Afternoon thunderstorms; grizzly bear habitat"
+   ],
+   "objHazAfter": [
+    "remoteness",
+    "burn area",
+    "creek crossing",
+    "loose rock",
+    "exposed climbing",
+    "weather"
+   ]
+  },
+  {
+   "id": "wa_storm_king_southwest_scramble",
+   "way": 2,
+   "wayName": "Cascade Pass and the upper Stehekin valley",
+   "what": "Added Cascade Pass snow and falling ice and the flood-damaged valley walk; merged talus and ledge items; kept the Park Creek and basin items.",
+   "evidence": "NPS Cascade Pass page: steep snow may need an ice axe as late as July, falling ice audible from Johannesburg's hanging glaciers, 23 miles from the pass lot to High Bridge on a trail that replaces a flood-wrecked road. NPS Park Creek page: improved log crossing of Park Creek at Two Mile, valley road washed out in 1995, 2003 and 2006.",
+   "sources": [
+    "https://www.nps.gov/noca/planyourvisit/cascade-pass-trail.htm",
+    "https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm"
+   ],
+   "before": [
+    "Long approach over Cascade Pass and down the upper Stehekin valley before the Park Creek trail",
+    "Seasonal washouts and stream crossings on the Park Creek trail",
+    "Off-trail climbers' path up a burned ridge beside a washout, easy to miss at the cairn",
+    "Lingering snow on the basin traverse into early August",
+    "Very loose talus and scree slope below the summit gully, rockfall onto parties below",
+    "Exposed class 4 ledge traverse below the summit",
+    "Extreme remoteness, assume multi-day evacuation"
+   ],
+   "after": [
+    "Steep snow on the Cascade Pass slopes lasts into July; ice axe needed early",
+    "Ice falls from hanging glaciers on Johannesburg Mountain above the pass trail",
+    "Long walk down the flood-damaged upper Stehekin valley before the Park Creek trail",
+    "Seasonal washouts and a log crossing of Park Creek on the Park Creek trail",
+    "Off-trail climbers' path up a burned ridge beside a washout, easy to miss at the cairn",
+    "Lingering snow on the basin traverse into early August",
+    "Very loose talus slope below the summit gully, plus an exposed class 4 ledge near the top",
+    "Extreme remoteness, assume multi-day evacuation"
+   ],
+   "objHazAfter": [
+    "steep snow",
+    "rockfall",
+    "loose rock",
+    "exposed climbing",
+    "route-finding",
+    "remoteness"
+   ]
+  },
+  {
+   "id": "wa_swiss_peak_standard_route",
+   "way": 1,
+   "wayName": "The southern line: Bacon Creek Road, Porkbelly and Mystery Ridges, Jasper Pass and Crowder's northeast ridge to Pickell Pass",
+   "what": "Named the real hazards of the ridge sequence (Porkbelly schwack, Mystery Ridge cliffing out, snow aretes, Crowder descent); kept class 3 side, knife-edge, exit and remoteness.",
+   "evidence": "One detailed account of the same ridge sequence describes a brushy schwack up Porkbelly Ridge, cliffing out on Mystery Ridge and backtracking next morning, a snow arete on North Despair, a sketchy rappelled descent of Crowder NE ridge to a camp at Pickell Pass, then Swiss from the south. Only one party account found for this line; the other sources are for the Pickets in general.",
+   "sources": [
+    "https://stephabegg.com/trip-reports/washington/pickets/mystery-ridge-enchainment/",
+    "https://climberkyle.com/2025/07/03/baker-lake-to-ross-lake/"
+   ],
+   "before": [
+    "Long off-trail ridge sequence over Porkbelly, Mystery and Pioneer ridges and Crowder's northeast ridge with no tread",
+    "Steep, brushy, sometimes cliffy off-trail terrain",
+    "No independent descent; leaving the range means a long off-trail drainage exit",
+    "Class 3 south side above Pickell Pass, downclimbed on return",
+    "Exposed knife-edge summit ridge with a roughly 2,000 ft drop into Luna Cirque",
+    "Extreme remoteness, any injury means multi-day self-rescue"
+   ],
+   "after": [
+    "Steep brushy heather and bushwhacking on Porkbelly Ridge at the start of the ridge sequence",
+    "Cliff bands on Mystery Ridge can stop a party and force backtracking",
+    "Snow aretes and glacier or snowfield crossings along the crest between Despair and Crowder",
+    "Awkward descent of Crowder's northeast ridge to Pickell Pass, needing some rappelling",
+    "Class 3 south side above Pickell Pass, downclimbed on return",
+    "Exposed knife-edge summit ridge with a roughly 2,000 ft drop into Luna Cirque",
+    "No independent descent; leaving the range means a long off-trail drainage exit",
+    "Extreme remoteness, any injury means multi-day self-rescue"
+   ],
+   "objHazAfter": [
+    "route-finding",
+    "brush",
+    "exposed climbing",
+    "loose rock",
+    "steep snow",
+    "remoteness"
+   ]
+  },
+  {
+   "id": "wa_thunder_mountain_north_face",
+   "way": 0,
+   "wayName": "Surprise Creek past Surprise and Glacier lakes",
+   "what": "Added the Surprise Creek crossings and the steeper switchbacks specific to this trailhead, plus early-season snow; kept the face's own hazards.",
+   "evidence": "SummitPost compares the two ways to Trap Pass: Surprise Creek is about a mile shorter but gains roughly 800 ft more, all in trees on many switchbacks. A route description says Surprise Creek is crossed a couple of times, and a trip report describes a snow-covered log crossing judged dangerous. SummitPost also describes the faint climbers' path beyond the pass and advises an ice axe early season.",
+   "sources": [
+    "https://summitpost.org/se-slope/238714",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-02-06.1741625122"
+   ],
+   "before": [
+    "Rarely repeated 600 ft class 5 line, first climbed 1972; rock quality and protection unconfirmed",
+    "Loose or lichen-covered alpine granite likely on an infrequently climbed face",
+    "Unofficial, unmarked path south of Trap Pass to the lakes basin under the face",
+    "Remote setting with sparse modern beta"
+   ],
+   "after": [
+    "Surprise Creek is crossed on logs that can be wet or snow-covered early in the season",
+    "Long steep switchbacks from Surprise Lake to Trap Pass, about 800 ft more gain than the Tunnel Creek way",
+    "Unofficial path south of Trap Pass fades into slab and boulders and is easy to lose",
+    "Fragile meadows and lakes basin; stay on rock and bare ground",
+    "Snow lingers on the pass and basin early in the season; carry an axe",
+    "Rarely repeated 600 ft class 5 line, first climbed 1972; rock quality and protection unconfirmed",
+    "Loose or lichen-covered alpine granite likely on an infrequently climbed face"
+   ],
+   "objHazAfter": [
+    "creek crossing",
+    "route-finding",
+    "loose rock",
+    "snow",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_upper_north_ridge_w_great_gendarme",
+   "way": 1,
+   "wayName": "Mountaineer Creek and the Stuart Glacier from the north",
+   "what": "Added the faint approach path and moraine, and the Ice Cliff Glacier icefall; narrowed the crevasse item to the glaciers actually touched.",
+   "evidence": "Trip accounts: the Mountaineer Creek turnoff is a faint trail through trees and talus to a moraine and the ridge base near 6,600 ft; the Ice Cliff Glacier has shrunk and large pieces calved while climbers were near; the Sherpa Glacier can be crevassed and hazardous later in summer; no running water on the ridge. Crevasse detail for the Stuart Glacier itself was not stated, so that item is kept from the stored data only.",
+   "sources": [
+    "https://stephabegg.com/?p=8737",
+    "https://www.summitpost.org/route/155700/north-ridge.html"
+   ],
+   "before": [
+    "Stuart Glacier climbed to reach the notch; crevasse hazard on the glacier",
+    "Snow-filled gully to the ridge, usually climbed on fourth-class rock along its edge",
+    "Off-trail climbers' path from Mountaineer Creek into the basin below the Stuart and Sherpa glaciers",
+    "Knife-edge exposure on the ridge above the notch",
+    "Gendarme bypass gully is rockfall-prone on dirty rock and not recommended",
+    "Upper mountain is shaded and cold, icy on the crux pitches",
+    "No water on the ridge; bivy ledges are few and exposed"
+   ],
+   "after": [
+    "Faint climbers' path leaves the Stuart Lake trail after swampy ground, then loose talus and moraine to the ridge base",
+    "Ice Cliff Glacier beside the ridge calves large blocks of ice",
+    "Crevasse hazard on the glacier below the notch; the Sherpa Glacier worsens late in the season",
+    "Snow-filled gully to the ridge, usually climbed on fourth-class rock along its edge",
+    "Knife-edge exposure on the ridge above the notch",
+    "Gendarme bypass gully is rockfall-prone on dirty rock and not recommended",
+    "Upper mountain is shaded and cold, icy on the crux pitches",
+    "No water on the ridge; bivy ledges are few and exposed"
+   ],
+   "objHazAfter": [
+    "glacier travel",
+    "crevasses",
+    "icefall",
+    "rockfall",
+    "exposed climbing",
+    "route-finding"
+   ]
+  },
+  {
+   "id": "wa_windy_peak_trail",
+   "way": 1,
+   "wayName": "Windy Creek trail from Cathedral Driveway",
+   "what": "Dropped the unconfirmed overgrown-tread item; added the three creek crossings, steep sandy grades, 2006 burn and water window specific to Windy Creek.",
+   "evidence": "WTA Windy Creek page: 4.8 miles to the Windy Peak trail junction plus 0.3 to the summit, three creek crossings (log or rock hop), 2006 Tripod Fire burn with snags, creek usually flows through August, steep sandy start. No source found for overgrown tread on this trail.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/windy-creek"
+   ],
+   "before": [
+    "Trail reported overgrown in stretches from lack of use",
+    "Long gravel forest road driving far from any town, no cell coverage",
+    "Fully exposed, treeless ridge and summit in wind and lightning",
+    "Faint braided cross-country tread over talus for the final stretch to the true summit",
+    "Limited seasonal water on the upper trail",
+    "Standing fire-killed timber in wind"
+   ],
+   "after": [
+    "Three crossings of Windy Creek on logs or rock hops, trickier in early-season runoff",
+    "Steep sandy trail at the start and again on the final climb to the junction",
+    "Old burn with standing fire-killed snags that fall in wind, and little shade",
+    "Creek water lasts into August then dwindles; carry extra late in the season",
+    "Fully exposed, treeless ridge and summit in wind and lightning",
+    "Faint braided tread over talus for the final stretch to the true summit",
+    "Long gravel forest road far from town, no cell coverage"
+   ],
+   "objHazAfter": [
+    "creek crossing",
+    "burn area",
+    "weather",
+    "route-finding",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_ellinor_standard",
+   "way": 0,
+   "wayName": "Upper Trailhead on NFR 24, Trail #812 summer route",
+   "what": "Summer-trail list no longer carries the full chute avalanche and wet-slide items; one conditional snow-season item stays, plus rock/ice at the summit.",
+   "evidence": "The trail is snow-free and cut to the top in summer; the chute is the separate winter line (already way 2). Trail reports describe loose, shifting rock on the upper route, goats at the summit and ice near the summit block in late fall. Snow-season conditions are real on the same trail, so one conditional item remains.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/mount-ellinor",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-11-03.094303546083",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-05-25.0534374540"
+   ],
+   "before": [
+    "Southeast-facing snow chute is an avalanche funnel, sun-soaked and prone to wet slides by early-mid afternoon in spring",
+    "Chute-bordering rocks are extremely slick when wet or in fog",
+    "Losing the trail under snow leads onto steeper, looser ground",
+    "Very popular trail with kicked-loose rock from parties above",
+    "No water on the route; carry all you need",
+    "Aggressive, human-habituated mountain goats near the summit"
+   ],
+   "after": [
+    "Summit notch and upper switchbacks cross rock-strewn slopes; loose rock kicked down by parties above",
+    "Rocks near the notch and summit block are slick when wet or in fog; ice builds up there late in the year",
+    "Outside summer the trail is buried in snow; the chute that replaces it is avalanche terrain, so check the avalanche forecast",
+    "Losing the trail in snow or fog leads onto steeper, looser ground",
+    "No water on the upper route; carry all you need",
+    "Aggressive, salt-seeking mountain goats near the summit"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "slick wet rock",
+    "wildlife",
+    "snow season"
+   ]
+  },
+  {
+   "id": "wa_mount_ellinor_standard",
+   "way": 1,
+   "wayName": "Lower Trailhead, the long approach to the same trail",
+   "what": "Same as way 0: chute avalanche detail removed from the summer-trail list, one conditional snow-season item kept; wrong-trailhead item retained.",
+   "evidence": "Lower trailhead trail is the same tread above the 3,900 ft merge; snow appears from roughly 3,250 ft in winter, the chute is a distinct winter line. Lower trailhead needs no pass; road snow can force parking lower.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/mount-ellinor",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2024-12-10.222645862631"
+   ],
+   "before": [
+    "The 3,900 ft merge with the upper trail is where parties descend to the wrong trailhead",
+    "Southeast-facing snow chute above timberline is an avalanche funnel, prone to wet slides by early-mid afternoon in spring",
+    "Chute-bordering rocks are extremely slick when wet or in fog",
+    "Losing the trail under snow leads onto steeper, looser ground",
+    "No water on the upper route",
+    "Aggressive, human-habituated mountain goats near the summit"
+   ],
+   "after": [
+    "The 3,900 ft merge with the upper trail is where parties descend to the wrong trailhead",
+    "Summit notch and upper switchbacks cross rock-strewn slopes; loose rock kicked down by parties above",
+    "Rocks near the notch and summit block are slick when wet or in fog; ice builds up there late in the year",
+    "Outside summer the upper trail is buried in snow; the chute that replaces it is avalanche terrain, so check the avalanche forecast",
+    "No water on the route; carry all you need",
+    "Aggressive, salt-seeking mountain goats near the summit"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "slick wet rock",
+    "wildlife",
+    "snow season"
+   ]
+  },
+  {
+   "id": "wa_mount_hopper_standard",
+   "way": 0,
+   "wayName": "First Divide from the Duckabush and Marmot Lake",
+   "what": "Dropped the burn-scar and closure items from the Duckabush way; added brush on the Duckabush trail and the lost Hopper Way tread.",
+   "evidence": "The park lists the burn scars in the Staircase and North Fork Skokomish drainages, and its closed trail segment runs from the Staircase Rapids Loop to Home Sweet Home; the Duckabush trail is not named. Trip reports on the Duckabush trail describe intense brush and lost tread. I could not confirm how far the fire reached toward First Divide, so the burn item is left to the Staircase way.",
+   "sources": [
+    "https://home.nps.gov/olym/planyourvisit/fire-conditions-and-updates.htm",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-07-09.8992957200",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2003082104"
+   ],
+   "before": [
+    "Home Sweet Home Trail over First Divide closed since the 2025 Bear Gulch Fire, no reopening date",
+    "Long Duckabush valley approach, largely off-trail and unbridged on the Marmot Lake alternate",
+    "Burn-scar hazard trees and rockfall along the closed corridor",
+    "Many similar gullies and ribs below the summit rockwall; wrong lines wall up",
+    "Snow choking the summit gully well into summer; ice axe advisable",
+    "Loose talus and steep meadow slopes on the upper mountain",
+    "Rockfall onto anyone below in the gully system",
+    "Very long, remote walk-out far from help"
+   ],
+   "after": [
+    "Long Duckabush valley approach; trail is overgrown with brush and ferns in places, sometimes over head height",
+    "Largely off-trail, unbridged travel on the Marmot Lake alternate",
+    "Abandoned Hopper Way tread below First Divide is lost under brush; expect bushwhacking",
+    "Many similar gullies and ribs below the summit rockwall; wrong lines wall up",
+    "Snow choking the summit gully well into summer; ice axe advisable",
+    "Loose talus and steep meadow slopes on the upper mountain",
+    "Rockfall onto anyone below in the gully system",
+    "Very long, remote walk-out far from help"
+   ],
+   "objHazAfter": [
+    "brushy off-trail terrain",
+    "talus and scree",
+    "lingering early-season snowfields",
+    "route-finding",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_hopper_standard",
+   "way": 1,
+   "wayName": "Staircase and the North Fork Skokomish to First Divide",
+   "what": "Removed the dated closure line; kept the burn scar as a terrain fact and tagged burn area and fords.",
+   "evidence": "Park fire page confirms burn scars in the Staircase and North Fork Skokomish drainages (largest Olympic fire since 1951, 20,233 acres). The closure is a dated condition so it is not stored. Other items match the route description (Nine Stream ford, brush above Two Bear).",
+   "sources": [
+    "https://home.nps.gov/olym/planyourvisit/fire-conditions-and-updates.htm",
+    "https://www.summitpost.org/mount-hopper/153043"
+   ],
+   "before": [
+    "North Fork Skokomish Trail closed since the 2025 Bear Gulch Fire, no reopening date",
+    "Rockfall, treefall and landslide hazard in the burn scar along the Staircase corridor",
+    "Deep, swift ford of the river at Nine Stream Camp in high snowmelt or heavy rain",
+    "Brushy, steep trail between Two Bear Camp and First Divide; abandoned Hopper Way tread lost under brush",
+    "Many similar gullies and ribs below the summit rockwall; wrong lines wall up",
+    "Snow on the approach and in the summit gully into early summer",
+    "Loose talus and steep meadow slopes on the upper mountain",
+    "Very long, remote wilderness approach far from help"
+   ],
+   "after": [
+    "Burn scar from the 2025 Bear Gulch Fire along the Staircase corridor: standing dead trees, treefall, rockfall",
+    "Deep, swift ford of the river at Nine Stream Camp in high snowmelt or heavy rain",
+    "Brushy, steep trail between Two Bear Camp and First Divide; abandoned Hopper Way tread lost under brush",
+    "Many similar gullies and ribs below the summit rockwall; wrong lines wall up",
+    "Snow on the approach and in the summit gully into early summer",
+    "Loose talus and steep meadow slopes on the upper mountain",
+    "Very long, remote wilderness approach far from help"
+   ],
+   "objHazAfter": [
+    "burn area",
+    "creek fords",
+    "brushy off-trail terrain",
+    "route-finding",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_seattle_south",
+   "way": 0,
+   "wayName": "Low Divide and Seattle Meadows",
+   "what": "Removed the Seattle Creek brush item (that is a different line); added Skyline route-finding.",
+   "evidence": "The steep brushy bushwhack happens only when going straight up Seattle Creek, a separate line. The Low Divide / Seattle Meadows way crosses Seattle Creek by trail and climbs about 1,000 ft to the meadows, then scree and talus. Trip report notes careful route-finding on the Skyline route and a knee-deep ford of the North Fork.",
+   "sources": [
+    "https://trailcatjim.com/skyline-trail-loop-three-lakes-low-divide-mt-seattle/",
+    "https://climberkyle.com/2023/07/30/quinault-high-route/",
+    "https://mazamas.org/activity/286/"
+   ],
+   "before": [
+    "Unbridged river and creek fords on the North Fork Quinault approach that become dangerous after rain or in snowmelt",
+    "Multi-day backpack just to reach a base camp; emergency help far away and frequently impossible to contact",
+    "Steep, brushy bushwhacking where the Seattle Creek drainage steepens",
+    "Loose scree and talus on both flanks with rockfall onto parties below",
+    "Northeast aspect drops thousands of feet — stay off that side",
+    "Lingering snow into early summer"
+   ],
+   "after": [
+    "Unbridged river and creek fords on the North Fork Quinault approach that become dangerous after rain or in snowmelt",
+    "Skyline Ridge primitive route needs careful route-finding among cairns and rocky gorges",
+    "Multi-day backpack just to reach a base camp; emergency help far away and frequently impossible to contact",
+    "Steep, brushy bushwhacking where the Seattle Creek drainage steepens",
+    "Loose scree and talus on both flanks with rockfall onto parties below",
+    "Rotten rock on the east side of the first summit; northeast aspect drops thousands of feet",
+    "Lingering snow into early summer"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "route-finding",
+    "stream crossing",
+    "remote"
+   ]
+  },
+  {
+   "id": "wa_mount_seattle_south",
+   "way": 1,
+   "wayName": "Up the Elwha to Low Divide",
+   "what": "Removed the Seattle Creek brush item; the Elwha way goes by trail to Low Divide.",
+   "evidence": "The brushy bushwhack belongs only to the Seattle Creek Basin line; going up the Elwha to Low Divide stays on tread until the scramble. No source ties brush to this way.",
+   "sources": [
+    "https://climberkyle.com/2023/07/30/quinault-high-route/",
+    "https://mazamas.org/activity/286/"
+   ],
+   "before": [
+    "Elwha River trail is several days long; a road walk or bike ride is needed to reach the trailhead",
+    "Unbridged river and creek fords on the Elwha approach, dangerous after rain or in snowmelt",
+    "Wasps in the lower forest sections in late summer",
+    "Steep, brushy bushwhacking where the Seattle Creek drainage steepens",
+    "Loose scree and talus on both flanks with rockfall onto parties below; northeast aspect drops thousands of feet",
+    "Extreme remoteness; emergency help frequently impossible to contact"
+   ],
+   "after": [
+    "Elwha River trail is several days long; a road walk or bike ride is needed to reach the trailhead",
+    "Unbridged river and creek fords on the Elwha approach, dangerous after rain or in snowmelt",
+    "Wasps in the lower forest sections in late summer",
+    "Steep, brushy bushwhacking where the Seattle Creek drainage steepens",
+    "Loose scree and talus on both flanks with rockfall onto parties below",
+    "Northeast aspect drops thousands of feet; stay off that side",
+    "Extreme remoteness; emergency help frequently impossible to contact"
+   ],
+   "objHazAfter": [
+    "loose rock",
+    "stream crossing",
+    "remote",
+    "route-finding"
+   ]
+  }
+ ],
+ "kept": [
+  {
+   "id": "wa_booker_mountain_northeast_face",
+   "way": 1,
+   "wayName": "Park Creek trail from the Stehekin valley",
+   "what": "No change; sources are thin for Booker from the Stehekin side.",
+   "evidence": "Nothing found on Booker or Buckner from this side. NPS pages confirm the Park Creek trail starts from the old valley road via the shuttle at High Bridge, and the valley road and Park Creek trail have been storm-damaged, which supports the stored road and shuttle items. The icefall and red band items belong to the face and apply either way.",
+   "sources": [
+    "https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm",
+    "https://www.nps.gov/noca/planyourvisit/trail-conditions.htm"
+   ]
+  },
+  {
+   "id": "wa_boving_christensen",
+   "way": 1,
+   "wayName": "Snow Lakes and the lower Enchantments",
+   "what": "No change; list already fits the Snow Lakes approach.",
+   "evidence": "Pages confirm Snow Lakes is about ten miles with over 5,000 ft to Lake Viviane, then climbers' paths over boulders to the south face; the unmarked talus item holds. Little detail found beyond that.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/enchantments-area-review/prusik-peak-south-face",
+    "https://www.summitpost.org/prusik-peak/150823"
+   ]
+  },
+  {
+   "id": "wa_castle_peak_pasayten_the_drawbridge",
+   "way": 2,
+   "wayName": "Pacific Crest Trail north from Harts Pass",
+   "what": "No change; list already fits the PCT approach.",
+   "evidence": "Pages confirm Castle Pass sits on the PCT near the border and that the peak can be reached from the PCT on the west. No page describes the north-face glacier or the wall, so the climb items stay as stored. Sources are dry beyond that.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/castle-pass",
+    "https://www.summitpost.org/castle-peak/295595"
+   ]
+  },
+  {
+   "id": "wa_cloudy_peak_southwest_slopes",
+   "way": 2,
+   "wayName": "Railroad Creek from Holden Village",
+   "what": "Nothing; sources dry.",
+   "evidence": "Searches for the Railroad Creek trail from Holden to Lyman Lake returned nothing usable (only unrelated Montana/Trailforks pages). Current list already carries the ferry/shuttle logistics and the climb's own hazards; nothing invented.",
+   "sources": []
+  },
+  {
+   "id": "wa_golden_age",
+   "way": 0,
+   "wayName": "Up the gully to its own ledge",
+   "what": "Nothing; partly confirmed, remainder unconfirmable.",
+   "evidence": "Mountain Project area page confirms milepost 166 parking, a gully approach (hike until forced left, back into gully), about an hour to the ledge, sun nearly all day, and a fixed rope photographed in the gully. No page confirms rockfall or the easy-fifth step, but the stored list is consistent with this and nothing contradicts it.",
+   "sources": [
+    "https://www.mountainproject.com/area/106565701/mm-wall-supercave"
+   ]
+  },
+  {
+   "id": "wa_mount_torment_south_ridge",
+   "way": 1,
+   "wayName": "Torment Basin climbers' path",
+   "what": "No change; sources for this path are dry.",
+   "evidence": "The only description found says the climbers' path starts about 50 feet upstream of the Cascade River bridge, about a mile past the Eldorado trailhead, and is a steep hard climb that is mostly easy to follow into Torment Basin. Nothing found confirms brush or insects there, and nothing describes the ridge entry at 6,600 ft. Current list left as is.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/mount-torment-forbidden-peak-traverse"
+   ]
+  },
+  {
+   "id": "wa_north_ridge_2",
+   "way": 1,
+   "wayName": "From the east: Ross Lake water taxi to Little Beaver, then 16 miles up-valley to Whatcom Pass",
+   "what": "No list change; the Little Beaver closure is dated and kept out of hazards. See contradictions for its stored extent.",
+   "evidence": "Current list already covers the long valley, water-taxi dependence, and summit-side choss. Sources are dry on non-fire terrain hazards of the Little Beaver trail itself. NPS lists the closure of the trail from Little Beaver Camp to the Big Beaver junction as long-term, which is a dated condition.",
+   "sources": [
+    "https://www.nps.gov/noca/planyourvisit/fire-closures.htm",
+    "https://www.nps.gov/noca/learn/news/additional-area-trail-and-camp-closures.htm"
+   ]
+  },
+  {
+   "id": "wa_mount_ellinor_standard",
+   "way": 2,
+   "wayName": "The winter chute, direct from the timberline junction",
+   "what": "No change; chute items belong on the winter chute line.",
+   "evidence": "This is the chute itself: avalanche funnel, afternoon wet slides, exposed rocks and holes in the glissade, slick border rocks. Trip reports mention rocks and trees showing through the glissade chute, tree wells and unstable snow.",
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/mount-ellinor",
+    "https://www.mountaineers.org/activities/trip-reports/alpine-scramble-mount-ellinor-winter-3"
+   ]
+  },
+  {
+   "id": "wa_mount_maude_r1",
+   "way": 0,
+   "wayName": "Phelps Creek and Leroy Basin to the Seven Fingered Jack / Maude col",
+   "what": "No change; the snow items belong to the face, which both ways in reach.",
+   "evidence": "Face is 40-55 degree snow with possible hard ice at the top; large cornices threaten it well into summer. The col route drops across snow, ice and very loose class 3 to the face, so its list is right. Crevasse tag stays (glacier edge crossing).",
+   "sources": [
+    "https://summitpost.org/north-face/261518",
+    "https://mountaineers.org/activities/trip-reports/mount-maude-north-face-1"
+   ]
+  },
+  {
+   "id": "wa_mount_maude_r1",
+   "way": 1,
+   "wayName": "Entiat River and Ice Lakes from the east — the first-ascent line",
+   "what": "No change; snow and cornice items apply on the Ice Lakes line too.",
+   "evidence": "Ice Lakes line descends onto the Entiat Glacier and traverses under an icefall to the same face, so cornice, steep snow and rockfall are shared; crevasses are described as minimal but a rope is advised. The Entiat River trail through the 2015 burn and the log crossing are specific to this way.",
+   "sources": [
+    "https://summitpost.org/north-face/261518",
+    "https://americanalpineclub.org/publications/alpine-journal/north-america-united-states-washington-north-face-of-mount-maude/"
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "wa_cannon_mountain_south_slopes",
+   "issue": "Variant 1 (Stuart Lake trailhead, north side) says up the Mountaineer Creek valley then cross-country into the Cannon Creek basin.",
+   "finding": "Route pages describe the north approach as the old logging road from the Stuart/Colchuck trailhead, then cross-country to Coney Lake, then a snow-prone gully southwest of the lake onto the Druid Plateau east of the summit. Mountaineer Creek and a Cannon Creek basin are not part of it.",
+   "fix": {
+    "field": "way 1 notes",
+    "from": "up the Mountaineer Creek valley and then cross-country into the Cannon Creek basin",
+    "to": "up the old logging road, then cross-country to Coney Lake and up the gully on its southwest side to the Druid Plateau"
+   },
+   "sources": [
+    "https://www.summitpost.org/cannon-mountain-wa/151408",
+    "https://www.mountaineers.org/activities/routes-places/cannon-mountain-northslope-approach"
+   ]
+  },
+  {
+   "id": "wa_cathedral_peak_pasayten_se_buttress",
+   "issue": "Walk-in distance and gain differ between stored fields (about 18 miles in approach/overview, 19 miles and 5,550 ft in variant 0, 17 miles and 4,800 ft on the sibling Southwest Route).",
+   "finding": "Outside sources gave only a Hiking Project figure of about 18 miles one way for the Chewuch trail; no single authoritative figure for the Andrews Creek line was found, so not resolved.",
+   "fix": null,
+   "sources": [
+    "https://www.wta.org/go-outside/seasonal-hikes/go-hiking/hikes/chewuch"
+   ]
+  },
+  {
+   "id": "wa_earl_peak_southwest_ridge",
+   "issue": "Standup Creek variant says the trail leads to the southwest ridge.",
+   "finding": "A trip report using Standup Creek leaves the trail near 4,840 ft, climbs northeast to the pass southeast of the peak and descends the southeast ridge, with 4,240 ft gain. The variant's ridge name may be wrong or may describe a different line; not resolved.",
+   "fix": null,
+   "sources": [
+    "https://yellowleaf.org/scramble/g/r/2005-11-19-earl.html"
+   ]
+  },
+  {
+   "id": "wa_kololo_peaks_standard",
+   "issue": "Two published distances for the Sauk line disagree",
+   "finding": "One club listing gives 25 miles round trip and 6,150 ft gain, while the stored approach says 28-30 miles round trip. The 25-mile figure matches roughly 12.5 miles each way.",
+   "fix": {
+    "field": "approach",
+    "from": "roughly 28-30 miles",
+    "to": "roughly 25 miles round trip (listed)"
+   },
+   "sources": [
+    "https://www.mountaineers.org/activities/trip-reports/glacier-climb-kololo-peaks-white-chuck-glacier"
+   ]
+  },
+  {
+   "id": "wa_lake_mountain_pasayten_scramble",
+   "issue": "Slate Pass variant said to avoid the Eureka Creek ford",
+   "finding": "The Ferguson Lake trail drops to Eureka Creek, which still has to be crossed to reach the basin; it only avoids the Monument Creek-side ford at the trail's start. Also the Slate Pass line fords the Middle Fork Pasayten.",
+   "fix": {
+    "field": "ways[1].notes",
+    "from": "avoids the Eureka Creek ford",
+    "to": "avoids the lower Lost River approach but still crosses the Middle Fork and Eureka Creek"
+   },
+   "sources": [
+    "https://www.summitpost.org/mountain/151494",
+    "https://www.wta.org/go-hiking/hikes/ferguson-lake"
+   ]
+  },
+  {
+   "id": "wa_lichtenberg_mountain_west_face_west_rib",
+   "issue": "Grade stored as Class 4",
+   "finding": "The documented west-face ascent was roped, graded about II, 5.8, with 5.7 friction and an overhanging 5.8 move. The route page's own approach also names a 'Lichtenberg Pass' leg that no source supports; the party skirted the lake and climbed scree.",
+   "fix": {
+    "field": "grade",
+    "from": "Class 4",
+    "to": "5.8 (roped)"
+   },
+   "sources": [
+    "https://americanalpineclub.org/publications/alpine-journal/north-america-united-states-washington-lichtenberg-mountain-west-face/"
+   ]
+  },
+  {
+   "id": "wa_lichtenberg_mountain_se_route",
+   "issue": "Crest trail from Stevens Pass said to be only 'a few miles longer'",
+   "finding": "The crest trail from Stevens Pass to Lake Valhalla is about 6.5 miles each way versus roughly 3 from Smithbrook, so about 3.5 miles longer one way. Stored lake-bivy text says about 5.5.",
+   "fix": null,
+   "sources": [
+    "https://summitpost.org/mountain/431462"
+   ]
+  },
+  {
+   "id": "wa_monument_peak_pasayten_scramble",
+   "issue": "Way 1 (Slate Pass) carries the Monument Creek-side camp",
+   "finding": "The bivy entry on way 1 (Lake of the Woods and the Eureka Falls camp, Monument Creek trailhead) belongs to way 0; it is not on the Slate Pass line.",
+   "fix": {
+    "field": "ways[1].bivy",
+    "from": "Lake of the Woods and Eureka Falls camp",
+    "to": "move to way 0 (or a camp near Eureka Creek)"
+   },
+   "sources": [
+    "https://www.summitpost.org/mountain/151494"
+   ]
+  },
+  {
+   "id": "wa_mount_adams_mazama_glacier_headwall",
+   "issue": "Grade Class 3 and the Sunrise Camp elevation",
+   "finding": "The headwall variant is rated II with slopes to about 60 degrees, not a Class 3 scramble. Sunrise Camp is given as about 8,600 ft by one source versus 8,300 ft stored.",
+   "fix": {
+    "field": "grade",
+    "from": "Class 3",
+    "to": "Grade II, snow/ice to about 60 degrees"
+   },
+   "sources": [
+    "https://www.summitpost.org/mount-adams/150198",
+    "https://www.mountaineers.org/activities/routes-places/mount-adams-mazama-glacier"
+   ]
+  },
+  {
+   "id": "wa_mount_adams_mount_adams_circumnavigation",
+   "issue": "Grade 'Easy 5th WI1 PG13' and distance",
+   "finding": "This is a glacier and moraine hike, not a 5th-class ice route, and published lengths disagree (33 mi / 8,000 ft vs 38 mi / 6,800 ft). The Gap is 5-7 miles depending on source.",
+   "fix": {
+    "field": "grade",
+    "from": "Easy 5th WI1 PG13",
+    "to": "glacier travel, trailless; about 33-38 miles"
+   },
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/mount-adams-round-the-mountain"
+   ]
+  },
+  {
+   "id": "wa_mount_angeles_standard",
+   "issue": "Heather Park trail does not join the climbers' path directly",
+   "finding": "The Heather Park trail meets the Klahhane Ridge trail at Victor Pass; the climbers' path is reached from the ridge, adding about 5 miles and 2,500 ft out and back.",
+   "fix": null,
+   "sources": [
+    "https://www.nps.gov/olym/planyourvisit/heather-park-trail.htm"
+   ]
+  },
+  {
+   "id": "wa_mount_spickard_southwest",
+   "issue": "Silver Lake is used for two different camps and cols",
+   "finding": "Silver Lake lies north of Spickard below the Silver (north) glacier, reached from Ross Lake. The Depot Creek camp is Ouzel Lake on the south side; the southwest glacier route starts there. The stored way 1 note says the camp's natural line reaches the 7,380 ft col, which belongs to the north side, and the standard text calls the south-side lake 'Ouzel (Silver)'.",
+   "fix": {
+    "field": "approach_variants[1].notes / approach",
+    "from": "camp in the Silver Lake basin treated as a base for the southwest route",
+    "to": "Silver Lake camp is the base for the north (Silver) glacier route; the southwest glacier route starts from the Depot Creek / Ouzel Lake camp"
+   },
+   "sources": [
+    "https://www.summitpost.org/mount-spickard/153525"
+   ]
+  },
+  {
+   "id": "wa_mount_townsend_standard",
+   "issue": "Where the Little Quilcene trail meets the main trail",
+   "finding": "It meets the Mount Townsend Trail about two miles in, well below the summit, not on the last mile of an exposed ridge.",
+   "fix": {
+    "field": "approach_variants[1].notes",
+    "from": "follows an open, exposed ridge for the last mile to meet the main trail near the summit",
+    "to": "climbs steeply through Little River Summit and meets the main Mount Townsend Trail about two miles in, then continues up the north side of the peak"
+   },
+   "sources": [
+    "https://www.wta.org/go-hiking/hikes/little-quilcene-river",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2002091802"
+   ]
+  },
+  {
+   "id": "wa_mount_crowder_southwest_route",
+   "issue": "Dated closure in a stored hazard",
+   "finding": "The Baker Lake Road construction closure since mid-July 2026 is a one-season fact and should not stay in a permanent hazard list or notes.",
+   "fix": {
+    "field": "approach_variants[1].hazards / notes",
+    "from": "Baker Lake Road construction closure from Shannon Creek Bridge to the trailhead since mid-July 2026",
+    "to": "remove"
+   },
+   "sources": []
+  },
+  {
+   "id": "wa_mount_logan_r1",
+   "issue": "Unsure note about the pass crossing points at the wrong way index",
+   "finding": "The flag text refers to Easy Pass and Fisher Basin, which is way 0; way 1 is the Thunder Creek approach. Both lists were revised.",
+   "fix": null,
+   "sources": []
+  },
+  {
+   "id": "wa_north_ridge_3",
+   "issue": "Is the route 5.6 or 5.7 PG13?",
+   "finding": "Both numbers are right for different things. The ridge itself is rated 5.6 by the Mountaineers and has an unprotected 5.6 slab, with 5.7 variations (a roughly 50 ft lieback out of the notch); Beckey is quoted at 5.6-5.8. The '5.7 PG13' label belongs to the loose runout pitch on the south side that gains the notch, not the ridge. So row obj_haz 'runout climbing (5.7 PG13)' should name that pitch. The overall 5.7 grade is defensible; not a clear error.",
+   "fix": {
+    "field": "row_obj_haz[3]",
+    "from": "runout climbing (\"5.7 PG13\")",
+    "to": "runout 5.7 PG13 notch pitch on the south approach"
+   },
+   "sources": [
+    "https://www.mountainproject.com/route/114788795/north-ridge",
+    "https://mountaineers.org/activities/routes-places/cutthroat-peak-north-ridge"
+   ]
+  },
+  {
+   "id": "wa_point_success_south_side",
+   "issue": "Is there a low-5th-class rock band on the headwall?",
+   "finding": "Yes. Two sources call the final rock band below Point Success low class 5 (about 15 ft of 5.4). Parties avoid it with an exposed traverse left across the Tahoma headwall under falling debris. The row hazards are right; the overview and descent texts implying no technical rock are wrong, and way 0's hazards omitted the band.",
+   "fix": {
+    "field": "overview / descent_text",
+    "from": "snow and ice with no technical rock",
+    "to": "steep snow and ice, plus a final low fifth-class (about 5.4) rock band below Point Success that is climbed or bypassed by a traverse left across the headwall"
+   },
+   "sources": [
+    "https://summitpost.org/success-cleaver/467582",
+    "https://www.mountaineers.org/activities/routes-places/mount-rainier-success-cleaver"
+   ]
+  },
+  {
+   "id": "wa_north_ridge_2",
+   "issue": "Extent of the Little Beaver closure",
+   "finding": "NPS lists the Little Beaver Trail from Little Beaver Camp to the junction with the Big Beaver Trail, plus Whatcom Camp, as a long-term closure with no end date and no named fire on the page (updated Oct 6, 2026). Earlier 2025 notices tied closures to the Luna and Big Beaver fires. The stored note that the closure covers Ross Lake to Whatcom Pass overstates it (the stretch above the Big Beaver junction is not listed), but the trail is closed below that, so the east approach is blocked until it lifts.",
+   "fix": {
+    "field": "bivy permit note (way 1)",
+    "from": "Both closed under the 2026 Luna Fire closure, which covers Little Beaver from Ross Lake to Whatcom Pass.",
+    "to": "Little Beaver Trail from Little Beaver Camp to the Big Beaver Trail junction and Whatcom Camp are under a long-term NPS fire closure; check the park's closure page before planning this way in."
+   },
+   "sources": [
+    "https://www.nps.gov/noca/planyourvisit/fire-closures.htm",
+    "https://www.nps.gov/noca/learn/news/additional-area-trail-and-camp-closures.htm"
+   ]
+  },
+  {
+   "id": "wa_windy_peak_trail",
+   "issue": "Standard row says 11 miles one-way; the Windy Creek way in says about 5 miles to the junction.",
+   "finding": "Both can be true but 11 is not the summit distance. The Forest Service lists Trail 342 as 11.5 miles TOTAL, running past the summit on to the Boundary Trail at Horseshoe Basin; WTA's 11.0 appears to repeat that full-trail figure. A GPS trail listing gives 7.2 miles one way (about 2,743 ft gain) and the trail climbs 2.5 mi to the wilderness boundary, so Long Swamp to the summit is about 7 miles one way (roughly 14 round trip, as one older trip report states). Windy Creek is 4.8 miles to the Windy Peak trail junction plus 0.3 mile to the summit, about 5.1 one way, so the stored 'about five miles to the junction' is right.",
+   "fix": {
+    "field": "row_hazards[0] (long trail mileage)",
+    "from": "long trail mileage (11 mi one-way via the standard route)",
+    "to": "long trail mileage (about 7 mi one-way via the standard route from Long Swamp; the trail itself runs 11.5 mi on to Horseshoe Basin)"
+   },
+   "sources": [
+    "https://www.fs.usda.gov/r06/colville/recreation/trails/windy-peak-342",
+    "https://www.gaiagps.com/hike/249641/windy-peak/",
+    "https://www.wta.org/go-hiking/hikes/windy-creek"
+   ]
+  },
+  {
+   "id": "wa_mount_hopper_standard",
+   "issue": "Stored text says the Home Sweet Home Trail over First Divide is closed since the fire.",
+   "finding": "The park's fire page lists a closed North Fork Skokomish segment from the Staircase Rapids Loop to Home Sweet Home and lists First Divide only as a closed campsite; it does not list the Home Sweet Home trail or the Duckabush trail as closed. Status may have changed since; unverified.",
+   "fix": null,
+   "sources": [
+    "https://home.nps.gov/olym/planyourvisit/fire-conditions-and-updates.htm"
+   ]
+  }
+ ]
+}

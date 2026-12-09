@@ -450,9 +450,12 @@ try {
       if (!el) return false; el.click(); return true;
     }, t);
 
-    if (!(await mateClick("Partners"))) dead("the mate could not open the Partners tab");
+    // Partners left the bar on 2026-12-02: the finder is the Crews tab's Find view.
+    if (!(await mateClick("Crews"))) dead("the mate could not open the Crews tab");
     await settledText(mp);
-    if (!(await mateClick("Join a crew"))) dead("no 'Join a crew' control on Partners");
+    if (!(await mateClick("Find"))) dead("no Find view on the Crews tab");
+    await settledText(mp);
+    if (!(await mateClick("Join a crew"))) dead("no 'Join a crew' control on Crews › Find");
     await settledText(mp);
     // "My Objectives" is the default mode and filters to the VIEWER's objectives; the mate has
     // none on this route, so a crew correctly absent there would read as a defect. Ask "Any Crew".
