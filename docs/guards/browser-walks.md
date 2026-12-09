@@ -388,12 +388,31 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and no walk rendered them. On the durable CI account this walk asserts what that account
     really shows (read from run 47027361254 before any assertion was written): it is not told
     "No friends yet", "See all friends (N)" agrees with the rows listed under it, and the Year in
-    Climbing banner is on the Activity tab. **Two sections are still rendered by no walk**, and
-    the walk only logs them as "observed, not asserted": "PEOPLE YOU'VE CLIMBED WITH" lists past
-    partners who are *not yet friends*, and the account's only partner is its friend, so it needs
-    a third account; "FRIENDS' RECENT ACTIVITY" needs a friend's logged climb, and the mate has
-    none. Both need new fixture data, not a new assertion. Locally the per-run accounts may have
-    no logged climb, in which case the banner assertion is the one to look at first.
+    Climbing banner is on the Activity tab. Two sections were on no account's screen then:
+    "PEOPLE YOU'VE CLIMBED WITH" lists past partners who are *not yet friends*, and the
+    account's only partner was its friend; "FRIENDS' RECENT ACTIVITY" needs a friend's logged
+    climb, and the mate had none.
+  - **Both fixtures now supply those two sections, and the walk asserts them** (2026-12-09, owner:
+    "do the test data"): each heading, and the count on the line after it ("1 to add",
+    "1 update").
+    - *The friend's climb.* The mate logs one climb on the fixture route. In CI the durable fixture
+      ensures it on the mate's own sign-in, only when missing.
+    - *The past partner.* The owner's log names a third climber as its partner. That climber is a
+      profile and nothing else, `@climbmatch-ci-partner`: made once, locally, by
+      `scripts/oneoff/create-ci-test-accounts.mjs --partner-only`. It never signs in, so CI holds
+      no secret for it; the durable fixture finds it by username and adds it to the owner's log on
+      the owner's sign-in. If the profile is missing the fixture SAYS so and carries on, and the
+      walk's own assertion fails naming it.
+    - **The mate's log is dated July and shared with "friends", and both halves matter.** 0368
+      tells a climber, anonymously, when anybody logs a route on their objectives within the last
+      30 to 90 days; this is a real route, so a test log dated today would ring real climbers'
+      bells on every fresh database. And "public" would put it on the route page. Do not "tidy"
+      either.
+    - `--partner-only` exists because the script's profile write sets location "CI" on every
+      account it touches, and the two original accounts have since been given an onboarded
+      climber's profile by the durable fixture. Re-running the whole script would undo that.
+    - Every walk that signs in as these accounts (`check:outage`, `check:axe`, message delivery)
+      now sees a Home and a Friends screen with a friend's climb on them.
   - **Groups has a floor of 300 and must say `YOUR GROUPS · N`** (2026-12-03). The default 400
     was met by content the account does not own: the "RECOMMENDED FOR YOU" example groups, and
     the group of the outage job running beside it on the same durable account. When the example
