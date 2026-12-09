@@ -128,7 +128,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 | `lib/Help.jsx` | `Help` (its `topic` prop opens one section) |
 | `lib/db.js` | `useLeaderboard`, `useTopClimbs`, `useRankBreakdown` |
 | `ClimbMatchCore.jsx` | `HELP_FEATS` (the Ranks section holds the scoring text), `tickTypesFor`, `NONCOMPLETION_TICKS`, `lbRowName` |
-| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0568 (points count backed climbs only; no backed set; Logged and Total sends gone) |
+| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0568 (points count backed climbs only; no backed set; Logged and Total sends gone), 0596 (a route, day or summit with both open and private logs is counted once on the breakdown sheet) |
 | `lib/db-partners.js` | `usePartnerRowsByIds` (the partner columns the row's match % scores) |
 
 ## 4. Data
@@ -149,9 +149,8 @@ Hand-run probes: `scripts/oneoff/probe-ranks-anti-padding.sql`, `probe-ranks-ant
 `scripts/oneoff/probe-ranks-0568.mjs` (replays the migrations offline; a partner-confirmed, a GPS, a photo-only and a
 self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 20/20);
 `scripts/oneoff/probe-ranks-live-0568.mjs` (LIVE, a throwaway signed-in account through the API: no self-logged or photo-only
-log scores, for every climber the overall board returns to a fresh account; and for those whose logs that account can read
-consistently, Send points, Onsight points and Days equal their `rank_breakdown` — a hidden log's route and day keys are salted
-per call, so a climber who mixes visible and hidden logs would count one route or day twice and is skipped for the sums, and counted);
+log scores, and Send points, Onsight points and Days equal their `rank_breakdown`, for every climber the overall board returns
+to a fresh account, those who keep some logs private included (since 0596 a mixed route or day is one key));
 `scripts/oneoff/probe-ranks-live-ui-0568.mjs` (LIVE site in Chrome, signed in: no Backed switch, no Logged or Total sends,
 opens on Days, rows print a match %, and the #1 Send points sheet scores only partner/GPS lines that ADD UP to the row's
 number — the sheet's printed Total is the row's number copied, so it is not what is compared; no axe, since the production
@@ -178,13 +177,14 @@ CSP refuses an injected script);
 - The per-board VALUE mapping (`scored`'s CASE against each `B[...].val`) is not compared, only the board ids;
   the browser probes and the live 8 = 8 check cover the values.
 - Grade conversions between systems are approximate by nature (theCrag and 8a.nu publish their own tables).
-- **"How N points add up" over-counts for a climber who keeps SOME logs private** (found by the 2026-12-09 probe review;
-  there since 0427). A log the viewer may not read comes back with its route and day keys salted once per call, so it never
-  groups with a visible log of the same route or day: a route logged both openly and privately is listed twice (its own
-  line, and inside "N more climbs they keep private"), and Days shows one date twice. The board's NUMBER is right (it is
-  computed from real ids in `leaderboard()`); only the sheet's lines add up to more than its Total. Fixing it means the
-  server deciding which log counts before masking, which tells a viewer a little about a private log: an owner call.
-  `probe-ranks-live-ui-0568.mjs` skips the sum for such a sheet and says so.
+- **FIXED in 0596 — "How N points add up" over-counted for a climber who keeps SOME logs private** (found by the
+  2026-12-09 probe review; there since `rank_breakdown` shipped in 0357, which salted hidden route and day keys per call). A hidden log's route and day keys are salted once per call, so it never
+  grouped with a visible log of the same route or day: a route logged both openly and privately was listed twice (its own
+  line, and inside "N more climbs they keep private"), Days showed one date twice, and Sends 1yr / Classics counted it twice.
+  The board's NUMBER was always right. Since 0596 (owner, 2026-12-09: "count it once, inside the private line") every log of
+  a mixed route, day or summit shares one salted key, and a mixed route's Send points sit on its private logs at the route's
+  best (its open logs score 0 on the sheet), so the lines add up exactly. A viewer can at most infer "they also logged this
+  privately". `probe-ranks-0568.mjs` section 9 reproduces it (181 against the board's 138 without 0596) and holds it.
 - A Peaks count is per summit AREA; two faces of one peak filed as two areas count twice. **Measured 2026-12-02, and left
   alone by the owner:** no mechanical rule tells the two apart from real separate summits — coordinates within 200 m merge
   distinct towers (454 pairs; East and West Partner Peak share one point), the nearest peak-typed ancestor merges real
