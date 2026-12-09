@@ -187,6 +187,8 @@
 -- user_reports (user_reports_reporter_fkey): FOREIGN KEY (reporter) REFERENCES auth.users(id) ON DELETE SET NULL
 -- user_reports (user_reports_reviewed_by_fkey): FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- verification_records (verification_records_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- vouch_marks (vouch_marks_from_id_fkey): FOREIGN KEY (from_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- vouch_marks (vouch_marks_to_id_fkey): FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- vouches (vouches_from_id_fkey): FOREIGN KEY (from_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- vouches (vouches_log_id_fkey): FOREIGN KEY (log_id) REFERENCES climb_logs(id) ON DELETE SET NULL
 -- vouches (vouches_to_id_fkey): FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -2462,9 +2464,12 @@ CREATE POLICY "view own verification" ON public.verification_records AS PERMISSI
 CREATE TABLE public.vouch_marks (
   from_id uuid NOT NULL,
   to_id uuid NOT NULL,
+  vouch_id uuid NOT NULL,
   hidden_at timestamp with time zone,
   moderation text NOT NULL DEFAULT 'visible'::text,
-  CONSTRAINT vouch_marks_pkey PRIMARY KEY (from_id, to_id)
+  CONSTRAINT vouch_marks_pkey PRIMARY KEY (from_id, to_id),
+  CONSTRAINT vouch_marks_from_id_fkey FOREIGN KEY (from_id) REFERENCES profiles(id) ON DELETE CASCADE,
+  CONSTRAINT vouch_marks_to_id_fkey FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.vouch_marks ENABLE ROW LEVEL SECURITY;
 

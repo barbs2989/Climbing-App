@@ -41,10 +41,12 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
   const sub={fontSize:12,color:C.textSub,lineHeight:1.45,marginBottom:10};
   /* The climb the vouch rests on: the one tapped, else the one it already rests on, else the newest. Derived, not
      stored, because the list arrives after the sheet opens. */
-  /* Editing a vouch that still rests on its climb: if the shared list comes back empty (it does for more than one reason),
-     the climb it rests on is still its climb, and "the climb is gone" would be untrue. Only needsClimb says that. */
+  /* Editing a vouch that still rests on its climb: that climb is ALWAYS in the list, first, whatever the shared list
+     holds. The list can miss it (its crew was disbanded, it is past the 50 the read returns, or the list came back
+     empty for another reason), and without it the pick fell to the newest climb, so saving a reworded vouch moved it
+     to a different climb; with an empty list the sheet said the climb was gone, which only needsClimb says. */
   const _own=initial&&initial.climb&&!initial.needsClimb?initial.climb:null;
-  const list=Array.isArray(climbs)?(climbs.length||!_own?climbs:[_own]):[];
+  const list=Array.isArray(climbs)?(_own&&!climbs.some(c=>climbKey(c)===climbKey(_own))?[_own].concat(climbs):climbs):[];
   const _cur=initial&&initial.climb?climbKey(initial.climb):"";
   const picked=list.find(c=>climbKey(c)===pickKey)||list.find(c=>climbKey(c)===_cur)||list[0]||null;
   const ready=Array.isArray(climbs);
@@ -74,7 +76,7 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
     {H("Climb you did together")}
     {!ready?<div role="status" style={{padding:"10px 2px",color:climbsError?C.amber:C.textMuted,fontSize:12.5,lineHeight:1.45}}>{climbsError&&!climbsLoading?"Couldn’t load the climbs you share. Check your connection, then close this and try again.":"Loading the climbs you share…"}</div>
     :list.length?<><div style={sub}>{list.length>1?"Pick the one this vouch rests on. It shows on the vouch.":"This shows on the vouch."}</div><div role="radiogroup" aria-label="Climb you did together" style={{maxHeight:216,overflowY:"auto",overscrollBehavior:"contain",border:"1px solid "+C.border,borderRadius:12,marginBottom:6}}>{list.slice(0,30).map((c,ix)=>{const on=picked===c;return <button key={climbKey(c)} role="radio" aria-checked={on} onClick={()=>setPickKey(climbKey(c))} style={{display:"flex",alignItems:"center",gap:10,width:"100%",minHeight:48,padding:"8px 12px",border:"none",borderTop:ix?"1px solid "+C.borderLight:"none",background:on?C.blueBg:"transparent",color:C.text,textAlign:"left",cursor:"pointer",boxSizing:"border-box"}}><span aria-hidden="true" style={{flexShrink:0,width:18,height:18,borderRadius:9,border:"2px solid "+(on?C.blue:C.field),background:on?C.blue:"transparent",boxSizing:"border-box"}}/><span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13.5,fontWeight:700,overflowWrap:"anywhere"}}>{c.place||"A climb you did together"}</span><span style={{display:"block",fontSize:11.5,color:on?C.text:C.textMuted,marginTop:1}}>{(c.kind==="trip"?"Crew trip":"You logged it with "+fn)+(c.date?" · "+shortDate(c.date):"")}</span></span></button>;})}</div></>
-    :<div style={{padding:"12px 12px",borderRadius:12,border:"1px solid "+C.amber,background:C.surface,marginBottom:6}}><div style={{fontSize:13,fontWeight:700,color:C.text,lineHeight:1.45,marginBottom:6}}>The climb this vouch rested on is gone, so it isn’t showing.</div><div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:logBtn?10:0}}>{"Log a climb with "+fn+" as a partner and it can rest on that. Your words and stars are kept."}</div>{logBtn}</div>}
+    :<div style={{padding:"12px 12px",borderRadius:12,border:"1px solid "+C.amber,background:C.surface,marginBottom:6}}><div style={{fontSize:13,fontWeight:700,color:C.text,lineHeight:1.45,marginBottom:6}}>The climb this vouch rested on no longer counts, so it isn’t showing.</div><div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:logBtn?10:0}}>{"Log a climb with "+fn+" as a partner and it can rest on that. Your words and stars are kept."}</div>{logBtn}</div>}
 
     {H("How were they?","22px 0 4px")}
     <div style={sub}>{tx("Tap a star to rate — tap it again to clear. Leave blank anything you didn’t see.")}</div>

@@ -137,14 +137,16 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
     and counting until its voucher picks another: their *Vouches you've given* page marks it *Not showing* and a
     notification says so (`_vouchFixNotifs`).
   - **The receiver** can *Hide from my profile* (off the profile and every count, the voucher is not told; listed
-    under *Hidden by you* with *Show on my profile*) and *Report* (kind `vouch`); other readers can Report.
+    under *Hidden by you* with *Show on my profile*) and *Report* (kind `vouch`); other readers can Report. The
+    voucher still finds their own hidden vouch on that profile, unmarked, so nothing there tells them.
     `setVouchHidden` writes it.
   - **Blocks and bans:** a block either way, a banned voucher, or a suspended one for the length of the suspension,
     silences the vouch on read, so it returns when that ends.
-  - **A crew trip has to have happened:** one the crew called off, or that a crewmate's revealed, undisputed report
-    says one of the two missed, backs no vouch.
-  - **Withdraw and re-post changes nothing:** what a withdrawn vouch carried (hidden by its receiver, held or removed
-    by the team) goes back on the next vouch between the same two (`vouch_marks`). A held or removed vouch is marked
+  - **A crew trip has to have happened:** one called off (by one of the two, or by two crewmates), or that a
+    crewmate's revealed, undisputed report says one of the two missed, backs no vouch.
+  - **Withdraw and re-post changes nothing:** the next vouch between the same two is the same vouch: it takes back
+    its id (so reports still point at it) and whatever it carried (hidden by its receiver, held or removed by the
+    team) (`vouch_marks`). *Remove everything they posted* removes a climber's vouches too. A held or removed vouch is marked
     on *Vouches you've given*, with *Appeal*.
   - **Who reads:** signed-in climbers only, through `vouches_about` / `vouches_given` (`useClimberVouches`,
     `useUserVouches`). The table itself is readable by a vouch's voucher and the team only, and not its `hidden_at`

@@ -68,7 +68,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 
 - **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0620, owner 2026-12-09).** Replays every migration into
   PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
-  who would try to break it: 52 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
+  who would try to break it: 56 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
   `check:guard-wiring`'s EXCLUDED with its trigger.
   - **What it proves:** signed out reads nothing; a vouch is refused with no climb, off a log that does not name the
     receiver, off someone else's log, off a trip that has not happened or they were not on, and when it says nothing;
@@ -87,6 +87,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Also from that review, each now asserted:** withdrawing a hidden or removed vouch and vouching again leaves it
     hidden or removed (`vouch_marks`); a crew trip the crew called off, or that a revealed and undisputed report says
     one of the two missed, backs no vouch (`vouch_trip_ok`); a held vouch is told to its voucher, who can appeal.
+  - **A second review of those fixes found the edges, each now asserted too:** the voucher could still work out a hide
+    from the RECEIVER's profile (their vouch missing there while their own list said nothing was wrong), so
+    `vouches_about` and the count hand a hidden vouch to its own voucher, unmarked; a re-posted vouch got a NEW id,
+    which shed pending reports and broke the team's action on the old one, so it now takes its old id back; one
+    crewmate's "called off" silenced the two who went, so calling off takes one of the two or two crewmates; and a
+    mark is deleted with either account.
   - **The bug it caught while being written:** the says-something test was `not (a or b or c)` with `b` comparing a
     key the vouch did not carry. That is `not (false or NULL)`, which is NULL, which a PL/pgSQL `IF` reads as "do not
     raise", so an empty vouch was written. Every term is now coalesced.

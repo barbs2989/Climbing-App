@@ -81,8 +81,10 @@ revoke all on function private.vouch_log_ok(uuid, uuid, uuid) from public, anon,
 
 -- Can this crew trip back a vouch between these two? Being on the roster (crew_trip_was_on) is not having climbed:
 -- the trip backs nothing when a crewmate's report says one of the two did not come (no-show, or cancelled; revealed
--- and not answered "I was there", the rule reliability_of_users counts by), or when the crew called it off and no
--- report puts either of them on it. Reports outlive the crew (0522), so this reads the same after a disband.
+-- and not answered "I was there", the rule reliability_of_users counts by), or when it was called off and no report
+-- puts either of them on it. CALLED OFF needs one of the two themselves to say so, or two crewmates: reports are
+-- optional, so a third member who bailed and filed "called off" alone must not silence the two who went and filed
+-- nothing. Reports outlive the crew (0522), so this reads the same after a disband.
 create or replace function private.vouch_trip_ok(p_crew uuid, p_day date, p_from uuid, p_to uuid)
 returns boolean
 language sql stable security definer
@@ -96,8 +98,10 @@ as $$
               and not exists (select 1 from public.crew_trip_replies y
                                where y.trip_crew = r.trip_crew and y.trip_date = r.trip_date and y.reporter_id = r.reporter_id
                                  and y.about_id = r.about_id and y.outcome = r.outcome and y.reply = 'was_there'))
-     and not (exists (select 1 from public.crew_trip_reports r
-                       where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id is null)
+     and not ((exists (select 1 from public.crew_trip_reports r
+                        where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id is null and r.reporter_id in (p_from, p_to))
+               or (select count(distinct r.reporter_id) from public.crew_trip_reports r
+                    where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id is null) >= 2)
               and not exists (select 1 from public.crew_trip_reports r
                                where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id in (p_from, p_to)
                                  and r.outcome in ('on_time', 'late')));
@@ -150,26 +154,31 @@ set search_path = public, pg_temp
 as $$
   select case when auth.uid() is null or profile_owner_blocked_me(p_user) then 0
               else (select count(distinct v.from_id)::integer from public.vouches v
-                     where v.to_id = p_user and v.from_id <> p_user and private.vouch_shown(v)) end;
+                     where v.to_id = p_user and v.from_id <> p_user
+                       -- ...and the caller's own vouch counts for THEM while it is hidden, as vouches_about lists it.
+                       and (private.vouch_shown(v) or (v.from_id = auth.uid() and private.vouch_live(v)))) end;
 $$;
 revoke all on function private.vouch_count(uuid) from public, anon;
 grant execute on function private.vouch_count(uuid) to authenticated;
 
--- A HIDE AND A TAKE-DOWN OUTLIVE THE ROW. The voucher may withdraw a vouch (0038's delete policy) and vouch again; a
--- fresh row would arrive un-hidden and un-moderated, so withdrawing and re-posting would undo the receiver's hide and
--- the team's take-down both. What was on the withdrawn row is kept here per pair and put back on the next vouch
--- between the same two. No client role reads or writes it. No foreign keys: it is written while a vouch is being
--- deleted, and it is skipped when either account is going (a cascade), so it never outlives a deleted account.
+-- A WITHDRAWN VOUCH THAT IS POSTED AGAIN IS THE SAME VOUCH. The voucher may withdraw a vouch (0038's delete policy) and
+-- vouch again; a fresh row would arrive un-hidden and un-moderated and under a NEW ID, so withdrawing and re-posting
+-- would undo the receiver's hide and the team's take-down, and leave every report filed against the old id pointing
+-- at nothing while the same words stood under the new one. So what the withdrawn row was is kept here per pair (its
+-- id, and whether it was hidden, held or removed) and the next vouch between the same two takes it back. No client
+-- role reads or writes it. A mark goes with either account (the cascades below), and none is written while an
+-- account is being deleted.
 create table if not exists public.vouch_marks (
-  from_id    uuid not null,
-  to_id      uuid not null,
+  from_id    uuid not null references public.profiles(id) on delete cascade,
+  to_id      uuid not null references public.profiles(id) on delete cascade,
+  vouch_id   uuid not null,
   hidden_at  timestamptz,
   moderation text not null default 'visible',
   primary key (from_id, to_id)
 );
 alter table public.vouch_marks enable row level security;
 revoke all on public.vouch_marks from public, anon, authenticated;
-comment on table public.vouch_marks is 'What a withdrawn vouch carried (hidden by its receiver, held or removed by the team), put back on the next vouch between the same two climbers (0620). RLS with no policy: definer functions only.';
+comment on table public.vouch_marks is 'What a withdrawn vouch was (its id; hidden by its receiver, held or removed by the team), taken back by the next vouch between the same two climbers (0620). RLS with no policy: definer functions only.';
 
 create or replace function public.vouch_keep_marks()
 returns trigger
@@ -177,12 +186,12 @@ language plpgsql security definer
 set search_path = public, pg_temp
 as $$
 begin
-  if (old.hidden_at is not null or old.moderation <> 'visible')
-     and exists (select 1 from public.profiles p where p.id = old.from_id)
+  -- Not while either account is being deleted: the vouch is going because they are.
+  if exists (select 1 from public.profiles p where p.id = old.from_id)
      and exists (select 1 from public.profiles p where p.id = old.to_id) then
-    insert into public.vouch_marks (from_id, to_id, hidden_at, moderation)
-    values (old.from_id, old.to_id, old.hidden_at, old.moderation)
-    on conflict (from_id, to_id) do update set hidden_at = excluded.hidden_at, moderation = excluded.moderation;
+    insert into public.vouch_marks (from_id, to_id, vouch_id, hidden_at, moderation)
+    values (old.from_id, old.to_id, old.id, old.hidden_at, old.moderation)
+    on conflict (from_id, to_id) do update set vouch_id = excluded.vouch_id, hidden_at = excluded.hidden_at, moderation = excluded.moderation;
   end if;
   return old;
 end $$;
@@ -205,9 +214,9 @@ begin
     new.created_at := now(); new.updated_at := null; new.hidden_at := null; new.moderation := 'visible';
     new.trip_route_id := null; new.trip_area_id := null;
     -- ...except what the last vouch between these two carried when it was withdrawn (vouch_marks).
-    select m.hidden_at, m.moderation into mark from public.vouch_marks m where m.from_id = new.from_id and m.to_id = new.to_id;
+    select m.vouch_id, m.hidden_at, m.moderation into mark from public.vouch_marks m where m.from_id = new.from_id and m.to_id = new.to_id;
     if found then
-      new.hidden_at := mark.hidden_at; new.moderation := mark.moderation;
+      new.id := mark.vouch_id; new.hidden_at := mark.hidden_at; new.moderation := mark.moderation;
       delete from public.vouch_marks m where m.from_id = new.from_id and m.to_id = new.to_id;
     end if;
     climb_changed := true; words_changed := true;
@@ -369,7 +378,7 @@ returns table(id uuid, from_id uuid, to_id uuid, reason text, created_at timesta
 language sql stable security definer
 set search_path = public, pg_temp
 as $$
-  select v.id, v.from_id, v.to_id, v.reason, v.created_at, v.updated_at, v.hidden_at is not null,
+  select v.id, v.from_id, v.to_id, v.reason, v.created_at, v.updated_at, v.hidden_at is not null and p_user = auth.uid(),
          coalesce(l.route_id, v.trip_route_id), v.trip_area_id, coalesce(r.name, a.name),
          date_trunc('month', coalesce(l.date_climbed, v.trip_date))::date
     from public.vouches v
@@ -378,13 +387,16 @@ as $$
     left join public.areas a on a.id = v.trip_area_id
    where auth.uid() is not null and v.to_id = p_user
      and private.vouch_live(v)
-     and (v.hidden_at is null or p_user = auth.uid())
+     -- A hidden vouch is still handed to the climber it is about (marked hidden) and to its own VOUCHER (not marked):
+     -- "the voucher is not told" has to hold on the receiver's profile too, where a vouch of theirs gone missing, with
+     -- their own list saying nothing is wrong, could only mean it was hidden.
+     and (v.hidden_at is null or p_user = auth.uid() or v.from_id = auth.uid())
      and not profile_owner_blocked_me(p_user)
    order by v.created_at desc
    limit 500;
 $$;
 comment on function public.vouches_about(uuid) is
-  'The vouches a climber received that rest on a climb and are not silenced by a block, a ban or a take-down (0620). Their own hidden ones are returned only to them, marked hidden. Signed-in only.';
+  'The vouches a climber received that rest on a climb and are not silenced by a block, a ban or a take-down (0620). One they hid is returned to them marked hidden, and to its own voucher unmarked, and to nobody else. Signed-in only.';
 revoke all on function public.vouches_about(uuid) from public, anon;
 grant execute on function public.vouches_about(uuid) to authenticated;
 
@@ -712,6 +724,81 @@ begin
   do update set message = excluded.message, created_at = now()
   returning id into v_id;
   return v_id;
+end;
+$function$;
+
+-- 0492's set_account_standing, restated with one line added: "remove everything they posted" takes the vouches they
+-- gave too. A ban or a live suspension already silences them; without this a trip-backed vouch came back, words and
+-- all, when a suspension that removed the climber's content lapsed.
+CREATE OR REPLACE FUNCTION public.set_account_standing(p_user uuid, p_status text, p_days integer DEFAULT NULL::integer, p_reason text DEFAULT NULL::text, p_remove_content boolean DEFAULT false, p_report uuid DEFAULT NULL::uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  uid  uuid := auth.uid();
+  v_until timestamptz;
+begin
+  if not is_admin(uid) then
+    raise exception 'only ClimbMatch Safety can change an account''s standing' using errcode = '42501';
+  end if;
+  if p_user is null or p_user = uid then
+    raise exception 'choose another climber';
+  end if;
+  if is_admin(p_user) then
+    raise exception 'an admin account cannot be suspended or banned from here';
+  end if;
+  if p_status not in ('active', 'suspended', 'banned') then
+    raise exception 'unknown status: %', p_status;
+  end if;
+  if p_status <> 'active' and (p_reason is null or length(btrim(p_reason)) = 0) then
+    raise exception 'give the reason the climber will be shown';
+  end if;
+  if p_status = 'suspended' then
+    if p_days is null or p_days < 1 or p_days > 365 then
+      raise exception 'a suspension lasts 1 to 365 days';
+    end if;
+    v_until := now() + make_interval(days => p_days);
+  end if;
+
+  insert into account_standing (user_id, status, until, reason, set_by, set_at)
+  values (p_user, p_status, v_until, coalesce(nullif(btrim(p_reason), ''), 'Reinstated'), uid, now())
+  on conflict (user_id) do update
+    set status = excluded.status, until = excluded.until, reason = excluded.reason,
+        set_by = excluded.set_by, set_at = excluded.set_at;
+
+  -- The auth half: a ban refuses sign-in and refresh; anything else lifts it.
+  update auth.users set banned_until = case when p_status = 'banned' then now() + interval '100 years' else null end
+   where id = p_user;
+
+  if p_remove_content and p_status <> 'active' then
+    perform set_config('app.moderation_bypass', 'on', true);
+    update messages       set moderation = 'removed' where sender_id  = p_user and moderation <> 'removed';
+    update crews_messages set moderation = 'removed' where user_id    = p_user and moderation <> 'removed';
+    update group_posts    set moderation = 'removed' where author     = p_user and moderation <> 'removed';
+    update group_events   set moderation = 'removed' where host       = p_user and moderation <> 'removed';
+    update comments       set moderation = 'removed' where user_id    = p_user and moderation <> 'removed';
+    update climb_logs     set moderation = 'removed' where user_id    = p_user and moderation <> 'removed';
+    update groups         set moderation = 'removed' where created_by = p_user and moderation <> 'removed';
+    update topos          set moderation = 'removed' where created_by = p_user and moderation <> 'removed';
+    update topo_lines     set moderation = 'removed' where created_by = p_user and moderation <> 'removed';
+    update user_lists     set moderation = 'removed' where user_id    = p_user and moderation <> 'removed';
+    update vouches        set moderation = 'removed' where from_id    = p_user and moderation <> 'removed';
+    perform set_config('app.moderation_bypass', '', true);
+    insert into moderation_actions (actor, action, target_kind, target_id, target_owner, report_id, note)
+    values (uid, 'remove_all', 'account', p_user::text, p_user, p_report, 'everything they posted');
+  end if;
+
+  insert into moderation_actions (actor, action, target_kind, target_id, target_owner, report_id, note)
+  values (uid, case p_status when 'banned' then 'ban' when 'suspended' then 'suspend' else 'reinstate' end,
+          'account', p_user::text, p_user, p_report,
+          coalesce(nullif(btrim(p_reason), ''), 'Reinstated') || case when p_days is not null and p_status = 'suspended' then ' (' || p_days || ' days)' else '' end);
+
+  if p_status <> 'active' then
+    update user_reports set status = 'actioned', reviewed_by = uid, reviewed_at = now()
+     where status in ('open', 'reviewing') and (reported_id = p_user::text or id = p_report);
+  end if;
 end;
 $function$;
 
