@@ -173,10 +173,10 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
  * @param {{ reports: Array<any>, seedTracks?: Array<any> | null, tracks: Array<{id:string,user_id:string,date:string,stats:{km:number,gainFt:number|null,secs:number|null,timed:boolean},gpx:any}>,
  *   profiles: Record<string, any>, tracksLoading: boolean, tracksFailed: boolean, reportsFailed: boolean,
  *   shown: string[], colorOf: (id: string) => string|null, onToggle: (id: string) => void,
- *   onOpenReport?: ((report: any) => void) | null, onLog?: (() => void) | null, onSeeAll?: (() => void) | null, atCap?: boolean,
+ *   onOpenReport?: ((report: any) => void) | null, reportsLoading?: boolean, onLog?: (() => void) | null, onSeeAll?: (() => void) | null, atCap?: boolean,
  *   routeName: string, crag?: boolean, loggedOnly?: boolean, tracksOnly?: boolean }} props
  */
-export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onSeeAll, atCap, routeName, crag, loggedOnly, tracksOnly }) {
+export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, reportsLoading, shown, colorOf, onToggle, onOpenReport, onLog, onSeeAll, atCap, routeName, crag, loggedOnly, tracksOnly }) {
   const [openKey, setOpenKey] = useState(null);
   const allRows = useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly });
   /* RECORDED TRACKS ONLY on the route page (owner, 2026-12-02: one tab per question, each field once): a recording
@@ -187,7 +187,7 @@ export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles
   const anyTrack = rows.some((r) => r.track || r.seedPts);
 
   /* RECORDED TRACKS only (Plan, since 2026-12-02): the rows are reports joined to their tracks, so a failed REPORTS read is said too, and the way to add one is the log form, offered here as TracksEmpty offers it (review of #4201). */
-  if (!rows.length && tracksOnly) return tracksLoading ? <LoadingRows C={C} label="Loading recorded tracks…"/> : <div style={{ fontSize: 12.5, color: (tracksFailed || reportsFailed) ? C.amber : C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{tracksFailed ? "Recorded tracks couldn’t load. Pull to refresh, or try again later." : reportsFailed ? "Trip reports couldn’t load, so recorded tracks may be missing. Pull to refresh, or try again later." : "No recorded tracks yet. Attach your GPS track when you log this climb."}{onLog && !tracksFailed && !reportsFailed ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}</div>;
+  if (!rows.length && tracksOnly) return (tracksLoading || reportsLoading) ? <LoadingRows C={C} label="Loading recorded tracks…"/> : <div style={{ fontSize: 12.5, color: (tracksFailed || reportsFailed) ? C.amber : C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{tracksFailed ? "Recorded tracks couldn’t load. Pull to refresh, or try again later." : reportsFailed ? "Trip reports couldn’t load, so recorded tracks may be missing. Pull to refresh, or try again later." : "No recorded tracks yet. Attach your GPS track when you log this climb."}{onLog && !tracksFailed && !reportsFailed ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}</div>;
   if (!rows.length) return <TracksEmpty reportsFailed={reportsFailed} tracksLoading={tracksLoading} tracksFailed={tracksFailed} loggedOnly={loggedOnly} onLog={onLog}/>;
   // The count is printed only when every row was read: at a read's limit (`atCap`) there are more than were counted.
   const what = tracksOnly ? "recorded tracks" : loggedOnly ? "logged climbs" : "tracks & trip reports";
