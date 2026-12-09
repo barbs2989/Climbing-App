@@ -41951,3 +41951,50 @@ nps.gov confirmed still blocked by this session's network allowlist, same as eve
 Next batch continues id-ascending from `wa_mount_steel_first_divide` (pass 9).
 
 SQL: `audits/sql/2026-12-03-batch-610.sql`
+
+## 2026-12-09 — Pass 9, Batch 611
+
+Eight routes across two peaks, id-ascending from `wa_mount_steel_standard` through
+`wa_mount_stuart_stuart_range_traverse`: Standard Scramble (Mount Steel); Direct North Ridge,
+Girth Pillar, Gorillas in the Mist, Ice Cliff Glacier, North Ridge (Complete), Stuart Glacier
+Couloir, Stuart Range Traverse (Mount Stuart).
+
+**One error reconfirmed, still outstanding on the live DB — re-SQL'd:**
+`wa_mount_stuart_direct_north_ridge`'s top-level `lat`/`lng` (47.81595, -122.37455) is still the
+same lowlands-near-North-Bend coordinate first flagged in batch 526 (2026-11-12, pass 8); the
+live table shows that proposed fix was never applied by a human. Re-submitted unchanged in
+`audits/sql/2026-12-09-batch-611.sql` (same target: the area's verified summit coordinate,
+47.475118, -120.903144), pre-flighted clean with `check:sql`.
+
+Independently reconfirmed clean via fresh WebSearch: Mountain Project's own figures for Girth
+Pillar (2,000 ft/606 m, 11 pitches, Grade V) and Stuart Glacier Couloir (1,700 ft/515 m, 6
+pitches, Grade IV) match this catalog's `length_m`/`pitches` almost exactly. Ice Cliff Glacier's
+`length_m` (610) also matches MP's 2,000 ft/606 m header — not a copy-paste artifact despite
+sharing a near-identical `gain_ft` with Girth Pillar (the two lines genuinely converge at the
+same false summit). `wa_mount_steel_standard`'s approach/descent prose (Duckabush Trailhead,
+Big Hump, Five Mile/Ten Mile/Duckabush Camp, the unmarked Marmot Lake climbers' route) is
+internally consistent with its own stated one-way distance ("over 21 miles" plus cross-country),
+`gain_ft` 6200, `dist_km` 80.47 round trip, and `high_point_ft` 6225.
+
+**Needs human verification, not SQL'd — sources conflict, unchanged from batch 526:**
+- `wa_mount_stuart_direct_north_ridge`'s FA year (stored 1963): a fresh WebSearch of the Alpine
+  Institute's route history states the direct variation was established "seven years later" than
+  Beckey & Marts' 1963 ascent — i.e. 1970 — which would also make it consistent with this
+  catalog's own `wa_mount_stuart_north_ridge` row (already crediting the toe-to-summit Gendarme
+  line to "Hargis & Ossiander, 1970"). Mountain Project's own listing is internally
+  self-contradictory on this date (prose says 7 years later, its FA field says 1963), so this
+  stays flagged rather than fixed on cross-route inference alone.
+- `wa_mount_stuart_girth_pillar`'s FA year (1983 per Mountain Project vs 1984 per an Alpine
+  Institute trip report) — still unsettled, no new source found this pass.
+
+Not independently checked this batch: `wa_mount_stuart_stuart_range_traverse`'s 40-pitch figure
+(plausible for a multi-peak ridge traverse, not cross-checked pitch by pitch). No coordinates on
+the other six rows (all null at the route level) looked implausible. WebFetch to
+mountainproject.com and alpineinstitute.com both still blocked by this session's network
+allowlist, same signature as every prior batch — WebSearch snippets were the only source
+available. The live in-scope count is unchanged.
+
+Next batch continues id-ascending from `wa_mount_stuart_stuart_range_traverse` (the next in-scope
+id after it is `wa_mount_stuart_west_ridge`).
+
+SQL: `audits/sql/2026-12-09-batch-611.sql`
