@@ -41998,3 +41998,50 @@ Next batch continues id-ascending from `wa_mount_stuart_stuart_range_traverse` (
 id after it is `wa_mount_stuart_west_ridge`).
 
 SQL: `audits/sql/2026-12-09-batch-611.sql`
+
+
+## 2026-12-09 — Pass 9, Batch 612
+
+Eight routes, id-ascending from `wa_mount_stuart_west_ridge` through `wa_mount_thomson_west_ridge`
+(Mount Stuart West Ridge; Mount Teneriffe Kamikaze Trail + Standard Route; Mount Terror North
+Face, East Ridge [id `southeast_face`], Stoddard Buttress, West Ridge; Mount Thomson West Ridge).
+
+**Two confirmed errors fixed, both re-submissions of earlier-proposed fixes found still
+outstanding on the live DB** (same pattern as batch 611's Stuart coordinate re-submission —
+the research held up, the UPDATE just never got pasted into the SQL Editor):
+- All four `wa_mount_terror_*` routes still store an identical `gain_ft` of 6000 against a
+  shared 8151 ft summit and 600 ft trailhead — impossible, as batch 154 (2026-08-27) already
+  showed. Re-submitted that batch's 7551 ft fix unchanged; now also corroborated by a fresh
+  WebSearch hit (a SummitPost West Ridge comment citing "18.2 miles round trip, 7600' total
+  gain" for this approach).
+- `wa_mount_terror_west_ridge`'s `grade`/`rock_grade` still store "5.6" against batch 527's
+  (2026-11-12) four-independent-source finding that this is the easiest way up Terror, closer
+  to Class 5.0. Re-submitted that fix unchanged.
+
+**One prior flag resolved (upgraded from "unverified" to "confirmed"):**
+`wa_mount_thomson_west_ridge`'s `fa` ("Fred Beckey, Helmy Beckey, Robert Craig & William Ford,
+1940") was previously left merely uncontradicted. A fresh WebSearch found SummitPost's own West
+Ridge page names this exact four-person roster directly, while the one conflicting source
+(OpenBeta/UKClimbing's Anderson/Beckey/Beckey/Crooks/Lind roster) is independently known to be
+Forbidden Peak's 1940 FA party — a different mountain, not a second account of this climb. No
+SQL needed; the stored value is now directly corroborated.
+
+**Still flagged, unresolved (3):** `wa_mount_terror_stoddard_buttress`'s FA (solo 1984 + a 1985
+variant) — fresh search again found no AAJ or primary source either way. Mount Terror's
+`north_face`/`southeast_face` `dist_km` (28.97/32.99, implying ~36–41 mi round trip under the
+app's documented `dist_km*2` convention) against several external estimates clustering at
+18–20 mi — not fixed, per CLAUDE.md's warning against bulk-normalizing this column's mixed
+conventions. `wa_mount_terror`'s 1932 FA naming three climbers (Degenhardt, Martin, Strandberg)
+vs. Wikipedia/NPS's two (Degenhardt, Strandberg) — fresh search again sided with the two-climber
+version but didn't surface the earlier batch's specific third-climber source, so left open.
+
+**Clean (3):** Mount Stuart's elevation/coordinates and West Ridge FA; both Teneriffe routes —
+all reconfirmed, unchanged from prior passes.
+
+WebFetch to mountainproject.com/summitpost.org/americanalpineclub.org again blocked by this
+session's network allowlist; WebSearch snippets were the only source available.
+
+Next batch continues id-ascending from `wa_mount_thomson_west_ridge` (next in-scope id:
+`wa_mount_triumph_northeast_ridge`).
+
+SQL: `audits/sql/2026-12-09-batch-612.sql`
