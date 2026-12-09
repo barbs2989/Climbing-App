@@ -48,11 +48,17 @@ function latestBody(name) {
     let m;
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
+      // A match inside a `--` comment line is prose about the function, not a definition of it.
+      const lineStart = src.lastIndexOf("\n", m.index) + 1;
+      if (/^\s*--/.test(src.slice(lineStart, m.index))) continue;
       // The body's OWN dollar-quote ($$ in older migrations, $function$ in later ones), read from its AS clause, so
-      // an old $$ definition never borrows the next function's $function$ body.
+      // an old $$ definition never borrows the next function's $function$ body -- and that AS must come before the
+      // next `create`, or the body found belongs to another statement.
       const as = /\bas\s+(\$[a-z_]*\$)/gi;
       as.lastIndex = m.index;
       const q = as.exec(src);
+      const nextCreate = src.slice(m.index + m[0].length).search(/\bcreate\s/i);
+      if (q && nextCreate >= 0 && q.index > m.index + m[0].length + nextCreate) dead(`${f}: public.${name}'s body is not dollar-quoted (the next AS belongs to another statement)`);
       const open = q ? q.index + q[0].length : -1;
       const close = open < 0 ? -1 : src.indexOf(q[1], open);
       if (close < 0) dead(`${f}: public.${name} has no dollar-quoted body`);
