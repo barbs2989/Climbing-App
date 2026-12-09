@@ -49,7 +49,11 @@ const PANEL = "lib/FireNearRoute.jsx";
 // populated on 1,021 routes and rendered on none). Measured: neutering the mount left
 // this guard green, because every other assertion is about the panel's own contents.
 const HOST = "RouteDetail.jsx";
-const FILES = [DATA, MAP, PANEL, HOST];
+// Since 2026-12-09 the feed readers and the rules live in the edge functions' shared folder, so
+// the send-push fire-scan runs the same code as the app; lib/fire.js keeps the hooks and
+// re-exports the rest. Every assertion about "lib/fire.js" reads the two as ONE text (below).
+const CORE = "supabase/functions/_shared/fireData.js";
+const FILES = [DATA, CORE, MAP, PANEL, HOST];
 
 let fails = 0;
 const fail = (msg) => { console.error("  FAIL  " + msg); fails++; };
@@ -74,6 +78,11 @@ for (const f of FILES) {
   if (raw[f].length < 500) fail(`${f} is only ${raw[f].length} bytes — that cannot be the real file`);
 }
 ok(`read ${FILES.length} fire source(s), ${Object.values(raw).reduce((n, s) => n + s.length, 0)} bytes`);
+// The data layer is two files; its assertions read them as one (hooks first, then the core).
+if (!/export \* from "\.\.\/supabase\/functions\/_shared\/fireData\.js"/.test(raw[DATA])) fail(`${DATA} no longer re-exports ${CORE} — the app and the push fire-scan would run different rules`);
+else ok(`${DATA} re-exports ${CORE}, so the app and the push fire-scan share one rule`);
+if (/from\s+["'](react|@tanstack\/react-query)["']/.test(raw[CORE])) fail(`${CORE} imports React — the edge function cannot load it`);
+raw[DATA] = raw[DATA] + "\n" + raw[CORE];
 
 // Blank comments and string/template CONTENTS in one stateful pass, offsets preserved,
 // so line numbers stay true and prose that merely mentions a pattern cannot trip a
@@ -542,6 +551,60 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
   else ok("ClimbMatch.jsx: the rows are filed under the Objectives switch");
   if (!/\.\.\._fireNotifs\b/.test(app)) fail(`ClimbMatch.jsx: _fireNotifs is never added to the notification list — the alerts are computed and shown nowhere`);
   else ok("ClimbMatch.jsx: _fireNotifs reaches the notification list");
+}
+
+console.log("\n--- the PHONE push runs the bell's own rule, reads each place once, and cannot break a deploy ---");
+// 0592 (2026-12-09): pg_cron calls push_fire_scan() hourly -> a signed { kind: "fire-scan" } call to send-push ->
+// runFireScan (supabase/functions/_shared/fireScan.js) -> push_fire_alert -> push_enqueue. Run here in Node with fakes.
+{
+  const SCAN = "supabase/functions/_shared/fireScan.js", MIG = "supabase/migrations/0592_push_fire_at_objectives.sql", FN = "supabase/functions/send-push/index.ts";
+  for (const f of [SCAN, MIG, FN]) if (!fs.existsSync(path.join(ROOT, f))) fail(`${f} is missing — the objective fire push has no ${f.endsWith(".sql") ? "schedule" : "code"}`);
+  const S = await import(pathToFileURL(path.join(ROOT, SCAN)).href);
+  const now = Date.parse("2026-08-10T18:00:00Z"), H = 3600e3;
+  // Two climbers; three objectives on ONE peak between them, one elsewhere; one with no coordinate.
+  const targets = [
+    { user_id: "u1", route_id: "a", route_name: "North Ridge", lat: 47.501, lng: -121.001 },
+    { user_id: "u1", route_id: "b", route_name: "West Face", lat: 47.502, lng: -121.002 },
+    { user_id: "u2", route_id: "a", route_name: "North Ridge", lat: 47.501, lng: -121.001 },
+    { user_id: "u2", route_id: "c", route_name: "Far Crag", lat: 44.0, lng: -110.0 },
+    { user_id: "u2", route_id: "d", route_name: "Nowhere", lat: null, lng: null },
+  ];
+  const reads = [], sent = [];
+  const fetchFires = async (lat) => { reads.push("fires@" + lat); if (lat < 45) throw new Error("feed down"); return { fires: [{ id: "F1", name: "Pine Fire", originMi: 3, acres: null, contained: null }] }; };
+  const fetchWx = async (lat) => { reads.push("wx@" + lat); return { zones: lat < 45 ? [] : [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "u" }] }; };
+  const send = async (u, id, m) => { sent.push({ u, id, m }); return true; };
+  const r = await S.runFireScan({ targets, fetchFires, fetchWx, send, now });
+  const peakReads = reads.filter(x => x.startsWith("fires@47.5")).length;
+  if (r.places !== 2 || peakReads !== 1) fail(`${SCAN}: runFireScan read ${r.places} places, the shared peak ${peakReads}x — expected 2 places and ONE read of a peak two climbers saved`);
+  else ok(`${SCAN}: one read per distinct place across every climber (2 places, the shared peak read once)`);
+  const byU = u => sent.filter(s => s.u === u).map(s => s.id.split("_")[0]).sort().join(",");
+  if (byU("u1") !== "fire,rfw" || byU("u2") !== "fire,rfw") fail(`${SCAN}: alerts sent u1=[${byU("u1")}] u2=[${byU("u2")}], expected a fire and a Red Flag Warning each (and nothing from the failed far read)`);
+  else ok(`${SCAN}: each climber gets the bell's alerts for their own objectives; a failed read sends nothing`);
+  if (r.failedReads !== 1) fail(`${SCAN}: failedReads=${r.failedReads}, expected 1 (the far place's fire feed)`);
+  const u1 = sent.find(s => s.u === "u1" && s.id.startsWith("rfw"));
+  if (!u1 || !/and 1 more of your objectives/.test(u1.m.body) || u1.m.url !== "?route=a") fail(`${SCAN}: the push for two objectives on one peak does not name the first and count the other, or does not open it (${u1 && JSON.stringify(u1.m)})`);
+  else ok(`${SCAN}: a push names the objective, counts the others on that spot, and opens the route`);
+  if (sent.some(s => /\b\d{1,2}:\d{2}\b|until |from (Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(s.m.body))) fail(`${SCAN}: a push states a TIME — the server does not know the climber's time zone or date setting`);
+  else ok(`${SCAN}: no push states a time the server cannot localise`);
+  // The rfw id must not follow the product URL (re-issued several times a day): a new URL, the same alert.
+  const z2 = await S.runFireScan({ targets: targets.slice(0, 1), fetchFires: async () => ({ fires: [] }), fetchWx: async () => ({ zones: [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "another-url" }] }), send: async (u, id) => { sent.push({ u, id, m: {} }); return true; }, now });
+  const rfwIds = new Set(sent.filter(s => s.u === "u1" && s.id.startsWith("rfw")).map(s => s.id));
+  if (z2.sent !== 1 || rfwIds.size !== 1) fail(`${SCAN}: a re-issued warning (new URL) made a NEW alert id — it would buzz the phone again on every update`);
+  else ok(`${SCAN}: a re-issued warning keeps its alert id, so it is pushed once`);
+  // The migration: safe on a database without the push tables, and unable to abort a deploy.
+  const mig = fs.readFileSync(path.join(ROOT, MIG), "utf8");
+  if (/create or replace function[^;]*language\s+sql/i.test(mig.replace(/--[^\n]*/g, ""))) fail(`${MIG}: a function is LANGUAGE SQL — its body is checked at creation and fails where the push tables do not exist yet`);
+  else ok(`${MIG}: every function is plpgsql, so the migration applies where the push tables are not live yet`);
+  if (!/push_fire_scan\(\)[\s\S]*?to_regclass\('public\.push_subscriptions'\) is null then return false/.test(mig)) fail(`${MIG}: push_fire_scan does not stop when the push tables are missing`);
+  // Scoped to EACH do-block: a handler in the next block must not vouch for this one (an injection proved it did).
+  const blocks = [...mig.matchAll(/\ndo \$\$([\s\S]*?)\n\$\$;/g)].map(m => m[1]);
+  const guarded = re => { const b = blocks.find(x => re.test(x)); return !!b && /exception when others then/.test(b); };
+  if (!guarded(/create extension if not exists pg_cron/) || !guarded(/cron\.schedule\(/)) fail(`${MIG}: creating pg_cron or the schedule can abort the migration — a refused extension would stop every later deploy`);
+  else ok(`${MIG}: pg_cron and the schedule cannot abort the migration`);
+  if (!/'\.fire-scan\.'/.test(mig) || !/kind === "fire-scan"/.test(fs.readFileSync(path.join(ROOT, FN), "utf8"))) fail(`the scan's signature kind does not match between ${MIG} and ${FN}`);
+  else ok("push_fire_scan signs kind 'fire-scan', and send-push checks that kind");
+  if (!/push_enqueue\(p_user, 'objectives'/.test(mig)) fail(`${MIG}: push_fire_alert does not go through push_enqueue under the objectives switch`);
+  else ok(`${MIG}: each alert goes through push_enqueue under the Objectives switch`);
 }
 
 console.log("");
