@@ -77,7 +77,7 @@ try {
   // cut off after 15 s, so a hung Chrome cannot hold the delete back. A leak fails the run.
   const within = (pr, ms) => { let t; return Promise.race([pr, new Promise((r) => { t = setTimeout(r, ms); })]).finally(() => clearTimeout(t)); };
   const [leaked] = await Promise.all([
-    fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]),
+    (() => { const slow = setTimeout(() => console.log("  ...  the fixture delete is taking over 60 s; still waiting (it must finish)"), 60000); return fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]).finally(() => clearTimeout(slow)); })(),
     browser ? within(browser.close().catch(() => {}), 15000) : null,
   ]);
   if (leaked && leaked.length) { fails++; console.log("  FAIL  cleanup left rows in production: " + leaked.join("; ") + " (run sweepOrphans)"); }

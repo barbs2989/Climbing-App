@@ -55,7 +55,7 @@ export interface DiscoverTabProps {
   openCrewCard: (crewId: DiscoverTabId) => void;
   mutuals: Record<string, ReadonlyArray<DiscoverTabPerson> | undefined>;
   /** Tell App which real climbers the partner cards show, so their mutual friends are asked for. */
-  askMutualsFor: (ids: string[]) => void;
+  askMutualsFor: (ids: string[], caller?: string) => void;
   myAreasQ: DiscoverTabQuery<ReadonlyArray<unknown>>;
   myProfileRowQ: DiscoverTabQuery<{ discoverable?: boolean | null }>;
   objDates: Record<string, unknown>;

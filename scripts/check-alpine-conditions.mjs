@@ -173,6 +173,10 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
   eq("...'little turf', 'not a turf route', 'turfless' are not turf; 'never free of frozen moss' IS",
     [tf("Bolted limestone; there is little turf."), tf("This is not a turf route."), tf("A turfless crag."), tf("The upper corner is never free of frozen moss.")],
     [false, false, false, true]);
+  // THIRD REVIEW (#4266): a mention is read with the words just before it, not stripped by one regex.
+  eq("...'free of turf', 'lacking turf', 'not much turf', 'hardly any turf' are not turf; 'a little frozen turf' and plain 'turf on the top pitch' ARE",
+    [tf("Bolted limestone, completely free of turf."), tf("Bolted line lacking turf."), tf("There is not much turf."), tf("Hardly any turf left."), tf("Mostly rock with a little frozen turf in the top groove."), tf("Thin ice and turf on the top pitch.")],
+    [false, false, false, false, true, true]);
 }
 /* SNOW-FREE FROM A DATE (owner, 2026-11-24): Forbidden West Ridge's couloir is a snow climb until it melts out,
    then parties take the Cat Scratch gullies. routes.snow_free_from (0532) makes the card read the route as dry from
@@ -300,9 +304,17 @@ eq("when the forecast's snow deadline is EARLIER than noon it still decides (23:
   // the NEXT morning -- not floored; a read missing only the warm midday hours is not "frozen all day" either.
   const twentyH = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: { up: 20, down: 0, fromCamp: true, floor: false } });
   const midGap = run(forecast((d, h) => ({ fl: h >= 11 && h < 16 ? null : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
-  eq("...a push that would not end the same day from 2 AM is NOT floored, nor is a day whose midday freezing level is missing; a floored push always ends that day",
-    [!!(twentyH.start && twentyH.start.frozenDay), !!(midGap.start && midGap.start.frozenDay), !!(winter.start && winter.start.returnAt < winter.start.at + 22 * 3600)],
-    [false, false, true]);
+  eq("...a push that would not end the same day from 2 AM is NOT floored, nor is a day whose midday freezing level is missing; the floored winter push is back the SAME evening, ~6:54 PM (2 AM + 10 h x 1.69)",
+    [!!(twentyH.start && twentyH.start.frozenDay), !!(midGap.start && midGap.start.frozenDay), winter.start && Math.round(clock(winter.start.returnAt) * 10) / 10],
+    [false, false, Math.round((A.LIMITS.preDawnFloor + 10 * (1 + A.LIMITS.descentShareOfPush)) * 10) / 10]);
+  // ...and on a forecast's LAST day, cut off before midnight, the same push is still floored (third review): the day ends
+  // at its start + 24 h, not at its last forecast hour.
+  {
+    const cut = forecast(() => ({ fl: 4000 })), days = A.localDays(cut), k = days.length - 1, last = days[k];
+    const short = Object.assign({}, last, { hours: last.hours.filter((i) => ((cut.hourly.time[i] - DAY0) / 3600) % 24 < 17) });
+    const r = A.dayFlags(cut, Object.assign([], days, { [k]: short }), k, { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+    eq("...a forecast's last day cut off at 5 PM still floors a push that fits the day", !!(r.start && r.start.frozenDay), true);
+  }
 }
 const nfPractice = run(forecast(() => ({ fl: 9000 })), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
 eq("no practice start after a night that never froze: no frozen window to be back in", nfPractice.start, null);
