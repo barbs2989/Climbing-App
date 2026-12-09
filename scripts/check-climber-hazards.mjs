@@ -49,7 +49,6 @@ fs.writeFileSync(entry, [
   /* RELATIVE to the entry, which sits in the repo root: esbuild does not resolve file:// URLs */
   `export * from "./lib/climberHazards.js";`,
   `export { buildConsensus } from "./ClimbMatchCore.jsx";`,
-  `export { statesHazard } from "./lib/routeKw.js";`,
 ].join("\n"));
 try {
   execFileSync(NPX, [...NPX_PRE, "esbuild", entry,
@@ -63,8 +62,7 @@ const mod = await import(fileHref(out) + "?t=" + Date.now());
 for (const name of ["climberFlaggedHazards", "isClimberFlagged", "isReportsHazardRow", "withoutRoadTags", "buildConsensus"]) {
   if (typeof mod[name] !== "function") dead(`${name} is not exported any more — ANCHOR LOST`);
 }
-const { climberFlaggedHazards, isClimberFlagged, isReportsHazardRow, withoutRoadTags, buildConsensus, statesHazard } = mod;
-if (typeof statesHazard !== "function") dead("lib/routeKw.js does not export statesHazard — ANCHOR LOST");
+const { climberFlaggedHazards, isClimberFlagged, isReportsHazardRow, withoutRoadTags, buildConsensus } = mod;
 
 const DAY = 864e5;
 const localDay = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
@@ -86,46 +84,21 @@ const tagged = [rep(day(3), "x", ["Cornice fall / large cornices"]), rep(day(5),
 const card = buildConsensus(tagged, () => ({ gone: 9, still: 0 }));
 check(card && card.hazards.length === 2 && !("clearedTags" in card), "the Overview card lists every recent hazard and has no 'reported cleared' list, whatever a vote lookup says");
 
-// ---- 2. which hazards are flagged ----
-console.log("2. climberFlaggedHazards — what the banner and the Safety line count");
-check(labels(fresh) === "Cornice", "a recent cornice report is flagged");
-check(labels([rep(day(400), "Saw a cornice.")]) === "(none)", "ONE report, over a year old: not flagged");
-check(labels([rep(day(400), "Cornice."), rep(day(500), "Cornice again.")]) === "Cornice", "TWO reports, however old: flagged");
-check(labels([rep(day(4), "Rockfall all morning.")]) === "(none)", "a hazard in the route's hazards list (official) is never flagged");
-check(labels([rep(day(4), "A cornice hangs over the gully.")], { id: "r1", hazards: [], objHaz: ["Cornice on the summit ridge"] }) === "(none)",
-  "...nor one the route lists as an OBJECTIVE hazard (Safety printed it and called it 'not in the route info')");
-check(labels([rep(day(4), "A cornice hangs over the gully.")], { id: "r1", hazards: [], objHaz: "Cornice on the summit ridge" }) === "(none)",
-  "...an objective hazard stored as one string, too");
-check(labels([rep(day(4), "A cornice hangs over the gully.")], { id: "r1", hazards: [], objHaz: ["No cornice danger after June"] }) === "Cornice",
-  "an objective hazard that NEGATES it does not count as stating it");
-check(labels([rep(day(2), "Avalanche debris and wind slab cracking below the col.")], { id: "r1", hazards: [], objHaz: ["Avalanche danger is usually low by July"] }) === "Avalanche",
-  "an objective hazard that PLAYS IT DOWN ('usually low') does not hide a fresh report of it (#4295 review)");
-check(labels([rep(day(4), "A huge cornice over the gully.")], { id: "r1", hazards: ["No cornices after July"] }) === "Cornice",
-  "...nor does a HAZARDS entry saying it is absent ('No cornices after July' — #4295 review)");
-check(labels([rep(day(2), "Avalanche debris and wind slab cracking below the col.")], { id: "r1", hazards: [], watchOut: "Avalanche danger is usually low by July" }) === "Avalanche",
-  "a WATCH-OUT sentence naming a hazard does not hide a fresh report of it ('danger is usually low' hid avalanche debris)");
-check(labels([rep(day(4), "No cornice this year.")]) === "(none)", "a NEGATED mention is not a report of the hazard");
-/* Entries that STATE the hazard although a softening word sits ELSEWHERE in them: the first version vetoed the whole
-   entry on any such word, and Safety printed the entry with "a hazard not in the route info" under it (audit of #4295,
-   each measured). Decided per occurrence of the hazard word, by its own clause. */
-const RF = [rep(day(2), "Rockfall all morning below the face."), rep(day(9), "More rockfall.")];
-for (const entry of ["Rockfall in the lower gully", "Rockfall, especially in the lower couloir", "Rockfall from parties above, usually in the afternoon", "Rockfall - do not linger below the face"]) {
-  check(labels(RF, { id: "r1", hazards: [entry] }) === "(none)", `the route's "${entry}" STATES rockfall, so a rockfall report is not 'not in the route info'`);
+// ---- 2. what is announced: every hazard reported RECENTLY (owner, 2026-12-09) ----
+console.log("2. climberFlaggedHazards — every hazard climbers reported recently, whatever the route text says");
+check(labels(fresh) === "Cornice", "a recent cornice report is announced");
+check(labels([rep(day(400), "Saw a cornice.")]) === "(none)", "ONE report, over a year old: not announced");
+check(labels([rep(day(400), "Cornice."), rep(day(500), "Cornice again.")]) === "(none)", "TWO reports, both old: not announced (it is a HAZARDS row, not a recent report)");
+check(labels([rep(day(4), "Rockfall all morning.")]) === "Rockfall", "a hazard the route already lists IS announced when reported recently (a fresh report says it is current)");
+/* The ROUTE'S OWN TEXT NEVER DECIDES what is announced. Deciding "not in the route info" from free-text entries failed
+   five ways in one day (a softening word anywhere, only after the word, a comma, an em dash, "melted out"...), each time
+   either hiding a fresh report or claiming something false. Every one of these route texts announces the same cornice. */
+for (const route of [{ id: "r1", hazards: ["No cornices after July"] }, { id: "r1", hazards: ["Cornice on the summit ridge"] }, { id: "r1", hazards: ["Cornices, usually gone by July"] },
+  { id: "r1", hazards: [], objHaz: ["Cornice melted out by July"] }, { id: "r1", hazards: [], watchOut: "Cornice danger is usually low by July" }, { id: "r1", hazards: "Rockfall — no bail options" }]) {
+  check(labels([rep(day(3), "A huge cornice over the gully.")], route) === "Cornice", `route text ${JSON.stringify(route.hazards && route.hazards.length ? route.hazards : (route.objHaz || route.watchOut))} does not change it: the cornice report is announced`);
 }
-check(labels([rep(day(2), "Loose rock everywhere on the ledges.")], { id: "r1", hazards: ["Loose rock; no bail options above P3"] }) === "(none)", "'Loose rock; no bail options' states loose rock (the 'no' is another clause)");
-check(labels([rep(day(2), "Crevasse fell in to the knee.")], { id: "r1", hazards: [], objHaz: ["Crevasses are not always visible"] }) === "(none)", "'Crevasses are not always visible' states crevasses");
-check(labels([rep(day(2), "Avalanche debris below the col.")], { id: "r1", hazards: ["Avalanche terrain; low-angle slopes above can still slide"] }) === "(none)", "'low-angle' is not 'low': the entry states avalanche");
-/* ...and the other side (review of #4344): an entry that PLAYS IT DOWN anywhere in the occurrence's clause — before
-   the word as well as after — does NOT state it, so a fresh report of that hazard SHOWS. Looking only after the word
-   let "Low avalanche danger" count as stating avalanche and hid the report. */
-const PLAYED_DOWN = [["Low avalanche danger after July", "Avalanche"], ["Minimal rockfall", "Rockfall"], ["Rare rockfall", "Rockfall"], ["Little rockfall", "Rockfall"],
-  ["Avalanches seldom occur after June", "Avalanche"], ["Cornices usually gone by July", "Cornice"], ["Rockfall is not common", "Rockfall"], ["Rockfall: low", "Rockfall"],
-  ["Avalanche risk minor", "Avalanche"], ["Avalanche danger is usually low by July", "Avalanche"], ["No cornices after July", "Cornice"]];
-for (const [entry, label] of PLAYED_DOWN) check(statesHazard(entry, label) === false, `"${entry}" does NOT state ${label} (a report of it shows, and it is never "✓ confirmed")`);
-const STATED = [["Rockfall in the lower gully", "Rockfall"], ["Loose rock; no bail options above P3", "Loose rock"], ["Rockfall from parties above, usually in the afternoon", "Rockfall"],
-  ["Rockfall - do not linger below the face", "Rockfall"], ["Crevasses are not always visible", "Crevasse"], ["Cornice on the summit ridge", "Cornice"]];
-for (const [entry, label] of STATED) check(statesHazard(entry, label) === true, `"${entry}" DOES state ${label}`);
-check(labels([]) === "(none)" && labels(null) === "(none)", "no reports, or no list at all: nothing flagged, no crash");
+check(labels([rep(day(4), "No cornice this year.")]) === "(none)", "a NEGATED mention is not a report of the hazard");
+check(labels([]) === "(none)" && labels(null) === "(none)", "no reports, or no list at all: nothing announced, no crash");
 const stripped = withoutRoadTags([{ date: day(1), condTags: ["Road: washout", "Cornice"] }, { date: day(1), condTags: ["Cornice"] }]);
 check(stripped[0].condTags.join() === "Cornice" && stripped[1].condTags.join() === "Cornice", "withoutRoadTags takes road tags off and leaves the rest");
 
@@ -179,6 +152,7 @@ check(/onVote\(routeId,item\.label,"gone"\)/.test(crow) && /"Gone now"\+\(v\.gon
   "the votes are still SHOWN: each HAZARDS row carries the Still there / Gone now tally");
 check(/delete row\.created_at;/.test(logs) && !/created_at: new Date\(\)\.toISOString\(\)/.test(logs), "a report's filed time is the database's, never the phone's clock");
 check(/id="climber-hazards"/.test(cp), "the HAZARDS list carries the landing id climber-hazards");
+check(!/not in the route info/.test(ov + sm) && /hazards recently/.test(ov) && /" recently"/.test(sm), "the banner and the Safety line say 'reported ... recently' and claim nothing about the route info");
 check(/if \(!wasFolded\) \{ unhook\(\); ringIt\(el\); return; \}/.test(pin), "landOn takes its listeners off on every ending, an open section included");
 const targets = [...(rd + ov).matchAll(/setTab\("([a-z]+)"\);landOn\("climber-hazards"/g)].map((m) => m[1]);
 const uniq = [...new Set(targets)];

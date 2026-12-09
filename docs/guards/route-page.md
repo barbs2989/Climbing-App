@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
   bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
-  source for the wiring. In the build. 57 cases.
+  source for the wiring. In the build. 34 cases.
   - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
     nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
     (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
@@ -597,15 +597,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **WHAT IT HOLDS:** `climberFlaggedHazards(route, activity)` and `isClimberFlagged(h)` take no votes,
     and a "gone" tally passed anyway changes nothing; `buildConsensus` has no "cleared" list; nothing calls
     a `hazardCleared`; the row's *reported recently* mark is the report's date alone; the tally is still
-    drawn on each row. "Not in the route info" = an entry of the route's hazards or objective hazards
-    STATES it (`statesHazard`: per occurrence of the hazard word, by that occurrence's CLAUSE ON BOTH SIDES —
-    a play-down or negation anywhere in the clause ("Low avalanche danger", "Minimal rockfall", "Rockfall: low")
-    means it does not; words in another clause do not count, so "Rockfall in the lower gully" states rockfall) — **not watch-outs**: "Avalanche danger is usually low by July"
-    names avalanche and hid a fresh avalanche report. Every flagged hazard is a HAZARDS row
+    drawn on each row. **What is announced = every hazard reported RECENTLY** (owner, 2026-12-09, second
+    decision of the day): listed in the route info or not. The route's own text decides nothing announced —
+    "not in the route info" was decided from free text five ways that day and each hid a report or claimed
+    something false (a softening word anywhere; only after the word; a comma; an em dash; "melted out"). Every flagged hazard is a HAZARDS row
     (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
     draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
     (`createClimbLog` sends no `created_at`).
-  - **INJECTION-TESTED (2026-12-09):** letting votes hide a hazard again failed 2 cases; counting watch-out
+  - **INJECTION-TESTED (2026-12-09), final rule:** letting route text decide again (excluding `official`)
+    fails 4 cases; announcing two OLD reports fails 1; a vote read in Safety's count fails 1; `activity`
+    instead of `condActivity` fails 1. Earlier rules this replaced, for the record: letting votes hide a hazard again failed 2 cases; counting watch-out
     prose as "in the route info" failed 1; the first "plays it down" rule (a whole-entry veto on
     any softening word) was put back and failed 6 cases; a vote-like read in Safety's count failed 1; feeding
     the list `activity` instead of `condActivity` failed 1. Section 3 (every flagged hazard is a row) holds by
