@@ -79,11 +79,18 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // screens: Groups measured 219 ("You haven’t joined a group yet. Discover groups ›"), Your groups 244,
 // Friends 236 ("No friends yet…"), Profile's Activity tab 361 (a logbook of zeros). Each floor below
 // sits under the measured empty state; a landmark still proves which screen it is.
+// 2026-12-09, reviewing those floors a week on: they were set a few characters under the measurement,
+// and the measurement moves with the chrome. The bottom bar lost "Partners" (2026-12-02) and every
+// screen measured 9 fewer: Groups 210 against 200, Events 249 against 245. One trimmed word would have
+// failed a working screen again. A floor is only "something drew"; WHICH thing drew is the landmark's
+// job, so each empty-state floor now sits about a quarter under its measurement, and Groups (Your groups)
+// proves its body by its own line instead of by length. Measured 2026-12-09: Groups 210, Your groups
+// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352.
 // 2026-12-02: the Groups strip is three views (For you and Your activity folded into Your groups), so
 // "Groups:Your groups" and "Groups:Your activity" are gone: Your groups is the landing capture, "Groups".
-const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 200,
-  "Groups:Discover": 245, "Groups:Events": 245,
-  "Crew:Friends": 200, "Profile:Activity": 300 };
+const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
+  "Groups:Discover": 200, "Groups:Events": 185,
+  "Crew:Friends": 170, "Profile:Activity": 260 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -140,7 +147,9 @@ const LANDMARKS = {
   // (uppercase: innerText returns the CSS-transformed text). Those headings carry their count
   // ("ALL YOUR GROUPS · 3"), so capture() also matches a line with a trailing " · N" removed,
   // and the landmark stays the descriptive part the rule above asks for.
-  Groups: ["Communities with their own events and members."],
+  //   The second line is the BODY for a climber in no group (this walk's guest since #4089). The first
+  // is the header, which every Groups tab draws, so alone it proved the header and nothing under it.
+  Groups: ["Communities with their own events and members.", "You haven’t joined a group yet. Discover groups ›"],
   "Groups:Discover": ["GROUPS TO JOIN"],
   "Groups:Events": ["UPCOMING IN YOUR GROUPS"],
   "Crew:Requests": ["What’s waiting on you, and what you’ve sent."],
@@ -813,7 +822,8 @@ try {
 
   // THE PROFILE SCREEN'S OWN TABS (Profile · Activity · Review for admins). The main walk captures
   // Profile; Activity holds the logbook and the Year in Climbing banner, so it is
-  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts the banner). Profile is
+  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts its first heading; the
+  // banner needs a logged climb, which this guest lacks, and is asserted by check:signed-in). Profile is
   // tapped last so the screen is left where a visit starts.
   await flow("profile-tabs-switch", async () => {
     if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
