@@ -19,7 +19,7 @@
 --     before the save and later edited into a send does not end the objective; the climber removes it by hand.
 --   * private.objective_live() is the one test. Every reader that acts on an objective for somebody now asks it:
 --     partners_by_objective, match_objectives_of_users, objective_counts, route_stats ('objectives'),
---     objective_private_logs, push_on_climb_log and push_fire_targets. Each body below is its latest definition
+--     objective_private_logs, push_on_climb_log, push_fire_targets and objectives_of_user (a profile). Each body below is its latest definition
 --     (the migration named above it) with that one condition added; signatures and grants are unchanged.
 --   * my_done_objectives(): the caller's objectives that are done, so the app shows what the server decided
 --     and keeps no second copy of the rule.
@@ -331,6 +331,22 @@ begin
        and private.objective_live(o.user_id, o.route_id, coalesce(o.revived_at, o.created_at))
      group by o.route_id;
 end;
+$$;
+
+-- objectives_of_user: as 0602, and another climber's profile lists only the objectives still live.
+-- Your own list comes back whole: the Logbook shows what you have done, the profile says what you want.
+create or replace function public.objectives_of_user(p_user uuid)
+returns table(route_id text, created_at timestamptz)
+language sql stable security definer set search_path = public, pg_temp as $$
+  select o.route_id, o.created_at
+    from objectives o
+    join profiles p on p.id = o.user_id
+   where o.user_id = p_user
+     and (p_user = auth.uid()
+          or (not profile_owner_blocked_me(p.id)
+              and (p.discoverable = true or (auth.uid() is not null and is_my_friend(p.id)))
+              and private.objective_live(o.user_id, o.route_id, coalesce(o.revived_at, o.created_at))))
+   order by o.created_at desc;
 $$;
 
 commit;
