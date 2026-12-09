@@ -1,5 +1,6 @@
 import { noteBox } from "../../lib/accents.js";
 import { useState, useEffect } from "react";
+import { scrollToWhenReady } from "../../lib/routeThread.js";
 import { breakdownRows, pitchIceWords } from "../../lib/breakdownRows.js";
 import { pitchAnchorSummary, pitchShortfall } from "../../lib/pitchAnchors.js";
 import { ROUTE_GAP, RSL as SL, C, SUB_LABEL } from "../../ClimbMatchCore.jsx";
@@ -64,6 +65,8 @@ export interface RouteBreakdownProps {
   onCommentAdd?: PitchCommentsProps["onAdd"];
   /** Reply, edit, delete, react, report and block on a pitch's thread (the route page's commentApi). */
   threadApi?: Partial<ThreadApi> | null;
+  /** A bell alert or a phone push about a pitch's thread: open that pitch's row and bring its thread into view. `at` makes a second tap on the same alert a new request. */
+  focusThread?: { target: string; at: number } | null;
   dbPhotos?: PitchTaggedPhoto[] | null;
   /** Uploads photos for the pitch labelled `n`; without it signed-out climbers are told to sign in. */
   onAddPitchPhoto?: ((files: File[], n: string | number) => unknown) | null;
@@ -87,8 +90,10 @@ export interface RouteBreakdownProps {
    The upload is a route photo tagged with the pitch's label (contributions value.pitch), so the route's Photos tab still
    lists it with the rest. Signed out there is no upload, and the box says so rather than offering a button that does nothing.
    Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
+export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,focusThread,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
   const [open,setOpen]=useState<number|null>(null);
+  /* A PITCH ALERT lands ON the pitch (audit 2026-12-09: it opened Plan with every row shut, the thread nowhere in sight). */
+  useEffect(function(){if(!focusThread)return;const hit=rows.find(r=>route.id+"_pitch_"+r._n===focusThread.target);if(!hit)return;setOpen(hit._i);scrollToWhenReady("thread-"+focusThread.target);},[focusThread]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per alert tap; rows is rebuilt every render and must not re-fire it
   const photosOf=function(r: BreakdownRow){return (dbPhotos||[]).filter(function(p){return p._pitch!=null&&String(p._pitch)===String(r._n);});};
   const {rows,pitchCount,stageCount}=breakdownRows(route) as {rows: BreakdownRow[]; pitchCount: number; stageCount: number};
   useEffect(function(){if(focus==null)return;const hit=rows.filter(r=>r._kind==="pitch")[focus];if(hit)setOpen(hit._i);},[focus]); // eslint-disable-line react-hooks/exhaustive-deps -- opens the pitch row only when the focus request changes; rows is rebuilt every render and must not re-fire it
@@ -186,7 +191,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
               {stageTiles.length?<div style={{marginTop:2,paddingTop:9,borderTop:"1px solid "+C.borderLight,display:"grid",gridTemplateColumns:isPitch?"repeat(2,1fr)":"repeat(3,1fr)",gap:8,marginBottom:isPitch?9:0}}>
                 {stageTiles.map(function(s){return <div key={s[0]} style={{borderLeft:"1px solid "+C.border,padding:"2px 0 2px 12px",minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:s[2],overflowWrap:"anywhere"}}>{s[1]}</div><div style={{fontSize:11,color:C.textMuted,marginTop:2,lineHeight:1.3}}>{s[0]}</div></div>;})}
               </div>:null}
-              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/></>:<PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/>}
+              {isPitch?<><PitchConsensus p={r} onSuggestFix={onEdit?function(){onEdit(r._i);}:null}/><CardHead style={{marginBottom:8}}>Photos</CardHead><PitchPhotos items={photosOf(r)} onAdd={onAddPitchPhoto?function(fs){return onAddPitchPhoto(fs,r._n);}:null}/><div id={"thread-"+route.id+"_pitch_"+r._n}><PitchComments targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/></div></>:<div id={"thread-"+route.id+"_pitch_"+r._n}><PitchComments title="Comments on this section" targetId={route.id+"_pitch_"+r._n} comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd} api={threadApi}/></div>}
             </div>:null}
           </div>
         </div>;})}
