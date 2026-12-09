@@ -580,45 +580,38 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     (`scripts/oneoff/inject-access-checked-cases.mjs`), each case proving its edit landed **by
     checksum** and restoring the file byte-identically. **Case 4 must PASS** — a comment naming the
     render site is documentation, and a guard flagging it would forbid explaining itself.
-- **`check:climber-hazards`** asserts that a hazard climbers reported, and the route's own info does
-  not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
-  Conditions tab's HAZARDS list, and that **only votes cast after its newest report** can clear it.
-  Static: bundles `lib/climberHazards.js`, `lib/routeKw.js` and `buildConsensus` with esbuild and runs
-  them; then reads the readers' source for the wiring. In the build. 53 cases.
-  - **WHY IT EXISTS: three reviews in one week each found a bug in this rule that nothing ran.**
-    Safety and the banner scanned reports with road tags ON while the list scanned them OFF, so a
-    count could name a hazard the list lacked (#4170). Undated reports read "may have changed"
-    (#4170). Two *Gone now* votes from a year before silenced a report filed last week, for good
-    (#4204). The first fix for that (#4275) compared ALL-TIME tallies with the latest Gone vote's
-    time, so old votes plus ONE new tap re-silenced a fresh report, a UTC vote time was compared with
-    a local climb date, and an optimistic vote rebuilt the tally without its times. And the "not in
-    the route info" test read `hazards` alone while KNOWN HAZARDS prints objective hazards and
-    watch-outs too (audit). Every one of those is a case here.
-  - **THE VOTE RULE IT HOLDS** (`hazardCleared(v, newest)` in `lib/routeKw.js`): only votes cast
-    after the hazard's newest report count, and two *Gone now* among them, more than *Still there*,
-    clear it. "After" compares the report's FILED time (`_postedAt`, `climb_logs.created_at`) as an
-    instant, so no time zone moves it; a report with only a climb date is answered only from the vote's
-    NEXT local day. The newest report's date and filed time come from ONE report. Votes with no times against a dated report never clear it (erring toward showing).
-  - **THE PROMISE IT HOLDS:** every hazard the banner and Safety count is a row of the HAZARDS list
-    (`isReportsHazardRow`, which `isClimberFlagged` starts from), so the jump always has a row to land
-    on; and both jumps go to a tab whose block draws a component that mounts `ConsensusPanel`.
-  - **INJECTION-TESTED (2026-12-09):** putting back all-time tallies failed 8 cases; `official` from
-    `hazards` alone failed the objective-hazard cases; the newest date paired with an older report's
-    filed time failed 1; same-day votes answering a date-only report failed 2; the Overview card judging
-    raw tags from tagged reports failed 3. **Write the sabotage to replace the WHOLE branch**: a first
-    attempt left the tie branch behind it in place, which restored the right answer and read as a miss.
-  - **WATCH-OUTS ARE NOT "IN THE ROUTE INFO"** on purpose (#4295 review): "Avalanche danger is usually low
-    by July" names avalanche and says nothing a fresh avalanche report should be hidden by.
-  - **THE FILED TIME IS THE DATABASE'S** (`createClimbLog` sends no `created_at`; the column default stamps it):
-    from the phone's clock, a clock days slow made a new report look older than the votes before it.
-  - **A VOTE CAST BEFORE THE NEWEST REPORT** is not drawn as your current answer (`CRow` `staleMine`), a line
-    says *Reported again since your vote*, and tapping it casts it again (`voteHazard` `recast`) instead of
-    withdrawing it.
-  - **DATES IN THE CASES ARE LOCAL DAYS.** Built from the UTC date, a same-day case failed east of UTC
-    between local and UTC midnight. Measured: with `process.env.TZ` set INSIDE node (Windows ignores a
-    `TZ=` prefix), 53/53 in UTC+14, +9, -8 and -11; the old UTC `day()` failed 1 in UTC+14.
-  - **WHAT IT CANNOT SEE:** a vote actually cast on the live database (guests cannot vote), and the ring
-    and scroll of the landing (a browser walk).
+- **`check:climber-hazards`** asserts that a hazard climbers reported, and the route's own hazard lists
+  do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
+  Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
+  bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
+  source for the wiring. In the build. 29 cases.
+  - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
+    nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
+    (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
+    as current AND cleared (#4275, #4295). And above all, *Gone now* votes hiding a fresh report: old
+    votes (#4204), old votes plus one new tap, a UTC time against a local date, an optimistic update
+    without times (#4275), a newest date paired with an older report's filed time, a phone's clock, a
+    same-day vote, a stale vote that could not be withdrawn (#4295). Every rule for which votes answered
+    which report hid a report somewhere, so the owner chose **votes never hide**: they are the tally on
+    each Conditions HAZARDS row, and nothing else reads them.
+  - **WHAT IT HOLDS:** `climberFlaggedHazards(route, activity)` and `isClimberFlagged(h)` take no votes,
+    and a "gone" tally passed anyway changes nothing; `buildConsensus` has no "cleared" list; nothing calls
+    a `hazardCleared`; the row's *reported recently* mark is the report's date alone; the tally is still
+    drawn on each row. "Not in the route info" = the route's hazards or objective hazards (an objective
+    hazard that negates it does not count) — **not watch-outs**: "Avalanche danger is usually low by July"
+    names avalanche and hid a fresh avalanche report. Every flagged hazard is a HAZARDS row
+    (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
+    draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
+    (`createClimbLog` sends no `created_at`).
+  - **INJECTION-TESTED (2026-12-09):** letting votes hide a hazard again failed 2 cases; counting watch-out
+    prose as "in the route info" failed 1. Earlier, for the vote-timing rule this replaced: write a
+    sabotage that replaces the WHOLE branch — a first attempt left the tie branch behind it in place,
+    which restored the right answer and read as a miss.
+  - **DATES IN THE CASES ARE LOCAL DAYS** (a climb date is the climber's local calendar day); built from
+    the UTC date, a same-day case once failed east of UTC. To test another zone on Windows, set
+    `process.env.TZ` INSIDE node before importing the guard — a `TZ=` prefix is ignored there.
+  - **WHAT IT CANNOT SEE:** a vote cast on the live database (guests cannot vote), and the ring and scroll
+    of the landing (a browser walk).
 - **`check:pitch-split`** asserts that every `pitch_detail` entry is a row of **ROUTE BREAKDOWN**,
   in the record's own order, drawn as the kind of ground it actually is. Static SSR, in the build.
   - **IT USED TO READ THE VERDICT OFF THE HEADING**, because there were two: roped pitches under

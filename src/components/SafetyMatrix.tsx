@@ -1,8 +1,8 @@
 import { noteBox } from "../../lib/accents.js";
 import { catOf, C, enrichRoute, CRAG_CATS } from "../../ClimbMatchCore.jsx";
 import { routeTerrain, saysNotApplicable } from "../../lib/terrain";
-import { routeKw, HAZ_KW, hazardCleared } from "../../lib/routeKw.js";
-import { isClimberFlagged, withoutRoadTags, hazardVoteFor, newestReportOf, type HazardVotes } from "../../lib/climberHazards.js";
+import { routeKw, HAZ_KW } from "../../lib/routeKw.js";
+import { isClimberFlagged, withoutRoadTags } from "../../lib/climberHazards.js";
 import { knownHazards } from "../../lib/hazards";
 import { avyCenterFor } from "../../lib/avyCenter.js";
 import { headerValue } from "../../lib/headerValue.js";
@@ -36,8 +36,6 @@ export interface SafetyMatrixProps {
   activity?: { date?: string | null }[] | null;
   /** The area the route hangs under; its avalanche zone labels the forecast card and its centre is linked. */
   mountain?: { avyZone?: string | null; areaType?: string | null; parentId?: string | null; region?: string | null } | null;
-  /** Still-there / gone-now tallies, keyed `routeId|category`: a hazard voted gone is not counted in the one-line summary. */
-  hzVotes?: HazardVotes;
   /** Opens the Conditions tab (Reports merged into it) at its HAZARDS, where climber-reported hazards are listed and voted on; none means the one-line summary is not a link. */
   onSeeReports?: (() => void) | null;
   /** Opens the hazards editor, optionally prefilled; none means the climber cannot edit hazards. */
@@ -47,12 +45,12 @@ export interface SafetyMatrixProps {
 }
 
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function SafetyMatrix({route,activity,mountain,hzVotes,onSeeReports,onOpenHazards,onEdit}: SafetyMatrixProps){
+export default function SafetyMatrix({route,activity,mountain,onSeeReports,onOpenHazards,onEdit}: SafetyMatrixProps){
   const cat=catOf(route);/* The avalanche panel used to appear for every ice/mixed/alpine/mountaineering route with an
    avy zone on its area. A dry summer rock climb sits in a zone too, and printing a forecast
    block for it reads as a hazard the route does not have — SEWS's own row says as much
    ("N/A - non-glaciated summer rock route"). */
-const avyRelevant=["ice","mixed","alpine","mountaineering","scrambling"].includes(cat)&&routeTerrain(route).avalanche!=="no";/* `activity` is the merged list (seed + yours + every climber’s DB report); route.activity alone is only your own logs on a DB route, so no other climber could ever flag a hazard here. */const _acts=activity||route.activity||[];const kcon=routeKw(Object.assign({},route,{activity:withoutRoadTags(_acts)}));/* the same reports climberFlaggedHazards scans, so the card's chips and its one-line count never disagree (code review of #4170) */const flaggedHaz=kcon.hazards.filter(h=>isClimberFlagged(h,{routeId:route.id,votes:hzVotes}));/* a hazard voted gone is not announced here (lib/climberHazards.js) *//* the ONE rule the Overview banner and Reports' HAZARDS use (lib/climberHazards.js) *//* Not "confirmed" while the climbers' own current votes say it is gone (audit of #4275): Conditions printed "2 say gone now" beside a Safety chip reading "✓ confirmed". */const confHaz=(hstr: string)=>kcon.hazards.find(h=>h.official&&h.count>=2&&!hazardCleared(hazardVoteFor(hzVotes,route.id,h.label),newestReportOf(h))&&(HAZ_KW as Record<string,string[]>)[h.label].some((kk: string)=>hstr.toLowerCase().indexOf(kk)>=0));const envRelevant=["alpine","mountaineering"].includes(cat);const _objHaz=Array.isArray(route.objHaz)?route.objHaz:(route.objHaz?[route.objHaz]:[]);/* The box merges hazards, objHaz and watchOut. It used to de-duplicate the first two by exact
+const avyRelevant=["ice","mixed","alpine","mountaineering","scrambling"].includes(cat)&&routeTerrain(route).avalanche!=="no";/* `activity` is the merged list (seed + yours + every climber’s DB report); route.activity alone is only your own logs on a DB route, so no other climber could ever flag a hazard here. */const _acts=activity||route.activity||[];const kcon=routeKw(Object.assign({},route,{activity:withoutRoadTags(_acts)}));/* the same reports climberFlaggedHazards scans, so the card's chips and its one-line count never disagree (code review of #4170) */const flaggedHaz=kcon.hazards.filter(isClimberFlagged);/* a hazard voted gone is not announced here (lib/climberHazards.js) *//* the ONE rule the Overview banner and Reports' HAZARDS use (lib/climberHazards.js) *//* Not "confirmed" while the climbers' own current votes say it is gone (audit of #4275): Conditions printed "2 say gone now" beside a Safety chip reading "✓ confirmed". */const confHaz=(hstr: string)=>kcon.hazards.find(h=>h.official&&h.count>=2&&(HAZ_KW as Record<string,string[]>)[h.label].some((kk: string)=>hstr.toLowerCase().indexOf(kk)>=0));const envRelevant=["alpine","mountaineering"].includes(cat);const _objHaz=Array.isArray(route.objHaz)?route.objHaz:(route.objHaz?[route.objHaz]:[]);/* The box merges hazards, objHaz and watchOut. It used to de-duplicate the first two by exact
      string equality and compare watchOut against neither, so Southwest Rib on SEWS printed
      "runout slab" twice verbatim and a third time as a full sentence. mergeHazards drops an
      entry only when every significant word in it appears in one that is kept, so the surviving
