@@ -111,7 +111,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
   or pairing 1 (once per route; a pairing per pair). Pending and rejected work scores 0. Each item sits in its area,
   and a board sums the points of its area and EVERY place inside it (`path <@`), so a route edit counts on the crag,
   the area, the state and the country. On Ranks By area only that area's points count, and a climber who
-  contributed there without logging a climb there is listed. Since 0338 a logged climb (1, once per route) and a trip report (2, once per route per month) count too, only when shared with Everyone.
+  contributed there without logging a climb there is listed. Since 0338 a trip report (2, once per route per month) counts too, only when shared with Everyone. A logged climb with no write-up, conditions or beta earned 1 point per route from 0338 until **0559** (owner, 2026-12-02), and now earns nothing here: these points thank climbers for adding information, and a bare log already counts on the climbing boards.
   Weights follow Mountain Project (area 15 · route 10 · photo 5 · comment 1); once-per-place follows theCrag's karma.
 - **Who is on an area’s TOP CONTRIBUTORS card (0486)**: `area_top_contributors` leaves out the climbers `leaderboard()` leaves out. A climber who turned *Show me on leaderboards* off is on nobody’s card (their own included: the card has no "you are hidden" line) and holds no Top Contributor badge; a signed-in reader is not shown a contributor they blocked or who blocked them. Signed out, blocks change nothing, as with profile reads (0095). Since 0565 a banned or suspended climber is on no card, so holds no badge. Before 0486 the card ranked everyone in the ledger: a hidden climber stayed on it by name, and a blocked reader saw a nameless *Climber* row.
 - **Ties on the card and the badge (0495)**: climbers level on points share a place, as on Ranks (1, 1, 3). Everyone level with the leader gets the ★ Top Contributor pill and the gold medal, and each holds the profile badge for that area (`user_top_contributor_areas` ranks with `rank()` over points). Before 0495 the account id decided which of two equals got them.
@@ -147,7 +147,12 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 Hand-run probes: `scripts/oneoff/probe-ranks-anti-padding.sql`, `probe-ranks-anti-collusion.sql`,
 `probe-ranks-0323.sql`, `probe-ranks-0379.sql`; `scripts/oneoff/probe-ranks-renders.mjs`;
 `scripts/oneoff/probe-ranks-0568.mjs` (replays the migrations offline; a partner-confirmed, a GPS, a photo-only and a
-self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 16/16);
+self-logged climb: only the first two score points, every board else counts all four, and `rank_breakdown` adds up: 20/20);
+`scripts/oneoff/probe-ranks-live-0568.mjs` (LIVE, a throwaway signed-in account through the API: every climber's Send points,
+Onsight points and Days equal their `rank_breakdown`, and no self-logged or photo-only log scores; all ok on 2026-12-09);
+`scripts/oneoff/probe-ranks-live-ui-0568.mjs` (LIVE site in Chrome, signed in: no Backed switch, no Logged or Total sends,
+opens on Days, rows print a match %, and a Send points sheet lists only partner/GPS lines whose Total is the row's number;
+no axe, since the production CSP refuses an injected script; all ok on 2026-12-09);
 `scripts/oneoff/probe-top-contributors-0486.mjs` (replays the migrations offline, then reads the area card, the badge and Ranks By area as each role with a climber hidden and with a block: 36/36).
 
 ## 7. Last significant change
