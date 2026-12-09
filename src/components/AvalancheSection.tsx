@@ -34,10 +34,10 @@ export default function AvalancheSection({ pt }: AvalancheSectionProps) {
   if (r.kind === "outside") return <div>{head}<div style={MUTED}>This climb is outside the avalanche forecast zones the app reads. That is not a rating — check the local forecast before you go.</div></div>;
   if (r.kind === "off") return <div>{head}<div style={MUTED}>{"No avalanche forecast is being issued for " + (r.zone || "this zone") + " right now (off season). That is not a rating — snow can still slide."}</div>{link}</div>;
   if (r.kind === "none") return <div>{head}<div style={MUTED}>{"No danger rating is published for " + (r.zone || "this zone") + " today. That is not a rating."}</div>{link}</div>;
-  const pill = function (lbl: string, d: number | null) { return <div key={lbl} style={{ background: C.surface, borderRadius: 8, padding: "6px 8px" }}><div style={{ fontSize: 10.5, color: C.textMuted, fontWeight: 700 }}>{lbl}</div><div style={{ fontSize: 12.5, fontWeight: 800, color: d ? dangerCol(d) : C.textMuted }}>{d ? d + " · " + DANGER_NAME[d] : "—"}</div></div>; };
+  const pill = function (lbl: string, d: number | null) { return <div key={lbl} style={{ background: C.surface, borderRadius: 8, padding: "8px 8px" }}><div style={{ fontSize: 10.5, color: C.textMuted, fontWeight: 700 }}>{lbl}</div><div style={{ fontSize: 12.5, fontWeight: 800, color: d ? dangerCol(d) : C.textMuted }}>{d ? d + " · " + DANGER_NAME[d] : "—"}</div></div>; };
   return <div>{head}
     <div style={{ fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 6 }}><b style={{ color: dangerCol(r.max) }}>{(r.max >= 3 ? "Warning: " : "") + "Up to " + DANGER_NAME[r.max]}</b>{" in " + (r.zone || "this zone") + " today" + (r.kind === "bands" ? " — the highest of the three elevation bands, since a climb usually crosses them." : ".")}</div>
-    {r.kind === "bands" ? <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6, marginBottom: 2 }}>{pill("Above treeline", r.today.upper)}{pill("Near treeline", r.today.middle)}{pill("Below treeline", r.today.lower)}</div> : null}
+    {r.kind === "bands" ? <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 2 }}>{pill("Above treeline", r.today.upper)}{pill("Near treeline", r.today.middle)}{pill("Below treeline", r.today.lower)}</div> : null}
     {link}
   </div>;
 }

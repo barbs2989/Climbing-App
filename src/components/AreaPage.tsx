@@ -276,7 +276,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
   const fixedPlace = ["world", "country", "state"].includes(area.area_type) || (division && (!parentArea || parentArea.id !== area.parent_id || ["state", "country"].includes(parentArea.area_type)));
   const cellBox: CSSProperties = { flex: "1 1 180px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" };
   const cellQ: CSSProperties = { fontSize: 13.5, fontWeight: 700, color: C.text, marginBottom: 8, overflowWrap: "anywhere" };
-  const cellBtn: CSSProperties = { ...BTN_LG, background: C.surface, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 };
+  const cellBtn: CSSProperties = { ...BTN_LG, background: C.surface, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
   const kidGrades: AreaPageQuery<Record<string, WallGradeRow[]>> = useAreaChildrenGradeCounts(wide && !full && chartable && aboveLeaf ? area.id : null); // not in the left panel (owner, 2026-11-13: "remove the grade spread from the left panel"), so not read there
   // Above a wall the classics come from the whole subtree (0390); a wall ranks its own loaded rows (areaClassics).
   const classicsUp: AreaPageQuery<AreaPageClassic[]> = useAreaClassics(area.id, aboveLeaf && chartable);
@@ -331,7 +331,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
   // A wall: areaClassics over its own rows; with none, TOP RATED HERE -- the rows that carry a climber star rating
   // (routes.stars, kept by 0294), best first. An area with neither shows nothing rather than "no ratings yet".
   const classicsEl = isLeaf === false && chartable
-    ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "10px 14px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
+    ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
       : classicsUp.data && classicsUp.data.length ? <ClassicsList rows={classicsUp.data} total={classicsUp.data[0].total} withWall dense={wide} onOpen={onOpenRoute} C={C} /> : null)
     : !loading && isLeaf && routes && routes.length > 1 ? (() => { const cl = areaClassics(routes); if (cl.length) return <ClassicsList rows={cl} dense={wide} onOpen={onOpenRoute} C={C} />; const top = routes.filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).slice(0, 5); return top.length ? <ClassicsList rows={top} title="Top rated here" dense={wide} onOpen={onOpenRoute} C={C} /> : null; })() : null;
   const metaParts = [area.region && area.region !== area.name && !(headerNav && headerNav.names.includes(area.region)) ? area.region : null, area.elevation_ft ? (uElev ? uElev(area.elevation_ft) : area.elevation_ft.toLocaleString() + " ft") : null, area.prominence_ft ? ((uElev ? uElev(area.prominence_ft) : area.prominence_ft.toLocaleString() + " ft") + " prom") : null, area.rock ? String(area.rock).replace(/^./, (x: string) => x.toUpperCase()) : null, area.approach_min != null && Number(area.approach_min) > 0 ? Number(area.approach_min) + " min walk" : null].filter(Boolean);
@@ -406,7 +406,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
                     {filtersOn ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45 }}>{shownAll.length + " of " + routes.length + noun(routes.length) + " match" + (wf.minStars ? ". Climbs nobody has rated yet stay in." : ".")}</div> : null}
                     {wd ? <FinderFilterSheet title={"Filter " + (area.name || "climbs")} df={wd} setDf={fn => setWd(d => d && fn(d))} onClose={() => setWd(null)} onApply={() => { setWf(dropUnfit(wd)); setWd(null); }} showLabel={"Show " + draftN + noun(draftN)} discOptions={discsHere} onePlace uElevN={uElevN} uElevUnit={uElevUnit} C={C} /> : null}
                   </div> : null}
-                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
+                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
                   {unplaced ? <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 8, lineHeight: 1.45 }}>{unplaced + (unplaced !== 1 ? " climbs have" : " climb has") + " no position on the wall yet, so " + (unplaced !== 1 ? "they are" : "it is") + " listed last, by name."}</div> : null}
                   {/* ORDER WRONG? (owner, 2026-11-19): offered beside the wall orders it corrects, and on a wall with no
                       order stored, where it asks for one. Never on a peak (its routes are not a line along a wall), and
@@ -424,7 +424,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
                       // climb on My Objectives, or takes it off, without opening it. The route finder's rows already had a star;
                       // the wall's own list, where a crag is browsed, did not. Same toggle as the route page's header Save.
                       const onList = (wishlist || []).includes(r.id as string | number);
-                      out.push(onToggleWish && r.id != null ? <div key={r.id} style={{ display: "flex", gap: 6, alignItems: "stretch" }}>
+                      out.push(onToggleWish && r.id != null ? <div key={r.id} style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
                         <RouteRow r={r} onOpen={onOpenRoute} C={C} savedMark={false} />
                         <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, width: 44, minHeight: 44, marginBottom: 8, padding: 0, fontSize: 17, cursor: "pointer", border: "1px solid " + (onList ? C.amber : C.border), background: onList ? C.amberBg : C.card, color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
                       </div> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
@@ -451,7 +451,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
           name"): the title row is the name alone, full width, so a long name wraps less. */}
       <ScreenHero C={C} title={area.name}>
         {headerNav ? <div style={{ marginTop: 6 }}>{headerNav.path}</div> : null}
-        <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+        <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
           {inSeason != null ? <Pill label={inSeason ? "In season" : "Off season"} color={inSeason ? C.green : C.textMuted} bg={inSeason ? C.greenBg : "rgba(255,255,255,0.06)"} sm /> : null}
           {chips.map((t, i) => <span key={i} style={{ fontSize: 11.5, fontWeight: 600, color: C.text, background: "rgba(255,255,255,0.12)", border: "1px solid " + C.border, borderRadius: 8, padding: "3px 8px" }}>{t}</span>)}
@@ -524,10 +524,10 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
       {listUp ? <>
         {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
         {childRows ? <>
-          {searchEl ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
-          {!leftEl ? section(<div style={{ padding: "12px 14px 4px" }}>{childList("section")}</div>) : null}
+          {searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
+          {!leftEl ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
           {listBlock}
-        </> : section(<div style={{ padding: "4px 14px 12px" }}>{listBlock}</div>)}
+        </> : section(<div style={{ padding: "4px 16px 12px" }}>{listBlock}</div>)}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
         {chartable && !(isLeaf && routes && routes.length < 3) ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
@@ -536,14 +536,14 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
         {suggestedEl}
       </> : <>
         {chartable ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
-        {phoneSearch ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
+        {phoneSearch ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
         {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
         {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
             2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
-        {wide && searchEl ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
-        {!leftEl && childRows ? section(<div style={{ padding: "12px 14px 4px" }}>{childList("section")}</div>) : null}
+        {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
+        {!leftEl && childRows ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
         {classicsEl ? section(classicsEl) : null}
         {savedEl}
         {suggestedEl}
@@ -620,7 +620,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
   // phone"; in the left panel since 2026-11-11), and the page column all the page's own.
   if (leftEl && childRows) return (
     <>
-      {createPortal(<aside aria-label={childNoun(children) + " in " + area.name} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "10px 12px" }}>{childList("sidebar")}</aside>, leftEl)}
+      {createPortal(<aside aria-label={childNoun(children) + " in " + area.name} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>{childList("sidebar")}</aside>, leftEl)}
       {main}
     </>
   );

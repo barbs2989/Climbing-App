@@ -123,7 +123,7 @@ function DbAreaTreeNode({ area, depth, currentId, pinIds, expanded, onToggle, on
 // areas and eagerly walking it has never been affordable.
 function DbAreaTreeRoots({ currentId, pinIds, expanded, onToggle, onNavigate, C }: DbAreaTreeRootsProps) {
   const { data: roots, isLoading, error } = useCountries();
-  const pad = { padding: "14px 16px", color: C.textMuted, fontSize: 12.5 };
+  const pad = { padding: "16px 16px", color: C.textMuted, fontSize: 12.5 };
   if (isLoading) return <div style={pad}>Loading…</div>;
   if (error) return <div style={{ ...pad, color: C.amber }}>Couldn’t load the area tree.</div>;
   if (!roots || !roots.length) return <div style={pad}>No areas.</div>;
@@ -173,7 +173,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
   // z-index. Escaping to <body> sidesteps that entirely.
   return createPortal(
     <div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 400, display: "flex", flexDirection: "column" ,maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "14px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <button onClick={onClose} aria-label="Back" style={POP_BACK}>{"← Back"}</button>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ color: C.text, fontSize: 17, fontWeight: 800, ...knotHead(C.brand) }}>All areas</div>
@@ -190,8 +190,8 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
-      <div style={{ padding: "10px 14px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-        <input aria-label="Search areas, crags and peaks" value={q} onChange={e => setQ(e.target.value)} placeholder={"Search " + stateRoot.name + "’s areas, crags and peaks…"} style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13.5, outline: "none", boxSizing: "border-box" }} />
+      <div style={{ padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
+        <input aria-label="Search areas, crags and peaks" value={q} onChange={e => setQ(e.target.value)} placeholder={"Search " + stateRoot.name + "’s areas, crags and peaks…"} style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13.5, outline: "none", boxSizing: "border-box" }} />
         {/* Say what each of the two tap targets does. They look alike and do opposite
             things: the name OPENS the area (closing this screen), the ▸ only reveals
             what is inside it without going anywhere. */}
@@ -208,7 +208,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
           : !results || !results.length ? <div style={{ padding: "26px 16px", textAlign: "center", color: C.textMuted, fontSize: 13 }}>{'No areas match "' + q.trim() + '"'}</div>
           : <>
             {results.map((m: DbAreaTreeArea) => (
-              <div key={m.id} {...clickable(() => onNavigate(m))} style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", borderBottom: "1px solid " + C.borderLight, cursor: "pointer", background: m.id === current.id ? C.blueBg : "transparent" }}>
+              <div key={m.id} {...clickable(() => onNavigate(m))} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.borderLight, cursor: "pointer", background: m.id === current.id ? C.blueBg : "transparent" }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: m.id === current.id ? C.blue : C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{m.name}{m.id === current.id ? <span style={{ marginLeft: 7, fontSize: 10, fontWeight: 800, color: C.blue, background: C.bg, border: "1px solid " + C.blueDim, borderRadius: 20, padding: "1px 8px" }}>You are here</span> : null}</div>
                   {/* The RPC has always returned area_type and this row threw it away, so a
@@ -225,7 +225,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
                 search for "mount" in Washington showed A–G of 216 and Mount Rainier read
                 as missing from the catalog. */}
             {total > results.length ? (
-              <div style={{ padding: "14px 16px", textAlign: "center", color: C.textMuted, fontSize: 12, lineHeight: 1.5 }}>
+              <div style={{ padding: "16px 16px", textAlign: "center", color: C.textMuted, fontSize: 12, lineHeight: 1.5 }}>
                 {"Showing the " + results.length + " closest matches of " + total.toLocaleString() + " — keep typing to narrow it down."}
               </div>
             ) : null}

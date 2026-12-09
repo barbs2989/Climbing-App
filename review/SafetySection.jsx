@@ -35,8 +35,8 @@ const waited = (iso) => {
   return { text: h < 1 ? "waiting under an hour" : h < 48 ? "waiting " + Math.floor(h) + " h" : "waiting " + Math.floor(h / 24) + " days", late: h >= 20 };
 };
 const nameOf = (p, fallback) => (p ? (p.show_name === false && p.username ? "@" + p.username : p.name || (p.username ? "@" + p.username : null)) : null) || fallback || "a climber";
-const box = { whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 13, lineHeight: 1.5, border: "1px solid " + C.border, borderLeft: "3px solid " + C.red, borderRadius: 8, padding: "8px 10px", maxHeight: 220, overflowY: "auto", background: C.surface, color: C.text };
-const card = { border: "1px solid " + C.border, borderRadius: 10, padding: 12, marginBottom: 10, background: C.card };
+const box = { whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 13, lineHeight: 1.5, border: "1px solid " + C.border, borderLeft: "3px solid " + C.red, borderRadius: 8, padding: "8px 12px", maxHeight: 220, overflowY: "auto", background: C.surface, color: C.text };
+const card = { border: "1px solid " + C.border, borderRadius: 12, padding: 12, marginBottom: 10, background: C.card };
 const small = { fontSize: 12, color: C.textMuted };
 const Err = ({ e, what }) => e ? <div role="alert" style={{ color: C.red, fontSize: 13, margin: "8px 0" }}>Could not load {what} — {e.message}. This is not a report that there are none.</div> : null;
 
@@ -62,7 +62,7 @@ export default function SafetySection() {
       Reports climbers filed about other climbers or what they posted, content automatic screening held, reported route photos, and appeals. The Community Guidelines promise a person reads every report and aims to act within 24 hours (App Store guideline 1.2 and Google Play’s user-generated content policy both require acting on reports). Each new one also lands in your bell in the app.
       {oldest && oldest.text ? <b style={{ color: oldest.late ? C.red : C.textSub }}>{" Oldest: " + oldest.text + "."}</b> : null}
     </p>
-    <div role="tablist" aria-label="Safety lists" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+    <div role="tablist" aria-label="Safety lists" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
       {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={"rd-btn" + (tab === k ? " rd-ok" : "")} onClick={() => setTab(k)}>{l}</button>)}
     </div>
     {tab === "waiting" ? <ReportList q={openQ} open /> : tab === "photos" ? <PhotoList q={photosQ} /> : tab === "appeals" ? <AppealList q={appealsQ} /> : tab === "closed" ? <ClosedList /> : <Rules />}
@@ -98,7 +98,7 @@ function ReportCard({ r, open }) {
   const b = !!busy;
   return <div style={{ ...card, borderColor: severe && open ? C.red : C.border }}>
     <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
-      <span style={{ fontSize: 10.5, fontWeight: 800, color: C.blue, background: C.blueBg, borderRadius: 8, padding: "2px 6px" }}>{kind.toUpperCase()}</span>
+      <span style={{ fontSize: 10.5, fontWeight: 800, color: C.blue, background: C.blueBg, borderRadius: 8, padding: "2px 8px" }}>{kind.toUpperCase()}</span>
       <b style={{ fontSize: 13.5, color: severe ? C.red : C.text }}>{r.reason || "No reason given"}</b>
       {r.status === "reviewing" ? <span style={{ fontSize: 11, fontWeight: 700, color: C.amber }}>BEING LOOKED AT</span> : null}
       {!open ? <span style={{ fontSize: 11, fontWeight: 700, color: C.textSub }}>{r.status === "actioned" ? "ACTIONED" : "DISMISSED"}{r.reviewed_at ? " " + day(r.reviewed_at) : ""}</span> : null}
@@ -113,7 +113,7 @@ function ReportCard({ r, open }) {
     {r.snapshot || (Array.isArray(r.snapshot_media) && r.snapshot_media.length) ? <div style={{ marginTop: 7 }}>
       <div style={{ fontSize: 10.5, fontWeight: 800, color: C.textMuted, letterSpacing: 0.4, marginBottom: 3 }}>WHAT WAS REPORTED (copied by the server{r.snapshot_at ? " " + day(r.snapshot_at) : ""})</div>
       {r.snapshot ? <div style={box}>{r.snapshot}</div> : null}
-      {Array.isArray(r.snapshot_media) && r.snapshot_media.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 6 }}>{r.snapshot_media.filter((u) => typeof u === "string" && u).slice(0, 8).map((u, i) =>
+      {Array.isArray(r.snapshot_media) && r.snapshot_media.length ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>{r.snapshot_media.filter((u) => typeof u === "string" && u).slice(0, 8).map((u, i) =>
         <a key={i} href={safeHref(u)} target="_blank" rel="noopener noreferrer"><img src={u} alt={"Reported image " + (i + 1)} loading="lazy" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 8, border: "1px solid " + C.border, filter: "blur(6px)" }} /></a>)}
         <span style={small}>Blurred; open one to see it full size.</span></div> : null}
     </div> : null}
@@ -145,7 +145,7 @@ function ReportCard({ r, open }) {
         <label style={small}>What {who} will be shown (they can appeal):
           <input className="rd-in" value={why} onChange={(e) => setWhy(e.target.value)} style={{ display: "block", width: "100%", boxSizing: "border-box", marginTop: 3 }} /></label>
         {acct === "suspended" ? <label style={small}>For <select className="rd-sel" value={days} onChange={(e) => setDays(Number(e.target.value))}>{[1, 3, 7, 30, 90, 365].map((d) => <option key={d} value={d}>{d === 1 ? "1 day" : d + " days"}</option>)}</select> — they can sign in and read, but cannot post, message, comment or send friend requests.</label> : null}
-        {acct === "banned" ? <label style={{ ...small, display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={wipe} onChange={(e) => setWipe(e.target.checked)} /> Also remove everything they posted</label> : null}
+        {acct === "banned" ? <label style={{ ...small, display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" checked={wipe} onChange={(e) => setWipe(e.target.checked)} /> Also remove everything they posted</label> : null}
         <div><button className={"rd-btn " + (acct === "active" ? "rd-ok" : "rd-bad")} disabled={b || (acct !== "active" && !why.trim())}
           onClick={() => act("acct", () => setAccountStanding(r.reported_id, acct, acct === "suspended" ? days : null, acct === "active" ? "Reinstated" : why.trim(), acct === "banned" && wipe, r.id),
             acct === "banned" ? who + " is banned: they cannot sign in" + (wipe ? ", and what they posted is removed." : ".") : acct === "suspended" ? who + " is suspended for " + days + " days." : who + " is reinstated.").then((ok) => { if (ok) setAcct(null); })}>
@@ -164,7 +164,7 @@ function PhotoList({ q }) {
       const v = r.contributions && r.contributions.value;
       const url = v && typeof v === "object" ? v.url : typeof v === "string" ? v : null;
       const w = waited(r.created_at);
-      return <div key={r.id} style={{ ...card, display: "flex", gap: 10 }}>
+      return <div key={r.id} style={{ ...card, display: "flex", gap: 12 }}>
         {url ? <a href={safeHref(url)} target="_blank" rel="noopener noreferrer"><img src={url} alt="Reported photo" loading="lazy" style={{ width: 84, height: 84, objectFit: "cover", borderRadius: 8, filter: "blur(6px)" }} /></a>
           : <div style={{ width: 84, height: 84, borderRadius: 8, background: C.surface, ...small, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center" }}>photo missing</div>}
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -217,6 +217,6 @@ const RULES = [
 ];
 function Rules() {
   return <div>
-    {RULES.map(([h, t]) => <div key={h} style={{ ...card, padding: "10px 12px" }}><b style={{ fontSize: 13.5 }}>{h}</b><div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginTop: 3 }}>{t}</div></div>)}
+    {RULES.map(([h, t]) => <div key={h} style={{ ...card, padding: "12px 12px" }}><b style={{ fontSize: 13.5 }}>{h}</b><div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginTop: 3 }}>{t}</div></div>)}
   </div>;
 }

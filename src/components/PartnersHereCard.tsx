@@ -90,7 +90,7 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
         <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 2 }}>{!on ? "Sign in to see who climbs here." : countQ.isError ? "Couldn’t load who’s listed." : count == null ? "Counting…" : count === 0 ? "Nobody listed here yet — be the first." : count + " climber" + (count === 1 ? "" : "s") + " listed here or nearby"}</div>
       </div>
       {on && reg ? (
-        <div {...(onViewProfile ? clickable(openRegular) : {})} aria-label={"Crag regular: " + regName + ", " + reg.days + " days here in the last 90" + (onViewProfile ? " — open their profile" : "")} style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8, padding: "8px 10px", borderRadius: 12, background: C.surface, border: "1px solid " + C.border, cursor: onViewProfile ? "pointer" : "default" }}>
+        <div {...(onViewProfile ? clickable(openRegular) : {})} aria-label={"Crag regular: " + regName + ", " + reg.days + " days here in the last 90" + (onViewProfile ? " — open their profile" : "")} style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8, padding: "8px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.border, cursor: onViewProfile ? "pointer" : "default" }}>
           <Av src={reg.avatar} size={32} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 10.5, fontWeight: 800, color: C.amber, letterSpacing: 0.4, textTransform: "uppercase" }}>Crag regular</div>
@@ -101,9 +101,9 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
         </div>
       ) : null}
       {!_pf && on && rows.length && PartnerRow ? <div style={{ marginTop: 6 }}>{rows.map((p: PartnerRow) => <PartnerRow key={p.id} p={p} listing={lstQ.data ? (lstQ.data as Record<string, RealClimberRowProps["listing"]>)[p.id] : undefined} objIds={objQ.data ? (objQ.data as Record<string, string[]>)[p.id] || [] : undefined} objErr={objQ.isError} onOpen={onViewProfile} />)}</div> : null}
-      {!_pf && on && (count > 0 || rows.length) ? <button onClick={openAll} style={{ ...BTN_LINK(C), padding: "6px 0 0", fontSize: 12.5 }}>{"See all at " + area.name + " →"}</button> : null}
+      {!_pf && on && (count > 0 || rows.length) ? <button onClick={openAll} style={{ ...BTN_LINK(C), padding: "8px 0 0", fontSize: 12.5 }}>{"See all at " + area.name + " →"}</button> : null}
       {/* ACTIONS (owner 2026-11-23): List me here is a full-width button on its own line, ABOVE Start a crew here / Crews here. */}
-      {on || onStartCrew || onCrewsHere ? <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid " + C.border }}>
+      {on || onStartCrew || onCrewsHere ? <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid " + C.border }}>
       {on ? <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : "#fff", fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button> : null}
       {/* SAVE vs LIST ME (owner 2026-11-14: "whats the difference between saved areas and my areas?"). The page's
           Save area button is a private bookmark; this listing is what other climbers can see. One line says so. */}
@@ -113,7 +113,7 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
           FUNCTION of C, so both rendered as the browser's default grey button: tiny, hard to see,
           and the owner's first complaint about this card. */}
       {on && listed && onListMe ? (
-        <button onClick={() => onListMe({ areaId: area.id, name: area.name, areaType: area.area_type, disciplines: (area.disciplines || []).filter((d: string) => CRAG_FAMILY.includes(d)) })} aria-label={"Add the dates and climbing types for your listing at " + area.name} style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, marginTop: 8, marginBottom: 4, padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, cursor: "pointer", textAlign: "left" }}>
+        <button onClick={() => onListMe({ areaId: area.id, name: area.name, areaType: area.area_type, disciplines: (area.disciplines || []).filter((d: string) => CRAG_FAMILY.includes(d)) })} aria-label={"Add the dates and climbing types for your listing at " + area.name} style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, marginTop: 8, marginBottom: 4, padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, cursor: "pointer", textAlign: "left" }}>
           <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: 8, background: C.blueBg, border: "1px solid " + C.blueDim, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></svg>
           </span>
@@ -131,7 +131,7 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
       </div> : null}
       {_pf && findKit ? <div style={{ marginTop: 12 }}><PlaceFind kit={findKit} place={{ mode: "area", area: { id: area.id, name: area.name, areaType: area.area_type || null }, limit: 5 }} onStartHere={onStartCrew ? () => onStartCrew(area) : null} onSeeMore={onFindPartnersInArea ? openAll : null} /></div> : null}
       {/* GROUPS NEAR HERE (0396): a climber looking at a crag they are travelling to can find the local groups from it. */}
-      {onGroupsHere ? <button onClick={() => onGroupsHere(area)} style={{ ...BTN_LINK(C), padding: "10px 0 0", fontSize: 12.5 }}>{"Climbing groups near " + area.name + " →"}</button> : null}
+      {onGroupsHere ? <button onClick={() => onGroupsHere(area)} style={{ ...BTN_LINK(C), padding: "12px 0 0", fontSize: 12.5 }}>{"Climbing groups near " + area.name + " →"}</button> : null}
     </div>
   );
 }

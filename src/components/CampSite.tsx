@@ -87,7 +87,7 @@ export default function CampSite({b,i,first,calc,dayCount,slept,prev,hideWhy}: C
   const chip=function(c: string,bd: string){return {fontSize:11,fontWeight:700,color:c,background:C.surface,border:"1px solid "+bd,borderRadius:20,padding:"2px 9px"};};
   return <div style={{background:C.card,...glowCard(tone,C.card),borderRadius:12,marginBottom:ROUTE_GAP,overflow:"hidden"}}>
     <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} style={{minHeight:44,boxSizing:"border-box",padding:"12px 12px",cursor:more?"pointer":"default"}}>
-      <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
+      <div style={{display:"flex",alignItems:"flex-start",gap:12}}>
         <div aria-hidden="true" style={{width:30,height:30,borderRadius:8,background:tone+"22",color:tone,display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,flexShrink:0}}>{"☾"}</div>
         <div style={{flex:1,minWidth:0}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}}>
@@ -98,7 +98,7 @@ export default function CampSite({b,i,first,calc,dayCount,slept,prev,hideWhy}: C
           {step?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:1}}>{step}</div>:null}
           {walk?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:1}}>{walk}</div>:null}
           {sleptLine?<div style={{fontSize:11.5,color:C.green,fontWeight:700,lineHeight:1.4,marginTop:1}}>{sleptLine}</div>:null}
-          {(b.kind||b.onTrack||more||night||use)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:6,marginTop:7}}>
+          {(b.kind||b.onTrack||more||night||use)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:8,marginTop:7}}>
             {night?<span style={chip(C.green,C.green+"55")}>{night}</span>:null}
             {use?<span style={chip(b.role==="main"?C.blue:C.textSub,(b.role==="main"?C.blue:C.textSub)+"55")}>{use}</span>:null}
             {b.kind?<span style={chip(tone,tone+"55")}>{b.kind}</span>:null}
@@ -109,7 +109,7 @@ export default function CampSite({b,i,first,calc,dayCount,slept,prev,hideWhy}: C
       </div>
     </div>
     {open&&more?<div style={{borderTop:"1px solid "+C.borderLight,background:C.surface,padding:"12px 12px 3px"}}>
-      {(why?[["Why here",why]]:[]).concat(detail).concat(b.notes?[["Notes",b.notes]]:[]).map(function(r,ri){return <div key={ri} style={{display:"flex",gap:10,marginBottom:11}}><span aria-hidden="true" style={{...knotMark(DTONE[r[0] as keyof typeof DTONE]||C.borderHi),marginTop:3}}/><div style={{minWidth:0}}><div style={{fontSize:10.5,fontWeight:800,color:DTONE[r[0] as keyof typeof DTONE]||C.textMuted,letterSpacing:0.6,marginBottom:3}}>{r[0].toUpperCase()}</div><div style={{fontSize:12.5,color:C.text,lineHeight:1.6,opacity:0.88}}>{r[1]}</div></div></div>;})}
+      {(why?[["Why here",why]]:[]).concat(detail).concat(b.notes?[["Notes",b.notes]]:[]).map(function(r,ri){return <div key={ri} style={{display:"flex",gap:12,marginBottom:11}}><span aria-hidden="true" style={{...knotMark(DTONE[r[0] as keyof typeof DTONE]||C.borderHi),marginTop:3}}/><div style={{minWidth:0}}><div style={{fontSize:10.5,fontWeight:800,color:DTONE[r[0] as keyof typeof DTONE]||C.textMuted,letterSpacing:0.6,marginBottom:3}}>{r[0].toUpperCase()}</div><div style={{fontSize:12.5,color:C.text,lineHeight:1.6,opacity:0.88}}>{r[1]}</div></div></div>;})}
     </div>:null}
   </div>;
 }
