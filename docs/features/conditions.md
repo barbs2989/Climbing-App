@@ -124,7 +124,7 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
   - **Data, reported:**
     - 32 Bugaboos big walls get the crag score: their areas are typed crag.
     - 73 one-pitch Hatcher Pass routes are filed alpine.
-    - Seneca Rocks is filed as quartzite on 298 routes' areas and as sandstone on 90.
+    - Seneca Rocks was filed as quartzite on 298 routes' areas and as sandstone on 90: fixed in the data (2026-12-09), its 4 sandstone-filed areas are quartzite now. Borah SW Ridge now stores its 12,662 ft height.
     - Huntington Ravine gullies and several alpine routes store no height.
 - **Follow-ups (2026-12-02, "do all that you recommend").**
   - **Panel hour labels:** Open-Meteo labels every hour at the offset in force when it is asked. On 2026-11-01 in Washington, "00:00" was really 1 AM PDT. `zoneLocalTimes` rewrites the panel's hour labels on the point's real clock, so the days after a clock change are no longer an hour off.
