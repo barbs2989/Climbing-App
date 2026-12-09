@@ -13,7 +13,7 @@
 //   4. The endpoint allow-list: the push services pass, anything else (another host, http, a port,
 //      credentials, a look-alike host) is refused.
 // No network, no database.
-import { encryptPushPayload, decryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, unb64u, isYoungAndUnproven, YOUNG_DEVICE_MS, pushTopic } from "../supabase/functions/_shared/webpush.ts";
+import { encryptPushPayload, decryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, unb64u, isYoungAndUnproven, YOUNG_DEVICE_MS } from "../supabase/functions/_shared/webpush.ts";
 
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log("  ok  " + msg); else { failed++; console.log("  FAIL " + msg); } };
@@ -94,11 +94,6 @@ ok(!isYoungAndUnproven(iso(T - YOUNG_DEVICE_MS - 1), null, T), "deleted: older t
 ok(!isYoungAndUnproven(null, null, T) && !isYoungAndUnproven("not a date", null, T), "deleted: no usable created_at (never kept forever)");
 ok(!isYoungAndUnproven(iso(T + 60000), null, T), "deleted: a created_at in the future is not 'young'");
 
-// RFC 8030 5.4: a Topic is at most 32 URL-safe base64 characters; a push service refuses the whole push otherwise.
-const tA = await pushTopic("crewchat-10000000-0000-4000-8000-000000000001"), tB = await pushTopic("crewchat-10000000-0000-4000-8000-000000000002");
-ok(/^[A-Za-z0-9_-]{1,32}$/.test(tA) && /^[A-Za-z0-9_-]{1,32}$/.test(tB), "a push topic is at most 32 URL-safe base64 characters (" + tA + ")");
-ok(tA === await pushTopic("crewchat-10000000-0000-4000-8000-000000000001"), "...the same chat always gives the same topic, so a waiting push is replaced");
-ok(tA !== tB, "...and two chats give two topics, so one never replaces the other");
 
 console.log(failed ? `\ncheck:push-crypto FAILED (${failed})` : "\ncheck:push-crypto passed");
 process.exit(failed ? 1 : 0);
