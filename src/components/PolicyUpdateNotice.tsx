@@ -49,7 +49,7 @@ export default function PolicyUpdateNotice({previous,busy,onRead,onAccept,z,onHe
     const ro=new ResizeObserver(send); ro.observe(el);
     return function(){ro.disconnect();onHeight(0);};
   },[onHeight,previous,busy]);
-  return <div ref={_ref} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:z,background:C.surface,borderTop:"1px solid "+C.border,boxShadow:"0 -10px 40px rgba(0,0,0,0.45)",padding:"14px 16px calc(14px + env(safe-area-inset-bottom))",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
+  return <div ref={_ref} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:z,background:C.surface,borderTop:"1px solid "+C.border,boxShadow:"0 -10px 40px rgba(0,0,0,0.45)",padding:"16px 16px calc(14px + env(safe-area-inset-bottom))",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
     <div style={{fontSize:14.5,fontWeight:700,color:C.text,marginBottom:5}}>{previous?"Our Terms and Privacy Policy have changed":"Please review our Terms and Privacy Policy"}</div>
     <div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:11}}>
       {previous?"You accepted the "+policyVersionLabel(previous)+" version. ":"Your account predates the version we now publish. "}

@@ -135,7 +135,7 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
       {items.length ? <div style={{ fontSize: 11.5, fontWeight: 700, color: short ? C.amber : C.green, flexShrink: 0 }}>{covered + " of " + items.length + " covered"}</div> : null}
     </div>
     <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 10 }}>Add what your crew is bringing, with how many if it matters, then mark who's bringing it. More than one of you can bring the same thing.</div>
-    {items.length ? null : <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, padding: "4px 0 6px" }}>Nothing on the list yet.</div>}
+    {items.length ? null : <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, padding: "4px 0 8px" }}>Nothing on the list yet.</div>}
     {items.some(g => canRemove(g)) ? <SwipeHint text="Swipe left to remove an item you added." /> : null}
     {items.map(g => {
       const ids = claims[g] || [];
@@ -148,17 +148,17 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
          Edit (who brings it, and how many) and remove. "Nobody yet" is said HERE and nowhere else; the
          header's "N of M covered" is the count, so no footer repeats it. */
       /* SWIPE LEFT TO REMOVE an item you added (owner note 2026-11-26), as Notifications do; the Undo line below brings it back. The ✕ stays on the website (phoneX). */
-      return <SwipeRow key={g} flush bg={C.surface /* CrewStepSheet's fill */} action="remove" onDelete={canRemove(g) ? () => remove(g) : undefined}><div style={{ padding: "6px 0", borderTop: "1px solid " + C.borderLight }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+      return <SwipeRow key={g} flush bg={C.surface /* CrewStepSheet's fill */} action="remove" onDelete={canRemove(g) ? () => remove(g) : undefined}><div style={{ padding: "8px 0", borderTop: "1px solid " + C.borderLight }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 13, color: C.text, overflowWrap: "anywhere" }}>{g}{want ? <span style={{ color: C.textSub, fontWeight: 700 }}>{" · " + want + " wanted"}</span> : null}</div>
             <div style={{ fontSize: 11.5, color: ids.length ? (ok ? C.green : C.amber) : C.textMuted, fontWeight: ids.length ? 700 : 400 }}>{ids.length ? "Bringing: " + bringing + (want && !ok ? " · " + total(g) + " of " + want : "") : "Nobody yet"}{canRemove(g) ? null : <span style={{ color: C.textMuted, fontWeight: 400 }}>{" · added by a crewmate"}</span>}</div>
           </div>
-          <button onClick={() => toggle(g, 0)} aria-pressed={my} aria-label={"I'll bring it: " + g} style={{ flexShrink: 0, minHeight: 44, padding: "8px 10px", borderRadius: 8, border: "1px solid " + (my ? C.green : C.border), background: my ? C.greenBg : C.surface, color: my ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{my ? <span aria-hidden="true">{"✓ "}</span> : null}{"I'll bring it"}</button>
-          <button onClick={() => setEditing(open ? null : g)} aria-expanded={open} aria-label={open ? "Done editing " + g : "Edit who brings " + g + " and how many"} style={{ flexShrink: 0, minHeight: 44, padding: "8px 10px", borderRadius: 8, border: "1px solid " + (open ? C.blueDim : C.border), background: open ? C.blueBg : C.surface, color: open ? "#fff" : C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{open ? "Done" : "Edit"}</button>
+          <button onClick={() => toggle(g, 0)} aria-pressed={my} aria-label={"I'll bring it: " + g} style={{ flexShrink: 0, minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + (my ? C.green : C.border), background: my ? C.greenBg : C.surface, color: my ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{my ? <span aria-hidden="true">{"✓ "}</span> : null}{"I'll bring it"}</button>
+          <button onClick={() => setEditing(open ? null : g)} aria-expanded={open} aria-label={open ? "Done editing " + g : "Edit who brings " + g + " and how many"} style={{ flexShrink: 0, minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + (open ? C.blueDim : C.border), background: open ? C.blueBg : C.surface, color: open ? "#fff" : C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{open ? "Done" : "Edit"}</button>
           {canRemove(g) ? <button onClick={() => remove(g)} aria-label={"Remove " + g} title={"Remove " + g} className={px.className} style={{ ...POP_REMOVE, ...px.style }}>✕</button> : null}
         </div>
-        {open ? <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: "8px 0 2px" }}>
+        {open ? <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "8px 0 2px" }}>
           {confirmedMe ? <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
             <div style={{ fontSize: 12, color: C.textSub, fontWeight: 700 }}>How many the crew wants</div>
             <Stepper label={"how many " + g + " the crew wants"} value={want} min={0} onChange={n => setWanted(g, n)} />
@@ -167,7 +167,7 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
             const on = has(g, id);
             const who = nameOf(id);
             return <div key={String(id)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-              <button onClick={() => toggle(g, id)} aria-pressed={on} aria-label={who + (id === 0 ? " bring " : " brings ") + g} style={{ minHeight: 44, padding: "6px 12px", borderRadius: 22, border: "1px solid " + (on ? C.green : C.border), background: on ? C.greenBg : C.surface, color: on ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{on ? <span aria-hidden="true">{"✓ "}</span> : null}{who}</button>
+              <button onClick={() => toggle(g, id)} aria-pressed={on} aria-label={who + (id === 0 ? " bring " : " brings ") + g} style={{ minHeight: 44, padding: "8px 12px", borderRadius: 22, border: "1px solid " + (on ? C.green : C.border), background: on ? C.greenBg : C.surface, color: on ? C.green : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{on ? <span aria-hidden="true">{"✓ "}</span> : null}{who}</button>
               {on ? <Stepper label={"how many " + g + (id === 0 ? " you bring" : " " + who + " brings")} value={countOf(g, id)} min={1} onChange={n => setCount(g, id, n || 1)} /> : null}
             </div>;
           })}
@@ -175,10 +175,10 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
       </div></SwipeRow>;
     })}
     {undo ? <div role="status" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 12, color: C.textSub, margin: "8px 0 2px" }}><span style={{ overflowWrap: "anywhere" }}>{"Removed “" + undo.item + "”."}</span><button onClick={restore} style={{ minHeight: 44, padding: "4px 12px", background: "none", border: "none", color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Undo</button></div> : null}
-    <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
-      <input aria-label="Add a gear item for this crew" value={newItem} maxLength={MAX_ITEM} enterKeyHint="done" onChange={e => { setNewItem(e.target.value); if (note) setNote(""); }} onKeyDown={e => { if (e.key === "Enter") add(); }} placeholder="Add an item…" style={{ flex: 1, minWidth: 0, boxSizing: "border-box", minHeight: 44, padding: "8px 10px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16, outline: "none" }} />
-      {confirmedMe ? <input aria-label="How many the crew wants, optional" value={newQty} inputMode="numeric" maxLength={3} enterKeyHint="done" onChange={e => setNewQty(e.target.value.replace(/[^0-9]/g, ""))} onKeyDown={e => { if (e.key === "Enter") add(); }} placeholder="Qty" style={{ width: 56, flexShrink: 0, boxSizing: "border-box", minHeight: 44, padding: "8px 6px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16, textAlign: "center", outline: "none" }} /> : null}
-      <button onClick={add} disabled={!newItem.trim()} style={{ minHeight: 44, padding: "8px 14px", borderRadius: 8, border: "1px solid " + (newItem.trim() ? C.blueDim : C.border), background: newItem.trim() ? C.blueBg : C.surface, color: newItem.trim() ? "#fff" : C.textMuted, fontSize: 12.5, fontWeight: 700, cursor: newItem.trim() ? "pointer" : "default" }}>Add</button>
+    <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+      <input aria-label="Add a gear item for this crew" value={newItem} maxLength={MAX_ITEM} enterKeyHint="done" onChange={e => { setNewItem(e.target.value); if (note) setNote(""); }} onKeyDown={e => { if (e.key === "Enter") add(); }} placeholder="Add an item…" style={{ flex: 1, minWidth: 0, boxSizing: "border-box", minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16, outline: "none" }} />
+      {confirmedMe ? <input aria-label="How many the crew wants, optional" value={newQty} inputMode="numeric" maxLength={3} enterKeyHint="done" onChange={e => setNewQty(e.target.value.replace(/[^0-9]/g, ""))} onKeyDown={e => { if (e.key === "Enter") add(); }} placeholder="Qty" style={{ width: 56, flexShrink: 0, boxSizing: "border-box", minHeight: 44, padding: "8px 8px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16, textAlign: "center", outline: "none" }} /> : null}
+      <button onClick={add} disabled={!newItem.trim()} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + (newItem.trim() ? C.blueDim : C.border), background: newItem.trim() ? C.blueBg : C.surface, color: newItem.trim() ? "#fff" : C.textMuted, fontSize: 12.5, fontWeight: 700, cursor: newItem.trim() ? "pointer" : "default" }}>Add</button>
     </div>
     {note ? <div role="status" style={{ fontSize: 11.5, color: C.amber, marginTop: 5 }}>{note}</div> : null}
   </div>;

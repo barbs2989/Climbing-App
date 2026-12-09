@@ -97,7 +97,7 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
   if(fullscreen){
     /* Over the edit sheet it opens from (those sit at 100000), under the toast (Z_TOAST). */
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Place the pin" onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();exitFullscreen();}}} style={{position:"fixed",inset:0,zIndex:100001,background:C.bg,padding:12,display:"flex",flexDirection:"column",boxSizing:"border-box",overscrollBehavior:"contain",outline:"none"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:9}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:9}}>
         <span style={{fontSize:14,fontWeight:700,color:C.text}}>Place the pin</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>

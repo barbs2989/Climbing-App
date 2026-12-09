@@ -47,7 +47,7 @@ export default function ClassicsList({ rows, total, withWall, dense, onOpen, C, 
   const all = Math.max(total || 0, rows.length), rest = rows.length - CLASSICS_SHOWN;
   const shown = open ? rows : rows.slice(0, CLASSICS_SHOWN);
   return (
-    <div style={{ padding: "12px 14px", borderTop: "1px solid " + C.border }}>
+    <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}>
       <h2 style={{ margin: "0 0 8px", fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{(title || "Classic climbs") + " · " + all.toLocaleString()}</h2>
       <div style={{ borderRadius: 8, overflow: "hidden", border: "1px solid " + C.border }}>
         {shown.map((r, i) => {
@@ -62,7 +62,7 @@ export default function ClassicsList({ rows, total, withWall, dense, onOpen, C, 
           const name = <span style={{ fontSize: 13, fontWeight: 700, color: C.text, overflowWrap: "anywhere", minWidth: 0, flex: dense ? "0 1 auto" : 1 }}>{r.name}</span>;
           const starEl = stars ? <span aria-label={stars + " stars"} style={{ color: C.amber, fontWeight: 700, flexShrink: 0, fontSize: 11 }}>{"★".repeat(stars)}</span> : null;
           const grade = <span style={{ fontSize: 12, color: C.text, flexShrink: 0, fontWeight: 700, minWidth: 40, textAlign: "right" }}>{rowGrade(r)}</span>;
-          return <div key={"classic-" + r.id} {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ cursor: "pointer", padding: "6px 10px", minHeight: 36, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", background: i % 2 ? "transparent" : "rgba(255,255,255,0.035)", borderTop: i ? "1px solid " + C.border : "none" }}>
+          return <div key={"classic-" + r.id} {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ cursor: "pointer", padding: "8px 12px", minHeight: 36, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", background: i % 2 ? "transparent" : "rgba(255,255,255,0.035)", borderTop: i ? "1px solid " + C.border : "none" }}>
             {dense
               ? <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>{marks}<div style={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: "anywhere" }}>{name}{sub ? <span style={{ fontSize: 11, color: C.textMuted, marginLeft: 8 }}>{sub}</span> : null}</div>{starEl}{grade}</div>
               : <>

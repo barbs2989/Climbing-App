@@ -59,7 +59,7 @@ export function WordDiff({ from, to }) {
 export function HealthStrip() {
   const q = useDeskHealth(true);
   const h = q.data;
-  const cell = (label, value, warn) => <div style={{ border: "1px solid " + (warn ? C.amber : C.border), borderRadius: 8, padding: "6px 10px", minWidth: 130 }}>
+  const cell = (label, value, warn) => <div style={{ border: "1px solid " + (warn ? C.amber : C.border), borderRadius: 8, padding: "8px 12px", minWidth: 130 }}>
     <div style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, letterSpacing: 0.3 }}>{label}</div><div style={{ fontSize: 13, fontWeight: 700, color: warn ? C.amber : C.text }}>{value}</div></div>;
   if (q.isLoading) return <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 10 }}>Checking the desk’s health…</div>;
   if (!h) return null;
@@ -133,7 +133,7 @@ export function HistorySection({ admin }) {
           <td>{r.target_owner ? who(r.ownerProfile, r.target_owner) : "—"}</td>
           <td>{r.actor ? who(r.actorProfile, r.actor) : "system"}</td>
           <td>{canUndo ? <button className="rd-btn" disabled={!!busy} onClick={() => { setUndo(undo === r.id ? null : r.id); setReason(""); }}>Take back…</button> : null}</td>
-        </tr>, undo === r.id ? <tr key={r.id + ":u"} className="rd-detail"><td colSpan={6}><div style={{ display: "grid", gap: 6, padding: "6px 4px 12px" }}>
+        </tr>, undo === r.id ? <tr key={r.id + ":u"} className="rd-detail"><td colSpan={6}><div style={{ display: "grid", gap: 8, padding: "8px 4px 12px" }}>
           <div style={{ fontSize: 12.5 }}>Now on the page: <b>{clip(show(c.applied_value != null ? c.applied_value : c.value), 200)}</b>. {c.prior_value ? <>Before it: <b>{clip(show(c.prior_value.v), 200) || "(empty)"}</b>.</> : "The value before it was not recorded (approved before 0530); a grade or area value will ask you to use Edit value instead."}</div>
           <textarea className="rd-in" rows={2} aria-label="Why it is taken back (the climber reads this)" placeholder="Why? The climber is shown this (at least 10 characters). Not a strike." value={reason} onChange={(e) => setReason(e.target.value)} />
           <div style={{ display: "flex", gap: 8 }}><button className="rd-btn rd-bad" disabled={!!busy || reason.trim().length < 10} onClick={async () => { if (await act(r.id, () => withdrawApproval(c.id, reason.trim()), (place || "Edit") + " — approval taken back; the earlier value is on the page.")) { setUndo(null); q.refetch(); } }}>{busy === r.id ? "Working…" : "Confirm — take back"}</button>
@@ -159,12 +159,12 @@ function ClimberDrawer({ c, admin, onClose }) {
       <Msg m={msg} /><Err e={q.error} what="this climber's record" />
       {q.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : d ? <>
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Contributions ({d.contributions.length})</h3>
-        {d.contributions.map((x) => { const s = ST[x.status] || [x.status, C.textSub]; return <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "6px 0", fontSize: 12.5 }}>
+        {d.contributions.map((x) => { const s = ST[x.status] || [x.status, C.textSub]; return <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}>
           <b style={{ color: s[1] }}>{/^Approval taken back:/.test(x.review_note || "") ? "Taken back" : s[0]}</b> · {x.kind === "field" ? x.field : x.kind} · {(x.routes && x.routes.name) || (x.areas && x.areas.name) || x.route_id || x.area_id || ""} · {day(x.created_at)}
           <div style={{ color: C.textSub }}>{clip(show(x.applied_value != null ? x.applied_value : x.value), 200)}</div>
           {x.reason ? <div style={{ color: C.textMuted }}>Why: {clip(x.reason, 200)}</div> : null}{x.review_note && x.status === "rejected" ? <div style={{ color: C.textMuted }}>Reason given: {clip(x.review_note, 200)}</div> : null}</div>; })}
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Flags ({d.flags.length})</h3>
-        {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "6px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
+        {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
       </> : null}
     </div>
   </div>;
@@ -260,7 +260,7 @@ export function WorklistSection() {
           <td><b>{r.title}</b> {r.route_id ? routeLink(r.route_id) : null}{r.detail ? <div style={{ color: C.textSub, fontSize: 12, whiteSpace: "pre-wrap" }}>{clip(r.detail, 400)}</div> : null}{r.note ? <div style={{ color: C.textMuted, fontSize: 11.5 }}>Note: {r.note}</div> : null}</td>
           <td style={{ minWidth: 180 }}>{r.status === "open" ? <div style={{ display: "grid", gap: 4 }}>
             <input className="rd-in" aria-label="Note (optional)" placeholder="Note (optional)" value={notes[r.id] || ""} onChange={(e) => setNotes({ ...notes, [r.id]: e.target.value })} />
-            <div style={{ display: "flex", gap: 6 }}><button className="rd-btn rd-ok" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "done", notes[r.id]), "Marked done.")) q.refetch(); }}>Done</button>
+            <div style={{ display: "flex", gap: 8 }}><button className="rd-btn rd-ok" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "done", notes[r.id]), "Marked done.")) q.refetch(); }}>Done</button>
               <button className="rd-btn" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "ignored", notes[r.id]), "Ignored; the loader will not reopen it.")) q.refetch(); }}>Ignore</button></div></div>
             : <button className="rd-btn" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "open", null), "Reopened.")) q.refetch(); }}>Reopen</button>}</td></tr>)}</tbody></table>}
   </div>;

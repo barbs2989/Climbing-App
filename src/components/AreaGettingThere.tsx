@@ -59,7 +59,7 @@ function Step({ icon, tone, title, meta, last, children, C }: StepProps) {
       <span style={{ width: 30, height: 30, borderRadius: 15, display: "flex", alignItems: "center", justifyContent: "center", background: tone === "amber" ? C.amberBg : C.greenBg, border: "1px solid " + (tone === "amber" ? C.amber : C.greenDim) }}><ActionIcon name={icon} size={16} color={tone === "amber" ? C.amber : C.green} /></span>
       {last ? null : <span style={{ flex: 1, width: 2, minHeight: 10, margin: "4px 0", borderRadius: 1, background: C.border }} />}
     </div>
-    <div style={{ flex: 1, minWidth: 0, paddingBottom: last ? 4 : 14 }}>
+    <div style={{ flex: 1, minWidth: 0, paddingBottom: last ? 4 : 16 }}>
       <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 8px", minHeight: 30 }}><span style={{ fontSize: 13.5, fontWeight: 800, color: C.text }}>{title}</span>{meta}</div>
       {children}
     </div>
@@ -91,7 +91,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
   const trailPts = walkInPts(area.walkin_gpx);
   const trail = trailPts.length >= MIN_RECORDED_PTS ? trailPts : null;
   const lbl: CSSProperties = { fontSize: 10.5, fontWeight: 700, color: C.label, letterSpacing: 0.3, textTransform: "uppercase", marginBottom: 4 };
-  const linkSt: CSSProperties = { flex: "1 1 0", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, boxSizing: "border-box", minHeight: 44, padding: "8px 10px", borderRadius: 10, border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, fontSize: 12.5, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" };
+  const linkSt: CSSProperties = { flex: "1 1 0", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, boxSizing: "border-box", minHeight: 44, padding: "8px 12px", borderRadius: 12, border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, fontSize: 12.5, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" };
   const chipSt: CSSProperties = { display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 8px", borderRadius: 999, background: C.surface, border: "1px solid " + C.borderLight, color: C.textSub, fontSize: 11.5, fontWeight: 700, maxWidth: "100%", overflowWrap: "anywhere" };
   const ll = dest ?dest.lat + "," + dest.lng : "";
   const to = park ? "parking" : place;
@@ -105,7 +105,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
   // a crag climb's Planner reached it, so in production nobody had ever sent one. A walk in is one line per crag
   // (withCragWalkIn draws it on every crag climb), so it is offered on a crag or wall with a pin to start from.
   const canDraw = !!trailRoute && !!dest && !area.coords_approx && (area.area_type === "crag" || area.area_type === "wall");
-  return <div style={flat ? { padding: "12px 14px", borderTop: "1px solid " + C.border } : { background: C.card, borderRadius: 12, padding: "12px 14px", border: "1px solid " + C.border, marginBottom: 14 }}>
+  return <div style={flat ? { padding: "12px 16px", borderTop: "1px solid " + C.border } : { background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 14 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}><div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Getting there</div>{onEdit ? <EditIconButton C={C} onClick={() => onEdit(ownNote ? "approach" : "parking_note")} title={"Edit how to get to " + area.name} /> : null}</div>
     {!note && !walk ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginBottom: dest ? 10 : 0 }}>{(park ? "No written directions yet" : "No directions on file yet") + ". Know the way in? "}{onEdit ? <button onClick={() => onEdit("parking_note")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Add it</button> : "Add it"}{"."}</div> : null}
     <div style={clampSt}>
@@ -120,7 +120,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
       {walk ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginTop: 2 }}>{walk}</div> : null}
     </Step> : null}
     </div>
-    {long ? <button onClick={(e) => foldKeepingPlace(e, () => setMore(m => !m), more)} aria-expanded={more} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", background: "none", border: "none", padding: "0 0 6px 41px", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{more ? "Show less" : "Show more"}</button> : null}
+    {long ? <button onClick={(e) => foldKeepingPlace(e, () => setMore(m => !m), more)} aria-expanded={more} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", background: "none", border: "none", padding: "0 0 8px 41px", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{more ? "Show less" : "Show more"}</button> : null}
     {pinMap && dest ? <div style={{ marginTop: 4, marginBottom: 12 }}><WalkInMap pts={[]} park={park} crag={crag} summit={isPeak} height={180} zoom={14} label={"Map of " + area.name + (park ? " with the parking pin (P)" : "")} on3d={() => setView3d(true)} expandable title={"Getting to " + area.name} /></div> : null}
     {trail ? <div style={{ marginTop: 4, marginBottom: 12 }}>
       <div style={lbl}>{"Trail to the " + place + " · " + fmtTrailLen(trailLenM(trail))}</div>
@@ -129,7 +129,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
     </div> : null}
     {canDraw ? <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0 10px", marginTop: trail || pinMap ? -6 : 4, marginBottom: 10 }}>
       {trail ? null : <span style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>No trail to the crag on file yet.</span>}
-      <button type="button" onClick={() => setDrawOpen(true)} style={{ ...pinLink, gap: 6 }}><ActionIcon name="map" size={14} color={C.blue} />{trail ? "Suggest a better trail" : "Draw the trail"}</button>
+      <button type="button" onClick={() => setDrawOpen(true)} style={{ ...pinLink, gap: 8 }}><ActionIcon name="map" size={14} color={C.blue} />{trail ? "Suggest a better trail" : "Draw the trail"}</button>
     </div> : null}
     {canDraw && drawOpen && trailRoute ? createPortal(<Suspense fallback={null}><CragTrailForm routeId={String(trailRoute.id)} routeName={area.name} crag parkAt={park} cragAt={crag} initialPts={null} initialShape={null} onClose={() => setDrawOpen(false)} onSuccess={() => { /* the form shows its own receipt; its Done closes it */ }} /></Suspense>, document.body) : null}
     {/* The crag over the terrain: the same pins as the flat map above, and the walk in where one is on file, with the
@@ -138,8 +138,8 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
     {(trail || pinMap) && view3d ? <Suspense fallback={null}><WalkIn3DView title={trail ? area.name + " walk in" : area.name} kind={trail ? "walk-in map" : place + " map"} maxZoom={trail || (park && crag) ? 17.5 : 16} exaggeration={1} onClose={() => setView3d(false)}
       tracks={trail ? [{ id: "walkin", color: C.orange, label: "Trail to the " + place + (area.walkin_kind === "traced" ? " (traced on the map, not a GPS recording)" : ""), pts: trail }] : []}
       waypoints={(park ? [{ lat: park.lat, lng: park.lng, name: parkName && parkName !== "Trailhead" ? parkName : "Parking", color: C.blue, iconHtml: "P" }] : []).concat(crag ? [{ lat: crag.lat, lng: crag.lng, name: area.name, color: C.orange, iconHtml: isPeak ? "S" : "C" }] : [])} /></Suspense> : null}
-    {dest ? <div style={{ padding: "10px 12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
-      <div style={{ ...lbl, display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}><ActionIcon name="nav" size={13} color={C.label} />{park ? "Directions to parking" : "Directions"}</div>
+    {dest ? <div style={{ padding: "12px 12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
+      <div style={{ ...lbl, display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><ActionIcon name="nav" size={13} color={C.label} />{park ? "Directions to parking" : "Directions"}</div>
       {park ? null : <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{note ? noParkingPinButNoteLine(place) : noParkingPinLine(place)}{onEdit ? <>{" "}<button onClick={() => onEdit("parking_pin")} style={pinLink}>Add the parking pin</button></> : null}</div>}
       {area.coords_approx ? <div style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.45, marginBottom: 6 }}>Coordinates are approximate, so these are rough.</div> : null}
       {/* The mount above is gated on ["crag", "peak", "wall"].includes(area.area_type) — a drive link is offered only where there is somewhere to park. */}

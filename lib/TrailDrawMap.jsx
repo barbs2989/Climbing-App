@@ -485,7 +485,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const statusEl = ready ? <div role="status" style={{ fontSize: 12, color: C.text, textAlign: "center", marginTop: 5, lineHeight: 1.4 }}>{status}</div> : null;
   const tools = (
     <>
-      <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
         {start ? <button onClick={() => { if (!nodesRef.current.length) append(start.lat, start.lng); }} disabled={n > 0} style={b(!n)}>{"Start at " + mk.start}</button> : null}
         {end ? <button onClick={() => append(end.lat, end.lng)} disabled={!n || atEnd} style={b(n && !atEnd)}>{"Finish at " + mk.end}</button> : null}
         <button onClick={undo} disabled={!histN.undo} style={b(histN.undo)}>Undo</button>
@@ -503,7 +503,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   );
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Draw the trail"} style={{ position: "fixed", inset: 0, zIndex: 10000, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 9 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Draw the trail"}</span>
         <button onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
