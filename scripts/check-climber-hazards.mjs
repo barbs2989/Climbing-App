@@ -96,6 +96,10 @@ check(labels([rep(day(4), "A cornice hangs over the gully.")], { id: "r1", hazar
   "...an objective hazard stored as one string, too");
 check(labels([rep(day(4), "A cornice hangs over the gully.")], { id: "r1", hazards: [], objHaz: ["No cornice danger after June"] }) === "Cornice",
   "an objective hazard that NEGATES it does not count as stating it");
+check(labels([rep(day(2), "Avalanche debris and wind slab cracking below the col.")], { id: "r1", hazards: [], objHaz: ["Avalanche danger is usually low by July"] }) === "Avalanche",
+  "an objective hazard that PLAYS IT DOWN ('usually low') does not hide a fresh report of it (#4295 review)");
+check(labels([rep(day(4), "A huge cornice over the gully.")], { id: "r1", hazards: ["No cornices after July"] }) === "Cornice",
+  "...nor does a HAZARDS entry saying it is absent ('No cornices after July' — #4295 review)");
 check(labels([rep(day(2), "Avalanche debris and wind slab cracking below the col.")], { id: "r1", hazards: [], watchOut: "Avalanche danger is usually low by July" }) === "Avalanche",
   "a WATCH-OUT sentence naming a hazard does not hide a fresh report of it ('danger is usually low' hid avalanche debris)");
 check(labels([rep(day(4), "No cornice this year.")]) === "(none)", "a NEGATED mention is not a report of the hazard");

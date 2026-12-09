@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
   bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
-  source for the wiring. In the build. 29 cases.
+  source for the wiring. In the build. 31 cases.
   - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
     nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
     (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
@@ -604,7 +604,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
     (`createClimbLog` sends no `created_at`).
   - **INJECTION-TESTED (2026-12-09):** letting votes hide a hazard again failed 2 cases; counting watch-out
-    prose as "in the route info" failed 1. Earlier, for the vote-timing rule this replaced: write a
+    prose as "in the route info" failed 1; dropping `_SOFTENS_HAZARD` failed the "usually low" case (the
+    "No cornices" case is held twice: the hazards list is read with the scan's own negation too). Earlier, for the vote-timing rule this replaced: write a
     sabotage that replaces the WHOLE branch — a first attempt left the tie branch behind it in place,
     which restored the right answer and read as a miss.
   - **DATES IN THE CASES ARE LOCAL DAYS** (a climb date is the climber's local calendar day); built from
