@@ -714,6 +714,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     label everyone sees, so reverting the `isCreator` fix left it **green**. Only injection
     found that. `+ Mod` is gated on `isCreator`, the visibility toggle on `isMod`; they are
     different questions and must be asserted separately.
+- **Three reds on main after the Profile and Messages redesigns (run 48367509405, 2026-12-09), none
+  of them seen before merge because browser walks do not run on a PR.** (1) `check:ui`: a LANDMARK
+  is a string compared with a whole rendered line (`lines.has(want)`), so the RegExp written for
+  `Profile:Skills` could never match; and its floor (240) came from the zero walk's signed-in
+  account, while this walk's guest measures 218. It is now the string `CERTIFICATIONS` and 160.
+  (2) `check:message-delivery`: the redesigned inbox draws *Coming up* (crews) before the direct
+  chats arrive and shows no loading line once it has any row, so `settledText` returned on a page
+  that had not finished. The probe now waits, bounded at 30 s, for the sender to be drawn before
+  it reads the list; the assertions are unchanged. (3) `check:outage` was RIGHT: the new Profile
+  said *No disciplines picked yet.*, *No grades yet.* and *No logged climbs yet* with every read
+  failing. That was fixed in the app (`MeTab`, `FullProfile`), not in the guard.
 - **`check:message-delivery`** is the **first guard here that involves two people**. Every other
   browser guard signs in as at most one account and reads its own screens — `check:ui` walks the
   demo logged out, `check:zero` a new account with nothing, `check:signed-in` and `check:outage` a
