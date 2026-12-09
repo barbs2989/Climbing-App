@@ -366,7 +366,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/climbsReturn.js` | `getClimbsAreaPos` / `setClimbsAreaPos` (the browser's position across tab switches), `readAppScroll`, `restoreAppScroll` |
 | `src/components/AreaPage.tsx` | `AreaPage`, an area's page; `PARTNER_CARD_TYPES` |
 | `src/components/RouteFinderPanel.tsx` | `RouteFinderPanel`, the route finder and its filters |
-| `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card |
+| `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card; signed in, its lower half is `PlaceFind` (Crews › Find set to this area, five climbers, See more in Crews) |
 | `src/components/StatePicker.tsx` | `StatePicker`, Pick a state |
 | `src/components/DbSearchSplit.tsx` | `DbSearchSplit`, area search results split into areas and climbs |
 | `src/components/SearchModeHint.tsx` | `SearchModeHint` (the Routes tab's *Looking for a peak or crag? N areas named “x”* row), `AREAS_PLACEHOLDER`, `ROUTES_PLACEHOLDER`, `RoutesInsteadHint`, `AreasInsteadHint` |
@@ -437,7 +437,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   (the row component arrives from App as the `PartnerRow` prop — this file does not import core), a one-tap **List me here / Listed ✓** that writes this area's listing (a full-width button on its own line, above *Start a crew here* / *Crews here* — owner 2026-11-23),
   "Add dates or climbing types" (a full-width card button, shown once listed) into the My listed areas sheet (`onListMe`), and "See all →" into the Partners tab on this area (`onFindPartnersInArea`). Signed out it asks for sign-in.
   `check:area-surfaces` rule 3 pins it. Its crews row (0302): **Start a crew here** (`onStartCrew` → `StartCrewSheet` prefilled with this area) and **Crews here · N**
-  (`onCrewsHere` → Join a crew, By Area preset to this area, its Country, State and every *Inside …* box filled from the area's ancestry through `useAreaPath` (owner note 2026-11-25: they read United States / All states before); `openCrewCountAt` counts open crews bound to exactly this area).
+  (`onCrewsHere` → Join a crew, By Area preset to this area, its Country, State and every *Inside …* box filled from the area's ancestry through `useAreaPath` (owner note 2026-11-25: they read United States / All states before); `openCrewCountAt` counts open crews bound to exactly this area). **Signed in since 2026-12-02 (PR 3 of the Crews redesign)** the card keeps its heading, count, Crag regular and *List me here* block on top, and in place of its three rows, *See all* and the *Start a crew here* / *Crews here · N* buttons draws `PlaceFind`: Crews › Find's own search set to this area (By Area) — open crews, then the first five climbers (`limit`), then *Start a crew here* — and **See more in Crews**. A guest keeps the sign-in line.
 
 ## 6. Guards
 `check:search-norm`, `check:list-row-columns`, `check:schema`, `check:counts` (`areas.route_count`), `check:area-surfaces`, `check:area-name-embed`,
