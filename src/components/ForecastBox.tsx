@@ -34,7 +34,7 @@ export interface ForecastBoxDay {
   aqi: { max: number; at: number; pm: number | null } | null;
   flags: ForecastBoxFlag[];
   /** The start counted back from the forecast; every reader tests it before reading. */
-  start: { at: number; why: string; backBy: number; forecast?: { at: number } | null; sun: { ft: number; sunAt: number } };
+  start: { at: number; why: string; backBy: number; frozenDay?: boolean; forecast?: { at: number } | null; sun: { ft: number; sunAt: number } };
   daysEarly: number;
   softAt: number;
   noFreeze?: boolean;
@@ -243,6 +243,9 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
       const offBy = clockOf(fc, day.start.at + legs.up * 3600), storm = day.thunder && day.thunder.likely ? "forecast" : "possible";
       const why = day.start.why === "snow"
         ? (legs.wholeDay ? "to do the " + hrs(legs.wholeDay) + " day and be back down by " : sayCamp ? "to climb " + hrs(legs.up) + " from camp and be back down by " : "to climb " + hrs(legs.up) + " and walk " + hrs(legs.down) + " back down by ") + clockOf(fc, day.softAt) + ", when the snow at " + uElev(floor.ft) + " starts to soften"
+        /* A day the snow never softens (owner, 2026-12-09): the start is the pre-dawn floor, NOT one that gets the party off
+           the snow by noon, so it must not say it does. */
+        : day.start.why === "snow-noon" && day.start.frozenDay ? "for a pre-dawn start: the freezing level stays below the snow all day, so it stays frozen and there is no noon deadline to count back from"
         : day.start.why === "snow-noon" ? (legs.wholeDay ? "to do the " + hrs(legs.wholeDay) + " day and be back down by " : sayCamp ? "to climb " + hrs(legs.up) + " from camp and be back there by " : "to climb " + hrs(legs.up) + " and walk " + hrs(legs.down) + " back down by ") + clockOf(fc, day.start.backBy) + (kind === "snow" ? ": parties on snow climbs start early and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it" : bridges === "yes" ? ": parties on glaciers start in the dark and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it and weakens the bridges" : ": parties on glacier and snow routes start in the dark and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it and weakens any snow bridges")
           + (day.start.forecast ? ". The forecast alone would allow a start as late as " + clockOf(fc, floorQ(day.start.forecast.at)) + ", but that has no margin" : ". The forecast sets no earlier deadline today")
         : day.start.why === "sun" ? (sayCamp ? "to climb " + hrs(legs.up) + " from camp" : "to walk in (" + hrs(legs.hike) + ") and climb " + hrs(legs.tech)) + " and be above " + uElev(Math.ceil(day.start.sun.ft / 50) * 50) + " by " + clockOf(fc, day.start.sun.sunAt) + ", when the sun reaches steep ground that sheds onto the line above that height"

@@ -611,20 +611,21 @@ try {
   }
   await reset();
   {
+    // Your Profile tab IS your public profile since the redesign (2026-12-02): no Activity tab; the Year
+    // in Climbing banner sits in Overview's evidence section, which is where the tab opens.
     const onProfile = await tap("Profile");
-    const onActivity = onProfile && await tap("Activity");
     asserted++;
-    if (!onActivity) fail("Profile:Activity", onProfile ? "the Profile tab \"Activity\" is not present" : "the Menu's profile card is not present");
+    if (!onProfile) fail("Profile", "the Menu's profile card is not present");
     else {
-      await page.waitForFunction(() => /YOUR LOGBOOK/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
-      const at = await capture("Profile:Activity", { min: 300 });
+      await page.waitForFunction(() => /Year in Climbing/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      const at = await capture("Profile", { min: 300 });
       const lines = at.split("\n").map((l) => l.trim());
       asserted++;
       // The banner needs a logged climb; this account has one. check:ui asserted it on the seeded
       // demo until #4089, and its guest can no longer show it.
-      if (!lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l))) fail("Profile:Activity", "the Year in Climbing banner is absent for an account with a logged climb");
+      if (!lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l))) fail("Profile", "the Year in Climbing banner is absent for an account with a logged climb");
       asserted++;
-      if (!lines.includes("YOUR LOGBOOK")) fail("Profile:Activity", "the YOUR LOGBOOK heading is absent — the Activity tab did not render");
+      if (!lines.some((l) => /^What your match % can read$/i.test(l))) fail("Profile", "the \"What your match % can read\" card is absent — this is not your own Profile tab");
     }
   }
 

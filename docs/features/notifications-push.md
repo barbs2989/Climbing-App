@@ -20,6 +20,8 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   | A day proposed in your crew (not once it has its day) | `crews.dates` gains a day | Crew updates | the crew |
   | A group invite / a join request to a group you run | `group_members` → invited / pending | Requests & vouches | Requests |
   | Someone logs a climb on your objectives (named only if you could read the log, as 0368 does in the bell) | `climb_logs` insert | Your objectives | the climb |
+  | Someone **replies to your comment** (0595) | `comments` insert with a `parent_id` | Discussion | that thread |
+  | Someone writes your **@handle** in a comment (0595; the handle only, never a first name) | `comments` insert | Discussion | that thread |
 
   Everything else (vouches, "X joined your crew", condition reports, back-in-season, anniversaries, GPS review) stays
   in the in-app list only.
@@ -30,10 +32,10 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
 - **Settings › Notifications** has a **Phone notifications · On this device** switch above the category switches
   (or the Home Screen steps, or "Blocked in this browser" when the climber said no to the browser).
 - **Switches** (decision 5): *on* is per device (this browser's subscription). The category switches the bell
-  already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* (replies and
-  @mentions, added the same week) has no push event, so it changes nothing on the phone.
+  already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* mutes the
+  reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
-  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). Everything else is name + action.
+  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members (`push_comment_readable_by`, the comments policy's 0258 rule asked for the recipient). Everything else is name + action.
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. A push is not shown while a
   ClimbMatch window is visible on Chrome, Edge or Firefox (`public/sw.js`); Safari on an iPhone always shows it, because
   WebKit revokes the subscription of a site whose pushes show nothing.
@@ -88,9 +90,15 @@ this sends the same alerts to the phone for climbers whose app is closed.
   pushed that claims a place is clear.
 - **Safe before push is live:** every 0592 function is plpgsql (names resolve at run time) and the scan returns at once without the
   push tables, so 0592 applies on a database where 0562 is not live; creating `pg_cron` and the schedule cannot abort the migration.
-- **Going live** rides on push's own go-live (0562 applied, `send-push` deployed, `{ "kind": "setup" }`, `push_hook_url`): nothing
-  extra. After the deploy, confirm the schedule exists: `select jobname, schedule from cron.job where jobname = 'push-fire-scan';` and,
-  an hour later, `select status, return_message from cron.job_run_details order by start_time desc limit 3;`.
+- **LIVE on production since 2026-12-09** (owner: "turn on phone notifications"), for the allow-list like every other push.
+  Push itself went live that morning (0562 applied by hand and recorded, `send-push` deployed; PR #4245's delivery probe, 16 of 16).
+  Then `send-push` was REDEPLOYED from main with the fire scan (the first deploy predated it; check that `supabase/functions/_shared/fireData.js` and
+  `supabase/functions/_shared/fireScan.js` are in its assets after any redeploy), 0592 was applied by hand and recorded, and `pg_cron` holds
+  `push-fire-scan` at `17 * * * *`, active. Verified the same day: an unsigned `push` or `fire-scan` call is refused (401), and a
+  signed `fire-scan` call made from the database (the signature computed in SQL, the secret never leaving it) came back 200 with
+  `{"ok":true,"climbers":0,...}` (no device was subscribed then, so nothing to read or send).
+  To check it later: `select jobname, schedule, active from cron.job where jobname = 'push-fire-scan';` and
+  `select status, return_message, start_time from cron.job_run_details order by start_time desc limit 3;`.
 - Guard: `check:fire` runs `runFireScan` in Node with fake feeds (one read per shared place, a failed read sends nothing, no times,
   a re-issued warning keeps its id) and checks 0592's safety properties; injection-tested 4/4.
 
@@ -106,9 +114,12 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch |
-| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push) |
+| `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `openCommentThread` (a bell alert and a comment push open the same place) |
+| `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
+| `lib/db-comments.js` | `fetchCommentPlace` (where a pushed comment lives; `?push=comment&id=`), shared with the bell's `commentThreadOf` |
 | `scripts/check-push-rules.mjs` | PGlite replay; every event, the allow-list, blocks, switches, once-per-chat, what a climber cannot touch |
 | `scripts/check-push-crypto.mjs` | RFC 8291's own example byte for byte, a round trip, the VAPID JWT, the endpoint allow-list |
+| `scripts/oneoff/probe-push-delivery.mjs` | END TO END against production, hand-run: a local production build in an installed Chrome (Google's push service), the example account Avery turns it on in Settings, Blake messages her; checks the push is queued, delivered, NOT shown over the open app, shown once the app is hidden, opens the chat (and `?push=requests` Requests), and that switching it off removes the device. 16 checks, all passing 2026-12-09 |
 
 ## 4. Data
 `push_subscriptions` (one row per device: `user_id`, `channel`, `endpoint`, `p256dh`, `auth`, `last_ok_at`; a climber
