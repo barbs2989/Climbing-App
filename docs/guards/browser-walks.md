@@ -725,6 +725,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   it reads the list; the assertions are unchanged. (3) `check:outage` was RIGHT: the new Profile
   said *No disciplines picked yet.*, *No grades yet.* and *No logged climbs yet* with every read
   failing. That was fixed in the app (`MeTab`, `FullProfile`), not in the guard.
+  (4) A fourth, which main PASSED by accident: `vouchesGivenOpen` is drawn only by the Profile
+  screen's Vouches tab since the redesign, and `MeTab` closes it on any other, so `?z=` flipped a
+  flag nothing read. `check:signed-in` counts "a line that was not in the tab's baseline" as the
+  overlay opening, and a Logbook line that arrived late satisfied it on main; the next run it did
+  not. `FLAG_PREP` in `scripts/lib/overlay-scaffold.mjs` now puts the app on that tab in the same
+  render as the flag. **A flag that only one sub-view draws needs an entry there**, and "added a
+  line" is evidence a screen changed, not that the named overlay is what changed it.
 - **`check:message-delivery`** is the **first guard here that involves two people**. Every other
   browser guard signs in as at most one account and reads its own screens — `check:ui` walks the
   demo logged out, `check:zero` a new account with nothing, `check:signed-in` and `check:outage` a
