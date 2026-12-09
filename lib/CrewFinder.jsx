@@ -5,7 +5,7 @@ import { SOLID_LEDGE } from "./buttonStyles.js";
 import { tx } from "./tapWords.js";
 import { USE_DB } from "./supabase";
 import { clickable } from "./clickable";
-import { useAreaPaths } from "./db";
+import { useAreaPathsBatch } from "./db";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { C, CAT, CLIMBERS, DLOCALE, FALLBACK_COVER, ME, MOUNTAINS, OPEN_CREWS, catOf, climberLine, crewPlace, profileGradeRows, distMiles, inArea, onImgErr, placeSub, placeTrip, pubFirst, uDistMi, uImp } from "../ClimbMatchCore.jsx";
@@ -40,7 +40,7 @@ export default function CrewFinder({embed,onRequestJoin,requested,onViewProfile,
   const rOf=oc=>{var p=pOf(oc);return (p&&p.route)||{};};
   const mtOf=oc=>{var p=pOf(oc);return p&&p.kind!=="missing"&&p.area?{name:p.area.name,lat:p.lat,lng:p.lng}:{};};
   /* A REAL crew's route sits in the DB tree, which inArea() -- a walk of the seed MOUNTAINS -- cannot see, so picking any place under "By location", even the default United States, dropped every real crew and kept only the demo ones. Each real crew's ancestry is read instead; one whose ancestry has not arrived yet is kept rather than hidden, since hiding it would read as "no crews here". */
-  const _crewPaths=useAreaPaths(USE_DB?(dbCrews||[]).map(oc=>(pOf(oc)||{}).areaId):[]);
+  const _crewPaths=useAreaPathsBatch(USE_DB?(dbCrews||[]).map(oc=>(pOf(oc)||{}).areaId):[]);
   const inPlace=(pl,reg)=>{const p=_crewPaths[pl.areaId];if(p)return p.some(a=>a.id===reg);if(MOUNTAINS.some(m=>m.id===pl.areaId))return inArea(pl.areaId,reg);return true;};
   /* MY AREAS (0300/0302): a crew at an area I listed, or inside one, is mine to find under "My climbs & areas" — the crag climber's form of "on my objectives". */
   const _myAreaIds=new Set((myAreas||[]).map(l=>l&&l.areaId).filter(Boolean));
