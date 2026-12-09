@@ -437,7 +437,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       {/* THE SEARCH BAR STAYS PUT (owner, 2026-10-21: "keep the search for areas and routes bar sticky
           to the top of the page"): the box, Filters | Sort and the applied chips pin under the
           app's top bar (usePinnedBar) while the results scroll under them. */}
-      <div ref={barWrap} style={{ margin: "0 -14px", height: pin ? pin.height : undefined }}>
+      <div ref={barWrap} style={{ margin: "0 -16px", height: pin ? pin.height : undefined }}>
       <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)" } : {}), boxSizing: "border-box", background: C.bg, padding: "8px 16px 2px", borderBottom: "1px solid " + C.borderLight }}>
       {/* THE BOX HAS THE WHOLE WIDTH, and Filters sits under it BESIDE SORT (owner note, 2026-11-25: "the filter needs to be
           below the search box so that the search box fills the screen more ... put the filter button right next to the sort

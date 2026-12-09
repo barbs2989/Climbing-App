@@ -148,6 +148,10 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
        ${extractBraced("function dayRankPos(c)")}
        ${extractBraced("function rankAgreedDays(c,days,need)")}
        ${extractBraced("function agreedDate(c)")}
+       /* dayWaitingOnMe looks only at days still AHEAD (Calendar review 2026-12-09); its clock here is the
+          fixture's TODAY, so these fixed dates never age into the past. */
+       const TODAY="2026-07-20";
+       function daysUntil(ds){return ds?Math.round((Date.parse(ds+"T12:00:00Z")-Date.parse(TODAY+"T12:00:00Z"))/864e5):null;}
        ${extractBraced("function dayWaitingOnMe(c)")}
        ${extractBraced("function crewTimeLabel(t)")}
        ${extractBraced("function crewStage(c,ctx)")}
@@ -216,6 +220,8 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
       ["a late joiner: the other two picked D, the newcomer (you) has not -> D waits on you", { ...full, members: three, dayAcks: { [D]: [7, 9] } }, D],
       ["an agreed day does not wait on you", { ...full, dayAcks: { [D]: [0, 7] } }, null],
       ["a day another member has not picked does not wait on you", { ...full, members: three, dayAcks: { [D]: [7] } }, null],
+      ["a PASSED day everyone else picked does not wait on you", { ...full, members: three, dates: ["2026-07-10", D], dayAcks: { "2026-07-10": [7, 9] } }, null],
+      ["a passed day AND a later one both picked by everyone else -> the later one waits on you", { ...full, members: three, dates: ["2026-07-10", D], dayAcks: { "2026-07-10": [7, 9], [D]: [7, 9] } }, D],
       ["a crew of just you has nothing waiting on you", { ...full, members: [{ climberId: 0, status: "confirmed" }], dayAcks: { [D]: [] } }, null],
     ];
     for (const [name, crew, want] of wc) {
