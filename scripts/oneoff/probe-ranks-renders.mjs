@@ -200,7 +200,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
-// 10. 0600: the sheet's Total and private line come from rank_breakdown()'s own summary row (hidden), one snapshot with
+// 10. 0601: the sheet's Total and private line come from rank_breakdown()'s own summary row (hidden), one snapshot with
 //     exact numerics -- not from the board's number on the phone. A private log is never sent (0599).
 {
   const L = (id, name, sp, extra) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-2" + id.slice(-1), tick_type: "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-2" + id.slice(-1), peak_key: null, summary: null, ...extra });
@@ -219,7 +219,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const allPrivate = sheet("points", { all: { points: { total: 107, vis: 0, priv: true } } }, {}, []);
   /Climbs they keep private add the rest/.test(allPrivate) && !/No logged climb counts/.test(allPrivate) ? ok("an all-private climber's sheet shows what private climbs add, not that nothing counts") : fail("an all-private climber's sheet reads as an empty account");
   const old = sheet("points", undefined, { fmt: "79 pts" }, rowsV).replace(/undefined/g, "");
-  !/keep private/.test(old) && /Total\s*79 pts/.test(old) ? ok("without a summary (a server before 0600) the sheet draws no private line and keeps the tap's Total") : fail("the sheet guesses a private line with no summary");
+  !/keep private/.test(old) && /Total\s*79 pts/.test(old) ? ok("without a summary (a server before 0601) the sheet draws no private line and keeps the tap's Total") : fail("the sheet guesses a private line with no summary");
 }
 
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");

@@ -1,4 +1,4 @@
--- 0600: "How N points add up" gets what private climbs add FROM THE SERVER, in the same query as its lines (owner,
+-- 0601 (merged as 0600 beside the push migration's 0600, which production recorded; renumbered, and safe to replay): "How N points add up" gets what private climbs add FROM THE SERVER, in the same query as its lines (owner,
 -- 2026-12-09: "move it to the server").
 --
 -- Since 0599 rank_breakdown() sends only the logs the viewer may read, and the phone worked out what private climbs add
