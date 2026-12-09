@@ -77,18 +77,23 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // 2026-12-03: the walk's climber is a GUEST with nothing since the seeded examples were removed
 // (#4089), so several screens are now their complete EMPTY state, and the old floors failed working
 // screens: Groups measured 219 ("You haven’t joined a group yet. Discover groups ›"), Your groups 244,
-// Friends 236 ("No friends yet…"), Profile's Activity tab 361 (a logbook of zeros). Each floor below
+// Friends 236 ("No friends yet…"), Profile's Skills tab ~320 (none listed). Each floor below
 // sits under the measured empty state; a landmark still proves which screen it is.
 // 2026-12-09, reviewing those floors a week on: they were set a few characters under the measurement,
 // and the measurement moves with the chrome. The bottom bar lost "Partners" (2026-12-02) and every
 // screen measured 9 fewer: Groups 210 against 200, Events 249 against 245. One trimmed word would have
 // failed a working screen again. A floor is only "something drew"; WHICH thing drew is the landmark's
-// job, so each empty-state floor now sits about a quarter under its measurement, and Groups (For you)
+// job, so each empty-state floor now sits about a quarter under its measurement, and Groups (Your groups)
 // proves its body by its own line instead of by length. Measured 2026-12-09: Groups 210, Your groups
-// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352.
+// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352 (gone in the profile redesign).
+// Profile's Skills tab measured 218 HERE, on the guest walk (run 48367509405, 2026-12-09): the ~320 its
+// first floor was set from was the ZERO walk's signed-in account, a different screen, and that floor
+// (240) was never run before it merged because browser walks do not run on a PR.
+// 2026-12-02: the Groups strip is three views (For you and Your activity folded into Your groups), so
+// "Groups:Your groups" and "Groups:Your activity" are gone: Your groups is the landing capture, "Groups".
 const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
-  "Groups:Your groups": 170, "Groups:Your activity": 245, "Groups:Discover": 200, "Groups:Events": 185,
-  "Crew:Friends": 170, "Profile:Activity": 260 };
+  "Groups:Discover": 200, "Groups:Events": 185,
+  "Crew:Friends": 170, "Profile:Skills": 160 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -117,12 +122,14 @@ const LANDMARKS = {
   // unreachable and nothing said so. check:dead-flag-gates catches a re-gating onto a dead
   // constant; this catches the banner simply disappearing. Any year: the banner names the
   // latest year with a climb in it (YearInClimbing.tsx recapYear), which in January is last year.
-  // It lives on the Profile screen's ACTIVITY tab (Profile · Activity · Review), walked by the
-  // profile-tabs-switch flow below; the default Profile view no longer carries it.
-  //   2026-12-03: the banner needs a logged climb, and since #4089 this walk's guest has none, so it
-  // is no longer on this screen and the landmark is the tab's own first heading. NOTHING walks the
-  // banner now: check:signed-in's account has a climb and is where it should be asserted.
-  "Profile:Activity": ["YOUR LOGBOOK"],
+  // The Profile screen's Overview no longer carries an Activity tab (profile redesign 2026-12-02). Its
+  // Year in Climbing banner needs a logged climb, and since #4089 this walk's guest has none, so no
+  // landmark asserts it here: check:signed-in's account has a climb and is where it belongs.
+  // The Skills tab of the same page, walked by the profile-tabs-switch flow below. Certifications
+  // is the heading that tab always draws, filled or not. A landmark is a STRING compared with a whole
+  // rendered line (the check below is `lines.has(want)`), so a RegExp here can never match and failed a
+  // correct screen; the heading renders in capitals.
+  "Profile:Skills": ["CERTIFICATIONS"],
   // The Crew sub-views, unreachable to this check until #740/#755 named their buttons.
   //
   // "PEOPLE YOU'VE CLIMBED WITH" is the surface #713 revived: it used to map over
@@ -148,8 +155,6 @@ const LANDMARKS = {
   //   The second line is the BODY for a climber in no group (this walk's guest since #4089). The first
   // is the header, which every Groups tab draws, so alone it proved the header and nothing under it.
   Groups: ["Communities with their own events and members.", "You haven’t joined a group yet. Discover groups ›"],
-  "Groups:Your groups": ["ALL YOUR GROUPS"],
-  "Groups:Your activity": ["EVENTS YOU’RE GOING TO", "YOUR POSTS"],
   "Groups:Discover": ["GROUPS TO JOIN"],
   "Groups:Events": ["UPCOMING IN YOUR GROUPS"],
   "Crew:Requests": ["What’s waiting on you, and what you’ve sent."],
@@ -763,12 +768,29 @@ try {
     if (shown === 0 && total > 0) throw new Error(`${total} climbers found but none are shown`);
   });
 
-  await flow("partners-mode-switch", async () => {
+  // ONE SEARCH (owner 2026-12-02, PR 2 of the Crews redesign): Find has no Find partners / Join a crew switch any
+  // more. The place picked lists OPEN CREWS first, then climbers -- so the crews section must be on the page, and
+  // ABOVE the climbers' results heading, and Everyone (once "Any Crew") must keep it there.
+  await flow("find-one-search", async () => {
     await tap("Find");
-    const before = await page.innerText("body");
-    if (!(await tap("Join a crew"))) throw new Error("the 'Join a crew' mode button is not present");
-    const after = await page.innerText("body");
-    if (after === before) throw new Error("switching to 'Join a crew' left the screen byte-identical");
+    const order = async () => page.evaluate(() => {
+      const crews = document.querySelector("[data-cm-open-crews]");
+      const heads = [...document.querySelectorAll('[role="heading"][aria-level="2"]')].map((h) => (h.textContent || "").trim());
+      const climbers = [...document.querySelectorAll('[role="heading"][aria-level="2"]')].find((h) => /climbers/i.test(h.textContent || ""));
+      return {
+        crews: !!crews,
+        above: !!(crews && climbers && (crews.compareDocumentPosition(climbers) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        oldSwitch: [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Join a crew"),
+        heads,
+      };
+    });
+    let o = await order();
+    if (o.oldSwitch) throw new Error("the old 'Join a crew' switch is still on Find");
+    if (!o.crews) throw new Error("no Open crews section on Find (headings: " + o.heads.join(" | ") + ")");
+    if (!o.above) throw new Error("Open crews is not above the climbers' results (headings: " + o.heads.join(" | ") + ")");
+    if (!(await tap("Everyone"))) throw new Error("no 'Everyone' choice under Search by");
+    o = await order();
+    if (!o.crews || !o.above) throw new Error("under Everyone, Open crews is missing or not above the climbers (headings: " + o.heads.join(" | ") + ")");
   });
 
   await flow("logbook-subtabs-switch", async () => {
@@ -828,35 +850,33 @@ try {
     }
   });
 
-  // THE GROUPS SCREEN'S OWN TABS (Menu → Groups: For you · Your groups · Your activity · Discover ·
-  // Events). The main walk captures the first; each of the others is captured here under the same
-  // min-length / FORBIDDEN / LANDMARKS / twin rules, so a tab that renders nothing, or silently
-  // renders a sibling, fails. For you is tapped last so the screen is left where a visit starts.
+  // THE GROUPS SCREEN'S OWN VIEWS (Menu → Groups: Your groups · Events · Discover; three since the
+  // 2026-12-02 redesign, when For you and Your activity were folded in). The main walk captures the
+  // first; each of the others is captured here under the same min-length / FORBIDDEN / LANDMARKS /
+  // twin rules, so a view that renders nothing, or silently renders a sibling, fails. Your groups is
+  // tapped last so the screen is left where a visit starts.
   if (!enteredAsGuest) await flow("groups-tabs-switch", async () => {
     if (!(await tap("Groups"))) throw new Error("the Menu's Groups tile is not present");
-    for (const sub of ["Your groups", "Your activity", "Discover", "Events"]) {
+    for (const sub of ["Events", "Discover"]) {
       if (!(await tap(sub))) throw new Error(`the Groups tab ${JSON.stringify(sub)} is not present`);
       await capture("Groups:" + sub);
     }
-    if (!(await tap("For you"))) throw new Error("the Groups tab \"For you\" is not present");
+    if (!(await tap("Your groups"))) throw new Error("the Groups tab \"Your groups\" is not present");
     const back = await settledText(page, { min: 30, timeout: 45000 });
     if (screens.Groups && back !== screens.Groups) {
-      throw new Error("returning to For you did not restore the Groups screen -- the tab strip navigates one way only");
+      throw new Error("returning to Your groups did not restore the Groups screen -- the tab strip navigates one way only");
     }
   });
 
-  // THE PROFILE SCREEN'S OWN TABS (Profile · Activity · Review for admins). The main walk captures
-  // Profile; Activity holds the logbook and the Year in Climbing banner, so it is
-  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts its first heading; the
-  // banner needs a logged climb, which this guest lacks, and is asserted by check:signed-in). Profile is
-  // tapped last so the screen is left where a visit starts.
+  // THE PROFILE SCREEN'S OWN TABS (Overview · Skills · Vouches · Objectives, the public profile's,
+  // since the redesign of 2026-12-02). The main walk captures Overview as "Profile"; Skills is
+  // captured here under the same rules (LANDMARKS["Profile:Skills"]). Overview is tapped last so
+  // the screen is left where a visit starts.
   await flow("profile-tabs-switch", async () => {
     if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
-    if (!(await tap("Activity"))) throw new Error("the Profile tab \"Activity\" is not present");
-    await capture("Profile:Activity");
-    // Opening Profile from the Menu lands on its Profile tab (Review only when an admin has items
-    // waiting, which the fixture account does not), so this one tap is the way back.
-    if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
+    if (!(await tap("Skills"))) throw new Error("the Profile tab \"Skills\" is not present");
+    await capture("Profile:Skills");
+    if (!(await tap("Overview"))) throw new Error("the Profile tab \"Overview\" is not present");
     const back = await settledText(page, { min: 30, timeout: 45000 });
     if (screens.Profile && back !== screens.Profile) {
       throw new Error("returning to the Profile tab did not restore the Profile screen -- the tab strip navigates one way only");

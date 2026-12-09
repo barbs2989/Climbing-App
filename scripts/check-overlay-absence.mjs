@@ -209,7 +209,7 @@ for (const st of states) {
 // Fail closed on a KNOWN instance. Three versions of this measurement printed a small number and
 // were blind; the only thing that caught each was this assertion.
 if (!rows.some((r) => r.name === "inboxOpen")) {
-  console.error("FAIL — the Inbox is absent and it demonstrably says \"No friend chats yet\".");
+  console.error("FAIL — the Inbox is absent and it demonstrably says \"No chats yet\".");
   console.error("The measurement is still blind. Do not read any number from this run.");
   process.exit(1);
 }
@@ -259,7 +259,6 @@ const CHECKED = {
      instead of taking my word for it. Both entries went stale the moment that landed, and this
      file's own stale test is what said so. A declaration that exists because a guard cannot see
      something is not a reason — it is an excuse with a shelf life. */
-  calOpen: 'Calendar\'s "No events yet" is `!going.length && !up.length`, both derived from `events` — useState({}) in production (its seed is behind DEMO_FILLERS) and written only by four in-session functional setEvents calls. No read feeds it, so nothing can fail. `createdGroups` IS DB-hydrated and chooses which groups are iterated, but events[cl.id] is empty for every one of them regardless, and you cannot have created an event for a group that never loaded',
   editDraft: 'EditProfileScreen\'s "No certifications added yet" / "No skills added yet" describe `draft`, i.e. editDraft — a useState(null) seeded from ME when the climber taps Edit. certifications and skills are client-only: saveEdit\'s PATCH payload omits both, and nothing reads them back from profiles. A blank editor over an unread profile is a REAL defect, and it is a different one — check:profile-edit-gate owns it',
 };
 

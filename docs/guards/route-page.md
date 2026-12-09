@@ -580,6 +580,39 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     (`scripts/oneoff/inject-access-checked-cases.mjs`), each case proving its edit landed **by
     checksum** and restoring the file byte-identically. **Case 4 must PASS** — a comment naming the
     render site is documentation, and a guard flagging it would forbid explaining itself.
+- **`check:climber-hazards`** asserts that a hazard climbers reported, and the route's own hazard lists
+  do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
+  Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
+  bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
+  source for the wiring. In the build. 31 cases.
+  - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
+    nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
+    (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
+    as current AND cleared (#4275, #4295). And above all, *Gone now* votes hiding a fresh report: old
+    votes (#4204), old votes plus one new tap, a UTC time against a local date, an optimistic update
+    without times (#4275), a newest date paired with an older report's filed time, a phone's clock, a
+    same-day vote, a stale vote that could not be withdrawn (#4295). Every rule for which votes answered
+    which report hid a report somewhere, so the owner chose **votes never hide**: they are the tally on
+    each Conditions HAZARDS row, and nothing else reads them.
+  - **WHAT IT HOLDS:** `climberFlaggedHazards(route, activity)` and `isClimberFlagged(h)` take no votes,
+    and a "gone" tally passed anyway changes nothing; `buildConsensus` has no "cleared" list; nothing calls
+    a `hazardCleared`; the row's *reported recently* mark is the report's date alone; the tally is still
+    drawn on each row. "Not in the route info" = the route's hazards or objective hazards (an objective
+    hazard that negates it does not count) — **not watch-outs**: "Avalanche danger is usually low by July"
+    names avalanche and hid a fresh avalanche report. Every flagged hazard is a HAZARDS row
+    (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
+    draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
+    (`createClimbLog` sends no `created_at`).
+  - **INJECTION-TESTED (2026-12-09):** letting votes hide a hazard again failed 2 cases; counting watch-out
+    prose as "in the route info" failed 1; dropping `_SOFTENS_HAZARD` failed the "usually low" case (the
+    "No cornices" case is held twice: the hazards list is read with the scan's own negation too). Earlier, for the vote-timing rule this replaced: write a
+    sabotage that replaces the WHOLE branch — a first attempt left the tie branch behind it in place,
+    which restored the right answer and read as a miss.
+  - **DATES IN THE CASES ARE LOCAL DAYS** (a climb date is the climber's local calendar day); built from
+    the UTC date, a same-day case once failed east of UTC. To test another zone on Windows, set
+    `process.env.TZ` INSIDE node before importing the guard — a `TZ=` prefix is ignored there.
+  - **WHAT IT CANNOT SEE:** a vote cast on the live database (guests cannot vote), and the ring and scroll
+    of the landing (a browser walk).
 - **`check:pitch-split`** asserts that every `pitch_detail` entry is a row of **ROUTE BREAKDOWN**,
   in the record's own order, drawn as the kind of ground it actually is. Static SSR, in the build.
   - **IT USED TO READ THE VERDICT OFF THE HEADING**, because there were two: roped pitches under
@@ -1074,6 +1107,28 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Randomized invariants (2026-12-09, owner: "you keep finding bugs").** Fixtures check cases the author thought of; this
+    checks the RULES on 500 seeded random scenarios, bell and phone side by side. Its first version PASSED with two real
+    bugs present (the bell/phone 15-place split, a repeated row changing the words) because no scenario went past 15 places
+    and it compared ids, not messages — so a randomized test must itself be injection-tested. Now: big scenarios past the
+    cap, shuffled bell input, repeated rows, message parity; caught 203x and 106x. Also pinned through the REAL `fireZone`
+    mapping (stand-in fetch): a warning's key survives an update, differs next year, and 0000 is no number.
+  - **One alert per EVENT (2026-12-09).** A fresh-eyes review found a warning over N places made N alerts and a
+    warning update after midnight a new id (`onset` is the update time on the live layer). Four fixtures now pin: one
+    alert per warning across places, one per fire named for the nearest objective, the id kept through an update, an
+    ended warning silent. Injection-tested 3/3 (onset-date id, per-place fire id, no end check).
+  - **Alerts need a LISTED, CURRENT fire (2026-12-09).** A dry run of the push against the live feeds found two
+    false alarms the fixtures had not: every "uncontained" federal fire that day reported NO containment and most were
+    weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so
+    it alerted on fires of unknown size 5.7-9.5 mi off that the route page does not show. `fireAlertsFor` now needs
+    `fireMatters && fireIsClose && fireIsCurrent`; 4 new fixtures, each injection-tested.
+  - **Objective fire PUSH (0592, 2026-12-09).** The data layer is now TWO files, `lib/fire.js` (hooks) and
+    `supabase/functions/_shared/fireData.js` (readers + rules, no React, so the `send-push` edge function runs them);
+    the guard reads them as ONE text and fails if `lib/fire.js` stops re-exporting the core. It runs `runFireScan`
+    with fakes and checks 0592 is plpgsql-only, scan-gated on the push tables, and cannot be aborted by `pg_cron`.
+    Injection-tested 4/4. A fixture found a real bug on the way: a target with no coordinate became 0,0 (`Number(null)`).
+    The per-do-block scope of the pg_cron check is deliberate: a whole-file search let the NEXT block's handler vouch
+    for a block that had none (an injection proved it).
   - **Objective fire alerts (2026-12-09).** Home's Notifications now carry fire trouble at a saved
     objective (`fireAlertsFor` / `firePlaces` / `useObjectiveFireAlerts`, wired as `_fireNotifs` in
     `ClimbMatch.jsx`). The guard runs 8 fixtures through `fireAlertsFor` (only the panel's RED cases
@@ -1212,6 +1267,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     note the following."). The classifier stays two regexes on purpose: the reader leaves a neither
     sentence on the card either way, so widening the regex would only hide the backlog. The fixer
     paces itself at one write a second past 50 rows and stops when `dbslot.mjs check` fails.
+    - **Third pass, 2026-12-09**: the fill runs had added 385 more neither sentences on 371 routes.
+      290 were read as rack and joined the reviewed list; 96 were rewritten (69 to DESCENT, 18 to
+      beta, 9 empty fragments such as "Gear." dropped, one of them a split). A rope length ("Lowering
+      needs a 70m.", "Use two 60's to rap the route.") was read as RACK, not descent, so the
+      one-rope rule for the RAPPELS section is not fed a two-rope sentence. The list grows with
+      every fill run; expect to repeat this pass.
+    - **Fourth sweep, 2026-12-09 (later the same day)**: 3 more, all Utah trad, all rack (fixed rings
+      on the top ledges, a cam list, "Fingers to fists."); added to the reviewed list. The audit
+      read 0 neither and 0 non-rack across 20,376 routes afterwards.
   - **Trap: `rackFromText` splits on "Mt." and "Mr."** — "Nothing demands a rappel, though Mt." is
     one "sentence". A rewrite keyed on the head of such a split must also handle its tail.
 

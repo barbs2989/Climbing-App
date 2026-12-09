@@ -137,17 +137,17 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
   const canRead = !!(a && onOpenReport && !r.seedOnly);
   return (
     <div style={{ background: C.card, border: `1px solid ${on && col ? col : C.border}`, borderRadius: 12, marginBottom: 8, overflow: "hidden" }}>
-      <div {...clickable(onOpen)} aria-expanded={op} aria-label={rowLabel} style={{ minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", cursor: "pointer" }}>
+      <div {...clickable(onOpen)} aria-expanded={op} aria-label={rowLabel} style={{ minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, padding: "12px 12px", cursor: "pointer" }}>
         <Av src={r.avatar} size={30}/>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 600, overflowWrap: "anywhere" }}>{r.who}</div>{" "}
-          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 1, display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 6 }}>
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 1, display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: 8 }}>
             <div>{shortDate(r.date)}</div>{" "}
             {a && a.stars ? <div role="img" aria-label={a.stars + " of 5 stars"}><Stars n={a.stars} size={11}/></div> : null}{" "}
             {outcome ? <div style={{ color: outcome === "Turned back" ? C.amber : C.textSub }}>{outcome}</div> : null}{" "}
             {c2c ? <div>{c2c}</div> : null}
           </div>{" "}
-          {trackFacts ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
+          {trackFacts ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2, display: "flex", alignItems: "center", gap: 8 }}>
             <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, flexShrink: 0, background: on && col ? col : "transparent", border: "2px solid " + (on && col ? col : C.blue) }}/>
             <span>{trackFacts}{on ? " · on the map" : ""}</span>
           </div> : null}
@@ -174,17 +174,23 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
  *   profiles: Record<string, any>, tracksLoading: boolean, tracksFailed: boolean, reportsFailed: boolean,
  *   shown: string[], colorOf: (id: string) => string|null, onToggle: (id: string) => void,
  *   onOpenReport?: ((report: any) => void) | null, onLog?: (() => void) | null, onSeeAll?: (() => void) | null, atCap?: boolean,
- *   routeName: string, crag?: boolean, loggedOnly?: boolean }} props
+ *   routeName: string, crag?: boolean, loggedOnly?: boolean, tracksOnly?: boolean }} props
  */
-export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onSeeAll, atCap, routeName, crag, loggedOnly }) {
+export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onSeeAll, atCap, routeName, crag, loggedOnly, tracksOnly }) {
   const [openKey, setOpenKey] = useState(null);
-  const rows = useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly });
+  const allRows = useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly });
+  /* RECORDED TRACKS ONLY on the route page (owner, 2026-12-02: one tab per question, each field once): a recording
+     answers "how do I do it", so it stays on Plan; the trip reports and logged climbs are the list on the Conditions
+     tab. A row still opens its party's report, which is the same report the Conditions list holds. */
+  const rows = useMemo(() => (tracksOnly ? allRows.filter((r) => r.track || r.seedPts) : allRows), [allRows, tracksOnly]);
   const latest = useMemo(() => sortTracks(rows, "latest").slice(0, FIRST), [rows]);
   const anyTrack = rows.some((r) => r.track || r.seedPts);
 
+  /* RECORDED TRACKS only (Plan, since 2026-12-02): the rows are reports joined to their tracks, so a failed REPORTS read is said too, and the way to add one is the log form, offered here as TracksEmpty offers it (review of #4201). */
+  if (!rows.length && tracksOnly) return tracksLoading ? <LoadingRows C={C} label="Loading recorded tracks…"/> : <div style={{ fontSize: 12.5, color: (tracksFailed || reportsFailed) ? C.amber : C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{tracksFailed ? "Recorded tracks couldn’t load. Pull to refresh, or try again later." : reportsFailed ? "Trip reports couldn’t load, so recorded tracks may be missing. Pull to refresh, or try again later." : "No recorded tracks yet. Attach your GPS track when you log this climb."}{onLog && !tracksFailed && !reportsFailed ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}</div>;
   if (!rows.length) return <TracksEmpty reportsFailed={reportsFailed} tracksLoading={tracksLoading} tracksFailed={tracksFailed} loggedOnly={loggedOnly} onLog={onLog}/>;
   // The count is printed only when every row was read: at a read's limit (`atCap`) there are more than were counted.
-  const what = loggedOnly ? "logged climbs" : "tracks & trip reports";
+  const what = tracksOnly ? "recorded tracks" : loggedOnly ? "logged climbs" : "tracks & trip reports";
 
   return (
     <div>
