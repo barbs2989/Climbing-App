@@ -417,8 +417,10 @@ export default function App(){
      (audit 2026-11-25). PartnerSearch reports the real cards it is showing through askMutualsFor; the suggestions are
      read off pymkQ here, which is why pymkQ is declared above the ask set. */
   const pymkQ=usePeopleYouMayKnow(USE_DB?uid:null);
-  const [mutualExtra,setMutualExtra]=useState([]);
-  const askMutualsFor=useCallback(function(ids){var next=[...new Set((ids||[]).filter(function(i){return typeof i==="string";}))].sort();setMutualExtra(function(prev){return prev.join(",")===next.join(",")?prev:next;});},[]);
+  /* One entry PER CALLER (#4265 review): the area page and the route Find tab each mount a PartnerSearch at once, and with one shared slot the last to report won, and an unmounting one cleared the other's ids. */
+  const [mutualAsks,setMutualAsks]=useState({});
+  const askMutualsFor=useCallback(function(ids,caller){var k=caller||"_";var next=[...new Set((ids||[]).filter(function(i){return typeof i==="string";}))].sort();setMutualAsks(function(prev){var cur=prev[k]||[];if(cur.join(",")===next.join(","))return prev;var o=Object.assign({},prev);if(next.length)o[k]=next;else delete o[k];return o;});},[]);
+  const mutualExtra=useMemo(function(){var s={};Object.keys(mutualAsks).forEach(function(k){mutualAsks[k].forEach(function(i){s[i]=1;});});return Object.keys(s).sort();},[mutualAsks]);
   const _mutualAsk=useMemo(function(){var s={};(connections||[]).forEach(function(c){if(typeof c.id==="string")s[c.id]=1;});(friendReqIn||[]).forEach(function(i){if(typeof i==="string")s[i]=1;});if(profileModal&&typeof profileModal.id==="string")s[profileModal.id]=1;if(mutualModal&&typeof mutualModal.id==="string")s[mutualModal.id]=1;(mutualExtra||[]).forEach(function(i){if(typeof i==="string")s[i]=1;});(pymkQ.data||[]).forEach(function(r){if(r&&typeof r.id==="string")s[r.id]=1;});return Object.keys(s).sort();},[connections,friendReqIn,profileModal,mutualModal,mutualExtra,pymkQ.data]);
   const mutualQ=useMutualConnections(uid,_mutualAsk,[mutualModal&&typeof mutualModal.id==="string"?mutualModal.id:null,profileModal&&typeof profileModal.id==="string"?profileModal.id:null]);
   /* A profile is where most vouches start, and the vouch sheet is a lazy chunk: fetch it as a profile opens, so tapping Vouch draws the sheet at once. Its loading card sits UNDER the profile, which now stays open beneath the sheet, so without this the tap would look like it did nothing. */
