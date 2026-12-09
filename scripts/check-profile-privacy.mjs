@@ -397,5 +397,64 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   await db.exec(`delete from objectives where route_id like 'priv_%'`);
 }
 
+// ── 10. a LOGGED objective is done: nobody is told its owner still wants it (0603) ────────────────
+// An objective acts for its owner (partner search, counts, alerts) until they log a COMPLETED climb
+// of it; a bail keeps it live, Still want it revives it, and a log older than the save never ends
+// it. private.objective_live() is the one test, and every stored function that reads objectives for
+// somebody other than their owner must call it, or that surface goes on saying a climber wants a
+// route they finished.
+{
+  const before = failures;
+  const cols = (await db.query(`select column_name, is_nullable, column_default from information_schema.columns
+     where table_schema = 'public' and table_name = 'climb_logs'`)).rows;
+  const needs = cols.filter((c) => c.is_nullable === "NO" && c.column_default == null && !["user_id", "id", "route_id", "date_climbed"].includes(c.column_name));
+  const log = async (who, route, tick, at) => db.exec(`insert into climb_logs (user_id, route_id, date_climbed, tick_type, created_at${needs.map((c) => ", " + c.column_name).join("")})
+     values ('${who}', '${route}', current_date, ${tick ? `'${tick}'` : "null"}, ${at}${needs.map(() => ", 'x'").join("")})`);
+  const count = async (route) => { const r = await as("anon", null, `select n from objective_counts(array['${route}'])`); return r.error ? r.error : (r.rows[0]?.n ?? 0); };
+  const done = async (who) => { const r = await as("authenticated", who, `select d from my_done_objectives() d order by 1`); return r.error ? r.error : r.rows.map((x) => x.d).join(","); };
+  await db.exec(`insert into objectives (user_id, route_id, created_at) values
+    ('${A}', 'done_r1', now() - interval '10 days'), ('${B}', 'done_r1', now() - interval '10 days'),
+    ('${A}', 'done_r2', now() - interval '10 days'), ('${A}', 'done_r3', now() - interval '10 days')`);
+  if ((await count("done_r1")) !== 2) fail(`before any log, done_r1 should count 2 climbers: ${await count("done_r1")}`);
+  await log(A, "done_r1", "Summit", "now() - interval '2 days'");
+  await log(A, "done_r2", "Turned around", "now() - interval '2 days'");
+  await log(A, "done_r3", "Summit", "now() - interval '30 days'");
+  if ((await count("done_r1")) !== 1) fail(`A summited done_r1 and still counts as wanting it: ${await count("done_r1")}`);
+  if ((await count("done_r2")) !== 1) fail(`A turned around on done_r2 and no longer counts as wanting it: ${await count("done_r2")}`);
+  if ((await count("done_r3")) !== 1) fail(`a log OLDER than the save ended done_r3: ${await count("done_r3")}`);
+  if ((await done(A)) !== "done_r1") fail(`my_done_objectives for A should be done_r1 alone: ${await done(A)}`);
+  if ((await done(B)) !== "") fail(`B logged nothing and has done objectives: ${await done(B)}`);
+  const anonDone = await as("anon", null, `select * from my_done_objectives()`);
+  if (!anonDone.error) fail("signed out can call my_done_objectives()");
+  // Still want it: only your own objective, and it comes back to life.
+  try {
+    await db.exec("begin");
+    await db.query("select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true)", [B]);
+    await db.exec("set local role authenticated");
+    const r = await db.query(`select revive_objective('done_r2') as ok`);
+    if (r.rows[0].ok !== false) fail("revive_objective answered true for a climb that is not the caller's objective");
+    await db.exec("reset role"); await db.exec("commit");
+    await db.exec("begin");
+    await db.query("select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true)", [A]);
+    await db.exec("set local role authenticated");
+    const r2 = await db.query(`select revive_objective('done_r1') as ok`);
+    if (r2.rows[0].ok !== true) fail("revive_objective did not revive the caller's own objective");
+    await db.exec("reset role"); await db.exec("commit");
+  } catch (e) { await db.exec("rollback").catch(() => {}); fail(`revive_objective could not be driven: ${e.message}`); }
+  if ((await count("done_r1")) !== 2) fail(`after Still want it, A should count for done_r1 again: ${await count("done_r1")}`);
+  if ((await done(A)) !== "") fail(`after Still want it, A has a done objective: ${await done(A)}`);
+  await log(A, "done_r1", "Summit", "now() + interval '1 minute'");
+  if ((await done(A)) !== "done_r1") fail(`a completed log made AFTER Still want it did not end the objective again: ${await done(A)}`);
+  // Structural: every function that reads objectives for others asks the one test.
+  const OWN_LIST = ["objective_live", "my_done_objectives", "revive_objective", "push_fire_alert"]; // the test itself, its two callers on the owner's own rows, and a function that only names the 'objectives' switch
+  const readers = (await db.query(`select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname in ('public', 'private') and p.prokind = 'f' and p.prosrc ~* '(from|join)\\s+(public\\.)?objectives\\M'`)).rows;
+  const blind = readers.filter((f) => !OWN_LIST.includes(f.proname) && !/private\.objective_live\(/.test(f.prosrc));
+  if (blind.length) fail(`function(s) read objectives without private.objective_live(), so a climbed objective still counts there: ${blind.map((f) => f.proname).join(", ")}`);
+  if (readers.length < 7) fail(`only ${readers.length} function(s) read objectives; 0603 rewrote 7 — re-read this section's census`);
+  if (failures === before) ok(`a logged objective is done, a bail or an older log is not, Still want it revives it; all ${readers.length} readers ask objective_live()`);
+  await db.exec(`delete from climb_logs where route_id like 'done_%'; delete from objectives where route_id like 'done_%'`);
+}
+
 if (failures) { console.error(`\ncheck:profile-privacy FAILED — ${failures} problem(s).`); process.exit(1); }
 console.log("\ncheck:profile-privacy: every check passed.");

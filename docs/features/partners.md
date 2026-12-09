@@ -212,6 +212,7 @@
   `partner_counts(uuid[])` (0460, 0463, 0468; the card's *N climbs · N vouches*: SECURITY INVOKER, so RLS counts exactly the climb logs the CALLER can read — public, plus crew-visible logs of crews they are on — minus conditions-only reports (no stars, or tick type Conditions), matching the résumé that viewer opens; vouches = distinct vouchers, not self, as the leaderboard counts; authenticated only, 200 ids max; `usePartnerCounts`);
   `partners_in_area`, `partners_for_my_areas`, `partner_area_counts`, `partner_areas_of_users`, `match_objectives_of_users` (0300; same visibility rule as `partners_near`; reach is `path <@ T or (path @> T and the listing is below the state)` since 0311 — a state listing answers a search at the state only).
   `objective_counts` (0602) backs the *N want this* figure (`useObjectiveCounts`): numbers only, since the `objectives` table is readable by its owner alone.
+  Since 0603 `partners_by_objective`, `match_objectives_of_users` and `objective_counts` count only objectives still LIVE (`private.objective_live()`: no completed climb logged since the save or the last *Still want it*), so a climber is not offered as wanting a route they finished. See `docs/features/logbook-crews-home.md`.
 - **No example profiles** since 2026-11-26: `ALL_CLIMBERS` is empty (`DEMO_FILLERS` false), and the seed `OPEN_CREWS` are gated on it too; mode, filters, radius and origin are component state (not persisted).
   Production has `FILLER_CLIMBERS` off, so real climbers are the only people there.
 
