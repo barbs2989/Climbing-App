@@ -177,9 +177,24 @@ room for side-panel ads later. The phone app keeps its own look.
   - **The Climbs tab shows its regions as a grid** of cards with their climb counts (the countries
     as buttons when there are two or more) instead of two dropdowns; **Groups** lists its group
     cards three across, each under a cover band (App's `groupBand`: a colour chosen from the group's name, and its initial — groups have no cover photo), and *Your groups* on For you as the same banded tiles three across (owner 2026-11-04, after Meetup); the *Your groups* tab's rows stay two per row. Partner and crew cards are long, so they stay one per row.
-  - **The Calendar has a month view** above its lists (`MonthGrid`): your crews' agreed climbing days and
-    group events on a month grid with ‹ › and *Today*; each entry opens what the list would. Crew days and
-    events only (owner).
+  - **The Calendar is an agenda** (owner grilling, 2026-12-02): a read-only answer to "what am I doing, and
+    when", from today on. `calendarAgenda()` in `lib/calendarAgenda.js` builds ONE list, read by the
+    timeline, the month grid and the header badge: **settled crew days** (`agreedDate`, or a day the
+    organiser locked; green card, *Day agreed* / *Locked in*, *Add to calendar*), **forming crews** you are
+    on (proposed days still ahead; dashed card under the EARLIEST day, "or Tue, Dec 8…", *n/m confirmed*,
+    *Pick a day* when it waits on you; opens the crew card), **objective target days** (plain row, opens
+    the climb), **events you are going to** (*Add to calendar*) and, apart at the bottom, *Other events*.
+    The list is one timeline under day headers, not sections. *+ Create an event* is gone (events are
+    made on a group's Events tab); the note reads only "ClimbMatch doesn't send reminders." Before this
+    the page took `upcomingClimbs`, which also carries a crew waiting on you to pick a day, and drew every
+    row as *Ready*.
+  - **The month view** (`MonthGrid`), above the timeline on the website AND the phone, draws the same list:
+    filled = firm (settled crew day, event you are going to), dashed = not settled (every proposed day of a
+    forming crew, an event you are not going to), a dot = a target day. The website shows two titled entries
+    a day; a phone cell shows up to three marks, and a day with marks is a button (`aria-pressed`) that
+    filters the timeline to it, with *Show all*. This replaced the earlier "crew days and events only" rule.
+  - **The header's calendar badge** counts FIRM plans in the next 3 days (`calendarBadgeCount`): a settled
+    crew day or an event you are going to. A forming crew asks in Notifications instead.
   - **No "Plan the day" on an upcoming climb** (owner note, 2026-11-25: "Remove the plan the day from
     your events feature on app for upcoming climbs"): each climb card in the Calendar is the crew, its
     day, meet time and place and who is going, and opens the crew; the drive-time, daylight and
