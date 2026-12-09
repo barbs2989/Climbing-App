@@ -110,7 +110,7 @@ const has = (d, tab, extra, areaType) => text(render(route(d, extra, areaType), 
 
 // ── 0. The probe must be able to FAIL. If a fixture carrying camping data cannot produce the
 //    heading on any tab, every assertion below is vacuous and the run proves nothing.
-const anyTab = ["overview", "planner", "safety", "conditions"].some(t => has("alpine", t, { bivy: [SITE] }));
+const anyTab = ["overview", "planner", "safety", "forecast"].some(t => has("alpine", t, { bivy: [SITE] }));
 if (!anyTab) {
   console.log("  FAIL  ANCHOR LOST: a route WITH bivy data renders no '" + HEAD + "' on any tab.");
   console.log("        Either the heading was renamed or the panel is unmounted. Nothing below was checked.");
@@ -156,7 +156,7 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   // (the map) ABOVE the climb, and CAMPING & BIVY is followed by CROWDS & SOLITUDE (when mounted) and then
   // the recent tracks list, so bound on whichever of those comes first after the panel's heading. ROUTE TRACK
   // and WAYPOINTS are NOT ends any more: a site note naming them would cut the slice short.
-  const NEXT = ["CROWDS", "Recent tracks", "Recent logged climbs"];
+  const NEXT = ["CROWDS", "Recorded tracks", "Recent tracks", "Recent logged climbs"]; // "Recorded tracks" since 2026-12-02 (Plan keeps only GPS tracks; the reports are on Conditions)
   const afters = NEXT.map((h) => t.indexOf(h, start + HEAD.length)).filter((i) => i > start);
   const after = afters.length ? Math.min(...afters) : -1;
   if (start < 0) fail("dedupe case: the panel did not render at all");

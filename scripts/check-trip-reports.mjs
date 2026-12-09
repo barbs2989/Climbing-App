@@ -101,6 +101,12 @@ async function as(role, uid, sql, params = []) {
   }
 }
 const report = (uid, crew, about, outcome) => as("authenticated", uid, `select submit_trip_report($1, $2, $3) as id`, [crew, about, outcome]);
+// Removing a CONFIRMED member is the crew's vote since 0590; the organizer may no longer delete the row, and a
+// direct delete is refused by RLS as 0 rows with no error, so every removal case here read as "nothing
+// happened" (three FAILs, and two before-the-day cases passing on a removal that never ran). In these crews
+// the organizer and the target are the only confirmed members, so the organizer's one vote is the majority.
+const voteRemove = (uid, crew, target) => as("authenticated", uid, `select crew_vote_remove($1, $2) as r`, [crew, target]);
+const isMember = async (crew, user) => (await db.query(`select count(*)::int n from crew_members where crew_id = '${crew}' and user_id = '${user}'`)).rows[0].n === 1;
 const rel = async (uid, ids) => {
   const r = await as("authenticated", uid, `select * from reliability_of_users($1::uuid[])`, [ids]);
   if (r.error) return { error: r.error };
@@ -231,7 +237,7 @@ else fail("signed out can read reliability counts");
   else fail(`about a departed climber: no_show ${noShow.error || "ok"}, cancelled_late ${cancelled.error || "ok"}`);
   // The organizer removing B AFTER the day is recorded (0525), marked as a removal, so B stays on the trip's roster:
   // reportable, and able to report the organizer. (Before the day it is not a departure: section 11.)
-  const removed = await as("authenticated", A, `delete from crew_members where crew_id = $1 and user_id = $2`, [LEFT, B]);
+  const removed = await voteRemove(A, LEFT, B);
   const depB = (await db.query(`select removed_by_other from crew_departures where crew_id = '${LEFT}' and user_id = '${B}'`)).rows[0];
   const bReports = await report(B, LEFT, A, "no_show");
   if (!removed.error && depB && depB.removed_by_other === true && !bReports.error) ok("a member the organizer removes AFTER the day stays on the trip (marked removed) and can still report the organizer (0525)");
@@ -387,9 +393,9 @@ else fail("signed out can read reliability counts");
 
   // (c) The organizer removing someone BEFORE the day is not that someone bailing.
   await crew(34, `${T} + 5`, [G]);
-  await as("authenticated", F, `delete from crew_members where crew_id = $1 and user_id = $2`, [id(34), G]);
+  await voteRemove(F, id(34), G);
   const pre = (await db.query(`select count(*)::int n from crew_departures where crew_id = '${id(34)}'`)).rows[0].n;
-  if (pre === 0) ok("the organizer removing someone before the day is not recorded as a departure");
+  if (pre === 0 && !(await isMember(id(34), G))) ok("the organizer removing someone before the day is not recorded as a departure");
   else fail(`a removal before the day was recorded (${pre})`);
 
   // (d) A departure belongs to ITS trip: one recorded for an earlier day does not put them on the next trip.
@@ -445,9 +451,9 @@ else fail("signed out can read reliability counts");
 
   // (c) The organizer removing someone before the day has begun everywhere is not recorded.
   await crew(43, `${T} + 1`, [I]);
-  await as("authenticated", H, `delete from crew_members where crew_id = $1 and user_id = $2`, [id(43), I]);
+  await voteRemove(H, id(43), I);
   const pre = (await db.query(`select count(*)::int n from crew_departures where crew_id = '${id(43)}'`)).rows[0].n;
-  if (pre === 0) ok("an organizer's removal before the trip's day has begun everywhere is not a departure (0526)");
+  if (pre === 0 && !(await isMember(id(43), I))) ok("an organizer's removal before the trip's day has begun everywhere is not a departure (0526)");
   else fail(`a removal the day before the trip was recorded (${pre})`);
 
   // (d) An organizer alone on their crew who leaves it can still disband it: they are never "others".
@@ -459,7 +465,7 @@ else fail("signed out can read reliability counts");
 
   // (e) Removed after the day: the trip is listed for them by my_trip_recaps, and they can report.
   await crew(45, `${T} - 1`, [I]);
-  await as("authenticated", H, `delete from crew_members where crew_id = $1 and user_id = $2`, [id(45), I]);
+  await voteRemove(H, id(45), I);
   const mine = await as("authenticated", I, `select * from my_trip_recaps()`);
   const theirRep = await report(I, id(45), H, "no_show");
   if (mine.rows?.some((r) => r.crew_id === id(45) && r.place === null) !== undefined && mine.rows.some((r) => r.crew_id === id(45)) && !theirRep.error) ok("a crewmate removed after the day still sees the trip (my_trip_recaps) and can report the organizer (0526)");
@@ -504,7 +510,7 @@ else fail("signed out can read reliability counts");
 
   // (d) An organizer's removal DURING the crew's day is recorded, and they stay on the trip.
   await crew(55, `${T}`, [L]);
-  await as("authenticated", K, `delete from crew_members where crew_id = $1 and user_id = $2`, [id(55), L]);
+  await voteRemove(K, id(55), L);
   const rem = (await db.query(`select removed_by_other from crew_departures where crew_id = '${id(55)}' and user_id = '${L}'`)).rows[0];
   if (rem && rem.removed_by_other === true) ok("an organizer's removal during the crew's own day is recorded (0527)");
   else fail(`a removal on the crew's day was not recorded: ${JSON.stringify(rem)}`);

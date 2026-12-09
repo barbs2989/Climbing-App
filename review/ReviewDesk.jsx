@@ -177,7 +177,7 @@ function Desk({ admin }) {
   const openRoute = (id) => { window.open(BASE + "?route=" + encodeURIComponent(id), "_blank", "noopener"); };
   return <div>
     {admin ? <HealthStrip /> : null}
-    <div role="tablist" aria-label="Review sections" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14, borderBottom: "1px solid " + C.border, paddingBottom: 10 }}>
+    <div role="tablist" aria-label="Review sections" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14, borderBottom: "1px solid " + C.border, paddingBottom: 12 }}>
       {SECTIONS.filter(([, , rev]) => admin || rev).map(([k, label]) => {
         const c = n ? n[k] : null;
         return <button key={k} role="tab" aria-selected={sec === k} className={"rd-btn" + (sec === k ? " rd-ok" : "")} onClick={() => pick(k)}>{label}{c ? " · " + c : ""}</button>;
@@ -429,8 +429,8 @@ function OrderDetail({ row: r, busy, act, refresh, fetching, readError }) {
   const can = o.loaded && !o.failed && !fetching && !readError && o.known >= 2;
   const num = { display: "inline-block", minWidth: 24, color: C.textMuted };
   const list = { ...box, margin: 0, paddingLeft: 34, whiteSpace: "normal" };
-  return <div style={{ padding: "10px 4px 16px", display: "grid", gap: 12 }}>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 10 }}>
+  return <div style={{ padding: "12px 4px 16px", display: "grid", gap: 12 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 12 }}>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>ON THE WALL NOW, LEFT TO RIGHT</div>
         {o.failed ? <div role="alert" style={{ ...box, color: C.red }}>Could not load this wall’s climbs, so the order cannot be shown or used. Reload the page to try again.</div> : !o.loaded ? <div style={box}>Loading the wall’s climbs…</div> : o.now.length ? <ol style={list}>{o.now.map((id) => <li key={id}>{o.names[id] || id}</li>)}</ol> : <div style={box}>(no order stored)</div>}</div>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.blue }}>CLIMBER SUGGESTS, LEFT TO RIGHT</div>
@@ -490,8 +490,8 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   };
   const aiVal = ai && !isEmpty(ai.ai_value) ? ai.ai_value : null;
 
-  return <div style={{ padding: "10px 4px 16px", display: "grid", gap: 12 }}>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 10 }}>
+  return <div style={{ padding: "12px 4px 16px", display: "grid", gap: 12 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 12 }}>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>ON THE PAGE NOW</div><div style={box}>{fmtVal(r.cur) || "(empty)"}</div></div>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.blue }}>{r.kind === "flag" ? "CLIMBER’S FLAG" : "CLIMBER SUGGESTS" + (r.climbers > 1 ? " (" + r.climbers + " climbers)" : "")}</div>
         <div style={box}>{r.kind === "flag" ? "“" + r.note + "”" : fmtVal(r.said) || "(empty)"}</div>
@@ -511,14 +511,14 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
       </li>)}</ol> : <div style={{ color: C.textMuted }}>No sources found.</div>}
     </div> : <div style={{ fontSize: 12.5, color: C.textMuted }}>The AI has not checked this one yet; it runs nightly.</div>}
 
-    {mode === "reject" ? <div style={{ display: "grid", gap: 6 }}>
+    {mode === "reject" ? <div style={{ display: "grid", gap: 8 }}>
       <textarea className="rd-in" rows={3} aria-label="Why this edit is turned down (the climber reads this)" placeholder="Why? The climber is shown this (at least 10 characters)." value={reason} onChange={(e) => setReason(e.target.value)} />
-      <label style={{ fontSize: 12, color: C.textSub, display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={noStrike} onChange={(e) => setNoStrike(e.target.checked)} /> Honest mistake — don’t count it as a strike</label>
+      <label style={{ fontSize: 12, color: C.textSub, display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" checked={noStrike} onChange={(e) => setNoStrike(e.target.checked)} /> Honest mistake — don’t count it as a strike</label>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button className="rd-btn rd-bad" disabled={busy} onClick={() => act(r, () => rejectFieldContribution(r.ids[0], reason, r.ids.slice(1), !noStrike), !noStrike ? "turned down with a strike; the climber was told." : "turned down; the climber was told.")}>{busy ? "Working…" : "Confirm — turn down"}</button>
         <button className="rd-btn" onClick={() => setMode(null)}>Cancel</button>
       </div>
-    </div> : mode === "edit" ? <div style={{ display: "grid", gap: 6 }}>
+    </div> : mode === "edit" ? <div style={{ display: "grid", gap: 8 }}>
       <textarea className="rd-in" rows={4} aria-label={"Value for " + r.label} value={draft} onChange={(e) => setDraft(e.target.value)} />
       {r.kind === "flag" ? <input className="rd-in" aria-label="Note to the reporter (optional)" placeholder="Note to the reporter (optional)" value={note} onChange={(e) => setNote(e.target.value)} /> : null}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

@@ -2,7 +2,7 @@
 //
 // Replays every migration into PGlite with Supabase's default grants (as check:profile-privacy does;
 // no network, no production), builds a state > crag with three climbers who each logged public climbs
-// there (A 3 pts, B 2, C 1), then reads area_top_contributors, user_top_contributor_areas and
+// there as trip reports with a write-up (A 12 pts, B 10, C 2 -- since 0559 a bare log earns nothing), then reads area_top_contributors, user_top_contributor_areas and
 // leaderboard('area') as the real client roles:
 //   1. nobody hidden: every reader sees A, B, C in that order, on the crag and on the state above it;
 //   2. A turns "Show me on leaderboards" off: A is on nobody's board (A's own included), holds no
@@ -11,7 +11,8 @@
 //   4. the people on an area's board are the people Ranks By area gives contribution points there;
 //   5. two climbers level on points at the top BOTH hold the badge (0495).
 // Since 0558 the badge also needs 10 points, so the badge assertions here (3 points) fail by design;
-// the floor is probed by scripts/oneoff/probe-top-contributor-floor-0558.mjs.
+// Since 0559 a bare log scores nothing at all, so its boards read empty too.
+// The floor is probed by scripts/oneoff/probe-top-contributor-floor-0558.mjs.
 // Run it WITHOUT 0486 in supabase/migrations and steps 2 and 3 fail: that is the bug.
 //   node scripts/oneoff/probe-top-contributors-0486.mjs
 import fs from "node:fs";
@@ -65,11 +66,11 @@ try {
     insert into areas (id, name, path) values ('zz_state', 'Probe State', 'zz_state');
     insert into areas (id, name, path, parent_id) values ('zz_crag', 'Probe Crag', 'zz_state.zz_crag', 'zz_state');
     insert into routes (id, area_id, name, discipline) values
-      ('zz_r1', 'zz_crag', 'Probe One', 'sport'), ('zz_r2', 'zz_crag', 'Probe Two', 'sport'), ('zz_r3', 'zz_crag', 'Probe Three', 'sport');
-    insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility) values
-      ('${A}', 'zz_r1', 'sport', current_date - 3, 'Redpoint', 'public'), ('${A}', 'zz_r2', 'sport', current_date - 3, 'Redpoint', 'public'), ('${A}', 'zz_r3', 'sport', current_date - 3, 'Redpoint', 'public'),
-      ('${B}', 'zz_r1', 'sport', current_date - 2, 'Redpoint', 'public'), ('${B}', 'zz_r2', 'sport', current_date - 2, 'Redpoint', 'public'),
-      ('${C}', 'zz_r1', 'sport', current_date - 1, 'Redpoint', 'public');
+      ('zz_r1', 'zz_crag', 'Probe 1', 'sport'), ('zz_r2', 'zz_crag', 'Probe 2', 'sport'), ('zz_r3', 'zz_crag', 'Probe 3', 'sport'), ('zz_r4', 'zz_crag', 'Probe 4', 'sport'), ('zz_r5', 'zz_crag', 'Probe 5', 'sport'), ('zz_r6', 'zz_crag', 'Probe 6', 'sport');
+    insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, notes) values
+      ('${A}', 'zz_r1', 'sport', current_date - 3, 'Redpoint', 'public', 'Probe write-up.'), ('${A}', 'zz_r2', 'sport', current_date - 3, 'Redpoint', 'public', 'Probe write-up.'), ('${A}', 'zz_r3', 'sport', current_date - 3, 'Redpoint', 'public', 'Probe write-up.'), ('${A}', 'zz_r4', 'sport', current_date - 3, 'Redpoint', 'public', 'Probe write-up.'), ('${A}', 'zz_r5', 'sport', current_date - 3, 'Redpoint', 'public', 'Probe write-up.'), ('${A}', 'zz_r6', 'sport', current_date - 3, 'Redpoint', 'public', 'Probe write-up.'),
+      ('${B}', 'zz_r1', 'sport', current_date - 2, 'Redpoint', 'public', 'Probe write-up.'), ('${B}', 'zz_r2', 'sport', current_date - 2, 'Redpoint', 'public', 'Probe write-up.'), ('${B}', 'zz_r3', 'sport', current_date - 2, 'Redpoint', 'public', 'Probe write-up.'), ('${B}', 'zz_r4', 'sport', current_date - 2, 'Redpoint', 'public', 'Probe write-up.'), ('${B}', 'zz_r5', 'sport', current_date - 2, 'Redpoint', 'public', 'Probe write-up.'),
+      ('${C}', 'zz_r1', 'sport', current_date - 1, 'Redpoint', 'public', 'Probe write-up.');
   `);
 } catch (e) { dead("fixtures did not insert: " + e.message); }
 
@@ -95,7 +96,7 @@ const expectBoards = async (step, want) => {
 };
 
 // ── 1. nobody hidden, nobody blocked ─────────────────────────────────────────────────────────────────
-const ALL = "A=3 B=2 C=1";
+const ALL = "A=12 B=10 C=2";
 await expectBoards("1 nobody hidden", { "signed out": ALL, A: ALL, B: ALL, C: ALL });
 ok((await badge("anon", null, A)) === "zz_crag,zz_state", "1: A, first of three, holds the badge for the crag and the state");
 ok((await badge("anon", null, B)) === "", "1: B, second, holds no badge");
@@ -103,7 +104,7 @@ for (const [who, , uid] of READERS.slice(1)) { const g = await ranks(uid, "zz_cr
 
 // ── 2. A turns "Show me on leaderboards" off ─────────────────────────────────────────────────────────
 await db.exec(`update profiles set show_on_ranks = false where id = '${A}'`);
-const NO_A = "B=2 C=1";
+const NO_A = "B=10 C=2";
 await expectBoards("2 A hidden", { "signed out": NO_A, A: NO_A, B: NO_A, C: NO_A });
 ok((await badge("anon", null, A)) === "" && (await badge("authenticated", A, A)) === "", "2: A holds no Top Contributor badge, to anyone or to themselves");
 ok((await badge("authenticated", C, B)) === "zz_crag,zz_state", "2: B, now first of two, holds the badge");
@@ -112,16 +113,16 @@ await db.exec(`update profiles set show_on_ranks = true where id = '${A}'`);
 
 // ── 3. A blocks C ────────────────────────────────────────────────────────────────────────────────────
 await db.exec(`insert into blocked_users (blocker, blocked) values ('${A}', '${C}')`);
-await expectBoards("3 A blocked C", { "signed out": ALL, A: "A=3 B=2", B: ALL, C: NO_A });
+await expectBoards("3 A blocked C", { "signed out": ALL, A: "A=12 B=10", B: ALL, C: NO_A });
 { const g = await ranks(C, "zz_crag"); ok(g === NO_A, `3: Ranks By area agrees for C, the blocked climber ("${g}")`); }
-{ const g = await ranks(A, "zz_crag"); ok(g === "A=3 B=2", `3: Ranks By area agrees for A, who blocked ("${g}")`); }
+{ const g = await ranks(A, "zz_crag"); ok(g === "A=12 B=10", `3: Ranks By area agrees for A, who blocked ("${g}")`); }
 ok((await badge("authenticated", C, A)) === "", "3: C is not shown A's badge");
 ok((await badge("authenticated", B, A)) === "zz_crag,zz_state", "3: B still is");
 
 // ── 5. B draws level with A (0495): both hold the badge, C does not ──────────────────────────────────
 await db.exec(`delete from blocked_users where blocker = '${A}';
-  insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility) values ('${B}', 'zz_r3', 'sport', current_date - 2, 'Redpoint', 'public')`);
-ok((await board("anon", null, "zz_crag")) === "A=3 B=3 C=1", "5: A and B are level on 3 points");
+  insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, notes) values ('${B}', 'zz_r6', 'sport', current_date - 2, 'Redpoint', 'public', 'Probe write-up.')`);
+ok((await board("anon", null, "zz_crag")) === "A=12 B=12 C=2", "5: A and B are level on 12 points");
 ok((await badge("anon", null, A)) === "zz_crag,zz_state" && (await badge("anon", null, B)) === "zz_crag,zz_state", "5: both climbers level at the top hold the badge (before 0495 only the lower account id did)");
 ok((await badge("anon", null, C)) === "", "5: C, third, holds none");
 

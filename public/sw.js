@@ -239,3 +239,86 @@ self.addEventListener("fetch", (event) => {
       })
   );
 });
+
+// ── PHONE NOTIFICATIONS (0562, owner 2026-12-02) ─────────────────────────────────────────────────────────────────
+// The database queues a push and supabase/functions/send-push delivers it, encrypted, as { title, body, url, tag }.
+// `url` is a query string the app understands (?push=dm&id=…, ?push=crewchat&id=…, ?push=crew&id=…, ?push=requests,
+// ?route=…). `tag` makes a newer push about the same chat or crew REPLACE the older one instead of stacking.
+//
+// NOT OVER THE SAME CHAT (owner 2026-12-09, narrowing decision 7): a push is hidden only when a visible window of the app
+// is showing the very chat it is about (?push=dm / ?push=crewchat with that id); the app answers that over a
+// MessageChannel (ClimbMatch.jsx, cm-push-showing). Anything else, the app open or not, is shown. Safari/WebKit (every
+// iPhone) revokes the subscription of a site whose pushes show nothing, so there it is always shown.
+//
+// SHOWN IS REPORTED BACK: a crew chat buzzes once until it is read, and only a push that was SHOWN counts as that
+// once (0600). So after showing, this posts { kind: "shown", id, ack } to send-push; the ack is a random token only
+// this device received, inside the encrypted payload. Best-effort: a lost report means the next message buzzes too.
+const isWebKit = (() => {
+  const ua = (self.navigator && self.navigator.userAgent) || "";
+  return /AppleWebKit/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/.test(ua);
+})();
+
+self.addEventListener("push", (event) => {
+  let m = {};
+  try { m = event.data ? event.data.json() : {}; } catch (_e) { m = {}; }
+  const title = typeof m.title === "string" && m.title ? m.title : "ClimbMatch";
+  const opts = {
+    body: typeof m.body === "string" ? m.body : "",
+    tag: typeof m.tag === "string" && m.tag ? m.tag : undefined,
+    renotify: !!m.tag,
+    icon: new URL("icon-192.png", self.registration.scope).href,
+    badge: new URL("icon-192.png", self.registration.scope).href,
+    data: { url: typeof m.url === "string" ? m.url : "", at: Date.now() },
+  };
+  event.waitUntil((async () => {
+    if (!isWebKit && /^\?push=(dm|crewchat)&/.test(opts.data.url)) {
+      const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      // Only a window of THIS app counts: barbs2989.github.io serves other projects too (review 2026-12-09).
+      const ours = wins.filter((w) => w.visibilityState === "visible" && w.url.startsWith(self.registration.scope));
+      const answers = await Promise.all(ours.map((w) => askShowing(w, opts.data.url)));
+      if (answers.some(Boolean)) return;
+    }
+    // ONE BUZZ A MINUTE PER CHAT (review 2026-12-09): a phone back in signal can be handed a backlog of pushes about one
+    // chat at once. Each replaces the last on screen (same tag); only the first in a minute buzzes, the rest update quietly.
+    if (opts.tag) {
+      const prev = await self.registration.getNotifications({ tag: opts.tag });
+      // `at` is when that notification last BUZZED, carried over by a quiet update, so a steady stream still buzzes once a minute.
+      const recent = prev.map((n) => n.data && n.data.at).find((t) => typeof t === "number" && Date.now() - t < 60000);
+      if (recent) { opts.renotify = false; opts.data.at = recent; }
+    }
+    await self.registration.showNotification(title, opts);
+    if (m.ack && typeof m.ack.u === "string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/send-push$/.test(m.ack.u)) {
+      // text/plain and no-cors: a simple request, so no preflight the function would have to answer.
+      try { await fetch(m.ack.u, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ kind: "shown", id: m.ack.id, ack: m.ack.t }) }); }
+      catch (_e) { /* offline: the next message in that chat buzzes too */ }
+    }
+  })());
+});
+
+// Is this window showing the chat the push is about? An app too old to answer, or too slow, counts as no.
+function askShowing(win, search) {
+  return new Promise((resolve) => {
+    const ch = new MessageChannel();
+    const t = setTimeout(() => resolve(false), 500);
+    ch.port1.onmessage = (e) => { clearTimeout(t); resolve(e.data === true); };
+    try { win.postMessage({ type: "cm-push-showing", search }, [ch.port2]); } catch (_e) { clearTimeout(t); resolve(false); }
+  });
+}
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const q = (event.notification.data && event.notification.data.url) || "";
+  // Only a query string of our own is followed: never an address the payload names.
+  const target = new URL(self.registration.scope);
+  if (/^\?[A-Za-z0-9=&_.%-]*$/.test(q)) target.search = q;
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const win = wins.find((w) => w.url.startsWith(self.registration.scope));
+    if (win) {
+      // An app already open is told where to go, rather than reloaded (a reload would lose a half-written message).
+      win.postMessage({ type: "cm-push-open", search: target.search });
+      return win.focus();
+    }
+    return self.clients.openWindow(target.href);
+  })());
+});

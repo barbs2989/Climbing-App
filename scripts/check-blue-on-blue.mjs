@@ -43,7 +43,7 @@ const APP = fs.readFileSync(ROOT + "ClimbMatch.jsx", "utf8");
 const NAV = APP.match(/const NAV=\[(.*?)\];/);
 if (!NAV) { console.error("check:blue-on-blue: could not read NAV from ClimbMatch.jsx — its declaration moved"); process.exit(1); }
 const TABS = [...NAV[1].matchAll(/label:"([^"]+)"/g)].map((m) => m[1]);
-const SUBTABS = ["Overview", "Plan", "Conditions", "Reports", "Safety", "Find", "Photos"];
+const SUBTABS = ["Overview", "Plan", "Conditions", "Safety", "Find", "Photos"];
 const OVERLAYS = overlayStates(APP).map((s) => s.name).filter((n) => !NEEDS_EXTRA_STATE[n]);
 if (!OVERLAYS.length) { console.error("check:blue-on-blue: discovered no overlays — the scaffold's discovery has drifted"); process.exit(1); }
 
@@ -159,7 +159,7 @@ if (want("routes")) for (const st of SUBTABS) {
     await page.waitForFunction(() => window.__routeOpen === true, null, { timeout: 30000 }).catch(() => {});
     if (st !== "Overview") {
       const got = await page.evaluate((t) => { const b = [...document.querySelectorAll('[role="tab"], button')].find((x) => x.textContent.trim() === t); if (b) { b.click(); return true; } return false; }, st);
-      if (!got) continue; // a crag climb has no Plan tab, by design; check:axe owns reachability
+      if (!got) continue; // every route has all six tabs since 2026-12-02; a missing one FAILS check:axe, which owns reachability
     }
     await settledText(page, { timeout: 20000 }).catch(() => {});
     await scan(page, `route·${st}`);

@@ -209,7 +209,7 @@ for (const st of states) {
 // Fail closed on a KNOWN instance. Three versions of this measurement printed a small number and
 // were blind; the only thing that caught each was this assertion.
 if (!rows.some((r) => r.name === "inboxOpen")) {
-  console.error("FAIL — the Inbox is absent and it demonstrably says \"No friend chats yet\".");
+  console.error("FAIL — the Inbox is absent and it demonstrably says \"No chats yet\".");
   console.error("The measurement is still blind. Do not read any number from this run.");
   process.exit(1);
 }
@@ -224,8 +224,8 @@ if (!rows.some((r) => r.name === "inboxOpen")) {
    naming a flag is stale bookkeeping and is reported as such below. */
 const CHECKED = {
   dataReq: 'the "No areas" copy is AreaTree\'s in-memory seed search (no DB read); "no route carries one yet" and "no longer message" are static Help / Legal prose, not counts of the reader\'s own data (same components as privacyOpen)',
-  settingsOpen: 'the "No crew invites" copy is an <option> value in SettingsPrivacySheet (a setting, not a count); the one empty-state with that text is CrewRequestsView, which shows "Couldn’t load your crew invites" instead whenever the invites read errored (crewInvitesUnavailable, ClimbMatch.jsx) — the error branch is checked first',
   feedbackOpen: 'the "No areas" phrases are search-result copy: AreaTree\'s "No areas match" filters the seed MOUNTAINS tree in memory (no DB read to fail); DbAreaTree\'s "No areas." sits beneath its own `if (error)` branch ("Couldn’t load the area tree.")',
+  settingsOpen: 'the "No crew invites" copy is an <option> value in SettingsPrivacySheet (a setting, not a count); the one empty-state with that text is CrewRequestsView, which shows "Couldn’t load your crew invites" instead whenever the invites read errored (crewInvitesUnavailable, ClimbMatch.jsx) — the error branch is checked first. "no friend" is SettingsPrivacySheet\'s help for the inbox setting ("no friend request needed"), not a count',
   privacyOpen: 'the "no route carries one yet" and "no longer message" phrases are static Help / Legal prose about the catalog and blocking, not counts of the reader\'s own data; the "No areas" copy is AreaTree\'s in-memory seed search (see feedbackOpen)',
   rateOpen: 'the "no route carries one yet" and "no longer message" phrases are static Help / Legal prose (lib/Help.jsx, lib/LegalView.jsx), not counts of the reader\'s own data',
   contribOpen: 'the "No areas" phrases are the in-memory seed search and DbAreaTree\'s error-guarded empty state (see feedbackOpen); no per-account read renders an empty line here',
@@ -260,7 +260,6 @@ const CHECKED = {
      instead of taking my word for it. Both entries went stale the moment that landed, and this
      file's own stale test is what said so. A declaration that exists because a guard cannot see
      something is not a reason — it is an excuse with a shelf life. */
-  calOpen: 'Calendar\'s "No events yet" is `!going.length && !up.length`, both derived from `events` — useState({}) in production (its seed is behind DEMO_FILLERS) and written only by four in-session functional setEvents calls. No read feeds it, so nothing can fail. `createdGroups` IS DB-hydrated and chooses which groups are iterated, but events[cl.id] is empty for every one of them regardless, and you cannot have created an event for a group that never loaded',
   editDraft: 'EditProfileScreen\'s "No certifications added yet" / "No skills added yet" describe `draft`, i.e. editDraft — a useState(null) seeded from ME when the climber taps Edit. certifications and skills are client-only: saveEdit\'s PATCH payload omits both, and nothing reads them back from profiles. A blank editor over an unread profile is a REAL defect, and it is a different one — check:profile-edit-gate owns it',
 };
 

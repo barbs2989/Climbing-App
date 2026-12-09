@@ -58,7 +58,7 @@ export default function GroupCrewPicker({groupName,groupPrivate,people,meId,bloc
     const none=!sel.length;
   return <div onClick={onClose} tabIndex={-1} onKeyDown={e=>{if(e.key==="Escape")onClose();}} role="dialog" aria-modal="true" aria-label="Form a crew from this group" style={{position:"fixed",inset:0,zIndex:1150,background:C.scrimStrong,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:"18px 18px 0 0",border:"1px solid "+C.border,width:"100%",maxWidth:520,padding:16,boxSizing:"border-box",maxHeight:"90%",overflowY:"auto",overscrollBehavior:"contain"}}>
-      <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:10}}>
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontSize:16,fontWeight:700,color:C.text,...knotHead(C.brand)}}>Form a crew</div>
           <div style={{fontSize:12,color:C.textMuted,marginTop:2,paddingLeft:12,overflowWrap:"anywhere"}}>From {groupName}. Everyone you pick gets an invite to accept or decline.</div>
@@ -68,19 +68,19 @@ export default function GroupCrewPicker({groupName,groupPrivate,people,meId,bloc
       <SL>Who {sel.length?"· "+sel.length+" picked":""}</SL>
       {!others.length?<div style={{fontSize:12.5,color:C.textMuted,marginBottom:12}}>Nobody else in this group to invite yet.</div>:<>
         {others.length>8?<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Find a member" aria-label="Find a member" style={{width:"100%",boxSizing:"border-box",padding:"9px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.bg,color:C.text,marginBottom:8}}/>:null}
-        <div style={{display:"flex",flexDirection:"column",gap:6,maxHeight:300,overflowY:"auto",overscrollBehavior:"contain",marginBottom:6}}>
-          {shown.map(p=>{const on=isOn(p.id);const off=!on&&full;return <button key={String(p.id)} type="button" aria-pressed={on} disabled={off} onClick={()=>toggle(p.id)} style={{display:"flex",alignItems:"center",gap:10,width:"100%",textAlign:"left",padding:"8px 10px",borderRadius:8,border:"1px solid "+(on?C.blueDim:C.border),background:on?C.blueBg:C.card,color:off?C.textMuted:C.text,cursor:off?"default":"pointer"}}>
+        <div style={{display:"flex",flexDirection:"column",gap:8,maxHeight:300,overflowY:"auto",overscrollBehavior:"contain",marginBottom:6}}>
+          {shown.map(p=>{const on=isOn(p.id);const off=!on&&full;return <button key={String(p.id)} type="button" aria-pressed={on} disabled={off} onClick={()=>toggle(p.id)} style={{display:"flex",alignItems:"center",gap:12,width:"100%",textAlign:"left",padding:"8px 12px",borderRadius:8,border:"1px solid "+(on?C.blueDim:C.border),background:on?C.blueBg:C.card,color:off?C.textMuted:C.text,cursor:off?"default":"pointer"}}>
             <Av src={p.avatar} size={30} online={p.online}/>
             <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13.5,fontWeight:700,overflowWrap:"anywhere"}}>{pubName(p)}</span><span style={{display:"block",fontSize:11.5,color:on?C.textSub:C.textMuted,overflowWrap:"anywhere"}}>{climberLine(p)}</span></span>
-            <span aria-hidden="true" style={{flexShrink:0,width:20,height:20,borderRadius:6,border:"1.5px solid "+(on?C.blue:C.border),background:on?C.blue:"transparent",color:C.onSolid,fontSize:13,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":""}</span>
+            <span aria-hidden="true" style={{flexShrink:0,width:20,height:20,borderRadius:4,border:"1.5px solid "+(on?C.blue:C.border),background:on?C.blue:"transparent",color:C.onSolid,fontSize:13,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":""}</span>
           </button>;})}
           {ql&&!shown.length?<div style={{fontSize:12,color:C.textMuted}}>No member by that name.</div>:null}
         </div>
         {full?<div style={{fontSize:11.5,color:C.amber,marginBottom:6}}>A crew holds 12 at most — you and {MAX_PICK} others.</div>:null}
       </>}
-      <div style={{display:"flex",alignItems:"center",gap:10,margin:"10px 0 12px"}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,margin:"10px 0 12px"}}>
         <button type="button" aria-pressed={priv} onClick={()=>setPriv(v=>!v)} style={{...CHIP,flexShrink:0,border:"1px solid "+(priv?C.blueDim:C.border),background:priv?C.blueBg:C.surface,color:priv?C.onSolid:C.textSub}}>{priv?"Private":"Listed"}</button>
-        <span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4}}>{priv?"Only the people invited can see who’s in it. It won’t be listed under Join a crew.":"Climbers can find it under Join a crew and ask to join."}</span>
+        <span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4}}>{priv?"Only the people invited can see who’s in it. It won’t be listed in Crews › Find.":"Climbers can find it in Crews › Find and ask to join."}</span>
       </div>
       {none?<div style={{fontSize:11.5,color:C.amber,marginBottom:10}}>Pick who first, then where.</div>:null}
       {/* Where, in the order + Create a crew uses: a crag session, then your saved climbs (the shared SavedClimbList). */}

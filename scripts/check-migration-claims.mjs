@@ -160,6 +160,15 @@ const mine = (prNumbers) => selfPr == null || prNumbers.includes(selfPr);
 for (const [n, who] of [...claims.entries()].sort()) {
   // Two open PRs on the same number: whichever merges second breaks main's build.
   const distinctPrs = [...new Set(who.map((w) => w.pr.number))];
+  // THE SAME FILE in two PRs is not this collision (2026-12-09): 0591 was applied to production from open PR #4222,
+  // which failed the Supabase integration on EVERY main commit until main had the file, so a one-file PR landed it
+  // alone. Two PRs adding the same NAME merge into one file, or stop at a merge CONFLICT if their contents differ;
+  // neither breaks main's build, which is what this guard exists to stop. Reported, not failed.
+  const distinctFiles = new Set(who.map((w) => path.basename(w.file)));
+  if (distinctPrs.length > 1 && distinctFiles.size === 1) {
+    others.push(`  ${n} is added as the SAME file (${[...distinctFiles][0]}) by ${distinctPrs.map((p) => "#" + p).join(" and ")} — one merge lands it, the other adds nothing (or conflicts, if the contents drift)`);
+    continue;
+  }
   if (distinctPrs.length > 1) {
     const msg = `  ${n} is claimed by ${distinctPrs.length} open PRs — whichever merges SECOND will break the build on main:\n` +
       who.map((w) => `      #${w.pr.number}  ${w.file}\n              ${w.pr.title}`).join("\n");

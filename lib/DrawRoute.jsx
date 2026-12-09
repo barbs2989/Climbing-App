@@ -79,15 +79,15 @@ export default function DrawRouteView({ route, mtn, onClose, onSuggest }) {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   };
-  const stat = { flex: 1, minWidth: 110, background: C.card, border: "1px solid " + C.border, borderRadius: 10, padding: "9px 12px" };
+  const stat = { flex: 1, minWidth: 110, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "9px 12px" };
   const lbl = { fontSize: 11, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.4 };
   // Portalled to <body>: the route page renders inside #appscroll, whose stacking would put this under the app header (check:overlays).
   return createPortal(<div role="dialog" aria-modal="true" aria-label="Draw the approach" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
-    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 10, zIndex: 1100 }}>
+    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 1100 }}>
       <button onClick={onClose} style={POP_BACK}>← Back</button>
       <div style={{ fontSize: 15, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{"Draw the approach · " + route.name}</div>
     </div>
-    <div style={{ padding: "14px 16px 40px", color: C.text }}>
+    <div style={{ padding: "16px 16px 40px", color: C.text }}>
       <p style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, margin: "0 0 12px" }}>{crag ? "Click along the way in, from where you park to the base of the crag. Download it as GPX, or suggest it as this crag’s trail." : "Click along the way in, from the trailhead toward the climb. Download it as GPX to plan with or load on your watch."}</p>
       <TrailDrawMap start={start} end={endPt} pts={pts} setPts={setPts} C={TOOL_C} marks={marks} title={"Draw the approach · " + route.name} minPts={crag ? MIN_RECORDED_PTS : 2} onShape={function (s) { shapeRef.current = s; setShapePending(s.some(function (x) { return x.pending; })); }} />
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
@@ -95,8 +95,8 @@ export default function DrawRouteView({ route, mtn, onClose, onSuggest }) {
         <div style={stat}><div style={lbl}>Gain · loss</div><div style={{ fontSize: 16, fontWeight: 800, marginTop: 2 }}>{pts.length < 2 ? "—" : !p ? <span style={{ fontSize: 13, color: C.textMuted, fontWeight: 600 }}>{shapePending ? "Waiting for the trail…" : "Measuring…"}</span> : p.error ? <span style={{ fontSize: 13, color: C.amber, fontWeight: 600 }}>Couldn’t read the terrain</span> : "↑" + uElev(p.gain) + " · ↓" + uElev(p.loss)}</div></div>
       </div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
-        <button onClick={download} disabled={!canDownload} title={pts.length >= 2 && shapePending ? "Still following the trail for a leg" : undefined} style={{ padding: "10px 14px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: canDownload ? "#fff" : C.textMuted, fontSize: 13.5, fontWeight: 700, cursor: canDownload ? "pointer" : "default" }}>⤓ Download GPX</button>
-        {crag && onSuggest ? <button onClick={function () { onSuggest(pts, shapeRef.current); }} disabled={!canSuggest} title={pts.length < MIN_RECORDED_PTS ? "Draw at least " + MIN_RECORDED_PTS + " points" : shapePending ? "Still following the trail for a leg" : undefined} style={{ padding: "10px 14px", borderRadius: 8, border: "none", background: canSuggest ? C.actionSolid : C.card,boxShadow:(canSuggest)?SOLID_LEDGE(C):"none", color: canSuggest ? "#fff" : C.textMuted, fontSize: 13.5, fontWeight: 700, cursor: canSuggest ? "pointer" : "default" }}>Suggest this as the trail</button> : null}
+        <button onClick={download} disabled={!canDownload} title={pts.length >= 2 && shapePending ? "Still following the trail for a leg" : undefined} style={{ padding: "12px 16px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: canDownload ? "#fff" : C.textMuted, fontSize: 13.5, fontWeight: 700, cursor: canDownload ? "pointer" : "default" }}>⤓ Download GPX</button>
+        {crag && onSuggest ? <button onClick={function () { onSuggest(pts, shapeRef.current); }} disabled={!canSuggest} title={pts.length < MIN_RECORDED_PTS ? "Draw at least " + MIN_RECORDED_PTS + " points" : shapePending ? "Still following the trail for a leg" : undefined} style={{ padding: "12px 16px", borderRadius: 8, border: "none", background: canSuggest ? C.actionSolid : C.card,boxShadow:(canSuggest)?SOLID_LEDGE(C):"none", color: canSuggest ? "#fff" : C.textMuted, fontSize: 13.5, fontWeight: 700, cursor: canSuggest ? "pointer" : "default" }}>Suggest this as the trail</button> : null}
       </div>
       <p style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, margin: "12px 0 0" }}>A drawn line is a sketch — check it against the map.</p>
     </div>

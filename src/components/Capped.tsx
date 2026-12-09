@@ -44,6 +44,8 @@ export interface CappedProps {
 const CAP_AT=620,CAP_SHOW=400,CAP_SLACK=60,NAV_CLEAR=80;/* NAV_CLEAR: the fixed bottom nav covers the last ~70px of the screen */
 /* Moved verbatim from RouteDetail.jsx (PR57); only the types were added. */
 export default function Capped({children}: CappedProps){const outer=useRef<HTMLDivElement>(null);const inner=useRef<HTMLDivElement>(null);const btn=useRef<HTMLButtonElement>(null);const closing=useRef(false);const shift=useRef(0);const focused=useRef<HTMLElement|null>(null);const [tall,setTall]=useState(false);const [open,setOpen]=useState(false);
+  /* "cm-unfold" (dispatched by landOn in lib/pinnedTop.js): a link has landed on something in this section, so open it and keep it open, exactly as a tap inside does. A section that grows past the cap later must not fold back over what the climber was just sent to look at. */
+  useEffect(function(){const o=outer.current;if(!o)return;function unfold(){setOpen(true);}o.addEventListener("cm-unfold",unfold);return function(){o.removeEventListener("cm-unfold",unfold);};},[]);
   useEffect(function(){const el=inner.current;if(!el)return;function measure(){const h=(el as HTMLDivElement).offsetHeight;/* a hoisted function does not keep the null check above */if(!h)return;setTall(function(t){return h>(t?CAP_SHOW+CAP_SLACK:CAP_AT);});}measure();if(typeof ResizeObserver==="undefined")return;const ro=new ResizeObserver(measure);ro.observe(el);return function(){ro.disconnect();};},[]);
   const shut=tall&&!open;
   /* Measured against the INNER box, which moves with any inner scroll; the outer one does not, so a focus that had already scrolled the box read as "above the fold". */
@@ -59,7 +61,7 @@ export default function Capped({children}: CappedProps){const outer=useRef<HTMLD
   useLayoutEffect(function(){if(open||!closing.current)return;closing.current=false;const o=outer.current,b=btn.current;if(!o)return;const r=b?b.getBoundingClientRect():null;const bar=pinnedTopBottom(o);if(o.getBoundingClientRect().top<bar||!r||r.top<bar||r.bottom>window.innerHeight-NAV_CLEAR)scrollBelowPinned(o);},[open]);
   function toggle(){if(open){closing.current=true;setOpen(false);}else setOpen(true);}
   return <div>
-    <div ref={outer} onFocus={onFocusIn} onScroll={onInnerScroll} onClickCapture={function(){if(!tall&&!open)setOpen(true);}} style={{position:"relative",maxHeight:shut?CAP_SHOW:"none",overflow:shut?"hidden":"visible"}}>
+    <div ref={outer} data-capped={shut?"folded":"open"} onFocus={onFocusIn} onScroll={onInnerScroll} onClickCapture={function(){if(!tall&&!open)setOpen(true);}} style={{position:"relative",maxHeight:shut?CAP_SHOW:"none",overflow:shut?"hidden":"visible"}}>
       <div ref={inner}>{children}</div>
       {shut?<div aria-hidden="true" style={{position:"absolute",left:0,right:0,bottom:0,height:72,background:"linear-gradient(to bottom, transparent, "+C.bg+")",pointerEvents:"none"}}/>:null}
     </div>

@@ -14,13 +14,14 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
+import { SUPABASE_URL, anonKey } from "../lib/supabase-env.mjs";
 
 assertQuietBox("probe-topo-shared-wall.mjs");
 
 const OUT = process.env.PROBE_OUT || path.resolve("probe-out");
 fs.mkdirSync(OUT, { recursive: true });
-const env = Object.fromEntries(fs.readFileSync(".env.local", "utf8").split(/\r?\n/).filter((l) => l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]));
-const SB = env.VITE_SUPABASE_URL, ANON = env.VITE_SUPABASE_ANON_KEY;
+// The shared loader (CLAUDE.md: never hand-rolled env loading); it names the missing file when run from a bare worktree.
+const SB = SUPABASE_URL, ANON = anonKey();
 const PORT = 5392;
 const UID = "11111111-2222-4333-8444-555555555555";
 const OTHER = "99999999-2222-4333-8444-555555555555";
@@ -146,7 +147,9 @@ try {
 
   // 5. the key opens the neighbour
   const rowReads = []; page.on("request", (r) => { const u = r.url(); if (u.includes("/rest/v1/routes") && u.includes("id=eq.")) rowReads.push(u); });
-  await keyRow.click(); await page.waitForTimeout(3500);
+  await keyRow.click();
+  // The full row is FETCHED (a `_thin` stub shows "Loading climb…" until it lands): wait for the page, not a fixed time.
+  await page.getByRole("heading", { name: NB.name }).first().waitFor({ timeout: 20000 }).catch(() => {}); await page.waitForTimeout(800);
   ok("the key's row opens the neighbour's page", (await viewer.count()) === 0 && await page.getByRole("heading", { name: NB.name }).first().isVisible().catch(() => false), "heading: " + NB.name);
   // ...as a FULL page: App reads the whole row for a `_thin` stub; a bare {id,name} rendered every field as missing (code review of #4174)
   ok("...and reads the neighbour's FULL route row", rowReads.some((u) => u.includes(encodeURIComponent(NB.id)) || u.includes(NB.id)), rowReads.length + " routes reads after the tap");

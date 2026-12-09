@@ -1,0 +1,1071 @@
+{
+ "wa_walking_legend_wall_levels": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/203285526",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.7",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203285526",
+      "fact": "5.7 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 35,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203285526",
+      "fact": "Sport, 114 ft (35 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_levels",
+    "column": "bolts",
+    "from": null,
+    "to": 13,
+    "why": "bolts is empty. MP protection: 13 bolts plus an anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/203285526"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_levels",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Ben Hubbard and Vadim Kuklov, July 2026. One source; a blank FA needs two.",
+   "anchor: MP says only \"an anchor\" (sibling lines on this ledge use mussy hooks); no house spelling stated, not proposed.",
+   "pitches (stored 1): MP states no count; one length to one anchor, left as stored and not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Start: a belay platform up and left of the Hand of Doom / Walking Legend start, reached by a handline; first bolt directly above the belay; just left of Hand of Doom. SAFETY (no stored prose to correct): MP says a 70 m rope is REQUIRED to lower to the ground (with a 60 m, rappel partway and traverse climbers' left to the top of the Wart, then walk off); the planned belay bolt is not yet installed, so the belayer should anchor to the big tree; pine needles and debris keep falling onto the route. New route, July 2026. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend_wall_exponential_excavation": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108314873",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.8+",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108314873",
+      "fact": "5.8+ YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 30,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108314873",
+      "fact": "Trad, 100 ft (30 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_exponential_excavation",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "single rack",
+     "doubles 0.5-0.75 in",
+     "slings"
+    ],
+    "why": "gear is empty. MP protection: single rack with slings, doubles in .5-.75 in. Single source (rack); short items only.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108314873"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_exponential_excavation",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP mentions 2 bolts at the start and 2 more in the dihedral but states no total; a sum would be derived, not proposed.",
+   "fa (null): MP gives Dave Repnik, Darby Summers, Jesse Cirillo, no year. One source; a blank FA needs two.",
+   "anchor: not stated, not proposed.",
+   "pitches (stored 1): MP states no count (one 100 ft line to a ledge, one 70 m rappel); left as stored, not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Location: begins in a left-facing corner past 2 bolts, right of the Wart. Exponential Potential (wa_walking_legend_wall_exponential_potential) shares its first two-thirds. SAFETY (no stored prose to correct): MP says a 70 m rope reaches the ground in one rappel; a 60 m rope needs the intermediate rap station. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend_wall_slack_action": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/203549456",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203549456",
+      "fact": "5.9 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 15,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203549456",
+      "fact": "Sport, 50 ft (15 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_slack_action",
+    "column": "bolts",
+    "from": null,
+    "to": 8,
+    "why": "bolts is empty. MP protection: 8 bolts to the anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/203549456"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_slack_action",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Vadim Kuklov and Ben Hubbard, no date. One source; a blank FA needs two.",
+   "anchor: MP says mussies (mussy hooks); not a house anchor spelling, not proposed.",
+   "pitches (stored 1): not stated by MP; left as stored."
+  ],
+  "disputed": [],
+  "notes": "Location: from the Levels belay ledge (handline), the rightmost and shortest of three bolt lines; shares its first bolt with Levels and the Peter Croft line, then goes up and slightly right. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend_wall_i_won_the_peter_croft_look_alike_contest_and_all_i_got_": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/203546479",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203546479",
+      "fact": "5.10c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 24,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/203546479",
+      "fact": "Sport, 80 ft (24 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_i_won_the_peter_croft_look_alike_contest_and_all_i_got_",
+    "column": "bolts",
+    "from": null,
+    "to": 12,
+    "why": "bolts is empty. MP protection: 12 bolts. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/203546479"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_i_won_the_peter_croft_look_alike_contest_and_all_i_got_",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "alpine draw for the 1st or 2nd bolt"
+    ],
+    "why": "gear is empty. MP protection: an alpine draw on the 1st or 2nd bolt for drag. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/203546479"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_i_won_the_peter_croft_look_alike_contest_and_all_i_got_",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Ben Hyver, Paige German, Benjamin Hubbard, Vadim Kuklov, no date. One source; a blank FA needs two.",
+   "anchor: MP says Mussies; not a house anchor spelling, not proposed.",
+   "pitches (stored 1): not stated by MP; left as stored."
+  ],
+  "disputed": [],
+  "notes": "Location: from the Levels belay ledge (handline), the bolt line right of Levels; shares Levels' first 2 bolts, then goes straight up. The id is truncated (\"..._and_all_i_got_\"); the name is complete. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend_wall_finger_my_slot": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111127319",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111127319",
+      "fact": "5.11a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 20,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111127319",
+      "fact": "Sport, 65 ft (20 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_finger_my_slot",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "7 quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 7 draws. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/111127319"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_finger_my_slot",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP gives 7 draws, not a bolt count (brief Q: clips are not bolts). Not proposed.",
+   "fa (null): MP gives Jesse Cirillo and David Repnik. One source; a blank FA needs two.",
+   "anchor: not stated.",
+   "pitches (stored 1): not stated; left as stored."
+  ],
+  "disputed": [],
+  "notes": "Location: 30 ft left of Exponential Excavation; Walking Legend P1 shares its first bolt; Hand of Doom starts 20 ft to its left. NOT a duplicate of Hand of Doom (wa_hand_of_doom): MP lists them as separate lines with different FAs, grades and lengths. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend_wall_go_pat_go": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/126039459",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126039459",
+      "fact": "5.10c YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 5,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126039459",
+      "fact": "Trad, 460 ft (139 m), 5 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 140,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/126039459",
+      "fact": "460 ft (139 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_go_pat_go",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is empty. MP protection: all belay stations are bolted with chains. House spelling \"Chain anchor\". Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/126039459"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_go_pat_go",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "gear to 2 in",
+     "quickdraws"
+    ],
+    "why": "gear is empty. MP: pitches 1-4 mostly bolts with supplemental gear to 2 in; pitch 5 gear to 2 in with 3 bolts. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/126039459"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_go_pat_go",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP gives per-pitch counts (5, 8, 9, 8, 3) and also \"9 bolts max\"; no single route count. Not proposed.",
+   "fa (null): MP gives Marty Gunderson (who bolted it and posted the topo, Feb 2024). One source; a blank FA needs two.",
+   "length_m: stored 140, MP 139 m (460 ft); within tolerance, stored value kept."
+  ],
+  "disputed": [],
+  "notes": "Location: right side of Walking Legend Wall, 60-100 ft right of Walking Legend, above a large stump. Pitches per MP: 5.7 30 m, 5.9 30 m, 5.10a 30 m (links easily with P4), 5.10b 20 m, 5.10+ 30 m. Stored overview checked against MP: consistent (five pitches, last one gear with three bolts at the crux, chains far right via a committing slab step). Discipline trad matches MP (mostly bolted pitches with gear). Not the same line as Walking Legend (3 pitches, sport, separate start). Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend_wall_exponential_potential": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111620455",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_exponential_potential",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "single rack to 0.75 in",
+     "quickdraws"
+    ],
+    "why": "gear is empty. MP protection: single rack to .75 and some draws. Single source (rack); null-only fill on a variation row.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111620455"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend_wall_exponential_potential",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "SCOPE: variation of Exponential Excavation (wa_walking_legend_wall_exponential_excavation): MP says it climbs the first two-thirds of that route, then moves right onto a prow (3 bolts, a couple of TCU placements). Only MP lists it, so no locks; only access + null-only fills proposed.",
+   "grade 5.11 and length 30 m match MP; not ledgered on a variation row.",
+   "bolts: 3 on the prow per MP, plus whatever it clips on the shared Excavation section; not proposed.",
+   "pitches (stored 1): whether it has its own anchor is not stated; left as stored.",
+   "fa (null): MP gives Michal R. One source."
+  ],
+  "disputed": [],
+  "notes": "Clean-up candidate (variation, scope rule). MP rates it 2.3 stars from 10 votes. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_drunken_sarahenity": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/110923701",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/110923701",
+      "fact": "5.10b YDS, Sport, TR",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 12,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/110923701",
+      "fact": "Sport, TR, 40 ft (12 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_drunken_sarahenity",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: one 40 ft bolt line to an anchor shared with Huberts Revenge. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/110923701"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_drunken_sarahenity",
+    "column": "bolts",
+    "from": null,
+    "to": 3,
+    "why": "bolts is empty. MP protection: three bolts. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/110923701"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_drunken_sarahenity",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is empty. MP: shares an anchor with Huberts Revenge; Long for Rand's and Huberts Revenge's MP pages call that anchor chains. House spelling. Single publisher.",
+    "evidence": [
+     "https://www.mountainproject.com/route/110923701",
+     "https://www.mountainproject.com/route/111754087",
+     "https://www.mountainproject.com/route/108321474"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_drunken_sarahenity",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index. Brief AQ sections 2-3: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (read 2026-12-09). Replaced with the wa_godzilla object, copied field for field. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa: stored \"Dave Repnik, Jesse Cirillo\" matches MP; one source, not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Location: right of Huberts Revenge, a vertical bolt line right of the cave; MP advises staying out of the wet, dirty cave. Shares chains with Huberts Revenge and Long for Rand. Not a duplicate of any prefixed row. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_hand_of_doom": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111620418",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "length_m",
+    "value": 34,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111620418",
+      "fact": "Sport, 110 ft (33 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_hand_of_doom",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: one 110 ft line of 15 bolts to a chain anchor. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111620418"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_hand_of_doom",
+    "column": "bolts",
+    "from": null,
+    "to": 15,
+    "why": "bolts is empty. MP protection: 15 bolts, chain anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111620418"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_hand_of_doom",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is empty. MP protection: chain anchor. House spelling. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111620418"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_hand_of_doom",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index. Brief AQ sections 2-3: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (read 2026-12-09). Replaced with the wa_godzilla object, copied field for field. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored \"5.11-\", MP 5.11b. Not identical; a change needs two sources and no second source exists. Held, see disputed.",
+   "fa: stored \"Ryan Hoover, Michal R\" matches MP; not ledgered.",
+   "length_m: stored 34, MP 110 ft (33 m), within tolerance; stored value ledgered."
+  ],
+  "disputed": [
+   "grade: stored 5.11-; Mountain Project 5.11b. One source; held."
+  ],
+  "notes": "Location: 20 ft left of Finger My Slot, starting in a corner at the base of a low-angle ramp. NOT a duplicate of Finger My Slot (wa_walking_legend_wall_finger_my_slot): MP lists both, different FA parties (Hoover/R vs Cirillo/Repnik), grades (5.11b vs 5.11a) and lengths (33 vs 20 m). SAFETY (no stored prose to correct): MP recommends a 70 m rope to lower; with a 60 m you may need to swing to the Walking Legend anchors or move left to higher ground. An MP photo caption reports a hanger came off the 6th bolt (undated); check fixed gear. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_long_for_rand": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111754087",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10-",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111754087",
+      "fact": "5.10- YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_long_for_rand",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 50 ft gear line to chains (shared with Drunken Sarahenity and Huberts Revenge). One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111754087"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_long_for_rand",
+    "column": "length_m",
+    "from": null,
+    "to": 15,
+    "why": "length_m is empty. MP: Trad, 50 ft (15 m). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111754087"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_long_for_rand",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is empty. MP: chains shared with Drunken Sarahenity and Huberts Revenge. House spelling. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111754087"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_long_for_rand",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index. Brief AQ sections 2-3: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (read 2026-12-09). Replaced with the wa_godzilla object, copied field for field. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "gear: MP says the gear is \"not yet clear\" and to scope it first; nothing proposed.",
+   "fa: stored \"Stamati Anagnostou, Per Nesselquist\" matches MP; not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Location: middle of the cave feature, starting on the tip of a small boulder; bouldery moves right to an indentation, then straight up. SAFETY (no stored prose to correct): MP warns of a couple of runouts and unclear gear; scope it before leading. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_huberts_revenge": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108321474",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108321474",
+      "fact": "5.10a YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_huberts_revenge",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: 50 ft, three bolts to a right-trending crack, then to the chains on top. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108321474"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_huberts_revenge",
+    "column": "length_m",
+    "from": null,
+    "to": 15,
+    "why": "length_m is empty. MP: Trad, 50 ft (15 m). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108321474"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_huberts_revenge",
+    "column": "bolts",
+    "from": null,
+    "to": 3,
+    "why": "bolts is empty. MP protection: 3 bolts. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108321474"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_huberts_revenge",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is empty. MP: chains on top. House spelling. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108321474"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_huberts_revenge",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "small cams",
+     "#3 Camalot"
+    ],
+    "why": "gear is empty. MP protection: 3 bolts, small cams and a #3 Camalot. Single source (rack); #3 is in the Camalot line.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108321474"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_huberts_revenge",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index. Brief AQ sections 2-3: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (read 2026-12-09). Replaced with the wa_godzilla object, copied field for field. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa: stored \"Jesse Cirillo, Dave Repnik\" matches MP; not ledgered.",
+   "name: MP also spells it \"Huberts Revenge\" (no apostrophe); unchanged."
+  ],
+  "disputed": [],
+  "notes": "Location: right of Exponential Excavation; shares chains with Drunken Sarahenity and Long for Rand. Not a duplicate of any prefixed row. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ },
+ "wa_walking_legend": {
+  "area": "wa_walking_legend_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111127336",
+    "https://www.mountainproject.com/area/108405633/walking-legend-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111127336",
+      "fact": "5.10 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 3,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111127336",
+      "fact": "Sport, 230 ft (70 m), 3 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 70,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111127336",
+      "fact": "230 ft (70 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walking_legend",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "12 quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 12 draws. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/111127336"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walking_legend",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index. Brief AQ sections 2-3: at Walking Legend Wall (47.81721,-121.57599) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900203000 owned by WA STATE OF PARKS & REC (read 2026-12-09). Replaced with the wa_godzilla object, copied field for field. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57599,47.81721&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP gives 12 draws, not a bolt count. Not proposed.",
+   "fa: stored \"Jesse Cirillo and David Repnik\" matches MP; not ledgered.",
+   "anchor: not stated on the page; not proposed."
+  ],
+  "disputed": [],
+  "notes": "Location: 30 ft left of Exponential Excavation. Pitches per MP: P1 5.8+ 65 ft (shares its first bolt with Finger My Slot, traverses right to a sloping ledge), P2 5.10 60 ft, P3 5.10 115 ft (the pitch lengths sum to 240 ft vs the 230 ft type line; within tolerance). NOT a duplicate: Walking Legend is the only 3-pitch line here; Go Pat Go (5 pitches, trad, 60-100 ft to the right) is a separate route, and Finger My Slot only shares the first bolt. SAFETY (no stored prose to correct): MP records that a hanger pulled off at the P3 crux and was replaced on 26 Jul 2021; check fixed gear. Only Mountain Project describes this wall: the rakkup Index guide has no Lower Lump / Walking Legend Wall sector (its six areas and The Country sector list none of these routes), theCrag's Index pages mirror MP and do not count as a second source (brief AQ), and web searches found no blog or trip report with route facts. So every value here is single-source."
+ }
+}

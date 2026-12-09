@@ -328,7 +328,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         {crag && <p style={{ margin: '0 0 14px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>From where you park to the base of the crag, or on to this climb if it sits away from the main wall. Stop at the base: the climb itself is not part of it. Trace it on the map, or add a recording from your phone or watch.</p>}
 
         <div style={S.section}>{crag ? 'THE TRAIL' : 'THE TRACK'}</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
           {tabs.map((t) => (
             <button key={t} onClick={() => setTab(t)} aria-current={tab === t ? 'true' : undefined} style={{ ...S.pill, border: '1px solid ' + (tab === t ? C.blue : C.border), background: tab === t ? C.blueBg : C.card, color: tab === t ? C.blue : C.textSub }}>
               {tabLabel[t]}
@@ -458,7 +458,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         {error && <div role="alert" style={S.error}>{error}</div>}
         {/* WHY Submit is off, in words on the sheet: a tooltip on a disabled button is shown by no phone and read by no screen reader. */}
         {drawing && !submitting && (drawPts.length < MIN_RECORDED_PTS || drawPending) ? <div style={{ fontSize: 12.5, color: C.textMuted, marginBottom: 8, textAlign: 'right' }}>{drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail to submit it (you have ' + drawPts.length + ').') : 'Still following the trail for a leg.'}</div> : null}
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 12 }}>
           <button onClick={onClose} disabled={submitting} style={S.secondary}>Cancel</button>
           <button onClick={handleSubmit} disabled={submitting || (drawing && (drawPts.length < MIN_RECORDED_PTS || drawPending))} title={drawing && drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail') : drawing && drawPending ? 'Still following the trail for a leg' : undefined} style={{ ...S.primary, flex: 2, ...(submitting || (drawing && (drawPts.length < MIN_RECORDED_PTS || drawPending)) ? { background: C.border, color: C.textSub, cursor: 'default' } : {}) }}>
             {submitting ? 'Submitting…' : crag ? 'Submit trail' : 'Submit track'}
@@ -471,22 +471,22 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
 
 // Built at render, not at module scope: C comes from core (check:no-module-scope-core-reads).
 function sheetStyles() {
-  const field = { width: '100%', boxSizing: 'border-box', padding: '10px 11px', borderRadius: 9, border: '1px solid ' + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: 'inherit', outline: 'none' }
+  const field = { width: '100%', boxSizing: 'border-box', padding: '12px 11px', borderRadius: 9, border: '1px solid ' + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: 'inherit', outline: 'none' }
   const btn = { boxSizing: 'border-box', padding: 12, borderRadius: 11, fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }
   return {
     card: { background: C.surface, borderRadius: 18, width: '100%', maxWidth: 500, border: '1px solid ' + C.border, overflow: 'hidden', color: C.text },
-    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '14px 16px', borderBottom: '1px solid ' + C.border },
+    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '16px 16px', borderBottom: '1px solid ' + C.border },
     title: { fontSize: 16, fontWeight: 700, color: C.text },
     subtitle: { fontSize: 12, color: C.textMuted, marginTop: 2, overflowWrap: 'anywhere' },
     section: { fontSize: 12, color: C.textMuted, fontWeight: 700, letterSpacing: 0.3, marginBottom: 8 },
     help: { margin: '0 0 8px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.45 },
     pill: { padding: '7px 12px', borderRadius: 20, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
     field,
-    box: { background: C.card, border: '1px solid ' + C.border, borderRadius: 10, padding: '10px 12px', textAlign: 'left' },
+    box: { background: C.card, border: '1px solid ' + C.border, borderRadius: 12, padding: '12px 12px', textAlign: 'left' },
     drop: { padding: 24, border: '2px dashed ' + C.borderHi, borderRadius: 12, textAlign: 'center', background: C.card },
-    checkRow: { width: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', padding: '11px 12px', borderRadius: 11, cursor: 'pointer', boxSizing: 'border-box', fontFamily: 'inherit' },
+    checkRow: { width: '100%', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', padding: '11px 12px', borderRadius: 11, cursor: 'pointer', boxSizing: 'border-box', fontFamily: 'inherit' },
     checkBox: { flexShrink: 0, width: 18, height: 18, borderRadius: 5, color: C.onSolid, fontSize: 12, lineHeight: '16px', textAlign: 'center', fontWeight: 700 },
-    error: { background: C.redBg, border: '1px solid ' + C.red, borderRadius: 10, padding: '9px 12px', marginBottom: 10, fontSize: 13, color: C.text, lineHeight: 1.45 },
+    error: { background: C.redBg, border: '1px solid ' + C.red, borderRadius: 12, padding: '9px 12px', marginBottom: 10, fontSize: 13, color: C.text, lineHeight: 1.45 },
     successMark: { width: 44, height: 44, margin: '0 auto 12px', borderRadius: 22, background: C.greenBg, border: '1px solid ' + C.green, color: C.green, fontSize: 22, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' },
     primary: { ...btn, width: '100%', flex: 1, ...SOLID_FILL(C), color: C.onSolid, border: '1px solid rgba(0,0,0,0.22)' },
     secondary: { ...btn, flex: 1, background: C.card, color: C.text, border: '1px solid ' + C.border },

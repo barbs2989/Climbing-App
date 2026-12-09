@@ -63,7 +63,7 @@ function useAnswer(t, showToast) {
 export function LogTagRow({ tag: t, showToast, compact = false }) {
   const { who, busy, answer } = useAnswer(t, showToast);
   const what = (t.route_name || "a climb") + (t.route_grade ? " (" + t.route_grade + ")" : "");
-  const btn = { flex: 1, minHeight: compact ? 36 : 40, padding: compact ? "6px 8px" : "8px 10px", borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 };
+  const btn = { flex: 1, minHeight: compact ? 36 : 40, padding: compact ? "6px 8px" : "8px 10px", borderRadius: 12, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 };
   return (
     <div style={{ padding: compact ? "6px 0" : "9px 11px", background: compact ? "transparent" : C.card, border: compact ? "none" : "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6 }}>
       <div style={{ fontSize: compact ? 13 : 12.5, color: C.text, lineHeight: 1.4 }}>
@@ -85,7 +85,7 @@ export function LogTagAnswered({ tag: t, showToast }) {
   const was = t.verdict === "confirmed";
   const what = t.route_name || "a climb";
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", background: C.card, border: "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 12px", background: C.card, border: "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6 }}>
       <div style={{ flex: 1, minWidth: 0, fontSize: 12.5, color: C.textSub, lineHeight: 1.4 }}>
         <b style={{ color: C.text }}>{who}</b>{" · " + what + (t.date_climbed ? " · " + dayOf(t.date_climbed) : "")}
         <div style={{ color: was ? C.green : C.textMuted, fontWeight: 700, marginTop: 2 }}>{was ? "You were there" : "Not with you"}</div>

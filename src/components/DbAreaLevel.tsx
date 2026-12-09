@@ -28,11 +28,11 @@ export default function DbAreaLevel({parentId,value,placeholder,onPick,sel}: DbA
   const q: AreaQuery=useAreaChildren(parentId,{enabled:!!parentId});
   const kids=q.data||[];
   if(!parentId)return null;
-  if(q.isLoading)return <LoadingRows C={C} label="Loading areas…" style={{padding:"6px 2px"}}/>;
+  if(q.isLoading)return <LoadingRows C={C} label="Loading areas…" style={{padding:"8px 2px"}}/>;
   /* A failed children read must not read as "this area holds nothing" — the same sentence
      DbAreaTreeNode says one screen over. Silence is worse here than there: the climber would
      conclude they had reached a leaf and try to file a route against a container. */
-  if(q.isError)return <div style={{fontSize:12,color:C.amber,padding:"6px 2px",lineHeight:1.45}}>{"Couldn’t load what’s inside this area — this is not a claim it holds nothing. Try again in a moment."}</div>;
+  if(q.isError)return <div style={{fontSize:12,color:C.amber,padding:"8px 2px",lineHeight:1.45}}>{"Couldn’t load what’s inside this area — this is not a claim it holds nothing. Try again in a moment."}</div>;
   if(!kids.length)return null;
   return <div style={{position:"relative",marginBottom:7}}><select aria-label={placeholder} value={value||""} onChange={e=>{const v=e.target.value;onPick(v?(kids.find(k=>k.id===v)||null):null);}} style={sel}><option value="">{placeholder}</option>{kids.map(k=><option key={k.id} value={k.id}>{k.name+(k.route_count?(" · "+k.route_count+" climb"+(k.route_count===1?"":"s")):"")}</option>)}</select></div>;
 }

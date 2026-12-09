@@ -189,6 +189,64 @@ export async function durableFixture(log) {
   }
 
 
+  // FRIENDS' TWO SECTIONS NEED DATA NOTHING HAD EVER WRITTEN (2026-12-09). check:signed-in found both
+  // absent for these accounts, correctly: "FRIENDS' RECENT ACTIVITY" is a friend's logged climb and
+  // the mate had logged none; "PEOPLE YOU'VE CLIMBED WITH" is a past partner who is NOT a friend, and
+  // the owner's only partner is its friend. So:
+  //   * the mate logs one climb, shared with friends only;
+  //   * the owner's own log names a third climber as its partner. That climber is a profile and
+  //     nothing more (scripts/oneoff/create-ci-test-accounts.mjs makes it, once, locally): it never
+  //     signs in, so CI holds no secret for it, and it is found here by its username.
+  // Ensured on every run for the reason given above for discoverable: these accounts are permanent,
+  // so a property has to KEEP being true. Each write is the account's own, on its own sign-in, and
+  // happens only when the row is missing, so a normal run is three reads.
+  //   WHO ELSE CAN SEE THE MATE'S LOG: nobody but the owner. It is "friends", never "public", so it
+  // is on no route page; and it is dated in July, because 0368 tells a climber when somebody logs a
+  // route on THEIR objectives within the last 30 to 90 days, anonymously, and this is a real route.
+  // A test log dated today would ring real climbers' bells.
+  const FRIENDS_ROUTE_ID = "wa_mount_baker_north_ridge";
+  const PAST_PARTNER_USERNAME = "climbmatch-ci-partner";
+  let pastPartner = null;
+  {
+    const mine = await asUser(mateSession, `climb_logs?user_id=eq.${mateSession.user.id}&route_id=eq.${FRIENDS_ROUTE_ID}&stars=not.is.null&select=id,trip_report_visibility&limit=1`);
+    assertHealthy(mine, "reading the mate's logged climb");
+    if (!Array.isArray(mine.json)) throw new Error(`could not read the mate's logs (HTTP ${mine.status}): ${(mine.text || "").slice(0, 200)}`);
+    if (!mine.json.length) {
+      const made = await asUser(mateSession, "climb_logs", { method: "POST", body: JSON.stringify({
+        user_id: mateSession.user.id, route_id: FRIENDS_ROUTE_ID, date_climbed: "2026-07-05",
+        discipline: "alpine", tick_type: "Lead", stars: 4, party_size: 2, trip_report_visibility: "friends",
+      }) });
+      assertHealthy(made, "logging the mate's climb");
+      if (made.status >= 300 || !made.json?.[0]?.id) throw new Error(`the mate could not log a climb (HTTP ${made.status}): ${(made.text || "").slice(0, 200)}`);
+      log("  the durable mate logged one climb, shared with friends (the friends' activity section needs it)");
+    } else if (mine.json[0].trip_report_visibility !== "friends") {
+      const fix = await asUser(mateSession, `climb_logs?id=eq.${mine.json[0].id}`, { method: "PATCH", body: JSON.stringify({ trip_report_visibility: "friends" }) });
+      assertHealthy(fix, "sharing the mate's climb with friends");
+      if (fix.json?.[0]?.trip_report_visibility !== "friends") throw new Error(`the mate's climb is shared as ${JSON.stringify(mine.json[0].trip_report_visibility)} and could not be set to "friends" (HTTP ${fix.status})`);
+      log("  set the durable mate's climb to be shared with friends only");
+    }
+
+    const who = await asUser(session, `profiles?username=eq.${PAST_PARTNER_USERNAME}&select=id,username`);
+    assertHealthy(who, "finding the past-partner profile");
+    pastPartner = Array.isArray(who.json) && who.json.length === 1 ? who.json[0] : null;
+    if (!pastPartner) {
+      // Said, not thrown: every other screen of the walk is still worth checking, and the walk's own
+      // assertion on the section names this as the cause.
+      log(`  NO PAST-PARTNER PROFILE (@${PAST_PARTNER_USERNAME}) — run scripts/oneoff/create-ci-test-accounts.mjs once, locally. "PEOPLE YOU'VE CLIMBED WITH" cannot render without it.`);
+    } else {
+      const own = await asUser(session, `climb_logs?user_id=eq.${session.user.id}&route_id=eq.${FRIENDS_ROUTE_ID}&stars=not.is.null&select=id,partners&order=created_at.asc&limit=1`);
+      assertHealthy(own, "reading the owner's logged climb");
+      const row = Array.isArray(own.json) ? own.json[0] : null;
+      if (!row) throw new Error(`the durable owner has no logged climb on ${FRIENDS_ROUTE_ID} — re-run scripts/oneoff/seed-ci-test-fixture.mjs`);
+      if (!(row.partners || []).includes(pastPartner.id)) {
+        const tag = await asUser(session, `climb_logs?id=eq.${row.id}&select=id,partners`, { method: "PATCH", body: JSON.stringify({ partners: [...(row.partners || []), pastPartner.id] }) });
+        assertHealthy(tag, "naming the past partner on the owner's climb");
+        if (!(tag.json?.[0]?.partners || []).includes(pastPartner.id)) throw new Error(`the owner could not name a partner on its own climb (HTTP ${tag.status}): ${(tag.text || "").slice(0, 200)}`);
+        log("  the durable owner's climb now names a past partner who is not a friend");
+      }
+    }
+  }
+
   // A GROUP PER RUN, not one shared group — this is the isolation the durable-account design
   // was missing, and its absence produced non-deterministic reds on other people's PRs.
   //

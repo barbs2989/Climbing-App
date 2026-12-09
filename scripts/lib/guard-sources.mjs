@@ -377,6 +377,7 @@ export const MOVED = {
     "src/components/RoutePartnersTab.tsx",
     "src/components/RouteSafetyTab.tsx",
     "src/components/RouteOverviewTab.tsx",
+    "src/components/TypicalConditions.tsx", // moved out of RouteOverviewTab (expectEl) to the Conditions tab, 2026-12-02
     "src/components/RouteShareSheet.tsx",
     "src/components/RoutePhotoLightbox.tsx",
     "src/components/RoutePlanTab.tsx",
