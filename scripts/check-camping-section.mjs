@@ -292,8 +292,10 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   // There must be a way IN. A collapsed row with no labelled control is data behind no door,
   // and this app announces controls by their accessible name, so the label must name the site.
   const raw = render(route("alpine", { bivy: [LONG] }), "planner");
-  if (/aria-label="[^"]*camping detail for Prose camp[^"]*"/.test(raw)) ok("the collapsed row carries a labelled expand control naming the site");
-  else fail("no aria-labelled expand control names the site — the prose is unreachable and unannounced");
+  // Since 2026-12-02 the row has no aria-label: its accessible name is its own visible text (WCAG 2.5.3,
+  // axe label-content-name-mismatch), so the door is an aria-expanded control whose CONTENT names the site.
+  if (/aria-expanded="(?:true|false)"[^>]*>(?:(?!aria-expanded)[\s\S]){0,8000}?Prose camp/.test(raw)) ok("the site row is an expand control (aria-expanded) whose own text names the site");
+  else fail("no expand control (aria-expanded) whose own text names the site — the prose is unreachable and unannounced");
 }
 
 // ── 10. EVERY SITE SAYS WHERE IT IS: its elevation, its gain from the trailhead, and its
@@ -631,7 +633,7 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   else fail("NIGHT BY NIGHT did not render on the Planner");
   if (slice.split("Running water and flat tent sites").length === 2) ok("a planned camp's reason is printed once, not again on its open card");
   else { fail("the main camp's reason printed twice"); if (process.env.DBG) console.log(slice.slice(0, 3000)); }
-  if (slice.indexOf("Hide camping detail for High Basin") >= 0 || /aria-expanded="true"[^>]*High Basin/.test(render(route("alpine", { itinerary: itin, bivy: [valley, mid, high] }), "planner"))) ok("High Basin's card is the one rendered open");
+  if (/aria-expanded="true"[^>]*>(?:(?!aria-expanded)[\s\S]){0,8000}?High Basin/.test(render(route("alpine", { itinerary: itin, bivy: [valley, mid, high] }), "planner"))) ok("High Basin's card is the one rendered open");
   else fail("the open card is not the main camp");
 }
 
