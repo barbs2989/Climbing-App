@@ -58,7 +58,7 @@ export default function DayByDay<D extends DayByDayDay>({ days, di, pick, dayNam
   const date = function (d: DayByDayDay) { return new Date(d.date + "T12:00:00Z").toLocaleDateString(DLOCALE, { month: "short", day: "numeric", timeZone: "UTC" }); };
   return <div style={BOX}>
     <CardHead style={{ marginBottom: 8 }}>DAY BY DAY</CardHead>
-    <div ref={rowRef} data-day-table="1" style={{ display: "flex", gap: 8, overflowX: "auto", margin: "0 -14px", padding: "0 16px 8px", scrollSnapType: "x proximity" }}>
+    <div ref={rowRef} data-day-table="1" style={{ display: "flex", gap: 8, overflowX: "auto", margin: "0 -16px", padding: "0 16px 8px", scrollSnapType: "x proximity" }}>
     {days.map(function (d: D, i: number) {
       const on = i === di, w = nWarn(d), c = nCaution(d), s = d.sum;
       const flagWord = w + c === 0 ? "No flags" : [w ? w + " warning" + (w === 1 ? "" : "s") : null, c ? c + " caution" + (c === 1 ? "" : "s") : null].filter(Boolean).join(" · ");
