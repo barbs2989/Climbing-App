@@ -42095,3 +42095,58 @@ Next batch continues id-ascending from `wa_mushroom_tower_standard` (next in-sco
 SQL: `audits/sql/2026-12-09-batch-613.sql`
 
 SQL: `audits/sql/2026-12-09-batch-612.sql`
+
+## 2026-12-09 — Pass 9, Batch 614
+
+Eight routes id-ascending from `wa_mutchler_peak_scramble` through
+`wa_north_early_winter_spire_christianson_roskelley`: Mutchler Peak, Navaho Peak, Cathedral Peak
+(Pasayten), Bonanza Peak (Needle Peak traverse), and three on North Early Winters Spire.
+
+**No confirmed errors — no SQL this batch.**
+
+**Flagged, unresolved (1):** `wa_north_early_winter_spire_christianson_roskelley` — a nearly-bare
+row (grade 5.9, no FA, no approach/descent, elevation null) naming a route "Christianson-
+Roskelley" on North Early Winters Spire. A dedicated research pass found no trace of this route
+or either climber's name (Christianson/Christiansen, or John Roskelley) anywhere in Mountain
+Project, SummitPost, SuperTopo, or AAC results for this peak — the spire's actual documented 5.9
+lines are Northwest Corner (Boving-Pollack) and West Face (Beckey-Beckstead, 1965), and
+SummitPost credits the peak's 1950 FA to Grande/Schoening/Widrig, with no Roskelley connection.
+Could not find an authoritative source either confirming or debunking this as a real route, so
+left as stored per the "don't guess" rule — this looks like it may be a miscatalogued or
+fabricated entry and is worth a human look at whether it belongs on this peak at all, since a
+fix here would be a structural/identity call, not a field patch.
+
+**Noted, not SQL'd:** `wa_mutchler_peak`'s area `elevation_ft` (7150, matching its route's
+`high_point_ft`) is ~6 ft off Peakbagger's LiDAR figure of 7,144.49 ft — but that came from a
+single WebSearch snippet (WebFetch to peakbagger.com was blocked by this session's network
+allowlist, so the figure couldn't be cross-checked against the full page or a second
+independent source), and a 6 ft gap is within ordinary rounding/measurement noise for an
+unofficial summit with no USGS benchmark. Left as stored; not enough corroboration to justify a
+fix per the audit's "at least one authoritative source" bar, and one single-source snippet
+didn't clear it.
+
+**Clean (6):** `wa_mutchler_peak_scramble`'s own data agrees with itself (no FA/coordinates
+claimed, consistent with its own `corrections`/`data_quality` admitting no source coverage was
+found). `wa_navaho_peak_south_slopes` — 7,223 ft matches Wikipedia exactly. `wa_ne_ridge`
+(Cathedral Peak, Pasayten) — Mountain Project independently confirms the FA month/year (08/1973)
+and, like our DB, names no party; the stored "party not recorded" is accurate, not a gap in our
+own research. `wa_needle_peak_north_ridge` (Bonanza Peak traverse via Needle Peak/Dark
+Peak/Mary Green Glacier) — a real, documented line per a Cascade Climbers trip report and an AAC
+account, both describing the same Needle→Dark→Bonanza crest and Mary Green Glacier descent; AAC
+rates it V 5.8, matching our stored grade exactly. `wa_news_nw_corner` (North Early Winters
+Spire, Northwest Corner / Boving-Pollack) — FA party and September 25, 1976 date confirmed;
+sources split on "Pollack" vs. "Pollock," and our stored spelling matches Mountain Project's and
+OpenBeta/SuperTopo's common "Boving-Pollack" tag, so not flagged. `wa_nooksack_tower_
+beckey_route` (North Face) — the AAC's own 1947 report confirms both the FA party spelling
+("Fred Beckey and Clifford Schmidtke") and the July 5, 1946 date exactly. `wa_nooksack_tower_
+south_face` — a Cascade Classics trip report and a 2002 AAC account triangulate to the same
+Jens Klubberud / Ben Manfredi pairing; our stored "July 2001" is a reasonable rounding of the
+reported July 23-25, 2001 dates.
+
+WebFetch to mountainproject.com, summitpost.org, peakbagger.com and americanalpineclub.org
+remained blocked by this session's network allowlist throughout; WebSearch snippets were the
+only source available. No coordinates looked implausible (all six areas' lat/lng fall within
+their named ranges, cross-checked against each peak's parent region in the `areas` hierarchy).
+
+Next batch continues id-ascending from `wa_north_early_winter_spire_christianson_roskelley`
+(next in-scope id: `wa_north_early_winter_spire_twitch_of_the_death_nerve`).
