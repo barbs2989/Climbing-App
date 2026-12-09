@@ -42044,4 +42044,54 @@ session's network allowlist; WebSearch snippets were the only source available.
 Next batch continues id-ascending from `wa_mount_thomson_west_ridge` (next in-scope id:
 `wa_mount_triumph_northeast_ridge`).
 
+## 2026-12-09 — Pass 9, Batch 613
+
+Eight routes id-ascending from `wa_mount_tom_scramble` through `wa_mushroom_tower_standard`
+(Olympics and North Cascades peaks). Note: the live in-scope query actually surfaces four
+routes between `wa_mount_thomson_west_ridge` and `wa_mount_triumph_northeast_ridge` that
+batch 612's note didn't anticipate — `wa_mount_tom_scramble`, `wa_mount_torment_south_ridge`,
+`wa_mount_torment_torment_forbidden_traverse`, and `wa_mount_townsend_standard` — all four are
+peaks with an alpine/mountaineering discipline tag, so in scope; re-ran the scope query live
+rather than trusting the prior note and picked up from there.
+
+**Fixed (1):** `wa_mount_triumph`'s area `elevation_ft` (7260) disagreed with its own route's
+`high_point_ft` (7270, on `wa_mount_triumph_northeast_ridge`). SummitPost and Mountaineers.org
+independently agree on 7,270 ft; Skyward Mountaineering gives 7,257 ft, and Wikipedia's infobox
+gives only an ambiguous contour-based "7240+ ft" with no exact figure. The two agreeing,
+more-frequently-cited sources back the route's already-stored 7270, so corrected the area row
+to match (`audits/sql/2026-12-09-batch-613.sql`, pre-flighted clean with
+`check:sql --table areas`).
+
+**Flagged, unresolved (2):** (1) `wa_mount_triumph_northeast_ridge`'s `fa` ("Joan and Joe Firey,
+1965") is also repeated verbatim in `wa_mount_triumph`'s own area `blurb` — but a fresh
+WebSearch found no source crediting the Fireys with Triumph's Northeast Ridge, and the AAC's own
+account of Joe Firey's 1965 season has him on the first ascent of the Citadel in Alaska's
+Neacola Mountains that same June, the same year this catalog places him and Joan on Triumph.
+No WebSearch-visible primary source (AAJ, Beckey's *Cascade Alpine Guide* vol. 3, or an MP/
+SummitPost route history) named an alternate FA party, so left as stored rather than guess — a
+real fix here would need to touch both the route's `fa` and the area's `blurb`. (2)
+`wa_mount_townsend_standard`'s pre-existing `data_quality` gap (summit elevation reported
+6,243–6,290 ft across sources; stored `high_point_ft` 6282) reconfirmed unchanged: WTA gives
+6,260 ft for the south summit, other sources cluster near 6,280 ft, none give exactly 6,282 —
+still no single authoritative figure.
+
+**Clean (6):** `wa_mount_tom_scramble` (7076 ft and the 1914 Meany/Thomas Martin FA story both
+match Wikipedia; Hoh River approach distance plausible), `wa_mount_torment_south_ridge` and
+`wa_mount_torment_torment_forbidden_traverse` (high points 8120/8815 match the peaks' accepted
+elevations; gain figures plausible against their stated trailheads), `wa_mount_washington_
+olympic_winter_direct`, `wa_mount_wilder_scramble` (5939 ft matches Wikipedia exactly; the
+~52 mi round trip is a known, genuinely huge Elwha/Bailey Range approach), and
+`wa_mushroom_tower_standard` (8180 ft is close to SummitPost's 8183 ft figure for the north-end
+Kangaroo Ridge point Mountain Project describes as this tower; FA matches Mountain Project's
+Beckey-brothers-and-Varney-1942 account).
+
+WebFetch to mountainproject.com/summitpost.org/alpineinstitute.com again blocked by this
+session's network allowlist; WebSearch snippets were the only source available. No coordinates
+looked implausible (all seven areas' lat/lng fall within their named ranges).
+
+Next batch continues id-ascending from `wa_mushroom_tower_standard` (next in-scope id:
+`wa_mutchler_peak_scramble`).
+
+SQL: `audits/sql/2026-12-09-batch-613.sql`
+
 SQL: `audits/sql/2026-12-09-batch-612.sql`
