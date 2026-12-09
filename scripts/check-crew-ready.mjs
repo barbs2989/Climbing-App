@@ -223,6 +223,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
       ["a PASSED day everyone else picked does not wait on you", { ...full, members: three, dates: ["2026-07-10", D], dayAcks: { "2026-07-10": [7, 9] } }, null],
       ["a passed day AND a later one both picked by everyone else -> the later one waits on you", { ...full, members: three, dates: ["2026-07-10", D], dayAcks: { "2026-07-10": [7, 9], [D]: [7, 9] } }, D],
       ["two days ahead both picked by everyone else, listed LATER first -> the EARLIER one waits on you", { ...full, members: three, dates: [D2, D], dayAcks: { [D]: [7, 9], [D2]: [7, 9] } }, D],
+      ["the organiser's proposed day (c.date) wins over an EARLIER day that also waits on you", { ...full, members: three, date: D2, dates: [D, D2], dayAcks: { [D]: [7, 9], [D2]: [7, 9] } }, D2],
       ["a crew of just you has nothing waiting on you", { ...full, members: [{ climberId: 0, status: "confirmed" }], dayAcks: { [D]: [] } }, null],
     ];
     for (const [name, crew, want] of wc) {

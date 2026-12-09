@@ -268,7 +268,7 @@ self.addEventListener("push", (event) => {
     renotify: !!m.tag,
     icon: new URL("icon-192.png", self.registration.scope).href,
     badge: new URL("icon-192.png", self.registration.scope).href,
-    data: { url: typeof m.url === "string" ? m.url : "" },
+    data: { url: typeof m.url === "string" ? m.url : "", at: Date.now() },
   };
   event.waitUntil((async () => {
     if (!isWebKit && /^\?push=(dm|crewchat)&/.test(opts.data.url)) {
@@ -277,6 +277,14 @@ self.addEventListener("push", (event) => {
       const ours = wins.filter((w) => w.visibilityState === "visible" && w.url.startsWith(self.registration.scope));
       const answers = await Promise.all(ours.map((w) => askShowing(w, opts.data.url)));
       if (answers.some(Boolean)) return;
+    }
+    // ONE BUZZ A MINUTE PER CHAT (review 2026-12-09): a phone back in signal can be handed a backlog of pushes about one
+    // chat at once. Each replaces the last on screen (same tag); only the first in a minute buzzes, the rest update quietly.
+    if (opts.tag) {
+      const prev = await self.registration.getNotifications({ tag: opts.tag });
+      // `at` is when that notification last BUZZED, carried over by a quiet update, so a steady stream still buzzes once a minute.
+      const recent = prev.map((n) => n.data && n.data.at).find((t) => typeof t === "number" && Date.now() - t < 60000);
+      if (recent) { opts.renotify = false; opts.data.at = recent; }
     }
     await self.registration.showNotification(title, opts);
     if (m.ack && typeof m.ack.u === "string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/send-push$/.test(m.ack.u)) {

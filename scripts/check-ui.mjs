@@ -83,14 +83,16 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // and the measurement moves with the chrome. The bottom bar lost "Partners" (2026-12-02) and every
 // screen measured 9 fewer: Groups 210 against 200, Events 249 against 245. One trimmed word would have
 // failed a working screen again. A floor is only "something drew"; WHICH thing drew is the landmark's
-// job, so each empty-state floor now sits about a quarter under its measurement, and Groups (For you)
+// job, so each empty-state floor now sits about a quarter under its measurement, and Groups (Your groups)
 // proves its body by its own line instead of by length. Measured 2026-12-09: Groups 210, Your groups
 // 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352 (gone in the profile redesign).
 // Profile's Skills tab measured 218 HERE, on the guest walk (run 48367509405, 2026-12-09): the ~320 its
 // first floor was set from was the ZERO walk's signed-in account, a different screen, and that floor
 // (240) was never run before it merged because browser walks do not run on a PR.
+// 2026-12-02: the Groups strip is three views (For you and Your activity folded into Your groups), so
+// "Groups:Your groups" and "Groups:Your activity" are gone: Your groups is the landing capture, "Groups".
 const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
-  "Groups:Your groups": 170, "Groups:Your activity": 245, "Groups:Discover": 200, "Groups:Events": 185,
+  "Groups:Discover": 200, "Groups:Events": 185,
   "Crew:Friends": 170, "Profile:Skills": 160 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
@@ -153,8 +155,6 @@ const LANDMARKS = {
   //   The second line is the BODY for a climber in no group (this walk's guest since #4089). The first
   // is the header, which every Groups tab draws, so alone it proved the header and nothing under it.
   Groups: ["Communities with their own events and members.", "You haven’t joined a group yet. Discover groups ›"],
-  "Groups:Your groups": ["ALL YOUR GROUPS"],
-  "Groups:Your activity": ["EVENTS YOU’RE GOING TO", "YOUR POSTS"],
   "Groups:Discover": ["GROUPS TO JOIN"],
   "Groups:Events": ["UPCOMING IN YOUR GROUPS"],
   "Crew:Requests": ["What’s waiting on you, and what you’ve sent."],
@@ -850,20 +850,21 @@ try {
     }
   });
 
-  // THE GROUPS SCREEN'S OWN TABS (Menu → Groups: For you · Your groups · Your activity · Discover ·
-  // Events). The main walk captures the first; each of the others is captured here under the same
-  // min-length / FORBIDDEN / LANDMARKS / twin rules, so a tab that renders nothing, or silently
-  // renders a sibling, fails. For you is tapped last so the screen is left where a visit starts.
+  // THE GROUPS SCREEN'S OWN VIEWS (Menu → Groups: Your groups · Events · Discover; three since the
+  // 2026-12-02 redesign, when For you and Your activity were folded in). The main walk captures the
+  // first; each of the others is captured here under the same min-length / FORBIDDEN / LANDMARKS /
+  // twin rules, so a view that renders nothing, or silently renders a sibling, fails. Your groups is
+  // tapped last so the screen is left where a visit starts.
   if (!enteredAsGuest) await flow("groups-tabs-switch", async () => {
     if (!(await tap("Groups"))) throw new Error("the Menu's Groups tile is not present");
-    for (const sub of ["Your groups", "Your activity", "Discover", "Events"]) {
+    for (const sub of ["Events", "Discover"]) {
       if (!(await tap(sub))) throw new Error(`the Groups tab ${JSON.stringify(sub)} is not present`);
       await capture("Groups:" + sub);
     }
-    if (!(await tap("For you"))) throw new Error("the Groups tab \"For you\" is not present");
+    if (!(await tap("Your groups"))) throw new Error("the Groups tab \"Your groups\" is not present");
     const back = await settledText(page, { min: 30, timeout: 45000 });
     if (screens.Groups && back !== screens.Groups) {
-      throw new Error("returning to For you did not restore the Groups screen -- the tab strip navigates one way only");
+      throw new Error("returning to Your groups did not restore the Groups screen -- the tab strip navigates one way only");
     }
   });
 
