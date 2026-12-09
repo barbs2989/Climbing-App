@@ -177,7 +177,7 @@ room for side-panel ads later. The phone app keeps its own look.
     pick opens to its right, the inbox staying open; *Choose a conversation* fills the right until then.
   - **The Climbs tab shows its regions as a grid** of cards with their climb counts (the countries
     as buttons when there are two or more) instead of two dropdowns; **Groups** lists its group
-    cards three across, each under a cover band (App's `groupBand`: a colour chosen from the group's name, and its initial — groups have no cover photo), and *Your groups* on For you as the same banded tiles three across (owner 2026-11-04, after Meetup); the *Your groups* tab's rows stay two per row. Partner and crew cards are long, so they stay one per row.
+    cards three across, each under a cover band (App's `groupBand`: a colour chosen from the group's name, and its initial — groups have no cover photo), and the *Your groups* view's rows two per row (its banded tiles went with For you in the 2026-12-02 Groups redesign). Partner and crew cards are long, so they stay one per row.
   - **The Calendar is an agenda** (owner grilling, 2026-12-02): a read-only answer to "what am I doing, and
     when", from today on. `calendarAgenda()` in `lib/calendarAgenda.js` builds ONE list, read by the
     timeline, the month grid and the header badge: **settled crew days** (`agreedDate`, or a day the
