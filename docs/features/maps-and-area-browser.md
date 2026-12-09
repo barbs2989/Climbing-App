@@ -405,7 +405,9 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/offlineTiles.js` | `saveRouteMapOffline`, `removeRouteMapOffline`, `routeMapLines` |
 | `lib/SaveMapOffline.jsx` | `SaveMapOffline` (under the route map), `SavedRouteMaps` (Logbook › Saved › Offline, Manage areas) |
 | `lib/FireMap.jsx` | default export `FireMap`, `FireAlertSheet` |
-| `lib/fire.js` | `useActiveFires`, `useFirePerimeters`, `useFireWeather`, `useHeat`, `useSmokeWindow`, `smokeHours`, `smokeTileUrl`, `SMOKE_BANDS`, `useFireAlert`, `nwsPointPage`, `fireLevel` |
+| `lib/fire.js` | The React hooks: `useActiveFires`, `useFirePerimeters`, `useFireWeather`, `useHeat`, `useSmokeWindow`, `useFireAlert`, `useFiresNear`, `useFireWeatherAt`, `useObjectiveFireAlerts`; re-exports everything in the row below |
+| `supabase/functions/_shared/fireData.js` | The feed readers and the rules, no React (2026-12-09), so the app and the `send-push` fire-scan run one copy: `smokeHours`, `smokeTileUrl`, `SMOKE_BANDS`, `nwsPointPage`, `fireLevel`, `fireIsClose`, `topFireZone`, `fireAlertsFor`, `firePlaces` |
+| `supabase/functions/_shared/fireScan.js` | The objective fire PUSH: `runFireScan`, `firePushMessage` (0592) |
 | `src/components/GPXMap.tsx` | `GPXMap` — the route page map (extracted from core, PR13) |
 | `ClimbMatchCore.jsx` | `OverviewMap` (seed/overview map), lazy `DbAreaBrowser` import |
 | `src/components/GPXMap.tsx` | imports the kit (`loadLeaflet`, `applyBaseLayer`, `BaseLayerToggle`) for the route map |
