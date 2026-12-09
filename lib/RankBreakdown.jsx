@@ -83,13 +83,13 @@ export default function RankBreakdown({ target, onClose }) {
       </div>
       <div style={{ padding: "12px 16px 16px" }}>
         {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 6 }}>{HOW[board]}</div> : null}
-        {q.isError ? <div style={{ fontSize: 13, color: C.amber, padding: "14px 0" }}>Couldn’t load the climbs behind this number. Try again in a moment.</div>
-          : q.isPending ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "14px 0"}}/>
+        {q.isError ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number. Try again in a moment.</div>
+          : q.isPending ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
           : !items.length && !unscored.length && !privVal ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
             {items.map(line)}
-            {privVal > 0 ? <div style={{ display: "flex", gap: 10, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privVal + " more " + (board === "days" ? (privVal === 1 ? "day" : "days") : (privVal === 1 ? "climb" : "climbs")) + " they keep private — counted, but not shown to you." : "Climbs they keep private add the rest — counted, but not shown to you."}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privVal)}</div>}</div> : null}
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{fmt}</span></div>
+            {privVal > 0 ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privVal + " more " + (board === "days" ? (privVal === 1 ? "day" : "days") : (privVal === 1 ? "climb" : "climbs")) + " they keep private — counted, but not shown to you." : "Climbs they keep private add the rest — counted, but not shown to you."}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privVal)}</div>}</div> : null}
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{fmt}</span></div>
             {unscored.length ? <div style={{ marginTop: 16 }}><div style={{ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.4, textTransform: "uppercase" }}>Not counted here</div><div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 3 }}>No partner confirmed these and no GPS track backs them, so they score nothing on Send points. They still count on the other boards.</div>{unscored.map((r) => line({ key: "u" + r.log_id, r, val: null, hidden: false }))}</div> : null}
           </div>}
       </div>
