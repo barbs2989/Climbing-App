@@ -296,6 +296,34 @@ for (const d of [...CRAG, "alpine"]) {
   }
 }
 
+/* ── A SPORT OR TRAD ROUTE ON A PEAK shows its RACK and nothing else ───────────────────────────
+   Owner's note, 2026-12-02: "For sport and trad routes, remove gear and essentials section. Just keep
+   rack. Also rack is generic for every route." At a crag that already held (the block above). But
+   catOf() reads a trad line that climbs a PEAK as alpine, so its Plan tab mounted the alpine GEAR
+   group: the stock alpine rack on every such route, the GEAR & ESSENTIALS packing list, and a
+   "No gear or rack listed" note in a section of its own, apart from the card it was about.
+   Asserted both ways: the trad route loses the stock rack and the packing list and keeps a prompt
+   INSIDE the rack card; what its own record names still prints; and a true alpine route keeps the
+   GEAR group (so the trad assertions are not passing on a page that renders no gear at all). */
+{
+  const peak = { ...bare("trad", "5.9")._dbArea, areaType: "peak" };
+  const tradPeak = { ...bare("trad", "5.9"), id: "probe_trad_peak", _dbArea: peak };
+  const none = text(render(tradPeak, "planner"));
+  const alp = text(render({ ...bare("alpine", "5.8"), mountainId: "probe_peak" }, "planner"));
+  if (!/GEAR & ESSENTIALS/.test(alp) || !/Standard rack for this discipline/.test(alp)) fail("ANCHOR LOST: an alpine route's Plan tab no longer renders the GEAR group with its stock rack — the trad-on-a-peak assertions checked nothing");
+  else if (!/No rack recorded for this route/.test(alp)) fail("rack: an alpine route showing the stock rack no longer says, in the RACK card, that it is not this route's own");
+  else if (/No gear or rack listed/.test(alp) || /No gear or rack listed/.test(none)) fail("rack: the missing-rack note is back as a section of its own, apart from the RACK card");
+  else if (!/RACK/.test(none)) fail("rack: a trad route on a peak renders no RACK card on its Plan tab");
+  else if (/GEAR & ESSENTIALS|Standard rack for this discipline|Light rack|No ropework notes yet/.test(none)) fail("rack: a trad route on a peak still prints the stock alpine rack, the packing list or an empty ropework prompt");
+  else if (!/No rack listed yet/.test(none) || !/Add the rack/.test(none)) fail("rack: a trad route on a peak with no rack shows no add-the-rack prompt in its RACK card");
+  else ok("rack: a trad route on a peak shows RACK alone, with the add-the-rack prompt inside the card and no stock kit");
+  const own = text(render({ ...tradPeak, detailedRack: "Doubles from #0.4 to #3. Ice axe for the approach gully.", whatToBring: ["ZZOWNESSENTIALZZ approach shoes"] }, "planner"));
+  if (!own.includes("Doubles from #0.4 to #3")) fail("rack: a trad route on a peak loses its own stated rack");
+  else if (/No rack listed yet|No rack recorded for this route/.test(own)) fail("rack: a trad route on a peak with a rack of its own is still told it has none");
+  else if (!own.includes("ZZOWNESSENTIALZZ") || !/Ice axe for the approach gully/.test(own)) fail("rack: what a trad route's own record names beyond the rack reaches no screen once GEAR & ESSENTIALS is gone");
+  else ok("rack: a trad route on a peak prints its own rack, and what its record names beyond the rack, with no stock list");
+}
+
 /* ── GEAR BETA reaches the rack card on every roped discipline ─────────────────────────────────
    What a climber BROUGHT (a logged ascent's `gearBeta`) renders as "Rack beta" at the foot of the
    rack card, and nowhere else: #2363 took it out of CLIMBER BETA so one fact was not two boxes.

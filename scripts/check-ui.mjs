@@ -74,11 +74,16 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // 2026-10-24: the Groups header's line under the title went from 100 characters to 45 (every header
 // was cut to one short line), so every Groups tab measures 55 fewer and the floor moved down by the
 // same 55: Events' empty state now measures 255. The landmarks below still prove each tab's body.
-// 2026-12-02: the Groups strip went from five views to three (For you and Your activity folded into
-// Your groups), so the landing view lost those two labels, ~25 characters: a guest with no group
-// measured 222. Groups' own floor moved down by that much; Events and Discover still clear 245.
-const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 215,
-  "Groups:Discover": 245, "Groups:Events": 245 };
+// 2026-12-03: the walk's climber is a GUEST with nothing since the seeded examples were removed
+// (#4089), so several screens are now their complete EMPTY state, and the old floors failed working
+// screens: Groups measured 219 ("You haven’t joined a group yet. Discover groups ›"), Your groups 244,
+// Friends 236 ("No friends yet…"), Profile's Activity tab 361 (a logbook of zeros). Each floor below
+// sits under the measured empty state; a landmark still proves which screen it is.
+// 2026-12-02: the Groups strip is three views (For you and Your activity folded into Your groups), so
+// "Groups:Your groups" and "Groups:Your activity" are gone: Your groups is the landing capture, "Groups".
+const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 200,
+  "Groups:Discover": 245, "Groups:Events": 245,
+  "Crew:Friends": 200, "Profile:Activity": 300 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -109,7 +114,10 @@ const LANDMARKS = {
   // latest year with a climb in it (YearInClimbing.tsx recapYear), which in January is last year.
   // It lives on the Profile screen's ACTIVITY tab (Profile · Activity · Review), walked by the
   // profile-tabs-switch flow below; the default Profile view no longer carries it.
-  "Profile:Activity": [/^Your \d{4} Year in Climbing$/],
+  //   2026-12-03: the banner needs a logged climb, and since #4089 this walk's guest has none, so it
+  // is no longer on this screen and the landmark is the tab's own first heading. NOTHING walks the
+  // banner now: check:signed-in's account has a climb and is where it should be asserted.
+  "Profile:Activity": ["YOUR LOGBOOK"],
   // The Crew sub-views, unreachable to this check until #740/#755 named their buttons.
   //
   // "PEOPLE YOU'VE CLIMBED WITH" is the surface #713 revived: it used to map over
@@ -119,7 +127,12 @@ const LANDMARKS = {
   // different question from whether the section reaches a screen. Uppercase and with a
   // curly apostrophe because innerText returns the CSS-transformed text, not the source
   // string.
-  "Crew:Friends": ["PEOPLE YOU’VE CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY"],
+  //   2026-12-03: both sections need friends and logged climbs, and since #4089 this walk's guest has
+  // neither, so the screen is its empty state and the landmark is its own line under the title.
+  // "PEOPLE YOU'VE CLIMBED WITH" and "FRIENDS' RECENT ACTIVITY" are therefore rendered by NO walk
+  // again, which is the hole #713 closed; check:signed-in's account has a friend and a climb and is
+  // where they should be asserted.
+  "Crew:Friends": ["Your climbing partners — tap a name to view."],
   // Descriptive lines rather than counts: "CREW INVITES (1)" moves with the seed data and
   // would rot into a false failure the first time somebody adds an invite.
   // The Groups screen (Menu → Groups). Its header line renders on every tab, so it proves only
@@ -447,7 +460,7 @@ try {
   await page.waitForTimeout(2500);
 
   log("main tabs:");
-  for (const tab of ["Home", "Climbs", "Partners", "Crews", "Logbook", "Ranks", "Profile", "Groups"]) {
+  for (const tab of ["Home", "Climbs", "Crews", "Find", "Logbook", "Ranks", "Profile", "Groups"]) {
     if (!(await tap(tab))) { fail(tab, "tab is not reachable"); continue; }
     await capture(tab);
   }
@@ -712,9 +725,9 @@ try {
   const PAGED_OVER = 40;
 
   await flow("partners-count-self-consistent", async () => {
-    await tap("Partners");
+    await tap("Find");
     const found = await countOf(FOUND);
-    if (found == null) throw new Error("no 'N climbers found' count on the Partners tab");
+    if (found == null) throw new Error("no 'N climbers found' count on Crews › Find");
     const m = (await page.innerText("body")).match(/Showing\s+([\d,]+)\s+of\s+([\d,]+)/);
     // The app renders that footer only when the match list exceeds PAGED_OVER
     // ("filtered.length>40"), so its absence on a short list is correct, not a bug.
@@ -732,7 +745,7 @@ try {
   });
 
   await flow("partners-mode-switch", async () => {
-    await tap("Partners");
+    await tap("Find");
     const before = await page.innerText("body");
     if (!(await tap("Join a crew"))) throw new Error("the 'Join a crew' mode button is not present");
     const after = await page.innerText("body");
