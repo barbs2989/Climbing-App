@@ -79,6 +79,7 @@
       "elevation",
       "elevation_ft",
       "id",
+      "is_grouping",
       "lat",
       "lng",
       "name",
@@ -702,6 +703,12 @@
       "dismissed_ids",
       "prefs",
       "seen_ids",
+      "updated_at",
+      "user_id"
+    ],
+    "objective_target_days": [
+      "route_id",
+      "target_day",
       "updated_at",
       "user_id"
     ],
