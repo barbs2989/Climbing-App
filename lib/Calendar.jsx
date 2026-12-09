@@ -22,7 +22,7 @@ import EmptyState from "../src/components/EmptyState.tsx";
 import { downloadIcs } from "./ics.js";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const fD = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "long", month: "short", day: "numeric" }); } catch (e) { return d; } };
+const fD = (d) => { try { return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"}); } catch (e) { return d; } };
 const fShort = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }); } catch (e) { return d; } };
 const fT = (t) => { if (!t) return ""; const s = String(t); if (s.indexOf(":") < 0) return s; const p = s.split(":"); let H = +p[0]; if (isNaN(H)) return s; const ap = H >= 12 ? "PM" : "AM"; H = H % 12 || 12; return H + ":" + (p[1] || "00") + " " + ap; };
 const rel = (d) => { const n = daysUntil(d); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"; };
@@ -93,7 +93,7 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
     </div>;
   };
 
-  return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
+  return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>
     <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 10, zIndex: 2 }}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
     <div style={{ maxWidth: 560, margin: "0 auto", padding: "14px 16px 40px", color: C.text }}>
       {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}
