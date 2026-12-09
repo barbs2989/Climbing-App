@@ -593,6 +593,9 @@ for (const d of [...CRAG, "alpine"]) {
      trailhead waypoint (tripProfilePertinent), so their bare page does not draw it. */
   const PLAN = (raps, profile) => ["GETTING THERE", "ACCESS & REGULATIONS", "ROUTE TRACK", "WAYPOINTS", "APPROACH", "CLIMBING ROUTE", "ROUTE BREAKDOWN", "DESCENT", ...(raps ? ["RAPPELS"] : []), "GEAR", ...(profile ? ["TRIP PROFILE"] : []), "FULL TRIP TIME", "TRIP PLAN", "CAMPING & BIVY"];
   const MTN_OV = ["ROUTE DESCRIPTION", "BETA", "TOPO"];
+  /* ALPINE (owner grilling, 2026-12-09): THE OUTING, then THE CLIMB with TOPO right under it, then the description and BETA.
+     The bare mountaineering and scrambling routes here are graded 5.9, which catOf() files as alpine, so they read this order too. */
+  const ALP_OV = ["THE OUTING", "THE CLIMB", "TOPO", "ROUTE DESCRIPTION", "BETA"];
   const MTN_SAFE = ["KNOWN HAZARDS", "SEASONAL HAZARDS", "FLOAT PLAN"];
   const WANT = {
     trad: { overview: CRAG_OV("ROUTE DESCRIPTION", ["ROUTE BREAKDOWN", "DESCENT", "RAPPELS"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
@@ -600,11 +603,11 @@ for (const d of [...CRAG, "alpine"]) {
     toprope: { overview: CRAG_OV("ROUTE DESCRIPTION", []), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
     bouldering: { overview: CRAG_OV("PROBLEM DESCRIPTION", []), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
     aid: { overview: CRAG_OV("ROUTE DESCRIPTION", ["DESCENT", "SEASON"]), safety: ["KNOWN HAZARDS"] },
-    alpine: { overview: MTN_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
-    mountaineering: { overview: MTN_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
+    alpine: { overview: ALP_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
+    mountaineering: { overview: ALP_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
     ice: { overview: MTN_OV, planner: PLAN(true), safety: MTN_SAFE, forecast: ["SEASON"] },
     mixed: { overview: MTN_OV, planner: PLAN(true), safety: MTN_SAFE, forecast: ["SEASON"] },
-    scrambling: { overview: MTN_OV, planner: PLAN(false, true), safety: MTN_SAFE, forecast: ["SEASON"] },
+    scrambling: { overview: ALP_OV, planner: PLAN(false, true), safety: MTN_SAFE, forecast: ["SEASON"] },
   };
   let bad = 0;
   for (const [d, tabs] of Object.entries(WANT)) {
@@ -621,9 +624,9 @@ for (const d of [...CRAG, "alpine"]) {
   // The filled page uses the same order: a filled description still sits where the empty one does.
   {
     const filled = { ...bare("alpine", "5.6"), overview: "Climb the ridge.", beta: ["A long write-up of the climbing, ".repeat(10)] };
-    const miss = inOrder(heads(render(filled, "overview")), MTN_OV);
+    const miss = inOrder(heads(render(filled, "overview")), ALP_OV);
     if (miss.length) fail(`filled alpine overview: ${miss.join(", ")} missing or out of order`);
-    else ok("a filled alpine route draws ROUTE DESCRIPTION, BETA, TOPO in the same order");
+    else ok("a filled alpine route draws THE OUTING, THE CLIMB, TOPO, ROUTE DESCRIPTION, BETA in the same order");
   }
 }
 
