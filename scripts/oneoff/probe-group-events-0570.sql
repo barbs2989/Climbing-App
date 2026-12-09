@@ -1,10 +1,11 @@
--- PROBE for 0570 (group events at a place; a public group's events readable by any signed-in climber).
+-- PROBE for 0570 + 0591 (group events at a place; a public group's events reach outsiders through ONE read).
 -- Run: npx supabase db query --linked -f scripts/oneoff/probe-group-events-0570.sql
 -- It ENDS IN AN ERROR ON PURPOSE: the DO block raises its findings as the error message, so the whole
 -- transaction -- the test events, the RSVP, the area_id -- is rolled back and nothing persists. It reads as
 -- a signed-in climber who is NOT a member of the group, and the message should read:
---   PROBE pub_event_visible=1 pub_rsvps_visible=0 in_area_listed=1 priv_events_visible=0
---   (the event of a public group is readable; who is going is NOT; the place lists it; a private group's stays hidden)
+--   PROBE pub_event_visible=0 pub_rsvps_visible=0 in_area_listed=1 priv_events_visible=0
+--   (since 0591 the events TABLE is members-only again, so no host or meeting spot leaks; who is going is
+--   hidden; the place's read lists the event; a private group's stays hidden)
 do $$
 declare
   g uuid; owner uuid; outsider uuid; ev uuid; aid text; pg uuid; pev uuid;

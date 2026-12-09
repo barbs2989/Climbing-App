@@ -23,7 +23,7 @@ export default function GroupEventsHere({areaId,uid,onOpen}: GroupEventsHereProp
   if(!uid)return null;
   if(q.isError)return <div role="status" style={{fontSize:12.5,color:C.textMuted,lineHeight:1.45,padding:"8px 0"}}>{"Couldn’t load group events here just now."}</div>;
   const today=new Date();const todayISO=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
-  const rows=((q.data||[]) as GroupEventHere[]).filter(function(r){return r&&r.event_date>=todayISO;});
+  const rows=((q.data||[]) as GroupEventHere[]).filter(function(r){return r&&r.event_date>=todayISO;}).slice(0,5);
   if(!rows.length)return null;
   return <div style={{marginTop:10}}>
     <div style={{fontSize:12,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:6}}>{"Upcoming group events here"}</div>

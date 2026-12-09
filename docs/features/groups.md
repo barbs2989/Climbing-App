@@ -14,11 +14,14 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
   *Rain likely*, *Showers possible* or *Looks dry*, with the highest chance of rain over that date's daylight hours in the
   place's own time zone, read from the crag forecast the route page uses. A failed read says it could not load; it is
   never read as dry. No temperature is shown. Editing an event, or a series' later events, keeps or changes its place.
-- **A public group's events can be found by anyone signed in** (0570; owner 2026-12-02, Meetup's rule). The
-  `group_events` read policy adds *a public group's events read by any signed-in climber*; a private group's events stay
-  members-and-invitees only. **Who is going is not opened**: RSVPs are read through `can_read_group_event`, still members
-  or invitees, and RSVPing still needs a member. `upcoming_group_events_in_area(aid)` (security invoker) lists the
-  events still ahead at an area or anywhere under it, public groups only, soonest first; `GroupEventsHere` draws them
+- **A public group's events can be found by anyone signed in** (0570, 0591; owner 2026-12-02, Meetup's rule), through
+  ONE read: `upcoming_group_events_in_area(aid)`, a security definer that answers a signed-in caller only and returns the
+  title, date, time, place and group name, never the host, the meeting spot or the description, and leaves out a group
+  that banned the caller. The `group_events` table stays members-and-invitees (0230): 0570 had opened whole rows of
+  public groups' events, which handed outsiders the host's id although 0318 keeps every roster for members, and let a
+  climber with a pending join request load events they could not RSVP to; 0591 closed it. **Who is going is never
+  shown** to an outsider, and RSVPing still needs a member. The read lists the events still ahead at an area or anywhere
+  under it, public groups only, soonest first; `GroupEventsHere` draws them
   as *Upcoming group events here* on a crag or area page's partners card (`PartnersHereCard`) and in Partners › Find
   when you search by a place (`PartnerSearch`), and draws nothing when there are none. A tap (`openGroupEvent` in App)
   opens the event for a member, and the group's page with *Join … to RSVP and see who's going* for anyone else.
