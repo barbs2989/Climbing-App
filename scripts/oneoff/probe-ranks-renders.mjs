@@ -200,21 +200,40 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   /0 pts/.test(h.slice(notAt)) ? fail("a Not counted here row prints 0 pts like a scored line") : ok("Not counted here rows print no points value");
   totalAt > 0 && notAt > totalAt ? ok("the unbacked list sits below the Total, outside the sum") : fail("the unbacked list is inside the sum");
 }
-// 10. 0597: a route logged openly AND privately. The open log keeps its own points; the private log (its own key, never
-//     the open one's) adds nothing here, so no private line appears and the lines add up to the row. A private log on a
-//     date an open log already counts has no day_key, so Days does not list that date twice. (0596's "sharing a key"
-//     version linked private logs to open ones; the owner chose never to link them.)
+// 10. 0599: the sheet is sent only the logs the viewer may read; what private climbs add is the board's number
+//     (totalNum, from the row) minus the visible lines. Points show it as a value, the count boards as "N more ...", and a
+//     sheet whose lines already make the number shows no private line.
 {
-  const L = (id, name, hidden, sp, key, extra) => ({ log_id: id, hidden, route_id: hidden ? null : "r" + id, route_name: hidden ? null : name, grade: hidden ? null : "5.10a", area_name: hidden ? null : "Probe Crag", date_climbed: hidden ? null : "2026-11-20", tick_type: hidden ? null : "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: key, day_key: id, peak_key: null, route_dup: false, ...extra });
-  const rowsM = [L("m1", "Mixed Arete", false, 43, "r1", { day_key: "2026-11-20" }), L("m2", null, true, 0, "K1", { route_dup: true, day_key: null }), L("m3", "Open Slab", false, 36.35, "r3", { day_key: "2026-11-20" })];
-  const seedM = [[["rank_breakdown", "u2", null, ""], rowsM]];
-  const sheet = (board, total) => text(renderSheet({ userId: "u2", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total, fmt: total }, seedM));
-  const pts = sheet("points", "79 pts");
-  /Mixed Arete/.test(pts) && /Open Slab/.test(pts) && !/keep private/.test(pts) ? ok("the mixed route's open log keeps its points; the private log adds nothing, so no private line") : fail("the mixed route is not counted once on its open line");
-  const days = sheet("days", "1 days out");
-  !/keep private/.test(days) ? ok("a private log on a date an open log already counts does not add a day") : fail("Days lists the shared date twice (a private day line)");
-  const sends = sheet("sendsYr", "2 sends");
-  !/keep private/.test(sends) ? ok("Sends 1yr skips the private log of a route its open log already counts") : fail("Sends 1yr counts the mixed route twice");
+  const L = (id, name, sp, extra) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-2" + id.slice(-1), tick_type: "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-2" + id.slice(-1), peak_key: null, ...extra });
+  const rowsV = [L("v1", "Open Arete", 43), L("v2", "Open Slab", 36.35)];
+  const seedV = [[["rank_breakdown", "u3", null, ""], rowsV]];
+  const sheet = (board, totalNum, fmt) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: String(totalNum), fmt, totalNum }, seedV));
+  const pts = sheet("points", 107, "107 pts");
+  /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) ? ok("Send points: the private line is the board minus the visible lines, to a tenth, so the column adds up (107 - 79.35 = 27.65, shown 27.7)") : fail("Send points' private line is not the board minus the visible lines");
+  const days = sheet("days", 5, "5 days out");
+  /3 more days they keep private/.test(days) ? ok("Days: 3 more days they keep private (5 on the board, 2 visible)") : fail("Days' private line is not the board minus the visible days");
+  const stale = text(renderSheet({ userId: "u3", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "107", fmt: "107 pts", totalNum: 107, boardFresh: false }, seedV));
+  !/keep private/.test(stale) ? ok("while the board is being re-read, no private line is drawn from a number that may be stale") : fail("a private line was drawn from a board still being re-read");
+  const mine = text(renderSheet({ userId: "u3", areaId: null, version: "", board: "days", disc: "all", name: "You", isMe: true, label: "days", total: "5", fmt: "5 days out", totalNum: 5 }, seedV));
+  /3 more days you keep private/.test(mine) && !/they keep private/.test(mine) ? ok("on your own sheet the line says you, not they") : fail("your own sheet speaks of they");
+  // Onsight on All: the board rounds rock and bouldering apart (10.6 -> 11, 10.6 -> 11 = 22); so must the sheet, or a
+  // climber with nothing private gets a phantom 1-point private line
+  const osRows = [L("o1", "Rock Onsight", 0, { onsight_pts: 10.6, disc: "sport" }), L("o2", "Boulder Flash", 0, { onsight_pts: 10.6, disc: "bouldering", raw_disc: "bouldering" })];
+  const os = text(renderSheet({ userId: "u4", areaId: null, version: "", board: "onsight", disc: "all", name: "Mia", isMe: false, label: "onsight", total: "22", fmt: "22 pts", totalNum: 22 }, [[["rank_breakdown", "u4", null, ""], osRows]]));
+  !/keep private/.test(os) ? ok("Onsight on All rounds rock and bouldering apart, as the board does: no phantom private point") : fail("Onsight on All shows a private line the board's rounding made");
+  // When the private line is held back, the gap is still SAID -- never an empty account, never a silent column.
+  const held = (extra, rows) => text(renderSheet({ userId: "u5", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "107", fmt: "107 pts", totalNum: 107, ...extra }, [[["rank_breakdown", "u5", null, ""], rows]]));
+  const allPrivate = held({ boardFresh: false, boardChecking: true }, []);
+  /Checking what private climbs add/.test(allPrivate) && !/No logged climb counts/.test(allPrivate) ? ok("while the board is re-read, an all-private climber's sheet says it is checking, not that nothing counts") : fail("a held-back private line reads as an empty account");
+  const failed = held({ boardFresh: false, boardError: true }, rowsV);
+  /Couldn’t check what private climbs add/.test(failed) ? ok("a failed board re-read says it couldn't check what private climbs add") : fail("a failed re-read leaves the gap between the lines and the Total unexplained");
+  const gone = held({ boardFresh: false, gone: true }, rowsV);
+  /No longer on this board/.test(gone) ? ok("a climber who left the board is said to have left") : fail("a climber who left the board shows a stale Total with no word");
+  // Float sums: 0.01 + 2.05 + 1.44 is exactly 3.5 in Postgres (rounds to 4) but 3.4999999999999996 as JS floats (rounds to 3).
+  const fl93 = text(renderSheet({ userId: "u6", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "4", fmt: "4 pts", totalNum: 4 }, [[["rank_breakdown", "u6", null, ""], [L("f1", "A", 0.01), L("f2", "B", 2.05), L("f3", "C", 1.44)].map((r) => ({ ...r, route_key: r.log_id }))]]));
+  !/keep private/.test(fl93) ? ok("lines summing to exactly 3.5 round to the board's 4 (JS floats say 3.4999...): no phantom private point") : fail("float error made a phantom private point");
+  const exact = sheet("points", 79, "79 pts");
+  !/keep private/.test(exact) ? ok("a sheet whose visible lines already make the number has no private line") : fail("a private line shows when nothing is private");
 }
 
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");

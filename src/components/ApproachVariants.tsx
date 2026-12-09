@@ -104,14 +104,14 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
     const why=v.primary!==true&&marked&&vars.length>1?String(v.whyThisWay||"").trim():"";
     const badge=v.primary===true&&marked&&vars.length>1;/* the primary card, not the first one: with a way in picked, the picked card leads and must not inherit MOST USED */
     return <div key={i} data-approach-card={main?"main":"other"} style={{background:C.card,border:"1px solid "+(badge?C.greenDim:C.border),borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
-      {seasonFull?<div data-approach-window="1" style={{fontSize:12.5,fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"6px 10px",lineHeight:1.5,marginBottom:9,overflowWrap:"anywhere"}}>{seasonFull}</div>:null}
+      {seasonFull?<div data-approach-window="1" style={{fontSize:12.5,fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"8px 12px",lineHeight:1.5,marginBottom:9,overflowWrap:"anywhere"}}>{seasonFull}</div>:null}
       {badge?<div style={{fontSize:9.5,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginBottom:2}}>Most used</div>:null}
       {vars.length?<div style={{fontSize:13.5,fontWeight:800,color:C.text,wordBreak:"break-word",marginBottom:6}}>{v.name||("Approach "+(i+1))}</div>:null}
       {why?<div data-approach-why="1" style={{...noteBox(C.blue,C.surface),marginBottom:8}}>
         <div style={{fontSize:9.5,fontWeight:800,color:C.blue,textTransform:"uppercase",letterSpacing:0.5,marginBottom:2}}>Why go this way</div>
         <div style={{fontSize:12.5,color:C.text,lineHeight:1.55}}>{why}</div>
       </div>:null}
-      {facts.length||crossing?<div style={{display:"flex",flexWrap:"wrap",gap:10,alignItems:"center",marginBottom:7}}>{facts.map((f,fi)=><span key={fi} style={{fontSize:11.5,color:C.textSub}}>{f}</span>)}{crossing?<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11,fontWeight:700,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:20,padding:"1px 8px"}}><ActionIcon name="alert" size={11} color={C.amber}/>Stream crossing</span>:null}</div>:null}
+      {facts.length||crossing?<div style={{display:"flex",flexWrap:"wrap",gap:12,alignItems:"center",marginBottom:7}}>{facts.map((f,fi)=><span key={fi} style={{fontSize:11.5,color:C.textSub}}>{f}</span>)}{crossing?<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11,fontWeight:700,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:20,padding:"1px 8px"}}><ActionIcon name="alert" size={11} color={C.amber}/>Stream crossing</span>:null}</div>:null}
       {v.notes?renderProse(v.notes,{fontSize:12.5,color:C.textSub,lineHeight:1.6}):null}
       {/* The full account renders IN FULL, never behind a "read more": check:field-renders proves
           this column reaches a screen by server-rendering the page, and a collapsed paragraph is
@@ -120,11 +120,11 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
         {v.notes?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:4}}><div style={{fontSize:9.5,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.5}}>Full description</div>{onEditProse?<EditIconButton onClick={onEditProse} title="Edit the full approach description"/>:null}</div>:null}
         {renderProse(prose,{fontSize:13,color:C.textSub,lineHeight:1.7})}
       </div>:null}
-      {v.baseFinding?<div style={{marginTop:7,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:8,padding:"8px 10px"}}>
+      {v.baseFinding?<div style={{marginTop:7,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:8,padding:"8px 12px"}}>
         <div style={{fontSize:9.5,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginBottom:3}}>Finding the base of the climbing</div>
         <div style={{fontSize:12.5,color:C.text,lineHeight:1.55}}>{v.baseFinding}</div>
       </div>:null}
-      {haz.length?<div style={{marginTop:7,display:"flex",flexDirection:"column",gap:4}}>{haz.map((h,hi)=><div key={hi} style={{display:"flex",gap:6,alignItems:"flex-start",background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:8,padding:"4px 8px"}}><span style={{flexShrink:0,marginTop:1}}><ActionIcon name="alert" size={12} color={C.amber}/></span><span style={{fontSize:11.5,color:C.text,lineHeight:1.45}}>{h}</span></div>)}</div>:null}
+      {haz.length?<div style={{marginTop:7,display:"flex",flexDirection:"column",gap:4}}>{haz.map((h,hi)=><div key={hi} style={{display:"flex",gap:8,alignItems:"flex-start",background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:8,padding:"4px 8px"}}><span style={{flexShrink:0,marginTop:1}}><ActionIcon name="alert" size={12} color={C.amber}/></span><span style={{fontSize:11.5,color:C.text,lineHeight:1.45}}>{h}</span></div>)}</div>:null}
     </div>;
   };
   const editFn=vars.length?onEdit:onEditProse;

@@ -522,7 +522,7 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
   // `daysAgo` is when the fire was discovered (default yesterday). An ALERT needs a CURRENT fire (fireIsCurrent):
   // discovered in the last FIRE_ALERT_FRESH_DAYS, or still reporting containment under 100%.
   const fire = (id, originMi, acres, contained, daysAgo = 1) => ({ id, name: id, originMi, acres, contained, discovered: now - daysAgo * 24 * H });
-  const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn });
+  const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn, eventKey: "KSEW.FW." + (kind === "warning" ? "W" : "A") + ".00" + (40 + startsIn) });
   const kinds = r => F.fireAlertsFor([{ place, ...r }], now).map(a => a.kind).sort().join(",");
   const acases = [
     [{ fires: [fire("near", 3, null, null)], zones: [] }, "fire", "an uncontained new fire 3 mi off"],
@@ -536,15 +536,32 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
     [{ fires: [], zones: [zone("warning", 10, 20)] }, "", "a Red Flag Warning issued for later"],
     [{ fires: [], zones: [zone("watch", -1, 6)] }, "", "a Fire Weather Watch in effect"],
     [{ fires: null, zones: null }, "", "two reads that did not answer"],
-    [{ fires: [fire("near", 3, null, null)], zones: [zone("warning", -1, 6), zone("warning", -2, 3)] }, "fire,rfw", "a close fire AND two warnings: one alert each kind"],
+    [{ fires: [fire("near", 3, null, null)], zones: [zone("warning", -1, 6), zone("warning", -2, 3)] }, "fire,rfw,rfw", "a close fire AND two DIFFERENT warnings (two events): one alert each"],
   ];
   let bad = 0;
   for (const [r, want, what] of acases) { const got = kinds(r); if (got !== want) { bad++; fail(`${DATA}: fireAlertsFor — ${what}: alerts "${got}", expected "${want}"`); } }
   if (!bad) ok(`${DATA}: fireAlertsFor decides ${acases.length} concrete cases as the rule says`);
+  // One alert per EVENT across all of a climber's places (review 2026-12-09: a warning over twelve peaks was twelve pushes),
+  // named for the nearest objective and counting the rest; an id that survives an update; an ended warning is over.
+  const placeB = { key: "47.9,-121.4", lat: 47.9, lng: -121.4, routes: [{ id: "r2", name: "B Route" }, { id: "r3", name: "C Route" }] };
+  const w = zone("warning", -1, 6);
+  const both = F.fireAlertsFor([{ place, fires: [], zones: [w] }, { place: placeB, fires: [], zones: [{ ...w, url: "other-url" }] }], now);
+  if (both.length !== 1 || both[0].place.routes.length !== 3) fail(`${DATA}: one warning over two places made ${both.length} alert(s) naming ${both[0] && both[0].place.routes.length} route(s) — expected ONE alert counting all 3 objectives`);
+  else ok(`${DATA}: one warning over several places is ONE alert, counting every objective it covers`);
+  const fNear = fire("F9", 2, null, null), fFar = { ...fire("F9", 4, null, null) };
+  const nearFirst = F.fireAlertsFor([{ place: placeB, fires: [fFar], zones: [] }, { place, fires: [fNear], zones: [] }], now);
+  if (nearFirst.length !== 1 || nearFirst[0].place.routes[0].id !== "r1" || nearFirst[0].fire.originMi !== 2) fail(`${DATA}: one fire near two places is not ONE alert named for the NEAREST objective (${JSON.stringify(nearFirst.map(a => [a.place.routes[0].id, a.fire.originMi]))})`);
+  else ok(`${DATA}: one fire near several places is ONE alert, named for the nearest objective at its distance`);
+  const upd = F.fireAlertsFor([{ place, fires: [], zones: [{ ...w, starts: new Date(now + 20 * H).toISOString(), ends: new Date(now + 30 * H).toISOString(), url: "updated" }] }], now + 22 * H);
+  if (!upd.length || upd[0].id !== both[0].id) fail(`${DATA}: an update to the same warning (new URL, onset the next day) changed its id ${both[0] && both[0].id} -> ${upd[0] && upd[0].id} — the phone would buzz again`);
+  else ok(`${DATA}: a warning keeps its id through an update that crosses midnight (VTEC event, not onset)`);
+  const ended = F.fireAlertsFor([{ place, fires: [], zones: [zone("warning", -8, -1)] }], now);
+  if (ended.length) fail(`${DATA}: a warning whose end has passed still alerts`);
+  else ok(`${DATA}: a warning past its end makes no alert`);
   // Places: objectives on one spot share ONE pair of requests, and the count is capped.
   const objs = [{ id: "a", name: "A", lat: 47.501, lng: -121.001 }, { id: "b", name: "B", lat: 47.502, lng: -121.002 }, { id: "c", name: "C", lat: 46.8, lng: -121.7 }, { id: "x", name: "no coordinate" }];
   const ps = F.firePlaces(objs);
-  if (ps.length !== 2 || ps[0].routes.length !== 2) fail(`${DATA}: firePlaces grouped ${objs.length} objectives into ${ps.length} places (${ps.map(p => p.routes.length).join("/")}), expected 2 places with 2 + 1 routes`);
+  if (ps.length !== 2 || !ps.some(p => p.routes.length === 2)) fail(`${DATA}: firePlaces grouped ${objs.length} objectives into ${ps.length} places (${ps.map(p => p.routes.length).join("/")}), expected 2 places with 2 + 1 routes`);
   else ok(`${DATA}: firePlaces groups objectives on one spot into one place, and skips one with no coordinate`);
   const many = Array.from({ length: 40 }, (_, i) => ({ id: "m" + i, name: "M", lat: 40 + i * 0.2, lng: -110 }));
   if (F.firePlaces(many).length !== F.FIRE_ALERT_PLACES) fail(`${DATA}: firePlaces is not capped at FIRE_ALERT_PLACES (${F.FIRE_ALERT_PLACES})`);
@@ -577,7 +594,7 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
   ];
   const reads = [], sent = [];
   const fetchFires = async (lat) => { reads.push("fires@" + lat); if (lat < 45) throw new Error("feed down"); return { fires: [{ id: "F1", name: "Pine Fire", originMi: 3, acres: null, contained: null, discovered: now - H }] }; };
-  const fetchWx = async (lat) => { reads.push("wx@" + lat); return { zones: lat < 45 ? [] : [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "u" }] }; };
+  const fetchWx = async (lat) => { reads.push("wx@" + lat); return { zones: lat < 45 ? [] : [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "u", eventKey: "KSEW.FW.W.0042" }] }; };
   const send = async (u, id, m) => { sent.push({ u, id, m }); return true; };
   const r = await S.runFireScan({ targets, fetchFires, fetchWx, send, now });
   const peakReads = reads.filter(x => x.startsWith("fires@47.5")).length;
@@ -593,7 +610,7 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
   if (sent.some(s => /\b\d{1,2}:\d{2}\b|until |from (Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(s.m.body))) fail(`${SCAN}: a push states a TIME — the server does not know the climber's time zone or date setting`);
   else ok(`${SCAN}: no push states a time the server cannot localise`);
   // The rfw id must not follow the product URL (re-issued several times a day): a new URL, the same alert.
-  const z2 = await S.runFireScan({ targets: targets.slice(0, 1), fetchFires: async () => ({ fires: [] }), fetchWx: async () => ({ zones: [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "another-url" }] }), send: async (u, id) => { sent.push({ u, id, m: {} }); return true; }, now });
+  const z2 = await S.runFireScan({ targets: targets.slice(0, 1), fetchFires: async () => ({ fires: [] }), fetchWx: async () => ({ zones: [{ kind: "warning", label: "Red Flag Warning", starts: new Date(now - H).toISOString(), ends: new Date(now + 6 * H).toISOString(), url: "another-url", starts: new Date(now + 20 * H).toISOString(), ends: new Date(now + 30 * H).toISOString(), eventKey: "KSEW.FW.W.0042" }] }), send: async (u, id) => { sent.push({ u, id, m: {} }); return true; }, now: now + 22 * H });
   const rfwIds = new Set(sent.filter(s => s.u === "u1" && s.id.startsWith("rfw")).map(s => s.id));
   if (z2.sent !== 1 || rfwIds.size !== 1) fail(`${SCAN}: a re-issued warning (new URL) made a NEW alert id — it would buzz the phone again on every update`);
   else ok(`${SCAN}: a re-issued warning keeps its alert id, so it is pushed once`);
@@ -622,6 +639,94 @@ console.log("\n--- the PHONE push runs the bell's own rule, reads each place onc
   else ok("push_fire_scan signs kind 'fire-scan', and send-push checks that kind");
   if (!/push_enqueue\(p_user, 'objectives'/.test(mig)) fail(`${MIG}: push_fire_alert does not go through push_enqueue under the objectives switch`);
   else ok(`${MIG}: each alert goes through push_enqueue under the Objectives switch`);
+}
+
+console.log("\n--- a warning's event key: the same warning through every update, a NEW one each year ---");
+// The real mapping (fireZone, via fetchFireWeatherAt) fed the live layer's field names through a stand-in fetch. VTEC event
+// numbers restart at 0001 every January, so the key carries the year; 0000 is no number (review 2026-12-09).
+{
+  const D = await import(pathToFileURL(path.join(ROOT, "supabase/functions/_shared/fireData.js")).href);
+  const feat = (event, issuance, url) => ({ type: "Feature", geometry: null, properties: { prod_type: "Red Flag Warning", sig: "W", phenom: "FW", wfo: "KLOX", event, onset: issuance, issuance, ends: "2027-01-03T00:00:00-08:00", url } });
+  const realFetch = globalThis.fetch;
+  const keysFor = async (features) => { globalThis.fetch = async () => new Response(JSON.stringify({ type: "FeatureCollection", features })); try { return (await D.fetchFireWeatherAt(34, -118)).zones.map(z => z.eventKey); } finally { globalThis.fetch = realFetch; } };
+  const [upd1, upd2] = await keysFor([feat("0001", "2026-08-10T09:00:00-07:00", "a"), feat("0001", "2026-08-11T02:11:00-07:00", "b")]);
+  const [y26, y27] = await keysFor([feat("0001", "2026-08-10T09:00:00-07:00", "a"), feat("0001", "2027-01-02T09:00:00-08:00", "c")]);
+  const [z0] = await keysFor([feat("0000", "2026-08-10T09:00:00-07:00", "only-url")]);
+  if (!upd1 || upd1 !== upd2) fail(`${CORE}: one warning updated after midnight (new URL, new onset) got two event keys: ${upd1} / ${upd2}`);
+  else ok(`${CORE}: a warning keeps its event key through an update that crosses midnight`);
+  if (y26 === y27) fail(`${CORE}: warning #0001 of 2027 has the key of #0001 of 2026 (${y26}) — dismissed or "sent" a year early`);
+  else ok(`${CORE}: next year's warning #0001 is a different event from this year's`);
+  if (z0 !== "only-url") fail(`${CORE}: an event number of 0000 became a shared key (${z0}) instead of the product's URL`);
+  else ok(`${CORE}: an event number of 0000 is treated as none (the URL is the key)`);
+}
+
+console.log("\n--- randomized: the alert rule's invariants hold on 500 seeded scenarios, bell and phone alike ---");
+// 2026-12-09 (owner: "you keep finding bugs ... review test and audit again"). Each review had found what the fixtures above
+// could not, so this checks the RULES rather than cases: random climbers, objectives in shared and separate places, fires
+// of every size, age, containment and distance, warnings and watches at every time, and failed reads. A fixed seed keeps a
+// run reproducible; scripts/oneoff can raise N. Inputs follow the catalog: a route has ONE coordinate and a climber saves
+// it at most once (objectives' primary key), so neither invariant can be broken by data production cannot hold.
+{
+  const D = await import(pathToFileURL(path.join(ROOT, "supabase/functions/_shared/fireData.js")).href);
+  const S = await import(pathToFileURL(path.join(ROOT, "supabase/functions/_shared/fireScan.js")).href);
+  let seed = 20261209; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const H = 3600e3, DAY = 24 * H, now = Date.parse("2026-08-10T18:00:00Z");
+  const key = (lat, lng) => Math.round(lat * 100) / 100 + "," + Math.round(lng * 100) / 100;
+  const qualifies = f => D.fireMatters(f) && D.fireIsClose(f) && D.fireIsCurrent(f, now);
+  const zoneQualifies = z => z.kind === "warning" && D.zoneInEffect(z, now) && !(z.ends && Date.parse(z.ends) <= now);
+  const broken = {};
+  const bad = (k, m) => { (broken[k] ||= []).push(m); };
+  const N = 500;
+  for (let n = 0; n < N; n++) {
+    // Up to 24 places and 40 routes, so a climber is often past the 15-place cap (the review that found the bell and the
+    // phone keeping DIFFERENT 15 places had no case past 15).
+    const big = rnd() < 0.35;
+    const cells = Array.from({ length: big ? 30 : 1 + Math.floor(rnd() * 6) }, () => ({ lat: 40 + Math.floor(rnd() * 300) / 100, lng: -120 + Math.floor(rnd() * 300) / 100 }));
+    const routes = Array.from({ length: big ? 60 : 12 }, (_, i) => { const c = pick(cells); return { id: "r" + i, name: "R" + i, lat: c.lat + 0.001 * Math.floor(rnd() * 3), lng: c.lng }; });
+    const climbers = Array.from({ length: 1 + Math.floor(rnd() * 3) }, (_, u) => ({ u: "u" + u, objs: routes.filter(() => rnd() < (big ? 0.7 : 0.4)) })).filter(c => c.objs.length);
+    const feed = {};
+    for (const c of cells) {
+      feed[key(c.lat, c.lng)] = {
+        fires: rnd() < 0.15 ? null : ["F1", "F2", "F3", "F4"].filter(() => rnd() < 0.5).map(id => ({ id, name: id, originMi: Math.floor(rnd() * 400) / 10,
+          acres: pick([null, 0.3, 50, 800, 5000, 100000]), contained: pick([null, null, 0, 20, 100]), discovered: pick([now - DAY, now - 10 * DAY, now - 30 * DAY, now - 200 * DAY, null]) })),
+        zones: rnd() < 0.15 ? null : ["KSEW.FW.W.0001", "KSEW.FW.W.0002", "KSEW.FW.A.0003"].filter(() => rnd() < 0.5).map(ek => ({ kind: ek.includes(".W.") ? "warning" : "watch", label: "x", eventKey: ek,
+          url: "u" + Math.floor(rnd() * 9), starts: pick([new Date(now + pick([-5, -1, 2, 10]) * H).toISOString(), null]), ends: pick([new Date(now + pick([-1, 3, 12]) * H).toISOString(), null]) })),
+      };
+    }
+    const pushIds = {}, pushMsgs = {};
+    await S.runFireScan({
+      // the phone reads rows in date-saved order, and a page boundary can deliver one row twice
+      targets: climbers.flatMap(c => { const rows = c.objs.map(o => ({ user_id: c.u, route_id: o.id, route_name: o.name, lat: o.lat, lng: o.lng })); if (rows.length && rnd() < 0.2) rows.push(rows[0]); return rows; }),
+      fetchFires: async (lat, lng) => { const f = feed[key(lat, lng)]; if (!f || f.fires === null) throw new Error("down"); return { fires: f.fires }; },
+      fetchWx: async (lat, lng) => { const f = feed[key(lat, lng)]; if (!f || f.zones === null) throw new Error("down"); return { zones: f.zones }; },
+      send: async (u, id, m) => { (pushIds[u] ||= []).push(id); (pushMsgs[u] ||= {})[id] = m; return true; }, now,
+    });
+    for (const c of climbers) {
+      // the bell gets the objectives in whatever order the database returns them
+      const shuffled = c.objs.map(o => [rnd(), o]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+      const places = D.firePlaces(shuffled), results = places.map(p => ({ place: p, ...feed[p.key] }));
+      const alerts = D.fireAlertsFor(results, now), ids = alerts.map(a => a.id), mine = new Set(c.objs.map(o => o.id));
+      if (new Set(ids).size !== ids.length) bad("one alert per event", ids.join(","));
+      for (const a of alerts) {
+        if (a.kind === "fire" && !qualifies(a.fire)) bad("every fire alert is listed, red and current", a.id);
+        if (a.kind === "rfw" && !zoneQualifies(a.zone)) bad("every warning alert is a warning in effect and not ended", a.id);
+        const rids = a.place.routes.map(r => r.id);
+        if (new Set(rids).size !== rids.length || rids.some(id => !mine.has(id))) bad("an alert's routes are the climber's own, once each", a.id + " " + rids);
+        if (a.kind === "fire") { const ds = results.filter(r => r.fires).flatMap(r => r.fires.filter(f => f.id === a.fire.id && qualifies(f)).map(f => f.originMi)); if (a.fire.originMi !== Math.min(...ds)) bad("a fire is named at its nearest objective", a.id); }
+      }
+      for (const r of results) for (const f of (r.fires || []).filter(qualifies)) if (!alerts.some(x => x.id === "fire_" + f.id && r.place.routes.every(rt => x.place.routes.some(y => y.id === rt.id)))) bad("every qualifying fire is alerted, with every objective it touches", f.id);
+      const sig = as => as.map(a => a.id + ":" + a.place.routes.map(r => r.id).sort().join("+")).sort().join("|");
+      if (sig(D.fireAlertsFor([...results].reverse(), now)) !== sig(alerts)) bad("the order of the places does not change the alerts", sig(alerts));
+      if ((pushIds[c.u] || []).slice().sort().join(",") !== ids.slice().sort().join(",")) bad("the bell and the phone send the same alert ids", c.u);
+      // ...and the same WORDS: the phone's message is the one the bell's alert would make (same objective named,
+      // same "and N more", same link). A route read twice across pages, or a different place order, changes it.
+      for (const a of alerts) { const m = (pushMsgs[c.u] || {})[a.id]; if (m && JSON.stringify(m) !== JSON.stringify(S.firePushMessage(a))) bad("the phone says what the bell's alert says", a.id + ": " + m.body + " VS " + S.firePushMessage(a).body); }
+    }
+  }
+  const ks = Object.keys(broken);
+  for (const k of ks) fail(`${CORE}: randomized — "${k}" broke ${broken[k].length}x in ${N} scenarios (e.g. ${String(broken[k][0]).slice(0, 120)})`);
+  if (!ks.length) ok(`${CORE}: 7 invariants of the alert rule hold on ${N} seeded random scenarios, the bell and the phone sending the same ids`);
 }
 
 console.log("");

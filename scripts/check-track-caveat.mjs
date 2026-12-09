@@ -384,121 +384,74 @@ else ok("predicate: a two-point waypoint join yields to the waypoint-line caveat
 //    BOTH DIRECTIONS, because a rule that only forbids the old wording is satisfied by deleting
 //    the section -- and one demanding "trip reports" alone would be false on a seed route, which
 //    really does carry a recorded line.
+//
+//    SINCE 2026-12-02 (owner: one tab per question, each field once) the section holds RECORDED
+//    TRACKS ONLY, headed "Recorded tracks": a recording answers "how do I do it", so it stays on
+//    Plan, and the trip reports and logged climbs are the list on the Conditions tab. The heading
+//    is now TRUE only while the list really drops every report that carries no recording -- so the
+//    rule is held from both sides: a report with no track must NOT render under it, and a real
+//    recorded line MUST (or the section has been deleted, which also satisfies the first half).
 {
   const REPORTS = [{ user: "Maya Chen", date: "2026-07-12", text: "Snow to the notch.", avatar: "" }];
-  // A DB route: no `activity` key and no `communityTracks`, reports arriving as a prop.
-  const dbBody = text(render(route({ gpxPts: REAL, waypoints: WPS }), "planner", REPORTS));
-  // ANCHOR ON A MARKER, NEVER ON THE HEADING. The heading is the thing under test, so anchoring
-  // there makes every edit to it report ANCHOR LOST -- and "the anchor moved, re-point the guard"
-  // and "you changed the heading, change it back" want opposite repairs. This used to anchor on the
-  // caption under the heading; the owner had that caption removed (2026-11-14), so the section's
-  // wrapper now carries data-section="tracks", which no copy edit touches.
+  const TRACKED = route({ gpxPts: REAL, waypoints: WPS, communityTracks: [{ who: "Sam Rope", date: "2026-07-20", gpxPts: REAL, report: "Up the glacier." }] });
+  // ANCHOR ON A MARKER, NEVER ON THE HEADING (the heading is the thing under test).
   const MARK = 'data-section="tracks"';
-  const dbHtml = render(route({ gpxPts: REAL, waypoints: WPS }), "planner", REPORTS);
-  const mi = dbHtml.indexOf(MARK);
-  // The heading is the first text node inside the marked wrapper -- exactly the heading, not a
-  // guess at how many characters it spans (the rows below it say "Trip report" too).
-  const headSeg = mi < 0 ? "" : text(((dbHtml.slice(mi).match(/>([^<]*[^<\s][^<]*)</) || [])[1]) || "");
-  const ci = mi < 0 ? -1 : dbBody.indexOf(headSeg.trim());
+  const headOf = (html) => { const mi = html.indexOf(MARK); return mi < 0 ? null : text(((html.slice(mi).match(/>([^<]*[^<\s][^<]*)</) || [])[1]) || "").trim(); };
+  const segOf = (html) => { const mi = html.indexOf(MARK); return mi < 0 ? "" : text(html.slice(mi, mi + 6000)); };
 
-  if (mi < 0 || ci < 0) fail("ANCHOR LOST: the tracks section's data-section=\"tracks\" marker could not be found - section 5 proved nothing");
+  // A DB route: reports arrive as a prop, and none carries a recording.
+  const dbHtml = render(route({ gpxPts: REAL, waypoints: WPS }), "planner", REPORTS);
+  const head = headOf(dbHtml);
+  if (head == null) fail("ANCHOR LOST: the tracks section's data-section=\"tracks\" marker could not be found - section 5 proved nothing");
   else {
     ok("the tracks section renders on the planner tab");
+    if (head !== "Recorded tracks") fail(`the section is headed "${head}", not "Recorded tracks"`);
+    else ok("the section is headed Recorded tracks");
+    if (segOf(dbHtml).includes(REPORTS[0].user)) fail("a trip report with no recorded track renders under \"Recorded tracks\" - the heading claims a recording it does not have");
+    else ok("a trip report with no recording is not listed under Recorded tracks (it is on the Conditions tab)");
+    if (!/No recorded tracks yet/.test(segOf(dbHtml))) fail("with reports but no recording, the section does not say it has no recorded tracks");
+    else ok("with no recording, the section says so");
+  }
+  // Non-vacuity: a real recorded line DOES render under the heading.
+  const trHtml = render(TRACKED, "planner", REPORTS);
+  if (!segOf(trHtml).includes("Sam Rope")) fail("a real recorded track did not render under Recorded tracks - the assertions above would be vacuous");
+  else ok("a real recorded track renders under Recorded tracks");
+  // ...and the trip reports themselves are not lost: they are on the Conditions tab.
+  if (!text(render(route({ gpxPts: REAL, waypoints: WPS }), "forecast", REPORTS)).includes(REPORTS[0].user)) fail("the trip report renders on neither Plan nor Conditions - it reaches no screen");
+  else ok("the trip report renders on the Conditions tab");
 
-    if (/Recent recorded tracks/.test(headSeg))
-      fail('the heading reads "Recent recorded tracks" over rows that say "no recorded track" - on a DB route the list can hold nothing else');
-    else ok("the heading does not assert that every row is a recorded track");
-
-    // It must still name TRACKS: a seed route carries a real one, and a heading that dropped the
-    // word would hide it.
-    if (!/tracks/i.test(headSeg)) fail("the heading no longer names tracks at all - a seed route really does carry a recorded line");
-    else ok("the heading still names tracks");
-
-    if (!/trip reports/i.test(headSeg)) fail("the heading does not name trip reports, which is what the list actually holds on a DB route");
-    else ok("the heading names trip reports too");
-
-    // Non-vacuity: the rows must really be there, or every assertion above is about an empty box.
-    // Anchored on the REPORTER, not on row copy: the row used to read "Trip report - no recorded
-    // track." and that line was cut when the section became one list of reports and tracks (2026-11-18).
-    if (!dbBody.slice(ci, ci + 900).includes(REPORTS[0].user)) fail("no trip-report row rendered - section 5's heading assertions would be vacuous");
-    else ok("a trip report really does render under that heading");
+  // A SPORT OR AID LINE: the same section, the same heading, and its logged climbs on Conditions.
+  const LOGS = [{ user: "Maya Chen", date: "2026-07-12", tickType: "Redpoint", stars: 3, text: "Crux is the third bolt.", avatar: "" }];
+  for (const [d, g] of [["sport", "5.10a"], ["aid", "C2"]]) {
+    const html = render(route({ discipline: d, grade: g, pitches: d === "aid" ? 6 : 1 }), "planner", LOGS);
+    const h = headOf(html);
+    if (h == null) fail(`ANCHOR LOST: the tracks section did not render on a ${d} route`);
+    else if (h !== "Recorded tracks") fail(`a ${d} route's section is headed "${h}", not "Recorded tracks"`);
+    else if (segOf(html).includes("Maya Chen")) fail(`a ${d} route's logged climb with no recording renders under Recorded tracks`);
+    else ok(`a ${d} route's section is Recorded tracks, without its logged climbs`);
   }
 
-  // THE HELP FAQ NAMES THIS SECTION, so the two drift. It answered "Can I see other people's
-  // recorded GPX tracks?" with "Yes." and pointed at the section by its old name -- a flat promise
-  // that production cannot keep, since communityTracks is seed-only. The heading is DERIVED from
-  // RouteDetail's source rather than restated here: a restated vocabulary is how this codebase got
-  // four grade parsers, and a rename should have to update the FAQ rather than this guard.
+  // THE HELP FAQ NAMES THIS SECTION, so the two drift. The heading is DERIVED from the source.
   {
-    const rdSrc = readAppFile(path.join(ROOT, "RouteDetail.jsx")); // stitched: the tracks section moved to RouteReportsTab (PR60)
+    const rdSrc = readAppFile(path.join(ROOT, "RouteDetail.jsx"));
     const capAt = rdSrc.indexOf(MARK);
     const slMatch = capAt < 0 ? null : rdSrc.slice(capAt, capAt + 400).match(/<SL>([^<]{4,60})<\/SL>/);
     const heading = slMatch ? slMatch[1] : null;
-    const core = readCoreSource();
-    const faqAt = core.indexOf("recorded GPX tracks?");
-
+    const help = fs.readFileSync(path.join(ROOT, "lib", "Help.jsx"), "utf8");
+    const faqAt = help.indexOf("recorded GPX tracks?");
     if (!heading) fail("ANCHOR LOST: could not read the tracks section's heading out of RouteDetail.jsx");
     else if (faqAt < 0) fail("ANCHOR LOST: the Help FAQ entry about recorded tracks could not be found");
     else {
-      const faq = core.slice(faqAt, faqAt + 700);
+      const faq = help.slice(faqAt, faqAt + 900);
       ok("the Help FAQ entry about recorded tracks was located");
-      if (/^["\u201d,\s]*Yes\./.test(faq.slice("recorded GPX tracks?".length)))
+      if (/^["”,\s]*Yes\./.test(faq.slice("recorded GPX tracks?".length)))
         fail('the Help FAQ still answers "Can I see other people\'s recorded GPX tracks?" with "Yes." - communityTracks is seed-only, so production has none');
       else ok("the Help FAQ does not promise recorded tracks outright");
-      if (!faq.includes(heading))
-        fail(`the Help FAQ does not name the section by its rendered heading ("${heading}") - the two have drifted`);
+      if (!faq.includes(heading)) fail(`the Help FAQ does not name the section by its rendered heading ("${heading}") - the two have drifted`);
       else ok("the Help FAQ names the section by the heading the page actually renders");
+      if (/Recent tracks & trip reports|Recent logged climbs/.test(faq)) fail("the Help FAQ still names a heading the page no longer renders");
+      else ok("the Help FAQ names no retired heading");
     }
-  }
-
-  // The empty state must describe the same two kinds, or it and the heading name different sets.
-  const emptyBody = text(render(route({ gpxPts: REAL, waypoints: WPS }), "planner", []));
-  if (/No recent tracks yet/.test(emptyBody))
-    fail('the empty state still says "No recent tracks yet" - it covers less than the heading above it');
-  else ok("the empty state does not claim to be only about tracks");
-  if (!/No recent tracks or trip reports yet/.test(emptyBody))
-    fail("the empty state does not name both kinds the section can hold");
-  else ok("the empty state names both kinds");
-
-  // A SPORT, TRAD, TOP-ROPE OR BOULDER LINE HAS NO TRACK AND NO TRIP (owner, 2026-11-18): what it carries
-  // is logged climbs, so the same section is headed "Recent logged climbs", its rows name the tick, a
-  // conditions-only scout report is not listed as a climb, and no GPX is offered. Aid too (owner, same day);
-  // alpine keeps the tracks heading.
-  {
-    const LOGS = [
-      { user: "Maya Chen", date: "2026-07-12", tickType: "Redpoint", stars: 3, text: "Crux is the third bolt.", avatar: "" },
-      { user: "Scout Only", date: "2026-07-14", tickType: "Conditions", scoutOnly: true, text: "Wet at the base.", avatar: "" },
-    ];
-    const sport = route({ discipline: "sport", grade: "5.10a", pitches: 1 });
-    const html = render(sport, "planner", LOGS);
-    const mi = html.indexOf(MARK);
-    const head = mi < 0 ? "" : text(((html.slice(mi).match(/>([^<]*[^<s][^<]*)</) || [])[1]) || "");
-    const body = text(html);
-    const at = body.indexOf(head.trim());
-    const seg = mi < 0 || at < 0 ? "" : body.slice(at, at + 900);
-    if (mi < 0 || at < 0) fail("ANCHOR LOST: the tracks section did not render on a sport route");
-    else {
-      if (head.trim() !== "Recent logged climbs") fail(`a sport route's section is headed "${head.trim()}", not "Recent logged climbs"`);
-      else ok("a sport route's section is headed Recent logged climbs");
-      if (!/Maya Chen/.test(seg) || !/Redpoint/.test(seg)) fail("a sport route's logged climb, with its tick, did not render under the heading");
-      else ok("a logged climb renders with its tick");
-      if (/Trip report|no recorded track/.test(seg)) fail("a sport route's log still reads Trip report - no recorded track.");
-      else ok("no log is called a trip report or a missing track");
-      if (/Scout Only/.test(seg)) fail("a conditions-only scout report is listed as a logged climb");
-      else ok("a conditions-only scout report is not listed");
-    }
-    const empty = text(render(sport, "planner", []));
-    if (!/No logged climbs yet/.test(empty)) fail("a sport route's empty section does not say it has no logged climbs");
-    else ok("a sport route's empty section says no logged climbs");
-    const aid = render(route({ discipline: "aid", grade: "C2", pitches: 6 }), "planner", REPORTS);
-    const ai = aid.indexOf(MARK);
-    const aidHead = ai < 0 ? "" : text(((aid.slice(ai).match(/>([^<]*[^<s][^<]*)</) || [])[1]) || "");
-    if (aidHead.trim() !== "Recent logged climbs") fail(`an aid route is headed "${aidHead.trim()}", not "Recent logged climbs"`);
-    else ok("an aid route is headed Recent logged climbs too");
-    const faqAt = readCoreSource().indexOf("recorded GPX tracks?");
-    if (faqAt >= 0 && !readCoreSource().slice(faqAt, faqAt + 900).includes("Recent logged climbs"))
-      fail('the Help FAQ does not name "Recent logged climbs", the heading a sport route renders');
-    else if (faqAt >= 0) ok('the Help FAQ names "Recent logged climbs" too');
   }
 }
 

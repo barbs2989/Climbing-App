@@ -20,6 +20,6 @@ export default function CrewsViewSwitch({ view, onPick }: CrewsViewSwitchProps) 
   const opts: [CrewsView, string, string][] = [["mine", "Mine", "crews"], ["find", "Find", "search"]];
   return <div role="group" aria-label="Crews view" data-crews-view={view} style={{ display: "flex", gap: 7, marginBottom: 14 }}>{opts.map(x => {
     const on = view === x[0];
-    return <button key={x[0]} onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined} style={{ flex: "1 1 0", minHeight: 44, padding: "8px 4px", borderRadius: 12, border: "1.5px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, cursor: "pointer", fontSize: 13, fontWeight: on ? "700" : "500", whiteSpace: "nowrap", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}><ActionIcon name={x[2]} size={15} color={on ? C.blue : C.textSub} /><span>{x[1]}</span></button>;
+    return <button key={x[0]} onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined} style={{ flex: "1 1 0", minHeight: 44, padding: "8px 4px", borderRadius: 12, border: "1.5px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, cursor: "pointer", fontSize: 13, fontWeight: on ? "700" : "500", whiteSpace: "nowrap", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><ActionIcon name={x[2]} size={15} color={on ? C.blue : C.textSub} /><span>{x[1]}</span></button>;
   })}</div>;
 }

@@ -1074,6 +1074,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Randomized invariants (2026-12-09, owner: "you keep finding bugs").** Fixtures check cases the author thought of; this
+    checks the RULES on 500 seeded random scenarios, bell and phone side by side. Its first version PASSED with two real
+    bugs present (the bell/phone 15-place split, a repeated row changing the words) because no scenario went past 15 places
+    and it compared ids, not messages — so a randomized test must itself be injection-tested. Now: big scenarios past the
+    cap, shuffled bell input, repeated rows, message parity; caught 203x and 106x. Also pinned through the REAL `fireZone`
+    mapping (stand-in fetch): a warning's key survives an update, differs next year, and 0000 is no number.
+  - **One alert per EVENT (2026-12-09).** A fresh-eyes review found a warning over N places made N alerts and a
+    warning update after midnight a new id (`onset` is the update time on the live layer). Four fixtures now pin: one
+    alert per warning across places, one per fire named for the nearest objective, the id kept through an update, an
+    ended warning silent. Injection-tested 3/3 (onset-date id, per-place fire id, no end check).
   - **Alerts need a LISTED, CURRENT fire (2026-12-09).** A dry run of the push against the live feeds found two
     false alarms the fixtures had not: every "uncontained" federal fire that day reported NO containment and most were
     weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so
@@ -1230,6 +1240,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       needs a 70m.", "Use two 60's to rap the route.") was read as RACK, not descent, so the
       one-rope rule for the RAPPELS section is not fed a two-rope sentence. The list grows with
       every fill run; expect to repeat this pass.
+    - **Fourth sweep, 2026-12-09 (later the same day)**: 3 more, all Utah trad, all rack (fixed rings
+      on the top ledges, a cam list, "Fingers to fists."); added to the reviewed list. The audit
+      read 0 neither and 0 non-rack across 20,376 routes afterwards.
   - **Trap: `rackFromText` splits on "Mt." and "Mr."** — "Nothing demands a rappel, though Mt." is
     one "sentence". A rewrite keyed on the head of such a split must also handle its tail.
 

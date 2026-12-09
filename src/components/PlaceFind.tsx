@@ -34,6 +34,6 @@ export default function PlaceFind({ kit, place, onStartHere, onSeeMore }: PlaceF
     <Suspense fallback={<ScreenSkeleton C={C} label="Loading crews and climbers…"/>}>
       <PartnerSearch key={key} {...kit} place={{ ...place, seeMore: !!onSeeMore }} onStartHere={onStartHere || undefined}/>
     </Suspense>
-    {onSeeMore ? <button type="button" onClick={onSeeMore} style={{ width: "100%", minHeight: 44, marginTop: 4, marginBottom: 12, padding: "10px 14px", borderRadius: 12, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>See more in Crews</button> : null}
+    {onSeeMore ? <button type="button" onClick={onSeeMore} style={{ width: "100%", minHeight: 44, marginTop: 4, marginBottom: 12, padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>See more in Crews</button> : null}
   </div>;
 }

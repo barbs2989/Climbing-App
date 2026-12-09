@@ -77,7 +77,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   const offline = typeof navigator !== "undefined" && navigator.onLine === false;
   const notNone = q.error && wq.error ? "not a report that nothing is burning, or that no warning is in effect." : q.error ? "not a report that nothing is burning." : "not a report that no warning is in effect.";
   const failText = (offline ? "You're offline. This check needs a connection — it is " : "The federal service didn't answer. This is ") + notNone;
-  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "6px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
+  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
   if (failed.length && !fires.length && !wx) {
     return (
       <div style={{ ...wrap, borderColor: C.amber, background: C.amberBg }}>
@@ -134,7 +134,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
       <div role="heading" aria-level={2} style={{ margin: 0 }}>
         <button onClick={() => setOpen(!open)} aria-expanded={open} style={{minHeight:44, display: "flex", alignItems: "center", gap: 8, width: "100%", padding: 0, background: "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ ...hd, color: tone.c, ...knotHead(tone.c), marginBottom: 3, display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ ...hd, color: tone.c, ...knotHead(tone.c), marginBottom: 3, display: "flex", alignItems: "center", gap: 8 }}>
               <ActionIcon name={fires.length ? "fire" : "alert"} size={14} color={tone.c} />
               <span>{title}</span>
             </span>
@@ -252,7 +252,7 @@ function MapCard({ C, coord, ActionIcon, onOpen }) {
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) tiles.push([dx, dy]);
   return (
     <button onClick={onOpen} aria-label="Open fire map — fire perimeters and red-flag warnings around this climb"
-      style={{ display: "block", width: "100%", marginTop: 10, padding: 0, borderRadius: 10, overflow: "hidden", border: "1px solid " + C.blueDim, background: C.card, cursor: "pointer", textAlign: "left" }}>
+      style={{ display: "block", width: "100%", marginTop: 10, padding: 0, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.blueDim, background: C.card, cursor: "pointer", textAlign: "left" }}>
       <span aria-hidden="true" style={{ display: "block", position: "relative", height: PREVIEW_H, overflow: "hidden", background: C.surface }}>
         <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 768, height: 768, marginLeft: -ox, marginTop: -oy }}>
           {tiles.map(([dx, dy]) => (

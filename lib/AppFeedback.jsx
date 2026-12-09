@@ -49,7 +49,7 @@ export function storeListing(platform) {
   return null;
 }
 
-const field = { width: "100%", padding: "11px 12px", borderRadius: 10, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "inherit" };
+const field = { width: "100%", padding: "11px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 14, outline: "none", boxSizing: "border-box", fontFamily: "inherit" };
 const lbl = { display: "block", fontSize: 12.5, fontWeight: 700, color: C.textSub, margin: "12px 0 5px" };
 const primary = (on) => ({ width: "100%", marginTop: 14, padding: 12, minHeight: 46, background: on ? C.actionSolid : C.bg, boxShadow:on?SOLID_LEDGE(C):"none",color: on ? C.onSolid : C.textMuted, border: on ? "none" : "1px solid " + C.border, borderRadius: 11, fontSize: 14, fontWeight: 700, cursor: on ? "pointer" : "default" });
 const why = (e) => (e && e.code === "P0001" && e.message ? e.message + " " : "");
@@ -86,7 +86,7 @@ export function FeedbackForm({ uid }) {
     <textarea id="fb-text" value={text} onChange={(e) => { setText(e.target.value); if (state !== "sending") setState("idle"); }} rows={5} maxLength={4000} style={{ ...field, resize: "vertical" }} />
     {uid ? null : <GuestEmail id="fb-email" email={email} setEmail={setEmail} />}
     <button type="submit" disabled={!ready} style={primary(ready)}>{state === "sending" ? "Sending…" : "Send feedback"}</button>
-    {state === "failed" && text.trim() ? <button type="button" onClick={copy} style={{ width: "100%", marginTop: 8, padding: 10, minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Copy my note</button> : null}
+    {state === "failed" && text.trim() ? <button type="button" onClick={copy} style={{ width: "100%", marginTop: 8, padding: 12, minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Copy my note</button> : null}
     <div role={state === "failed" ? "alert" : "status"} style={{ fontSize: 12.5, lineHeight: 1.5, marginTop: state === "sent" || state === "failed" || msg ? 9 : 0, color: state === "failed" ? C.red : C.green }}>
       {state === "sent" ? (uid ? "Sent — thank you. If we need to ask you something, we’ll write to the email on your account." : "Sent — thank you.") : state === "failed" ? msg + "Couldn’t send that — nothing was saved. Your note is still here; try again." : msg}
     </div>
@@ -107,11 +107,11 @@ export function RateForm({ uid, onFeedback }) {
   };
   // Arrow keys move the choice, as a radio group does.
   const key = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setStars(Math.min(5, stars + 1)); } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setStars(Math.max(1, stars - 1)); } };
-  if (state === "sent") return <div role="status" style={{ textAlign: "center", padding: "6px 0 2px" }}>
+  if (state === "sent") return <div role="status" style={{ textAlign: "center", padding: "8px 0 2px" }}>
     <div aria-hidden="true" style={{ fontSize: 30, color: "#e3b341", letterSpacing: 4 }}>{"★".repeat(stars)}</div>
     <div style={{ fontSize: 14, color: C.text, fontWeight: 700, marginTop: 8 }}>Thanks — your rating reached the ClimbMatch team.</div>
     {uid ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, lineHeight: 1.5 }}>Rate again any time; your newest rating replaces this one.</div> : null}
-    {onFeedback ? <button type="button" onClick={onFeedback} style={{ marginTop: 12, padding: "8px 14px", minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Tell us more in Feedback</button> : null}
+    {onFeedback ? <button type="button" onClick={onFeedback} style={{ marginTop: 12, padding: "8px 16px", minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Tell us more in Feedback</button> : null}
   </div>;
   return <form onSubmit={(e) => { e.preventDefault(); send(); }} aria-label="Rate ClimbMatch">
     {store ? <>
@@ -153,11 +153,11 @@ export function AppFeedbackQueue({ notify }) {
       .catch((e) => notify && notify("That didn't work — " + ((e && e.message) || "try again")))
       .finally(() => setBusy(null));
   };
-  return <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-    <div style={{ fontSize: 12.5, color: sum.error ? C.red : C.textSub, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "10px 12px", lineHeight: 1.5 }}>{summary}</div>
-    {isLoading ? <LoadingRows C={C} label="Loading feedback…" style={{padding: "10px 2px"}}/>
-      : error ? <div style={{ fontSize: 12.5, color: C.red, padding: "10px 2px" }}>{"Couldn't load feedback — " + ((error && error.message) || "try again") + ". Do not read this as 'no feedback'."}</div>
-      : !data || !data.length ? <div style={{ fontSize: 12.5, color: C.textMuted, padding: "10px 2px" }}>No unread feedback.</div>
+  return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div style={{ fontSize: 12.5, color: sum.error ? C.red : C.textSub, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{summary}</div>
+    {isLoading ? <LoadingRows C={C} label="Loading feedback…" style={{padding: "12px 2px"}}/>
+      : error ? <div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load feedback — " + ((error && error.message) || "try again") + ". Do not read this as 'no feedback'."}</div>
+      : !data || !data.length ? <div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No unread feedback.</div>
       : data.map((r) => {
         const mail = r.reply_to ? "mailto:" + encodeURIComponent(r.reply_to) + "?subject=" + encodeURIComponent("Your ClimbMatch feedback") : null;
         return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>

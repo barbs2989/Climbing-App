@@ -19,4 +19,4 @@ export interface EmptySectionProps {
 }
 
 /** A route-page section with nothing in it yet: its heading, and the note saying what to add. Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added. */
-export default function EmptySection({title,what,why,cta,onFix,editTitle,lead}: EmptySectionProps){return <div style={{marginBottom:ROUTE_GAP}}><SL action={onFix?<EditIconButton onClick={onFix} title={editTitle||cta||"Add what you know"}/>:null}>{title}</SL>{lead}<div style={{background:C.card,borderRadius:12,padding:"12px 14px 1px",border:`1px solid ${C.border}`}}><GapNote what={what} why={why} cta={cta} onFix={onFix}/></div></div>;}
+export default function EmptySection({title,what,why,cta,onFix,editTitle,lead}: EmptySectionProps){return <div style={{marginBottom:ROUTE_GAP}}><SL action={onFix?<EditIconButton onClick={onFix} title={editTitle||cta||"Add what you know"}/>:null}>{title}</SL>{lead}<div style={{background:C.card,borderRadius:12,padding:"12px 16px 1px",border:`1px solid ${C.border}`}}><GapNote what={what} why={why} cta={cta} onFix={onFix}/></div></div>;}

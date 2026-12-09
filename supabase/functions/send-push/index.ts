@@ -81,10 +81,17 @@ serve(async (req) => {
   // (push_fire_targets, push_fire_alert -> push_enqueue); the rule is the app's own (fireScan.js).
   // A replay inside the signature's 10 minutes re-reads the feeds and sends nothing new.
   if (kind === "fire-scan") {
-    const { data: targets, error: tErr } = await sb.rpc("push_fire_targets");
-    if (tErr) throw tErr;
+    // Every target, a page at a time: the API answers at most 1000 rows a call, and a cut list would
+    // silently drop the climbers who sort last (review 2026-12-09).
+    const targets: unknown[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error: tErr } = await sb.rpc("push_fire_targets").range(from, from + 999);
+      if (tErr) throw tErr;
+      targets.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
     const work = runFireScan({
-      targets: targets || [],
+      targets,
       fetchFires: (lat: number, lng: number) => fetchFiresNear(lat, lng),
       fetchWx: (lat: number, lng: number) => fetchFireWeatherAt(lat, lng),
       send: async (userId: string, alertId: string, m: { title: string; body: string; url: string; tag: string }) => {
@@ -97,11 +104,16 @@ serve(async (req) => {
     // The caller is pg_net, which stops waiting after 5 s (review 2026-12-09: a scan reads two feeds per place,
     // ~4 s for 15 places). A quick scan answers with its summary; a longer one is handed to the runtime to FINISH
     // after the reply (EdgeRuntime.waitUntil), so a caller giving up can never cut a scan short before it sends.
-    const quick = await Promise.race([work, new Promise((r) => setTimeout(() => r("pending"), 3000))]);
-    if (quick !== "pending") return json({ ok: quick !== null, ...(quick || {}) });
+    // Handed to the runtime as soon as the scan starts, before the 3 s race (review 2026-12-09). The secret read,
+    // the signature check and the target pages are awaited first; they are quick, but they do count against
+    // pg_net's 5 s, which is why the race is 3 s and not 5.
     // deno-lint-ignore no-explicit-any
     const rt = (globalThis as any).EdgeRuntime;
-    if (rt && typeof rt.waitUntil === "function") { rt.waitUntil(work); return json({ ok: true, accepted: true }, 202); }
+    const background = !!(rt && typeof rt.waitUntil === "function");
+    if (background) rt.waitUntil(work);
+    const quick = await Promise.race([work, new Promise((r) => setTimeout(() => r("pending"), 3000))]);
+    if (quick !== "pending") return json({ ok: quick !== null, ...(quick || {}) });
+    if (background) return json({ ok: true, accepted: true }, 202);
     const s = await work;
     return json({ ok: s !== null, ...(s || {}) });
   }
