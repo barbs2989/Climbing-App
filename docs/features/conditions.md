@@ -115,10 +115,13 @@ Alpine HOUR BY HOUR as charts (plan PR 5, 2026-12-02): `HourByHour` draws three 
     - The Front Range summits' rain runs about 2x NWS's. That is NBM's own forecast, not a card artifact.
   - **Rule questions, decided by the owner on 2026-12-09** (four approved choices covering the six changes below, each as recommended):
     - **Crag mixed.**
-      - A line whose grade has a WI part gets the waterfall's thaw, rain, warm-night and new-snow flags (`routeTerrain().iceGrade`).
-      - The "turf needs weeks of cold" line shows only where the route's own text names turf (`turf`). Bolted dry-tooling no longer reads it.
+      - A line whose grade has a WI part gets the waterfall's thaw, rain, warm-night and new-snow flags (`routeTerrain().iceGrade`). The WI part is read from `grade` and from the ice grade column (`ice_grade`), as `lib/iceKind.js` reads it.
+      - The "turf needs weeks of cold" line shows only where the route's own text names turf (`turf`). Bolted dry-tooling no longer reads it. A mention is read with the words just before it (`namesTurf`): a denial ("no", "not much/any/a", "without", "lacking", "hardly any", "free of", "little" but not "a little", "turfless", "turf-free") makes it not count, and a denied denial ("never free of frozen moss") affirms it.
     - **Rain on snow and ice.** Alpine ice, glacier and snow get `rain-on-snow` (`LIMITS.rainOnSnow`, 0.02 in of rain on the day). It names snow bridges only by `bridgeWord`.
-    - **Winter starts.** On a day the freezing level never reaches the snow, the noon back-by start is floored at `LIMITS.preDawnFloor` (2 AM) on the day itself, marked `frozenDay`, and the card says it is a pre-dawn start rather than one back by noon. Gerber-Sink read "leave camp 7:06 PM the evening before".
+    - **Winter starts.** Gerber-Sink read "leave camp 7:06 PM the evening before".
+      - On a day the freezing level never reaches the snow, the noon back-by start is floored at `LIMITS.preDawnFloor` (2 AM) on the day itself and marked `frozenDay`.
+      - The floor needs three things: a freezing-level reading for every daylight hour (a missing or partial read is not "stays frozen"), all of them below the snow, and a push that, started at the floor, ends that same day. A longer push is left as it was: "the night before", or "Too long for one push".
+      - A floored start reads "Leave camp at" / "Start at", not "by". The card says it is a pre-dawn start and when the party is back (`returnAt`), with "after dark" past sunset.
     - **Low summits.** `FREE_AIR_LEVELS` adds 925 hPa (~2,500 ft), so summits below ~5,000 ft (Huntington, much of the Northeast) get a summit-height wind.
     - **Snow on crag rock.** Each hour the wall is lit at 20 F or more melts `SNOW_SUN_MELT` (0.5 in; a convention). A wall with no aspect gets none.
     - **Scrambles and avalanche terrain.** A scramble whose text is silent about snow reads avalanche "unknown", so the Avalanche section stays. "No" needs evidence: the route reads as rock, its own data says no avalanche terrain, or its snow in season was reviewed "no". Its `snow` reading is unchanged.
