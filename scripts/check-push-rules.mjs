@@ -205,23 +205,29 @@ await readNow(E, O, S);
 
 // 0600 — only a push the phone SHOWED counts as the chat's one push (owner, 2026-12-09). The service worker hides a
 // push about the chat already on screen, and a new device can lose its first one; neither may silence the chat.
-console.log("\nOnly a SHOWN push silences a crew chat (0600)");
-// A clean start: E's earlier pushes about this chat are cleared, and E last read it ten minutes ago, so pushes moved a minute into the past still fall after that read.
-await db.exec(`delete from push_outbox where user_id = '${E}' and tag = 'crewchat-${CREW}'; update crew_reads set last_read_at = now() - interval '10 minutes' where user_id = '${E}'`);
+console.log("\nOnly a SHOWN push silences a crew chat (0600), an unshown one for 5 minutes (0610)");
+// A clean start: E's earlier pushes about this chat are cleared, and E last read it an hour ago, so pushes moved
+// minutes into the past still fall after that read.
+const ageE = (by, shown) => db.exec(`update push_outbox set created_at = created_at - interval '${by}'${shown ? ", shown_at = now()" : ""} where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
+await db.exec(`delete from push_outbox where user_id = '${E}' and tag = 'crewchat-${CREW}'; update crew_reads set last_read_at = now() - interval '1 hour' where user_id = '${E}'`);
 g = await say(S, "first, never shown");
 ok(g[E] === 1, "(control) the first message pushes E");
 g = await say(S, "second, a moment later");
-ok(g[E] === 0, "a second message within 30 s, while the first one's answer may be on its way, does not buzz again");
-await db.exec(`update push_outbox set created_at = created_at - interval '1 minute' where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
-g = await say(S, "third, the first never shown");
-ok(g[E] === 1, "a push the phone never showed does not silence the chat once its 30 s are up");
-await db.exec(`update push_outbox set created_at = created_at - interval '1 minute', shown_at = now() where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
-g = await say(S, "fourth, one was shown");
+ok(g[E] === 0, "a second message moments later, while the first one's answer may be on its way, does not buzz again");
+await ageE("2 minutes");
+g = await say(S, "third, two minutes on, nothing shown");
+ok(g[E] === 0, "an unshown push still holds the chat 2 minutes on (0610: a phone out of signal is not sent one per message)");
+await ageE("4 minutes");
+g = await say(S, "fourth, six minutes on, nothing shown");
+ok(g[E] === 1, "a push the phone never showed stops silencing the chat after 5 minutes");
+await ageE("10 minutes", true);
+g = await say(S, "fifth, one was shown");
 ok(g[E] === 0, "a push that was SHOWN silences the chat until it is opened, however long ago");
-const ackCol = await db.query("select count(*)::int n from push_outbox where ack is null");
-ok(ackCol.rows[0].n === 0, "every queued push carries an ack token for the phone to answer with");
+await readNow(E);
+g = await say(S, "sixth, after E read the chat");
+ok(g[E] === 1, "...and once E reads the chat, a push shown BEFORE that read no longer counts");
 const acks = await db.query("select count(distinct ack)::int d, count(*)::int n from push_outbox");
-ok(acks.rows[0].d === acks.rows[0].n, "...and no two share one");
+ok(acks.rows[0].d === acks.rows[0].n, "no two queued pushes share an ack token");
 await readNow(E, O, S);
 g = await dm(S, O, "muted thread test");
 ok(g[O] === 1, "(control) an unmuted DM pushes");
