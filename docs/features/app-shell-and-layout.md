@@ -205,7 +205,7 @@ room for side-panel ads later. The phone app keeps its own look.
     Calendar says *Couldn't load your crew days just now* instead of drawing an empty calendar. While crews, objectives or target days are still being READ (`loading`: `crewsLoading`, `objectivesLoading`, `myTargetDaysQ.isPending`), it says *Loading your calendar…* rather than *Nothing on the calendar yet* (owner, 2026-12-09, after a slow database showed an empty calendar to a climber with a crew day and a target day).
     Second and third reviews (2026-12-09): only a day still AHEAD waits on you (`dayWaitingOnMe` itself skips
     passed days, so the Calendar, the rail, the CrewCard and `upcomingClimbs` agree): a crew whose
-    agreed-by-everyone-else day has passed is not *Can you make it?*, and one with a later such day still is (the EARLIEST such day ahead, whatever order the crew listed its days in); and with the crews read failed, a picked day no longer says
+    agreed-by-everyone-else day has passed is not *Can you make it?*, and one with a later such day still is (the organiser's proposed day, `c.date`, when it is one of them; otherwise the EARLIEST such day ahead, whatever order the crew listed its days in); and with the crews read failed, a picked day no longer says
     *Nothing of yours on this day*.
   - **No "Plan the day" on an upcoming climb** (owner note, 2026-11-25: "Remove the plan the day from
     your events feature on app for upcoming climbs"): each climb card in the Calendar is the crew, its
