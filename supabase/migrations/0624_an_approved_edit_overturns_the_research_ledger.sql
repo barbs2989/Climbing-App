@@ -1,18 +1,18 @@
--- 0614: an edit the owner APPROVES overturns the research ledger's record of that field.
+-- 0624: an edit the owner APPROVES overturns the research ledger's record of that field.
 --
 -- Owner, 2026-12-09 (design review of route-field editing): "your approval overturns the ledger, in the same
 -- step": the ledger row takes the approved value with the old value and its evidence kept as history, it
--- stays locked, the routes column is written (0613), and taking the approval back restores all of it.
+-- stays locked, the routes column is written (0623), and taking the approval back restores all of it.
 --
 -- Why it is needed. route_field_evidence (0437) is what research batches read: enrich:apply refuses to change
 -- a locked field, and checks a batch's value against what the column holds. An approval the ledger never
 -- heard of left two records disagreeing: the page showed the climber's value, the ledger still held the old
 -- one with its evidence, and the next research agent saw a locked field whose evidence contradicted the
--- page, which is the "next agent fixed it differently" problem the ledger was built to end. Since 0612 a
+-- page, which is the "next agent fixed it differently" problem the ledger was built to end. Since 0622 a
 -- climber can correct a LOCKED field, so this is no longer rare.
 --
 -- What happens to a route's ledger rows for the column an approved edit maps to (contribution_fields):
---   * the field is WRITTEN to its column (0613's allow-list, or the grade) and the column now holds the
+--   * the field is WRITTEN to its column (0623's allow-list, or the grade) and the column now holds the
 --     approved value: the row takes that value, method 'owner', and stays locked if it was locked. A row
 --     that was unconfirmed or disputed keeps its level (never-lock fields and paragraphs stay unlocked).
 --   * the field is OVERLAY-ONLY (waypoints, the rappel table, the rack…) or the write was refused: the
@@ -24,7 +24,7 @@
 -- owner state whose own approval has since been taken back.
 --
 -- A route with no ledger row for the field gets none: route_field_confidence's 'Approved by ClimbMatch' row
--- already locks it, and enrich:apply refuses to overwrite an approved fix (0613).
+-- already locks it, and enrich:apply refuses to overwrite an approved fix (0623).
 --
 -- Third piece: a locked ledger row is mirrored into route_field_confidence only while no owner-set row is in
 -- the way (0437). When that owner row is later deleted (withdraw_approval, or Unlock on the desk's Locks

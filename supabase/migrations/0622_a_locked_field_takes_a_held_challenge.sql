@@ -1,4 +1,4 @@
--- 0612: a LOCKED field accepts a held edit (a "challenge"), with a reason.
+-- 0622: a LOCKED field accepts a held edit (a "challenge"), with a reason.
 --
 -- Owner, 2026-12-09 (design review of route-field editing). Until now a field at high confidence refused
 -- every edit ("This detail is locked at high confidence; flag it instead"), and a flag carries a note but no
@@ -25,7 +25,7 @@ begin;
 
 alter table public.contributions add column if not exists challenges_lock boolean not null default false;
 comment on column public.contributions.challenges_lock is
-  '0612: this field edit was sent against a field locked at high confidence. Set by guard_field_contribution only. Only the owner approves one; turning it down is not a strike by default.';
+  '0622: this field edit was sent against a field locked at high confidence. Set by guard_field_contribution only. Only the owner approves one; turning it down is not a strike by default.';
 
 create or replace function public.guard_field_contribution() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -36,7 +36,7 @@ declare
   young boolean;
   why   text;
 begin
-  new.challenges_lock := false;                                -- 0612: never the submitter's to set
+  new.challenges_lock := false;                                -- 0622: never the submitter's to set
   if new.kind in ('new_route', 'new_area') then
     if uid is null or is_admin(uid) then return new; end if;
     if not coalesce(can_contribute_fields(uid), false) then
@@ -63,7 +63,7 @@ begin
     raise exception 'Editing is paused on your account. You can still flag something that looks wrong, and you can appeal from the edit sheet.';
   end if;
 
-  -- 0612: a locked field takes a held challenge with a reason; identity fields stay flag-only.
+  -- 0622: a locked field takes a held challenge with a reason; identity fields stay flag-only.
   if new.route_id is not null and new.field is not null and not is_admin(uid)
      and route_field_level(new.route_id, new.field) = 'high' then
     if new.field in ('name', 'discipline', 'rockStyle') then
@@ -108,7 +108,7 @@ begin
     new.prior_value := null;                                   -- 0530: never the submitter's to set
     return new;
   end if;
-  -- 0612: the mark is set once, at insert.
+  -- 0622: the mark is set once, at insert.
   new.challenges_lock := old.challenges_lock;
   -- 0530: a reviewer moves field edits; everything else still needs an admin.
   if new.status is distinct from old.status
@@ -116,7 +116,7 @@ begin
     raise exception 'only an admin can change a contribution''s review status (% -> %)',
       old.status, new.status;
   end if;
-  -- 0612: a challenge to a locked field is the owner's alone to approve.
+  -- 0622: a challenge to a locked field is the owner's alone to approve.
   if new.kind = 'field' and old.challenges_lock
      and new.status = 'approved' and old.status is distinct from 'approved'
      and (not is_admin(auth.uid()) or _is_review_bot(auth.uid())) then
@@ -163,7 +163,7 @@ begin
   if c.kind <> 'field' then raise exception 'contribution % is not a field edit', p_id; end if;
   if c.status <> 'pending' then raise exception 'contribution % is already %', p_id, c.status; end if;
   is_area := c.area_id is not null and c.route_id is null;
-  strike := coalesce(p_strike, not c.challenges_lock);        -- 0612
+  strike := coalesce(p_strike, not c.challenges_lock);        -- 0622
 
   select coalesce(array_agg(x.id), '{}') into ids
     from contributions x
