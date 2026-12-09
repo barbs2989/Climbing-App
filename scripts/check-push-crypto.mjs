@@ -13,7 +13,7 @@
 //   4. The endpoint allow-list: the push services pass, anything else (another host, http, a port,
 //      credentials, a look-alike host) is refused.
 // No network, no database.
-import { encryptPushPayload, decryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, unb64u } from "../supabase/functions/_shared/webpush.ts";
+import { encryptPushPayload, decryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, unb64u, isYoungAndUnproven, YOUNG_DEVICE_MS } from "../supabase/functions/_shared/webpush.ts";
 
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log("  ok  " + msg); else { failed++; console.log("  FAIL " + msg); } };
@@ -82,6 +82,17 @@ for (const u of ["https://fcm.googleapis.com/fcm/send/x", "https://updates.push.
   ok(allowedPushEndpoint(u), "allowed: " + u);
 for (const u of ["http://fcm.googleapis.com/x", "https://fcm.googleapis.com:8443/x", "https://user:pw@fcm.googleapis.com/x", "https://fcm.googleapis.com.evil.example/x", "https://evilpush.apple.com.example/x", "https://169.254.169.254/latest", "https://example.com/", "not a url"])
   ok(!allowedPushEndpoint(u), "refused: " + u);
+
+// ── 5. Which device a 404/410 deletes ──
+// A brand-new subscription can be "not registered" for its first seconds (measured live, 2026-12-09). send-push keeps a
+// device that has never received a push and is under YOUNG_DEVICE_MS old; every other 404/410 deletes it.
+console.log("A 404/410 and the device's age");
+const T = Date.parse("2026-12-09T18:00:00Z"), iso = (ms) => new Date(ms).toISOString();
+ok(isYoungAndUnproven(iso(T - 5000), null, T), "kept: subscribed 5 s ago, never delivered");
+ok(!isYoungAndUnproven(iso(T - 5000), iso(T - 1000), T), "deleted: young, but it HAS received a push (really gone)");
+ok(!isYoungAndUnproven(iso(T - YOUNG_DEVICE_MS - 1), null, T), "deleted: older than the grace, never delivered");
+ok(!isYoungAndUnproven(null, null, T) && !isYoungAndUnproven("not a date", null, T), "deleted: no usable created_at (never kept forever)");
+ok(!isYoungAndUnproven(iso(T + 60000), null, T), "deleted: a created_at in the future is not 'young'");
 
 console.log(failed ? `\ncheck:push-crypto FAILED (${failed})` : "\ncheck:push-crypto passed");
 process.exit(failed ? 1 : 0);
