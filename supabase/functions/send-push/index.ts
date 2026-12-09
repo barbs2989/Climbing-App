@@ -20,6 +20,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkHook } from "../_shared/hooksig.ts";
 import { encryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u } from "../_shared/webpush.ts";
+import { fetchFiresNear, fetchFireWeatherAt } from "../_shared/fireData.js";
+import { runFireScan } from "../_shared/fireScan.js";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -67,11 +69,32 @@ serve(async (req) => {
   }
 
   const id = String(payload.id || "");
-  if (payload.kind !== "push" || !UUID_RE.test(id)) return json({ error: "bad request" }, 400);
+  const kind = payload.kind === "fire-scan" ? "fire-scan" : payload.kind === "push" ? "push" : null;
+  if (!kind || !UUID_RE.test(id)) return json({ error: "bad request" }, 400);
   const hookSecret = await secret(sb, "push_hook_secret");
   if (!hookSecret) return json({ error: "not configured" }, 503);
-  const check = await checkHook(hookSecret, req.headers.get("x-screen-timestamp"), req.headers.get("x-screen-signature"), "push", id);
+  // The kind is part of what is signed, so a captured "push" call cannot be replayed as a scan.
+  const check = await checkHook(hookSecret, req.headers.get("x-screen-timestamp"), req.headers.get("x-screen-signature"), kind, id);
   if (check !== "ok") return json({ error: check }, 401);
+
+  // FIRE SCAN (0592): pg_cron's hourly call. Who may hear and what is sent once is decided in SQL
+  // (push_fire_targets, push_fire_alert -> push_enqueue); the rule is the app's own (fireScan.js).
+  // A replay inside the signature's 10 minutes re-reads the feeds and sends nothing new.
+  if (kind === "fire-scan") {
+    const { data: targets, error: tErr } = await sb.rpc("push_fire_targets");
+    if (tErr) throw tErr;
+    const summary = await runFireScan({
+      targets: targets || [],
+      fetchFires: (lat: number, lng: number) => fetchFiresNear(lat, lng),
+      fetchWx: (lat: number, lng: number) => fetchFireWeatherAt(lat, lng),
+      send: async (userId: string, alertId: string, m: { title: string; body: string; url: string; tag: string }) => {
+        const { data, error } = await sb.rpc("push_fire_alert", { p_user: userId, p_alert: alertId, p_title: m.title, p_body: m.body, p_url: m.url, p_tag: m.tag });
+        if (error) { console.warn("push_fire_alert failed", error.message); return false; }
+        return data === true;
+      },
+    });
+    return json({ ok: true, ...summary });
+  }
 
   // Claim it: a second delivery of the same call finds sent_at set and sends nothing.
   const { data: rows, error: claimErr } = await sb.from("push_outbox").update({ sent_at: new Date().toISOString() })
