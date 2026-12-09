@@ -65,11 +65,9 @@ try {
   ok(scored.length > 0 && unbackedAbove.length === 0, `3: above the Total, ${scored.length} Partner confirmed / GPS recorded line(s) and ${unbackedAbove.length} Photo only / Self-logged`);
   const lineVals = (head.match(/([\d,]+(?:\.\d+)?) pts/g) || []).map((m) => Number(m.replace(/[^\d.]/g, "")));
   const lineSum = lineVals.reduce((a, b) => a + b, 0);
-  // A climber who keeps SOME logs private: a hidden log's route and day keys are salted per call, so a route logged
-  // both openly and privately is listed twice (its own line and inside the private line) and the lines over-count.
-  // That is a known limit of the sheet (docs/features/ranks.md, Known gaps), so the sum is not compared then.
-  if (/keep private/.test(head) && scored.length > 0) console.log(`  skip  3: the #1 sheet mixes visible and private lines, so its lines are not summed (${lineSum.toFixed(1)} vs ${rowVal})`);
-  else ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}`);
+  // Since 0596 a climber who keeps SOME logs private adds up too: a route logged openly and privately is one key, its
+  // points on the private line. So the sum is compared for every sheet, mixed ones included.
+  ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}${/keep private/.test(head) ? " (a private line included)" : ""}`);
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
 } catch (e) {
   ok(false, "threw: " + e.message.split("\n")[0]);
