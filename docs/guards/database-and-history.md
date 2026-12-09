@@ -149,8 +149,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
         code only (an assignment is code, and the pattern only collects from code), a bare name is
         still searched in both. `git grep -E` on the slow backend drops `*.json` the same way.
         Whole run: 10 s locally. Checked against 47c238f5, where CI had failed: still 1 absent of
-        128, `hardEastSandstone`. **Not checked:** the fast (on-disk) backend on a tree that has a
-        finding; only the slow backend was run against one. The single blob was also at 334 M
+        128, `hardEastSandstone`. That was through BOTH backends: `git grep` from another checkout,
+        and on disk with the tree checked out at that commit. On CI the job is 28 s. The single blob was also at 334 M
         chars against V8's ceiling of about 536 M, so it would have started THROWING within months.
       - **`REVIEWED` is the escape for a commit already merged**, keyed on the **FULL sha** so an
         entry can never reach a commit that has not happened yet. It **suppresses the gate and not
