@@ -116,7 +116,7 @@ ok(Array.isArray(sd["all|all|points"]) && sd["all|all|points"][1] === 2, `6: Sen
 ok(Array.isArray(sd["all|all|days"]) && sd["all|all|days"][1] === 3, `6: all three climbers are ranked on Days (${JSON.stringify(sd["all|all|days"])})`);
 ok(!Object.keys(sd).some((k) => /\|(active|sendsLife)$/.test(k)), "5: Logged and Total sends are no longer ranked");
 
-const br = await as(A, "select route_id, tier, sent, send_pts::float8 as sp, onsight_pts::float8 as op from rank_breakdown($1)", [A]);
+const br = await as(A, "select route_id, tier, sent, send_pts::float8 as sp, onsight_pts::float8 as op from rank_breakdown($1) where not hidden", [A]);
 const tierOf = Object.fromEntries(br.map((r) => [r.route_id, r.tier]));
 ok(tierOf.zz_r1 === "confirmed" && tierOf.zz_r2 === "gps" && tierOf.zz_r3 === "photo" && tierOf.zz_r4 === "self", `4: each climb names its backing (${JSON.stringify(tierOf)})`);
 const sumSend = Math.round(br.reduce((s, r) => s + r.sp, 0)), sumOs = Math.round(br.reduce((s, r) => s + r.op, 0));
@@ -124,7 +124,7 @@ ok(sumSend === st.points.all, `4: the breakdown's Send lines add up to the row (
 ok(sumOs === st.onsightPts.sport, `4: the breakdown's Onsight lines add up to the row (${sumOs} = ${st.onsightPts.sport})`);
 ok(br.filter((r) => r.sp > 0).length === 2, "4: only two climbs carry Send points in the breakdown");
 
-const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1)", [G]);
+const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1) where not hidden", [G]); // 0600: not the summary row
 ok(gb.length === 1 && gb[0].tier === "gps" && gb[0].sp > 0, `7: photo log first, GPS log second: the GPS log is kept and scores (${JSON.stringify(gb)})`);
 const gRow = (await as(G, "select stats from leaderboard('overall') where is_me")).at(0);
 ok(gRow && gRow.stats.all.points.all === Math.round(send("zz_r1")), `7: ...and leaderboard() gives G ${Math.round(send("zz_r1"))} Send points (${gRow && gRow.stats.all.points.all})`);
@@ -165,24 +165,31 @@ ok(closed, "8: a banned climber's breakdown cannot be read by others");
   await lg("zz_r4", "sport", 400, "public"); await lg("zz_r4", "sport", 10, "private");
   await lg("zz_sum", "mountaineering", 500, "public", "Summit"); await lg("zz_sum", "mountaineering", 20, "private", "Summit");
   const st = (await as(M, "select stats from leaderboard('overall') where is_me")).at(0).stats.all;
-  const bd = await as(A, "select hidden, disc, route_key, day_key, peak_key, sent, recent, send_pts::float8 as sp from rank_breakdown($1)", [M]);
-  ok(bd.length === 4 && bd.every((x) => !x.hidden), `9: the viewer is sent only M's 4 public logs, no private one (${bd.length} rows, ${bd.filter((x) => x.hidden).length} hidden)`);
-  // the sheet's arithmetic: visible lines, and the private line = board - visible
-  const keysOf = (d) => (d === "sport" || d === "trad") ? [d, "rock"] : [d];
-  const rowsFor = (disc) => bd.filter((x) => disc === "all" || keysOf(x.disc).includes(disc));
-  const distinct = (rs, k) => new Set(rs.map((x) => x[k]).filter((v) => v != null)).size;
+  const all = await as(A, "select hidden, disc, route_key, day_key, peak_key, sent, recent, classic, climb_ft::float8 as ft, send_pts::float8 as sp, onsight_pts::float8 as op, summary from rank_breakdown($1)", [M]);
+  const bd = all.filter((x) => !x.hidden), sums = all.filter((x) => x.hidden);
+  ok(bd.length === 4 && sums.length === 1 && sums[0].summary && sums.every((x) => x.route_key == null && x.disc == null), `9: the viewer is sent M's 4 public logs and ONE summary row, no private log (${bd.length} lines, ${sums.length} summary)`);
+  const S = sums[0].summary;
+  // 0600: the summary's TOTAL is the board's own number, for every board the sheet opens on
+  const by = (k) => (k === "all" ? st : (st.by[k] || {}));
+  const boardNum = {
+    points: (k) => Number((st.points || {})[k] || 0), sendsYr: (k) => Number(((st.sends || {})[k] || {}).yr || 0),
+    days: (k) => Number(by(k).daysYr || 0), peaksYr: (k) => Number((by(k).peaks || {}).yr || 0), peaksLife: (k) => Number((by(k).peaks || {}).life || 0),
+    vert: (k) => Number(by(k).vertYr || 0), classics_b: (k) => Number(by(k).classics || 0),
+  };
+  const checks = [["points", "all"], ["points", "sport"], ["points", "ice"], ["sendsYr", "sport"], ["days", "all"], ["days", "ice"], ["peaksYr", "all"], ["peaksLife", "all"], ["vert", "all"], ["classics_b", "all"]];
+  const wrong = checks.filter(([bo, k]) => Number(S[k][bo].total) !== boardNum[bo](k)).map(([bo, k]) => `${bo}/${k}: ${S[k][bo].total} vs board ${boardNum[bo](k)}`);
+  ok(wrong.length === 0, `9: the summary's total is the board's own number on ${checks.length - wrong.length} of ${checks.length} board/type pairs${wrong.length ? " -- " + wrong.join("; ") : ""}`);
+  // ...its VIS is what the sent lines add, and total - vis is what the private logs really add
   const best = new Map(); bd.filter((x) => x.sent && x.sp > 0).forEach((x) => { if (!best.has(x.route_key) || x.sp > best.get(x.route_key)) best.set(x.route_key, x.sp); });
   const visPts = [...best.values()].reduce((q, v) => q + v, 0);
+  ok(Math.abs(Number(S.all.points.vis) - visPts) < 1e-6, `9: the summary's points vis equals the sent lines (${Number(S.all.points.vis).toFixed(2)} = ${visPts.toFixed(2)})`);
   const iceG = Number((await db.query("select rank_grade('wi', 3)::float8 as g")).rows[0].g), icePts = 8 + iceG * iceG * 0.35;
-  ok(Math.abs(st.points.all - visPts - icePts) <= 0.6, `9: Send points' private line (${(st.points.all - visPts).toFixed(1)}) is what the private ice climb adds (${icePts.toFixed(1)}); every other private log adds nothing over its open twin`);
-  const sendsYr = st.sends.sport.yr, visSends = distinct(rowsFor("sport").filter((x) => x.sent && x.recent), "route_key");
-  ok(sendsYr - visSends === 1, `9: Sends 1yr's private line is 1 (the recent private send of r4, whose open send is 400 days old): ${sendsYr} - ${visSends}`);
-  const peaksYr = st.peaks.yr, visPeaks = distinct(bd.filter((x) => x.recent), "peak_key");
-  ok(peaksYr - visPeaks === 1, `9: Peaks 1yr's private line is 1 (the recent private summit; the open one is 500 days old): ${peaksYr} - ${visPeaks}`);
-  const iceDays = (st.by.ice || {}).daysYr || 0, visIce = distinct(rowsFor("ice").filter((x) => x.recent), "day_key");
-  ok(iceDays === 1 && iceDays - visIce === 1, `9: the Ice Days board's private line is 1 (the private ice climb shares its date with an open sport climb): ${iceDays} - ${visIce}`);
-  const allDays = st.daysYr, visDays = distinct(bd.filter((x) => x.recent), "day_key");
-  ok(allDays - visDays === 3, `9: Days' private line is the 3 dates only private logs hold: ${allDays} - ${visDays}`);
+  ok(S.all.points.priv === true && Math.abs(Number(S.all.points.total) - Number(S.all.points.vis) - icePts) <= 0.5, `9: Send points' private line is total - vis = ${(S.all.points.total - S.all.points.vis).toFixed(2)}, the private ice climb's ${icePts.toFixed(2)} within the board's rounding`);
+  ok(S.sport.sendsYr.priv && S.sport.sendsYr.total - S.sport.sendsYr.vis === 1, `9: Sends 1yr: private adds 1 (recent private send of r4, open send 400 days old): ${S.sport.sendsYr.total} - ${S.sport.sendsYr.vis}`);
+  ok(S.all.peaksYr.priv && S.all.peaksYr.total - S.all.peaksYr.vis === 1, `9: Peaks 1yr: private adds 1 (recent private summit, open one 500 days old): ${S.all.peaksYr.total} - ${S.all.peaksYr.vis}`);
+  ok(S.ice.days.priv && S.ice.days.total === 1 && S.ice.days.vis === 0, `9: Ice Days: private adds 1 (a private ice climb on an open sport day): ${S.ice.days.total} - ${S.ice.days.vis}`);
+  ok(S.all.days.total - S.all.days.vis === 3, `9: Days: private adds the 3 dates only private logs hold: ${S.all.days.total} - ${S.all.days.vis}`);
+  ok(S.all.peaksLife.priv === false && S.sport.points.priv === false, "9: priv is false where private logs add nothing (lifetime Peaks: the summit is already open; Sport points: private sport logs add nothing over the open ones)");
 }
 
 console.log(`\nprobe-ranks-0568: ${passes} ok, ${failures} failed.`);
