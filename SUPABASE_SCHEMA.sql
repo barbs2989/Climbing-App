@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 98 tables, 969 columns, 543 keyed/checked constraints (174 foreign keys), 275 RLS policies.
+-- Counts: 99 tables, 975 columns, 547 keyed/checked constraints (176 foreign keys), 275 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -143,6 +143,8 @@
 -- profiles (profiles_home_place_id_fkey): FOREIGN KEY (home_place_id) REFERENCES places(id) ON DELETE SET NULL
 -- profiles (profiles_id_fkey): FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- profiles (profiles_primary_account_id_fkey): FOREIGN KEY (primary_account_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- push_comment_pending (push_comment_pending_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
+-- push_comment_pending (push_comment_pending_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- push_fire_sent (push_fire_sent_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- push_outbox (push_outbox_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- push_subscriptions (push_subscriptions_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -1793,6 +1795,18 @@ CREATE POLICY "edit own profile" ON public.profiles AS PERMISSIVE FOR ALL TO pub
 CREATE POLICY "profiles public read" ON public.profiles AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) IS NULL) OR (( SELECT auth.uid() AS uid) = id) OR (NOT profile_owner_blocked_me(id))));
 CREATE POLICY "restricted accounts cannot edit their profile" ON public.profiles AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK ((is_active_user(( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
 
+CREATE TABLE public.push_comment_pending (
+  comment_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  kind text NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT push_comment_pending_pkey PRIMARY KEY (comment_id, user_id),
+  CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text]))),
+  CONSTRAINT push_comment_pending_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
+  CONSTRAINT push_comment_pending_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_comment_pending ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.push_fire_sent (
   user_id uuid NOT NULL,
   alert_id text NOT NULL,
@@ -1811,6 +1825,8 @@ CREATE TABLE public.push_outbox (
   tag text NOT NULL,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   sent_at timestamp with time zone,
+  ack uuid NOT NULL DEFAULT gen_random_uuid(),
+  shown_at timestamp with time zone,
   CONSTRAINT push_outbox_pkey PRIMARY KEY (id),
   CONSTRAINT push_outbox_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );

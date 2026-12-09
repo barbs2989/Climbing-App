@@ -273,7 +273,7 @@ const CHAIN = [
    "RouteDetail no longer accepts the flag"],
   ["RouteDetail.jsx", "commentsUnavailable={commentsUnavailable} onCommentAdd={commentApi.canPost===false?null:commentApi.onAdd}",
    "RouteDetail no longer hands the flag to RouteBreakdown"],
-  ["RouteDetail.jsx", "function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,dbPhotos,onAddPitchPhoto,logged}", // no `){`: the moved .tsx types the props (PR58)
+  ["RouteDetail.jsx", "function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,focusThread,dbPhotos,onAddPitchPhoto,logged}", // no `){`: the moved .tsx types the props (PR58)
    "RouteBreakdown no longer accepts the flag"],
   ["RouteDetail.jsx", "comments={comments} commentsUnavailable={commentsUnavailable} onAdd={onCommentAdd}",
    "RouteBreakdown no longer hands the flag to PitchComments"],

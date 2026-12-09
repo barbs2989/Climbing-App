@@ -675,13 +675,11 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
   //     open it about" rather than a failure — measured per fixture, not declared;
   //   * an overlay with no payload at all (exempt in NEEDS_EXTRA_STATE) still appears in
   //     window.__overlays, so the guards enumerate and skip it rather than losing the row.
-  // A FLAG THAT ONLY ONE SUB-VIEW DRAWS needs that sub-view first. `vouchesGivenOpen` has been drawn
-  // by the Profile screen's VOUCHES tab since the profile redesign (#4164), and MeTab closes it on
-  // any other tab, so a bare `?z=vouchesGivenOpen` flipped a flag nothing read. check:signed-in
-  // then passed or failed on whether some unrelated line happened to arrive late on a tab (run
-  // 48367509405 "opened" it on Logbook; run 48376216150 reported it never rendered). All three
-  // setters land in one render, so the tab is right before the effect that closes the page runs.
-  const FLAG_PREP = { vouchesGivenOpen: 'setTab("me");setMeTab("vouches");' };
+  // A FLAG THAT ONLY ONE SUB-VIEW DRAWS needs that sub-view first: `name: 'setTab(..);'` here. Prefer
+  // fixing the app instead. `vouchesGivenOpen` had an entry (me + the Vouches tab) until the modal
+  // was drawn over ANY profile tab: the entry made the Vouches tab's own lines, absent from the
+  // Overview baseline, count as the overlay opening, so a broken modal still passed.
+  const FLAG_PREP = {};
   const map = usable.map((s) => {
     const q = JSON.stringify(s.name);
     // Any NON-FLAG kind without a payload is a no-op opener, not just a dialog. Shape 3

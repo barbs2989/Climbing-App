@@ -20,7 +20,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   | A day proposed in your crew (not once it has its day) | `crews.dates` gains a day | Crew updates | the crew |
   | A group invite / a join request to a group you run | `group_members` → invited / pending | Requests & vouches | Requests |
   | Someone logs a climb on your objectives (named only if you could read the log, as 0368 does in the bell) | `climb_logs` insert | Your objectives | the climb |
-  | Someone **replies to your comment** (0595) | `comments` insert with a `parent_id` | Discussion | that thread |
+  | Someone **replies to your comment** (0595; queued until screening has answered, 0603) | `comments` insert with a `parent_id` | Discussion | that thread |
   | Someone writes your **@handle** in a comment (0595; the handle only, never a first name) | `comments` insert | Discussion | that thread |
 
   Everything else (vouches, "X joined your crew", condition reports, back-in-season, anniversaries, GPS review) stays
@@ -35,7 +35,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* mutes the
   reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
-  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members (`push_comment_readable_by`, the comments policy's 0258 rule asked for the recipient). Everything else is name + action.
+  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members, and a trip report's only climbers who can open that report — theirs, public, their confirmed crew's, or a friend's friends-only one (`push_comment_readable_by`, 0603). A reply or mention push is not sent at insert: it waits in `push_comment_pending` and `push_comment_flush()` (pg_cron, every minute) sends it once it is 45 seconds old and the comment is still visible, so a comment the screening MODEL holds after the insert never reaches a lock screen (0603). Everything else is name + action.
 - **What else silences a push** (0598, the 2026-12-09 review): a climber you **restricted** (0270: they reach you
   "without a badge or a notification") never pushes you, whatever they do; a chat you **muted** (0422,
   `conversation_state.muted_until`, *until you turn it back on* included) sends no push until the mute runs out. A
@@ -157,6 +157,7 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch |
 | `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
 | `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
+| `supabase/migrations/0603_push_comment_after_screening_and_report_readers.sql` | `push_comment_pending`, `push_comment_flush` (the every-minute `push-comment-flush` job), `push_comment_readable_by` for trip reports |
 | `lib/db-comments.js` | `fetchCommentPlace` (where a pushed comment lives; `?push=comment&id=`), shared with the bell's `commentThreadOf` |
 | `scripts/check-push-rules.mjs` | PGlite replay; every event, the allow-list, blocks, switches, once-per-chat, what a climber cannot touch |
 | `scripts/check-push-crypto.mjs` | RFC 8291's own example byte for byte, a round trip, the VAPID JWT, the endpoint allow-list |

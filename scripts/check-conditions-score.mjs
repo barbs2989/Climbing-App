@@ -150,8 +150,14 @@ console.log("check:conditions-score");
   else fail("ConditionsScoreCard is no longer the head of the Conditions tab (sub-tab `forecast`) on scored routes");
   if (/\.filter\(x=>x\[0\]==="planner"\?showPlan:true\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask) && /const showAlpineCond=!showScore&&ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask)) ok("the Conditions tab is on every route, and the flags only where the score is not");
   else fail("the Conditions tab is gated again, or the score and flag sets are no longer disjoint");
-  if (head) ok("the alpine branch of the Conditions head never mounts the star score");
-  else fail("ANCHOR LOST: the Conditions head (flags, else score, else nothing) was not found");
+  /* The alpine branch itself, cut out and read on its own (review of #4160): the head regex above cannot tell an alpine
+     branch that ALSO mounts the stars (`showAlpineCond?<><AlpineConditionsCard/><ConditionsScoreCard/></>:...`) from a
+     moved anchor, so this reads the text between `showAlpineCond?` and the `:showScore?` that ends it. */
+  const fa = mask.indexOf('tab==="forecast"?<div>{showAlpineCond?');
+  const fb = fa < 0 ? -1 : mask.indexOf(":showScore?", fa);
+  if (fa < 0 || fb < 0 || fb - fa > 4000) fail("ANCHOR LOST: the Conditions head (flags, else score, else nothing) was not found");
+  else if (/ConditionsScoreCard/.test(mask.slice(fa, fb))) fail("the alpine branch of the Conditions head mounts the star score — stars belong to crag routes only");
+  else ok("the alpine branch of the Conditions head never mounts the star score");
   const card = (mask.match(/function ConditionsScoreCard\([\s\S]*?\n}\n/) || [""])[0];
   if (!card) fail("ANCHOR LOST: function ConditionsScoreCard not found");
   else {

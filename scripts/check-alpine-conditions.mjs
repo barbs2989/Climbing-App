@@ -177,6 +177,10 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
   eq("...'free of turf', 'lacking turf', 'not much turf', 'hardly any turf' are not turf; 'a little frozen turf' and plain 'turf on the top pitch' ARE",
     [tf("Bolted limestone, completely free of turf."), tf("Bolted line lacking turf."), tf("There is not much turf."), tf("Hardly any turf left."), tf("Mostly rock with a little frozen turf in the top groove."), tf("Thin ice and turf on the top pitch.")],
     [false, false, false, false, true, true]);
+  // REAL TEXT (2026-12-09 census of the 32 crag-mixed routes that mention it): a NAME is not evidence, "turfy" is turf.
+  eq("...a route NAMED 'Turf Wars' with no turf in its text is not turf; 'rocky and turfy sections' IS",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Steep dry-tooling on bolts." }).turf, tf("Take the ramp, passing a few rocky and turfy sections, to the snowfield.")],
+    [false, true]);
   // FOURTH REVIEW (#4271): words that are not denials, denied denials, and "turf" followed by a separate word.
   eq("...'not only turf', 'not all turf', 'barely frozen turf', 'not without turf', 'no lack of frozen moss', 'turf less frozen', 'turf free of snow' all NAME turf",
     [tf("The crux is not only turf but thin ice."), tf("It is not all turf."), tf("Thin ice over barely frozen turf."), tf("Not without turf, either."), tf("There is no lack of frozen moss."), tf("Thin ice over turf less frozen than below."), tf("The turf free of snow by March.")],
