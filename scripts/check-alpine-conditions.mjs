@@ -326,6 +326,9 @@ eq("a 50% afternoon chance of rain is a showers caution", keys(shw).includes("sh
   eq("...and says it in words: chance, amount, hours and window", /^60% chance of rain, about 0\.12" over 3 h \(\d+ (AM|PM)–\d+ (AM|PM)\)/.test(txt), true);
   const dry = run(forecast((d, h) => (d === T && h >= 12 && h < 16 ? { pp: 50, fl: 12000 } : { fl: 12000 })), { kind: "alpinerock", terrain: { snow: "no" }, highFt: 8000, legs: LEGS }).flags.find((f) => f.key === "showers");
   eq("...a chance with no measurable rain says so instead of an amount", dry ? /no measurable rain/.test(A.flagText(dry, wetFc)) : false, true);
+  // ROUND 6: a day whose precipitation is ALL snow is not "a chance of rain" on wet rock; new snow speaks for it.
+  const allSnow = run(forecast((d, h) => (d === T && h >= 10 && h < 16 ? { pp: 80, snow: 2, fl: 3000 } : { fl: 3000 })), { kind: "alpinerock", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
+  eq("a day of snow with no rain has NO showers ('chance of rain') flag, and does have new snow", [has(allSnow, "showers"), has(allSnow, "new-snow")], [false, true]);
   const days = A.localDays(wetFc), sm = A.daySummary(wetFc, days[T]);
   eq("the day summary carries the total, wet hours, window and peak chance DAY BY DAY prints", [Math.round(sm.precip * 100) / 100, sm.precipHrs, sm.precipTo - sm.precipFrom, sm.popMax], [0.12, 3, 3 * 3600, 60]);
   const card = readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"));
@@ -685,6 +688,12 @@ eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 
     [A.condKind({ ...crag, name: "SE Couloir", discipline: "ice", grade: "3rd" }), A.condKind({ ...crag, name: "Black Ice", discipline: "ice", grade: "5.6" }), A.condKind({ ...crag, name: "Mummy II", discipline: "ice", grade: "WI3" }), A.condKind({ ...crag, name: "Pillar", discipline: "ice", grade: "WI4 5.8" })],
     ["alpineice", "alpineice", "waterfall", "waterfall"]);
   eq("...and an explicit WI grade wins over a couloir name (review 2026-12-02)", A.condKind({ ...crag, name: "Roadside Couloir", discipline: "ice", grade: "WI3" }), "waterfall");
+  // AID (owner, 2026-12-02): a big wall -- commitment IV+, 8+ pitches, or on a peak -- gets the alpine-rock flags; other aid the crag score.
+  eq("aid: a big wall (commitment VI / 16 pitches / on a peak / 'VI 5.8 A2') reads ALPINE ROCK; a one-pitch C1 and a 6-pitch A3 with no commitment read CRAG",
+    [A.aidCard({ discipline: "aid", commitment: "VI", pitches: 3 }), A.aidCard({ discipline: "aid", grade: "5.7 C3", pitches: 16 }), A.aidCard({ ...crag, discipline: "aid", pitches: 2, _dbArea: { areaType: "peak" } }), A.aidCard({ discipline: "aid", grade: "VI 5.8 A2" }),
+      A.aidCard({ ...crag, discipline: "aid", grade: "C1", pitches: 1 }), A.aidCard({ discipline: "aid", grade: "A3", pitches: 6 }), A.aidCard({ discipline: "aid", grade: "A2", pitches: 7 }), A.aidCard({ discipline: "trad", pitches: 20 }),
+      A.condKind({ discipline: "aid", pitches: 12 }, {}), A.condKind({ discipline: "aid", pitches: 1 }, {})],
+    ["alpine", "alpine", "alpine", "alpine", "crag", "crag", "crag", null, "alpinerock", null]);
   // STALE ZONE DATA: a device's zone rules that disagree with the forecast's own offset NOW give way to that offset.
   const nowS = Math.floor(Date.now() / 3600000) * 3600, stale = { timezone: "America/Los_Angeles", utc_offset_seconds: 3 * 3600, hourly: { time: [nowS - 3600, nowS + 7200] } };
   const want = new Date((nowS + 3 * 3600) * 1000);
@@ -821,7 +830,15 @@ console.log("\n12. HOUR BY HOUR — each box names its own period; the day's gus
   eq("the day's gust counts EVERY hour of the day (the summit forecast's own window): 50, the night hour included", sm.gust, 50);
   eq("...and the daylight maximum is kept beside it, so the card can state both: 20", sm.gustDay, 20);
   eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", s\.gust != null \? uWind\(s\.gust\) : "—", s\.gust != null && s\.gustDay != null \? "daylight hours: " \+ uWind\(s\.gustDay\) : null\]/.test(card), true);
-  eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : "Summit gusts to " \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
+  eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : \(v\.atPoint \? "Gusts at the map point to " : v\.dark \? "Summit gusts to " : "Gusts to "\) \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
+  // ROUND 6 (2026-12-02): a route with NO stored height is read at the map point, and every flag that would name the
+  // summit says so instead -- the wind, the wind chill, new snow and the freezing level above it.
+  {
+    const w = function (key, v) { return A.flagText({ key: key, v: v }); };
+    eq("with no stored height the flags name the MAP POINT, not a summit (wind, wind chill, new snow, freezing level)",
+      [w("wind", { gust: 60, dark: true, atPoint: true }), w("wind-chill", { chill: -30, aloft: true, atPoint: true }), w("new-snow", { inch: 8, atPoint: true }), w("fl-above", { above: 3000, atPoint: true })].every(function (t) { return /map point/.test(t) && !/summit/.test(t); }), true);
+    eq("...and a valley kind's gust names no summit", /summit/i.test(w("wind", { gust: 50, dark: false })), false);
+  }
   eq("the hour boxes for gusts and rain/snow carry the hour BEFORE the stamp (spanEnding)", /label="Gusts" when=\{spanEnding\(hr\)\}/.test(card) && /when=\{spanEnding\(hr\)\} value=\{sn != null && sn >= 0\.05/.test(card), true);
   eq("...and temperature, wind and the freezing level carry the reading AT the stamp", /label="Temperature" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Wind" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Freezing level" when=\{"at " \+ clockHr\(hr\)\}/.test(card), true);
   eq("the hour before 1 PM is '12–1 PM', and across noon and midnight it names both halves", /11 AM–12 PM/.test(tiles) && /11 PM–12 AM/.test(tiles), true);
