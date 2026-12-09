@@ -109,6 +109,7 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push) |
 | `scripts/check-push-rules.mjs` | PGlite replay; every event, the allow-list, blocks, switches, once-per-chat, what a climber cannot touch |
 | `scripts/check-push-crypto.mjs` | RFC 8291's own example byte for byte, a round trip, the VAPID JWT, the endpoint allow-list |
+| `scripts/oneoff/probe-push-delivery.mjs` | END TO END against production, hand-run: a local production build in an installed Chrome (Google's push service), the example account Avery turns it on in Settings, Blake messages her; checks the push is queued, delivered, NOT shown over the open app, shown once the app is hidden, opens the chat (and `?push=requests` Requests), and that switching it off removes the device. 16 checks, all passing 2026-12-09 |
 
 ## 4. Data
 `push_subscriptions` (one row per device: `user_id`, `channel`, `endpoint`, `p256dh`, `auth`, `last_ok_at`; a climber
