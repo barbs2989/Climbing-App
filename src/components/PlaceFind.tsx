@@ -32,7 +32,7 @@ export default function PlaceFind({ kit, place, onStartHere, onSeeMore }: PlaceF
   const key = place.mode === "route" ? "r:" + place.route.id : "a:" + place.area.id;
   return <div data-cm-place-find={place.mode}>
     <Suspense fallback={<ScreenSkeleton C={C} label="Loading crews and climbers…"/>}>
-      <PartnerSearch key={key} {...kit} place={place} onStartHere={onStartHere || undefined}/>
+      <PartnerSearch key={key} {...kit} place={{ ...place, seeMore: !!onSeeMore }} onStartHere={onStartHere || undefined}/>
     </Suspense>
     {onSeeMore ? <button type="button" onClick={onSeeMore} style={{ width: "100%", minHeight: 44, marginTop: 4, marginBottom: 12, padding: "10px 14px", borderRadius: 12, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>See more in Crews</button> : null}
   </div>;

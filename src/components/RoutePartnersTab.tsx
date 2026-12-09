@@ -125,6 +125,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   /* SIGNED IN, THE TAB IS REAL CLIMBERS AND REAL CREWS ONLY (owner's standing rule, applied here 2026-11-23): the example
      crews and example climber cards rendered beside a real account's own data. A guest and the no-database demo keep them. */
   const signedIn=!!(USE_DB&&who);
+  const _pf=signedIn&&!!findKit&&!(cragOnly&&mtn._unnamed);
   const _an=(!mtn._unnamed&&mtn.name)||"this crag";
   const day=function(d: string){return new Date(d+"T12:00").toLocaleDateString(DLOCALE,{month:"short",day:"numeric"});};
   /* CURRENT CREWS (owner, 2026-11-23): ONE section, always drawn, in place of "Crews on this climb" and "Sessions at <crag>",
@@ -146,14 +147,13 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   const _aType=(route._dbArea||{}).areaType||"";const _prep=_aType==="peak"?"on":["crag","wall","boulder","sector"].indexOf(_aType)>=0?"at":"in";/* The catalog area’s own name: `mtn` falls back to "this area", which is no place to list yourself (review 2026-11-23). */const _pn=(route._dbArea&&route._dbArea.name)||"";
   const showBackup=signedIn&&!cragOnly&&!!route.mountainId&&!!_pn;
   /* Someone listed for the route AND on its peak shows once, above. Dropped here rather than in RouteDetail so an all-duplicate peak does not read as an empty one, and held until the route list has loaded so a card does not jump up under a thumb (review 2026-11-23). */
-  const backupRows=areaPartners.filter(function(p){return !realPartners.some(function(r){return String(r.id)===String(p.id);});});
+  /* Under the locked search (_pf) the list above is ITS list, after its own filters, so nobody is dropped as "shown above" (review of #4265). */const backupRows=_pf?areaPartners:areaPartners.filter(function(p){return !realPartners.some(function(r){return String(r.id)===String(p.id);});});
   /* Judged on the RAW page: a blocked climber dropped from a full page must not make it read as complete (third review). */const areaPageFull=((_raRes.data)||[]).length>=areaLimit;
   const seeAllBackup=function(){if(onFindPartnersInArea)onFindPartnersInArea({id:route.mountainId,name:_pn,areaType:_aType||undefined,asPeak:_aType==="peak"});};
   const seedCards=signedIn?[]:partners;
   const savedShown=realPartners.filter(function(p){return p.saved!==false;}).length;
   const mineRow=function(c: PartnersTabMyCrew){const when=(agreedDate as (x: unknown) => string | null | undefined)(c)||(c.dates||[])[0]||"";return <div key={"mine-"+c.id} style={crewRowBox}><div style={{flex:1,minWidth:0}}><div style={{fontSize:12.5,fontWeight:700,color:C.text}}>{c.areaId?"Your "+((CAT[c.discipline||""]||{}).label||"crag")+" session at "+_an:"Your crew for this "+noun}</div><div style={{fontSize:12,color:C.textMuted}}>{when?day(when):"No day picked yet"}</div></div>{onOpenCrew?<button type="button" onClick={function(){onOpenCrew(c.id);}} style={{flexShrink:0,minHeight:40,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.text,fontSize:12,fontWeight:700,cursor:"pointer"}}>Open crew</button>:null}</div>;};
   /* CREWS › FIND, SET TO THIS CLIMB (owner 2026-12-02, PR 3 of the Crews redesign): signed in, the tab draws the Crews tab's own search locked here -- open crews, then climbers, then Start a crew here, the same cards and filters -- in place of its Current crews box and its climber lists. A crag route's search is its crag (crag partners are found by area, 0300); a crag with no name has no place to search and keeps the old lists. Your own crews here stay on top; the peak or area backup stays under it. */
-  const _pf=signedIn&&!!findKit&&!(cragOnly&&mtn._unnamed);
   const _aTypeR=(route._dbArea||{}).areaType||null;
   const _pfEl=_pf&&findKit?<PlaceFind kit={findKit} place={cragOnly?{mode:"area",area:{id:String(route.mountainId||""),name:mtn.name||"",areaType:_aTypeR}}:{mode:"route",route:route}} onStartHere={startCrew?function(){startCrew();}:null} onSeeMore={cragOnly?(onFindPartnersInArea?function(){onFindPartnersInArea({id:route.mountainId,name:mtn.name||"",areaType:_aTypeR||undefined});}:null):(onFindPartners||null)}/>:null;
   const listedHere=(myRouteListings||[]).some(function(l){return l.routeId===route.id;});
