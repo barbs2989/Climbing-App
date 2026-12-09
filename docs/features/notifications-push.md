@@ -92,11 +92,15 @@ this sends the same alerts to the phone for climbers whose app is closed.
   or while no device has push on; otherwise it makes a signed `{ kind: "fire-scan", id }` call to `send-push` (kind and id signed,
   as `push_enqueue` signs `push`, so one cannot be replayed as the other).
 - **Who:** `push_fire_targets()`: climbers on the allow-list, with a device, Objectives switch on, and their objectives with a coordinate.
-  `runFireScan` (`supabase/functions/_shared/fireScan.js`) groups them by PLACE across everyone (one read of each place's fire and weather feeds, at most
+  `runFireScan` (`supabase/functions/_shared/fireScan.js`) groups them by PLACE across everyone (one read of each place's fire and weather feeds, 8 places at a time, at most
   200 places a run), applies the rule per climber (`firePlaces`, 15 places each, as the bell), and hands each alert to
   `push_fire_alert()`, which sends an alert id to a climber ONCE (`push_fire_sent`, kept 60 days) through `push_enqueue` (allow-list,
   switch, blocks, 60 an hour, again). An alert the hourly cap refused is forgotten so the next hour can send it. A warning's id is its
   place and start day, not the weather service's product URL, which changes each time the warning is updated.
+- **Timing (review 2026-12-09):** `pg_net` stops waiting for `send-push` after 5 s, and reading places one at a time took ~0.3 s a
+  place (15 places: 4.4 s; 200 would be a minute, with every send after every read). Reads now run 8 places at once (15 places:
+  0.6 s), and a scan not done in 3 s replies 202 and finishes under `EdgeRuntime.waitUntil`, so a caller giving up cannot cut it
+  short; its summary then goes to the function log (`fire-scan {...}`). A quick scan still answers with its summary.
 - **A failed feed read** sends nothing for that place this hour and is counted in the scan's reply (`failedReads`); nothing is ever
   pushed that claims a place is clear.
 - **Safe before push is live:** every 0592 function is plpgsql (names resolve at run time) and the scan returns at once without the
