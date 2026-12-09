@@ -52,7 +52,7 @@ export function ViewingNow({ presence, noun, onViewProfile }) {
   const others = (presence && presence.others) || 0, viewers = (presence && presence.viewers) || [];
   if (!others && !viewers.length) return null;
   const k = Math.max(others, viewers.length);
-  return <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginBottom: 8, fontSize: 12.5, color: C.textSub }}>
+  return <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 8, fontSize: 12.5, color: C.textSub }}>
     <span className="cm-pulse" style={{ width: 7, height: 7, borderRadius: "50%", background: C.green, flexShrink: 0 }} />
     <span><b style={{ color: C.green }}>{n(k)}</b> {k === 1 ? "climber" : "climbers"} viewing this {noun || "climb"} now</span>
     {viewers.slice(0, 4).map((v, i) => {
@@ -74,7 +74,7 @@ function Tile({ label, value, sub, onOpen, go }) {
     {sub ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.4, marginTop: 2 }}>{sub}</div> : null}
     {onOpen && go ? <div style={{ display: "flex", alignItems: "center", gap: 2, fontSize: 11.5, fontWeight: 700, color: C.blue, lineHeight: 1.4, marginTop: 3 }}>{go}<Chevron size={13} color={C.blue} /></div> : null}
   </>;
-  const box = { background: C.surface, border: "1px solid " + (onOpen ? C.blueDim : C.border), borderRadius: 10, padding: "9px 11px", minWidth: 0 };
+  const box = { background: C.surface, border: "1px solid " + (onOpen ? C.blueDim : C.border), borderRadius: 12, padding: "9px 11px", minWidth: 0 };
   return onOpen ? <button type="button" onClick={onOpen} style={{ ...box, display: "block", width: "100%", textAlign: "left", font: "inherit", color: "inherit", cursor: "pointer" }}>{body}</button> : <div style={box}>{body}</div>;
 }
 
@@ -118,7 +118,7 @@ export default function RouteStats({ routeId, cragOnly, onOpenPartners, live }) 
       <Tile label="On objectives" value={s.objectives} sub={Number(s.objectives) === 1 ? "climber saved it" : "climbers saved it"} onOpen={onOpenPartners && (cragOnly || Number(s.objectives) > 0) ? onOpenPartners : null} go={cragOnly ? "Partners at this crag" : "See who"} />
     </div>
     {typical.length ? <div style={{ marginTop: 12 }}>
-      {typical.map(([k, v]) => <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12.5, lineHeight: 1.5, padding: "4px 0", borderBottom: "1px solid " + C.border }}>
+      {typical.map(([k, v]) => <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 12.5, lineHeight: 1.5, padding: "4px 0", borderBottom: "1px solid " + C.border }}>
         <span style={{ color: C.textSub }}>{k}</span><span style={{ color: C.text, fontWeight: 700, textAlign: "right" }}>{v}</span>
       </div>)}
     </div> : null}

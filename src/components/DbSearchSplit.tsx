@@ -66,7 +66,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
   const { data: hitAreaTrails } = useAreaTrailsByIds(hitAreaIds);
   useEffect(() => { if (onModeChange) onModeChange(mode); }, [mode, onModeChange]);
   const tab = (on: boolean): CSSProperties => ({ flex: 1, padding: "7px 0", textAlign: "center", fontSize: 12.5, fontWeight: 700, cursor: "pointer", borderRadius: 7, background: on ? C.actionSolid : "transparent", color: on ? C.onSolid : C.textSub });
-  const row = { display: "flex", alignItems: "center", gap: 10, padding: "9px 4px", cursor: "pointer", borderBottom: "1px solid " + C.borderLight };
+  const row = { display: "flex", alignItems: "center", gap: 12, padding: "9px 4px", cursor: "pointer", borderBottom: "1px solid " + C.borderLight };
   return (
     // A CARD OF ITS OWN on the area page (owner, 2026-11-18): headed like the page's other cards (Classic climbs,
     // Photos), with no outer margin -- the card's own gap spaces it -- and the bar painted with the page colour only
@@ -74,12 +74,12 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
     <div>
       <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Search " + scope.name}</h2>
       <div ref={wrapRef} style={{ margin: "0 -14px", height: pin ? pin.height : undefined }}>
-      <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)", borderBottom: "1px solid " + C.borderLight } : {}), boxSizing: "border-box", background: pin ? C.bg : "transparent", padding: "8px 14px 8px" }}>
+      <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)", borderBottom: "1px solid " + C.borderLight } : {}), boxSizing: "border-box", background: pin ? C.bg : "transparent", padding: "8px 16px 8px" }}>
       <div style={{ display: "flex", gap: 4, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: 3, marginBottom: 8 }}>
         <div {...clickable(() => setMode("areas"))} aria-pressed={mode === "areas"} style={tab(mode === "areas")}>Areas</div>
         <div {...clickable(() => setMode("routes"))} aria-pressed={mode === "routes"} style={tab(mode === "routes")}>Routes</div>
       </div>
-      <input aria-label={mode === "areas" ? "Search areas, crags, peaks" : "Search routes"} value={q} onChange={e => setQ(e.target.value)} placeholder={mode === "areas" ? AREAS_PLACEHOLDER : ROUTES_PLACEHOLDER} style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, boxSizing: "border-box", outline: "none" }} />
+      <input aria-label={mode === "areas" ? "Search areas, crags, peaks" : "Search routes"} value={q} onChange={e => setQ(e.target.value)} placeholder={mode === "areas" ? AREAS_PLACEHOLDER : ROUTES_PLACEHOLDER} style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, boxSizing: "border-box", outline: "none" }} />
       </div>
       </div>
       {qq ? (
@@ -87,8 +87,8 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
         // of them were hidden behind a second scrollbar. They run down the page instead.
         <div style={{ marginTop: 6, opacity: held ? 0.5 : 1, transition: "opacity 120ms" }} aria-busy={held || undefined}>
           {mode === "areas" ? (
-            la ? <LoadingRows C={C} label="Loading…" style={{padding: "14px 4px"}}/>
-            : ea ? <div style={{ fontSize: 13, color: C.red, padding: "14px 4px", textAlign: "center" }}>Couldn't search areas.</div>
+            la ? <LoadingRows C={C} label="Loading…" style={{padding: "16px 4px"}}/>
+            : ea ? <div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search areas.</div>
             : !areaHits || !areaHits.length ? <EmptyState C={C} icon="search" action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>
             : <>
               {areaHits.map((a: DbSearchSplitArea) => (
@@ -100,14 +100,14 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
                   <AreaRowArrow C={C} />
                 </div>
               ))}
-              {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "10px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
+              {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
             </>
           ) : <>
             {/* Which areas these words name, one tap from the Areas tab (owner note 2026-11-26): the Routes tab matches a
                 climb's own name only, so "rainier" here lists no climb on Mount Rainier. */}
             {!ea && !la ? <SearchModeHint C={C} q={qq} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
-            {lr ? <LoadingRows C={C} label="Loading…" style={{padding: "14px 4px"}}/>
-            : er ? <div style={{ fontSize: 13, color: C.red, padding: "14px 4px", textAlign: "center" }}>Couldn't search routes.</div>
+            {lr ? <LoadingRows C={C} label="Loading…" style={{padding: "16px 4px"}}/>
+            : er ? <div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search routes.</div>
             : !routeHits || !routeHits.length ? <EmptyState C={C} icon="search" action={areaHits && areaHits.length ? undefined : <AreasInsteadHint C={C} onSearchAreas={() => setMode("areas")} />}>No routes match.</EmptyState>
             // The same row every other route list draws (discipline glyph, Classic, your Done/Saved, grade),
             // with the hit's crag as its place and the typed text in bold, as the seed search showed it.

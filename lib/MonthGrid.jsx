@@ -24,17 +24,17 @@ export default function MonthGrid({ climbs, events, onOpenCrew, onOpenEvent }) {
   const title = first.toLocaleDateString(DLOCALE, { month: "long", year: "numeric" });
   const weekdays = [0, 1, 2, 3, 4, 5, 6].map(i => new Date(2026, 0, 4 + i).toLocaleDateString(DLOCALE, { weekday: "short" }));
   const step = d => setYm(p => { const t = new Date(p.y, p.m + d, 1); return { y: t.getFullYear(), m: t.getMonth() }; });
-  const navBtn = { width: 44, height: 44, borderRadius: 10, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 16, cursor: "pointer" };
+  const navBtn = { width: 44, height: 44, borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 16, cursor: "pointer" };
   return (
     <section aria-label="Month view" style={{ marginBottom: 20 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
         <button onClick={() => step(-1)} aria-label="Previous month" style={navBtn}>‹</button>
         <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 800 }}>{title}</div>
-        {ym.y !== now.getFullYear() || ym.m !== now.getMonth() ? <button onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() })} style={{ ...navBtn, width: "auto", padding: "0 10px", fontSize: 12.5, fontWeight: 700 }}>Today</button> : null}
+        {ym.y !== now.getFullYear() || ym.m !== now.getMonth() ? <button onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() })} style={{ ...navBtn, width: "auto", padding: "0 12px", fontSize: 12.5, fontWeight: 700 }}>Today</button> : null}
         <button onClick={() => step(1)} aria-label="Next month" style={navBtn}>›</button>
       </div>
       <div role="grid" aria-label={title} style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", border: "1px solid " + C.border, borderRadius: 12, overflow: "hidden", background: C.border, gap: 1 }}>
-        {weekdays.map(w => <div key={w} role="columnheader" style={{ background: C.surface, padding: "6px 4px", fontSize: 11, fontWeight: 800, color: C.label, textAlign: "center", textTransform: "uppercase", letterSpacing: 0.3 }}>{w}</div>)}
+        {weekdays.map(w => <div key={w} role="columnheader" style={{ background: C.surface, padding: "8px 4px", fontSize: 11, fontWeight: 800, color: C.label, textAlign: "center", textTransform: "uppercase", letterSpacing: 0.3 }}>{w}</div>)}
         {shown.map(d => {
           const k = ymd(d), items = byDay[k] || [], inMonth = d.getMonth() === ym.m, isToday = k === today;
           return <div key={k} role="gridcell" aria-label={d.toLocaleDateString(DLOCALE, { weekday: "long", month: "long", day: "numeric" }) + (items.length ? ", " + items.length + (items.length === 1 ? " entry" : " entries") : "")} style={{ background: inMonth ? C.bg : C.surface, minHeight: 78, padding: 4, display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>

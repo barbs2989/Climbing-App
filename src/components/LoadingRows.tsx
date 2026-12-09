@@ -21,11 +21,11 @@ export interface LoadingRowsProps {
 export default function LoadingRows({ C, label, rows = 2, style }: LoadingRowsProps) {
   const pulse = "cmPulse 1.2s ease-in-out infinite";
   return (
-    <div role="status" aria-live="polite" style={{ padding: "6px 0", ...style }}>
+    <div role="status" aria-live="polite" style={{ padding: "8px 0", ...style }}>
       <style>{"@keyframes cmPulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:reduce){[style*=cmPulse]{animation:none!important}}"}</style>
       <div style={{ color: C.textMuted, fontSize: 12.5, marginBottom: 8 }}>{label}</div>
       {Array.from({ length: rows }, (_, k) => (
-        <div key={k} aria-hidden="true" style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: k === rows - 1 ? 0 : 8 }}>
+        <div key={k} aria-hidden="true" style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: k === rows - 1 ? 0 : 8 }}>
           <div style={{ width: 28, height: 28, borderRadius: 8, background: C.surface, flexShrink: 0, animation: pulse }} />
           <div style={{ flex: 1 }}>
             <div style={{ width: k % 2 ? "55%" : "75%", height: 10, borderRadius: 6, background: C.surface, marginBottom: 6, animation: pulse }} />

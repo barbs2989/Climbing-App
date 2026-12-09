@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Spacing is on the scale everywhere (2026-12-09, owner: "round up")**: the paddings, gaps and corner radii that sat halfway between steps of the 4 / 8 / 12 / 16 / 24 scale were rounded up — 6 to 8, 10 to 12, 14 to 16 — about 1,780 values in 281 files, so screens are a touch roomier and no tap area shrank. See `docs/features/app-shell-and-layout.md`.
 - **Conditions accuracy round 6** (owner-planned 2026-12-02): every Conditions card was audited, 3 routes each across the 11 kinds. Fixes:
   - A BC or Alberta crag's hours no longer read an hour early on a device with old time-zone rules.
   - Wind, wind chill, new-snow and freezing-level flags say "the map point" where a route stores no height.

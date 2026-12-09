@@ -46,7 +46,7 @@ export default function IceFormationLine({ activity, reportsUnavailable, onSeeCo
     : f ? f.tags.join(", ") + " · reported " + ago(f.date) + (fresh ? "" : ", may have changed since")
     : "No report yet says how formed it is";
   const col = !f ? C.textMuted : !fresh ? C.textSub : danger ? C.red : good ? C.green : C.amber;
-  return <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "8px 14px", marginBottom: 12, display: "flex", alignItems: "center", gap: 10 }}>
+  return <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "8px 16px", marginBottom: 12, display: "flex", alignItems: "center", gap: 12 }}>
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ ...SUB_LABEL, marginBottom: 2 }}>Is it in?</div>
       <div style={{ fontSize: 13, fontWeight: f && fresh ? 700 : 400, color: col, lineHeight: 1.45 }}>{text}</div>
