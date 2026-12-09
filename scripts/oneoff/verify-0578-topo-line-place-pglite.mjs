@@ -8,7 +8,7 @@
 //   4. B cannot move their line to a route filed in a different area by an update;
 //   5. the route page's read finds A's photo from B's route, through B's line (useRouteTopos's 2nd read);
 //   6. a photo posted on an AREA page (area_photo, no route) takes a line for a route filed in that area.
-// Run it WITHOUT 0578 in supabase/migrations and 3-4 fail: that is the gap.
+// Run it WITHOUT 0578 and 3-4 fail; WITHOUT 0583 (keeping 0578) and 12-13 fail.
 //   node scripts/oneoff/verify-0578-topo-line-place-pglite.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -116,6 +116,21 @@ ok(!fold, "10: a catalog fold run as postgres can move a photo with lines on it"
 // 11: a line for a climb that does not exist says so
 const ghost = await draw(B, T, "zz_no_such_route");
 ok(!!ghost.error && /does not exist/.test(ghost.error), "11: a line for a missing climb is refused as missing, not as the wrong place" + (ghost.error ? " (" + ghost.error.slice(0, 50) + ")" : ""));
+const nbId = nb.rows[0] && nb.rows[0].id;
+// 12 (0583): a fold run as postgres re-points a line at the route it keeps, filed in another area: let through.
+// Before 0583 only the PHOTO trigger skipped catalog jobs, and this rolled the fold back.
+const refold = await db.query("update topo_lines set route_id = 'zz_r3' where id = $1 returning id", [nbId]).then(() => null, (e) => e.message);
+ok(!refold, "12: a catalog fold run as postgres can re-point a line at a route in another area" + (refold ? " — " + refold : ""));
+await db.exec(`begin; set local session_replication_role = replica; update topo_lines set route_id = 'zz_r2' where id = '${nbId}'; commit;`); // put it back
+// 13 (0583): another climber's HELD line still holds the photo in place. Before 0583 the photo trigger read
+// topo_lines as the uploader, 0492's policy hid B's held line, and the move went through.
+await db.exec(`begin; set local session_replication_role = replica; update topo_lines set moderation = 'held' where id = '${nbId}'; commit;`); // fixture only
+const mvHeld = await as(A, "update topos set area_id = 'zz_far' where id = $1 returning id", [T]);
+ok(!!mvHeld.error && /cannot move/.test(mvHeld.error), "13: the uploader cannot move the photo out from under another climber's HELD line" + (mvHeld.error ? "" : " — it MOVED"));
+await db.exec(`begin; set local session_replication_role = replica; update topo_lines set moderation = 'visible' where id = '${nbId}'; commit;`);
+// 14: ...and a climber is still refused a line for a route filed elsewhere
+const back = await draw(B, T, "zz_r3");
+ok(!!back.error, "14: a climber is still refused a line for a route filed elsewhere" + (back.error ? "" : " — it was STORED"));
 
 console.log(`\nverify-0578: ${passes} passed, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

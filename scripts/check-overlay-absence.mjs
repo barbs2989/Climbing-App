@@ -209,7 +209,7 @@ for (const st of states) {
 // Fail closed on a KNOWN instance. Three versions of this measurement printed a small number and
 // were blind; the only thing that caught each was this assertion.
 if (!rows.some((r) => r.name === "inboxOpen")) {
-  console.error("FAIL — the Inbox is absent and it demonstrably says \"No friend chats yet\".");
+  console.error("FAIL — the Inbox is absent and it demonstrably says \"No chats yet\".");
   console.error("The measurement is still blind. Do not read any number from this run.");
   process.exit(1);
 }
