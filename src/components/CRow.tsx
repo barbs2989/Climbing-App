@@ -50,7 +50,7 @@ export interface CRowProps {
   underFlaggedHeading?: boolean;
   /** The line under the label, when the list has its own to give ("3 of 5 reports · latest 1w ago"). Left out, it is the report count, season and year. */
   meta?: string;
-  /** A hazard reported inside the recent window and not voted gone: it carries a red "reported recently" mark. */
+  /** A hazard reported inside the recent window: it carries a red "reported recently" mark (votes do not remove it). */
   fresh?: boolean;
 }
 
