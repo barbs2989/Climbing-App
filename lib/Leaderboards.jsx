@@ -137,7 +137,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   };
   const perfPts=pp=>{if(pp._pts)return pp._pts[disc]||0;const gi=gradeFor(pp);let vol;if(disc==="all"){const sends=pp.stats&&pp.stats.sends||{};vol=(sends.rock&&sends.rock.life||0)+(sends.bouldering&&sends.bouldering.life||0)+(sends.alpine&&sends.alpine.life||0)+(sends.ice&&sends.ice.life||0)+(sends.scrambling&&sends.scrambling.life||0)+(sends.mountaineering&&sends.mountaineering.life||0);}else{vol=sendsOf(pp,dn,"life");}return Math.round(vol*(8+Math.max(0,gi)*Math.max(0,gi)*0.35));};
   const B={
-    /* NO VOUCHED BOARD (owner 2026-12-09): a board made a vouch something to collect, the pressure the vouch rules exist to resist (0610), and it was the one board that ranked what OTHER people said about a climber. The count stays on cards and profiles. */
+    /* NO VOUCHED BOARD (owner 2026-12-09): a board made a vouch something to collect, the pressure the vouch rules exist to resist (0620), and it was the one board that ranked what OTHER people said about a climber. The count stays on cards and profiles. */
     points:{id:"points",label:"Send points",val:pp=>perfPts(pp),disp:pp=>perfPts(pp).toLocaleString(),suffix:"pts",note:real?"Climbs a tagged partner confirmed, or that were recorded with GPS, scored by grade. Self-logged climbs count on the other boards.":undefined},
     peaksYr:{id:"peaksYr",label:"Peaks 1yr",val:pp=>peaksOf(pp,"yr"),suffix:"peaks · 12mo",note:"Different summits in the last 12 months: a Summit tick, or a climb you topped out on."},
     peaksLife:{id:"peaksLife",label:"Peaks all-time",val:pp=>peaksOf(pp,"life"),suffix:"summits",note:"Different summits, all time: a Summit tick, or a climb you topped out on."},

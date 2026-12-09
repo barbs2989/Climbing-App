@@ -12,7 +12,7 @@ import { POP_CLOSE } from "./popupChrome.js";
 /* One shared climb, whichever kind it is. */
 const climbKey=c=>c?(c.kind==="log"?"log:"+c.logId:"trip:"+c.crewId+"@"+c.date):"";
 
-/* A VOUCH RESTS ON A CLIMB THE TWO DID TOGETHER (owner 2026-12-09, migration 0610): a climb YOU logged naming this
+/* A VOUCH RESTS ON A CLIMB THE TWO DID TOGETHER (owner 2026-12-09, migration 0620): a climb YOU logged naming this
    climber as a partner, or a crew trip you were both on whose day has passed. `climbs` is that list, newest first,
    from the database for a signed-in climber ([{kind, logId, crewId, date, routeId, areaId, place}]); the sheet lists
    it and the vouch stores the one picked, so the card can print it and the database can check it. The catalog search
@@ -48,7 +48,7 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
   const _cur=initial&&initial.climb?climbKey(initial.climb):"";
   const picked=list.find(c=>climbKey(c)===pickKey)||list.find(c=>climbKey(c)===_cur)||list[0]||null;
   const ready=Array.isArray(climbs);
-  /* A vouch says at least one thing (the database refuses an empty one, 0610). */
+  /* A vouch says at least one thing (the database refuses an empty one, 0620). */
   const says=again||!!text.trim()||skills.length>0||Object.keys(ratings).some(k=>Number(ratings[k])>=1);
   /* Editing a vouch whose climb is gone, with no other shared climb: the words can still be saved; it stays not shown. */
   const canPost=says&&(picked||(initial&&ready));
