@@ -103,7 +103,7 @@ export interface ProfileClimber {
   partnerAreaPaths?: ReadonlyArray<string | null | undefined>;
   /** The vouches that SHOW: every count and average on the profile reads this list. */
   vouches: Vouch[];
-  /** On your own profile only: the vouches about you that you hid (0606). Listed under the rest, counted nowhere. */
+  /** On your own profile only: the vouches about you that you hid (0610). Listed under the rest, counted nowhere. */
   hiddenVouches?: Vouch[];
   communityVouches?: number;
   photos?: string[] | null;
@@ -220,7 +220,7 @@ export default function FullProfile({restricted,onRestrict,notify,climber,onClos
   // rest, and HIDE seed-only sections rather than showing zeros we don't know.
   const _realId=realProfileId(climber.id);
   const realProfileQ=useFullProfile(_realId);
-  /* VOUCHES ARE READ SIGNED IN (0606): a vouch says who climbed with whom, and when. A guest's read would be refused, which is neither "couldn't load" nor "none", so it is not attempted and the tab says to sign in. */
+  /* VOUCHES ARE READ SIGNED IN (0610): a vouch says who climbed with whom, and when. A guest's read would be refused, which is neither "couldn't load" nor "none", so it is not attempted and the tab says to sign in. */
   const _guestVouches=!!_realId&&!DB_UID;
   const realVouchesQ=useClimberVouches(_guestVouches?null:_realId);
   const _vAuthorIds=useMemo(()=>_realId?[...new Set((realVouchesQ.data||[]).map((r: { from_id: string })=>r.from_id))]:[],[_realId,realVouchesQ.data]);
@@ -259,7 +259,7 @@ export default function FullProfile({restricted,onRestrict,notify,climber,onClos
   },[climber,_realId,realProfileQ.data,realVouchesQ.data,vAuthorsQ.data,realObjQ.data,realVerQ.data]);
   const [ptS,setPtS]=useState(climber._tab&&climber._tab!=="speed"?climber._tab:"overview");const pt=own?own.tab:ptS;const setPt=own?own.onTab:setPtS;const [invOpen,setInvOpen]=useState(false);/* The Vouches tab's sort order (sortVouches, in core). */const [vsort,setVSort]=useState<VouchSortKey>("new");const invRef=useRef<HTMLDivElement | null>(null);/* The mutual-friends sheet swaps the climber while this sheet stays mounted: the next profile opens at its top. */const sheetRef=useRef<HTMLDivElement | null>(null);usePaneTop(sheetRef,climber.id);/* INVITE TO CREW DOES SOMETHING YOU CAN SEE (owner walkthrough 2026-11-14): it only opened the crews panel far below the fold, so it looked dead, and with no crews there was no panel at all. With crews it opens the panel and brings it into view; with none it starts a crew with them -- on the climb this profile was opened for, a climb you both saved, one of theirs, or one of yours, in that order -- and with no climb anywhere it shows their objectives to pick from. */const inviteToCrewTap=()=>{if(myCrews&&myCrews.length){setInvOpen(true);setTimeout(()=>{const el=invRef.current;if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},60);return;}if(climber._fromRoute&&onFormCrew){onFormCrew(climber._fromRoute);return;}const theirs=climber.objectiveIds||[];const ids=([] as Array<string | number>).concat(sharedRoute&&sharedRoute.id!=null?[sharedRoute.id]:[],theirs.filter(id=>ME.objectiveIds.includes(id)),theirs,ME.objectiveIds||[]);let pick: ProfileRoute | null=null;for(const id of ids){pick=_objRoute(id);if(pick)break;}if(pick&&onFormCrew){onFormCrew(pick);return;}setPt("objectives");};
   const isSelf=climber.id===ME.id;
-  /* WHAT A READER CAN DO ABOUT A VOUCH (owner 2026-12-09, migration 0606). On YOUR OWN profile: hide it (it leaves your
+  /* WHAT A READER CAN DO ABOUT A VOUCH (owner 2026-12-09, migration 0610). On YOUR OWN profile: hide it (it leaves your
      profile and every count, as if it were not given; the voucher is not told) or show it again, and report it. On
      someone else's: report it. Never a public reply. Only a real vouch has a row to act on, and nobody reports their own. */
   const _vBtn={minHeight:36,padding:"6px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.textSub,fontSize:12,fontWeight:700,cursor:"pointer"};

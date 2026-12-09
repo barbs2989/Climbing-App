@@ -62,9 +62,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
   hosts. Pure WebCrypto under Node, no network.
 
-- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0606, owner 2026-12-09).** Replays every migration into
+- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0610, owner 2026-12-09).** Replays every migration into
   PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
-  who would try to break it: 42 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
+  who would try to break it: 52 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
   `check:guard-wiring`'s EXCLUDED with its trigger.
   - **What it proves:** signed out reads nothing; a vouch is refused with no climb, off a log that does not name the
     receiver, off someone else's log, off a trip that has not happened or they were not on, and when it says nothing;
@@ -74,9 +74,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     hides it, and the voucher's own read does not say so; a block either way, a ban and a live suspension silence it
     and lifting each brings it back; it can be reported and taken down; and the one-time pass in the migration attaches
     an older vouch to a log or a crew trip and leaves one with no shared climb uncounted.
-  - **Every state is asserted three ways** (`shown`): `vouches_about`, a direct read of the table, and
-    `partner_counts`. A rule the function applied and the read policy did not would leave a hidden vouch one REST
-    call away.
+  - **Every state is asserted three ways** (`shown`): `vouches_about`, `partner_counts`, and a direct read of the
+    TABLE, which must hand a third party nothing at all. The first version of the read policy re-applied the rules to
+    the table, and an independent review (2026-12-09) found it looser than the function three ways: a viewer the
+    receiver had blocked could still read it, it gave the climb's exact day and crew id where the function gives a
+    month, and the voucher could select `hidden_at` and learn what they are not told. So the table is now readable by
+    a vouch's voucher (minus `hidden_at` and `moderation`, by column grant) and the team only.
+  - **Also from that review, each now asserted:** withdrawing a hidden or removed vouch and vouching again leaves it
+    hidden or removed (`vouch_marks`); a crew trip the crew called off, or that a revealed and undisputed report says
+    one of the two missed, backs no vouch (`vouch_trip_ok`); a held vouch is told to its voucher, who can appeal.
   - **The bug it caught while being written:** the says-something test was `not (a or b or c)` with `b` comparing a
     key the vouch did not carry. That is `not (false or NULL)`, which is NULL, which a PL/pgSQL `IF` reads as "do not
     raise", so an empty vouch was written. Every term is now coalesced.

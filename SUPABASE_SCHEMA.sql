@@ -2459,6 +2459,15 @@ CREATE POLICY "add own verification pending" ON public.verification_records AS P
 CREATE POLICY "update own verification unverified" ON public.verification_records AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (status <> 'verified'::text) AND (verified_at IS NULL)));
 CREATE POLICY "view own verification" ON public.verification_records AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
+CREATE TABLE public.vouch_marks (
+  from_id uuid NOT NULL,
+  to_id uuid NOT NULL,
+  hidden_at timestamp with time zone,
+  moderation text NOT NULL DEFAULT 'visible'::text,
+  CONSTRAINT vouch_marks_pkey PRIMARY KEY (from_id, to_id)
+);
+ALTER TABLE public.vouch_marks ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.vouches (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   from_id uuid NOT NULL,
@@ -2487,7 +2496,7 @@ ALTER TABLE public.vouches ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "delete own vouches" ON public.vouches AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "edit own vouches" ON public.vouches AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = from_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "give vouches" ON public.vouches AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
-CREATE POLICY "read vouches signed in" ON public.vouches AS PERMISSIVE FOR SELECT TO authenticated USING (((from_id = ( SELECT auth.uid() AS uid)) OR (private.vouch_live(vouches.*) AND ((hidden_at IS NULL) OR (to_id = ( SELECT auth.uid() AS uid)))) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "read own vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO authenticated USING (((from_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
 
 CREATE TABLE public.zip_centroids (
   zip text NOT NULL,

@@ -497,7 +497,7 @@ else fail(`the browse row no longer explains the missing match % (${JSON.stringi
   if (compat(good, flaky) === compat(flaky, good)) ok("reliability counts both sides, so it keeps the pair's number one number");
   else fail("reliability made the match differ by direction");
   const seedRel = M.compatParts({}, { vouches: [{ ratings: { reliability: 5 } }, { ratings: { reliability: 4, safety: 2 } }] }).find((r) => r.k === "rel");
-  // Vouch stars left the reliability record on 2026-12-09 (owner, 0606): a climber can hide a vouch they received, and
+  // Vouch stars left the reliability record on 2026-12-09 (owner, 0610): a climber can hide a vouch they received, and
   // this record is the one figure on a profile its owner cannot shape. So vouches alone are NO record.
   if (!seedRel.known && !seedRel.rec) ok("vouch Reliability stars are not a reliability record: a climber with vouches and no crew trips has none");
   else fail(`vouch stars are still read as reliability: ${JSON.stringify(seedRel)}`);

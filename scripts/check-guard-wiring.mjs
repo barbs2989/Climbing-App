@@ -90,7 +90,7 @@ const EXCLUDED = {
     "rules as each climber. Hand-run before pushing a change to crew_trip_reports, crew_trip_replies, " +
     "crew_departures, their functions, or the reliability reads in lib/db.js. No credential and no network.",
   "check-vouch-rules.mjs":
-    "replays every migration into PGlite (~40s of WASM, like check:trip-reports) and drives 0606's vouch rules as " +
+    "replays every migration into PGlite (~40s of WASM, like check:trip-reports) and drives 0610's vouch rules as " +
     "each climber: a vouch rests on a shared climb, its receiver can hide it, a block or a ban silences it, and the " +
     "counts count only what shows. Hand-run before pushing a change to vouches, its trigger, policies or functions, " +
     "or the vouch reads and writes in lib/db-social.js. No credential and no network.",

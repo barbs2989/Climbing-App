@@ -54,7 +54,7 @@ export interface FriendsFeedProps {
   onVouch?: (f: FeedFriend) => void;
   onUnvouch?: (f: FeedFriend) => void;
   hasVouched?: (id: string | number) => boolean;
-  /** Can you vouch for this friend: do you two share a climb a vouch can rest on (0606)? When it says no, the row draws no Vouch button. Omitted = always. */
+  /** Can you vouch for this friend: do you two share a climb a vouch can rest on (0610)? When it says no, the row draws no Vouch button. Omitted = always. */
   canVouch?: (f: FeedFriend) => boolean;
 }
 

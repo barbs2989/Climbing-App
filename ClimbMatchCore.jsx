@@ -186,7 +186,7 @@ export function shortDate(d){
   if(isNaN(dt.getTime()))return raw;
   try{return dt.toLocaleDateString(DLOCALE,{month:"short",day:"numeric",year:"numeric"});}catch(e){return raw;}
 }
-/* `vouches.reason` holds what the voucher SAID as JSON ({ratings, skills, text, practicedOn, wouldClimbAgain}; older ones also a typed `route`/`routeId`, no longer shown: the climb is the row's own, 0606);
+/* `vouches.reason` holds what the voucher SAID as JSON ({ratings, skills, text, practicedOn, wouldClimbAgain}; older ones also a typed `route`/`routeId`, no longer shown: the climb is the row's own, 0610);
    an old or one-tap vouch holds plain words, or nothing. Every reader goes through this one parser: the
    "vouched for you" notification printed the column raw, so a climber read `"{"route":"Coleman–Deming…`. */
 export function parseVouchReason(reason){
@@ -202,7 +202,7 @@ export function vouchRowsFrom(rows,authors){
        another climber's vouch rows with this — so a bare `.name` published every voucher's real
        name on somebody else's profile, whatever their own "Show my real name publicly" setting
        said. The friends list and crew roster were unified on this gate when 0175 made the
-       setting real; this surface was missed. The missing-author fallback is unchanged. */return {id:row.id,fromId:row.from_id,hidden:row.hidden===true,from:a?pubNameRow(a):"A ClimbMatch member",avatar:a&&a.avatar,/* THE CLIMB THE VOUCH RESTS ON (0606), from the database: the log or crew trip the two share, never the name the voucher once typed. Its month, not its day -- a vouch can rest on a log its reader cannot open. */route:row.climb_name||"",routeId:typeof row.climb_route_id==="string"&&row.climb_route_id?row.climb_route_id:undefined,climbMonth:typeof row.climb_month==="string"&&/^\d{4}-\d{2}/.test(row.climb_month)?row.climb_month.slice(0,7):undefined,date:row.created_at?row.created_at.slice(0,10):"",ratings:parsed.ratings||{},skills:liveSkills(parsed.skills),text:parsed.text||"",practicedOn:typeof parsed.practicedOn==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(parsed.practicedOn)?parsed.practicedOn:undefined,wouldClimbAgain:parsed.wouldClimbAgain===true/* only an explicit YES: a one-tap vouch never asks, and `!==false` printed "Would climb again" under every one of them */};
+       setting real; this surface was missed. The missing-author fallback is unchanged. */return {id:row.id,fromId:row.from_id,hidden:row.hidden===true,from:a?pubNameRow(a):"A ClimbMatch member",avatar:a&&a.avatar,/* THE CLIMB THE VOUCH RESTS ON (0610), from the database: the log or crew trip the two share, never the name the voucher once typed. Its month, not its day -- a vouch can rest on a log its reader cannot open. */route:row.climb_name||"",routeId:typeof row.climb_route_id==="string"&&row.climb_route_id?row.climb_route_id:undefined,climbMonth:typeof row.climb_month==="string"&&/^\d{4}-\d{2}/.test(row.climb_month)?row.climb_month.slice(0,7):undefined,date:row.created_at?row.created_at.slice(0,10):"",ratings:parsed.ratings||{},skills:liveSkills(parsed.skills),text:parsed.text||"",practicedOn:typeof parsed.practicedOn==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(parsed.practicedOn)?parsed.practicedOn:undefined,wouldClimbAgain:parsed.wouldClimbAgain===true/* only an explicit YES: a one-tap vouch never asks, and `!==false` printed "Would climb again" under every one of them */};
   });
 }
 const uImp=()=>UNITS!=="metric";

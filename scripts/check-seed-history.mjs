@@ -244,7 +244,7 @@ if (!demo.includes(MARK)) {
 // USE_DB is a module constant read from import.meta.env, so it is set here by STUBBING
 // ./lib/supabase rather than standing up a client -- which on node 20 would also need the
 // WebSocket constructor RealtimeClient builds at construction.
-// SUPERSEDED 2026-12-09 (migration 0606). The picker described above is gone: a vouch now rests on a climb the two
+// SUPERSEDED 2026-12-09 (migration 0610). The picker described above is gone: a vouch now rests on a climb the two
 // climbers SHARE, the sheet lists only those (a log of yours naming them, or a crew trip you were both on, from
 // vouch_climbs_with under USE_DB), and the database refuses anything else. There is no catalog search and no
 // `suggest` list, so no seed climb can be offered or written onto a real vouch by ANY path. What is left to hold is
@@ -255,7 +255,7 @@ if (!demo.includes(MARK)) {
   if (!/export default function GiveVouch\(\{[^)]*\bclimbs\b/.test(code)) fail("ANCHOR LOST: GiveVouch no longer takes a `climbs` prop — the shared-climb picker this section guards could not be found");
   else {
     const back = ["ROUTES", "useRouteSearch", "fuzzyMatchAny", "suggest"].filter((n) => new RegExp("\\b" + n + "\\b").test(code));
-    if (back.length) fail(`the vouch sheet reads ${back.join(", ")} again — a vouch rests on a climb the two share (0606), so it lists those and never a catalog or a seed climb`);
+    if (back.length) fail(`the vouch sheet reads ${back.join(", ")} again — a vouch rests on a climb the two share (0610), so it lists those and never a catalog or a seed climb`);
     else ok("the vouch sheet lists only the climbs two climbers share: no seed routes, no catalog search");
     if (!/!initial&&ready&&!list\.length/.test(code)) fail("ANCHOR LOST: the vouch sheet's no-shared-climb branch could not be found — with none, it must say so, not offer a form that cannot post");
     else ok("with no shared climb the vouch sheet says so instead of offering a form");
@@ -276,7 +276,7 @@ process.exit(fails ? 1 : 0);
 //   6. restore one `a.user===ME.name?ME:CLIMBERS.find(…)`   -> the author scan, naming file:line
 //   7. remove seedAuthor from ClimbMatchCore                -> the seedAuthor presence check
 //   8. import ROUTES (or useRouteSearch) into lib/GiveVouch.jsx again -> the vouch-sheet section
-//      (cases 8 and 9 were about the catalog picker 0606 removed; this is what replaced them)
+//      (cases 8 and 9 were about the catalog picker 0610 removed; this is what replaced them)
 //
 // Case 4 is the one that shaped the render half: gating on `!c.id` looks equivalent and
 // silently empties EVERY seed climber, and a fixed length threshold would not have caught it

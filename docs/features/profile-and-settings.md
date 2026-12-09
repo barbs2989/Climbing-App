@@ -120,7 +120,7 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   it, so closing or posting returns you to where you vouched from; App prefetches its chunk when a profile opens.
   (It used to draw at z 220, under most overlays, so callers closed theirs first and whatever else was open, such as
   the résumé, showed instead.)
-  **A vouch rests on a climb the two did together (owner 2026-12-09, migration 0606; guard `check:vouch-rules`).**
+  **A vouch rests on a climb the two did together (owner 2026-12-09, migration 0610; guard `check:vouch-rules`).**
   - **Who can vouch:** only off a shared climb: a log of YOURS naming them as a partner (and they have not answered
     that they were not on it), or a crew trip you were both on once its day has passed. The database enforces it
     (`vouch_rules` trigger); `useVouchClimbsWith` (`vouch_climbs_with`) lists the shared climbs and the sheet stores
@@ -141,9 +141,14 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
     `setVouchHidden` writes it.
   - **Blocks and bans:** a block either way, a banned voucher, or a suspended one for the length of the suspension,
     silences the vouch on read, so it returns when that ends.
+  - **A crew trip has to have happened:** one the crew called off, or that a crewmate's revealed, undisputed report
+    says one of the two missed, backs no vouch.
+  - **Withdraw and re-post changes nothing:** what a withdrawn vouch carried (hidden by its receiver, held or removed
+    by the team) goes back on the next vouch between the same two (`vouch_marks`). A held or removed vouch is marked
+    on *Vouches you've given*, with *Appeal*.
   - **Who reads:** signed-in climbers only, through `vouches_about` / `vouches_given` (`useClimberVouches`,
-    `useUserVouches`); the table's read policy applies the same rules. *N vouches* (`partner_counts`) counts only
-    vouches that show.
+    `useUserVouches`). The table itself is readable by a vouch's voucher and the team only, and not its `hidden_at`
+    or `moderation`. *N vouches* (`partner_counts`) counts only vouches that show.
   Skills come from `SKILLS`/`SKILL_GROUPS` in core (32 in six groups since
   2026-10-21; keys are never renamed or reused), the same list the profile editor's *Safety skills* uses.
 - **Safety skills**: one list, `SKILLS` grouped by `SKILL_GROUPS` in `ClimbMatchCore.jsx`, is what Edit profile offers and what a vouch can name. *Partner checks* was removed (2026-10-21, shipped 2026-10-28); `liveSkills()` drops it from any profile or vouch that saved it, so it never shows as an "other" skill.

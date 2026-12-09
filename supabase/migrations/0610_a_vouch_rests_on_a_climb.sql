@@ -1,4 +1,4 @@
--- 0606: a vouch rests on a climb the two climbers did together (owner, 2026-12-09).
+-- 0610: a vouch rests on a climb the two climbers did together (owner, 2026-12-09).
 --
 -- WHY: since the trust score was removed (0335), the vouches a climber received are one of the two
 -- things a stranger judges them by, and Help calls them "Endorsements from climbers you have roped
@@ -11,18 +11,22 @@
 --   1. A vouch REFERENCES the climb it rests on: a climb log of the voucher's that names the
 --      receiver as a partner (log_id), unless the receiver answered that they were not on it
 --      (the log form already refused that vouch), or a crew trip both were on whose day has
---      passed (trip_crew + trip_date). A trigger checks it on every write by the voucher.
+--      passed (trip_crew + trip_date). A trip the crew called off, or that a crewmate reported one
+--      of the two missing from, backs nothing. A trigger checks it on every write by the voucher.
 --   2. A vouch whose log is deleted, edited to drop the partner, denied by the partner, or taken down stops counting and
 --      showing until its voucher points it at another shared climb. Nothing is destroyed: the
---      voucher still reads it (vouches_given().needs_climb). A crew trip is fixed once its day
---      comes (0525), so a trip-backed vouch keeps its trip.
+--      voucher still reads it (vouches_given().needs_climb). A crew trip's roster is fixed once its
+--      day comes (0525); what crewmates then report about it is read the same way, live.
 --   3. Still one vouch per pair; the voucher may now also change which climb it rests on.
 --   4. A new or reworded vouch says at least one thing: would climb again, a star, a skill or words.
 --   5. The RECEIVER can hide a vouch (set_vouch_hidden) and report one (kind 'vouch').
 --   6. A block either way, a banned voucher or a suspended voucher silences a vouch for as long as
 --      that lasts. Computed on read, so lifting the block or the suspension brings it back.
---   7. Vouches are readable by signed-in climbers only, and the read policy applies 2, 5 and 6, so
---      a hidden vouch cannot be fetched by asking the table directly.
+--   7. Vouches are readable by signed-in climbers only, through vouches_about(). The table itself is
+--      readable by a vouch's own voucher and the team, so a hidden, blocked or unbacked vouch cannot
+--      be fetched by asking it directly; and the voucher cannot select the columns that say their
+--      vouch was hidden. Withdrawing a vouch and vouching again does not undo a hide or a take-down
+--      (vouch_marks). A held or removed vouch can be appealed by its voucher.
 --   8. partner_counts() counts only vouches that show. reliability_of_users() no longer returns
 --      vouch stars: a receiver can now hide a vouch, and the Reliability record is the one figure
 --      on a profile its owner cannot shape.
@@ -55,7 +59,7 @@ alter table public.vouches drop constraint if exists vouches_trip_shape;
 alter table public.vouches add  constraint vouches_trip_shape check ((trip_crew is null) = (trip_date is null));
 create index if not exists vouches_log_id_idx on public.vouches(log_id) where log_id is not null;
 
-comment on column public.vouches.log_id is 'The voucher''s climb log this vouch rests on; it must name the receiver as a partner (0606). Null once that log is deleted.';
+comment on column public.vouches.log_id is 'The voucher''s climb log this vouch rests on; it must name the receiver as a partner (0610). Null once that log is deleted.';
 comment on column public.vouches.trip_crew is 'With trip_date: the crew trip this vouch rests on. Not a foreign key: a trip outlives its crew, as crew_trip_reports.trip_crew does (0522).';
 comment on column public.vouches.trip_route_id is 'The trip''s climb, copied when the vouch was pointed at the trip, so the card can still name it after the crew is gone.';
 comment on column public.vouches.hidden_at is 'Set by the RECEIVER (set_vouch_hidden): the vouch leaves their profile and every count. The voucher is not told.';
@@ -75,13 +79,38 @@ as $$
 $$;
 revoke all on function private.vouch_log_ok(uuid, uuid, uuid) from public, anon, authenticated;
 
--- Does the vouch still rest on a climb? A stored trip stands; a log is read as it is NOW.
+-- Can this crew trip back a vouch between these two? Being on the roster (crew_trip_was_on) is not having climbed:
+-- the trip backs nothing when a crewmate's report says one of the two did not come (no-show, or cancelled; revealed
+-- and not answered "I was there", the rule reliability_of_users counts by), or when the crew called it off and no
+-- report puts either of them on it. Reports outlive the crew (0522), so this reads the same after a disband.
+create or replace function private.vouch_trip_ok(p_crew uuid, p_day date, p_from uuid, p_to uuid)
+returns boolean
+language sql stable security definer
+set search_path = public, pg_temp
+as $$
+  select not exists (
+           select 1 from public.crew_trip_reports r
+            where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id in (p_from, p_to)
+              and r.outcome in ('no_show', 'cancelled_early', 'cancelled_late')
+              and public.crew_trip_report_revealed(r)
+              and not exists (select 1 from public.crew_trip_replies y
+                               where y.trip_crew = r.trip_crew and y.trip_date = r.trip_date and y.reporter_id = r.reporter_id
+                                 and y.about_id = r.about_id and y.outcome = r.outcome and y.reply = 'was_there'))
+     and not (exists (select 1 from public.crew_trip_reports r
+                       where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id is null)
+              and not exists (select 1 from public.crew_trip_reports r
+                               where r.trip_crew = p_crew and r.trip_date = p_day and r.about_id in (p_from, p_to)
+                                 and r.outcome in ('on_time', 'late')));
+$$;
+revoke all on function private.vouch_trip_ok(uuid, date, uuid, uuid) from public, anon, authenticated;
+
+-- Does the vouch still rest on a climb? Both kinds are read as they are NOW.
 create or replace function private.vouch_backed(v public.vouches)
 returns boolean
 language sql stable security definer
 set search_path = public, pg_temp
 as $$
-  select v.trip_crew is not null
+  select (v.trip_crew is not null and private.vouch_trip_ok(v.trip_crew, v.trip_date, v.from_id, v.to_id))
       or (v.log_id is not null and private.vouch_log_ok(v.log_id, v.from_id, v.to_id));
 $$;
 
@@ -109,11 +138,57 @@ $$;
 
 revoke all on function private.vouch_backed(public.vouches) from public, anon, authenticated;
 revoke all on function private.vouch_shown(public.vouches)  from public, anon, authenticated;
-revoke all on function private.vouch_live(public.vouches)   from public, anon;
--- The read policy and partner_counts() run AS THE CALLER and ask this one about a row the caller already holds, so
--- authenticated needs EXECUTE. It answers yes or no and nothing else, and the API serves only public and
--- graphql_public, so no client can call it by name. The other two are called only from definer functions.
-grant execute on function private.vouch_live(public.vouches) to authenticated;
+revoke all on function private.vouch_live(public.vouches)   from public, anon, authenticated;
+
+-- How many climbers' vouches SHOW on this climber's profile, for the caller. partner_counts() runs as the caller (its
+-- climb count is whatever RLS lets that caller read) and cannot read the vouches of other pairs, so it asks here.
+-- Nothing for a signed-out caller, or for one the climber has blocked (who cannot read the profile either).
+create or replace function private.vouch_count(p_user uuid)
+returns integer
+language sql stable security definer
+set search_path = public, pg_temp
+as $$
+  select case when auth.uid() is null or profile_owner_blocked_me(p_user) then 0
+              else (select count(distinct v.from_id)::integer from public.vouches v
+                     where v.to_id = p_user and v.from_id <> p_user and private.vouch_shown(v)) end;
+$$;
+revoke all on function private.vouch_count(uuid) from public, anon;
+grant execute on function private.vouch_count(uuid) to authenticated;
+
+-- A HIDE AND A TAKE-DOWN OUTLIVE THE ROW. The voucher may withdraw a vouch (0038's delete policy) and vouch again; a
+-- fresh row would arrive un-hidden and un-moderated, so withdrawing and re-posting would undo the receiver's hide and
+-- the team's take-down both. What was on the withdrawn row is kept here per pair and put back on the next vouch
+-- between the same two. No client role reads or writes it. No foreign keys: it is written while a vouch is being
+-- deleted, and it is skipped when either account is going (a cascade), so it never outlives a deleted account.
+create table if not exists public.vouch_marks (
+  from_id    uuid not null,
+  to_id      uuid not null,
+  hidden_at  timestamptz,
+  moderation text not null default 'visible',
+  primary key (from_id, to_id)
+);
+alter table public.vouch_marks enable row level security;
+revoke all on public.vouch_marks from public, anon, authenticated;
+comment on table public.vouch_marks is 'What a withdrawn vouch carried (hidden by its receiver, held or removed by the team), put back on the next vouch between the same two climbers (0610). RLS with no policy: definer functions only.';
+
+create or replace function public.vouch_keep_marks()
+returns trigger
+language plpgsql security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if (old.hidden_at is not null or old.moderation <> 'visible')
+     and exists (select 1 from public.profiles p where p.id = old.from_id)
+     and exists (select 1 from public.profiles p where p.id = old.to_id) then
+    insert into public.vouch_marks (from_id, to_id, hidden_at, moderation)
+    values (old.from_id, old.to_id, old.hidden_at, old.moderation)
+    on conflict (from_id, to_id) do update set hidden_at = excluded.hidden_at, moderation = excluded.moderation;
+  end if;
+  return old;
+end $$;
+revoke all on function public.vouch_keep_marks() from public, anon, authenticated;
+drop trigger if exists vouches_keep_marks on public.vouches;
+create trigger vouches_keep_marks after delete on public.vouches for each row execute function public.vouch_keep_marks();
 
 -- 2. the write rules ------------------------------------------------------------------------------
 create or replace function public.vouch_rules()
@@ -121,7 +196,7 @@ returns trigger
 language plpgsql security definer
 set search_path = public, pg_temp
 as $$
-declare me uuid := auth.uid(); j jsonb; d date; climb_changed boolean; words_changed boolean;
+declare me uuid := auth.uid(); j jsonb; d date; climb_changed boolean; words_changed boolean; mark record;
 begin
   -- Migrations and service-key maintenance carry no caller; the rules bind climbers.
   if me is null then return new; end if;
@@ -129,6 +204,12 @@ begin
   if tg_op = 'INSERT' then
     new.created_at := now(); new.updated_at := null; new.hidden_at := null; new.moderation := 'visible';
     new.trip_route_id := null; new.trip_area_id := null;
+    -- ...except what the last vouch between these two carried when it was withdrawn (vouch_marks).
+    select m.hidden_at, m.moderation into mark from public.vouch_marks m where m.from_id = new.from_id and m.to_id = new.to_id;
+    if found then
+      new.hidden_at := mark.hidden_at; new.moderation := mark.moderation;
+      delete from public.vouch_marks m where m.from_id = new.from_id and m.to_id = new.to_id;
+    end if;
     climb_changed := true; words_changed := true;
   else
     if new.from_id is distinct from old.from_id or new.to_id is distinct from old.to_id or new.created_at is distinct from old.created_at then
@@ -168,7 +249,8 @@ begin
       if d is null or new.trip_date is distinct from d
          or now() < public.crew_trip_start(new.trip_crew, d + 1)
          or not public.crew_trip_was_on(new.trip_crew, new.from_id, d)
-         or not public.crew_trip_was_on(new.trip_crew, new.to_id, d) then
+         or not public.crew_trip_was_on(new.trip_crew, new.to_id, d)
+         or not private.vouch_trip_ok(new.trip_crew, d, new.from_id, new.to_id) then
         raise exception 'a vouch rests on a crew trip you were both on, once its day has passed' using errcode = '22023';
       end if;
       select c.route_id, c.area_id into new.trip_route_id, new.trip_area_id from public.crews c where c.id = new.trip_crew;
@@ -205,14 +287,18 @@ revoke update on public.vouches from anon, authenticated;
 grant update (reason, log_id, trip_crew, trip_date) on public.vouches to authenticated;
 
 -- 3. who can read a vouch ---------------------------------------------------------------------------
+-- THE TABLE is read by a vouch's own voucher (their writes return the row) and by the team, and by nobody else:
+-- every other reader goes through vouches_about(), which applies the rules above, refuses a viewer the climber has
+-- blocked, and gives a climb's month rather than its day. And the voucher's own read leaves out the columns that would
+-- tell them what they are not told: whether their vouch was hidden, held or removed (vouches_given() says the last two).
 drop policy if exists "view vouches" on public.vouches;
 drop policy if exists "read vouches signed in" on public.vouches;
-create policy "read vouches signed in" on public.vouches for select to authenticated using (
-     from_id = (select auth.uid())
-  or (private.vouch_live(vouches) and (hidden_at is null or to_id = (select auth.uid())))
-  or is_admin((select auth.uid()))
+drop policy if exists "read own vouches" on public.vouches;
+create policy "read own vouches" on public.vouches for select to authenticated using (
+  from_id = (select auth.uid()) or is_admin((select auth.uid()))
 );
-revoke select on public.vouches from anon;
+revoke select on public.vouches from anon, authenticated;
+grant select (id, from_id, to_id, reason, created_at, updated_at, log_id, trip_crew, trip_date) on public.vouches to authenticated;
 
 -- 4. what the screens call ----------------------------------------------------------------------------
 -- The climbs the caller shares with one climber, newest first: what the vouch sheet lists, and an empty
@@ -250,12 +336,13 @@ as $$
        and now() >= public.crew_trip_start(c.id, t.d + 1)
        and public.crew_trip_was_on(c.id, ok.u, t.d)
        and public.crew_trip_was_on(c.id, p_user, t.d)
+       and private.vouch_trip_ok(c.id, t.d, ok.u, p_user)
   ) s(kind, log_id, crew_id, climbed_on, route_id, area_id, place)
   order by climbed_on desc
   limit 50;
 $$;
 comment on function public.vouch_climbs_with(uuid) is
-  'The climbs the caller shares with one climber: their own logs naming that climber as a partner, and crew trips both were on whose day has passed. A vouch must rest on one (0606). Empty when either blocked the other.';
+  'The climbs the caller shares with one climber: their own logs naming that climber as a partner, and crew trips both were on whose day has passed. A vouch must rest on one (0610). Empty when either blocked the other.';
 revoke all on function public.vouch_climbs_with(uuid) from public, anon;
 grant execute on function public.vouch_climbs_with(uuid) to authenticated;
 
@@ -270,7 +357,7 @@ as $$
    where auth.uid() is not null and u.id <> auth.uid()
      and exists (select 1 from public.vouch_climbs_with(u.id));
 $$;
-comment on function public.vouchable_among(uuid[]) is 'Of these climbers, the ones the caller shares a climb with and so can vouch for (0606). 200 ids at most.';
+comment on function public.vouchable_among(uuid[]) is 'Of these climbers, the ones the caller shares a climb with and so can vouch for (0610). 200 ids at most.';
 revoke all on function public.vouchable_among(uuid[]) from public, anon;
 grant execute on function public.vouchable_among(uuid[]) to authenticated;
 
@@ -297,18 +384,18 @@ as $$
    limit 500;
 $$;
 comment on function public.vouches_about(uuid) is
-  'The vouches a climber received that rest on a climb and are not silenced by a block, a ban or a take-down (0606). Their own hidden ones are returned only to them, marked hidden. Signed-in only.';
+  'The vouches a climber received that rest on a climb and are not silenced by a block, a ban or a take-down (0610). Their own hidden ones are returned only to them, marked hidden. Signed-in only.';
 revoke all on function public.vouches_about(uuid) from public, anon;
 grant execute on function public.vouches_about(uuid) to authenticated;
 
 -- The vouches the caller GAVE. needs_climb is the only state a voucher is told: not that a vouch was hidden, nor a block.
 create or replace function public.vouches_given()
-returns table(id uuid, to_id uuid, reason text, created_at timestamptz, updated_at timestamptz, needs_climb boolean, removed boolean,
+returns table(id uuid, to_id uuid, reason text, created_at timestamptz, updated_at timestamptz, needs_climb boolean, removed boolean, held boolean,
               log_id uuid, trip_crew uuid, trip_date date, climb_route_id text, climb_area_id text, climb_name text, climb_on date)
 language sql stable security definer
 set search_path = public, pg_temp
 as $$
-  select v.id, v.to_id, v.reason, v.created_at, v.updated_at, not private.vouch_backed(v), v.moderation = 'removed',
+  select v.id, v.to_id, v.reason, v.created_at, v.updated_at, not private.vouch_backed(v), v.moderation = 'removed', v.moderation = 'held',
          case when private.vouch_backed(v) then v.log_id end, v.trip_crew, v.trip_date,
          case when private.vouch_backed(v) then coalesce(l.route_id, v.trip_route_id) end, v.trip_area_id,
          case when private.vouch_backed(v) then coalesce(r.name, a.name) end,
@@ -321,7 +408,7 @@ as $$
    order by v.created_at desc
    limit 500;
 $$;
-comment on function public.vouches_given() is 'The caller''s own vouches, each with the climb it rests on, or needs_climb when that climb is gone (0606).';
+comment on function public.vouches_given() is 'The caller''s own vouches, each with the climb it rests on, or needs_climb when that climb is gone (0610).';
 revoke all on function public.vouches_given() from public, anon;
 grant execute on function public.vouches_given() to authenticated;
 
@@ -338,7 +425,7 @@ begin
    where id = p_vouch and to_id = auth.uid();
   return found;
 end $$;
-comment on function public.set_vouch_hidden(uuid, boolean) is 'The receiver of a vouch hides it from their profile and every count, or shows it again (0606). The voucher is not told.';
+comment on function public.set_vouch_hidden(uuid, boolean) is 'The receiver of a vouch hides it from their profile and every count, or shows it again (0610). The voucher is not told.';
 revoke all on function public.set_vouch_hidden(uuid, boolean) from public, anon;
 grant execute on function public.set_vouch_hidden(uuid, boolean) to authenticated;
 
@@ -352,13 +439,12 @@ as $$
          (select count(*)::integer from climb_logs l
            where l.user_id = p.id
              and l.stars is not null and l.tick_type is distinct from 'Conditions'),
-         (select count(distinct vo.from_id)::integer from vouches vo
-           where vo.to_id = p.id and vo.from_id <> p.id and vo.hidden_at is null and private.vouch_live(vo))
+         private.vouch_count(p.id)
     from public.profiles p
    where p.id = any(p_ids[1:200]);
 $$;
 comment on function public.partner_counts(uuid[]) is
-  'Climbs the CALLER can read (RLS decides; not conditions-only reports) and distinct vouchers whose vouch SHOWS (rests on a climb, not hidden, not silenced: 0606), for each of these climbers (partner cards). Signed-in only (0460, 0463, 0468).';
+  'Climbs the CALLER can read (RLS decides; not conditions-only reports) and distinct vouchers whose vouch SHOWS (rests on a climb, not hidden, not silenced: 0610), for each of these climbers (partner cards). Signed-in only (0460, 0463, 0468).';
 revoke execute on function public.partner_counts(uuid[]) from public, anon;
 grant execute on function public.partner_counts(uuid[]) to authenticated;
 
@@ -404,7 +490,7 @@ as $$
    where exists (select 1 from public.profiles p where p.id = ids.u);
 $$;
 comment on function public.reliability_of_users(uuid[]) is
-  'Per climber: crew trips crewmates reported on (revealed, undisputed, one outcome per trip) and how many were on time / late / cancelled with notice / cancelled last minute / no-show. Counts only: no reporter is named, and no vouch stars since 0606. Signed-in only (0519).';
+  'Per climber: crew trips crewmates reported on (revealed, undisputed, one outcome per trip) and how many were on time / late / cancelled with notice / cancelled last minute / no-show. Counts only: no reporter is named, and no vouch stars since 0610. Signed-in only (0519).';
 revoke all on function public.reliability_of_users(uuid[]) from public, anon;
 grant execute on function public.reliability_of_users(uuid[]) to authenticated;
 
@@ -587,6 +673,48 @@ begin
 end;
 $function$;
 
+-- 0492's file_appeal, restated with one branch added: the voucher of a held or removed vouch can ask for another look.
+CREATE OR REPLACE FUNCTION public.file_appeal(p_kind text, p_id text, p_message text)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  uid  uuid := auth.uid();
+  ok   boolean := false;
+  v_id uuid;
+begin
+  if uid is null then raise exception 'sign in to appeal' using errcode = '42501'; end if;
+  if p_message is null or length(btrim(p_message)) = 0 then raise exception 'say why it should be looked at again'; end if;
+  if p_kind = 'account' then
+    ok := not is_active_user(uid);
+    p_id := uid::text;
+  elsif p_kind = 'contributing' then
+    ok := not can_contribute_fields(uid) or not can_flag(uid);
+    p_id := uid::text;
+  elsif p_kind = 'message'      then ok := exists (select 1 from messages       where id::text = p_id and sender_id  = uid and moderation <> 'visible');
+  elsif p_kind = 'crew_message' then ok := exists (select 1 from crews_messages where id::text = p_id and user_id    = uid and moderation <> 'visible');
+  elsif p_kind = 'group_post'   then ok := exists (select 1 from group_posts    where id::text = p_id and author     = uid and moderation <> 'visible');
+  elsif p_kind = 'group_event'  then ok := exists (select 1 from group_events   where id::text = p_id and host       = uid and moderation <> 'visible');
+  elsif p_kind = 'comment'      then ok := exists (select 1 from comments       where id::text = p_id and user_id    = uid and moderation <> 'visible');
+  elsif p_kind = 'trip_report'  then ok := exists (select 1 from climb_logs     where id::text = p_id and user_id    = uid and moderation <> 'visible');
+  elsif p_kind = 'group'        then ok := exists (select 1 from groups         where id::text = p_id and created_by = uid and moderation <> 'visible');
+  elsif p_kind = 'topo'         then ok := exists (select 1 from topos          where id::text = p_id and created_by = uid and moderation <> 'visible');
+  elsif p_kind = 'topo_line'    then ok := exists (select 1 from topo_lines     where id::text = p_id and created_by = uid and moderation <> 'visible');
+  elsif p_kind = 'list'         then ok := exists (select 1 from user_lists     where id::text = p_id and user_id    = uid and moderation <> 'visible');
+  elsif p_kind = 'vouch'        then ok := exists (select 1 from vouches        where id::text = p_id and from_id    = uid and moderation <> 'visible');
+  end if;
+  if not ok then raise exception 'there is nothing of yours to appeal there' using errcode = 'P0002'; end if;
+  insert into moderation_appeals (appellant, target_kind, target_id, message)
+  values (uid, p_kind, p_id, left(btrim(p_message), 2000))
+  on conflict (appellant, target_kind, target_id) where status = 'open'
+  do update set message = excluded.message, created_at = now()
+  returning id into v_id;
+  return v_id;
+end;
+$function$;
+
 -- 7. the vouches that already exist ---------------------------------------------------------------------
 -- Each is attached to a climb the two share, where there is one: the one on the route the vouch already
 -- names, else the newest. A vouch with none is left without a climb, which is "needs a climb" (2 above).
@@ -603,11 +731,12 @@ with cand as (
    where v.log_id is null and v.trip_crew is null
      and t.d is not null and now() >= public.crew_trip_start(c.id, t.d + 1)
      and public.crew_trip_was_on(c.id, v.from_id, t.d) and public.crew_trip_was_on(c.id, v.to_id, t.d)
+     and private.vouch_trip_ok(c.id, t.d, v.from_id, v.to_id)
 ),
 pick as (
   select distinct on (c.vid) c.*
     from cand c join public.vouches v on v.id = c.vid
-   order by c.vid, (c.rid is not null and c.rid = (public.try_jsonb(v.reason) ->> 'routeId')) desc, c.d desc
+   order by c.vid, coalesce(c.rid = (public.try_jsonb(v.reason) ->> 'routeId'), false) desc, c.d desc
 )
 update public.vouches v
    set log_id        = case when p.kind = 'log'  then p.log_id end,

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check:vouch-rules — A VOUCH RESTS ON A CLIMB, executed against the real migrations (0606).
+// check:vouch-rules — A VOUCH RESTS ON A CLIMB, executed against the real migrations (0610).
 //
 // Owner, 2026-12-09: you can vouch for a climber only off a climb you two share (a log of yours naming them, or a
 // crew trip you were both on, once its day has passed); the vouch stores and shows that climb; one per pair; a vouch
@@ -48,8 +48,8 @@ await db.exec(`
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `);
 const files = fs.readdirSync(DIR).filter((f) => /^\d+_.*\.sql$/.test(f)).sort();
-const MIG = files.find((f) => /^0606_/.test(f));
-if (!MIG) dead("migration 0606 (a vouch rests on a climb) is not in supabase/migrations");
+const MIG = files.find((f) => /^0610_/.test(f));
+if (!MIG) dead("migration 0610 (a vouch rests on a climb) is not in supabase/migrations");
 for (const f of files) {
   try { await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit"); }
   catch (e) { await db.exec("rollback").catch(() => {}); dead(`${f} did not replay: ${e.message}`); }
@@ -108,10 +108,11 @@ const about = async (reader, who) => (await as("authenticated", reader, `select 
 const given = async (who) => (await as("authenticated", who, `select * from vouches_given()`)).rows || null;
 const count = async (reader, who) => { const r = await as("authenticated", reader, `select * from partner_counts($1::uuid[])`, [[who]]); return r.rows && r.rows[0] ? r.rows[0].vouches : null; };
 const direct = async (reader, id) => { const r = await as("authenticated", reader, `select id from vouches where id = $1`, [id]); return r.rows ? r.rows.length : null; };
-// Shown to a third party everywhere at once: the function, the table and the count.
+// What a third party gets, everywhere at once: the function, the count, and the TABLE, which must never hand a third
+// party a vouch at all (`table` is true only if it leaked one).
 const shown = async (id, to) => {
   const a = await about(E, to), d = await direct(E, id), n = await count(E, to);
-  return { fn: !!(a && a.some((r) => r.id === id)), table: d === 1, count: n };
+  return { fn: !!(a && a.some((r) => r.id === id)), table: d !== 0, count: n };
 };
 
 // ── 1. signed out reads nothing ─────────────────────────────────────────────────────────────────────────────
@@ -165,10 +166,12 @@ let V;   // A's vouch for B
   check(twice.error, "one vouch per pair: a second is refused", "A vouched for B twice");
   const tap = await give(B, C, { trip_crew: CREW, trip_date: TRIP }, '{"ratings":{},"skills":[],"text":"","wouldClimbAgain":true}');
   check(!tap.error, "B vouches for C off the crew trip, saying only that they would climb with them again", `the crew-trip vouch was refused: ${tap.error}`);
-  const stamped = await as("authenticated", C, `insert into vouches (from_id, to_id, reason, trip_crew, trip_date, hidden_at, moderation, created_at) values ($1, $2, $3, $4, $5, now(), 'removed', '2001-01-01') returning hidden_at, moderation, created_at, trip_route_id`, [C, A, SAYS, CREW, TRIP]);
-  check(!stamped.error && stamped.rows[0].hidden_at === null && stamped.rows[0].moderation === "visible" && new Date(stamped.rows[0].created_at).getFullYear() > 2020 && stamped.rows[0].trip_route_id === "r1",
+  const stamped = await as("authenticated", C, `insert into vouches (from_id, to_id, reason, trip_crew, trip_date, hidden_at, moderation, created_at) values ($1, $2, $3, $4, $5, now(), 'removed', '2001-01-01') returning id`, [C, A, SAYS, CREW, TRIP]);
+  // Read back as the database owner: the voucher may not select these columns (section 4).
+  const kept = stamped.error ? null : (await db.query(`select hidden_at, moderation, created_at, trip_route_id from vouches where id = $1`, [stamped.rows[0].id])).rows[0];
+  check(kept && kept.hidden_at === null && kept.moderation === "visible" && new Date(kept.created_at).getFullYear() > 2020 && kept.trip_route_id === "r1",
     "a new vouch cannot arrive hidden, removed or backdated, and a trip vouch copies the trip's climb",
-    `a new vouch kept what its author sent: ${stamped.error || JSON.stringify(stamped.rows[0])}`);
+    `a new vouch kept what its author sent: ${stamped.error || JSON.stringify(kept)}`);
 }
 
 // ── 4. what a reader gets ───────────────────────────────────────────────────────────────────────────────────
@@ -181,7 +184,14 @@ let V;   // A's vouch for B
     "a signed-in reader gets the vouch with the climb it rests on and that climb's MONTH, not its day",
     `the vouch read ${JSON.stringify(r)} (expected month ${month})`);
   const s = await shown(V, B);
-  check(s.fn && s.table && s.count === 1, "it shows on the function, the table and the count", `shown: ${JSON.stringify(s)}`);
+  check(s.fn && s.count === 1, "it shows on the function and the count", `shown: ${JSON.stringify(s)}`);
+  const mine = await as("authenticated", A, `select id, reason, log_id from vouches where id = $1`, [V]);
+  const peek = await as("authenticated", A, `select hidden_at, moderation from vouches where id = $1`, [V]);
+  const star = await as("authenticated", A, `select * from vouches where id = $1`, [V]);
+  const rcv = await direct(B, V);
+  check(!s.table && rcv === 0 && mine.rows && mine.rows.length === 1 && peek.error && star.error,
+    "the TABLE gives a vouch to its voucher alone, and never the columns that say it was hidden or taken down",
+    `table reads: third party ${s.table ? "READ" : "none"}, receiver ${rcv}, voucher own ${mine.error || mine.rows.length}, voucher hidden_at/moderation ${peek.error ? "refused" : "READ"}, voucher * ${star.error ? "refused" : "READ"}`);
   const rel = await as("authenticated", E, `select * from reliability_of_users($1::uuid[])`, [[B]]);
   check(rel.rows && rel.rows[0] && !("rel_n" in rel.rows[0]) && !("rel_avg" in rel.rows[0]) && rel.rows[0].trips === 0,
     "reliability_of_users returns crew-trip counts only: no vouch stars", `reliability read ${rel.error || JSON.stringify(rel.rows[0])}`);
@@ -216,7 +226,7 @@ let V;   // A's vouch for B
   check(!words.error && words.rows.length === 1, "the voucher can still reword a vouch that needs a climb", `rewording a vouch with no climb failed: ${words.error}`);
   const point = await as("authenticated", A, `update vouches set log_id = $2, trip_crew = null, trip_date = null where id = $1 returning id`, [V, L3]);
   const s2 = await shown(V, B);
-  check(!point.error && s2.fn && s2.table && s2.count === 1, "pointed at another climb they share, it shows again", `re-pointing: ${point.error || JSON.stringify(s2)}`);
+  check(!point.error && s2.fn && s2.count === 1, "pointed at another climb they share, it shows again", `re-pointing: ${point.error || JSON.stringify(s2)}`);
   await db.exec(`update climb_logs set partners = '{}' where id = '${L3}'`);
   const s3 = await shown(V, B);
   await db.exec(`update climb_logs set partners = array['${B}']::uuid[] where id = '${L3}'`);
@@ -250,6 +260,17 @@ let V;   // A's vouch for B
   check(selfCount === 0, "the receiver's own count leaves it out too", `the receiver counts ${selfCount}`);
   await as("authenticated", B, `select set_vouch_hidden($1, false) as r`, [V]);
   check((await shown(V, B)).count === 1, "shown again, it counts again", "un-hiding did not bring the vouch back");
+  // WITHDRAW AND RE-POST must not undo a hide: the new row would otherwise arrive un-hidden, with a new id.
+  await as("authenticated", B, `select set_vouch_hidden($1, true) as r`, [V]);
+  const gone = await as("authenticated", A, `delete from vouches where id = $1 returning id`, [V]);
+  const again = await give(A, B, { log_id: L3 });
+  if (gone.error || again.error || !again.rows.length) dead(`A could not withdraw and re-post: ${gone.error || again.error}`);
+  V = again.rows[0].id;
+  const s3 = await shown(V, B);
+  const mine2 = (await about(B, B) || []).find((r) => r.id === V);
+  check(!s3.fn && s3.count === 0 && mine2 && mine2.hidden === true, "withdrawing a hidden vouch and vouching again leaves it hidden", `after withdraw and re-post: ${JSON.stringify(s3)}, receiver reads ${JSON.stringify(mine2 && mine2.hidden)}`);
+  await as("authenticated", B, `select set_vouch_hidden($1, false) as r`, [V]);
+  check((await shown(V, B)).count === 1, "and its receiver can still show it", "the re-posted vouch could not be shown again");
 }
 
 // ── 8. a block and a ban silence it ─────────────────────────────────────────────────────────────────────────
@@ -273,6 +294,12 @@ let V;   // A's vouch for B
   await db.exec(`update account_standing set until = now() - interval '1 minute' where user_id = '${A}'`);
   const s5 = await shown(V, B);
   await db.exec(`delete from account_standing`);
+  // A viewer the RECEIVER blocked reads nothing about them: not the list, not the count.
+  await as("authenticated", B, `insert into blocked_users (blocker, blocked) values ($1, $2)`, [B, E]);
+  const be = await about(E, B), bn = await count(E, B);
+  await db.exec(`delete from blocked_users`);
+  // null = partner_counts returned no row at all: a blocked viewer cannot read the profile it counts for.
+  check(be && be.length === 0 && (bn === 0 || bn === null), "a viewer the climber blocked reads none of their vouches and counts none", `blocked viewer read ${JSON.stringify(be && be.length)} vouch(es), count ${bn}`);
   check(!s3.fn && !s3.table && s3.count === 0, "a banned voucher's vouch does not show or count", `voucher banned: ${JSON.stringify(s3)}`);
   check(!s4.fn && s4.count === 0 && s5.fn && s5.count === 1, "a suspended voucher's vouch is silent for the suspension and returns when it ends", `suspended: ${JSON.stringify(s4)}, lapsed: ${JSON.stringify(s5)}`);
 }
@@ -285,19 +312,57 @@ let V;   // A's vouch for B
   check(own.error && snap && snap.target_kind === "vouch" && snap.reported_id === A && /Solid on lead/.test(snap.snapshot || ""),
     "its receiver reports a vouch, the report holds its words and names its voucher, and the voucher cannot report their own",
     `report: own ${own.error ? "refused" : "FILED"}, receiver ${rep.error || JSON.stringify(snap)}`);
+  await db.exec(`select _set_content_moderation('vouch', '${V}', 'held')`);
+  const gh = (await given(A) || []).find((r) => r.id === V);
+  check(gh && gh.held === true && !(await shown(V, B)).fn, "held for review, it shows to nobody else and its voucher reads that it is held", `held: voucher reads ${JSON.stringify(gh && gh.held)}`);
   await db.exec(`select _set_content_moderation('vouch', '${V}', 'removed')`);
   const s = await shown(V, B);
   const g = (await given(A) || []).find((r) => r.id === V);
   const rcv = (await about(B, B) || []).find((r) => r.id === V);
+  const appeal = await as("authenticated", A, `select file_appeal('vouch', $1, 'We did climb together.') as id`, [V]);
+  const notMine = await as("authenticated", B, `select file_appeal('vouch', $1, 'Not mine to appeal.') as id`, [V]);
+  check(!appeal.error && appeal.rows[0].id && notMine.error, "its voucher can appeal a take-down, and nobody else can", `appeal: voucher ${appeal.error || "filed"}, receiver ${notMine.error ? "refused" : "FILED"}`);
+  // WITHDRAW AND RE-POST must not undo a take-down either.
+  await as("authenticated", A, `delete from vouches where id = $1`, [V]);
+  const re = await give(A, B, { log_id: L3 });
+  if (re.error || !re.rows.length) dead(`A could not re-post after a take-down: ${re.error}`);
+  V = re.rows[0].id;
+  const s9 = await shown(V, B);
+  check(!s9.fn && s9.count === 0, "withdrawing a removed vouch and vouching again leaves it removed", `after withdraw and re-post of a removed vouch: ${JSON.stringify(s9)}`);
   await db.exec(`select _set_content_moderation('vouch', '${V}', 'visible')`);
   check(!s.fn && !s.table && s.count === 0 && !rcv && g && g.removed === true, "taken down by the team, it shows to nobody but its voucher, who reads that it was removed", `after take-down: ${JSON.stringify(s)}, receiver ${JSON.stringify(rcv)}, voucher ${JSON.stringify(g && g.removed)}`);
+}
+
+// ── 9b. a crew trip that did not happen, or that one of them missed, backs nothing ───────────────────────────
+{
+  // B vouched for C off the crew trip (section 3). Reports are written as the database owner: submit_trip_report's
+  // own window and reveal rules are check:trip-reports' subject, not this guard's.
+  const cn = () => count(E, C);
+  const rep = (reporter, aboutId, outcome, days = 0) => db.exec(`insert into crew_trip_reports (crew_id, trip_crew, reporter_id, about_id, trip_date, outcome, updated_at) values ('${CREW}', '${CREW}', '${reporter}', ${aboutId ? `'${aboutId}'` : "null"}, '${TRIP}', '${outcome}', now() - interval '${days} days')`);
+  const before = await cn();
+  await rep(A, null, "called_off");
+  const off = await cn();
+  await rep(B, C, "on_time");
+  const went = await cn();
+  await db.exec(`delete from crew_trip_reports`);
+  check(before === 1 && off === 0 && went === 1, "a trip the crew called off backs no vouch, unless a report puts one of the two on it", `trip vouch count: before ${before}, called off ${off}, with an on-time report ${went}`);
+  await rep(A, C, "no_show", 0);
+  const fresh = await cn();
+  await db.exec(`update crew_trip_reports set updated_at = now() - interval '8 days'`);
+  const told = await cn();
+  await db.exec(`insert into crew_trip_replies (trip_crew, trip_date, reporter_id, about_id, outcome, reply) values ('${CREW}', '${TRIP}', '${A}', '${C}', 'no_show', 'was_there')`);
+  const disputed = await cn();
+  await db.exec(`delete from crew_trip_replies; delete from crew_trip_reports;`);
+  check(fresh === 1 && told === 0 && disputed === 1, "a revealed report that one of them did not show silences the vouch; an unrevealed one does not, nor one answered \"I was there\"", `no-show report: unrevealed ${fresh}, revealed ${told}, disputed ${disputed}`);
+  const blockedTrip = await give(A, C, { trip_crew: CREW, trip_date: TRIP });
+  check(!blockedTrip.error, "with the reports gone the trip backs a vouch again", `A could not vouch for C off the trip: ${blockedTrip.error}`);
 }
 
 // ── 10. the one-time pass over vouches that predate the rule ────────────────────────────────────────────────
 {
   const src = fs.readFileSync(path.join(DIR, MIG), "utf8").replace(/\r\n/g, "\n");
   const a = src.indexOf("-- 7. the vouches that already exist"), b = src.lastIndexOf("commit;");
-  if (a < 0 || b < a) dead("could not find the existing-vouch pass in 0606");
+  if (a < 0 || b < a) dead("could not find the existing-vouch pass in 0610");
   const pass = src.slice(a, b);
   // As they were before the rule: no climb. D->A has a log (D's, naming A), E->D has nothing, C->B has the crew trip.
   await db.exec(`
