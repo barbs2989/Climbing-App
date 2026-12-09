@@ -239,3 +239,55 @@ self.addEventListener("fetch", (event) => {
       })
   );
 });
+
+// ── PHONE NOTIFICATIONS (0562, owner 2026-12-02) ─────────────────────────────────────────────────────────────────
+// The database queues a push and supabase/functions/send-push delivers it, encrypted, as { title, body, url, tag }.
+// `url` is a query string the app understands (?push=dm&id=…, ?push=crewchat&id=…, ?push=crew&id=…, ?push=requests,
+// ?route=…). `tag` makes a newer push about the same chat or crew REPLACE the older one instead of stacking.
+//
+// NOT WHILE THE APP IS ON SCREEN (owner's decision 7): the in-app Alerts and toasts already show it. Chrome and
+// Firefox let a push go unshown when a page of ours is visible. Safari/WebKit (every iPhone) does not promise that, and
+// revokes the subscription of a site whose pushes show nothing, so there the notification is always shown.
+const isWebKit = (() => {
+  const ua = (self.navigator && self.navigator.userAgent) || "";
+  return /AppleWebKit/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/.test(ua);
+})();
+
+self.addEventListener("push", (event) => {
+  let m = {};
+  try { m = event.data ? event.data.json() : {}; } catch (_e) { m = {}; }
+  const title = typeof m.title === "string" && m.title ? m.title : "ClimbMatch";
+  const opts = {
+    body: typeof m.body === "string" ? m.body : "",
+    tag: typeof m.tag === "string" && m.tag ? m.tag : undefined,
+    renotify: !!m.tag,
+    icon: new URL("icon-192.png", self.registration.scope).href,
+    badge: new URL("icon-192.png", self.registration.scope).href,
+    data: { url: typeof m.url === "string" ? m.url : "" },
+  };
+  event.waitUntil((async () => {
+    if (!isWebKit) {
+      const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      if (wins.some((w) => w.visibilityState === "visible")) return;
+    }
+    await self.registration.showNotification(title, opts);
+  })());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const q = (event.notification.data && event.notification.data.url) || "";
+  // Only a query string of our own is followed: never an address the payload names.
+  const target = new URL(self.registration.scope);
+  if (/^\?[A-Za-z0-9=&_.%-]*$/.test(q)) target.search = q;
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const win = wins.find((w) => w.url.startsWith(self.registration.scope));
+    if (win) {
+      // An app already open is told where to go, rather than reloaded (a reload would lose a half-written message).
+      win.postMessage({ type: "cm-push-open", search: target.search });
+      return win.focus();
+    }
+    return self.clients.openWindow(target.href);
+  })());
+});
