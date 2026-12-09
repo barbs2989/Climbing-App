@@ -980,9 +980,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - A wet day is ≥ 1 mm, the ETCCDI convention.
     - Wet sandstone "can lose up to 75% of its strength" (Access Fund). Conglomerate keeps
       sandstone's drying but NOT that cap: quartz-cemented conglomerate (the Gunks, 1,548 areas)
-      is hard rock, and the guard pins this. So does the hard, quartz-cemented sandstone of eastern
-      North America (`hardEastSandstone`, east of 100 W: Red River Gorge, the New, Chattanooga), which the
-      cap held at 1 star for days after a trace of rain (audit 2026-12-02); the desert and Europe keep it.
+      is hard rock, and the guard pins this. So does quartz-cemented sandstone (family `hardsandstone`,
+      DRY_HOURS 24, owner 2026-12-02), which the cap held at 1 star for days after a trace of rain at Red
+      River Gorge and the New. It is a RESEARCHED area rock, never a region: the east-of-100 W rule that
+      came first (#4156) also freed Wisconsin's soft Cambrian sandstone. The guard pins that plain
+      sandstone at Red River Gorge's coordinate keeps the cap, and that a route saying "sandstone" on a
+      hard crag reads hard.
     - Still conventions, NOT measured: the friction thresholds (no peer-reviewed study fixes one),
       the drying-rate multipliers, and the 12/16 wet-day month cut-offs. Stars are `min(5 × points / measured, lowest cap)`; every cap carries
     its reason, the card prints it under the factor rows with "The factors alone would give x", and
