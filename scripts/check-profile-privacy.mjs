@@ -394,6 +394,31 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
     where n.nspname = 'public' and not p.prosecdef and p.prokind = 'f' and p.prosrc ~* '\\mobjectives\\M'`)).rows;
   if (inv.length) fail(`SECURITY INVOKER function(s) read objectives and so see only the caller's rows: ${inv.map((r) => r.sig).join(", ")}`);
   else ok("no stored function reads objectives as the caller");
+  // A PROFILE's Objectives tab (second audit, 2026-12-09). FullProfile read the table directly for the
+  // climber being viewed, and 0602 as first written would have emptied that tab for everybody as a 200
+  // with no rows. objectives_of_user() is its door. Here A (discoverable, has blocked C) and B hold
+  // objectives: priv_r1 for A, priv_r1 + priv_r2 for B.
+  {
+    const beforeProfile = failures;
+    const of = async (role, uid, who) => { const r = await as(role, uid, `select route_id from objectives_of_user($1) order by 1`, [who]); return r.error ? "ERROR " + r.error.split("\n")[0] : r.rows.map((x) => x.route_id).join(","); };
+    await db.exec(`update profiles set discoverable = true where id = '${A}'; update profiles set discoverable = false where id = '${B}'`);
+    if ((await of("authenticated", B, A)) !== "priv_r1") fail(`a discoverable climber's profile does not list their objectives to another climber: "${await of("authenticated", B, A)}"`);
+    if ((await of("anon", null, A)) !== "priv_r1") fail(`signed out, a discoverable climber's objectives do not load: "${await of("anon", null, A)}"`);
+    if ((await of("authenticated", C, A)) !== "") fail(`a climber A blocked reads A's objectives through objectives_of_user: "${await of("authenticated", C, A)}"`);
+    if ((await of("authenticated", A, B)) !== "") fail(`a NON-discoverable stranger's objectives are listed: "${await of("authenticated", A, B)}"`);
+    if ((await of("anon", null, B)) !== "") fail(`signed out, a non-discoverable climber's objectives are listed: "${await of("anon", null, B)}"`);
+    if ((await of("authenticated", B, B)) !== "priv_r1,priv_r2") fail(`a climber does not get their own objectives from objectives_of_user: "${await of("authenticated", B, B)}"`);
+    await db.exec(`insert into connections (requester, addressee, status) values ('${A}', '${B}', 'accepted')`);
+    if ((await of("authenticated", A, B)) !== "priv_r1,priv_r2") fail(`a FRIEND who is not discoverable does not list their objectives to their friend: "${await of("authenticated", A, B)}"`);
+    await db.exec(`delete from connections where requester = '${A}' and addressee = '${B}'`);
+    // ...and no screen reads the table for somebody else again: useMyObjectives is the OWNER's read.
+    const others = [];
+    const walk = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, f.name); if (f.isDirectory()) { if (!/node_modules|dist|\.git/.test(f.name)) walk(p); } else if (/\.(jsx?|tsx?)$/.test(f.name)) { const s = fs.readFileSync(p, "utf8"); for (const m of s.matchAll(/useMy(?:Objectives|ObjectiveSavedAt)\(([^)]*)\)/g)) if (!/^\s*(uid|userId)\s*$/.test(m[1])) others.push(`${path.relative(ROOT, p)}: ${m[0]}`); } } };
+    for (const d of ["src", "lib"]) walk(path.join(ROOT, d));
+    for (const f of ["ClimbMatch.jsx", "ClimbMatchCore.jsx", "RouteDetail.jsx", "EnrichmentPanels.jsx"]) { const s = fs.readFileSync(path.join(ROOT, f), "utf8"); for (const m of s.matchAll(/useMy(?:Objectives|ObjectiveSavedAt)\(([^)]*)\)/g)) if (!/^\s*(uid|userId)\s*$/.test(m[1])) others.push(`${f}: ${m[0]}`); }
+    if (others.length) fail(`the OWNER's objectives read is called for somebody else, which RLS answers with nothing: ${others.join("; ")} — use useObjectivesOfUser`);
+    if (failures === beforeProfile) ok("a profile lists another climber's objectives only when they are discoverable or a friend and have not blocked the reader; no screen reads the table for somebody else");
+  }
   await db.exec(`delete from objectives where route_id like 'priv_%'`);
 }
 
