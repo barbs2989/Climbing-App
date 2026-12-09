@@ -29,6 +29,8 @@ if (step === "claims") {
     if (!r.url) { held.push({ route: id, field: "*", claim: "no page", verdict: "not found", page_says: "" }); continue; }
     const v = V[id];
     if (!v || !v.right_page) { held.push({ route: id, field: "*", claim: r.url, verdict: v ? "wrong page" : "not verified", page_says: "" }); continue; }
+    // a rack the verifier says leaves out gear the page lists is held whole — a partial rack understates the carry (IC5)
+    if (v.rack_complete === false && r.facts && r.facts.rack) { held.push({ route: id, field: "rack", claim: "rack leaves out gear the page lists", verdict: "incomplete", page_says: "" }); delete r.facts.rack; }
     const o = { url: r.url, type_line: v.type_line, page_grade: v.page_grade, facts: {} };
     for (const [k, arr] of Object.entries(r.facts || {})) {
       if (!Array.isArray(arr)) continue;
