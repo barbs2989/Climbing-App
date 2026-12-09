@@ -67,6 +67,33 @@ the app. The app offers no switch until that key exists.
 **No notifications table** (the 2026-08-06 decision still stands): `push_outbox` is a delivery queue, deleted after two
 days, not a feed anything reads back.
 
+## 2b. Fire at an objective (0592, 2026-12-09)
+The one push with no row behind it. The bell shows fire trouble at a saved objective (`_fireNotifs`, docs/features/logbook-crews-home.md);
+this sends the same alerts to the phone for climbers whose app is closed.
+- **What:** an uncontained fire whose likely edge is within 10 mi of an objective, or a Red Flag WARNING in effect over it:
+  exactly the bell's rule, `fireAlertsFor`, because both run `supabase/functions/_shared/fireData.js` (`lib/fire.js` re-exports
+  it and keeps only the React hooks). Category *objectives*: the same switch mutes the bell row and the push. The phone reads
+  *<objective name>* / *Red Flag Warning over it (and N more of your objectives). …* or *Active fire near it: Pine Fire, 10% contained,
+  6 mi (10 km) from where it started.* No times (the server knows neither time zone nor date setting), both units; it opens the route.
+- **When:** `pg_cron` runs `push_fire_scan()` every hour at :17. It does nothing until push is set up (`push_hook_url`, the secret)
+  or while no device has push on; otherwise it makes a signed `{ kind: "fire-scan", id }` call to `send-push` (kind and id signed,
+  as `push_enqueue` signs `push`, so one cannot be replayed as the other).
+- **Who:** `push_fire_targets()`: climbers on the allow-list, with a device, Objectives switch on, and their objectives with a coordinate.
+  `runFireScan` (`supabase/functions/_shared/fireScan.js`) groups them by PLACE across everyone (one read of each place's fire and weather feeds, at most
+  200 places a run), applies the rule per climber (`firePlaces`, 15 places each, as the bell), and hands each alert to
+  `push_fire_alert()`, which sends an alert id to a climber ONCE (`push_fire_sent`, kept 60 days) through `push_enqueue` (allow-list,
+  switch, blocks, 60 an hour, again). An alert the hourly cap refused is forgotten so the next hour can send it. A warning's id is its
+  place and start day, not the weather service's product URL, which changes each time the warning is updated.
+- **A failed feed read** sends nothing for that place this hour and is counted in the scan's reply (`failedReads`); nothing is ever
+  pushed that claims a place is clear.
+- **Safe before push is live:** every 0592 function is plpgsql (names resolve at run time) and the scan returns at once without the
+  push tables, so 0592 applies on a database where 0562 is not live; creating `pg_cron` and the schedule cannot abort the migration.
+- **Going live** rides on push's own go-live (0562 applied, `send-push` deployed, `{ "kind": "setup" }`, `push_hook_url`): nothing
+  extra. After the deploy, confirm the schedule exists: `select jobname, schedule from cron.job where jobname = 'push-fire-scan';` and,
+  an hour later, `select status, return_message from cron.job_run_details order by start_time desc limit 3;`.
+- Guard: `check:fire` runs `runFireScan` in Node with fake feeds (one read per shared place, a failed read sends nothing, no times,
+  a re-issued warning keeps its id) and checks 0592's safety properties; injection-tested 4/4.
+
 ## 3. Files
 | File | Key symbols |
 |---|---|
@@ -96,5 +123,3 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
 - The "once until opened" rule reads `crew_reads.last_read_at`; a member who reads the chat on a device that never
   writes that row is pushed for the next message after their last recorded read.
 - Safari on an iPhone always shows the push, even with ClimbMatch open (see decision 7 above).
-- **Next push event, decided 2026-12-02, not built:** a wildfire or Red Flag Warning near a saved objective. It is not a
-  row trigger, so it needs a scheduled job reading the fire and weather feeds per objective.
