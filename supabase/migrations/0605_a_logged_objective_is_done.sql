@@ -11,8 +11,12 @@
 --
 --   * objectives.revived_at: "Still want it" (revive_objective) stamps it, and only a completed log made AFTER that
 --     moment ends the objective again. A climber who means to repeat a route is one tap from being matched on it.
---     A log made BEFORE the climb was saved does not end it either: saving a route you climbed years ago says
---     you want it again. So the test is "a completed log made after coalesce(revived_at, created_at)".
+--     A log FILED before the climb was saved does not end it either: saving a route you already logged says you
+--     want it again. So the test is "a completed log filed (climb_logs.created_at) after
+--     coalesce(revived_at, created_at)". It is the filing time on purpose, not date_climbed and not updated_at:
+--     a climb from years ago logged today is still the climber saying they have done it, and updated_at moves
+--     on any edit (changing who may read a report would end an objective). The known cost: an Attempt logged
+--     before the save and later edited into a send does not end the objective; the climber removes it by hand.
 --   * private.objective_live() is the one test. Every reader that acts on an objective for somebody now asks it:
 --     partners_by_objective, match_objectives_of_users, objective_counts, route_stats ('objectives'),
 --     objective_private_logs, push_on_climb_log and push_fire_targets. Each body below is its latest definition
