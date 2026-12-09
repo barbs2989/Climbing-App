@@ -1,10 +1,12 @@
 // One-off, LIVE UI: the deployed Ranks screen after 0568, signed in as a throwaway fixture account
-// (scripts/lib/ui-fixture.mjs; deleted at the end). No axe (the production CSP refuses an injected script;
-// probe-ranks-row-a11y covers accessibility on the dev server). Asserts at 390px:
+// (scripts/lib/ui-fixture.mjs; deleted at the end, whatever fails). No axe (the production CSP refuses an
+// injected script; probe-ranks-row-a11y covers accessibility on the dev server). Asserts at 390px:
 //   1. no "Backed climbs only" switch, and the Ranking menu offers no Logged or Total sends;
 //   2. it opens on Days 1yr, and real rows print "N% match" where they printed "N of M backed";
-//   3. on Send points, a row's points open "How N points add up", every line is Partner confirmed or GPS
-//      recorded, and the sheet's Total is the row's number; no page errors.
+//   3. on Send points, the #1 row's points open "How N points add up": above the Total there is at least one
+//      Partner confirmed or GPS recorded line and no Photo only or Self-logged one, and the LINES THEMSELVES
+//      (every "N pts" above the Total, a private-climbs line included) add up to the row's number. The sheet's
+//      own Total is not compared: it is the row's number copied across, so it could not fail. No page errors.
 //   node scripts/oneoff/probe-ranks-live-ui-0568.mjs [url] [shotDir]
 import { chromium } from "playwright-core";
 import path from "node:path";
@@ -17,14 +19,20 @@ const SHOTS = process.argv[3] || null;
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (!c) fails++; };
 const fixture = await createFixture(() => {});
-const browser = await chromium.launch({ channel: "chrome" });
+let browser = null;
 try {
+  browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.addInitScript(({ key, value }) => { try { localStorage.setItem(key, value); } catch { /* storage refused */ } }, { key: STORAGE_KEY, value: JSON.stringify(sessionForStorage(fixture.session)) });
   await page.goto(URL, { waitUntil: "domcontentloaded" });
-  for (let i = 0; i < 60; i++) { const t = await page.evaluate(() => { const e = [...document.querySelectorAll("button,a")].find((x) => (x.textContent || "").trim() === "Ranks"); if (e) { e.click(); return true; } return false; }); if (t) break; await page.waitForTimeout(1000); }
+  let tapped = false;
+  for (let i = 0; i < 60 && !tapped; i++) { tapped = await page.evaluate(() => { const e = [...document.querySelectorAll("button,a")].find((x) => (x.textContent || "").trim() === "Ranks"); if (e) { e.click(); return true; } return false; }); if (!tapped) await page.waitForTimeout(1000); }
+  if (!tapped) throw new Error("the Ranks tab was not found in 60 s (signed out? nav label changed?)");
   await page.locator('[aria-label^="#1, "]').first().waitFor({ timeout: 60000 });
+  // The % prints only once five reads have landed for that climber (rows, objectives, areas, reliability,
+  // verified), after the rows themselves: wait for it rather than reading the page the moment rows appear.
+  await page.getByText(/\d+% match/).first().waitFor({ timeout: 20000 }).catch(() => { /* asserted below */ });
   const body = await page.evaluate(() => document.body.innerText);
   const boards = await page.locator('select[aria-label="Ranking board"] option').allInnerTexts();
   ok(!/Backed climbs only/.test(body), "1: no Backed climbs only switch");
@@ -34,26 +42,32 @@ try {
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "live-days.png") });
 
   await page.locator('select[aria-label="Ranking board"]').selectOption("points");
-  await page.locator('[aria-label^="#1, "]').first().waitFor({ timeout: 30000 });
-  const btn = page.locator('button[aria-label^="How "]').first();
-  const rowVal = (await btn.innerText()).trim();
+  // The Days board already has a "#1" row; wait for a value button of the POINTS board (its name ends in "pts").
+  const btn = page.locator('button[aria-label^="How "][aria-label$=" pts"]').first();
+  await btn.waitFor({ timeout: 30000 });
+  const rowVal = Number((await btn.innerText()).trim().replace(/,/g, ""));
   await btn.click();
   const sheet = page.locator('[role="dialog"]').first();
   await sheet.getByText("Total").first().waitFor({ timeout: 30000 });
   const sheetText = await sheet.innerText();
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "live-breakdown.png") });
-  const tiers = sheetText.match(/(Partner confirmed|GPS recorded|Photo only|Self-logged) · [^\n]*/g) || [];
-  const head = sheetText.split("Total")[0];
-  ok(tiers.length > 0 && (head.match(/(Photo only|Self-logged) · /g) || []).length === 0, `3: every scored line is Partner confirmed or GPS recorded (${tiers.length} labelled lines)`);
-  const total = (sheetText.match(/Total\s*\n?\s*([\d,]+) pts/) || [])[1];
-  ok(total && total === rowVal, `3: the sheet's Total (${total}) is the row's number (${rowVal})`);
+  // Only the part ABOVE the Total scores; "Not counted here" sits below it.
+  const totalRow = sheetText.search(/(^|\n)Total[\t ]*\n?[\t ]*[\d,]+ pts/);
+  if (totalRow < 0) throw new Error("the sheet has no Total row");
+  const head = sheetText.slice(0, totalRow);
+  const scored = head.match(/(Partner confirmed|GPS recorded) · /g) || [];
+  const unbackedAbove = head.match(/(Photo only|Self-logged) · /g) || [];
+  ok(scored.length > 0 && unbackedAbove.length === 0, `3: above the Total, ${scored.length} Partner confirmed / GPS recorded line(s) and ${unbackedAbove.length} Photo only / Self-logged`);
+  const lineVals = (head.match(/([\d,]+(?:\.\d+)?) pts/g) || []).map((m) => Number(m.replace(/[^\d.]/g, "")));
+  const lineSum = lineVals.reduce((a, b) => a + b, 0);
+  ok(rowVal > 0 && Math.abs(lineSum - rowVal) <= 0.5 + 0.05 * lineVals.length, `3: the sheet's lines add up to ${lineSum.toFixed(1)}, the row says ${rowVal}`);
   ok(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" | ") : ""));
 } catch (e) {
   ok(false, "threw: " + e.message.split("\n")[0]);
 } finally {
-  await browser.close();
   const leaked = await fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]);
   if (leaked && leaked.length) console.log("  cleanup: " + leaked.join("; "));
+  if (browser) await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 15000))]);
 }
 console.log(fails ? `\nprobe-ranks-live-ui-0568: ${fails} failed.` : "\nprobe-ranks-live-ui-0568: all ok");
 process.exit(fails ? 1 : 0);

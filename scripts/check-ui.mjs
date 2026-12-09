@@ -77,7 +77,7 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // 2026-12-03: the walk's climber is a GUEST with nothing since the seeded examples were removed
 // (#4089), so several screens are now their complete EMPTY state, and the old floors failed working
 // screens: Groups measured 219 ("You haven’t joined a group yet. Discover groups ›"), Your groups 244,
-// Friends 236 ("No friends yet…"), Profile's Activity tab 361 (a logbook of zeros). Each floor below
+// Friends 236 ("No friends yet…"), Profile's Skills tab ~320 (none listed). Each floor below
 // sits under the measured empty state; a landmark still proves which screen it is.
 // 2026-12-09, reviewing those floors a week on: they were set a few characters under the measurement,
 // and the measurement moves with the chrome. The bottom bar lost "Partners" (2026-12-02) and every
@@ -85,10 +85,10 @@ let STATE = argOf("--state") || (USE_DB ? "Washington" : "Utah");
 // failed a working screen again. A floor is only "something drew"; WHICH thing drew is the landmark's
 // job, so each empty-state floor now sits about a quarter under its measurement, and Groups (For you)
 // proves its body by its own line instead of by length. Measured 2026-12-09: Groups 210, Your groups
-// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352.
+// 235, Your activity 391, Discover 271, Events 249, Friends 227, Profile's Activity tab 352 (gone in the profile redesign; its Skills tab measured ~320 on the zero walk, 2026-12-02).
 const MIN_CHARS = { default: 400, "route:Photos": 120, Home: 300, Groups: 150,
   "Groups:Your groups": 170, "Groups:Your activity": 245, "Groups:Discover": 200, "Groups:Events": 185,
-  "Crew:Friends": 170, "Profile:Activity": 260 };
+  "Crew:Friends": 170, "Profile:Skills": 240 };
 
 // Text that should never reach a user. Tuned to the bugs above; each entry is a
 // regex plus a note on the shape it catches.
@@ -117,12 +117,12 @@ const LANDMARKS = {
   // unreachable and nothing said so. check:dead-flag-gates catches a re-gating onto a dead
   // constant; this catches the banner simply disappearing. Any year: the banner names the
   // latest year with a climb in it (YearInClimbing.tsx recapYear), which in January is last year.
-  // It lives on the Profile screen's ACTIVITY tab (Profile · Activity · Review), walked by the
-  // profile-tabs-switch flow below; the default Profile view no longer carries it.
-  //   2026-12-03: the banner needs a logged climb, and since #4089 this walk's guest has none, so it
-  // is no longer on this screen and the landmark is the tab's own first heading. NOTHING walks the
-  // banner now: check:signed-in's account has a climb and is where it should be asserted.
-  "Profile:Activity": ["YOUR LOGBOOK"],
+  // The Profile screen's Overview no longer carries an Activity tab (profile redesign 2026-12-02). Its
+  // Year in Climbing banner needs a logged climb, and since #4089 this walk's guest has none, so no
+  // landmark asserts it here: check:signed-in's account has a climb and is where it belongs.
+  // The Skills tab of the same page, walked by the profile-tabs-switch flow below. Certifications
+  // is the heading that tab always draws, filled or not.
+  "Profile:Skills": [/^Certifications$/i],
   // The Crew sub-views, unreachable to this check until #740/#755 named their buttons.
   //
   // "PEOPLE YOU'VE CLIMBED WITH" is the surface #713 revived: it used to map over
@@ -862,18 +862,15 @@ try {
     }
   });
 
-  // THE PROFILE SCREEN'S OWN TABS (Profile · Activity · Review for admins). The main walk captures
-  // Profile; Activity holds the logbook and the Year in Climbing banner, so it is
-  // captured here under the same rules (LANDMARKS["Profile:Activity"] asserts its first heading; the
-  // banner needs a logged climb, which this guest lacks, and is asserted by check:signed-in). Profile is
-  // tapped last so the screen is left where a visit starts.
+  // THE PROFILE SCREEN'S OWN TABS (Overview · Skills · Vouches · Objectives, the public profile's,
+  // since the redesign of 2026-12-02). The main walk captures Overview as "Profile"; Skills is
+  // captured here under the same rules (LANDMARKS["Profile:Skills"]). Overview is tapped last so
+  // the screen is left where a visit starts.
   await flow("profile-tabs-switch", async () => {
     if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
-    if (!(await tap("Activity"))) throw new Error("the Profile tab \"Activity\" is not present");
-    await capture("Profile:Activity");
-    // Opening Profile from the Menu lands on its Profile tab (Review only when an admin has items
-    // waiting, which the fixture account does not), so this one tap is the way back.
-    if (!(await tap("Profile"))) throw new Error("the Menu's profile card is not present");
+    if (!(await tap("Skills"))) throw new Error("the Profile tab \"Skills\" is not present");
+    await capture("Profile:Skills");
+    if (!(await tap("Overview"))) throw new Error("the Profile tab \"Overview\" is not present");
     const back = await settledText(page, { min: 30, timeout: 45000 });
     if (screens.Profile && back !== screens.Profile) {
       throw new Error("returning to the Profile tab did not restore the Profile screen -- the tab strip navigates one way only");
