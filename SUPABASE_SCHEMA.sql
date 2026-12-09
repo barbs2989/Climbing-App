@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 98 tables, 969 columns, 543 keyed/checked constraints (174 foreign keys), 275 RLS policies.
+-- Counts: 98 tables, 971 columns, 543 keyed/checked constraints (174 foreign keys), 275 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -1811,6 +1811,8 @@ CREATE TABLE public.push_outbox (
   tag text NOT NULL,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   sent_at timestamp with time zone,
+  ack uuid NOT NULL DEFAULT gen_random_uuid(),
+  shown_at timestamp with time zone,
   CONSTRAINT push_outbox_pkey PRIMARY KEY (id),
   CONSTRAINT push_outbox_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );

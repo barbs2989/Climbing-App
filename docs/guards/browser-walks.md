@@ -1889,3 +1889,5 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     reverting `_anniv` to `MY_CLIMBS.map` fails; breaking the opener anchor fails on the
     58-character boot shell rather than passing over a blank app.
   - Runs on main every 4 hours via `render-guards.yml` (not on PRs since 2026-11-14); not a build gate (browser automation).
+
+- **The per-run fixture's crew seats are BACKDATED** (2026-12-09). The trip recap lists a crewmate only if they were CONFIRMED before the trip day ended (`crew_trip_was_on`, 0527), and the confirm trigger stamps `confirmed_at = now()`. `ui-fixture.mjs` locks its main crew to yesterday, so seats made during the run were never on the trip, and `modal:recapId` failed on every LOCAL run while CI (the durable crew, seated weeks ago) passed. A PATCH of `confirmed_at`/`joined_at` to two days before the trip fixes it; the trigger fires only on `update of status`. Teardown still deletes the crew: `crew_keep_while_reportable` lets a call with no signed-in user through (verified by reading the crew back after a run).
