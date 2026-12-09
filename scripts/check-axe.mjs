@@ -100,7 +100,7 @@ try { browser = await chromium.launch({ channel: "chrome", headless: true }); }
 catch (e) { console.error("check:axe: could not launch Google Chrome: " + String(e.message).split("\n")[0]); process.exit(1); }
 
 // ── scanning ───────────────────────────────────────────────────────────────────────────────────
-const fails = [], advisories = [], unreached = [], notOffered = [];
+const fails = [], advisories = [], unreached = [];
 let scanned = 0;
 const ONLY_OBSCURED = /partially obscured/;
 async function scan(page, where) {
@@ -188,11 +188,11 @@ if (want("tabs") || want("routes") || want("overlays")) {
             // The end of the label is matched, so a label with a leading count or icon still matches.
             const b = tabs.find((x) => { const s = x.textContent.trim(); return s === t || s.endsWith(" " + t); });
             if (b) { b.click(); return "opened"; }
-            // A crag climb has no Plan tab, by design. The tab bar being there (Overview is) while this
-            // one tab is not means the ROUTE does not offer it; no tab bar at all means the walk broke.
-            return tabs.some((x) => x.textContent.trim() === "Overview") ? "not offered" : "missing";
+            // EVERY route offers all six tabs since 2026-12-02 (owner: crags got a Plan tab, aid a Conditions
+            // tab), so a tab missing from a bar that is there is a regression, not a route that does not offer
+            // it: it is UNREACHED, and fails (review of #4238; it used to be excused as "not offered").
+            return "missing";
           }, st);
-          if (got === "not offered") { notOffered.push(`${label}:route·${st}`); continue; }
           if (got !== "opened") { unreached.push(`${label}:route·${st}`); continue; }
         }
         await settledText(page, { timeout: 20000 }).catch(() => {});
@@ -236,8 +236,6 @@ if (want("signed-out")) {
 await browser.close();
 
 if (ALL && advisories.length) { console.log(`\nReported, NOT gated on (${advisories.length}):`); for (const a of advisories) console.log("  " + a); }
-if (notOffered.length) console.log(`
-Not offered by the sample route (${notOffered.length}), so not scanned: ${notOffered.join(", ")}`);
 // A screen it could not open is a screen it did not check: that fails too, or coverage erodes silently.
 if (unreached.length) { console.log(`\nNOT REACHED (${unreached.length}) — a screen not opened is a screen not checked:`); for (const u of unreached) console.log("  " + u); }
 if (fails.length) { console.log(`\ncheck:axe FAILED — ${fails.length} node(s) break a gated rule:`); for (const f of fails) console.log("  " + f); }
