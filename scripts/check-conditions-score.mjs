@@ -91,6 +91,17 @@ console.log("check:conditions-score");
   else fail("an ambiguous aspect was read as one direction");
 }
 
+// SUN MELTS SNOW ON THE WALL (owner, 2026-12-09, round 6): Rifle sat at 1 star "Snow on the rock" through three sunny
+// days below 32 F. Now each hour the wall is LIT at 20 F or more melts SNOW_SUN_MELT: at 28 F the same snow clears a
+// sunlit south wall before a north one, and a wall whose aspect is unknown keeps it (no sun melt without an aspect).
+{
+  const snowy28 = () => { const f = fixture({ temp: 28, rainAt: [54, 55, 56, 57], rainAmt: 0.1 }); f.hourly.snowfall = f.hourly.precipitation.map((p) => p * 12); return f; };
+  const clearAt = (aspect) => { const s = scoreForecast(snowy28(), { ...WALL, aspect }, null, NOW); const h = s.days.flatMap((d) => d.hours).find((x) => !x.factors.dry.snowLies); return h ? h.utc : Infinity; };
+  const south = clearAt("South"), north = clearAt("North"), none = clearAt(null);
+  if (south < north && north < Infinity && none === Infinity) ok(`at 28 F, snow on a sunlit south wall clears first (${new Date(south).toISOString().slice(5, 13)}), a north wall later (${new Date(north).toISOString().slice(5, 13)}), and a wall with no aspect keeps it`);
+  else fail(`sun melt: south ${south}, north ${north}, no aspect ${none}`);
+}
+
 // 3. DIRECTION
 {
   const dry = at(scoreForecast(fixture(), WALL, null, NOW), 12);
