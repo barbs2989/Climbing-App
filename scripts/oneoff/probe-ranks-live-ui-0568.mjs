@@ -46,7 +46,7 @@ try {
   // The Days board already has a "#1" row; wait for the POINTS board's own value button (its name ends in " pts"),
   // then take THE #1 ROW's button: the one beside the "#1, ..." profile button, not any row's.
   await page.locator('button[aria-label^="How "][aria-label$=" pts"]').first().waitFor({ timeout: 30000 });
-  const btn = page.locator('xpath=//button[starts-with(@aria-label, "#1, ")]/following-sibling::button[starts-with(@aria-label, "How ")]').first();
+  const btn = page.locator('xpath=//button[starts-with(@aria-label, "#1, ")]/following-sibling::button[starts-with(@aria-label, "How ") and substring(@aria-label, string-length(@aria-label) - 3) = " pts"]').first();
   if (!(await btn.count())) throw new Error("the #1 Send points row has no breakdown button");
   const rowVal = Number((await btn.innerText()).trim().replace(/,/g, ""));
   await btn.click();
@@ -72,13 +72,15 @@ try {
 } catch (e) {
   ok(false, "threw: " + e.message.split("\n")[0]);
 } finally {
-  // Delete the fixture and close the browser side by side, each with its own time limit: neither may hang the other.
-  const within = (pr, ms, late) => { let t; return Promise.race([pr, new Promise((r) => { t = setTimeout(() => r(late), ms); })]).finally(() => clearTimeout(t)); };
+  // Delete the fixture and close the browser side by side. The DELETE is awaited to the end -- stopping at a time
+  // limit would let process.exit() kill it halfway and leave the account in production -- while the browser close is
+  // cut off after 15 s, so a hung Chrome cannot hold the delete back. A leak fails the run.
+  const within = (pr, ms) => { let t; return Promise.race([pr, new Promise((r) => { t = setTimeout(r, ms); })]).finally(() => clearTimeout(t)); };
   const [leaked] = await Promise.all([
-    within(fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]), 60000, ["cleanup timed out after 60 s: run sweepOrphans"]),
-    browser ? within(browser.close().catch(() => {}), 15000, null) : null,
+    fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]),
+    browser ? within(browser.close().catch(() => {}), 15000) : null,
   ]);
-  if (leaked && leaked.length) console.log("  cleanup: " + leaked.join("; "));
+  if (leaked && leaked.length) { fails++; console.log("  FAIL  cleanup left rows in production: " + leaked.join("; ") + " (run sweepOrphans)"); }
 }
 console.log(fails ? `\nprobe-ranks-live-ui-0568: ${fails} failed.` : "\nprobe-ranks-live-ui-0568: all ok");
 process.exit(fails ? 1 : 0);

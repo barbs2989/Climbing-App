@@ -69,7 +69,7 @@ try {
   ok(false, "threw: " + e.message);
 } finally {
   const leaked = await fixture.cleanup().catch((e) => [`cleanup threw: ${e.message}`]);
-  if (leaked && leaked.length) console.log("  cleanup: " + leaked.join("; "));
+  if (leaked && leaked.length) { fails++; console.log("  FAIL  cleanup left rows in production: " + leaked.join("; ") + " (run sweepOrphans)"); }
 }
 console.log(fails ? `\nprobe-ranks-live-0568: ${fails} failed.` : "\nprobe-ranks-live-0568: all ok");
 process.exit(fails ? 1 : 0);

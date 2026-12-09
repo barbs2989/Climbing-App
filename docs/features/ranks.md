@@ -178,7 +178,7 @@ CSP refuses an injected script);
   the browser probes and the live 8 = 8 check cover the values.
 - Grade conversions between systems are approximate by nature (theCrag and 8a.nu publish their own tables).
 - **FIXED in 0596 — "How N points add up" over-counted for a climber who keeps SOME logs private** (found by the
-  2026-12-09 probe review; there since 0427). A hidden log's route and day keys are salted once per call, so it never
+  2026-12-09 probe review; there since `rank_breakdown` shipped in 0357, which salted hidden route and day keys per call). A hidden log's route and day keys are salted once per call, so it never
   grouped with a visible log of the same route or day: a route logged both openly and privately was listed twice (its own
   line, and inside "N more climbs they keep private"), Days showed one date twice, and Sends 1yr / Classics counted it twice.
   The board's NUMBER was always right. Since 0596 (owner, 2026-12-09: "count it once, inside the private line") every log of
