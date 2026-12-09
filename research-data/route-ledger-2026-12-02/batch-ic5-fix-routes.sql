@@ -539,7 +539,7 @@ update routes set pitches = 1 where id = 'ut_the_buzz' and pitches = 0;
 update routes set length_m = 15 where id = 'ut_the_buzz' and length_m is null;
 
 -- Rack empty. Written from the verified rack facts. Paragraph, not lockable.
-update routes set detailed_rack = $q$A #0.75 or #1 for the start, #3s for the roof, and a few #4s above.$q$ where id = 'ut_the_buzz' and detailed_rack is null;
+update routes set detailed_rack = $q$Bring #3s for the roof, a few #4s above, and either a #0.75 or a #1 for the opening moves.$q$ where id = 'ut_the_buzz' and detailed_rack is null;
 
 -- access is empty. The Indian Creek corridor object verified against the BLM pages in batch IC1; identical on every route.
 update routes set access = $q${"land_manager":"The BLM Monticello Field Office manages the Indian Creek corridor; the office is at 365 N Main and the phone is 435-587-1500. Hwy 211 is the way in, 26 miles of it. Moab lies 40 miles to the north of the corridor, and Monticello is 15 miles to the south.","fees":"Hamburger Rock, Superbowl and Creek Pasture campgrounds are first come, first served at $15 per night with a 14-day stay limit. Reservable group sites hold up to 50 people at $65 per night. No climbing permit is listed.","rules":"Raptor closures run March through late summer and name The Wall, Far Side and Cat Wall; areas cleared by the surveys in late April or early May reopen, so check the closure notices before climbing. Wait 24-48 hours after rain before climbing on the sandstone. Pack out human waste. Cross private land on existing trails and leave gates as you found them. Protect cryptobiotic soil and archaeological sites."}$q$::jsonb where id = 'ut_the_dirty_spaniard' and access is null;
@@ -1028,7 +1028,7 @@ update routes set access = $q${"land_manager":"The BLM Monticello Field Office m
 update routes set pitches = 1 where id = 'ut_the_line_king' and pitches = 0;
 
 -- Rack empty. Written from the verified rack facts. Paragraph, not lockable.
-update routes set detailed_rack = $q$Take (3) 1.5, (1) 2.5, (4) 3.0, (4) 3.5 and (2) #4, or more; there is an anchor at the top.$q$ where id = 'ut_the_line_king' and detailed_rack is null;
+update routes set detailed_rack = $q$Largest first: (2) #4, (4) 3.5, (4) 3.0, (1) 2.5, (3) 1.5, with extra if you can; an anchor sits at the top.$q$ where id = 'ut_the_line_king' and detailed_rack is null;
 
 -- access is empty. The Indian Creek corridor object verified against the BLM pages in batch IC1; identical on every route.
 update routes set access = $q${"land_manager":"The BLM Monticello Field Office manages the Indian Creek corridor; the office is at 365 N Main and the phone is 435-587-1500. Hwy 211 is the way in, 26 miles of it. Moab lies 40 miles to the north of the corridor, and Monticello is 15 miles to the south.","fees":"Hamburger Rock, Superbowl and Creek Pasture campgrounds are first come, first served at $15 per night with a 14-day stay limit. Reservable group sites hold up to 50 people at $65 per night. No climbing permit is listed.","rules":"Raptor closures run March through late summer and name The Wall, Far Side and Cat Wall; areas cleared by the surveys in late April or early May reopen, so check the closure notices before climbing. Wait 24-48 hours after rain before climbing on the sandstone. Pack out human waste. Cross private land on existing trails and leave gates as you found them. Protect cryptobiotic soil and archaeological sites."}$q$::jsonb where id = 'ut_3d_id_vs_igor' and access is null;
