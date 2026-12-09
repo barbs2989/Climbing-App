@@ -79,7 +79,11 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   the board is asked to re-read, once per opening, so the row behind the sheet catches up (a failed background re-read
   keeps the board's rows rather than showing an error, Top climbs included; the sheet then says the row may be behind).
   A failed read shows "Couldn’t load the climbs behind this number" with a Try again (the sheet is not re-read on reconnect),
-  and only when nothing has loaded: a failed later refetch keeps the list. Modelled on 8a.nu's
+  and only when THIS opening has nothing: rows count only once this opening has read them (`dataUpdatedAt` after the
+  sheet mounted), so rows cached from an earlier opening are never shown as current; a failed later refetch keeps the list;
+  Try again shows the loading state while it runs. The "row may be behind" line reads the board's state live each render.
+  A board whose refresh failed while earlier rows stay on screen says "Couldn’t refresh the rankings; showing earlier
+  results" (climber boards and Top climbs). Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's

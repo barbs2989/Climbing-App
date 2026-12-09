@@ -159,7 +159,7 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
-| `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch |
+| `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
 | `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
 | `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
 | `supabase/migrations/0603_push_comment_after_screening_and_report_readers.sql` | `push_comment_pending`, `push_comment_flush` (the every-minute `push-comment-flush` job), `push_comment_readable_by` for trip reports |
