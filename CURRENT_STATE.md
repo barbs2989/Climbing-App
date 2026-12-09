@@ -26,6 +26,14 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Conditions accuracy round 6** (owner-planned 2026-12-02): every Conditions card was audited, 3 routes each across the 11 kinds. Fixes:
+  - A BC or Alberta crag's hours no longer read an hour early on a device with old time-zone rules.
+  - Wind, wind chill, new-snow and freezing-level flags say "the map point" where a route stores no height.
+  - Waterfall ice counts today's snow.
+  - "Past week" means seven days.
+  - An all-snow day raises no "chance of rain" flag.
+
+  The summit-height wind was checked against Colorado station observations and does not overshoot them. Seven rule questions and four data findings are listed in [conditions.md](docs/features/conditions.md) §7.
 - **Phone notifications, for the allow-list first** (owner, 2026-12-02, eight decisions): ClimbMatch can now buzz a phone or computer while it is closed — a direct message, a crew chat (once until opened), a friend request, a crew or group invite or join request, a day proposed in your crew, a climb logged on your objectives. Web Push (Android, desktop, iPhone from the Home Screen). The app asks in its own card after you do something that expects a reply; Settings › Notifications has a per-device switch, and the four category switches mute push too. Only the admin and the example accounts get it until `push_open` is set. Migration 0562, edge function `send-push`; see `docs/features/notifications-push.md`.
 - **Fire trouble at a saved objective reaches Notifications** (2026-12-09, follow-on to the fire-map grilling): an uncontained fire close to one of your objectives, or a Red Flag Warning in effect over it, shows on Home and in the bell under the *Objectives* switch, and opens the route. Only the route panel's red cases alert; objectives are grouped by place (one pair of reads per peak, 15 places at most), and a guest or a muted switch fetches nothing. `lib/fire.js` (`fireAlertsFor`, `useObjectiveFireAlerts`), `ClimbMatch.jsx` (`_fireNotifs`); `check:fire` extended. See `docs/features/logbook-crews-home.md`.
 - **Objective target days follow you between devices** (owner, 2026-12-02 Calendar grilling, step 1 of 2): a *Target day* set on My Objectives was kept only in the browser, so the phone and the website disagreed and clearing site data lost them. A signed-in climber's days are now on the account (0561, `objective_target_days`, readable by its owner alone because `objectives` is public and a date says when somebody is away); the device keeps a mirror, the days only this device held are uploaded the first time, and a save that fails puts the old day back and says so. Guests keep them on the device. See [logbook-crews-home.md](docs/features/logbook-crews-home.md).
