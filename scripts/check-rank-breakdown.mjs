@@ -36,6 +36,28 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIG = path.join(ROOT, "supabase", "migrations");
 const dead = (m) => { console.log("  FAIL  " + m); console.log("\ncheck:rank-breakdown proved nothing."); process.exit(1); };
 
+// SQL with its /* block comments */ replaced by spaces (newlines kept, so every index still points at the same
+// place). A small scanner rather than a regex: a `/*` inside a 'string' or after `--` opens nothing, and Postgres
+// block comments NEST, so `/* a /* b */ c */` is one comment.
+function blankBlockComments(sql) {
+  const out = sql.split("");
+  let i = 0, depth = 0;
+  while (i < sql.length) {
+    const two = sql.slice(i, i + 2);
+    if (depth > 0) {
+      if (two === "/*") { depth++; out[i] = out[i + 1] = " "; i += 2; continue; }
+      if (two === "*/") { depth--; out[i] = out[i + 1] = " "; i += 2; continue; }
+      if (sql[i] !== "\n") out[i] = " ";
+      i++; continue;
+    }
+    if (two === "/*") { depth = 1; out[i] = out[i + 1] = " "; i += 2; continue; }
+    if (two === "--") { const nl = sql.indexOf("\n", i); i = nl < 0 ? sql.length : nl; continue; }
+    if (sql[i] === "'") { i++; while (i < sql.length) { if (sql[i] === "'" && sql[i + 1] === "'") { i += 2; continue; } if (sql[i] === "'") { i++; break; } i++; } continue; }
+    i++;
+  }
+  return out.join("");
+}
+
 // The last body of public.<name>(...) across the migrations, in number order.
 function latestBody(name) {
   const files = fs.readdirSync(MIG).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
@@ -45,7 +67,7 @@ function latestBody(name) {
   const re = new RegExp(`create\\s+(?:or\\s+replace\\s+)?function\\s+(?:public\\.)?${name}\\s*\\(`, "gi");
   for (const f of files) {
     // block comments blanked (same length, so indices hold): a `create function` quoted in /* ... */ is history, not a definition
-    const src = fs.readFileSync(path.join(MIG, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+    const src = blankBlockComments(fs.readFileSync(path.join(MIG, f), "utf8"));
     let m;
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
@@ -187,6 +209,14 @@ const input = { lb: lbDef.body, rb: rbDef.body, ui: uiSrc, boards };
 
 if (process.argv.includes("--selftest")) {
   { const log = console.log; console.log = () => {}; const b0 = check(input); console.log = log; if (b0) dead(`selftest: the tree itself fails ${b0} rule(s); fix that first`); }
+  // The comment scanner: nested block comments go, a /* inside a string or after -- opens nothing, length is kept.
+  {
+    const sql = "a /* x /* y */ z */ b\n'it''s /* not' c -- /* nor\nd create function e";
+    const out = blankBlockComments(sql);
+    const pass = out.length === sql.length && !/[xyz]/.test(out) && /\bb\b/.test(out) && /'it''s \/\* not' c/.test(out) && /-- \/\* nor\nd create function e/.test(out);
+    console.log(pass ? "  ok    selftest: block comments blanked (nested), strings and -- comments left alone" : "  FAIL  selftest: blankBlockComments mangled the SQL: " + JSON.stringify(out));
+    if (!pass) process.exit(1);
+  }
   // Each mutation breaks one rule on one side; the guard must fail on every one.
   const muts = [
     ["Send points constant changed in leaderboard() only", { lb: input.lb.replace(/g_style \* (\w+\.)?g_style \* 0\.35/g, (s) => s.replace("0.35", "0.4")) }],

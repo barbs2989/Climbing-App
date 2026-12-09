@@ -67,9 +67,12 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Since 0599 the sheet is sent ONLY the logs the viewer may read under climb_logs' own select policy; a private
   log never leaves the server. What private climbs add is the row's number (`totalNum`, passed from the ranking row) minus
   what the visible lines add up to, shown as one line: "Climbs they keep private add the rest" with a value on Send points,
-  Onsight and Vert, "N more days / climbs they keep private" on the count boards. Opening the sheet re-reads the board,
-  and no private line is drawn until that lands, so a stale number cannot invent one (or hide one); points compare as whole
-  numbers (the board's are rounded), so rounding never shows half a point. On your own sheet the line says "you". Modelled on 8a.nu's
+  Onsight and Vert, "N more days / climbs they keep private" on the count boards. Opening the sheet re-reads BOTH the board
+  and the sheet's climbs; the title, Total and private line come from the board row as re-read (the tap's values are only a
+  fallback), and no private line is drawn until both reads have landed after the sheet opened -- not while either runs, not
+  if either failed, not if the climber has left the board. Whether a remainder exists is judged as the board rounds (one
+  round per key; Onsight on All rounds rock and bouldering apart), and a points remainder shows to a tenth so the column adds
+  up to the Total. On your own sheet the line says "you". Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
