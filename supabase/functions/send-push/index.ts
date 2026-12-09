@@ -1,5 +1,6 @@
 // send-push — delivers ONE queued phone notification (0562). Called by the database (pg_net, from push_enqueue) with
-// { kind: "push", id: <push_outbox id> } once the row that caused it is committed.
+// { kind: "push", id: <push_outbox id> } once the row that caused it is committed. The phone answers { kind: "shown" }
+// when it put the push on screen (0600; public/sw.js).
 //
 // Every DECISION was made in SQL before this runs (allow-list, block, the climber's switches, one push per crew chat):
 // this only encrypts the queued message to each of the recipient's devices (RFC 8291) and posts it to that device's
@@ -59,13 +60,24 @@ async function vapidKeys(sb: Db, create: boolean): Promise<{ pub: string; priv: 
 
 serve(async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
-  let payload: { kind?: string; id?: string };
+  let payload: { kind?: string; id?: string; ack?: string };
   try { payload = await req.json(); } catch (_e) { return json({ error: "bad body" }, 400); }
   const sb = db();
 
   if (payload.kind === "setup") {
     const k = await vapidKeys(sb, true);
     return json({ ok: !!k });
+  }
+
+  // SHOWN (0600): the phone reports a push it actually put on screen. No signature, the device is not ours to sign
+  // for: the ack token is a random value that only reached that device, inside the encrypted payload, and it marks
+  // only its own row. A crew chat counts only a shown push as its "once until read".
+  if (payload.kind === "shown") {
+    const sid = String(payload.id || ""), ack = String(payload.ack || "");
+    if (!UUID_RE.test(sid) || !UUID_RE.test(ack)) return json({ error: "bad request" }, 400);
+    const { error } = await sb.from("push_outbox").update({ shown_at: new Date().toISOString() }).eq("id", sid).eq("ack", ack).is("shown_at", null);
+    if (error) throw error;
+    return json({ ok: true });
   }
 
   const id = String(payload.id || "");
@@ -119,7 +131,7 @@ serve(async (req) => {
 
   // Claim it: a second delivery of the same call finds sent_at set and sends nothing.
   const { data: rows, error: claimErr } = await sb.from("push_outbox").update({ sent_at: new Date().toISOString() })
-    .eq("id", id).is("sent_at", null).select("user_id,title,body,url,tag");
+    .eq("id", id).is("sent_at", null).select("user_id,title,body,url,tag,ack");
   if (claimErr) throw claimErr;
   const msg = rows && rows[0];
   if (!msg) return json({ ok: true });
@@ -129,7 +141,8 @@ serve(async (req) => {
   const { data: subs, error: subErr } = await sb.from("push_subscriptions").select("id,endpoint,p256dh,auth,created_at,last_ok_at").eq("user_id", msg.user_id).eq("channel", "web");
   if (subErr) throw subErr;
 
-  const body = new TextEncoder().encode(JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag }));
+  const body = new TextEncoder().encode(JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag,
+    ack: { u: Deno.env.get("SUPABASE_URL") + "/functions/v1/send-push", id, t: msg.ack } }));
   await Promise.all((subs || []).map(async (s) => {
     if (!allowedPushEndpoint(s.endpoint)) { await sb.from("push_subscriptions").delete().eq("id", s.id); return; }
     // Keys that cannot even be encrypted to (a malformed p256dh or auth) never will be: the device is unusable.

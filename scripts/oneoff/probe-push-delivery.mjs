@@ -94,20 +94,39 @@ try {
     return r ? (await r.getNotifications()).map((n) => ({ title: n.title, body: n.body, tag: n.tag, url: n.data && n.data.url })) : [];
   });
 
-  // Decision 7: nothing pops up over the app while it is on screen. (Playwright tells the PAGE every tab is visible;
-  // the service worker sees the real window, which is what this asks about.)
-  step("app in FRONT: Blake sends a message — it must be delivered but not shown");
+  // Decision 7 as narrowed (owner, 2026-12-09): a push is hidden only over the very chat it is about; anywhere else in
+  // the app it shows, and the phone reports it SHOWN (push_outbox.shown_at, 0600) so a crew chat counts it as its one
+  // push. (Playwright tells the PAGE every tab is visible; the service worker sees the real window, which is what
+  // this asks about.)
+  const waitRow = async (text) => {
+    let r = null;
+    for (let i = 0; i < 20 && !(r && r.sent_at); i++) {
+      await page.waitForTimeout(1000);
+      const q = await svc(`push_outbox?user_id=eq.${AVERY.id}&body=eq.${encodeURIComponent(text)}&select=sent_at,shown_at`);
+      r = Array.isArray(q) && q[0] ? q[0] : null;
+    }
+    await page.waitForTimeout(4000);
+    const q = await svc(`push_outbox?user_id=eq.${AVERY.id}&body=eq.${encodeURIComponent(text)}&select=sent_at,shown_at`);
+    return Array.isArray(q) && q[0] ? q[0] : r;
+  };
+  step("app in FRONT on Settings: Blake's message must SHOW, and the phone must report it shown");
   const t0 = new Date().toISOString().slice(11, 19);
-  await send(`Push test ${t0} (app open)`);
-  let delivered = null;
-  for (let i = 0; i < 20 && !delivered; i++) {
-    await page.waitForTimeout(1000);
-    const q = await svc(`push_outbox?user_id=eq.${AVERY.id}&body=eq.${encodeURIComponent(`Push test ${t0} (app open)`)}&select=sent_at`);
-    delivered = Array.isArray(q) && q[0] && q[0].sent_at ? q[0] : null;
-  }
-  await page.waitForTimeout(4000);
-  ok(!!delivered, "delivered to the device while the app was open");
-  ok(!(await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t0}`)), "...and NOT shown over the open app");
+  await send(`Push test ${t0} (app open elsewhere)`);
+  const r0 = await waitRow(`Push test ${t0} (app open elsewhere)`);
+  ok(!!(r0 && r0.sent_at), "delivered to the device while the app was open");
+  ok((await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t0}`)), "...and SHOWN, because the app is not on Blake's chat");
+  ok(!!(r0 && r0.shown_at), "...and the phone reported it shown (shown_at " + (r0 && r0.shown_at) + ")");
+
+  step("app in FRONT on the chat with Blake: his next message is delivered but NOT shown");
+  await page.goto(BASE + `?push=dm&id=${BLAKE.id}`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => [...document.querySelectorAll("textarea,input")].some((e) => /message/i.test((e.getAttribute("placeholder") || "") + (e.getAttribute("aria-label") || ""))), null, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const t1 = new Date().toISOString().slice(11, 19);
+  await send(`Push test ${t1} (chat open)`);
+  const r1 = await waitRow(`Push test ${t1} (chat open)`);
+  ok(!!(r1 && r1.sent_at), "delivered to the device while the chat was open");
+  ok(!(await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t1}`)), "...and NOT shown over the chat it is about");
+  ok(!!(r1 && !r1.shown_at), "...and NOT reported shown, so it would not silence a crew chat");
 
   step("app HIDDEN (a second tab in front): Blake sends Avery a message");
   const other = await ctx.newPage();
@@ -132,6 +151,8 @@ try {
   ok(!!(mine && mine.url === `?push=dm&id=${BLAKE.id}` && mine.tag === `dm-${BLAKE.id}`), "tapping it opens the chat with Blake (url + tag)");
   const devices = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=last_ok_at`);
   ok(Array.isArray(devices) && devices.some((d) => d.last_ok_at), "the push service accepted it (last_ok_at set on the device)");
+  const shownRow = await svc(`push_outbox?user_id=eq.${AVERY.id}&body=eq.${encodeURIComponent(body.slice(0, 80))}&select=shown_at`);
+  ok(Array.isArray(shownRow) && shownRow[0] && shownRow[0].shown_at, "the phone reported it shown (shown_at set)");
 
   // A TAP. Chrome will not let a script click an OS notification, but all a tap does is open the app at the
   // notification's address (sw.js notificationclick, a closed app) — so open exactly that address and see where it lands.
@@ -153,11 +174,19 @@ try {
 
   step("turn it back off through the UI");
   await page.bringToFront();
+  // The page was moved onto the chat above: back to Settings › Notifications.
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 });
+  await tapMenuItem(page, "Settings");
+  await page.getByRole("button", { name: /^Notifications/ }).first().click();
+  await sw.waitFor({ timeout: 20000 });
   await sw.click();
   await page.waitForTimeout(3000);
   const left = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=id`);
   ok(Array.isArray(left) && left.length === 0, "turning it off removes the device (" + (Array.isArray(left) ? left.length : "?") + " left)");
 } finally {
+  // A run that stopped early must not leave Avery's throwaway test device registered in production.
+  await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${AVERY.id}`, { method: "DELETE", headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).catch(() => {});
   await ctx.close().catch(() => {});
   fs.rmSync(profile, { recursive: true, force: true });
 }

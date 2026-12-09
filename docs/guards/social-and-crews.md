@@ -44,6 +44,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     value, and once-per-chat counting PUSHES (a blocked sender's unpushed message must not silence the next). With 0598
     moved aside, exactly those 7 fail. The future-dated-log case passes either way — the database already refuses a log
     dated in the future — so 0598's date bound is a backstop the guard cannot prove.
+  - **The 0600 cases (owner, 2026-12-09):** only a SHOWN push silences a crew chat. A second message within 30 s of
+    an unanswered push stays quiet; once those 30 s pass, a push never reported shown no longer counts; a shown one
+    counts however old; every queued row has its own `ack` token. The section clears the recipient's earlier pushes
+    and moves their last read ten minutes back, because the cases age a push by a minute and it must still fall after
+    the read. With 0600 moved aside, the "never showed" case fails. The report itself (`send-push` kind `shown`,
+    `public/sw.js`) is outside PGlite: `scripts/oneoff/probe-push-delivery.mjs` checks it live.
   - **Clock trap:** the once-per-chat rule compares `crew_reads.last_read_at` with `push_outbox.created_at`, strictly.
     A fake future clock for messages (the first fix for a Linux-only flake) broke once the outbox decided it; the fixture
     now stamps reads with `clock_timestamp()` and waits 10 ms around each step.
