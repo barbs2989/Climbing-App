@@ -177,6 +177,10 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
   eq("...'free of turf', 'lacking turf', 'not much turf', 'hardly any turf' are not turf; 'a little frozen turf' and plain 'turf on the top pitch' ARE",
     [tf("Bolted limestone, completely free of turf."), tf("Bolted line lacking turf."), tf("There is not much turf."), tf("Hardly any turf left."), tf("Mostly rock with a little frozen turf in the top groove."), tf("Thin ice and turf on the top pitch.")],
     [false, false, false, false, true, true]);
+  // FOURTH REVIEW (#4271): words that are not denials, denied denials, and "turf" followed by a separate word.
+  eq("...'not only turf', 'not all turf', 'barely frozen turf', 'not without turf', 'no lack of frozen moss', 'turf less frozen', 'turf free of snow' all NAME turf",
+    [tf("The crux is not only turf but thin ice."), tf("It is not all turf."), tf("Thin ice over barely frozen turf."), tf("Not without turf, either."), tf("There is no lack of frozen moss."), tf("Thin ice over turf less frozen than below."), tf("The turf free of snow by March.")],
+    [true, true, true, true, true, true, true]);
 }
 /* SNOW-FREE FROM A DATE (owner, 2026-11-24): Forbidden West Ridge's couloir is a snow climb until it melts out,
    then parties take the Cat Scratch gullies. routes.snow_free_from (0532) makes the card read the route as dry from
