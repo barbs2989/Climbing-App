@@ -1,7 +1,7 @@
 // "How N points add up" (0357): the climbs behind one climber's number on one Ranks board.
 //
 // Opened from the value column of a ranking row. Reads rank_breakdown(), which since 0599 returns ONLY the logs the
-// viewer may read, each scored by leaderboard()'s own SQL rules, and since 0600 one summary row holding every board's
+// viewer may read, each scored by leaderboard()'s own SQL rules, and since 0601 one summary row holding every board's
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
@@ -30,7 +30,7 @@ const HOW = {
 };
 
 // One line per scoring item for this board: {key, r | day, val}. Since 0599 every row is one the viewer may read;
-// private logs never reach the client, and what they add comes from the summary row (0600, below).
+// private logs never reach the client, and what they add comes from the summary row (0601, below).
 function itemsFor(board, rows) {
   const sent = rows.filter((r) => r.sent);
   const bestPer = (list, score) => { const m = new Map(); list.forEach((r) => { const o = m.get(r.route_key); if (!o || score(r) > score(o)) m.set(r.route_key, r); }); return [...m.values()]; };
@@ -59,7 +59,7 @@ export default function RankBreakdown({ target, onClose }) {
   useEffect(() => { if (serverTotal != null && typeof tapped === "number" && Math.round(serverTotal) !== Math.round(tapped) && onNewer) onNewer(); }, [serverTotal, tapped, onNewer]);
   if (!target) return null;
   const { board, disc, name, isMe, label, total, fmt, suffix } = target;
-  /* 0600: the server sends, with the lines, ONE summary row (hidden) holding every board's number and what the visible
+  /* 0601: the server sends, with the lines, ONE summary row (hidden) holding every board's number and what the visible
      lines add, from the same snapshot with exact numerics. The Total, the title and the private line all come from it,
      so the sheet adds up whatever the board on screen last read; a private log itself is never sent (0599). */
   const data = fresh ? (q.data || []) : [];

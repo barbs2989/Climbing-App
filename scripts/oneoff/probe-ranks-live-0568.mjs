@@ -1,8 +1,8 @@
-// One-off, LIVE: does production score Ranks the 0568 way, and does "How N points add up" (0599/0600) agree with the
+// One-off, LIVE: does production score Ranks the 0568 way, and does "How N points add up" (0599/0601) agree with the
 // board? Signs in as a throwaway fixture account (scripts/lib/ui-fixture.mjs, service key; deleted at the end), reads
 // leaderboard('overall') through the API exactly as the app does, then rank_breakdown() for every climber that board
 // returns, and checks:
-//   0. no private log is sent: every hidden row is the one summary row (0599/0600);
+//   0. no private log is sent: every hidden row is the one summary row (0599/0601);
 //   1. the summary's TOTAL is the board's own number, for every climber: Send points, Onsight points, Days 1yr;
 //   2. the summary's VIS is what the sent lines add (best Send points per route, onsight points, distinct recent days),
 //      so the sheet's private line (total - vis) is exact for every climber, private logs or not;
