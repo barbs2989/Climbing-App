@@ -44,7 +44,8 @@ function latestBody(name) {
   // and a pattern for `create or replace` alone would silently keep checking the definition before it.
   const re = new RegExp(`create\\s+(?:or\\s+replace\\s+)?function\\s+(?:public\\.)?${name}\\s*\\(`, "gi");
   for (const f of files) {
-    const src = fs.readFileSync(path.join(MIG, f), "utf8");
+    // block comments blanked (same length, so indices hold): a `create function` quoted in /* ... */ is history, not a definition
+    const src = fs.readFileSync(path.join(MIG, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
     let m;
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
