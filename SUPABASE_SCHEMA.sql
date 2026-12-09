@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 95 tables, 947 columns, 529 keyed/checked constraints (170 foreign keys), 274 RLS policies.
+-- Counts: 95 tables, 948 columns, 530 keyed/checked constraints (171 foreign keys), 275 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -97,6 +97,7 @@
 -- group_event_invites (group_event_invites_invitee_fkey): FOREIGN KEY (invitee) REFERENCES auth.users(id) ON DELETE CASCADE
 -- group_event_rsvps (group_event_rsvps_event_id_fkey): FOREIGN KEY (event_id) REFERENCES group_events(id) ON DELETE CASCADE
 -- group_event_rsvps (group_event_rsvps_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- group_events (group_events_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE SET NULL
 -- group_events (group_events_group_id_fkey): FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE
 -- group_events (group_events_host_fkey): FOREIGN KEY (host) REFERENCES auth.users(id) ON DELETE CASCADE
 -- group_join_answers (group_join_answers_group_id_user_id_fkey): FOREIGN KEY (group_id, user_id) REFERENCES group_members(group_id, user_id) ON DELETE CASCADE
@@ -1204,6 +1205,7 @@ CREATE TABLE public.group_events (
   series_id uuid,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   moderation text NOT NULL DEFAULT 'visible'::text,
+  area_id text,
   CONSTRAINT group_events_pkey PRIMARY KEY (id),
   CONSTRAINT group_events_capacity_check CHECK (((capacity >= 0) AND (capacity <= 500))),
   CONSTRAINT group_events_descr_check CHECK (((descr IS NULL) OR (length(descr) <= 2000))),
@@ -1212,10 +1214,14 @@ CREATE TABLE public.group_events (
   CONSTRAINT group_events_moderation_chk CHECK ((moderation = ANY (ARRAY['visible'::text, 'held'::text, 'removed'::text]))),
   CONSTRAINT group_events_repeat_check CHECK (((repeat IS NULL) OR (repeat = ANY (ARRAY['weekly'::text, 'biweekly'::text, 'monthly'::text])))),
   CONSTRAINT group_events_title_check CHECK (((length(btrim(title)) >= 1) AND (length(btrim(title)) <= 120))),
+  CONSTRAINT group_events_area_id_fkey FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE SET NULL,
   CONSTRAINT group_events_group_id_fkey FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE,
   CONSTRAINT group_events_host_fkey FOREIGN KEY (host) REFERENCES auth.users(id) ON DELETE CASCADE
 );
 ALTER TABLE public.group_events ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "a public group's events read by any signed-in climber" ON public.group_events AS PERMISSIVE FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
+   FROM groups g
+  WHERE ((g.id = group_events.group_id) AND (g.visibility = 'public'::text) AND (g.moderation = 'visible'::text)))));
 CREATE POLICY "group events cancelled by host or a manager" ON public.group_events AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = host) OR is_group_manager(group_id)));
 CREATE POLICY "group events created per the group's event policy" ON public.group_events AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = host) AND is_group_member(group_id) AND (is_group_manager(group_id) OR (EXISTS ( SELECT 1
    FROM groups g
