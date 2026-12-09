@@ -39,7 +39,7 @@ export default function AreaActionRow({ C, routeCount, onFinder, inlineDiscs, my
   const objLabel = objectivesHere == null ? "Objectives" : objectivesHere + " objective" + (objectivesHere !== 1 ? "s" : "") + " here";
   // Three buttons share a ~330px column on the website and ~115px each on a phone, so the word stays short and the
   // count is a badge on the button's CORNER, where it costs the label no width.
-  return <div style={{ padding: "12px 14px", borderTop: first ? "none" : "1px solid " + C.border }}>
+  return <div style={{ padding: "12px 16px", borderTop: first ? "none" : "1px solid " + C.border }}>
     <div role="group" aria-label="Find climbs here" style={{ display: "flex", gap: 8 }}>
       {routeCount == null || routeCount > 0 ? <button onClick={() => (inline ? setInlineOpen(o => !o) : onFinder())} aria-expanded={inline ? inlineOpen : undefined} style={{ ...chip, minHeight: 48 }}>
         <span>{"Route finder"}</span>
@@ -48,7 +48,7 @@ export default function AreaActionRow({ C, routeCount, onFinder, inlineDiscs, my
       <button onClick={onObjectives} aria-label={objectivesHere == null ? "My objectives in this area" : objLabel + " — open them"} style={chip}>
         <span aria-hidden="true" style={{ flexShrink: 0 }}>{"★"}</span>
         <span>{"Objectives"}</span>
-        {objectivesHere ? <span aria-hidden="true" style={{ position: "absolute", top: -7, right: -5, boxSizing: "border-box", minWidth: 20, padding: "1px 6px", borderRadius: 10, background: C.amber, color: "#1a1200", border: "2px solid " + C.surface, fontSize: 11, fontWeight: 800, lineHeight: "16px", textAlign: "center" }}>{objectivesHere}</span> : null}
+        {objectivesHere ? <span aria-hidden="true" style={{ position: "absolute", top: -7, right: -5, boxSizing: "border-box", minWidth: 20, padding: "1px 8px", borderRadius: 12, background: C.amber, color: "#1a1200", border: "2px solid " + C.surface, fontSize: 11, fontWeight: 800, lineHeight: "16px", textAlign: "center" }}>{objectivesHere}</span> : null}
       </button>
       <button onClick={onNear} style={chip}>{"Map"}</button>
     </div>

@@ -74,7 +74,7 @@ export default function SwipeRow({ onDelete, radius, action, onArchive, hover, f
       <div onTouchStart={start} onTouchMove={move} onTouchEnd={end} onTouchCancel={cancel} style={{ transform: "translateX(" + dx + "px)", transition: dx ? "none" : "transform .2s ease", position: "relative", touchAction: "pan-y", background: bg, flex: acts ? "1 1 0" : undefined, minWidth: 0 }}>
         {children}
       </div>
-      {acts ? <div className="cm-swipe-acts" style={{ display: "flex", alignItems: "center", gap: 6, paddingLeft: 8, flexShrink: 0 }}>
+      {acts ? <div className="cm-swipe-acts" style={{ display: "flex", alignItems: "center", gap: 8, paddingLeft: 8, flexShrink: 0 }}>
         {onArchive ? <button onClick={function () { onArchive(); }} style={actBtn}>Archive</button> : null}
         {onDelete ? <button onClick={function () { onDelete(); }} style={{ ...actBtn, color: C.red }}>{Verb}</button> : null}
       </div> : null}

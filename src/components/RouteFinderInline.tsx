@@ -45,18 +45,18 @@ export default function RouteFinderInline({ discs, myGrades, onFind, C }: RouteF
   const scale = scaleFor(p.disc);
   const opts = scaleOptions(scale, [p.disc]);
   const iLo = p.gLo ? opts.findIndex(o => o[0] === p.gLo) : -1, iHi = p.gHi ? opts.findIndex(o => o[0] === p.gHi) : -1;
-  const selSt = (on: boolean) => ({ padding: "9px 10px", borderRadius: 10, border: "1px solid " + (on ? C.blue : C.field), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text, fontSize: 13.5, fontWeight: 700, minWidth: 0, width: "100%" });
+  const selSt = (on: boolean) => ({ padding: "9px 12px", borderRadius: 12, border: "1px solid " + (on ? C.blue : C.field), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text, fontSize: 13.5, fontWeight: 700, minWidth: 0, width: "100%" });
   const lab = { display: "flex", flexDirection: "column" as const, gap: 5, fontSize: 11.5, color: C.textMuted, fontWeight: 700, minWidth: 0 };
   const presetNote = p.gHi && MY_GRADE_KEY[p.disc] && myGrades && myGrades[MY_GRADE_KEY[p.disc]] === p.gHi ? "Up to your " + (dl[p.disc] || p.disc).toLowerCase() + " grade" : null;
   return (
-    <div style={{ background: C.card, borderRadius: 12, padding: "12px 14px", border: "1px solid " + C.border, marginBottom: 12 }}>
+    <div style={{ background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}>
         <div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Find climbs here</div>
         {presetNote ? <span style={{ fontSize: 11.5, color: C.textMuted }}>{presetNote}</span> : null}
       </div>
       {/* FOUR FIELDS IN A ROW, THE BUTTON UNDER THEM: every select is drawn at 16px (index.html, so iOS does not zoom),
           and five columns cut "Left → right" to "Left → ri" (2026-11-18). */}
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)", gap: 10, alignItems: "end" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)", gap: 12, alignItems: "end" }}>
         <label style={lab}>Type
           <select aria-label="Type" value={p.disc} onChange={e => setP(init(e.target.value))} style={selSt(true)}>
             {discs.map(d => <option key={d} value={d}>{dl[d] || d}</option>)}

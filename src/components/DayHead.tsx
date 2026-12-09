@@ -19,6 +19,6 @@ export default function DayHead({ title, dayLabel, nav }: DayHeadProps) {
   };
   return <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
     <CardHead style={{ margin: 0 }}>{title + " · " + dayLabel.toUpperCase()}</CardHead>
-    <div role="group" aria-label={"Change day for every section, now " + dayLabel} style={{ display: "flex", gap: 6, flexShrink: 0 }}>{btn(nav && nav.prev, "‹", "Previous")}{btn(nav && nav.next, "›", "Next")}</div>
+    <div role="group" aria-label={"Change day for every section, now " + dayLabel} style={{ display: "flex", gap: 8, flexShrink: 0 }}>{btn(nav && nav.prev, "‹", "Previous")}{btn(nav && nav.next, "›", "Next")}</div>
   </div>;
 }

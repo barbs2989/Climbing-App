@@ -51,13 +51,13 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
   };
   const tile = { width: THUMB, height: THUMB, borderRadius: 8, flexShrink: 0, boxSizing: "border-box" as const };
   if (fd ? !fd.place : !feed.error) return null;
-  const body = <div style={{ padding: "10px 14px", borderTop: "1px solid " + C.border }}>
+  const body = <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}>
     <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, marginBottom: 6 }}>
       <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Photos" + (photos.length ? " · " + photos.length + (photos.length >= 40 ? "+" : "") : "")}</h2>
       {feed.error && !fd ? <span style={{ fontSize: 11.5, color: C.textMuted }}>{"Couldn't load photos"}</span> : null}
     </div>
     {err ? <div role="alert" style={{ fontSize: 12, color: C.red, marginBottom: 6, lineHeight: 1.4 }}>{err}</div> : null}
-    <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 }}>
+    <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
       {signedIn
         ? <label aria-label={"Add a photo of " + area.name} style={{ ...tile, border: "1.5px dashed " + C.border, background: C.surface, color: busy ? C.blue : C.textMuted, fontSize: 11, fontWeight: 700, cursor: busy ? "default" : "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
             <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>{busy ? "…" : "+"}</span>{busy ? "Adding" : "Add"}
@@ -70,9 +70,9 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
     {view ? createPortal(<div role="dialog" aria-label="Photo viewer" aria-modal="true" data-sheet="viewer" style={{ position: "fixed", inset: 0, background: C.scrimStrong, zIndex: 99999, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 20, gap: 12 }}>
       <img src={view.url as string} alt={view.alt || "Photo of " + (view.route_name || view.area_name || area.name)} style={{ maxWidth: "100%", maxHeight: view.caption ? "60%" : "78%", borderRadius: 12, objectFit: "contain" }} />
       {view.caption ? <div style={{ maxWidth: 480, width: "100%", maxHeight: "22vh", overflowY: "auto", overscrollBehavior: "contain", color: "#fff", fontSize: 13, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{view.caption}</div> : null}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", justifyContent: "center", color: "#fff", fontSize: 13 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", justifyContent: "center", color: "#fff", fontSize: 13 }}>
         <span>{view.route_name ? view.route_name + (view.area_name ? " · " + view.area_name : "") : view.area_name || area.name}</span>
-        {view.route_id && onOpenRoute ? <button onClick={() => { const r = { id: view.route_id as string, name: view.route_name || undefined }; setView(null); onOpenRoute(r); }} style={{ minHeight: 40, padding: "0 14px", borderRadius: 8, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontWeight: 700, cursor: "pointer" }}>Open climb</button> : null}
+        {view.route_id && onOpenRoute ? <button onClick={() => { const r = { id: view.route_id as string, name: view.route_name || undefined }; setView(null); onOpenRoute(r); }} style={{ minHeight: 40, padding: "0 16px", borderRadius: 8, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontWeight: 700, cursor: "pointer" }}>Open climb</button> : null}
       </div>
       <button onClick={() => setView(null)} style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 16, right: 16 })} aria-label="Close">✕</button>
     </div>, document.body) : null}
