@@ -56,12 +56,12 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
         const g = disc ? (profileDiscGrades(f).find(x => x[0] === disc) || [])[1] : null;
         const fit = fitOf(f);
         const fitTxt = fit && fit.fit !== "unknown" ? crewFitLabel(fit, place) : "";
-        return <button key={f.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(f.id)} aria-disabled={!on && atLimit ? true : undefined} style={{ opacity: !on && (atLimit || (capped && room <= 0)) ? 0.5 : 1, width: "100%", display: "flex", alignItems: "center", gap: 10, minHeight: 52, boxSizing: "border-box", padding: "8px 10px", marginBottom: 6, borderRadius: 8, cursor: "pointer", textAlign: "left", background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), color: C.text }}>
-          <span aria-hidden="true" style={{ width: 22, height: 22, flexShrink: 0, borderRadius: 6, border: "2px solid " + (on ? C.blue : C.textMuted), background: on ? C.blue : "transparent", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{on ? <ActionIcon name="check" size={13} color={C.onSolid} /> : null}</span>
+        return <button key={f.id} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(f.id)} aria-disabled={!on && atLimit ? true : undefined} style={{ opacity: !on && (atLimit || (capped && room <= 0)) ? 0.5 : 1, width: "100%", display: "flex", alignItems: "center", gap: 12, minHeight: 52, boxSizing: "border-box", padding: "8px 12px", marginBottom: 6, borderRadius: 8, cursor: "pointer", textAlign: "left", background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), color: C.text }}>
+          <span aria-hidden="true" style={{ width: 22, height: 22, flexShrink: 0, borderRadius: 8, border: "2px solid " + (on ? C.blue : C.textMuted), background: on ? C.blue : "transparent", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{on ? <ActionIcon name="check" size={13} color={C.onSolid} /> : null}</span>
           <Av src={f.avatar} size={32} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontSize: 13.5, fontWeight: 700, overflowWrap: "anywhere" }}>{pubName(f)}</span>
-            {(fits || fitTxt || (g && g !== "N/A")) ? <span style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 2 }}>
+            {(fits || fitTxt || (g && g !== "N/A")) ? <span style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 2 }}>
               {g && g !== "N/A" ? <span style={{ fontSize: 11.5, color: C.textSub }}>{disc.charAt(0).toUpperCase() + disc.slice(1) + " " + g}</span> : null}
               {fits ? <span style={{ fontSize: 11.5, fontWeight: 700, color: C.green }}>{"✓ climbs " + disc}</span> : null}
               {fitTxt ? <span data-crew-fit={fit.fit} style={{ fontSize: 11.5, fontWeight: 700, color: fit.fit === "below" ? C.amber : C.textSub }}>{fitTxt}</span> : null}

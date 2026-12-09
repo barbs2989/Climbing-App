@@ -41,7 +41,7 @@ export default function CrewShareCard({ token, signedIn, onJoin, onSignIn, onDis
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState("");
-  const box = { background: C.card, border: "1px solid " + C.blueDim, borderRadius: 12, padding: "12px 14px", marginBottom: 14 };
+  const box = { background: C.card, border: "1px solid " + C.blueDim, borderRadius: 12, padding: "12px 16px", marginBottom: 14 };
   const close = <button type="button" onClick={onDismiss} style={{ background: "none", border: "none", color: C.textMuted, fontSize: 12.5, fontWeight: 700, cursor: "pointer", padding: "4px 0" }}>Dismiss</button>;
   const head = <div style={{ fontSize: 11, fontWeight: 800, color: C.blue, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 6 }}>Crew shared with you</div>;
   if (q.isLoading) return <div style={box}>{head}<div style={{ fontSize: 12.5, color: C.textMuted }}>Loading the shared crew…</div></div>;
@@ -65,8 +65,8 @@ export default function CrewShareCard({ token, signedIn, onJoin, onSignIn, onDis
     <div style={{ fontSize: 12.5, color: C.text, marginBottom: 10 }}>{"With " + who}</div>
     {sent
       ? <div style={{ fontSize: 12.5, color: C.green, fontWeight: 700, lineHeight: 1.5 }}>Request sent. The organizer will see it in Requests.</div>
-      : <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-          <button type="button" disabled={busy || !open} onClick={join} style={{ padding: "10px 16px", borderRadius: 8, border: "none", background: open ? C.actionSolid : C.surface, color: open ? C.onSolid : C.textMuted, fontSize: 13, fontWeight: 800, cursor: busy || !open ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{!open ? "Crew is full" : busy ? "Sending…" : signedIn ? "Ask to join" : "Sign up to join"}</button>
+      : <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <button type="button" disabled={busy || !open} onClick={join} style={{ padding: "12px 16px", borderRadius: 8, border: "none", background: open ? C.actionSolid : C.surface, color: open ? C.onSolid : C.textMuted, fontSize: 13, fontWeight: 800, cursor: busy || !open ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{!open ? "Crew is full" : busy ? "Sending…" : signedIn ? "Ask to join" : "Sign up to join"}</button>
           {close}
         </div>}
     {err ? <div style={{ fontSize: 12, color: C.amber, marginTop: 6 }}>{err}</div> : null}

@@ -1074,6 +1074,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **One alert per EVENT (2026-12-09).** A fresh-eyes review found a warning over N places made N alerts and a
+    warning update after midnight a new id (`onset` is the update time on the live layer). Four fixtures now pin: one
+    alert per warning across places, one per fire named for the nearest objective, the id kept through an update, an
+    ended warning silent. Injection-tested 3/3 (onset-date id, per-place fire id, no end check).
   - **Alerts need a LISTED, CURRENT fire (2026-12-09).** A dry run of the push against the live feeds found two
     false alarms the fixtures had not: every "uncontained" federal fire that day reported NO containment and most were
     weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so

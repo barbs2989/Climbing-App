@@ -64,9 +64,10 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   (Partner confirmed ×1 · GPS recorded ×1 · Photo only, not counted here · Self-logged, not counted here) on the points boards, and what it added. On Send points the sends that scored nothing (photo only, or self-logged) are listed under **Not counted here**, below the Total, so a climber sees which climbs did not count and why. Send
   points lists each route's best log; Days lists days with their climbs; Peaks lists summits. It reads
   `rank_breakdown(p_user, p_area_id)`, which repeats `leaderboard()`'s counting for one climber, so the lines
-  add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Logs the viewer could not read under climb_logs' own select policy come back hidden —
-  no route, name, grade, date or tick — with route/day/summit keys salted per call so different routes and days
-  still count; the sheet sums them into one "N more climbs they keep private" line. Modelled on 8a.nu's
+  add up to the row (checked on live data: 8 = 8). The sheet follows the board's type and scope area. Since 0599 the sheet is sent ONLY the logs the viewer may read under climb_logs' own select policy; a private
+  log never leaves the server. What private climbs add is the row's number (`totalNum`, passed from the ranking row) minus
+  what the visible lines add up to, shown as one line: "Climbs they keep private add the rest" with a value on Send points,
+  Onsight and Vert, "N more days / climbs they keep private" on the count boards. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
@@ -128,7 +129,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 | `lib/Help.jsx` | `Help` (its `topic` prop opens one section) |
 | `lib/db.js` | `useLeaderboard`, `useTopClimbs`, `useRankBreakdown` |
 | `ClimbMatchCore.jsx` | `HELP_FEATS` (the Ranks section holds the scoring text), `tickTypesFor`, `NONCOMPLETION_TICKS`, `lbRowName` |
-| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0568 (points count backed climbs only; no backed set; Logged and Total sends gone), 0596 (a mixed route, day or summit counted once, by sharing a key), 0597 (the same without ever linking a private log to an open one; adds `route_dup`) |
+| `supabase/migrations` | 0194, 0203, 0208, 0235, 0323, 0333, 0338, 0357 (`rank_breakdown`), 0373, 0379 (top 100 per board), 0486 (the area card honours the leaderboard switch and blocks), 0495 (ties share first), 0568 (points count backed climbs only; no backed set; Logged and Total sends gone), 0596 (a mixed route, day or summit counted once, by sharing a key), 0597 (the same without a shared key, with a `route_dup` flag), 0599 (the sheet is sent only the logs the viewer may read; private = the row's number minus the visible lines) |
 | `lib/db-partners.js` | `usePartnerRowsByIds` (the partner columns the row's match % scores) |
 
 ## 4. Data
@@ -177,7 +178,7 @@ CSP refuses an injected script);
 - The per-board VALUE mapping (`scored`'s CASE against each `B[...].val`) is not compared, only the board ids;
   the browser probes and the live 8 = 8 check cover the values.
 - Grade conversions between systems are approximate by nature (theCrag and 8a.nu publish their own tables).
-- **FIXED in 0596 — "How N points add up" over-counted for a climber who keeps SOME logs private** (found by the
+- **FIXED in 0599 — "How N points add up" over-counted for a climber who keeps SOME logs private** (found by the
   2026-12-09 probe review; there since `rank_breakdown` shipped in 0357, which salted hidden route and day keys per call). A hidden log's route and day keys are salted once per call, so it never
   grouped with a visible log of the same route or day: a route logged both openly and privately was listed twice (its own
   line, and inside "N more climbs they keep private"), Days showed one date twice, and Sends 1yr / Classics counted it twice.
@@ -188,8 +189,14 @@ CSP refuses an injected script);
   route with an open send scores only what it adds over the open best (so an unbacked one scores 0) and is flagged
   `route_dup`, which Sends 1yr and Classic climbs skip; a private log on a date or at a summit an open log already counts
   comes back with no day_key / peak_key, which Days and Peaks skip. The lines add up exactly, and a viewer can infer only
-  that some private log duplicates some open route or day -- never which, nor when. `probe-ranks-0568.mjs` section 9 holds
-  it (no shared key; lines 205 = board 205; the unbacked private log scores 0; one day; Sends once).
+  that some private log duplicates some open route or day -- never which, nor when. **0597's review found that still
+  wasn't true** (the route_dup flag beside a hidden row's height, discipline and tier could be matched to the one open climb)
+  **and that its all-time, all-discipline "already counted" tests made Sends 1yr, Peaks 1yr and a per-type Days sheet add up
+  to LESS than the board. 0599 (2026-12-09) ends the approach: rank_breakdown() sends only the logs the viewer may read,
+  and the private line is the row's number minus the visible lines** -- exact on every board and Climbing type by
+  construction, and telling a viewer nothing the board's number did not. `probe-ranks-0568.mjs` section 9 holds it (no
+  private row sent; each private line equals what the private logs really add: Send points 27.7, Sends 1yr 1 for an old
+  open send and a recent private one, Peaks 1yr 1, Ice Days 1 for a mixed-discipline day, Days 3).
 - A Peaks count is per summit AREA; two faces of one peak filed as two areas count twice. **Measured 2026-12-02, and left
   alone by the owner:** no mechanical rule tells the two apart from real separate summits — coordinates within 200 m merge
   distinct towers (454 pairs; East and West Partner Peak share one point), the nearest peak-typed ancestor merges real

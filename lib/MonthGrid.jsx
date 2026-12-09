@@ -44,11 +44,11 @@ export default function MonthGrid({ items, compact, day, onPickDay, onOpenCrew, 
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
         <button onClick={() => step(-1)} aria-label="Previous month" style={navBtn}>‹</button>
         <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 800 }}>{title}</div>
-        {ym.y !== now.getFullYear() || ym.m !== now.getMonth() ? <button onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() })} style={{ ...navBtn, width: "auto", padding: "0 10px", fontSize: 12.5, fontWeight: 700 }}>Today</button> : null}
+        {ym.y !== now.getFullYear() || ym.m !== now.getMonth() ? <button onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() })} style={{ ...navBtn, width: "auto", padding: "0 12px", fontSize: 12.5, fontWeight: 700 }}>Today</button> : null}
         <button onClick={() => step(1)} aria-label="Next month" style={navBtn}>›</button>
       </div>
       <div role="grid" aria-label={title} style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", border: "1px solid " + C.border, borderRadius: 12, overflow: "hidden", background: C.border, gap: 1 }}>
-        {weekdays.map((w, i) => <div key={i} role="columnheader" style={{ background: C.surface, padding: "6px 4px", fontSize: 11, fontWeight: 800, color: C.label, textAlign: "center", textTransform: "uppercase", letterSpacing: 0.3 }}>{w}</div>)}
+        {weekdays.map((w, i) => <div key={i} role="columnheader" style={{ background: C.surface, padding: "8px 4px", fontSize: 11, fontWeight: 800, color: C.label, textAlign: "center", textTransform: "uppercase", letterSpacing: 0.3 }}>{w}</div>)}
         {shown.map(d => {
           const k = ymd(d), its = byDay[k] || [], inMonth = d.getMonth() === ym.m, isToday = k === today, picked = day === k;
           const name = d.toLocaleDateString(DLOCALE, { weekday: "long", month: "long", day: "numeric" }) + (its.length ? ", " + its.length + (its.length === 1 ? " entry" : " entries") : "");

@@ -124,10 +124,10 @@ function ScheduleFold({schedule}: {schedule: NonNullable<StoredDay["schedule"]>}
       <span style={{flex:1,minWidth:0}}><span style={{fontSize:12.5,fontWeight:700,color:C.blue}}>Hour by hour</span><span style={{fontSize:11.5,color:C.textMuted}}>{" · "+schedule.length+(schedule.length===1?" stop":" stops")+(span?" · "+span:"")}</span></span>
       <Chevron open={open} size={16} color={C.blue}/>
     </button>
-    <div hidden={!open} style={{paddingTop:4,paddingBottom:2}}>{schedule.map((st,si: number)=><div key={si} style={{display:"flex",gap:10,alignItems:"stretch"}}>
+    <div hidden={!open} style={{paddingTop:4,paddingBottom:2}}>{schedule.map((st,si: number)=><div key={si} style={{display:"flex",gap:12,alignItems:"stretch"}}>
       <span style={{flexShrink:0,width:66,fontSize:11.5,fontWeight:700,color:st.time?C.text:C.textMuted,lineHeight:1.35,paddingTop:1,textAlign:"right",wordBreak:"break-word"}}>{st.time||""}</span>
       <div style={{display:"flex",flexDirection:"column",alignItems:"center",flexShrink:0,width:10}}><span style={{width:8,height:8,borderRadius:4,marginTop:4,background:si===schedule.length-1?C.green:C.blue}}/>{si<schedule.length-1?<span style={{flex:1,width:2,background:C.border,marginTop:2}}/>:null}</div>
-      <div style={{flex:1,minWidth:0,paddingBottom:si<schedule.length-1?10:0}}><div style={{fontSize:12.5,color:C.text,lineHeight:1.4,fontWeight:600}}>{st.label}</div>{st.detail?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.45,marginTop:2}}>{st.detail}</div>:null}</div>
+      <div style={{flex:1,minWidth:0,paddingBottom:si<schedule.length-1?12:0}}><div style={{fontSize:12.5,color:C.text,lineHeight:1.4,fontWeight:600}}>{st.label}</div>{st.detail?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.45,marginTop:2}}>{st.detail}</div>:null}</div>
     </div>)}</div>
   </div>;
 }
@@ -143,14 +143,14 @@ function DayCard({n,title,objective,figures,note,steps,schedule,onContribute,las
   return <div style={{...CARD,position:"relative",padding:"12px 12px 12px",marginBottom:ROUTE_GAP}}>{/* THE ROPE: it leaves under the DAY knot and crosses the gap to the next day's knot; the card itself has no left stripe (owner 2026-11-25). */last?null:<span aria-hidden="true" data-rope="" style={{position:"absolute",left:37,bottom:-(ROUTE_GAP+1),width:2,height:ROUTE_GAP+1,background:C.brand}}/>}
     <div style={{display:"flex",alignItems:"flex-start",gap:8,marginBottom:objective?4:9}}><DayTag n={n}/>{title?<div style={{fontSize:14,fontWeight:700,lineHeight:1.3,minWidth:0}}>{title}</div>:null}</div>
     {objective?<div style={{fontSize:12,color:C.textSub,lineHeight:1.45,marginBottom:9}}><span style={{color:C.label,fontWeight:700}}>Goal: </span>{objective}</div>:null}
-    {restDay?<div style={{fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:8,padding:"8px 10px",marginBottom:(note||steps)?9:0}}>No travel planned this day.</div>:f&&anyFig?<div style={{display:"flex",gap:4,marginBottom:(note||steps)?9:0}}>
+    {restDay?<div style={{fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:8,padding:"8px 12px",marginBottom:(note||steps)?9:0}}>No travel planned this day.</div>:f&&anyFig?<div style={{display:"flex",gap:4,marginBottom:(note||steps)?9:0}}>
       <Tile label="Gain" value={has(f.gainFt)?uElev(f.gainFt as number):null} color={C.green}/>
       <Tile label="Loss" value={has(f.lossFt)?uElev(f.lossFt as number):null} color={C.amber}/>
       <Tile label="Time" value={fmtHrs(f.hours)}/>
       <Tile label="Dist" value={has(f.miles)?uDistMi(f.miles as number):null}/>
       <Tile label="Pack" value={has(f.packLb)&&f.packLb?uMass(f.packLb as number):null} color={C.teal}/>
-    </div>:f?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:8,padding:"8px 10px",marginBottom:(note||steps)?9:0}}><span>No gain, time or distance on file for this day.</span>{onContribute?<button onClick={onContribute} style={{flexShrink:0,minHeight:32,background:"transparent",border:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",padding:"0 2px"}}>+ Add</button>:null}</div>:null}
-    {steps&&steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:6}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>{cap(s)}</li>)}</ul>:note?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{cap(note)}</div>:null}
+    </div>:f?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:8,padding:"8px 12px",marginBottom:(note||steps)?9:0}}><span>No gain, time or distance on file for this day.</span>{onContribute?<button onClick={onContribute} style={{flexShrink:0,minHeight:32,background:"transparent",border:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",padding:"0 2px"}}>+ Add</button>:null}</div>:null}
+    {steps&&steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>{cap(s)}</li>)}</ul>:note?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{cap(note)}</div>:null}
     {schedule&&schedule.length?<ScheduleFold schedule={schedule}/>:null}
   </div>;
 }
@@ -182,7 +182,7 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
   // redesign, plan or not: they are the Plan tab's way to Reports and the season guide. They sit in the
   // at-a-glance card when there is one, and on their own above "No trip plan yet" when there is not.
   // No confidence chip here: the TRIP PLAN heading already shows the level, and the page said it twice (owner, 2026-11-19).
-  const chipRow=<div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+  const chipRow=<div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
         {repN?<span {...clickable(()=>onSeeReports&&onSeeReports())} style={{cursor:"pointer"}} title="Jump to trip reports">{chip(repN+(repN===1?" trip report":" trip reports")+" →",C.blue,undefined,C.onSolid)}</span>:chip("0 trip reports",C.textMuted)}
         {/* NO season here (owner, 2026-12-02: each field once): the SEASON section on the Conditions tab states the window, the month calendar and When to go. This chip GOES there. */}
         {(route.season||route.seasonalGuidance||route.bestSeason)&&onSeeSeason&&peakish?<span {...clickable(onSeeSeason)} style={{cursor:"pointer"}} title="Open the season on the Conditions tab">{chip(seasonOnConditions?"Season · Conditions tab →":"Season →",C.blue,<ActionIcon name="calendar" size={12} color={C.blue}/>)}</span>:null}
@@ -205,7 +205,7 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       {chipRow}
     </div>:<div style={{marginBottom:ROUTE_GAP}}>{chipRow}</div>}
     {/* "Before you go": `cal` only since 2026-12-02 (the season sentence and When to go are SEASON's, on the Conditions tab) — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
-    {(it&&it.cal)?<div style={{display:"flex",gap:10,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"10px 12px",marginBottom:ROUTE_GAP}}>
+    {(it&&it.cal)?<div style={{display:"flex",gap:12,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <span style={{flexShrink:0,paddingTop:1}}><ActionIcon name="info" size={16} color={C.teal}/></span>
       <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:4}}>
         <div style={{...SUB_LABEL,color:C.teal}}>Before you go</div>
@@ -214,9 +214,9 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
     </div>:null}
     {days.map((d: StoredDay,i: number)=><DayCard key={i} n={d.n||i+1} title={d.title} objective={d.objective} figures={d} note={d.note} schedule={d.schedule} onContribute={onContribute} last={i===days.length-1&&!parsed.multi}/>)}
     {parsed.multi?parsed.days.map((d,i)=><DayCard key={i} n={d.n} figures={null} note={d.text} steps={splitItinerarySteps(d.text)} last={i===parsed.days.length-1}/>):null}
-    {(!days.length&&!parsed.multi&&proseIt)?(()=>{const steps=splitItinerarySteps(parsed.days[0].text);return <div style={{...CARD,padding:"12px 14px",marginBottom:ROUTE_GAP}}>{steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{s}</li>)}</ul>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{parsed.days[0].text}</div>}</div>;})():null}
+    {(!days.length&&!parsed.multi&&proseIt)?(()=>{const steps=splitItinerarySteps(parsed.days[0].text);return <div style={{...CARD,padding:"12px 16px",marginBottom:ROUTE_GAP}}>{steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{s}</li>)}</ul>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{parsed.days[0].text}</div>}</div>;})():null}
     {(days.length||parsed.multi)?caveat:null}
-    {!hasPlan?<div style={{...CARD,border:"1px dashed "+C.border,padding:"18px 14px",textAlign:"center"}}>
+    {!hasPlan?<div style={{...CARD,border:"1px dashed "+C.border,padding:"18px 16px",textAlign:"center"}}>
       <div style={{display:"flex",justifyContent:"center",marginBottom:6}}><ActionIcon name="calendar" size={22} color={C.textMuted}/></div>
       <div style={{fontSize:13.5,fontWeight:700,color:C.text,marginBottom:4}}>No trip plan yet</div>
       <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:11}}>Climbed this? Add the day-by-day timing (approach, camps, car to car).</div>
@@ -237,7 +237,7 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       </div>:<div>
         {avail.length?<div style={{marginBottom:11}}>
           <div style={{...SUB_LABEL,marginBottom:6}}>START FROM A SUGGESTED PLAN</div>
-          <div style={{display:"flex",flexDirection:"column",gap:6}}>{avail.map(function(a){const on=pickedKey===a.key;return <button key={a.key} onClick={function(){setDraft({days:itinDaysToDraft(a.itin.days)});setPickedKey(a.key);}} aria-current={on?"true":undefined} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"10px 12px",borderRadius:8,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.card,cursor:"pointer",textAlign:"left",width:"100%",boxSizing:"border-box"}}><div style={{minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:on?C.blue:C.text}}>{a.label}</div>{a.sub?<div style={{fontSize:11.5,color:C.textMuted,marginTop:2}}>{a.sub}</div>:null}</div>{on?<span style={{color:C.blue,fontSize:15,fontWeight:700,flexShrink:0}}>{"✓"}</span>:null}</button>;})}</div>
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>{avail.map(function(a){const on=pickedKey===a.key;return <button key={a.key} onClick={function(){setDraft({days:itinDaysToDraft(a.itin.days)});setPickedKey(a.key);}} aria-current={on?"true":undefined} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"12px 12px",borderRadius:8,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.card,cursor:"pointer",textAlign:"left",width:"100%",boxSizing:"border-box"}}><div style={{minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:on?C.blue:C.text}}>{a.label}</div>{a.sub?<div style={{fontSize:11.5,color:C.textMuted,marginTop:2}}>{a.sub}</div>:null}</div>{on?<span style={{color:C.blue,fontSize:15,fontWeight:700,flexShrink:0}}>{"✓"}</span>:null}</button>;})}</div>
         </div>:null}
         <ItineraryEditor itin={draft||{days:[blankItinDay()]}} onChange={setDraft}/>
         <div style={{display:"flex",gap:12,marginTop:8}}>

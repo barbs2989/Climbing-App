@@ -262,8 +262,8 @@ export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq
           the top section"): the page's own header card carries the name, the path under it and the Back (areaNav,
           below), so the place is named once. Route finder, Map and Objectives keep the bar. */}
       {crumbs.length && !onAreaPage ? (
-        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 10, marginBottom: 2 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: wide ? 10 : 0, background: C.surface, border: "1px solid " + C.borderHi, borderRadius: 12, padding: "12px 12px" }}>
+        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, marginBottom: 2 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: wide ? 12 : 0, background: C.surface, border: "1px solid " + C.borderHi, borderRadius: 12, padding: "12px 12px" }}>
             {/* THE AREA TREE has its own labelled button here, beside Back (owner, 2026-11-14: the tree was "difficult to
                 find on the top left with a small button, make that more clear that is a button"). It used to be a 12px
                 "All areas" text link in the website's sub-area column only; this bar is on every Climbs screen, phone too. */}
@@ -281,14 +281,14 @@ export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq
               const path = screen === "areas" ? [null, ...crumbs.slice(0, -1)] : [null, ...crumbs];
               const here = screen === "areas" && current ? current : null;
               const nav = path.length < 2 && !here ? null : (
-                <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 6, columnGap: 6, minWidth: 0 }}>
+                <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 8, columnGap: 8, minWidth: 0 }}>
                   {path.map((c, i) => (
-                    <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0, maxWidth: "100%" }}>
+                    <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0, maxWidth: "100%" }}>
                       {i > 0 ? <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 16, fontWeight: 700 }}>{"›"}</span> : null}
                       <button onClick={() => { setScreen("areas"); jump(c ? i - 1 : -1); }} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 14.5, cursor: "pointer", fontWeight: 700, padding: "2px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
                     </span>
                   ))}
-                  {here ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0, maxWidth: "100%" }}>
+                  {here ? <span style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0, maxWidth: "100%" }}>
                     <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 16, fontWeight: 700 }}>{"›"}</span>
                     <span aria-current="page" style={{ color: C.text, fontSize: 14.5, fontWeight: 800, lineHeight: 1.3, overflowWrap: "anywhere" }}>{here.name}</span>
                   </span> : null}
