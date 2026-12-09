@@ -62,6 +62,32 @@ Beside the usual `set` / `pitch_detail` / … keys, a batch entry may carry:
 - `enrich:apply` can still only WRITE its allow-listed prose columns; grades, discipline and other
   identity columns stay hand-written SQL. The ledger can lock them as they stand.
 
+## An approved climber edit overturns the ledger (0606)
+
+Owner, 2026-12-09. An edit approved on the Review desk used to leave the ledger untouched, so the page (the
+approved value) and the ledger (the old value and its evidence) disagreed, and the next batch saw a locked
+field contradicting the page. Since 0604 a climber can correct a locked field, so it is no longer rare.
+Triggers on `contributions` now keep the ledger in step, for the column the edited field maps to
+(`contribution_fields.column_name`):
+
+- **The field is written to its column** (0605's allow-list, or the grade) and the column holds the
+  approved value: the row takes that value with `method: "owner"`, evidence
+  `[{ owner: true, contribution: <id>, fact: "Approved on the Review desk" }]` and `batch: "owner-approval"`.
+  A locked row stays `locked`, so a batch needs the usual 3-publisher `overturn` to change it; an
+  `unconfirmed` or `disputed` row keeps its level (never-lock fields and paragraphs are not locked by an approval).
+- **The field is overlay-only** (waypoints, the rappel table, the rack…) or the column write was refused:
+  the column still holds the old value, so the row's value stays and a locked row becomes `disputed`.
+  That tells the next batch the page and the column disagree here. Per-pin rows (`waypoints/<pin>`) follow.
+- Either way the previous state is pushed onto `history` with `overturned_by: <contribution id>`.
+- **`withdraw_approval`** pops that entry and restores the row, skipping an owner state whose own approval
+  has since been taken back.
+- A route with no ledger row for the field gets none; `route_field_confidence`'s *Approved by ClimbMatch*
+  row locks it, and `enrich:apply` refuses to overwrite an approved fix (0605).
+- **A locked row is re-mirrored** when the owner-set `route_field_confidence` row that hid its mirror is
+  deleted (taking an approval back, or *Unlock* on the desk). Before 0606 such a field read as unlocked.
+
+Proof: `scripts/oneoff/verify-0606-ledger-overturn-pglite.mjs` (27 checks).
+
 ## Before 0437 is applied
 
 `enrich:apply` warns that no locks were checked (there can be none) and refuses any batch that

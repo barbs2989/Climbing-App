@@ -7,7 +7,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 
 ## 1. What it does today
 
-- **Every field edit is held for review — on routes and, since 0319, on areas.** An area edit (About, Walk in, Walk-in time, Drive & park, Rock, Faces, Season; `lib/areaFields.js`) is a `contributions` row with `area_id` and no `route_id`; the same queue, approve/reject functions, notices and strikes apply. One difference: an approved AREA value is written to its `areas` column by `apply_approved_area_field` (there is no client overlay for area pages), and area rows get no confidence lock.
+- **Every field edit is held for review — on routes and, since 0319, on areas.** An area edit (About, Walk in, Walk-in time, Drive & park, Rock, Faces, Season; `lib/areaFields.js`) is a `contributions` row with `area_id` and no `route_id`; the same queue, approve/reject functions, notices and strikes apply. An approved AREA value is written to its `areas` column by `apply_approved_area_field` (there is no client overlay for area pages), and area rows get no confidence lock; since 0605 an approved ROUTE value is written to its `routes` column too (below), and the route page's overlay stays on top.
 - **Every route edit is held for the owner (0382).** A climber's edit on the route page's "Add or fix
   info" sheet is written to `contributions` (kind `field`) with status `pending` and shows nowhere
   until the owner approves it — an empty field and a second climber sending the same value make no
@@ -56,8 +56,12 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     as it is (turned down, no strike). Everything else is *Needs you*. `review-queue-export.mjs` carries
     `challenges_lock`, and reads without it while the column does not exist yet.
   - `scripts/oneoff/verify-0604-locked-field-challenge-pglite.mjs` (20 checks); the autopilot's `--selftest` (35).
-  - **Not built yet:** an approved correction does not rewrite the research ledger's record or the `routes` column
-    (the page shows it through the overlay). That is the next step, and 0604 must not be applied before it.
+  - **An approval overturns the research record (0605 + 0606).** 0605 writes the approved value into its `routes`
+    column; 0606 then rewrites the ledger's row for that column (value, method `owner`, still locked, the old value
+    and its sources kept as history), or marks a locked row `disputed` when the field is overlay-only. Taking the
+    approval back restores the row and the column. The mechanics are in
+    [research-ledger.md](../codebase/research-ledger.md); `scripts/oneoff/verify-0606-ledger-overturn-pglite.mjs`
+    (27 checks). 0604, 0605 and 0606 go live together.
 - **A removal always waits for the owner (0351, owner note 2026-10-22: "people shouldn't be able to
   delete waypoints when editing").** An edit *removes something* when the page holds a value and the
   edit is empty, or both are lists and the edit has fewer rows, or fewer rows with a map pin
@@ -84,7 +88,39 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **Approved edits reach the page**, as the owner applied them (`applied_value` when the owner
   adjusted the value, else `value`), through the same client-side overlay the page always used.
   An approved field becomes **high confidence**. A `grade` approval also writes `routes.grade`
-  (rewritten `apply_agreed_grade`).
+  (rewritten `apply_agreed_grade`; since 0605 on alpine — YDS, Class, WI, M, aid — and mountaineering —
+  Class, or a snow step such as *Mod. Snow*, whose text alone is written — as well as the crag disciplines).
+- **An approved route edit is WRITTEN into its routes column (0605)**, as an approved area edit always was
+  (`apply_approved_area_field`). Until 0605 only the grade was: every other approval lived in the page's
+  overlay alone, so the area lists and their thin row, the Route finder, search, the summit briefing and a
+  state downloaded for offline use kept the old value. `apply_approved_route_field`, fired by
+  `trg_contribution_applies_approved_route_field`, writes the latest approved value through
+  `_route_field_to_column` (the overlay's own conversions: length feet → `length_m`, gain and loss metres →
+  `gain_ft` / `loss_ft`, distance km, comma lists → `hazards` / `obj_haz` / `alt_names`, one-per-line lists →
+  `what_to_bring` / `watch_out` / `pro_tips`, "Label: value" lines → `extra_facts`) and `_write_route_column`
+  (one typed write; a value the column refuses — a CHECK, the duplicate-name trigger — is skipped with a
+  warning, the approval stands and the overlay still shows it). `_route_field_column` is the list of fields
+  written: the text facts and prose (name, FA/FFA/FWA, rock, aspect, season, protection, aid / rock / ice /
+  alpine grade, commitment, crux, face, rope type and note, ascender, landing, start, location, anchor, fixed
+  gear, rock quality, wet, rappels and their note, trip shape, permits, comms, approach, descent, description,
+  beta, when to go, sun, glacier travel, snow in season, off the snow from), the numbers (pitches, angle, pads,
+  bolts, alpine draws, high point, length, gain, loss, distance) and the lists above.
+  **Left overlay-only, on purpose:** `grade` (its own applier), `discipline` / `rockStyle` (locked, 0406, and
+  they drive the disciplines list and the grade scale), the counted rack (`rack`, `gear`, `rackItems`,
+  `draws`, `screws` — the sheet sends rows inside `rack` and counts the overlay merges into `rack_items`),
+  `ropeLen` (a pick-two of labels, not one integer), `variations` (the column holds objects with detail; the
+  sheet edits names), `style` (no form offers it), `road` / `access` (partial objects the overlay merges),
+  the structured objects (`timing`, `approachLogistics`, `climate`, `seasonalHazards`, `crowds`,
+  `partnerRequirements`, `seasonalGuidance`, `emergency`), the structured lists (`waypoints`, `pitchDetail`,
+  `rappelDetail`, `bivy`, `approachVariants`, `climbingRoute` — the client normalises them and the research
+  ledger pins them), `itinerary` (day by day or nothing, checked in JS), `gpxPts` (a recorded track with its
+  `elev_pts`), and `condWindow` / `permitUrl` / `topo` (no column). The overlay still applies on top; it
+  replaces rather than adds, so a written value is not applied twice. Approving or taking back refreshes the
+  stored-row readers (`routeColumnReaders`) and announces the area lists to the owner's other tabs.
+  **Approvals made before 0605 were not backfilled** (a bulk production write waits for the owner): they stay
+  overlay-only until `apply_approved_route_field(route, field)` is run for each. `enrich-approach-rappel-bivy.mjs`
+  refuses to change a column holding an approved climber fix.
+  Verified in PGlite by `scripts/oneoff/verify-0605-approved-route-edits-pglite.mjs`.
 - **Every field has a confidence level** — high / medium / low — computed from the route row
   (`route_field_level`) unless the owner set it by hand (`route_field_confidence`). **High = locked**:
   until 0604 the database refused every edit to it; since 0604 it takes a held correction with a reason (above),
@@ -127,6 +163,11 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   area value are written to their table, so each approval now records the page's earlier value in
   `contributions.prior_value` (trigger `trg_contribution_prior_value`); undoing one restores it. An approval made
   before 0530 has no recorded value, and undoing a grade or area one says to use Edit value instead.
+  A field written to its routes column (0605) also records the COLUMN's own earlier value in
+  `contributions.prior_column` (carried forward from the previous approval when the column held that
+  approval's write). Taking an approval back re-writes the latest edit still approved, or, with none left,
+  puts `prior_column` back — only while the column still holds what this approval wrote, so a later write by
+  anyone else is not undone. An approval from before 0605 never wrote the column, so nothing is put back.
 - **Reviewers (0530).** `profiles.is_reviewer`, granted only by an admin (`set_reviewer`; `prevent_self_admin` now
   guards both flags), and `can_review(uid)`. A reviewer opens the Review desk (Edits and History only), approves,
   turns down and takes back FIELD edits and resolves flags. Standing, bans, locks, appeals, wall orders, proposals
@@ -476,7 +517,9 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `scripts/check-contrib-field-columns.mjs` | the guard that keeps `contribution_fields` equal to the form |
 | `supabase/migrations/0307_route_quality_control_tables.sql` | `contribution_fields`, `route_field_confidence`, `contribution_standing`, `route_flags`, `user_notices`, `applied_value` |
 | `supabase/migrations/0603_a_climber_takes_back_their_own_waiting_edit.sql`, `scripts/oneoff/verify-0603-own-waiting-edit-pglite.mjs` | `withdraw_my_field_edit`, `contribution_replaces_own_waiting` and its trigger; and the offline proof |
+| `supabase/migrations/0606_an_approved_edit_overturns_the_research_ledger.sql`, `scripts/oneoff/verify-0606-ledger-overturn-pglite.mjs` | `_ledger_follow_approval`, `_ledger_follow_withdrawal`, `_ledger_remirror_after_unlock` and their triggers; and the offline proof |
 | `supabase/migrations/0604_a_locked_field_takes_a_held_challenge.sql`, `scripts/oneoff/verify-0604-locked-field-challenge-pglite.mjs` | `contributions.challenges_lock`, the guard's locked-field branch, owner-only approval, the strike default; and the offline proof |
+| `supabase/migrations/0605_approved_route_edits_reach_the_column.sql`, `scripts/oneoff/verify-0605-approved-route-edits-pglite.mjs` | `apply_approved_route_field`, `_route_field_column`, `_route_field_to_column`, `_write_route_column`, `prior_column`, `withdraw_approval` restoring the column, `apply_agreed_grade` for alpine / mountaineering; and its offline proof |
 | `supabase/migrations/0553_a_removal_is_rechecked_at_approval.sql` | `_is_review_bot`, `guard_contribution_status` refusing a removal (against the page now) from a reviewer or the autopilot |
 | `lib/editRemoves.js` | `editRemoves`, the JS copy of `_edit_removes` the desk and the autopilot's export use |
 | `supabase/migrations/0351_a_removal_waits_for_the_owner.sql` | `contributions.reason`, `route_field_page_value`, `_edit_removes`, `contribution_consensus` with the removal exit |
@@ -525,8 +568,9 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 2026-12-09 (0603, owner after a design review of route-field editing): a climber takes back or replaces their own
 waiting edit, with no strike; the sender sees *Your edit is waiting* on the page. 0604, the same review: a locked
 field (all but name, discipline and rock style) accepts a held edit with a required reason, no strike by default,
-approved by the owner alone. Decided and NOT built yet: an approval of one overturns the research ledger's record
-and writes the column. Other climbers' waiting edits stay private and the hold itself is unchanged.
+approved by the owner alone. 0605 (the revived #4185) and 0606: an approval writes the column and overturns the
+research ledger's record, and taking it back restores both. Other climbers' waiting edits stay private and the hold
+itself is unchanged.
 
 2026-11-24 (0530, owner after the quality-control audit, "do all"): waiting and turned-down edits are private; values
 are checked and screened when sent; flag notes need 5 characters; approvals can be taken back; a reviewer role; the
