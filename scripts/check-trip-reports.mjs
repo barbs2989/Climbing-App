@@ -270,8 +270,8 @@ else fail("signed out can read reliability counts");
       ('${C}', '${D}', 'Great partner, plain text from before vouches had ratings');
   `);
   const d = (await rel(A, [D]))[D];
-  // 0604 (owner 2026-12-09): vouch stars left the reliability record. Vouches, whatever they rate, make no record.
-  if (d && d.trips === 0 && !("rel_n" in d) && !("rel_avg" in d)) ok("vouches with Reliability stars add nothing to reliability_of_users: it returns crew-trip counts only (0604)");
+  // 0606 (owner 2026-12-09): vouch stars left the reliability record. Vouches, whatever they rate, make no record.
+  if (d && d.trips === 0 && !("rel_n" in d) && !("rel_avg" in d)) ok("vouches with Reliability stars add nothing to reliability_of_users: it returns crew-trip counts only (0606)");
   else fail(`D's reliability with only vouches reads ${JSON.stringify(d)}`);
   // 0521: an older vouch rated the retired "punctuality", and it counts when the vouch has no reliability rating;
   // a vouch that has both counts its reliability rating.

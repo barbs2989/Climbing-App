@@ -85,7 +85,7 @@ export interface CrewFriendsViewProps {
 /* crewView==="friends"&& — the body of that branch of App, lifted verbatim by extract-from-parent.mjs (branch mode);
    every binding it read from App is a prop of the same name. */
 export default function CrewFriendsView({_isUid,_pastClimbs,_pastPartnerById,activeCrews,blocked,connect,connections,connectionsUnavailable,crews,formCrew,friendCrewOpen,friendReqIn,friendReqOut,giveKudos,givenVouches,inviteToCrew,kudosGivenLogs,mutuals,onlineOnly,openDm,openRoute,pymkQ,realFriendFeed,restrictedIds,routeById,setFriendCrewOpen,setFriendsOpen,setGiveVouchWith,setOnlineOnly,setPartnersMode,setProfileModal,setSharedRoute,setTab,showToast,uid,unvouch}: CrewFriendsViewProps){
-  /* WHICH FRIENDS YOU CAN VOUCH FOR (0604): a vouch rests on a climb you two share, so the feed's Vouch button is drawn
+  /* WHICH FRIENDS YOU CAN VOUCH FOR (0606): a vouch rests on a climb you two share, so the feed's Vouch button is drawn
      only beside a friend you share one with. One read for the whole list; while it is loading or failed nothing is
      known, and the button is left out rather than offered to refuse. A profile's own Vouch button explains the rule. */
   const vouchableQ=useVouchableAmong(uid?connections.map(c=>c.id).filter((x): x is string=>typeof x==="string"):[],!!uid);

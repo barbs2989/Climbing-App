@@ -1,4 +1,4 @@
--- 0604: a vouch rests on a climb the two climbers did together (owner, 2026-12-09).
+-- 0606: a vouch rests on a climb the two climbers did together (owner, 2026-12-09).
 --
 -- WHY: since the trust score was removed (0335), the vouches a climber received are one of the two
 -- things a stranger judges them by, and Help calls them "Endorsements from climbers you have roped
@@ -55,7 +55,7 @@ alter table public.vouches drop constraint if exists vouches_trip_shape;
 alter table public.vouches add  constraint vouches_trip_shape check ((trip_crew is null) = (trip_date is null));
 create index if not exists vouches_log_id_idx on public.vouches(log_id) where log_id is not null;
 
-comment on column public.vouches.log_id is 'The voucher''s climb log this vouch rests on; it must name the receiver as a partner (0604). Null once that log is deleted.';
+comment on column public.vouches.log_id is 'The voucher''s climb log this vouch rests on; it must name the receiver as a partner (0606). Null once that log is deleted.';
 comment on column public.vouches.trip_crew is 'With trip_date: the crew trip this vouch rests on. Not a foreign key: a trip outlives its crew, as crew_trip_reports.trip_crew does (0522).';
 comment on column public.vouches.trip_route_id is 'The trip''s climb, copied when the vouch was pointed at the trip, so the card can still name it after the crew is gone.';
 comment on column public.vouches.hidden_at is 'Set by the RECEIVER (set_vouch_hidden): the vouch leaves their profile and every count. The voucher is not told.';
@@ -255,7 +255,7 @@ as $$
   limit 50;
 $$;
 comment on function public.vouch_climbs_with(uuid) is
-  'The climbs the caller shares with one climber: their own logs naming that climber as a partner, and crew trips both were on whose day has passed. A vouch must rest on one (0604). Empty when either blocked the other.';
+  'The climbs the caller shares with one climber: their own logs naming that climber as a partner, and crew trips both were on whose day has passed. A vouch must rest on one (0606). Empty when either blocked the other.';
 revoke all on function public.vouch_climbs_with(uuid) from public, anon;
 grant execute on function public.vouch_climbs_with(uuid) to authenticated;
 
@@ -270,7 +270,7 @@ as $$
    where auth.uid() is not null and u.id <> auth.uid()
      and exists (select 1 from public.vouch_climbs_with(u.id));
 $$;
-comment on function public.vouchable_among(uuid[]) is 'Of these climbers, the ones the caller shares a climb with and so can vouch for (0604). 200 ids at most.';
+comment on function public.vouchable_among(uuid[]) is 'Of these climbers, the ones the caller shares a climb with and so can vouch for (0606). 200 ids at most.';
 revoke all on function public.vouchable_among(uuid[]) from public, anon;
 grant execute on function public.vouchable_among(uuid[]) to authenticated;
 
@@ -297,7 +297,7 @@ as $$
    limit 500;
 $$;
 comment on function public.vouches_about(uuid) is
-  'The vouches a climber received that rest on a climb and are not silenced by a block, a ban or a take-down (0604). Their own hidden ones are returned only to them, marked hidden. Signed-in only.';
+  'The vouches a climber received that rest on a climb and are not silenced by a block, a ban or a take-down (0606). Their own hidden ones are returned only to them, marked hidden. Signed-in only.';
 revoke all on function public.vouches_about(uuid) from public, anon;
 grant execute on function public.vouches_about(uuid) to authenticated;
 
@@ -321,7 +321,7 @@ as $$
    order by v.created_at desc
    limit 500;
 $$;
-comment on function public.vouches_given() is 'The caller''s own vouches, each with the climb it rests on, or needs_climb when that climb is gone (0604).';
+comment on function public.vouches_given() is 'The caller''s own vouches, each with the climb it rests on, or needs_climb when that climb is gone (0606).';
 revoke all on function public.vouches_given() from public, anon;
 grant execute on function public.vouches_given() to authenticated;
 
@@ -338,7 +338,7 @@ begin
    where id = p_vouch and to_id = auth.uid();
   return found;
 end $$;
-comment on function public.set_vouch_hidden(uuid, boolean) is 'The receiver of a vouch hides it from their profile and every count, or shows it again (0604). The voucher is not told.';
+comment on function public.set_vouch_hidden(uuid, boolean) is 'The receiver of a vouch hides it from their profile and every count, or shows it again (0606). The voucher is not told.';
 revoke all on function public.set_vouch_hidden(uuid, boolean) from public, anon;
 grant execute on function public.set_vouch_hidden(uuid, boolean) to authenticated;
 
@@ -358,7 +358,7 @@ as $$
    where p.id = any(p_ids[1:200]);
 $$;
 comment on function public.partner_counts(uuid[]) is
-  'Climbs the CALLER can read (RLS decides; not conditions-only reports) and distinct vouchers whose vouch SHOWS (rests on a climb, not hidden, not silenced: 0604), for each of these climbers (partner cards). Signed-in only (0460, 0463, 0468).';
+  'Climbs the CALLER can read (RLS decides; not conditions-only reports) and distinct vouchers whose vouch SHOWS (rests on a climb, not hidden, not silenced: 0606), for each of these climbers (partner cards). Signed-in only (0460, 0463, 0468).';
 revoke execute on function public.partner_counts(uuid[]) from public, anon;
 grant execute on function public.partner_counts(uuid[]) to authenticated;
 
@@ -404,7 +404,7 @@ as $$
    where exists (select 1 from public.profiles p where p.id = ids.u);
 $$;
 comment on function public.reliability_of_users(uuid[]) is
-  'Per climber: crew trips crewmates reported on (revealed, undisputed, one outcome per trip) and how many were on time / late / cancelled with notice / cancelled last minute / no-show. Counts only: no reporter is named, and no vouch stars since 0604. Signed-in only (0519).';
+  'Per climber: crew trips crewmates reported on (revealed, undisputed, one outcome per trip) and how many were on time / late / cancelled with notice / cancelled last minute / no-show. Counts only: no reporter is named, and no vouch stars since 0606. Signed-in only (0519).';
 revoke all on function public.reliability_of_users(uuid[]) from public, anon;
 grant execute on function public.reliability_of_users(uuid[]) to authenticated;
 

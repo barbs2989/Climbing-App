@@ -180,7 +180,7 @@ function check({ lb, rb, ui, boards }) {
     else fail(`Climbing types: leaderboard() ranks [${sqlDiscs}] but the tab offers [${boards.discs}]`);
     // Boards ranked only on the server, each with why that is harmless; any other difference fails.
     const SERVER_ONLY = {
-      // The Vouched board came off the screen on 2026-12-09 (owner; migration 0604's header): a board made a vouch
+      // The Vouched board came off the screen on 2026-12-09 (owner; migration 0606's header): a board made a vouch
       // something to collect. leaderboard() still ranks it because restating that function from main's body would
       // undo whatever the Ranks redesign has in flight; nothing draws it, so its top 100 misleads nobody. Take this
       // entry out when leaderboard() next drops the board.

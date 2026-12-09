@@ -120,7 +120,7 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   it, so closing or posting returns you to where you vouched from; App prefetches its chunk when a profile opens.
   (It used to draw at z 220, under most overlays, so callers closed theirs first and whatever else was open, such as
   the résumé, showed instead.)
-  **A vouch rests on a climb the two did together (owner 2026-12-09, migration 0604; guard `check:vouch-rules`).**
+  **A vouch rests on a climb the two did together (owner 2026-12-09, migration 0606; guard `check:vouch-rules`).**
   - **Who can vouch:** only off a shared climb: a log of YOURS naming them as a partner (and they have not answered
     that they were not on it), or a crew trip you were both on once its day has passed. The database enforces it
     (`vouch_rules` trigger); `useVouchClimbsWith` (`vouch_climbs_with`) lists the shared climbs and the sheet stores

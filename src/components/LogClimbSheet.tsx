@@ -67,7 +67,7 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
      per (from_id, to_id) and giveVouch upserts it, so a second one-tap vouch would replace a full vouch with an empty
      one. "Vouched for" is said only once the post SUCCEEDS; a failed post comes back out of givenVouches, so the form
      shows it unticked and ticking it again retries.
-     WHAT IT SAYS, AND WHAT IT RESTS ON (owner 2026-12-09, migration 0604): the row is labelled "I'd climb with them again",
+     WHAT IT SAYS, AND WHAT IT RESTS ON (owner 2026-12-09, migration 0606): the row is labelled "I'd climb with them again",
      so the tap posts exactly that statement and no stars, skills or words. Every vouch rests on a climb the two share, and
      this one rests on THIS log: `saved` resolves to the log's row id once it has reached the account, and the vouch is
      posted then. A log that did not save backs nothing, so the vouch is taken back out and the toast says so. */
