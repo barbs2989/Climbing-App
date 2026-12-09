@@ -271,8 +271,8 @@
   "dependencies": {
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
-    "@supabase/supabase-js": "^2.119.0",
-    "@tanstack/react-query": "^5.107.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.108.7",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -280,7 +280,7 @@
     "@babel/parser": "^7.26.0",
     "@babel/traverse": "^7.26.0",
     "@capacitor/cli": "^8.6.3",
-    "@electric-sql/pglite": "^0.5.16",
+    "@electric-sql/pglite": "^0.6.3",
     "@eslint/js": "^9.39.5",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
@@ -290,11 +290,11 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
-    "playwright-core": "^1.65.0",
+    "playwright-core": "^1.65.2",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.2",
+    "typescript-eslint": "^8.75.0",
     "vite": "^6.4.5",
-    "ws": "^8.22.2"
+    "ws": "^8.23.1"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
