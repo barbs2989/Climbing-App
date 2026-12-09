@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 95 tables, 948 columns, 530 keyed/checked constraints (171 foreign keys), 275 RLS policies.
+-- Counts: 95 tables, 949 columns, 530 keyed/checked constraints (171 foreign keys), 274 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -1015,6 +1015,7 @@ CREATE TABLE public.crews (
   meet_lat double precision,
   meet_lng double precision,
   open_note text,
+  date_auto boolean NOT NULL DEFAULT false,
   CONSTRAINT crews_pkey PRIMARY KEY (id),
   CONSTRAINT crews_area_needs_discipline CHECK (((area_id IS NULL) OR (discipline IS NOT NULL))),
   CONSTRAINT crews_discipline_values CHECK (((discipline IS NULL) OR (discipline = ANY (ARRAY['sport'::text, 'trad'::text, 'toprope'::text, 'aid'::text, 'bouldering'::text, 'scrambling'::text, 'hiking'::text, 'alpine'::text, 'mountaineering'::text, 'ice'::text, 'mixed'::text])))),
@@ -1219,9 +1220,6 @@ CREATE TABLE public.group_events (
   CONSTRAINT group_events_host_fkey FOREIGN KEY (host) REFERENCES auth.users(id) ON DELETE CASCADE
 );
 ALTER TABLE public.group_events ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "a public group's events read by any signed-in climber" ON public.group_events AS PERMISSIVE FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
-   FROM groups g
-  WHERE ((g.id = group_events.group_id) AND (g.visibility = 'public'::text) AND (g.moderation = 'visible'::text)))));
 CREATE POLICY "group events cancelled by host or a manager" ON public.group_events AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = host) OR is_group_manager(group_id)));
 CREATE POLICY "group events created per the group's event policy" ON public.group_events AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = host) AND is_group_member(group_id) AND (is_group_manager(group_id) OR (EXISTS ( SELECT 1
    FROM groups g
