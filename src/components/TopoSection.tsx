@@ -216,7 +216,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   if(USE_DB&&dbTopos.isLoading)return <div style={{marginBottom:ROUTE_GAP}}><SL>TOPO</SL><LoadingRows C={C} label="Loading topo photos…" style={{padding:20}}/></div>;
 
   return <div style={{marginBottom:ROUTE_GAP}}>
-    <SL action={busy?<span style={{display:"inline-flex",alignItems:"center",gap:6}}><span role="status" style={{fontSize:11.5,color:C.textMuted}}>Uploading…</span><button onClick={function(){uploadCancelled.current=true;setBusy(false);}} style={{padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.textSub,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>Cancel upload</button></span>:<button onClick={pickFile} style={{padding:"8px 12px",borderRadius:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>+ Add photo</button>}>TOPO</SL>
+    <SL action={busy?<span style={{display:"inline-flex",alignItems:"center",gap:8}}><span role="status" style={{fontSize:11.5,color:C.textMuted}}>Uploading…</span><button onClick={function(){uploadCancelled.current=true;setBusy(false);}} style={{padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.textSub,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>Cancel upload</button></span>:<button onClick={pickFile} style={{padding:"8px 12px",borderRadius:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,fontSize:11.5,fontWeight:700,cursor:"pointer"}}>+ Add photo</button>}>TOPO</SL>
     {err?<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:12,padding:"8px 12px",marginBottom:9,display:"flex",alignItems:"center",gap:8}}><span style={{flex:1,fontSize:12.5,color:C.red,lineHeight:1.45}}>{err}</span><button onClick={function(){setErr(null);}} aria-label="Dismiss error" style={POP_CLOSE}>✕</button></div>:null}
     {!photos.length?
       <div style={{background:C.card,border:"1px dashed "+C.border,borderRadius:12,padding:"22px 16px",textAlign:"center"}}>
@@ -230,7 +230,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         /* The caption's opening lines sit under the thumbnail, so a reader sees there IS context before opening it. */
         return <div key={p.id} style={{flexShrink:0,width:132}}><TopoThumb p={p} onOpen={function(){setViewerIdx(i);}}/>{(p.moderation&&p.moderation!=="visible")?<div style={{fontSize:11.5,fontWeight:700,color:C.amber,lineHeight:1.4,marginTop:5}}>{p.moderation==="removed"?"Removed by ClimbMatch Safety":"Under review — only you see it"}</div>:null}{p.caption?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:5,overflowWrap:"anywhere"}}>{p.caption}</div>:null}</div>;
       })}
-      <div {...clickable(pickFile)} style={{flexShrink:0,width:132,height:132,borderRadius:12,border:"1px dashed "+C.border,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:"pointer",color:C.blue,fontSize:12,fontWeight:700,gap:6}}>
+      <div {...clickable(pickFile)} style={{flexShrink:0,width:132,height:132,borderRadius:12,border:"1px dashed "+C.border,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:"pointer",color:C.blue,fontSize:12,fontWeight:700,gap:8}}>
         <span style={{fontSize:22}}>+</span>Add photo
       </div>
     </div>}

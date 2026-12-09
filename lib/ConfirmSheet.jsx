@@ -41,12 +41,12 @@ function Sheet({ title, body, confirmLabel, cancelLabel, danger, onDone }) {
     const n = bs.length;
     if (n) bs[((i < 0 ? 0 : i) + (e.shiftKey ? n - 1 : 1)) % n].focus();
   };
-  const btn = { width: "100%", minHeight: 48, boxSizing: "border-box", padding: "12px 14px", borderRadius: 12, fontSize: 15, fontWeight: 800, cursor: "pointer" };
+  const btn = { width: "100%", minHeight: 48, boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, fontSize: 15, fontWeight: 800, cursor: "pointer" };
   return <div onClick={() => onDone(false)} onKeyDown={onKey} tabIndex={-1} role="alertdialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.78)", zIndex: Z, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
     <div onClick={e => e.stopPropagation()} style={{ background: P.surface, color: P.text, borderRadius: 18, width: "100%", maxWidth: 380, border: "1px solid " + P.border, padding: "22px 18px 18px", boxSizing: "border-box", fontFamily: "inherit" }}>
       <div style={{ fontSize: 17, fontWeight: 800, textAlign: "center", marginBottom: body ? 8 : 20, lineHeight: 1.35 }}>{title}</div>
       {body ? <div style={{ fontSize: 13.5, color: P.textSub, textAlign: "center", lineHeight: 1.55, marginBottom: 22 }}>{body}</div> : null}
-      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <button type="button" onClick={() => onDone(true)} style={Object.assign({}, btn, { background: danger === false ? P.actionSolid : P.redSolid, color: "#fff", border: "none" })}>{confirmLabel}</button>
         <button type="button" ref={cancelRef} onClick={() => onDone(false)} style={Object.assign({}, btn, { background: P.card, color: P.text, border: "1px solid " + P.border })}>{cancelLabel}</button>
       </div>

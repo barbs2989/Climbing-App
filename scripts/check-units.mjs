@@ -639,7 +639,7 @@ async function runReports() {
     // relabelled LAST REPORTED CONDITIONS -- so fixed dates aged this anchor out from under it.
     activity: [act(50, new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)), act(60, new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10))],
   };
-  const shot = (u) => { M.__set_UNITS(u); const h = M.renderRoute(route, "conditions"); M.__set_UNITS("imperial"); return h; };
+  const shot = (u) => { M.__set_UNITS(u); const h = M.renderRoute(route, "forecast"); M.__set_UNITS("imperial"); return h; };
   const impT = strip(shot("imperial")), metT = strip(shot("metric"));
 
   // Fails CLOSED: with no chip on screen every assertion below passes vacuously. The chip read
@@ -893,7 +893,9 @@ async function runFilters() {
   // read "Needs your location" for every signed-in climber), and its aria-label went with it.
   // 3, not 4: Crews' By Area "Near me" slider went the same way, for the same reason — crew distance
   // is the filters' MAX DISTANCE alone now, measured from the climber's zip.
-  if ((mask.match(/uDistMiUnitLong\(\)/g) || []).length >= 3) ok("every distance aria-label takes the unit word from the setting");
+  // 2, not 3: Crews' own MAX DISTANCE slider went with the stand-alone crew finder (2026-12-09, after #4235);
+  // Crews › Find is one search, and crew distance is the same Distance pill the climbers use.
+  if ((mask.match(/uDistMiUnitLong\(\)/g) || []).length >= 2) ok("every distance aria-label takes the unit word from the setting");
   else fail("every distance aria-label takes the unit word from the setting");
 
   // 5. THE *LIVE* LENGTH FILTER, WHICH EVERY ASSERTION ABOVE IS BLIND TO. Sections 1-4 are about

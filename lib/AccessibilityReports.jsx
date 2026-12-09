@@ -29,9 +29,9 @@ const WAITED = (iso) => {
 export function AccessibilityReportQueue({ notify }) {
   const { data, isLoading, error } = useAccessibilityReportQueue(true, "open");
   const [busy, setBusy] = useState(null);
-  if (isLoading) return <LoadingRows C={C} label="Loading accessibility reports…" style={{padding: "10px 2px"}}/>;
-  if (error) return <div style={{ fontSize: 12.5, color: C.red, padding: "10px 2px" }}>{"Couldn't load accessibility reports — " + ((error && error.message) || "try again") + ". Do not read this as 'no reports'."}</div>;
-  if (!data || !data.length) return <div style={{ fontSize: 12.5, color: C.textMuted, padding: "10px 2px" }}>No open accessibility reports.</div>;
+  if (isLoading) return <LoadingRows C={C} label="Loading accessibility reports…" style={{padding: "12px 2px"}}/>;
+  if (error) return <div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load accessibility reports — " + ((error && error.message) || "try again") + ". Do not read this as 'no reports'."}</div>;
+  if (!data || !data.length) return <div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No open accessibility reports.</div>;
   const close = (r) => {
     setBusy(r.id);
     setAccessibilityReportStatus(r.id, "done")
@@ -39,7 +39,7 @@ export function AccessibilityReportQueue({ notify }) {
       .catch((e) => notify && notify("That didn't work — " + ((e && e.message) || "try again")))
       .finally(() => setBusy(null));
   };
-  return <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+  return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     {data.map((r) => {
       const w = WAITED(r.created_at);
       const subject = "Your ClimbMatch accessibility report";

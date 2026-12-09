@@ -130,7 +130,7 @@ export default function DbAreaPicker({chain,onChain,sel,fld,seedAreaId,isLeaf,se
       </select>
     </div>:null}
     {statesQ.isError?<div style={{fontSize:12,color:C.amber,marginBottom:7,lineHeight:1.45}}>{"Couldn’t load the state list — this is not a claim the catalog is empty. Try again in a moment."}</div>:null}
-    {resolveId?<div style={{fontSize:12,color:C.textMuted,padding:"6px 2px"}}>Opening that area…</div>:null}
+    {resolveId?<div style={{fontSize:12,color:C.textMuted,padding:"8px 2px"}}>Opening that area…</div>:null}
     {chain.map(function(a,i){
       return <DbAreaLevel key={a.id} parentId={a.id} value={chain[i+1]?chain[i+1].id:""} placeholder={"Choose in "+a.name+"…"} sel={sel} onPick={function(k){setResolveId(null);onChain(chain.slice(0,i+1).concat(k?[{id:k.id,name:k.name}]:[]));}}/>;
     })}

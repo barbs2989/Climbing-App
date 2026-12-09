@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 95 tables, 949 columns, 530 keyed/checked constraints (171 foreign keys), 275 RLS policies.
+-- Counts: 99 tables, 975 columns, 547 keyed/checked constraints (176 foreign keys), 275 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -143,6 +143,11 @@
 -- profiles (profiles_home_place_id_fkey): FOREIGN KEY (home_place_id) REFERENCES places(id) ON DELETE SET NULL
 -- profiles (profiles_id_fkey): FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- profiles (profiles_primary_account_id_fkey): FOREIGN KEY (primary_account_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- push_comment_pending (push_comment_pending_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
+-- push_comment_pending (push_comment_pending_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- push_fire_sent (push_fire_sent_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- push_outbox (push_outbox_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- push_subscriptions (push_subscriptions_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- restricted_users (restricted_users_restricted_fkey): FOREIGN KEY (restricted) REFERENCES auth.users(id) ON DELETE CASCADE
 -- restricted_users (restricted_users_restrictor_fkey): FOREIGN KEY (restrictor) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
@@ -1220,9 +1225,6 @@ CREATE TABLE public.group_events (
   CONSTRAINT group_events_host_fkey FOREIGN KEY (host) REFERENCES auth.users(id) ON DELETE CASCADE
 );
 ALTER TABLE public.group_events ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "a public group's events read by any signed-in climber" ON public.group_events AS PERMISSIVE FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
-   FROM groups g
-  WHERE ((g.id = group_events.group_id) AND (g.visibility = 'public'::text) AND (g.moderation = 'visible'::text)))));
 CREATE POLICY "group events cancelled by host or a manager" ON public.group_events AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = host) OR is_group_manager(group_id)));
 CREATE POLICY "group events created per the group's event policy" ON public.group_events AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = host) AND is_group_member(group_id) AND (is_group_manager(group_id) OR (EXISTS ( SELECT 1
    FROM groups g
@@ -1792,6 +1794,66 @@ ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "edit own profile" ON public.profiles AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = id)) WITH CHECK ((( SELECT auth.uid() AS uid) = id));
 CREATE POLICY "profiles public read" ON public.profiles AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) IS NULL) OR (( SELECT auth.uid() AS uid) = id) OR (NOT profile_owner_blocked_me(id))));
 CREATE POLICY "restricted accounts cannot edit their profile" ON public.profiles AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK ((is_active_user(( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+
+CREATE TABLE public.push_comment_pending (
+  comment_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  kind text NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT push_comment_pending_pkey PRIMARY KEY (comment_id, user_id),
+  CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text]))),
+  CONSTRAINT push_comment_pending_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
+  CONSTRAINT push_comment_pending_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_comment_pending ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.push_fire_sent (
+  user_id uuid NOT NULL,
+  alert_id text NOT NULL,
+  sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT push_fire_sent_pkey PRIMARY KEY (user_id, alert_id),
+  CONSTRAINT push_fire_sent_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_fire_sent ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.push_outbox (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  title text NOT NULL,
+  body text NOT NULL,
+  url text NOT NULL,
+  tag text NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  sent_at timestamp with time zone,
+  ack uuid NOT NULL DEFAULT gen_random_uuid(),
+  shown_at timestamp with time zone,
+  CONSTRAINT push_outbox_pkey PRIMARY KEY (id),
+  CONSTRAINT push_outbox_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_outbox ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.push_subscriptions (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  channel text NOT NULL DEFAULT 'web'::text,
+  endpoint text NOT NULL,
+  p256dh text,
+  auth text,
+  user_agent text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  last_ok_at timestamp with time zone,
+  CONSTRAINT push_subscriptions_pkey PRIMARY KEY (id),
+  CONSTRAINT push_subscriptions_endpoint_key UNIQUE (endpoint),
+  CONSTRAINT push_subscriptions_auth_check CHECK (((auth IS NULL) OR (char_length(auth) <= 100))),
+  CONSTRAINT push_subscriptions_channel_check CHECK ((channel = ANY (ARRAY['web'::text, 'apns'::text]))),
+  CONSTRAINT push_subscriptions_endpoint_check CHECK ((char_length(endpoint) <= 1000)),
+  CONSTRAINT push_subscriptions_p256dh_check CHECK (((p256dh IS NULL) OR (char_length(p256dh) <= 200))),
+  CONSTRAINT push_subscriptions_user_agent_check CHECK (((user_agent IS NULL) OR (char_length(user_agent) <= 300))),
+  CONSTRAINT push_subscriptions_web_has_keys CHECK (((channel <> 'web'::text) OR ((p256dh IS NOT NULL) AND (auth IS NOT NULL)))),
+  CONSTRAINT push_subscriptions_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_subscriptions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "read own push subscriptions" ON public.push_subscriptions AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
 
 CREATE TABLE public.restricted_users (
   id uuid NOT NULL DEFAULT gen_random_uuid(),

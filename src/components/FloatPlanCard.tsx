@@ -63,7 +63,7 @@ export default function FloatPlanCard({ plan, mine, onSave }: FloatPlanCardProps
         <button
           onClick={onSave}
           aria-label={"Save " + (plan.route || "this float plan") + " to my float plans"}
-          style={{ width: "100%", marginTop: 10, padding: "9px 10px", borderRadius: 8, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, fontWeight: 700, cursor: "pointer" }}
+          style={{ width: "100%", marginTop: 10, padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, fontWeight: 700, cursor: "pointer" }}
         >
           Save to my float plans
         </button>

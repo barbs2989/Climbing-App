@@ -7,7 +7,30 @@ run from the repo root. Rules and their reasons are in `.claude/skills/route-res
 `docs/codebase/research-ledger.md`; the coverage measure is `npm run audit:coverage` (notes in
 `docs/guards/route-prose.md`).
 
-## Where it stopped (paused by the owner, 2026-11-24)
+## Where it stands (updated 2026-12-09, after IC7)
+
+- **Applied:** Indian Creek’s 930 most-used routes (IC1 30, IC2–IC7 150 each), every batch owner-approved.
+  Coverage after IC7 (`audits/coverage/2026-12-09-after-ic7.json`): Indian Creek 65.8% stored, 27.30% sourced,
+  14.47% locked; still the #1 destination (~783 routes left).
+- **Learned in IC7:** a researcher should save the raw section text it read (raw<N>.json) — verifier and
+  numeric-recheck evidence was then tested verbatim against it (0 misses where testable); one chunk saved none, so
+  its routes rested on the verifier alone. A route held whole (closed, not found) has no ledger rows and is
+  re-selected next batch: check the selection against earlier `hold-closed.json` (IC7: none came back; its
+  "Dawn of an Age" is a different, open route on Three Tower Buttress). Pass build2/recheck the dated batch
+  FOLDER, not the repo root.
+- **Rules added in IC6:** `hold-closed.json` — a route Mountain Project marks [Closed] (cultural site, anchors
+  removed: Anasazi, Dawn of an Age, Moon Goddess Revenge) gets no beta, owner decides; no RACK card for a
+  bouldering row; `retrieved_at` is the date the pages were read (`RETRIEVED_AT`, default today — IC5's ledger
+  rows carry a stale hard-coded 2026-11-24). A researcher that truncates sections (IC6 chunk 2 read ~100 chars)
+  is re-run, not verified. The copy check is run on the whole batch AFTER rewrites; the ledger dry run before the
+  SQL refuses exactly the SQL-owned fields (access, rack, length, pitches) — compare the counts.
+- **Done:** the numeric retro re-check for IC1/IC2 (9 published strings corrected, #4151) and IC3 (2, #3917).
+- **Rules added in IC5:** pace Mountain Project (`PACED.md`: ≤3 agents, one page per agent at least 4 s apart, stop
+  on repeated 429s — 8 parallel agents got rate-limited); verifiers set `rack_complete` and `stage.mjs` holds any
+  rack that omits gear the page lists; read the page's Descent section.
+- **Next:** IC8 (Indian Creek's next 150) or Clear Creek Canyon (#2), which needs its own official access research.
+
+## Where it stopped earlier (paused by the owner, 2026-11-24)
 
 - **Applied:** Indian Creek's 480 most-used routes (IC1 30, IC2–IC4 150 each), every batch owner-approved
   before apply. Coverage after IC4 (`audits/coverage/2026-11-24-after-ic4.json`): Indian Creek 57.1% stored,

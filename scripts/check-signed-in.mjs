@@ -573,13 +573,14 @@ try {
   // #713 closed, open again. This account has a friend and a climb, so they belong here.
   //   WHAT THIS ACCOUNT REALLY SHOWS was read from a CI run first (47027361254, 2026-12-03), since
   // its credentials exist only there: one friend ("See all friends (1)", one row), one logged climb,
-  // and the Year in Climbing banner. Those are asserted. The two Friends sections are NOT on its
-  // screen, and correctly so:
+  // and the Year in Climbing banner. Those are asserted. The two Friends sections were NOT on its
+  // screen then, and correctly so:
   //   * "PEOPLE YOU'VE CLIMBED WITH" lists past partners who are NOT yet friends ("N to add"). The
-  //     account's only partner is already its friend. It needs a third account to render.
-  //   * "FRIENDS' RECENT ACTIVITY" needs a FRIEND's logged climb. The mate has logged none.
-  // So both are still rendered by no walk. They are logged as observed below, never asserted absent:
-  // the day the fixture gains that data the line flips, and the assertion can be written then.
+  //     account's only partner was already its friend.
+  //   * "FRIENDS' RECENT ACTIVITY" needs a FRIEND's logged climb. The mate had logged none.
+  // Since 2026-12-09 both fixtures supply that data (the mate logs a climb shared with friends; the
+  // owner's log names a third climber who is nobody's friend), so both sections are asserted, each
+  // with the count beside its heading: one update, one climber to add.
   log("\nfriends and the profile's activity tab:");
   await reset();
   {
@@ -588,6 +589,10 @@ try {
     if (!opened) fail("Crew:Friends", "could not find the Friends tile in the Menu");
     else {
       await page.waitForFunction(() => /Your climbing partners/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      // Both sections arrive on reads of their own (the friend's logs; the past partner's profile),
+      // after the friends list has drawn. Waiting cannot hide a missing one: the assertions below are
+      // unchanged, so a section that never renders still fails, 20 seconds later.
+      await page.waitForFunction(() => /PEOPLE YOU’VE CLIMBED WITH/i.test(document.body.innerText) && /FRIENDS’ RECENT ACTIVITY/i.test(document.body.innerText), null, { timeout: 20000 }).catch(() => {});
       const ft = await capture("Crew:Friends", { min: 200 });
       const lines = ft.split("\n").map((l) => l.trim());
       asserted++;
@@ -606,25 +611,37 @@ try {
         const want = Math.min(Number(seeAll[1]), 5);
         if (rows !== want) fail("Crew:Friends", `the link says ${seeAll[1]} friend(s) but ${rows} row(s) are listed under it (expected ${want})`);
       }
-      for (const s of ["PEOPLE YOU’VE CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY"]) log(`    observed, not asserted  ${JSON.stringify(s)}: ${lines.includes(s) ? "on screen" : "absent"}`);
+      // Each heading, and the count printed beside it. The count is the line straight after the
+      // heading, and it is what says the section drew THIS account's data: one past partner who is
+      // not a friend, one climb logged by the one friend.
+      for (const [head, count, needs] of [
+        ["PEOPLE YOU’VE CLIMBED WITH", /^1 to add$/, "the owner's logged climb names a partner who is not a friend (the past-partner profile; see the fixture's log above)"],
+        ["FRIENDS’ RECENT ACTIVITY", /^1 update$/, "the friend has one logged climb shared with friends"],
+      ]) {
+        asserted++;
+        const at = lines.indexOf(head);
+        if (at < 0) fail("Crew:Friends", `the section ${JSON.stringify(head)} is absent — ${needs}, and the screen did not draw it`);
+        else if (!count.test(lines[at + 1] || "")) fail("Crew:Friends", `${JSON.stringify(head)} is followed by ${JSON.stringify(lines[at + 1] || "")}, expected a line matching ${count} — ${needs}`);
+      }
     }
   }
   await reset();
   {
+    // Your Profile tab IS your public profile since the redesign (2026-12-02): no Activity tab; the Year
+    // in Climbing banner sits in Overview's evidence section, which is where the tab opens.
     const onProfile = await tap("Profile");
-    const onActivity = onProfile && await tap("Activity");
     asserted++;
-    if (!onActivity) fail("Profile:Activity", onProfile ? "the Profile tab \"Activity\" is not present" : "the Menu's profile card is not present");
+    if (!onProfile) fail("Profile", "the Menu's profile card is not present");
     else {
-      await page.waitForFunction(() => /YOUR LOGBOOK/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
-      const at = await capture("Profile:Activity", { min: 300 });
+      await page.waitForFunction(() => /Year in Climbing/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      const at = await capture("Profile", { min: 300 });
       const lines = at.split("\n").map((l) => l.trim());
       asserted++;
       // The banner needs a logged climb; this account has one. check:ui asserted it on the seeded
       // demo until #4089, and its guest can no longer show it.
-      if (!lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l))) fail("Profile:Activity", "the Year in Climbing banner is absent for an account with a logged climb");
+      if (!lines.some((l) => /^Your \d{4} Year in Climbing$/.test(l))) fail("Profile", "the Year in Climbing banner is absent for an account with a logged climb");
       asserted++;
-      if (!lines.includes("YOUR LOGBOOK")) fail("Profile:Activity", "the YOUR LOGBOOK heading is absent — the Activity tab did not render");
+      if (!lines.some((l) => /^What your match % can read$/i.test(l))) fail("Profile", "the \"What your match % can read\" card is absent — this is not your own Profile tab");
     }
   }
 

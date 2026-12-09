@@ -52,7 +52,7 @@ export default function ConnectModal({climber,onClose,onSend,routeById}: Connect
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>
       </div>
-      {shared.length?<div style={{display:"flex",alignItems:"center",gap:8,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:12,padding:"10px 12px",marginBottom:14}}><span style={{fontSize:17,flexShrink:0}}></span><div style={{fontSize:12.5,color:C.green,fontWeight:600,lineHeight:1.45}}>You both want to climb {shared.map(r=>r.name).join(", ")}</div></div>:null}
+      {shared.length?<div style={{display:"flex",alignItems:"center",gap:8,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:12,padding:"12px 12px",marginBottom:14}}><span style={{fontSize:17,flexShrink:0}}></span><div style={{fontSize:12.5,color:C.green,fontWeight:600,lineHeight:1.45}}>You both want to climb {shared.map(r=>r.name).join(", ")}</div></div>:null}
       <div style={{fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,color:C.text,fontWeight:600,textTransform:"uppercase",letterSpacing:0.7,marginBottom:8}}>Add a note (optional)</div>
       <textarea aria-label="Add a note (optional)" value={note} onChange={e=>setNote(e.target.value.slice(0,MAX))} placeholder={suggested} rows={4} style={{width:"100%",padding:"12px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.bg,color:C.text,fontSize:13.5,lineHeight:1.5,boxSizing:"border-box",resize:"vertical",fontFamily:"inherit",outline:"none"}}/>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:7,marginBottom:15}}>

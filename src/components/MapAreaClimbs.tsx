@@ -35,8 +35,8 @@ export default function MapAreaClimbs({ area, onOpenRoute, onOpenArea, C }: MapA
   const lbl = { fontSize: 11, fontWeight: 800, color: C.label, textTransform: "uppercase" as const, letterSpacing: 0.3, margin: "4px 2px 6px" };
   return (
     <div style={{ padding: "2px 2px 8px" }}>
-      {loading ? <LoadingRows C={C} label={"Loading climbs at " + area.name + "…"} rows={3} style={{ padding: "6px 0" }} /> : null}
-      {failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "8px 10px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+      {loading ? <LoadingRows C={C} label={"Loading climbs at " + area.name + "…"} rows={3} style={{ padding: "8px 0" }} /> : null}
+      {failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "8px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
         <span style={{ flex: "1 1 180px", minWidth: 0 }}>{"Couldn’t load the climbs at " + area.name + "."}</span>
         <button onClick={retry} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
       </div> : null}
@@ -44,7 +44,7 @@ export default function MapAreaClimbs({ area, onOpenRoute, onOpenArea, C }: MapA
         <div style={lbl}>{fromClassics ? "Classics here" : "Climbs here"}</div>
         {rows.map(r => <RouteRow key={String(r.id)} r={r} onOpen={onOpenRoute} C={C} />)}
       </> : null}
-      {!loading && !failed && !rows.length ? <EmptyState C={C} icon="mountain" style={{ padding: "12px 14px 14px" }}>No climbs listed here yet.</EmptyState> : null}
+      {!loading && !failed && !rows.length ? <EmptyState C={C} icon="mountain" style={{ padding: "12px 16px 16px" }}>No climbs listed here yet.</EmptyState> : null}
       {area.route_count > rows.length ? <button onClick={() => onOpenArea(area)} style={{ ...BTN, width: "100%", border: "1px solid " + C.border, background: C.surface, color: C.blue }}>{"See all " + area.route_count + " climbs at " + area.name + " ›"}</button> : null}
     </div>
   );
