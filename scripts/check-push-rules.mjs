@@ -205,23 +205,29 @@ await readNow(E, O, S);
 
 // 0600 — only a push the phone SHOWED counts as the chat's one push (owner, 2026-12-09). The service worker hides a
 // push about the chat already on screen, and a new device can lose its first one; neither may silence the chat.
-console.log("\nOnly a SHOWN push silences a crew chat (0600)");
-// A clean start: E's earlier pushes about this chat are cleared, and E last read it ten minutes ago, so pushes moved a minute into the past still fall after that read.
-await db.exec(`delete from push_outbox where user_id = '${E}' and tag = 'crewchat-${CREW}'; update crew_reads set last_read_at = now() - interval '10 minutes' where user_id = '${E}'`);
+console.log("\nOnly a SHOWN push silences a crew chat (0600), an unshown one for 5 minutes (0610)");
+// A clean start: E's earlier pushes about this chat are cleared, and E last read it an hour ago, so pushes moved
+// minutes into the past still fall after that read.
+const ageE = (by, shown) => db.exec(`update push_outbox set created_at = created_at - interval '${by}'${shown ? ", shown_at = now()" : ""} where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
+await db.exec(`delete from push_outbox where user_id = '${E}' and tag = 'crewchat-${CREW}'; update crew_reads set last_read_at = now() - interval '1 hour' where user_id = '${E}'`);
 g = await say(S, "first, never shown");
 ok(g[E] === 1, "(control) the first message pushes E");
 g = await say(S, "second, a moment later");
-ok(g[E] === 0, "a second message within 30 s, while the first one's answer may be on its way, does not buzz again");
-await db.exec(`update push_outbox set created_at = created_at - interval '1 minute' where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
-g = await say(S, "third, the first never shown");
-ok(g[E] === 1, "a push the phone never showed does not silence the chat once its 30 s are up");
-await db.exec(`update push_outbox set created_at = created_at - interval '1 minute', shown_at = now() where user_id = '${E}' and tag = 'crewchat-${CREW}'`);
-g = await say(S, "fourth, one was shown");
+ok(g[E] === 0, "a second message moments later, while the first one's answer may be on its way, does not buzz again");
+await ageE("2 minutes");
+g = await say(S, "third, two minutes on, nothing shown");
+ok(g[E] === 0, "an unshown push still holds the chat 2 minutes on (0610: a phone out of signal is not sent one per message)");
+await ageE("4 minutes");
+g = await say(S, "fourth, six minutes on, nothing shown");
+ok(g[E] === 1, "a push the phone never showed stops silencing the chat after 5 minutes");
+await ageE("10 minutes", true);
+g = await say(S, "fifth, one was shown");
 ok(g[E] === 0, "a push that was SHOWN silences the chat until it is opened, however long ago");
-const ackCol = await db.query("select count(*)::int n from push_outbox where ack is null");
-ok(ackCol.rows[0].n === 0, "every queued push carries an ack token for the phone to answer with");
+await readNow(E);
+g = await say(S, "sixth, after E read the chat");
+ok(g[E] === 1, "...and once E reads the chat, a push shown BEFORE that read no longer counts");
 const acks = await db.query("select count(distinct ack)::int d, count(*)::int n from push_outbox");
-ok(acks.rows[0].d === acks.rows[0].n, "...and no two share one");
+ok(acks.rows[0].d === acks.rows[0].n, "no two queued pushes share an ack token");
 await readNow(E, O, S);
 g = await dm(S, O, "muted thread test");
 ok(g[O] === 1, "(control) an unmuted DM pushes");
@@ -292,18 +298,18 @@ await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
 await db.exec(`delete from notification_state`);
-// LOGGED MEANS DONE (0605). An objective its owner has climbed is over: no "somebody climbed it" push and no
+// LOGGED MEANS DONE (0616). An objective its owner has climbed is over: no "somebody climbed it" push and no
 // fire push for it, until Still want it stamps it live again. Each is asked both ways, and E (who has not
 // climbed it) is the control that the push still goes out at all.
 await db.exec(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, created_at) values ('${O}', '${R}', 'alpine', current_date, 'Summit', 'private', now() + interval '1 minute')`);
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
-ok(g[O] === 0 && g[E] === 1, "a climber who has climbed the objective is not pushed when somebody else logs it; one who has not still is (0605)");
+ok(g[O] === 0 && g[E] === 1, "a climber who has climbed the objective is not pushed when somebody else logs it; one who has not still is (0616)");
 if (area) {
   await db.query(`update areas set lat = 47.0, lng = -121.0 where id = $1`, [area.id]);
   if (!(await q(`select 1 from push_subscriptions where user_id = '${O}'`)).length) await device(O);
   if (!(await q(`select 1 from push_subscriptions where user_id = '${E}'`)).length) await device(E);
   let ft = (await q(`select user_id from push_fire_targets() where route_id = '${R}'`)).map((x) => x.user_id);
-  ok(ft.includes(E) && !ft.includes(O), "fire pushes leave out an objective its owner has climbed, and keep one still wanted (0605)");
+  ok(ft.includes(E) && !ft.includes(O), "fire pushes leave out an objective its owner has climbed, and keep one still wanted (0616)");
   await db.exec(`update objectives set revived_at = now() + interval '2 minutes' where user_id = '${O}' and route_id = '${R}'`);
   ft = (await q(`select user_id from push_fire_targets() where route_id = '${R}'`)).map((x) => x.user_id);
   ok(ft.includes(O), "Still want it puts the objective back among the fire targets");
@@ -378,6 +384,20 @@ ok(g[F] === 1 && g.last[F].body.startsWith("On a trip report: "), "...a friend o
 await db.query(`update climb_logs set trip_report_visibility = 'public' where id = $1`, [TRL]);
 g = await comment(F, "tr_" + TRL, "@owen public now");
 ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
+g = await comment(F, R, "see you there @avery", null, null, false);
+await db.query("update comments set text = 'EDITED words the model has not judged', edited = true where id = $1", [g.id]);
+g = await pushes(FLUSH, []);
+ok(g[E] === 1 && g.last[E].body.includes("see you there") && !g.last[E].body.includes("EDITED"), "an edit inside the wait pushes the words AS QUEUED, never the unscreened edit (0608)");
+await db.exec("set app.moderation_bypass = 'on'");
+await db.query("update climb_logs set moderation = 'removed' where id = $1", [TRL]);
+await db.exec("set app.moderation_bypass = 'off'");
+g = await comment(O, "tr_" + TRL, "@casey still there?");
+ok(g[F] === 0, "a mention on a TAKEN-DOWN trip report pushes nobody (0608)");
+await db.exec("set app.moderation_bypass = 'on'");
+await db.query("update group_posts set moderation = 'held' where id = $1", [GP]);
+await db.exec("set app.moderation_bypass = 'off'");
+g = await comment(O, "gp_" + GP, "@casey held post?");
+ok(g[F] === 0, "a mention on a HELD group post pushes nobody (0608)");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);

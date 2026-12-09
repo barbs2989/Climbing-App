@@ -90,10 +90,13 @@ export interface RouteBreakdownProps {
    The upload is a route photo tagged with the pitch's label (contributions value.pitch), so the route's Photos tab still
    lists it with the rest. Signed out there is no upload, and the box says so rather than offering a button that does nothing.
    Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
+/* The alert request this page has already acted on. RouteBreakdown remounts on every visit to Plan, and App keeps its
+   request; without this, each return to Plan re-opened that pitch and scrolled the climber away (review 2026-12-09). */
+let focusHandledAt = 0;
 export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnavailable,onCommentAdd,threadApi,focusThread,dbPhotos,onAddPitchPhoto,logged}: RouteBreakdownProps){
   const [open,setOpen]=useState<number|null>(null);
   /* A PITCH ALERT lands ON the pitch (audit 2026-12-09: it opened Plan with every row shut, the thread nowhere in sight). */
-  useEffect(function(){if(!focusThread)return;const hit=rows.find(r=>route.id+"_pitch_"+r._n===focusThread.target);if(!hit)return;setOpen(hit._i);scrollToWhenReady("thread-"+focusThread.target);},[focusThread]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per alert tap; rows is rebuilt every render and must not re-fire it
+  useEffect(function(){if(!focusThread||focusThread.at<=focusHandledAt)return;focusHandledAt=focusThread.at;const hit=rows.find(r=>route.id+"_pitch_"+r._n===focusThread.target);if(!hit)return;setOpen(hit._i);scrollToWhenReady("thread-"+focusThread.target);},[focusThread]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per alert tap; rows is rebuilt every render and must not re-fire it
   const photosOf=function(r: BreakdownRow){return (dbPhotos||[]).filter(function(p){return p._pitch!=null&&String(p._pitch)===String(r._n);});};
   const {rows,pitchCount,stageCount}=breakdownRows(route) as {rows: BreakdownRow[]; pitchCount: number; stageCount: number};
   useEffect(function(){if(focus==null)return;const hit=rows.filter(r=>r._kind==="pitch")[focus];if(hit)setOpen(hit._i);},[focus]); // eslint-disable-line react-hooks/exhaustive-deps -- opens the pitch row only when the focus request changes; rows is rebuilt every render and must not re-fire it
