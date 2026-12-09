@@ -56,11 +56,11 @@ try {
     const rowOs = Number((s.onsightPts || {}).rock || 0) + Number((s.onsightPts || {}).bouldering || 0);
     const bdOs = bd.reduce((a, x) => a + Number(x.onsight_pts || 0), 0);
     if (Math.abs(rowOs - Math.round(bdOs)) <= 1) os++; else console.log(`        a row's Onsight points ${rowOs} vs breakdown ${bdOs.toFixed(1)}`);
-    const bdDays = new Set(bd.filter((x) => x.recent).map((x) => x.day_key)).size;
+    const bdDays = new Set(bd.filter((x) => x.recent && x.day_key).map((x) => x.day_key)).size; // 0597: a private log on an open day has no key
     if (bdDays === Number(s.daysYr || 0)) days++; else console.log(`        a row's Days ${s.daysYr} vs breakdown ${bdDays}`);
   }
   ok(errors === 0, `every breakdown read (${errors} of ${n} failed)`);
-  ok(compared === n - errors, `${compared} of ${n} climbers compared (${mixedCompared} of them mix visible and private logs for this account)`);
+  ok(compared > 0 && compared === n - errors, `${compared} of ${n} climbers compared (${mixedCompared} of them mix visible and private logs for this account)`);
   ok(pts === compared, `1: Send points equal the breakdown's sum for ${pts} of ${compared}`);
   ok(os === compared, `2: Onsight points equal the breakdown's sum for ${os} of ${compared}`);
   ok(days === compared, `3: Days 1yr equals the breakdown's distinct days for ${days} of ${compared}`);

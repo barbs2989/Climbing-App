@@ -40,16 +40,23 @@ const dead = (m) => { console.log("  FAIL  " + m); console.log("\ncheck:rank-bre
 function latestBody(name) {
   const files = fs.readdirSync(MIG).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
   let hit = null;
-  const re = new RegExp(`create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\s*\\(`, "gi");
+  // `create function` too: a migration that changes the result type drops the function and makes it again (0597),
+  // and a pattern for `create or replace` alone would silently keep checking the definition before it.
+  const re = new RegExp(`create\\s+(?:or\\s+replace\\s+)?function\\s+(?:public\\.)?${name}\\s*\\(`, "gi");
   for (const f of files) {
     const src = fs.readFileSync(path.join(MIG, f), "utf8");
     let m;
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
-      const open = src.indexOf("$function$", m.index);
-      const close = open < 0 ? -1 : src.indexOf("$function$", open + 10);
-      if (close < 0) dead(`${f}: public.${name} has no $function$ … $function$ body`);
-      hit = { file: f, body: src.slice(open + 10, close) };
+      // The body's OWN dollar-quote ($$ in older migrations, $function$ in later ones), read from its AS clause, so
+      // an old $$ definition never borrows the next function's $function$ body.
+      const as = /\bas\s+(\$[a-z_]*\$)/gi;
+      as.lastIndex = m.index;
+      const q = as.exec(src);
+      const open = q ? q.index + q[0].length : -1;
+      const close = open < 0 ? -1 : src.indexOf(q[1], open);
+      if (close < 0) dead(`${f}: public.${name} has no dollar-quoted body`);
+      hit = { file: f, body: src.slice(open, close) };
     }
   }
   if (!hit) dead(`no migration defines public.${name}`);
