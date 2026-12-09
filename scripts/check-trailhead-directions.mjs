@@ -121,9 +121,8 @@ try {
   /* SINCE 2026-12-02 EVERY CRAG HAS A PLAN TAB (owner): GETTING THERE renders there, bare or not, and Overview no longer
      draws it (cragOvOnly below). The two fixtures keep their names: the crag with no plan content, and the one with it. */
   cragOv = render(CRAG(BARE), "planner");   // no plan content: the crag Plan tab still draws the panel
-  /* SINCE 2026-10-07 A CRAG HAS NO PLAN TAB AT ALL (showPlan is `!cragOnly`): the user asked for
-     everything about getting to a crag on its Overview, so the Plan body renders there and the tab
-     is never offered. cragDup is now the crag WITH plan content, on the one tab that hosts it. */
+  /* From 2026-10-07 to 2026-12-02 a crag had no Plan tab and its Overview held all of this; cragDup is the crag WITH
+     plan content, on its Plan tab, the one tab that hosts it now. */
   cragDup = render(CRAG(), "planner");      // has plan content: Plan is its only home
   cragOvOnly = render(CRAG(), "overview");  // ...and Overview must not repeat it
   // A seasonal gate with NO road status — the one shape that could have lost the gate when
@@ -151,7 +150,9 @@ try {
   estPoint = render(ROUTE({ distKm: 70, outingShape: "point", itinerary: { days: [{ miles: 31 }, { miles: 31 }] } }), "planner");
 } catch (e) { dead(`RouteDetail threw while rendering: ${String(e && e.message).slice(0, 200)}`); }
 
-for (const [n, h] of [["planner", plan], ["no-coordinate", noCoord], ["crag overview", cragOv], ["crag duplicate-check", cragDup], ["gate-only", gateOnly]]) {
+for (const [n, h] of [["planner", plan], ["no-coordinate", noCoord], ["crag overview", cragOv], ["crag duplicate-check", cragDup], ["crag overview-only", cragOvOnly], ["gate-only", gateOnly]]) {
+  // cragOvOnly is here because section 1's two crag-Overview checks are ABSENCE checks: a thin or crashed Overview
+  // would pass both (review of #4325).
   if (h.length < 900) dead(`the ${n} render came back thin (${h.length} chars)`);
 }
 
