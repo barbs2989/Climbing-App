@@ -217,7 +217,7 @@ export async function fetchFirePerimeters(bbox) {
 export async function fetchFireWeather(bbox) {
   const r = await arcgis(FIRE_WX, {
     where: "phenom='FW'",
-    outFields: "prod_type,sig,onset,ends,expiration,wfo,url,event,phenom",
+    outFields: "prod_type,sig,onset,ends,expiration,issuance,wfo,url,event,phenom",
     geometry: bboxParam(bbox), geometryType: "esriGeometryEnvelope", spatialRel: "esriSpatialRelIntersects",
     maxAllowableOffset: String(OFFSET.wx),
     // Soonest-expiring first. This layer was the one capped query still going out
@@ -253,7 +253,11 @@ function fireZone(props, i, pt, geometry) {
     // tracking number stay the same across every update and extension (review 2026-12-09, read off the
     // live layer: `onset` equals `issuance`, the time of the LATEST update, so a date taken from it
     // moved when an update crossed midnight and re-pushed the same warning). No event number: the URL.
-    eventKey: p.event && p.wfo ? [p.wfo, p.phenom || "FW", p.sig || "", p.event].join(".") : (p.url || null),
+    // The YEAR is part of it: VTEC event numbers restart at 0001 every January for each office (review
+    // 2026-12-09), so without it next year's warning #0001 was last year's, already dismissed in the bell and
+    // already "sent" for the phone. An event number of 0000 is no number. A warning in effect across New
+    // Year whose update is issued in January gets a new key once; that is the price of the reset.
+    eventKey: p.event && p.wfo && !/^0+$/.test(String(p.event)) ? [p.wfo, p.phenom || "FW", p.sig || "", p.event, String(p.issuance || p.onset || "").slice(0, 4)].join(".") : (p.url || null),
     pt,
     geometry: geometry || null,
   };
@@ -267,7 +271,7 @@ function fireZone(props, i, pt, geometry) {
 export async function fetchFireWeatherAt(lat, lng) {
   const r = await arcgis(FIRE_WX, {
     where: "phenom='FW'",
-    outFields: "prod_type,sig,onset,ends,expiration,wfo,url,event,phenom",
+    outFields: "prod_type,sig,onset,ends,expiration,issuance,wfo,url,event,phenom",
     geometry: lng + "," + lat, geometryType: "esriGeometryPoint", spatialRel: "esriSpatialRelIntersects",
     returnGeometry: "false",
     orderByFields: "ends ASC",
@@ -407,18 +411,28 @@ export const FIRE_ALERT_PLACES = 15;
 const coordKey = (lat, lng) => Math.round(lat * 100) / 100 + "," + Math.round(lng * 100) / 100;
 
 // objectives: [{ id, name, lat, lng }] in the order the climber saved them.
+// ONE ORDER, whatever order the objectives arrive in (review 2026-12-09): the bell's list comes from the database
+// unordered and the phone's by date saved, so "the first 15 places" were different sets past 15 and an event could
+// reach one and not the other. Places are sorted by key and routes by id before the cap, so the same objectives give
+// the same places, the same first route and the same alerts everywhere. A route listed twice is kept once.
 export function firePlaces(objectives) {
   const by = new Map();
   for (const o of objectives || []) {
     if (!o || !Number.isFinite(o.lat) || !Number.isFinite(o.lng)) continue;
     const key = coordKey(o.lat, o.lng);
-    if (!by.has(key)) {
-      if (by.size >= FIRE_ALERT_PLACES) continue;
-      by.set(key, { key, lat: o.lat, lng: o.lng, routes: [] });
-    }
-    by.get(key).routes.push({ id: o.id, name: o.name });
+    if (!by.has(key)) by.set(key, { key, lat: o.lat, lng: o.lng, routes: [] });
+    const p = by.get(key);
+    if (!p.routes.some(r => r.id === o.id)) p.routes.push({ id: o.id, name: o.name });
   }
-  return [...by.values()];
+  const byId = (a, b) => (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
+  return [...by.values()]
+    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    .slice(0, FIRE_ALERT_PLACES)
+    .map(p => {
+      // The place's own coordinate is its lowest route id's, so it does not depend on arrival order either.
+      const first = (objectives || []).filter(o => o && Number.isFinite(o.lat) && coordKey(o.lat, o.lng) === p.key).sort(byId)[0];
+      return { ...p, lat: first.lat, lng: first.lng, routes: p.routes.sort(byId) };
+    });
 }
 
 // The rule, pure, so check:fire can run it on fixtures. results: [{ place, fires, zones }],
@@ -461,8 +475,9 @@ export function fireAlertsFor(results, now = Date.now()) {
   };
   for (const r of results || []) {
     for (const f of (r.fires || []).filter(f => fireMatters(f) && fireIsClose(f) && fireIsCurrent(f, now))) add("fire_" + f.id, { kind: "fire", fire: f }, r, f.originMi);
-    const z = topFireZone((r.zones || []).filter(z => z.kind === "warning" && zoneLive(z, now)), now);
-    if (z) add("rfw_" + (z.eventKey || z.url || r.place.key), { kind: "rfw", zone: z }, r, 0);
+    // EVERY warning in effect is its own event (review 2026-12-09: keeping only the top one per place meant a warning
+    // also covering another place never counted this place's objectives).
+    for (const z of (r.zones || []).filter(z => z.kind === "warning" && zoneLive(z, now))) add("rfw_" + (z.eventKey || z.url || r.place.key), { kind: "rfw", zone: z }, r, 0);
   }
   // `place.routes` carries EVERY objective the event touches, the nearest place's first, so the
   // words ("X and N more of your objectives") and the link (the first route) read off one list.
