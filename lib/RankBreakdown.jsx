@@ -5,7 +5,7 @@
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -52,11 +52,15 @@ export default function RankBreakdown({ target, onClose }) {
   const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version });
   /* The server's number for this board and type, once this opening's read has landed; when it differs from the number
      the board showed at the tap, the board is asked to re-read so the row behind the sheet catches up. */
-  const fresh = !supabase || (!!q.isFetchedAfterMount && !q.isFetching); // no database (a render probe): nothing to re-read
+  /* fresh = this opening's FIRST read has landed; it stays true after (a later refetch keeps the list on screen rather
+     than blanking it). No database (a render probe): nothing to re-read. */
+  const fresh = !supabase || !!q.isFetchedAfterMount;
   const sumNow = fresh && q.data ? q.data.find((r) => r.hidden && r.summary) : null;
   const serverTotal = sumNow && target && sumNow.summary[target.disc] && sumNow.summary[target.disc][target.board] ? Number(sumNow.summary[target.disc][target.board].total) : null;
   const tapped = target ? target.totalNum : null, onNewer = target ? target.onNewer : null;
-  useEffect(() => { if (serverTotal != null && typeof tapped === "number" && Math.round(serverTotal) !== Math.round(tapped) && onNewer) onNewer(); }, [serverTotal, tapped, onNewer]);
+  /* at most ONCE per opening (target is one object per tap): a lasting difference must not re-read the board on every refetch */
+  const askedFor = useRef(null);
+  useEffect(() => { if (serverTotal != null && typeof tapped === "number" && Math.round(serverTotal) !== Math.round(tapped) && onNewer && askedFor.current !== target) { askedFor.current = target; onNewer(); } }, [serverTotal, tapped, onNewer, target]);
   if (!target) return null;
   const { board, disc, name, isMe, label, total, fmt, suffix } = target;
   /* 0601: the server sends, with the lines, ONE summary row (hidden) holding every board's number and what the visible
