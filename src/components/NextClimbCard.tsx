@@ -6,7 +6,8 @@ import { BTN_PRIMARY, BTN_SECONDARY } from "../../lib/buttonStyles.js";
 export type NextClimb =
   | { state: "loading" }
   | { state: "unavailable" }
-  | { state: "none" }
+  /** `asked`: crews you asked to join that the organizer has not answered (Mine lists them). */
+  | { state: "none"; asked?: number }
   | {
     state: "some";
     crewId: string | number;
@@ -45,10 +46,11 @@ export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, on
   if (next.state === "none") return <section aria-label="Your next climb" data-cm-next-climb="none" style={box}>
     <div style={EYEBROW(C.blue)}>Your next climb</div>
     <div style={title}>Get out climbing</div>
-    <div style={sub}>No climb planned yet. Join a crew or find a partner, or start a plan and invite climbers into it.</div>
+    <div style={sub}>{next.asked ? "You’ve asked to join " + (next.asked === 1 ? "a crew" : next.asked + " crews") + " — waiting on the organizer. Meanwhile, find another crew or a partner, or start your own." : "No climb planned yet. Join a crew or find a partner, or start a plan and invite climbers into it."}</div>
     <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
       <button type="button" onClick={onFind} style={{ ...BTN_PRIMARY(C), flex: "1 1 150px", minHeight: 44 }}>Find a crew or partner</button>
       <button type="button" onClick={onStart} style={{ ...BTN_SECONDARY(C), flex: "1 1 110px", minHeight: 44 }}>Start a crew</button>
+      {next.asked ? <button type="button" onClick={onSeeCrews} style={{ ...BTN_SECONDARY(C), flex: "1 1 110px", minHeight: 44 }}>Your crews</button> : null}
     </div>
   </section>;
   const day = next.when ? new Date(next.when + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }) : "";

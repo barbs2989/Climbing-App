@@ -1765,3 +1765,8 @@ the next `$function$` let an old `$$` definition borrow the following function's
 holds the visible lines' scoring equal to `leaderboard()`'s; it cannot hold the private line, which is arithmetic on the
 client -- `probe-ranks-0568.mjs` section 9 checks that arithmetic against what the private logs really add. `latestBody()`
 also now skips a `create function` inside a `--` comment and refuses a body whose AS comes after the next `create`.
+
+**0601 (2026-12-09): the private line is a server value again.** `rank_breakdown()` returns, with the visible lines, one
+summary row whose totals repeat `leaderboard()`'s counting per board and key. This guard still checks the per-LOG scoring
+rules in both functions; the summary's per-board aggregation (route best, distinct days, summits, the Onsight-on-All split)
+is held by `probe-ranks-0568.mjs` section 9 against `leaderboard()` itself, and live by `probe-ranks-live-0568.mjs`.
