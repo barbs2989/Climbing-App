@@ -36,6 +36,14 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
   up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members (`push_comment_readable_by`, the comments policy's 0258 rule asked for the recipient). Everything else is name + action.
+- **What else silences a push** (0598, the 2026-12-09 review): a climber you **restricted** (0270: they reach you
+  "without a badge or a notification") never pushes you, whatever they do; a chat you **muted** (0422,
+  `conversation_state.muted_until`, *until you turn it back on* included) sends no push until the mute runs out. A
+  category switch is off only when it holds JSON `false` (what the app writes): any other value reads as on, so one
+  climber's malformed setting can no longer abort the push for everyone else in the same crew or fire scan. Crew chat's
+  *once until opened* counts what was actually **pushed** to you since your last read (a `push_outbox` row with the
+  chat's tag), not what is unread, so a message you were never pushed (a blocked sender's, one sent while your switch
+  was off) no longer silences the next one.
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. A push is not shown while a
   ClimbMatch window is visible on Chrome, Edge or Firefox (`public/sw.js`); Safari on an iPhone always shows it, because
   WebKit revokes the subscription of a site whose pushes show nothing.
@@ -109,8 +117,9 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | File | Key symbols |
 |---|---|
 | `supabase/migrations/0562_phone_notifications.sql` | `push_subscriptions`, `push_outbox`, `push_allowed`, `push_name`, `push_crew_place`, `push_enqueue`, `push_preview`, `push_config`, `push_subscribe`, `push_unsubscribe`, `push_on_message`, `push_on_crew_message`, `push_on_connection`, `push_on_crew_member`, `push_on_crew_day`, `push_on_group_member`, `push_on_climb_log` |
+| `supabase/migrations/0598_push_review_fixes.sql` | `push_enqueue` (restricted, JSON-false switches), `push_muted`, `push_on_message`, `push_on_crew_message` (once per chat by pushes, mute), `push_on_climb_log` (no future dates), `push_fire_targets` |
 | `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup` and `push` calls |
-| `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint` |
+| `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
 | `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit` |
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
@@ -135,5 +144,17 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
 - A message the model screener holds AFTER it was sent (screen-content runs once the row is in) has already been pushed.
   A message that matches the term list is held on insert and never pushes.
 - The "once until opened" rule reads `crew_reads.last_read_at`; a member who reads the chat on a device that never
-  writes that row is pushed for the next message after their last recorded read.
+  writes that row is pushed for the next message after their last recorded read. That row's time comes from the
+  phone's clock (`markCrewRead`), so a badly wrong phone clock bends the rule.
 - Safari on an iPhone always shows the push, even with ClimbMatch open (see decision 7 above).
+- The inbox setting *Messages from friends & crew only* lives on the device, so the server cannot honour it: a
+  stranger's DM still pushes (it lands in Message requests in the app).
+- The 60-an-hour cap is per recipient, across senders: someone logging one popular climb over and over could use up
+  the cap of everyone who saved it. Not seen; noted by the review.
+- **Kept on purpose (review, 2026-12-09):** a device the push service answers 403 or 400 is NOT deleted, only logged.
+  Deleting on 403 would wipe every iPhone at once if Apple ever rejected our signature; a dead row costs one failed
+  request. A device whose keys cannot be encrypted to is deleted, and so is any 404/410 one, except a device under 10
+  minutes old that has never received a push (`isYoungAndUnproven`): a brand-new subscription can be "not registered"
+  for its first seconds (measured live: 2 of 6 deleted for good before this).
+- Signing out unsubscribes the browser **before** telling the server (`disablePush`), so a sign-out on no signal still
+  stops the device: the push service then answers 410 and `send-push` deletes the row itself.
