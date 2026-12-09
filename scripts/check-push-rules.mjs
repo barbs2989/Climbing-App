@@ -149,13 +149,20 @@ await db.exec(`
     ('${CREW}', '${S}', 'confirmed', '${O}', now() - interval '1 day')
     on conflict (crew_id, user_id) do update set status = 'confirmed', confirmed_at = excluded.confirmed_at, joined_at = now() - interval '1 day';  -- the organiser is added by the crew's own trigger
 `);
-const say = (who, body) => pushes(`insert into crews_messages (crew_id, user_id, body) values ($1, $2, $3)`, [CREW, who, body]);
+// AN EXPLICIT CLOCK. The rule compares a message's created_at with crew_reads.last_read_at, strictly. On a fast runner
+// a read and the next message can land on the same clock tick, and the case then fails for a reason no climber can
+// meet (CI, 2026-12-09: "an @mention pushes…" failed on Linux, passed on Windows). So every message is one second
+// after the last, and a read sits half a second after the message before it.
+let tick = 0;
+const say = (who, body) => pushes(`insert into crews_messages (crew_id, user_id, body, created_at) values ($1, $2, $3, now() + make_interval(secs => $4))`, [CREW, who, body, ++tick]);
+const readNow = (...uids) => db.exec(`insert into crew_reads (crew_id, user_id, last_read_at) values ${uids.map((u) => `('${CREW}', '${u}', now() + make_interval(secs => ${tick + 0.5}))`).join(", ")}
+  on conflict (crew_id, user_id) do update set last_read_at = excluded.last_read_at`);
 g = await say(S, "leaving at 5");
 ok(g[O] === 1 && g[E] === 1 && g[S] === 0, "the first message pushes every other confirmed member, never the sender");
 ok(g.last[O] && /^@sam in /.test(g.last[O].title) && g.last[O].url === `?push=crewchat&id=${CREW}`, "titled '<who> in <crew>', opens the crew chat");
 g = await say(S, "bring the rope");
 ok(g[O] === 0 && g[E] === 0, "a second message before they open the chat does not buzz again");
-await db.exec(`insert into crew_reads (crew_id, user_id, last_read_at) values ('${CREW}', '${O}', clock_timestamp())`);
+await readNow(O);
 g = await say(S, "and the rack");
 ok(g[O] === 1 && g[E] === 0, "once the owner opens the chat, the next message pushes them again (and only them)");
 g = await say(S, "@avery can you bring the stove?");
@@ -164,9 +171,8 @@ g = await say(O, "@sammy is not sam");
 ok(g[S] === 0, "an @mention of a longer name is not a mention of 'sam'");
 // The database refuses a DM across a block, but two climbers who blocked each other can still share a crew: this
 // is where push_enqueue's own block clause is the only thing between a blocked climber and a lock screen.
-await db.exec(`insert into crew_reads (crew_id, user_id, last_read_at) values ('${CREW}', '${E}', clock_timestamp()), ('${CREW}', '${O}', clock_timestamp())
-                 on conflict (crew_id, user_id) do update set last_read_at = clock_timestamp();
-               insert into blocked_users (blocker, blocked) values ('${E}', '${S}')`);
+await readNow(E, O);
+await db.exec(`insert into blocked_users (blocker, blocked) values ('${E}', '${S}')`);
 g = await say(S, "anyone want the tent?");
 ok(g[E] === 0 && g[O] === 1, "in a crew chat, a climber who blocked the sender is not pushed; the others are");
 await db.exec(`delete from blocked_users`);
