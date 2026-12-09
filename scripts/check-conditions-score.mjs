@@ -299,6 +299,17 @@ console.log("check:conditions-score");
       ok(`quartz-cemented sandstone dries in ${DRY_HOURS.hardsandstone} h (${Math.round(hH.dryFrac * 100)}% vs ${Math.round(hO.dryFrac * 100)}%) with no weak-when-wet cap; plain sandstone at the same spot keeps it; a route saying "sandstone" on a hard crag reads hard`);
     else fail(`hard sandstone: route->${hardRk && hardRk.family} own->${ownRk && ownRk.family} soft->${softRk && softRk.family}; weak hard=${hard.sandstone} soft=${soft.sandstone}; dry ${hH && hH.dryFrac} vs ${hO && hO.dryFrac}; caps ${hH && hH.caps.map((c) => c.why)}`);
   }
+  // STALE ZONE DATA on the crag card (round 6, 2026-12-02): when the device's rules for the named zone disagree with the
+  // forecast's own offset NOW, the score places its hours by the offset, as the alpine card does. Asia/Tokyo never
+  // changes, so a forecast naming it at +8 h stands in for a device whose rules went stale (Alberta's 2026 change).
+  {
+    const base = fixture(), t0 = Date.parse("2026-06-07T00:00:00Z") / 1000;
+    const fx = { ...base, timezone: "Asia/Tokyo", utc_offset_seconds: 8 * 3600, hourly: { ...base.hourly, time: base.hourly.time.map((_, i) => t0 + i * 3600) } };
+    const s = scoreForecast(fx, WALL, null, (t0 + 30 * 3600) * 1000), hs = s ? s.days.flatMap((d) => d.hours).filter((x) => typeof x.utc === "number") : [];
+    const byOffset = hs.length > 0 && hs.every((x) => new Date(x.utc + 8 * 3600e3).getUTCHours() === x.hr);
+    if (byOffset) ok(`a forecast whose zone rules disagree with its own offset now is read by the offset (${hs.length} hours at +8 h, not Tokyo's +9)`);
+    else fail(`the crag score placed hours by the device's zone rules over the forecast's offset (${hs.length} hours checked)`);
+  }
   // Conglomerate dries like sandstone but is not WEAK when wet (quartz-cemented, e.g. the Gunks):
   // same drying, no sandstone cap. A conglomerate wall warned "holds can break" would be false.
   const sC = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", rock: "conglomerate" }, null, NOW);
