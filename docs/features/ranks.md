@@ -178,6 +178,13 @@ CSP refuses an injected script);
 - The per-board VALUE mapping (`scored`'s CASE against each `B[...].val`) is not compared, only the board ids;
   the browser probes and the live 8 = 8 check cover the values.
 - Grade conversions between systems are approximate by nature (theCrag and 8a.nu publish their own tables).
+- **"How N points add up" over-counts for a climber who keeps SOME logs private** (found by the 2026-12-09 probe review;
+  there since 0427). A log the viewer may not read comes back with its route and day keys salted once per call, so it never
+  groups with a visible log of the same route or day: a route logged both openly and privately is listed twice (its own
+  line, and inside "N more climbs they keep private"), and Days shows one date twice. The board's NUMBER is right (it is
+  computed from real ids in `leaderboard()`); only the sheet's lines add up to more than its Total. Fixing it means the
+  server deciding which log counts before masking, which tells a viewer a little about a private log: an owner call.
+  `probe-ranks-live-ui-0568.mjs` skips the sum for such a sheet and says so.
 - A Peaks count is per summit AREA; two faces of one peak filed as two areas count twice. **Measured 2026-12-02, and left
   alone by the owner:** no mechanical rule tells the two apart from real separate summits — coordinates within 200 m merge
   distinct towers (454 pairs; East and West Partner Peak share one point), the nearest peak-typed ancestor merges real

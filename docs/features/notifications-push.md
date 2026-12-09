@@ -39,10 +39,13 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. A push is not shown while a
   ClimbMatch window is visible on Chrome, Edge or Firefox (`public/sw.js`); Safari on an iPhone always shows it, because
   WebKit revokes the subscription of a site whose pushes show nothing.
-- **Allow-list first** (decision 8): only the admin account and the four example accounts (`@climbmatch-manual.invalid`)
-  can turn it on or be pushed (`push_allowed`). Everyone else sees nothing about it. To open it to all signed-in
-  climbers, once the owner says go:
-  `insert into app_settings (key, value) values ('push_open', 'true') on conflict (key) do update set value = 'true';`
+- **Open to every signed-in climber since 2026-12-09** (decision 8, the rollout). It started on an allow-list (the
+  admin account and the four `@climbmatch-manual.invalid` example accounts, `push_allowed`) and was opened by
+  `app_settings.push_open = 'true'` once `check:push-rules` and `scripts/oneoff/probe-push-delivery.mjs` (16 of 16
+  against production) had passed. Deleting that row, or setting it to anything else, puts it back on the allow-list:
+  everyone else then sees nothing about it, and their devices stop being pushed.
+- **A redeploy of `send-push` must come from a checkout at `main`.** It carries the core delivery and the fire scan
+  (0592) together: deploying an older checkout silently drops whichever half it predates.
 - **Signing out** removes this device (`forgetThisDevice` in `lib/push.js`, called from `signOut`), so a shared phone
   stops getting the last climber's pushes.
 
