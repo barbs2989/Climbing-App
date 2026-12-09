@@ -39,7 +39,7 @@ export default function SavedHereList({ area, onOpen, dense, C, wrap }: SavedHer
   for (const id of [...(wishlist || []), ...(lists || []).flatMap(l => l.routeIds || [])]) { const k = String(id); if (!seen.has(k)) { seen.add(k); ids.push(id); } }
   const q = useScopedWishlistRoutes(area, ids) as { data?: SavedRow[]; error?: unknown };
   if (!ids.length) return null;
-  if (q.error && !(q.data && q.data.length)) return wrap(<div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "10px 14px" }}>Couldn't load your saved climbs here.</div>);
+  if (q.error && !(q.data && q.data.length)) return wrap(<div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px" }}>Couldn't load your saved climbs here.</div>);
   if (!q.data || !q.data.length) return null;
   const rows: ClassicsListRow[] = q.data.map(r => {
     const names = onLists.get(String(r.id)) || [];

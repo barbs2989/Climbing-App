@@ -403,7 +403,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       style={{ position: "fixed", inset: 0, zIndex: Z, background: C.bg, display: "flex", flexDirection: "column" }}>
 
       {/* header */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", borderBottom: "1px solid " + C.border, background: C.surface, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.border, background: C.surface, flexShrink: 0 }}>
         <ActionIcon name="fire" size={19} color={C.red} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.2 }}>Fire map</div>
@@ -421,7 +421,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       {/* headline fire-weather banner — the danger half, above the map so it is not
           something you have to go looking for */}
       {show.wx && topZone ? (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", background: topIsUpcoming ? C.amberBg : topZone.kind === "warning" ? C.redBg : C.amberBg, borderBottom: "1px solid " + (topIsUpcoming ? C.amber : topZone.kind === "warning" ? C.red : C.amber), flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 16px", background: topIsUpcoming ? C.amberBg : topZone.kind === "warning" ? C.redBg : C.amberBg, borderBottom: "1px solid " + (topIsUpcoming ? C.amber : topZone.kind === "warning" ? C.red : C.amber), flexShrink: 0 }}>
           <ActionIcon name="alert" size={15} color={topIsUpcoming ? C.amber : topZone.kind === "warning" ? C.red : C.amber} />
           <div style={{ flex: 1, fontSize: 12, lineHeight: 1.45, color: C.text }}>
             {/* "in view" vs "issued for later" is the difference between conditions you
@@ -447,7 +447,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       {/* map */}
       <div style={{ position: "relative", flex: fullscreen ? "1 1 auto" : "1 1 45%", minHeight: 180 }}>
         {mapFail ? (
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, padding: 20, textAlign: "center" }}>
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, padding: 20, textAlign: "center" }}>
             <ActionIcon name="map" size={22} color={C.textMuted} />
             <div style={{ fontSize: 13, fontWeight: 700, color: C.textSub }}>Map couldn&apos;t load</div>
             <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5, maxWidth: 300 }}>
@@ -459,7 +459,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             <div ref={mapDiv} style={{ position: "absolute", inset: 0, background: C.card }} />
             <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} />
             {/* right: 80 leaves the bottom-right corner to the Me button below. */}
-            <div style={{ position: "absolute", bottom: 26, left: 10, right: 80, zIndex: 1000, display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <div style={{ position: "absolute", bottom: 26, left: 10, right: 80, zIndex: 1000, display: "flex", gap: 8, flexWrap: "wrap" }}>
               {chip("fires", "Fires", C.red, firesQ.data ? fires.length : null)}
               {chip("perims", "Perimeters", C.orange, perimQ.data ? perims.length : null)}
               {chip("wx", "Red flag", C.amber, wxQ.data ? zones.length : null)}
@@ -527,7 +527,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
           page that is still scrollable, so without it the pane reads as frozen.
           check:overlay-scroll enforces this for every overlay. */}
       <div style={{ display: fullscreen ? "none" : "block", flex: "1 1 40%", minHeight: 150, overflowY: "auto", overscrollBehavior: "contain", borderTop: "1px solid " + C.border, background: C.bg }}>
-        <div style={{ padding: "12px 14px 20px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ padding: "12px 16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
 
           <div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
@@ -562,7 +562,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
                     : "The federal service didn't answer. This is not a report that nothing is burning."}
                 </div>
                 <button onClick={() => { firesQ.refetch(); perimQ.refetch(); wxQ.refetch(); if (heatOn) heatQ.refetch(); }}
-                  style={{ marginTop: 8, padding: "6px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
+                  style={{ marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
               </div>
             </div>
           ) : null}
@@ -607,7 +607,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             const open = sel === f.id, color = fireColor(f, C), mi = ref ? fireDistMi(ref.lat, ref.lng, f.lat, f.lng) : null;
             return (
               <button key={f.id} onClick={() => flyTo(f)} aria-current={open ? "true" : undefined}
-                style={{ textAlign: "left", border: "1px solid " + (open ? color : C.border), background: open ? C.card : C.surface, borderRadius: 8, padding: "10px 12px", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
+                style={{ textAlign: "left", border: "1px solid " + (open ? color : C.border), background: open ? C.card : C.surface, borderRadius: 8, padding: "12px 12px", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ width: 9, height: 9, borderRadius: "50%", background: color, flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{f.name}</span>
@@ -624,7 +624,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
                   {[fmtAcres(f.acres), fmtContained(f.contained), fmtDiscovered(f.discovered)].filter(Boolean).join(" · ")}
                 </div>
                 {open ? (
-                  <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.55, marginTop: 3, borderTop: "1px solid " + C.border, paddingTop: 6 }}>
+                  <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.55, marginTop: 3, borderTop: "1px solid " + C.border, paddingTop: 8 }}>
                     {f.county ? <div>{f.county} County{f.state ? ", " + f.state : ""}</div> : null}
                     {f.agency ? <div>Protecting agency: {f.agency}</div> : null}
                     {f.note ? <div style={{ marginTop: 3, color: C.textSub }}>{f.note}</div> : null}
