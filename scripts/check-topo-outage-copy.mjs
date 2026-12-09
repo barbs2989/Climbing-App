@@ -215,6 +215,8 @@ const pcMarkup = (unavailable, comments) => {
   try {
     return renderToStaticMarkup(React.createElement(PitchComments, {
       targetId: "probe_pitch", comments, commentsUnavailable: unavailable,
+      // a climber who CAN post: the invitation to add the first beta is theirs (a signed-out reader is told to sign in instead)
+      onAdd: () => {},
     }));
   } catch (e) { dead("PitchComments threw: " + (e && e.message)); return ""; }
 };
