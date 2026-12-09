@@ -117,6 +117,14 @@ this sends the same alerts to the phone for climbers whose app is closed.
   before waiting at all, and reports places past the 200 cap as `skippedPlaces`.
   Known and accepted: where climbers share a 0.01° cell the push measures from the first one's coordinate (up to ~0.5 mi off), and a
   warning issued for later joins the BELL at the next refresh of its feed (5 min), not the minute it starts.
+- **Same alerts everywhere, every year (second review 2026-12-09):** `firePlaces` sorts places and routes before its 15-place cap,
+  so the bell (objectives in database order) and the phone (date saved) keep the SAME places and name the same first route; a route
+  read twice is kept once. A warning's key carries the issuance YEAR (VTEC numbers restart each January; without it next year's
+  #0001 was this year's, dismissed or "sent"); event 0000 is no number. Every warning in effect over a place is its own event, not
+  only the top one. `skippedPlaces` counts distinct places.
+- **Randomized invariants in `check:fire`:** 500 seeded scenarios (some past the 15-place cap, the bell's objectives shuffled, a
+  target row repeated) check one alert per event, every alert justified, every qualifying event alerted with all its objectives,
+  order-independence, and that the phone sends the same ids AND the same words as the bell. Each was shown to catch its bug.
 - **A failed feed read** sends nothing for that place this hour and is counted in the scan's reply (`failedReads`); nothing is ever
   pushed that claims a place is clear.
 - **Safe before push is live:** every 0592 function is plpgsql (names resolve at run time) and the scan returns at once without the

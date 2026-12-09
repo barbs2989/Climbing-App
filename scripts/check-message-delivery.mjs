@@ -214,6 +214,8 @@ try {
   const pageErrors = [];
   page.on("pageerror", (e) => pageErrors.push(String(e)));
 
+  // The three ways the inbox can legitimately name the sender (explained where they are asserted).
+  const inboxForms = [mateName, fixture.mate.username ? "@" + fixture.mate.username : null, "@" + mateName.toLowerCase().replace(/[^a-z0-9]/g, "")].filter(Boolean);
   await page.goto(base + "?z=inboxOpen", { waitUntil: "domcontentloaded" });
   // WAIT FOR THE OPENER, THEN FOR THE TEXT. The scaffold opens the overlay 1200ms after mount
   // and only then sets __overlaysReady. settledText alone returns once the text holds still for
@@ -221,6 +223,16 @@ try {
   // the dashboard and failed "the Inbox opened" (run 36037441976). check:signed-in and
   // check:zero-state already wait on the flag; this was the one browser guard that did not.
   await page.waitForFunction(() => window.__overlaysReady === true, null, { timeout: 60000 }).catch(() => {});
+  await settledText(page);
+  // ...THEN FOR THE DIRECT CHATS, WHICH ARRIVE AFTER THE CREWS. Since the Messages redesign (#4202)
+  // the list draws "Coming up" (crews, from a read that is already cached) while the direct messages
+  // are still in flight, and it only says "Loading your chats…" when it has NOTHING to draw. With
+  // this fixture's two crews on screen the text held still for a second, settledText returned, and
+  // the read below was a correct page that had not finished: run 48367509405 failed "the sender is
+  // identified" with both of the owner's reads answering 200 and the thread opening a moment later.
+  // So wait for the sender to be drawn, bounded: a list that never names them still fails below,
+  // on the same assertions, 30s later.
+  await page.waitForFunction((fs) => fs.some((f) => document.body.innerText.includes(f)), inboxForms, { timeout: 30000 }).catch(() => {});
   await settledText(page);
   const inbox = await page.evaluate(() => document.body.innerText);
 
@@ -248,9 +260,7 @@ try {
      from their own profile, the way it already read the name, so this asserts on the identity
      the account actually has rather than on a re-derivation of the app's own rule — see
      [[a-lifted-rule-fossilises-the-moment-it-is-copied]]. */
-  const mateUser = fixture.mate.username ? "@" + fixture.mate.username : null;
-  const mateDerived = "@" + mateName.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const forms = [mateName, mateUser, mateDerived].filter(Boolean);
+  const forms = inboxForms;
   const identified = forms.some((f) => inbox.includes(f));
   must(identified, `the sender is identified (${forms.map((f) => `"${f}"`).join(" or ")})`);
   must(!/\bClimber\b/.test(inbox), 'the sender did not degrade to the "Climber" fallback useProfilesByIds uses at this call site');
