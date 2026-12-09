@@ -729,9 +729,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   screen's Vouches tab since the redesign, and `MeTab` closes it on any other, so `?z=` flipped a
   flag nothing read. `check:signed-in` counts "a line that was not in the tab's baseline" as the
   overlay opening, and a Logbook line that arrived late satisfied it on main; the next run it did
-  not. `FLAG_PREP` in `scripts/lib/overlay-scaffold.mjs` now puts the app on that tab in the same
-  render as the flag. **A flag that only one sub-view draws needs an entry there**, and "added a
-  line" is evidence a screen changed, not that the named overlay is what changed it.
+  not. `FLAG_PREP` in `scripts/lib/overlay-scaffold.mjs` first put the app on that tab, but that made the
+  Vouches tab's own lines (absent from the Overview baseline) count as the overlay opening, so a
+  broken modal still passed (review of #4284). The fix moved to the app: `MeTab` draws the modal over
+  any profile tab, and the entry is gone. **Fix a sub-view-only flag in the app where you can**; a
+  `FLAG_PREP` entry needs a baseline taken on that same sub-view. "Added a line" is evidence a
+  screen changed, not that the named overlay is what changed it.
   **A known race, NOT fixed:** `check:signed-in` opens the FIRST *Crew chat* on the Crews tab, and
   the durable accounts are shared, so another job's World Wall crew (`check:message-delivery`
   makes one per run and tears it down, and a second run in flight doubles that) can be first, and
