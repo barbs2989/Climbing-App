@@ -37,7 +37,7 @@ function EventDate({ e, date }) {
   return <div style={{ flexShrink: 0, width: 46, textAlign: "center", borderRadius: 8, overflow: "hidden", border: "1px solid " + C.border }}><div style={{ background: e.accent || C.actionSolid, color: C.onBright, fontSize: 11, fontWeight: 800, letterSpacing: 0.4, padding: "2px 0", textTransform: "uppercase" }}>{MON[(+dd[1]) - 1]}</div><div style={{ fontSize: 18, fontWeight: 800, background: C.surface, padding: "3px 0" }}>{+dd[2]}</div></div>;
 }
 
-export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
+export default function Calendar({ items, unavailable, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
   /* A real crew member's id is a uuid, which the seed CLIMBERS never match -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */
   const nm = (id) => id === 0 ? "You" : ((memberName && memberName(id)) || null);
   const wide = useWideScreen();
@@ -94,14 +94,15 @@ export default function Calendar({ items, onClose, onOpenCrew, onOpenEvent, onOp
   };
 
   return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>
-    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
-    <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px", color: C.text }}>
+    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 10, zIndex: 2 }}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
+    <div style={{ maxWidth: 560, margin: "0 auto", padding: "14px 16px 40px", color: C.text }}>
+      {/* A failed crews read is NOT an empty calendar (review 2026-12-09): say so above whatever did load, in the rail's words. */unavailable ? <div role="status" style={{ marginBottom: 14, padding: "10px 12px", borderRadius: 12, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, lineHeight: 1.45 }}>Couldn’t load your crew days just now. Crew climbs may be missing below.</div> : null}
       {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}
       {day ? <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{fD(day)}</span><button onClick={() => setDay(null)} aria-label="Show every day" style={{ minHeight: 44, padding: "0 16px", borderRadius: 20, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Show all</button></div> : null}
       {days.length ? days.map((k) => <section key={k} aria-label={fD(k)} style={{ marginBottom: 8 }}>
         {day ? null : <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><span style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6 }}>{fD(k)}</span><span style={{ fontSize: 11.5, fontWeight: 700, color: daysUntil(k) <= 1 ? C.red : C.textMuted }}>{rel(k)}</span></div>}
         {byDay[k].map(row)}
-      </section>) : <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}
+      </section>) : unavailable && !day ? null : <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}
       {others.length ? <div style={{ marginTop: 10 }}><div style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>Other events</div>{others.map((x) => eventRow(x, false))}</div> : null}
       {anyFirm ? <div style={{ marginTop: 8, fontSize: 11.5, color: C.textMuted, display: "flex", alignItems: "center", gap: 8 }}><span style={{ flexShrink: 0, display: "inline-flex" }}><ActionIcon name="info" size={15} color={C.textMuted} /></span><span>ClimbMatch doesn’t send reminders.</span></div> : null}
     </div>

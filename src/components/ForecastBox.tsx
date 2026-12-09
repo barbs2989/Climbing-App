@@ -34,7 +34,7 @@ export interface ForecastBoxDay {
   aqi: { max: number; at: number; pm: number | null } | null;
   flags: ForecastBoxFlag[];
   /** The start counted back from the forecast; every reader tests it before reading. */
-  start: { at: number; why: string; backBy: number; frozenDay?: boolean; forecast?: { at: number } | null; sun: { ft: number; sunAt: number } };
+  start: { at: number; why: string; backBy: number; frozenDay?: boolean; returnAt?: number | null; forecast?: { at: number } | null; sun: { ft: number; sunAt: number } };
   daysEarly: number;
   softAt: number;
   noFreeze?: boolean;
@@ -245,7 +245,8 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
         ? (legs.wholeDay ? "to do the " + hrs(legs.wholeDay) + " day and be back down by " : sayCamp ? "to climb " + hrs(legs.up) + " from camp and be back down by " : "to climb " + hrs(legs.up) + " and walk " + hrs(legs.down) + " back down by ") + clockOf(fc, day.softAt) + ", when the snow at " + uElev(floor.ft) + " starts to soften"
         /* A day the snow never softens (owner, 2026-12-09): the start is the pre-dawn floor, NOT one that gets the party off
            the snow by noon, so it must not say it does. */
-        : day.start.why === "snow-noon" && day.start.frozenDay ? "for a pre-dawn start: the freezing level stays below the snow all day, so it stays frozen and there is no noon deadline to count back from"
+        /* ...and it says when the party is BACK (review of #4250): a 10 h push from camp leaving at 2 AM is back about 7 PM. */
+        : day.start.why === "snow-noon" && day.start.frozenDay ? "a pre-dawn start: the freezing level stays below the snow all day, so it stays frozen and there is no noon deadline to count back from" + (day.start.returnAt != null ? ". " + (sayCamp ? "Back at camp" : "Back down") + " about " + clockOf(fc, day.start.returnAt) + (day.sunset != null && day.start.returnAt > day.sunset ? ", after dark" : "") : "")
         : day.start.why === "snow-noon" ? (legs.wholeDay ? "to do the " + hrs(legs.wholeDay) + " day and be back down by " : sayCamp ? "to climb " + hrs(legs.up) + " from camp and be back there by " : "to climb " + hrs(legs.up) + " and walk " + hrs(legs.down) + " back down by ") + clockOf(fc, day.start.backBy) + (kind === "snow" ? ": parties on snow climbs start early and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it" : bridges === "yes" ? ": parties on glaciers start in the dark and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it and weakens the bridges" : ": parties on glacier and snow routes start in the dark and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it and weakens any snow bridges")
           + (day.start.forecast ? ". The forecast alone would allow a start as late as " + clockOf(fc, floorQ(day.start.forecast.at)) + ", but that has no margin" : ". The forecast sets no earlier deadline today")
         : day.start.why === "sun" ? (sayCamp ? "to climb " + hrs(legs.up) + " from camp" : "to walk in (" + hrs(legs.hike) + ") and climb " + hrs(legs.tech)) + " and be above " + uElev(Math.ceil(day.start.sun.ft / 50) * 50) + " by " + clockOf(fc, day.start.sun.sunAt) + ", when the sun reaches steep ground that sheds onto the line above that height"
@@ -254,7 +255,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
       startEl = daysEarly >= 2
         ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>{"Too long for one push: counting back from the Plan tab’s estimate puts the start " + daysEarly + " days early. Plan a camp — see the Plan tab."}</div>
         : <div>
-          <div style={{ fontSize: 15, fontWeight: 800, color: C.text }}>{(sayCamp ? "Leave camp by " : "Start by ") + clockOf(fc, st) + (daysEarly === 1 ? " the night before" : "")}</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: C.text }}>{(day.start.frozenDay ? (sayCamp ? "Leave camp at " : "Start at ") : sayCamp ? "Leave camp by " : "Start by ") + clockOf(fc, st) + (daysEarly === 1 ? " the night before" : "")}</div>
           <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5, marginTop: 2 }}>{why + (legs.wholeDay ? ". The route publishes one whole-day time (" + hrs(legs.wholeDay) + ") with no split, so the way up is counted as " + Math.round(LIMITS.wholeDayUpShare * 100) + "% of it: a rule of thumb that errs early. It is a fit party’s time, so a slower party should start earlier still." : P.legsStored ? ". Times are this route’s published times for a fit party (Plan tab), so a slower party should start earlier." : ". Times are the Plan tab’s estimate at its own fitness and pack.")}</div>
         </div>;
     } else if (day.noFreeze && floor) {
