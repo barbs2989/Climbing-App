@@ -209,9 +209,13 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const seedV = [[["rank_breakdown", "u3", null, ""], rowsV]];
   const sheet = (board, totalNum, fmt) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: String(totalNum), fmt, totalNum }, seedV));
   const pts = sheet("points", 107, "107 pts");
-  /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) ? ok("Send points: private climbs add the board's number minus the visible lines (107 - 79.35 = 27.65, shown as 27.7)") : fail("Send points' private line is not the board minus the visible lines");
+  /Climbs they keep private add the rest/.test(pts) && /\b28 pts/.test(pts) ? ok("Send points: private climbs add the board's whole number minus the visible lines rounded (107 - 79 = 28)") : fail("Send points' private line is not the board minus the visible lines");
   const days = sheet("days", 5, "5 days out");
   /3 more days they keep private/.test(days) ? ok("Days: 3 more days they keep private (5 on the board, 2 visible)") : fail("Days' private line is not the board minus the visible days");
+  const stale = text(renderSheet({ userId: "u3", areaId: null, version: "", board: "points", disc: "all", name: "Mia", isMe: false, label: "points", total: "107", fmt: "107 pts", totalNum: 107, boardFresh: false }, seedV));
+  !/keep private/.test(stale) ? ok("while the board is being re-read, no private line is drawn from a number that may be stale") : fail("a private line was drawn from a board still being re-read");
+  const mine = text(renderSheet({ userId: "u3", areaId: null, version: "", board: "days", disc: "all", name: "You", isMe: true, label: "days", total: "5", fmt: "5 days out", totalNum: 5 }, seedV));
+  /3 more days you keep private/.test(mine) && !/they keep private/.test(mine) ? ok("on your own sheet the line says you, not they") : fail("your own sheet speaks of they");
   const exact = sheet("points", 79, "79 pts");
   !/keep private/.test(exact) ? ok("a sheet whose visible lines already make the number has no private line") : fail("a private line shows when nothing is private");
 }
