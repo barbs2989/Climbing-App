@@ -135,6 +135,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       - **It would not have cleared on its own.** The six adding commits sat at depth 8, 14, 30, 90,
         107 and 117, and the fingerprint needs only **two** to survive — so it persists until the
         shallowest leaves the 120-commit window, i.e. ~112 further merges.
+      - **The workflow's limit is 30 minutes, not 15 (2026-12-09).** The walk takes 11 to 13
+        minutes when it finishes, and 76 of the last 100 runs on main hit the 15-minute limit and
+        were cancelled. A cancelled run reports no failure and `ops:status` reads the latest
+        COMPLETED run, so the workflow looked answered while mostly not answering. Not measured:
+        where the time goes (the suspects are `git show` over 120 commits that include large data
+        files, and `git log -S` per missing name). A faster walk is the real cure. Locally on
+        Windows the same command took about 25 minutes.
       - **`REVIEWED` is the escape for a commit already merged**, keyed on the **FULL sha** so an
         entry can never reach a commit that has not happened yet. It **suppresses the gate and not
         the row**: the finding still prints with its reason, because this rule is documented as
