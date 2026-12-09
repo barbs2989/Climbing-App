@@ -145,5 +145,26 @@ try {
 await db.exec("rollback").catch(() => {});
 ok(closed, "8: a banned climber's breakdown cannot be read by others");
 
+// 9. 0596: a climber who keeps SOME logs private. M logs r1 twice (public, then private) and, on one day, r2 in
+//    public and r3 in private, all GPS-backed. A viewer who is not M's friend reads M's sheet: r1 is ONE key, its points
+//    sit on the private log; the shared day is ONE key; and the sheet's lines add up to M's board number.
+{
+  const M = "00000000-0000-4000-8000-00000000000e";
+  await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${M}', 'm@example.test', '{"name":"Mia Mixed"}');`);
+  const lg = (route, days, vis) => db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, gpx_track) values ($1, $2, 'sport', current_date - ${days}, 'Redpoint', $3, $4::jsonb)`,
+    [M, route, vis, JSON.stringify({ ...track, startedAt: new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) + "T17:00:00Z" })]);
+  await lg("zz_r1", 9, "public"); await lg("zz_r1", 7, "private"); await lg("zz_r2", 5, "public"); await lg("zz_r3", 5, "private");
+  const mRow = (await as(M, "select stats from leaderboard('overall') where is_me")).at(0);
+  const pts = mRow.stats.all.points.all, daysYr = mRow.stats.all.daysYr;
+  const bd = await as(A, "select hidden, route_key, day_key, sent, send_pts::float8 as sp from rank_breakdown($1)", [M]);
+  const best = new Map(); bd.filter((x) => x.sent).forEach((x) => { if (!best.has(x.route_key) || x.sp > best.get(x.route_key)) best.set(x.route_key, x.sp); });
+  ok(bd.length === 4 && bd.some((x) => x.hidden) && bd.some((x) => !x.hidden), `9: the viewer sees 2 of M's 4 logs (${bd.filter((x) => !x.hidden).length} visible)`);
+  ok(best.size === 3, `9: r1, logged openly and privately, is ONE route on the sheet (${best.size} route keys for 3 routes)`);
+  ok(Math.round([...best.values()].reduce((q, v) => q + v, 0)) === pts, `9: the sheet's Send lines add up to M's board number (${Math.round([...best.values()].reduce((q, v) => q + v, 0))} = ${pts})`);
+  const r1Public = bd.find((x) => !x.hidden && x.sp === 0 && x.sent);
+  ok(!!r1Public, "9: r1's open log scores 0 on the sheet; its points sit on the private log");
+  ok(new Set(bd.map((x) => x.day_key)).size === daysYr, `9: the day with one open and one private climb is ONE day (${new Set(bd.map((x) => x.day_key)).size} = ${daysYr})`);
+}
+
 console.log(`\nprobe-ranks-0568: ${passes} ok, ${failures} failed.`);
 process.exit(failures ? 1 : 0);

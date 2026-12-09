@@ -1,0 +1,342 @@
+{
+ "wa_beetle_bailey_slab_tiny_dancer": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121218434",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b/c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121218434",
+      "fact": "5.10b/c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 27,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121218434",
+      "fact": "Sport, 90 ft (27 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_tiny_dancer",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AO section 2: batch AN read both layers at Beetle Bailey Slab's own coordinate (47.81692,-121.57748) on 2026-12-09 (WA State Parks boundary: 'Forks of the Sky, State Park Property'; Snohomish County parcel 27101900203000 owned by WA State Parks), so the owner-approved wa_godzilla object is copied field for field (reused from batch AN, layers not re-read). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_tiny_dancer",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "10-12 quickdraws",
+     "optional finger-size cam (yellow Metolius or 0.4 BD)"
+    ],
+    "why": "gear is null. MP states 10 to 12 quickdraws, plus one optional finger-size piece (yellow Metolius or .4 BD) for the last ~15 ft below the anchor. Short items, no rope.",
+    "evidence": [
+     "https://www.mountainproject.com/route/121218434"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Michal Rynkiewicz, Adam Wood, Ryan Hoover, Sherri Lewis, no year. A blank FA needs two sources; theCrag's sector does not list this route.",
+   "pitches (stored 1): MP states no pitch count. It is one length anchor to anchor, but not stated, so not ledgered.",
+   "bolts / anchor: MP gives quickdraws, not a bolt count, and no anchor type. Not proposed.",
+   "discipline sport: matches MP. Discipline does not lock on MP alone."
+  ],
+  "disputed": [],
+  "notes": "Its own line on MP only (theCrag's 19-route sector and the rakkup guide page do not list it). OVERLAP: it is effectively a SECOND PITCH. It starts from the bolted anchor at the top of Behind the Tombstone (wa_behind_the_tombstone) and ends at the anchor shared with the start of Ride the Lightning P3 (wa_ride_the_lightning). One more bolt right leads to Rope Eating Mice's anchor (wa_beetle_bailey_slab_rope_eating_mice), and it serves as the approach pitch for Kiss the Sky (wa_beetle_bailey_slab_kiss_the_sky). MP also describes linking Behind the Tombstone + Tiny Dancer as one ~130 ft pitch ('Dancing on My Grave', ~5.10b; an 80 m rope needed to top-rope it); no row exists for that link-up and none is needed. Descent: an 80 m rope reaches the ground from the RTL anchor; with a 70 m rope lower only to the Behind the Tombstone anchor. PREHISTORIC CONNECTION: shares no start, bolts or anchor with it (different part of the slab). No stored prose, so nothing to correct. A 2026 MP comment mentions a prickly bush and dirt at the start and two reachy clips for short climbers; no loose-rock warning. 2023 ROCKFALL: not on or below Great Northern Slab; no change reported."
+ },
+ "wa_beetle_bailey_slab_argentinosaurus": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119443173",
+    "https://www.mountainproject.com/route/126597453",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119443173",
+      "fact": "5.10c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 38,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119443173",
+      "fact": "Sport, 125 ft (38 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_argentinosaurus",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AO section 2: batch AN read both layers at Beetle Bailey Slab's own coordinate (47.81692,-121.57748) on 2026-12-09 (WA State Parks boundary: 'Forks of the Sky, State Park Property'; Snohomish County parcel 27101900203000 owned by WA State Parks), so the owner-approved wa_godzilla object is copied field for field (reused from batch AN, layers not re-read). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_argentinosaurus",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "15 quickdraws"
+    ],
+    "why": "gear is null. MP states about 15 quickdraws plus anchor gear. Short items, no rope.",
+    "evidence": [
+     "https://www.mountainproject.com/route/119443173"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Dave Anderson, Bruce Carson, Doug Taylor, Gabe Webster, Adam Wood, no year (shared Aug 2020). One source; theCrag's sector does not list the route.",
+   "pitches (stored 1): MP describes one long pitch past the Anthropocene/Smilodon anchor but states no count; an MP comment calls it a '2 pitch connection'. Not ledgered.",
+   "bolts / anchor: no bolt count or anchor type stated. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Its own line on MP only. OVERLAP: shares its first ~15 m with The Anthropocene (wa_beetle_bailey_slab_the_anthropocene; or start up Smilodon Fatalis, wa_smilodon_fatalis), continues past their shared anchor, merges with Racer X (wa_racer_x) at its last bolt and shares Racer X's top anchor. A 70 m rope lowers only to the Anthropocene/Smilodon anchor; an 80 m reaches the ground. MP notes a runout near the Racer X merge, and an MP comment says the climbing above the first chains is much less tightly bolted than below. SAFETY (Prehistoric Connection): MP's closed-route page (shared 23 Jul 2024 by the FA team) says a large flake is getting very loose despite efforts to secure it and the line should not be climbed until it is removed. It does NOT say which pitch the flake is on. Argentinosaurus is one of the Prehistoric Connection's named alternative starts for P1-2, and its top anchor (the 'Racer X/Argentinosaurus anchor') is the Prehistoric Connection's P2 belay and its rappel station. So this route shares a start option and its anchor with the closed line; whether the loose flake is near it is unknown. Nothing proposed on the closed row. No stored prose. 2023 ROCKFALL: not on or below Great Northern Slab; no change reported."
+ },
+ "wa_beetle_bailey_slab_the_anthropocene": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121233152",
+    "https://www.mountainproject.com/route/126597453",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121233152",
+      "fact": "5.9 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 23,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121233152",
+      "fact": "Sport, 75 ft (23 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_the_anthropocene",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AO section 2: batch AN read both layers at Beetle Bailey Slab's own coordinate (47.81692,-121.57748) on 2026-12-09 (WA State Parks boundary: 'Forks of the Sky, State Park Property'; Snohomish County parcel 27101900203000 owned by WA State Parks), so the owner-approved wa_godzilla object is copied field for field (reused from batch AN, layers not re-read). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_the_anthropocene",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "9 quickdraws"
+    ],
+    "why": "gear is null. MP states 9 quickdraws plus anchor setup. Short items, no rope.",
+    "evidence": [
+     "https://www.mountainproject.com/route/121233152"
+    ]
+   }
+  ],
+  "held": [
+   "grade/length second source: theCrag's sector lists 5.9, sport, 75 ft, but its description is MP's own text, so it is a copy, not a second source. Ledgered locked-1src.",
+   "fa (null): MP gives Sherri Lewis, Doug Taylor, Gabe Webster, Bija ('The Mystery Girl'), '2021 or earlier'. One source, and one name is a nickname. Held.",
+   "bolts: theCrag shows '9' beside the length, matching MP's 9 quickdraws; clips, not stated bolts. Not proposed.",
+   "anchor: MP says two separate anchors at the top, no type. Not proposed.",
+   "pitches (stored 1): not stated. Not ledgered."
+  ],
+  "disputed": [
+   "grade: an MP commenter says 5.10- if climbed true to the bolt line (easier if you drift left). One opinion; MP and theCrag show 5.9."
+  ],
+  "notes": "Leftmost route on the slab, by a giant stump. OVERLAP: shares its top anchor with Smilodon Fatalis (wa_smilodon_fatalis; separate bolt lines a few feet apart, per an MP comment); Argentinosaurus (wa_beetle_bailey_slab_argentinosaurus) uses its first ~15 m as a start; Mosasaurus (wa_beetle_bailey_slab_mosasaurus) starts at its anchor. MP says it climbs through the lower third of a former route, Congolindination, now removed. HAZARD for climbers: it borders a 'Deathblock Jungle' of large loose-looking blocks on the left; dirt, moss or brambles underfoot mean you have drifted off line. SAFETY (Prehistoric Connection): MP's closed-route page (shared 23 Jul 2024 by the FA team) says a large flake is getting very loose despite efforts to secure it and the line should not be climbed until it is removed. It does NOT say which pitch the flake is on. The Anthropocene (or Smilodon) is the Prehistoric Connection's standard P1 start, and its anchor is a P-C rappel option. Whether the flake is near it is unknown. No stored prose. 2023 ROCKFALL: not on or below Great Northern Slab."
+ },
+ "wa_beetle_bailey_slab_mosasaurus": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/125911087",
+    "https://www.mountainproject.com/route/126597453",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.8",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/125911087",
+      "fact": "5.8 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 21,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/125911087",
+      "fact": "Sport, 70 ft (21 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_mosasaurus",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AO section 2: batch AN read both layers at Beetle Bailey Slab's own coordinate (47.81692,-121.57748) on 2026-12-09 (WA State Parks boundary: 'Forks of the Sky, State Park Property'; Snohomish County parcel 27101900203000 owned by WA State Parks), so the owner-approved wa_godzilla object is copied field for field (reused from batch AN, layers not re-read). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_mosasaurus",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "8 quickdraws",
+     "optional 0.3 or 0.4 cam"
+    ],
+    "why": "gear is null. MP states 8 quickdraws and an optional .3 or .4 cam for a short crack section. Short items, no rope.",
+    "evidence": [
+     "https://www.mountainproject.com/route/125911087"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Doug Taylor, Danielle Gamache, Gabriel Webster, March 2024. One source (theCrag does not list the route). A blank FA needs two sources.",
+   "pitches (stored 1): MP states no count; it runs one length from the Anthropocene/Smilodon anchor to the Racer X/Argentinosaurus anchor, and MP comments recommend linking it with the pitch below (~40 m). Not ledgered.",
+   "bolts / anchor: no bolt count or anchor type stated. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Its own line on MP (FA March 2024). It starts from the Anthropocene/Smilodon anchor, climbs left up a bolted flake, and ends at the Racer X/Argentinosaurus anchor; descent is two rappels. MP's own description says it is PITCH 2 OF THE PREHISTORIC CONNECTION (wa_beetle_bailey_slab_the_prehistoric_connection_closed), which was put up after it (shared Jul 2024) and links Anthropocene/Smilodon + Mosasaurus as its P1-2. Under the scope rule it was still treated as its own route (own FA, own MP page, own anchors); the overlap is reported. MP notes the upper anchor can be wet early in the season. SAFETY (Prehistoric Connection): MP's closed-route page (shared 23 Jul 2024 by the FA team) says a large flake is getting very loose despite efforts to secure it and the line should not be climbed until it is removed. It does NOT say which pitch the flake is on. Mosasaurus IS the closed route's second pitch, its bolts and both its anchors are the closed route's, and it climbs a 'bolted flake'. Mosasaurus's own page carries no closure or loose-flake warning. The owner should check with the FA team (or wait for a source) before this row is presented as open with no warning; nothing is proposed beyond access, gear and the as-stands ledgers. No stored prose. 2023 ROCKFALL: not on or below Great Northern Slab."
+ },
+ "wa_michal_s_5_5_5_8": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119302571",
+    "https://www.mountainproject.com/route/120950372",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [],
+  "held": [
+   "No fixes: DUPLICATE row (brief AE rule: a duplicate gets no fixes). Access already holds the wa_godzilla object; pitches null is left for the owner's clean-up."
+  ],
+  "disputed": [],
+  "notes": "CATALOG DEFECT, DUPLICATE: 'Michal's 5.5' is the ORIGINAL NAME of Tommy Dutra Memorial Route (short). MP's Tommy Dutra (short) page (119302571) says it was originally called Michal's 5.5 and was renamed when the line above was completed as a memorial; its FA party is exactly this row's (M Rynkiewicz, Adam Wood, Doug Taylor, Will Buchanan, Doug Teague) and its grade is 5.8. Drunken Master's MP page still says to start 'as for Michal's 5.5' / 'left of Michal's 5.5'. KEEPER: wa_beetle_bailey_slab_tommy_dutra_memorial_route_short (an ao2 row). No other WA row is named Michal's 5.5. This row should be retired or merged (owner call). (Batch P found no source for it because it searched by the old name.)"
+ }
+}
