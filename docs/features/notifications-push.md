@@ -47,7 +47,11 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   push carries a random `ack` token inside its encrypted payload, and `public/sw.js`, after showing it, posts
   `{ kind: "shown", id, ack }` back to `send-push`, which sets `push_outbox.shown_at`. A push hidden over the open chat,
   lost by a brand-new device, or refused by the push service no longer silences the rest of the chat. One queued in the
-  last 30 seconds also counts while its answer may still be on its way, so two quick messages do not buzz twice.
+  last **5 minutes** also counts (0610; 30 seconds in 0600), so two quick messages do not buzz twice and a phone out of
+  signal, which shows nothing, is not queued one push per message. Every push also carries a Web Push **Topic** made
+  from its tag (`pushTopic`, RFC 8030): the push service keeps only the newest waiting push per chat, so a phone back
+  in signal wakes to one buzz per chat, not a backlog. A chat under a popup (a profile, the résumé, the Menu, Settings)
+  does not count as on screen, so its push shows.
 - **A muted crew chat still hears a proposed day** (owner, 2026-12-09): muting silences the conversation; a day put
   forward is a plan that waits on your answer, so it still pushes (category *Crew updates* off silences it).
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. **Narrowed 2026-12-09 (owner):**
@@ -148,7 +152,8 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `supabase/migrations/0598_push_review_fixes.sql` | `push_enqueue` (restricted, JSON-false switches), `push_muted`, `push_on_message`, `push_on_crew_message` (once per chat by pushes, mute), `push_on_climb_log` (no future dates), `push_fire_targets` |
 | `supabase/migrations/0600_push_counts_shown.sql` | `push_outbox.ack` / `shown_at`, `push_on_crew_message` (only a shown push counts), `push_on_crew_day` and `push_on_group_member` (one failing recipient is skipped) |
 | `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup`, `push` and `shown` calls |
-| `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
+| `supabase/migrations/0610_push_unshown_grace_five_minutes.sql` | `push_on_crew_message` (an unshown push holds the chat for 5 minutes) |
+| `supabase/functions/_shared/webpush.ts` | `pushTopic`, `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
 | `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit`, `askShowing` |
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |

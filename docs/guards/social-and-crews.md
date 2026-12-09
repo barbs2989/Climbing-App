@@ -50,6 +50,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and moves their last read ten minutes back, because the cases age a push by a minute and it must still fall after
     the read. With 0600 moved aside, the "never showed" case fails. The report itself (`send-push` kind `shown`,
     `public/sw.js`) is outside PGlite: `scripts/oneoff/probe-push-delivery.mjs` checks it live.
+  - **The 0610 cases (review, 2026-12-09):** an unshown push holds the chat 2 minutes on and stops after 5; a push
+    shown before the last read no longer counts. The old "every push has an ack" case was removed: the column is
+    `not null default`, so it could not fail. With 0610 moved aside, the 2-minute case fails. `check:push-crypto` checks
+    `pushTopic` (at most 32 URL-safe characters, stable per chat, distinct across chats).
   - **Clock trap:** the once-per-chat rule compares `crew_reads.last_read_at` with `push_outbox.created_at`, strictly.
     A fake future clock for messages (the first fix for a Linux-only flake) broke once the outbox decided it; the fixture
     now stamps reads with `clock_timestamp()` and waits 10 ms around each step.

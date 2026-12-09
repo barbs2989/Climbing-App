@@ -140,3 +140,12 @@ export function isYoungAndUnproven(createdAt: string | null | undefined, lastOkA
   const t = Date.parse(String(createdAt || ""));
   return Number.isFinite(t) && nowMs - t >= 0 && nowMs - t < YOUNG_DEVICE_MS;
 }
+
+// RFC 8030 5.4 TOPIC: a push service keeps only the newest WAITING message per topic for a device that is offline, so a
+// phone back in signal wakes to one buzz per chat, not a backlog (review 2026-12-09). The topic must be at most 32
+// characters of the URL-safe base64 alphabet, and our tags ("crewchat-<uuid>") are longer, so it is a hash of the tag:
+// the same tag always gives the same topic, and the tag itself never reaches the push service.
+export async function pushTopic(tag: string): Promise<string> {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(tag)));
+  return b64u(h).slice(0, 32);
+}

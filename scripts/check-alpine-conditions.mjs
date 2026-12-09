@@ -178,6 +178,10 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
     [tf("Bolted limestone, completely free of turf."), tf("Bolted line lacking turf."), tf("There is not much turf."), tf("Hardly any turf left."), tf("Mostly rock with a little frozen turf in the top groove."), tf("Thin ice and turf on the top pitch.")],
     [false, false, false, false, true, true]);
   // REAL TEXT (2026-12-09 census of the 32 crag-mixed routes that mention it): a NAME is not evidence, "turfy" is turf.
+  // REVIEW OF #4315: the name is removed WHEREVER the text repeats it; "turfed" and "turfs" are turf.
+  eq("...'Turf Wars is a steep bolted line' (the name repeated in the text) is not turf; 'the turfed corner' and 'the turfs above' ARE",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Turf Wars is a steep bolted dry-tooling line." }).turf, tf("Climb the turfed corner to the ledge."), tf("Swing into the turfs above.")],
+    [false, true, true]);
   eq("...a route NAMED 'Turf Wars' with no turf in its text is not turf; 'rocky and turfy sections' IS",
     [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Steep dry-tooling on bolts." }).turf, tf("Take the ramp, passing a few rocky and turfy sections, to the snowfield.")],
     [false, true]);
@@ -426,12 +430,23 @@ eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution",
   // EVERY CRAG MIXED LINE (owner, 2026-12-09): an M-only line, no turf, gets RAIN and a RUN OF WARM DAYS, worded for rock
   // and ice; a WI line gets the waterfall's own flags instead (no doubling); a cold, dry week says nothing.
   {
-    const rainyM = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.1, t: 30 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const rainyM = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
     const coldDry = run(forecast(() => ({ t: 20 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
     const fl = (r, key) => r.flags.find((f) => f.key === key);
     eq("an M-only crag mixed line with no turf gets 'mixed-thaw' after 3 warm days and 'mixed-rain' on rain; a WI line gets the waterfall's instead; a cold dry week gets neither",
       [has(warmMixedM, "mixed-thaw"), has(warmMixedWI, "mixed-thaw"), has(rainyM, "mixed-rain"), has(coldDry, "mixed-rain") || has(coldDry, "mixed-thaw")], [true, false, true, false]);
     eq("...worded for rock and ice, never turf", [/frozen in place/.test(A.flagText(fl(warmMixedM, "mixed-thaw") || { key: "x" })), /turf/i.test(A.flagText(fl(rainyM, "mixed-rain") || { key: "x" }))], [true, false]);
+    // REVIEW OF #4305: SHOWERS are rain; the warm run must reach TODAY; a turf route keeps only its turf line.
+    const showery = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { showers: 0.1, t: 36 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const warmThenFrozen = run(forecast((d, h) => (d >= T - 6 && d <= T - 4 ? { t: 40 } : { t: 15 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const warmTurf = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
+    eq("...SHOWERS raise mixed-rain; a warm spell that froze hard since does NOT raise mixed-thaw; a turf route gets no second thaw line",
+      [has(showery, "mixed-rain"), has(warmThenFrozen, "mixed-thaw"), has(warmTurf, "mixed-thaw")], [true, false, false]);
+    // LIVE AUDIT (2026-12-09): rain the day before, then a day frozen solid (Canmore, 17 F) is a GLAZE, not wet rock.
+    const rainThenFreeze = run(forecast((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const rf = fl(rainThenFreeze, "mixed-rain");
+    eq("...rain before a day that stays frozen says a GLAZE of ice, not wet rock; a thawed rain day still says wet rock",
+      [!!rf && /glaze of ice/.test(A.flagText(rf)) && !/wet rock/.test(A.flagText(rf)), /wet rock/.test(A.flagText(fl(rainyM, "mixed-rain") || { key: "x" }))], [true, true]);
   }
   eq("crag mixed with a WI part gets the waterfall's thaw flags; an M-only line does not",
     [warmMixedWI.flags.some((f) => /^ice-/.test(f.key)), warmMixedM.flags.some((f) => /^ice-/.test(f.key))], [true, false]);

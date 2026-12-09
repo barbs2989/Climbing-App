@@ -73,7 +73,7 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
      reach anonymous visitors, which #759 closed) and a climber opts OUT in Settings. The hook asks for discoverable=true
      and excludes me; blocked climbers are filtered here on the same both-id-spaces rule as
      search, since a block that holds in one surface and not another means nothing. */
-  const browseRes=useDiscoverableProfiles(USE_DB?DB_UID:null,24);
+  const browseRes=useDiscoverableProfiles(USE_DB&&!_lock?DB_UID:null,24)/* not under a place lock: Everyone is never drawn there, and its 24 ids fed ~9 enrichment reads for nobody (audit 4) */;
   const _browseRaw=((browseRes&&browseRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
   /* NEAR: search the real list by distance (0189), the Mountain Project shape -- an origin and a
      radius -- with the distance SHOWN coming from the same record the radius filtered on. The
@@ -292,9 +292,9 @@ const filtered=ALL_CLIMBERS.filter(c=>{
   const pickRoute=id=>pickLocal(id)||pickDbById[id]||null;
   const _seenPick={};const pickList=ids=>ids.filter(id=>{if(_seenPick[id])return false;_seenPick[id]=1;return true;}).map(pickRoute).filter(Boolean);
   const objPicks=pickList(ME.objectiveIds.slice()),recentPicks=pickList(recentIds.slice(0,10)).slice(0,5),crewPicks=pickList(crewRouteIds).slice(0,5);
-  const dbObjCounts=useObjectiveCounts(USE_DB?[...new Set(climbMatches.map(p=>p[0].id).concat(mode==="route"&&!climbQ?objPicks.concat(recentPicks,crewPicks).map(r=>r.id):[]))]:[]);
+  const dbObjCounts=useObjectiveCounts(USE_DB?[...new Set(climbMatches.map(p=>p[0].id).concat(!_lock&&mode==="route"&&!climbQ?objPicks.concat(recentPicks,crewPicks).map(r=>r.id):[]))]:[]);
   const pickClimb=r=>{setSelectedRoute(r.id);setSelClimbObj(r);setClimbBrowse(false);setOpenPlace(null);};
-  /* "✓ N reports" on a picked climb: a seed row counts its own activity; a DB row has none, so the counts come by id (the rows this picker can show, at most 100). */const _pickRepQ=useRouteReportCounts(USE_DB?[...objPicks,...recentPicks,...crewPicks,...climbMatches.slice(0,ROUTE_PICK_LIM).map(p=>p[0])].filter(r=>r&&!condRep(r)).map(r=>r.id):[]);const repN=r=>condRep(r)||((_pickRepQ.data||{})[String(r.id)]||0);
+  /* "✓ N reports" on a picked climb: a seed row counts its own activity; a DB row has none, so the counts come by id (the rows this picker can show, at most 100). */const _pickRepQ=useRouteReportCounts(USE_DB&&!_lock?[...objPicks,...recentPicks,...crewPicks,...climbMatches.slice(0,ROUTE_PICK_LIM).map(p=>p[0])].filter(r=>r&&!condRep(r)).map(r=>r.id):[]);const repN=r=>condRep(r)||((_pickRepQ.data||{})[String(r.id)]||0);
   const climbRow=(r,areaName)=><div key={r.id} {...clickable(()=>pickClimb(r))} style={{display:"flex",alignItems:"center",gap:12,padding:"8px 12px",marginBottom:6,background:C.card,border:`1px solid ${C.border}`,borderRadius:12,cursor:"pointer"}}><span style={{fontSize:17,flexShrink:0}}><DiscIcon d={catOf(r)} size={18}/></span><div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:600}}>{r.name}</div><div style={{fontSize:12,color:C.textSub}}>{[r.grade,areaName].filter(Boolean).join(" · ")}</div>{repN(r)?<div style={{fontSize:11.5,color:C.green,fontWeight:700,marginTop:1}}>{"✓ "+repN(r)+" report"+(repN(r)!==1?"s":"")}</div>:null}</div><span style={{fontSize:12,color:wantCount(r.id)>0?C.blue:C.textMuted,flexShrink:0}}>{wantCount(r.id)} want</span></div>;
   /* WHERE each climb is: area, up to two levels above it, then the state (owner 2026-11-24: many routes share a name). */const pickAreaName=r=>routePlace(r);
   const pickHead=t=><div style={{fontSize:12,fontWeight:800,color:C.label,letterSpacing:0.4,textTransform:"uppercase",margin:"14px 0 7px"}}>{t}</div>;
