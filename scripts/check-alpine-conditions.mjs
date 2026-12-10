@@ -184,6 +184,11 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
     [routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "Turf", description: "Pitch 2 climbs steep frozen turf to the anchors." }).turf,
       routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "A", description: "A bolted line lacking turf." }).turf],
     [true, false]);
+  // Review of #4357: a HYPHENATED name and a name ENDING IN PUNCTUATION are stripped where the text repeats them.
+  eq("...'Turf-Builder' and 'Turf's Up!', each repeated in its own text, are not turf",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M7", name: "Turf-Builder", description: "Turf-Builder is a bolted M7 on limestone." }).turf,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "Turf's Up!", description: "Turf's Up! is a bolted dry-tooling line." }).turf],
+    [false, false]);
   eq("...'Turf Wars is a steep bolted line' (the name repeated in the text) is not turf; 'the turfed corner' and 'the turfs above' ARE",
     [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Turf Wars is a steep bolted dry-tooling line." }).turf, tf("Climb the turfed corner to the ledge."), tf("Swing into the turfs above.")],
     [false, true, true]);
@@ -380,6 +385,9 @@ const warmScr = run(forecast(() => ({ fl: 12000 })), { kind: "scramble", terrain
 eq("a snow-free scramble gets NO refreeze or softening flag, however warm the night", [has(warmScr, "no-refreeze"), warmScr.softAt], [false, null]);
 const wet = run(forecast((d, h) => (d === T - 1 && h === 12 ? { rain: 0.3, fl: 12000 } : { fl: 12000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
 eq("rain in the last two days is a wet-rock caution", keys(wet).includes("wet-rock:caution"), true);
+// Review of #4357: SHOWERS in the 48 h before are rain too.
+const wetShowers = run(forecast((d, h) => (d === T - 1 && h === 12 ? { showers: 0.3, fl: 12000 } : { fl: 12000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
+eq("...and so are SHOWERS in the last two days", keys(wetShowers).includes("wet-rock:caution"), true);
 const snowed = run(forecast((d, h) => (d === T && h === 3 ? { snow: 2 } : {})), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
 eq("an inch or more of new snow on a scramble is flagged (it becomes a winter climb)", has(snowed, "new-snow"), true);
 
@@ -424,6 +432,15 @@ const iceRain = run(forecast((d, h) => (d === T - 1 && h === 12 ? { rain: 0.2, t
 eq("...rain on the ice is a warning", keys(iceRain).includes("ice-rain:warn"), true);
 const steady = run(forecast(() => ({ t: 20 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
 eq("...a steady cold spell raises no ice flag at all", steady.flags.length, 0);
+// Review of #4357: the waterfall's warm run must END THIS DAY (a spell that froze hard since does not warn), and the count
+// stops at a week (14 warm past days read "7 days", not "15").
+{
+  const oldSpell = run(forecast((d, h) => (d >= T - 6 && d <= T - 4 ? { t: 40 } : { t: 15 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
+  const allWarm = run(forecast(() => ({ t: 40 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
+  const wr = allWarm.flags.find((f) => f.key === "ice-warm-run");
+  eq("...a warm spell that froze hard since raises no ice-warm-run; a fortnight of warm days reads 7 in a row, not 15",
+    [has(oldSpell, "ice-warm-run"), wr && wr.v.days], [false, 7]);
+}
 const thawMixed = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
 eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution", has(thawMixed, "mixed-not-frozen"), true);
 // ROUND 6 RULES (owner, 2026-12-09): the turf line only where the route names turf; a WI part brings the waterfall's flags.
