@@ -26,8 +26,9 @@ export function renderSheet(target, seed) {
   ReactDOM.createPortal = (el) => el;  // server render: draw the sheet in place
   if (typeof globalThis.document === "undefined") globalThis.document = { body: null };
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  (seed || []).forEach(([k, v]) => qc.setQueryData(k, v));
-  return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: qc }, React.createElement(RankBreakdown, { target, onClose: () => {} })));
+  // the sheet keys its query by the opening (target.openedAt, else its own id): a fixed one the seeds are keyed by
+  (seed || []).forEach(([k, v]) => qc.setQueryData(k[0] === "rank_breakdown" ? [k[0], k[1], k[2], k[3], 1] : k, v));
+  return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: qc }, React.createElement(RankBreakdown, { target: { ...target, openedAt: 1 }, onClose: () => {} })));
 }
 import { ME } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export const me = ME;
@@ -192,7 +193,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
 {
   const L = (id, name, tier, sp) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-20", tick_type: "Redpoint", tier, disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-20", peak_key: null });
   const rowsB = [L("a1", "Backed Arete", "confirmed", 43), L("a2", "Gps Groove", "gps", 36.35), L("a3", "Photo Flake", "photo", 0), L("a4", "Solo Slab", "self", 0)];
-  let h; try { h = text(renderSheet({ userId: "u1", areaId: null, version: "", board: "points", disc: "all", name: "Ada", isMe: true, label: "Send points", total: "79", fmt: "79 pts" }, [[["rank_breakdown", "u1", null, ""], rowsB]])); }
+  let h; try { h = text(renderSheet({ userId: "u1", areaId: null, version: "", board: "points", disc: "all", name: "Ada", isMe: true, label: "Send points", total: "79", fmt: "79 pts" }, [[["rank_breakdown", "u1", null, "", null], rowsB]])); }
   catch (e) { fail("the Send points sheet threw: " + e.message.split("\n")[0]); h = ""; }
   /Backed Arete/.test(h) && /Gps Groove/.test(h) && /GPS recorded · ×1/.test(h) ? ok("the sheet lists the partner-confirmed and GPS climbs, each ×1") : fail("the backed climbs are missing from the sheet");
   /Not counted here/.test(h) && /Photo Flake/.test(h) && /Solo Slab/.test(h) && /Photo only · not counted here/.test(h) && /Self-logged · not counted here/.test(h) ? ok("unbacked sends are listed under Not counted here, with their backing named") : fail("the unbacked sends are not listed under Not counted here");
@@ -206,7 +207,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const L = (id, name, sp, extra) => ({ log_id: id, hidden: false, route_id: "r" + id, route_name: name, grade: "5.10a", area_name: "Probe Crag", date_climbed: "2026-11-2" + id.slice(-1), tick_type: "Redpoint", tier: "gps", disc: "sport", raw_disc: "rock", sent: true, recent: true, classic: false, climb_ft: 30, send_pts: sp, onsight_pts: 0, route_key: "r" + id, day_key: "2026-11-2" + id.slice(-1), peak_key: null, summary: null, ...extra });
   const SUM = (summary) => ({ log_id: null, hidden: true, route_id: null, route_name: null, grade: null, area_name: null, date_climbed: null, tick_type: null, tier: null, disc: null, raw_disc: null, sent: null, recent: null, classic: null, climb_ft: null, send_pts: null, onsight_pts: null, route_key: null, day_key: null, peak_key: null, summary });
   const rowsV = [L("v1", "Open Arete", 43), L("v2", "Open Slab", 36.35)];
-  const sheet = (board, summary, extra = {}, rows = rowsV) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: "100", fmt: "100 pts", suffix: "pts", ...extra }, [[["rank_breakdown", "u3", null, ""], rows.concat([SUM(summary)])]]));
+  const sheet = (board, summary, extra = {}, rows = rowsV) => text(renderSheet({ userId: "u3", areaId: null, version: "", board, disc: "all", name: "Mia", isMe: false, label: board, total: "100", fmt: "100 pts", suffix: "pts", ...extra }, [[["rank_breakdown", "u3", null, "", null], rows.concat([SUM(summary)])]]));
   const pts = sheet("points", { all: { points: { total: 107, vis: 79.35, priv: true } } });
   /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) && /Total\s*107 pts/.test(pts) ? ok("Send points: private line = the server's total minus what the visible lines add (107 - 79.35 = 27.65, shown 27.7), Total 107") : fail("the points sheet does not take its Total and private line from the summary");
   /Total\s*100 pts/.test(pts) ? fail("the Total came from the tap's (stale) number, not the summary") : ok("a stale number from the tap (100) is not the Total; the summary's 107 is");

@@ -176,7 +176,7 @@ npm run check:declination # the base-of-the-climb arrow turns a MAGNETIC phone c
 npm run check:summit-briefing # a peak page states only what its routes AGREE on — and does not withhold what they do
 npm run check:token-boxes  # no element shaped like a chip holds a paragraph
 npm run check:pitch-split # every pitch_detail entry is a row of ROUTE BREAKDOWN, in order (in build)
-npm run check:climber-hazards # a hazard climbers reported is announced by ONE rule on Overview, Safety and Conditions, and climber votes NEVER hide it (in build)
+npm run check:climber-hazards # every hazard climbers reported RECENTLY is announced on Overview and Safety by ONE rule; neither votes nor the route's own text hide one (in build)
 npm run check:approach-overlay # the PICKED way in drives the page, nothing from another leaks, edits hit the stored row (in build)
 npm run audit:approach-hazards # does every way in you can pick show its OWN hazard list? (MISSING / IDENTICAL, read-only)
 npm run audit:next-door    # are the climbs NEXT DOOR right? every wall's left/right vs Mountain Project's own order: ties, order, a position from another wall, a climb stored twice, a climb MP places that we leave unplaced (--refresh re-reads the DB)
