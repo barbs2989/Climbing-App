@@ -1,0 +1,13 @@
+{
+ "qc_olive": {"_expect": {"name": "Olive", "region": "Quebec"}, "blurb": "Olive is a bouldering spot near Val-David. It has five problems graded from V3 to V13.", "review": {"sources": ["https://www.mountainproject.com/area/125104839/olive", "https://www.mountainproject.com/area/109502762/francoise-boulders"]}},
+ "qc_la_fl_che_boulders": {"_expect": {"name": "La Flèche boulders", "region": "Quebec"}, "blurb": "La Flèche boulders is a bouldering spot near Val-David. It has five problems graded from V0 to V9.", "review": {"sources": ["https://www.mountainproject.com/area/124977862/la-fleche-boulders", "https://www.mountainproject.com/area/124950700/johnny-boulders"]}},
+ "qc_pierre_boulder": {"_expect": {"name": "Pierre Boulder", "region": "Quebec"}, "blurb": "Pierre Boulder is a bouldering spot near Val-David. It has five problems graded from V2 to V7.", "review": {"sources": ["https://www.mountainproject.com/area/201375829/pierre-boulder", "https://www.mountainproject.com/area/112066870/pierre-boulders"]}},
+ "qc_paul_boulder": {"_expect": {"name": "Paul boulder", "region": "Quebec"}, "blurb": "Paul boulder is a bouldering spot near Val-David. It has five problems graded from V2 to V7.", "review": {"sources": ["https://www.mountainproject.com/area/124957121/paul-boulder", "https://www.mountainproject.com/area/124956899/paul-boulders"]}},
+ "qc_marc_boulder": {"_expect": {"name": "Marc boulder", "region": "Quebec"}, "blurb": "Marc boulder is a bouldering spot near Val-David. It has five problems graded from V0 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/124957182/marc-boulder", "https://www.mountainproject.com/area/124956899/paul-boulders"]}},
+ "qc_le_secteur_des_p_tissiers": {"_expect": {"name": "Le secteur des Pâtissiers", "region": "Quebec"}, "blurb": "Le secteur des Pâtissiers is a bouldering spot near Saguenay. It has five problems graded from V1 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/121368039/le-secteur-des-patissiers", "https://www.mountainproject.com/area/121367695/le-champignon"]}},
+ "_skipped": {
+  "qc_bloc_2_le_griffoir": "own page and parent say the cliff is under FQME liability insurance (membership or day pass required)",
+  "qc_b_dynamite": "Ile Ste-Helene pages say the cliff is FQME insured and membership is required; Dynamite's own page not found"
+ },
+ "_conflicts": {}
+}
