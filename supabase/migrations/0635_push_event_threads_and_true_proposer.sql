@@ -1,4 +1,5 @@
--- 0633: two lock-screen leaks the whole-feature push review found (2026-12-10).
+-- 0635 (written as 0633; renumbered to run AFTER 0634, which redefined push_comment_readable_by without the
+-- event-thread branch and would have undone it): two lock-screen leaks the whole-feature push review found (2026-12-10).
 --
 -- 1. A PRIVATE GROUP'S EVENT THREAD reached climbers who cannot read it. 0621 made event threads ('ge_<event id>')
 --    comments readable only where the event is, but push_comment_readable_by (0624) never learned the prefix and fell
@@ -23,10 +24,9 @@ begin
   if p_target like 'gp\_%' then
     return exists (select 1 from group_posts p
                     where p.id::text = substr(p_target, 4)
-                      and (p.author = p_user
-                           or (p.moderation = 'visible'
-                               and exists (select 1 from group_members gm where gm.group_id = p.group_id
-                                            and gm.user_id = p_user and gm.status = 'active'))));
+                      and (p.moderation = 'visible' or p.author = p_user)   -- the author still reads a held post (0263)
+                      and exists (select 1 from group_members gm where gm.group_id = p.group_id
+                                   and gm.user_id = p_user and gm.status = 'active'));  -- but only a MEMBER reads the group
   end if;
   if p_target like 'tr\_%' then
     select l.user_id, l.trip_report_visibility, l.crew_id, l.moderation into v_log from climb_logs l where l.id::text = substr(p_target, 4);
@@ -68,7 +68,7 @@ begin
   loop
     if d !~ '^\d{4}-\d{2}-\d{2}$' then continue; end if;
     -- WHO PROPOSED IT is whoever is writing (auth.uid()); date_proposers is only a convention the organiser could
-    -- fill with anyone's id (0633). Without a signed-in writer (the service role), the recorded proposer, if it is a uuid.
+    -- fill with anyone's id (0635). Without a signed-in writer (the service role), the recorded proposer, if it is a uuid.
     v_actor := coalesce(auth.uid(),
                         case when (new.date_proposers ->> d) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
                              then (new.date_proposers ->> d)::uuid end,

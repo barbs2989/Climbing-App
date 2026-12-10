@@ -157,7 +157,7 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `supabase/migrations/0600_push_counts_shown.sql` | `push_outbox.ack` / `shown_at`, `push_on_crew_message` (only a shown push counts), `push_on_crew_day` and `push_on_group_member` (one failing recipient is skipped) |
 | `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup`, `push` and `shown` calls |
 | `supabase/migrations/0610_push_unshown_grace_five_minutes.sql` | `push_on_crew_message` (an unshown push holds the chat for 5 minutes) |
-| `supabase/migrations/0633_push_event_threads_and_true_proposer.sql` | `push_comment_readable_by` (event threads, `ge_`), `push_on_crew_day` (the writer is the proposer), `push_sent_lately` with `push_on_connection` / `push_on_crew_member` / `push_on_group_member` (a re-sent request pushes once a day) |
+| `supabase/migrations/0635_push_event_threads_and_true_proposer.sql` | `push_comment_readable_by` (event threads, `ge_`), `push_on_crew_day` (the writer is the proposer), `push_sent_lately` with `push_on_connection` / `push_on_crew_member` / `push_on_group_member` (a re-sent request pushes once a day) |
 | `supabase/migrations/0632_crew_read_time_from_the_server.sql` | `crew_reads_server_time` (a climber's read mark is stamped by the database) |
 | `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
@@ -191,7 +191,7 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
   chat (a photo viewer, a report sheet) still counts as on screen and hides that chat's push. It recovers: the next
   message after 5 minutes pushes.
 - Safari on an iPhone always shows the push, even over the chat it is about (see decision 7 above).
-- **Whole-feature review, 2026-12-10 (0633 and the app):** an @mention in a private group's EVENT thread reached a
+- **Whole-feature review, 2026-12-10 (0635 and the app):** an @mention in a private group's EVENT thread reached a
   climber outside the group; an organiser writing `date_proposers` directly could push a proposed day in someone
   else's name past a block; a session that ended without `signOut()` kept the old account's pushes on the device; a
   request taken back and re-sent pushed every time; the previews on screen outlived sign-out; a tap could land in the
