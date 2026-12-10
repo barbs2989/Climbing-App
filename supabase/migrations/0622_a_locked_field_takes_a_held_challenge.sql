@@ -154,7 +154,19 @@ begin
   if new.kind = 'field' and old.status = 'approved' and new.status is distinct from 'approved'
      and old.route_id is not null and old.field is not null
      and (not is_admin(auth.uid()) or _is_review_bot(auth.uid()))
-     and (exists (select 1 from route_field_confidence f
+     and (old.field in ('name', 'discipline', 'rockStyle')
+          -- ^ identity: once on file it is the owner's. Discipline is never written to its column by an
+          --   approval, so on a route with an empty column the computed lock never engaged, and a
+          --   non-owner could approve one, take it back and approve another.
+          or exists (select 1 from contributions x
+                      where x.id <> old.id and x.route_id = old.route_id and x.kind = 'field'
+                        and x.field = old.field and x.status = 'approved'
+                        and (x.challenges_lock
+                             or (x.reviewed_by is not null and is_admin(x.reviewed_by) and not _is_review_bot(x.reviewed_by))))
+          -- ^ an approval of the OWNER's stands on this field: the field is the owner's, and taking an
+          --   older approval out from under it can still move the column (when the column refused the
+          --   owner's value it holds the older one).
+          or exists (select 1 from route_field_confidence f
                    where f.route_id = old.route_id and f.field = old.field and f.level = 'high'
                      and f.reason is distinct from 'Approved by ClimbMatch')
           or exists (select 1 from route_field_evidence e join contribution_fields cf
@@ -408,6 +420,16 @@ begin
   if _is_review_bot(auth.uid())
      and (new.waypoints is distinct from old.waypoints or new.gpx is distinct from old.gpx) then
     raise exception 'the AI reviewer does not change a route''s pins or track' using errcode = '42501';
+  end if;
+  -- LOCKED PINS STAY WHERE THEY ARE for anyone signed in who is not the owner. The door this closes is
+  -- the base check-in (0547): three climbers checking in at one spot move the Base pin through
+  -- apply_route_base_consensus, which never asked whether the waypoints were locked, and by repeating it
+  -- they walked a locked pin 900 m. The write is dropped, not refused, so the check-in itself still lands.
+  -- The service key (research batches) has no auth.uid() and is not bound by this.
+  if auth.uid() is not null and not is_owner()
+     and new.waypoints is distinct from old.waypoints
+     and route_field_level(old.id, 'waypoints') = 'high' then
+    new.waypoints := old.waypoints;
   end if;
   return new;
 end $$;

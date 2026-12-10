@@ -60,11 +60,24 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
       research ledger, the computed rule), only the owner takes back.
     - *Deleting.* The DELETE policy on `contributions` reads `is_owner()` where it read `is_admin()`.
     - *Pins and track.* A trigger refuses the autopilot's account a change to `routes.waypoints` or `routes.gpx`
-      (two admin functions write them directly).
+      (two admin functions write them directly), and DROPS any signed-in non-owner's write to the waypoints of a
+      route whose waypoints are locked. That closes the base check-in (0547): three climbers checking in at one
+      spot moved a locked Base pin through `apply_route_base_consensus`, and by repeating it walked the pin
+      900 m. The check-in itself still lands; its log line may still say "moved" for a pin that stayed.
+    - *Identity, and the owner's standing approval.* A non-owner never takes back an approved name, discipline or
+      rock style, nor any approval on a field where an approval of the owner's still stands.
     - *When it was sent.* `created_at` is the database's for a climber's row; the replace rule and the daily cap
       read it.
   - **Known gap:** taking back or replacing an edit removes its row, and the 20-a-day cap counts rows that remain,
     so a climber can re-send one field more than 20 times in a day; only one row ever waits.
+  - **Open, the owner's to decide (found by the fourth review, both older than this work):**
+    - *Account deletion removes approved edits.* `supabase/functions/delete-account/index.ts` deletes every
+      `contributions` row of the account, approved ones included. For a field the page only overlays (waypoints,
+      the rappel table, pitches, the rack, road, access) the approved value then disappears from the page while
+      the lock and the ledger still point at it. Keeping approved edits without their author is a privacy
+      decision, so it was not changed here.
+    - *The autopilot's account is recognised by its sign-in email.* If the project lets an account change its own
+      email without confirmation, that account would stop being recognised. Check the Auth setting.
   - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now
     defaults to unset: an ordinary edit still strikes, a marked one does not. On the desk the tick is inverted for
     these rows (*Reckless — count it as a strike*), the row says *This corrects a locked detail*, and it is left out
@@ -82,7 +95,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     approval back restores the row and the column. The mechanics are in
     [research-ledger.md](../codebase/research-ledger.md); `scripts/oneoff/verify-0624-ledger-overturn-pglite.mjs`
     (46 checks). 0622, 0623 and 0624 go live together.
-  - `scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs` (53 checks); the autopilot's `--selftest` (35).
+  - `scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs` (57 checks); the autopilot's `--selftest` (35).
 - **A removal always waits for the owner (0351, owner note 2026-10-22: "people shouldn't be able to
   delete waypoints when editing").** An edit *removes something* when the page holds a value and the
   edit is empty, or both are lists and the edit has fewer rows, or fewer rows with a map pin

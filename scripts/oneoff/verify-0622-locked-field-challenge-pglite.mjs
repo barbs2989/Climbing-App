@@ -242,5 +242,41 @@ const next = await edit("climber", "landing", "Flat dirt with one boulder.");
 const nLanding = (await q("select count(*)::int n from public.contributions where route_id = $1 and field = 'landing' and status = 'pending' and contributor = $2", [R.id, U.climber])).rows[0].n;
 ok(!!next.r && nLanding === 1, "so the next value still replaces it", errOf(next) || ("left " + nLanding));
 
+console.log("\n14. doors beside the approve path (fourth review)");
+// (a) an approval of the owner's stands on the field: nobody takes an older one out from under it
+const su1 = await edit("other", "sun", "Morning sun until eleven.");
+await as("rev", () => q("select public.approve_field_contribution($1)", [su1.r]));
+const su2 = await edit("climber", "sun", "Sun from noon.", WHY);
+const su2a = await as("owner", () => q("select public.approve_field_contribution($1)", [su2.r]));
+const suT = await as("rev", () => q("select public.withdraw_approval($1, 'I approved the first one too quickly')", [su1.r]));
+ok(!!su1.r && !!su2.r && !su2a.e && /locked now/.test(errOf(suT)) && (await row(su1.r)).status === "approved", "a reviewer cannot take back their own older approval once the owner has approved a value on that field", errOf(su1) || errOf(su2) || errOf(su2a) || errOf(suT) || "taken back");
+// (b) discipline on a route whose column is empty: approve, then try to take it back
+await db.exec("set session_replication_role = replica");
+await q("update public.routes set discipline = null where id = $1", [R.id]);
+await q("delete from public.contributions where route_id = $1 and field in ('discipline','rockStyle')", [R.id]);
+await q("delete from public.route_field_confidence where route_id = $1 and field in ('discipline','rockStyle')", [R.id]);
+await db.exec("set session_replication_role = origin");
+const d1 = await edit("other", "discipline", "sport");
+const d1a = d1.r ? await as("rev", () => q("select public.approve_field_contribution($1)", [d1.r])) : d1;
+const d1t = await as("rev", () => q("select public.withdraw_approval($1, 'This should have been filed as trad')", [d1.r]));
+ok(!!d1.r && !d1a.e && /locked now/.test(errOf(d1t)) && (await row(d1.r)).status === "approved", "a discipline a reviewer approved onto an empty one cannot be taken back by a reviewer (so it cannot be swapped)", errOf(d1) || errOf(d1a) || errOf(d1t) || "taken back");
+// (c) locked pins do not move for a signed-in non-owner, whatever function does the write
+await db.exec("set session_replication_role = replica");
+await q("update public.routes set waypoints = '[{\"name\":\"Base of the climb\",\"type\":\"Base\",\"lat\":48,\"lng\":-121}]'::jsonb where id = $1", [R.id]);
+await db.exec("set session_replication_role = origin");
+await q("insert into public.route_field_confidence (route_id, field, level, reason) values ($1, 'waypoints', 'high', 'Checked on the ground') on conflict (route_id, field) do update set level = 'high', reason = excluded.reason", [R.id]);
+const pinsOf = async () => JSON.stringify((await q("select waypoints from public.routes where id = $1", [R.id])).rows[0].waypoints);
+const pins0 = await pinsOf();
+await db.exec("begin");
+await q("select set_config('request.jwt.claim.sub', $1, true)", [U.climber]);
+await q("update public.routes set waypoints = '[{\"name\":\"Base of the climb\",\"type\":\"Base\",\"lat\":48.0013,\"lng\":-121}]'::jsonb where id = $1", [R.id]);
+await db.exec("commit");
+ok((await pinsOf()) === pins0, "a climber-driven write to a LOCKED route's pins is dropped (the base check-in's consensus used to move them)", await pinsOf());
+await db.exec("begin");
+await q("select set_config('request.jwt.claim.sub', $1, true)", [U.owner]);
+await q("update public.routes set waypoints = '[{\"name\":\"Base of the climb\",\"type\":\"Base\",\"lat\":48.0002,\"lng\":-121}]'::jsonb where id = $1", [R.id]);
+await db.exec("commit");
+ok((await pinsOf()) !== pins0, "the owner's write still lands");
+
 console.log(fails ? `\nverify-0622: ${fails} FAILED` : "\nverify-0622: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
 process.exit(fails ? 1 : 0);
