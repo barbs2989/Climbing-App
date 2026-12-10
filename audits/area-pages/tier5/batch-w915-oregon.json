@@ -1,0 +1,24 @@
+{
+ "or_babylon_wall": {
+  "_expect": {"name": "Babylon Wall", "region": "Oregon"},
+  "blurb": "Babylon Wall is a crag near Terrebonne. It has eight roped routes graded from 5.12 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/115962837/babylon-wall", "https://www.mountainproject.com/area/114585392/trenchtown-gulley"]}
+ },
+ "or_3_bland_area": {
+  "_expect": {"name": "Bland Area", "region": "Oregon"},
+  "blurb": "Bland Area is a basalt bouldering spot near Redmond. It has eight problems graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127220946/bland-area", "https://www.mountainproject.com/area/121655665/downstream-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "or_2_golf_boulder": {
+  "_expect": {"name": "Golf Boulder", "region": "Oregon"},
+  "blurb": "Golf Boulder is a north-facing basalt bouldering spot near Redmond. It has eight problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127220921/golf-boulder", "https://www.mountainproject.com/area/121655665/downstream-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "_skipped": {
+  "or_quirky_combat_wall": "page list includes a placeholder 'Unknown' route; count and range would rest on it",
+  "or_b_cedar": "under Stump Boulders at Carver, private property with club membership required",
+  "or_a_stump_boulder": "Carver private property, membership required (page access box)",
+  "or_the_brain_boulder": "page list includes V-easy placeholder problems",
+  "or_7_spotted_owl_wall": "parent Terra Nova page says access follows evolving guidelines for specific cliff bands plus a raptor monitoring program; Shady Cove about 18 km away, place unsure"
+ }
+}
