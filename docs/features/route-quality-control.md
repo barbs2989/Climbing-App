@@ -70,12 +70,16 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
       read it.
   - **Known gap:** taking back or replacing an edit removes its row, and the 20-a-day cap counts rows that remain,
     so a climber can re-send one field more than 20 times in a day; only one row ever waits.
-  - **Open, the owner's to decide (found by the fourth review, both older than this work):**
-    - *Account deletion removes approved edits.* `supabase/functions/delete-account/index.ts` deletes every
-      `contributions` row of the account, approved ones included. For a field the page only overlays (waypoints,
-      the rappel table, pitches, the rack, road, access) the approved value then disappears from the page while
-      the lock and the ledger still point at it. Keeping approved edits without their author is a privacy
-      decision, so it was not changed here.
+  - **An approved edit outlives its author's account (owner, 2026-12-10).** `supabase/functions/delete-account/index.ts`
+    used to delete every `contributions` row of the account, approved ones included, so for a field the page only
+    overlays (waypoints, the rappel table, pitches, the rack, road, access) the approved value vanished from the
+    page while the lock and the ledger still pointed at it. It now keeps approved `field` rows with `contributor`
+    and `reason` set to null and deletes the rest (waiting and turned-down edits, photos, pairings, sun votes,
+    proposals). The *Delete your account* page had said so since 2026-11-26 ("stays in the catalog without your
+    name"); the Privacy Policy, the two confirmation texts and the data sheet now say it too, and `POLICY_VERSION`
+    is `2026-12-10`. `verify-0624` section 15 runs the function's two statements. **The function is an edge
+    function: it changes in production only when it is deployed** (`supabase functions deploy delete-account`).
+  - **Open, the owner's to check (found by the fourth review, older than this work):**
     - *The autopilot's account is recognised by its sign-in email.* If the project lets an account change its own
       email without confirmation, that account would stop being recognised. Check the Auth setting.
   - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now

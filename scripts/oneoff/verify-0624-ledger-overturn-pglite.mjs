@@ -246,5 +246,23 @@ else {
   ok((await col("sun")) === "Morning sun" && l.value === "Morning sun" && l.level === "locked" && l.history.length === 0, "taking that back too locks it again as it was", JSON.stringify(l));
 }
 
+console.log("\n15. the author of an approved edit deletes their account (the delete-account function's two statements)");
+const page = async (f) => (await q("select public.route_field_page_value($1, $2) v", [R.id, f])).rows[0].v;
+const dw = await must(await edit("climber", "waypoints", [{ name: "Trailhead", lat: 48.013, lng: -121.022 }, { name: "Base", lat: 48.021, lng: -121.031 }], WHY), "send");
+await must(await approve(dw), "approve");
+const dp = await must(await edit("climber", "ropeNote", "A 60 m rope is enough."), "send");
+const pageBefore = JSON.stringify(await page("waypoints"));
+// exactly what supabase/functions/delete-account/index.ts runs with the service key
+await q("update public.contributions set contributor = null, reason = null where contributor = $1 and kind = 'field' and status = 'approved'", [U.climber]);
+await q("delete from public.contributions where contributor = $1", [U.climber]);
+const kept = (await q("select contributor, reason, status from public.contributions where id = $1", [dw])).rows[0];
+ok(JSON.stringify(await page("waypoints")) === pageBefore, "the approved pins are still on the page");
+ok(!!kept && kept.status === "approved" && kept.contributor === null && kept.reason === null, "the approved edit stays, with no author and no 'why'", JSON.stringify(kept));
+ok((await q("select count(*)::int n from public.contributions where id = $1", [dp])).rows[0].n === 0, "their waiting edit is deleted");
+ok((await q("select count(*)::int n from public.contributions where contributor = $1", [U.climber])).rows[0].n === 0, "nothing in the table names them any more");
+const dt = await takeBack(dw);
+lw = await L("waypoints");
+ok(!dt.e && lw.level === "locked" && lw.history.length === 0 && JSON.stringify(await page("waypoints")) !== pageBefore, "the owner can still take that approval back, and the ledger returns to its record", errOf(dt) || JSON.stringify(lw));
+
 console.log(fails ? `\nverify-0624: ${fails} FAILED` : "\nverify-0624: ok — an approval overturns the ledger and the column; taking it back restores both");
 process.exit(fails ? 1 : 0);
