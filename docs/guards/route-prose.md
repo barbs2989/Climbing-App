@@ -4,8 +4,8 @@ What enrichment wrote and where it landed: approach scope, the climbing_route sw
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
-- **`audit:optimal-season`** asks whether a route page says ONE thing about when to go: the header
-  strap (`routeSeasonShort`), the SEASON section's *Optimal window* and its 12-month calendar.
+- **`audit:optimal-season`** asks whether a route page says ONE thing about when to go: the short
+  season (`routeSeasonShort`; a header tile until 2026-12-09, now only SEASON on Conditions), the SEASON section's *Optimal window* and its 12-month calendar.
   Report-only; it cannot say which side is right. First run (owner note "Audit optimal season",
   2026-11-18): 9 headers contradicted both window and calendar, every one a snow/ice line with a
   summer header or the reverse; 4 windows read as research notes. Two headers (Park Glacier
@@ -1376,6 +1376,18 @@ the correction knows the screen is wrong, and they have no way to report it.
     for a full pass that also catches rows refused on a failed read).
     A few rewrites also dropped a sentence that credited a source by name. The rule is
     [no-sources](../codebase/enrichment-prose.md).
+  - **Writes finished 2026-12-02 (#4123, #4143).** All 24 batches landed. `rewrite-copied-prose.mjs`
+    now splices a DRIFTED row when each copied clause is still in it exactly once (a month of other
+    passes had edited many of them), and reports GONE when none is. 37 items whose string had MOVED
+    (re-ordered waypoints, renumbered rappels, day-by-day trip plans, routes merged into others) went
+    through `apply-moved.mjs`, which finds the clause anywhere in the column (`--move=src=dst` for a
+    merged route): 20 spliced, 31 gone, 0 left. `name_search` is not prose: the database recomputes it.
+  - **Round 2, 2026-12-02: the whole catalog's research.** The research under `audits/` had grown to
+    cite 26,281 pages for 12,350 route ids (5,102 live). 804 routes had 1,396 matching strings; after
+    the name/number rule and dropping `name`/`name_search`, 150 distinct strings (165 placements) were
+    prose. Reworded and validated in `audits/copied-prose-r2/` (the same scripts, `CP_DIR=` selects the
+    round), written live, and a re-run of `--live --ids` over the 52 touched routes found 0 prose runs.
+    20 routes had no readable cited page and stay unchecked.
   - **Selftest:** `--selftest` needs no network: the Dark Shadows sentence as applied is flagged,
     the same facts reworded are not, a short shared phrase is not, and `review`/`area`/labels are
     never walked.

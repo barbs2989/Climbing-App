@@ -137,7 +137,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
   const g=guide&&guide.fix&&target?baseGuide(guide.fix,target,_baseDist):null;
   const rel=g&&!g.arrived&&compass&&Number.isFinite(compass.heading)?relativeBearing(bearingDeg((guide as Guide).fix,target),compass.heading):null;
   const locNote=String(route.location||"").trim();
-  return <div style={{background:C.card,borderRadius:12,padding:"12px 14px",border:`1px solid ${C.border}`,marginTop:ROUTE_GAP,marginBottom:12}}>
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:ROUTE_GAP,marginBottom:12}}>
     <CardHead style={{marginBottom:8}}>BASE OF THE CLIMB</CardHead>
     {q.isError?<div style={{fontSize:12.5,color:C.textSub,marginBottom:8}}>Couldn’t load check-ins at the base — try again in a moment.</div>
     :top?<div style={{marginBottom:9}}>
@@ -158,7 +158,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
         {/* Outside the live region: the arrow's words change with every turn of the phone, and announcing each would drown out the distance. */}
         {g&&!g.arrived?(!compass?<button onClick={startCompass} style={{...BTN,width:"100%",marginTop:8,background:"transparent",color:C.blue,border:`1px solid ${C.blueDim}`}}>Point the way with your compass</button>
           :compass.err?<div style={{fontSize:12,color:C.amber,lineHeight:1.45,marginTop:6}}>{compass.err}</div>
-          :rel!=null?<div style={{display:"flex",alignItems:"center",gap:10,marginTop:8}}>
+          :rel!=null?<div style={{display:"flex",alignItems:"center",gap:12,marginTop:8}}>
             <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" style={{flexShrink:0}}><circle cx="22" cy="22" r="20" fill="none" stroke={C.border} strokeWidth="2"/><path d="M22 5 L31 31 L22 25 L13 31 Z" fill={C.blue} transform={"rotate("+rel.toFixed(1)+" 22 22)"}/></svg>
             <div style={{minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:C.text}}>{turnWord(rel)}</div>
               <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:2}}>{"Hold your phone flat in front of you. Metal gear and the rock itself can pull a compass off"+(Number.isFinite(compass.acc)&&(compass.acc as number)>25?" — it is unsure right now (±"+Math.round(compass.acc as number)+"°); move the phone in a figure eight to recalibrate":"")+"."}</div></div>

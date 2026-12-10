@@ -102,7 +102,7 @@ export function SaveMapOffline({ routeId, notify, lead, extra }) {
   if (info === undefined) return lead || extra ? <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 8 }}>{lead || null}{extra || null}</div> : null;
   const note = info ? mapNote(info) : "";
   // Beside Draw approach in the 300px desktop rail, both buttons have to fit one row.
-  const saveBtn = extra ? { ...btn, padding: "7px 6px", fontSize: 12, whiteSpace: "nowrap", flex: "1 1 auto" } : btn;
+  const saveBtn = extra ? { ...btn, padding: "7px 8px", fontSize: 12, whiteSpace: "nowrap", flex: "1 1 auto" } : btn;
   return <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
     {lead || null}
     {busy ? <span role="status" style={{ fontSize: 12.5, color: C.textSub, fontWeight: 600 }}>{"Saving… " + (prog && prog.total ? Math.round(100 * prog.done / prog.total) + "%" : "")}</span>
@@ -154,7 +154,7 @@ export function SavedRouteMaps({ onOpen, notify, card }) {
       const note = mapNote(m), busy = busyId === m.id, pics = mediaNote(m);
       const where = r ? [r.grade, r.areas && r.areas.name].filter(Boolean).join(" · ") : "";
       return <SwipeRow key={m.id} radius={12} action="remove" hover onDelete={function () { remove(m.id); }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 12px", background: C.card, border: "1px solid " + C.border, borderRadius: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 12px", background: C.card, border: "1px solid " + C.border, borderRadius: 12 }}>
           <button onClick={function () { if (r && onOpen) onOpen(dbRouteToCamel(r)); }} disabled={!r} style={{ flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", padding: 0, cursor: r ? "pointer" : "default", color: C.text }}>
             <div style={{ fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{name}</div>
             {where ? <div style={{ fontSize: 11.5, color: C.textSub, overflowWrap: "anywhere" }}>{where}</div> : null}

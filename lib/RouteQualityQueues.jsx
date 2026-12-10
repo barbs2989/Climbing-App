@@ -18,7 +18,7 @@ const NO_ROWS = [];
 const when = (iso) => { if (!iso) return ""; try { return new Date(iso).toLocaleDateString(DLOCALE, { month: "short", day: "numeric" }); } catch (_e) { return String(iso).slice(0, 10); } };
 
 const btn = (kind, busy) => ({
-  padding: "8px 10px", borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", flex: 1,
+  padding: "8px 12px", borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", flex: 1,
   background: busy ? C.surface : kind === "ok" ? C.actionSolid : kind === "bad" ? C.redBg : C.surface,
   color: busy ? C.textMuted : kind === "ok" ? C.onSolid : kind === "bad" ? C.red : C.textSub,
   border: kind === "ok" && !busy ? "none" : "1px solid " + (kind === "bad" ? C.red : C.border),
@@ -59,7 +59,7 @@ export function ContributorStandingQueue() {
           <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{[r.strikes + " strike" + (r.strikes === 1 ? "" : "s"), r.last_strike_at ? "last " + when(r.last_strike_at) : null, r.until ? "until " + when(r.until) : null].filter(Boolean).join(" · ")}</div>
           {r.reason ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 5, lineHeight: 1.5 }}>{"Last reason: " + r.reason}</div> : null}
           <textarea aria-label="Reason the climber will be shown" value={reason[r.user_id] || ""} onChange={(e) => setReason((x) => ({ ...x, [r.user_id]: e.target.value }))} rows={1} placeholder="Reason the climber will be shown (needed for warn, restrict and ban)" style={{ ...fld, marginTop: 8 }} />
-          <div style={{ display: "flex", gap: 6, marginTop: 7, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 8, marginTop: 7, flexWrap: "wrap" }}>
             <button disabled={isBusy} style={btn("ok", isBusy)} onClick={() => act(r.user_id, "ok", null)}>{isBusy ? "Working…" : "Reset strikes"}</button>
             <button disabled={isBusy} style={btn("plain", isBusy)} onClick={() => act(r.user_id, "warned", null)}>Warn</button>
             <button disabled={isBusy} style={btn("bad", isBusy)} onClick={() => act(r.user_id, "restricted", 90)}>Restrict 90 days</button>

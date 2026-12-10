@@ -36,20 +36,56 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIG = path.join(ROOT, "supabase", "migrations");
 const dead = (m) => { console.log("  FAIL  " + m); console.log("\ncheck:rank-breakdown proved nothing."); process.exit(1); };
 
+// SQL with its /* block comments */ replaced by spaces (newlines kept, so every index still points at the same
+// place). A small scanner rather than a regex: a `/*` inside a 'string' or after `--` opens nothing, and Postgres
+// block comments NEST, so `/* a /* b */ c */` is one comment.
+function blankBlockComments(sql) {
+  const out = sql.split("");
+  let i = 0, depth = 0;
+  while (i < sql.length) {
+    const two = sql.slice(i, i + 2);
+    if (depth > 0) {
+      if (two === "/*") { depth++; out[i] = out[i + 1] = " "; i += 2; continue; }
+      if (two === "*/") { depth--; out[i] = out[i + 1] = " "; i += 2; continue; }
+      if (sql[i] !== "\n") out[i] = " ";
+      i++; continue;
+    }
+    if (two === "/*") { depth = 1; out[i] = out[i + 1] = " "; i += 2; continue; }
+    if (two === "--") { const nl = sql.indexOf("\n", i); i = nl < 0 ? sql.length : nl; continue; }
+    if (sql[i] === "'") { i++; while (i < sql.length) { if (sql[i] === "'" && sql[i + 1] === "'") { i += 2; continue; } if (sql[i] === "'") { i++; break; } i++; } continue; }
+    i++;
+  }
+  return out.join("");
+}
+
 // The last body of public.<name>(...) across the migrations, in number order.
 function latestBody(name) {
   const files = fs.readdirSync(MIG).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
   let hit = null;
-  const re = new RegExp(`create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\s*\\(`, "gi");
+  // `create function` too: a migration that changes the result type drops the function and makes it again (0597),
+  // and a pattern for `create or replace` alone would silently keep checking the definition before it.
+  const re = new RegExp(`create\\s+(?:or\\s+replace\\s+)?function\\s+(?:public\\.)?${name}\\s*\\(`, "gi");
   for (const f of files) {
-    const src = fs.readFileSync(path.join(MIG, f), "utf8");
+    // block comments blanked (same length, so indices hold): a `create function` quoted in /* ... */ is history, not a definition
+    const src = blankBlockComments(fs.readFileSync(path.join(MIG, f), "utf8"));
     let m;
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
-      const open = src.indexOf("$function$", m.index);
-      const close = open < 0 ? -1 : src.indexOf("$function$", open + 10);
-      if (close < 0) dead(`${f}: public.${name} has no $function$ … $function$ body`);
-      hit = { file: f, body: src.slice(open + 10, close) };
+      // A match inside a `--` comment line is prose about the function, not a definition of it.
+      const lineStart = src.lastIndexOf("\n", m.index) + 1;
+      if (/^\s*--/.test(src.slice(lineStart, m.index))) continue;
+      // The body's OWN dollar-quote ($$ in older migrations, $function$ in later ones), read from its AS clause, so
+      // an old $$ definition never borrows the next function's $function$ body -- and that AS must come before the
+      // next `create`, or the body found belongs to another statement.
+      const as = /\bas\s+(\$[a-z_]*\$)/gi;
+      as.lastIndex = m.index;
+      const q = as.exec(src);
+      const nextCreate = src.slice(m.index + m[0].length).search(/\bcreate\s/i);
+      if (q && nextCreate >= 0 && q.index > m.index + m[0].length + nextCreate) dead(`${f}: public.${name}'s body is not dollar-quoted (the next AS belongs to another statement)`);
+      const open = q ? q.index + q[0].length : -1;
+      const close = open < 0 ? -1 : src.indexOf(q[1], open);
+      if (close < 0) dead(`${f}: public.${name} has no dollar-quoted body`);
+      hit = { file: f, body: src.slice(open, close) };
     }
   }
   if (!hit) dead(`no migration defines public.${name}`);
@@ -143,6 +179,8 @@ function check({ lb, rb, ui, boards }) {
     if (same(sqlDiscs, boards.discs)) ok(`Climbing types agree (${sqlDiscs.length})`);
     else fail(`Climbing types: leaderboard() ranks [${sqlDiscs}] but the tab offers [${boards.discs}]`);
     // Boards ranked only on the server, each with why that is harmless; any other difference fails.
+    // (Empty again since 0650: the Vouched board, retired on screen on 2026-12-09, was the one entry here until
+    // leaderboard() dropped it too.)
     const SERVER_ONLY = {};
     const missing = boards.ids.filter((x) => !sqlBoards.includes(x));
     const extra = sqlBoards.filter((x) => !boards.ids.includes(x) && !SERVER_ONLY[x]);
@@ -173,6 +211,14 @@ const input = { lb: lbDef.body, rb: rbDef.body, ui: uiSrc, boards };
 
 if (process.argv.includes("--selftest")) {
   { const log = console.log; console.log = () => {}; const b0 = check(input); console.log = log; if (b0) dead(`selftest: the tree itself fails ${b0} rule(s); fix that first`); }
+  // The comment scanner: nested block comments go, a /* inside a string or after -- opens nothing, length is kept.
+  {
+    const sql = "a /* x /* y */ z */ b\n'it''s /* not' c -- /* nor\nd create function e";
+    const out = blankBlockComments(sql);
+    const pass = out.length === sql.length && !/[xyz]/.test(out) && /\bb\b/.test(out) && /'it''s \/\* not' c/.test(out) && /-- \/\* nor\nd create function e/.test(out);
+    console.log(pass ? "  ok    selftest: block comments blanked (nested), strings and -- comments left alone" : "  FAIL  selftest: blankBlockComments mangled the SQL: " + JSON.stringify(out));
+    if (!pass) process.exit(1);
+  }
   // Each mutation breaks one rule on one side; the guard must fail on every one.
   const muts = [
     ["Send points constant changed in leaderboard() only", { lb: input.lb.replace(/g_style \* (\w+\.)?g_style \* 0\.35/g, (s) => s.replace("0.35", "0.4")) }],

@@ -70,7 +70,7 @@ const bare = (discipline, grade) => ({
 // that they fell into the alpine layout and a bare one printed "Season TBD" under its name.
 const CRAG = ["trad", "sport", "toprope", "aid", "bouldering"];
 const ALPINE = ["alpine", "mountaineering", "ice", "mixed"];
-const TABS = ["overview", "forecast", "conditions", "photos", "partners", "planner", "safety"];
+const TABS = ["overview", "forecast", "photos", "partners", "planner", "safety"];
 const GREEN_BG = "#0f2419"; // C.greenBg — the "you're fine" affirmation
 
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, " ")
@@ -173,8 +173,10 @@ for (const d of [...CRAG, "alpine"]) {
   const ADVICE = "What matters most for this discipline";
   const cragBase = { ...bare("trad", "5.8"), pitches: 3 };
   const bl = lines(render(cragBase, "overview"));
-  if (bl.includes("Plan")) fail("bare crag route: offered a Plan tab with no content to put in it");
-  else ok("bare crag route: no Plan tab");
+  /* Since 2026-12-02 (owner: every discipline gets Plan, "how do I do it?") a crag route HAS a Plan tab, bare or not:
+     its sections are drawn empty or not (owner, 2026-11-25), as they were on the crag Overview. */
+  if (!bl.includes("Plan")) fail("bare crag route: no Plan tab - its way in and climb sections have nowhere to render");
+  else ok("bare crag route: Plan tab offered");
   if (!bl.includes("Safety")) fail("bare crag route: no Safety tab — the forecasts and the fire panel have nowhere to render");
   else ok("bare crag route: Safety tab offered anyway");
   // The generic discipline advice was removed; it must be on neither tab.
@@ -185,16 +187,18 @@ for (const d of [...CRAG, "alpine"]) {
   const rich = { ...cragBase, id: "probe_rich", approach: "Walk up the gully.", descent: "Walk off west.",
     hazards: ["Loose rock in the gully"], objHaz: ["Rockfall"], watchOut: ["Steepens near the top"] };
   const rl = lines(render(rich, "overview"));
-  /* 2026-10-07: a crag route has NO Plan tab, enriched or not — its plan content renders on
-     Overview (planBody). So the enriched crag must offer no Plan tab, and show approach/descent
-     on Overview instead. */
-  if (rl.includes("Plan")) fail("enriched crag route: offered a Plan tab — a crag's plan content belongs on Overview");
-  else ok("enriched crag route: no Plan tab (plan content is on Overview)");
+  /* 2026-10-07 to 2026-12-02 a crag route had NO Plan tab and its plan content rendered on Overview; since
+     2026-12-02 (owner) it is on the crag's own Plan tab, and NOT left behind on Overview. */
+  if (!rl.includes("Plan")) fail("enriched crag route: no Plan tab for its approach and descent");
+  else ok("enriched crag route: Plan tab offered");
   if (!rl.includes("Safety")) fail("enriched crag route: hazards on file but no Safety tab");
   else ok("enriched crag route: Safety tab offered");
-  const rp = text(render(rich, "overview"));
-  if (!rp.includes("Walk up the gully") || !rp.includes("Walk off west")) fail("enriched crag route: Overview does not render its approach/descent");
-  else ok("enriched crag route: approach and descent render on Overview");
+  const rp = text(render(rich, "planner"));
+  if (!rp.includes("Walk up the gully") || !rp.includes("Walk off west")) fail("enriched crag route: Plan does not render its approach/descent");
+  else ok("enriched crag route: approach and descent render on Plan");
+  const ro = text(render(rich, "overview"));
+  if (ro.includes("Walk up the gully") || ro.includes("Walk off west")) fail("enriched crag route: approach/descent are left on Overview as well as Plan");
+  else ok("enriched crag route: approach and descent are not repeated on Overview");
   const rs = text(render(rich, "safety"));
   if (!rs.includes("Loose rock in the gully") || !rs.includes("Steepens near the top")) fail("enriched crag route: Safety tab drops its own hazards/watch-outs");
   else ok("enriched crag route: its own hazards and watch-outs render on Safety");
@@ -228,8 +232,8 @@ for (const d of [...CRAG, "alpine"]) {
   else ok("nearby fire: renders on the Safety tab");
   if (hits(located("alpine"), "overview")) fail("nearby fire: still on Overview for a route that has a Safety tab");
   else ok("nearby fire: not left behind on Overview");
-  if (hits(located("alpine"), "conditions")) fail("nearby fire: duplicated onto the Reports tab");
-  else ok("nearby fire: not on Reports");
+  if (hits(located("alpine"), "forecast")) fail("nearby fire: duplicated onto the Conditions tab");
+  else ok("nearby fire: not on Conditions");
   // The bare crag route is the case the whole design turns on — it is 99.5% of the catalog, and
   // it is the one that had nowhere to put a wildfire while the Safety tab was gated on content.
   for (const d of CRAG) {
@@ -277,12 +281,12 @@ for (const d of [...CRAG, "alpine"]) {
   const items = [{ item: "quickdraws", qty: 12 }, { item: "cams", sizes: "#0.5-#3", qty: 1 }];
   for (const d of ["sport", "trad", "bouldering"]) {
     const base = d === "sport" ? sportBase : bare(d, d === "bouldering" ? "V4" : "5.9");
-    const withItems = text(render({ ...base, rackItems: d === "bouldering" ? null : items, pads: d === "bouldering" ? 3 : undefined }, "overview"));
+    const withItems = text(render({ ...base, rackItems: d === "bouldering" ? null : items, pads: d === "bouldering" ? 3 : undefined }, "planner")); // the RACK card is on the crag Plan tab since 2026-12-02
     if (!/RACK/.test(withItems)) fail(`ANCHOR LOST: a ${d} route with a stated rack no longer renders the RACK card — this guard checked nothing`);
     else if (d !== "bouldering" && !(withItems.includes("quickdraws") && withItems.includes("\u00d712"))) fail(`rack: a ${d} route's rack items lose their quantity`);
     else if (d === "bouldering" && !(withItems.includes("crash pads") && withItems.includes("\u00d73"))) fail("rack: a boulder route's pads do not reach the RACK card");
     else ok(`rack: a ${d} route's own rack reaches the screen with its quantities`);
-    const none = text(render(base, "overview"));
+    const none = text(render(base, "planner"));
     if (/What to bring|ROPEWORK|GEAR & ESSENTIALS|Standard rack for this discipline/.test(none))
       fail(`rack: a ${d} route with no rack of its own still prints a stock gear section — the stock kit is not shown for crag routes`);
     else if (!/No rack listed yet|No quickdraw count yet|No pad count yet/.test(none))
@@ -290,10 +294,39 @@ for (const d of [...CRAG, "alpine"]) {
     else ok(`rack: a ${d} route with no rack of its own shows an add-the-rack placeholder and no stock kit`);
     /* Owner note 2026-10-21, "add back the beta section": an empty crag BETA returned null and
        left no place for beta at all. It is an EmptySection now; a route WITH beta prints it. */
-    if (!/BETA/.test(none) || !none.includes("No beta yet")) fail(`beta: a ${d} route with no beta shows no BETA section to add it`);
+    const noneOv = text(render(base, "overview")); // BETA stays on Overview
+    if (!/BETA/.test(noneOv) || !noneOv.includes("No beta yet")) fail(`beta: a ${d} route with no beta shows no BETA section to add it`);
     else if (!text(render({ ...base, beta: ["Stem the corner to the rest."] }, "overview")).includes("Stem the corner to the rest.")) fail(`beta: a ${d} route's own beta no longer reaches the BETA section`);
     else ok(`beta: a ${d} route shows its BETA section, empty or not`);
   }
+}
+
+/* ── A SPORT OR TRAD ROUTE ON A PEAK shows its RACK and nothing else ───────────────────────────
+   Owner's note, 2026-12-02: "For sport and trad routes, remove gear and essentials section. Just keep
+   rack. Also rack is generic for every route." At a crag that already held (the block above). But
+   catOf() reads a trad line that climbs a PEAK as alpine, so its Plan tab mounted the alpine GEAR
+   group: the stock alpine rack on every such route, the GEAR & ESSENTIALS packing list, and a
+   "No gear or rack listed" note in a section of its own, apart from the card it was about.
+   Asserted both ways: the trad route loses the stock rack and the packing list and keeps a prompt
+   INSIDE the rack card; what its own record names still prints; and a true alpine route keeps the
+   GEAR group (so the trad assertions are not passing on a page that renders no gear at all). */
+{
+  const peak = { ...bare("trad", "5.9")._dbArea, areaType: "peak" };
+  const tradPeak = { ...bare("trad", "5.9"), id: "probe_trad_peak", _dbArea: peak };
+  const none = text(render(tradPeak, "planner"));
+  const alp = text(render({ ...bare("alpine", "5.8"), mountainId: "probe_peak" }, "planner"));
+  if (!/GEAR & ESSENTIALS/.test(alp) || !/Standard rack for this discipline/.test(alp)) fail("ANCHOR LOST: an alpine route's Plan tab no longer renders the GEAR group with its stock rack — the trad-on-a-peak assertions checked nothing");
+  else if (!/No rack recorded for this route/.test(alp)) fail("rack: an alpine route showing the stock rack no longer says, in the RACK card, that it is not this route's own");
+  else if (/No gear or rack listed/.test(alp) || /No gear or rack listed/.test(none)) fail("rack: the missing-rack note is back as a section of its own, apart from the RACK card");
+  else if (!/RACK/.test(none)) fail("rack: a trad route on a peak renders no RACK card on its Plan tab");
+  else if (/GEAR & ESSENTIALS|Standard rack for this discipline|Light rack|No ropework notes yet/.test(none)) fail("rack: a trad route on a peak still prints the stock alpine rack, the packing list or an empty ropework prompt");
+  else if (!/No rack listed yet/.test(none) || !/Add the rack/.test(none)) fail("rack: a trad route on a peak with no rack shows no add-the-rack prompt in its RACK card");
+  else ok("rack: a trad route on a peak shows RACK alone, with the add-the-rack prompt inside the card and no stock kit");
+  const own = text(render({ ...tradPeak, detailedRack: "Doubles from #0.4 to #3. Ice axe for the approach gully.", whatToBring: ["ZZOWNESSENTIALZZ approach shoes"] }, "planner"));
+  if (!own.includes("Doubles from #0.4 to #3")) fail("rack: a trad route on a peak loses its own stated rack");
+  else if (/No rack listed yet|No rack recorded for this route/.test(own)) fail("rack: a trad route on a peak with a rack of its own is still told it has none");
+  else if (!own.includes("ZZOWNESSENTIALZZ") || !/Ice axe for the approach gully/.test(own)) fail("rack: what a trad route's own record names beyond the rack reaches no screen once GEAR & ESSENTIALS is gone");
+  else ok("rack: a trad route on a peak prints its own rack, and what its record names beyond the rack, with no stock list");
 }
 
 /* ── GEAR BETA reaches the rack card on every roped discipline ─────────────────────────────────
@@ -309,7 +342,7 @@ for (const d of [...CRAG, "alpine"]) {
 {
   const GB = "ZZGEARBETAZZ doubles in the hand sizes";
   const act = [{ user: "Probe Climber", date: "2026-06-01", gearBeta: GB }];
-  for (const [d, tab] of [["trad", "overview"], ["sport", "overview"], ["toprope", "overview"], ["aid", "overview"], ["alpine", "planner"]]) {
+  for (const [d, tab] of [["trad", "planner"], ["sport", "planner"], ["toprope", "planner"], ["aid", "planner"], ["alpine", "planner"]]) {
     const t = text(render({ ...bare(d, "5.9"), activity: act }, tab));
     const n = t.split("ZZGEARBETAZZ").length - 1;
     if (!/RACK/.test(t)) fail(`ANCHOR LOST: a bare ${d} route renders no RACK card on ${tab} — this check read nothing`);
@@ -334,9 +367,9 @@ for (const d of [...CRAG, "alpine"]) {
   const FACT_LABELS = ["Reputation", "Bolts", "Descent", "Aspect", "Season", "Also called", "Variations", "First Free Ascent", "First Winter Ascent", "Sun", "Wet", "Rock quality", "Fixed gear"];
   const segs = (h) => h.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, "\n").split("\n").map((x) => x.trim()).filter(Boolean);
   // ROCK, the old CONDITIONS section (Wet, Rock quality) sits on the CONDITIONS TAB on a discipline that has one
-  // (owner, 2026-11-14: "remove the CONDITIONS section, we already have a conditions subtab"). Aid has no
-  // Conditions tab (CRAG_SCORE_DISCIPLINES), so it keeps the section on Overview.
-  const COND_TAB = ["sport", "trad", "toprope", "bouldering"];
+  // (owner, 2026-11-14: "remove the CONDITIONS section, we already have a conditions subtab"). Every route has
+  // a Conditions tab since Reports merged into it (owner, 2026-12-02), aid included, so aid's ROCK left Overview too.
+  const COND_TAB = ["sport", "trad", "toprope", "bouldering", "aid"];
   // Aspect, Sun and Season left it on 2026-11-25 (owner note: "season is redundant in some sections on conditions tab?
   // Same with sun aspect? Can we combine"): ASPECT & SUN and the one SEASON section state them, so a facts row would
   // say them again. FACT_LABELS still lists them, so a row that comes back is a STRAY.
@@ -344,10 +377,11 @@ for (const d of [...CRAG, "alpine"]) {
   // Its heading was ROCK & SEASON (owner, 2026-11-14: "CONDITIONS" repeated the tab's name); ROCK since its season left.
   const COND_HEAD = "ROCK";
   // Where a crag route's facts render: Overview, plus the Conditions tab where the ROCK & SEASON section lives.
-  const factsHtml = (r, d, extra) => render(r, "overview", extra) + (COND_TAB.includes(d) ? render(r, "forecast", extra) : "");
+  const factsHtml = (r, d, extra) => render(r, "overview", extra) + render(r, "planner", extra) + (COND_TAB.includes(d) ? render(r, "forecast", extra) : ""); // RACK and GEAR & SAFETY facts are on the crag Plan tab since 2026-12-02
   const condSegs = (r, d, extra) => { const s = segs(render(r, COND_TAB.includes(d) ? "forecast" : "overview", extra)); const i = s.indexOf(COND_HEAD); return i < 0 ? s : s.slice(i); };
   for (const d of CRAG) {
-    const html = cache.get(d + "/overview") || render(bare(d, "5.9"), "overview");
+    // ROUTE FACTS is on Overview; the RACK (PADS) and GEAR & SAFETY facts are on the crag Plan tab since 2026-12-02, so read both.
+    const html = (cache.get(d + "/overview") || render(bare(d, "5.9"), "overview")) + render(bare(d, "5.9"), "planner");
     const t = text(html), sg = segs(html);
     // A boulder problem's card is PROBLEM FACTS (owner's note: "we call bouldering problems not routes").
     const factsHead = d === "bouldering" ? "PROBLEM FACTS" : "ROUTE FACTS";
@@ -434,7 +468,8 @@ for (const d of [...CRAG, "alpine"]) {
     else if (!t.includes("★★★☆") || !t.includes("ZZALTNAMEZZ") || !t.includes("ZZVARIATIONZZ 5.11a") || !t.includes("B. Free 1980") || !t.includes("C. Winter 1990"))
       fail(`enriched ${d} route: a ROUTE FACTS label rendered without its value`);
     else ok(`enriched ${d} route: every ROUTE FACTS row renders with its value`);
-    if (!t.includes("Apr-Oct")) fail(`enriched ${d} route: season missing`);
+    // Aid's SEASON moved to its Conditions tab with the merge (owner, 2026-12-02); it used to sit on Overview.
+    if (!(d === "aid" ? text(render(r, "forecast")) : t).includes("Apr-Oct")) fail(`enriched ${d} route: season missing`);
   }
   // NO season in the header strap, on any discipline (owner, 2026-11-18: "Remove the dates ie Oct-Apr from the
   // header"). Until then this asserted the opposite. The season is still on the page: the ROUTE FACTS row above.
@@ -455,29 +490,34 @@ for (const d of [...CRAG, "alpine"]) {
   {
     const r = { ...bare("trad", "5.9"), pitches: 2, pitchDetail: [{ n: 1, grade: "5.8", notes: "ZZPITCHONEZZ corner" }, { n: 2, grade: "5.9", notes: "roof" }],
       climate: { typical: "ZZCLIMATEZZ dry summers." } };
-    const sg = segs(render(r, "overview"));
-    if (sg.includes("Plan")) fail("ANCHOR LOST: pitch_detail/climate now open the Plan tab — this fixture no longer tests the Overview fallback");
-    const t = text(render(r, "overview"));
-    if (!t.includes("ROUTE BREAKDOWN") || !t.includes("ZZPITCHONEZZ")) fail("crag route with no Plan tab: its ROUTE BREAKDOWN is invisible");
-    else ok("crag route with no Plan tab: ROUTE BREAKDOWN renders on Overview");
-    const withPlan = text(render({ ...r, approach: "Walk the trail." }, "overview"));
+    // Since 2026-12-02 the crag's ROUTE BREAKDOWN is on its Plan tab, once, and not on Overview.
+    const t = text(render(r, "planner"));
+    if (!t.includes("ROUTE BREAKDOWN") || !t.includes("ZZPITCHONEZZ")) fail("crag route: its ROUTE BREAKDOWN is not on the Plan tab");
+    else ok("crag route: ROUTE BREAKDOWN renders on Plan");
+    const withPlan = text(render({ ...r, approach: "Walk the trail." }, "planner"));
     const n1 = (withPlan.match(/ZZPITCHONEZZ/g) || []).length;
-    if (n1 !== 1) fail(`crag route with an approach: breakdown x${n1} on Overview — must render exactly once`);
-    else ok("crag route with an approach: breakdown renders once, on Overview");
+    if (n1 !== 1) fail(`crag route with an approach: breakdown x${n1} on Plan — must render exactly once`);
+    else ok("crag route with an approach: breakdown renders once, on Plan");
+    if ((text(render(r, "overview")).match(/ZZPITCHONEZZ/g) || []).length) fail("crag route: ROUTE BREAKDOWN is left on Overview as well");
+    else ok("crag route: ROUTE BREAKDOWN is not repeated on Overview");
     // The climate (part of the one SEASON section since 2026-11-25): exactly once across the whole page, and that once on Conditions.
-    for (const [d, g, plan] of [["trad", "5.9", "overview"], ["alpine", "5.6", "planner"]]) {
+    // A crag's trip plan, shape and camps are its PLAN tab's since 2026-12-02 (they drew it on Overview before), so a trad
+    // route is counted on Plan AND Overview: a climate left on either is a second copy (review of #4238).
+    for (const [d, g, tabs] of [["trad", "5.9", ["planner", "overview"]], ["alpine", "5.6", ["planner"]]]) {
       const rr = { ...bare(d, g), approach: "Walk the trail.", climate: { typical: "ZZCLIMATEZZ dry summers." } };
       const onCond = (text(render(rr, "forecast")).match(/ZZCLIMATEZZ/g) || []).length;
-      const elsewhere = (text(render(rr, plan)).match(/ZZCLIMATEZZ/g) || []).length;
-      if (onCond !== 1 || elsewhere !== 0) fail(`${d}: CLIMATE & SEASON x${onCond} on Conditions, x${elsewhere} on ${plan} — it belongs once, on Conditions`);
+      const elsewhere = tabs.reduce((n, t) => n + (text(render(rr, t)).match(/ZZCLIMATEZZ/g) || []).length, 0);
+      if (onCond !== 1 || elsewhere !== 0) fail(`${d}: CLIMATE & SEASON x${onCond} on Conditions, x${elsewhere} on ${tabs.join(" + ")} — it belongs once, on Conditions`);
       else ok(`${d}: climate (in SEASON) renders once, on the Conditions tab`);
     }
-    // AID has no Conditions tab: it keeps the SEASON section (and its climate) on Overview rather than losing it.
+    // AID gained a Conditions tab when Reports merged into it (owner, 2026-12-02): its SEASON (and climate) moved
+    // there from Overview, once, and must not be left behind on Overview as well.
     {
       const rr = { ...bare("aid", "C2"), climate: { typical: "ZZCLIMATEZZ dry summers." } };
-      const n = (text(render(rr, "overview")).match(/ZZCLIMATEZZ/g) || []).length;
-      if (n !== 1) fail(`aid (no Conditions tab): CLIMATE & SEASON x${n} on Overview — it must not vanish`);
-      else ok("aid (no Conditions tab): SEASON and its climate stay on Overview");
+      const onCond = (text(render(rr, "forecast")).match(/ZZCLIMATEZZ/g) || []).length;
+      const ov = (text(render(rr, "overview")).match(/ZZCLIMATEZZ/g) || []).length;
+      if (onCond !== 1 || ov !== 0) fail(`aid: CLIMATE & SEASON x${onCond} on Conditions, x${ov} on Overview — it belongs once, on Conditions`);
+      else ok("aid: SEASON and its climate render once, on the Conditions tab");
     }
     // ONE SEASON SECTION (owner note 2026-11-25: "season is redundant in some sections on conditions tab? Same with sun
     // aspect? Can we combine if so"). The Conditions tab said the season three times (SEASONAL GUIDANCE, the Season row
@@ -490,7 +530,9 @@ for (const d of [...CRAG, "alpine"]) {
       const cs = segs(render(rr, "forecast"));
       const heads = cs.filter((x) => x === "SEASON").length;
       const old = ["SEASONAL GUIDANCE", "CLIMATE &amp; SEASON", "ROCK &amp; SEASON"].filter((h) => cs.includes(h));
-      const t = text(render(rr, "forecast"));
+      /* The tab BODY only: since 2026-12-02 the header above every tab carries a Season VALUE that links here (owner: "Overview keeps the value, not the section"), so the page as a whole states it twice by design. */
+      const _fh = render(rr, "forecast"), _bi = _fh.indexOf("data-cm-route-tabs");
+      const t = text(_bi >= 0 ? _fh.slice(_bi) : _fh);
       const seasonOnce = d === "alpine" ? (t.match(/ZZSEASONZZ/g) || []).length : (t.match(/Apr–May, Sep–Oct|Apr-May, Sep-Oct/g) || []).length;
       const si = cs.indexOf("SEASON"), ci = cs.findIndex((x) => /ZZCLIMATEZZ/.test(x));
       if (heads !== 1) fail(`${d}: the Conditions tab has ${heads} SEASON section headings — expected exactly one`);
@@ -559,24 +601,30 @@ for (const d of [...CRAG, "alpine"]) {
   };
   // Is `want` drawn, in this order, among the headings `got` (other headings may sit between)?
   const inOrder = (got, want) => { let i = 0; const miss = []; for (const w of want) { const j = got.indexOf(w, i); if (j < 0) miss.push(w); else i = j + 1; } return miss; };
-  const CRAG_OV = (desc, mid) => [desc, "TOPO", "BETA", "GEAR & SAFETY", ...mid, "CRAG MAP", "GETTING THERE", "ACCESS & REGULATIONS", "APPROACH", "WHERE IT STARTS"];
+  /* A crag Overview is what the climb IS; its way in, the climb sections and the rack are its Plan tab since 2026-12-02 (owner), in the
+     same walking order as a peak: the drive, access, the map, the walk in, the base, the climb, then RACK with GEAR & SAFETY. */
+  const CRAG_OV = (desc) => [desc, "TOPO", "BETA", "DIFFICULTY BREAKDOWN"];
+  const CRAG_PLAN = (mid) => ["GETTING THERE", "ACCESS & REGULATIONS", "CRAG MAP", "APPROACH", "WHERE IT STARTS", ...mid, "GEAR & SAFETY"];
   /* TRIP PROFILE on a route walked to a summit, empty or not (owner note, 2026-11-26: "Is trip profile on all
      routes that it should be on? Even if there's no data on it?"). Ice and mixed mount it only with legs or a
      trailhead waypoint (tripProfilePertinent), so their bare page does not draw it. */
   const PLAN = (raps, profile) => ["GETTING THERE", "ACCESS & REGULATIONS", "ROUTE TRACK", "WAYPOINTS", "APPROACH", "CLIMBING ROUTE", "ROUTE BREAKDOWN", "DESCENT", ...(raps ? ["RAPPELS"] : []), "GEAR", ...(profile ? ["TRIP PROFILE"] : []), "FULL TRIP TIME", "TRIP PLAN", "CAMPING & BIVY"];
   const MTN_OV = ["ROUTE DESCRIPTION", "BETA", "TOPO"];
+  /* ALPINE (owner grilling, 2026-12-09): THE OUTING, then THE CLIMB with TOPO right under it, then the description and BETA.
+     The bare mountaineering and scrambling routes here are graded 5.9, which catOf() files as alpine, so they read this order too. */
+  const ALP_OV = ["THE OUTING", "THE CLIMB", "TOPO", "ROUTE DESCRIPTION", "BETA"];
   const MTN_SAFE = ["KNOWN HAZARDS", "SEASONAL HAZARDS", "FLOAT PLAN"];
   const WANT = {
-    trad: { overview: CRAG_OV("ROUTE DESCRIPTION", ["ROUTE BREAKDOWN", "DESCENT", "RAPPELS"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
-    sport: { overview: CRAG_OV("ROUTE DESCRIPTION", ["ROUTE BREAKDOWN", "DESCENT", "RAPPELS"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
-    toprope: { overview: CRAG_OV("ROUTE DESCRIPTION", []), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
-    bouldering: { overview: CRAG_OV("PROBLEM DESCRIPTION", []), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
-    aid: { overview: CRAG_OV("ROUTE DESCRIPTION", ["DESCENT", "SEASON"]), safety: ["KNOWN HAZARDS"] },
-    alpine: { overview: MTN_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
-    mountaineering: { overview: MTN_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
+    trad: { overview: CRAG_OV("ROUTE DESCRIPTION"), planner: CRAG_PLAN(["ROUTE BREAKDOWN", "DESCENT", "RAPPELS"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
+    sport: { overview: CRAG_OV("ROUTE DESCRIPTION"), planner: CRAG_PLAN(["ROUTE BREAKDOWN", "DESCENT", "RAPPELS"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
+    toprope: { overview: CRAG_OV("ROUTE DESCRIPTION"), planner: CRAG_PLAN([]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
+    bouldering: { overview: CRAG_OV("PROBLEM DESCRIPTION"), planner: CRAG_PLAN([]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
+    aid: { overview: CRAG_OV("ROUTE DESCRIPTION"), planner: CRAG_PLAN(["DESCENT"]), safety: ["KNOWN HAZARDS"], forecast: ["SEASON"] },
+    alpine: { overview: ALP_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
+    mountaineering: { overview: ALP_OV, planner: PLAN(true, true), safety: MTN_SAFE, forecast: ["SEASON"] },
     ice: { overview: MTN_OV, planner: PLAN(true), safety: MTN_SAFE, forecast: ["SEASON"] },
     mixed: { overview: MTN_OV, planner: PLAN(true), safety: MTN_SAFE, forecast: ["SEASON"] },
-    scrambling: { overview: MTN_OV, planner: PLAN(false, true), safety: MTN_SAFE, forecast: ["SEASON"] },
+    scrambling: { overview: ALP_OV, planner: PLAN(false, true), safety: MTN_SAFE, forecast: ["SEASON"] },
   };
   let bad = 0;
   for (const [d, tabs] of Object.entries(WANT)) {
@@ -593,9 +641,9 @@ for (const d of [...CRAG, "alpine"]) {
   // The filled page uses the same order: a filled description still sits where the empty one does.
   {
     const filled = { ...bare("alpine", "5.6"), overview: "Climb the ridge.", beta: ["A long write-up of the climbing, ".repeat(10)] };
-    const miss = inOrder(heads(render(filled, "overview")), MTN_OV);
+    const miss = inOrder(heads(render(filled, "overview")), ALP_OV);
     if (miss.length) fail(`filled alpine overview: ${miss.join(", ")} missing or out of order`);
-    else ok("a filled alpine route draws ROUTE DESCRIPTION, BETA, TOPO in the same order");
+    else ok("a filled alpine route draws THE OUTING, THE CLIMB, TOPO, ROUTE DESCRIPTION, BETA in the same order");
   }
 }
 

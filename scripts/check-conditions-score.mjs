@@ -91,6 +91,17 @@ console.log("check:conditions-score");
   else fail("an ambiguous aspect was read as one direction");
 }
 
+// SUN MELTS SNOW ON THE WALL (owner, 2026-12-09, round 6): Rifle sat at 1 star "Snow on the rock" through three sunny
+// days below 32 F. Now each hour the wall is LIT at 20 F or more melts SNOW_SUN_MELT: at 28 F the same snow clears a
+// sunlit south wall before a north one, and a wall whose aspect is unknown keeps it (no sun melt without an aspect).
+{
+  const snowy28 = () => { const f = fixture({ temp: 28, rainAt: [54, 55, 56, 57], rainAmt: 0.1 }); f.hourly.snowfall = f.hourly.precipitation.map((p) => p * 12); return f; };
+  const clearAt = (aspect) => { const s = scoreForecast(snowy28(), { ...WALL, aspect }, null, NOW); const h = s.days.flatMap((d) => d.hours).find((x) => !x.factors.dry.snowLies); return h ? h.utc : Infinity; };
+  const south = clearAt("South"), north = clearAt("North"), none = clearAt(null);
+  if (south < north && north < Infinity && none === Infinity) ok(`at 28 F, snow on a sunlit south wall clears first (${new Date(south).toISOString().slice(5, 13)}), a north wall later (${new Date(north).toISOString().slice(5, 13)}), and a wall with no aspect keeps it`);
+  else fail(`sun melt: south ${south}, north ${north}, no aspect ${none}`);
+}
+
 // 3. DIRECTION
 {
   const dry = at(scoreForecast(fixture(), WALL, null, NOW), 12);
@@ -130,17 +141,23 @@ console.log("check:conditions-score");
 {
   const src = readAppFile(path.join(ROOT, "RouteDetail.jsx"));
   const mask = src.replace(/\/\*[\s\S]*?\*\//g, "");
-  if (/tab==="forecast"&&showScore\?<div><ConditionsScoreCard route=\{route\} mtn=\{mtn\}.*?\/>/.test(mask) && /\["forecast","Conditions"\]/.test(mask)) ok("ConditionsScoreCard has its own Conditions tab (sub-tab `forecast`)");
-  else fail("ConditionsScoreCard is no longer the body of its own Conditions tab (sub-tab `forecast`)");
-  /* Since 2026-10-07 the tab is ALSO offered on alpine, mountaineering, scrambling, ice and mixed
-     routes, with FLAGS (lib/AlpineConditionsCard.jsx, held by check:alpine-conditions) -- the owner
-     wanted the tab there and no stars. What this guard keeps true is that the STARS stay off them:
-     the tab's gate is the two disjoint sets, and the alpine branch never mounts the score card. */
-  if (/x\[0\]==="forecast"\?\(showScore\|\|showAlpineCond\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask) && /const showAlpineCond=!showScore&&ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask)) ok("the Conditions tab is offered where the score is, or where the alpine flags are — and the flags only where the score is not");
-  else fail("the Conditions tab is no longer gated to the score's disciplines plus the alpine flags'");
-  const alpBranch = (mask.match(/tab==="forecast"&&showAlpineCond\?<div>[\s\S]*?<\/div><\/div>:null\}/) || [""])[0];
-  if (alpBranch && !/ConditionsScoreCard/.test(alpBranch)) ok("the alpine Conditions branch never mounts the star score");
-  else fail(alpBranch ? "the alpine Conditions branch mounts ConditionsScoreCard — stars on an alpine route" : "ANCHOR LOST: the alpine Conditions branch was not found");
+  /* Since 2026-12-02 (owner) the Conditions tab is on EVERY route — Reports merged into it — and its head card
+     is chosen by discipline: the alpine FLAGS card (lib/AlpineConditionsCard.jsx, held by check:alpine-conditions)
+     where showAlpineCond, the star score where showScore; aid by lib/alpineConditions.js aidCard (big wall: flags; else stars). What this guard keeps true is that the
+     STARS stay off alpine routes: the two sets stay disjoint, and the head card is picked from them in that order. */
+  const head = /tab==="forecast"\?<div>\{showAlpineCond\?<AlpineConditionsCard [^>]*\/>:showScore\?<ConditionsScoreCard route=\{route\} mtn=\{mtn\}[^\n]*?\/>:null\}/.test(mask);
+  if (head && /\["forecast","Conditions"\]/.test(mask)) ok("ConditionsScoreCard heads the Conditions tab (sub-tab `forecast`) where the score applies");
+  else fail("ConditionsScoreCard is no longer the head of the Conditions tab (sub-tab `forecast`) on scored routes");
+  if (/\.filter\(x=>x\[0\]==="planner"\?showPlan:true\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)\|\|aidCard\(route,catOf\(route\)\)==="crag"/.test(mask) && /const showAlpineCond=!showScore&&\(ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)\|\|aidCard\(route,catOf\(route\)\)==="alpine"\)/.test(mask)) ok("the Conditions tab is on every route, and the flags only where the score is not");
+  else fail("the Conditions tab is gated again, or the score and flag sets are no longer disjoint");
+  /* The alpine branch itself, cut out and read on its own (review of #4160): the head regex above cannot tell an alpine
+     branch that ALSO mounts the stars (`showAlpineCond?<><AlpineConditionsCard/><ConditionsScoreCard/></>:...`) from a
+     moved anchor, so this reads the text between `showAlpineCond?` and the `:showScore?` that ends it. */
+  const fa = mask.indexOf('tab==="forecast"?<div>{showAlpineCond?');
+  const fb = fa < 0 ? -1 : mask.indexOf(":showScore?", fa);
+  if (fa < 0 || fb < 0 || fb - fa > 4000) fail("ANCHOR LOST: the Conditions head (flags, else score, else nothing) was not found");
+  else if (/ConditionsScoreCard/.test(mask.slice(fa, fb))) fail("the alpine branch of the Conditions head mounts the star score — stars belong to crag routes only");
+  else ok("the alpine branch of the Conditions head never mounts the star score");
   const card = (mask.match(/function ConditionsScoreCard\([\s\S]*?\n}\n/) || [""])[0];
   if (!card) fail("ANCHOR LOST: function ConditionsScoreCard not found");
   else {
@@ -153,8 +170,14 @@ console.log("check:conditions-score");
     else fail("the card no longer says what was left out of the score");
     if (/wx&&wx\.error\)return[\s\S]{0,300}not a rating/.test(card)) ok("a failed forecast shows no stars and says it is not a rating");
     else fail("a failed forecast no longer says it is not a rating");
-    if (/if\(!on\)return null/.test(card) && /CRAG_SCORE_DISCIPLINES\.includes\(disc\)/.test(card)) ok("the card is gated to crag disciplines");
+    if (/if\(!on\)return null/.test(card) && /CRAG_SCORE_DISCIPLINES\.includes\(cat\)\|\|aidCard\(route,cat\)==="crag"/.test(card)) ok("the card is gated to crag disciplines, and crag aid (aidCard)");
     else fail("the card's crag-only gate is gone");
+    // Review of #4379: crag aid reads the TRAD temperature scope (no "aid" scope exists), and the live "In sun now" line in
+    // ASPECT & SUN stays off on aid's Conditions tab, where the card times the sun itself.
+    const cm = readAppFile(path.join(ROOT, "ClimbMatch.jsx"));
+    if (/const disc=cat==="aid"\?"trad":cat;/.test(card) && /live=\{!\(CRAG_SCORE_DISCIPLINES\.includes\(catOf\(selRoute\)\)\|\|ALPINE_COND_DISCIPLINES\.includes\(catOf\(selRoute\)\)\|\|!!aidCard\(selRoute,catOf\(selRoute\)\)\)\}/.test(cm))
+      ok("crag aid reads the trad temperature scope, and aid's Conditions tab draws no live 'In sun now' beside its card");
+    else fail("crag aid's temperature scope or the live sun line on aid regressed (ConditionsScoreCard `disc`, ClimbMatch AspectSunPanel `live`)");
   }
   const banned = ["alpine", "scrambling", "mountaineering", "ice", "mixed"].filter((d) => CRAG_SCORE_DISCIPLINES.includes(d));
   if (!banned.length) ok(`scored disciplines: ${CRAG_SCORE_DISCIPLINES.join(", ")} — no alpine, scrambling, mountaineering, ice or mixed`);
@@ -283,14 +306,32 @@ console.log("check:conditions-score");
   const hS = at(sS, 12);
   if (hS && hS.dryFrac < 1 && hS.stars <= 1 && hS.caps.some((c) => /sandstone/i.test(c.why)) && sS.dryFrom && sS.dryFrom.utc > NOW) ok(`sandstone 30 h after rain is capped at 1 star, likely dry from ${sS.dryFrom.date} ${sS.dryFrom.hr}:00`);
   else fail(`wet sandstone is not held down or has no dry-from time: ${hS && hS.stars} ${sS.dryFrom && sS.dryFrom.time}`);
-  // Hard eastern sandstone (Red River Gorge, 37.8 N 83.7 W): sandstone's drying, the ordinary wet caps, no "weak" cap;
-  // the desert (Red Rock, 36.1 N 115.4 W) keeps it (audit 2026-12-02).
+  // HARD SANDSTONE is a RESEARCHED rock, not a region (owner, 2026-12-02): an area named "quartz-cemented sandstone"
+  // (Red River Gorge, the New...) dries in 24 h with the ordinary wet caps and no "weak" cap; plain sandstone keeps
+  // the cap WHEREVER it is -- a meridian rule (#4156) also freed Wisconsin's soft Cambrian sandstone.
   {
-    const rrg = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 37.8, lng: -83.7 }, null, NOW), rr = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 36.1, lng: -115.4 }, null, NOW);
-    const hE = at(rrg, 12);
-    if (!rrg.sandstone && rr.sandstone && hE && !hE.caps.some((c) => /sandstone/i.test(c.why)) && hE.dryFrac < 1 && hE.caps.length > 0 && rr.days.flatMap((d) => d.hours).some((h) => h.caps.some((c) => /sandstone/i.test(c.why))))
-      ok(`Red River Gorge sandstone dries on sandstone's clock with the ordinary caps (${hE.caps.map((c) => c.why).join(", ")}); Red Rock keeps the weak-when-wet cap`);
-    else fail(`eastern/desert sandstone: RRG weak=${rrg.sandstone} caps ${hE && hE.caps.map((c) => c.why)}; Red Rock weak=${rr.sandstone}`);
+    const hardRk = routeRock({ rock: "sandstone", _dbArea: { rock: "quartz-cemented sandstone", rockBasis: "researched" } });
+    const ownRk = routeRock({ rock: "Navajo sandstone", _dbArea: { rock: "quartz-cemented sandstone", rockBasis: "researched" } });
+    const softRk = routeRock({ rock: "sandstone", _dbArea: { rock: "sandstone", rockBasis: "mapped" } });
+    const hard = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: hardRk && hardRk.family, rock: hardRk && hardRk.rock, lat: 37.8, lng: -83.7 }, null, NOW);
+    const soft = scoreForecast(fixture({ rainAt: [54] }), { ...WALL, family: "sandstone", lat: 37.8, lng: -83.7 }, null, NOW);
+    const hH = at(hard, 12), hO = at(soft, 12);
+    if (hardRk && hardRk.family === "hardsandstone" && ownRk && ownRk.family === "sandstone" && softRk && softRk.family === "sandstone"
+      && DRY_HOURS.hardsandstone < DRY_HOURS.sandstone && !hard.sandstone && soft.sandstone && hH && hO
+      && !hH.caps.some((c) => /sandstone/i.test(c.why)) && hH.dryFrac > hO.dryFrac && hO.caps.some((c) => /sandstone/i.test(c.why)))
+      ok(`quartz-cemented sandstone dries in ${DRY_HOURS.hardsandstone} h (${Math.round(hH.dryFrac * 100)}% vs ${Math.round(hO.dryFrac * 100)}%) with no weak-when-wet cap; plain sandstone at the same spot keeps it; a route saying "sandstone" on a hard crag reads hard`);
+    else fail(`hard sandstone: route->${hardRk && hardRk.family} own->${ownRk && ownRk.family} soft->${softRk && softRk.family}; weak hard=${hard.sandstone} soft=${soft.sandstone}; dry ${hH && hH.dryFrac} vs ${hO && hO.dryFrac}; caps ${hH && hH.caps.map((c) => c.why)}`);
+  }
+  // STALE ZONE DATA on the crag card (round 6, 2026-12-02): when the device's rules for the named zone disagree with the
+  // forecast's own offset NOW, the score places its hours by the offset, as the alpine card does. Asia/Tokyo never
+  // changes, so a forecast naming it at +8 h stands in for a device whose rules went stale (Alberta's 2026 change).
+  {
+    const base = fixture(), t0 = Date.parse("2026-06-07T00:00:00Z") / 1000;
+    const fx = { ...base, timezone: "Asia/Tokyo", utc_offset_seconds: 8 * 3600, hourly: { ...base.hourly, time: base.hourly.time.map((_, i) => t0 + i * 3600) } };
+    const s = scoreForecast(fx, WALL, null, (t0 + 30 * 3600) * 1000), hs = s ? s.days.flatMap((d) => d.hours).filter((x) => typeof x.utc === "number") : [];
+    const byOffset = hs.length > 0 && hs.every((x) => new Date(x.utc + 8 * 3600e3).getUTCHours() === x.hr);
+    if (byOffset) ok(`a forecast whose zone rules disagree with its own offset now is read by the offset (${hs.length} hours at +8 h, not Tokyo's +9)`);
+    else fail(`the crag score placed hours by the device's zone rules over the forecast's offset (${hs.length} hours checked)`);
   }
   // Conglomerate dries like sandstone but is not WEAK when wet (quartz-cemented, e.g. the Gunks):
   // same drying, no sandstone cap. A conglomerate wall warned "holds can break" would be false.
