@@ -1,8 +1,16 @@
 {
  "nm_windy_bridge_brautigan_boulder": {
-  "_expect": {"name": "Windy Bridge - Brautigan Boulder", "region": "New Mexico"},
-  "blurb": "Windy Bridge - Brautigan Boulder is a bouldering spot in Pecos River Canyon, near Pecos. Its problems are graded from V1 to V2.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121253533/windy-bridge-brautigan-boulder", "https://www.mountainproject.com/area/105901945/pecos-river-canyon"]}
+  "_expect": {
+   "name": "Windy Bridge - Brautigan Boulder",
+   "region": "New Mexico"
+  },
+  "blurb": "Windy Bridge - Brautigan Boulder is a bouldering spot in Pecos River Canyon, near Pecos. Its problems are graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121253533/windy-bridge-brautigan-boulder",
+    "https://www.mountainproject.com/area/105901945/pecos-river-canyon"
+   ]
+  }
  },
  "_skipped": {},
  "_conflicts": {}

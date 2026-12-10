@@ -1,0 +1,61 @@
+{
+ "or_2_victoria_tower": {
+  "_expect": {
+   "name": "Victoria Tower",
+   "region": "Oregon"
+  },
+  "blurb": "Victoria Tower is a tuff crag near Terrebonne. Its roped routes are graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109575768/victoria-tower",
+    "https://www.mountainproject.com/area/107966868/monument-area"
+   ]
+  }
+ },
+ "or_b_dog_wall": {
+  "_expect": {
+   "name": "Dog Wall",
+   "region": "Oregon"
+  },
+  "blurb": "Dog Wall is a tuff crag near Terrebonne. Its roped routes are graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118897530/dog-wall",
+    "https://www.mountainproject.com/area/108939634/marsupial-wall"
+   ]
+  }
+ },
+ "or_basalt_block": {
+  "_expect": {
+   "name": "Basalt Block",
+   "region": "Oregon"
+  },
+  "blurb": "Basalt Block is a bouldering spot near Terrebonne. Its problems are graded from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123421282/basalt-block",
+    "https://www.mountainproject.com/area/123415909/sappy-boulders"
+   ]
+  }
+ },
+ "or_shipwreck_wall_river_face": {
+  "_expect": {
+   "name": "Shipwreck Wall - River Face",
+   "region": "Oregon"
+  },
+  "blurb": "Shipwreck Wall - River Face is a tuff crag near Terrebonne. Its roped routes are graded from 5.8 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106032901/shipwreck-wall-river-face",
+    "https://www.mountainproject.com/area/109887934/shipwreck-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_b_north_bowl": "nearest place (Blue River / McKenzie Bridge direction, 20+ mi up forest roads) is unincorporated; place unsure; own page lists 4 of 7 climbs",
+  "or_north_side": "Mt. Hood alpine/mountaineering/ice mix with WI grades; not a roped-route crag",
+  "or_g_traffic": "under Carver (private property, club members only); also placeholder V-easy entry",
+  "or_cornerstone_buttress": "sits under The Monument, which the Smith Rock seasonal raptor closure notice names"
+ },
+ "_conflicts": {}
+}

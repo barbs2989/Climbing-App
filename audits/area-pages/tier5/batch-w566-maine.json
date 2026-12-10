@@ -1,102 +1,102 @@
 {
-  "me_c_bluff": {
-    "_expect": {
-      "name": "C Bluff",
-      "region": "Maine"
-    },
-    "blurb": "C Bluff is a cliff beside C Pond in Township C, at roughly 1,500 feet in Maine's Western Mountains, and it faces south. The tallest line climbs about 500 feet. There are six routes in all: five trad and one sport, with grades from 5.8 up to 5.11, and a two-pitch line of about 300 feet.",
-    "aspect": "S",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/v/112843383",
-        "https://www.mountainproject.com/route/112333191/c-sick"
-      ]
-    }
+ "me_c_bluff": {
+  "_expect": {
+   "name": "C Bluff",
+   "region": "Maine"
   },
-  "me_outcrop_the": {
-    "_expect": {
-      "name": "Outcrop, The",
-      "region": "Maine"
-    },
-    "blurb": "The Outcrop is a small granite bouldering spot at about 520 feet on the Sanders Hill loop trail in the Belgrade Lakes area. Hiking the 2.9-mile loop clockwise brings you to it before Snapper Rock. There are six problems, from VB to V2, including a finger crack and a hand crack at V1, an arete, a mantle and a line on the right side.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/111350137/the-outcrop",
-        "https://www.mountainproject.com/area/111350114/sanders-hill"
-      ]
-    }
-  },
-  "me_black_streak_boulder": {
-    "_expect": {
-      "name": "Black streak boulder",
-      "region": "Maine"
-    },
-    "blurb": "This boulder stands beside the main trail in Kenyon Hill Preserve, a couple of minutes' walk past the Batman's lair boulder, on the left. A dark streak runs up its left side. The face climbing is on small edges. There are six problems, with grades running up to V6.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120768144/black-streak-boulder",
-        "https://www.mountainproject.com/area/120402887/kenyon-hill-preserve"
-      ]
-    }
-  },
-  "me_hippo_boulder_the": {
-    "_expect": {
-      "name": "Hippo Boulder, The",
-      "region": "Maine"
-    },
-    "blurb": "The Hippo Boulder is a house-sized block next to the road at about 830 feet in the Tumble Down Dick area of Maine's Western Mountains, close to the base of the cliff called The Red Letter. There are six problems, from V0 to V5, including two crack lines and an arete.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/119794040/the-hippo-boulder",
-        "https://www.mountainproject.com/area/119794003/tumble-down-dick-bouldering"
-      ]
-    }
-  },
-  "me_the_attic": {
-    "_expect": {
-      "name": "The Attic",
-      "region": "Maine"
-    },
-    "blurb": "The Attic is the first of the boulder groups along the hillside path in the Cliffs section of Bald Bluff Bouldering, in Maine's Western Mountains, at about 944 feet. It centres on a large overhanging highball with a second, more precarious boulder above it, and the Swamp Boulder sits roughly 100 feet downhill. There are six problems from V1 to V5+, including a traverse, an arete and a high step.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/123893144/the-attic",
-        "https://www.mountainproject.com/area/123891646/the-cliffs"
-      ]
-    }
-  },
-  "me_origin_boulder": {
-    "_expect": {
-      "name": "Origin Boulder",
-      "region": "Maine"
-    },
-    "blurb": "Origin Boulder is a large erratic in a power-line clear-cut off Green Lake Road, in the Bangor area. It is the largest boulder up the hill in the middle of the clearing, just past a telephone pole. There are six problems from V0 to V5, on a slab, faces and aretes. The power lines run close overhead at the top of the boulder.",
-    "approach": "From the pull-off on Green Lake Road, walk the road for about five minutes, then turn right into the clear-cut and climb the hill to the boulder.",
-    "approach_min": 5,
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/126528637/origin-boulder",
-        "https://www.mountainproject.com/area/126528598/power-lines-area"
-      ]
-    }
-  },
-  "me_dalmatian_boulder": {
-    "_expect": {
-      "name": "Dalmatian Boulder",
-      "region": "Maine"
-    },
-    "blurb": "Dalmatian Boulder is one of the two big granite boulders in the Meadowbrook Boulder cluster in The Basin, in Maine's Midcoast, at about 200 feet. It has climbable faces on several sides, with long vertical flakes on the north side and a dotted, more vertical face in an alcove. It sits right beside the Touch Tank Boulder. There are six problems, from V0 to V4+.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/203240499/dalmatian-boulder",
-        "https://www.mountainproject.com/area/126212209/meadowbrook-boulder"
-      ]
-    }
-  },
-  "_skipped": {
-    "me_castine": "cliffs top out on private residences; landowner permission needed - recheck"
-  },
-  "_conflicts": {
-    "me_c_bluff": "Stored rock is diorite; the fetched page https://www.mountainproject.com/v/112843383 describes coarse granite, possibly pegmatite. Stored value left unchanged and rock not named in the blurb."
+  "blurb": "C Bluff is a cliff beside C Pond in Township C, at roughly 1,500 feet in Maine's Western Mountains, and it faces south. The tallest line climbs about 500 feet. There are six routes in all: five trad and one sport, with grades from 5.8 up to 5.11, and a two-pitch line of about 300 feet.",
+  "aspect": "S",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/112843383",
+    "https://www.mountainproject.com/route/112333191/c-sick"
+   ]
   }
+ },
+ "me_outcrop_the": {
+  "_expect": {
+   "name": "Outcrop, The",
+   "region": "Maine"
+  },
+  "blurb": "The Outcrop is a small granite bouldering spot at about 520 feet on the Sanders Hill loop trail in the Belgrade Lakes area. Hiking the 2.9-mile loop clockwise brings you to it before Snapper Rock. There are six problems, from VB to V2, including a finger crack and a hand crack at V1, an arete, a mantle and a line on the right side.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111350137/the-outcrop",
+    "https://www.mountainproject.com/area/111350114/sanders-hill"
+   ]
+  }
+ },
+ "me_black_streak_boulder": {
+  "_expect": {
+   "name": "Black streak boulder",
+   "region": "Maine"
+  },
+  "blurb": "This boulder stands beside the main trail in Kenyon Hill Preserve, a couple of minutes' walk past the Batman's lair boulder, on the left. A dark streak runs up its left side. The face climbing is on small edges. There are six problems, with grades running up to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120768144/black-streak-boulder",
+    "https://www.mountainproject.com/area/120402887/kenyon-hill-preserve"
+   ]
+  }
+ },
+ "me_hippo_boulder_the": {
+  "_expect": {
+   "name": "Hippo Boulder, The",
+   "region": "Maine"
+  },
+  "blurb": "The Hippo Boulder is a house-sized block next to the road at about 830 feet in the Tumble Down Dick area of Maine's Western Mountains, close to the base of the cliff called The Red Letter. There are six problems, from V0 to V5, including two crack lines and an arete.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119794040/the-hippo-boulder",
+    "https://www.mountainproject.com/area/119794003/tumble-down-dick-bouldering"
+   ]
+  }
+ },
+ "me_the_attic": {
+  "_expect": {
+   "name": "The Attic",
+   "region": "Maine"
+  },
+  "blurb": "The Attic is the first of the boulder groups along the hillside path in the Cliffs section of Bald Bluff Bouldering, in Maine's Western Mountains, at about 944 feet. It centres on a large overhanging highball with a second, more precarious boulder above it, and the Swamp Boulder sits roughly 100 feet downhill. There are six problems from V1 to V5+, including a traverse, an arete and a high step.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123893144/the-attic",
+    "https://www.mountainproject.com/area/123891646/the-cliffs"
+   ]
+  }
+ },
+ "me_origin_boulder": {
+  "_expect": {
+   "name": "Origin Boulder",
+   "region": "Maine"
+  },
+  "blurb": "Origin Boulder is a large erratic in a power-line clear-cut off Green Lake Road, in the Bangor area. It is the largest boulder up the hill in the middle of the clearing, just past a telephone pole. There are six problems from V0 to V5, on a slab, faces and aretes. The power lines run close overhead at the top of the boulder.",
+  "approach": "From the pull-off on Green Lake Road, walk the road for about five minutes, then turn right into the clear-cut and climb the hill to the boulder.",
+  "approach_min": 5,
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126528637/origin-boulder",
+    "https://www.mountainproject.com/area/126528598/power-lines-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "me_castine": "cliffs top out on private residences; landowner permission needed - recheck"
+ },
+ "_conflicts": {
+  "me_c_bluff": "Stored rock is diorite; the fetched page https://www.mountainproject.com/v/112843383 describes coarse granite, possibly pegmatite. Stored value left unchanged and rock not named in the blurb."
+ },
+ "me_dalmatian_boulder": {
+  "_expect": {
+   "name": "Dalmatian Boulder",
+   "region": "Maine"
+  },
+  "blurb": "Dalmatian Boulder is one of the two big granite boulders in the Meadowbrook Boulder cluster in The Basin, in Maine's Midcoast, at about 200 feet. It has climbable faces on several sides, with long vertical flakes on the north side and a dotted, more vertical face in an alcove. It sits right beside the Touch Tank Boulder. There are six problems, from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203240499/dalmatian-boulder",
+    "https://www.mountainproject.com/area/126212209/meadowbrook-boulder"
+   ]
+  }
+ }
 }

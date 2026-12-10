@@ -1,33 +1,81 @@
 {
  "nm_upper_fat_city_drainage_a_k_a_embudo_canyon": {
-  "_expect": {"name": "Upper Fat City Drainage (a.k.a. Embudo Canyon)", "region": "New Mexico"},
-  "blurb": "Upper Fat City Drainage (a.k.a. Embudo Canyon) is a granite bouldering spot near Albuquerque. Its problems are graded from V1 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106568005/upper-fat-city-drainage-aka-embudo-canyon", "https://www.mountainproject.com/area/106374457/fat-city-indian-school"]}
+  "_expect": {
+   "name": "Upper Fat City Drainage (a.k.a. Embudo Canyon)",
+   "region": "New Mexico"
+  },
+  "blurb": "Upper Fat City Drainage (a.k.a. Embudo Canyon) is a granite bouldering spot near Albuquerque. Its problems are graded from V2 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106568005/upper-fat-city-drainage-aka-embudo-canyon",
+    "https://www.mountainproject.com/area/106374457/fat-city-indian-school"
+   ]
+  }
  },
  "nm_upper_mound_the_corridor": {
-  "_expect": {"name": "Upper Mound - the corridor", "region": "New Mexico"},
-  "blurb": "Upper Mound - the corridor is a granite bouldering spot near Albuquerque. It has eight problems graded from V1 to V10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106364805/upper-mound-the-corridor", "https://www.mountainproject.com/area/105789950/u-mound"]}
+  "_expect": {
+   "name": "Upper Mound - the corridor",
+   "region": "New Mexico"
+  },
+  "blurb": "Upper Mound - the corridor is a granite bouldering spot near Albuquerque. It has eight problems graded from VB to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106364805/upper-mound-the-corridor",
+    "https://www.mountainproject.com/area/105789950/u-mound"
+   ]
+  }
  },
  "nm_4_afterburner_face": {
-  "_expect": {"name": "Afterburner Face", "region": "New Mexico"},
+  "_expect": {
+   "name": "Afterburner Face",
+   "region": "New Mexico"
+  },
   "blurb": "Afterburner Face is an east-facing basalt crag near Taos. It has eight roped routes graded from 5.11 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105898162/afterburner-face", "https://www.mountainproject.com/area/105898135/vista-verde-crag"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105898162/afterburner-face",
+    "https://www.mountainproject.com/area/105898135/vista-verde-crag"
+   ]
+  }
  },
  "nm_toy_store": {
-  "_expect": {"name": "Toy Store", "region": "New Mexico"},
+  "_expect": {
+   "name": "Toy Store",
+   "region": "New Mexico"
+  },
   "blurb": "Toy Store is a crag in Capulin Canyon, near Los Alamos. It has eight roped routes graded from 5.10 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121770514/toy-store", "https://www.mountainproject.com/area/108406340/capulin-canyon"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121770514/toy-store",
+    "https://www.mountainproject.com/area/108406340/capulin-canyon"
+   ]
+  }
  },
  "nm_easy_bake_alcove": {
-  "_expect": {"name": "Easy Bake Alcove", "region": "New Mexico"},
+  "_expect": {
+   "name": "Easy Bake Alcove",
+   "region": "New Mexico"
+  },
   "blurb": "Easy Bake Alcove is a crag in the Jemez Mountains, near Los Alamos. It has eight roped routes graded from 5.9 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108769388/k-easy-bake-alcove", "https://www.mountainproject.com/area/105845941/las-conchas"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108769388/k-easy-bake-alcove",
+    "https://www.mountainproject.com/area/105845941/las-conchas"
+   ]
+  }
  },
  "nm_grotto_the": {
-  "_expect": {"name": "Grotto, The", "region": "New Mexico"},
+  "_expect": {
+   "name": "Grotto, The",
+   "region": "New Mexico"
+  },
   "blurb": "The Grotto is a bouldering spot in the Jemez Mountains, near Los Alamos. It has eight problems graded from V1 to V5.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107922046/the-grotto", "https://www.mountainproject.com/area/105845941/las-conchas"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107922046/the-grotto",
+    "https://www.mountainproject.com/area/105845941/las-conchas"
+   ]
+  }
  },
  "_skipped": {
   "nm_nimby_boulder": "parent Aguirre Bouldering page says boulders further east are on a private ranch (private-land note on a parent page)",

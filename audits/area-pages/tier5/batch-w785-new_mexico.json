@@ -1,23 +1,55 @@
 {
  "nm_tooth_the": {
-  "_expect": {"name": "Tooth, The", "region": "New Mexico"},
+  "_expect": {
+   "name": "Tooth, The",
+   "region": "New Mexico"
+  },
   "blurb": "The Tooth is a crag near Las Cruces. It has eight roped routes graded from 5.10 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105802728/the-tooth", "https://www.mountainproject.com/area/108254616/the-high-horns"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105802728/the-tooth",
+    "https://www.mountainproject.com/area/108254616/the-high-horns"
+   ]
+  }
  },
  "nm_vedauwoo_dome": {
-  "_expect": {"name": "Vedauwoo Dome", "region": "New Mexico"},
+  "_expect": {
+   "name": "Vedauwoo Dome",
+   "region": "New Mexico"
+  },
   "blurb": "Vedauwoo Dome is a crag in the Dona Ana Mountains, near Las Cruces. It has eight roped routes graded from 5.5 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105951676/vedauwoo-dome", "https://www.mountainproject.com/area/105800591/dona-ana-mountains"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105951676/vedauwoo-dome",
+    "https://www.mountainproject.com/area/105800591/dona-ana-mountains"
+   ]
+  }
  },
  "nm_twin_towers_sector": {
-  "_expect": {"name": "Twin Towers Sector", "region": "New Mexico"},
+  "_expect": {
+   "name": "Twin Towers Sector",
+   "region": "New Mexico"
+  },
   "blurb": "Twin Towers Sector is a basalt crag in Diablo Canyon, near Santa Fe. It has eight roped routes graded from 5.10 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/116692410/twin-towers-sector", "https://www.mountainproject.com/area/116691874/mordor"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116692410/twin-towers-sector",
+    "https://www.mountainproject.com/area/116691874/mordor"
+   ]
+  }
  },
  "nm_main_area": {
-  "_expect": {"name": "Main Area", "region": "New Mexico"},
-  "blurb": "Main Area is a bouldering spot near Albuquerque. It has eight problems graded from V0 to V10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106568070/main-area", "https://www.mountainproject.com/area/106568045/simms-park-elena-gallegos-picnic-area"]}
+  "_expect": {
+   "name": "Main Area",
+   "region": "New Mexico"
+  },
+  "blurb": "Main Area is a bouldering spot near Albuquerque. It has eight problems graded from V0 to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106568070/main-area",
+    "https://www.mountainproject.com/area/106568045/simms-park-elena-gallegos-picnic-area"
+   ]
+  }
  },
  "_skipped": {
   "nm_south_rabbit_ear": "Page lists 4th-class and 5.0 scramble lines with the roped routes, so a roped-route count and grade range would mislead",

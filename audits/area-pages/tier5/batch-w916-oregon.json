@@ -1,23 +1,55 @@
 {
  "or_1_aurora_buttress": {
-  "_expect": {"name": "Aurora Buttress", "region": "Oregon"},
+  "_expect": {
+   "name": "Aurora Buttress",
+   "region": "Oregon"
+  },
   "blurb": "Aurora Buttress is a welded tuff crag near Shady Cove. It has eight roped routes graded from 5.8 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106557415/aurora-buttress", "https://www.mountainproject.com/area/106557406/rattlesnake"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106557415/aurora-buttress",
+    "https://www.mountainproject.com/area/106557406/rattlesnake"
+   ]
+  }
  },
  "or_7_flounder_and_cod_rock": {
-  "_expect": {"name": "Flounder and Cod Rock", "region": "Oregon"},
-  "blurb": "Flounder and Cod Rock is a tuff crag near Terrebonne. It has eight roped routes graded from 5.7 to 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105820879/flounder-and-cod-rock", "https://www.mountainproject.com/area/105803939/smith-rock-group"]}
+  "_expect": {
+   "name": "Flounder and Cod Rock",
+   "region": "Oregon"
+  },
+  "blurb": "Flounder and Cod Rock is a tuff crag near Terrebonne. It has eight roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105820879/flounder-and-cod-rock",
+    "https://www.mountainproject.com/area/105803939/smith-rock-group"
+   ]
+  }
  },
  "or_4_arrington_columns": {
-  "_expect": {"name": "Arrington Columns", "region": "Oregon"},
+  "_expect": {
+   "name": "Arrington Columns",
+   "region": "Oregon"
+  },
   "blurb": "Arrington Columns is a basalt crag near Terrebonne. It has eight roped routes graded from 5.8 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105865196/arrington-columns", "https://www.mountainproject.com/area/105865153/east-side"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105865196/arrington-columns",
+    "https://www.mountainproject.com/area/105865153/east-side"
+   ]
+  }
  },
  "or_3_the_mole": {
-  "_expect": {"name": "The Mole", "region": "Oregon"},
+  "_expect": {
+   "name": "The Mole",
+   "region": "Oregon"
+  },
   "blurb": "The Mole is a crag near Terrebonne. It has eight roped routes graded from 5.8 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105843071/the-mole", "https://www.mountainproject.com/area/105819648/staender-ridge"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105843071/the-mole",
+    "https://www.mountainproject.com/area/105819648/staender-ridge"
+   ]
+  }
  },
  "_skipped": {
   "or_james_dean_boulders": "Carver is private property; visitors must be club members",

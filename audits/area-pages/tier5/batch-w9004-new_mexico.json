@@ -1,23 +1,55 @@
 {
  "nm_slot_the": {
-  "_expect": {"name": "Slot, The", "region": "New Mexico"},
+  "_expect": {
+   "name": "Slot, The",
+   "region": "New Mexico"
+  },
   "blurb": "The Slot is a crag in La Cueva Canyon, near Albuquerque. It has five roped routes graded from 5.10 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106520023/the-slot", "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106520023/the-slot",
+    "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"
+   ]
+  }
  },
  "nm_tridents": {
-  "_expect": {"name": "Tridents", "region": "New Mexico"},
-  "blurb": "Tridents is a crag in La Cueva Canyon, near Albuquerque. Its roped routes are graded from 5.2 to 5.8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107717605/tridents", "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"]}
+  "_expect": {
+   "name": "Tridents",
+   "region": "New Mexico"
+  },
+  "blurb": "Tridents is a crag in La Cueva Canyon, near Albuquerque. Its roped routes are graded from 5.6 to 5.8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107717605/tridents",
+    "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"
+   ]
+  }
  },
  "nm_gemstone_east": {
-  "_expect": {"name": "Gemstone East", "region": "New Mexico"},
+  "_expect": {
+   "name": "Gemstone East",
+   "region": "New Mexico"
+  },
   "blurb": "Gemstone East is a north-facing crag in La Cueva Canyon, near Albuquerque. Its roped routes are graded from 5.7 to 5.9.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105957913/gemstone-east", "https://www.mountainproject.com/area/105933793/la-cueva-canyon-lower"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105957913/gemstone-east",
+    "https://www.mountainproject.com/area/105933793/la-cueva-canyon-lower"
+   ]
+  }
  },
  "nm_mixed_arete_area": {
-  "_expect": {"name": "Mixed Arete Area", "region": "New Mexico"},
+  "_expect": {
+   "name": "Mixed Arete Area",
+   "region": "New Mexico"
+  },
   "blurb": "Mixed Arete Area is a bouldering spot near Albuquerque. It has seven problems graded from V4 to V12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/202497469/mixed-arete-area", "https://www.mountainproject.com/area/202497445/the-tram"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202497469/mixed-arete-area",
+    "https://www.mountainproject.com/area/202497445/the-tram"
+   ]
+  }
  },
  "_skipped": {
   "nm_windward_wall": "Approach and exit run via the Crest Spur Trail / La Luz from the crest (Nova Canyon sits at the Crest Spur junction): crest access",

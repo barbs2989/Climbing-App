@@ -1,13 +1,30 @@
 {
  "ny_blaze_wall": {
-  "_expect": {"name": "Blaze Wall", "region": "New York"},
+  "_expect": {
+   "name": "Blaze Wall",
+   "region": "New York"
+  },
   "blurb": "Blaze Wall is a bouldering spot near Pierrepont. It has seven problems graded from V0 to V7.",
-  "review": {"sources": ["https://www.mountainproject.com/area/114544064/blaze-wall", "https://www.mountainproject.com/area/114540134/far-east", "https://www.mountainproject.com/area/111962674/glenmeal"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114544064/blaze-wall",
+    "https://www.mountainproject.com/area/114540134/far-east",
+    "https://www.mountainproject.com/area/111962674/glenmeal"
+   ]
+  }
  },
  "ny_serac_wall": {
-  "_expect": {"name": "Serac Wall", "region": "New York"},
-  "blurb": "Serac Wall is a crag in Chapel Pond Pass, near Keene Valley. It has six roped routes graded from 5.8 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/117926749/serac-wall", "https://www.mountainproject.com/area/105912143/chapel-pond-pass"]}
+  "_expect": {
+   "name": "Serac Wall",
+   "region": "New York"
+  },
+  "blurb": "Serac Wall is a crag in Chapel Pond Pass, near Keene Valley. It has six roped routes graded from 5.8 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117926749/serac-wall",
+    "https://www.mountainproject.com/area/105912143/chapel-pond-pass"
+   ]
+  }
  },
  "_skipped": {
   "ny_right_of_ladder": "page lists a 4th-class climb among roped routes and top-rope slabs (mixed)",

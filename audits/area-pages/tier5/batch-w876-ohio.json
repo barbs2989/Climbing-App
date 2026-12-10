@@ -1,8 +1,16 @@
 {
  "oh_dam_wall_the": {
-  "_expect": {"name": "Dam Wall, The", "region": "Ohio"},
-  "blurb": "The Dam Wall is a crag near Pedro. Its roped routes are graded from 5.6 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108007924/the-dam-wall", "https://www.mountainproject.com/area/119941367/the-dam-area"]}
+  "_expect": {
+   "name": "Dam Wall, The",
+   "region": "Ohio"
+  },
+  "blurb": "The Dam Wall is a crag near Pedro. Its roped routes are graded from 5.5 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108007924/the-dam-wall",
+    "https://www.mountainproject.com/area/119941367/the-dam-area"
+   ]
+  }
  },
  "_skipped": {
   "oh_upper_lunch": "own page has no description (stub)",

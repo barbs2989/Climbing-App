@@ -1,38 +1,94 @@
 {
  "nm_d_original_area": {
-  "_expect": { "name": "Original Area", "region": "New Mexico" },
+  "_expect": {
+   "name": "Original Area",
+   "region": "New Mexico"
+  },
   "blurb": "Original Area is a crag near Las Cruces. It has nine roped routes graded from 5.8 to 5.12.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106379877/original-area", "https://www.mountainproject.com/area/106379854/rough-and-ready-hills"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106379877/original-area",
+    "https://www.mountainproject.com/area/106379854/rough-and-ready-hills"
+   ]
+  }
  },
  "nm_east_slabs": {
-  "_expect": { "name": "East Slabs", "region": "New Mexico" },
+  "_expect": {
+   "name": "East Slabs",
+   "region": "New Mexico"
+  },
   "blurb": "East Slabs is a granite crag in the Organ Mountains, near Las Cruces. It has nine roped routes graded from 5.5 to 5.8.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106154664/east-slabs", "https://www.mountainproject.com/area/108254627/sugarloaf-area"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106154664/east-slabs",
+    "https://www.mountainproject.com/area/108254627/sugarloaf-area"
+   ]
+  }
  },
  "nm_flowing_chi_wall": {
-  "_expect": { "name": "Flowing Chi Wall", "region": "New Mexico" },
+  "_expect": {
+   "name": "Flowing Chi Wall",
+   "region": "New Mexico"
+  },
   "blurb": "Flowing Chi Wall is an east-facing basalt crag near Questa. It has nine roped routes graded from 5.9 to 5.12.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106865162/flowing-chi-wall", "https://www.mountainproject.com/area/106059642/wild-and-scenic"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106865162/flowing-chi-wall",
+    "https://www.mountainproject.com/area/106059642/wild-and-scenic"
+   ]
+  }
  },
  "nm_gimmes_the": {
-  "_expect": { "name": "Gimmes, The", "region": "New Mexico" },
-  "blurb": "The Gimmes is a bouldering spot near Socorro. It has nine problems graded from V0 to V5.",
-  "review": { "sources": ["https://www.mountainproject.com/area/109160423/the-gimmes", "https://www.mountainproject.com/area/105791881/northern-box-areas"] }
+  "_expect": {
+   "name": "Gimmes, The",
+   "region": "New Mexico"
+  },
+  "blurb": "The Gimmes is a bouldering spot near Socorro. It has nine problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109160423/the-gimmes",
+    "https://www.mountainproject.com/area/105791881/northern-box-areas"
+   ]
+  }
  },
  "nm_l3_el_grito_del_norte_wall": {
-  "_expect": { "name": "El Grito Del Norte Wall", "region": "New Mexico" },
+  "_expect": {
+   "name": "El Grito Del Norte Wall",
+   "region": "New Mexico"
+  },
   "blurb": "El Grito Del Norte Wall is a crag near Taos. It has nine roped routes graded from 5.10 to 5.12.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105936487/el-grito-del-norte-wall", "https://www.mountainproject.com/area/106568028/utopian-vistas"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105936487/el-grito-del-norte-wall",
+    "https://www.mountainproject.com/area/106568028/utopian-vistas"
+   ]
+  }
  },
  "nm_new_beginnings_wall": {
-  "_expect": { "name": "New Beginnings Wall", "region": "New Mexico" },
+  "_expect": {
+   "name": "New Beginnings Wall",
+   "region": "New Mexico"
+  },
   "blurb": "New Beginnings Wall is a crag near Truth or Consequences. It has nine roped routes graded from 5.9 to 5.13.",
-  "review": { "sources": ["https://www.mountainproject.com/area/106527555/new-beginnings-wall", "https://www.mountainproject.com/area/106527523/bat-cave-area"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106527555/new-beginnings-wall",
+    "https://www.mountainproject.com/area/106527523/bat-cave-area"
+   ]
+  }
  },
  "nm_pocket_change_wall": {
-  "_expect": { "name": "Pocket Change Wall", "region": "New Mexico" },
+  "_expect": {
+   "name": "Pocket Change Wall",
+   "region": "New Mexico"
+  },
   "blurb": "Pocket Change Wall is a south-facing crag near Socorro. It has nine roped routes graded from 5.8 to 5.12.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105897126/pocket-change-wall", "https://www.mountainproject.com/area/105791913/southern-box-areas"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105897126/pocket-change-wall",
+    "https://www.mountainproject.com/area/105791913/southern-box-areas"
+   ]
+  }
  },
  "_skipped": {
   "nm_high_rock": "parent page (Lower Juan Tabo Canyon) mentions the Sandia Pueblo boundary / tribal land"

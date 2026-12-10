@@ -1,28 +1,60 @@
 {
  "ny_all_star_boulder": {
-  "_expect": {"name": "All-Star Boulder", "region": "New York"},
+  "_expect": {
+   "name": "All-Star Boulder",
+   "region": "New York"
+  },
   "blurb": "All-Star Boulder is a bouldering spot near Caroga Lake. It has five problems graded from V0 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112827183/all-star-boulder", "https://www.mountainproject.com/area/112827144/green-lake-boulders"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112827183/all-star-boulder",
+    "https://www.mountainproject.com/area/112827144/green-lake-boulders"
+   ]
+  }
  },
  "ny_birch_wall": {
-  "_expect": {"name": "Birch Wall", "region": "New York"},
-  "blurb": "Birch Wall is a crag in Chapel Pond Pass, near Keene Valley. Its roped routes are graded from 5.7 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106523766/birch-wall", "https://www.mountainproject.com/area/106523759/spankys-area"]}
+  "_expect": {
+   "name": "Birch Wall",
+   "region": "New York"
+  },
+  "blurb": "Birch Wall is a crag in Chapel Pond Pass, near Keene Valley. Its roped routes are graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106523766/birch-wall",
+    "https://www.mountainproject.com/area/106523759/spankys-area"
+   ]
+  }
  },
  "ny_left_end": {
-  "_expect": {"name": "Left End", "region": "New York"},
+  "_expect": {
+   "name": "Left End",
+   "region": "New York"
+  },
   "blurb": "Left End is a crag near North Hudson. It has five roped routes graded from 5.7 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106696951/left-end", "https://www.mountainproject.com/area/106444919/deadwater"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106696951/left-end",
+    "https://www.mountainproject.com/area/106444919/deadwater"
+   ]
+  }
  },
  "ny_giants_workshop": {
-  "_expect": {"name": "Giants Workshop", "region": "New York"},
+  "_expect": {
+   "name": "Giants Workshop",
+   "region": "New York"
+  },
   "blurb": "Giants Workshop is a crag near New Paltz. It has five roped routes graded from 5.12 to 5.13.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106921248/giants-workshop", "https://www.mountainproject.com/area/105798167/the-gunks"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106921248/giants-workshop",
+    "https://www.mountainproject.com/area/105798167/the-gunks"
+   ]
+  }
  },
  "_skipped": {
   "ny_sweet_fern_hill": "place unsure: page names no town, and its directions describe Hammond Pond (looks copied from another state's page)",
   "ny_camalot_cliff": "place unsure: no page names a town and coordinates sit between Elizabethtown and Keene Valley",
   "ny_deep_woods_boulder": "under Ice Pond (sensitive access)",
   "ny_moby_boulder": "under Ice Pond (sensitive access)"
-}
+ }
 }

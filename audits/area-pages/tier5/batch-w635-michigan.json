@@ -1,28 +1,56 @@
 {
  "mi_bog_bloc": {
-  "_expect": {"name": "Bog Bloc", "region": "Michigan"},
+  "_expect": {
+   "name": "Bog Bloc",
+   "region": "Michigan"
+  },
   "blurb": "Bog Bloc is a small gneiss outcrop on the Rock Loop trail near Wetmore Pond, off County Road 550 north of Marquette in Michigan's Upper Peninsula. It faces southeast and stands about 15 feet tall. There are six boulder problems, from VB to V3.",
-  "review": {"sources": ["https://www.mountainproject.com/area/117024022/bog-bloc", "https://www.mountainproject.com/area/117023910/rock-loop-outcrops"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117024022/bog-bloc",
+    "https://www.mountainproject.com/area/117023910/rock-loop-outcrops"
+   ]
+  }
  },
  "mi_carney_talus_bouldering": {
-  "_expect": {"name": "Carney Talus Bouldering", "region": "Michigan"},
+  "_expect": {
+   "name": "Carney Talus Bouldering",
+   "region": "Michigan"
+  },
   "blurb": "Carney Talus Bouldering is a handful of boulders scattered through a scree field about ten miles north of Iron Mountain in Michigan's Upper Peninsula. There are six problems, ranging from V0 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118881910/carney-talus-bouldering", "https://www.mountainproject.com/area/118881893/carney-talus", "https://www.mountainproject.com/area/200655031/carney-area"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118881910/carney-talus-bouldering",
+    "https://www.mountainproject.com/area/118881893/carney-talus",
+    "https://www.mountainproject.com/area/200655031/carney-area"
+   ]
+  }
  },
  "mi_swamp_room": {
-  "_expect": {"name": "Swamp Room", "region": "Michigan"},
+  "_expect": {
+   "name": "Swamp Room",
+   "region": "Michigan"
+  },
   "blurb": "Swamp Room is a set of short gneiss boulders in the swampy ground around Lily Pond, reached from the Wetmore Pond trailhead off County Road 550 north of Marquette. There are six problems, ranging from VB to V5.",
-  "review": {"sources": ["https://www.mountainproject.com/area/118936175/swamp-room", "https://www.mountainproject.com/area/118936108/lily-pond"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118936175/swamp-room",
+    "https://www.mountainproject.com/area/118936108/lily-pond"
+   ]
+  }
  },
  "mi_banana_bloc": {
-  "_expect": {"name": "Banana Bloc", "region": "Michigan"},
+  "_expect": {
+   "name": "Banana Bloc",
+   "region": "Michigan"
+  },
   "blurb": "Banana Bloc is a single boulder on Wetmore Peak, reached from the Wetmore Landing parking area off County Road 550 north of Marquette in Michigan's Upper Peninsula. It has six problems, ranging from V0 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/125107675/banana-bloc", "https://www.mountainproject.com/area/118229290/wetmore-peak"]}
- },
- "mi_yooper_dome": {
-  "_expect": {"name": "Yooper Dome", "region": "Michigan"},
-  "blurb": "Yooper Dome is a southwest-facing gneiss crag off County Road 550 north of Marquette in Michigan's Upper Peninsula. There are five roped routes, with grades from 5.7 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/201701022/yooper-dome", "https://www.mountainproject.com/area/118208426/550-roped"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125107675/banana-bloc",
+    "https://www.mountainproject.com/area/118229290/wetmore-peak"
+   ]
+  }
  },
  "_skipped": {
   "mi_backside_aka_assland": "Own page is a stub (description and directions are just '...'); no second page about it",
@@ -31,5 +59,18 @@
  },
  "_conflicts": {
   "mi_carney_talus_bouldering": "Stored rock gneiss, but parent pages (Carney Area, Iron Mountain) describe the rock as quartzite; no rock named in blurb. https://www.mountainproject.com/area/200655031/carney-area"
+ },
+ "mi_yooper_dome": {
+  "_expect": {
+   "name": "Yooper Dome",
+   "region": "Michigan"
+  },
+  "blurb": "Yooper Dome is a southwest-facing gneiss crag off County Road 550 north of Marquette in Michigan's Upper Peninsula. There are five roped routes, with grades from 5.3 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201701022/yooper-dome",
+    "https://www.mountainproject.com/area/118208426/550-roped"
+   ]
+  }
  }
 }

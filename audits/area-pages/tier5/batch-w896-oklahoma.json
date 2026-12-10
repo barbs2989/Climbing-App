@@ -1,40 +1,96 @@
 {
-  "ok_blackout_boulder": {
-    "_expect": {"name": "Blackout Boulder", "region": "Oklahoma"},
-    "blurb": "Blackout Boulder is a granite bouldering spot near Indiahoma. It has five problems graded from V1 to V8.",
-    "review": {"sources": ["https://www.mountainproject.com/area/105986481/blackout-boulder", "https://www.mountainproject.com/area/105986397/pear-and-apple-bouldering"]}
+ "ok_blackout_boulder": {
+  "_expect": {
+   "name": "Blackout Boulder",
+   "region": "Oklahoma"
   },
-  "ok_paperboy_millionaire_boulder": {
-    "_expect": {"name": "Paperboy Millionaire boulder", "region": "Oklahoma"},
-    "blurb": "Paperboy Millionaire boulder is a granite bouldering spot near Medicine Park. It has five problems graded from V1 to V6.",
-    "review": {"sources": ["https://www.mountainproject.com/area/121313496/paperboy-millionaire-boulder", "https://www.mountainproject.com/area/121345900/forgot-to-pull-out"]}
-  },
-  "ok_not_chill_chill_spot": {
-    "_expect": {"name": "NOT CHILL CHILL SPOT", "region": "Oklahoma"},
-    "blurb": "Not Chill Chill Spot is a granite bouldering spot near Medicine Park. It has five problems graded from V0 to V5.",
-    "review": {"sources": ["https://www.mountainproject.com/area/125210025/not-chill-chill-spot", "https://www.mountainproject.com/area/120205860/gatekeepers"]}
-  },
-  "ok_phineas_and_ferb": {
-    "_expect": {"name": "Phineas And Ferb", "region": "Oklahoma"},
-    "blurb": "Phineas And Ferb is a granite bouldering spot near Medicine Park. It has five problems graded from V1 to V3.",
-    "review": {"sources": ["https://www.mountainproject.com/area/125580712/phineas-and-ferb", "https://www.mountainproject.com/area/125580158/kids-streak"]}
-  },
-  "ok_the_candy_shop": {
-    "_expect": {"name": "The Candy Shop", "region": "Oklahoma"},
-    "blurb": "The Candy Shop is a sandstone bouldering spot near Hominy. It has five problems graded from V0 to V5.",
-    "review": {"sources": ["https://www.mountainproject.com/area/123868253/the-candy-shop", "https://www.mountainproject.com/area/123722882/boar-creek"]}
-  },
-  "ok_2_golden_nugget": {
-    "_expect": {"name": "Golden Nugget", "region": "Oklahoma"},
-    "blurb": "Golden Nugget is a bouldering spot near Cache. It has five problems graded from V0 to V4.",
-    "review": {"sources": ["https://www.mountainproject.com/area/122266736/2-golden-nugget", "https://www.mountainproject.com/area/122266671/boulder-picnic-area-treasure-valley"]}
-  },
-  "ok_vault_123": {
-    "_expect": {"name": "Vault 123", "region": "Oklahoma"},
-    "blurb": "Vault 123 is a granite bouldering spot near Indiahoma. It has five problems graded from V0 to V3.",
-    "review": {"sources": ["https://www.mountainproject.com/area/202332508/vault-123", "https://www.mountainproject.com/area/108227637/desperate-reality-cliff-bouldering"]}
-  },
-  "_skipped": {
-    "ok_bear_s_glen_boulder": "place unsure: pages name no town and the nearest candidates (Prue, Keystone, Mannford) are not clearly distinguishable"
+  "blurb": "Blackout Boulder is a granite bouldering spot near Indiahoma. It has five problems graded from V1 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105986481/blackout-boulder",
+    "https://www.mountainproject.com/area/105986397/pear-and-apple-bouldering"
+   ]
   }
+ },
+ "ok_paperboy_millionaire_boulder": {
+  "_expect": {
+   "name": "Paperboy Millionaire boulder",
+   "region": "Oklahoma"
+  },
+  "blurb": "Paperboy Millionaire boulder is a granite bouldering spot near Medicine Park. It has five problems graded from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121313496/paperboy-millionaire-boulder",
+    "https://www.mountainproject.com/area/121345900/forgot-to-pull-out"
+   ]
+  }
+ },
+ "ok_not_chill_chill_spot": {
+  "_expect": {
+   "name": "NOT CHILL CHILL SPOT",
+   "region": "Oklahoma"
+  },
+  "blurb": "Not Chill Chill Spot is a granite bouldering spot near Medicine Park. It has five problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125210025/not-chill-chill-spot",
+    "https://www.mountainproject.com/area/120205860/gatekeepers"
+   ]
+  }
+ },
+ "ok_phineas_and_ferb": {
+  "_expect": {
+   "name": "Phineas And Ferb",
+   "region": "Oklahoma"
+  },
+  "blurb": "Phineas And Ferb is a granite bouldering spot near Medicine Park. It has five problems graded from V2 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125580712/phineas-and-ferb",
+    "https://www.mountainproject.com/area/125580158/kids-streak"
+   ]
+  }
+ },
+ "ok_the_candy_shop": {
+  "_expect": {
+   "name": "The Candy Shop",
+   "region": "Oklahoma"
+  },
+  "blurb": "The Candy Shop is a sandstone bouldering spot near Hominy. It has five problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123868253/the-candy-shop",
+    "https://www.mountainproject.com/area/123722882/boar-creek"
+   ]
+  }
+ },
+ "ok_2_golden_nugget": {
+  "_expect": {
+   "name": "Golden Nugget",
+   "region": "Oklahoma"
+  },
+  "blurb": "Golden Nugget is a bouldering spot near Cache. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122266736/2-golden-nugget",
+    "https://www.mountainproject.com/area/122266671/boulder-picnic-area-treasure-valley"
+   ]
+  }
+ },
+ "ok_vault_123": {
+  "_expect": {
+   "name": "Vault 123",
+   "region": "Oklahoma"
+  },
+  "blurb": "Vault 123 is a granite bouldering spot near Indiahoma. It has five problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202332508/vault-123",
+    "https://www.mountainproject.com/area/108227637/desperate-reality-cliff-bouldering"
+   ]
+  }
+ },
+ "_skipped": {
+  "ok_bear_s_glen_boulder": "place unsure: pages name no town and the nearest candidates (Prue, Keystone, Mannford) are not clearly distinguishable"
+ }
 }

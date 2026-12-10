@@ -1,0 +1,17 @@
+{
+ "or_fairly_glen": {
+  "_expect": {"name": "Fairly Glen", "region": "Oregon"},
+  "blurb": "Fairly Glen is a bouldering spot near Bend. It has seven problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122199760/fairly-glen", "https://www.mountainproject.com/area/122196554/the-green-gate"]}
+ },
+ "_skipped": {
+  "or_non_aggro_gully_left_side": "page lists only three routes against seven in the input; Smith Rock parent carries a seasonal raptor closure notice",
+  "or_h_upper_walt_s_wall": "place unsure: no incorporated town within about 20 km of the coordinates (directions start in Eugene, 14 miles up forest roads)",
+  "or_g_lower_walt_s_wall": "place unsure: no incorporated town within about 20 km of the coordinates (directions start in Eugene, 14 miles up forest roads)",
+  "or_8_cascade_wall": "Terra Nova parent page describes a raptor (peregrine) monitoring programme with closure recommendations; access unclear",
+  "or_4_icicle_wall": "Terra Nova parent page describes a raptor (peregrine) monitoring programme with closure recommendations; access unclear; page lists only three routes against seven",
+  "or_5_spring_rock": "page list has three ungraded entries and a top-rope line; grades on the page (5.10 to 5.11) disagree with input range, so count and range would be unreliable",
+  "or_5_the_leaning_tower_area": "place unsure: nearest places (Parkdale, Government Camp) are unincorporated and Hood River is over 30 km away"
+ },
+ "_conflicts": {}
+}

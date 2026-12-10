@@ -1,63 +1,63 @@
 {
-  "nh_09_c_lot_crag": {
-    "_expect": {
-      "name": "C Lot Crag",
-      "region": "New Hampshire"
-    },
-    "blurb": "C Lot Crag is a crag in Pinkham Notch, near Jackson. It has six roped routes graded from 5.7 to 5.10. The walk-in takes about twenty-five minutes.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/119540351/c-lot-crag",
-        "https://www.mountainproject.com/area/110932384/wm-pinkham-presidentials"
-      ]
-    }
+ "nh_09_c_lot_crag": {
+  "_expect": {
+   "name": "C Lot Crag",
+   "region": "New Hampshire"
   },
-  "nh_stonewall_boulders": {
-    "_expect": {
-      "name": "Stonewall Boulders",
-      "region": "New Hampshire"
-    },
-    "blurb": "Stonewall Boulders is a bouldering spot near Kingston. It has six problems graded from V0 to V3.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/120434348/stonewall-boulders",
-        "https://www.mountainproject.com/area/117912209/rock-rimmon-state-forest"
-      ]
-    }
+  "blurb": "C Lot Crag is a crag in Pinkham Notch, near Jackson. It has six roped routes graded from 5.7 to 5.10. The walk-in takes about twenty-five minutes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119540351/c-lot-crag",
+    "https://www.mountainproject.com/area/110932384/wm-pinkham-presidentials"
+   ]
+  }
+ },
+ "nh_stonewall_boulders": {
+  "_expect": {
+   "name": "Stonewall Boulders",
+   "region": "New Hampshire"
   },
-  "nh_gazebo_area": {
-    "_expect": {
-      "name": "Gazebo Area",
-      "region": "New Hampshire"
-    },
-    "blurb": "Gazebo Area is a bouldering spot near Weare. It has six problems graded from V0 to V5.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/113811005/gazebo-area",
-        "https://www.mountainproject.com/area/113709129/the-north-end",
-        "https://www.nhstateparks.org/find-parks-trails/clough-state-park/"
-      ]
-    }
+  "blurb": "Stonewall Boulders is a bouldering spot near Kingston. It has six problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120434348/stonewall-boulders",
+    "https://www.mountainproject.com/area/117912209/rock-rimmon-state-forest"
+   ]
+  }
+ },
+ "nh_gazebo_area": {
+  "_expect": {
+   "name": "Gazebo Area",
+   "region": "New Hampshire"
   },
-  "nh_vitality_area": {
-    "_expect": {
-      "name": "Vitality Area",
-      "region": "New Hampshire"
-    },
-    "blurb": "Vitality Area is a bouldering spot near Weare. It has six problems graded from V0 to V5.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/115963217/vitality-area",
-        "https://www.mountainproject.com/area/115963206/buoy-area",
-        "https://www.nhstateparks.org/find-parks-trails/clough-state-park/"
-      ]
-    }
+  "blurb": "Gazebo Area is a bouldering spot near Weare. It has six problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113811005/gazebo-area",
+    "https://www.mountainproject.com/area/113709129/the-north-end",
+    "https://www.nhstateparks.org/find-parks-trails/clough-state-park/"
+   ]
+  }
+ },
+ "nh_vitality_area": {
+  "_expect": {
+   "name": "Vitality Area",
+   "region": "New Hampshire"
   },
-  "_skipped": {
-    "nh_upper_slabs_and_cracks_the": "parent Hall's Ledge page notes neighbours (townhouses) object to parking at the approach pull-out",
-    "nh_1_a_wall": "page mixes boulder problems and top-rope routes, so the count and range would mislead",
-    "nh_tunnel_boulder": "under Town Forest South / Exeter Area Bouldering (excluded parent)",
-    "nh_quarryman_boulder": "under Town Forest South / Exeter Area Bouldering (excluded parent)"
-  },
-  "_conflicts": {}
+  "blurb": "Vitality Area is a bouldering spot near Weare. It has six problems graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115963217/vitality-area",
+    "https://www.mountainproject.com/area/115963206/buoy-area",
+    "https://www.nhstateparks.org/find-parks-trails/clough-state-park/"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_upper_slabs_and_cracks_the": "parent Hall's Ledge page notes neighbours (townhouses) object to parking at the approach pull-out",
+  "nh_1_a_wall": "page mixes boulder problems and top-rope routes, so the count and range would mislead",
+  "nh_tunnel_boulder": "under Town Forest South / Exeter Area Bouldering (excluded parent)",
+  "nh_quarryman_boulder": "under Town Forest South / Exeter Area Bouldering (excluded parent)"
+ },
+ "_conflicts": {}
 }

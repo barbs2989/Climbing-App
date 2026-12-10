@@ -1,25 +1,49 @@
 {
-  "ok_the_dugout_bush_league": {
-    "_expect": {"name": "The Dugout - Bush League", "region": "Oklahoma"},
-    "blurb": "The Dugout - Bush League is an east-facing bouldering spot near Indiahoma. It has five problems graded from V0 to V3.",
-    "review": {"sources": ["https://www.mountainproject.com/area/202469956/the-dugout-bush-league", "https://www.mountainproject.com/area/202469918/bush-league-bouldering-south-of-bat-cave-west-of-steak-dinner"]}
+ "ok_the_dugout_bush_league": {
+  "_expect": {
+   "name": "The Dugout - Bush League",
+   "region": "Oklahoma"
   },
-  "ok_corridor": {
-    "_expect": {"name": "Corridor", "region": "Oklahoma"},
-    "blurb": "Corridor is a bouldering spot near Indiahoma. It has five problems graded from V1 to V4.",
-    "review": {"sources": ["https://www.mountainproject.com/area/124974501/corridor", "https://www.mountainproject.com/area/124956748/hiltons-hill-west"]}
+  "blurb": "The Dugout - Bush League is an east-facing bouldering spot near Indiahoma. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202469956/the-dugout-bush-league",
+    "https://www.mountainproject.com/area/202469918/bush-league-bouldering-south-of-bat-cave-west-of-steak-dinner"
+   ]
+  }
+ },
+ "ok_corridor": {
+  "_expect": {
+   "name": "Corridor",
+   "region": "Oklahoma"
   },
-  "ok_charles_mingus": {
-    "_expect": {"name": "Charles Mingus", "region": "Oklahoma"},
-    "blurb": "Charles Mingus is a bouldering spot near Medicine Park. It has five problems graded from V1 to V5.",
-    "review": {"sources": ["https://www.mountainproject.com/area/119683270/charles-mingus", "https://www.mountainproject.com/area/120169873/the-jazz-workshop"]}
+  "blurb": "Corridor is a bouldering spot near Indiahoma. It has five problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124974501/corridor",
+    "https://www.mountainproject.com/area/124956748/hiltons-hill-west"
+   ]
+  }
+ },
+ "ok_charles_mingus": {
+  "_expect": {
+   "name": "Charles Mingus",
+   "region": "Oklahoma"
   },
-  "_skipped": {
-    "ok_jungle_gym_boulder": "grade range would rest on a placeholder 'V-easy' entry (Alex Warmup)",
-    "ok_divergent_boulder": "McGee Creek requires a climbing permit/registration",
-    "ok_galactic_roof": "McGee Creek requires a climbing permit/registration",
-    "ok_intuition_boulder": "McGee Creek (breadcrumb via Whiskey Flats Boulders) requires a climbing permit/registration",
-    "ok_davine_roof": "McGee Creek (Lower Carnasaw) requires a climbing permit/registration"
-  },
-  "_conflicts": {}
+  "blurb": "Charles Mingus is a bouldering spot near Medicine Park. It has five problems graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119683270/charles-mingus",
+    "https://www.mountainproject.com/area/120169873/the-jazz-workshop"
+   ]
+  }
+ },
+ "_skipped": {
+  "ok_jungle_gym_boulder": "grade range would rest on a placeholder 'V-easy' entry (Alex Warmup)",
+  "ok_divergent_boulder": "McGee Creek requires a climbing permit/registration",
+  "ok_galactic_roof": "McGee Creek requires a climbing permit/registration",
+  "ok_intuition_boulder": "McGee Creek (breadcrumb via Whiskey Flats Boulders) requires a climbing permit/registration",
+  "ok_davine_roof": "McGee Creek (Lower Carnasaw) requires a climbing permit/registration"
+ },
+ "_conflicts": {}
 }

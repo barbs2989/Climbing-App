@@ -1,23 +1,55 @@
 {
  "nm_rabbit_rock": {
-  "_expect": {"name": "Rabbit Rock", "region": "New Mexico"},
+  "_expect": {
+   "name": "Rabbit Rock",
+   "region": "New Mexico"
+  },
   "blurb": "Rabbit Rock is a rhyolite crag near Los Alamos. It has six roped routes graded from 5.8 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111979857/rabbit-rock", "https://www.mountainproject.com/area/106382985/upper-east-fork-uef"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111979857/rabbit-rock",
+    "https://www.mountainproject.com/area/106382985/upper-east-fork-uef"
+   ]
+  }
  },
  "nm_perp_area": {
-  "_expect": {"name": "Perp Area", "region": "New Mexico"},
-  "blurb": "Perp Area is a crag near San Ysidro. It has six roped routes graded from 5.6 to 5.13.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106027407/perp-area", "https://www.mountainproject.com/area/106027370/the-broken-arrows"]}
+  "_expect": {
+   "name": "Perp Area",
+   "region": "New Mexico"
+  },
+  "blurb": "Perp Area is a crag near San Ysidro. It has six roped routes graded from 5.5 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106027407/perp-area",
+    "https://www.mountainproject.com/area/106027370/the-broken-arrows"
+   ]
+  }
  },
  "nm_south_face_2": {
-  "_expect": {"name": "South Face", "region": "New Mexico"},
+  "_expect": {
+   "name": "South Face",
+   "region": "New Mexico"
+  },
   "blurb": "South Face is a bouldering spot near Roy. It has six problems graded from V0 to V2.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121731957/south-face", "https://www.mountainproject.com/area/121731910/mushroom-boulder"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121731957/south-face",
+    "https://www.mountainproject.com/area/121731910/mushroom-boulder"
+   ]
+  }
  },
  "nm_parking_and_valley_floor": {
-  "_expect": {"name": "Parking and Valley Floor", "region": "New Mexico"},
-  "blurb": "Parking and Valley Floor is a bouldering spot near Ponderosa. It has six problems graded from V1 to V5.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106623246/parking-and-valley-floor", "https://www.mountainproject.com/area/106279072/the-satellite"]}
+  "_expect": {
+   "name": "Parking and Valley Floor",
+   "region": "New Mexico"
+  },
+  "blurb": "Parking and Valley Floor is a bouldering spot near Ponderosa. It has six problems graded from V2 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106623246/parking-and-valley-floor",
+    "https://www.mountainproject.com/area/106279072/the-satellite"
+   ]
+  }
  },
  "_skipped": {
   "nm_midnight_pumpkin_wall": "under Enchanted Tower (skip list)",

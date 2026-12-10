@@ -1,8 +1,17 @@
 {
  "ny_misfit_boulder": {
-  "_expect": {"name": "Misfit Boulder", "region": "New York"},
-  "blurb": "Misfit Boulder is a bouldering spot near Potsdam. Its problems are graded from V0 to V9.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111962721/misfit-boulder", "https://www.mountainproject.com/area/111962700/the-west-side", "https://www.mountainproject.com/area/111962674/glenmeal"]}
+  "_expect": {
+   "name": "Misfit Boulder",
+   "region": "New York"
+  },
+  "blurb": "Misfit Boulder is a bouldering spot near Potsdam. Its problems are graded from VB to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111962721/misfit-boulder",
+    "https://www.mountainproject.com/area/111962700/the-west-side",
+    "https://www.mountainproject.com/area/111962674/glenmeal"
+   ]
+  }
  },
  "_skipped": {
   "ny_4_party_wall": "under Powerlinez (Yankee Ramparts)",

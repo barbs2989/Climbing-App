@@ -1,23 +1,55 @@
 {
  "ok_appetizer_boulder": {
-  "_expect": {"name": "Appetizer Boulder", "region": "Oklahoma"},
-  "blurb": "Appetizer Boulder is a bouldering spot near Indiahoma. It has six problems graded from VB to V3.",
-  "review": {"sources": ["https://www.mountainproject.com/area/112840246/appetizer-boulder", "https://www.mountainproject.com/area/106078174/steak-dinner-area-bouldering"]}
+  "_expect": {
+   "name": "Appetizer Boulder",
+   "region": "Oklahoma"
+  },
+  "blurb": "Appetizer Boulder is a bouldering spot near Indiahoma. It has six problems graded from VB to V2.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112840246/appetizer-boulder",
+    "https://www.mountainproject.com/area/106078174/steak-dinner-area-bouldering"
+   ]
+  }
  },
  "ok_law_school": {
-  "_expect": {"name": "Law School", "region": "Oklahoma"},
-  "blurb": "Law School is a bouldering spot near Indiahoma. It has six problems graded from V2 to V6.",
-  "review": {"sources": ["https://www.mountainproject.com/area/200358335/law-school", "https://www.mountainproject.com/area/200358278/spanish-canyon"]}
+  "_expect": {
+   "name": "Law School",
+   "region": "Oklahoma"
+  },
+  "blurb": "Law School is a bouldering spot near Indiahoma. It has six problems graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200358335/law-school",
+    "https://www.mountainproject.com/area/200358278/spanish-canyon"
+   ]
+  }
  },
  "ok_dick_boulder": {
-  "_expect": {"name": "Dick Boulder", "region": "Oklahoma"},
-  "blurb": "Dick Boulder is a bouldering spot near Indiahoma. Its problems are graded from V2 to V8.",
-  "review": {"sources": ["https://www.mountainproject.com/area/121531797/dick-boulder", "https://www.mountainproject.com/area/121531770/hidden-leaf-boulders"]}
+  "_expect": {
+   "name": "Dick Boulder",
+   "region": "Oklahoma"
+  },
+  "blurb": "Dick Boulder is a bouldering spot near Indiahoma. Its problems are graded from V2 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121531797/dick-boulder",
+    "https://www.mountainproject.com/area/121531770/hidden-leaf-boulders"
+   ]
+  }
  },
  "ok_southern_roadside_wall": {
-  "_expect": {"name": "Southern Roadside Wall", "region": "Oklahoma"},
+  "_expect": {
+   "name": "Southern Roadside Wall",
+   "region": "Oklahoma"
+  },
   "blurb": "Southern Roadside Wall is a crag near Stringtown. It has six roped routes graded from 5.7 to 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/107122890/southern-roadside-wall", "https://www.mountainproject.com/area/107122871/limestone-gap"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107122890/southern-roadside-wall",
+    "https://www.mountainproject.com/area/107122871/limestone-gap"
+   ]
+  }
  },
  "_skipped": {
   "ok_castle_walls_the": "page says private land (trust-owned, house being built nearby)",

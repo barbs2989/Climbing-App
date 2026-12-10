@@ -1,37 +1,37 @@
 {
-  "ny_swamp_2": {
-    "_expect": {
-      "name": "Swamp 2",
-      "region": "New York"
-    },
-    "blurb": "Swamp 2 is a bouldering spot near Saranac Lake. It has seven problems graded from V0 to V4.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107455695/swamp-2",
-        "https://www.mountainproject.com/area/107414199/second-set"
-      ]
-    }
+ "ny_swamp_2": {
+  "_expect": {
+   "name": "Swamp 2",
+   "region": "New York"
   },
-  "ny_ball_of_fame": {
-    "_expect": {
-      "name": "Ball of Fame",
-      "region": "New York"
-    },
-    "blurb": "Ball of Fame is a bouldering spot near Saranac Lake. Its problems are graded from V2 to V9.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/107455702/ball-of-fame",
-        "https://www.mountainproject.com/area/107414202/third-set"
-      ]
-    }
+  "blurb": "Swamp 2 is a bouldering spot near Saranac Lake. It has seven problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107455695/swamp-2",
+    "https://www.mountainproject.com/area/107414199/second-set"
+   ]
+  }
+ },
+ "ny_ball_of_fame": {
+  "_expect": {
+   "name": "Ball of Fame",
+   "region": "New York"
   },
-  "_skipped": {
-    "ny_southeast_wall": "mixes M-graded mixed routes with one ice route; no clean ice or roped range",
-    "ny_hoffman_notch": "page says first 1.5 miles of approach crosses private property; routes include M grades",
-    "ny_snowy_mt_climbs": "page lists an aid route (Buckwheat A0) among free routes; count would mislead",
-    "ny_summit_cliff": "Silver Lake Summit Cliff splits into an ice page (1 route) and a rock page (6 routes); mixes ice with trad, identity unclear",
-    "ny_h_genuflect_wall": "under Peterskill (permit/registration)",
-    "ny_salmon_river_falls_ice": "page says climbing at the main falls is forbidden (partial closure)"
-  },
-  "_conflicts": {}
+  "blurb": "Ball of Fame is a bouldering spot near Saranac Lake. Its problems are graded from V3 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107455702/ball-of-fame",
+    "https://www.mountainproject.com/area/107414202/third-set"
+   ]
+  }
+ },
+ "_skipped": {
+  "ny_southeast_wall": "mixes M-graded mixed routes with one ice route; no clean ice or roped range",
+  "ny_hoffman_notch": "page says first 1.5 miles of approach crosses private property; routes include M grades",
+  "ny_snowy_mt_climbs": "page lists an aid route (Buckwheat A0) among free routes; count would mislead",
+  "ny_summit_cliff": "Silver Lake Summit Cliff splits into an ice page (1 route) and a rock page (6 routes); mixes ice with trad, identity unclear",
+  "ny_h_genuflect_wall": "under Peterskill (permit/registration)",
+  "ny_salmon_river_falls_ice": "page says climbing at the main falls is forbidden (partial closure)"
+ },
+ "_conflicts": {}
 }

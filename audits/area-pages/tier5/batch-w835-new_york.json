@@ -1,18 +1,42 @@
 {
  "ny_blueberry_wall": {
-  "_expect": {"name": "Blueberry Wall", "region": "New York"},
+  "_expect": {
+   "name": "Blueberry Wall",
+   "region": "New York"
+  },
   "blurb": "Blueberry Wall is a crag near Elizabethtown. It has five roped routes graded from 5.2 to 5.3.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122831017/blueberry-wall", "https://www.mountainproject.com/area/122831003/blueberry-hill"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122831017/blueberry-wall",
+    "https://www.mountainproject.com/area/122831003/blueberry-hill"
+   ]
+  }
  },
  "ny_over_the_measles_wall": {
-  "_expect": {"name": "Over The Measles Wall", "region": "New York"},
+  "_expect": {
+   "name": "Over The Measles Wall",
+   "region": "New York"
+  },
   "blurb": "Over The Measles Wall is a crag near Johnsburg. It has five roped routes graded from 5.4 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106594270/over-the-measles-wall", "https://www.mountainproject.com/area/106594262/measles-walls"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106594270/over-the-measles-wall",
+    "https://www.mountainproject.com/area/106594262/measles-walls"
+   ]
+  }
  },
  "ny_roadside_boulder_3": {
-  "_expect": {"name": "Roadside Boulder", "region": "New York"},
-  "blurb": "Roadside Boulder is a bouldering spot in Cascade Pass, near Keene. It has five problems graded from V2 to V7.",
-  "review": {"sources": ["https://www.mountainproject.com/area/122724134/roadside-boulder", "https://www.mountainproject.com/area/105984794/keene-region"]}
+  "_expect": {
+   "name": "Roadside Boulder",
+   "region": "New York"
+  },
+  "blurb": "Roadside Boulder is a bouldering spot in Cascade Pass, near Keene. It has five problems graded from V2 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122724134/roadside-boulder",
+    "https://www.mountainproject.com/area/105984794/keene-region"
+   ]
+  }
  },
  "_skipped": {
   "ny_pain_in_the_heel_area": "under Antlion Cliff (permit/registration)",

@@ -1,28 +1,68 @@
 {
  "nm_fossil_wall": {
-  "_expect": {"name": "Fossil Wall", "region": "New Mexico"},
+  "_expect": {
+   "name": "Fossil Wall",
+   "region": "New Mexico"
+  },
   "blurb": "Fossil Wall is a limestone crag in Last Chance Canyon, near Carlsbad. It has six roped routes graded from 5.7 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106099837/fossil-wall", "https://www.mountainproject.com/area/105920274/last-chance-canyon"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106099837/fossil-wall",
+    "https://www.mountainproject.com/area/105920274/last-chance-canyon"
+   ]
+  }
  },
  "nm_corridor_the": {
-  "_expect": {"name": "Corridor, The", "region": "New Mexico"},
+  "_expect": {
+   "name": "Corridor, The",
+   "region": "New Mexico"
+  },
   "blurb": "The Corridor is a crag near Jemez Springs. It has six roped routes graded from 5.9 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105848501/the-corridor", "https://www.mountainproject.com/area/105847880/gilman-tunnels"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105848501/the-corridor",
+    "https://www.mountainproject.com/area/105847880/gilman-tunnels"
+   ]
+  }
  },
  "nm_right": {
-  "_expect": {"name": "Right", "region": "New Mexico"},
+  "_expect": {
+   "name": "Right",
+   "region": "New Mexico"
+  },
   "blurb": "Right is a crag near Placitas. It has six roped routes graded from 5.8 to 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108396037/right", "https://www.mountainproject.com/area/107304537/the-terrace"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108396037/right",
+    "https://www.mountainproject.com/area/107304537/the-terrace"
+   ]
+  }
  },
  "nm_center": {
-  "_expect": {"name": "Center", "region": "New Mexico"},
+  "_expect": {
+   "name": "Center",
+   "region": "New Mexico"
+  },
   "blurb": "Center is a crag near Placitas. It has six roped routes graded from 5.8 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108396008/center", "https://www.mountainproject.com/area/107304537/the-terrace"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108396008/center",
+    "https://www.mountainproject.com/area/107304537/the-terrace"
+   ]
+  }
  },
  "nm_backside_of_upper_mound_wounded_knee_area_northern_clus": {
-  "_expect": {"name": "Backside of Upper Mound/ Wounded Knee area (Northern cluster of boulders)", "region": "New Mexico"},
-  "blurb": "Backside of Upper Mound/ Wounded Knee area (Northern cluster of boulders) is a granite bouldering spot near Albuquerque. It has six problems graded from V2 to V6.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106364817/backside-of-upper-mound-wounded-knee-area-northern-cluster-of-boulders", "https://www.mountainproject.com/area/105789950/u-mound"]}
+  "_expect": {
+   "name": "Backside of Upper Mound/ Wounded Knee area (Northern cluster of boulders)",
+   "region": "New Mexico"
+  },
+  "blurb": "Backside of Upper Mound/ Wounded Knee area (Northern cluster of boulders) is a granite bouldering spot near Albuquerque. It has six problems graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106364817/backside-of-upper-mound-wounded-knee-area-northern-cluster-of-boulders",
+    "https://www.mountainproject.com/area/105789950/u-mound"
+   ]
+  }
  },
  "_skipped": {
   "nm_rapunzel_wall": "under Enchanted Tower (excluded parent)",

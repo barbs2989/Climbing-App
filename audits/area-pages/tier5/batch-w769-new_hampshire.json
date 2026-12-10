@@ -1,8 +1,56 @@
 {
- "nh_pulpit_falls": {"_expect": {"name": "Pulpit Falls", "region": "New Hampshire"}, "blurb": "Pulpit Falls is a bouldering spot near Winchester. It has five problems graded from V1 to V9.", "review": {"sources": ["https://www.mountainproject.com/area/113576383/pulpit-falls", "https://www.mountainproject.com/area/119928504/monadnock-region"]}},
- "nh_musquash_conservation_area": {"_expect": {"name": "Musquash Conservation Area", "region": "New Hampshire"}, "blurb": "Musquash Conservation Area is a bouldering spot near Londonderry. It has five problems graded from V0 to V6.", "review": {"sources": ["https://www.mountainproject.com/area/114355139/musquash-conservation-area", "https://www.mountainproject.com/area/110926634/merrimack-valley"]}},
- "nh_hoops_boulder": {"_expect": {"name": "Hoops Boulder", "region": "New Hampshire"}, "blurb": "Hoops Boulder is a bouldering spot near Hollis. It has five problems graded from V2 to V6.", "review": {"sources": ["https://www.mountainproject.com/area/115172340/hoops-boulder", "https://www.mountainproject.com/area/107950780/beaver-brook"]}},
- "nh_lone_wolf_boulder": {"_expect": {"name": "Lone Wolf Boulder", "region": "New Hampshire"}, "blurb": "Lone Wolf Boulder is a bouldering spot near Weare. It has five problems graded from V0 to V7.", "review": {"sources": ["https://www.mountainproject.com/area/114258733/lone-wolf-boulder", "https://www.mountainproject.com/area/116144964/lone-wolf-area"]}},
+ "nh_pulpit_falls": {
+  "_expect": {
+   "name": "Pulpit Falls",
+   "region": "New Hampshire"
+  },
+  "blurb": "Pulpit Falls is a bouldering spot near Winchester. It has five problems graded from V1 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113576383/pulpit-falls",
+    "https://www.mountainproject.com/area/119928504/monadnock-region"
+   ]
+  }
+ },
+ "nh_musquash_conservation_area": {
+  "_expect": {
+   "name": "Musquash Conservation Area",
+   "region": "New Hampshire"
+  },
+  "blurb": "Musquash Conservation Area is a bouldering spot near Londonderry. It has five problems graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114355139/musquash-conservation-area",
+    "https://www.mountainproject.com/area/110926634/merrimack-valley"
+   ]
+  }
+ },
+ "nh_hoops_boulder": {
+  "_expect": {
+   "name": "Hoops Boulder",
+   "region": "New Hampshire"
+  },
+  "blurb": "Hoops Boulder is a bouldering spot near Hollis. It has five problems graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115172340/hoops-boulder",
+    "https://www.mountainproject.com/area/107950780/beaver-brook"
+   ]
+  }
+ },
+ "nh_lone_wolf_boulder": {
+  "_expect": {
+   "name": "Lone Wolf Boulder",
+   "region": "New Hampshire"
+  },
+  "blurb": "Lone Wolf Boulder is a bouldering spot near Weare. It has five problems graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114258733/lone-wolf-boulder",
+    "https://www.mountainproject.com/area/116144964/lone-wolf-area"
+   ]
+  }
+ },
  "_skipped": {
   "nh_massabesic_lake_lake_ledges": "Access Issue box on its page: Manchester water supply land; mostly top-roped, access unclear",
   "nh_railroad_boulder": "approach follows the railroad track trail / railroad bed",

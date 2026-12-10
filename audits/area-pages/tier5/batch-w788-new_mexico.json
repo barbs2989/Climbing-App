@@ -1,28 +1,68 @@
 {
  "nm_breakfast_wall": {
-  "_expect": {"name": "Breakfast Wall", "region": "New Mexico"},
-  "blurb": "Breakfast Wall is an east-facing crag in Last Chance Canyon, near Carlsbad. It has seven roped routes graded from 5.6 to 5.10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106094170/breakfast-wall", "https://www.mountainproject.com/area/105920274/last-chance-canyon"]}
+  "_expect": {
+   "name": "Breakfast Wall",
+   "region": "New Mexico"
+  },
+  "blurb": "Breakfast Wall is an east-facing crag in Last Chance Canyon, near Carlsbad. It has seven roped routes graded from 5.4 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106094170/breakfast-wall",
+    "https://www.mountainproject.com/area/105920274/last-chance-canyon"
+   ]
+  }
  },
  "nm_entrance_pinnacle_sector": {
-  "_expect": {"name": "Entrance Pinnacle Sector", "region": "New Mexico"},
+  "_expect": {
+   "name": "Entrance Pinnacle Sector",
+   "region": "New Mexico"
+  },
   "blurb": "Entrance Pinnacle Sector is a crag in Capulin Canyon, near Los Alamos. It has seven roped routes graded from 5.10 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/115193497/entrance-pinnacle-sector", "https://www.mountainproject.com/area/115193347/ice-cream-parlor"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115193497/entrance-pinnacle-sector",
+    "https://www.mountainproject.com/area/115193347/ice-cream-parlor"
+   ]
+  }
  },
  "nm_little_squaretop_massif": {
-  "_expect": {"name": "Little Squaretop Massif", "region": "New Mexico"},
+  "_expect": {
+   "name": "Little Squaretop Massif",
+   "region": "New Mexico"
+  },
   "blurb": "Little Squaretop Massif is a crag in the Organ Mountains, near Las Cruces. It has seven roped routes graded from 5.7 to 5.9.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108540309/little-squaretop-massif", "https://www.mountainproject.com/area/108254623/needle-and-squaretops"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108540309/little-squaretop-massif",
+    "https://www.mountainproject.com/area/108254623/needle-and-squaretops"
+   ]
+  }
  },
  "nm_outcast_cave_and_ledge": {
-  "_expect": {"name": "Outcast Cave and Ledge", "region": "New Mexico"},
+  "_expect": {
+   "name": "Outcast Cave and Ledge",
+   "region": "New Mexico"
+  },
   "blurb": "Outcast Cave and Ledge is a bouldering spot near Las Cruces. It has seven problems graded from V0 to V6.",
-  "review": {"sources": ["https://www.mountainproject.com/area/108255313/outcast-cave-and-ledge", "https://www.mountainproject.com/area/105839039/south-central"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108255313/outcast-cave-and-ledge",
+    "https://www.mountainproject.com/area/105839039/south-central"
+   ]
+  }
  },
  "nm_plan_b_boulder": {
-  "_expect": {"name": "Plan B Boulder", "region": "New Mexico"},
+  "_expect": {
+   "name": "Plan B Boulder",
+   "region": "New Mexico"
+  },
   "blurb": "Plan B Boulder is a bouldering spot near Ruidoso. It has seven problems graded from V1 to V3.",
-  "review": {"sources": ["https://www.mountainproject.com/area/114277675/plan-b-boulder", "https://www.mountainproject.com/area/114277660/alto-lake-boulders"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114277675/plan-b-boulder",
+    "https://www.mountainproject.com/area/114277660/alto-lake-boulders"
+   ]
+  }
  },
  "_skipped": {
   "nm_radical_wall": "Parent New Canyon asks climbers to avoid rock shelters and pictographs",

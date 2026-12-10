@@ -1,8 +1,16 @@
 {
  "oh_right_boulder": {
-  "_expect": {"name": "Right Boulder", "region": "Ohio"},
-  "blurb": "Right Boulder is a bouldering spot near Springfield. Its problems are graded from V0 to V4.",
-  "review": {"sources": ["https://www.mountainproject.com/area/119125560/right-boulder", "https://www.mountainproject.com/area/107522447/veterans-park"]}
+  "_expect": {
+   "name": "Right Boulder",
+   "region": "Ohio"
+  },
+  "blurb": "Right Boulder is a bouldering spot near Springfield. Its problems are graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119125560/right-boulder",
+    "https://www.mountainproject.com/area/107522447/veterans-park"
+   ]
+  }
  },
  "_skipped": {
   "oh_miami_east_western_campus": "university campus with a buildering bridge route (artificial structure); not written",

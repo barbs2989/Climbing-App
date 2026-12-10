@@ -1,48 +1,48 @@
 {
-  "nc_conley_cove": {
-    "_expect": {
-      "name": "Conley Cove",
-      "region": "North Carolina"
-    },
-    "blurb": "Conley Cove is a crag in Linville Gorge, near Linville Falls. It has seven roped routes graded from 5.7 to 5.12.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/110649596/conley-cove",
-        "https://www.mountainproject.com/area/105873285/linville-gorge"
-      ]
-    }
+ "nc_conley_cove": {
+  "_expect": {
+   "name": "Conley Cove",
+   "region": "North Carolina"
   },
-  "nc_innuendo_boulder": {
-    "_expect": {
-      "name": "Innuendo Boulder",
-      "region": "North Carolina"
-    },
-    "blurb": "Innuendo Boulder is a bouldering spot near Glenville. It has seven problems graded from V0 to V8.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/200572341/innuendo-boulder",
-        "https://www.mountainproject.com/area/107508288/107-boulders"
-      ]
-    }
-  },
-  "nc_pit_the": {
-    "_expect": {
-      "name": "Pit, The",
-      "region": "North Carolina"
-    },
-    "blurb": "The Pit is a bouldering spot near Lake Lure. Its problems are graded from V5 to V7.",
-    "review": {
-      "sources": [
-        "https://www.mountainproject.com/area/113830133/the-pit",
-        "https://www.mountainproject.com/area/113828546/east-side-boulders"
-      ]
-    }
-  },
-  "_skipped": {
-    "nc_shortoff_upper_wall": "page carries an Unclimbed Cliff Closure (all routes, rim and campsites closed to entry)",
-    "nc_05_rising_sun_wall": "under Crowders Mountain (state park asks climbers to register)",
-    "nc_gym_the": "own list includes an 'Unknown' V3 placeholder entry, so count/range would rest on a placeholder",
-    "nc_zschiesche_s_corridor_left_side": "under Hanging Rock SP (state park asks climbers to register)",
-    "nc_moby_dick_boulder": "page location is a best guess ~13 km from the input coordinates; place unsure"
+  "blurb": "Conley Cove is a crag in Linville Gorge, near Linville Falls. It has seven roped routes graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110649596/conley-cove",
+    "https://www.mountainproject.com/area/105873285/linville-gorge"
+   ]
   }
+ },
+ "nc_innuendo_boulder": {
+  "_expect": {
+   "name": "Innuendo Boulder",
+   "region": "North Carolina"
+  },
+  "blurb": "Innuendo Boulder is a bouldering spot near Glenville. It has seven problems graded from V0 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200572341/innuendo-boulder",
+    "https://www.mountainproject.com/area/107508288/107-boulders"
+   ]
+  }
+ },
+ "nc_pit_the": {
+  "_expect": {
+   "name": "Pit, The",
+   "region": "North Carolina"
+  },
+  "blurb": "The Pit is a bouldering spot near Lake Lure. Its problems are graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113830133/the-pit",
+    "https://www.mountainproject.com/area/113828546/east-side-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "nc_shortoff_upper_wall": "page carries an Unclimbed Cliff Closure (all routes, rim and campsites closed to entry)",
+  "nc_05_rising_sun_wall": "under Crowders Mountain (state park asks climbers to register)",
+  "nc_gym_the": "own list includes an 'Unknown' V3 placeholder entry, so count/range would rest on a placeholder",
+  "nc_zschiesche_s_corridor_left_side": "under Hanging Rock SP (state park asks climbers to register)",
+  "nc_moby_dick_boulder": "page location is a best guess ~13 km from the input coordinates; place unsure"
+ }
 }

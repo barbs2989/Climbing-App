@@ -1,28 +1,68 @@
 {
  "nm_switchback_boulder": {
-  "_expect": {"name": "Switchback Boulder", "region": "New Mexico"},
+  "_expect": {
+   "name": "Switchback Boulder",
+   "region": "New Mexico"
+  },
   "blurb": "Switchback Boulder is a granite bouldering spot near Albuquerque. It has six problems graded from VB to V2.",
-  "review": {"sources": ["https://www.mountainproject.com/area/116563890/switchback-boulder", "https://www.mountainproject.com/area/105789950/u-mound"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116563890/switchback-boulder",
+    "https://www.mountainproject.com/area/105789950/u-mound"
+   ]
+  }
  },
  "nm_cow_turd_boulder": {
-  "_expect": {"name": "Cow Turd Boulder", "region": "New Mexico"},
-  "blurb": "Cow Turd Boulder is a bouldering spot in the Jemez Mountains, near Los Alamos. It has five problems graded from V0 to V2.",
-  "review": {"sources": ["https://www.mountainproject.com/area/124952426/cow-turd-boulder", "https://www.mountainproject.com/area/105845941/las-conchas"]}
+  "_expect": {
+   "name": "Cow Turd Boulder",
+   "region": "New Mexico"
+  },
+  "blurb": "Cow Turd Boulder is a bouldering spot in the Jemez Mountains, near Los Alamos. It has five problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124952426/cow-turd-boulder",
+    "https://www.mountainproject.com/area/105845941/las-conchas"
+   ]
+  }
  },
  "nm_c_long_rib": {
-  "_expect": {"name": "Long Rib", "region": "New Mexico"},
+  "_expect": {
+   "name": "Long Rib",
+   "region": "New Mexico"
+  },
   "blurb": "Long Rib is a granite crag in the Organ Mountains, near Las Cruces. It has five roped routes graded from 5.7 to 5.9.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111539730/long-rib", "https://www.mountainproject.com/area/111538465/rib-cage"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111539730/long-rib",
+    "https://www.mountainproject.com/area/111538465/rib-cage"
+   ]
+  }
  },
  "nm_03_bivi_wall_swallow_wall": {
-  "_expect": {"name": "Bivi Wall/Swallow Wall", "region": "New Mexico"},
+  "_expect": {
+   "name": "Bivi Wall/Swallow Wall",
+   "region": "New Mexico"
+  },
   "blurb": "Bivi Wall/Swallow Wall is a sandstone crag near Gallup. It has five roped routes graded from 5.10 to 5.11.",
-  "review": {"sources": ["https://www.mountainproject.com/area/105951507/bivi-wallswallow-wall", "https://www.mountainproject.com/area/105825851/original-side"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105951507/bivi-wallswallow-wall",
+    "https://www.mountainproject.com/area/105825851/original-side"
+   ]
+  }
  },
  "nm_dylan_s_secret_garden_bouldering": {
-  "_expect": {"name": "Dylan's Secret Garden Bouldering", "region": "New Mexico"},
-  "blurb": "Dylan's Secret Garden Bouldering is a rhyolite bouldering spot near Socorro. It has five problems graded from V2 to V10.",
-  "review": {"sources": ["https://www.mountainproject.com/area/106639553/dylans-secret-garden-bouldering", "https://www.mountainproject.com/area/105791039/the-box-climbing-areas"]}
+  "_expect": {
+   "name": "Dylan's Secret Garden Bouldering",
+   "region": "New Mexico"
+  },
+  "blurb": "Dylan's Secret Garden Bouldering is a rhyolite bouldering spot near Socorro. It has five problems graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106639553/dylans-secret-garden-bouldering",
+    "https://www.mountainproject.com/area/105791039/the-box-climbing-areas"
+   ]
+  }
  },
  "_skipped": {
   "nm_tim_s_thumb": "under Comales Canyon (excluded parent; Comales Trailhead)",
