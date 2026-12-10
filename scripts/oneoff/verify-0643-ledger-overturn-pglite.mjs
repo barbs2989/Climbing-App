@@ -1,9 +1,9 @@
-// verify-0624-ledger-overturn-pglite.mjs: replays every migration into PGlite and proves 0624. An edit the owner
+// verify-0643-ledger-overturn-pglite.mjs: replays every migration into PGlite and proves 0643. An edit the owner
 // approves rewrites the research ledger's row for that column (value, method 'owner', still locked, the old value and
-// its sources kept as history) once 0623 has written the column; a field the page only overlays leaves the ledger's
+// its sources kept as history) once 0642 has written the column; a field the page only overlays leaves the ledger's
 // value and marks a locked row disputed; taking the approval back restores the row, in either order when two
 // approvals are stacked; the field stays High throughout; the ledger stays unreadable to a climber.
-// No production database: node scripts/oneoff/verify-0624-ledger-overturn-pglite.mjs. Exits 1 on failure.
+// No production database: node scripts/oneoff/verify-0643-ledger-overturn-pglite.mjs. Exits 1 on failure.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -264,5 +264,5 @@ const dt = await takeBack(dw);
 lw = await L("waypoints");
 ok(!dt.e && lw.level === "locked" && lw.history.length === 0 && JSON.stringify(await page("waypoints")) !== pageBefore, "the owner can still take that approval back, and the ledger returns to its record", errOf(dt) || JSON.stringify(lw));
 
-console.log(fails ? `\nverify-0624: ${fails} FAILED` : "\nverify-0624: ok — an approval overturns the ledger and the column; taking it back restores both");
+console.log(fails ? `\nverify-0643: ${fails} FAILED` : "\nverify-0643: ok — an approval overturns the ledger and the column; taking it back restores both");
 process.exit(fails ? 1 : 0);

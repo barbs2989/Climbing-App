@@ -1,9 +1,9 @@
-// verify-0622-locked-field-challenge-pglite.mjs: replays every migration into PGlite and proves 0622. A field locked at
+// verify-0641-locked-field-challenge-pglite.mjs: replays every migration into PGlite and proves 0641. A field locked at
 // high confidence takes a HELD edit when it carries a reason of 10+ characters, and refuses it without; name, discipline
 // and rock style stay flag-only; the mark (challenges_lock) is the database's to set; only the owner approves one (not a
 // reviewer, not the review autopilot's account); turning one down is not a strike unless the reviewer says so, and an
 // ordinary edit still strikes by default. No production database:
-// node scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs. Exits 1 on failure.
+// node scripts/oneoff/verify-0641-locked-field-challenge-pglite.mjs. Exits 1 on failure.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -278,5 +278,5 @@ await q("update public.routes set waypoints = '[{\"name\":\"Base of the climb\",
 await db.exec("commit");
 ok((await pinsOf()) !== pins0, "the owner's write still lands");
 
-console.log(fails ? `\nverify-0622: ${fails} FAILED` : "\nverify-0622: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
+console.log(fails ? `\nverify-0641: ${fails} FAILED` : "\nverify-0641: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
 process.exit(fails ? 1 : 0);

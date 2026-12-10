@@ -11,7 +11,7 @@
 //                    have an edit waiting on (ctx.waiting, from the route's own _pendingEdits). The page's
 //                    value does not change; the mark opens the edit sheet at that field, where the edit can
 //                    be taken back or replaced (0611).
-//   ConfChip       — the level, and a ⚑ Flag button. High = "locked": since 0622 the edit pencil for
+//   ConfChip       — the level, and a ⚑ Flag button. High = "locked": since 0641 the edit pencil for
 //                    that field opens the edit sheet at its row, which takes a correction with a reason;
 //                    only name, discipline and rock style go straight to the flag sheet (openFix).
 //

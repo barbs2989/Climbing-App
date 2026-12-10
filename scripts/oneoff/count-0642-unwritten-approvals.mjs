@@ -1,8 +1,8 @@
-// count-0623-unwritten-approvals.mjs — READ-ONLY. How many approved route field edits (the latest approved edit per
-// route and field) hold a value their routes column does not, by the conversion 0623's _route_field_to_column applies?
+// count-0642-unwritten-approvals.mjs — READ-ONLY. How many approved route field edits (the latest approved edit per
+// route and field) hold a value their routes column does not, by the conversion 0642's _route_field_to_column applies?
 // That is the backlog a backfill (apply_approved_route_field per route and field) would write. Writes nothing.
 // Service key (contributions is private to reviewers since 0530). Run under the dbslot gate:
-//   node scripts/oneoff/count-0623-unwritten-approvals.mjs [--json]
+//   node scripts/oneoff/count-0642-unwritten-approvals.mjs [--json]
 import "../lib/load-env.mjs";
 import { selectAll, requireServiceKey, SUPABASE_URL, headers } from "../lib/supabase-env.mjs";
 

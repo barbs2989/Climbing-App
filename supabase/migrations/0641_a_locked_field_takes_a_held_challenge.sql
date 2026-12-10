@@ -1,4 +1,4 @@
--- 0622: a LOCKED field accepts a held edit (a "challenge"), with a reason.
+-- 0641: a LOCKED field accepts a held edit (a "challenge"), with a reason.
 --
 -- Owner, 2026-12-09 (design review of route-field editing). Until now a field at high confidence refused
 -- every edit ("This detail is locked at high confidence; flag it instead"), and a flag carries a note but no
@@ -25,7 +25,7 @@ begin;
 
 alter table public.contributions add column if not exists challenges_lock boolean not null default false;
 comment on column public.contributions.challenges_lock is
-  '0622: this field edit was sent against a field locked at high confidence. Set by guard_field_contribution only. Only the owner approves one; turning it down is not a strike by default.';
+  '0641: this field edit was sent against a field locked at high confidence. Set by guard_field_contribution only. Only the owner approves one; turning it down is not a strike by default.';
 
 create or replace function public.guard_field_contribution() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -36,7 +36,7 @@ declare
   young boolean;
   why   text;
 begin
-  new.challenges_lock := false;                                -- 0622: never the submitter's to set
+  new.challenges_lock := false;                                -- 0641: never the submitter's to set
   -- Nor is WHEN it was sent. created_at was the sender's to write, and the replace rule (the older
   -- waiting row goes) and the daily cap both read it: a climber sent a 2099 date to keep three waiting
   -- rows on one field, and back-dated 26 edits past a cap of 20. The service key (imports) keeps its own.
@@ -69,7 +69,7 @@ begin
     raise exception 'Editing is paused on your account. You can still flag something that looks wrong, and you can appeal from the edit sheet.';
   end if;
 
-  -- 0622: a locked field takes a held challenge with a reason; identity fields stay flag-only.
+  -- 0641: a locked field takes a held challenge with a reason; identity fields stay flag-only.
   -- The review autopilot's account is an admin, and it files its own edit to fix a flag: without this it
   -- walked through the lock unmarked and approved itself, renaming a route in the independent review's
   -- test. It is held to the climber's rule here, so its edit to a locked field is refused or marked.
@@ -118,7 +118,7 @@ begin
     new.prior_value := null;                                   -- 0530: never the submitter's to set
     return new;
   end if;
-  -- 0622: the mark is set once, at insert.
+  -- 0641: the mark is set once, at insert.
   new.challenges_lock := old.challenges_lock;
   -- 0530: a reviewer moves field edits; everything else still needs an admin.
   if new.status is distinct from old.status
@@ -126,7 +126,7 @@ begin
     raise exception 'only an admin can change a contribution''s review status (% -> %)',
       old.status, new.status;
   end if;
-  -- 0622: a challenge to a locked field is the owner's alone to approve.
+  -- 0641: a challenge to a locked field is the owner's alone to approve.
   -- (An edit sent while the field was open is not marked; whether the field is locked NOW is asked once per
   -- approval call, in approve_field_contribution below. Asked here, per row, the second row of one call saw
   -- the first already approved and read an empty field as locked.)
@@ -136,7 +136,7 @@ begin
     raise exception 'this edit corrects a detail that was locked; only the owner approves one'
       using errcode = '42501';
   end if;
-  -- 0622: what the owner approved, only the owner takes back. Without this a reviewer (or the autopilot's
+  -- 0641: what the owner approved, only the owner takes back. Without this a reviewer (or the autopilot's
   -- account) undid the owner's approval of a correction, which put the old value back on a locked field
   -- and dropped the lock, and could then approve a different waiting value in its place.
   if new.kind = 'field' and old.status = 'approved' and new.status is distinct from 'approved'
@@ -229,7 +229,7 @@ begin
    where x.id = any (coalesce(p_also, '{}')) and x.id <> c.id and x.status = 'pending'
      and x.kind = 'field' and x.route_id is not distinct from c.route_id and x.area_id is not distinct from c.area_id and x.field is not distinct from c.field;
   ids := array_prepend(c.id, ids);
-  -- 0622: with no choice made, a strike only when NO row of the call corrects a locked detail (one call
+  -- 0641: with no choice made, a strike only when NO row of the call corrects a locked detail (one call
   -- strikes every author alike, so a marked row among them makes the whole call strike-free).
   strike := coalesce(p_strike, not exists (select 1 from contributions x where x.id = any (ids) and x.challenges_lock));
 
@@ -266,7 +266,7 @@ grant execute on function public.reject_field_contribution(uuid, text, uuid[], b
 --       function that approves a field edit (contributions has no UPDATE policy).
 --   (b) THE ROW THE REVIEWER PICKED WINS. One call approves p_id and its p_also siblings in one UPDATE, and
 --       the desk groups values that are close, not identical. Every reader (the page's overlay, the column
---       write in 0623, the ledger in 0624) takes "the latest approved" by reviewed_at; with one shared
+--       write in 0642, the ledger in 0643) takes "the latest approved" by reviewed_at; with one shared
 --       timestamp the newest-CREATED sibling won, so approving the "4" row wrote 5. p_id is stamped last.
 create or replace function public.approve_field_contribution(p_id uuid, p_value jsonb default null, p_also uuid[] default '{}')
 returns void language plpgsql security definer set search_path = public, pg_temp as $$
@@ -299,7 +299,7 @@ begin
      and x.kind = 'field' and x.route_id is not distinct from c.route_id and x.area_id is not distinct from c.area_id and x.field = c.field;
   ids := array_prepend(c.id, ids);
 
-  -- (a) 0622
+  -- (a) 0641
   if (not is_admin(uid) or _is_review_bot(uid))
      and (exists (select 1 from contributions x where x.id = any (ids) and x.challenges_lock)
           or (not is_area and route_field_level(c.route_id, c.field) = 'high')) then
@@ -309,7 +309,7 @@ begin
 
   update contributions
      set status = 'approved', reviewed_by = uid,
-         reviewed_at = case when id = c.id then now() else now() - interval '1 millisecond' end,   -- (b) 0622
+         reviewed_at = case when id = c.id then now() else now() - interval '1 millisecond' end,   -- (b) 0641
          review_note = null,
          applied_value = case when p_value is not null and p_value is distinct from value then p_value end
    where id = any (ids);

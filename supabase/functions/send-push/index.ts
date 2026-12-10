@@ -20,7 +20,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkHook } from "../_shared/hooksig.ts";
-import { encryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, isYoungAndUnproven, pushTopic } from "../_shared/webpush.ts";
+import { encryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, isYoungAndUnproven } from "../_shared/webpush.ts";
 import { fetchFiresNear, fetchFireWeatherAt } from "../_shared/fireData.js";
 import { runFireScan } from "../_shared/fireScan.js";
 
@@ -144,7 +144,9 @@ serve(async (req) => {
 
   const body = new TextEncoder().encode(JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag,
     ack: { u: Deno.env.get("SUPABASE_URL") + "/functions/v1/send-push", id, t: msg.ack } }));
-  const topic = msg.tag ? await pushTopic(msg.tag) : null;
+  // NO Topic header (review 2026-12-09): FCM maps it to a collapse key and keeps at most FOUR per device, so a phone
+  // offline for a day could silently lose pushes about a fifth chat, or a fire alert that is sent only once. A burst
+  // after a phone comes back is damped on the phone instead (public/sw.js: one buzz per chat a minute).
   await Promise.all((subs || []).map(async (s) => {
     if (!allowedPushEndpoint(s.endpoint)) { await sb.from("push_subscriptions").delete().eq("id", s.id); return; }
     // Keys that cannot even be encrypted to (a malformed p256dh or auth) never will be: the device is unusable.
@@ -160,8 +162,6 @@ serve(async (req) => {
           "Content-Type": "application/octet-stream",
           TTL: "86400",
           Urgency: "high",
-          // Only the newest waiting push per chat survives a phone being out of signal (RFC 8030 5.4).
-          ...(topic ? { Topic: topic } : {}),
         },
         body: payload,
       });

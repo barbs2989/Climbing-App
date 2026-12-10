@@ -566,7 +566,7 @@ for (const id of ids) {
   if (ledgerMissing) console.warn(`warn ${id} — route_field_evidence does not exist yet (0437 not applied); no locks were checked`);
   const locked = lockViolations(body, ledgerRows || [], spec.overturn || {});
   if (locked.length) { locked.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
-  // A climber's fix the owner APPROVED is written into its column at approval (0623) and locked High
+  // A climber's fix the owner APPROVED is written into its column at approval (0642) and locked High
   // ("Approved by ClimbMatch"). A batch must not overwrite it silently: change it through the Review desk.
   const approvedCols = await readApprovedColumns(id);
   if (approvedCols === null && !DRY) throw new Error("service key required to read approved climber fixes");

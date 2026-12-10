@@ -1,14 +1,14 @@
--- 0624: an edit that is APPROVED overturns the research ledger's record of that field.
+-- 0643: an edit that is APPROVED overturns the research ledger's record of that field.
 --
 -- Owner, 2026-12-09 (design review of route-field editing): "your approval overturns the ledger, in the same
 -- step": the ledger row takes the approved value with the old value and its evidence kept as history, it
--- stays locked, the routes column is written (0623), and taking the approval back restores all of it.
+-- stays locked, the routes column is written (0642), and taking the approval back restores all of it.
 --
 -- Why it is needed. route_field_evidence (0437) is what research batches read: enrich:apply refuses to change
 -- a locked field, and checks a batch's value against what the column holds. An approval the ledger never
 -- heard of left two records disagreeing: the page showed the climber's value, the ledger still held the old
 -- one with its evidence, and the next research agent saw a locked field whose evidence contradicted the
--- page, which is the "next agent fixed it differently" problem the ledger was built to end. Since 0622 a
+-- page, which is the "next agent fixed it differently" problem the ledger was built to end. Since 0641 a
 -- climber can correct a LOCKED field, so this is no longer rare.
 --
 -- ONE FUNCTION, _ledger_sync(route, field), RECOMPUTES the route's ledger rows for the column the field maps
@@ -19,7 +19,7 @@
 --             such run, or when a research batch has re-recorded the row since (the row is then neither an
 --             approval's own state nor a copy of that entry).
 --   STANDING  the approved edits of fields that map to this column; LATEST = the latest of this field.
---   HOLDER    the latest standing approval of this field whose value is what the COLUMN holds now (0623
+--   HOLDER    the latest standing approval of this field whose value is what the COLUMN holds now (0642
 --             writes the latest one the column accepts; the grade likewise).
 -- and writes:
 --   * nothing standing            → BASE, as it was; history without the run.
@@ -32,13 +32,13 @@
 --                                   waypoints or the rappel table, a refused write, a per-pin row), marked
 --                                   'disputed' if BASE was locked.
 --   In the last two, BASE is kept as the ONE approval-pushed history entry, so the last take-back returns it.
--- It runs on approval (a trigger, after 0623 has written the column) and as withdraw_approval's last step.
+-- It runs on approval (a trigger, after 0642 has written the column) and as withdraw_approval's last step.
 --
 -- One more case on take-back: a locked row a batch wrote AFTER the approval, agreeing with it, no longer
 -- matches the column once the approval is gone; it is marked disputed.
 --
 -- A route with no ledger row for the field gets none: route_field_confidence's 'Approved by ClimbMatch' row
--- already locks it, and enrich:apply refuses to overwrite an approved fix (0623).
+-- already locks it, and enrich:apply refuses to overwrite an approved fix (0642).
 --
 -- Last piece: a locked ledger row is mirrored into route_field_confidence only while no owner-set row is in
 -- the way (0437). When that OWNER row is later deleted (withdraw_approval, or Unlock of a hand-set level),
@@ -178,7 +178,7 @@ end;
 $$;
 revoke all on function public._ledger_sync(text, text, uuid) from public, anon, authenticated;
 
--- On approval: after 0623's triggers have written the column (same event; triggers fire in name order:
+-- On approval: after 0642's triggers have written the column (same event; triggers fire in name order:
 -- trg_contribution_applies_agreed_grade, trg_contribution_applies_approved_route_field, then this one).
 create or replace function public._ledger_follow_approval() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
@@ -197,7 +197,7 @@ create trigger trg_contribution_overturns_ledger
   for each row when (new.status = 'approved' and old.status is distinct from 'approved')
   execute function public._ledger_follow_approval();
 
--- On take-back: called by withdraw_approval (0623) as its last step, once the column is settled.
+-- On take-back: called by withdraw_approval (0642) as its last step, once the column is settled.
 create or replace function public._ledger_after_withdrawal(p_id uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare w contributions%rowtype;

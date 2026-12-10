@@ -143,12 +143,12 @@ console.log("check:conditions-score");
   const mask = src.replace(/\/\*[\s\S]*?\*\//g, "");
   /* Since 2026-12-02 (owner) the Conditions tab is on EVERY route — Reports merged into it — and its head card
      is chosen by discipline: the alpine FLAGS card (lib/AlpineConditionsCard.jsx, held by check:alpine-conditions)
-     where showAlpineCond, the star score where showScore, neither on aid. What this guard keeps true is that the
+     where showAlpineCond, the star score where showScore; aid by lib/alpineConditions.js aidCard (big wall: flags; else stars). What this guard keeps true is that the
      STARS stay off alpine routes: the two sets stay disjoint, and the head card is picked from them in that order. */
   const head = /tab==="forecast"\?<div>\{showAlpineCond\?<AlpineConditionsCard [^>]*\/>:showScore\?<ConditionsScoreCard route=\{route\} mtn=\{mtn\}[^\n]*?\/>:null\}/.test(mask);
   if (head && /\["forecast","Conditions"\]/.test(mask)) ok("ConditionsScoreCard heads the Conditions tab (sub-tab `forecast`) where the score applies");
   else fail("ConditionsScoreCard is no longer the head of the Conditions tab (sub-tab `forecast`) on scored routes");
-  if (/\.filter\(x=>x\[0\]==="planner"\?showPlan:true\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask) && /const showAlpineCond=!showScore&&ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask)) ok("the Conditions tab is on every route, and the flags only where the score is not");
+  if (/\.filter\(x=>x\[0\]==="planner"\?showPlan:true\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)\|\|aidCard\(route\)==="crag"/.test(mask) && /const showAlpineCond=!showScore&&\(ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)\|\|aidCard\(route\)==="alpine"\)/.test(mask)) ok("the Conditions tab is on every route, and the flags only where the score is not");
   else fail("the Conditions tab is gated again, or the score and flag sets are no longer disjoint");
   /* The alpine branch itself, cut out and read on its own (review of #4160): the head regex above cannot tell an alpine
      branch that ALSO mounts the stars (`showAlpineCond?<><AlpineConditionsCard/><ConditionsScoreCard/></>:...`) from a

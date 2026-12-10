@@ -497,13 +497,19 @@ else fail(`the browse row no longer explains the missing match % (${JSON.stringi
   if (compat(good, flaky) === compat(flaky, good)) ok("reliability counts both sides, so it keeps the pair's number one number");
   else fail("reliability made the match differ by direction");
   const seedRel = M.compatParts({}, { vouches: [{ ratings: { reliability: 5 } }, { ratings: { reliability: 4, safety: 2 } }] }).find((r) => r.k === "rel");
-  if (seedRel.known && seedRel.rec && seedRel.rec.relN === 2) ok("an example climber's own vouch Reliability stars are their record, so guests see the same rule");
-  else fail(`an example climber's vouch stars are not read as reliability: ${JSON.stringify(seedRel)}`);
+  // Vouch stars left the reliability record on 2026-12-09 (owner, 0640): a climber can hide a vouch they received, and
+  // this record is the one figure on a profile its owner cannot shape. So vouches alone are NO record.
+  if (!seedRel.known && !seedRel.rec) ok("vouch Reliability stars are not a reliability record: a climber with vouches and no crew trips has none");
+  else fail(`vouch stars are still read as reliability: ${JSON.stringify(seedRel)}`);
   // A vouch from before "reliability" was asked rated the retired "punctuality" (the example climbers' all do): it counts,
   // unless the vouch has a reliability rating of its own (owner 2026-11-24 re-audit: guests saw no reliability at all).
   const punct = M.compatParts({}, { vouches: [{ ratings: { punctuality: 4 } }, { ratings: { punctuality: 1, reliability: 5 } }] }).find((r) => r.k === "rel");
-  if (punct.known && punct.rec && punct.rec.relN === 2 && punct.rec.relAvg === 4.5) ok("an older vouch's \"punctuality\" stars count as reliability, and a vouch's own reliability rating wins over it");
-  else fail(`punctuality fallback: ${JSON.stringify(punct.rec)} — expected 2 ratings averaging 4.5 (4 from punctuality, 5 from reliability)`);
+  if (!punct.known && !punct.rec) ok("nor are an older vouch's \"punctuality\" stars");
+  else fail(`punctuality stars are still read as reliability: ${JSON.stringify(punct.rec)}`);
+  const mixed = M.compatParts({}, { reliability: { trips: 4, onTime: 4, relN: 3, relAvg: 1 } }).find((r) => r.k === "rel");
+  const clean = M.compatParts({}, { reliability: { trips: 4, onTime: 4 } }).find((r) => r.k === "rel");
+  if (mixed.pts === clean.pts) ok("a record that still carries star fields (an older server answer) scores on its trips alone");
+  else fail(`star fields on a record still move the score: ${mixed.pts} vs ${clean.pts}`);
   const line = M.compatWhy(none, { reliability: { trips: 10, onTime: 8, late: 1, cancelledLate: 1 } }).find((r) => r.k === "rel");
   if (/Showed up for 9 of 10 crew trips/.test(line.text) && /1 cancelled last minute/.test(line.text) && !/score|%/.test(line.text)) ok(`the line is plain counts, not a score ("${line.text}")`);
   else fail(`the reliability line reads "${line.text}" — it must be counts (owner: no trust score)`);

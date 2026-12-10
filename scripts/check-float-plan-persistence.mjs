@@ -283,7 +283,7 @@ else fail("Calculator still declares its own pack/party/depart state — the lif
 const fixTag = rd.match(/createPortal\(<div onClick=\{[^}]*\} role="dialog" aria-modal="true" aria-label="Contribute info"/);
 if (!fixTag) fail("ANCHOR LOST: SuggestFix's backdrop tag moved — the contribute form's dismissal is unchecked");
 // The condition is `totalUpdates>0`, not `canSubmit` (2026-12-09): canSubmit is false while a REQUIRED Why is
-// still empty (a removal, or a correction to a locked detail since 0622), so with it a stray tap threw away a
+// still empty (a removal, or a correction to a locked detail since 0641), so with it a stray tap threw away a
 // typed correction before the climber reached the Why box at the foot of the form.
 else if (/onClick=\{totalUpdates>0\?undefined:onClose\}/.test(fixTag[0]))
   ok("SuggestFix's backdrop only dismisses an EMPTY form — typed beta survives a stray tap");
