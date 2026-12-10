@@ -57,7 +57,10 @@ const stable = (v) => v == null || typeof v !== "object" ? JSON.stringify(v ?? n
 export const itemHash = (parts) => crypto.createHash("sha256").update(stable(parts)).digest("hex").slice(0, 24);
 
 const [edits, flags, fields, verdicts, proposals] = await Promise.all([
-  get("contributions?select=id,route_id,area_id,field,value,reason,review_note,contributor,created_at&kind=eq.field&status=eq.pending&order=created_at.asc&limit=1000"),
+  // challenges_lock is 0641's column. Until that migration is applied the column does not exist and PostgREST
+  // answers 400, which would stop the whole nightly check; read without it then (nothing can be marked yet).
+  get("contributions?select=id,route_id,area_id,field,value,reason,review_note,challenges_lock,contributor,created_at&kind=eq.field&status=eq.pending&order=created_at.asc&limit=1000")
+    .catch((e) => { if (!/challenges_lock/.test(String(e && e.message))) throw e; return get("contributions?select=id,route_id,area_id,field,value,reason,review_note,contributor,created_at&kind=eq.field&status=eq.pending&order=created_at.asc&limit=1000"); }),
   get("route_flags?select=id,route_id,field,note,created_at&status=eq.open&order=created_at.asc&limit=1000"),
   get("contribution_fields?select=form_key,column_name,label,is_prose"),
   get("review_ai_verdicts?select=item_kind,item_id,item_hash,verdict,confidence,checked_at&limit=5000"),
@@ -107,6 +110,8 @@ for (const rows of clusters.values()) {
     // lib/db.js REMOVAL_NOTE (0351) is stamped once, at SEND time. Re-ask against the page now: an edit sent as an
     // addition is a removal once the page has gained rows, and the autopilot must leave every removal to the owner.
     removes_something: rows.some((x) => /^Removes something from the page/.test(String(x.review_note || ""))) || (!isArea && !!f && !!r && editRemoves(pageNow, e.value)),
+    // 0641: sent against a locked detail. decide() leaves every approval of one to the owner.
+    challenges_lock: rows.some((x) => x.challenges_lock === true),
     also_ids: rows.slice(1).map((x) => x.id),
     climbers: new Set(rows.map((x) => x.contributor)).size,
     created_at: e.created_at,
