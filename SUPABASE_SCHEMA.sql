@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 99 tables, 978 columns, 548 keyed/checked constraints (176 foreign keys), 275 RLS policies.
+-- Counts: 99 tables, 978 columns, 548 keyed/checked constraints (176 foreign keys), 274 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -1608,7 +1608,6 @@ CREATE TABLE public.objectives (
   CONSTRAINT objectives_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.objectives ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "objectives public read" ON public.objectives AS PERMISSIVE FOR SELECT TO public USING (true);
 CREATE POLICY "users manage own objectives" ON public.objectives AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
 CREATE TABLE public.partner_areas (

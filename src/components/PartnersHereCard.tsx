@@ -2,6 +2,7 @@ import { tx } from "../../lib/tapWords.js";
 import { usePartnerAreaCount, usePartnersInArea, removePartnerArea, addPartnerArea, useCragRegular, useMyBlocked, useMatchObjectivesOfUsers, usePartnerAreasOfUsers } from "../../lib/db";
 import { useState, useEffect } from "react";
 import Chevron from "./Chevron.tsx";
+import GroupEventsHere from "./GroupEventsHere.tsx";
 import Av from "./Av.tsx";
 import { clickable } from "../../lib/clickable";
 import { BTN_LINK, BTN } from "../../lib/buttonStyles.js";
@@ -30,13 +31,15 @@ export interface PartnersHereCardProps {
   onCrewsHere?: (area: PartnersHereCardArea) => void;
   /** Opens Groups Discover listing the groups near this area (0396). */
   onGroupsHere?: (area: PartnersHereCardArea) => void;
+  /** Opens a public group's event listed here (0570): the event for a member, its group for anyone else. */
+  onGroupEvent?: (groupId: string, eventId: string, groupName: string) => void;
   openCrewCountAt?: (areaId: string) => number;
   /** Crews › Find's search, minus the place (App's findKit); signed in only. With it the card draws that search set to this area in place of its three rows, See all and the crew buttons. */
   findKit?: PlaceFindKit | null;
 }
 
 const CRAG_FAMILY = ["trad", "sport", "toprope", "aid", "bouldering"];
-export default function PartnersHereCard({ area, C, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, PartnerRow, notify, onStartCrew, onCrewsHere, onGroupsHere, openCrewCountAt, findKit }: PartnersHereCardProps) {
+export default function PartnersHereCard({ area, C, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, PartnerRow, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, findKit }: PartnersHereCardProps) {
   // CREWS HERE (0302): a crag session is a crew bound to this area. Start one from the page you are on, or
   // see the open ones in Join a crew → By Area, preset to this area.
   const crewN = openCrewCountAt ? openCrewCountAt(area.id) : 0;
@@ -131,6 +134,7 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
       </div> : null}
       {_pf && findKit ? <div style={{ marginTop: 12 }}><PlaceFind kit={findKit} place={{ mode: "area", area: { id: area.id, name: area.name, areaType: area.area_type || null }, limit: 5 }} onStartHere={onStartCrew ? () => onStartCrew(area) : null} onSeeMore={onFindPartnersInArea ? openAll : null} /></div> : null}
       {/* GROUPS NEAR HERE (0396): a climber looking at a crag they are travelling to can find the local groups from it. */}
+      {onGroupEvent ? <GroupEventsHere areaId={area.id} uid={uid} onOpen={onGroupEvent} /> : null}
       {onGroupsHere ? <button onClick={() => onGroupsHere(area)} style={{ ...BTN_LINK(C), padding: "12px 0 0", fontSize: 12.5 }}>{"Climbing groups near " + area.name + " →"}</button> : null}
     </div>
   );
