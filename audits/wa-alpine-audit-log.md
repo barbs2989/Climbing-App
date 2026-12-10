@@ -42321,3 +42321,50 @@ snippets were the only source available for all three FA checks this batch.
 
 Next batch continues id-ascending from `wa_nw_face_var_remsberg_variation` (next in-scope id in
 this pass: `wa_nw_ridge_2`, Colchuck Balanced Rock).
+
+## Batch 618 — 2026-12-10 (pass 9)
+
+Routes: `wa_nw_ridge_2` (Colchuck Balanced Rock, NW Ridge), `wa_old_guard_peak_east_side_route` and
+`wa_old_guard_peak_southwest_route` (Old Guard Peak), `wa_old_snowy_mountain_r1` (Old Snowy
+Mountain), `wa_olympus_summit_block_north_face` / `wa_olympus_summit_block_west_edge` /
+`wa_olympus_traverse` (Mount Olympus West Peak), `wa_open_book_2` (Unicorn Peak).
+
+**No confirmed errors; no SQL file this batch.** All five peaks' `high_point_ft`/area
+`elevation_ft` values were cross-checked against independent authoritative sources and all held
+up:
+
+- **Colchuck Balanced Rock** 8240 ft — confirmed (ListsOfJohn LiDAR figure + Wikipedia).
+- **Old Guard Peak** 8260 ft — confirmed, and better supported than it looked: a 2025 precision
+  survey (countryhighpoints.com) measured 8259.6 ft ±0.1 ft NAVD88 and found the older 8240 ft some
+  sites (SummitPost, Peakery) still carry is a LiDAR undermeasurement of ~2 ft. **Do not "fix"
+  this row toward 8240 in a future pass** — 8260 is the row already getting this right.
+- **Old Snowy Mountain** 7880 ft — sources scatter 7880–7930 ft (Wikipedia "7,880+ ft," Kiddle
+  7,881 ft, Yellowleaf 7,900 ft, USFS prose "7,930-foot"); the stored value sits inside that
+  scatter and isn't confirmed wrong by any one authoritative figure beating the others.
+- **Mount Olympus West Peak** 7980 ft — confirmed by NPS and Wikipedia as the true-summit NAVD88
+  figure; the 7969 ft seen on one SummitPost subpage is the superseded older figure.
+- **Unicorn Peak** 6971 ft — confirmed by Wikipedia/consensus; two outlier figures (NPS trail PDF
+  6917 ft, one LiDAR listing 6942 ft) don't outweigh it.
+
+Also spot-checked `wa_nw_ridge_2`'s descent text ("a single rappel down the east face, then talus
+to the south saddle") against Wenatchee Outdoors and Stephabegg trip reports — matches in
+substance. Confirmed the LeConte Glacier line (`wa_old_guard_peak_southwest_route`) as the
+standard/easiest route on Old Guard Peak (SummitPost: Beckey lists three routes, west side is the
+easiest).
+
+**Flagged, not fixed (2):** `wa_old_guard_peak_southwest_route`'s `gain_ft` (10600) / `loss_ft`
+(12400) read like whole-Ptarmigan-Traverse multi-day totals rather than a single-peak ascent from
+a nearby camp — no authoritative source found either confirming or denying that framing, so this
+needs a human with the route's original research notes rather than a web-search guess.
+`wa_old_guard_peak_east_side_route` has no `approach`, `descent`, `hazards`, or `watch_out` text at
+all and only three campsite waypoints (no summit pin) — a data-completeness gap, not a factual
+error this audit is scoped to fix; worth a future enrichment pass.
+
+**Clean (6):** `wa_nw_ridge_2`, `wa_old_snowy_mountain_r1`, `wa_olympus_summit_block_north_face`,
+`wa_olympus_summit_block_west_edge`, `wa_olympus_traverse`, `wa_open_book_2` — elevations and
+descriptions all held up against sources, nothing to flag.
+
+WebSearch only this run (standard web search, no WebFetch attempted).
+
+Next batch continues id-ascending from `wa_open_book_2` (next in-scope id in this pass:
+`wa_osceola_peak_scramble`, Osceola Peak).
