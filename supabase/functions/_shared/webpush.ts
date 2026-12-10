@@ -140,3 +140,4 @@ export function isYoungAndUnproven(createdAt: string | null | undefined, lastOkA
   const t = Date.parse(String(createdAt || ""));
   return Number.isFinite(t) && nowMs - t >= 0 && nowMs - t < YOUNG_DEVICE_MS;
 }
+

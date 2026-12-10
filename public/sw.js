@@ -268,7 +268,7 @@ self.addEventListener("push", (event) => {
     renotify: !!m.tag,
     icon: new URL("icon-192.png", self.registration.scope).href,
     badge: new URL("icon-192.png", self.registration.scope).href,
-    data: { url: typeof m.url === "string" ? m.url : "" },
+    data: { url: typeof m.url === "string" ? m.url : "", at: Date.now() },
   };
   event.waitUntil((async () => {
     if (!isWebKit && /^\?push=(dm|crewchat)&/.test(opts.data.url)) {
@@ -278,14 +278,38 @@ self.addEventListener("push", (event) => {
       const answers = await Promise.all(ours.map((w) => askShowing(w, opts.data.url)));
       if (answers.some(Boolean)) return;
     }
-    await self.registration.showNotification(title, opts);
-    if (m.ack && typeof m.ack.u === "string" && /^https:\/\/[a-z0-9.-]+\/functions\/v1\/send-push$/.test(m.ack.u)) {
+    // ONE BUZZ A MINUTE PER CHAT (review 2026-12-09): a phone back in signal can be handed a backlog of pushes about one
+    // chat at once. Each replaces the last on screen (same tag); only the first in a minute buzzes, the rest update quietly.
+    // `at` is when that notification last BUZZED, carried over by a quiet update, so a steady stream still buzzes once a
+    // minute. The look-then-show runs ONE AT A TIME per tag: Chrome starts the next push before the last one's
+    // showNotification settles, and four handlers that all looked first all buzzed (probe-sw-push-local, 2026-12-09).
+    // (Safari ignores renotify, so on an iPhone every push alerts.)
+    await oneAtATime(opts.tag || "", async () => {
+      if (opts.tag) {
+        const prev = await self.registration.getNotifications({ tag: opts.tag });
+        // A time in the future (the clock moved back) is not "recent": it would keep the chat quiet indefinitely.
+        const recent = prev.map((n) => n.data && n.data.at).find((t) => typeof t === "number" && Date.now() - t >= 0 && Date.now() - t < 60000);
+        if (recent) { opts.renotify = false; opts.data.at = recent; }
+      }
+      await self.registration.showNotification(title, opts);
+    });
+    if (m.ack && typeof m.ack.u === "string" && /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/send-push$/.test(m.ack.u)) {
       // text/plain and no-cors: a simple request, so no preflight the function would have to answer.
       try { await fetch(m.ack.u, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ kind: "shown", id: m.ack.id, ack: m.ack.t }) }); }
       catch (_e) { /* offline: the next message in that chat buzzes too */ }
     }
   })());
 });
+
+// Runs fn after every earlier call with the same key has finished (a per-tag queue), and never rejects the queue.
+const queues = new Map();
+function oneAtATime(key, fn) {
+  const next = (queues.get(key) || Promise.resolve()).then(fn, fn);
+  const tail = next.catch(() => {});
+  queues.set(key, tail);
+  tail.then(() => { if (queues.get(key) === tail) queues.delete(key); });
+  return next;
+}
 
 // Is this window showing the chat the push is about? An app too old to answer, or too slow, counts as no.
 function askShowing(win, search) {

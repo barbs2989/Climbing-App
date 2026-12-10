@@ -5,7 +5,7 @@
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -48,16 +48,21 @@ function itemsFor(board, rows) {
   return [];
 }
 
-export default function RankBreakdown({ target, onClose }) {
+export default function RankBreakdown({ target, onClose, boardBehind }) {
   const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version });
   /* The server's number for this board and type, once this opening's read has landed; when it differs from the number
      the board showed at the tap, the board is asked to re-read so the row behind the sheet catches up. */
-  /* fresh = this opening's FIRST read has landed; it stays true after (a later refetch keeps the list on screen rather
-     than blanking it). No database (a render probe): nothing to re-read. */
-  const fresh = !supabase || !!q.isFetchedAfterMount;
+  /* fresh = this opening has had a SUCCESSFUL read: the rows' time is after the sheet mounted. Cached rows from an earlier
+     opening never count (a failed read also sets isFetchedAfterMount, and would have shown them as current), and once
+     this opening's read lands a later refetch keeps the list rather than blanking it. No database (a render probe):
+     nothing to re-read. */
+  const [mountedAt] = useState(() => Date.now());
+  const fresh = !supabase || (!!q.data && q.dataUpdatedAt >= mountedAt);
   const sumNow = fresh && q.data ? q.data.find((r) => r.hidden && r.summary) : null;
   const serverTotal = sumNow && target && sumNow.summary[target.disc] && sumNow.summary[target.disc][target.board] ? Number(sumNow.summary[target.disc][target.board].total) : null;
   const tapped = target ? target.totalNum : null, onNewer = target ? target.onNewer : null;
+  /* the sheet's number differs from the row and the board's re-read failed: say the row may be behind (it keeps its rows) */
+  const rowBehind = serverTotal != null && typeof tapped === "number" && Math.round(serverTotal) !== Math.round(tapped) && !!boardBehind;
   /* at most ONCE per opening (target is one object per tap): a lasting difference must not re-read the board on every refetch */
   const askedFor = useRef(null);
   useEffect(() => { if (serverTotal != null && typeof tapped === "number" && Math.round(serverTotal) !== Math.round(tapped) && onNewer && askedFor.current !== target) { askedFor.current = target; onNewer(); } }, [serverTotal, tapped, onNewer, target]);
@@ -104,8 +109,9 @@ export default function RankBreakdown({ target, onClose }) {
       </div>
       <div style={{ padding: "12px 16px 16px" }}>
         {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 6 }}>{HOW[board]}</div> : null}
-        {q.isError ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number. Try again in a moment.</div>
-          : (q.isPending || !fresh) ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
+        {rowBehind ? <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.45, marginBottom: 6 }}>This number has changed since the board loaded, and the board couldn’t refresh: its row may be behind.</div> : null}
+        {q.isError && !fresh && !q.isFetching ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number.{" "}<button onClick={() => q.refetch()} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
+          : !fresh ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
           : !items.length && !unscored.length && !showPriv ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
             {items.map(line)}

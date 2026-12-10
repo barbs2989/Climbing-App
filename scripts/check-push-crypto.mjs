@@ -94,5 +94,6 @@ ok(!isYoungAndUnproven(iso(T - YOUNG_DEVICE_MS - 1), null, T), "deleted: older t
 ok(!isYoungAndUnproven(null, null, T) && !isYoungAndUnproven("not a date", null, T), "deleted: no usable created_at (never kept forever)");
 ok(!isYoungAndUnproven(iso(T + 60000), null, T), "deleted: a created_at in the future is not 'young'");
 
+
 console.log(failed ? `\ncheck:push-crypto FAILED (${failed})` : "\ncheck:push-crypto passed");
 process.exit(failed ? 1 : 0);

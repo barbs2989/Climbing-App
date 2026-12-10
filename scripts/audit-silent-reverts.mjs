@@ -120,6 +120,18 @@ const GATE = [];
    escape above fires by itself, with no bookkeeping at all. */
 const REVIEWED_SEEN = new Set();
 const REVIEWED = new Map([
+  ["965febda30bd60db81e63591a325bc104d7f433e",
+    "#4289 (calendar review rounds 2-5) replaced #4258's three target-day write helpers, beginTargetWrite, " +
+    "isLatestTargetWrite and endTargetWrite, with one queued writer in the same module. Its message names " +
+    "the replacement (runTargetWrite) but not the three it retired. Deliberate: lib/targetDayWrites.js " +
+    "exports runTargetWrite and both callers (ClimbMatch.jsx, ObjectivesList.tsx) use it. Verified " +
+    "2026-12-09; nothing in the app references the old names."],
+  ["e677d802e4831236700da8cd8183d7296ac43a56",
+    "#4306 moved the Ranks breakdown's Total and private line to the server (0600; owner, 2026-12-09) and " +
+    "removed the phone-side freshness handling of #4291-#4297. Its message says that handling is removed " +
+    "but does not name the two outage flags that were part of it, boardUnavailable and rowsUnavailable. " +
+    "Deliberate, and a failed read is still said: lib/RankBreakdown.jsx prints \"Couldn't load the climbs " +
+    "behind this number\" on q.isError and lib/Leaderboards.jsx keeps lbUnavailable. Verified 2026-12-09."],
   ["2dad5a4d02f3ff4a41bc17a476422c310e2a2a4e",
     "#4187 replaced #4156's east-of-100 W rule with a researched rock family (owner, 2026-12-02: hard " +
     "sandstone is a rock, not a region). Its message says it replaces that rule but does not name the " +

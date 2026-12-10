@@ -144,6 +144,9 @@ serve(async (req) => {
 
   const body = new TextEncoder().encode(JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag,
     ack: { u: Deno.env.get("SUPABASE_URL") + "/functions/v1/send-push", id, t: msg.ack } }));
+  // NO Topic header (review 2026-12-09): FCM maps it to a collapse key and keeps at most FOUR per device, so a phone
+  // offline for a day could silently lose pushes about a fifth chat, or a fire alert that is sent only once. A burst
+  // after a phone comes back is damped on the phone instead (public/sw.js: one buzz per chat a minute).
   await Promise.all((subs || []).map(async (s) => {
     if (!allowedPushEndpoint(s.endpoint)) { await sb.from("push_subscriptions").delete().eq("id", s.id); return; }
     // Keys that cannot even be encrypted to (a malformed p256dh or auth) never will be: the device is unusable.
