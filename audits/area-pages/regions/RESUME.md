@@ -15,6 +15,16 @@ strip are formation-only, so a region needs only `blurb`.
 - Apply: `scripts/enrich/area-page-apply.mjs --from <batch> --dry`, then for real, inside a dbslot.
 - Verify: re-read `blurb` for every written id.
 
+## Tier 50-99 climbs (started 2026-12-09)
+- Census of the 2026-12-09 snapshot: 9,887 regions still without a blurb (104 of them >=100 = the 102 skips + 2 held);
+  50-99: 1,251 · 20-49: 2,573 · 10-19: 2,084 · 5-9: 1,681 · 1-4: 1,978 · 0: 216.
+- Snapshot: download `<pages>/states/index.json` + its parts into `tools/snap/` (git-ignored, 43 MB).
+- Inputs: `node tools/build-regions.cjs 50 99 t50.json`, split 6 per batch busiest first = r250-r458 (job tmp `inr/`).
+- Research: Sonnet agents, 3 batches each, 8 at a time, same prompt as r129-r249 plus the initialism rule; brief
+  gained "Lessons from the write runs".
+- Then per batch: `INR=<inr> node tools/lint-batches.cjs`, read self-flagged sentences, `tools/precheck-regions.mjs`
+  BEFORE any write run, apply with tools/apply-regions.sh, verify.
+
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
 - Tier >=100 climbs: 1,494 regions = r001–r249 (inputs rebuilt by `tools/build-regions.cjs 100 1000000000`,
