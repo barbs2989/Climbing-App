@@ -68,8 +68,13 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
       rock style, nor any approval on a field where an approval of the owner's still stands.
     - *When it was sent.* `created_at` is the database's for a climber's row; the replace rule and the daily cap
       read it.
-  - **Known gap:** taking back or replacing an edit removes its row, and the 20-a-day cap counts rows that remain,
-    so a climber can re-send one field more than 20 times in a day; only one row ever waits.
+    - *Who the autopilot is (0652).* `_is_review_bot` recognises the account by its ID (`review_bot_accounts`,
+      seeded from the email and added to by `scripts/review-bot-setup.mjs`) as well as by its email, so it is still
+      "not the owner" if its sign-in email is ever changed.
+  - **The daily cap counts sends (0652).** Taking an edit back and replacing a waiting one both delete the row, so
+    counting rows let one field be re-sent without limit. `contribution_sends` keeps one line per accepted field edit
+    for two days (written by `guard_field_contribution`, no API access) and the cap reads the larger of the two
+    counts. `scripts/oneoff/verify-0652-bot-by-id-and-send-cap-pglite.mjs` (12 checks).
   - **An approved edit outlives its author's account (owner, 2026-12-10).** `supabase/functions/delete-account/index.ts`
     used to delete every `contributions` row of the account, approved ones included, so for a field the page only
     overlays (waypoints, the rappel table, pitches, the rack, road, access) the approved value vanished from the
@@ -79,9 +84,6 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     name"); the Privacy Policy, the two confirmation texts and the data sheet now say it too, and `POLICY_VERSION`
     is `2026-12-10`. `verify-0643` section 15 runs the function's two statements. **The function is an edge
     function: it changes in production only when it is deployed** (`supabase functions deploy delete-account`).
-  - **Open, the owner's to check (found by the fourth review, older than this work):**
-    - *The autopilot's account is recognised by its sign-in email.* If the project lets an account change its own
-      email without confirmation, that account would stop being recognised. Check the Auth setting.
   - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now
     defaults to unset: an ordinary edit still strikes, a marked one does not. On the desk the tick is inverted for
     these rows (*Reckless — count it as a strike*), the row says *This corrects a locked detail*, and it is left out

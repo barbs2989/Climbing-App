@@ -72,6 +72,8 @@ console.log("wrote REVIEW_BOT_EMAIL / REVIEW_BOT_PASSWORD to", envFile);
 const sql = `begin;
 select set_config('request.jwt.claims', json_build_object('sub', (select id from profiles where is_admin and id <> '${user.id}' order by created_at limit 1), 'role', 'authenticated')::text, true);
 update profiles set is_admin = true, name = '${NAME}', discoverable = false where id = '${user.id}';
+-- 0652: recognised by its ID from here on, so it stays "the AI reviewer, not the owner" even if its email changes.
+insert into review_bot_accounts (user_id) values ('${user.id}') on conflict (user_id) do nothing;
 select id, name, is_admin from profiles where id = '${user.id}';
 commit;`;
 const tmp = path.join(fs.mkdtempSync(path.join(ROOT, ".review-bot-")), "grant.sql");
