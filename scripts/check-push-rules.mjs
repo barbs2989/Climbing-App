@@ -217,8 +217,11 @@ ok(g[E] === 0, "a second message moments later, while the first one's answer may
 await ageE("2 minutes");
 g = await say(S, "third, two minutes on, nothing shown");
 ok(g[E] === 0, "an unshown push still holds the chat 2 minutes on (0610: a phone out of signal is not sent one per message)");
-await ageE("4 minutes");
-g = await say(S, "fourth, six minutes on, nothing shown");
+await ageE("150 seconds");
+g = await say(S, "fourth, four and a half minutes on, nothing shown");
+ok(g[E] === 0, "...and still at 4.5 minutes: the grace is 5, not 3 (pins the number from below)");
+await ageE("90 seconds");
+g = await say(S, "fifth, six minutes on, nothing shown");
 ok(g[E] === 1, "a push the phone never showed stops silencing the chat after 5 minutes");
 await ageE("10 minutes", true);
 g = await say(S, "fifth, one was shown");
@@ -364,9 +367,24 @@ await db.query(`update climb_logs set trip_report_visibility = 'public' where id
 g = await comment(F, "tr_" + TRL, "@owen public now");
 ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
 g = await comment(F, R, "see you there @avery", null, null, false);
-await db.query("update comments set text = 'EDITED words the model has not judged', edited = true where id = $1", [g.id]);
+await db.query("update comments set text = 'EDITED: see you there @avery', edited = true where id = $1", [g.id]);
 g = await pushes(FLUSH, []);
-ok(g[E] === 1 && g.last[E].body.includes("see you there") && !g.last[E].body.includes("EDITED"), "an edit inside the wait pushes the words AS QUEUED, never the unscreened edit (0608)");
+ok(g[E] === 0, "an edit inside the wait is not pushed on the old words: it is queued again for its own wait (0624)");
+g = await pushes(FLUSH, []);
+ok(g[E] === 1 && g.last[E].body.includes("EDITED") , "...and the next flush pushes the words now on the comment (0624)");
+g = await comment(F, R, "lunch at the col @avery?", null, null, false);
+await db.query("update comments set text = 'lunch at the col?', edited = true where id = $1", [g.id]);
+let g1 = await pushes(FLUSH, []);
+g = await pushes(FLUSH, []);
+ok(g1[E] === 0 && g[E] === 0, "an edit that takes the @mention out pushes nothing, on either flush (0624)");
+g = await comment(F, R, "typo fest @avery", null, null, false);
+let total = 0;
+for (let i = 1; i <= 5; i++) {
+  await db.query("update comments set text = $2, edited = true where id = $1", [g.id, "typo fest @avery v" + i]);
+  total += (await pushes(FLUSH, []))[E];
+}
+total += (await pushes(FLUSH, []))[E];
+ok(total === 0 && (await q(`select count(*)::int n from push_comment_pending where comment_id = '${g.id}'`))[0].n === 0, "a comment edited out from under every flush is dropped after three re-queues, not put off forever (0634)");
 await db.exec("set app.moderation_bypass = 'on'");
 await db.query("update climb_logs set moderation = 'removed' where id = $1", [TRL]);
 await db.exec("set app.moderation_bypass = 'off'");
@@ -376,7 +394,14 @@ await db.exec("set app.moderation_bypass = 'on'");
 await db.query("update group_posts set moderation = 'held' where id = $1", [GP]);
 await db.exec("set app.moderation_bypass = 'off'");
 g = await comment(O, "gp_" + GP, "@casey held post?");
-ok(g[F] === 0, "a mention on a HELD group post pushes nobody (0608)");
+ok(g[F] === 0, "a mention on a HELD group post pushes no member (0608)");
+g = await comment(F, "gp_" + GP, "@owen your post is held?");
+ok(g[O] === 1, "...but its AUTHOR, who can still open it, is pushed (0624)");
+const GP2 = "40000000-0000-4000-8000-000000000002";
+await db.exec(`insert into group_posts (id, group_id, author, body) values ('${GP2}', '${G}', '${F}', 'Gear swap?')`);
+await db.exec(`delete from group_members where group_id = '${G}' and user_id = '${F}'`);
+g = await comment(O, "gp_" + GP2, "@casey still selling the rack?");
+ok(g[F] === 0, "a post's author who has LEFT the group is not pushed from it (0634)");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);
@@ -396,6 +421,12 @@ async function as(uid, sql, params = []) {
 }
 let r = await as(O, `select * from push_outbox`);
 ok(!!r.error, "the queue is unreadable to a signed-in climber");
+// 0632: a climber's read mark is the database's time, whatever the phone's clock says.
+r = await as(E, `insert into crew_reads (crew_id, user_id, last_read_at) values ($1, $2, now() + interval '1 day')
+  on conflict (crew_id, user_id) do update set last_read_at = excluded.last_read_at returning last_read_at <= now() + interval '1 second' as fair`, [CREW, E]);
+ok(!r.error && r.rows[0] && r.rows[0].fair === true, "a phone clock a day ahead cannot put a crew read in the future (0632)" + (r.error ? ": " + r.error : ""));
+r = await as(E, `update crew_reads set last_read_at = now() - interval '1 day' where crew_id = $1 and user_id = $2 returning last_read_at > now() - interval '1 minute' as fair`, [CREW, E]);
+ok(!r.error && r.rows[0] && r.rows[0].fair === true, "...nor a day behind, into the past" + (r.error ? ": " + r.error : ""));
 r = await as(O, `select push_enqueue($1, 'crew', $2, 't', 'b', '?', 't')`, [E, O]);
 ok(!!r.error, "a signed-in climber cannot call the gate to push someone");
 r = await as(O, `insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ($1, 'https://fcm.googleapis.com/x', 'k', 'a')`, [E]);

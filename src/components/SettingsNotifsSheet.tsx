@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import { C, SL } from "../../ClimbMatchCore.jsx";
 import { POP_BACK } from "../../lib/popupChrome.js";
@@ -17,7 +18,7 @@ export interface SettingsNotifsSheetProps {
   onPushOn: () => void;
   onPushOff: () => void;
   /** Read the push settings again, after a failed read (`push.failed`). */
-  onPushRetry: () => void;
+  onPushRetry: () => unknown;
 }
 export interface PushState { ready: boolean; allowed: boolean; failed?: boolean; key: string | null; on: boolean; permission: string; support: string }
 export default function SettingsNotifsSheet({notifPrefs,setNotifPrefs,setSettingsNotifsOpen,push,pushBusy,onPushOn,onPushOff,onPushRetry}: SettingsNotifsSheetProps){
@@ -27,9 +28,10 @@ export default function SettingsNotifsSheet({notifPrefs,setNotifPrefs,setSetting
 /* PHONE NOTIFICATIONS on THIS device (0562, owner 2026-12-02). The category switches below decide WHAT a climber hears
    about, in the bell and on the phone alike; this one decides whether this device buzzes at all. Per device, because
    it is this browser's subscription: turning it on on a laptop says nothing about the phone. */
-function PhoneRow({push,busy,onOn,onOff,onRetry}:{push:PushState;busy:boolean;onOn:()=>void;onOff:()=>void;onRetry:()=>void}){
+function PhoneRow({push,busy,onOn,onOff,onRetry}:{push:PushState;busy:boolean;onOn:()=>void;onOff:()=>void;onRetry:()=>unknown}){
+  const [checking,setChecking]=useState(false);
   const box={background:C.card,borderRadius:12,padding:"12px 12px",border:"1px solid "+C.border,marginBottom:8} as const;
-  if(push.failed&&!push.allowed) return <div style={{marginBottom:16}}><SL>Phone notifications</SL><div style={{...box,display:"flex",alignItems:"center",justifyContent:"space-between",gap:12}}><div style={{minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:C.text}}>Couldn’t check phone notifications</div><div style={{fontSize:11.5,color:C.textMuted,marginTop:2,lineHeight:1.45}}>Check your connection and try again.</div></div><button onClick={onRetry} style={{flexShrink:0,minHeight:44,padding:"0 14px",borderRadius:10,border:"1px solid "+C.border,background:C.surface,color:C.text,fontSize:13,fontWeight:700,cursor:"pointer"}}>Try again</button></div></div>;
+  if(push.failed) return <div style={{marginBottom:16}}><SL>Phone notifications</SL><div style={{...box,display:"flex",alignItems:"center",justifyContent:"space-between",gap:12}}><div style={{minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:C.text}}>Couldn’t check phone notifications</div><div style={{fontSize:11.5,color:C.textMuted,marginTop:2,lineHeight:1.45}}>Check your connection and try again.</div></div><button disabled={checking} onClick={function(){setChecking(true);Promise.resolve(onRetry()).finally(function(){setChecking(false);});}} style={{flexShrink:0,minHeight:44,opacity:checking?0.6:1,padding:"0 14px",borderRadius:10,border:"1px solid "+C.border,background:C.surface,color:C.text,fontSize:13,fontWeight:700,cursor:checking?"default":"pointer"}}>{checking?"Checking…":"Try again"}</button></div></div>;
   if(push.support==="home-screen") return <div style={{marginBottom:16}}><SL>Phone notifications</SL><div style={box}><div style={{fontSize:13,fontWeight:700,color:C.text}}>Add ClimbMatch to your Home Screen first</div><div style={{fontSize:11.5,color:C.textMuted,marginTop:2,lineHeight:1.45}}>On iPhone, notifications only reach ClimbMatch from the Home Screen. In Safari tap Share, then Add to Home Screen, open ClimbMatch from there and come back to this page.</div></div></div>;
   if(push.permission==="denied") return <div style={{marginBottom:16}}><SL>Phone notifications</SL><div style={box}><div style={{fontSize:13,fontWeight:700,color:C.text}}>Blocked in this browser</div><div style={{fontSize:11.5,color:C.textMuted,marginTop:2,lineHeight:1.45}}>Notifications for ClimbMatch were turned off in this browser’s settings. Allow them for this site there, then come back here.</div></div></div>;
   const on=push.on;

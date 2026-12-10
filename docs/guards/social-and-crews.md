@@ -52,8 +52,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `public/sw.js`) is outside PGlite: `scripts/oneoff/probe-push-delivery.mjs` checks it live.
   - **The 0610 cases (review, 2026-12-09):** an unshown push holds the chat 2 minutes on and stops after 5; a push
     shown before the last read no longer counts. The old "every push has an ack" case was removed: the column is
-    `not null default`, so it could not fail. With 0610 moved aside, the 2-minute case fails. `check:push-crypto` checks
-    `pushTopic` (at most 32 URL-safe characters, stable per chat, distinct across chats).
+    `not null default`, so it could not fail. With 0610 moved aside, the 2-minute case fails. A 4.5-minute case pins the
+    number from below (a 3-minute grace fails it), the 6-minute one from above.
+  - **The 0632 cases:** a signed-in climber writing a read mark a day ahead, or a day behind, gets the database's time.
+    With 0632 moved aside both fail. The fixture's own reads are written with no signed-in caller, so they keep their times.
   - **Clock trap:** the once-per-chat rule compares `crew_reads.last_read_at` with `push_outbox.created_at`, strictly.
     A fake future clock for messages (the first fix for a Linux-only flake) broke once the outbox decided it; the fixture
     now stamps reads with `clock_timestamp()` and waits 10 ms around each step.
@@ -546,7 +548,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and over the ones it orders. Most relevant = (1 + reactions + 2 × comments) ÷ (age in days +
     2)^1.5; Recent activity = the newest comment, else the post. Comments are read only for the
     OPEN group, which is the only place these sorts run.
-  - **Saved left the sort.** Save/Unsave is in the ⋯ menu, and **Groups › Your activity** lists
+  - **Saved left the sort.** Save/Unsave is in the ⋯ menu, and **Groups › Your groups › Saved posts** (Your activity until 2026-12-02) lists
     *Saved posts*, gated on `myPostSavesQ.isError` so a failed read is not "nothing saved".
   - **Block is in the ⋯ menu of someone else's post** (Apple 1.2: block an abusive user from the
     content). A **blocked climber's posts leave the feeds you read** — the Discussion,

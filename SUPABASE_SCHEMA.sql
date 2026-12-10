@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 99 tables, 975 columns, 547 keyed/checked constraints (176 foreign keys), 275 RLS policies.
+-- Counts: 99 tables, 978 columns, 548 keyed/checked constraints (176 foreign keys), 274 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -1191,7 +1191,10 @@ CREATE TABLE public.group_event_rsvps (
   event_id uuid NOT NULL,
   user_id uuid NOT NULL DEFAULT auth.uid(),
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  status text NOT NULL DEFAULT 'going'::text,
+  promoted_at timestamp with time zone,
   CONSTRAINT group_event_rsvps_pkey PRIMARY KEY (event_id, user_id),
+  CONSTRAINT group_event_rsvps_status_chk CHECK ((status = ANY (ARRAY['going'::text, 'waitlist'::text]))),
   CONSTRAINT group_event_rsvps_event_id_fkey FOREIGN KEY (event_id) REFERENCES group_events(id) ON DELETE CASCADE,
   CONSTRAINT group_event_rsvps_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 );
@@ -1608,7 +1611,6 @@ CREATE TABLE public.objectives (
   CONSTRAINT objectives_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.objectives ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "objectives public read" ON public.objectives AS PERMISSIVE FOR SELECT TO public USING (true);
 CREATE POLICY "users manage own objectives" ON public.objectives AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
 CREATE TABLE public.partner_areas (
@@ -1803,6 +1805,7 @@ CREATE TABLE public.push_comment_pending (
   user_id uuid NOT NULL,
   kind text NOT NULL,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  text_snapshot text,
   CONSTRAINT push_comment_pending_pkey PRIMARY KEY (comment_id, user_id),
   CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text]))),
   CONSTRAINT push_comment_pending_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
