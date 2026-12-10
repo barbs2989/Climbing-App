@@ -1,0 +1,13 @@
+{
+ "tn_the_split": {"_expect": {"name": "The Split", "region": "Tennessee"}, "blurb": "The Split is a bouldering spot near Chattanooga. It has nine problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/127220878/the-split", "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"]}},
+ "tn_face_the": {"_expect": {"name": "Face, The", "region": "Tennessee"}, "blurb": "The Face is a bouldering spot near Chattanooga. Its problems are graded from V0 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/120261841/the-face", "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"]}},
+ "tn_k_b_boulder": {"_expect": {"name": "K.B. Boulder", "region": "Tennessee"}, "blurb": "K.B. Boulder is a sandstone bouldering spot near Wartburg. It has nine problems graded from V0 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/111459462/b-boulder", "https://www.mountainproject.com/area/108541475/lilly-boulders"]}},
+ "tn_jr_s_corner": {"_expect": {"name": "Jr.'s Corner", "region": "Tennessee"}, "blurb": "Jr.'s Corner is a sandstone bouldering spot near Wartburg. It has nine problems graded from V3 to V14.", "review": {"sources": ["https://www.mountainproject.com/area/108717620/jrs-corner", "https://www.mountainproject.com/area/108541475/lilly-boulders"]}},
+ "_skipped": {
+  "tn_hillside": "Dayton Pocket parent: Cumberland Trail state park daily climbing registration required",
+  "tn_marshmallow_aka_the_cube": "page found is Marshmallow Boulder / Marshmallow Puffs, not the Cube; identity unsure",
+  "tn_left_bunker_the": "Foster Falls: state park daily online climbing registration required",
+  "tn_gutbuster_area": "Foster Falls: state park daily online climbing registration required"
+ },
+ "_conflicts": {}
+}
