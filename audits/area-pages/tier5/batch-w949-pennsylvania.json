@@ -1,0 +1,12 @@
+{
+ "pa_3_hanging_gardens_of_babylon": {"_expect": {"name": "Hanging Gardens of Babylon", "region": "Pennsylvania"}, "blurb": "Hanging Gardens of Babylon is a quartzite crag near Wrightsville. It has six roped routes graded from 5.2 to 5.9.", "review": {"sources": ["https://www.mountainproject.com/area/127038192/hanging-gardens-of-babylon", "https://www.mountainproject.com/area/123198223/gibraltar-main-overlook"]}},
+ "pa_1_left_shoulder": {"_expect": {"name": "Left Shoulder", "region": "Pennsylvania"}, "blurb": "Left Shoulder is a quartzite crag near Wrightsville. It has six roped routes graded from 5.2 to 5.9.", "review": {"sources": ["https://www.mountainproject.com/area/127065227/left-shoulder", "https://www.mountainproject.com/area/123198094/doldrums"]}},
+ "pa_p_obnoxious_partner": {"_expect": {"name": "Obnoxious Partner", "region": "Pennsylvania"}, "blurb": "Obnoxious Partner is a crag near New Hope. It has six roped routes graded from 5.1 to 5.9.", "review": {"sources": ["https://www.mountainproject.com/area/106488919/obnoxious-partner", "https://www.mountainproject.com/area/106133953/ralph-stover-state-park-high-rocks"]}},
+ "_skipped": {
+  "pa_main_wall_2": "page list mixes two boulder traverses (V0-1) with roped routes",
+  "pa_s_lower_stover": "count and range would rest on a placeholder 'Unknown' route entry",
+  "pa_c_neolithic_wall": "page list mixes a boulder problem (V4) with roped routes",
+  "pa_4_51_cemetery_short_wall": "page carries a peregrine nesting closure notice; page describes only 3 climbs against input count of 6",
+  "pa_powercut_the_climbs": "catch-all parent page (51 climbs) under Hunter's Rocks with a private-land boundary note, closed access road, and no supported nearby incorporated town"
+ }
+}
