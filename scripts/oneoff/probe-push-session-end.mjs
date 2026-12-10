@@ -30,7 +30,9 @@ const signIn = async (a) => {
 };
 const avery = await signIn(AVERY), blake = await signIn(BLAKE);
 await svc(`push_subscriptions?user_id=eq.${AVERY.id}`, { method: "DELETE" });
-const send = (text) => fetch(`${SUPABASE_URL}/rest/v1/messages`, { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + blake.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ sender_id: BLAKE.id, recipient_id: AVERY.id, body: text }) });
+// A direct conversation pushes once until it is read (0660): each probe message comes after Avery read the last.
+const send = async (text) => { await fetch(`${SUPABASE_URL}/rest/v1/messages?sender_id=eq.${BLAKE.id}&recipient_id=eq.${AVERY.id}&read=eq.false`, { method: "PATCH", headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE, "Content-Type": "application/json" }, body: JSON.stringify({ read: true }) }).catch(() => {}); return sendRaw(text); };
+const sendRaw = (text) => fetch(`${SUPABASE_URL}/rest/v1/messages`, { method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + blake.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ sender_id: BLAKE.id, recipient_id: AVERY.id, body: text }) });
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "cm-push-end-"));
 const ctx = await chromium.launchPersistentContext(profile, { channel: "chrome", headless: false, viewport: { width: 420, height: 860 },

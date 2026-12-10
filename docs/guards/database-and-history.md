@@ -337,7 +337,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     one would be picking a winner the script has no basis to pick.
   - **Except when both add the SAME FILE NAME** (2026-12-09): that merges into one file, or stops at a merge
     conflict if the contents drift — it cannot break main's build, so it is printed, not failed. Needed when
-    a migration was applied to production from an open PR (0591, #4222): the Supabase integration then fails
+    a migration was applied to production from an open PR (0656, #4222): the Supabase integration then fails
     on EVERY main commit ("Remote migration versions not found in local migrations directory") until main has
     the file, so the file is landed alone in its own PR while the original stays open.
   - **It used to fail EVERY open PR, and that sentence above was describing an intention the

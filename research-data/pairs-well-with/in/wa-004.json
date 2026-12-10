@@ -1,0 +1,865 @@
+{
+ "state": "wa",
+ "batch": 4,
+ "clusters": [
+  [
+   {
+    "id": "wa_hadley_peak_cougar_divide",
+    "name": "Cougar Divide Route",
+    "peak": "Hadley Peak",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cougar Divide Trailhead",
+    "camps": [
+     "Cougar Divide meadow camps",
+     "Deadhorse Creek basin, below Chowder Ridge"
+    ],
+    "approach": "From Glacier, WA, drive Mt. Baker Highway (SR 542) east and turn onto Forest Service Road 33; follow roughly 11 miles of gravel road (rough in sections, high-clearance/SUV recommended, sedans passable with care) to its end at the Cougar Divide Trailhead/parkin…",
+    "at": [
+     48.8141,
+     -121.8223
+    ]
+   },
+   {
+    "id": "wa_hadley_peak_skyline_divide",
+    "name": "Skyline Divide Route",
+    "peak": "Hadley Peak",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Skyline Divide Trailhead",
+    "camps": [
+     "Skyline Divide crest camps",
+     "Deadhorse Creek basin, below Chowder Ridge"
+    ],
+    "approach": "From Glacier, WA, drive Mt. Baker Highway (SR 542) east about 1 mile past the Glacier Public Service Center to Glacier Creek Road (FS 39); turn right, then take an immediate left onto Deadhorse Road (FS 37). FS 37 normally continues 12.7 miles to the Skyline D…",
+    "at": [
+     48.8141,
+     -121.8223
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_elephant_butte_standard_route",
+    "name": "Elephant Butte Standard Route (Stetattle/Sourdough Ridge)",
+    "peak": "Elephant Butte",
+    "region": "Picket Range",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Sourdough Mountain Trailhead (Diablo)",
+    "camps": [
+     "Sourdough Camp, Sourdough Creek",
+     "Sourdough Mountain summit ground",
+     "Stetattle Ridge tarn camps",
+     "Improvised camp on the shoulder of Elephant Butte"
+    ],
+    "approach": "Drive State Route 20 (North Cascades Highway) to milepost 126 and turn off at the sign for the village of Diablo, a Seattle City Light company town. Park near the river across from the domed swimming pool; the Sourdough Mountain Trail begins immediately behind…",
+    "at": [
+     48.7924,
+     -121.2186
+    ]
+   },
+   {
+    "id": "wa_davis_peak_nc_north_face",
+    "name": "Northeast Face Couloir",
+    "peak": "Davis Peak",
+    "region": "Picket Range",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Stetattle Creek Trailhead, Diablo (approach; closed for post-fire hazards, check status)",
+    "camps": [],
+    "approach": "From Diablo, take the Stetattle Creek trail about 2 mi, drop about 200 ft to ford the creek opposite Davis Peak, then bushwhack and scramble a Class 3-4 rib, roping up for slabby sections, through slide alder above the cliffs to flat ground at the toe of the g…",
+    "at": [
+     48.7295,
+     -121.2028
+    ]
+   },
+   {
+    "id": "wa_davis_peak_nc_north_face_burdo_cairns",
+    "name": "North Face",
+    "peak": "Davis Peak",
+    "region": "Picket Range",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Stetattle Creek Trailhead, Diablo",
+    "camps": [],
+    "approach": "Approached through Davis Peak's northern cirque from the Stetattle Creek side, north of the peak; no detailed trailhead-to-base mileage is recorded.",
+    "at": [
+     48.7295,
+     -121.2028
+    ]
+   },
+   {
+    "id": "wa_davis_peak_nc_south_slope_and_ridge",
+    "name": "South Slope and Ridge",
+    "peak": "Davis Peak",
+    "region": "Picket Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Gorge Creek bridge / Gorge Creek Falls parking, SR 20 (~MP 123)",
+    "camps": [],
+    "approach": "There is no trailhead in the usual sense — you step off the highway into the forest. Drive SR 20 to the bridge over Gorge Creek, about 2.6 miles east of Newhalem near milepost 123, or about the same distance west of the Gorge Lake causeway and the Diablo turno…",
+    "at": [
+     48.7295,
+     -121.2028
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_east_twin_needle_north_buttress",
+    "name": "North Buttress (Thread of Gneiss)",
+    "peak": "East Twin Needle",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lower Goodell Creek trailhead, day one covers more than six miles and 6,000 feet of elevation gain to a col near the Chopping Block. Day two crosses snow, slabs, and talus through Crescent Creek Basin, then crampons up to the Ottohorn-Himmelhorn col, …",
+    "at": [
+     48.7767,
+     -121.3115
+    ]
+   },
+   {
+    "id": "wa_east_twin_needle_south_route",
+    "name": "South Route",
+    "peak": "East Twin Needle",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Goodell Creek Trailhead (Cross-Country Zone Access, Upper Goodell Creek)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "Start at the Goodell Creek Cross-Country Zone Access Trailhead off SR-20 near milepost 119 (elev. ~600'). Follow the Goodell Creek Trail, an old forestry roadbed running through open forest along Goodell Creek, for roughly 4-4.5 miles. Near the trail's end, le…",
+    "at": [
+     48.7767,
+     -121.3115
+    ]
+   },
+   {
+    "id": "wa_east_twin_needle_thread_of_ice",
+    "name": "Thread of Ice",
+    "peak": "East Twin Needle",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": null,
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "From a camp on the Chopping Block ridge, traverse Crescent Creek Basin and climb to the Ottohorn-Himmelhorn col, then descend its north side onto the Mustard Glacier; the couloir starts roughly 1,000 ft below the col and tops out at the Eye Col between the two…",
+    "at": [
+     48.7767,
+     -121.3115
+    ]
+   },
+   {
+    "id": "wa_west_twin_needle_south_route",
+    "name": "South Route",
+    "peak": "West Twin Needle",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "Start at the Goodell Creek Cross-Country Zone trailhead off SR-20 just west of Newhalem (this is the drive-in endpoint). From the trailhead, follow the climbers' path up the old, overgrown Goodell Creek logging-road corridor through open forest for roughly 3.5…",
+    "at": [
+     48.7766,
+     -121.3125
+    ]
+   },
+   {
+    "id": "wa_west_twin_needle_west_slope",
+    "name": "West Slope - East Arete (Original Route)",
+    "peak": "West Twin Needle",
+    "region": "Southern Pickets",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "Same general Southern Pickets approach as the South Route — via Goodell Creek, The Barrier, and Crescent Creek Basin — continuing to the notch/saddle between Himmelhorn and West Twin Needle rather than climbing directly from the basin.",
+    "at": [
+     48.7766,
+     -121.3125
+    ]
+   },
+   {
+    "id": "wa_ottohorn_southeast_route",
+    "name": "Southeast Route",
+    "peak": "Ottohorn",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "From the Goodell Creek trailhead (~600 ft, reached via the gravel road that forks off Hwy 20 across from Newhalem and dead-ends at a gravel pit — there's parking but no trailhead sign), follow the old abandoned logging roadbed paralleling the true-left/east ba…",
+    "at": [
+     48.7764,
+     -121.3125
+    ]
+   },
+   {
+    "id": "wa_himmelhorn_southeast_route",
+    "name": "Standard Route",
+    "peak": "Himmelhorn",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "From the Goodell Creek Campground/Trailhead on SR 20 just west of Newhalem (~600 ft), follow the old decommissioned logging roadbed along the true left (south) side of Goodell Creek. This grassy/gravel roadbed is flat and easy hiking for roughly 4 to 4.5 miles…",
+    "at": [
+     48.7764,
+     -121.3147
+    ]
+   },
+   {
+    "id": "wa_himmelhorn_stonehenge",
+    "name": "Stonehenge",
+    "peak": "Himmelhorn",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From a high camp below the Chopping Block above Crescent Creek Basin, the party left at 4 a.m., reached the snow slope below the wall by 5 a.m., then climbed roughly 600 ft of easy rock ramps and ledges to a grassy col at the base of the wall where they racked…",
+    "at": [
+     48.7764,
+     -121.3147
+    ]
+   },
+   {
+    "id": "wa_himmelhorn_wild_hair_crack",
+    "name": "Wild Hair Crack",
+    "peak": "Himmelhorn",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Via Goodell Creek Trailhead (~600 ft) and the Stump Hollow approach into Crescent Creek Basin (good bivy sites below Mt. Terror), then a narrow gully up to the Himmelhorn-Ottohorn col.",
+    "at": [
+     48.7764,
+     -121.3147
+    ]
+   },
+   {
+    "id": "wa_frenzel_spitz_south_route",
+    "name": "South Route",
+    "peak": "Frenzel Spitz",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "Start at the Goodell Creek trailhead (~600 ft, off Hwy 20 near Newhalem, North Cascades NP/Ross Lake NRA). Follow the old roadbed/climbers' path paralleling Goodell Creek for about 4 miles, gaining only ~1,000 ft, to a junction around 1,700 ft marked by a ston…",
+    "at": [
+     48.7764,
+     -121.3169
+    ]
+   },
+   {
+    "id": "wa_the_rake_traverse_route",
+    "name": "Ridge Traverse Route",
+    "peak": "The Rake",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "From the Goodell Creek Trailhead off the North Cascades Highway (SR-20) near Newhalem, follow the Goodell Creek climbers' path, crossing two branches of the creek before a steep, cairned ascent (roughly 4 miles in) into the Terror Creek drainage. From there, e…",
+    "at": [
+     48.7755,
+     -121.3067
+    ]
+   },
+   {
+    "id": "wa_mount_terror_north_face",
+    "name": "North Face / North Buttress",
+    "peak": "Mount Terror",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Goodell Creek Group Camp Trailhead",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "From the Goodell Creek Group Camp trailhead (elev. ~600 ft, reached via the unpaved Goodell Creek Road that turns north off Highway 20 directly across from Newhalem Campground), follow the old abandoned roadbed/boot path northeast along Goodell Creek for rough…",
+    "at": [
+     48.7748,
+     -121.2993
+    ]
+   },
+   {
+    "id": "wa_mount_terror_southeast_face",
+    "name": "East Ridge",
+    "peak": "Mount Terror",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "From the Goodell Creek trailhead off SR-20 near Newhalem, follow the old roadbed and Terror Basin climbers' path (~4 miles, then a steep, cairned side trail) to the 5,800' Terror Basin camp, then continue over the roughly 6,400' Chopping Block col into Crescen…",
+    "at": [
+     48.7748,
+     -121.2993
+    ]
+   },
+   {
+    "id": "wa_mount_terror_stoddard_buttress",
+    "name": "Stoddard Buttress",
+    "peak": "Mount Terror",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow bench"
+    ],
+    "approach": "Same as the North Buttress: from the Goodell Creek trailhead follow the old roadbed trail and a climbers' path to Terror Creek at about 2,000 ft, cross it, and climb the very steep path up the Barrier, the ridge beyond. Follow its crest north into Stump Hollow…",
+    "at": [
+     48.7748,
+     -121.2993
+    ]
+   },
+   {
+    "id": "wa_mount_terror_west_ridge",
+    "name": "West Ridge",
+    "peak": "Mount Terror",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Chopping Block saddle camp",
+     "Terror Basin camp"
+    ],
+    "approach": "From Goodell Creek trailhead, follow the old roadbed ~4.5 miles, cross Terror Creek, and climb a steep climber's track (pink flagging, moss-covered cliffs) to reach Crescent Creek Basin; total approach elevation gain to basecamp is nearly 6,000 ft.",
+    "at": [
+     48.7748,
+     -121.2993
+    ]
+   },
+   {
+    "id": "wa_east_mcmillan_spire_northeast_buttress",
+    "name": "Northeast Buttress (\"Come Over to the Dark Side\")",
+    "peak": "East McMillan Spire",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "A roughly two-day approach traveling via the remnants of the McMillan Creek glaciers to reach the base of the peak's north side/northeast buttress; on the day of the climb the party hiked about 3.5 hours from a high camp to the base of the wall.",
+    "at": [
+     48.7741,
+     -121.2761
+    ]
+   },
+   {
+    "id": "wa_east_mcmillan_spire_west_ridge",
+    "name": "West Ridge / Southwest Face",
+    "peak": "East McMillan Spire",
+    "region": "Southern Pickets",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Goodell Creek Trail Trailhead (climbers' access near Upper Group Campground)",
+    "camps": [
+     "Terror Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin Camp"
+    ],
+    "approach": "From SR 20 near Newhalem, park at the Goodell Creek Group Campground (~600 ft) just east of Goodell Creek. The climbers' path starts behind a large boulder at the back of the campground and follows the old Goodell Creek roadbed upvalley for roughly 3.5-4 miles…",
+    "at": [
+     48.7741,
+     -121.2761
+    ]
+   },
+   {
+    "id": "wa_little_mac_spire_southwest_route",
+    "name": "Southwest Route",
+    "peak": "Little Mac Spire",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Terror Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin Camp"
+    ],
+    "approach": "From the Upper Goodell Creek Group Campground trailhead (end of the short Goodell Creek Road spur off the North Cascades Highway near Newhalem, ~600 ft), follow the unmaintained but well-trodden Goodell Creek climbers' trail, which runs along an old overgrown …",
+    "at": [
+     48.7737,
+     -121.2762
+    ]
+   },
+   {
+    "id": "wa_mcmillan_spire_west_southwest_ridge",
+    "name": "Southwest Ridge",
+    "peak": "McMillan Spire (West)",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.8-",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Terror Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing"
+    ],
+    "approach": "Identical to the West Ridge approach: Goodell Creek trailhead to Terror Basin over the 6,200' notch, then traverse benches/slabs to the glacial lake outlet and up slabs onto the Terror Glacier. From there, continue to the east end of the Terror Glacier to reac…",
+    "at": [
+     48.7732,
+     -121.2784
+    ]
+   },
+   {
+    "id": "wa_mcmillan_spire_west_west_ridge",
+    "name": "West Ridge / Southwest Approach",
+    "peak": "McMillan Spire (West)",
+    "region": "Southern Pickets",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Terror Basin camp"
+    ],
+    "approach": "From the Goodell Creek (Upper Group Campground) trailhead just east of Goodell Creek Campground off SR-20 near Newhalem, pick up the unsigned climbers'-path (no trail number — this is a boot path, not a maintained Park trail) that starts behind a large boulder…",
+    "at": [
+     48.7732,
+     -121.2784
+    ]
+   },
+   {
+    "id": "wa_plan_9_from_outer_space",
+    "name": "Plan 9 from Outer Space",
+    "peak": "Ed Wood Memorial Buttress",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Terror Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing"
+    ],
+    "approach": "From the Goodell Creek group-camp trailhead near Newhalem, walk the overgrown Goodell Creek roadbed for about 4 miles to the cairn near the Terror Creek crossing, then climb the Terror Creek climbers' path. The Blob stands above Crescent Creek Basin, so from t…",
+    "at": [
+     48.7716,
+     -121.2836
+    ]
+   },
+   {
+    "id": "wa_mount_degenhardt_southwest_route",
+    "name": "South Route",
+    "peak": "Mount Degenhardt",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Crescent Creek Basin camp",
+     "Chopping Block Saddle Camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp"
+    ],
+    "approach": "Start at the Goodell Creek Trailhead (Goodell Creek Group Camp, ~500-600 ft) off SR-20 just west of Newhalem. The first stretch follows an old logging-road grade/climbers' path along Goodell Creek for a little over a mile before it narrows to a boot-beaten tra…",
+    "at": [
+     48.7715,
+     -121.2945
+    ]
+   },
+   {
+    "id": "wa_the_pyramid_picket_east_ridge",
+    "name": "East Ridge",
+    "peak": "The Pyramid",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": null,
+    "camps": [],
+    "approach": "The technical line up Pyramid's east side, climbed as the 5th of 14 summits during the first complete Southern Pickets Enchainment; rated II 5.8, with rock the first party found 'surprisingly beautiful' despite the peak's chossy reputation.",
+    "at": [
+     48.7714,
+     -121.2919
+    ]
+   },
+   {
+    "id": "wa_the_pyramid_picket_south_route",
+    "name": "South Route",
+    "peak": "The Pyramid",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Terror Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing"
+    ],
+    "approach": "From the Goodell Creek trailhead (~600 ft elevation, an unsigned pullout on an unpaved spur road off SR-20 directly across from Newhalem/Goodell Creek Campground), the climbers' trail parallels Goodell Creek for an easier 4.5 miles before a punishing 2.5-mile,…",
+    "at": [
+     48.7714,
+     -121.2919
+    ]
+   },
+   {
+    "id": "wa_east_ridge_4",
+    "name": "East Ridge",
+    "peak": "Inspiration Peak",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Goodell Creek / Upper Goodell Group Camp trailhead (SR-20, Newhalem)",
+    "camps": [
+     "Terror Basin camp"
+    ],
+    "approach": "This route shares the Goodell Creek trailhead and the same long approach as the West Ridge/South Face routes: the Goodell Creek Trail runs ~4 easy miles along the creek from the trailhead (near the group campground west of Newhalem, off SR-20) to about 1,600 f…",
+    "at": [
+     48.7712,
+     -121.2868
+    ]
+   },
+   {
+    "id": "wa_inspiration_peak_west_ridge",
+    "name": "West Ridge",
+    "peak": "Inspiration Peak",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Terror Basin camp",
+     "Crescent Creek Basin camp"
+    ],
+    "approach": "Park at the Goodell Creek trailhead/group campground just west of Newhalem off SR-20 and pick up the Goodell Creek Trail. The first ~4 miles follow an old streamside roadbed/trail at easy grades along Goodell Creek (roughly 500 to 1,600 ft), crossing the creek…",
+    "at": [
+     48.7712,
+     -121.2868
+    ]
+   },
+   {
+    "id": "wa_south_face_5",
+    "name": "South Face",
+    "peak": "Inspiration Peak",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Terror Basin camp",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing"
+    ],
+    "approach": "Park at the small pullout just before Goodell Creek Campground (~600 ft) and pick up the Goodell Creek Trail heading north from the highway 20 corridor. The first ~3.75-4 miles follow an old, gently-graded forest roadbed along Goodell Creek — brushy and with s…",
+    "at": [
+     48.7712,
+     -121.2868
+    ]
+   },
+   {
+    "id": "wa_the_chopping_block_northeast_ridge",
+    "name": "Northeast Ridge",
+    "peak": "The Chopping Block",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Via the multi-day Goodell Creek approach to a camp on the Chopping Block ridge (~6,400 ft) or the col separating the peak from the main Picket Range; from there, walk and scramble (some exposed 3rd class) southwest to the base of the ridge.",
+    "at": [
+     48.7549,
+     -121.3079
+    ]
+   },
+   {
+    "id": "wa_the_chopping_block_northwest_route",
+    "name": "Northwest Route",
+    "peak": "The Chopping Block",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Via the multi-day Goodell Creek approach to a camp on the Chopping Block ridge (~6,400 ft); the route starts up the lower NE Ridge before diverging onto the north face traverse.",
+    "at": [
+     48.7549,
+     -121.3079
+    ]
+   },
+   {
+    "id": "wa_the_chopping_block_south_route",
+    "name": "Southeast Face",
+    "peak": "The Chopping Block",
+    "region": "Southern Pickets",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "Goodell Creek Trailhead",
+    "camps": [
+     "Stump Hollow bench",
+     "Goodell Creek Campground, roadhead staging",
+     "Old Goodell Creek roadbed near the Terror Creek crossing",
+     "Terror Basin camp",
+     "Stump Hollow"
+    ],
+    "approach": "Drive SR 20 to Newhalem, which is reachable year-round from the west (Marblemount/Concrete) since the seasonal highway closure gate sits farther east near Ross Dam/Diablo. Park at the Goodell Creek trailhead on the north side of SR 20, across from Newhalem Cam…",
+    "at": [
+     48.7549,
+     -121.3079
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_jack_mountain_east_ridge",
+    "name": "East Ridge",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Canyon Creek Trailhead",
+    "camps": [],
+    "approach": "Access is from the south, through the Jerry Lakes basin. From the Canyon Creek Trailhead (~1,900 ft, SR 20 near MP 141), ford Canyon Creek and take the McMillan Park-Jackita Ridge Trail #738 to the Crater Mountain trail, continue past Crater Lake, then leave t…",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_jack_mountain_nohokomeen_headwall",
+    "name": "Nohokomeen Glacier and Headwall",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "East Bank Trailhead (SR 20, milepost 138)",
+    "camps": [
+     "High camp below the Nohokomeen Glacier",
+     "May Creek Camp, Ross Lake"
+    ],
+    "approach": "From SR 20 milepost 138, park at the East Bank Trailhead (~1,800 ft) and descend briefly to the bridge over Ruby Creek. Follow the East Bank Trail — mostly flat and fast — roughly 8 miles north along Ross Lake to the May Creek camp. (Ross Lake Resort's water t…",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_jack_mountain_north_ridge",
+    "name": "North Ridge",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "East Bank Trailhead (SR 20, milepost 138)",
+    "camps": [
+     "May Creek Camp, Ross Lake"
+    ],
+    "approach": "No turn-by-turn approach is published. The north flank of Jack Mountain is reached from the Ross Lake East Bank Trail, which begins at the East Bank Trailhead on SR 20 near milepost 138 (~1,800 ft); Ross Lake Resort's water taxi will also drop parties at point…",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_jack_mountain_northeast_glacier",
+    "name": "Northeast Glacier",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Canyon Creek Trailhead (SR 20, near milepost 141)",
+    "camps": [
+     "Camp on the east side of Jack"
+    ],
+    "approach": "From the Canyon Creek Trailhead on SR 20 near milepost 141 (about 1,900 ft), ford Canyon Creek - there is no bridge, and the creek runs high and hazardous into midsummer - and climb the switchbacks of Jackita Ridge Trail #738 to the Crater Lake junction. Conti…",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_jack_mountain_south_face",
+    "name": "South Face / Southeast Ridge",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Canyon Creek Trailhead",
+    "camps": [
+     "Crater Creek Meadows bench",
+     "Jerry Lakes basin",
+     "Jerry Lakes Peak south saddle",
+     "Jerry Lakes / Crater Creek Meadows camp"
+    ],
+    "approach": "From the Canyon Creek Trailhead on SR-20 (about 16 miles west of Rainy Pass, elevation ~1,900ft), cross Canyon Creek on a log/plank crossing (can wash out in high water, check current conditions) and follow the Crater Lake/Jackita Ridge Trail (FST 738) as it c…",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_jack_mountain_southeast_ridge_direct",
+    "name": "Southeast Ridge (Direct)",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Canyon Creek Trailhead (SR 20, near MP 141)",
+    "camps": [],
+    "approach": "Identical to the South Face route. Drive SR 20 to the Canyon Creek Trailhead (~1,900 ft) near milepost 141, ford Canyon Creek (the Trail #738 bridge is destroyed), and follow the McMillan Park-Jackita Ridge Trail up about 62 switchbacks and 3,900 ft to Crater …",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_jack_mountain_southwest_ridge",
+    "name": "Southwest Ridge",
+    "peak": "Jack Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Panther Creek / East Bank Trailhead (SR 20, milepost 138)",
+    "camps": [
+     "Little Jack camp, knoll northwest of Little Jack"
+    ],
+    "approach": "Park at the Panther Creek / East Bank trailhead on SR 20 near milepost 138 (~1,800 ft), 18.5 miles east of Newhalem. Follow the East Bank Trail 2.4 miles west to a multi-way junction, then take the rightmost branch — the old Little Jack Trail, built by the For…",
+    "at": [
+     48.7728,
+     -120.9564
+    ]
+   },
+   {
+    "id": "wa_crater_mountain_appassionata_smothered_in_smoke",
+    "name": "Appassionata Smothered In Smoke",
+    "peak": "Crater Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.1 R",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Start at the crag's lowest point and walk up and slightly left to a big hueco, head-high. Enter it and go straight up the short, vertical, very juggy face, which then eases to a ledge. Leave by scrambling right at class 3.",
+    "at": [
+     48.7392,
+     -120.9201
+    ]
+   },
+   {
+    "id": "wa_crater_mountain_standard_route",
+    "name": "Standard Route (Southeast Ridge via Jackita Ridge / Crater Lake Trail)",
+    "peak": "Crater Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Canyon Creek Trailhead",
+    "camps": [
+     "Crater Lake, below Crater Mountain"
+    ],
+    "approach": "From the Canyon Creek Trailhead (1,900 ft) on SR 20 (32.8 mi east of Marblemount / 55.1 mi west of Winthrop), take Jackita Ridge Trail #738, crossing Granite Creek on a bridge and fording Canyon Creek near the start. The trail climbs steeply through timber via…",
+    "at": [
+     48.7392,
+     -120.9201
+    ]
+   },
+   {
+    "id": "wa_mount_ballard_east_face",
+    "name": "East Face",
+    "peak": "Mount Ballard",
+    "region": "Pasayten Wilderness",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Drive the Harts Pass road over the pass and down the Slate Creek road to the locked gate (about 3,800 ft). Walk the old South Fork Slate Creek road roughly a mile to the large bridge near 4,000 ft, then leave the road and travel south through open forest.",
+    "at": [
+     48.6861,
+     -120.7579
+    ]
+   },
+   {
+    "id": "wa_mount_ballard_south",
+    "name": "South Slopes",
+    "peak": "Mount Ballard",
+    "region": "Pasayten Wilderness",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Canyon Creek Trailhead",
+    "camps": [
+     "Azurite Mine",
+     "Azurite–Ballard basin",
+     "Canyon Creek trailhead, SR 20"
+    ],
+    "approach": "Standard approach: drive Highway 20 to the Canyon Creek Trailhead near milepost 141, west of Rainy Pass and follow the Mill Creek/Azurite Pass Trail (#755) up Canyon Creek then Mill Creek — about 11 miles (roughly 6 along Canyon Creek, then 5 up Mill Creek) to…",
+    "at": [
+     48.6861,
+     -120.7579
+    ]
+   }
+  ]
+ ]
+}

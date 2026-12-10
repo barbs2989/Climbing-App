@@ -1,0 +1,41 @@
+{
+ "batch": 10,
+ "pairs": [
+  {"a":"wa_north_ridge_7","b":"wa_sharkfin_tower_southeast_ridge","note":"Both start from the Boston Basin camps. Aiguille de l'M fits a short outing from camp, and Sharkfin Tower's southeast ridge can be added from the same basin.","sources":["https://climbskirun.blogspot.com/2011/08/this-month-seems-to-be-all-about-north.html","https://www.alpineinstitute.com/route-profile-aiguille-de-i-m-north-ridge/"],"confidence":"medium","evidence":"2011 blog trip report from a Boston Basin camp climbs the M's north ridge then Sharkfin SE ridge; AAI says approach and camp as for Forbidden in Boston Basin."},
+  {"a":"wa_sharkfin_tower_southeast_ridge","b":"wa_sahale_mountain_r1","note":"Sahale Mountain's glacier route and Sharkfin Tower's southeast ridge share the Boston Basin approach and the Sahale-Boston col area, so both fit a stay in the basin.","sources":["https://www.summitpost.org/mount-buckner/168641","https://summitpost.org/sahale-mountain/climbers-log/150220/p3"],"confidence":"high","evidence":"2002 report climbs Sahale from the col bivy then descends to Sharkfin SE ridge; a 2003 Sahale log also mentions a traverse to Sharkfin."},
+  {"a":"wa_sharkfin_tower_southeast_ridge","b":"wa_boston_peak_southeast_face","note":"Sharkfin Tower and Boston Peak are both reached from Boston Basin camps and are planned together as a two-day stay in the basin.","sources":["https://www.mountaineers.org/activities/activities/basic-alpine-climb-sharkfin-tower-se-ridge","https://mitoc-cag.mit.edu/trip_report/misadventures-cascades"],"confidence":"medium","evidence":"Search text: club itinerary pairs Sharkfin and Boston Peak over two days camped in Boston Basin; a trip report climbs Boston Peak then Sharkfin from the Sahale-Boston col bivy. Boston route used not named."},
+  {"a":"wa_buckner_mountain_north_face","b":"wa_sahale_mountain_r1","note":"Buckner Mountain's north face and Sahale Mountain's glacier route both start from Boston Basin and can be run from a bivy at the Sahale-Boston col.","sources":["https://www.summitpost.org/mount-buckner/168641"],"confidence":"medium","evidence":"2002 trip report: Buckner north face day from the col bivy, then Sahale from the col on a later day; catalog camps agree."},
+  {"a":"wa_buckner_mountain_southwest_face","b":"wa_horseshoe_peak_scramble","note":"Both leave from the Cascade Pass trail and use camps in the Sahale and Horseshoe Basin area, so Buckner Mountain and Horseshoe Peak fit one stay there.","sources":["https://lemkeclimbs.com/mount-buckner-and-horseshoe-peak","https://www.mountaineers.org/activities/activities/basic-alpine-climb-horseshoe-peak"],"confidence":"medium","evidence":"A trip page titled Mount Buckner & Horseshoe Peak; club trip pairs Horseshoe with Buckner. Pages not fully read, search snippets only."},
+  {"a":"wa_mount_goode_northeast_buttress","b":"wa_storm_king_southwest_scramble","note":"Mount Goode and Storm King sit on either side of the same col and basin, so a party camped below Goode can add Storm King on a second day.","sources":["https://www.mountaineers.org/activities/trip-reports/intermediate-alpine-climb-goode-mountain-northeast-buttress","https://cascadeclimbers.com/forum/topic/36633-tr-thunder-slam-storm-king-goode-logan-8192021-park-creek-8192005"],"confidence":"medium","evidence":"Club report: double summit of Goode and Storm King from a high camp; 2005 report climbs both from Park Creek. Which Storm King route was used is not certain."},
+  {"a":"wa_magic_mountain_south_ridge","b":"wa_hurry_up_peak_south_ridge","note":"Both are reached from Kool-Aid Lake via Cascade Pass, and the col between Magic Mountain and Hurry-Up Peak makes the second summit an easy addition.","sources":["https://www.mountaineers.org/activities/routes-places/magic-mountain-south-ridge","https://turns-all-year.com/trip-reports/june-19-2007-hurry-up-peak-magic-sloop"],"confidence":"high","evidence":"Route page suggests extending with Hurry Up Peak from the Kool-Aid Lake camp; separate trip report climbs both on one loop from Cascade Pass."},
+  {"a":"wa_mount_formidable_south_face","b":"wa_spider_mountain_north_ridge","note":"Both routes cross the Spider-Formidable col and can be run from Kool-Aid Lake, so Mount Formidable and Spider Mountain fit one stay in that area.","sources":["https://www.summitpost.org/spider-mountain/154649","https://cascadeclimbers.com/forum/topic/100866-tr-mount-formidable-south-face-7212017"],"confidence":"medium","evidence":"Spider page: Spider from Kool-Aid Lake fits a day and Formidable adds more time; 2017 report splits a party between Spider and Formidable from the same col."},
+  {"a":"wa_cascade_peak_east_ridge","b":"wa_johannesburg_mountain_cj_couloir","note":"Both climb from the Cascade-Johannesburg col, so Cascade Peak and Johannesburg Mountain share the col bivy and the approach to it.","sources":["https://cascadeclimbers.com/forum/topic/92261-tr-johannesburg-mountain-and-cascade-peak-cj-couloir-to-east-ridge-and-nw-chimney-7272013/","https://www.peakbagger.com/climber/ascent.aspx?aid=2257051"],"confidence":"medium","evidence":"2013 report climbs the CJ couloir to Johannesburg east ridge and Cascade Peak NW chimney from the col; comment says others combined them in one trip."},
+  {"a":"wa_snowking_mountain_standard","b":"wa_mutchler_peak_scramble","note":"Snowking Mountain and Mutchler Peak share the Kindy Ridge and Cyclone Lake approach, so Mutchler is the natural second objective from that camp.","sources":["https://www.mountaineers.org/activities/trip-reports/basic-glacier-climb-mutchler-peak","https://www.wta.org/go-hiking/trip-reports/trip_report-2025-04-07.170519591152"],"confidence":"medium","evidence":"Club group summited Snowking and tried Mutchler from the NE shoulder; catalog camps agree. Snippet-level evidence only."}
+ ],
+ "searched": [
+  {"peak":"Aiguille de l'M","result":"pair"},
+  {"peak":"Sharkfin Tower","result":"pair"},
+  {"peak":"Boston Peak","result":"pair"},
+  {"peak":"Buckner Mountain","result":"pair"},
+  {"peak":"Horseshoe Peak","result":"pair"},
+  {"peak":"Storm King","result":"pair"},
+  {"peak":"Sahale Mountain","result":"pair"},
+  {"peak":"Mount Goode","result":"pair"},
+  {"peak":"Booker Mountain","result":"no page joins it to a neighbour"},
+  {"peak":"Johannesburg Mountain","result":"pair"},
+  {"peak":"Cascade Peak","result":"pair"},
+  {"peak":"Mix-up Peak","result":"no page joins it to a neighbour"},
+  {"peak":"Magic Mountain","result":"pair"},
+  {"peak":"Hurry-Up Peak","result":"pair"},
+  {"peak":"Trapper Mountain","result":"no page joins it to a neighbour"},
+  {"peak":"Mount Formidable","result":"pair"},
+  {"peak":"Spider Mountain","result":"pair"},
+  {"peak":"McGregor Mountain","result":"no page joins it to a neighbour"},
+  {"peak":"Le Conte Mountain","result":"no page joins it to a neighbour"},
+  {"peak":"Snowking Mountain","result":"pair"},
+  {"peak":"Mutchler Peak","result":"pair"},
+  {"peak":"Mount Chaval","result":"skipped: one-peak cluster"}
+ ],
+ "none": 14,
+ "remarks": "Several pairs rest on search-result text, not fully read pages (Mountaineers pages return 403 on fetch). Boston Peak west face is filed as ice from Cascade Pass; the Sharkfin Flakes and Chimneys and Mix-up PBS routes have no approach data. McGregor (Stehekin side) sits in the Cascade Pass cluster but shares nothing with it."
+}
