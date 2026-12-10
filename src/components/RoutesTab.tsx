@@ -81,7 +81,7 @@ export interface RoutesTabProps {
   onFindPartnersInArea: (a: { id?: string; name?: string; areaType?: string; area_type?: string } | null) => void;
   openFireMap: (focus: unknown) => void;
   /** An area page's Log button: the climb picker, opened AT that area, for a quick or a full log. */
-  openLogPick: (area: { id: string; name: string; area_type?: string | null; route_count?: number | null }, mode: "quick" | "full") => void;
+  openLogPick: (area: { id: string; name: string; area_type?: string | null; route_count?: number | null }) => void;
   openMyAreas: (pre?: { areaId?: string; name?: string; areaType?: string; area_type?: string; disciplines?: string[] }) => void;
   openRoute: (r: RoutesTabRoute) => void;
   openGroupsNear: (a: { id: string; name: string }) => void;
