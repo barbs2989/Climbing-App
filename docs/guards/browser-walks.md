@@ -736,8 +736,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `FLAG_PREP` entry needs a baseline taken on that same sub-view. "Added a line" is evidence a
   screen changed, not that the named overlay is what changed it.
   **A race, fixed 2026-12-09:** `check:signed-in` now opens *Crew chat* from the fixture's OWN crew
-  card (`#crewcard-<fixture.crew.id>`; `durableFixture` hands the durable card crew's id back, as
+  card (`#crewcard-db_<fixture.crew.id>`; `durableFixture` hands the durable card crew's id back, as
   `createFixture` always did), falling back to the first button only when that card carries none.
+  **The `db_` matters:** the app names a database crew `"db_" + row.id`, so the first version of
+  this, which asked for `#crewcard-<uuid>`, found no card and fell back on every run without
+  failing (run 48441409415). A fallback that logs and carries on hides its own miss: the proof the
+  own-card path works is the line `opened the chat from the fixture's own crew card` in the job
+  log, not a green job.
   What it replaced: `check:signed-in` opened the FIRST *Crew chat* on the Crews tab, and
   the durable accounts are shared, so another job's World Wall crew (`check:message-delivery`
   makes one per run and tears it down, and a second run in flight doubles that) can be first, and
