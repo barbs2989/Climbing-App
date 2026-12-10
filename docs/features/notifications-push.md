@@ -164,11 +164,12 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup`, `push` and `shown` calls |
 | `supabase/migrations/0610_push_unshown_grace_five_minutes.sql` | `push_on_crew_message` (an unshown push holds the chat for 5 minutes) |
 | `supabase/migrations/0635_push_event_threads_and_true_proposer.sql` | `push_comment_readable_by` (event threads, `ge_`), `push_on_crew_day` (the writer is the proposer), `push_sent_lately` with `push_on_connection` / `push_on_crew_member` / `push_on_group_member` (a re-sent request pushes once a day) |
+| `supabase/migrations/0655_push_outbox_purge_daily.sql` | `push_enqueue` (no purge), `push_outbox_purge` and its daily `push-outbox-purge` cron job |
 | `supabase/migrations/0632_crew_read_time_from_the_server.sql` | `crew_reads_server_time` (a climber's read mark is stamped by the database) |
 | `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
 | `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit`, `askShowing` |
-| `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `dropBrowserPush` (an account that changed or ended without `signOut()`), `askSnoozed`, `snoozeAsk`, `usePush` |
+| `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `dropBrowserPush` (an account that changed or ended without `signOut()`), `pushOwner` (whose subscription this device holds), `askSnoozed`, `snoozeAsk`, `usePush` |
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings or device read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
@@ -204,10 +205,13 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
   climber outside the group; an organiser writing `date_proposers` directly could push a proposed day in someone
   else's name past a block; a session that ended without `signOut()` kept the old account's pushes on the device; a
   request taken back and re-sent pushed every time; the previews on screen outlived sign-out; a tap could land in the
-  Review desk's window. All fixed. Left as they are: a push tapped while signed out opens for whoever signs in next (it
-  opens a chat or Requests, nothing of the old account's); turning `push_open` off hides the switch, so devices stay
-  registered until it is on again; `push_enqueue` purges rows older than two days on every push (a cron job would be
-  cheaper).
+  Review desk's window. All fixed.
+- **Closed 2026-12-10 (owner: "do the rest"):** the device remembers WHOSE subscription it holds (`pushOwner`,
+  localStorage `cm-push-owner`). Once the session is known, a subscription that is not the signed-in climber's is
+  dropped, so a session that ended while the app was CLOSED (expired, revoked, storage cleared) no longer leaves the old
+  account's pushes arriving. A tapped push records that owner and opens nothing for a different account. A device still
+  registered after `push_open` is turned off keeps its switch, so it can be turned off. The queue is purged by a daily
+  pg_cron job (`push_outbox_purge`, 0655), not inside every push.
 - A lost "shown" report (the phone went offline between showing and reporting) only means the next crew message
   buzzes too: the safe direction. Turning it on can take most of a minute the first time Chrome registers with its
   push service (58 s in a fresh test profile, 2026-12-09); the switch is dimmed until it settles and a toast says how it went.
