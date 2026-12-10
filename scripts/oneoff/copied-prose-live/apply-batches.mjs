@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { SUPABASE_URL, headers, anonKey } from "../../lib/supabase-env.mjs";
 
-const D = "audits/copied-prose-live", DONE = `${D}/applied.txt`;
+const D = (process.env.CP_DIR || "audits/copied-prose-live"), DONE = `${D}/applied.txt`;
 fs.mkdirSync(`${D}/rollback`, { recursive: true });
 const done = new Set(fs.existsSync(DONE) ? fs.readFileSync(DONE, "utf8").split(/\s+/).filter(Boolean) : []);
 const sleep = ms => new Promise(r => setTimeout(r, ms));

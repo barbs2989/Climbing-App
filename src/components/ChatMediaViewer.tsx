@@ -41,12 +41,12 @@ export default function ChatMediaViewer({ media, onClose }: ChatMediaViewerProps
       {video
         ? <video src={media.src} controls autoPlay playsInline preload="metadata" aria-label={desc ? "Video: " + desc : (media.by ? "Video from " + media.by : "Video sent in this chat")} style={{ width: "100%", maxHeight: "74vh", background: "#000", display: "block" }} />
         : <TopoZoomPhoto photo={{ url: media.src, alt: photoAlt(desc, media.by ? "Photo from " + media.by : "Photo sent in this chat") }} active={null} label="Chat photo" maxHeight="74vh" />}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 16px", color: "#fff", fontSize: 13, lineHeight: 1.45 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 16px", color: "#fff", fontSize: 13, lineHeight: 1.45 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           {media.by ? <div style={{ fontWeight: 700 }}>{what + " from " + media.by}</div> : null}
           {desc ? <div style={{ opacity: 0.85, overflowWrap: "anywhere" }}>{desc}</div> : null}
         </div>
-        <a href={safeHref(media.src)} download={video ? "climbmatch-video" : "climbmatch-photo"} target="_blank" rel="noreferrer" style={{ flexShrink: 0, minHeight: 40, display: "inline-flex", alignItems: "center", padding: "0 14px", borderRadius: 8, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontWeight: 700, textDecoration: "none" }}>{"Save"}</a>
+        <a href={safeHref(media.src)} download={video ? "climbmatch-video" : "climbmatch-photo"} target="_blank" rel="noreferrer" style={{ flexShrink: 0, minHeight: 40, display: "inline-flex", alignItems: "center", padding: "0 16px", borderRadius: 8, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontWeight: 700, textDecoration: "none" }}>{"Save"}</a>
       </div>
       <button onClick={onClose} style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 16, right: 16 })} aria-label={"Close " + what.toLowerCase()}>{"✕"}</button>
     </div>

@@ -127,7 +127,7 @@ export default function DbSuggestedClimbs({ area, onOpen, C }: DbSuggestedClimbs
         <Chevron open={open} color={C.blue} />
       </button>
       {open && loading ? <LoadingRows C={C} label="Finding climbs for you…" rows={3} style={{ padding: "12px 0" }} /> : null}
-      {open && failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 9, padding: "10px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+      {open && failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginTop: 9, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
         <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn’t load suggestions for this area.</span>
         <button onClick={retry} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
       </div> : null}

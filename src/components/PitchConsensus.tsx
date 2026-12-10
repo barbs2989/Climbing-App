@@ -21,7 +21,7 @@ export default function PitchConsensus({p,onSuggestFix}: PitchConsensusProps){
     <div style={{fontSize:11,fontWeight:700,color:C.label,letterSpacing:0.4,textTransform:"uppercase",marginBottom:3}}>{label}</div>
     <div style={{fontSize:13,color:text?C.text:C.textMuted,lineHeight:1.5,whiteSpace:"pre-wrap",wordBreak:"break-word",overflowWrap:"anywhere"}}>{text||empty}</div>
   </div>;};
-  return <div style={{borderTop:"1px solid "+C.borderLight,padding:"10px 0 0",marginBottom:9}}>
+  return <div style={{borderTop:"1px solid "+C.borderLight,padding:"12px 0 0",marginBottom:9}}>
     <CardHead tone={C.green} style={{marginBottom:8}}>Pitch gear</CardHead>
     {box("Belay station",belay,"Not described yet — say where the belayer stands and how to find it")}
     {box("Anchor",anchor,"Not described yet — say what the anchor is built of")}

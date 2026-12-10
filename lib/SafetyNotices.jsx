@@ -24,7 +24,7 @@ export function AccountStandingNotice({ standing, onAppeal }) {
   if (!banned && standing.until) {
     try { untilTxt = new Date(standing.until).toLocaleDateString(DLOCALE, { month: "short", day: "numeric", year: "numeric" }); } catch (_e) { untilTxt = String(standing.until).slice(0, 10); }
   }
-  return <div role="status" style={{ margin: "0 0 12px", padding: "12px 14px", borderRadius: 12, border: "1px solid " + C.red, background: C.redBg, color: C.text }}>
+  return <div role="status" style={{ margin: "0 0 12px", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.red, background: C.redBg, color: C.text }}>
     <div style={{ fontSize: 14, fontWeight: 800, color: C.red }}>{banned ? "Your account has been banned by ClimbMatch Safety" : "Your account is suspended" + (untilTxt ? " until " + untilTxt : "")}</div>
     <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 4, lineHeight: 1.5 }}>
       {"Reason: " + (standing.reason || "breaking the Community Guidelines") + ". "}
@@ -77,7 +77,7 @@ export function AppealSheet({ target, busy, onClose, onSubmit }) {
   const what = isAccount ? "your account’s suspension" : (target && target.label) || "this removal";
   return <div onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-label={"Appeal " + what} aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 1150, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "16px 12px", overflowY: "auto", overscrollBehavior: "contain" }}>
     <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 420, border: "1px solid " + C.border, overflow: "hidden" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "14px 16px", borderBottom: "1px solid " + C.border }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 16, fontWeight: 700 }}>{"Appeal " + what}</div>
           <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>A person at ClimbMatch Safety reads every appeal and decides whether to reverse it.</div>

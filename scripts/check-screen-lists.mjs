@@ -57,7 +57,7 @@ const PARTIAL_ON_PURPOSE = [
     why: "the tabs the notifications PANEL can be opened from; Climbs and Find host no notification surface, and Ranks none either",
   },
   {
-    file: "scripts/check-camping-section.mjs", kind: "subtab-id", values: "overview,planner,safety,conditions",
+    file: "scripts/check-camping-section.mjs", kind: "subtab-id", values: "overview,planner,safety,forecast",
     why: "the can-this-probe-fail list: the sub-tabs CAMPING & BIVY could plausibly render on. Photos and Partners host no route prose at all",
   },
   {

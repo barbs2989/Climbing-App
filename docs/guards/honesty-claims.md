@@ -980,9 +980,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - A wet day is ≥ 1 mm, the ETCCDI convention.
     - Wet sandstone "can lose up to 75% of its strength" (Access Fund). Conglomerate keeps
       sandstone's drying but NOT that cap: quartz-cemented conglomerate (the Gunks, 1,548 areas)
-      is hard rock, and the guard pins this. So does the hard, quartz-cemented sandstone of eastern
-      North America (`hardEastSandstone`, east of 100 W: Red River Gorge, the New, Chattanooga), which the
-      cap held at 1 star for days after a trace of rain (audit 2026-12-02); the desert and Europe keep it.
+      is hard rock, and the guard pins this. So does quartz-cemented sandstone (family `hardsandstone`,
+      DRY_HOURS 24, owner 2026-12-02), which the cap held at 1 star for days after a trace of rain at Red
+      River Gorge and the New. It is a RESEARCHED area rock, never a region: the east-of-100 W rule that
+      came first (#4156) also freed Wisconsin's soft Cambrian sandstone. The guard pins that plain
+      sandstone at Red River Gorge's coordinate keeps the cap, and that a route saying "sandstone" on a
+      hard crag reads hard.
     - Still conventions, NOT measured: the friction thresholds (no peer-reviewed study fixes one),
       the drying-rate multipliers, and the 12/16 wet-day month cut-offs. Stars are `min(5 × points / measured, lowest cap)`; every cap carries
     its reason, the card prints it under the factor rows with "The factors alone would give x", and
@@ -1749,3 +1752,21 @@ rows. Its build script is gone; new reviews write the column.
   step, which is why the guard reads the LATEST body rather than 0357/0379 (a reader of the feature doc would have
   checked those). `--selftest` mutates each side in memory (10 cases) and requires every one to fail; it refuses to
   run on a tree that already fails.
+
+**A definition made with plain `create function` (2026-12-09).** 0597 changes `rank_breakdown()`'s result type, so it drops the
+function and makes it again with `CREATE FUNCTION`. The guard matched only `create or replace function`, so it silently kept
+reading 0596's body and passed. `latestBody()` now matches `create [or replace] function [public.]name(`, and reads each
+definition's OWN dollar-quote from its `AS` clause (`$$` in old migrations, `$function$` in later ones), because looking for
+the next `$function$` let an old `$$` definition borrow the following function's body. Check the header line it prints
+("rank_breakdown() from 0597_...") after any migration that drops and recreates one of the two functions.
+
+**0599 (2026-12-09): the sheet's private line is not a server value.** `rank_breakdown()` returns only visible logs since
+0599, and RankBreakdown derives "what private climbs add" as the row's number minus the visible lines. This guard still
+holds the visible lines' scoring equal to `leaderboard()`'s; it cannot hold the private line, which is arithmetic on the
+client -- `probe-ranks-0568.mjs` section 9 checks that arithmetic against what the private logs really add. `latestBody()`
+also now skips a `create function` inside a `--` comment and refuses a body whose AS comes after the next `create`.
+
+**0601 (2026-12-09): the private line is a server value again.** `rank_breakdown()` returns, with the visible lines, one
+summary row whose totals repeat `leaderboard()`'s counting per board and key. This guard still checks the per-LOG scoring
+rules in both functions; the summary's per-board aggregation (route best, distinct days, summits, the Onsight-on-All split)
+is held by `probe-ranks-0568.mjs` section 9 against `leaderboard()` itself, and live by `probe-ranks-live-0568.mjs`.

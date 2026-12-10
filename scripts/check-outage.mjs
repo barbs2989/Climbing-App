@@ -183,7 +183,7 @@ const REVISIT = "Home:revisited";
 // and never-loaded are the same screen. This is the shape #734 already shipped once on the
 // Requests view for a different root cause: a real invite under the words "No crew invites".
 // GROUPS LEFT THE CREW TAB on 2026-10-14: it is a screen of its own (Menu → Groups, NAV "groups",
-// `bar:false`), so it is walked from TABS above, and its For you tab is the view captured there.
+// `bar:false`), so it is walked from TABS above, and its Your groups view is the one captured there.
 const CREW_SUBS = ["Friends", "Requests"];
 const ROUTE = "RouteDetail";
 // The PHOTOS sub-tab. IT WAS ADDED FOR THE WRONG REASON and is kept because of what that found,
@@ -248,9 +248,9 @@ const ROUTE = "RouteDetail";
 const ROUTE_PHOTOS = "RouteDetail:Photos";
 // Conditions, for reportsUnavailable AT ITS OWN RENDER SITE. This file used to say the other four
 // sub-tabs were a COST decision, "and no flag lives on them. Click one when a flag lands on it."
-// One does: <ConsensusPanel ... reportsUnavailable={reportsUnavailable}/> renders behind
-// tab==="conditions", so the Overview walk proves the FLAG flips while leaving that panel's own
-// copy unexercised.
+// One does: <ConsensusPanel ... reportsUnavailable={reportsUnavailable}/> renders on the Conditions
+// tab (sub-tab `forecast`; it was behind tab==="conditions", the Reports tab, until the two merged on
+// 2026-12-02), so the Overview walk proves the FLAG flips while leaving that panel's own copy unexercised.
 const ROUTE_CONDITIONS = "RouteDetail:Conditions";
 // ONE name for the page-load budget, used at BOTH gotos, and that is a merge defence rather
 // than tidiness. It was written as two bare 180000 literals and a stale-base squash reverted
@@ -613,16 +613,16 @@ async function walk(browser, base, session, fail) {
     // tapByText skips fixed/sticky chrome, which is the load-bearing half: a route sub-tab name
     // collides with the bottom nav, so a global text match does not miss -- it silently NAVIGATES
     // AWAY and returns true, and the caller then measures a tab believing it is on the route page.
-    // THE SUB-TAB ID IS NOT ITS LABEL: the bar is
-    //   ["conditions", cragOnly ? "Send Reports" : "Reports"]
-    // so there is no control reading "Conditions", and the label depends on the discipline.
+    // THE SUB-TAB ID IS NOT ITS LABEL: what climbers reported now lives on the tab whose id is
+    // "forecast" and whose label is "Conditions", on every discipline (owner, 2026-12-02: the
+    // Reports / Send Reports tab was merged into it).
     // ORDER MATTERS: this must run from OVERVIEW. Clicking it after Photos does not take --
     // tapByText returns TRUE and the page stays on Photos, so the capture comes back
     // byte-identical (678ch both) and reads as a screen with nothing wrong. check:overflow has
     // driven these six in this order since #818; a click that returns true is not evidence it
     // navigated, so the capture is required to DIFFER from Overview's.
     let ct = "";
-    for (const label of ["Reports", "Send Reports"]) {
+    for (const label of ["Conditions"]) {
       if (!(await tapByText(page, label))) continue;
       let t = await waitOutFetch(page, fail);
       if (fail) {

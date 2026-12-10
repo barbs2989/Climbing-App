@@ -27,14 +27,14 @@ export default function FireAlertSheet({ zone, onClose, C, locale, zIndex = 3100
     <div role="dialog" aria-label={zone.label}
       style={{ position: "fixed", inset: 0, zIndex, background:C.scrim, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
       <div style={{ width: "100%", maxWidth: 520, maxHeight: "85%", background: C.surface, borderTop: "1px solid " + C.border, borderRadius: "16px 16px 0 0", display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 14px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: zone.kind === "warning" ? C.red : C.amber }}>{zone.label}</div>
             {when ? <div style={{ fontSize: 11.5, color: C.textSub, marginTop: 2 }}>{(live ? "In effect " : "Issued for later, ") + when}</div> : null}
           </div>
           <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>
         </div>
-        <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "12px 14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "12px 16px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
           {!zone.url ? <div style={{ fontSize: 12.5, color: C.textSub }}>No text was published with this product.</div>
             : q.error ? <div style={{ fontSize: 12.5, color: C.textSub }}>Couldn&apos;t load the text — the weather service didn&apos;t answer.</div>
             : !d ? <LoadingRows C={C} label="Loading…"/>

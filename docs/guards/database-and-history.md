@@ -4,6 +4,11 @@ Guards over the schema, RLS, stored functions and history: rls, migration claims
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
+- **`check:merge-survival` matches a token on IDENTIFIER characters, not `\b`** (2026-12-09, #4258). Its
+  tokenizer keeps `$`, so `aria-label$=" pts"` yields the token `label$`; `\blabel\$\b` can never match
+  there (no word boundary between `$` and `=`), and the guard reported a token the merge KEPT as
+  dropped. `tokenRe()` escapes the token and bounds it with `(?<![A-Za-z0-9_$])…(?![A-Za-z0-9_$])`;
+  use it for any new "is this token still here" test in the file.
 - **`audit:silent-reverts`** asks the question `check:merge-survival` structurally cannot: **did a
   SQUASH silently delete what an earlier PR added?** **It RUNS on every push to main now**
   (`.github/workflows/silent-reverts.yml`), which it did not for most of its life — see the
@@ -130,6 +135,23 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       - **It would not have cleared on its own.** The six adding commits sat at depth 8, 14, 30, 90,
         107 and 117, and the fingerprint needs only **two** to survive — so it persists until the
         shallowest leaves the 120-commit window, i.e. ~112 further merges.
+      - **The workflow's limit is 30 minutes, not 15 (2026-12-09).** The walk takes 11 to 13
+        minutes when it finishes, and 76 of the last 100 runs on main hit the 15-minute limit and
+        were cancelled. A cancelled run reports no failure and `ops:status` reads the latest
+        COMPLETED run, so the workflow looked answered while mostly not answering. Locally on
+        Windows the same command took about 25 minutes.
+      - **The cause was ONE presence pattern, and neither obvious suspect.** `git show` over the
+        120 commits is 7 s (16 MB of diff) and a `git log -S` is 0.6 s. The time went to the
+        outage-flag presence pattern: its second alternative, `\[[^=]*name`, restarts at every `[`
+        and runs to the next `=`, and the tree blob it searched was 315 MB of JSON (11,944 files)
+        with 54,833 `=` in it. Measured 19 ms over the 19 MB of code, 2.8 s over the first 3 MB of
+        JSON. **Fix (2026-12-09):** two blobs, code and JSON; a presence PATTERN is asked of the
+        code only (an assignment is code, and the pattern only collects from code), a bare name is
+        still searched in both. `git grep -E` on the slow backend drops `*.json` the same way.
+        Whole run: 10 s locally. Checked against 47c238f5, where CI had failed: still 1 absent of
+        128, `hardEastSandstone`. That was through BOTH backends: `git grep` from another checkout,
+        and on disk with the tree checked out at that commit. On CI the job is 28 s. The single blob was also at 334 M
+        chars against V8's ceiling of about 536 M, so it would have started THROWING within months.
       - **`REVIEWED` is the escape for a commit already merged**, keyed on the **FULL sha** so an
         entry can never reach a commit that has not happened yet. It **suppresses the gate and not
         the row**: the finding still prints with its reason, because this rule is documented as
@@ -263,6 +285,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   what a Supabase preview branch does on every migration PR since the GitHub integration went on
   (2026-09-26) — and, with `--compare-live`, whether what it builds **is the live schema**.
   Hand-run (~30s, PGlite WASM, no Docker), because it only matters for a change under `supabase/`.
+  - **A CHECK constraint can break `supabase/seed.sql` (2026-12-09).** 0549 made `areas.avy_zone` a NAME
+    (`areas_avy_zone_is_a_name`: ≤ 50 chars, no em dash) and fixed the live rows, but the seed still wrote
+    `'UAC — Salt Lake'`-style values, so every migration PR's "Supabase Preview" failed AFTER all migrations
+    applied, on main too, for about two weeks. A new constraint on a table the seed fills must fix the seed in
+    the same PR; this replay is what shows it (it loads the seed last). Fixed: the seed's 11 zones are now the
+    forecast map's polygon names (`Salt Lake`, `Uintas`, `Northern San Juan`, `Vail & Summit County`, and
+    `West Slopes North` for Mount Baker, as 0549 files the Baker peaks), and the no-backend `MOUNTAINS` with them.
   - **The first PR that added a migration after the integration went on (#1992) failed "Supabase
     Preview" in 13s, and the preview's logs are not reachable from a session.** This replay is how
     the cause was found, and it was not one cause but five, each of which reads as fine on production
@@ -306,6 +335,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     authoring time. This re-asks on every PR run against whatever is open right now.
   - It fails **both** PRs, deliberately: they cannot both merge as they are, and naming only
     one would be picking a winner the script has no basis to pick.
+  - **Except when both add the SAME FILE NAME** (2026-12-09): that merges into one file, or stops at a merge
+    conflict if the contents drift — it cannot break main's build, so it is printed, not failed. Needed when
+    a migration was applied to production from an open PR (0591, #4222): the Supabase integration then fails
+    on EVERY main commit ("Remote migration versions not found in local migrations directory") until main has
+    the file, so the file is landed alone in its own PR while the original stays open.
   - **It used to fail EVERY open PR, and that sentence above was describing an intention the
     code did not implement.** `openPrMigrations()` reads `/pulls?state=open` and compares every
     claim against every other with **nothing referencing the PR being built** — so a collision

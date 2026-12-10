@@ -229,7 +229,7 @@ export const OVERLAY_PAYLOADS = {
   },
   // The crew with a LOCKED day first: the recap lists crewmates only for one (0519), and the signed-in fixture's
   // main crew is the one that has it. Any crew otherwise, as before.
-  recapId: { expr: "(crews.find(function(c){return c&&c.date;})||crews[0]||{}).id", needsData: "`crews.find(x=>x.id===recapId)` — needs a crew" },
+  recapId: { expr: "(crews.find(function(c){return c&&c.date&&String(c.date).slice(0,10)<localYmd();})||crews.find(function(c){return c&&c.date;})||crews[0]||{}).id"/* a crew whose day has PASSED (the recap is about a trip that happened): with a second dated crew ahead of it, the first-dated pick opened a recap with nothing to report (2026-12-09) */, needsData: "`crews.find(x=>x.id===recapId)` — needs a crew" },
   // 0519: "Your side" of a trip report about you. The report comes from my_trip_reports_about_me, which only a real
   // crew trip that a crewmate reported on can fill, so a walk opens the first one when the account has one.
   tripReplyId: { expr: "(((tripAboutQ.data)||[])[0]||{}).id", needsData: "`tripAboutQ.data.find(id)` — needs a revealed trip report about the signed-in climber (0519)" },
@@ -676,6 +676,11 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
   //     open it about" rather than a failure — measured per fixture, not declared;
   //   * an overlay with no payload at all (exempt in NEEDS_EXTRA_STATE) still appears in
   //     window.__overlays, so the guards enumerate and skip it rather than losing the row.
+  // A FLAG THAT ONLY ONE SUB-VIEW DRAWS needs that sub-view first: `name: 'setTab(..);'` here. Prefer
+  // fixing the app instead. `vouchesGivenOpen` had an entry (me + the Vouches tab) until the modal
+  // was drawn over ANY profile tab: the entry made the Vouches tab's own lines, absent from the
+  // Overview baseline, count as the overlay opening, so a broken modal still passed.
+  const FLAG_PREP = {};
   const map = usable.map((s) => {
     const q = JSON.stringify(s.name);
     // Any NON-FLAG kind without a payload is a no-op opener, not just a dialog. Shape 3
@@ -685,7 +690,7 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
     if (s.kind !== "flag" && !OVERLAY_PAYLOADS[s.name]) return q + ":function(){}";
     const arg = s.kind === "flag" ? "true" : payloadExpr(s.name, code);
     const why = JSON.stringify(s.kind === "flag" ? "" : (OVERLAY_PAYLOADS[s.name].needsData || "its payload resolved empty in this fixture"));
-    const prep = (s.kind === "flag" ? "" : (OVERLAY_PAYLOADS[s.name].prep || ""));
+    const prep = (s.kind === "flag" ? (FLAG_PREP[s.name] || "") : (OVERLAY_PAYLOADS[s.name].prep || ""));
     // `prep` builds the screen a nested modal lives inside, before its payload is evaluated.
     return q + ":function(){try{" + prep + "var v=(" + arg + ");" +
       "if(v==null||v===\"\"){(window.__overlayNoPayload=window.__overlayNoPayload||{})[" + q + "]=" + why + ";return;}" +
@@ -725,8 +730,8 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
       "useEffect(function(){window.__overlays=[" + names + "];" +
       "var p=new URLSearchParams(location.search);var t=p.get('zt');var z=p.get('z');" +
       "if(t)setTab(t);" +
-      // `?mt=<profile|activity>` picks the Profile screen's tab, so a walk can reach the sections
-      // that left its default view (the logbook and the Year in Climbing banner live on Activity).
+      // `?mt=<overview|skills|vouches|objectives>` picks the Profile screen's tab, so a walk can reach the sections
+      // off its default view (the Skills, Vouches and Objectives tabs of the public profile it draws).
       "var mt=p.get('mt');if(mt)setMeTab(mt);" +
       // `?zr=1` opens the route detail screen and nothing else. check:overflow reached it by
       // driving the UI — select a state, tap Routes, tap the first row — and that drill-in did

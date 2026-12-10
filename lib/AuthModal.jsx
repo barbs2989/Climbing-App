@@ -30,7 +30,7 @@ const provBtn = { width: "100%", boxSizing: "border-box", display: "flex", align
 // Live, each keeps its own white brand button. Both stay the same shape, for guideline 4.8's equal prominence.
 const provSoon = { background: "transparent", color: c.sub, border: "1px solid " + c.border };
 const hint = { color: c.sub, fontSize: 12, marginTop: -6, marginBottom: 10 };
-const field = { width: "100%", boxSizing: "border-box", background: "#12110f", border: "1px solid " + c.field, borderRadius: 10, padding: "11px 13px", color: c.text, fontSize: 15, marginBottom: 10, outline: "none" };
+const field = { width: "100%", boxSizing: "border-box", background: "#12110f", border: "1px solid " + c.field, borderRadius: 12, padding: "11px 13px", color: c.text, fontSize: 15, marginBottom: 10, outline: "none" };
 
 // "Did you mean …@gmail.com?" -- the common misspellings of the big mail domains, and a .con/.cmo ending.
 // Create account asks for the email twice for a reason (below); this catches the typo typed twice.
@@ -215,7 +215,7 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
   ) : null;
   const a11yLink = onLegal ? (
     <div style={{ marginTop: 8, textAlign: "center" }}>
-      <button onClick={() => onLegal("accessibility")} style={{ background: "none", border: "none", color: c.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", padding: "4px 6px", minHeight: 24 }}>Accessibility — report a problem</button>
+      <button onClick={() => onLegal("accessibility")} style={{ background: "none", border: "none", color: c.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", padding: "4px 8px", minHeight: 24 }}>Accessibility — report a problem</button>
     </div>
   ) : null;
 
@@ -229,7 +229,7 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
   // context under the app header -- so the header drew over this sheet's ✕ and the ✕ could not be
   // tapped (2026-10-24, check:pinned-dismiss). check:overlays explains the trap.
   return createPortal(
-    <div ref={paneRef} onClick={onClose} role="dialog" aria-modal="true" aria-label={TITLE[mode]} style={gate ? { position: "fixed", inset: 0, background: TOPO_GATE + ", radial-gradient(120% 60% at 50% 0%, #2a1a12 0%, " + c.bg + " 58%)", zIndex: 2000, overflowY: "auto", overscrollBehavior: "contain", display: "flex", justifyContent: "center", padding: "calc(16px + env(safe-area-inset-top)) 16px 24px", boxSizing: "border-box" } : { position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+    <div ref={paneRef} onClick={onClose} role="dialog" aria-modal="true" aria-label={TITLE[mode]} style={gate ? { position: "fixed", inset: 0, background: TOPO_GATE + ", radial-gradient(120% 60% at 50% 0%, #2a1a12 0%, " + c.bg + " 58%)", zIndex: 100010, overflowY: "auto", overscrollBehavior: "contain", display: "flex", justifyContent: "center", padding: "calc(16px + env(safe-area-inset-top)) 16px 24px", boxSizing: "border-box" } : { position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 100010, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
       <div onClick={(e) => e.stopPropagation()} style={gate ? { width: "100%", maxWidth: 420, color: c.text } : { width: "100%", maxWidth: 380, background: c.card, border: "1px solid " + c.border, borderRadius: 16, padding: 20, color: c.text }}>
         {gate && (mode === "in" || mode === "up") && (
           <div style={{ textAlign: "center", margin: "18px 0 26px" }}>
@@ -270,7 +270,7 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
             <button onClick={() => goProvider("google")} disabled={busy} aria-label={"Continue with Google" + (googleSoon ? ", coming soon" : "")} style={{ ...provBtn, marginTop: 8, ...(googleSoon ? provSoon : { background: "#fff", color: "#1f2328" }), opacity: busy ? 0.7 : 1 }}>
               <span aria-hidden="true" style={{ fontWeight: 800, color: "#4285F4" }}>G</span> Continue with Google{googleSoon && <span style={{ fontWeight: 500, fontSize: 12.5, color: c.sub }}>· coming soon</span>}
             </button>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "14px 0" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "14px 0" }}>
               <div style={{ flex: 1, height: 1, background: c.border }} />
               <span style={{ fontSize: 12, color: c.sub }}>or use email</span>
               <div style={{ flex: 1, height: 1, background: c.border }} />

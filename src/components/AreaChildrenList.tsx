@@ -74,15 +74,15 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
 
   // Phone: the sort sits on the heading's line, compact, so the first area is not pushed down a row. The website's
   // sidebar is too narrow for that and gives it its own line under the heading.
-  const select = given.length > 1 ? <label style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0, flex: side ? 1 : "0 1 auto" }}>
+  const select = given.length > 1 ? <label style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: side ? 1 : "0 1 auto" }}>
     <span style={{ flexShrink: 0, fontSize: 12, fontWeight: 700, color: C.textMuted }}>Sort</span>
     <select value={key} onChange={e => pick(e.target.value)} aria-label={"Sort " + noun.toLowerCase()} style={{ flex: 1, minWidth: 0, maxWidth: side ? "none" : 210, minHeight: 40, background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "0 8px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
       {groups.map(g => <optgroup key={g} label={g}>{options.filter(o => o.group === g).map(o => <option key={o.key} value={o.key}>{o.label}</option>)}</optgroup>)}
     </select>
   </label> : null;
-  const head = <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: side ? 6 : 4, minHeight: 40 }}>
+  const head = <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: side ? 6 : 4, minHeight: 40 }}>
     <h2 style={{ margin: 0, flexShrink: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{noun + " (" + given.length.toLocaleString() + ")"}</h2>
-    {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "5px 10px", color: C.blue, fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
+    {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "5px 12px", color: C.blue, fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
   </div>;
   const sortSel = <>
     {side && select ? <div style={{ display: "flex", marginBottom: 6 }}>{select}</div> : null}
