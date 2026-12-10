@@ -424,6 +424,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     groups stopped coming back, the complete screen for an account in one group measured 346
     characters and failed as "blank or broken" (run 47034511289). A floor set by somebody
     else's rows passes or fails with them; the heading is what proves this account's list drew.
+    The Groups redesign (#4206) renamed it "All your groups · N" and nobody updated this test, so
+    every signed-in walk on main failed with the screen drawn correctly (found 2026-12-10). The
+    test now accepts `ALL YOUR GROUPS · N` as well as the old spelling. A PR that renames a heading
+    a walk tests should grep `scripts/` for the old wording.
   - **A fixture crew proposes days counted from TODAY** (`fixtureCrewDays()` in
     `scripts/lib/ui-fixture.mjs`, 2026-11-24). Every fixture crew carried a fixed day from
     September or October 2026. Since #3816 a crew whose last proposed day is more than 14 days
