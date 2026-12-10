@@ -92,7 +92,8 @@ else {
   // 5. Stepping down, and leaving blank.
   eq(tickFor("Lead", "Onsight", LISTS.roped), "Onsight", "MP Lead + Onsight on a crag route is an Onsight");
   eq(tickFor("Lead", "Onsight", LISTS.alpine), "Lead", "an Onsight on an alpine route steps down to Lead");
-  eq(tickFor("Lead", "Pinkpoint", LISTS.roped), "Lead", "Pinkpoint has no word of ours: Lead");
+  eq(tickFor("Lead", "Pinkpoint", LISTS.roped), "Pinkpoint", "MP Lead + Pinkpoint on a crag route is a Pinkpoint");
+  eq(tickFor("Lead", "Pinkpoint", LISTS.alpine), "Lead", "a Pinkpoint on an alpine route steps down to Lead");
   eq(tickFor("Send", "", LISTS.boulder), "Send", "a boulder Send stays a Send");
   eq(tickFor("Attempt", "", LISTS.boulder), "Project", "a boulder Attempt is a Project");
   eq(tickFor("TR", "", LISTS.roped), "Top-rope", "MP TR is Top-rope");
