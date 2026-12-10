@@ -1,0 +1,17 @@
+{
+ "qc_sarcophage": {
+  "_expect": {"name": "Sarcophage", "region": "Quebec"},
+  "blurb": "Sarcophage is a bouldering spot near Val-David. It has five problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127154179/sarcophage", "https://www.mountainproject.com/route/127154197/le-sarcophage"]}
+ },
+ "_skipped": {
+  "qc_acropole_des_draveurs": "page list mixes aid grades (A0, A1) with free routes",
+  "qc_03_roxanne": "page says cliff is FQME insured; membership or day pass required",
+  "qc_11_a_ro_tango": "page says cliff is FQME insured; membership or day pass required",
+  "qc_13_la_chute": "page says cliffs are under FQME liability insurance; membership or day pass required",
+  "qc_lac_moulineau": "page requires registering at the entrance of the controlled zone, area still in development, cottage neighbours note",
+  "qc_ch_te_de_sault_au_mouton": "list holds a placeholder V-easy entry and top-rope lines on tourist-park land",
+  "qc_montagne_verte": "place unsure: no fetched page names a town and the land status could not be confirmed"
+ },
+ "_conflicts": {}
+}
