@@ -1,0 +1,12 @@
+{
+  "pa_shamu": {"_expect": {"name": "Shamu", "region": "Pennsylvania"}, "blurb": "Shamu is a bouldering spot near Mount Gretna. It has six problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/116369012/shamu", "https://www.mountainproject.com/area/106760299/shamu-area"]}},
+  "pa_top_rock": {"_expect": {"name": "Top Rock", "region": "Pennsylvania"}, "blurb": "Top Rock is a bouldering spot near Richlandtown. It has six problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/109854101/top-rock", "https://www.mountainproject.com/area/107082197/haycock-mountain-nockamixon"]}},
+  "pa_upper_hangar": {"_expect": {"name": "Upper Hangar", "region": "Pennsylvania"}, "blurb": "Upper Hangar is a bouldering spot near Richlandtown. It has six problems graded from V0 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/116158703/upper-hangar", "https://www.mountainproject.com/area/107434839/hangar-18"]}},
+  "pa_rittenhouse_boulders": {"_expect": {"name": "Rittenhouse Boulders", "region": "Pennsylvania"}, "blurb": "Rittenhouse Boulders is a schist bouldering spot near Philadelphia. It has five problems graded from V0 to V3.", "review": {"sources": ["https://www.mountainproject.com/area/116969107/rittenhouse-boulders", "https://www.mountainproject.com/area/106860437/wissahickon-valley-park"]}},
+  "pa_m_noncensus_area": {"_expect": {"name": "Noncensus Area", "region": "Pennsylvania"}, "blurb": "Noncensus Area is an argillite crag near New Hope. It has five roped routes graded from 5.4 to 5.10.", "review": {"sources": ["https://www.mountainproject.com/area/106489019/noncensus-area", "https://www.mountainproject.com/area/106133953/ralph-stover-state-park-high-rocks"]}},
+  "_skipped": {
+    "pa_mccallum_boulders": "count and range would rest on placeholder 'V-easy' entries",
+    "pa_rappel_rock": "list mixes a boulder problem with toprope routes; page calls its map location a best guess",
+    "pa_women_king": "page text says 14 problems against a 6-entry list, and no fetched page supports a nearby town (place unsure)"
+  }
+}
