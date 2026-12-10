@@ -1,5 +1,12 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+//
+// THE CALENDAR IS AN AGENDA (owner grilling 2026-12-02): a read-only answer to "what am I doing, and
+// when". Every entry opens the place it is managed: a crew opens its card, a target day its climb, an
+// event the group. One timeline under day headers, from today on, read from lib/calendarAgenda.js;
+// the month grid above it (website AND phone) reads the same list. Nothing is created here: the
+// "+ Create an event" button left with this redesign (events are a group's, made on its Events tab).
+import { useState } from "react";
 import { glowCard } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { clickable } from "./clickable";
@@ -12,5 +19,92 @@ import { useWideScreen } from "./wideLayout.js";
 import MonthGrid from "./MonthGrid.jsx";
 import Chevron from "../src/components/Chevron.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
+import { downloadIcs } from "./ics.js";
 
-export default function Calendar({climbs,onClose,onOpenCrew,events,onOpenEvent,onCreateEvent,memberName}){const fD=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"});}catch(e){return d;}};const fT=t=>{if(!t)return"";var _s=String(t);if(_s.indexOf(":")<0)return _s;const p=_s.split(":");let H=+p[0];if(isNaN(H))return _s;const ap=H>=12?"PM":"AM";H=H%12||12;return H+":"+(p[1]||"00")+" "+ap;};/* A real crew member's id is a uuid, which the seed CLIMBERS never match -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */const nm=id=>id===0?"You":((memberName&&memberName(id))||null);const wide=useWideScreen();return (<div style={{position:"fixed",inset:0,background:C.bg,zIndex:1100,overflowY:"auto",overscrollBehavior:"contain",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}><div style={{position:"sticky",top:0,background:C.surface,borderBottom:"1px solid "+C.border,padding:"calc(12px + env(safe-area-inset-top)) 16px 12px",display:"flex",alignItems:"center",gap:10,zIndex:2}}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{fontSize:15,fontWeight:700,color:C.text}}>Calendar</div></div><div style={{maxWidth:560,margin:"0 auto",padding:"14px 16px 40px",color:C.text}}>{onCreateEvent?<button onClick={onCreateEvent} style={{display:"block",margin:"0 auto 16px",minHeight:40,padding:"8px 18px",borderRadius:20,border:"1px dashed "+C.blue,background:C.blueBg,color:C.onSolid,fontSize:13,fontWeight:700,cursor:"pointer"}}>+ Create an event</button>:null}{wide?<MonthGrid climbs={climbs} events={events} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent}/>:null}<div style={{fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,fontWeight:600,color:C.text,textTransform:"uppercase",letterSpacing:0.7,marginBottom:8}}>Upcoming climbs</div>{climbs.length?climbs.map(x=>{const c=x.crew;const r=x.route;const n=daysUntil(x.date);const lbl=n===0?"Today":n===1?"Tomorrow":"In "+n+" days";const soon=n<=1;const conf=(c.members||[]).filter(m=>m.status==="confirmed");const who=["You"].concat(conf.filter(m=>m.climberId!==0).map(m=>nm(m.climberId)).filter(Boolean));return <div key={c.id} style={{marginBottom:14}}><div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}><span style={{fontSize:12,fontWeight:700}}>{fD(x.date)}</span><span style={{fontSize:11.5,fontWeight:700,color:soon?C.red:C.textMuted,background:soon?C.redBg:C.surface,border:"1px solid "+(soon?C.red:C.border),padding:"2px 8px",borderRadius:20}}>{soon?""+lbl:lbl}</span></div><div style={{background:C.card,...glowCard(C.green,C.card),borderRadius:12,overflow:"hidden"}}><div {...clickable(()=>onOpenCrew(c))} style={{cursor:"pointer",padding:"12px 14px"}}><div style={{display:"flex",alignItems:"center",gap:8}}><span style={{fontSize:15,fontWeight:700}}>{r.name}</span><DiscBadges route={r} sm/><span style={{marginLeft:"auto",fontSize:11.5,fontWeight:700,color:C.green,background:C.greenBg,padding:"1px 8px",borderRadius:20}}>Ready</span></div><div style={{fontSize:12,color:C.textMuted,marginTop:6,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{c.meetTime?<span>{fT(c.meetTime)}</span>:null}{c.meetPlace?<span>{<Lbl s={"📍 "+c.meetPlace}/>}</span>:null}<span>{who.join(", ")}</span></div></div></div></div>;}):<div style={{textAlign:"center",padding:"54px 20px",color:C.textMuted}}><div style={{display:"flex",justifyContent:"center",marginBottom:10}}><ActionIcon name="calendar" size={34} color={C.textMuted}/></div><div style={{fontSize:14,color:C.text,fontWeight:700,marginBottom:5}}>Nothing on the calendar yet</div><div style={{fontSize:13,lineHeight:1.6}}>Once a crew agrees on a day everyone can make, your climb shows up here.</div></div>}{climbs.length?<div style={{marginTop:6,marginBottom:18,padding:"10px 12px",borderRadius:12,background:C.surface,border:"1px solid "+C.border,fontSize:11.5,color:C.textMuted,lineHeight:1.5,display:"flex",alignItems:"center",gap:8}}><span style={{flexShrink:0,display:"inline-flex"}}><ActionIcon name="info" size={15} color={C.textMuted}/></span><span>ClimbMatch doesn’t send reminders — add your confirmed climbs to your phone’s calendar.</span></div>:null}{(()=>{var all=events||[];var going=all.filter(function(e){return (e.going||[]).indexOf(0)>=0;});var up=all.filter(function(e){return (e.going||[]).indexOf(0)<0;});return <div>{going.length?(function(){var ev2=going;return <div style={{marginBottom:18}}><div style={{fontSize:12,fontWeight:700,color:C.green,textTransform:"uppercase",letterSpacing:0.6,marginBottom:9}}>{"✓ You’re going to"}</div>{(ev2).map(function(e){var dd=e.date.split("-");var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][(+dd[1])-1];var gc=(e.going||[]).length;var cap=e.capacity||0;return <div key={e.groupId+e.id} {...clickable(()=>onOpenEvent&&onOpenEvent(e.groupId,e.id))} style={{display:"flex",gap:12,alignItems:"center",background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:13,cursor:"pointer"}}><div style={{flexShrink:0,width:46,textAlign:"center",borderRadius:9,overflow:"hidden",border:"1px solid "+C.border}}><div style={{background:e.accent||C.actionSolid,color:C.onBright,fontSize:11,fontWeight:800,letterSpacing:0.4,padding:"2px 0",textTransform:"uppercase"}}>{mon}</div><div style={{fontSize:18,fontWeight:800,background:C.surface,padding:"3px 0"}}>{+dd[2]}</div></div><div style={{flex:1,minWidth:0}}><div style={SZ2}>{e.title}</div><div style={{fontSize:11.5,color:C.textMuted,marginTop:2,overflowWrap:"anywhere"}}>{e.groupName+(e.time?" · "+e.time:"")+" · "+gc+(cap?" / "+cap:"")+" going"}</div></div><span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span></div>;})}</div>;})():null}{up.length?(function(){var ev2=up;return <div style={{marginBottom:18}}><div style={{fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,fontWeight:600,color:C.text,textTransform:"uppercase",letterSpacing:0.7,marginBottom:8}}>Upcoming events</div>{(ev2).map(function(e){var dd=e.date.split("-");var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][(+dd[1])-1];var gc=(e.going||[]).length;var cap=e.capacity||0;return <div key={e.groupId+e.id} {...clickable(()=>onOpenEvent&&onOpenEvent(e.groupId,e.id))} style={{display:"flex",gap:12,alignItems:"center",background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:13,cursor:"pointer"}}><div style={{flexShrink:0,width:46,textAlign:"center",borderRadius:9,overflow:"hidden",border:"1px solid "+C.border}}><div style={{background:e.accent||C.actionSolid,color:C.onBright,fontSize:11,fontWeight:800,letterSpacing:0.4,padding:"2px 0",textTransform:"uppercase"}}>{mon}</div><div style={{fontSize:18,fontWeight:800,background:C.surface,padding:"3px 0"}}>{+dd[2]}</div></div><div style={{flex:1,minWidth:0}}><div style={SZ2}>{e.title}</div><div style={{fontSize:11.5,color:C.textMuted,marginTop:2,overflowWrap:"anywhere"}}>{e.groupName+(e.time?" · "+e.time:"")+" · "+gc+(cap?" / "+cap:"")+" going"}</div></div><span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span></div>;})}</div>;})():null}{(!going.length&&!up.length&&climbs.length)?<EmptyState C={C} icon="calendar" style={{marginBottom:18}}>No events yet. Create one or join a group.</EmptyState>:null}</div>;})()}</div></div>);}
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fD = (d) => { try { return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"}); } catch (e) { return d; } };
+const fShort = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }); } catch (e) { return d; } };
+const fT = (t) => { if (!t) return ""; const s = String(t); if (s.indexOf(":") < 0) return s; const p = s.split(":"); let H = +p[0]; if (isNaN(H)) return s; const ap = H >= 12 ? "PM" : "AM"; H = H % 12 || 12; return H + ":" + (p[1] || "00") + " " + ap; };
+const rel = (d) => { const n = daysUntil(d); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"; };
+const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8 };
+
+function StatusPill({ color, bg, children }) {
+  return <span style={{ marginLeft: "auto", flexShrink: 0, fontSize: 11.5, fontWeight: 700, color, background: bg, padding: "1px 8px", borderRadius: 20 }}>{children}</span>;
+}
+
+function EventDate({ e, date }) {
+  const dd = String(date || e.date || "").split("-");
+  return <div style={{ flexShrink: 0, width: 46, textAlign: "center", borderRadius: 8, overflow: "hidden", border: "1px solid " + C.border }}><div style={{ background: e.accent || C.actionSolid, color: C.onBright, fontSize: 11, fontWeight: 800, letterSpacing: 0.4, padding: "2px 0", textTransform: "uppercase" }}>{MON[(+dd[1]) - 1]}</div><div style={{ fontSize: 18, fontWeight: 800, background: C.surface, padding: "3px 0" }}>{+dd[2]}</div></div>;
+}
+
+export default function Calendar({ items, unavailable, targetsUnavailable, loading, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
+  /* A real crew member's id is a uuid, which the seed CLIMBERS never match -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */
+  const nm = (id) => id === 0 ? "You" : ((memberName && memberName(id)) || null);
+  const wide = useWideScreen();
+  const [day, setDay] = useState(null);
+  const all = items || [];
+  const shown = day ? all.filter((x) => x.date === day || (x.kind === "tentative" && (x.also || []).indexOf(day) >= 0)) : all;
+  const mine = shown.filter((x) => x.kind !== "other");
+  const others = shown.filter((x) => x.kind === "other");
+  const days = [];
+  const byDay = {};
+  mine.forEach((x) => { const k = day || x.date; if (!byDay[k]) { byDay[k] = []; days.push(k); } byDay[k].push(x); });
+  const anyFirm = all.some((x) => x.firm);
+
+  const row = (x) => {
+    if (x.kind === "crew") {
+      const c = x.crew, r = x.route;
+      const who = ["You"].concat((c.members || []).filter((m) => m.status === "confirmed" && m.climberId !== 0).map((m) => nm(m.climberId)).filter(Boolean));
+      return <div key={x.key} style={{ background: C.card, ...glowCard(C.green, C.card), borderRadius: 12, marginBottom: 10, display: "flex", alignItems: "center", gap: 8, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
+        <div {...clickable(() => onOpenCrew(c))} style={{ cursor: "pointer", padding: "8px 4px 8px 16px", flex: "1 1 220px", minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm /><StatusPill color={C.green} bg={C.greenBg}>{x.locked ? "Locked in" : "Day agreed"}</StatusPill></div>
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{c.meetTime ? <span>{fT(c.meetTime)}</span> : null}{c.meetPlace ? <span><Lbl s={"📍 " + c.meetPlace} /></span> : null}<span>{who.join(", ")}</span></div>
+        </div>
+        <button onClick={() => downloadIcs({ title: "Climb " + r.name, date: x.date, location: r.name, description: (c.meetPlace ? "Meet at " + c.meetPlace + (c.meetTime ? " at " + fT(c.meetTime) : "") + ". " : "") + "Your ClimbMatch crew day.", uid: "crew-" + c.id + "-" + x.date })} aria-label={"Add " + r.name + " on " + fD(x.date) + " to your calendar"} style={addBtn}><ActionIcon name="download" size={14} color={C.text} />Add to calendar</button>
+      </div>;
+    }
+    if (x.kind === "tentative") {
+      const c = x.crew, r = x.route;
+      return <div key={x.key} {...clickable(() => onOpenCrew(c))} style={{ background: C.bg, border: "1px dashed " + C.borderHi, borderRadius: 12, marginBottom: 10, padding: "12px 16px", cursor: "pointer" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm />{x.waitingOnMe ? <StatusPill color={C.amber} bg={C.amberBg}>Pick a day</StatusPill> : <StatusPill color={C.textMuted} bg={C.surface}>Not settled</StatusPill>}</div>
+        <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{(x.also || []).length ? <span>{"Proposed · or " + x.also.map(fShort).join(", ")}</span> : <span>Proposed</span>}<span>{x.confirmedN + "/" + x.rosterN + " confirmed"}</span></div>
+      </div>;
+    }
+    if (x.kind === "target") {
+      const r = x.route;
+      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "12px 12px", cursor: "pointer" }}>
+        <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><ActionIcon name="target" size={18} color={C.textMuted} /></span>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{r.name}</div><div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{(r.grade ? r.grade + " · " : "") + "Your target day"}</div></div>
+        <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span>
+      </div>;
+    }
+    return eventRow(x, true);
+  };
+
+  const eventRow = (x, going) => {
+    const e = x.event, gc = (e.going || []).length, cap = e.capacity || 0;
+    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
+      <div {...clickable(() => onOpenEvent && onOpenEvent(e.groupId, e.id))} style={{ display: "flex", gap: 12, alignItems: "center", flex: "1 1 220px", minWidth: 0, padding: "8px 4px 8px 12px", cursor: "pointer" }}>
+        <EventDate e={e} date={x.date} />
+        <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{e.title}</div><div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>{(going ? "You’re going · " : "") + e.groupName + (e.time ? " · " + e.time : "") + " · " + gc + (cap ? " / " + cap : "") + " going"}</div></div>
+        {going ? null : <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span>}
+      </div>
+      {going ? <button onClick={() => downloadIcs({ title: e.title || "Group event", date: e.date, location: e.place || e.location || "", description: e.groupName + (e.time ? " · " + e.time : ""), uid: "event-" + e.groupId + "-" + e.id })} aria-label={"Add " + (e.title || "this event") + " to your calendar"} style={addBtn}><ActionIcon name="download" size={14} color={C.text} />Add to calendar</button> : null}
+    </div>;
+  };
+
+  return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>
+    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button onClick={onClose} style={POP_BACK}>← Back</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
+    <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px", color: C.text }}>
+      {/* A failed crews read is NOT an empty calendar (review 2026-12-09): say so above whatever did load, in the rail's words. */(unavailable || targetsUnavailable) ? <div role="status" style={{ marginBottom: 14, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, lineHeight: 1.45 }}>{unavailable && targetsUnavailable ? "Couldn’t load your crew days or target days just now. Some may be missing below." : unavailable ? "Couldn’t load your crew days just now. Crew climbs may be missing below." : "Couldn’t load your target days just now. Target days may be missing below."}</div> : null}
+      {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}
+      {day ? <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{fD(day)}</span><button onClick={() => setDay(null)} aria-label="Show every day" style={{ minHeight: 44, padding: "0 16px", borderRadius: 20, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Show all</button></div> : null}
+      {days.length ? days.map((k) => <section key={k} aria-label={fD(k)} style={{ marginBottom: 8 }}>
+        {day ? null : <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><span style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6 }}>{fD(k)}</span><span style={{ fontSize: 11.5, fontWeight: 700, color: daysUntil(k) <= 1 ? C.red : C.textMuted }}>{rel(k)}</span></div>}
+        {byDay[k].map(row)}
+      </section>) : (unavailable || targetsUnavailable) ? null : <div role="status">{/* ONE live region around both lines, so a screen reader hears loading END (review of #4363). A read still on its way is not an empty calendar (owner, 2026-12-09: on a slow database it said "Nothing on the calendar yet" for a climber with a crew day and a target day) */}{loading ? <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>Loading your calendar…</EmptyState> : <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}</div>}
+      {others.length ? <div style={{ marginTop: 10 }}><div style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>Other events</div>{others.map((x) => eventRow(x, false))}</div> : null}
+      {anyFirm ? <div style={{ marginTop: 8, fontSize: 11.5, color: C.textMuted, display: "flex", alignItems: "center", gap: 8 }}><span style={{ flexShrink: 0, display: "inline-flex" }}><ActionIcon name="info" size={15} color={C.textMuted} /></span><span>ClimbMatch doesn’t send reminders.</span></div> : null}
+    </div>
+  </div>);
+}

@@ -451,13 +451,13 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
 
   const searchUI = (
     <>
-        <form onSubmit={findPlace} role="search" style={{ display: "flex", gap: 6, marginBottom: place.err || place.alts.length ? 4 : 8 }}>
-          <div style={{ position: "relative", flex: 1, minWidth: 0 }}><input type="search" value={placeQ} onChange={e => setPlaceQ(e.target.value)} placeholder="Go to a town, county or zip/postal code" aria-label="Go to a town, county or zip/postal code" enterKeyHint="search" style={{ width: "100%", boxSizing: "border-box", padding: "10px 40px 10px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16 }} />{placeQ ? <button type="button" onClick={() => setPlaceQ("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}</div>
+        <form onSubmit={findPlace} role="search" style={{ display: "flex", gap: 8, marginBottom: place.err || place.alts.length ? 4 : 8 }}>
+          <div style={{ position: "relative", flex: 1, minWidth: 0 }}><input type="search" value={placeQ} onChange={e => setPlaceQ(e.target.value)} placeholder="Go to a town, county or zip/postal code" aria-label="Go to a town, county or zip/postal code" enterKeyHint="search" style={{ width: "100%", boxSizing: "border-box", padding: "12px 40px 12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16 }} />{placeQ ? <button type="button" onClick={() => setPlaceQ("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}</div>
           <button type="submit" disabled={!placeQ.trim() || place.busy} style={{ ...BTN, ...SOLID_FILL(C), color:C.onSolid, border: "none", flexShrink: 0, opacity: !placeQ.trim() || place.busy ? 0.6 : 1 }}>{place.busy ? "Finding…" : "Go"}</button>
         </form>
         {place.err ? <div role="status" style={{ color: C.red, fontSize: 12, marginBottom: 8 }}>{place.err}</div> : null}
         {place.alts.length ? (
-          <div role="group" aria-label="Other places with that name" style={{ display: "flex", gap: 6, overflowX: "auto", alignItems: "center", marginBottom: 8, paddingBottom: 2 }}>
+          <div role="group" aria-label="Other places with that name" style={{ display: "flex", gap: 8, overflowX: "auto", alignItems: "center", marginBottom: 8, paddingBottom: 2 }}>
             <span style={{ fontSize: 11.5, color: C.textMuted, flexShrink: 0 }}>Not it?</span>
             {place.alts.map((p, i) => <button key={i} onClick={() => { goToPlace(p); setPlace(s => ({ ...s, alts: s.alts.filter(x => x !== p) })); }} style={{ ...CHIP, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>{p.name + (p.sub ? ", " + p.sub.split(", ").slice(-1)[0] : "")}</button>)}
           </div>
@@ -485,11 +485,11 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const pickClimbs = pickRows.reduce((n, a) => n + (a.route_count || 0), 0);
   const pickUI = pick ? (
     <section aria-label={tx("Areas you tapped on the map")} style={{ marginTop: 8, flexShrink: 0, maxHeight: fullscreen ? "42%" : "none", display: "flex", flexDirection: "column", minHeight: 0, background: C.surface, border: "1px solid " + C.blue + "66", borderRadius: 12 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 8px 8px 12px", borderBottom: "1px solid " + C.border }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 8px 8px 12px", borderBottom: "1px solid " + C.border }}>
         <div style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 700, color: C.text }}>{(pickRows.length === 1 ? "1 area" : pickRows.length + " areas") + " · " + pickClimbs + " climb" + (pickClimbs !== 1 ? "s" : "")}</div>
         <button onClick={() => setPick(null)} title="Close" aria-label={tx("Close the list of tapped areas")} style={POP_CLOSE}>✕</button>
       </div>
-      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "6px 8px 0" }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "8px 8px 0" }}>
         {pickRows.map(a => {
           const open = !!onOpenRoute && (pickRows.length === 1 || !!climbsOpen[a.id]);
           // LEAVING THE MAP CLOSES FULL SCREEN FIRST (owner 2026-11-24: on the website a climb picked here
@@ -499,8 +499,8 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           const openArea = () => { setView3d(false); setFullscreen(false); onOpenArea(a); };
           const wl = wlByArea[a.id] || 0;
           return <div key={a.id} style={{ marginBottom: 6 }}>
-            <div style={{ display: "flex", alignItems: "stretch", gap: 6 }}>
-              <div {...clickable(openArea)} style={{ flex: 1, minWidth: 0, background: C.card, border: "1px solid " + (wl ? C.amber : C.border), borderRadius: 12, padding: "10px 12px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "stretch", gap: 8 }}>
+              <div {...clickable(openArea)} style={{ flex: 1, minWidth: 0, background: C.card, border: "1px solid " + (wl ? C.amber : C.border), borderRadius: 12, padding: "12px 12px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: "block", fontWeight: 700, fontSize: 14, color: C.text, overflowWrap: "anywhere" }}>{a.name}</span>
                   {wl ? <span style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: C.amber }}>{onList(wl)}</span> : null}
@@ -546,7 +546,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
               with a flat 12px it sat under the phone's status bar and the ✕ was hidden until you
               looked for it (owner, 2026-10-24). ← Back leads, as on every other screen. */}
           {fullscreen ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 9 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 9 }}>
               <button onClick={() => setFullscreen(false)} aria-label="Back" style={POP_BACK}>← Back</button>
               <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</span>
             </div>
@@ -565,7 +565,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           {isLoading && bounds ? <LoadingRows C={C} label="Loading nearby climbs…"/> : null}
           {discsInView.length > 1 || disc ? (
             <div style={{ marginBottom: 8 }}>
-              <div role="group" aria-label="Filter areas by type of climbing" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4 }}>
+              <div role="group" aria-label="Filter areas by type of climbing" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
                 {discChip(null, "All", !disc)}
                 {discsInView.map(([k, n]) => discChip(k, (DL[k] || k) + " · " + n, disc === k))}
               </div>
@@ -575,7 +575,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           {data && data.total != null && !disc && data.total > sorted.length ? <div style={{ color: C.textMuted, fontSize: 11.5, marginBottom: 8 }}>{"Showing the busiest " + sorted.length + " of " + data.total + " areas in view — zoom in to see more."}</div> : null}
           {disc && ((nearby as unknown[]).length > sorted.length || (data && (data.total as number) > (nearbyAll as unknown[]).length)) ? <div style={{ color: C.textMuted, fontSize: 11.5, marginBottom: 8 }}>{"Showing " + sorted.length + " " + (DL[disc] || disc).toLowerCase() + (sorted.length === 1 ? " area" : " areas") + " — zoom in to see more."}</div> : null}
           {sorted.map(a => (
-            <div key={a.id} {...clickable(() => onOpenArea(a))} style={{ background: C.card, border: "1px solid " + (wlByArea[a.id] ? C.amber : C.border), borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+            <div key={a.id} {...clickable(() => onOpenArea(a))} style={{ background: C.card, border: "1px solid " + (wlByArea[a.id] ? C.amber : C.border), borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: "block", fontWeight: 700, fontSize: 14.5, color: C.text }}>{a.name}</span>
                 {wlByArea[a.id] ? <span style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: C.amber }}>{onList(wlByArea[a.id])}</span> : null}

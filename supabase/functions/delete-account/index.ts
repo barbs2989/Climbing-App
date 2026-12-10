@@ -61,6 +61,17 @@ serve(async (req) => {
     if (prof && prof.is_admin) return json({ error: "An admin account can’t delete itself here — hand ClimbMatch Safety to another admin first." }, 409);
 
     const files = await removePrefix(supabase, "topo-photos", uid);
+    // ROUTE AND AREA INFORMATION THE OWNER APPROVED STAYS IN THE CATALOG, WITHOUT THE CLIMBER'S NAME. The
+    // Delete your account page (LegalView DELETE, "What is kept") has said so since 2026-11-26, and this
+    // function deleted those rows anyway: for a field the page only overlays (waypoints, the rappel table,
+    // pitches, the rack, road, access) the approved value then vanished from the route page while the lock
+    // and the research record still pointed at it (fourth review, 2026-12-10). An approved edit is the
+    // route's data once it is approved. The author and the "why" they wrote are removed from it; everything
+    // else of theirs in this table (waiting and turned-down edits, photos, pairings, sun votes, proposals)
+    // is deleted as before.
+    const { error: kErr } = await supabase.from("contributions").update({ contributor: null, reason: null })
+      .eq("contributor", uid).eq("kind", "field").eq("status", "approved");
+    if (kErr) throw new Error("contributions (keep approved): " + kErr.message);
     const { error: cErr } = await supabase.from("contributions").delete().eq("contributor", uid);
     if (cErr) throw new Error("contributions: " + cErr.message);
     const { error: dErr } = await supabase.auth.admin.deleteUser(uid);

@@ -60,8 +60,8 @@ const CASES = [
 
   { name: "resume-button", file: "src/components/FullProfile.tsx", must: "fail", // FullProfile moved from core in PR50
     why: "rule 3 — the profile button stops consulting the flag",
-    find: "{climber.resumePublic!==false?<button onClick={()=>onResume&&onResume(climber)}",
-    repl: "{true?<button onClick={()=>onResume&&onResume(climber)}" },
+    find: "{(own||climber.resumePublic!==false)?<button onClick={()=>onResume&&onResume(climber)}",
+    repl: "{(own||true)?<button onClick={()=>onResume&&onResume(climber)}" },
 
   /* Rule for the DRAFT kind. The profile editor has a SECOND control for `show_name`, in a file
    * this guard did not read until now. It is honest today — openEdit seeds it and saveEdit pushes

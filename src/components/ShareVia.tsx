@@ -17,7 +17,7 @@ export interface ShareViaProps {
 
 /** SEND IT ANOTHER WAY, to someone who may not have the app: Text, Email, Copy link, and the phone's own share sheet (More…) where there is one. AllTrails' trail Share offers the same four (Copy link · Text · Email · Embed); the message carries a link that opens the climb or list for anyone, signed in or not. */
 export default function ShareVia({ title, text, link, onToast, facebook }: ShareViaProps) {
-  const tile: CSSProperties = { flex: 1, minWidth: 0, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", padding: "9px 6px", borderRadius: 10, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textDecoration: "none", boxSizing: "border-box" };
+  const tile: CSSProperties = { flex: 1, minWidth: 0, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", padding: "9px 8px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textDecoration: "none", boxSizing: "border-box" };
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const copy = function () {
     const no = function () { onToast("Couldn’t copy — your browser blocked clipboard access"); };

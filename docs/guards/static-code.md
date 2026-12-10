@@ -941,6 +941,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     file and line. Gated by `npm run build`.
 - **`check:overlay-width-cap`** asserts that every **opaque full-screen view is drawn in the app's
   own 520px column**. Static, so it sits in `npm run build`.
+  - **Its two floors are a RATCHET that rots upward** (2026-12-09): views grew 28 → 36 while the
+    floors stayed at 26 views / 70 fixed styles, so reformatting all of `ClimbMatch.jsx` (6 views,
+    22 fixed styles) passed green and `inject-overlay-width-cap-cases` went 6/8. Now 34 / 110 against
+    36 / 124. When views are ADDED, raise the floors in the same PR (total − 2) and re-run the cases.
   - **THE APP HAS NO RESPONSIVE LAYOUT, and that is the finding this rests on.** Measured across
     `index.html` and the three app files: **one** width media query in the whole codebase — and it
     is `prefers-reduced-motion` — and **zero** `:hover` rules (the single `hover` hit in core is a

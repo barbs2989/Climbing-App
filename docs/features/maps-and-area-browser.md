@@ -355,7 +355,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 7. Location dot: `useFollowMe(mapRef, { C, zoom, onFix })` watches geolocation (while the browser's own location question is still unanswered it says *Your browser is asking to use your location*, from the press on, and never the GPS-signal line: nothing is being looked for yet; the locate button then reads *Allow location*, and the Near me map draws the line muted, not in the error red); `lib/fixFilter.js` decides what it shows: `acceptFix` discards stale/worse/older fixes (`FIX_STALE_MS`, `FIX_LOST_MS`),
    `smoothFix` places the dot on a running estimate (Kalman-style, drifts at `FIX_MOVE_MPS`, resets on a jump no walk explains) so it stops hopping while you stand still,
    and a first fix looser than `FIX_GOOD_M` (100 m) frames its ring instead of zooming in; the map zooms in when a GPS-grade fix lands. The ring and "±" stay the phone's own figure (`check:fix-filter`).
-   `fmtFixAcc`/`locateLabel` word the status. The dot is an HTML marker lifted above all other markers; the accuracy ring stays under them (#2411).
+   `fmtFixAcc`/`locateLabel` word the status. The button's accessible name starts with those same words, then "Show my location on the map", so the name always contains what the button shows. The dot is an HTML marker lifted above all other markers; the accuracy ring stays under them (#2411).
    `NearMePanel` re-centres only on the first fix.
 8. Place search: `searchPlaces(q, bounds)` calls Nominatim with `countrycodes=us,ca&limit=5&dedupe=1`, `postalcode=` for a 5-digit zip else `q=`, and a `viewbox` from the map bounds.
    It returns `{ name, sub, lat, lng, bbox }`; `NearMePanel` flies the map there.
@@ -368,7 +368,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/climbsReturn.js` | `getClimbsAreaPos` / `setClimbsAreaPos` (the browser's position across tab switches), `readAppScroll`, `restoreAppScroll` |
 | `src/components/AreaPage.tsx` | `AreaPage`, an area's page; `PARTNER_CARD_TYPES` |
 | `src/components/RouteFinderPanel.tsx` | `RouteFinderPanel`, the route finder and its filters |
-| `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card |
+| `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card; signed in, its lower half is `PlaceFind` (Crews › Find set to this area, five climbers, See more in Crews) |
 | `src/components/StatePicker.tsx` | `StatePicker`, Pick a state |
 | `src/components/DbSearchSplit.tsx` | `DbSearchSplit`, area search results split into areas and climbs |
 | `src/components/SearchModeHint.tsx` | `SearchModeHint` (the Routes tab's *Looking for a peak or crag? N areas named “x”* row), `AREAS_PLACEHOLDER`, `ROUTES_PLACEHOLDER`, `RoutesInsteadHint`, `AreasInsteadHint` |
@@ -407,7 +407,9 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/offlineTiles.js` | `saveRouteMapOffline`, `removeRouteMapOffline`, `routeMapLines` |
 | `lib/SaveMapOffline.jsx` | `SaveMapOffline` (under the route map), `SavedRouteMaps` (Logbook › Saved › Offline, Manage areas) |
 | `lib/FireMap.jsx` | default export `FireMap`, `FireAlertSheet` |
-| `lib/fire.js` | `useActiveFires`, `useFirePerimeters`, `useFireWeather`, `useHeat`, `useSmokeWindow`, `smokeHours`, `smokeTileUrl`, `SMOKE_BANDS`, `useFireAlert`, `nwsPointPage`, `fireLevel` |
+| `lib/fire.js` | The React hooks: `useActiveFires`, `useFirePerimeters`, `useFireWeather`, `useHeat`, `useSmokeWindow`, `useFireAlert`, `useFiresNear`, `useFireWeatherAt`, `useObjectiveFireAlerts`; re-exports everything in the row below |
+| `supabase/functions/_shared/fireData.js` | The feed readers and the rules, no React (2026-12-09), so the app and the `send-push` fire-scan run one copy: `smokeHours`, `smokeTileUrl`, `SMOKE_BANDS`, `nwsPointPage`, `fireLevel`, `fireIsClose`, `topFireZone`, `fireAlertsFor`, `firePlaces` |
+| `supabase/functions/_shared/fireScan.js` | The objective fire PUSH: `runFireScan`, `firePushMessage` (0592) |
 | `src/components/GPXMap.tsx` | `GPXMap` — the route page map (extracted from core, PR13) |
 | `ClimbMatchCore.jsx` | `OverviewMap` (seed/overview map), lazy `DbAreaBrowser` import |
 | `src/components/GPXMap.tsx` | imports the kit (`loadLeaflet`, `applyBaseLayer`, `BaseLayerToggle`) for the route map |
@@ -437,7 +439,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   (the row component arrives from App as the `PartnerRow` prop — this file does not import core), a one-tap **List me here / Listed ✓** that writes this area's listing (a full-width button on its own line, above *Start a crew here* / *Crews here* — owner 2026-11-23),
   "Add dates or climbing types" (a full-width card button, shown once listed) into the My listed areas sheet (`onListMe`), and "See all →" into the Partners tab on this area (`onFindPartnersInArea`). Signed out it asks for sign-in.
   `check:area-surfaces` rule 3 pins it. Its crews row (0302): **Start a crew here** (`onStartCrew` → `StartCrewSheet` prefilled with this area) and **Crews here · N**
-  (`onCrewsHere` → Join a crew, By Area preset to this area, its Country, State and every *Inside …* box filled from the area's ancestry through `useAreaPath` (owner note 2026-11-25: they read United States / All states before); `openCrewCountAt` counts open crews bound to exactly this area).
+  (`onCrewsHere` → Join a crew, By Area preset to this area, its Country, State and every *Inside …* box filled from the area's ancestry through `useAreaPath` (owner note 2026-11-25: they read United States / All states before); `openCrewCountAt` counts open crews bound to exactly this area). **Signed in since 2026-12-02 (PR 3 of the Crews redesign)** the card keeps its heading, count, Crag regular and *List me here* block on top, and in place of its three rows, *See all* and the *Start a crew here* / *Crews here · N* buttons draws `PlaceFind`: Crews › Find's own search set to this area (By Area) — open crews, then the first five climbers (`limit`), then *Start a crew here* — and **See more in Crews**. A guest keeps the sign-in line.
 
 ## 6. Guards
 `check:search-norm`, `check:list-row-columns`, `check:schema`, `check:counts` (`areas.route_count`), `check:area-surfaces`, `check:area-name-embed`,

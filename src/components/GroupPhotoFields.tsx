@@ -43,7 +43,7 @@ export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onCha
       showToast((err instanceof Error && err.message) || "Couldn’t upload that photo. Check your connection and try again.", 3600);
     });
   };
-  const btn = { minHeight: 44, padding: "0 14px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", whiteSpace: "nowrap" as const, boxSizing: "border-box" as const };
+  const btn = { minHeight: 44, padding: "0 16px", borderRadius: 12, fontSize: 13, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", whiteSpace: "nowrap" as const, boxSizing: "border-box" as const };
   const chooser = (slot: Slot, has: boolean, what: string): ReactNode => {
     const up = busy === slot;
     return <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

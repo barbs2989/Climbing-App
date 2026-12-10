@@ -86,18 +86,18 @@ export default function RankAreaPicker({real,ranked,trail,browseId,onBrowse,onRa
     if(to)to.focus({preventScroll:true});
   },[browseId]);
 
-  if(!open)return <div style={{display:"flex",alignItems:"center",gap:10,background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"10px 12px"}}>
+  if(!open)return <div style={{display:"flex",alignItems:"center",gap:12,background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px"}}>
     <div style={{alignSelf:"flex-start",marginTop:19,flexShrink:0,display:"flex"}}><ActionIcon name="pin" size={18} color={C.amber}/></div>
     <div style={{flex:1,minWidth:0}}>
       <div style={{fontSize:10.5,fontWeight:800,color:C.label,letterSpacing:0.4,textTransform:"uppercase"}}>Ranking in</div>
       <div aria-current="location" style={{fontSize:16,fontWeight:800,color:C.amber,overflowWrap:"anywhere",lineHeight:1.25}}>{ranked.name||"this area"}</div>
       {trail.length?<div style={{fontSize:11.5,color:C.textMuted,overflowWrap:"anywhere",lineHeight:1.35,marginTop:1}}>{trail.join(" › ")}</div>:null}
     </div>
-    <button ref={changeBtn} onClick={()=>onBrowse(ranked.id)} aria-label="Change the area these rankings cover" style={{minHeight:44,minWidth:72,padding:"0 14px",flexShrink:0,borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.blue,fontSize:13,fontWeight:700,cursor:"pointer"}}>Change</button>
+    <button ref={changeBtn} onClick={()=>onBrowse(ranked.id)} aria-label="Change the area these rankings cover" style={{minHeight:44,minWidth:72,padding:"0 16px",flexShrink:0,borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.blue,fontSize:13,fontWeight:700,cursor:"pointer"}}>Change</button>
   </div>;
 
-  const box: CSSProperties={background:C.card,border:"1px solid "+C.border,borderRadius:14,padding:"12px 14px"};
-  const card: CSSProperties={textAlign:"left",minWidth:0,minHeight:56,background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"10px 12px",cursor:"pointer",color:C.text,fontFamily:"inherit"};
+  const box: CSSProperties={background:C.card,border:"1px solid "+C.border,borderRadius:14,padding:"12px 16px"};
+  const card: CSSProperties={textAlign:"left",minWidth:0,minHeight:56,background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",cursor:"pointer",color:C.text,fontFamily:"inherit"};
   const noun=!lvl?"country":subdivisionNoun(lvl);
   const failed=<div role="alert" style={{fontSize:12.5,color:C.amber,lineHeight:1.45}}>{"Couldn’t load what’s inside "+name+" — this is not a claim it holds nothing. Try again in a moment."}</div>;
   return <div>
@@ -115,7 +115,7 @@ export default function RankAreaPicker({real,ranked,trail,browseId,onBrowse,onRa
           <button onClick={()=>onBrowse(a.id)} style={{background:"transparent",border:"none",color:C.blue,fontSize:13.5,cursor:"pointer",fontWeight:700,padding:"3px 0",textAlign:"left",lineHeight:1.3,overflowWrap:"anywhere"}}>{a.name}</button>
         </span>)}
       </nav>:null}
-      {lvl?<button onClick={()=>onRank(lvl)} style={{display:"block",width:"100%",minHeight:46,boxSizing:"border-box",marginTop:12,padding:"10px 12px",borderRadius:12,border:"none",...SOLID_FILL(C),color:C.onSolid,fontSize:14.5,fontWeight:800,cursor:"pointer",overflowWrap:"anywhere"}}>{named?"See rankings for "+name:"See rankings for this area"}</button>
+      {lvl?<button onClick={()=>onRank(lvl)} style={{display:"block",width:"100%",minHeight:46,boxSizing:"border-box",marginTop:12,padding:"12px 12px",borderRadius:12,border:"none",...SOLID_FILL(C),color:C.onSolid,fontSize:14.5,fontWeight:800,cursor:"pointer",overflowWrap:"anywhere"}}>{named?"See rankings for "+name:"See rankings for this area"}</button>
         :<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>Pick a country to see its states, or search for any place above.</div>}
     </div>
 

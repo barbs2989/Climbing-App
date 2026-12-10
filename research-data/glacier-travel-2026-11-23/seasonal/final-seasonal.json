@@ -72,9 +72,9 @@
  {
   "id": "wa_big_craggy_peak_scramble",
   "glacier_travel": "no",
-  "snow_in_season": null,
+  "snow_in_season": "yes",
   "snow_free_from": null,
-  "basis": "text"
+  "basis": "web-r3"
  },
  {
   "id": "wa_big_kangaroo_going_down_under",
@@ -86,23 +86,23 @@
  {
   "id": "wa_big_kangaroo_kearney_thomas",
   "glacier_travel": "no",
-  "snow_in_season": null,
+  "snow_in_season": "yes",
   "snow_free_from": null,
-  "basis": "text"
+  "basis": "web-r3"
  },
  {
   "id": "wa_big_kangaroo_skinny_start",
   "glacier_travel": "no",
-  "snow_in_season": null,
+  "snow_in_season": "yes",
   "snow_free_from": null,
-  "basis": "text"
+  "basis": "web-r3"
  },
  {
   "id": "wa_big_kangaroo_walkabout",
   "glacier_travel": "no",
-  "snow_in_season": null,
+  "snow_in_season": "yes",
   "snow_free_from": null,
-  "basis": "text"
+  "basis": "web-r3"
  },
  {
   "id": "wa_big_kangaroo_west_face",
@@ -862,10 +862,10 @@
  },
  {
   "id": "wa_mount_johnson_standard",
-  "glacier_travel": null,
+  "glacier_travel": "no",
   "snow_in_season": "yes",
   "snow_free_from": null,
-  "basis": "text"
+  "basis": "web-r3"
  },
  {
   "id": "wa_mount_la_crosse_scramble",
@@ -1363,5 +1363,40 @@
   "snow_in_season": "no",
   "snow_free_from": null,
   "basis": "web"
+ },
+ {
+  "id": "wa_cosho_peak_scramble",
+  "glacier_travel": "no",
+  "snow_in_season": "yes",
+  "snow_free_from": null,
+  "basis": "web-r3"
+ },
+ {
+  "id": "wa_gorillas_direct",
+  "glacier_travel": "no",
+  "snow_in_season": "yes",
+  "snow_free_from": null,
+  "basis": "web-r3"
+ },
+ {
+  "id": "wa_jack_mountain_southwest_ridge",
+  "glacier_travel": "no",
+  "snow_in_season": "no",
+  "snow_free_from": null,
+  "basis": "web-r3"
+ },
+ {
+  "id": "wa_king_kong_gorillas_direct_direct",
+  "glacier_travel": "no",
+  "snow_in_season": "yes",
+  "snow_free_from": null,
+  "basis": "web-r3"
+ },
+ {
+  "id": "wa_mount_hinman_southeast_route",
+  "glacier_travel": "no",
+  "snow_in_season": "yes",
+  "snow_free_from": null,
+  "basis": "web-r3"
  }
 ]

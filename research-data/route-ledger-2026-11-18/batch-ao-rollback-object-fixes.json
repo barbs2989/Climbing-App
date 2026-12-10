@@ -1,0 +1,173 @@
+{
+ "note": "Values replaced by the owner-approved batch-ao access/gear object fixes, 2026-12-09",
+ "rollback": [
+  {
+   "table": "routes",
+   "id": "wa_index_archeology",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_msk",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_village_idiot",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_village_idiot",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_rope_eating_mice",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_rope_eating_mice",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_from_the_ground_up",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_from_the_ground_up",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_drunken_master",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_drunken_master",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tommy_dutra_memorial_route",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tommy_dutra_memorial_route",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tommy_dutra_memorial_route_short",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tommy_dutra_memorial_route_short",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_master_wong_s_super_sad_day",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_master_wong_s_super_sad_day",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_master_wong_short",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tiny_dancer",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_tiny_dancer",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_argentinosaurus",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_argentinosaurus",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_the_anthropocene",
+   "before": {
+    "access": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_the_anthropocene",
+   "before": {
+    "gear": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_mosasaurus",
+   "before": {
+    "access": null
+   }
+  }
+ ]
+}

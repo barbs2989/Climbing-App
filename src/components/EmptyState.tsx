@@ -23,7 +23,7 @@ export interface EmptyStateProps {
  */
 export default function EmptyState({ C, icon = "info", children, action, style }: EmptyStateProps) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 8, padding: "22px 14px", ...style }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 8, padding: "22px 16px", ...style }}>
       <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 20, background: C.surface, border: "1px solid " + C.border, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <ActionIcon name={icon} size={19} color={C.textMuted} />
       </span>
