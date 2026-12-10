@@ -1,0 +1,26 @@
+{
+ "ca_snickers": {
+  "_expect": { "name": "Snickers", "region": "California" },
+  "blurb": "Snickers is a broad formation in the Echo Rock area of central Joshua Tree, with routes on every one of its sides. The climbing is mostly trad, with some sport lines, a few top-rope routes and a little aid. Most routes fall between 5.10 and 5.11, and a smaller group of easier lines runs from 5.7 to 5.9. Snickers - North Face holds the most climbs. Its wall is roughly 100 feet tall, stays shaded through most of the day, and offers dihedrals, crack corners, face climbs and short overhanging sections. Snickers - South Face holds the next most climbs, No Nose Wall is smaller and mixes trad with top-rope, and Snickers - West Face is mostly aid.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106167752/snickers", "https://summitpost.org/snickers-5-8-5-11b/1017715"] }
+ },
+ "co_rincon": {
+  "_expect": { "name": "Rincon", "region": "Colorado" },
+  "blurb": "Rincon is a compact crag in Eldorado Canyon, close to Boulder, where the canyon's walls are banded sandstone conglomerate. The wall is steep and offers soaring corners, face climbing, a few roofs and some crack systems. Nearly everything is trad, with only a couple of sport lines and top-rope routes. Most climbs sit between 5.10 and 5.12, with 5.11 the most common grade, plus a smaller group at 5.8 and 5.9 and a few 5.13s. The wall faces south and sits in shade early in the day, which suits cooler months and early summer. Rincon - L of Center Route holds the most climbs, and Rincon - Center Route & R holds the rest.",
+  "review": { "sources": ["https://mountainproject.com/area/105807722/rincon", "https://summitpost.org/eldorado-canyon-climbing/307149"] }
+ },
+ "co_west_coast_cliffs": {
+  "_expect": { "name": "West Coast Cliffs", "region": "Colorado" },
+  "blurb": "West Coast Cliffs is a cliff band in the Hermosa climbing area near Durango, about 80 feet tall and 300 yards long. The cliff starts steeply, often overhanging, and the climbing is varied and dynamic. Most routes are traditional, though many also carry bolts, and there are a few bolted slabs at 5.7. Its roofs include the largest in the Animas Valley, among them a 50-foot overhang at Khumbu's Cove. Grades run from 5.6 to 5.11, with 5.10 the most common, along with some top-rope and aid lines. Kipper Cove holds the most climbs, followed by Edge of the World Area, whose routes are mostly 60 to 80 feet long. Reaching the cliff takes a walk of more than 20 minutes along a ridge and a moraine.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106042020/hermosa", "https://www.mountainproject.com/area/106304638/edge-of-the-world-area?print=1"] }
+ },
+ "me_10_the_spot": {
+  "_expect": { "name": "The Spot", "region": "Maine" },
+  "blurb": "The Spot is a bouldering area in the Camden Hills, set directly over the Guide Wall. Large boulders lie tumbled against one another, giving problems on arêtes, grooves, cracks, slabs and roofs, generally with good landings. The rock is gneiss, grippy and often sharp, and the area gets plenty of sun. Problems run from V0 up to V8, with most between V1 and V3 and a few much harder lines. Geo Cache boulder and Burried Treasure boulder hold the most climbs. Hidden Wall, a satellite sector about 150 yards away, has an overhanging wall over 15 feet high with reachy problems.",
+  "review": { "sources": ["https://www.mountainproject.com/area/110778174/the-spot", "https://www.mountainproject.com/area/118073475/hidden-wall"] }
+ },
+ "_skipped": {
+  "co_hermosa": "Wrapper region that holds only one other input region (West Coast Cliffs); its three sub-areas are that wall plus two empty crags.",
+  "co_wonderland_south_roped": "Only substantive page found is the parent Wonderland (Roped) area, plus one page for the single sub-area Man-Eater Wall; no page about Wonderland South itself (the MP Wonderland South page could not be located)."
+ }
+}

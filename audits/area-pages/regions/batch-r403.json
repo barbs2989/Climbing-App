@@ -1,26 +1,34 @@
 {
- "co_golf_wall": {
-  "_expect": { "name": "Golf Wall", "region": "Colorado" },
-  "blurb": "Golf Wall is a steep limestone sport crag north of Durango, Colorado. Every climb here is bolted, and the grades run from 5.9 to 5.13, with the biggest cluster at 5.12 and a fair number of 5.10s and 5.11s. The routes are short, roughly 40 to 50 feet, and they tend to pump you out quickly. Right Side holds the most climbs, mostly in the middle of the grade range. Country Club Cave, built around a big overhang in the centre of the wall, holds the hardest lines, and Left Side is the smallest section and has the easiest. Fall and spring are generally the best seasons, though winter and summer can work when the sun and shade line up.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105825711/golf-wall", "https://www.durango.org/blog/post/seven-unbeatable-rock-climbing-destinations-near-durango/"] }
- },
  "co_ironclads_the": {
-  "_expect": { "name": "Ironclads, The", "region": "Colorado" },
+  "_expect": {
+   "name": "Ironclads, The",
+   "region": "Colorado"
+  },
   "blurb": "The Ironclads is a granite climbing area near Allenspark, in the Estes Park Valley off Colorado Highway 7. Sport routes outnumber trad, and the grades run from 5.6 to 5.12, with the heaviest concentration around 5.10 and 5.11 and a solid base of 5.8 and 5.9 climbs. The wider area also offers short bolted lines, longer routes and boulder problems. Black See holds the most climbs and leans trad, while Ironsides and Punk Rock aka Poacher's Rock are mainly sport. Ironsides has a moderate slab on its lower half with harder climbing above, gets morning shade in summer, and needs a steep hike of about twenty minutes to reach.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105744313/the-ironclads?print=1", "https://www.mountainproject.com/area/105746036/ironsides"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105744313/the-ironclads?print=1",
+    "https://www.mountainproject.com/area/105746036/ironsides"
+   ]
+  }
  },
  "il_d_creek_boulders": {
-  "_expect": { "name": "Creek Boulders", "region": "Illinois" },
-  "blurb": "Creek Boulders is an Illinois bouldering area made up of high-quality boulders strung along a creek, downhill and to the west of the Hagler Roof. Every climb is a boulder problem, from V0 to V8, with the bulk of them between V1 and V4 and only a thin tail of harder problems. Creekside Area holds the most climbs and offers plenty of variety, from tall faces and slabs to a small boulder suited to kids. Sloper House, Shawnee King, Gold Face and Sapling are smaller clusters, and Cold Plunge, The Kiss Area and Hagler Aretes hold a few problems each.",
-  "review": { "sources": ["https://www.mountainproject.com/area/125583555/creek-boulders", "https://www.mountainproject.com/area/125620326/creekside-area"] }
- },
- "ky_coal_bank_hollow": {
-  "_expect": { "name": "Coal Bank Hollow", "region": "Kentucky" },
-  "blurb": "Coal Bank Hollow is a crag in the Red River Gorge of Kentucky, mostly sport with a smaller share of trad and a single top-rope line. The grades are centred on 5.11 and 5.12, with a handful of 5.13s and 5.14s above that and a few easier climbs from 5.8 to 5.10. Gold Coast holds the most climbs, and Solar Collector is the other main wall. Solar Collector faces east and gets taller toward its right end, with lines starting around 5.10+ and reaching 5.12. The upper parts of its routes can get wet when it rains.",
-  "review": { "sources": ["https://www.mountainproject.com/area/105874434/solar-collector", "https://thetopo.com/crags/coal-bank-hollow"] }
+  "_expect": {
+   "name": "Creek Boulders",
+   "region": "Illinois"
+  },
+  "blurb": "Creek Boulders is an Illinois bouldering area made up of high-quality boulders strung along a creek, downhill and to the west of the Hagler Roof. Every climb is a boulder problem, from V0 to V8, with the bulk of them between V1 and V4 and only a thin tail of harder problems. Creekside Area holds the most climbs, with tall faces, slabs and a small boulder suited to kids. Sloper House, Shawnee King, Gold Face and Sapling are smaller clusters, and Cold Plunge, The Kiss Area and Hagler Aretes hold a few problems each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125583555/creek-boulders",
+    "https://www.mountainproject.com/area/125620326/creekside-area"
+   ]
+  }
  },
  "_skipped": {
   "co_narrows_blocs": "Only pages found are about the parent Narrows (and a Widowmakers page that merely mentions the blocs); no fetchable page about Narrows Blocs itself",
-  "co_the_ziggurat": "Could not confirm a Ziggurat sport area in Empire from any fetched page; only the parent Empire page lists it, with no sport detail or Double K Town"
+  "co_the_ziggurat": "Could not confirm a Ziggurat sport area in Empire from any fetched page; only the parent Empire page lists it, with no sport detail or Double K Town",
+  "co_golf_wall": "second source is a tourism page",
+  "ky_coal_bank_hollow": "only a sub-area page and a thin listing page; no page on the crag itself"
  }
 }
