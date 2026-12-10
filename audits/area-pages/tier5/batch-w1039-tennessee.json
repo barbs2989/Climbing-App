@@ -1,0 +1,21 @@
+{
+ "tn_b_rage_wall": {
+  "_expect": {"name": "RAGE Wall", "region": "Tennessee"},
+  "blurb": "RAGE Wall is a south-facing sandstone crag near Dunlap. It has seven roped routes graded from 5.11 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122210001/rage-wall", "https://www.mountainproject.com/area/122074444/woodcock-cove"]}
+ },
+ "tn_d_visitors_center": {
+  "_expect": {"name": "Visitors Center", "region": "Tennessee"},
+  "blurb": "Visitors Center is a south-facing sandstone crag near Dunlap. It has seven roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122210035/visitors-center", "https://www.mountainproject.com/area/122074444/woodcock-cove"]}
+ },
+ "_skipped": {
+  "tn_the_east_wing": "state park requires an online climbing permit (White House Cliffs parent)",
+  "tn_c_the_pond_shop": "Canyon at Pond Creek: private, waiver",
+  "tn_j_kings_courtyard": "Canyon at Pond Creek: private, waiver",
+  "tn_perfect_access_rock": "mixes boulder problems with roped routes; count would mislead",
+  "tn_longfield_branch": "page list holds two 'Unknown' placeholder entries",
+  "tn_siri": "list holds project/ungraded entries and page grades disagree with stored range; count rests on placeholders"
+ },
+ "_conflicts": {}
+}
