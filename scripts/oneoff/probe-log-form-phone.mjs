@@ -13,7 +13,12 @@
 //   - the Conditions tab's Report conditions opens the form with NO tick screen.
 // It signs nobody in and writes nothing to the account: a guest's log lives in this tab.
 //
-//   node scripts/oneoff/probe-log-form-phone.mjs [--shots DIR]
+//   node scripts/oneoff/probe-log-form-phone.mjs [--shots DIR] [--offline]
+//
+// --offline answers every database request itself: the three climbs below as canned rows, everything else
+// as empty. The FORM is what is measured, and it reads nothing but the route it was opened on, so the
+// verdicts hold; what offline cannot show is the Conditions tab with real reports on it. It exists because
+// the production database was unreachable for hours on 2026-12-09/10 and this check does not need it.
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
 import { chromium } from "playwright-core";
@@ -29,6 +34,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const shotsAt = process.argv.indexOf("--shots");
 const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+const OFFLINE = process.argv.includes("--offline");
+const AREA = (name, type) => ({ path: "world.us.wa.test", name, area_type: type, region: null, lat: 48.7, lng: -121.8, parent: null });
+const CANNED = {
+  wa_mount_baker_coleman_deming: { id: "wa_mount_baker_coleman_deming", name: "Coleman–Deming Glacier", discipline: "mountaineering", grade: "Class 2", area_id: "a1", areas: AREA("Mount Baker", "peak") },
+  wa_just_enough: { id: "wa_just_enough", name: "Just Enough", discipline: "sport", grade: "5.8", pitches: 1, area_id: "a2", areas: AREA("Megadike", "crag") },
+  co_mt_belford_mt_belford_falls: { id: "co_mt_belford_mt_belford_falls", name: "Mt. Belford Falls", discipline: "ice", grade: "WI2-3", pitches: 4, area_id: "a3", areas: AREA("Mt. Belford", "crag") },
+};
 
 // One climb per card: alpine-shaped, crag, ice.
 const CLIMBS = [
@@ -54,12 +66,26 @@ let server = null, browser = null;
 try {
   const port = await claimPort(5330);
   const base = `http://127.0.0.1:${port}/Climbing-App/`;
-  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } });
+  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: "ignore", /* a GUEST walk: the build must let a visitor in without signing in (View as guest), as the deployed one does */env: { ...process.env, VITE_DEMO_AUTOLOGIN: "true" } });
   if (!(await waitForServer(base))) { console.error("dev server never came up"); process.exit(1); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   page.setDefaultNavigationTimeout(120000); page.setDefaultTimeout(60000);
   const pageErrors = []; page.on("pageerror", (e) => pageErrors.push(e.message.slice(0, 200)));
+  if (OFFLINE) {
+    console.log("  OFFLINE: database requests are answered here, not by the project.");
+    await page.route(/\/(rest|auth|storage|functions|realtime)\/v1\//, (route) => {
+      const req = route.request(), url = req.url();
+      if (!/\/rest\/v1\//.test(url)) return route.abort();
+      const wantsOne = /vnd\.pgrst\.object/.test(req.headers().accept || "");
+      const one = (row) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(wantsOne ? row : [row]) });
+      const none = () => wantsOne ? route.fulfill({ status: 406, contentType: "application/json", body: JSON.stringify({ code: "PGRST116", details: "0 rows", hint: null, message: "JSON object requested, multiple (or no) rows returned" }) }) : route.fulfill({ status: 200, contentType: "application/json", headers: { "content-range": "*/0" }, body: "[]" });
+      if (req.method() !== "GET" && req.method() !== "HEAD") return /\/rpc\//.test(url) ? route.fulfill({ status: 200, contentType: "application/json", body: "[]" }) : none();
+      const m = url.match(/\/rest\/v1\/routes\?.*\bid=eq\.([a-z0-9_]+)/);
+      if (m && CANNED[m[1]]) return one(CANNED[m[1]]);
+      return none();
+    });
+  }
 
   const tap = (label, scope) => page.evaluate(({ label, scope }) => {
     const root = scope ? document.querySelector(scope) : document; if (!root) return false;
@@ -82,7 +108,7 @@ try {
     return { vw, wide: wide.slice(0, 6), wideN: wide.length, small, sidewaysScroll: pane ? pane.scrollWidth - pane.clientWidth : 0 };
   }, DLG);
   const shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + ".png") }); };
-  const openRoute = async (id) => { await page.goto(base + "?route=" + id, { waitUntil: "domcontentloaded" }); await page.waitForSelector('button[aria-label="Log this climb"]', { timeout: 90000 }).catch(() => {}); await sleep(1500); };
+  const openRoute = async (id) => { await page.goto(base + "?route=" + id, { waitUntil: "domcontentloaded" }); /* a sign-in screen first, on a build that shows one: go in as a guest */ await page.evaluate(() => { const g = [...document.querySelectorAll("button")].find((x) => /view as guest/i.test(x.textContent || "")); if (g) g.click(); }).catch(() => {}); await page.waitForSelector('button[aria-label="Log this climb"]', { timeout: 90000 }).catch(() => {}); await sleep(1500); };
 
   for (const c of CLIMBS) {
     console.log(`\n${c.id}`);
