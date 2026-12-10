@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_phantom_peak_west_ridge",
+  "last_processed_id": "wa_preacher_mountain_south_gully_south_spur",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_nw_ridge_2 through wa_open_book_2 (Colchuck Balanced Rock, Old Guard Peak x2, Old Snowy Mountain, Mount Olympus West Peak x3, Unicorn Peak). No confirmed errors -- all five peaks' high_point_ft/elevation_ft values checked against independent sources (ListsOfJohn, NPS, Wikipedia, a 2025 precision survey) and all held up: Colchuck Balanced Rock 8240 ft confirmed (ListsOfJohn LiDAR + Wikipedia); Old Guard Peak 8260 ft is actually the *better*-supported figure -- a 2025 precision survey (countryhighpoints.com) measured 8259.6 ft +/-0.1 ft NAVD88 and found the older 8240 ft some sites still carry is a LiDAR undermeasurement, so do NOT 'fix' toward 8240 in a future pass; Old Snowy Mountain's 7880 ft sits inside real source scatter (7880-7930 across Wikipedia/Peakbagger/Kiddle/USFS prose), not confirmed wrong; Mount Olympus West Peak 7980 ft confirmed by NPS + Wikipedia as the true-summit NAVD88 figure (7969 ft on one SummitPost subpage is the superseded older figure); Unicorn Peak 6971 ft confirmed by Wikipedia/consensus (two outlier figures, 6917 and 6942, don't outweigh it). Also spot-checked wa_nw_ridge_2's single-rappel-down-the-east-face descent against Wenatchee Outdoors and Stephabegg trip reports (matches) and confirmed the LeConte Glacier line as the standard/easiest route on Old Guard Peak (SummitPost: Beckey lists 3 routes, west is easiest). Flagged, not fixed: wa_old_guard_peak_southwest_route's gain_ft(10600)/loss_ft(12400) read like whole-Ptarmigan-Traverse multi-day totals rather than a single-peak ascent -- no authoritative source found either way; wa_old_guard_peak_east_side_route has no approach/descent/hazards text and no summit waypoint at all (only 3 campsite pins) -- a completeness gap for a future enrichment pass, not a factual error this audit can fix. WebSearch only this run.",
+  "pass_note": "Eight routes id-ascending from wa_philadelphia_mountain_scramble through wa_preacher_mountain_south_gully_south_spur (Philadelphia Mountain, Point Success via Success Cleaver, Poltergeist Pinnacle x2, Preacher Mountain x4). No confirmed errors -- Philadelphia Mountain (4258 ft) and Preacher Mountain (5924 ft) elevations both matched independent sources exactly; Point Success (14158 ft) and Mount Challenger/Poltergeist Pinnacle elevations sit within normal source scatter; the on-file $82/climber Rainier registration fee matches NPS's current 2026 figure exactly. Flagged for human review: wa_poltergeist_pinnacle and wa_poltergeist_pinnacle_north_route are the same climb under two ids but their gain_ft/loss_ft/dist_km diverge wildly (day-trip-only numbers vs full round-trip numbers) -- a duplicate-merge question, not something resolvable by picking a 'correct' figure from sources. Three Preacher Mountain stub routes (east_gully, north_route, south_gully_south_spur) carry only approach_logistics and nothing else to audit yet.",
   "batches": [
     {
       "batch_number": 1,
@@ -12337,6 +12337,25 @@
       "flagged_for_human_review": 4,
       "clean": 4,
       "note": "Eight routes id-ascending from wa_osceola_peak_scramble through wa_phantom_peak_west_ridge (Osceola Peak, Ottohorn, Oval Peak, Overcoat Peak x2, Pernod Spire, Phantom Peak x2). No confirmed errors -- Osceola Peak (8587 ft, FA Ulrichs/Alt 1933), Pernod Spire (8507 ft, FA Beckey/Wilde/McGowan Sept 1952) and Phantom Peak West Ridge (FA Wehrly/Larson July 30 2021) all confirmed exactly against sources; Ottohorn FA (Cooper/Denny/Firey/Firey/Whitmore 1961) corroborated via a 2015 AAC report on the same trip's neighboring Himmelgeisterhorn citing the identical party via AAJ 1962. Flagged, not fixed: wa_oval_peak_scramble high_point_ft (8795) vs its area row elevation_ft (8800) -- both real published figures (WTA/Wikipedia), sources scatter, not a confirmed error but a route/area internal mismatch worth a human call; wa_phantom_peak_south_route gain_ft(1916)/loss_ft(1000) disagree by ~900ft on a stated out-and-back route, no source to resolve which figure is off (same shape as the batch-618 Old Guard Peak flag); wa_overcoat_peak_north_face is missing high_point_ft/gain_ft/loss_ft/grade/season/access/permit/approach/overview entirely -- a completeness gap, not an error, for a future enrichment pass; wa_overcoat_peak_southeast_route id says southeast_route but name field is East Face -- a catalog-naming question, not a fact-check finding. route_field_evidence is RLS-protected and returned empty under the anon key, so lock status could not be checked. WebSearch only this run."
+    },
+    {
+      "batch_number": 620,
+      "date": "2026-12-10",
+      "pass": 9,
+      "route_ids": [
+        "wa_philadelphia_mountain_scramble",
+        "wa_point_success_south_side",
+        "wa_poltergeist_pinnacle",
+        "wa_poltergeist_pinnacle_north_route",
+        "wa_preacher_mountain_east_gully",
+        "wa_preacher_mountain_north_route",
+        "wa_preacher_mountain_scramble",
+        "wa_preacher_mountain_south_gully_south_spur"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 2,
+      "clean": 6,
+      "note": "No SQL file this batch -- nothing cleared the two-source confirmed-wrong bar. Flagged: the Poltergeist Pinnacle duplicate pair's internal gain_ft/loss_ft/dist_km mismatch (one climb, two rows, wildly different trip-stat conventions). The three Preacher Mountain stub routes (east_gully, north_route, south_gully_south_spur) are counted as clean -- only approach_logistics populated, nothing else on file to check. See audits/wa-alpine-audit-log.md for full detail."
     }
   ],
   "outage_runs": [

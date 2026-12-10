@@ -42431,3 +42431,53 @@ checked this run — all conclusions above are from independent web research onl
 
 Next batch continues id-ascending from `wa_phantom_peak_west_ridge` (next in-scope id in this
 pass: `wa_philadelphia_mountain_scramble`, Philadelphia Mountain).
+
+## Batch 620 — 2026-12-10 (pass 9)
+
+Eight routes id-ascending from `wa_philadelphia_mountain_scramble` through
+`wa_preacher_mountain_south_gully_south_spur` (Philadelphia Mountain, Point Success via Success
+Cleaver, Poltergeist Pinnacle x2, Preacher Mountain x4). No confirmed errors — the two elevation
+figures checked (Philadelphia Mountain 4,258 ft; Preacher Mountain 5,924 ft) both matched
+independent sources (SummitPost/Yellowleaf; Wikipedia) exactly, Point Success's 14,158 ft matches
+Wikipedia/The Mountaineers/SummitPost (NPS brochures use a slightly lower 14,153 ft — within
+normal source scatter, not a confirmed error), and the on-file $82/climber Mount Rainier climbing
+registration fee matches the NPS's current 2026 figure exactly. Mount Challenger's area elevation
+(8,207 ft) and Poltergeist Pinnacle's (8,198–8,200 ft) both sit within normal source scatter too
+(SummitPost/FKT give 8,236 ft for Challenger; Wikipedia gives "8,200+ ft" for the pinnacle) — left
+as-is.
+
+**Flagged, not fixed (2):**
+- `wa_poltergeist_pinnacle` / `wa_poltergeist_pinnacle_north_route` — these two rows are the same
+  physical climb (identical name "East Face" / "Poltergeist Pinnacle", identical FA "Dan Aylward &
+  Forrest Murphy, 2004", identical grade 5.9 and `length_m` 445 — a prior correction on the
+  `_north_route` row already states "the duplicate row `wa_poltergeist_pinnacle` already carries
+  445"), yet `gain_ft` (7,066 vs. 11,100), `loss_ft` (none vs. 10,700) and `dist_km` (4.8 vs.
+  28.17) diverge wildly between the two — roughly a day-trip's worth of stats on one row vs. a
+  full multi-day expedition's on the other. No source gives either figure directly; this reads
+  like one row measuring summit-day-only numbers and the other measuring the whole Hannegan
+  Pass-to-summit round trip, which is a data-modeling/duplicate-merge question for a human, not
+  something this audit can resolve by picking a "correct" figure.
+
+Could not independently confirm the FA party's full name: the one primary source found (a July
+2004 Cascade Climbers trip report) names "Dan Aylward" and a poster signed only "forrest_m" —
+not confirmed as "Forrest Murphy" by that source alone. A separate, unrelated AAJ entry mentions a
+different "Forrest Murphy" on a 2004 Denali climb, which is suggestive but not proof of the same
+person. Not contradicted either, and a prior pass's `corrections` field on this route already
+states "matches published FA/route description," so left as previously verified rather than
+re-flagged.
+
+**Nothing to audit (3):** `wa_preacher_mountain_east_gully`, `wa_preacher_mountain_north_route`,
+`wa_preacher_mountain_south_gully_south_spur` are stub rows carrying only `approach_logistics`
+(trailhead/parking info, consistent with their sibling `wa_preacher_mountain_scramble`) and no
+other enriched fields yet — not awaiting enrichment is this audit's job, so left alone.
+
+**Clean (3):** `wa_philadelphia_mountain_scramble`, `wa_point_success_south_side`,
+`wa_preacher_mountain_scramble`.
+
+WebSearch only this run; WebFetch was refused for every non-allowlisted host tried
+(cascadeclimbers.com, publications.americanalpineclub.org) so the AAJ/forum primary sources for
+the Poltergeist Pinnacle FA could only be read via WebSearch's synthesized snippets, not fetched
+directly. `route_field_evidence` is RLS-protected and returned empty under the anon key, so lock
+status for these fields could not be checked this run either.
+
+Next batch continues id-ascending from `wa_preacher_mountain_south_gully_south_spur`.
