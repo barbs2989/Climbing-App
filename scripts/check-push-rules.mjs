@@ -401,9 +401,17 @@ g = await pushes(FLUSH, []);
 ok(g[E] === 1 && g.last[E].body.includes("EDITED") , "...and the next flush pushes the words now on the comment (0624)");
 g = await comment(F, R, "lunch at the col @avery?", null, null, false);
 await db.query("update comments set text = 'lunch at the col?', edited = true where id = $1", [g.id]);
+let g1 = await pushes(FLUSH, []);
 g = await pushes(FLUSH, []);
-g = await pushes(FLUSH, []);
-ok(g[E] === 0, "an edit that takes the @mention out pushes nothing (0624)");
+ok(g1[E] === 0 && g[E] === 0, "an edit that takes the @mention out pushes nothing, on either flush (0624)");
+g = await comment(F, R, "typo fest @avery", null, null, false);
+let total = 0;
+for (let i = 1; i <= 5; i++) {
+  await db.query("update comments set text = $2, edited = true where id = $1", [g.id, "typo fest @avery v" + i]);
+  total += (await pushes(FLUSH, []))[E];
+}
+total += (await pushes(FLUSH, []))[E];
+ok(total === 0 && (await q(`select count(*)::int n from push_comment_pending where comment_id = '${g.id}'`))[0].n === 0, "a comment edited out from under every flush is dropped after three re-queues, not put off forever (0634)");
 await db.exec("set app.moderation_bypass = 'on'");
 await db.query("update climb_logs set moderation = 'removed' where id = $1", [TRL]);
 await db.exec("set app.moderation_bypass = 'off'");
@@ -416,6 +424,11 @@ g = await comment(O, "gp_" + GP, "@casey held post?");
 ok(g[F] === 0, "a mention on a HELD group post pushes no member (0608)");
 g = await comment(F, "gp_" + GP, "@owen your post is held?");
 ok(g[O] === 1, "...but its AUTHOR, who can still open it, is pushed (0624)");
+const GP2 = "40000000-0000-4000-8000-000000000002";
+await db.exec(`insert into group_posts (id, group_id, author, body) values ('${GP2}', '${G}', '${F}', 'Gear swap?')`);
+await db.exec(`delete from group_members where group_id = '${G}' and user_id = '${F}'`);
+g = await comment(O, "gp_" + GP2, "@casey still selling the rack?");
+ok(g[F] === 0, "a post's author who has LEFT the group is not pushed from it (0634)");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);
