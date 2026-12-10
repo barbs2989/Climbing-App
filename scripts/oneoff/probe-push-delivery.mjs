@@ -67,7 +67,16 @@ try {
   ok(await tapMenuItem(page, "Settings"), "opened Settings from the Menu");
   await page.getByRole("button", { name: /^Notifications/ }).first().click();
   const sw = page.getByRole("switch", { name: "Phone notifications on this device" });
-  await sw.waitFor({ timeout: 20000 });
+  // A slow database answers the settings read with "Couldn't check phone notifications" and Try again (#4348): retry.
+  const switchShown = async () => {
+    for (let i = 0; i < 3 && !(await sw.isVisible().catch(() => false)); i++) {
+      const retry = page.getByRole("button", { name: "Try again" });
+      if (await retry.isVisible().catch(() => false)) { step("the settings read failed; Try again"); await retry.click(); }
+      await sw.waitFor({ timeout: 20000 }).catch(() => {});
+    }
+    await sw.waitFor({ timeout: 20000 });
+  };
+  await switchShown();
   ok(await sw.getAttribute("aria-checked") === "false", "Avery's Phone notifications row is offered, and off");
   const tOn = Date.now();
   await sw.click();
@@ -112,9 +121,13 @@ try {
   step("app in FRONT on Settings: Blake's message must SHOW, and the phone must report it shown");
   const t0 = new Date().toISOString().slice(11, 19);
   await send(`Push test ${t0} (app open elsewhere)`);
-  const r0 = await waitRow(`Push test ${t0} (app open elsewhere)`);
+  let r0 = await waitRow(`Push test ${t0} (app open elsewhere)`);
   ok(!!(r0 && r0.sent_at), "delivered to the device while the app was open");
-  ok((await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t0}`)), "...and SHOWN, because the app is not on Blake's chat");
+  // sent_at is when send-push handed it to the push service; Chrome can get it seconds later, so wait for it to appear.
+  let seen0 = false;
+  for (let i = 0; i < 30 && !seen0; i++) { seen0 = (await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t0}`)); if (!seen0) await page.waitForTimeout(1000); }
+  ok(seen0, "...and SHOWN, because the app is not on Blake's chat");
+  r0 = await waitRow(`Push test ${t0} (app open elsewhere)`);
   ok(!!(r0 && r0.shown_at), "...and the phone reported it shown (shown_at " + (r0 && r0.shown_at) + ")");
 
   step("app in FRONT on the chat with Blake: his next message is delivered but NOT shown");
@@ -125,9 +138,15 @@ try {
   await send(`Push test ${t1} (chat open)`);
   const r1 = await waitRow(`Push test ${t1} (chat open)`);
   ok(!!(r1 && r1.sent_at), "delivered to the device while the chat was open");
-  ok(!(await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t1}`)), "...and NOT shown over the chat it is about");
+  // Not shown has to be given as long as a shown one gets, or a slow delivery would pass for a hidden push.
+  await page.waitForTimeout(15000);
+  ok(!(await shownNow()).some((n) => (n.body || "").startsWith(`Push test ${t1}`)), "...and NOT shown over the chat it is about (15 s on)");
   ok(!!(r1 && !r1.shown_at), "...and NOT reported shown, so it would not silence a crew chat");
 
+  // Off Blake's chat first: Playwright reports even a background tab's page as visible, so a page left ON the chat
+  // would truly answer "showing it" and hide the push (2026-12-10). A real phone's backgrounded page reports hidden.
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 });
   step("app HIDDEN (a second tab in front): Blake sends Avery a message");
   const other = await ctx.newPage();
   await other.goto("about:blank");
@@ -179,7 +198,7 @@ try {
   await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 });
   await tapMenuItem(page, "Settings");
   await page.getByRole("button", { name: /^Notifications/ }).first().click();
-  await sw.waitFor({ timeout: 20000 });
+  await switchShown();
   await sw.click();
   await page.waitForTimeout(3000);
   const left = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=id`);

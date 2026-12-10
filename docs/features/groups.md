@@ -9,6 +9,20 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **A full event takes a waitlist** (owner 2026-12-02, Groups redesign part 3; migration 0621). An RSVP to a capped
+  event that is full is no longer refused: the database files it as `group_event_rsvps.status = 'waitlist'` (it decides,
+  never the app; `guard_group_event_capacity` counts *going* under the event's row lock), and the sheet's button reads
+  *Join the waitlist*, then *#N on the waitlist · Leave*; the count line adds *· N on the waitlist*, and the toast says
+  which one you got (`rsvpGroupEvent` returns the status). When someone going withdraws, or the host raises or removes
+  the cap, `group_event_fill_from_waitlist` moves the earliest waiting in (by when they asked) and stamps
+  `promoted_at`; the bell then says *A spot opened — you're going to …* for a fortnight while the event is ahead
+  (`_eventWaitNotifs`). Lowering a cap moves nobody out. *Form a crew from who's going* and every going count read
+  going only. Who is going, and who waits, stay readable only by members and invitees.
+- **Every event has its own thread** (0621). The sheet's *About this event* is ordinary comments on target
+  `ge_<event id>` (as a post's are `gp_<post id>`), so it has the comments' replies, reactions, moderation and reports;
+  `comment_target_readable` lets whoever can read the event (members and invitees) read and post. From the day before
+  an event you're going to, each new message in its thread from someone else is a bell row (`geCommentTargets` reads
+  those threads); the group's *off* level silences it.
 - **An event can be at a place the app knows** (owner 2026-12-02, Groups redesign part 2; migration 0570). The event form
   asks **Where** (`GroupPlaceSearch`: any crag, peak or area in the catalog, stored as `group_events.area_id`) above
   **Meeting spot**, the free-text `location` it always had; leaving Where empty is for a gym night or a slideshow. With a
