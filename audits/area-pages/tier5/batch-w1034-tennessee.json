@@ -1,13 +1,25 @@
 {
- "tn_annunaki_boulder": {"_expect": {"name": "Annunaki Boulder", "region": "Tennessee"}, "blurb": "Annunaki Boulder is a bouldering spot near Signal Mountain. It has eight problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/123676280/annunaki-boulder", "https://www.mountainproject.com/area/121800803/upper-middle-creek"]}},
- "tn_first_blocs": {"_expect": {"name": "First Blocs", "region": "Tennessee"}, "blurb": "First Blocs is a bouldering spot near Soddy-Daisy. It has eight problems graded from V5 to V10.", "review": {"sources": ["https://www.mountainproject.com/area/202109392/first-blocs", "https://www.mountainproject.com/area/114223257/north-chick-gorge-soddy-tn"]}},
+ "tn_annunaki_boulder": {
+  "_expect": {
+   "name": "Annunaki Boulder",
+   "region": "Tennessee"
+  },
+  "blurb": "Annunaki Boulder is a bouldering spot near Signal Mountain. It has eight problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123676280/annunaki-boulder",
+    "https://www.mountainproject.com/area/121800803/upper-middle-creek"
+   ]
+  }
+ },
  "_skipped": {
   "tn_swingers_boulder": "Stone Fort (private, sign-in and fee)",
   "tn_human_chew_toy_area": "Stone Fort (private, sign-in and fee)",
   "tn_wave_wall_the": "Deep Creek (Cumberland Trail state park): daily online climbing registration required",
   "tn_warm_up_wall": "Deep Creek (Cumberland Trail state park): daily online climbing registration required",
   "tn_departure_29": "Big Soddy Gorge (Cumberland Trail state park): daily online climbing registration required",
-  "tn_i_dick_and_jane": "Sunset Park parent: residential-neighbourhood note and park rules; page also marks two of its routes closed"
+  "tn_i_dick_and_jane": "Sunset Park parent: residential-neighbourhood note and park rules; page also marks two of its routes closed",
+  "tn_first_blocs": "inside a Tennessee state park (North Chick Gorge, Cumberland Trail); state-park climbing registration rule"
  },
  "_conflicts": {}
 }
