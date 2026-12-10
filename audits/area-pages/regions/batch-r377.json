@@ -1,0 +1,46 @@
+{
+ "sd_custer_bouldering": {
+  "_expect": {
+   "name": "Custer Bouldering",
+   "region": "South Dakota"
+  },
+  "blurb": "Custer Bouldering is a collection of boulder zones around the town of Custer in the Southern Black Hills of South Dakota. Nearly everything is bouldering, with problems from V2 through V11 and most between V3 and V8. Many of the boulders sit close to the road, and the area can be climbed all year, with brief summer afternoon showers. Bonanza Road Boulders holds the most climbs, followed by American Outlaw Boulders, Buckhorn Bouldering and Stagg Road. At American Outlaw the rock is mostly fine-grained granite with a few jagged features. Problems are powerful, with small crimps and few slopers.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112521533/custer-bouldering",
+    "https://www.mountainproject.com/v/110659967"
+   ]
+  }
+ },
+ "ut_1_the_moon": {
+  "_expect": {
+   "name": "The Moon",
+   "region": "Utah"
+  },
+  "blurb": "The Moon is a bouldering area within the Big Water Boulders of Glen Canyon, Utah, near the town of Big Water. All of its problems are boulders, mostly between V0 and V2, with a smaller group from V3 to V6. It has some of the better rock at Big Water. Across the Big Water boulders, the rock is sandstone that has fallen from a cliff band above, overhangs are uncommon, and the climbing leans on crimps, pockets and careful footwork. Early spring, late fall and winter are the comfortable seasons there, while summer is very hot.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112271350/the-moon",
+    "https://www.mountainproject.com/area/112172291/big-water-boulders"
+   ]
+  }
+ },
+ "ut_island_in_the_sky": {
+  "_expect": {
+   "name": "Island In The Sky",
+   "region": "Utah"
+  },
+  "blurb": "Island in the Sky is the northern district of Canyonlands National Park in southeast Utah, where the climbing centers on sandstone towers and pinnacles. Almost all of it is trad, with a couple of aid lines, in grades from 5.9 to 5.12 and mostly between 5.10 and 5.11. The setting is remote and demanding: some routes have suspect rock, fixed gear is sparse and cell service is very limited. Spring and fall are the best seasons, while summer is very hot and thunderstorms can build quickly. Taylor Canyon, Monument Basin and Bird's View Butte / Crow's Head Spires are among its 23 sub-areas, and Trad Wall AKA Green River Buttress holds the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.nps.gov/cany/planyourvisit/climbing.htm",
+    "https://www.mountainproject.com/area/105716781/island-in-the-sky"
+   ]
+  }
+ },
+ "_skipped": {
+  "tn_white_house_cliffs": "Only one fetched page (a coalition page on the park as a whole) describes it, and a second source says the cliffs are closed, so the pages conflict on whether it is open to climbing.",
+  "ut_nephi": "Wrapper region: its only sub-area is West Nephi Boulders, which is its own region in the input batches.",
+  "ut_mario_land": "second source reads as a scraped data site"
+ }
+}
