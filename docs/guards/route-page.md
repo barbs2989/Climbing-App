@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
   bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
-  source for the wiring. In the build. 31 cases.
+  source for the wiring. In the build. 53 cases.
   - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
     nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
     (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
@@ -597,15 +597,26 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **WHAT IT HOLDS:** `climberFlaggedHazards(route, activity)` and `isClimberFlagged(h)` take no votes,
     and a "gone" tally passed anyway changes nothing; `buildConsensus` has no "cleared" list; nothing calls
     a `hazardCleared`; the row's *reported recently* mark is the report's date alone; the tally is still
-    drawn on each row. "Not in the route info" = the route's hazards or objective hazards (an objective
-    hazard that negates it does not count) — **not watch-outs**: "Avalanche danger is usually low by July"
-    names avalanche and hid a fresh avalanche report. Every flagged hazard is a HAZARDS row
+    drawn on each row. **What is announced = every hazard reported RECENTLY** (owner, 2026-12-09, second
+    decision of the day): listed in the route info or not. The route's own text decides nothing announced —
+    "not in the route info" was decided from free text five ways that day and each hid a report or claimed
+    something false (a softening word anywhere; only after the word; a comma; an em dash; "melted out"). Every flagged hazard is a HAZARDS row
     (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
     draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
     (`createClimbLog` sends no `created_at`).
-  - **INJECTION-TESTED (2026-12-09):** letting votes hide a hazard again failed 2 cases; counting watch-out
-    prose as "in the route info" failed 1; dropping `_SOFTENS_HAZARD` failed the "usually low" case (the
-    "No cornices" case is held twice: the hazards list is read with the scan's own negation too). Earlier, for the vote-timing rule this replaced: write a
+  - **ALSO HELD (audit of #4344):** a recent hazard TAG no category covers ("Snow/ice on route") is announced, built
+    by the same `uncategorisedRecentHazards` the HAZARDS list uses; the banner counts RECENT reports and says
+    "A climber" for one reporter (`recentReportCount`, `recentReporterCount`); the Overview card's recent line is the
+    banner's list; `isRecent` counts whole LOCAL days (a report exactly RECENT_DAYS old is recent). Sabotage: each of
+    the three put back fails 1.
+- **INJECTION-TESTED (2026-12-09), final rule:** letting route text decide again (excluding `official`)
+    fails 4 cases; announcing two OLD reports fails 1; a vote read in Safety's count fails 1; `activity`
+    instead of `condActivity` fails 1. Earlier rules this replaced, for the record: letting votes hide a hazard again failed 2 cases; counting watch-out
+    prose as "in the route info" failed 1; the first "plays it down" rule (a whole-entry veto on
+    any softening word) was put back and failed 6 cases; a vote-like read in Safety's count failed 1; feeding
+    the list `activity` instead of `condActivity` failed 1. Section 3 (every flagged hazard is a row) holds by
+    construction; the check that all three readers take `condActivity` is the one that can fail. Looking only AFTER the
+    word (the #4344 draft) fails 7 cases: the play-downs before it ("Low avalanche danger"). Earlier, for the vote-timing rule this replaced: write a
     sabotage that replaces the WHOLE branch — a first attempt left the tie branch behind it in place,
     which restored the right answer and read as a miss.
   - **DATES IN THE CASES ARE LOCAL DAYS** (a climb date is the climber's local calendar day); built from
