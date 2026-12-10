@@ -74,15 +74,15 @@ const CASES = [
     find: "const noon = noonOf(fc, day), off = Math.min(noon, thunder.at);", repl: "const noon = noonOf(fc, day), off = thunder.at;",
     expect: "fail", expectText: "off the summit by NOON" },
   { name: "6. the Conditions tab is gated to crags again",
-    find: "x[0]===\"forecast\"?(showScore||showAlpineCond):true", repl: "x[0]===\"forecast\"?showScore:true",
+    find: ".filter(x=>x[0]===\"planner\"?showPlan:true)", repl: ".filter(x=>x[0]===\"planner\"?showPlan:x[0]===\"forecast\"?showScore:true)",
     expect: "fail", expectText: "the Conditions tab is offered and its card mounts" },
   /* Inverted again 2026-11-11: the forecast is off Safety wherever the Conditions tab carries it (owner), so the defect is it coming back. */
   { name: "7. the weather panel is repeated on Safety for alpine routes again",
     /* PR59: wxEl() is rendered inside RouteSafetyTab (a prop), so the gate is on the call site in RouteDetail.jsx, where showScore/showAlpineCond are in scope. */
-    find: "(showScore||showAlpineCond)?()=>null:wxEl}", repl: "wxEl}",
+    find: "so Safety never draws the forecast. */()=>null}", repl: "so Safety never draws the forecast. */wxEl}",
     expect: "fail", expectText: "the weather panel stays off Safety on an alpine route" },
   { name: "8. a flag hard-codes mph", file: SHARED,
-    find: ": \"Summit gusts to \" + uWind(v.gust) + when", repl: ": \"Summit gusts to \" + Math.round(v.gust) + \" mph\" + when",
+    find: "\"Summit gusts to \" : \"Gusts to \") + uWind(v.gust) + when", repl: "\"Summit gusts to \" : \"Gusts to \") + Math.round(v.gust) + \" mph\" + when",
     expect: "fail", expectText: "in metric units only" },
   { name: "9. a failed forecast no longer says it is not a reading", file: FCBOX,
     find: "Couldn’t load the forecast, so no flags are shown. This is not a reading of the conditions.", repl: "Couldn’t load the forecast.",

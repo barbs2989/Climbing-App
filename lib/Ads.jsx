@@ -30,7 +30,7 @@ export const adPreviewOn = () => !!(import.meta.env.DEV && typeof location !== "
 /** Draw the two slots at all? Real ads, or the dev server's preview boxes. */
 export const adsActive = () => ADS_ON || adPreviewOn();
 
-const BOX = (w, h) => ({ width: w, height: h, boxSizing: "border-box", border: "1px dashed #635b50", borderRadius: 10, background: "repeating-linear-gradient(45deg,#1a1916,#1a1916 12px,#1a2029 12px,#1a2029 24px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "#a69d90", fontSize: 12, gap: 6 });
+const BOX = (w, h) => ({ width: w, height: h, boxSizing: "border-box", border: "1px dashed #635b50", borderRadius: 12, background: "repeating-linear-gradient(45deg,#1a1916,#1a1916 12px,#1a2029 12px,#1a2029 24px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "#a69d90", fontSize: 12, gap: 8 });
 const Label = () => <div style={{ fontSize: 10.5, letterSpacing: 0.5, textTransform: "uppercase", color: "#a69d90", margin: "0 0 4px 2px" }}>Advertisement</div>;
 
 let scriptAsked = false;
@@ -124,7 +124,7 @@ export function LeftColumn({ children }) {
     return () => mo.disconnect();
   }, []);
   useRailFollow(ref, !areas);
-  return <div ref={ref} data-cm-left-col="" data-cm-left-mode={areas ? "areas" : "follow"} style={areas ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 14 } : { display: "flex", flexDirection: "column", gap: 14 }}>{children}</div>;
+  return <div ref={ref} data-cm-left-col="" data-cm-left-mode={areas ? "areas" : "follow"} style={areas ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 16 } : { display: "flex", flexDirection: "column", gap: 16 }}>{children}</div>;
 }
 
 /** A panel's column that follows the page (useRailFollow): the route page's rail (a portal target the
@@ -132,5 +132,5 @@ export function LeftColumn({ children }) {
 export function FollowColumn({ children, gap }) {
   const ref = useRef(null);
   useRailFollow(ref);
-  return <div ref={ref} style={{ display: "flex", flexDirection: "column", gap: gap == null ? 14 : gap }}>{children}</div>;
+  return <div ref={ref} style={{ display: "flex", flexDirection: "column", gap: gap == null ? 16 : gap }}>{children}</div>;
 }

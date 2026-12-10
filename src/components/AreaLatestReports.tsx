@@ -95,7 +95,7 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
   const clear = () => { setDisc(""); setWhen(""); setSince(""); setKind(""); reset(); };
 
   if ((q.isLoading && !q.data) || (ids.length > 0 && rowsQ.isLoading && !rowsQ.data)) return <div style={{ marginTop: 14 }}><LoadingRows C={C} label="Loading the latest reports…" rows={2} /></div>;
-  if (q.isError || rowsQ.isError) return <div role="alert" style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "10px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+  if (q.isError || rowsQ.isError) return <div role="alert" style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
     <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn’t load the latest reports for this area.</span>
     <button onClick={() => { if (q.isError) q.refetch(); else rowsQ.refetch(); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
   </div>;
@@ -118,10 +118,10 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
     const openReport = onOpenReport ? () => onOpenReport(a as unknown as Record<string, unknown>, routeArg) : openRoute;
     const dl = rt && rt.discipline ? discLabel(rt.discipline) : "";
     return <div key={r.id} style={{ padding: "8px 2px", borderTop: "1px solid " + C.borderLight }}>
-      <div {...clickable(openReport)} aria-label={(onOpenReport ? "View " + what + ": " : "Open ") + climb + ", by " + a.user} style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
+      <div {...clickable(openReport)} aria-label={(onOpenReport ? "View " + what + ": " : "Open ") + climb + ", by " + a.user} style={{ display: "flex", alignItems: "flex-start", gap: 12, cursor: "pointer" }}>
         <Av src={a.avatar} size={30} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{climb}</span>
             {outcome ? <span style={{ fontSize: 10.5, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 8px" }}>{outcome}</span> : null}
             {haz ? <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10.5, color: C.red, fontWeight: 800 }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={11} color="currentColor" /></span>Hazard</span> : null}

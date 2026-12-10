@@ -34,7 +34,7 @@ export interface ForecastBoxDay {
   aqi: { max: number; at: number; pm: number | null } | null;
   flags: ForecastBoxFlag[];
   /** The start counted back from the forecast; every reader tests it before reading. */
-  start: { at: number; why: string; backBy: number; forecast?: { at: number } | null; sun: { ft: number; sunAt: number } };
+  start: { at: number; why: string; backBy: number; frozenDay?: boolean; returnAt?: number | null; forecast?: { at: number } | null; sun: { ft: number; sunAt: number } };
   daysEarly: number;
   softAt: number;
   noFreeze?: boolean;
@@ -201,7 +201,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   }, [face, legs.floor, selDay && selDay.date]); // eslint-disable-line react-hooks/exhaustive-deps -- faceSun is written by this effect (would loop); runs per selected day, selDay is a fresh object
 
   if (!kind) return null;
-  const box = { background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 14px", marginBottom: ROUTE_GAP };
+  const box = { background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", marginBottom: ROUTE_GAP };
   const head = <CardHead style={{ marginBottom: 8 }}>{"CONDITIONS · " + KIND_LABEL[kind].toUpperCase()}</CardHead>;
   if (!pt) return <div style={box}>{head}<div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55 }}>No conditions for this climb: neither it nor the area it is on has a location on file, so there is no forecast to read.</div></div>;
   if (wx && wx.error) return <div style={box}>{head}<div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.55, marginBottom: 8 }}>Couldn’t load the forecast, so no flags are shown. This is not a reading of the conditions.</div><button onClick={function () { setTries(tries + 1); }} style={{ background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>;
@@ -243,6 +243,10 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
       const offBy = clockOf(fc, day.start.at + legs.up * 3600), storm = day.thunder && day.thunder.likely ? "forecast" : "possible";
       const why = day.start.why === "snow"
         ? (legs.wholeDay ? "to do the " + hrs(legs.wholeDay) + " day and be back down by " : sayCamp ? "to climb " + hrs(legs.up) + " from camp and be back down by " : "to climb " + hrs(legs.up) + " and walk " + hrs(legs.down) + " back down by ") + clockOf(fc, day.softAt) + ", when the snow at " + uElev(floor.ft) + " starts to soften"
+        /* A day the snow never softens (owner, 2026-12-09): the start is the pre-dawn floor, NOT one that gets the party off
+           the snow by noon, so it must not say it does. */
+        /* ...and it says when the party is BACK (review of #4250): a 10 h push from camp leaving at 2 AM is back about 7 PM. */
+        : day.start.why === "snow-noon" && day.start.frozenDay ? "a pre-dawn start: the freezing level stays below the snow all day, so it stays frozen and there is no noon deadline to count back from" + (day.start.returnAt != null ? ". " + (sayCamp ? "Back at camp" : "Back down") + " about " + clockOf(fc, day.start.returnAt) + (day.sunset != null && day.start.returnAt > day.sunset ? ", after dark" : "") : "")
         : day.start.why === "snow-noon" ? (legs.wholeDay ? "to do the " + hrs(legs.wholeDay) + " day and be back down by " : sayCamp ? "to climb " + hrs(legs.up) + " from camp and be back there by " : "to climb " + hrs(legs.up) + " and walk " + hrs(legs.down) + " back down by ") + clockOf(fc, day.start.backBy) + (kind === "snow" ? ": parties on snow climbs start early and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it" : bridges === "yes" ? ": parties on glaciers start in the dark and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it and weakens the bridges" : ": parties on glacier and snow routes start in the dark and plan to be off the snow by midday, while the night’s freeze still holds and before the sun softens it and weakens any snow bridges")
           + (day.start.forecast ? ". The forecast alone would allow a start as late as " + clockOf(fc, floorQ(day.start.forecast.at)) + ", but that has no margin" : ". The forecast sets no earlier deadline today")
         : day.start.why === "sun" ? (sayCamp ? "to climb " + hrs(legs.up) + " from camp" : "to walk in (" + hrs(legs.hike) + ") and climb " + hrs(legs.tech)) + " and be above " + uElev(Math.ceil(day.start.sun.ft / 50) * 50) + " by " + clockOf(fc, day.start.sun.sunAt) + ", when the sun reaches steep ground that sheds onto the line above that height"
@@ -251,7 +255,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
       startEl = daysEarly >= 2
         ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>{"Too long for one push: counting back from the Plan tab’s estimate puts the start " + daysEarly + " days early. Plan a camp — see the Plan tab."}</div>
         : <div>
-          <div style={{ fontSize: 15, fontWeight: 800, color: C.text }}>{(sayCamp ? "Leave camp by " : "Start by ") + clockOf(fc, st) + (daysEarly === 1 ? " the night before" : "")}</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: C.text }}>{(day.start.frozenDay ? (sayCamp ? "Leave camp at " : "Start at ") : sayCamp ? "Leave camp by " : "Start by ") + clockOf(fc, st) + (daysEarly === 1 ? " the night before" : "")}</div>
           <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5, marginTop: 2 }}>{why + (legs.wholeDay ? ". The route publishes one whole-day time (" + hrs(legs.wholeDay) + ") with no split, so the way up is counted as " + Math.round(LIMITS.wholeDayUpShare * 100) + "% of it: a rule of thumb that errs early. It is a fit party’s time, so a slower party should start earlier still." : P.legsStored ? ". Times are this route’s published times for a fit party (Plan tab), so a slower party should start earlier." : ". Times are the Plan tab’s estimate at its own fitness and pack.")}</div>
         </div>;
     } else if (day.noFreeze && floor) {
@@ -279,7 +283,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
     <div aria-live="polite" style={{ fontSize: 12, color: C.textSub, marginBottom: 5 }}>{"Showing "}<b style={{ color: C.text }}>{(Math.min(dayI, days.length - 1) === 0 ? "today, " : "") + fullDay}</b>{" — every section below is for this day."}</div>
     <div role="group" aria-label="Day" style={{ display: "flex", gap: 4, overflowX: "auto", paddingBottom: 4 }}>{days.map(function (d: ForecastBoxDay, i: number) {
       const on = i === Math.min(dayI, days.length - 1), w = nWarn(d), c = nCaution(d);
-      return <button key={d.date} onClick={function () { setDayI(i); }} aria-pressed={on} aria-label={dayName(d, i) + ", " + (d.sum.hi != null ? uTemp(d.sum.hi) + "/" + uTemp(d.sum.lo) + ", " : "") + (w + c === 0 ? "no flags" : (w ? w + " warning" + (w === 1 ? "" : "s") : "") + (w && c ? " and " : "") + (c ? c + " caution" + (c === 1 ? "" : "s") : ""))} style={{ flex: "0 0 58px", width: 58, boxSizing: "border-box", minHeight: 58, padding: "6px 2px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : "transparent", color: C.text, cursor: "pointer", textAlign: "center" }}>
+      return <button key={d.date} onClick={function () { setDayI(i); }} aria-pressed={on} aria-label={dayName(d, i) + ", " + (d.sum.hi != null ? uTemp(d.sum.hi) + "/" + uTemp(d.sum.lo) + ", " : "") + (w + c === 0 ? "no flags" : (w ? w + " warning" + (w === 1 ? "" : "s") : "") + (w && c ? " and " : "") + (c ? c + " caution" + (c === 1 ? "" : "s") : ""))} style={{ flex: "0 0 58px", width: 58, boxSizing: "border-box", minHeight: 58, padding: "8px 2px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : "transparent", color: C.text, cursor: "pointer", textAlign: "center" }}>
         {/* The name reads what the button shows, in its order (WCAG 2.5.3): day, then high/low, then the flags the dots stand for. The spaces between the stacked blocks render nothing; they keep "Wed" and "14°" separate words. */}
         <div style={{ fontSize: 11.5, fontWeight: 700 }}>{dayName(d, i)}</div>{" "}
         <div style={{ minHeight: 10, lineHeight: "10px" }}>{Array.from({ length: Math.min(w, 3) }, function (_, j) { return <span key={"w" + j}>{dot(C.red)}</span>; })}{Array.from({ length: Math.min(c, 3) }, function (_, j) { return <span key={"c" + j}>{dot(C.amber)}</span>; })}</div>{" "}
@@ -289,12 +293,12 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
     <div style={box}>
     <DayHead title={"CONDITIONS · " + KIND_LABEL[kind].toUpperCase()} dayLabel={dayName(day, di)} nav={nav} />
     {startEl || sunEl ? <div style={{ ...noteBox(null, C.surface), marginBottom: 12 }}>{startEl}{pubStart ? <div style={{ fontSize: 12, color: C.text, lineHeight: 1.5, marginTop: 6 }}><b>{"This route’s usual start: "}</b>{pubStart}</div> : null}{sunEl}</div> : null}
-    <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 10 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 10 }}>
       {day.flags.length ? day.flags.map(function (f: ForecastBoxFlag, i: number) { const col = f.level === "warn" ? C.red : C.amber; return <div key={f.key + i} style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12.5, color: C.text, lineHeight: 1.45 }}><span aria-hidden="true" style={{ flexShrink: 0, marginTop: 5, width: 8, height: 8, borderRadius: "50%", background: col }} /><span><b style={{ color: col }}>{f.level === "warn" ? "Warning: " : "Caution: "}</b>{flagText(f, fc)}</span></div>; })
         : <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>Nothing in the forecast flags this day.</div>}
     </div>
     <RangeLine route={route} sum={day.sum} />
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginBottom: 8 }}>{readout.map(function (r) { return <div key={r[0]} style={{ borderLeft: "1px solid " + C.border, padding: "1px 0 1px 8px", minWidth: 0 }}><div style={{ fontSize: 10.5, color: C.textMuted, fontWeight: 700 }}>{r[0]}</div><div style={{ fontSize: 12.5, color: C.text, fontWeight: 700 }}>{r[1]}</div>{r[2] ? <div style={{ fontSize: 11, color: C.textMuted, marginTop: 1 }}>{r[2]}</div> : null}</div>; })}</div>
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>{readout.map(function (r) { return <div key={r[0]} style={{ borderLeft: "1px solid " + C.border, padding: "1px 0 1px 8px", minWidth: 0 }}><div style={{ fontSize: 10.5, color: C.textMuted, fontWeight: 700 }}>{r[0]}</div><div style={{ fontSize: 12.5, color: C.text, fontWeight: 700 }}>{r[1]}</div>{r[2] ? <div style={{ fontSize: 11, color: C.textMuted, marginTop: 1 }}>{r[2]}</div> : null}</div>; })}</div>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5 }}>
       {"Read at " + (pt.elevFt != null ? uElev(pt.elevFt) : groundFt(fc) != null ? uElev(Math.round(groundFt(fc) / 10) * 10) + ", the ground height at the map point" : "the area’s height") + (pt.pinned ? " at " + pt.name : " over " + pt.name) + "." + (floor && floor.basis === "trailhead" ? " Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway between the trailhead and the top." : floor && floor.basis === "halfway" ?" Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway up the climb." : floor && floor.basis === "camp" ? " Snow is read down to high camp, " + uElev(floor.ft) + "." : "") + " Flags are rules of thumb, not a go/no-go. " + (kind === "glacier" && bridges !== "yes" ? BLIND_GLACIER_OPEN : BLIND[kind]) + snowFreeNote(terrain) + ((fc as { partial?: boolean }).partial ? " Part of this forecast did not load (the read at the summit's own height, or the wind in the free air there), so its wind, rain and snow may be read lower down; open the tab again to retry." : "")}
     </div>

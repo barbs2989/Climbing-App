@@ -21,8 +21,8 @@ import { LogTagRow } from "./LogTagConfirmations.jsx";
    The top bar's two search boxes, the right rail's widgets and the site footer. */
 
 const SECTION = { fontSize: 11, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.label };
-const CARD = { background: C.surface, border: "1px solid " + C.border, borderRadius: 14, padding: "14px 14px 12px" };
-const ROW = { width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", border: "none", borderRadius: 10, background: "transparent", color: C.text, cursor: "pointer", textAlign: "left" };
+const CARD = { background: C.surface, border: "1px solid " + C.border, borderRadius: 14, padding: "16px 16px 12px" };
+const ROW = { width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "8px 12px", border: "none", borderRadius: 12, background: "transparent", color: C.text, cursor: "pointer", textAlign: "left" };
 
 /* The browser tab names the page ("Coleman-Deming – ClimbMatch"), as a website's tabs do. */
 export function DocTitle({ title }) {
@@ -222,26 +222,26 @@ export function WideSearch({ onOpenRoute, onOpenArea, onOpenFinder, width, left,
   /* THE AREAS LIST IS WIDER THAN ITS BOX (walkthrough 2026-11-18): each place row carried a "View area"
      button, and in the half-width box at 1024px that left the name ~45px, broken mid-word ("Yosem / ite").
      The list reaches over the Routes box beside it (out of use while you type here); the Routes box keeps its width. */
-  const panel = { position: "absolute", top: 46, left: 0, ...(only === "places" ? { width: "max(100%, 420px)" } : { right: 0 }), background: C.surface, border: "1px solid " + C.border, borderRadius: 14, boxShadow: "0 18px 50px rgba(0,0,0,0.55)", padding: 6, maxHeight: "min(70vh, 520px)", overflowY: "auto", overscrollBehavior: "contain", zIndex: 2 };
+  const panel = { position: "absolute", top: 46, left: 0, ...(only === "places" ? { width: "max(100%, 420px)" } : { right: 0 }), background: C.surface, border: "1px solid " + C.border, borderRadius: 14, boxShadow: "0 18px 50px rgba(0,0,0,0.55)", padding: 8, maxHeight: "min(70vh, 520px)", overflowY: "auto", overscrollBehavior: "contain", zIndex: 2 };
   const plain = { ...ROW, minHeight: 44 };
   // A section's own state line, under its heading; a section with no rows to head gets a heading of its own.
-  const note = (kind, st) => st === "error" ? <div key={"note-" + kind} role="alert" style={{ padding: "2px 10px 6px", fontSize: 12.5, color: C.amber }}>{kind === "place" ? "Couldn’t search places — try again." : "Couldn’t search climbs — try again."}</div>
-    : st === "busy" ? <div key={"note-" + kind} style={{ padding: "0 10px 4px", fontSize: 12.5, color: C.textMuted }}>Searching…</div> : null;
+  const note = (kind, st) => st === "error" ? <div key={"note-" + kind} role="alert" style={{ padding: "2px 12px 8px", fontSize: 12.5, color: C.amber }}>{kind === "place" ? "Couldn’t search places — try again." : "Couldn’t search climbs — try again."}</div>
+    : st === "busy" ? <div key={"note-" + kind} style={{ padding: "0 12px 4px", fontSize: 12.5, color: C.textMuted }}>Searching…</div> : null;
   const headOf = kind => kind === "place" ? (only ? "Areas" : "Places") : (only ? "Routes" : "Climbs");
-  const section = (kind, st) => [<div key={"head-" + kind} style={{ ...SECTION, padding: "8px 10px 4px" }}>{headOf(kind)}</div>, note(kind, st)];
+  const section = (kind, st) => [<div key={"head-" + kind} style={{ ...SECTION, padding: "8px 12px 4px" }}>{headOf(kind)}</div>, note(kind, st)];
   const placesOrphan = !!placesState && !places.length, routesOrphan = !!routesState && !routes.length;
   return <div ref={box} style={wrap}>
     <span aria-hidden="true" style={{ position: "absolute", left: 12, top: 0, height: 40, display: "flex", alignItems: "center", pointerEvents: "none" }}><ActionIcon name="search" size={18} color={C.textMuted}/></span>
     <input ref={input} value={q} onChange={e => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey} aria-label={only === "places" ? "Search all areas" : only === "routes" ? "Search all routes" : "Search climbs and places"} role="combobox" aria-expanded={showList || showEmpty} aria-controls={LIST} aria-activedescendant={showList && hits.length ? OPT + Math.min(hi, hits.length - 1) : undefined} aria-autocomplete="list" placeholder={only === "places" ? "Search peaks, crags & areas" : only === "routes" ? "Search routes by name" : "Search climbs & crags"} style={{ width: "100%", height: 40, boxSizing: "border-box", padding: "0 38px 0 38px", borderRadius: 20, border: "1px solid " + C.field, background: C.card, color: C.text, fontSize: 14.5, outline: "none" }}/>
-    {!q && wantPlaces ? <kbd aria-hidden="true" title="Press / to search" style={{ position: "absolute", right: 12, top: 10, fontSize: 11.5, fontFamily: "inherit", color: C.textMuted, border: "1px solid " + C.border, borderRadius: 5, padding: "1px 6px", pointerEvents: "none" }}>/</kbd> : null}
+    {!q && wantPlaces ? <kbd aria-hidden="true" title="Press / to search" style={{ position: "absolute", right: 12, top: 10, fontSize: 11.5, fontFamily: "inherit", color: C.textMuted, border: "1px solid " + C.border, borderRadius: 5, padding: "1px 8px", pointerEvents: "none" }}>/</kbd> : null}
     {showList ? <div id={LIST} role="listbox" aria-label="Search results" style={panel}>
-      {failed ? <div role="alert" style={{ padding: "12px 10px", fontSize: 13, color: C.amber }}>Search isn’t reachable right now — check your connection and try again.</div>
-        : busy ? <div style={{ padding: "12px 10px", fontSize: 13, color: C.textMuted }}>Searching…</div>
-        : !hits.length ? <div style={{ padding: "12px 10px", fontSize: 13, color: C.textMuted }}>{(only === "places" ? "No areas match “" : only === "routes" ? "No routes match “" : "No climbs or places match “") + qq + "”." + (only === "routes" ? " Looking for a peak or crag? Use the box on the left." : only === "places" ? " Looking for a climb by name? Use the Routes box." : "")}</div>
+      {failed ? <div role="alert" style={{ padding: "12px 12px", fontSize: 13, color: C.amber }}>Search isn’t reachable right now — check your connection and try again.</div>
+        : busy ? <div style={{ padding: "12px 12px", fontSize: 13, color: C.textMuted }}>Searching…</div>
+        : !hits.length ? <div style={{ padding: "12px 12px", fontSize: 13, color: C.textMuted }}>{(only === "places" ? "No areas match “" : only === "routes" ? "No routes match “" : "No climbs or places match “") + qq + "”." + (only === "routes" ? " Looking for a peak or crag? Use the box on the left." : only === "places" ? " Looking for a climb by name? Use the Routes box." : "")}</div>
         : hits.map((h, i) => { const head = (h.kind === "place" || h.kind === "route") && (i === 0 || hits[i - 1].kind !== h.kind) ? headOf(h.kind) : ""; return head ? [h.kind === "route" && placesOrphan ? section("place", placesState) : null, <div key={"head-" + h.kind} style={{ ...SECTION, padding: h.kind === "place" ? "6px 10px 4px" : "8px 10px 4px" }}>{head}</div>, note(h.kind, h.kind === "place" ? placesState : routesState), row(h, i)] : row(h, i); }).concat(placesOrphan && !routes.length ? [section("place", placesState)] : [], routesOrphan ? [section("route", routesState)] : [])}
     </div> : showEmpty ? <div id={LIST} role="listbox" aria-label="Search shortcuts" style={panel}>
       {onNearMe ? <button role="option" aria-selected={false} onMouseDown={e => e.preventDefault()} onClick={() => { setOpen(false); if (input.current) input.current.blur(); onNearMe(); }} style={plain}><ActionIcon name="pin" size={17} color={C.blue}/>{/* Stacked, not side by side: in the half-width box the two wrapped against each other ("Near / me"). */}<span style={{ minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, color: C.blue }}>Near me</span><span style={{ display: "block", fontSize: 12, color: C.textMuted }}>Climbs around your position, on the map</span></span></button> : null}
-      {recent.length ? <><div style={{ ...SECTION, padding: "8px 10px 4px", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span>Recent</span><button onMouseDown={e => e.preventDefault()} onClick={forget} style={{ border: "none", background: "transparent", color: C.textMuted, fontSize: 11.5, fontWeight: 700, cursor: "pointer", padding: "4px 0", textTransform: "none", letterSpacing: 0 }}>Clear</button></div>
+      {recent.length ? <><div style={{ ...SECTION, padding: "8px 12px 4px", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span>Recent</span><button onMouseDown={e => e.preventDefault()} onClick={forget} style={{ border: "none", background: "transparent", color: C.textMuted, fontSize: 11.5, fontWeight: 700, cursor: "pointer", padding: "4px 0", textTransform: "none", letterSpacing: 0 }}>Clear</button></div>
         {recent.map(s => <button key={s} role="option" aria-selected={false} onMouseDown={e => e.preventDefault()} onClick={() => { setQ(s); setOpen(true); if (input.current) input.current.focus(); }} style={plain}><ActionIcon name="search" size={16} color={C.textMuted}/><span style={{ fontSize: 14, fontWeight: 600, overflowWrap: "anywhere" }}>{s}</span></button>)}</> : null}
     </div> : null}
   </div>;
@@ -291,8 +291,8 @@ export function AvatarMenu({ avatar, name, items }) {
     <button ref={btn} onClick={() => (open ? close(false) : show(true))} onKeyDown={onBtnKey} aria-label="Your account" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? "cm-avatar-menu" : undefined} title="Your account" style={{ background: "transparent", border: "none", padding: 0, marginLeft: 3, cursor: "pointer", borderRadius: "50%", display: "inline-flex", alignItems: "center", minHeight: 44 }}><Av src={avatar} size={40} /></button>
     {/* PORTALLED TO THE BODY: inside the fixed header (z-index 40, its own stacking context) the menu
        drew UNDER an open page (z up to 1300) everywhere below the header. */}
-    {open ? createPortal(<div ref={menu} id="cm-avatar-menu" role="menu" aria-label="Your account" onKeyDown={onMenuKey} style={{ position: "fixed", top: 70 / ZOOM, right: "calc(var(--cm-shell-right) / " + ZOOM + ")", zoom: ZOOM, width: 230, background: C.surface, border: "1px solid " + C.border, borderRadius: 14, boxShadow: "0 18px 50px rgba(0,0,0,0.6)", padding: 6, zIndex: 1450 }}>
-      {name ? <div style={{ padding: "8px 10px 6px", fontSize: 13.5, fontWeight: 800, color: C.text, overflowWrap: "anywhere" }}>{name}</div> : null}
+    {open ? createPortal(<div ref={menu} id="cm-avatar-menu" role="menu" aria-label="Your account" onKeyDown={onMenuKey} style={{ position: "fixed", top: 70 / ZOOM, right: "calc(var(--cm-shell-right) / " + ZOOM + ")", zoom: ZOOM, width: 230, background: C.surface, border: "1px solid " + C.border, borderRadius: 14, boxShadow: "0 18px 50px rgba(0,0,0,0.6)", padding: 8, zIndex: 1450 }}>
+      {name ? <div style={{ padding: "8px 12px 8px", fontSize: 13.5, fontWeight: 800, color: C.text, overflowWrap: "anywhere" }}>{name}</div> : null}
       {items.map((it, i) => it.divider ? <div key={"d" + i} role="separator" style={{ height: 1, background: C.border, margin: "6px 4px" }} />
         : <button key={it.label} role="menuitem" tabIndex={-1} onClick={() => pick(it)} style={{ ...ROW, minHeight: 38, color: it.danger ? C.red : C.text, fontSize: 14, fontWeight: 600 }}><ActionIcon name={it.icon} size={17} color={it.danger ? C.red : C.textSub} /><span>{it.label}</span></button>)}
     </div>, document.body) : null}
@@ -319,20 +319,20 @@ export function WideRail({ upcoming, upcomingUnavailable, alerts, waiting, newN:
   const waitShown = waiting.slice(0, SHOW);
   const unreadShown = unread.slice(0, Math.max(0, SHOW - waitShown.length));
   const moreN = waiting.length + unread.length - waitShown.length - unreadShown.length;
-  return <aside ref={asideRef} aria-label="Highlights" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+  return <aside ref={asideRef} aria-label="Highlights" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
     <section aria-labelledby="rail-upcoming" style={CARD}>
       <div id="rail-upcoming" style={{ ...SECTION, marginBottom: 6 }}>Coming up</div>
       {upcoming.length ? upcoming.slice(0, 3).map(x => {
         const n = daysUntil(x.date);
         return <button key={x.crew.id} onClick={onOpenCal} style={ROW}><span style={{ minWidth: 44, flexShrink: 0, whiteSpace: "nowrap", fontSize: 12, fontWeight: 800, color: n <= 3 ? C.teal : C.textSub }}>{n === 0 ? "Today" : n === 1 ? "Tmrw" : shortDate(x.date)}</span><span style={{ minWidth: 0, fontSize: 13.5, fontWeight: 700, overflowWrap: "anywhere" }}>{x.route.name}{x.waiting ? <span style={{ display: "block", fontSize: 12, fontWeight: 600, color: C.amber }}>Can you make it?</span> : null}</span></button>;
-      }) : upcomingUnavailable ? <div style={{ fontSize: 13, color: C.amber, lineHeight: 1.45, padding: "2px 2px 4px" }}>Couldn’t load your crew days just now.</div> : <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.45, padding: "2px 2px 4px" }}>No crew days agreed yet.<button onClick={onFindPartners} style={{ display: "block", marginTop: 8, padding: 0, border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Find partners ›</button></div>}
+      }) : upcomingUnavailable ? <div style={{ fontSize: 13, color: C.amber, lineHeight: 1.45, padding: "2px 2px 4px" }}>Couldn’t load your crew days just now.</div> : <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.45, padding: "2px 2px 4px" }}>No crew days agreed yet.<button onClick={onFindPartners} style={{ display: "block", marginTop: 8, padding: 0, border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Find a crew ›</button></div>}
     </section>
     <section aria-labelledby="rail-alerts" style={CARD}>
       <button id="rail-alerts" onClick={() => setAlertsOpen(o => !o)} aria-expanded={alertsOpen} style={{minHeight:44, ...SECTION, width: "100%", display: "flex", alignItems: "center", gap: 8, padding: 0, border: "none", background: "transparent", cursor: "pointer", textAlign: "left" }}>{newN ? <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 4, background: waiting.length ? C.amber : C.blue, flexShrink: 0 }}/> : null}<span style={{ flex: 1 }}>{newN ? "Notifications · " + newN + " new" : "Notifications"}</span><span aria-hidden="true" style={{ display: "flex" }}><Chevron open={alertsOpen} size={14} color={C.blue} /></span></button>
       {!alertsOpen ? null : <div style={{ marginTop: 6 }}>{guest ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.45, padding: "2px 2px 4px" }}>Sign in to get notifications.<button onClick={onSignIn} style={{ display: "block", marginTop: 8, padding: 0, border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Sign in ›</button></div> : null}
       {waitShown.map((u, i) => u.tag ? <LogTagRow key={"w" + i} compact tag={u.tag} showToast={showToast} /> : <button key={"w" + i} onClick={u.go} style={{ ...ROW, alignItems: "flex-start", boxSizing: "border-box", height: 53 }}><span aria-hidden="true" style={{ display: "flex", marginTop: 1, flexShrink: 0 }}><ActionIcon name={u.icon} size={15} color={C.amber} /></span><span style={{ minWidth: 0, fontSize: 13, lineHeight: 1.4, fontWeight: 700, color: C.text, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>{u.text}</span></button>)}
       {guest ? null : unreadShown.length ? unreadShown.map(n => <button key={n.id} onClick={onOpenAlerts} style={{ ...ROW, alignItems: "flex-start", boxSizing: "border-box", height: 53 }}><span style={{ minWidth: 0, fontSize: 13, lineHeight: 1.4, color: C.text, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>{n.text}</span></button>) : waiting.length ? null : <div style={{ fontSize: 13, color: C.textMuted, padding: "2px 2px 4px" }}>You’re all caught up.</div>}
-      {alerts.length || moreN > 0 ? <button onClick={onOpenAlerts} style={{ marginTop: 4, padding: "4px 10px", border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{moreN > 0 ? "See all notifications · " + moreN + " more ›" : "See all notifications ›"}</button> : null}</div>}
+      {alerts.length || moreN > 0 ? <button onClick={onOpenAlerts} style={{ marginTop: 4, padding: "4px 12px", border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{moreN > 0 ? "See all notifications · " + moreN + " more ›" : "See all notifications ›"}</button> : null}</div>}
     </section>
     {ad ? <RailAd /> : null}
   </aside>;
@@ -387,10 +387,10 @@ export function WideFooter({ onOpenState, explore, links, legal, showStates }) {
       {statesQ.isError ? <div style={{ fontSize: 13, color: C.amber }}>The list of states couldn’t load right now.</div>
         : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", columnGap: 16 }}>{states.map(s => <button key={s.id} onClick={() => onOpenState(s)} className="cm-foot-link" style={link}>{s.name}</button>)}</div>}
     </div> : null}
-    <div style={{ ...inner, padding: "28px 24px 14px" }}>
+    <div style={{ ...inner, padding: "28px 24px 16px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(170px, 1.3fr) repeat(3, minmax(0, 1fr))", columnGap: 20, rowGap: 18 }}>
         <div style={{ minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}><BrandMark size={32}/><span style={{ fontSize: 21, fontWeight: 800, letterSpacing: -0.5, color: C.text, whiteSpace: "nowrap" }}>Climb<span style={{ color: C.brand }}>Match</span></span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}><BrandMark size={32}/><span style={{ fontSize: 21, fontWeight: 800, letterSpacing: -0.5, color: C.text, whiteSpace: "nowrap" }}>Climb<span style={{ color: C.brand }}>Match</span></span></div>
           <div style={{ fontSize: 13, lineHeight: 1.45, color: C.textSub, marginTop: 10, maxWidth: 220 }}>Find climbing partners, plan your next objective, and see current conditions.</div>
         </div>
         {col("Explore", explore || [])}{col("ClimbMatch", links)}{col("Legal", legal)}

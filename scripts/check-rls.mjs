@@ -379,6 +379,7 @@ const PUBLIC_DEFINER = {
   // ── public route / area reads: aggregates or ids, no identities ──
   // area_top_contributors and user_top_contributor_areas left this list in 0486: the board now reads
   // auth.uid() to leave out climbers in a block with the reader, and the badge ranks through the board.
+  objective_counts: "how many climbers saved each route as an objective: a number per route id, never who (0615 closed the table itself)",
   route_star_summary: "average stars + rater count; per-log stars only from trip_report_visibility = 'public'",
   route_field_level: "confidence level of one public route field; reads routes + contribution metadata only",
   route_field_confidence_map: "per-field confidence for a public route plus the moderator's public reason text",

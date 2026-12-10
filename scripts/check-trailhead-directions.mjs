@@ -107,7 +107,7 @@ const CRAG = (extra) => ROUTE(Object.assign({ discipline: "sport", areaType: "cr
    that list, which is why a crag Overview can never carry a drive control — see section 1. */
 const BARE = { road: undefined, approach: undefined, approachLogistics: undefined, waypoints: [], descent: undefined, descentText: undefined, rappels: undefined, driveMinSLC: undefined };
 
-let plan, tilesProbe, factsProbe, noCoord, cragOv, cragDup, gateOnly, itinOutback, rawKm100, rawKm40, estPoint;
+let plan, tilesProbe, factsProbe, noCoord, cragOv, cragOvOnly, cragDup, gateOnly, itinOutback, rawKm100, rawKm40, estPoint;
 try {
   plan = render(ROUTE(), "planner");
   // No coordinate anywhere: no pin, no logistics lat/lng. trailheadPoint() resolves nothing.
@@ -118,11 +118,13 @@ try {
      cragDup below. Measured on the pre-#1493 tree, the same crag rendered GETTING THERE and a
      drive control on BOTH tabs — one destination offered twice on one page, the #1437 defect one
      level out. */
-  cragOv = render(CRAG(BARE), "overview");   // no plan content: Overview owns the panel
-  /* SINCE 2026-10-07 A CRAG HAS NO PLAN TAB AT ALL (showPlan is `!cragOnly`): the user asked for
-     everything about getting to a crag on its Overview, so the Plan body renders there and the tab
-     is never offered. cragDup is now the crag WITH plan content, on the one tab that hosts it. */
-  cragDup = render(CRAG(), "overview");      // has plan content: Overview is still its only home
+  /* SINCE 2026-12-02 EVERY CRAG HAS A PLAN TAB (owner): GETTING THERE renders there, bare or not, and Overview no longer
+     draws it (cragOvOnly below). The two fixtures keep their names: the crag with no plan content, and the one with it. */
+  cragOv = render(CRAG(BARE), "planner");   // no plan content: the crag Plan tab still draws the panel
+  /* From 2026-10-07 to 2026-12-02 a crag had no Plan tab and its Overview held all of this; cragDup is the crag WITH
+     plan content, on its Plan tab, the one tab that hosts it now. */
+  cragDup = render(CRAG(), "planner");      // has plan content: Plan is its only home
+  cragOvOnly = render(CRAG(), "overview");  // ...and Overview must not repeat it
   // A seasonal gate with NO road status — the one shape that could have lost the gate when
   // TrailheadCard's own road line was dropped.
   gateOnly = render(ROUTE({ road: { name: "Probe River Road (FR 99)", seasonalGate: "Gated 1 Nov to 1 Jun" } }), "planner");
@@ -148,7 +150,9 @@ try {
   estPoint = render(ROUTE({ distKm: 70, outingShape: "point", itinerary: { days: [{ miles: 31 }, { miles: 31 }] } }), "planner");
 } catch (e) { dead(`RouteDetail threw while rendering: ${String(e && e.message).slice(0, 200)}`); }
 
-for (const [n, h] of [["planner", plan], ["no-coordinate", noCoord], ["crag overview", cragOv], ["crag duplicate-check", cragDup], ["gate-only", gateOnly]]) {
+for (const [n, h] of [["planner", plan], ["no-coordinate", noCoord], ["crag overview", cragOv], ["crag duplicate-check", cragDup], ["crag overview-only", cragOvOnly], ["gate-only", gateOnly]]) {
+  // cragOvOnly is here because section 1's two crag-Overview checks are ABSENCE checks: a thin or crashed Overview
+  // would pass both (review of #4325).
   if (h.length < 900) dead(`the ${n} render came back thin (${h.length} chars)`);
 }
 
@@ -170,35 +174,39 @@ const driveControls = (html) => [...html.matchAll(/<(a|button)\b[^>]*>([^<]*)<\/
 
 // The panels must exist, or every count below is a statement about a page that never rendered.
 if (!/GETTING THERE/.test(pTxt)) dead("the Plan tab's GETTING THERE panel did not render — ANCHOR LOST");
-if (!/GETTING THERE/.test(coTxt)) dead("a plan-content-free crag's Overview GETTING THERE panel did not render — ANCHOR LOST");
-if (!/GETTING THERE/.test(cpTxt)) dead("a crag with plan content rendered no GETTING THERE on Overview — ANCHOR LOST");
+if (!/GETTING THERE/.test(coTxt)) dead("a plan-content-free crag's Plan GETTING THERE panel did not render — ANCHOR LOST");
+if (/GETTING THERE/.test(text(cragOvOnly))) fail("a crag's GETTING THERE renders on Overview as well as Plan — one destination offered twice on one page");
+else ok("a crag's GETTING THERE is on its Plan tab only");
+// ...and no drive control either: a Google/Apple Maps button left on crag Overview without its heading is the same
+// destination offered twice (review of #4238: the heading test alone would pass it).
+if (driveControls(cragOvOnly).length) fail(`a crag's Overview still carries drive control(s) ${JSON.stringify(driveControls(cragOvOnly))} — the drive is on its Plan tab`);
+else ok("a crag's Overview carries no drive control");
+if (!/GETTING THERE/.test(cpTxt)) dead("a crag with plan content rendered no GETTING THERE on its Plan tab — ANCHOR LOST");
 if (!/TRAILHEAD/.test(pTxt)) dead("TrailheadCard did not render — ANCHOR LOST, and the duplication assertions below would be vacuous");
 if (!/APPROACH/.test(pTxt)) dead("the APPROACH heading did not render — ANCHOR LOST, nothing bounds the panel");
 if (!driveControls(plan).length && !driveControls(cragOv).length) dead("no drive control found on ANY screen — the control detector matches nothing");
 ok("both GETTING THERE panels, TrailheadCard and the APPROACH heading render, so the counts below mean something");
 
 // ── 1. one drive control per screen, and it is with GETTING THERE ────────────────────────────────
-/* "crag Overview" is NOT in this list, and its absence is structural rather than a gap. A drive
-   control needs trailheadPoint() to resolve, which needs either a placed Trailhead waypoint or
-   approachLogistics.trailheadLat/Lng — and BOTH make hasPlanContent() true, so the Plan tab exists
-   and owns the panel. A crag Overview carrying a drive control is unreachable by construction.
-   Section 1b asserts that directly rather than leaving it implied. */
+/* "crag Overview" is NOT in this list: since 2026-12-02 every crag has a Plan tab, which owns GETTING THERE and its
+   drive offer, and section 1 above asserts the crag Overview carries no drive control at all. Section 1b holds the
+   crag Plan tab to one offer. */
 for (const [n, html] of [["Plan tab", plan]]) {
   const c = driveControls(html);
   if (cragOffer(html)) ok(`${n}: one drive offer, in two apps (Google Maps + Apple Maps to one destination)`);
   else fail(`${n}: ${c.length} drive control(s) — ${JSON.stringify(c)}. One destination must be offered once, as the Google Maps + Apple Maps pair.`);
 }
 
-// ── 1b. one PAGE, one GETTING THERE — a crag says it once, on Overview ───────────────────────────
+// ── 1b. one PAGE, one GETTING THERE — a crag says it once, on its Plan tab ───────────────────────
 /* #1437 fixed one destination offered twice on ONE SCREEN; #1493 fixed it across a crag's two
-   sub-tabs. Since 2026-10-07 a crag has no Plan tab, so Overview is the only home whether or not the
-   route carries plan content — and it must say GETTING THERE exactly once, with exactly one drive
+   sub-tabs. From 2026-10-07 a crag had no Plan tab and Overview held it; since 2026-12-02 every crag has a Plan tab
+   and that is the only home, whether or not the route carries plan content — and it must say GETTING THERE exactly once, with exactly one drive
    offer (CragLocationCard's Google Maps + Apple Maps pair, to one destination), and keep the panel
    whether the route has data or not (an empty one is a placeholder, not an absence). */
 for (const [n, html] of [["a crag with plan content", cragDup], ["a crag with none", cragOv]]) {
   const t = text(html), nG = (t.match(/GETTING THERE/g) || []).length;
-  if (nG === 1) ok(`${n}: GETTING THERE renders once on Overview`);
-  else fail(`${n}: GETTING THERE renders ${nG} time(s) on Overview — it must render exactly once`);
+  if (nG === 1) ok(`${n}: GETTING THERE renders once on its Plan tab`);
+  else fail(`${n}: GETTING THERE renders ${nG} time(s) on its Plan tab — it must render exactly once`);
   if (cragOffer(html)) ok(`${n}: one drive offer (Google Maps + Apple Maps to one destination)`);
   else fail(`${n}: drive controls ${JSON.stringify(driveControls(html))} — expected exactly the Google Maps + Apple Maps pair`);
 }
@@ -241,15 +249,15 @@ else fail(`the drive note is printed ${nNote} time(s) on one tab`);
    crag-family routes read "Roughly 25-30 minutes (about 20 miles) from Dayton, WA" as the name of
    the trailhead — a description of the DRIVE, under the name of the place you drive to.
 
-   A crag's road now renders on its Overview (planBody, under GETTING THERE), so the label is asserted
+   A crag's road renders on its Plan tab since 2026-12-02 (under GETTING THERE), so the label is asserted
    there: "Drive notes", never "Trailhead". The BARE crag carries no road, so it must print none. */
 const cpIdx = cpTxt.indexOf("GETTING THERE");
 const cpPanel = cpIdx < 0 ? "" : cpTxt.slice(cpIdx, cpIdx + 700);
 const noteRe = (label) => new RegExp(label + "\\s+" + DRIVE_NOTE.replace(/[.]/g, "\\$&"));
-if (noteRe("Drive notes").test(cpPanel)) ok('a crag Overview labels the drive note "Drive notes"');
-else fail('a crag Overview does not label the drive note as the drive');
+if (noteRe("Drive notes").test(cpPanel)) ok('a crag Plan tab labels the drive note "Drive notes"');
+else fail('a crag Plan tab does not label the drive note as the drive');
 if (!noteRe("Trailhead").test(cpPanel)) ok('...and does not label it "Trailhead"');
-else fail('a crag Overview prints the drive note under the label "Trailhead" — a description of the drive, under the name of the place you drive to');
+else fail('a crag Plan tab prints the drive note under the label "Trailhead" — a description of the drive, under the name of the place you drive to');
 if (!new RegExp(DRIVE_NOTE.replace(/[.]/g, "\\$&")).test(coTxt)) ok("a crag with no road prints no drive note");
 else fail("a crag with no road prints a drive note it does not have");
 

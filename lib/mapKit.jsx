@@ -423,12 +423,12 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
       </div>
       {/* The right-hand column under ⤢ Full screen: the Slope toggle and its key, then the Snow stepper. One
           column, so the two can never draw over each other. */}
-      {slope || pick ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6, pointerEvents: "none" }}>
+      {slope || pick ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, pointerEvents: "none" }}>
       {slope ? (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, pointerEvents: "auto" }}>
           <button type="button" className="cm-lyr-btn" onClick={() => setSlopeOn(!slopeOn)} aria-pressed={!!slopeOn} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (slopeOn ? C.blue : C.border), background: slopeOn ? C.blueBg : C.surface, color: slopeOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Slope</button>
           {slopeOn ? (
-            <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "6px 8px 4px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
+            <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 8px 4px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
               <div style={{ display: "flex" }}>{SLOPE_BANDS.map(([, hex, lbl]) => <div key={lbl} style={{ width: 26 }}><div style={{ height: 8, background: hex, opacity: 0.85 }} /><div style={{ fontSize: 9.5, color: C.textSub, marginTop: 2 }}>{lbl}</div></div>)}</div>
               <div style={{ fontSize: 9.5, color: C.textMuted, marginTop: 2 }}>Zoom in to see it</div>
             </div>
@@ -436,10 +436,10 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
         </div>
       ) : null}
       {pick ? (
-        <div style={{ pointerEvents: "auto", background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: 6, boxShadow: "0 2px 8px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, maxWidth: 150 }}>
+        <div style={{ pointerEvents: "auto", background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: 8, boxShadow: "0 2px 8px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, maxWidth: 150 }}>
           {pick.p ? (
             <>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <button onClick={() => { if (older) setBaseLayer(snowKey(older)); }} disabled={!older} aria-label="Show the picture before" style={older ? step : Object.assign({}, step, off)}>‹</button>
                 <div aria-live="polite" style={{ textAlign: "center", minWidth: 58 }}>
                   <div style={{ fontSize: 12, fontWeight: 700, color: C.text }}>{fmt(pick.date)}</div>
@@ -466,7 +466,7 @@ export function ViewToggle({ mode, onList, onMap, C }) {
     <button onClick={onClick} style={{ flex: 1, padding: "8px 0", borderRadius: 8, border: "none", background: mode === k ? C.actionSolid : "transparent", color: mode === k ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{lbl}</button>
   );
   return (
-    <div style={{ display: "flex", gap: 3, background: C.surface, border: "1px solid " + C.border, borderRadius: 10, padding: 3, marginBottom: 12 }}>
+    <div style={{ display: "flex", gap: 3, background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: 3, marginBottom: 12 }}>
       {seg("list", "List", onList)}
       {seg("map", "⤢ Map", onMap)}
     </div>
@@ -715,7 +715,9 @@ export function LocateButton({ me, C, bottom = 26, onClick }) {
   // It stands above the credit of the map it sits on: the Leaflet container beside it in the same box.
   const ref = useRef(null);
   const lift = useCreditLift(() => ref.current && ref.current.parentElement);
-  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label="Show my location on the map" style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
+  // THE NAME STARTS WITH THE WORDS ON THE BUTTON (WCAG 2.5.3, check:axe 2026-12-03). It was the bare sentence, so a
+  // climber using voice control who said the word they could see ("Me") matched nothing, on every map.
+  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label={locateLabel(me, "Me") + ". Show my location on the map"} style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
 }
 
 // The Slope overlay on a map, for BaseLayerToggle's `slope` button: added while `on`, removed when not. `map` is the

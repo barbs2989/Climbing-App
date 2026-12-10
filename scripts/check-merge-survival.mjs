@@ -73,6 +73,10 @@ if (!base) { console.error("FAIL: no merge base between the parents"); process.e
 // position is also exactly where the payload lives — #482's losses were `keptUrls:` and
 // `tick_type:`, object properties, which a declaration-only scan would equally have missed.
 const IDENT = /(?:\.([A-Za-z_$][A-Za-z0-9_$]{2,})\b)|(?:\b([A-Za-z_$][A-Za-z0-9_$]{2,})\s*[:(=])/g;
+// A token as a whole identifier. `\b` cannot bound one that ends (or starts) in `$`: in
+// `aria-label$=` there is no word boundary between `$` and `=`, so `\blabel\$\b` missed a token
+// that WAS there and reported it dropped (#4258). Bound on identifier characters instead.
+const tokenRe = (t) => new RegExp(`(?<![A-Za-z0-9_$])${t.replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c)}(?![A-Za-z0-9_$])`);
 // Tokens that appear everywhere and carry no signal; matching them would drown a real finding.
 const NOISE = new Set(("const let var function return if else for while this null true false undefined "
   + "import export from default new typeof void delete class extends async await yield try catch finally "
@@ -127,7 +131,7 @@ for (const parent of parents) {
     scanned++;
     for (const t of tokens) {
       tokensChecked++;
-      const re = new RegExp(`\\b${t.replace(/\$/g, "\\$")}\\b`);
+      const re = tokenRe(t);
       if (!re.test(inMerge)) {
         const ex = ALLOW_DROPPED.find((a) => a.token === t);
         if (!ex) findings.push({ file: f, token: t, parent: parent.slice(0, 7) });
@@ -162,7 +166,7 @@ if (tokensChecked === 0) {
 
 // a stale exemption describes a merge that no longer exists
 const stale = ALLOW_DROPPED.filter((a) => !findings.some((f) => f.token === a.token)
-  && !(merge && new RegExp(`\\b${a.token}\\b`).test(contentOf(merge, a.file || "") || "")));
+  && !(merge && tokenRe(a.token).test(contentOf(merge, a.file || "") || "")));
 if (ALLOW_DROPPED.length && stale.length === ALLOW_DROPPED.length && findings.length === 0) {
   console.error(`FAIL: ${stale.length} ALLOW_DROPPED entr(ies) match nothing — stale bookkeeping.`);
   for (const s of stale) console.error(`  ${s.token} (${s.why})`);

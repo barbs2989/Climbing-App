@@ -39,7 +39,7 @@ export interface TopoModalPhoto {
   mine?: boolean;
   /** visible / held / removed (0263). */
   moderation?: string | null;
-  /** The other climbs drawn on this photo (0578), numbered left to right; the key names them. */
+  /** The other climbs drawn on this photo (0578), lettered A, B, C left to right; the key names them. */
   neighbours?: TopoNeighbour[] | null;
 }
 /** Where this topo sits among the route's topos, and the buttons that step through them. */
@@ -77,8 +77,8 @@ export interface TopoPhotoModalProps {
  */
 export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCaption,onEditLine,onDeleteLine,onDeletePhoto,onReport,onAppeal,onOpenRoute}: TopoPhotoModalProps){
   /* What ClimbMatch Safety did to the climber's OWN photo or line, in the words Comments and messages use, with the way to ask for another look. */
-  const modNote=function(kind: "topo"|"topo_line",id: string|number|undefined,state: string|null|undefined,what: string){if(!state||state==="visible")return null;return <div style={{fontSize:12,fontWeight:700,color:C.amber,lineHeight:1.45,marginBottom:10}}>{(state==="removed"?"This "+what+" was removed by ClimbMatch Safety — only you can see it.":"This "+what+" is hidden while ClimbMatch Safety reviews it — only you can see it.")}{(onAppeal&&id!=null)?<button onClick={function(){onAppeal(kind,id,"this "+what+"’s removal");}} style={{background:"none",border:"none",padding:"0 0 0 6px",color:C.amber,fontSize:12,fontWeight:700,textDecoration:"underline",cursor:"pointer"}}>Ask for another look</button>:null}</div>;};
-  const linkBtn={background:"none",border:"none",padding:"12px 14px 0 0",color:C.textMuted,fontSize:12.5,fontWeight:700,cursor:"pointer"} as const;
+  const modNote=function(kind: "topo"|"topo_line",id: string|number|undefined,state: string|null|undefined,what: string){if(!state||state==="visible")return null;return <div style={{fontSize:12,fontWeight:700,color:C.amber,lineHeight:1.45,marginBottom:10}}>{(state==="removed"?"This "+what+" was removed by ClimbMatch Safety — only you can see it.":"This "+what+" is hidden while ClimbMatch Safety reviews it — only you can see it.")}{(onAppeal&&id!=null)?<button onClick={function(){onAppeal(kind,id,"this "+what+"’s removal");}} style={{background:"none",border:"none",padding:"0 0 0 8px",color:C.amber,fontSize:12,fontWeight:700,textDecoration:"underline",cursor:"pointer"}}>Ask for another look</button>:null}</div>;};
+  const linkBtn={background:"none",border:"none",padding:"12px 16px 0 0",color:C.textMuted,fontSize:12.5,fontWeight:700,cursor:"pointer"} as const;
   const [altIdx,setAltIdx]=useState(0);const [editCap,setEditCap]=useState(false);
   const active=photo.lines[altIdx]||null;const [delBusy,setDelBusy]=useState(false);
   const del=function(fn: () => Promise<boolean>){if(delBusy)return;setDelBusy(true);fn().then(function(ok){setDelBusy(false);if(ok)setAltIdx(0);});};
@@ -90,29 +90,29 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         nothing left to scroll. It is now capped at the dynamic viewport, and margin:auto centres it only
         while it fits: if it ever doesn't, the backdrop scrolls from its top. */}
     <div onClick={function(e){e.stopPropagation();}} style={{background:C.bg,borderRadius:16,width:"100%",maxWidth:520,margin:"auto",border:"1px solid "+C.border,overflowX:"hidden",overflowY:"auto",maxHeight:"calc(100dvh - 32px)",overscrollBehavior:"contain",boxSizing:"border-box"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 14px",borderBottom:"1px solid "+C.border}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 16px",borderBottom:"1px solid "+C.border}}>
         <div style={{fontSize:14,fontWeight:700}}>{pos&&pos.n>1?"Topo "+(pos.i+1)+" of "+pos.n:"Topo"}</div>
-        <div style={{display:"flex",alignItems:"center",gap:6}}>
+        <div style={{display:"flex",alignItems:"center",gap:8}}>
           {/* Every topo on the route from inside the viewer, as a photo lightbox steps through its set. */}
-          {pos&&pos.n>1?<button onClick={pos.onPrev} aria-label="Previous topo" style={{...CHIP,padding:"6px 12px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>‹</button>:null}
-          {pos&&pos.n>1?<button onClick={pos.onNext} aria-label="Next topo" style={{...CHIP,padding:"6px 12px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>›</button>:null}
+          {pos&&pos.n>1?<button onClick={pos.onPrev} aria-label="Previous topo" style={{...CHIP,padding:"8px 12px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>‹</button>:null}
+          {pos&&pos.n>1?<button onClick={pos.onNext} aria-label="Next topo" style={{...CHIP,padding:"8px 12px",border:"1px solid "+C.border,background:C.surface,color:C.text}}>›</button>:null}
           <button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button>
         </div>
       </div>
       {/* The photo's frame holds the photo's own aspect, capped at 58vh tall, so the overlay's
           `inset:0` box IS the painted photo at 1x; TopoZoomPhoto sizes the layer for any zoom. */}
       <TopoZoomPhoto photo={photo} active={active}/>
-      <div style={{padding:"12px 14px"}}>
+      <div style={{padding:"12px 16px"}}>
         {modNote("topo",photo.id,photo.moderation,"photo")}
         {active?modNote("topo_line",active.id,active.moderation,"line"):null}
         {editCap&&onCaption?<TopoCaptionBox key={photo.id} initial={photo.caption} onSave={function(t){return onCaption(photo,t);}} style={{marginBottom:12}}/>:<TopoCaption key={photo.id} text={photo.caption}/>}
-        {(onCaption&&!editCap)?<button onClick={function(){setEditCap(true);}} style={{background:"none",border:"none",padding:"0 0 10px",color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer"}}>{photo.caption?"Edit caption":"+ Add a caption"}</button>:null}
+        {(onCaption&&!editCap)?<button onClick={function(){setEditCap(true);}} style={{background:"none",border:"none",padding:"0 0 12px",color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer"}}>{photo.caption?"Edit caption":"+ Add a caption"}</button>:null}
         {photo.saveEntry?<SaveOfflineChip key={photo.url} entry={photo.saveEntry} style={{marginBottom:12}}/>:null}
         {onDescribe?<PhotoDescribeBox key={photo.id} initial={photo.alt} onSave={function(d){return onDescribe(photo,d);}} style={{position:"static",left:"auto",right:"auto",margin:"0 0 12px",maxWidth:"none",background:C.surface}}/>:null}
         {active?<TopoVariantKey variants={active.variants} labels={active.variant_labels}/>:null}
         {active?<TopoPinKey pins={active.pins}/>:null}
         {(active&&((active.pins&&active.pins.length)||(active.variants&&active.variants.length)))?<TopoPinLegend style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}/>:null}
-        {/* ALSO ON THIS PHOTO (0578): the other climbs drawn on a shared wall photo, numbered as they are on it, each opening its own page. */}
+        {/* ALSO ON THIS PHOTO (0578): the other climbs drawn on a shared wall photo, lettered as they are on it, each opening its own page. */}
         {(photo.neighbours&&photo.neighbours.length)?<div style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}>
           <div style={{fontSize:11.5,fontWeight:700,color:C.label,letterSpacing:0.3,marginBottom:4}}>ALSO ON THIS PHOTO</div>
           {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:10.5,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.tag}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
@@ -121,7 +121,7 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
               :<div key={nb.routeId} style={{display:"flex",alignItems:"center",gap:9,minHeight:32,color:C.textSub,fontSize:12.5,fontWeight:600}}>{row}</div>;})}
         </div>:null}
         {!photo.lines.length?<div style={{fontSize:12.5,color:C.textMuted,marginBottom:10}}>No one has drawn this route's line on this photo yet.</div>:null}
-        {photo.lines.length>1?<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
+        {photo.lines.length>1?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:10}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
         {(active&&active.label&&photo.lines.length<2)?<div style={{fontSize:12.5,color:C.textSub,marginBottom:10}}>{active.label}</div>:null}
         {(active&&active.mine&&onEditLine)?<div style={{display:"flex",gap:8,marginBottom:8}}>
           <button onClick={function(){onEditLine(photo,active);}} style={{...BTN,flex:2,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Edit your line</button>

@@ -21,7 +21,7 @@ export function UnresolvedClimbsNote({ missing, noun }) {
   const st = useContext(RouteLookupCtx);
   if (!USE_DB || !missing) return null;
   const what = plural(missing, noun || "climb", (noun || "climb") + "s");
-  const box = { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 10, padding: "10px 12px", borderRadius: 10, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, lineHeight: 1.45 };
+  const box = { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginTop: 10, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, lineHeight: 1.45 };
   if (st.fetching) return <div role="status" style={{ ...box, color: C.textMuted }}>{"Loading " + what + "…"}</div>;
   if (st.failed) return <div role="alert" style={{ ...box, color: C.text }}>
     <span style={{ flex: "1 1 200px", minWidth: 0 }}>{"Couldn’t load " + what + " — they’re still in your logbook."}</span>

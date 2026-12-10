@@ -68,8 +68,8 @@ const READERS = [
   [/park&&onEditParking\?<EditIconButton onClick=\{!parkIsCrag&&onEditRoutePin\?onEditRoutePin:onEditParking\}/, "the parking pencil editing the pin it SHOWS — the route's own when trailheadPoint() picked it (CragLocationCard)"],
   [/const areaFactEdit=onSuggestAreaEdit&&cragAreaEditable\(route\)\?/, "the crag-area editor offered exactly where fieldScope's cragPin says (RouteDetail areaFactEdit)"],
   [/<RoutePlanTab onEditArea=\{areaFactEdit\} /, "the Plan tab handed the crag-area editor (RouteDetail)"],
-  [/<RouteOverviewTab onEditArea=\{areaFactEdit\} /, "the Overview tab handed the crag-area editor (RouteDetail)"],
-  [/<RoutePlanTab onEditArea=\{onEditArea\} atTabTop=\{undefined\} /, "Overview passing it to the crag's Plan body (RouteOverviewTab)"],
+  /* The Overview tab no longer takes the crag-area editor: a crag's Plan body (where every area fact renders) left
+     Overview for the crag's own Plan tab on 2026-12-02 (owner), so the one hand-off above is the whole path. */
 ];
 const lost = READERS.filter(([re]) => !re.test(rd)).map(([, n]) => n);
 if (lost.length) fail(`no longer reads lib/fieldScope.js: ${lost.join("; ")} — a page section and the edit sheet can drift apart again`);

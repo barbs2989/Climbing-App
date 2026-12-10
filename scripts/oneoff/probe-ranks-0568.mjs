@@ -116,7 +116,7 @@ ok(Array.isArray(sd["all|all|points"]) && sd["all|all|points"][1] === 2, `6: Sen
 ok(Array.isArray(sd["all|all|days"]) && sd["all|all|days"][1] === 3, `6: all three climbers are ranked on Days (${JSON.stringify(sd["all|all|days"])})`);
 ok(!Object.keys(sd).some((k) => /\|(active|sendsLife)$/.test(k)), "5: Logged and Total sends are no longer ranked");
 
-const br = await as(A, "select route_id, tier, sent, send_pts::float8 as sp, onsight_pts::float8 as op from rank_breakdown($1)", [A]);
+const br = await as(A, "select route_id, tier, sent, send_pts::float8 as sp, onsight_pts::float8 as op from rank_breakdown($1) where not hidden", [A]);
 const tierOf = Object.fromEntries(br.map((r) => [r.route_id, r.tier]));
 ok(tierOf.zz_r1 === "confirmed" && tierOf.zz_r2 === "gps" && tierOf.zz_r3 === "photo" && tierOf.zz_r4 === "self", `4: each climb names its backing (${JSON.stringify(tierOf)})`);
 const sumSend = Math.round(br.reduce((s, r) => s + r.sp, 0)), sumOs = Math.round(br.reduce((s, r) => s + r.op, 0));
@@ -124,7 +124,7 @@ ok(sumSend === st.points.all, `4: the breakdown's Send lines add up to the row (
 ok(sumOs === st.onsightPts.sport, `4: the breakdown's Onsight lines add up to the row (${sumOs} = ${st.onsightPts.sport})`);
 ok(br.filter((r) => r.sp > 0).length === 2, "4: only two climbs carry Send points in the breakdown");
 
-const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1)", [G]);
+const gb = await as(G, "select route_id, tier, send_pts::float8 as sp from rank_breakdown($1) where not hidden", [G]); // 0601: not the summary row
 ok(gb.length === 1 && gb[0].tier === "gps" && gb[0].sp > 0, `7: photo log first, GPS log second: the GPS log is kept and scores (${JSON.stringify(gb)})`);
 const gRow = (await as(G, "select stats from leaderboard('overall') where is_me")).at(0);
 ok(gRow && gRow.stats.all.points.all === Math.round(send("zz_r1")), `7: ...and leaderboard() gives G ${Math.round(send("zz_r1"))} Send points (${gRow && gRow.stats.all.points.all})`);
@@ -144,6 +144,53 @@ try {
 } catch (e) { closed = /not on the rankings/.test(e.message); }
 await db.exec("rollback").catch(() => {});
 ok(closed, "8: a banned climber's breakdown cannot be read by others");
+
+// 9. 0599: a climber who keeps SOME logs private, read by a viewer who is not their friend. rank_breakdown() returns
+//    only the logs the viewer may read; the sheet's private line is the board's number minus the visible lines. M logs:
+//    r1 public AND private (a mixed route); r2 public and an ICE climb private on one day (a mixed-discipline day);
+//    r4 public 400 days ago and private 10 days ago (an old open send, a recent private one); and a summit public 500
+//    days ago and private 20 days ago. All GPS-backed. 0597's sheet added up to LESS than the board on Sends 1yr, Peaks
+//    1yr and the Ice Days board for exactly these; here every board's private line is what the private logs really add.
+{
+  const M = "00000000-0000-4000-8000-00000000000e";
+  await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${M}', 'm@example.test', '{"name":"Mia Mixed"}');
+    insert into areas (id, name, path, parent_id, lat, lng, area_type) values ('zz_peak', 'Probe Peak', 'zz_state.zz_peak', 'zz_state', ${LAT}, ${LNG}, 'peak');
+    insert into routes (id, area_id, name, discipline, grade, grade_system, grade_num, lat, lng) values
+      ('zz_ice', 'zz_crag', 'Probe Ice', 'ice', 'WI3', 'wi', 3, ${LAT}, ${LNG}),
+      ('zz_sum', 'zz_peak', 'Probe Summit', 'mountaineering', 'Class 2', 'class', 2, ${LAT}, ${LNG});`);
+  const lg = (route, disc, days, vis, tick = "Redpoint") => db.query(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, gpx_track) values ($1, $2, $3, current_date - ${days}, $4, $5, $6::jsonb)`,
+    [M, route, disc, tick, vis, JSON.stringify({ ...track, startedAt: new Date(Date.now() - days * 86400000).toISOString().slice(0, 10) + "T17:00:00Z" })]);
+  await lg("zz_r1", "sport", 9, "public"); await lg("zz_r1", "sport", 7, "private");
+  await lg("zz_r2", "sport", 5, "public"); await lg("zz_ice", "ice", 5, "private");
+  await lg("zz_r4", "sport", 400, "public"); await lg("zz_r4", "sport", 10, "private");
+  await lg("zz_sum", "mountaineering", 500, "public", "Summit"); await lg("zz_sum", "mountaineering", 20, "private", "Summit");
+  const st = (await as(M, "select stats from leaderboard('overall') where is_me")).at(0).stats.all;
+  const all = await as(A, "select hidden, disc, route_key, day_key, peak_key, sent, recent, classic, climb_ft::float8 as ft, send_pts::float8 as sp, onsight_pts::float8 as op, summary from rank_breakdown($1)", [M]);
+  const bd = all.filter((x) => !x.hidden), sums = all.filter((x) => x.hidden);
+  ok(bd.length === 4 && sums.length === 1 && sums[0].summary && sums.every((x) => x.route_key == null && x.disc == null), `9: the viewer is sent M's 4 public logs and ONE summary row, no private log (${bd.length} lines, ${sums.length} summary)`);
+  const S = sums[0].summary;
+  // 0601: the summary's TOTAL is the board's own number, for every board the sheet opens on
+  const by = (k) => (k === "all" ? st : (st.by[k] || {}));
+  const boardNum = {
+    points: (k) => Number((st.points || {})[k] || 0), sendsYr: (k) => Number(((st.sends || {})[k] || {}).yr || 0),
+    days: (k) => Number(by(k).daysYr || 0), peaksYr: (k) => Number((by(k).peaks || {}).yr || 0), peaksLife: (k) => Number((by(k).peaks || {}).life || 0),
+    vert: (k) => Number(by(k).vertYr || 0), classics_b: (k) => Number(by(k).classics || 0),
+  };
+  const checks = [["points", "all"], ["points", "sport"], ["points", "ice"], ["sendsYr", "sport"], ["days", "all"], ["days", "ice"], ["peaksYr", "all"], ["peaksLife", "all"], ["vert", "all"], ["classics_b", "all"]];
+  const wrong = checks.filter(([bo, k]) => Number(S[k][bo].total) !== boardNum[bo](k)).map(([bo, k]) => `${bo}/${k}: ${S[k][bo].total} vs board ${boardNum[bo](k)}`);
+  ok(wrong.length === 0, `9: the summary's total is the board's own number on ${checks.length - wrong.length} of ${checks.length} board/type pairs${wrong.length ? " -- " + wrong.join("; ") : ""}`);
+  // ...its VIS is what the sent lines add, and total - vis is what the private logs really add
+  const best = new Map(); bd.filter((x) => x.sent && x.sp > 0).forEach((x) => { if (!best.has(x.route_key) || x.sp > best.get(x.route_key)) best.set(x.route_key, x.sp); });
+  const visPts = [...best.values()].reduce((q, v) => q + v, 0);
+  ok(Math.abs(Number(S.all.points.vis) - visPts) < 1e-6, `9: the summary's points vis equals the sent lines (${Number(S.all.points.vis).toFixed(2)} = ${visPts.toFixed(2)})`);
+  const iceG = Number((await db.query("select rank_grade('wi', 3)::float8 as g")).rows[0].g), icePts = 8 + iceG * iceG * 0.35;
+  ok(S.all.points.priv === true && Math.abs(Number(S.all.points.total) - Number(S.all.points.vis) - icePts) <= 0.5, `9: Send points' private line is total - vis = ${(S.all.points.total - S.all.points.vis).toFixed(2)}, the private ice climb's ${icePts.toFixed(2)} within the board's rounding`);
+  ok(S.sport.sendsYr.priv && S.sport.sendsYr.total - S.sport.sendsYr.vis === 1, `9: Sends 1yr: private adds 1 (recent private send of r4, open send 400 days old): ${S.sport.sendsYr.total} - ${S.sport.sendsYr.vis}`);
+  ok(S.all.peaksYr.priv && S.all.peaksYr.total - S.all.peaksYr.vis === 1, `9: Peaks 1yr: private adds 1 (recent private summit, open one 500 days old): ${S.all.peaksYr.total} - ${S.all.peaksYr.vis}`);
+  ok(S.ice.days.priv && S.ice.days.total === 1 && S.ice.days.vis === 0, `9: Ice Days: private adds 1 (a private ice climb on an open sport day): ${S.ice.days.total} - ${S.ice.days.vis}`);
+  ok(S.all.days.total - S.all.days.vis === 3, `9: Days: private adds the 3 dates only private logs hold: ${S.all.days.total} - ${S.all.days.vis}`);
+  ok(S.all.peaksLife.priv === false && S.sport.points.priv === false, "9: priv is false where private logs add nothing (lifetime Peaks: the summit is already open; Sport points: private sport logs add nothing over the open ones)");
+}
 
 console.log(`\nprobe-ranks-0568: ${passes} ok, ${failures} failed.`);
 process.exit(failures ? 1 : 0);
