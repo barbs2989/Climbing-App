@@ -15,7 +15,7 @@
 // database is unreachable. What it cannot show is that the real database accepts the payloads; the
 // signed-in reload probe (probe-logged-climb-survives-a-reload.mjs) does that against a real account.
 //
-//   node scripts/oneoff/probe-log-save-queue.mjs
+//   node scripts/oneoff/probe-log-save-queue.mjs [--shot FILE.png]   (--shot: Completed with a climb marked Waiting to send)
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
@@ -57,7 +57,7 @@ const LEGACY = { id: "aaaaaaaa-0000-4000-8000-000000000001", user_id: UID, route
 
 const table = [LEGACY];           // climb_logs
 const calls = [];                 // every write the app attempted: { m, id, body, at }
-const net_ = { slowInsertMs: 0, cutUpdates: false, cutAll: false, loseInsertOnce: false, dupSeen: 0 };
+const net_ = { slowInsertMs: 0, cutUpdates: false, cutAll: false, loseInsertOnce: false, refuseInserts: false, dupSeen: 0 };
 let seq = 1;
 const newId = () => "bbbbbbbb-0000-4000-8000-" + String(seq++).padStart(12, "0");
 
@@ -101,6 +101,8 @@ try {
       if (m === "POST") {
         calls.push({ m, body, at: Date.now() });
         if (net_.cutAll) return route.abort("internetdisconnected");
+        // the account ANSWERS, and says no (a rule of the database), which is not the same as being unreachable
+        if (net_.refuseInserts) return route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ code: "23514", details: null, hint: null, message: 'new row for relation "climb_logs" violates check constraint "probe_rule"' }) });
         if (net_.slowInsertMs) await sleep(net_.slowInsertMs);
         const row = { id: newId(), created_at: new Date().toISOString(), fa_ascent: false, developed: false, ...(Array.isArray(body) ? body[0] : body) };
         // the primary key, as the database enforces it
@@ -273,6 +275,7 @@ try {
   must(rowsOf("co_mt_belford_mt_belford_falls").length === 0, "nothing reached the account");
   const nF1 = await completedCount();
   const tF1 = await page.evaluate(() => document.body.innerText);
+  { const at = process.argv.indexOf("--shot"); if (at > 0 && process.argv[at + 1]) { await page.evaluate(() => { const el = [...document.querySelectorAll("span")].find((x) => (x.textContent || "").trim() === "Waiting to send"); if (el) el.scrollIntoView({ block: "center" }); }); await sleep(300); await page.screenshot({ path: process.argv[at + 1] }); } }
   must(nF1 === 3 && /Waiting to send/.test(tF1), `Completed lists it, marked Waiting to send (${nF1} climbs)`);
   await page.reload({ waitUntil: "domcontentloaded" });
   await sleep(7000); // past the first send attempt, which is still cut
@@ -281,17 +284,21 @@ try {
   must(nF2 === 3 && /Waiting to send/.test(tF2), `after a RELOAD with no connection it is still listed, still waiting (${nF2} climbs)`);
   must(rowsOf("co_mt_belford_mt_belford_falls").length === 0, "...and still not in the account");
   net_.cutAll = false;
+  const tOnline = Date.now();
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
   for (let i = 0; i < 40 && !rowsOf("co_mt_belford_mt_belford_falls").length; i++) await sleep(500);
   const sent = rowsOf("co_mt_belford_mt_belford_falls");
-  must(sent.length === 1 && sent[0].tick_type === "Lead", `when the connection returned it was sent by itself, once (${sent.length} row, ${sent[0] && sent[0].tick_type})`);
+  must(sent.length === 1 && sent[0].tick_type === "Lead", `when the connection returned it was sent by itself (${sent.length} row, ${sent[0] && sent[0].tick_type})`);
+  await sleep(2500);
+  const landed = calls.filter((c) => c.m === "POST" && c.at > tOnline).length, afterSend = calls.length;
+  must(landed === 1, `...in ONE insert after the connection returned (${landed})`);
   await sleep(2500);
   const nF3 = await completedCount();
   const tF3 = await page.evaluate(() => document.body.innerText);
   must(nF3 === 3 && !/Waiting to send/.test(tF3), `Completed still counts 3 and nothing says Waiting to send (${nF3})`);
   await page.reload({ waitUntil: "domcontentloaded" });
   await sleep(7000);
-  must(rowsOf("co_mt_belford_mt_belford_falls").length === 1, "a reload after that sends nothing more (the outbox is empty)");
+  must(calls.length === afterSend, `a reload after that sends NOTHING more: no insert, no update (${calls.length - afterSend} request(s))`);
 
   // ── G. the insert lands, its answer is lost ──
   console.log("\nG. the insert reaches the account but its answer never arrives");
@@ -310,6 +317,78 @@ try {
   must(rowsOf("wa_just_enough").length === before + 1, `ONE new row for this climb, not two (${before} -> ${rowsOf("wa_just_enough").length})`);
   must(await tap("Done", DLG), "pressed Done");
   await sleep(700);
+
+  // ── H. deleted while it waits ──
+  console.log("\nH. a climb deleted while it waits is never sent");
+  const confirmDelete = () => page.evaluate((q) => { const ds = [...document.querySelectorAll('[role="dialog"],[role="alertdialog"]')].filter((d) => !d.matches(q)); const d = ds[ds.length - 1]; if (!d) return "no confirmation dialog"; const b = [...d.querySelectorAll("button")].find((x) => /^Delete/.test((x.textContent || "").trim())); if (!b) return "no Delete button"; b.click(); return "ok"; }, DLG);
+  await openRoute("wa_mount_baker_coleman_deming");
+  const bakerBefore = rowsOf("wa_mount_baker_coleman_deming").length;
+  net_.cutAll = true;
+  must(await tap("Log this climb") || await tap("Logged. Log this climb again"), "opened the form");
+  await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
+  await sleep(600);
+  must(await tap("Attempt", DLG), "picked Attempt");
+  await sleep(250);
+  must(await tap("✓ Log it", DLG), "pressed Log it");
+  await waitHead(/Not in your account yet/, 20000);
+  must(await tap("Delete this log", DLG) || await tap("Delete trip report", DLG), "pressed Delete");
+  await sleep(500);
+  must((await confirmDelete()) === "ok", "confirmed the delete");
+  await sleep(800);
+  net_.cutAll = false;
+  const tH = Date.now();
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await sleep(7000);
+  must(calls.filter((c) => c.m === "POST" && c.at > tH).length === 0, "with the connection back, no insert goes out for it");
+  must(rowsOf("wa_mount_baker_coleman_deming").length === bakerBefore, "the account never receives it");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await sleep(7000);
+  must(calls.filter((c) => c.m === "POST" && c.at > tH).length === 0, "...not after a reload either (it is off the device)");
+  const tH2 = await (async () => { await completedCount(); return page.evaluate(() => document.body.innerText); })();
+  must(!/Waiting to send/.test(tH2), "nothing in Completed is waiting");
+
+  // ── I. the insert landed, its answer was lost, and the climber deletes it ──
+  console.log("\nI. deleted after an insert whose answer was lost");
+  await openRoute("wa_mount_baker_coleman_deming");
+  net_.loseInsertOnce = true;
+  must(await tap("Log this climb") || await tap("Logged. Log this climb again"), "opened the form");
+  await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
+  await sleep(600);
+  must(await tap("Attempt", DLG), "picked Attempt");
+  await sleep(250);
+  must(await tap("✓ Log it", DLG), "pressed Log it");
+  await waitHead(/Not in your account yet/, 20000);
+  must(rowsOf("wa_mount_baker_coleman_deming").length === bakerBefore + 1, "the row IS in the account (the answer was lost, not the request)");
+  must(await tap("Delete this log", DLG) || await tap("Delete trip report", DLG), "pressed Delete before any retry");
+  await sleep(500);
+  must((await confirmDelete()) === "ok", "confirmed the delete");
+  await sleep(4000);
+  must(rowsOf("wa_mount_baker_coleman_deming").length === bakerBefore, `the row it never heard about is deleted too (${bakerBefore + 1} -> ${rowsOf("wa_mount_baker_coleman_deming").length})`);
+
+  // ── J. the account refuses the climb ──
+  console.log("\nJ. the account refuses a climb: it is not called waiting, and is not sent for ever");
+  await openRoute("co_mt_belford_mt_belford_falls");
+  net_.refuseInserts = true;
+  must(await tap("Log this climb") || await tap("Logged. Log this climb again"), "opened the form");
+  await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
+  await sleep(600);
+  must(await tap("Lead", DLG), "picked Lead");
+  await sleep(250);
+  must(await tap("✓ Log it", DLG), "pressed Log it");
+  await sleep(3000);
+  const hJ = await head();
+  must(!/Kept on this device/.test(hJ) && /Not saved yet/.test(hJ), `the form does not claim the device will send it later ("${hJ.split("\n")[2] || ""}")`);
+  must(await tap("Done", DLG), "pressed Done");
+  await sleep(1200);
+  const toastJ = await page.evaluate(() => [...document.querySelectorAll('[role="status"],[role="alert"]')].map((x) => (x.textContent || "").trim()).filter((t) => /could not be saved/i.test(t)).join(" | "));
+  must(/could not be saved/.test(toastJ) && /probe_rule/.test(toastJ), `closing says it could not be saved, and why ("${toastJ.slice(0, 110)}")`);
+  const tJ = Date.now();
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await sleep(6000);
+  must(calls.filter((c) => c.m === "POST" && c.at > tJ).length === 0, "it is not sent again in the background (a refusal is not retried)");
+  const textJ = await (async () => { await completedCount(); return page.evaluate(() => document.body.innerText); })();
+  must(!/Waiting to send/.test(textJ), "Completed does not mark it Waiting to send");
+  net_.refuseInserts = false;
 
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
   console.log(`\n  writes seen: ${writes("POST").length} insert(s), ${writes("PATCH").length} update(s), ${writes("DELETE").length} delete(s)`);
