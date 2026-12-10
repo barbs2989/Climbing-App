@@ -59,12 +59,14 @@ export interface LogClimbSheetProps {
   logDbIdOf: (id: string | number) => string | number | null | undefined;
   /** Marks a log made in this visit as deleted, so no save still on its way writes it back, and resolves with its account row id once any such save has finished (null: it never reached the account). */
   logDeleted: (id: string | number) => Promise<string | number | null | undefined>;
+  /** After a save of this log failed: did the device keep it to send later (the log outbox)? */
+  logKeptOf: (id: string | number) => boolean | undefined;
   /** The form's "this climb's page is still missing…" row: opens the climb with its contribute form. */
   onSuggestFix: (route: LogClimbSheetRoute) => void;
   /** The form's "Climb with them again" row. */
   onClimbAgain: (people: LogClimbSheetPerson[], route: LogClimbSheetRoute, date: string) => void;
 }
-export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withdrawSunReport,addWaypointEdit,condReports,connections,crews,logCrewMates,logEditData,logModal,logModalFocus,logs,routeById,setBadgeAt,setCondReports,givenVouches,givenVouchesUnavailable,setGivenVouches,setLogEditData,setLogModal,setLogModalFocus,setLogs,setNotifs,showToast,syncLogToDb,tripReportsDefault,uid,logDbIdOf,logDeleted,onSuggestFix,onClimbAgain}: LogClimbSheetProps){
+export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withdrawSunReport,addWaypointEdit,condReports,connections,crews,logCrewMates,logEditData,logModal,logModalFocus,logs,routeById,setBadgeAt,setCondReports,givenVouches,givenVouchesUnavailable,setGivenVouches,setLogEditData,setLogModal,setLogModalFocus,setLogs,setNotifs,showToast,syncLogToDb,tripReportsDefault,uid,logDbIdOf,logDeleted,logKeptOf,onSuggestFix,onClimbAgain}: LogClimbSheetProps){
 
   /* ONE-TAP VOUCHES FROM THE LOG FORM, one path for a new log and an edit (owner 2026-12-09, fourth review).
      Who to vouch for is decided ONCE, here, against the vouches that are LIVE now (givenVouches), not inside a state
@@ -113,10 +115,10 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
   };
   /* stay: the form is still open (the tick just saved, a section was left, a pause in typing). The screen itself says
      Logged and Saved, so nothing is toasted over it (owner, 2026-12-09); a save that FAILS still says so (syncLogToDb). */
-  const onSave=function(e: LogClimbSheetSaved, opts?: { stay?: boolean; onResult?: (ok: boolean) => void }){
+  const onSave=function(e: LogClimbSheetSaved, opts?: { stay?: boolean; onResult?: (ok: boolean, kept?: boolean) => void }){
     const stay=!!(opts&&opts.stay);
     /* The form is told whether the write LANDED: it said Saved the moment it handed the log over, and a save that failed stayed "Saved" and was never sent again (review, 2026-12-09). */
-    const told=opts&&opts.onResult;const sync=function(entry: LogClimbSheetEntry, cond: boolean, dbId: string | number | null | undefined){const p=syncLogToDb(entry,cond,dbId,{quiet:stay});/* a signed-in save resolves to the row id, or null when it did not land */if(told)p.then(function(rowId){told(!!rowId);});return p;};
+    const told=opts&&opts.onResult;const sync=function(entry: LogClimbSheetEntry, cond: boolean, dbId: string | number | null | undefined){const p=syncLogToDb(entry,cond,dbId,{quiet:stay});/* a signed-in save resolves to the row id, or null when it did not land */if(told)p.then(function(rowId){told(!!rowId,!!rowId||(entry.id!=null&&!!logKeptOf(entry.id)));});return p;};
     /* A badge this save earns is celebrated: BadgeWatcher counts what appears just after this stamp, then lets go. */
     const _bAt=Date.now();setBadgeAt(_bAt);setTimeout(function(){setBadgeAt(function(a){return a===_bAt?0:a;});},7000);
     const routeName=(routeById(e.routeId)||{}).name||"a climb";
