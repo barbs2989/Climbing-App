@@ -66,7 +66,7 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
   /* NO SHARED CLIMB YET, and no vouch to edit: the rule, and the next step. */
   if(!initial&&ready&&!list.length)return shell(<>
     <div style={{fontSize:15,fontWeight:700,color:C.text,lineHeight:1.4,marginBottom:8}}>{"You can vouch for "+fn+" once you’ve climbed together."}</div>
-    <div style={{fontSize:13,color:C.textSub,lineHeight:1.55,marginBottom:16}}>{"A vouch rests on a climb you two share: one you logged with "+fn+" as a partner, or a crew trip you were both on. Anyone reading it sees which climb."}</div>
+    <div style={{fontSize:13,color:C.textSub,lineHeight:1.55,marginBottom:16}}>{"A vouch rests on a climb you two share: one you logged with "+fn+" as a partner, or a crew trip you were both on. Signed-in climbers reading it see which climb, and the month. Tag "+fn+"’s ClimbMatch account under Climbed with: a typed name doesn’t count."}</div>
     {logBtn}
     <button onClick={onClose} style={{...BTN_SECONDARY(C),width:"100%",marginTop:8,boxSizing:"border-box"}}>Not now</button>
   </>);

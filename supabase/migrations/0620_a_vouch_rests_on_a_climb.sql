@@ -213,7 +213,11 @@ begin
   if tg_op = 'INSERT' then
     new.created_at := now(); new.updated_at := null; new.hidden_at := null; new.moderation := 'visible';
     new.trip_route_id := null; new.trip_area_id := null;
+    -- The id is the database's to give, never the client's: reports and appeals point at a vouch by its id, and a
+    -- voucher who could choose one could post under the id of a withdrawn vouch of another pair.
+    new.id := gen_random_uuid();
     -- ...except what the last vouch between these two carried when it was withdrawn (vouch_marks).
+
     select m.vouch_id, m.hidden_at, m.moderation into mark from public.vouch_marks m where m.from_id = new.from_id and m.to_id = new.to_id;
     if found then
       new.id := mark.vouch_id; new.hidden_at := mark.hidden_at; new.moderation := mark.moderation;
@@ -420,7 +424,7 @@ as $$
    order by v.created_at desc
    limit 500;
 $$;
-comment on function public.vouches_given() is 'The caller''s own vouches, each with the climb it rests on, or needs_climb when that climb is gone (0620).';
+comment on function public.vouches_given() is 'The caller''s own vouches, each with the climb it rests on, or needs_climb when that climb no longer counts; held and removed say what the team did. Never whether its receiver hid it (0620).';
 revoke all on function public.vouches_given() from public, anon;
 grant execute on function public.vouches_given() to authenticated;
 
@@ -618,7 +622,9 @@ begin
       into v_author, v_text, v_media
       from profiles pr where pr.id::text = p_id and not profile_owner_blocked_me(pr.id);
   elsif p_kind = 'vouch' then
-    -- Reportable by the climber it is about, and by anyone it is shown to.
+    -- Reportable by the climber it is about, and by anyone it is shown to. Its own voucher always finds it, so that the
+    -- answer they get is "you cannot report your own content" whether or not it was hidden: "not available" for a
+    -- vouch their own list calls fine would tell them it was.
     select v.from_id,
            concat_ws(E'\n',
              coalesce(public.try_jsonb(v.reason) ->> 'text', case when public.try_jsonb(v.reason) is null then v.reason end),
@@ -629,7 +635,7 @@ begin
            null
       into v_author, v_text, v_media
       from vouches v
-     where v.id::text = p_id and (v.to_id = uid or private.vouch_shown(v));
+     where v.id::text = p_id and (v.to_id = uid or v.from_id = uid or private.vouch_shown(v));
   else
     raise exception 'unknown kind of content: %', p_kind;
   end if;

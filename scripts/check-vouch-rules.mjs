@@ -162,6 +162,10 @@ let V;   // A's vouch for B
   if (good.error || !good.rows.length) dead(`A could not vouch for B off the climb they logged together: ${good.error}`);
   V = good.rows[0].id;
   ok("A vouches for B off the climb A logged with B");
+  const chosen = "30000000-0000-4000-8000-000000000009";
+  const pickId = await as("authenticated", C, `insert into vouches (id, from_id, to_id, reason, trip_crew, trip_date) values ($1, $2, $3, $4, $5, $6) returning id`, [chosen, C, B, SAYS, CREW, TRIP]);
+  check(!pickId.error && pickId.rows[0].id !== chosen, "a voucher cannot choose a vouch's id: reports and appeals point at it by id", `a client-chosen id was kept: ${pickId.error || pickId.rows[0].id}`);
+  await db.exec(`delete from vouches where from_id = '${C}' and to_id = '${B}'; delete from vouch_marks where from_id = '${C}' and to_id = '${B}';`);
   const twice = await give(A, B, { log_id: L3 });
   check(twice.error, "one vouch per pair: a second is refused", "A vouched for B twice");
   const tap = await give(B, C, { trip_crew: CREW, trip_date: TRIP }, '{"ratings":{},"skills":[],"text":"","wouldClimbAgain":true}');
@@ -261,6 +265,12 @@ let V;   // A's vouch for B
   // ...and not told by the receiver's PROFILE either: there the voucher still finds their own vouch, unmarked, and counted.
   const asVoucher = (await about(A, B) || []).find((r) => r.id === V), vCount = await count(A, B);
   check(asVoucher && asVoucher.hidden === false && vCount === 1, "on the receiver's profile the voucher still finds their own hidden vouch, unmarked and counted, so nothing there tells them", `the voucher reads ${JSON.stringify(asVoucher && asVoucher.hidden)} on the receiver's profile, count ${vCount}`);
+  // ...nor by report_content: the voucher's own vouch answers "your own content" hidden or not, never "not available".
+  const ownHidden = await as("authenticated", A, `select report_content('vouch', $1, 'Something else') as id`, [V]);
+  const thirdHidden = await as("authenticated", E, `select report_content('vouch', $1, 'Something else') as id`, [V]);
+  check(ownHidden.error && /your own/.test(ownHidden.error) && thirdHidden.error && /not available/.test(thirdHidden.error),
+    "reporting does not tell the voucher either: their hidden vouch is still \"your own content\", while a third party cannot reach it",
+    `report of a hidden vouch: voucher "${ownHidden.error || "FILED"}", third party "${thirdHidden.error || "FILED"}"`);
   await as("authenticated", B, `select set_vouch_hidden($1, false) as r`, [V]);
   check((await shown(V, B)).count === 1, "shown again, it counts again", "un-hiding did not bring the vouch back");
   // WITHDRAW AND RE-POST must not undo a hide: the new row would otherwise arrive un-hidden, with a new id.
@@ -269,6 +279,8 @@ let V;   // A's vouch for B
   const again = await give(A, B, { log_id: L3 });
   if (gone.error || again.error || !again.rows.length) dead(`A could not withdraw and re-post: ${gone.error || again.error}`);
   check(again.rows[0].id === V, "a withdrawn vouch posted again is the same vouch: it keeps its id, so reports against it still point at it", `the re-posted vouch has a new id (${again.rows[0].id} was ${V})`);
+  const stamp = (await db.query(`select (now() - created_at) < interval '1 minute' as fresh, updated_at from vouches where id = $1`, [V])).rows[0];
+  check(stamp && stamp.fresh === true && stamp.updated_at === null, "and it is dated when it was posted again, not edited", `the re-posted vouch is stamped ${JSON.stringify(stamp)}`);
   V = again.rows[0].id;
   const s3 = await shown(V, B);
   const mine2 = (await about(B, B) || []).find((r) => r.id === V);
@@ -343,16 +355,21 @@ let V;   // A's vouch for B
   // own window and reveal rules are check:trip-reports' subject, not this guard's.
   const cn = () => count(E, C);
   const rep = (reporter, aboutId, outcome, days = 0) => db.exec(`insert into crew_trip_reports (crew_id, trip_crew, reporter_id, about_id, trip_date, outcome, updated_at) values ('${CREW}', '${CREW}', '${reporter}', ${aboutId ? `'${aboutId}'` : "null"}, '${TRIP}', '${outcome}', now() - interval '${days} days')`);
+  // Each branch of "called off" on its own, so neither can be deleted unnoticed. B vouched for C; A and D are neither.
   const before = await cn();
-  await rep(A, null, "called_off");                    // A is neither the voucher (B) nor the receiver (C)
-  const third = await cn();
-  await rep(C, null, "called_off");                    // the receiver says so too
-  const off = await cn();
+  await rep(A, null, "called_off");
+  const third = await cn();                             // one other crewmate alone
+  await rep(D, null, "called_off");
+  const twoOthers = await cn();                         // two crewmates, neither of the two
+  await db.exec(`delete from crew_trip_reports`);
+  await rep(C, null, "called_off");
+  const oneOfThem = await cn();                         // the receiver alone
   await rep(B, C, "on_time");
-  const went = await cn();
+  const went = await cn();                              // ...but a report puts one of them on it
   await db.exec(`delete from crew_trip_reports`);
   check(before === 1 && third === 1, "one other crewmate calling the trip off does not silence the two who went", `trip vouch count: before ${before}, after a third member's called-off ${third}`);
-  check(off === 0 && went === 1, "a trip one of the two (or two crewmates) called off backs no vouch, unless a report puts one of them on it", `trip vouch count: called off ${off}, with an on-time report ${went}`);
+  check(twoOthers === 0, "two crewmates calling it off does", `trip vouch count after two others called it off: ${twoOthers}`);
+  check(oneOfThem === 0 && went === 1, "so does one of the two themselves, unless a report puts one of them on the trip", `trip vouch count: receiver called it off ${oneOfThem}, with an on-time report ${went}`);
   await rep(A, C, "no_show", 0);
   const fresh = await cn();
   await db.exec(`update crew_trip_reports set updated_at = now() - interval '8 days'`);

@@ -135,7 +135,8 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
     again* and posts exactly that, resting on that log once it has saved.
   - **When its climb goes away** (log deleted, partner untagged or denied, log taken down) the vouch stops showing
     and counting until its voucher picks another: their *Vouches you've given* page marks it *Not showing* and a
-    notification says so (`_vouchFixNotifs`).
+    notification says so (`_vouchFixNotifs`). App's `givenVouches` follows `vouches_given` on every refetch (each
+    vouch write and each log write triggers one), not one load per sign-in, so that state is current.
   - **The receiver** can *Hide from my profile* (off the profile and every count, the voucher is not told; listed
     under *Hidden by you* with *Show on my profile*) and *Report* (kind `vouch`); other readers can Report. The
     voucher still finds their own hidden vouch on that profile, unmarked, so nothing there tells them.
