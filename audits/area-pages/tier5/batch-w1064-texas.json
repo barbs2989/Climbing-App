@@ -1,0 +1,29 @@
+{
+ "tx_choss_cave": {
+  "_expect": {"name": "Choss Cave", "region": "Texas"},
+  "blurb": "Choss Cave is a limestone bouldering spot near Austin. It has five problems graded from V4 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113246424", "https://www.mountainproject.com/area/105905087"]}
+ },
+ "tx_check_your_head_wall": {
+  "_expect": {"name": "Check Your Head Wall", "region": "Texas"},
+  "blurb": "Check Your Head Wall is a limestone crag near Briarcliff. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111019425", "https://www.mountainproject.com/area/105837312"]}
+ },
+ "tx_dead_cats_annex": {
+  "_expect": {"name": "Dead Cats Annex", "region": "Texas"},
+  "blurb": "Dead Cats Annex is a limestone crag near Briarcliff. It has five roped routes graded from 5.9 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109163958", "https://www.mountainproject.com/area/105837312"]}
+ },
+ "tx_taint_wall": {
+  "_expect": {"name": "Taint Wall", "region": "Texas"},
+  "blurb": "Taint Wall is a limestone crag near Briarcliff. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120679188", "https://www.mountainproject.com/area/105837312"]}
+ },
+ "_skipped": {
+  "tx_summit_boulders": "Franklin Mountains state park (North Mountain, El Paso)",
+  "tx_perverted_sanctuary": "Franklin Mountains state park (North Mountain, El Paso)",
+  "tx_world_s_greatest_boulder": "page list mixes V-grade boulder problems with 5.x roped routes; a count would mislead",
+  "tx_hole_in_the_roof_dws": "Lake Belton private land; deep-water solo wall"
+ },
+ "_conflicts": {}
+}
