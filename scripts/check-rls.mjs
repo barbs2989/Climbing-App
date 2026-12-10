@@ -388,6 +388,9 @@ const PUBLIC_DEFINER = {
   // was a single climber's private log date on a one-climber route.
   route_stats: "route counts (climbs, senders, views, stars by month) — aggregates only; last_climbed public-only",
   area_logged_months: "12 monthly log counts under an area — aggregates only",
+  // 0662: a warning PUBLISHES AT ONCE (owner, 2026-12-09), so a guest reads it too. The restrictive policy keeps the
+  // rows themselves from the client; this returns kind, text, dates and the area's name, never the contributor.
+  area_warnings_at: "active climber-raised access/hazard warnings on an area and its ancestors: kind, text, dates, area name — never who raised it (0662)",
   // recent_tags pools cond_tags from private logs too, unattributed and undated across the whole
   // subtree — kept deliberately: conditions are a safety signal and public-only would gut them.
   area_latest_reports: "returns ids of PUBLIC trip reports only (rows then read under RLS) + unattributed cond tags",

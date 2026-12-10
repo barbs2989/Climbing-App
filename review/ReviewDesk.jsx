@@ -36,7 +36,7 @@ import {
 import { GpsSubmissionQueue } from "../lib/GpsSubmissionQueue";
 import { editRemoves } from "../lib/editRemoves.js";
 import { AccessibilityReportQueue } from "../lib/AccessibilityReports";
-import { RouteProposalQueue, AreaProposalQueue, AreaPlacementQueue } from "../lib/RouteProposals";
+import { RouteProposalQueue, AreaProposalQueue, AreaPlacementQueue, AreaWarningQueue } from "../lib/RouteProposals";
 import { AppFeedbackQueue } from "../lib/AppFeedback";
 import { C, DLOCALE, sameEditValue } from "../ClimbMatchCore";
 import { AREA_EDIT_FIELDS } from "../lib/areaFields";
@@ -136,7 +136,7 @@ export default function ReviewDesk() {
   const page = (body) => <div style={{ maxWidth: 1400, margin: "0 auto", padding: "16px 16px 60px" }}><style>{CSS}</style>
     <header style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
       <h1 style={{ fontSize: 20, margin: 0 }}>Review desk</h1>
-      <span style={{ fontSize: 12.5, color: C.textMuted }}>Climber flags, suggested edits and wall orders, proposed climbs and areas, wrong place claims, submitted trails and GPS tracks, accessibility reports, and feedback. Edits, flags and proposals are researched by AI every hour: what two independent sources settle it decides for you (each decision is on History, where you can take it back); the rest is marked Needs you. Everything else waits for you.</span>
+      <span style={{ fontSize: 12.5, color: C.textMuted }}>Climber flags, suggested edits and wall orders, proposed climbs and areas, wrong place claims, area warnings, submitted trails and GPS tracks, accessibility reports, and feedback. Edits, flags and proposals are researched by AI every hour: what two independent sources settle it decides for you (each decision is on History, where you can take it back); the rest is marked Needs you. Everything else waits for you.</span>
       <a href={safeHref(BASE)} style={{ marginLeft: "auto", color: C.blue, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Open ClimbMatch →</a>
     </header>{body}</div>;
   if (!supabase) return page(<p>This build has no database connection.</p>);
@@ -163,8 +163,9 @@ export default function ReviewDesk() {
 // review section on menu only for me as the owner of the app? If so, remove since we created the admin page").
 // review.html#placements and review.html#feedback open them; Feedback counts open notes, as the Menu tile did.
 // HELD BASE PINS (0547, review.html#basepins): base-of-the-climb check-in spots too far from the route's pin to move it alone.
+// AREA WARNINGS (0662, review.html#warnings): climbers' access and hazard warnings, LIVE at once; Keep or Take down. Admin only (resolve_area_warning).
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
-const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["trails", "Trails & GPS tracks"], ["basepins", "Held base pins"], ["access", "Accessibility reports"],
+const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Held base pins"], ["access", "Accessibility reports"],
   ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : "edits"; };
 function Desk({ admin }) {
@@ -193,6 +194,9 @@ function Desk({ admin }) {
     </div> : sec === "placements" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers who say an area is filed in the wrong place. Nothing on the page changes until you move it: then mark the claim moved, or not wrong.</p>
       <AreaPlacementQueue />
+    </div> : sec === "warnings" ? <div style={{ maxWidth: 640 }}>
+      <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Time-limited access and hazard warnings climbers raised on an area (0662). Each one is already showing on the area, every area under it and every climb there, marked as reported by a climber, until its end date. Keep it, or take it down: either way the climber is told.</p>
+      <AreaWarningQueue />
     </div> : sec === "feedback" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
