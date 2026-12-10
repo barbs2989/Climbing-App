@@ -1,0 +1,26 @@
+{
+ "ut_brighton_boulders": {
+  "_expect": { "name": "Brighton Boulders", "region": "Utah" },
+  "blurb": "Brighton Boulders is an alpine bouldering area at the top of Big Cottonwood Canyon in the Central Wasatch, around the Brighton ski resort at roughly 8,750 feet. The boulders are high-elevation granite, and every climb is a boulder problem. Grades run across a very wide spread, from easy problems up to V10 and beyond. Millie Boulder holds the most climbs, followed by Tahoe Simulator, Martha's Vineyard and the Genesis Boulders, with a dozen or so smaller boulder groups scattered through the area.",
+  "review": { "sources": ["https://www.mountainproject.com/area/113695625/brighton-boulders", "https://www.mountainproject.com/area/116688314/brighton-area"] }
+ },
+ "ut_hell_area": {
+  "_expect": { "name": "Hell Area", "region": "Utah" },
+  "blurb": "Hell Area sits in American Fork Canyon in Utah's Wasatch Range, at around 5,900 feet. The rock is limestone, and the canyon is known for steep walls full of pockets. Nearly all the climbing here is sport, and it is hard: the routes are steep and bouldery, and they call for technical skill and finger strength. Grades begin in the 5.9 to 5.11 range but concentrate heavily in the 5.12 and 5.13 bands, with some 5.14. The area has three crags, El Diablo Wall, Hell Wall and Hell Cave, the last a large, smoke-stained cave.",
+  "review": { "sources": ["https://mountainproject.com/area/110877775/hell-area", "https://www.ksl.com/article/50403396/rock-climbing-in-utah-valley-what-you-need-to-know"] }
+ },
+ "ut_party_pit_area": {
+  "_expect": { "name": "Party Pit Area", "region": "Utah" },
+  "blurb": "Party Pit Area is a boulder field within White Pine South, part of the White Pine boulders high in Little Cottonwood Canyon. The stone is granite, and the White Pine boulders as a whole sit at a relatively high altitude and run a bit cooler than lower in the canyon. Bouldering at White Pine South is described as excellent during the warmer months. All the climbing here is bouldering, with a broad spread from V0 into the V10s. Several of the boulders are roofs, such as Euro Roof Boulder and the Black Roof Boulders, and Nest Egg is another of the larger blocks.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105847380/white-pine-south", "https://www.mountainproject.com/area/105835116/white-pine-boulders"] }
+ },
+ "ut_take_out_beach": {
+  "_expect": { "name": "Take-Out Beach", "region": "Utah" },
+  "blurb": "Take-Out Beach is a sport crag area on River Road, along the Colorado River near Moab in Grand County, Utah. Sport routes make up nearly all of it, with a handful of trad lines. The crags sit in a line along one cliff band: The Stage holds the most climbs, then The Theater, The Cinema and the smaller Peanut Gallery. The Theater has lots of tall sport routes. Grades start in the 5.6 range and run to 5.12, with the largest group at 5.10. Sun exposure at The Theater is extreme, and summer temperatures there can pass 100 degrees.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112542402/take-out-beach", "https://www.mountainproject.com/area/112542422/the-theater", "https://www.mountainproject.com/area/105716790/river-road"] }
+ },
+ "_skipped": {
+  "tx_boulder_gardens_the": "Its parent is Palo Duro Canyon State Park, tagged prohibited for climbing, and the pages conflict on whether bouldering there is allowed.",
+  "tx_west_mountain": "The only fetched pages describe Hueco Tanks as a whole (season, rock); none gives facts about West Mountain itself."
+ }
+}
