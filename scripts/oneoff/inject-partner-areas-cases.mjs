@@ -57,7 +57,7 @@ const CASES = [
   {
     name: "9b. App matches the viewer on objectives they have already climbed (0616)",
     file: APP, expect: "ME.matchObjectiveIds",
-    edit: (s) => s.replace("const liveWishlist=wishlist.filter(function(id){return !doneObjIds.includes(id);});", "const liveWishlist=wishlist;"),
+    edit: (s) => s.replace("const liveWishlist=wishlist.filter(function(id){return !doneObjIds.includes(id)&&", "const liveWishlist=wishlist.filter(function(id){return true||"),
   },
   {
     name: "10. the raw per-user objectives read comes back",
