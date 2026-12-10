@@ -146,6 +146,10 @@ ok(!(await withdraw(old)).e && (await col("rock")) === "gneiss", "an approval fr
 console.log("\n4. the grade reaches alpine and mountaineering");
 async function gradeOn(disc, sys, g0, g1v) {
   await db.exec("set session_replication_role = replica");
+  // Each case starts from a route with NO grade approvals standing: the column takes the latest approved
+  // grade its scale accepts, so an approval left over from the case before would be written instead.
+  await q("delete from public.contributions where route_id = $1 and field = 'grade'", [R.id]);
+  await q("delete from public.route_field_confidence where route_id = $1 and field = 'grade'", [R.id]);
   await q("update public.routes set discipline = $2, grade = $3, grade_system = $4, grade_num = null where id = $1", [R.id, disc, g0, sys]);
   await db.exec("set session_replication_role = origin");
   const x = await approved("grade", g1v);

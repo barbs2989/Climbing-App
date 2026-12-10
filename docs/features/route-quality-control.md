@@ -44,12 +44,26 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     guard): a rename or a re-filing changes the row itself, and discipline was locked on purpose (0406).
   - **Only the owner approves one.** `guard_contribution_status` refuses the approval (42501) from a reviewer and
     from the autopilot's account, as it does a removal. Either may turn one down.
-    The lock is **re-asked at approval** (`route_field_level` then), so an edit sent while the field was open and
-    locked since is the owner's too, marked or not. And the **autopilot's own account is held to the lock** when it
-    files an edit (it is an admin, and it files one to fix a flag): its edit to a locked field is refused or marked,
-    so a flag on a locked detail is left for the owner instead of being fixed by the AI. Both came out of an
-    independent review on 2026-12-09, which renamed a locked route through the bot before the fix.
-    **Known gap:** taking back or replacing an edit removes its row, and the 20-a-day cap counts rows that remain,
+  - **"The owner" means an admin who is not the autopilot's account**, and the rule is held where the change
+    happens, not door by door (three independent reviews on 2026-12-09 each found another door; the autopilot's
+    account is an ADMIN, and it renamed a locked route twice before this held):
+    - *Approving.* `approve_field_contribution` (re-created in 0622) asks the lock once per call: a field that is
+      locked now, or any marked row in the call, is the owner's. So an edit sent while the field was open and
+      locked since is the owner's too. The row passed as `p_id` is stamped last, so the value the reviewer picked
+      is the one every reader takes.
+    - *Filing.* The autopilot's account is held to the climber's rule when it files an edit (it files one to fix
+      a flag): refused on name, discipline and rock style, marked on any other locked field. **A flag on a locked
+      detail is therefore left for the owner**, where the AI used to fix it when two sources agreed.
+    - *Moving a lock.* `set_route_field_confidence` refuses the autopilot's account.
+    - *Taking back.* A take-back puts the old value back, so it answers to the lock: what the owner approved,
+      and any edit to a field locked now by something other than that approval's own lock (a hand lock, the
+      research ledger, the computed rule), only the owner takes back.
+    - *Deleting.* The DELETE policy on `contributions` reads `is_owner()` where it read `is_admin()`.
+    - *Pins and track.* A trigger refuses the autopilot's account a change to `routes.waypoints` or `routes.gpx`
+      (two admin functions write them directly).
+    - *When it was sent.* `created_at` is the database's for a climber's row; the replace rule and the daily cap
+      read it.
+  - **Known gap:** taking back or replacing an edit removes its row, and the 20-a-day cap counts rows that remain,
     so a climber can re-send one field more than 20 times in a day; only one row ever waits.
   - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now
     defaults to unset: an ordinary edit still strikes, a marked one does not. On the desk the tick is inverted for
@@ -67,8 +81,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     and its sources kept as history), or marks a locked row `disputed` when the field is overlay-only. Taking the
     approval back restores the row and the column. The mechanics are in
     [research-ledger.md](../codebase/research-ledger.md); `scripts/oneoff/verify-0624-ledger-overturn-pglite.mjs`
-    (37 checks). 0622, 0623 and 0624 go live together.
-  - `scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs` (30 checks); the autopilot's `--selftest` (35).
+    (46 checks). 0622, 0623 and 0624 go live together.
+  - `scripts/oneoff/verify-0622-locked-field-challenge-pglite.mjs` (53 checks); the autopilot's `--selftest` (35).
 - **A removal always waits for the owner (0351, owner note 2026-10-22: "people shouldn't be able to
   delete waypoints when editing").** An edit *removes something* when the page holds a value and the
   edit is empty, or both are lists and the edit has fewer rows, or fewer rows with a map pin

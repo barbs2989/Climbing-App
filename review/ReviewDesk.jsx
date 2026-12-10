@@ -491,7 +491,7 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
     if (!c || !c.id) throw new Error("The edit was not saved.");
     try { await approveFieldContribution(c.id, null, []); }
     catch (e) {
-      if (e && e.code === "42501") throw new Error("This detail is locked, so only the owner can approve the change. Your value is saved as a correction waiting for them; the flag stays open.");
+      if (e && e.code === "42501" && /locked/.test(String(e.message || ""))) throw new Error("This detail is locked, so only the owner can approve the change. Your value is saved as a correction waiting for them; the flag stays open.");
       throw e;
     }
     await resolveRouteFlag(r.ids[0], "fixed", note || "Thanks — corrected.");

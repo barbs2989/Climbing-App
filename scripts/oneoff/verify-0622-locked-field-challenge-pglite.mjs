@@ -203,5 +203,44 @@ const two = await as("climber", () => q("insert into public.contributions (kind,
 const left = (await q("select count(*)::int n from public.contributions where route_id = $1 and field = 'anchor' and status = 'pending' and contributor = $2", [R.id, U.climber])).rows[0].n;
 ok(!two.e && left === 1, "leaves exactly one waiting, not none", errOf(two) || ("left " + left));
 
+console.log("\n11. a take-back changes the field, so it answers to a lock set AFTER the approval");
+for (const [who, field, value] of [["bot", "rockQuality", "Solid, well travelled."], ["rev", "wet", "Seeps for a day after rain."]]) {
+  const o = await edit("other", field, value);
+  const oa = o.r ? await as(who, () => q("select public.approve_field_contribution($1)", [o.r])) : o;
+  ok(!!o.r && !oa.e, who + " approves an ordinary edit to an open field (" + field + ")", errOf(o) || errOf(oa));
+  // the owner locks it by hand, as the Locks tab does
+  const lk = await as("owner", () => q("select public.set_route_field_confidence($1, $2, 'high', 'Checked against the guidebook')", [R.id, field]));
+  const tb = await as(who, () => q("select public.withdraw_approval($1, 'On reflection the earlier text was better')", [o.r]));
+  ok(!lk.e && /locked now/.test(errOf(tb)) && (await row(o.r)).status === "approved", who + " cannot take it back once the owner has locked the field", errOf(lk) || errOf(tb) || "taken back");
+  const tbo = await as("owner", () => q("select public.withdraw_approval($1, 'On reflection the earlier text was better')", [o.r]));
+  ok(!tbo.e && (await row(o.r)).status === "rejected", "the owner can", errOf(tbo));
+}
+const lo = await edit("other", "fixedGear", "Two pitons on the first pitch.");
+await as("bot", () => q("select public.approve_field_contribution($1)", [lo.r]));
+await q("insert into public.route_field_evidence (route_id, field, value, method, level, evidence) values ($1, (select column_name from public.contribution_fields where form_key = 'fixedGear'), '\"Two pitons on the first pitch.\"'::jsonb, 'agree-2', 'locked', '[{\"url\":\"https://example.org/a\",\"fact\":\"x\"},{\"url\":\"https://example.net/b\",\"fact\":\"x\"}]'::jsonb)", [R.id]);
+const tbl = await as("bot", () => q("select public.withdraw_approval($1, 'Two sources now say otherwise, it seems')", [lo.r]));
+ok(/locked now/.test(errOf(tbl)) && (await row(lo.r)).status === "approved", "nor once a research batch has locked it in the ledger", errOf(tbl) || "taken back");
+
+console.log("\n12. the autopilot's account deletes nothing with its own sign-in");
+const victim = await edit("climber", "ropeNote", "A 70 m rope reaches the ground from the anchor.");
+const delP = await as("bot", () => q("delete from public.contributions where id = $1 returning id", [victim.r]));
+ok(!!victim.r && (delP.e || delP.r.rows.length === 0) && (await row(victim.r)) !== null, "not a climber's waiting edit", errOf(victim));
+const delA = await as("bot", () => q("delete from public.contributions where id = $1 returning id", [ch]));
+ok((delA.e || delA.r.rows.length === 0) && (await row(ch)).status === "approved", "not the owner's approved correction");
+const delO = await as("owner", () => q("delete from public.contributions where id = $1 returning id", [victim.r]));
+ok(!delO.e && delO.r.rows.length === 1, "the owner still can", errOf(delO));
+await db.exec("begin");
+let pinErr = "";
+try { await q("select set_config('request.jwt.claim.sub', $1, true)", [U.bot]); await q("update public.routes set waypoints = '[]'::jsonb where id = $1", [R.id]); } catch (e) { pinErr = e.message; }
+await db.exec("rollback");
+ok(/does not change a route/.test(pinErr), "nor a route's pins, through any admin function", pinErr || "updated");
+
+console.log("\n13. when an edit was sent is the database's to say");
+const past = await as("climber", () => q("insert into public.contributions (kind, route_id, field, value, contributor, created_at) values ('field', $1, 'landing', '\"Flat dirt.\"'::jsonb, $2, '2099-01-01') returning id, created_at", [R.id, U.climber]));
+ok(!past.e && new Date(past.r.rows[0].created_at).getFullYear() < 2090, "a date sent with the edit is overwritten", errOf(past));
+const next = await edit("climber", "landing", "Flat dirt with one boulder.");
+const nLanding = (await q("select count(*)::int n from public.contributions where route_id = $1 and field = 'landing' and status = 'pending' and contributor = $2", [R.id, U.climber])).rows[0].n;
+ok(!!next.r && nLanding === 1, "so the next value still replaces it", errOf(next) || ("left " + nLanding));
+
 console.log(fails ? `\nverify-0622: ${fails} FAILED` : "\nverify-0622: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
 process.exit(fails ? 1 : 0);

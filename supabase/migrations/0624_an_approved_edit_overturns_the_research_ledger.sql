@@ -11,34 +11,36 @@
 -- page, which is the "next agent fixed it differently" problem the ledger was built to end. Since 0622 a
 -- climber can correct a LOCKED field, so this is no longer rare.
 --
--- ON APPROVAL (a trigger, after 0623 has written the column), for the route's ledger rows of the column the
--- edited field maps to (contribution_fields):
---   * only the row that WINS the column speaks (the latest approved; one approve call can approve several
---     climbers' rows, and 0622 stamps the one the reviewer picked last);
---   * the field is WRITTEN (0623's allow-list, or the grade) and the column now holds the approved value:
---     the row takes that value, method 'owner', evidence naming the contribution and who approved it
---     (owner / reviewer / ai). It is 'locked' if it was locked, or was only 'disputed' by an earlier
---     approval over a locked row; an unconfirmed row keeps its level (never-lock fields, paragraphs);
---   * the field is OVERLAY-ONLY (waypoints, the rappel table, the rack…) or the column refused the write:
---     the column still holds the old value, so the ledger's value stays and a locked row becomes
---     'disputed', which tells the next batch that the page and the column disagree here. Per-pin rows
---     ('waypoints/<pin>') follow their column;
---   * the previous state goes onto the row's history with `overturned_by` = the contribution.
+-- ONE FUNCTION, _ledger_sync(route, field), RECOMPUTES the route's ledger rows for the column the field maps
+-- to (contribution_fields) from three facts, so the result does not depend on the order approvals were made
+-- and taken back in (three review rounds broke every order-dependent version of this):
+--   BASE      the record underneath any approval: the deepest entry of the run of approval-pushed history
+--             entries on top of the row's history (`overturned_by` set), or the row itself when there is no
+--             such run, or when a research batch has re-recorded the row since (the row is then neither an
+--             approval's own state nor a copy of that entry).
+--   STANDING  the approved edits of fields that map to this column; LATEST = the latest of this field.
+--   HOLDER    the latest standing approval of this field whose value is what the COLUMN holds now (0623
+--             writes the latest one the column accepts; the grade likewise).
+-- and writes:
+--   * nothing standing            → BASE, as it was; history without the run.
+--   * a HOLDER (a written field)  → value = the column, method 'owner', evidence naming the holder and who
+--                                   approved it (owner / reviewer / ai). Level: BASE's own unless BASE was
+--                                   locked, then 'locked' when the holder IS the latest approval, and
+--                                   'disputed' when a later approval stands that the column refused (the
+--                                   page overlays that one, so page and column disagree).
+--   * standing, but no holder     → BASE's content (the column is unchanged: an overlay-only field such as
+--                                   waypoints or the rappel table, a refused write, a per-pin row), marked
+--                                   'disputed' if BASE was locked.
+--   In the last two, BASE is kept as the ONE approval-pushed history entry, so the last take-back returns it.
+-- It runs on approval (a trigger, after 0623 has written the column) and as withdraw_approval's last step.
 --
--- ON TAKING AN APPROVAL BACK (_ledger_after_withdrawal, called by withdraw_approval as its LAST step, so it
--- reads the column as that function left it):
---   * the row holds this approval's value: if another approved edit of the field now sits in the column,
---     the row becomes that approval's; if one still stands but is not in the column, the row returns to
---     the record underneath, marked disputed; with none left it returns to that record as it was;
---   * the row was disputed by approvals and none is left: it returns to the record underneath;
---   * a locked row a batch wrote AFTER the approval, agreeing with it, no longer matches the column: it is
---     marked disputed.
---   An 'owner' state that names no contribution was set by hand and is a state to return to.
+-- One more case on take-back: a locked row a batch wrote AFTER the approval, agreeing with it, no longer
+-- matches the column once the approval is gone; it is marked disputed.
 --
 -- A route with no ledger row for the field gets none: route_field_confidence's 'Approved by ClimbMatch' row
 -- already locks it, and enrich:apply refuses to overwrite an approved fix (0623).
 --
--- Third piece: a locked ledger row is mirrored into route_field_confidence only while no owner-set row is in
+-- Last piece: a locked ledger row is mirrored into route_field_confidence only while no owner-set row is in
 -- the way (0437). When that OWNER row is later deleted (withdraw_approval, or Unlock of a hand-set level),
 -- nothing put the mirror back, so a ledger-locked field silently read as unlocked. A delete trigger now
 -- re-mirrors it. Deleting the mirror row itself is the owner's Unlock of a research lock and stays deleted.
@@ -63,61 +65,127 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 revoke all on function public._ledger_expected(text, jsonb) from public, anon, authenticated;
 
-create or replace function public._ledger_follow_approval() returns trigger
+create or replace function public._ledger_sync(p_route_id text, p_field text, p_withdrawn uuid default null) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
-  col text; wcol text; expected jsonb; cur jsonb; written boolean := false;
-  e route_field_evidence; h jsonb; top jsonb; n int; was_locked boolean; who text;
+  col text; wcol text; written_type boolean; cur jsonb; wexp jsonb;
+  any_standing boolean; l_id uuid; h_id uuid; h_by uuid;
+  e route_field_evidence; hist jsonb; rest jsonb; b jsonb; bval jsonb; n int; i int;
+  derived boolean; from_row boolean; b_locked boolean; lvl text; who text; mark text;
 begin
-  if new.kind <> 'field' or new.route_id is null or new.field is null then return null; end if;
-  select cf.column_name into col from contribution_fields cf where cf.form_key = new.field;
-  if col is null then return null; end if;
-
-  -- Row triggers run once the whole UPDATE is done, so every row of one approve call is approved by now:
-  -- only the row 0623 wrote to the column (the latest approved) speaks for the ledger.
-  if new.id is distinct from (
-       select c.id from contributions c
-        where c.route_id = new.route_id and c.kind = 'field' and c.field = new.field and c.status = 'approved'
-        order by c.reviewed_at desc nulls last, c.created_at desc limit 1) then
-    return null;
+  if p_route_id is null or p_field is null then return; end if;
+  select cf.column_name into col from contribution_fields cf where cf.form_key = p_field;
+  if col is null then return; end if;
+  if not exists (select 1 from route_field_evidence x
+                  where x.route_id = p_route_id and (x.field = col or left(x.field, length(col) + 1) = col || '/')) then
+    return;
   end if;
 
-  wcol := case when new.field = 'grade' then 'grade' else _route_field_column(new.field) end;
-  if wcol is not null and wcol = col then
-    expected := _ledger_expected(new.field, coalesce(new.applied_value, new.value));
-    cur      := _route_column_value(new.route_id, col);
-    written  := expected is not null and _ledger_same(new.field, cur, expected);
+  wcol := case when p_field = 'grade' then 'grade' else _route_field_column(p_field) end;
+  written_type := wcol is not null and wcol = col;
+  if written_type then cur := _route_column_value(p_route_id, col); end if;
+
+  select exists (select 1 from contributions c join contribution_fields cf on cf.form_key = c.field
+                  where c.route_id = p_route_id and c.kind = 'field' and c.status = 'approved'
+                    and cf.column_name = col) into any_standing;
+  select c.id into l_id from contributions c
+   where c.route_id = p_route_id and c.kind = 'field' and c.field = p_field and c.status = 'approved'
+   order by c.reviewed_at desc nulls last, c.created_at desc limit 1;
+  if written_type then
+    select c.id, c.reviewed_by into h_id, h_by from contributions c
+     where c.route_id = p_route_id and c.kind = 'field' and c.field = p_field and c.status = 'approved'
+       and _ledger_same(p_field, cur, _ledger_expected(p_field, coalesce(c.applied_value, c.value)))
+     order by c.reviewed_at desc nulls last, c.created_at desc limit 1;
+    if p_withdrawn is not null then
+      select _ledger_expected(p_field, coalesce(c.applied_value, c.value)) into wexp from contributions c where c.id = p_withdrawn;
+    end if;
   end if;
-  who := case when new.reviewed_by is null then 'unknown'
-              when _is_review_bot(new.reviewed_by) then 'ai'
-              when is_admin(new.reviewed_by) then 'owner' else 'reviewer' end;
+  mark := coalesce(h_id::text, l_id::text, 'another-field');
 
   for e in select * from route_field_evidence x
-            where x.route_id = new.route_id and (x.field = col or left(x.field, length(col) + 1) = col || '/')
+            where x.route_id = p_route_id and (x.field = col or left(x.field, length(col) + 1) = col || '/')
             for update loop
-    n   := jsonb_array_length(e.history);
-    top := case when n > 0 then e.history -> (n - 1) end;
-    -- locked, or only disputed by an earlier approval that sat over a locked row
-    was_locked := e.level in ('locked', 'locked-1src')
-                  or (e.level = 'disputed' and top ->> 'overturned_by' is not null
-                      and top ->> 'level' in ('locked', 'locked-1src'));
-    h := jsonb_build_object('value', e.value, 'method', e.method, 'level', e.level, 'evidence', e.evidence,
-                            'expires_at', e.expires_at, 'batch', e.batch,
-                            'replaced_at', now(), 'overturned_by', new.id);
-    if written and e.field = col then
+    hist := e.history;
+    n := jsonb_array_length(hist);
+    -- the run of approval-pushed entries on top of the history: hist[i .. n-1]
+    i := n;
+    while i > 0 and (hist -> (i - 1)) ->> 'overturned_by' is not null loop i := i - 1; end loop;
+    select coalesce(jsonb_agg(t.x order by t.ord), '[]'::jsonb) into rest
+      from jsonb_array_elements(hist) with ordinality as t(x, ord) where t.ord <= i;
+
+    from_row := true;
+    derived := false;
+    if i < n then
+      b    := hist -> i;                                         -- the deepest entry of the run
+      bval := case when jsonb_typeof(b -> 'value') = 'null' then null else b -> 'value' end;
+      derived := (e.method = 'owner' and e.evidence -> 0 ->> 'contribution' is not null)
+                 or (e.value is not distinct from bval and e.method = b ->> 'method'
+                     and e.evidence is not distinct from b -> 'evidence');
+      from_row := not derived;                                   -- a batch re-recorded the row: IT is the base
+      if from_row then
+        -- the run's entries stay on the history as ordinary past records, no longer as an approval's
+        select coalesce(jsonb_agg(case when t.ord > i then t.x - 'overturned_by' else t.x end order by t.ord), '[]'::jsonb)
+          into rest from jsonb_array_elements(hist) with ordinality as t(x, ord);
+      end if;
+    end if;
+    if from_row then
+      b := jsonb_build_object('value', e.value, 'method', e.method, 'level', e.level, 'evidence', e.evidence,
+                              'expires_at', e.expires_at, 'batch', e.batch);
+      bval := e.value;
+    end if;
+    b_locked := b ->> 'level' in ('locked', 'locked-1src');
+
+    if not any_standing then
+      lvl := b ->> 'level';
+      -- a locked row a batch wrote after the approval, agreeing with it: the column has gone back
+      if p_withdrawn is not null and from_row and e.field = col and written_type and b_locked
+         and wexp is not null and _ledger_same(p_field, bval, wexp) and not _ledger_same(p_field, cur, bval) then
+        lvl := 'disputed';
+      end if;
       update route_field_evidence
-         set value = cur, method = 'owner',
-             level = case when was_locked then 'locked' else e.level end,
-             evidence = jsonb_build_array(jsonb_build_object('owner', true, 'contribution', new.id, 'by', who,
-                          'fact', 'Approved on the Review desk', 'approved_at', now())),
-             expires_at = null, history = e.history || jsonb_build_array(h), batch = 'owner-approval', set_at = now()
+         set value = bval, method = b ->> 'method', level = lvl, evidence = b -> 'evidence',
+             expires_at = (b ->> 'expires_at')::timestamptz, batch = b ->> 'batch', history = rest, set_at = now()
+       where route_id = e.route_id and field = e.field
+         and (value is distinct from bval or method <> b ->> 'method' or level <> lvl
+              or evidence is distinct from b -> 'evidence' or history is distinct from rest);
+      continue;
+    end if;
+
+    -- BASE goes (back) onto the history as the one approval-pushed entry
+    b := b || jsonb_build_object('replaced_at', coalesce(b -> 'replaced_at', to_jsonb(now())), 'overturned_by', mark);
+
+    if e.field = col and written_type and h_id is not null then
+      who := case when h_by is null then 'unknown' when _is_review_bot(h_by) then 'ai'
+                  when is_admin(h_by) then 'owner' else 'reviewer' end;
+      lvl := case when not b_locked then b ->> 'level' when h_id = l_id then 'locked' else 'disputed' end;
+      update route_field_evidence
+         set value = cur, method = 'owner', level = lvl,
+             evidence = case when method = 'owner' and evidence -> 0 ->> 'contribution' = h_id::text then evidence
+                             else jsonb_build_array(jsonb_build_object('owner', true, 'contribution', h_id, 'by', who,
+                                    'fact', 'Approved on the Review desk', 'approved_at', now())) end,
+             expires_at = null, batch = 'owner-approval', history = rest || jsonb_build_array(b), set_at = now()
        where route_id = e.route_id and field = e.field;
-    elsif e.level in ('locked', 'locked-1src') then
+    else
+      lvl := case when b_locked then 'disputed' else b ->> 'level' end;
       update route_field_evidence
-         set level = 'disputed', history = e.history || jsonb_build_array(h), set_at = now()
+         set value = bval, method = b ->> 'method', level = lvl, evidence = b -> 'evidence',
+             expires_at = (b ->> 'expires_at')::timestamptz, batch = b ->> 'batch',
+             history = rest || jsonb_build_array(b), set_at = now()
        where route_id = e.route_id and field = e.field;
     end if;
   end loop;
+end;
+$$;
+revoke all on function public._ledger_sync(text, text, uuid) from public, anon, authenticated;
+
+-- On approval: after 0623's triggers have written the column (same event; triggers fire in name order:
+-- trg_contribution_applies_agreed_grade, trg_contribution_applies_approved_route_field, then this one).
+create or replace function public._ledger_follow_approval() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.kind = 'field' and new.route_id is not null and new.field is not null then
+    perform _ledger_sync(new.route_id, new.field, null);
+  end if;
   return null;
 end;
 $$;
@@ -129,121 +197,14 @@ create trigger trg_contribution_overturns_ledger
   for each row when (new.status = 'approved' and old.status is distinct from 'approved')
   execute function public._ledger_follow_approval();
 
--- Taking an approval back. Called by withdraw_approval (0623) once the column is settled.
+-- On take-back: called by withdraw_approval (0623) as its last step, once the column is settled.
 create or replace function public._ledger_after_withdrawal(p_id uuid) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare
-  w contributions%rowtype;
-  col text; wcol text; written_type boolean; cur jsonb; wexp jsonb;
-  still boolean; rid uuid; rraw jsonb; rexp jsonb; rby uuid;
-  e route_field_evidence; hist jsonb; h jsonb; n int;
+declare w contributions%rowtype;
 begin
   select * into w from contributions where id = p_id;
   if not found or w.kind <> 'field' or w.route_id is null or w.field is null then return; end if;
-  select cf.column_name into col from contribution_fields cf where cf.form_key = w.field;
-  if col is null then return; end if;
-
-  wcol := case when w.field = 'grade' then 'grade' else _route_field_column(w.field) end;
-  written_type := wcol is not null and wcol = col;
-  if written_type then
-    cur  := _route_column_value(w.route_id, col);
-    wexp := _ledger_expected(w.field, coalesce(w.applied_value, w.value));
-  end if;
-
-  -- any approved edit of a field that maps to this column still stands
-  select exists (select 1 from contributions c join contribution_fields cf on cf.form_key = c.field
-                  where c.id <> w.id and c.route_id = w.route_id and c.kind = 'field'
-                    and c.status = 'approved' and cf.column_name = col) into still;
-  -- the latest approved edit of THIS field, if one is left
-  select c.id, coalesce(c.applied_value, c.value), c.reviewed_by into rid, rraw, rby
-    from contributions c
-   where c.id <> w.id and c.route_id = w.route_id and c.kind = 'field' and c.field = w.field and c.status = 'approved'
-   order by c.reviewed_at desc nulls last, c.created_at desc limit 1;
-  if found then rexp := _ledger_expected(w.field, rraw); else rid := null; end if;
-
-  for e in select * from route_field_evidence x
-            where x.route_id = w.route_id and (x.field = col or left(x.field, length(col) + 1) = col || '/')
-            for update loop
-    hist := e.history;
-    n    := jsonb_array_length(hist);
-
-    -- 1. The row holds THIS approval's value.
-    if e.field = col and e.method = 'owner' and e.evidence -> 0 ->> 'contribution' = p_id::text then
-      -- Earlier approvals' own states, stacked under it, are dropped: what stands now is re-derived.
-      loop
-        n := jsonb_array_length(hist);
-        exit when n = 0;
-        h := hist -> (n - 1);
-        exit when not (h ->> 'overturned_by' is not null and h ->> 'method' = 'owner'
-                       and h -> 'evidence' -> 0 ->> 'contribution' is not null);
-        hist := hist - (n - 1);
-      end loop;
-
-      if rid is not null and written_type and rexp is not null and _ledger_same(w.field, cur, rexp) then
-        -- another approval of this field is what the column holds now
-        update route_field_evidence
-           set value = cur,
-               evidence = jsonb_build_array(jsonb_build_object('owner', true, 'contribution', rid,
-                            'by', case when rby is null then 'unknown' when _is_review_bot(rby) then 'ai'
-                                       when is_admin(rby) then 'owner' else 'reviewer' end,
-                            'fact', 'Approved on the Review desk', 'approved_at', now())),
-               history = hist, set_at = now()
-         where route_id = e.route_id and field = e.field;
-        continue;
-      end if;
-
-      loop
-        n := jsonb_array_length(hist);
-        exit when n = 0;
-        h := hist -> (n - 1);
-        exit when h ->> 'overturned_by' is null;                -- a research batch's own history: leave it
-        if still and h ->> 'level' in ('locked', 'locked-1src') then
-          -- an approved edit still stands but is not in the column: back to the record underneath, disputed.
-          -- That record stays on the history so the last take-back can return to it as it was.
-          update route_field_evidence
-             set value = case when jsonb_typeof(h -> 'value') = 'null' then null else h -> 'value' end,
-                 method = h ->> 'method', level = 'disputed', evidence = h -> 'evidence',
-                 expires_at = (h ->> 'expires_at')::timestamptz, batch = h ->> 'batch',
-                 history = hist, set_at = now()
-           where route_id = e.route_id and field = e.field;
-          exit;
-        end if;
-        hist := hist - (n - 1);
-        -- A 'disputed' state was itself an approval's doing. With no approval left standing it is not a
-        -- state to return to: keep going down to the record underneath it.
-        continue when h ->> 'level' = 'disputed' and not still;
-        update route_field_evidence
-           set value = case when jsonb_typeof(h -> 'value') = 'null' then null else h -> 'value' end,
-               method = h ->> 'method', level = h ->> 'level', evidence = h -> 'evidence',
-               expires_at = (h ->> 'expires_at')::timestamptz, batch = h ->> 'batch',
-               history = hist, set_at = now()
-         where route_id = e.route_id and field = e.field;
-        exit;
-      end loop;
-      continue;
-    end if;
-
-    -- 2. The row was disputed by approvals, and none is left: back to the record underneath.
-    if e.level = 'disputed' and n > 0 and (hist -> (n - 1)) ->> 'overturned_by' is not null then
-      continue when still;
-      h := hist -> (n - 1);
-      update route_field_evidence
-         set value = case when jsonb_typeof(h -> 'value') = 'null' then null else h -> 'value' end,
-             method = h ->> 'method', level = h ->> 'level', evidence = h -> 'evidence',
-             expires_at = (h ->> 'expires_at')::timestamptz, batch = h ->> 'batch',
-             history = hist - (n - 1), set_at = now()
-       where route_id = e.route_id and field = e.field;
-      continue;
-    end if;
-
-    -- 3. A locked row a batch wrote after the approval, agreeing with it: the column has gone back, so the
-    --    row no longer describes it.
-    if e.field = col and written_type and not still and e.level in ('locked', 'locked-1src')
-       and wexp is not null and _ledger_same(w.field, e.value, wexp) and not _ledger_same(w.field, cur, e.value) then
-      update route_field_evidence set level = 'disputed', set_at = now()
-       where route_id = e.route_id and field = e.field;
-    end if;
-  end loop;
+  perform _ledger_sync(w.route_id, w.field, p_id);
 end;
 $$;
 revoke all on function public._ledger_after_withdrawal(uuid) from public, anon, authenticated;

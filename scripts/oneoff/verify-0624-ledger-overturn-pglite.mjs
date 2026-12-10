@@ -123,7 +123,7 @@ console.log("\n3. two approvals, taken back newest first");
 const b1 = await must(await edit("climber", "pitchCount", 4, WHY), "send"); await must(await approve(b1), "approve");
 const b2 = await must(await edit("other", "pitchCount", 5, WHY), "send"); await must(await approve(b2), "approve");
 l = await L("pitches");
-ok(l.value === 5 && l.history.length === 2 && (await col("pitches")) === 5, "the second approval is on top of the first");
+ok(l.value === 5 && l.history.length === 1 && l.history[0].value === 3 && (await col("pitches")) === 5, "the second approval replaces the first, with the research record kept once underneath");
 await must(await takeBack(b2), "take back");
 l = await L("pitches");
 ok(l.value === 4 && l.method === "owner" && l.evidence[0].contribution === b1 && (await col("pitches")) === 4, "taking the second back returns to the first approval, ledger and column", JSON.stringify(l));

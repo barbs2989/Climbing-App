@@ -37,6 +37,12 @@ declare
   why   text;
 begin
   new.challenges_lock := false;                                -- 0622: never the submitter's to set
+  -- Nor is WHEN it was sent. created_at was the sender's to write, and the replace rule (the older
+  -- waiting row goes) and the daily cap both read it: a climber sent a 2099 date to keep three waiting
+  -- rows on one field, and back-dated 26 edits past a cap of 20. The service key (imports) keeps its own.
+  if uid is not null and not is_admin(uid) then
+    new.created_at := now();
+  end if;
   if new.kind in ('new_route', 'new_area') then
     if uid is null or is_admin(uid) then return new; end if;
     if not coalesce(can_contribute_fields(uid), false) then
@@ -138,6 +144,31 @@ begin
      and (old.challenges_lock
           or (old.reviewed_by is not null and is_admin(old.reviewed_by) and not _is_review_bot(old.reviewed_by))) then
     raise exception 'the owner approved this edit; only the owner takes it back'
+      using errcode = '42501';
+  end if;
+  -- ...and a take-back CHANGES the field (the old value returns), so it answers to the lock like any
+  -- change: when the field is locked by anything other than this approval's own "Approved by ClimbMatch"
+  -- row (the owner's hand lock, the research ledger, or the computed rule), it is the owner's alone. The
+  -- third review had the autopilot's account approve an edit on an open field, wait for a batch to lock
+  -- it, take its approval back (which also dropped the lock), then file and approve a value of its own.
+  if new.kind = 'field' and old.status = 'approved' and new.status is distinct from 'approved'
+     and old.route_id is not null and old.field is not null
+     and (not is_admin(auth.uid()) or _is_review_bot(auth.uid()))
+     and (exists (select 1 from route_field_confidence f
+                   where f.route_id = old.route_id and f.field = old.field and f.level = 'high'
+                     and f.reason is distinct from 'Approved by ClimbMatch')
+          or exists (select 1 from route_field_evidence e join contribution_fields cf
+                              on cf.column_name = split_part(e.field, '/', 1)
+                      where e.route_id = old.route_id and cf.form_key = old.field
+                        and e.level in ('locked', 'locked-1src'))
+          -- the computed rule's own locks (0406), spelled out: _route_field_level_for reads the override
+          -- row first, so it would answer with this approval's own lock
+          or exists (select 1 from routes r join contribution_fields f on f.form_key = old.field
+                      where r.id = old.route_id
+                        and ((old.field = 'grade' and r.discipline in ('sport', 'trad', 'toprope', 'bouldering', 'ice', 'aid', 'mixed'))
+                             or (r.verif is not null and r.verif ->> 'status' = 'verified')
+                             or (f.is_gear and r.gear_confidence = 'verified')))) then
+    raise exception 'this detail is locked now; only the owner takes back an edit to it'
       using errcode = '42501';
   end if;
   -- 0553: an approval that would take something off the page AS IT IS NOW is the owner's alone.
@@ -346,5 +377,44 @@ begin
 end;
 $$;
 revoke all on function public.contribution_replaces_own_waiting() from public, anon, authenticated;
+
+-- ── The autopilot's account is an ADMIN, and "admin" opened doors this file's rule does not allow ──
+-- is_owner(): the CALLER is an admin and is not the autopilot's account. For policies that mean the owner.
+-- It answers only about whoever is calling (auth.uid()), so it tells a client nothing about anyone else.
+create or replace function public.is_owner() returns boolean
+language sql stable security definer set search_path = public, pg_temp as $$
+  select auth.uid() is not null and coalesce(is_admin(auth.uid()), false) and not _is_review_bot(auth.uid());
+$$;
+revoke all on function public.is_owner() from public;
+grant execute on function public.is_owner() to anon, authenticated;
+
+-- contributions DELETE: "…or an admin" let the autopilot's account delete ANY row with its own sign-in:
+-- an owner-approved correction (the page of a locked field changed back, and the approval could never be
+-- taken back properly), or any climber's waiting edit. The autopilot cleans up its own failed flag-fix
+-- with the service key, which no policy binds, so it loses nothing it uses.
+drop policy if exists "own photo, pairing or sun vote, or an admin" on public.contributions;
+create policy "own photo, pairing or sun vote, or an admin" on public.contributions
+  for delete to public
+  using (((kind = any (array['photo'::text, 'pair'::text, 'sun'::text]))
+          and contributor is not null and contributor = ((select auth.uid()))::text)
+         or (select is_owner()));
+
+-- routes.waypoints / routes.gpx: two admin functions write them directly (resolve_base_pin_hold,
+-- review_gps_submission). They gate on is_admin alone, so the autopilot's account could move the pins or
+-- the track of a locked route. It runs neither; refuse it at the column.
+create or replace function public.routes_pins_and_track_not_the_autopilots() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if _is_review_bot(auth.uid())
+     and (new.waypoints is distinct from old.waypoints or new.gpx is distinct from old.gpx) then
+    raise exception 'the AI reviewer does not change a route''s pins or track' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+revoke all on function public.routes_pins_and_track_not_the_autopilots() from public, anon, authenticated;
+drop trigger if exists trg_routes_pins_and_track_not_the_autopilots on public.routes;
+create trigger trg_routes_pins_and_track_not_the_autopilots
+  before update of waypoints, gpx on public.routes
+  for each row execute function public.routes_pins_and_track_not_the_autopilots();
 
 commit;

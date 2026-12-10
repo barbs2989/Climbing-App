@@ -201,15 +201,19 @@ declare col text; raw jsonb; val jsonb;
 begin
   col := _route_field_column(p_field);
   if col is null then return; end if;
-  select coalesce(c.applied_value, c.value) into raw
-    from contributions c
-   where c.route_id = p_route_id and c.kind = 'field' and c.field = p_field and c.status = 'approved'
-   order by c.reviewed_at desc nulls last, c.created_at desc
-   limit 1;
-  if not found then return; end if;
-  val := _route_field_to_column(p_field, raw);
-  if val is null then return; end if;
-  perform _write_route_column(p_route_id, col, val);
+  -- The LATEST approved value the column ACCEPTS. Walking past one the column refuses (a CHECK) keeps one
+  -- answer for one set of standing approvals, whatever order they were made and taken back in.
+  for raw in
+    select coalesce(c.applied_value, c.value)
+      from contributions c
+     where c.route_id = p_route_id and c.kind = 'field' and c.field = p_field and c.status = 'approved'
+     order by c.reviewed_at desc nulls last, c.created_at desc
+  loop
+    val := _route_field_to_column(p_field, raw);
+    continue when val is null;
+    perform _write_route_column(p_route_id, col, val);
+    exit when _route_column_value(p_route_id, col) is not distinct from val;
+  end loop;
 end;
 $$;
 revoke all on function public.apply_approved_route_field(text, text) from public, anon, authenticated;
@@ -303,6 +307,7 @@ declare
   conv record;
   place text; flabel text;
   col text;
+  rr record; v jsonb; wrote boolean;
 begin
   if not can_review(uid) then raise exception 'only ClimbMatch can take back an approval' using errcode = '42501'; end if;
   if v_reason is null or char_length(v_reason) < 10 then
@@ -402,15 +407,21 @@ begin
     col := _route_field_column(c.field);
     if col is not null then
       if left_approved then
-        perform apply_approved_route_field(c.route_id, c.field);
-        -- The approval left standing may be one the column REFUSED (a CHECK): then nothing was written just
-        -- now and the column still holds the value being taken back. Put the column's earlier value back.
-        if c.prior_column is not null
-           and _route_column_value(c.route_id, col) is not distinct from _route_field_to_column(c.field, coalesce(c.applied_value, c.value))
-           and _route_field_to_column(c.field, (select coalesce(x.applied_value, x.value) from contributions x
-                 where x.route_id = c.route_id and x.kind = 'field' and x.field = c.field and x.status = 'approved'
-                 order by x.reviewed_at desc nulls last, x.created_at desc limit 1))
-               is distinct from _route_column_value(c.route_id, col) then
+        -- The column takes the LATEST standing approval it ACCEPTS. The latest of all may be one the
+        -- column refused (a CHECK): at its approval the column kept the approval before it, so it does
+        -- here too. Only when the column accepts none of them does it go back to its original, and only
+        -- while it still holds the value being taken back.
+        wrote := false;
+        for rr in select coalesce(y.applied_value, y.value) as raw from contributions y
+                  where y.route_id = c.route_id and y.kind = 'field' and y.field = c.field and y.status = 'approved'
+                  order by y.reviewed_at desc nulls last, y.created_at desc loop
+          v := _route_field_to_column(c.field, rr.raw);
+          continue when v is null;
+          perform _write_route_column(c.route_id, col, v);
+          if _route_column_value(c.route_id, col) is not distinct from v then wrote := true; exit; end if;
+        end loop;
+        if not wrote and c.prior_column is not null
+           and _route_column_value(c.route_id, col) is not distinct from _route_field_to_column(c.field, coalesce(c.applied_value, c.value)) then
           perform _write_route_column(c.route_id, col, coalesce(c.prior_column -> 'v', 'null'::jsonb));
         end if;
       elsif c.prior_column is not null
@@ -469,31 +480,36 @@ begin
     else array[]::text[] end;
   if cardinality(allowed) = 0 then return; end if;
 
-  -- The most recently APPROVED grade, as the owner approved it.
-  select btrim(coalesce(c.applied_value, c.value) #>> '{}') into raw
-    from contributions c
-   where c.route_id = p_route_id and c.kind = 'field' and c.field = 'grade' and c.status = 'approved'
-     and jsonb_typeof(coalesce(c.applied_value, c.value)) = 'string'
-   order by c.reviewed_at desc nulls last, c.created_at desc
-   limit 1;
-  if raw is null or raw = '' then return; end if;
-  if r.grade is not distinct from raw then return; end if;
+  -- The most recently APPROVED grade THIS DISCIPLINE'S SCALE ACCEPTS, as the owner approved it. Walking
+  -- past a refused one (V3 on a sport route) keeps one answer for one set of standing approvals: reading
+  -- the latest alone, the column depended on the order approvals had been made and taken back in.
+  for raw in
+    select btrim(coalesce(c.applied_value, c.value) #>> '{}')
+      from contributions c
+     where c.route_id = p_route_id and c.kind = 'field' and c.field = 'grade' and c.status = 'approved'
+       and jsonb_typeof(coalesce(c.applied_value, c.value)) = 'string'
+     order by c.reviewed_at desc nulls last, c.created_at desc
+  loop
+    continue when raw is null or raw = '';
+    if r.grade is not distinct from raw then return; end if;
 
-  select * into conv from picker_grade_num(raw);
-  if conv.sys is null and r.discipline in ('alpine', 'mountaineering') and snow_grade_step(raw) is not null then
-    -- 0623: a snow step has no picker number; the text is the grade, 0246 fills snow_grade_num, and on a Class
-    -- row 0555 re-reads grade_num from the new text (none, for a snow step alone).
-    update routes set grade = raw where id = p_route_id;
+    select * into conv from picker_grade_num(raw);
+    if conv.sys is null and r.discipline in ('alpine', 'mountaineering') and snow_grade_step(raw) is not null then
+      -- 0623: a snow step has no picker number; the text is the grade, 0246 fills snow_grade_num, and on a Class
+      -- row 0555 re-reads grade_num from the new text (none, for a snow step alone).
+      update routes set grade = raw where id = p_route_id;
+      return;
+    end if;
+    continue when conv.sys is null or conv.num is null or not (conv.sys = any (allowed));
+
+    update routes set
+      grade = raw, grade_system = conv.sys, grade_num = conv.num,
+      ice_grade_num   = case when conv.sys = 'wi'  then conv.num else ice_grade_num end,
+      mixed_grade_num = case when conv.sys = 'm'   then conv.num else mixed_grade_num end,
+      aid_grade_num   = case when conv.sys = 'aid' then conv.num else aid_grade_num end
+    where id = p_route_id;
     return;
-  end if;
-  if conv.sys is null or conv.num is null or not (conv.sys = any (allowed)) then return; end if;
-
-  update routes set
-    grade = raw, grade_system = conv.sys, grade_num = conv.num,
-    ice_grade_num   = case when conv.sys = 'wi'  then conv.num else ice_grade_num end,
-    mixed_grade_num = case when conv.sys = 'm'   then conv.num else mixed_grade_num end,
-    aid_grade_num   = case when conv.sys = 'aid' then conv.num else aid_grade_num end
-  where id = p_route_id;
+  end loop;
 end;
 $$;
 revoke all on function public.apply_agreed_grade(text) from public, anon, authenticated;
