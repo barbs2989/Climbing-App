@@ -1,0 +1,64 @@
+{
+ "sd_the_og_eastern_wall": {
+  "_expect": {
+   "name": "The OG Eastern Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "The OG Eastern Wall is a granite crag near Hill City. It has eight roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122338017/the-og-eastern-wall",
+    "https://www.mountainproject.com/area/122337832/the-og",
+    "https://www.mountainproject.com/area/112521727/the-needles-of-rushmore"
+   ]
+  }
+ },
+ "sd_purgatory": {
+  "_expect": {
+   "name": "Purgatory",
+   "region": "South Dakota"
+  },
+  "blurb": "Purgatory is a limestone crag near Lead. It has eight roped routes graded from 5.11 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105887311/purgatory",
+    "https://www.mountainproject.com/area/105866143/the-mohican",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "sd_head_shop_wall": {
+  "_expect": {
+   "name": "Head Shop Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "Head Shop Wall is a limestone crag near Lead. It has eight roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106263979/head-shop-wall",
+    "https://www.mountainproject.com/area/105866143/the-mohican",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "sd_donut_shop_the": {
+  "_expect": {
+   "name": "Donut Shop, The",
+   "region": "South Dakota"
+  },
+  "blurb": "The Donut Shop is a limestone crag near Spearfish. It has eight roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111047448/the-donut-shop",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_black_betty_wall": "page location (44.424,-103.881) is about 3.8 km from input coordinates",
+  "sd_carrier_boulder": "its list carries a placeholder 'Unknown V5' entry, so count and range would rest on it",
+  "sd_redbird_canyon": "no town supported by a page or within 20 km (place unsure)",
+  "sd_monster_gully": "access unclear: parent chain carries a Check NPS for Closures notice (consistency with sd_bull_rock)"
+ },
+ "_conflicts": {}
+}
