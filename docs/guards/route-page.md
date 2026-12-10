@@ -584,7 +584,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
   Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
   bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
-  source for the wiring. In the build. 53 cases.
+  source for the wiring. In the build. 61 cases.
   - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
     nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
     (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
