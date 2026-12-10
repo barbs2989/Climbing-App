@@ -1,0 +1,24 @@
+{
+ "or_back_door": {
+  "_expect": {"name": "Back Door", "region": "Oregon"},
+  "blurb": "Back Door is a bouldering spot near Prineville. It has five problems graded from V1 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120903612/back-door", "https://www.mountainproject.com/area/120616979/barnes-butte"]}
+ },
+ "or_mushroom_boulder": {
+  "_expect": {"name": "Mushroom boulder", "region": "Oregon"},
+  "blurb": "Mushroom boulder is a basalt bouldering spot near Bend. It has five problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122199541/mushroom-boulder", "https://www.mountainproject.com/area/122196554/the-green-gate"]}
+ },
+ "or_northwest_face": {
+  "_expect": {"name": "Northwest Face", "region": "Oregon"},
+  "blurb": "Northwest Face is a crag near Terrebonne. It has five roped routes graded from 5.12 to 5.14.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124633806/northwest-face", "https://www.mountainproject.com/area/118660577/the-kangaroo"]}
+ },
+ "_skipped": {
+  "or_d_trail_boulder": "private property: Carver cliff access issue box says private property",
+  "or_duffy_s_boulder": "placeholder entry (V-easy) in the page's list",
+  "or_bear_back_boulder": "private property: Clear Cut Boulders page says boulders are on private property",
+  "or_north_face_2": "placeholder 'name unknown' entries, page lists 11 routes including a 5.0 against input of five, and no town supported within range",
+  "or_mike_s_wall": "placeholder 'name unknown' entry, page count (six) differs and includes a boulder traverse combo, and no town supported"
+ }
+}

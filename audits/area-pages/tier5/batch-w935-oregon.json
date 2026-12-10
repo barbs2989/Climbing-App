@@ -1,0 +1,12 @@
+{
+ "or_elephant_wall": {"_expect": {"name": "Elephant Wall", "region": "Oregon"}, "blurb": "Elephant Wall is a crag near Chiloquin. It has five roped routes graded from 5.7 to 5.10.", "review": {"sources": ["https://www.mountainproject.com/area/117899853/elephant-wall", "https://www.mountainproject.com/area/117899348/williamson-river-cliffs"]}},
+ "or_k_overstory_wall": {"_expect": {"name": "Overstory Wall", "region": "Oregon"}, "blurb": "Overstory Wall is a crag near Lowell. It has five roped routes graded from 5.7 to 5.10.", "review": {"sources": ["https://www.mountainproject.com/area/120664400/overstory-wall", "https://www.mountainproject.com/area/119993066/eagles-rest"]}},
+ "or_rr_diamonds_and_rust_buttress": {"_expect": {"name": "(rr) Diamonds and Rust Buttress", "region": "Oregon"}, "blurb": "Diamonds and Rust Buttress is a crag near Terrebonne. It has five roped routes graded from 5.7 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/116512573/diamonds-and-rust-buttress", "https://www.mountainproject.com/area/105788989/smith-rock"]}},
+ "or_scratch_and_spliff": {"_expect": {"name": "Scratch and Spliff", "region": "Oregon"}, "blurb": "Scratch and Spliff is a bouldering spot near Sweet Home. It has five problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/120808678/scratch-and-spliff", "https://www.mountainproject.com/area/120808574/armageddonupper-garden"]}},
+ "_skipped": {
+  "or_brittsan_rock": "parent Callahans page requires a paid walk-in permit on private timberland",
+  "or_griffin_s_roost": "parent Callahans page requires a paid walk-in permit on private timberland",
+  "or_highball_wall": "parent Joseph Wood Hill Park is stone walls in a city park, page asks 'buildering or bouldering' (artificial structure)",
+  "or_old_man_spire": "page list mixes aid (A0 tyrolean traverse) with roped free routes"
+ }
+}

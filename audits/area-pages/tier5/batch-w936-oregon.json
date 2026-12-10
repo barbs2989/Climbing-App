@@ -1,0 +1,52 @@
+{
+ "or_breadloaf_boulder": {
+  "_expect": {
+   "name": "Breadloaf Boulder",
+   "region": "Oregon"
+  },
+  "blurb": "Breadloaf Boulder is a bouldering spot near Sweet Home. It has five problems graded from V4 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120808602/breadloaf-boulder",
+    "https://www.mountainproject.com/area/120808574/armageddonupper-garden",
+    "https://www.mountainproject.com/area/105818193/the-garden"
+   ]
+  }
+ },
+ "or_good_boulder_the": {
+  "_expect": {
+   "name": "Good Boulder, The",
+   "region": "Oregon"
+  },
+  "blurb": "The Good Boulder is a bouldering spot near Sweet Home. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119940537/the-good-boulder",
+    "https://www.mountainproject.com/area/105818219/the-garden-boulders",
+    "https://www.mountainproject.com/area/105818193/the-garden"
+   ]
+  }
+ },
+ "or_office_boulder_the": {
+  "_expect": {
+   "name": "Office Boulder, The",
+   "region": "Oregon"
+  },
+  "blurb": "The Office Boulder is a bouldering spot near Sweet Home. It has five problems graded from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119940633/the-office-boulder",
+    "https://www.mountainproject.com/area/105818219/the-garden-boulders",
+    "https://www.mountainproject.com/area/105818193/the-garden"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_steins_pillar_2": "page mixes aid (C2) and free routes, and the trail needs a permit",
+  "or_spence_mountain_bouldering": "page access box says private property (timber company land)",
+  "or_timewave_wall": "page GPS is about 3.5 km from input coordinates; place unsure",
+  "or_twisted_sister_formation": "walk-in permit required (parent The Callahans, private timberland)",
+  "or_zen_spot_the": "walk-in permit required (parent The Callahans, private timberland); also mixes aid and top-rope"
+ },
+ "_conflicts": {}
+}
