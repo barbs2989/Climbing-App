@@ -422,10 +422,12 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
                       // SAVE FROM THE WALL'S LIST (owner note, 2026-11-25: "Add another save to objectives"): one tap puts the
                       // climb on My Objectives, or takes it off, without opening it. The route finder's rows already had a star;
                       // the wall's own list, where a crag is browsed, did not. Same toggle as the route page's header Save.
+                      // SMALLER (owner note, 2026-12-09: "make that star button save to objectives smaller"): a 32px square centred on
+                      // the row, where it was a 44px box as tall as the row. A touch just off it still lands (lib/tapSlop.js).
                       const onList = (wishlist || []).includes(r.id as string | number);
                       out.push(onToggleWish && r.id != null ? <div key={r.id} style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
                         <RouteRow r={r} onOpen={onOpenRoute} C={C} savedMark={false} />
-                        <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, width: 44, minHeight: 44, marginBottom: 8, padding: 0, fontSize: 17, cursor: "pointer", border: "1px solid " + (onList ? C.amber : C.border), background: onList ? C.amberBg : C.card, color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
+                        <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, alignSelf: "center", width: 32, height: 32, marginBottom: 8, padding: 0, borderRadius: 10, fontSize: 14, lineHeight: 1, cursor: "pointer", border: "1px solid " + (onList ? C.amber : C.border), background: onList ? C.amberBg : C.card, color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
                       </div> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
                     });
                     return out;
