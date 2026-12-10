@@ -1,0 +1,25 @@
+{
+ "ut_smile_boulder": {
+  "_expect": {"name": "Smile Boulder", "region": "Utah"},
+  "blurb": "Smile Boulder is a sandstone bouldering spot near Orangeville. It has nine problems graded from V4 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114202058/smile-boulder", "https://www.mountainproject.com/area/105880394/right-fork"]}
+ },
+ "ut_tahoe_simulator": {
+  "_expect": {"name": "Tahoe Simulator", "region": "Utah"},
+  "blurb": "Tahoe Simulator is a bouldering spot near Alta. It has nine problems graded from V3 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120546734/tahoe-simulator", "https://www.mountainproject.com/area/113695625/brighton-boulders"]}
+ },
+ "ut_killer_crag": {
+  "_expect": {"name": "Killer Crag", "region": "Utah"},
+  "blurb": "Killer Crag is a crag near Ogden. It has nine roped routes graded from 5.10 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118812443/killer-crag", "https://www.mountainproject.com/area/105739271/ogden-canyon"]}
+ },
+ "_skipped": {
+  "ut_wall_of_shameless_self_promotion_the": "place unsure: remote House Range crag off Dome Canyon Pass; no incorporated town within 20 km",
+  "ut_everybody_s_boulder": "Gate Boulders / Gate Buttress area is under the LDS Church recreational lease",
+  "ut_slab_sided_boulder": "page carries the Gate Buttress LDS recreational lease access box with closed areas; page count 8 vs input 9",
+  "ut_willard": "list mixes WI ice routes with roped yds routes, so a count and range would mislead",
+  "ut_philosophy_wall": "lowest stored bucket is 5.2 (class terrain)"
+ },
+ "_conflicts": {}
+}
