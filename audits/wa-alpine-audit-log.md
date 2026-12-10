@@ -42368,3 +42368,66 @@ WebSearch only this run (standard web search, no WebFetch attempted).
 
 Next batch continues id-ascending from `wa_open_book_2` (next in-scope id in this pass:
 `wa_osceola_peak_scramble`, Osceola Peak).
+
+## Batch 619 — 2026-12-10 (pass 9)
+
+Eight routes id-ascending from `wa_osceola_peak_scramble` through `wa_phantom_peak_west_ridge`:
+Osceola Peak (Southwest Slopes Scramble), Ottohorn (Southeast Route), Oval Peak (Standard
+Scramble), Overcoat Peak (North Face; East Face/`southeast_route`), Pernod Spire (Standard Rock
+Route), Phantom Peak (South Route; West Ridge). No crag-parented routes fell inside this
+particular 8-route id window (the next ones after it, `wa_plan_9_from_outer_space` and
+`wa_playing_not_spraying`, sit on crag-type parents and are correctly out of scope for whenever
+the id-ascending walk reaches them).
+
+**No confirmed errors; no SQL file this batch.** Checked and held up:
+
+- **Osceola Peak** 8587 ft, FA Hermann Ulrichs & Richard Alt 1933 — both confirmed exactly
+  (Wikipedia, SummitPost).
+- **Pernod Spire** 8507 ft, FA "Don Wilde, Dick McGowan, and Fred Beckey" — confirmed exactly
+  against the original AAJ 1953 report of the September 1952 first ascent (Beckey/Wilde/McGowan
+  on Pernod; Chianti was a separate party the same trip, which the stored row correctly doesn't
+  conflate with Pernod's own FA).
+- **Phantom Peak West Ridge** FA "Eric Wehrly & Rolf Larson, July 30, 2021" — confirmed exactly
+  against Wehrly's own AAJ report (climbed 2021, published AAJ 2022/vol 64); an initial search
+  snippet mis-citing the report's article-ID number as "2013" was a false lead, not a second
+  ascent — resolved by re-reading the same AAJ article, which gives July 30 with no year other
+  than 2021.
+- **Ottohorn** FA "Cooper, Denny, Firey, Firey, Whitmore, Sept 10 1961" — not independently
+  confirmed (no accessible source named Ottohorn directly), but corroborated in substance: a 2015
+  AAC report on the adjacent Himmelgeisterhorn (same 1961 Southern Pickets trip, per this route's
+  own `overview` text) cites the identical five-name party via AAJ 1962 for that peak's standard
+  route. Treated as clean, not flagged, on that corroboration.
+
+**Flagged, not fixed (4):**
+- `wa_oval_peak_scramble` — `high_point_ft` (8795) doesn't match its own area row's
+  `elevation_ft` (8800). Both are real published figures (WTA 8795 ft; Wikipedia 8800 ft;
+  TopoQuest 8743 ft) — sources scatter across all three, so this isn't a confirmed error, but the
+  route/area mismatch itself is worth a human decision on which figure the catalog should settle
+  on.
+- `wa_phantom_peak_south_route` — `gain_ft` (1916) and `loss_ft` (1000) disagree by ~900 ft on a
+  route whose own `descent_text` says to reverse the ascent back to the same high camp (an
+  out-and-back should gain ≈ loss). No authoritative source gives either figure to confirm which
+  is wrong — same shape of issue as `wa_old_guard_peak_southwest_route` in batch 618.
+- `wa_overcoat_peak_north_face` — missing `high_point_ft`, `gain_ft`, `loss_ft`, `grade`,
+  `season`/`best_season`, `access`, `permit`, `approach`, and `overview` entirely; only `fa`,
+  `descent_text`, `watch_out`, and the glacier/snow flags are populated. A completeness gap, not a
+  factual error — future enrichment pass, not this audit.
+- `wa_overcoat_peak_southeast_route` — the row's `id` says `southeast_route` but its `name` field
+  is "East Face"; its FA (July 1897, Charlton & Sylvester) is for the *peak*, distinct from
+  `wa_overcoat_peak_north_face`'s 1957 Jackson/White FA, which is for that *route* — the two FA
+  claims are consistent once read that way, not a contradiction. The id/name mismatch itself is a
+  catalog-naming question outside this audit's fact-checking scope, flagged for a human.
+
+Also could not corroborate `wa_overcoat_peak_north_face`'s "Roger Jackson and Ernest White in
+1957" FA against any source this run — not contradicted either, so left as unverified rather than
+flagged as wrong, per the audit's own rule not to guess.
+
+**Clean (4):** `wa_osceola_peak_scramble`, `wa_ottohorn_southeast_route`, `wa_pernod_spire_standard`,
+`wa_phantom_peak_west_ridge`.
+
+WebSearch only this run (standard web search, no WebFetch attempted). `route_field_evidence` is
+RLS-protected and returned empty under the anon key, so lock status for these fields could not be
+checked this run — all conclusions above are from independent web research only.
+
+Next batch continues id-ascending from `wa_phantom_peak_west_ridge` (next in-scope id in this
+pass: `wa_philadelphia_mountain_scramble`, Philadelphia Mountain).
