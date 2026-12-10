@@ -1,12 +1,24 @@
 {
+ "qc_4_crown": {
+  "_expect": {
+   "name": "Crown",
+   "region": "Quebec"
+  },
+  "blurb": "Crown is a crag near Val-David. Its roped routes are graded from 5.8 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109193934/crown",
+    "https://www.mountainproject.com/area/108199756/mont-king"
+   ]
+  }
+ },
  "_skipped": {
-  "qc_fran_oise": "page Access Issue mentions FQME members' rebate on the park fee (FQME membership mention)",
-  "qc_monique_boulder": "page Access Issue mentions FQME members' rebate on the park fee (FQME membership mention)",
+  "qc_fran_oise": "FQME rebate only (not a skip), but own page lists only 2 climbs (one V5) against 7 in the input",
+  "qc_monique_boulder": "FQME rebate only (not a skip), but own page lists only 1 climb against 7 in the input",
   "qc_le_six_faces": "page Access Issue: FQME Acces Montagne membership or day pass required",
   "qc_a_grandioso_gauche": "parent Lanaudiere Access Issue names FQME Acces Montagne membership/day pass; own page also lists only two of six climbs, both 4-pitch trad",
-  "qc_4_crown": "page Access Issue mentions FQME members' rebate on the park fee (FQME membership mention)",
   "qc_b_les_demoiselles": "page Access Issue mentions FQME members' rebate; own page lists no routes",
-  "qc_e_dizzy_rapture": "page Access Issue mentions FQME members' rebate on the park fee (FQME membership mention)",
+  "qc_e_dizzy_rapture": "FQME rebate only (not a skip), but own page lists only 2 climbs against 6 in the input",
   "qc_a_les_f_es": "page Access Issue mentions FQME members' rebate; page also mentions private property signs on trails"
  }
 }
