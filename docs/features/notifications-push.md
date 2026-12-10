@@ -191,6 +191,9 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
   chat (a photo viewer, a report sheet) still counts as on screen and hides that chat's push. It recovers: the next
   message after 5 minutes pushes.
 - Safari on an iPhone always shows the push, even over the chat it is about (see decision 7 above).
+- **Turning it on through a timeout (2026-12-10, live):** a save whose reply timed out could still have stored the
+  device; the app used to cancel the browser's subscription and say *Couldn't turn notifications on*, leaving a row
+  that reached nothing. It now keeps the subscription, re-reads, and says *on* when the row is there.
 - **Whole-feature review, 2026-12-10 (0635 and the app):** an @mention in a private group's EVENT thread reached a
   climber outside the group; an organiser writing `date_proposers` directly could push a proposed day in someone
   else's name past a block; a session that ended without `signOut()` kept the old account's pushes on the device; a
