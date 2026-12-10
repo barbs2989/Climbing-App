@@ -1,0 +1,25 @@
+{
+ "ut_white_wave_wall": {
+  "_expect": {
+   "name": "White Wave Wall",
+   "region": "Utah"
+  },
+  "blurb": "White Wave Wall is a crag near Cedar Hills. It has nine roped routes graded from 5.11 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739683/white-wave-wall",
+    "https://www.mountainproject.com/area/105739274/american-fork-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_gargoyle_wall": "page says it sits on private LDS land under a lease and every route below Big Neon Glitter is off limits; page also lists 10 routes against input 9",
+  "ut_dmv_rocks_the": "own page list holds a V-easy placeholder entry, so count and range would rest on a placeholder (also a freeway-side boulder at a DMV lot)",
+  "ut_f_crags": "place unsure: nearest incorporated town Green River is 28.4 km away by computed distance (over the 20 km limit); remote San Rafael Swell crag",
+  "ut_m_crags": "place unsure: nearest incorporated town Green River is 28.4 km away by computed distance (over the 20 km limit); remote San Rafael Swell crag",
+  "ut_upper_canopy": "place unsure: nearest incorporated towns Tropic 22.9 km and Escalante 24.0 km away by computed distance (over the 20 km limit); remote plateau crag",
+  "ut_habitat_for_humanity": "Moe's Valley / Mario Land pages carry a 'Sensitive Area' access box on state trust land with an alert that the valley is at risk of being sold; access not secure",
+  "ut_bone_cave_the": "page count 8 vs input 9 and an 'Unknown 10d' placeholder; range may rest on it"
+ },
+ "_conflicts": {}
+}
