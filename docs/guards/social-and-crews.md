@@ -105,8 +105,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     key the vouch did not carry. That is `not (false or NULL)`, which is NULL, which a PL/pgSQL `IF` reads as "do not
     raise", so an empty vouch was written. Every term is now coalesced.
   - **What it cannot see:** the screens. Nothing here proves the sheet lists the shared climbs, that Hide is drawn, or
-    that the feed leaves the button out; and `leaderboard()` still counts every vouch for a board the app no longer
-    draws.
+    that the feed leaves the button out. (The live project and those screens are
+    `scripts/oneoff/probe-vouch-rules-e2e.mjs`'s subject: two real accounts, the API the app uses, and Chrome.)
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like

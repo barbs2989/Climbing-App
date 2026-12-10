@@ -33,7 +33,13 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   (or the Home Screen steps, or "Blocked in this browser" when the climber said no to the browser).
 - **Switches** (decision 5): *on* is per device (this browser's subscription). The category switches the bell
   already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* mutes the
-  reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
+  reply and @mention pushes (0595, owner 2026-12-09) and the push for a comment on your own trip report or logged
+  climb (0645, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
+- **A comment on your own trip report or logged climb** (0645): its author is pushed *<name> commented on your trip
+  report* over *On <the climb>: <up to 80 characters>* for every comment there that is not their own. One push per
+  comment: when it also answers their comment or names their @handle they get that push instead. It rides the same
+  queue as a reply (kind `own` in `push_comment_pending`): the screening wait, the edit re-queue, and every
+  `push_enqueue` rule. Cases in `check:push-rules`.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
   up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members, and a trip report's only climbers who can open that report — theirs, public, their confirmed crew's, or a friend's friends-only one (`push_comment_readable_by`, 0603). A reply or mention push is not sent at insert: it waits in `push_comment_pending` and `push_comment_flush()` (pg_cron, every minute) sends it once it is 45 seconds old and the comment is still visible, so a comment the screening MODEL holds after the insert never reaches a lock screen (0603). A queued push goes out only while the words it was queued with are still the comment's words: an edit inside the wait queues it again with the NEW words and a new wait (a mention only if the edit still names that climber), because the model screens the comment's CURRENT text (0624). A held group post's author is still pushed on their own post — while still an active member (0634). A push re-queued by edits is dropped after three re-queues; the 1-day sweep counts from when it was first queued (`first_at`, 0634). One recipient's failing row is dropped, never retried, and cannot stop the flush for others (0608, 0624). Everything else is name + action.
 - **What else silences a push** (0598, the 2026-12-09 review): a climber you **restricted** (0270: they reach you
@@ -191,6 +197,9 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
   chat (a photo viewer, a report sheet) still counts as on screen and hides that chat's push. It recovers: the next
   message after 5 minutes pushes.
 - Safari on an iPhone always shows the push, even over the chat it is about (see decision 7 above).
+- **Turning it on through a timeout (2026-12-10, live):** a save whose reply timed out could still have stored the
+  device; the app used to cancel the browser's subscription and say *Couldn't turn notifications on*, leaving a row
+  that reached nothing. It now keeps the subscription, re-reads, and says *on* when the row is there.
 - **Whole-feature review, 2026-12-10 (0635 and the app):** an @mention in a private group's EVENT thread reached a
   climber outside the group; an organiser writing `date_proposers` directly could push a proposed day in someone
   else's name past a block; a session that ended without `signOut()` kept the old account's pushes on the device; a

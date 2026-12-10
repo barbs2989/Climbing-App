@@ -42,10 +42,12 @@ async function signIn(a) {
   if (!r.ok) throw new Error(`sign-in failed for ${a.email}: ${r.status}`);
   return r.json();
 }
-const svc = (p) => fetch(`${SUPABASE_URL}/rest/v1/${p}`, { headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).then((r) => r.json());
+const svc = (p) => fetch(`${SUPABASE_URL}/rest/v1/${p}`, { headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).then((r) => r.json()).catch(() => null); // a flaky gateway answers "upstream connect error" as text
 
 const avery = await signIn(AVERY), blake = await signIn(BLAKE);
 step("signed in Avery and Blake (password grant)");
+// A run that died under an outage can leave a device row behind; start from none so the counts below are exact.
+await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${AVERY.id}`, { method: "DELETE", headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).catch(() => {});
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "cm-push-probe-"));
 const ctx = await chromium.launchPersistentContext(profile, {
