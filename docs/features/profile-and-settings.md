@@ -119,11 +119,40 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   above a climber's profile (z 9850 over `FullProfile`'s 9800), and the profile and the Friends list stay OPEN beneath
   it, so closing or posting returns you to where you vouched from; App prefetches its chunk when a profile opens.
   (It used to draw at z 220, under most overlays, so callers closed theirs first and whatever else was open, such as
-  the résumé, showed instead.) Its climb picker searches the DB catalog (`useRouteSearch`) and stores the route NAME
-  in the vouch's `reason` JSON, and since 2026-11-26 its catalog id as `routeId` too (no column). `VouchCard` draws
-  that climb as a link when `routeId` is set, on a climber's Vouches tab (`FullProfile`) and on your own *Vouches
-  you've received* page (`MeTab`); a climb this visit has not loaded opens as a `_thin` stub that loads on open. An
-  older vouch, which holds only the name, keeps it as plain text, and a vouch that names no climb prints no line. Skills come from `SKILLS`/`SKILL_GROUPS` in core (32 in six groups since
+  the résumé, showed instead.)
+  **A vouch rests on a climb the two did together (owner 2026-12-09, migration 0640; guard `check:vouch-rules`).**
+  - **Who can vouch:** only off a shared climb: a log of YOURS naming them as a partner (and they have not answered
+    that they were not on it), or a crew trip you were both on once its day has passed. The database enforces it
+    (`vouch_rules` trigger); `useVouchClimbsWith` (`vouch_climbs_with`) lists the shared climbs and the sheet stores
+    the one picked (`vouches.log_id`, or `trip_crew` + `trip_date`). The catalog search is gone.
+  - **No shared climb yet:** a profile's Vouch button opens the sheet, which says so and offers *Log a climb with
+    them*: the climb picker, then the log form with that climber tagged (`onLogClimbWith` on `GiveVouchSheet`). The
+    friends' feed draws Vouch only beside a friend you share a climb with (`useVouchableAmong`).
+  - **What shows:** `VouchCard` prints *Climbed X together · Aug 2026* from the row's own climb (`vouchRowsFrom`
+    reads `climb_name` / `climb_month`), a link when it is a catalog climb. The month, never the day.
+  - **One per pair**, and the voucher can reword it or point it at another shared climb. A new or reworded vouch says
+    at least one thing (would climb again, a star, a skill or words); the log form's row is *I'd climb with them
+    again* and posts exactly that, resting on that log once it has saved.
+  - **When its climb goes away** (log deleted, partner untagged or denied, log taken down) the vouch stops showing
+    and counting until its voucher picks another: their *Vouches you've given* page marks it *Not showing* and a
+    notification says so (`_vouchFixNotifs`). App's `givenVouches` follows `vouches_given` on every refetch (each
+    vouch write and each log write triggers one), not one load per sign-in, so that state is current.
+  - **The receiver** can *Hide from my profile* (off the profile and every count, the voucher is not told; listed
+    under *Hidden by you* with *Show on my profile*) and *Report* (kind `vouch`); other readers can Report. The
+    voucher still finds their own hidden vouch on that profile, unmarked, so nothing there tells them.
+    `setVouchHidden` writes it.
+  - **Blocks and bans:** a block either way, a banned voucher, or a suspended one for the length of the suspension,
+    silences the vouch on read, so it returns when that ends.
+  - **A crew trip has to have happened:** one called off (by one of the two, or by two crewmates), or that a
+    crewmate's revealed, undisputed report says one of the two missed, backs no vouch.
+  - **Withdraw and re-post changes nothing:** the next vouch between the same two is the same vouch: it takes back
+    its id (so reports still point at it) and whatever it carried (hidden by its receiver, held or removed by the
+    team) (`vouch_marks`). *Remove everything they posted* removes a climber's vouches too. A held or removed vouch is marked
+    on *Vouches you've given*, with *Appeal*.
+  - **Who reads:** signed-in climbers only, through `vouches_about` / `vouches_given` (`useClimberVouches`,
+    `useUserVouches`). The table itself is readable by a vouch's voucher and the team only, and not its `hidden_at`
+    or `moderation`. *N vouches* (`partner_counts`) counts only vouches that show.
+  Skills come from `SKILLS`/`SKILL_GROUPS` in core (32 in six groups since
   2026-10-21; keys are never renamed or reused), the same list the profile editor's *Safety skills* uses.
 - **Safety skills**: one list, `SKILLS` grouped by `SKILL_GROUPS` in `ClimbMatchCore.jsx`, is what Edit profile offers and what a vouch can name. *Partner checks* was removed (2026-10-21, shipped 2026-10-28); `liveSkills()` drops it from any profile or vouch that saved it, so it never shows as an "other" skill.
 - **The ✕ on another climber's profile** sticks to the top while the profile scrolls (zero-height sticky row,
