@@ -42,7 +42,7 @@ export default function GradePicker({scale,value,onChange,label}: GradePickerPro
         grade stays in ADDR_YDS itself, which also orders grades for sorting. */}
       {shown.variants.filter(function(x: Variant){return x[0]!==""||value===x[1]||!shown.variants.some(function(y: Variant){return /^[a-d]$/.test(y[0]);});}).map(function(x: Variant){
         const on=value===x[1];
-        return <button key={x[1]} aria-label={label+" "+x[1]} aria-pressed={on} onClick={function(){onChange(on?"":x[1]);}} style={Object.assign({},chip(on),{minWidth:38,textAlign:"center",padding:"7px 10px"})}>{gradeChipLabel(x[1])}</button>;
+        return <button key={x[1]} aria-label={label+" "+x[1]} aria-pressed={on} onClick={function(){onChange(on?"":x[1]);}} style={Object.assign({},chip(on),{minWidth:38,textAlign:"center",padding:"7px 12px"})}>{gradeChipLabel(x[1])}</button>;
       })}
       <span style={{fontSize:11.5,color:C.textMuted,marginLeft:"auto"}}>{value?value:"none set"}</span>
     </div>:null}

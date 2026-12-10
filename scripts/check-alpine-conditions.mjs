@@ -152,6 +152,60 @@ eq("...but a glacier WORD in an unreviewed scramble's text does not promote it",
   eq("...a route REVIEWED no glacier stays off the card even when snowy", k({ discipline: "alpine", grade: "5.8" }, Object.assign({}, held, { glacierReviewed: "no" }), "alpine"), "alpinerock");
   const { routeTerrain } = await import(pathToFileURL(path.join(ROOT, "lib", "terrain.js")).href);
   eq("routeTerrain hands condKind the two reviewed columns on their own", [routeTerrain({ id: "x", discipline: "alpine", grade: "5.8", snow_in_season: "yes" }).snowReviewed, routeTerrain({ id: "x", discipline: "alpine", grade: "5.8", snow_in_season: "yes" }).glacierReviewed, routeTerrain({ id: "x", discipline: "alpine", glacier_travel: "no" }).glacierReviewed], ["yes", null, "no"]);
+  // A SCRAMBLE IS NOT RULED OUT OF AVALANCHE TERRAIN BY SILENCE (owner, 2026-12-09, round 6): Borah's SW Ridge lost its
+  // Avalanche section on no evidence. Silent text -> "unknown" (the section stays); a REVIEWED dry season, or the route's
+  // own "no avalanche terrain", is the evidence for "no". `snow` itself is unchanged.
+  const silent = routeTerrain({ id: "x", discipline: "scrambling", grade: "3rd", description: "Follow the ridge over Chicken Out Ridge to the summit." });
+  const reviewedDry = routeTerrain({ id: "x", discipline: "scrambling", grade: "3rd", snow_in_season: "no", description: "Follow the ridge to the summit." });
+  eq("a scramble whose text is silent about snow keeps avalanche 'unknown' (the section stays), while its snow reading stays 'no'; a reviewed dry season says 'no'",
+    [silent.avalanche, silent.snow, reviewedDry.avalanche], ["unknown", "no", "no"]);
+  // CRAG MIXED facts (owner, 2026-12-09): turf from the route's own text, an ice part from a WI grade.
+  eq("routeTerrain reads TURF from the route's text and an ICE part from a WI grade",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5", description: "Frozen turf and moss up the corner." }).turf, routeTerrain({ id: "x", discipline: "mixed", grade: "M7", description: "Bolted limestone drytooling." }).turf, routeTerrain({ id: "x", discipline: "mixed", grade: "WI4 M5" }).iceGrade, routeTerrain({ id: "x", discipline: "mixed", grade: "M7" }).iceGrade],
+    [true, false, true, false]);
+  // REVIEW OF #4250: the WI part can sit in ice_grade, and a DENIAL of turf is not turf.
+  eq("...a WI grade in the ICE grade column counts, and 'no turf' / 'turf-free' is not turf",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5", ice_grade: "WI4" }).iceGrade, routeTerrain({ id: "x", discipline: "mixed", grade: "M5", iceGrade: "WI3" }).iceGrade,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M6", description: "Bolted limestone, no turf." }).turf, routeTerrain({ id: "x", discipline: "mixed", grade: "M6", description: "A turf-free dry-tooling crag." }).turf],
+    [true, true, false, false]);
+  // SECOND REVIEW (#4259): more denials, and an AFFIRMATION that used to be stripped ("never free of frozen moss").
+  const tf = (d) => routeTerrain({ id: "x", discipline: "mixed", grade: "M6", description: d }).turf;
+  eq("...'little turf', 'not a turf route', 'turfless' are not turf; 'never free of frozen moss' IS",
+    [tf("Bolted limestone; there is little turf."), tf("This is not a turf route."), tf("A turfless crag."), tf("The upper corner is never free of frozen moss.")],
+    [false, false, false, true]);
+  // THIRD REVIEW (#4266): a mention is read with the words just before it, not stripped by one regex.
+  eq("...'free of turf', 'lacking turf', 'not much turf', 'hardly any turf' are not turf; 'a little frozen turf' and plain 'turf on the top pitch' ARE",
+    [tf("Bolted limestone, completely free of turf."), tf("Bolted line lacking turf."), tf("There is not much turf."), tf("Hardly any turf left."), tf("Mostly rock with a little frozen turf in the top groove."), tf("Thin ice and turf on the top pitch.")],
+    [false, false, false, false, true, true]);
+  // REAL TEXT (2026-12-09 census of the 32 crag-mixed routes that mention it): a NAME is not evidence, "turfy" is turf.
+  // REVIEW OF #4315: the name is removed WHEREVER the text repeats it; "turfed" and "turfs" are turf.
+  // Second review (#4342): a ONE-word name is not stripped (it would take real words with it), and the strip keeps to whole words.
+  eq("...a route NAMED 'Turf' whose text says 'steep frozen turf' IS turf; a route named 'A' keeps the denial in 'lacking turf'",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "Turf", description: "Pitch 2 climbs steep frozen turf to the anchors." }).turf,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "A", description: "A bolted line lacking turf." }).turf],
+    [true, false]);
+  // Review of #4357: a HYPHENATED name and a name ENDING IN PUNCTUATION are stripped where the text repeats them.
+  // Review of #4364: the name matches as the title writes it -- case-sensitive, ’ or ', its trailing "!" optional, a space or a
+  // hyphen -- so "Frozen-Turf" does not strip "frozen-turf steps".
+  eq("...'Turf’s Up is...' (curly, no '!') and 'Turf Builder is...' (space) are the names, not turf; a route named 'Frozen-Turf' that 'climbs frozen-turf steps' IS turf",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "Turf's Up!", description: "Turf’s Up is a bolted dry-tooling line." }).turf,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M7", name: "Turf-Builder", description: "Turf Builder is a bolted M7 on limestone." }).turf,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M5", name: "Frozen-Turf", description: "Pitch 2 climbs frozen-turf steps to the anchor." }).turf],
+    [false, false, true]);
+  eq("...'Turf-Builder' and 'Turf's Up!', each repeated in its own text, are not turf",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M7", name: "Turf-Builder", description: "Turf-Builder is a bolted M7 on limestone." }).turf,
+      routeTerrain({ id: "x", discipline: "mixed", grade: "M6", name: "Turf's Up!", description: "Turf's Up! is a bolted dry-tooling line." }).turf],
+    [false, false]);
+  eq("...'Turf Wars is a steep bolted line' (the name repeated in the text) is not turf; 'the turfed corner' and 'the turfs above' ARE",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Turf Wars is a steep bolted dry-tooling line." }).turf, tf("Climb the turfed corner to the ledge."), tf("Swing into the turfs above.")],
+    [false, true, true]);
+  eq("...a route NAMED 'Turf Wars' with no turf in its text is not turf; 'rocky and turfy sections' IS",
+    [routeTerrain({ id: "x", discipline: "mixed", grade: "M5+", name: "Turf Wars", description: "Steep dry-tooling on bolts." }).turf, tf("Take the ramp, passing a few rocky and turfy sections, to the snowfield.")],
+    [false, true]);
+  // FOURTH REVIEW (#4271): words that are not denials, denied denials, and "turf" followed by a separate word.
+  eq("...'not only turf', 'not all turf', 'barely frozen turf', 'not without turf', 'no lack of frozen moss', 'turf less frozen', 'turf free of snow' all NAME turf",
+    [tf("The crux is not only turf but thin ice."), tf("It is not all turf."), tf("Thin ice over barely frozen turf."), tf("Not without turf, either."), tf("There is no lack of frozen moss."), tf("Thin ice over turf less frozen than below."), tf("The turf free of snow by March.")],
+    [true, true, true, true, true, true, true]);
 }
 /* SNOW-FREE FROM A DATE (owner, 2026-11-24): Forbidden West Ridge's couloir is a snow climb until it melts out,
    then parties take the Cat Scratch gullies. routes.snow_free_from (0532) makes the card read the route as dry from
@@ -257,6 +311,40 @@ eq("...but a glacier on a frozen night still gets one: back off the snow by NOON
 const eastonCold = run(forecast(() => ({ fl: 4000 })), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10781, snowFt: 6000, legs: { up: 5, down: 3, fromCamp: true, floor: false } });
 eq("Easton's shape, from high camp on a cold day: back to camp by noon after 5 h up x 1.69 -> leave camp 03:33, not mid-morning", eastonCold.start && [Math.round(clock(eastonCold.start.at) * 100) / 100, eastonCold.start.why], [Math.round((12 - 5 * (1 + A.LIMITS.descentShareOfPush)) * 100) / 100, "snow-noon"]);
 eq("when the forecast's snow deadline is EARLIER than noon it still decides (23:00 the night before beats 02:00)", gl.start && gl.start.why, "snow");
+// A LONG WINTER PUSH on a day the snow never softens (owner, 2026-12-09, round 6): Gerber-Sink, 10 h up from camp, read
+// "leave camp 7:06 PM the evening before". On a day the freezing level stays below the snow the start is floored at
+// LIMITS.preDawnFloor (2 AM) on the day itself, and says so; on a day it thaws the noon rule stands.
+{
+  const longLegs = { up: 10, down: 0, fromCamp: true, floor: false };
+  const winter = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  const thawing = run(forecast((d, h) => ({ fl: h >= 11 && h < 17 ? 7000 : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  eq("a 10 h winter push on snow that never softens starts at the 2 AM floor ON THE DAY, marked frozenDay; a thawing day still counts back from noon (the evening before)",
+    [winter.start && clock(winter.start.at), winter.start && winter.start.frozenDay, !!(thawing.start && thawing.start.frozenDay), thawing.start && thawing.start.at < winter.start.at],
+    [A.LIMITS.preDawnFloor, true, false, true]);
+  // REVIEW OF #4250: a push counted back TWO days stays as it is ("Too long for one push"), never a 2 AM start nobody can
+  // finish; a day with no freezing-level read is not "stays frozen", so it is not floored either; a floored start says
+  // when the party is back.
+  const twoDay = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: { up: 30, down: 0, fromCamp: true, floor: false } });
+  const noFl = run(forecast((d, h) => ({ fl: h >= 6 && h < 20 ? null : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  eq("...but a push counted back 2+ days is NOT floored, and a day with no freezing-level read is not floored either; a floored start carries its return time",
+    [!!(twoDay.start && twoDay.start.frozenDay), !!(noFl.start && noFl.start.frozenDay), winter.start && winter.start.returnAt === winter.start.at + 10 * (1 + A.LIMITS.descentShareOfPush) * 3600],
+    [false, false, true]);
+  // SECOND REVIEW (#4259): a 20 h push from camp (x1.69 = 34 h) counts back to the night before, but from 2 AM it would end
+  // the NEXT morning -- not floored; a read missing only the warm midday hours is not "frozen all day" either.
+  const twentyH = run(forecast(() => ({ fl: 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: { up: 20, down: 0, fromCamp: true, floor: false } });
+  const midGap = run(forecast((d, h) => ({ fl: h >= 11 && h < 16 ? null : 4000 })), { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+  eq("...a push that would not end the same day from 2 AM is NOT floored, nor is a day whose midday freezing level is missing; the floored winter push is back the SAME evening, ~6:54 PM (2 AM + 10 h x 1.69)",
+    [!!(twentyH.start && twentyH.start.frozenDay), !!(midGap.start && midGap.start.frozenDay), winter.start && Math.round(clock(winter.start.returnAt) * 10) / 10],
+    [false, false, Math.round((A.LIMITS.preDawnFloor + 10 * (1 + A.LIMITS.descentShareOfPush)) * 10) / 10]);
+  // ...and on a forecast's LAST day, cut off before midnight, the same push is still floored (third review): the day ends
+  // at its start + 24 h, not at its last forecast hour.
+  {
+    const cut = forecast(() => ({ fl: 4000 })), days = A.localDays(cut), k = days.length - 1, last = days[k];
+    const short = Object.assign({}, last, { hours: last.hours.filter((i) => ((cut.hourly.time[i] - DAY0) / 3600) % 24 < 17) });
+    const r = A.dayFlags(cut, Object.assign([], days, { [k]: short }), k, { kind: "alpineice", terrain: {}, highFt: 8840, snowFt: 5570, legs: longLegs });
+    eq("...a forecast's last day cut off at 5 PM still floors a push that fits the day", !!(r.start && r.start.frozenDay), true);
+  }
+}
 const nfPractice = run(forecast(() => ({ fl: 9000 })), { kind: "glacier", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
 eq("no practice start after a night that never froze: no frozen window to be back in", nfPractice.start, null);
 const scPractice = run(forecast(() => ({ fl: 4000 })), { kind: "scramble", terrain: { snow: "yes" }, highFt: 10000, snowFt: 7000, legs: LEGS });
@@ -304,6 +392,9 @@ const warmScr = run(forecast(() => ({ fl: 12000 })), { kind: "scramble", terrain
 eq("a snow-free scramble gets NO refreeze or softening flag, however warm the night", [has(warmScr, "no-refreeze"), warmScr.softAt], [false, null]);
 const wet = run(forecast((d, h) => (d === T - 1 && h === 12 ? { rain: 0.3, fl: 12000 } : { fl: 12000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
 eq("rain in the last two days is a wet-rock caution", keys(wet).includes("wet-rock:caution"), true);
+// Review of #4357: SHOWERS in the 48 h before are rain too.
+const wetShowers = run(forecast((d, h) => (d === T - 1 && h === 12 ? { showers: 0.3, fl: 12000 } : { fl: 12000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
+eq("...and so are SHOWERS in the last two days", keys(wetShowers).includes("wet-rock:caution"), true);
 const snowed = run(forecast((d, h) => (d === T && h === 3 ? { snow: 2 } : {})), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
 eq("an inch or more of new snow on a scramble is flagged (it becomes a winter climb)", has(snowed, "new-snow"), true);
 
@@ -326,6 +417,9 @@ eq("a 50% afternoon chance of rain is a showers caution", keys(shw).includes("sh
   eq("...and says it in words: chance, amount, hours and window", /^60% chance of rain, about 0\.12" over 3 h \(\d+ (AM|PM)–\d+ (AM|PM)\)/.test(txt), true);
   const dry = run(forecast((d, h) => (d === T && h >= 12 && h < 16 ? { pp: 50, fl: 12000 } : { fl: 12000 })), { kind: "alpinerock", terrain: { snow: "no" }, highFt: 8000, legs: LEGS }).flags.find((f) => f.key === "showers");
   eq("...a chance with no measurable rain says so instead of an amount", dry ? /no measurable rain/.test(A.flagText(dry, wetFc)) : false, true);
+  // ROUND 6: a day whose precipitation is ALL snow is not "a chance of rain" on wet rock; new snow speaks for it.
+  const allSnow = run(forecast((d, h) => (d === T && h >= 10 && h < 16 ? { pp: 80, snow: 2, fl: 3000 } : { fl: 3000 })), { kind: "alpinerock", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
+  eq("a day of snow with no rain has NO showers ('chance of rain') flag, and does have new snow", [has(allSnow, "showers"), has(allSnow, "new-snow")], [false, true]);
   const days = A.localDays(wetFc), sm = A.daySummary(wetFc, days[T]);
   eq("the day summary carries the total, wet hours, window and peak chance DAY BY DAY prints", [Math.round(sm.precip * 100) / 100, sm.precipHrs, sm.precipTo - sm.precipFrom, sm.popMax], [0.12, 3, 3 * 3600, 60]);
   const card = readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"));
@@ -345,8 +439,80 @@ const iceRain = run(forecast((d, h) => (d === T - 1 && h === 12 ? { rain: 0.2, t
 eq("...rain on the ice is a warning", keys(iceRain).includes("ice-rain:warn"), true);
 const steady = run(forecast(() => ({ t: 20 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
 eq("...a steady cold spell raises no ice flag at all", steady.flags.length, 0);
-const thawMixed = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
-eq("crag mixed: too few frozen days in the last two weeks is a caution", has(thawMixed, "mixed-not-frozen"), true);
+// Review of #4357: the waterfall's warm run must END THIS DAY (a spell that froze hard since does not warn), and the count
+// stops at a week (14 warm past days read "7 days", not "15").
+{
+  const oldSpell = run(forecast((d, h) => (d >= T - 6 && d <= T - 4 ? { t: 40 } : { t: 15 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
+  const allWarm = run(forecast(() => ({ t: 40 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
+  const wr = allWarm.flags.find((f) => f.key === "ice-warm-run");
+  eq("...a warm spell that froze hard since raises no ice-warm-run; a fortnight of warm days reads 7 in a row, not 15",
+    [has(oldSpell, "ice-warm-run"), wr && wr.v.days], [false, 7]);
+  // Review of #4364: only a HARD freeze (a high below 32 F) ends the count; a 33-34 F day between warm ones does not.
+  const notHard = run(forecast((d, h) => (d === T ? { t: 34 } : d >= T - 4 ? { t: 40 } : { t: 25 })), { kind: "waterfall", terrain: {}, highFt: 6000, legs: LEGS });
+  const notHardM = run(forecast((d, h) => (d === T ? { t: 33 } : d >= T - 4 ? { t: 45 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+  const nw = notHard.flags.find((f) => f.key === "ice-warm-run");
+  eq("...a 34 F day after four warm ones still warns (4 warm days since the last hard freeze), on the waterfall and the crag mixed line alike",
+    [nw && nw.v.days, has(notHardM, "mixed-thaw"), !!nw && /in the past week, with no hard freeze since/.test(A.flagText(nw))], [4, true, true]);
+}
+const thawMixed = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
+eq("crag mixed ON TURF: too few frozen days in the last two weeks is a caution", has(thawMixed, "mixed-not-frozen"), true);
+// ROUND 6 RULES (owner, 2026-12-09): the turf line only where the route names turf; a WI part brings the waterfall's flags.
+{
+  const thawNoTurf = run(forecast((d, h) => ({ t: d % 3 === 0 ? 38 : 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+  eq("...but bolted dry-tooling with NO turf named gets no turf line", has(thawNoTurf, "mixed-not-frozen"), false);
+  const warmMixedWI = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { iceGrade: true }, highFt: 6000, legs: LEGS });
+  const warmMixedM = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+  // EVERY CRAG MIXED LINE (owner, 2026-12-09): an M-only line, no turf, gets RAIN and a RUN OF WARM DAYS, worded for rock
+  // and ice; a WI line gets the waterfall's own flags instead (no doubling); a cold, dry week says nothing.
+  {
+    const rainyM = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const coldDry = run(forecast(() => ({ t: 20 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const fl = (r, key) => r.flags.find((f) => f.key === key);
+    eq("an M-only crag mixed line with no turf gets 'mixed-thaw' after 3 warm days and 'mixed-rain' on rain; a WI line gets the waterfall's instead; a cold dry week gets neither",
+      [has(warmMixedM, "mixed-thaw"), has(warmMixedWI, "mixed-thaw"), has(rainyM, "mixed-rain"), has(coldDry, "mixed-rain") || has(coldDry, "mixed-thaw")], [true, false, true, false]);
+    eq("...worded for rock and ice, never turf", [/frozen in place/.test(A.flagText(fl(warmMixedM, "mixed-thaw") || { key: "x" })), /turf/i.test(A.flagText(fl(rainyM, "mixed-rain") || { key: "x" }))], [true, false]);
+    // REVIEW OF #4305: SHOWERS are rain; the warm run must reach TODAY; a turf route keeps only its turf line.
+    const showery = run(forecast((d, h) => (d === T && h >= 10 && h < 13 ? { showers: 0.1, t: 36 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const warmThenFrozen = run(forecast((d, h) => (d >= T - 6 && d <= T - 4 ? { t: 40 } : { t: 15 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    // Second review (#4342): a turf route loses the thaw line only when its OWN turf line showed. A fortnight mostly frozen
+    // keeps the turf line quiet, so 4 warm days must still raise mixed-thaw; 7 warm days out of 14 raise the turf line,
+    // and then the thaw line stays away.
+    const warmTurf = run(forecast((d, h) => (d >= T - 3 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
+    const longWarmTurf = run(forecast((d, h) => (d >= T - 6 ? { t: 40 } : { t: 20 })), { kind: "cragmixed", terrain: { turf: true }, highFt: 6000, legs: LEGS });
+    eq("...SHOWERS raise mixed-rain; a warm spell that froze hard since does NOT raise mixed-thaw; a turf route whose turf line is quiet still gets the thaw line, one whose turf line shows does not",
+      [has(showery, "mixed-rain"), has(warmThenFrozen, "mixed-thaw"), has(warmTurf, "mixed-thaw"), has(longWarmTurf, "mixed-not-frozen"), has(longWarmTurf, "mixed-thaw")], [true, false, true, true, false]);
+    // Second review (#4346) + live audit: the FROZEN wording needs this day below 32 F (32 itself is not), and says
+    // "anything still wet has frozen" -- true after a drying day too, so the drying day is frozen wording, never "wet rock"
+    // on a 17-25 F day (Canmore read "wet rock and dripping ice" at a 17 F high). Freezing rain on the day is frozen too.
+    const glazeOf = (fn) => { const r = run(forecast(fn), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS }); const f = fl(r, "mixed-rain"); return f ? !!f.v.frozen : null; };
+    eq("...frozen wording: rain then a frozen day yes; a 32 F day no; rain, a warm drying day, then frozen yes ('anything still wet'); freezing rain on the frozen day yes",
+      [glazeOf((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 })),
+        glazeOf((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 32 } : { t: 25 })),
+        glazeOf((d, h) => (d === T - 2 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T - 1 ? { t: 48 } : d === T ? { t: 25 } : { t: 25 })),
+        glazeOf((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.05, t: 30 } : d === T ? { t: 28 } : { t: 25 }))],
+      [true, false, true, true]);
+    // Review of #4364: "rain on the day freezes where it lands" only when rain falls ON this day.
+    const textOf = (fn) => { const r = run(forecast(fn), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS }); const f = fl(r, "mixed-rain"); return f ? A.flagText(f) : ""; };
+    eq("...the freezing-rain clause shows only when rain falls on this frozen day, not after a dry one",
+      [/freezes where it lands/.test(textOf((d, h) => (d === T - 2 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 }))),
+        /freezes where it lands/.test(textOf((d, h) => (d === T && h >= 10 && h < 13 ? { rain: 0.05, t: 30 } : d === T ? { t: 28 } : { t: 25 })))],
+      [false, true]);
+    // LIVE AUDIT (2026-12-09): rain the day before, then a day frozen solid (Canmore, 17 F) is a GLAZE, not wet rock.
+    const rainThenFreeze = run(forecast((d, h) => (d === T - 1 && h >= 10 && h < 13 ? { rain: 0.1, t: 36 } : d === T ? { t: 17 } : { t: 25 })), { kind: "cragmixed", terrain: {}, highFt: 6000, legs: LEGS });
+    const rf = fl(rainThenFreeze, "mixed-rain");
+    eq("...rain before a day that stays frozen says a GLAZE of ice, not wet rock; a thawed rain day still says wet rock",
+      [!!rf && /glaze of ice/.test(A.flagText(rf)) && !/wet rock/.test(A.flagText(rf)), /wet rock/.test(A.flagText(fl(rainyM, "mixed-rain") || { key: "x" }))], [true, true]);
+  }
+  eq("crag mixed with a WI part gets the waterfall's thaw flags; an M-only line does not",
+    [warmMixedWI.flags.some((f) => /^ice-/.test(f.key)), warmMixedM.flags.some((f) => /^ice-/.test(f.key))], [true, false]);
+  const rainy = (kind, terrain) => run(forecast((d, h) => (d === T && h >= 10 && h < 14 ? { rain: 0.05, fl: 9000 } : { fl: 9000 })), { kind, terrain, highFt: 8000, snowFt: 6000, legs: LEGS });
+  const rAI = rainy("alpineice", {}), rSnow = rainy("snow", { glacierTravel: "no", glacier: "no" }), rGl = rainy("glacier", { glacierTravel: "yes" }), rRock = rainy("alpinerock", { snow: "no" });
+  eq("rain on alpine ice, a snow climb and a glacier is a RAIN-ON-SNOW caution; alpine rock keeps its own showers flag instead",
+    [has(rAI, "rain-on-snow"), has(rSnow, "rain-on-snow"), has(rGl, "rain-on-snow"), has(rRock, "rain-on-snow")], [true, true, true, false]);
+  const ft = (r) => { const f = r.flags.find((x) => x.key === "rain-on-snow"); return f ? A.flagText(f) : ""; };
+  eq("...worded for the ice on ice, and naming bridges only on reviewed glacier travel",
+    [/rots the ice/.test(ft(rAI)), /bridge/.test(ft(rSnow)), /bridges weaken/.test(ft(rGl))], [true, false, true]);
+}
 eq("...and a thaw is NEVER a warm-spell warning on mixed (thaw-freeze builds snow-ice)", thawMixed.flags.filter((f) => /^ice-/.test(f.key)).length, 0);
 eq("...and crag mixed gets no start time", thawMixed.start, null);
 
@@ -436,6 +602,15 @@ for (const disc of ["mountaineering", "scrambling", "alpine", "ice", "mixed"]) {
 }
 const sportHtml = A.render(Object.assign({}, BASE, { discipline: "sport", grade: "5.10a" }), "forecast");
 eq("a sport route keeps the STAR score, not the alpine flags", [/CONDITIONS SCORE/.test(sportHtml), /CONDITIONS · /.test(sportHtml)], [true, false]);
+// AID (owner, 2026-12-02 round 6, wired 2026-12-09): a big wall mounts the alpine-rock FLAGS card, crag aid the STAR score.
+const aidBigHtml = A.render(Object.assign({}, BASE, { discipline: "aid", grade: "A2", pitches: 12, _dbArea: Object.assign({}, BASE._dbArea, { areaType: "crag" }) }), "forecast"); // crag-typed, so only pitches can make it a big wall (review of #4379)
+const aidCragHtml = A.render(Object.assign({}, BASE, { discipline: "aid", grade: "C1", pitches: 1, _dbArea: Object.assign({}, BASE._dbArea, { areaType: "crag" }) }), "forecast");
+// Review of #4379: a legacy {discipline:"rock", style:"Aid"} row is aid by catOf, and aidCard reads that category.
+eq("...aidCard takes the CATEGORY: a rock route catOf calls aid gets a card, and a non-aid category none",
+  [A.aidCard({ discipline: "rock", style: "Aid", pitches: 1 }, "aid"), A.aidCard({ discipline: "rock", style: "Aid", pitches: 12 }, "aid"), A.aidCard({ discipline: "aid", pitches: 1 }, "trad")],
+  ["crag", "alpine", null]);
+eq("aid: a big wall (12 pitches) mounts the alpine FLAGS card, a one-pitch aid route at a crag the STAR score",
+  [/CONDITIONS · /.test(aidBigHtml), /CONDITIONS SCORE/.test(aidBigHtml), /CONDITIONS · /.test(aidCragHtml), /CONDITIONS SCORE/.test(aidCragHtml)], [true, false, false, true]);
 // A crag route has no trailhead-to-summit line, so its forecast is ONE point at the crag (owner, 2026-10-14),
 // even when it carries pins -- a parking pin is not where you climb.
 // The area is typed a CRAG: trad filed on a PEAK is alpine by catOf's rule, and would rightly keep its key points.
@@ -448,9 +623,11 @@ const safetyHike = A.render(Object.assign({}, BASE, { discipline: "hiking" }), "
 /* 2026-11-11 the owner took the forecast back OFF Safety where the Conditions tab already carries it
    ("Forecast at key points should be removed from safety tab since it's already on the conditions tab.
    Same with WEATHER & MOUNTAIN FORECASTS"), superseding 2026-10-24's "at the top of safety tab". A route
-   with NO Conditions tab keeps it on Safety, or it would render nowhere. */
+   with no Conditions tab kept it on Safety until 2026-12-02, when Reports merged into Conditions and EVERY route
+   got the tab (owner): weather now lives once, on Conditions, for a hike or an aid line as well. */
 eq("the weather panel stays off Safety on an alpine route (its Conditions tab carries it)", [/Weather &amp; mountain forecasts/.test(safetyAlp), /Forecast at key points/.test(safetyAlp)], [false, false]);
-eq("...and on Safety for a discipline with no Conditions tab", /Weather &amp; mountain forecasts/.test(safetyHike), true);
+eq("...and off Safety on a hike too, which has a Conditions tab since the merge", /Weather &amp; mountain forecasts/.test(safetyHike), false);
+eq("...where the hike's Conditions tab carries it instead", /Weather &amp; mountain forecasts/.test(A.render(Object.assign({}, BASE, { discipline: "hiking" }), "forecast")), true);
 const fcHtml = A.render(Object.assign({}, BASE, { discipline: "mountaineering", waypoints: [] }), "forecast");
 eq("a route with NO waypoints still gets a weather panel (its area's point), not 'No forecast yet'", /No forecast yet/.test(fcHtml), false);
 const noLoc = A.render(Object.assign({}, BASE, { discipline: "mountaineering", _dbArea: Object.assign({}, BASE._dbArea, { lat: null, lng: null }) }), "forecast");
@@ -505,8 +682,11 @@ eq("a route with outcome reports shows them, with the reason and the note", [/Re
 const glHtml = strip(A.render(Object.assign({}, BASE, { discipline: "mountaineering" }), "forecast"));
 eq("...and one with none has no outcomes section at all (not 'no one summited')", /Recent outcomes|0 of /.test(glHtml), false);
 eq("a snow route mounts the avalanche AND snow sections", [/Avalanche today/.test(glHtml), /Snow on the ground/.test(glHtml)], [true, true]);
-const dryScr = strip(A.render(Object.assign({}, BASE, { discipline: "scrambling" }), "forecast"));
+// Evidence, not silence, rules a scramble out of avalanche terrain (owner, 2026-12-09, round 6): here a REVIEWED dry season.
+const dryScr = strip(A.render(Object.assign({}, BASE, { discipline: "scrambling", snowInSeason: "no" }), "forecast"));
 eq("a scramble whose own data rules avalanche terrain out gets snow but no avalanche section", [/Avalanche today/.test(dryScr), /Snow on the ground/.test(dryScr)], [false, true]);
+const silentScr = strip(A.render(Object.assign({}, BASE, { discipline: "scrambling" }), "forecast"));
+eq("...while a scramble whose data says nothing about snow KEEPS the avalanche section", /Avalanche today/.test(silentScr), true);
 eq("a failed avalanche read says it is not a rating", /st\.error\) return[\s\S]{0,300}Couldn’t load the avalanche forecast\. This is not a rating\./.test(card), true);
 eq("...off season, no rating and outside every zone each say 'That is not a rating'", (card.match(/That is not a rating/g) || []).length, 3);
 eq("a failed snow-station read says it says nothing about the snow", /st\.error\) return[\s\S]{0,300}Couldn’t load the snow station\. This says nothing about the snow\./.test(card), true);
@@ -685,6 +865,12 @@ eq("...and a day the spread does not cover is null too", A.modelSpread(SPD([20, 
     [A.condKind({ ...crag, name: "SE Couloir", discipline: "ice", grade: "3rd" }), A.condKind({ ...crag, name: "Black Ice", discipline: "ice", grade: "5.6" }), A.condKind({ ...crag, name: "Mummy II", discipline: "ice", grade: "WI3" }), A.condKind({ ...crag, name: "Pillar", discipline: "ice", grade: "WI4 5.8" })],
     ["alpineice", "alpineice", "waterfall", "waterfall"]);
   eq("...and an explicit WI grade wins over a couloir name (review 2026-12-02)", A.condKind({ ...crag, name: "Roadside Couloir", discipline: "ice", grade: "WI3" }), "waterfall");
+  // AID (owner, 2026-12-02): a big wall -- commitment IV+, 8+ pitches, or on a peak -- gets the alpine-rock flags; other aid the crag score.
+  eq("aid: a big wall (commitment VI / 16 pitches / on a peak / 'VI 5.8 A2') reads ALPINE ROCK; a one-pitch C1 and a 6-pitch A3 with no commitment read CRAG",
+    [A.aidCard({ discipline: "aid", commitment: "VI", pitches: 3 }), A.aidCard({ discipline: "aid", grade: "5.7 C3", pitches: 16 }), A.aidCard({ ...crag, discipline: "aid", pitches: 2, _dbArea: { areaType: "peak" } }), A.aidCard({ discipline: "aid", grade: "VI 5.8 A2" }),
+      A.aidCard({ ...crag, discipline: "aid", grade: "C1", pitches: 1 }), A.aidCard({ discipline: "aid", grade: "A3", pitches: 6 }), A.aidCard({ discipline: "aid", grade: "A2", pitches: 7 }), A.aidCard({ discipline: "trad", pitches: 20 }),
+      A.condKind({ discipline: "aid", pitches: 12 }, {}), A.condKind({ discipline: "aid", pitches: 1 }, {})],
+    ["alpine", "alpine", "alpine", "alpine", "crag", "crag", "crag", null, "alpinerock", null]);
   // STALE ZONE DATA: a device's zone rules that disagree with the forecast's own offset NOW give way to that offset.
   const nowS = Math.floor(Date.now() / 3600000) * 3600, stale = { timezone: "America/Los_Angeles", utc_offset_seconds: 3 * 3600, hourly: { time: [nowS - 3600, nowS + 7200] } };
   const want = new Date((nowS + 3 * 3600) * 1000);
@@ -821,7 +1007,15 @@ console.log("\n12. HOUR BY HOUR — each box names its own period; the day's gus
   eq("the day's gust counts EVERY hour of the day (the summit forecast's own window): 50, the night hour included", sm.gust, 50);
   eq("...and the daylight maximum is kept beside it, so the card can state both: 20", sm.gustDay, 20);
   eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", s\.gust != null \? uWind\(s\.gust\) : "—", s\.gust != null && s\.gustDay != null \? "daylight hours: " \+ uWind\(s\.gustDay\) : null\]/.test(card), true);
-  eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : "Summit gusts to " \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
+  eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : \(v\.atPoint \? "Gusts at the map point to " : v\.dark \? "Summit gusts to " : "Gusts to "\) \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
+  // ROUND 6 (2026-12-02): a route with NO stored height is read at the map point, and every flag that would name the
+  // summit says so instead -- the wind, the wind chill, new snow and the freezing level above it.
+  {
+    const w = function (key, v) { return A.flagText({ key: key, v: v }); };
+    eq("with no stored height the flags name the MAP POINT, not a summit (wind, wind chill, new snow, freezing level)",
+      [w("wind", { gust: 60, dark: true, atPoint: true }), w("wind-chill", { chill: -30, aloft: true, atPoint: true }), w("new-snow", { inch: 8, atPoint: true }), w("fl-above", { above: 3000, atPoint: true })].every(function (t) { return /map point/.test(t) && !/summit/.test(t); }), true);
+    eq("...and a valley kind's gust names no summit", /summit/i.test(w("wind", { gust: 50, dark: false })), false);
+  }
   eq("the hour boxes for gusts and rain/snow carry the hour BEFORE the stamp (spanEnding)", /label="Gusts" when=\{spanEnding\(hr\)\}/.test(card) && /when=\{spanEnding\(hr\)\} value=\{sn != null && sn >= 0\.05/.test(card), true);
   eq("...and temperature, wind and the freezing level carry the reading AT the stamp", /label="Temperature" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Wind" when=\{"at " \+ clockHr\(hr\)\}/.test(card) && /label="Freezing level" when=\{"at " \+ clockHr\(hr\)\}/.test(card), true);
   eq("the hour before 1 PM is '12–1 PM', and across noon and midnight it names both halves", /11 AM–12 PM/.test(tiles) && /11 PM–12 AM/.test(tiles), true);
@@ -1024,7 +1218,13 @@ console.log("\n16. TEMPERATURE GAPS — shifted to the pin's height, stated, unk
   const pl = (unit) => ({ hourly_units: { geopotential_height_700hPa: unit }, hourly: { time: [0], wind_speed_850hPa: [10], geopotential_height_850hPa: [unit === "ft" ? 4921 : 1500], wind_speed_700hPa: [20], geopotential_height_700hPa: [unit === "ft" ? 9843 : 3000], wind_speed_600hPa: [40], geopotential_height_600hPa: [unit === "ft" ? 13780 : 4200], wind_speed_500hPa: [60], geopotential_height_500hPa: [unit === "ft" ? 18701 : 5700] } });
   eq("free-air wind at 11,811 ft (3,600 m) is halfway from 700 hPa's 20 mph to 600 hPa's 40, with heights in metres or in feet; below 850 hPa it is null, never guessed",
     [Math.round(A.freeAirSeries(pl("m"), 11811)[0]), Math.round(A.freeAirSeries(pl("ft"), 11811)[0]), A.freeAirSeries(pl("m"), 3000), A.freeAirSeries(pl("m"), null)], [30, 30, null, null]);
-  eq("...and ABOVE the highest level it is null too, not that level's wind (review 2026-12-02); 400 and 300 hPa are read", [A.freeAirSeries(pl("m"), 20000), /FREE_AIR_LEVELS = \[850, 700, 600, 500, 400, 300\]/.test(fcSrc)], [null, true]);
+  eq("...and ABOVE the highest level it is null too, not that level's wind (review 2026-12-02); 400 and 300 hPa are read", [A.freeAirSeries(pl("m"), 20000), /FREE_AIR_LEVELS = \[925, 850, 700, 600, 500, 400, 300\]/.test(fcSrc)], [null, true]);
+  // 925 hPa (owner, 2026-12-09, round 6): a 4,000 ft summit (Huntington Ravine) sits between 925 hPa (~2,400 ft) and 850 hPa
+  // (~4,900 ft); with 925 read it gets an interpolated free-air wind, where it used to get none.
+  {
+    const low = { hourly_units: { geopotential_height_850hPa: "ft" }, hourly: { time: [0], wind_speed_925hPa: [10], geopotential_height_925hPa: [2400], wind_speed_850hPa: [30], geopotential_height_850hPa: [4900] } };
+    eq("a 4,000 ft summit between 925 and 850 hPa reads the free-air wind between them (10 to 30 mph -> 23)", Math.round(A.freeAirSeries(low, 4000)[0]), 23);
+  }
   {
     // THE MIDDLE OF THREE MODELS (audit 2026-12-02: GFS alone said 68 mph where ECMWF said 48 and ICON 39).
     const tri = (winds) => { const j = { hourly_units: {}, hourly: { time: [100, 200] } }; ["gfs_seamless", "ecmwf_ifs025", "icon_seamless"].forEach((m, k) => { if (winds[k] == null) return; j.hourly_units["geopotential_height_700hPa_" + m] = "m"; j.hourly["wind_speed_700hPa_" + m] = [winds[k], winds[k]]; j.hourly["geopotential_height_700hPa_" + m] = [3000, 3000]; j.hourly["wind_speed_500hPa_" + m] = [winds[k], winds[k]]; j.hourly["geopotential_height_500hPa_" + m] = [5700, 5700]; j.hourly["temperature_700hPa_" + m] = [10 + k, 10 + k]; j.hourly["temperature_500hPa_" + m] = [10 + k, 10 + k]; }); return j; };

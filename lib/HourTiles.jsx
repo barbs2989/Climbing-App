@@ -59,7 +59,7 @@ export const NOT_MEASURED = <span style={{ color: C.textMuted, fontSize: 13, fon
 export function TileGrid({ children, min }) {
   // A lone tile keeps a tile's width instead of stretching across the whole card.
   const lone = [children].flat(Infinity).filter(Boolean).length === 1;
-  return <div style={{ display: "grid", gridTemplateColumns: lone ? "minmax(" + (min || 130) + "px,220px)" : "repeat(auto-fit,minmax(" + (min || 130) + "px,1fr))", gap: 6 }}>{children}</div>;
+  return <div style={{ display: "grid", gridTemplateColumns: lone ? "minmax(" + (min || 130) + "px,220px)" : "repeat(auto-fit,minmax(" + (min || 130) + "px,1fr))", gap: 8 }}>{children}</div>;
 }
 
 /* THE HOUR STRIP: a scrolling row of hour chips with an Earlier / Later step on either side (owner, 2026-10-15:
@@ -87,7 +87,7 @@ export function HourStepper({ index, count, onPick, label, children }) {
   };
   return <div style={{ display: "flex", alignItems: "flex-start", gap: 4 }}>
     {arrow(-1)}
-    <div ref={rowRef} role="group" aria-label="Pick an hour" style={{ flex: 1, minWidth: 0, display: "flex", gap: 4, overflowX: "auto", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch", paddingBottom: 6 }}>{children}</div>
+    <div ref={rowRef} role="group" aria-label="Pick an hour" style={{ flex: 1, minWidth: 0, display: "flex", gap: 4, overflowX: "auto", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch", paddingBottom: 8 }}>{children}</div>
     {arrow(1)}
   </div>;
 }

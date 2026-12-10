@@ -46,10 +46,10 @@ export interface TopContributorsProps {
    mounted after RouteDetail.
 
    What the number counts, DB path: POINTS from contribution_points(), the one scorer behind
-   this card, Ranks › Contributions and the profile badge (0333; logs and reports 0338; wall
+   this card, Ranks › Contributions and the profile badge (0333; trip reports 0338; wall
    orders 0485) — new climb 10, photo 5 per route, topo 5 per area, approved edit 2 per
-   (place, field), new area 2, topo line 2, trip report 2 per route per month, logged climb 1
-   per route, anything else 1. New climbs, edits, areas and wall orders score only once
+   (place, field), new area 2, topo line 2, trip report 2 per route per month, anything else 1. A
+   bare logged climb scores nothing (0559: it counts on the climbing boards instead). New climbs, edits, areas and wall orders score only once
    APPROVED; logs and reports only when shared with Everyone. Climbers hidden from
    leaderboards, or blocked either way, are left off (0486). Seed fallback: one per
    activity/comment/photo row, a bare tally; the two paths never mix.

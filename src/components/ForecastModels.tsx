@@ -81,7 +81,7 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
   const lines: string[] = ["Day’s high " + span(uTemp(hi[0]), uTemp(hi[1]))];
   if (gu) lines.push("Top gust " + span(uWind(Math.max(0, gu[0])), uWind(gu[1])) + " (1 run in 10 is stronger)");
   if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
-  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 10px", marginBottom: 10 }}>
+  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", marginBottom: 10 }}>
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
     <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
     <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>

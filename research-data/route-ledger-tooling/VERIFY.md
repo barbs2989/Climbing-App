@@ -33,6 +33,11 @@ Write <BATCH_DIR>/verify<N>.json:
 (verdicts in the SAME order as the claims.) Re-parse with node. Reply in 3 lines: confirmed / differs /
 not-on-page counts, wrong pages, anything unreliable.
 
+## RACK COMPLETENESS
+For every route that has rack claims, also set "rack_complete" on the route: true only if the rack claims, taken
+together, cover EVERY piece of gear the page's Protection section lists (sizes and counts); false if the page lists
+gear the claims leave out. A rack that is right but partial would understate what a climber must carry (IC5: 24 held).
+
 ## STRICT MODE (required when told "strict")
 Judge every claim INDIVIDUALLY — never write verdicts with a loop that defaults to "confirmed". For each claim
 marked "confirmed" also give "evidence": the shortest phrase from the page text (at most 12 words) that states it,

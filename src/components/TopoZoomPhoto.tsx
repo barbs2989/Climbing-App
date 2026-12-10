@@ -8,7 +8,7 @@ import TopoLineOverlay, { type TopoLine } from "./TopoLineOverlay.tsx";
 import TopoNeighbourLines, { type TopoNeighbour } from "./TopoNeighbourLines.tsx";
 
 export interface TopoZoomPhotoProps {
-  photo: { url: string; alt?: string | null; /** The other climbs drawn on the same photo (0578), numbered to match the key. */ neighbours?: TopoNeighbour[] | null };
+  photo: { url: string; alt?: string | null; /** The other climbs drawn on the same photo (0578), lettered to match the key. */ neighbours?: TopoNeighbour[] | null };
   /** The line drawn over the photo (the latest, or the alternative picked); none draws the photo alone. */
   active: TopoLine | null;
   /** What a screen reader calls the frame and the photo; the topo's own wording when unset. */
@@ -97,17 +97,17 @@ export default function TopoZoomPhoto({photo,active,label,maxHeight}: TopoZoomPh
     e.preventDefault();
   };
   const zoomed=view.z>1.001;
-  const zb={minWidth:34,height:32,padding:"0 10px",borderRadius:8,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.6)",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer"};
+  const zb={minWidth:34,height:32,padding:"0 12px",borderRadius:8,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.6)",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer"};
   return <div style={{background:"#000",position:"relative"}}>
     <div ref={vpRef} tabIndex={0} role="group" aria-label={(label||"Topo photo")+". Plus and minus zoom in and out; arrow keys move around once zoomed"} onKeyDown={onKey} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
       style={{position:"relative",overflow:"hidden",width:"100%",maxWidth:ar?"calc("+_mh+" * "+ar+")":"100%",aspectRatio:ar?String(ar):"4 / 3",margin:"0 auto",touchAction:zoomed?"none":"pan-y",cursor:zoomed?"grab":"zoom-in",userSelect:"none",WebkitUserSelect:"none"}}>
       <div style={zoomed?{position:"absolute",left:view.tx,top:view.ty,width:view.W*view.z,height:view.H*view.z}:{position:"absolute",inset:0}}>
         <MediaImg decoding="async" draggable={false} src={photo.url} alt={photoAlt(photo.alt,label?label+", enlarged":"Topo photo, enlarged")} onLoad={function(e: SyntheticEvent<HTMLImageElement>){const t=e.currentTarget;if(t&&t.naturalWidth&&t.naturalHeight)setAr(t.naturalWidth/t.naturalHeight);}} style={TOPO_IMG}/>
-        <TopoNeighbourLines lines={photo.neighbours} numbered/>
+        <TopoNeighbourLines lines={photo.neighbours} lettered/>
         {active?<TopoLineOverlay points={active.points} variants={active.variants} pins={active.pins} pinSize={15} numbered/>:null}
       </div>
     </div>
-    <div style={{position:"absolute",right:8,bottom:8,display:"flex",gap:6}}>
+    <div style={{position:"absolute",right:8,bottom:8,display:"flex",gap:8}}>
       <button onClick={function(){zoomBy(1/1.6);}} disabled={!zoomed} aria-label="Zoom out" style={Object.assign({},zb,{opacity:zoomed?1:0.45})}>−</button>
       <button onClick={function(){zoomBy(1.6);}} disabled={view.z>=ZOOM_MAX} aria-label="Zoom in" style={Object.assign({},zb,{opacity:view.z>=ZOOM_MAX?0.45:1})}>+</button>
       {/* Always drawn, disabled at 1x: if it appeared on the first zoom, + would slide left and a second tap on the same spot would hit Fit. */}

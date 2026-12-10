@@ -25,5 +25,5 @@ const PITCH_COMMENTS_SHOWN=3;
 export default function PitchComments({targetId,comments,commentsUnavailable,onAdd,api,title="Pitch comments"}: PitchCommentsProps){
   const list=comments||[];const what=title==="Pitch comments"?"pitch":"section";
   /* A FAILED READ is not an empty pitch (check:topo-outage-copy): the empty line says the read failed instead of inviting the first comment, and anything already loaded is still drawn. */
-  return <Comments {...(api||{})} title={title} targetId={targetId} comments={list} maxShown={PITCH_COMMENTS_SHOWN} emptyText={commentsUnavailable?"Couldn’t load the comments on this "+(what==="pitch"?"pitch":"section")+" — beta may already be here, so do not read this as none.":"No comments yet — be the first to add beta for this "+(what==="pitch"?"exact pitch.":"section.")} canPost={!!onAdd} onAdd={function(t,x){if(onAdd)onAdd(String(t),x);}}/>;
+  return <Comments {...(api||{})} title={title} targetId={targetId} comments={list} maxShown={PITCH_COMMENTS_SHOWN} unavailable={!!commentsUnavailable} unavailableText={"Couldn’t load the comments on this "+what+" — beta may already be here, so do not read this as none."} emptyText={"No comments yet — be the first to add beta for this "+(what==="pitch"?"exact pitch.":"section.")} canPost={!!onAdd} onAdd={function(t,x){if(onAdd)onAdd(String(t),x);}}/>;
 }
