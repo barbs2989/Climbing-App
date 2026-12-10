@@ -35,7 +35,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* mutes the
   reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
-  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members, and a trip report's only climbers who can open that report — theirs, public, their confirmed crew's, or a friend's friends-only one (`push_comment_readable_by`, 0603). A reply or mention push is not sent at insert: it waits in `push_comment_pending` and `push_comment_flush()` (pg_cron, every minute) sends it once it is 45 seconds old and the comment is still visible, so a comment the screening MODEL holds after the insert never reaches a lock screen (0603). A queued push goes out only while the words it was queued with are still the comment's words: an edit inside the wait queues it again with the NEW words and a new wait (a mention only if the edit still names that climber), because the model screens the comment's CURRENT text (0624). A held group post's author is still pushed on their own post. One recipient's failing row is dropped, never retried, and cannot stop the flush for others (0608, 0624). Everything else is name + action.
+  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members, and a trip report's only climbers who can open that report — theirs, public, their confirmed crew's, or a friend's friends-only one (`push_comment_readable_by`, 0603). A reply or mention push is not sent at insert: it waits in `push_comment_pending` and `push_comment_flush()` (pg_cron, every minute) sends it once it is 45 seconds old and the comment is still visible, so a comment the screening MODEL holds after the insert never reaches a lock screen (0603). A queued push goes out only while the words it was queued with are still the comment's words: an edit inside the wait queues it again with the NEW words and a new wait (a mention only if the edit still names that climber), because the model screens the comment's CURRENT text (0624). A held group post's author is still pushed on their own post — while still an active member (0634). A push re-queued by edits is dropped after three re-queues; the 1-day sweep counts from when it was first queued (`first_at`, 0634). One recipient's failing row is dropped, never retried, and cannot stop the flush for others (0608, 0624). Everything else is name + action.
 - **What else silences a push** (0598, the 2026-12-09 review): a climber you **restricted** (0270: they reach you
   "without a badge or a notification") never pushes you, whatever they do; a chat you **muted** (0422,
   `conversation_state.muted_until`, *until you turn it back on* included) sends no push until the mute runs out. A
@@ -157,11 +157,12 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `supabase/migrations/0600_push_counts_shown.sql` | `push_outbox.ack` / `shown_at`, `push_on_crew_message` (only a shown push counts), `push_on_crew_day` and `push_on_group_member` (one failing recipient is skipped) |
 | `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup`, `push` and `shown` calls |
 | `supabase/migrations/0610_push_unshown_grace_five_minutes.sql` | `push_on_crew_message` (an unshown push holds the chat for 5 minutes) |
+| `supabase/migrations/0635_push_event_threads_and_true_proposer.sql` | `push_comment_readable_by` (event threads, `ge_`), `push_on_crew_day` (the writer is the proposer), `push_sent_lately` with `push_on_connection` / `push_on_crew_member` / `push_on_group_member` (a re-sent request pushes once a day) |
 | `supabase/migrations/0632_crew_read_time_from_the_server.sql` | `crew_reads_server_time` (a climber's read mark is stamped by the database) |
 | `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
 | `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit`, `askShowing` |
-| `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
+| `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `dropBrowserPush` (an account that changed or ended without `signOut()`), `askSnoozed`, `snoozeAsk`, `usePush` |
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
 | `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings or device read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
@@ -190,6 +191,14 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
   chat (a photo viewer, a report sheet) still counts as on screen and hides that chat's push. It recovers: the next
   message after 5 minutes pushes.
 - Safari on an iPhone always shows the push, even over the chat it is about (see decision 7 above).
+- **Whole-feature review, 2026-12-10 (0635 and the app):** an @mention in a private group's EVENT thread reached a
+  climber outside the group; an organiser writing `date_proposers` directly could push a proposed day in someone
+  else's name past a block; a session that ended without `signOut()` kept the old account's pushes on the device; a
+  request taken back and re-sent pushed every time; the previews on screen outlived sign-out; a tap could land in the
+  Review desk's window. All fixed. Left as they are: a push tapped while signed out opens for whoever signs in next (it
+  opens a chat or Requests, nothing of the old account's); turning `push_open` off hides the switch, so devices stay
+  registered until it is on again; `push_enqueue` purges rows older than two days on every push (a cron job would be
+  cheaper).
 - A lost "shown" report (the phone went offline between showing and reporting) only means the next crew message
   buzzes too: the safe direction. Turning it on can take most of a minute the first time Chrome registers with its
   push service (58 s in a fresh test profile, 2026-12-09); the switch is dimmed until it settles and a toast says how it went.
