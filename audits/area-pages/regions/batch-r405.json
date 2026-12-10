@@ -1,0 +1,30 @@
+{
+ "nm_comales_canyon": {
+  "_expect": { "name": "Comales Canyon", "region": "New Mexico" },
+  "blurb": "Comales Canyon is a canyon crag area in the Taos area of New Mexico, at roughly 8,000 feet, with very hard rock. Sport leads, with trad close behind, and the grades run from 5.6 to 5.12 with most climbs between 5.9 and 5.11. Upper Tier holds the most climbs and is mostly bolted, with steep faces, roofs and pockets, including the Fire Wall, a steep black and orange band. Lower Walls sit beside a mountain stream and are mostly moderate trad.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106295872/comales-canyon", "https://www.climbingschoolusa.com/climbing-locations/taos/john-dunn-bridge-area/"] }
+ },
+ "ny_platte_clove": {
+  "_expect": { "name": "Platte Clove", "region": "New York" },
+  "blurb": "Platte Clove is an ice and mixed climbing area in the Catskills of New York. Water ice makes up the larger share, mostly WI3 and WI4 with some WI5 and a little WI6, and the mixed routes run from M4 up to M9. Devil's Kitchen holds the most climbs. Upper Devil's Kitchen is the home of the hardest mixed lines: its Northwest Wall is sunny and overhanging, while the Southeast Wall is drier and shadier. Dark Side faces north, with moderate ice falls, mixed lines when conditions are lean, and routes mostly shorter than half a rope. Black Chasm has some of the steepest, most sustained ice pitches in the Northeast.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108656773/dark-side", "https://mountainproject.com/area/116193429/upper-devils-kitchen", "https://www.mountainproject.com/area/105910366/catskills-ice"] }
+ },
+ "sd_rock_maze": {
+  "_expect": { "name": "Rock Maze", "region": "South Dakota" },
+  "blurb": "Rock Maze is a sandstone bouldering area near Rapid City, South Dakota. It takes its name from the narrow passages between the boulders, and most of the rock stands about ten feet high or lower, with a few traverses and taller problems. Every climb is a boulder problem from V0 to V7, and the bulk of them are V5 and easier, with V2 the most common grade. South Central (Main Area) holds the most climbs and the densest cluster of boulders, with most of the classic problems and plenty of variations. Carrier Boulder and Double Dyno Boulder are the next largest clusters.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105714237/rock-maze", "https://mountainproject.com/area/111152285/south-central-main-area?print=1"] }
+ },
+ "tx_main_dome_south": {
+  "_expect": { "name": "Main Dome South", "region": "Texas" },
+  "blurb": "Main Dome South is a bouldering area on the south side of the Main Dome at Enchanted Rock in Texas, where the domes and boulders are granite. Almost everything is a boulder problem, with a couple of trad lines, ranging from V0 to V8 and concentrated at V0 to V2 with a thin tail of harder problems. The Dairy Farm / Frog Pond Boulders hold the most climbs, with short, good-quality problems, flat landings and low top-outs. That cluster is almost always sunny, which makes it a winter spot, while summer there can be a slog. Frontside Boulders, Romb Social Club Boulders and Stan and Lou's Boulders hold smaller groups of problems.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106833227/main-dome-south", "https://www.mountainproject.com/area/106833237/the-dairy-farm-frog-pond-boulders", "https://tpwd.texas.gov/state-parks/enchanted-rock/more-info/rock-climb"] }
+ },
+ "ut_buckskin_gulch": {
+  "_expect": { "name": "Buckskin Gulch", "region": "Utah" },
+  "blurb": "Buckskin Gulch is a sport climbing area on Kaibab limestone in the Grand Staircase country of south-central Utah. The walls are mostly vertical with the occasional bulge, and round chert nodules and pockets provide many of the holds, so the climbing is technical and edgy, and some sections are still loose. Nearly everything is bolted, with grades from 5.5 to 5.12, 5.10 the most common, and a good number of 5.7 to 5.9 climbs. The cliffs trend east to west and most routes face west, so sun and shade shift through the day. The cooler months are preferred, since summer brings sage gnats. Swoop Wall and Carrot Buttress hold the most climbs.",
+  "review": { "sources": ["https://www.mountainproject.com/area/116685072/buckskin-gulch", "https://www.mountainproject.com/area/116685305/swoop-wall"] }
+ },
+ "_skipped": {
+  "ny_clarks_reservation_state_park": "Fetched pages conflict on whether climbing is permitted in the park at all, so skipped rather than describe a place where climbing may be prohibited"
+ }
+}

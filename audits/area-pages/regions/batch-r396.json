@@ -1,0 +1,58 @@
+{
+ "ca_donner_memorial_state_park": {
+  "_expect": {
+   "name": "Donner Memorial State Park",
+   "region": "California"
+  },
+  "blurb": "Donner Memorial State Park is a bouldering area just outside Truckee, California, at roughly 5,950 feet near Donner Lake. Every climb is a boulder problem, and the problems lean toward highballs. Difficulty runs from the easiest problems to V11, though the bulk of them fall between V-easy and V4, with a thinner band of hard problems above that. Split Rock Area holds the most climbs by a wide margin, spread over sub-areas such as Shadow Boulder, Split Rock East, Split Rock West and Tic Tock Boulder. Donner Lake South / Firepits and China Cove are the other two sub-areas.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108243200/donner-memorial-state-park",
+    "https://www.mountainproject.com/area/114428864/split-rock-area"
+   ]
+  }
+ },
+ "ca_hvcg_west": {
+  "_expect": {
+   "name": "HVCG West",
+   "region": "California"
+  },
+  "blurb": "The west side of the Hidden Valley Campground boulders sits in Joshua Tree, California, at about 4,200 feet. Every climb is a boulder problem, spread over eleven sub-areas that are mostly individual boulders. The grades lean strongly toward the easy end: the large majority of problems run from the easiest V-easy up through V3, with a smaller group of harder ones above that. Caveman Boulder holds the most climbs, followed by Pothole Rock, Snack Boulder, School Boulder and Triangle Boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106041688/hvcg-west",
+    "https://mountainproject.com/area/105721515/hidden-valley-campground-bouldering"
+   ]
+  }
+ },
+ "ca_labyrinth_the": {
+  "_expect": {
+   "name": "Labyrinth, The",
+   "region": "California"
+  },
+  "blurb": "The Labyrinth is a dense maze of boulders in the Columbia area of California, near Sonora, and finding your way around it can be hard enough that the exploring is part of the visit. Every climb is a boulder problem, running from the easiest problems to V8, with the greatest numbers between V2 and V6. Problems are spread across sub-areas such as Waterway West, Labyrinth Main, Waterway Caves and Waterway East, and some problems are found inside the Waterway caves.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111525627/the-labyrinth",
+    "https://mountainproject.com/area/109980899/columbia-bouldering"
+   ]
+  }
+ },
+ "ca_sherman_pass": {
+  "_expect": {
+   "name": "Sherman Pass",
+   "region": "California"
+  },
+  "blurb": "Sherman Pass is a cluster of crags along Sherman Pass Road on the Kern Plateau in California's Western Sierra. Sport climbing is the main draw, with a smaller amount of trad and a few top-ropes, and most routes grade between 5.6 and 5.11 with the largest group at 5.10. Fish Creek Rock holds the most climbs, mostly sport lines, and is an ideal summer crag that turns windy and cold in fall and spring. Trout Rock holds the next most. Kenu Wall is a small, compact granite crag with a south-facing wall of 100 to 150 feet and bolt-assisted trad routes, best from early winter through late spring.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/109239122",
+    "https://www.mountainproject.com/area/113259389/kenu-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_suicide_bluff": "No fetchable page about it: theCrag, Gripped and Mountain Project pages were 403/404 or only reached through search snippets.",
+  "ca_rock_creek_bouldering": "Only substantive page is the parent Rock Creek area; the one bouldering-specific page fetched covers a single boulder."
+ }
+}
