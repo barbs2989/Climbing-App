@@ -1,13 +1,16 @@
 {
  "tx_king_bee_memorial_buttress": {
-  "_expect": {"name": "King Bee Memorial Buttress", "region": "Texas"},
+  "_expect": {
+   "name": "King Bee Memorial Buttress",
+   "region": "Texas"
+  },
   "blurb": "King Bee Memorial Buttress is a crag near Briarcliff. It has seven roped routes graded from 5.11 to 5.13.",
-  "review": {"sources": ["https://www.mountainproject.com/area/111019376/king-bee-memorial-buttress", "https://www.mountainproject.com/area/105837312/reimers-ranch"]}
- },
- "tx_pilgrams_path": {
-  "_expect": {"name": "Pilgrams Path", "region": "Texas"},
-  "blurb": "Pilgrams Path is a limestone crag near Belton. It has seven roped routes graded from 5.7 to 5.12.",
-  "review": {"sources": ["https://www.mountainproject.com/area/125389114/pilgrams-path", "https://www.mountainproject.com/area/114067644/miller-springs"]}
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111019376/king-bee-memorial-buttress",
+    "https://www.mountainproject.com/area/105837312/reimers-ranch"
+   ]
+  }
  },
  "_skipped": {
   "tx_lost_wall_area": "inside a state natural area (Enchanted Rock)",
@@ -15,7 +18,8 @@
   "tx_east_face_of_buzzard_s_roost": "inside a state natural area (Enchanted Rock)",
   "tx_frog_the": "inside a state natural area (Enchanted Rock, Echo Canyon)",
   "tx_black_pearl": "private ranch (Reveille Peak Ranch)",
-  "tx_cracked_wall": "Access Issue box on the crag page and Devil's Hollow parent: mostly private property"
+  "tx_cracked_wall": "Access Issue box on the crag page and Devil's Hollow parent: mostly private property",
+  "tx_pilgrams_path": "Lake Belton: land above is private, do-not-top-out note (consistency with tx_abase_wall)"
  },
  "_conflicts": {}
 }
