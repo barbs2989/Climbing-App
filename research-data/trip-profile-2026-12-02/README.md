@@ -69,3 +69,9 @@ or trail-guide page and the objection from a GPS track, a trip report or an "abo
 Emerald Lake 1.8, the Chasm Lake junction 3.4). The remaining 37 batches of `worklist7` were not run: at this yield
 they would not repay the time. `apply-trip-profile-new-waypoints.mjs --extend` can lengthen a list this research
 wrote, keeping every stored point.
+
+## Written to the database (2026-12-09)
+Round 3 is applied: 210 routes got new waypoint lists (results6), 3 routes got mid-route points
+(results5; 45 already matched, 46 refused by the script's own rules), and all 7 CORRECTIONS.json
+values were written. `rollback/` holds the before-image of every write in rounds 2 and 3; each file
+restores the stored `waypoints` of the routes it lists.

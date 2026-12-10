@@ -1,0 +1,414 @@
+[
+ {
+  "id": "bc_mount_vaux_southwest_face",
+  "waypoints": [
+   {
+    "lat": 51.23336,
+    "lng": -116.57824,
+    "name": "Highway 1 pull-out",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 51.25861,
+    "lng": -116.53,
+    "elev": 10860,
+    "name": "Mount Vaux summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "ca_d_half_dome_cables_route_cables_route",
+  "waypoints": [
+   {
+    "lat": 37.732821,
+    "lng": -119.557779,
+    "name": "Happy Isles Trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 37.7457,
+    "lng": -119.5335,
+    "name": "Cables Route summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_amphitheater_mountain_west_route",
+  "waypoints": [
+   {
+    "lat": 48.7837,
+    "lng": -120.1086,
+    "elev": 3050,
+    "name": "Andrews Creek Trailhead",
+    "type": "Trailhead",
+    "distMi": null,
+    "elevFt": 3050,
+    "directions": "From Highway 20 in Winthrop, turn onto County Road 1213 (West Chewuch Road) and follow it about 6 miles to where it joins Forest Road 51. Continue north on FR 51 to the end of the pavement and turn right into the Andrews Creek Trailhead at 3,050 ft. A Northwest Forest Pass or Interagency pass is needed to park, and a free self-issued Pasayten Wilderness permit is required."
+   },
+   {
+    "lat": 48.926203,
+    "lng": -120.217519,
+    "elev": 6700,
+    "name": "Andrews Pass",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.98166,
+    "lng": -120.20075,
+    "elev": 7400,
+    "name": "Upper Cathedral Lake basin",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.97556,
+    "lng": -120.19222,
+    "elev": 8358,
+    "name": "Amphitheater Mountain Summit",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 8358,
+    "directions": "Hike Andrews Creek Trail #504 about 12 miles over Andrews Pass, then 3 miles down to the Spanish Camp guard station, and take the trail on the right just before the cabin 3 miles to Upper Cathedral Lake. From the lake follow the trail around the toe of the west ridge about half a mile to a boot path at about 7,200 ft; climb grass and scree into the basin at 8,000 ft, then walk the plateau to its highest point."
+   }
+  ]
+ },
+ {
+  "id": "wa_bulls_tooth_standard",
+  "waypoints": [
+   {
+    "lat": 47.7454,
+    "lng": -121.0888,
+    "elev": 4061,
+    "name": "PCT Trailhead at Stevens Pass (Hwy 2)",
+    "note": "Standard approach for Bulls Tooth: hike south on the PCT from Stevens Pass, then leave the trail near Lake Josephine to drop into Icicle Creek and climb ~1,800 ft into the Chain Lakes basin, then around Upper Chain Lake and up the talus couloir above it to a notch, finishing with a short Class 3 scramble to the higher, right-hand point.",
+    "type": "Trailhead",
+    "elevFt": 4061,
+    "directions": "Drive US 2 to Stevens Pass and park in the large lot signed for the Pacific Crest Trail on the south side of the highway, just east of the ski area buildings, at about 4,060 ft. Fill out the free self-issued Alpine Lakes Wilderness permit before starting."
+   },
+   {
+    "lat": 47.7189,
+    "lng": -121.0572,
+    "elev": 4685,
+    "name": "Josephine Lake",
+    "type": "Waypoint",
+    "distMi": null,
+    "elevFt": 4685,
+    "directions": "Follow the Pacific Crest Trail south up through the ski area to a 5,150 ft ridge in about 2 miles, switchback down the far side, cross a service road and power lines, and continue past Lake Susan Jane. At just under 5 miles, turn off at the junction with the Icicle Creek Trail, which leads along the shore of Josephine Lake."
+   },
+   {
+    "lat": 47.688263,
+    "lng": -121.016096,
+    "elev": 5676,
+    "name": "Chain Lakes",
+    "type": "Campsite",
+    "distMi": null,
+    "elevFt": 5676,
+    "directions": "Follow the Icicle Creek Trail around the lake, down steeply to its outlet and on past the Whitepine Creek Trail junction. At just over 8 miles from the pass, turn onto the Chain Lakes Trail and climb steeply, about 2,000 ft in 2 miles, into the Chain Lakes basin. Middle Chain Lake has the established camps."
+   },
+   {
+    "lat": 47.682633,
+    "lng": -121.003887,
+    "elev": 6840,
+    "name": "Bulls Tooth Summit",
+    "type": "Summit",
+    "elevFt": 6840,
+    "directions": "From camp, go cross-country around Upper Chain Lake and climb the couloir above it: steep heather, mossy slabs and brush low down, then huge white talus higher up, to a notch between two points on the crest. Take the right-hand, southern point, working around the right (east) side of the summit block to a short, exposed Class 3 step and mantle onto the top."
+   }
+  ]
+ },
+ {
+  "id": "co_blitzen_ridge",
+  "waypoints": [
+   {
+    "lat": 40.40736,
+    "lng": -105.62603,
+    "elev": 8542,
+    "name": "Lawn Lake Trailhead",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Estes Park, take US 34 west into Rocky Mountain National Park through the Fall River Entrance. About 2.1 miles past the entrance station, turn right onto Old Fall River Road; the Lawn Lake Trailhead lot is about 0.1 mile along on the north side of the road. A park entrance pass is required."
+   },
+   {
+    "lat": 40.4569,
+    "lng": -105.681,
+    "name": "Ypsilon Mountain summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "co_mt_bierstadt_standard_route_west_slopes",
+  "waypoints": [
+   {
+    "lat": 39.59648,
+    "lng": -105.71029,
+    "name": "Guanella Pass Trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 39.5826,
+    "lng": -105.6689,
+    "name": "Standard Route summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "ny_mount_marcy_van_hoevenberg_trail",
+  "waypoints": [
+   {
+    "lat": 44.183016,
+    "lng": -73.964047,
+    "name": "Adirondack Loj",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 44.1127,
+    "lng": -73.9237,
+    "elev": 5344,
+    "name": "Mount Marcy summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "or_mt_jefferson_southwest_ridge",
+  "waypoints": [
+   {
+    "lat": 44.66015,
+    "lng": -121.89159,
+    "name": "Pamelia Lake Trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 44.6743,
+    "lng": -121.79964,
+    "name": "Mount Jefferson summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "or_south_ridge",
+  "waypoints": [
+   {
+    "lat": 44.18754,
+    "lng": -121.70081,
+    "name": "Pole Creek Trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 44.16661,
+    "lng": -121.77228,
+    "name": "North Sister summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "or_south_sister_south_side_route",
+  "waypoints": [
+   {
+    "lat": 44.03545,
+    "lng": -121.76579,
+    "name": "Devils Lake",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 44.10354,
+    "lng": -121.76929,
+    "name": "South Sister summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_cashmere_mountain_northeast_ridge",
+  "waypoints": [
+   {
+    "lat": 47.536,
+    "lng": -120.8139,
+    "elev": 3303,
+    "name": "Eightmile Lake Trailhead",
+    "note": "",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From US 2 on the west side of Leavenworth, turn south on Icicle Road and drive 8.4 miles, then turn left onto Eightmile Road (FR 7601) and follow the washboarded, potholed road about 3.1 miles to the Eightmile Lake Trailhead, about 3,300 ft. A Northwest Forest Pass is required."
+   },
+   {
+    "lat": null,
+    "lng": null,
+    "name": "Northeast Ridge route (low point on ridge)",
+    "type": "waypoint",
+    "distMi": null,
+    "elevFt": null,
+    "directions": "Take Eightmile Lake Trail #1552 about 2.8 miles to the junction past Little Eightmile Lake, go right on Trail #1554 to Lake Caroline and on toward Windy Pass, then go cross-country east onto the west end of the mountain. Below the summit pyramid, cross to the north side of the ridgeline and traverse the north-facing scree field east to the low point on the northeast ridge; early in the season this is steep snow with poor run-outs."
+   },
+   {
+    "lat": 47.558611,
+    "lng": -120.847222,
+    "elev": 8514,
+    "name": "Cashmere Mountain Summit",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 8514,
+    "directions": "Follow the ridge crest straight up at the summit pyramid, mostly class 3 with a few class 4 moves, with the north face dropping away steeply behind you."
+   }
+  ]
+ },
+ {
+  "id": "or_matterhorn_wallowas_east_ridge_from_ice_lake",
+  "waypoints": [
+   {
+    "lat": 45.26704,
+    "lng": -117.212834,
+    "name": "Wallowa Lake Trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 45.22781,
+    "lng": -117.29932,
+    "elev": 9834,
+    "name": "Matterhorn",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "or_mt_mcloughlin_east_ridge",
+  "waypoints": [
+   {
+    "lat": 42.42099,
+    "lng": -122.25422,
+    "name": "Mount McLoughlin Trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 42.44449,
+    "lng": -122.31592,
+    "name": "Mount McLoughlin summit",
+    "type": "Summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_crooked_thumb_peak_east_face",
+  "waypoints": [
+   {
+    "lat": 48.9101,
+    "lng": -121.5927,
+    "elev": 3100,
+    "name": "Hannegan Pass Trailhead",
+    "type": "Trailhead",
+    "distMi": null,
+    "elevFt": 3100,
+    "directions": "From Bellingham, take SR-542 (Mount Baker Highway) east through Glacier. About 12.5 miles east of the Glacier Public Service Center, turn left onto Hannegan Pass Road (FS Road 32) and follow it about 5.3 miles to the trailhead at the road end. A Northwest Forest Pass is required to park, and overnight camping inside North Cascades National Park requires a backcountry permit."
+   },
+   {
+    "lat": 48.874127,
+    "lng": -121.375915,
+    "elev": 4556,
+    "name": "Brush Creek crossing",
+    "type": "Water"
+   },
+   {
+    "lat": 48.8829219,
+    "lng": -121.5342754,
+    "elev": 5072,
+    "name": "Hannegan Pass",
+    "note": "",
+    "type": "Junction",
+    "distMi": null,
+    "directions": "Hike the Hannegan Pass Trail about 4 miles up the Ruth Creek valley to Hannegan Pass, gaining about 2,000 ft."
+   },
+   {
+    "lat": 48.8756151,
+    "lng": -121.3637611,
+    "elev": 5239,
+    "name": "Whatcom Pass",
+    "note": "",
+    "type": "Junction",
+    "distMi": null,
+    "directions": "Drop east from Hannegan Pass on the Chilliwack River Trail past Boundary Camp and Copper Creek Camp, cross the Chilliwack River, and climb the Brush Creek Trail to Whatcom Pass. A long day; most parties camp along the way."
+   },
+   {
+    "lat": 48.875277,
+    "lng": -121.370338,
+    "elev": 5286,
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.8482002,
+    "lng": -121.3722432,
+    "elev": 6278,
+    "name": "Perfect Pass",
+    "note": "",
+    "type": "Junction",
+    "distMi": null,
+    "directions": "Leave the trail at Whatcom Pass. Traverse cross-country around the east side of Whatcom Peak below the Whatcom Glacier, dropping to about 5,200-5,300 ft to round the base of its rib, then make a long ascending traverse up snow to Perfect Pass. Going over Whatcom Peak's north ridge instead is loose and exposed."
+   },
+   {
+    "lat": 48.8267,
+    "lng": -121.3412,
+    "elev": 8129,
+    "name": "Crooked Thumb Peak",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 8129,
+    "directions": "From Perfect Pass, climb snow to some rock outcrops and traverse steep slopes onto the western edge of the Challenger Glacier. Cross to West Challenger Notch, rappel its far side, and descend to a camp on the Crooked Thumb Glacier moraine. From the glacier, climb straight up the east face at Class 3-4 to the summit."
+   }
+  ]
+ },
+ {
+  "id": "wa_golden_horn_north_face",
+  "waypoints": [
+   {
+    "lat": 48.5153,
+    "lng": -120.73601,
+    "elev": 4875,
+    "name": "Rainy Pass North Trailhead (PCT)",
+    "type": "Trailhead",
+    "distMi": 0,
+    "elevFt": 4875,
+    "directions": "Drive SR 20 (North Cascades Highway) to Rainy Pass and park at the Pacific Crest Trail North trailhead lot on the north side of the highway, at about 4,860 ft. A Northwest Forest Pass or day fee is required to park. The highway over the pass closes in winter."
+   },
+   {
+    "lat": 48.590324,
+    "lng": -120.719723,
+    "elev": 6700,
+    "name": "Snowy Lakes basin",
+    "type": "Campsite"
+   },
+   {
+    "lat": 48.60368,
+    "lng": -120.732189,
+    "elev": 8366,
+    "name": "Golden Horn summit",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 8366,
+    "directions": "Follow the PCT north about 5 miles to Cutthroat Pass and 2.4 miles more to Granite Pass, then about 2.2 miles on to a small, easily missed spur that climbs about 500 ft in half a mile to Snowy Lakes at about 6,700 ft. From the lakes travel northwest into Golden Horn's basin to reach the north face, and climb the face to the summit."
+   }
+  ]
+ },
+ {
+  "id": "wy_southwest_slope",
+  "waypoints": [
+   {
+    "lat": 43.00451,
+    "lng": -109.75149,
+    "name": "Elkhart Park trailhead",
+    "type": "Trailhead"
+   },
+   {
+    "lat": 43.12473,
+    "lng": -109.61829,
+    "elev": 13745,
+    "name": "Fremont Peak summit",
+    "type": "Summit"
+   }
+  ]
+ }
+]
