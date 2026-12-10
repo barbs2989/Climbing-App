@@ -1,0 +1,72 @@
+{
+ "ct_case_mountain": {
+  "_expect": {
+   "name": "Case Mountain",
+   "region": "Connecticut"
+  },
+  "blurb": "Case Mountain is a bouldering area in Manchester, Connecticut, made up of several separate clusters of boulders. Every climb here is a boulder problem. Grades run from very easy up to the high V-grades, with the bulk of the problems between V0 and V3 and a handful of hard ones above that. Gollum's Playground holds the most climbs, with a big vertical wall split into three parts beside a long overhanging wall, and the rock there is coarse with sharp holds. Red Trail Boulder has a boulder of about 12 feet that carries many of the better problems, and Party Rock is another cluster. Some boulders sit away from the trails and take a bushwhack to reach.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113253610/case-mountain",
+    "https://www.mountainproject.com/area/117393646/gollums-playground"
+   ]
+  }
+ },
+ "il_cedar_bluff": {
+  "_expect": {
+   "name": "Cedar Bluff",
+   "region": "Illinois"
+  },
+  "blurb": "Cedar Bluff is a line of sandstone bluffs near Goreville, Illinois, running about half a mile. The main cliffs face south, which makes them a fine choice on a sunny winter day. Trad and sport routes are about equally common, with a good number of boulder problems as well, and grades run from 5.7 to 5.12 with most routes in the 5.9 and 5.10 range. Walls such as Little Big Wall and Above Detention Wall hold a few routes each, and the Bouldering Cave at one end of the line has steep problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110006177/cedar-bluff-land-and-water-reserve",
+    "https://dnr.illinois.gov/inpc/lwr-display.cedardrapers-bluff.html"
+   ]
+  }
+ },
+ "mo_swope_boulders": {
+  "_expect": {
+   "name": "Swope Boulders",
+   "region": "Missouri"
+  },
+  "blurb": "Swope Boulders is a bouldering area in Swope Park in Kansas City, Missouri. Every climb is a boulder problem, from V0 up to V8, with most between V0 and V5. The boulders are rough limestone blocks, and the problems tend to be short. No Hands Boulder and Pocket Boulder hold the most climbs, followed by The Schoolroom, with many smaller boulders spread around them. The EcoLiberator Area has roofy limestone with steep, short lines, though a few of the nearby pieces of rock are chossy.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105963053/swope-boulders",
+    "https://www.mountainproject.com/area/116981609/ecoliberator-area",
+    "https://climbingzine.com/4140-2/"
+   ]
+  }
+ },
+ "nv_blue_diamond_area": {
+  "_expect": {
+   "name": "Blue Diamond Area",
+   "region": "Nevada"
+  },
+  "blurb": "The Blue Diamond Area is a limestone climbing area around the town of Blue Diamond, west of Las Vegas and southeast of Red Rock. Sport climbing dominates, and nearly all of it is at Blue Diamond Cave, a wall up to 200 feet tall that faces southeast. Grades run from 5.9 to 5.14, and most routes fall between 5.10 and 5.13. The hardest and steepest lines are in and around the cave, while the terrain to its left offers vertical, technical face climbing around 5.10. Winter gives the most workable all-day conditions at the cave, and spring afternoons are also climbable. A few boulder problems sit nearby.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120445219/blue-diamond-area",
+    "https://www.mountainproject.com/area/120445228/blue-diamond-cave"
+   ]
+  }
+ },
+ "nv_southern_outcrops": {
+  "_expect": {
+   "name": "Southern Outcrops",
+   "region": "Nevada"
+  },
+  "blurb": "Southern Outcrops is a group of small crags at the south end of Red Rock, Nevada, where the cliffs shrink and the mountainsides break up. The climbing is mostly trad, with grades from 5.6 to 5.11 and the most routes between 5.7 and 5.9, plus a handful of boulder problems. The rock is sandstone. Illusion Crags holds the most climbs, with classic single-pitch trad routes; its main cliff faces east, while the routes on its left side face nearly south. Chocolate Rocks has short, varnished walls of mostly single-pitch trad that face south and take a lot of sun, and it is climbed in spring, fall and winter. Disappearing Buttress is a third crag with a good number of routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105731989/southern-outcrops",
+    "https://www.mountainproject.com/area/105732209/illusion-crags",
+    "https://Summitpost.org/chocolate-rocks-5-6-5-10c/887349"
+   ]
+  }
+ },
+ "_skipped": {
+  "mn_mini_fortress_area": "Only one page about the region itself (Mountain Project); the other fetched pages describe the parent park, and no second page about Mini Fortress or a sub-area could be fetched."
+ }
+}

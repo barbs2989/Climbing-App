@@ -1,0 +1,22 @@
+{
+ "ut_farmington": {
+  "_expect": { "name": "Farmington", "region": "Utah" },
+  "blurb": "Farmington is in Davis County on the Wasatch Range, with its climbing in the canyon directly above the town of Farmington, Utah. The mix is wide: trad leads, followed by sport, boulder problems, top-ropes and a small number of ice and mixed routes. Grades on rock run from 5.5 to 5.11, the boulders sit mostly at V1 and V2, and the ice is WI3 to WI4. Much of the rock in the canyon is unstable and rotten, though a few climbs are good ones. Tracy's Towers stand on a hillside east of Farmington Crag, and their gneiss holds sport lines. Farmington Canyon holds the most climbs, followed by Farmington Crag.",
+  "review": { "sources": ["https://mountainproject.com/area/106929736/farmington-canyon", "https://www.mountainproject.com/area/118714510/tracys-towers"] }
+ },
+ "ut_price_canyon": {
+  "_expect": { "name": "Price Canyon", "region": "Utah" },
+  "blurb": "Price Canyon, in Central Utah, is mainly a bouldering area, with a few trad lines and a single sport route mixed in. The sandstone boulders are solid, and problems run from V0 to V9, with most between V2 and V8. The boulders are shaded in summer, which makes late summer and fall a good time to get out of the heat. Baby's Got Biceps Boulder, Trackside Boulders, Mayan Boulders and The Wave Boulder are among the sub-areas holding the most climbs. The trad lines are in the Weigh Station Area, where the sandstone varies from solid to loose and the north-facing routes stay comfortable through much of the year.",
+  "review": { "sources": ["https://www.mountainproject.com/area/107765563", "https://www.mountainproject.com/area/114014071/weigh-station-area"] }
+ },
+ "wa_skyline_arete_area": {
+  "_expect": { "name": "Skyline Arete Area", "region": "Washington" },
+  "blurb": "Skyline Arete Area is part of Mount Erie in Washington's northwest, lying to the west of the Main Wall. It is a broken group of cliffs with steep brush and gullies around it, and it includes large expanses of walls and slabs. Sport and trad routes are split about evenly, with a single top-rope line. Grades run from 5.5 to 5.11, with most between 5.7 and 5.10 and only a couple of harder lines. Central Skyline Arete, SAC Slabs, Friction Slab and West Skyline Arete are among the crags with the most climbs.",
+  "review": { "sources": ["https://mountainproject.com/area/120835810/skyline-arete-area", "https://rakkup.com/guidebook/mt-erie-rock-climbing/skyline-arete-group/s12677"] }
+ },
+ "_skipped": {
+  "va_virginia_creeper_trail_bouldering": "Pages are about the rail trail and give no rock, season or character beyond a side-activity note; too thin to write soundly.",
+  "wa_country_area_the": "Only substantive page is about the parent Index; The Country's own pages are a bare route list and a sub-area wall page.",
+  "wa_riverview_area": "The Mountain Project page says most areas are effectively closed because of the main road, and the second page covers only Riverview Park."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "wv_interp_boulders": {
+  "_expect": { "name": "Interp Boulders", "region": "West Virginia" },
+  "blurb": "Interp Boulders is a bouldering area in the New River Gorge, set in hemlock forest close to a campground. Problems run from V0 into the V8 range, with most of them between V0 and V3 and a smaller group of harder lines above that. Burnwood holds the most climbs, followed by Tuggin' Shack, which has a string of easy to moderate problems. Souvenir Roof Boulder is where the hard, powerful problems are, and Ronski Feint Boulder dries faster than the rest and catches a breeze. The trees keep the area well shaded through summer, and fall through spring is the best stretch for climbing here.",
+  "review": { "sources": ["https://thetopo.com/crags/interp-boulders/description", "https://www.mountainproject.com/area/110536397/interp-boulders"] }
+ },
+ "bc_marble_canyon": {
+  "_expect": { "name": "Marble Canyon", "region": "British Columbia" },
+  "blurb": "Marble Canyon is a limestone canyon in the Pavilion Mountain Range of south-central British Columbia, northeast of Lillooet along Highway 99. The canyon walls rise more than 800 metres, and the stone varies from solid grey rock to loose, rotten red rock. Trad and sport climbing share the place roughly evenly, with mixed climbing and a little ice as well. Most lines sit around 5.10, with a smaller group of easier routes below and a few harder ones above. Marble Canyon Rock holds the most climbs, and most of that is on the Apron, with the Headwall above it. Turquoise Lake adds mixed climbing and ice on its southwest side. The canyon is arid and hot, spring and early fall are the pleasant stretches, and the main walls face south or southwest, so an early start keeps them shaded until about noon.",
+  "review": { "sources": ["https://www.summitpost.org/area/range/363228/marble-canyon-british-columbia.html", "https://www.mountainproject.com/area/107553393/marble-canyon"] }
+ },
+ "_skipped": {
+  "wy_1_left_side_lunarscape_tribal_war_poker_face_lone_pilgr": "only pages found cover its parent (OK Corral / Wild Iris), none about this grouping itself",
+  "ak_west_grapefruit_rocks": "only one usable page (Mountain Project); the other fetched pages were a travel board and a university trip listing with no usable facts",
+  "bc_sasquatch_boulders": "the only fetched page that loads is about the parent Elbow Lake Bouldering; the Mountain Project page for the name turned out to be a different Sasquatch Boulders in Washington",
+  "ca_1_base_routes": "generic base-of-wall grouping under El Capitan; pages would be about its parent"
+ }
+}
