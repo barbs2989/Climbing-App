@@ -1,0 +1,63 @@
+{
+ "tx_petri_dish_wall": {
+  "_expect": {
+   "name": "Petri Dish Wall",
+   "region": "Texas"
+  },
+  "blurb": "Petri Dish Wall is a limestone crag near San Antonio. Its roped routes are graded from 5.5 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120275499/petri-dish-wall",
+    "https://www.mountainproject.com/area/107143945/medicine-wall"
+   ]
+  }
+ },
+ "tx_terrace_the": {
+  "_expect": {
+   "name": "Terrace, The",
+   "region": "Texas"
+  },
+  "blurb": "The Terrace is a limestone crag near Austin. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108681524/the-terrace",
+    "https://www.mountainproject.com/area/105953859/new-wall",
+    "https://www.mountainproject.com/area/105905087/barton-creek-greenbelt"
+   ]
+  }
+ },
+ "tx_mr_bubble_boulder": {
+  "_expect": {
+   "name": "Mr. Bubble Boulder",
+   "region": "Texas"
+  },
+  "blurb": "Mr. Bubble Boulder is a limestone bouldering spot near Austin. It has six problems graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117605164/mr-bubble-boulder",
+    "https://www.mountainproject.com/area/117605083/urban-assault-bouldering",
+    "https://www.mountainproject.com/area/105905087/barton-creek-greenbelt"
+   ]
+  }
+ },
+ "tx_rival_wall": {
+  "_expect": {
+   "name": "Rival Wall",
+   "region": "Texas"
+  },
+  "blurb": "Rival Wall is a limestone bouldering spot near Crawford. It has six problems graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106992350/rival-wall",
+    "https://www.mountainproject.com/area/106992314/tonkawa-falls"
+   ]
+  }
+ },
+ "_skipped": {
+  "tx_redacted": "Restricted Access: no Mountain Project page found under that name in Barton Creek Greenbelt or Texas search; placeholder name, cannot confirm a page about the crag",
+  "tx_center_wall": "Main Dome: Enchanted Rock state natural area",
+  "tx_backside_of_main_canyon": "inside Mineral Wells State Park (also top-rope)",
+  "tx_wrath_wall": "Miller Springs / Lake Belton: private land above, do-not-top-out note (consistency with tx_pilgrams_path, tx_abase_wall)"
+ },
+ "_conflicts": {}
+}
