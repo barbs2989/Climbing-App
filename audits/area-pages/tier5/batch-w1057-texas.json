@@ -1,0 +1,37 @@
+{
+ "tx_dude_wall_the": {
+  "_expect": {
+   "name": "Dude Wall, The",
+   "region": "Texas"
+  },
+  "blurb": "The Dude Wall is a crag near Briarcliff. It has seven roped routes graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112980214/the-dude-wall",
+    "https://www.mountainproject.com/area/107788017/reimers-ranch-north-shore"
+   ]
+  }
+ },
+ "tx_block_below_the_tronics": {
+  "_expect": {
+   "name": "Block Below The Tronics",
+   "region": "Texas"
+  },
+  "blurb": "Block Below The Tronics is a bouldering spot near Austin. It has seven problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114234632/block-below-the-tronics",
+    "https://www.mountainproject.com/area/114234163/hill-of-life-bouldering"
+   ]
+  }
+ },
+ "_skipped": {
+  "tx_flaky_chicks_wall_boulders": "Brownwood parent = Lake Brownwood state park; also mixes boulder problems with top-rope routes",
+  "tx_between_the_sheets": "Hueco Tanks (West Mountain), state park",
+  "tx_moonshine_roof": "Hueco Tanks (East Mountain), state park",
+  "tx_hydrophobia_area": "parent Nolan River page asks climbers to be quiet because homes sit above the cliff line (low-profile note)",
+  "tx_choppin_block": "Paradise on the Brazos, private land",
+  "tx_mai_tai_wall": "page GPS about 3.1 km from input coordinates (over the 3 km limit)"
+ },
+ "_conflicts": {}
+}
