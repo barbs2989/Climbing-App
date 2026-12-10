@@ -1,0 +1,24 @@
+{
+ "qc_gros_bloc": {
+  "_expect": {
+   "name": "Gros bloc",
+   "region": "Quebec"
+  },
+  "blurb": "Gros bloc is a bouldering spot near Rouyn-Noranda. It has five problems graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126724608/gros-bloc",
+    "https://www.mountainproject.com/area/126724592/blocs-de-la-fonderie"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_corbeau": "parent Mont-Carmel page asks climbers to be mindful of parking and the neighbouring farm (neighbour-goodwill note)",
+  "qc_mont_barri_re": "access text about parking on residents' property and asking permission at a store; list mixes ice with M grades",
+  "qc_riviere_sainte_marguerite": "place unsure: page names no town and no incorporated town is clearly within 20 km of the coordinates",
+  "qc_weir_ice": "own page says the cliff is insured by the FQME (membership/day pass); list has an unknown placeholder and M grades",
+  "qc_amiral": "own page says the cliff is under FQME insurance; access by boat",
+  "qc_paroi_du_bas": "own page: private property with access fees, priority to guided groups",
+  "qc_la_plage": "access terms unconfirmed: parent Chute Neigette says the cliff is affiliated to the FQME (consistency with qc_la_for_t)"
+ }
+}
