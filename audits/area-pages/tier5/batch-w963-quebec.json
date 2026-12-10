@@ -1,0 +1,20 @@
+{
+ "qc_7_vallot": {
+  "_expect": {"name": "Vallot", "region": "Quebec"},
+  "blurb": "Vallot is a crag near Val-David. It has nine roped routes graded from 5.3 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110808667/vallot", "https://www.mountainproject.com/area/108199756/mont-king"]}
+ },
+ "qc_rivi_re_sainte_marguerite": {
+  "_expect": {"name": "Rivière-Sainte-Marguerite", "region": "Quebec"},
+  "blurb": "Rivière-Sainte-Marguerite is a crag near Sept-Îles. Its ice routes are graded from WI4 to WI7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114207625/riviere-sainte-marguerite", "https://www.mountainproject.com/area/118163564/cote-nord-ice"]}
+ },
+ "_skipped": {
+  "qc_g_icarus": "own page and Chez Roger parent carry an FQME Access Issue: Canadian residents need FQME membership or a day pass to climb (membership requirement)",
+  "qc_i_s_l_ne": "same FQME membership / day-pass requirement on its own page and parents",
+  "qc_couloir": "own page under Paroi Echo carries the FQME membership / day-pass requirement",
+  "qc_d_gendarmes": "place unsure: only town named by a page is Saint-Zenon, about 33 km away, reached through a wildlife reserve; Lanaudiere parent carries the FQME membership / day-pass note",
+  "qc_c_gep_de_jonqui_re": "college (cegep) campus land",
+  "qc_rocher_perdu": "page Access Issue: must register at the welcome center to climb anywhere"
+ }
+}
