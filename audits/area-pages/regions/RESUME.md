@@ -24,6 +24,11 @@ strip are formation-only, so a region needs only `blurb`.
   gained "Lessons from the write runs".
 - Then per batch: `INR=<inr> node tools/lint-batches.cjs`, read self-flagged sentences, `tools/precheck-regions.mjs`
   BEFORE any write run, apply with tools/apply-regions.sh, verify.
+- RESEARCH COMPLETE 2026-12-10 00:40: all 209 batches reviewed, 905 written, 346 skipped (= all 1,251). Fix scripts
+  `tools/fix-tier50-w*.cjs` record each cut. Extra skip types this tier: travel/visitor blogs and guides, magazine hiking
+  articles, news stories about new routes, gym/guide-business pages, classics lists, both pages about the parent.
+- Apply: r250-r405 ALL DONE 2026-12-10 00:35 (156 batches, 0 refused; log job-tmp t50-apply1.log). r406-r458 running
+  (t50-apply2.log, same DONE file t50.done). Then `node tools/verify-regions.mjs 250 458` through dbslot.
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
