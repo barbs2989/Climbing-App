@@ -91,7 +91,13 @@ try {
     return false;
   }, t);
 
-  if (!(await tapText("Challenges"))) fail.push("could not reach the Challenges sub-tab — this guard verified nothing");
+  // WAIT FOR THE SUB-TAB, do not assume it. The Logbook is a lazy screen and the dev server compiles it
+  // on first request; on a slow runner 2.5s was not enough, the tap found nothing, and all eight
+  // checks below failed on a screen that had not drawn yet (run 48441409415, same commit green an
+  // hour earlier). One tap as soon as it is there; a minute with no sub-tab is a real failure.
+  let reached = await tapText("Challenges");
+  for (let i = 0; !reached && i < 60; i++) { await page.waitForTimeout(1000); reached = await tapText("Challenges"); }
+  if (!reached) fail.push("could not reach the Challenges sub-tab within 60s — this guard verified nothing");
   await page.waitForTimeout(1500);
 
   // Open the full list panel. Every list chip sets the same `showLists` state, so any one will do;

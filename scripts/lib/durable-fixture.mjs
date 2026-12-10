@@ -396,6 +396,9 @@ export async function durableFixture(log) {
   // same path the per-run invite crew uses), found again by its meet place, and its proposed days
   // rolled forward whenever they come within a week, so it never ages into a past crew (#3816).
   // Never swept: the stale sweep above only takes crews the MATE created.
+  // Handed back as `crew.id`, so a walk opens THIS crew by its card and not whichever card is first:
+  // the accounts are shared, and another job's crew can sort above it mid-teardown.
+  let crewCardId = null;
   {
     const CARD_MEET = "Glacier Creek Rd gate";
     const got = await asUser(session, `crews?route_id=eq.${CREW_ROUTE_ID}&meet_place=eq.${encodeURIComponent(CARD_MEET)}&created_by=eq.${session.user.id}&select=id,dates,agreed_date&order=created_at.asc`);
@@ -436,6 +439,7 @@ export async function durableFixture(log) {
       if (roll.status >= 300) throw new Error(`could not roll the durable crew card's days forward (HTTP ${roll.status}): ${(roll.text || "").slice(0, 200)}`);
       log(`  rolled the durable crew card's proposed day forward to ${fixtureCrewDays(1)[0]}`);
     }
+    crewCardId = card.id;
   }
 
   const mk = await asUser(session, "groups", {
@@ -585,6 +589,7 @@ export async function durableFixture(log) {
     // rows coexist and teardown deletes by id, while `vouches` is UNIQUE(from_id, to_id) so a
     // second run is refused and a shared row is torn down under the first.
     mateSession,
+    crew: { id: crewCardId },
     group,
     inviteCrew,
     // The AREA crew (0302): a crag session at World Wall the owner is invited to.
