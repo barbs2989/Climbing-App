@@ -49,6 +49,24 @@ try {
   ok(now.length === 1 && now[0].body === "third", "three pushes about one chat are ONE notification, showing the newest (" + JSON.stringify(now.map((n) => n.body)) + ")");
   ok(!!first && now[0] && now[0].at === first.at, "...and the later two kept the first one's buzz time: quiet updates, not new buzzes");
 
+  // A BACKLOG arrives back to back (a phone back in signal): delivered with no pause, the handlers overlap. The test
+  // wraps the worker's own showNotification (Playwright evaluates in the worker; sw.js itself is unchanged) to log
+  // which calls would BUZZ: the first about a tag, or any with renotify on.
+  const worker = ctx.serviceWorkers().find((w) => w.url().startsWith(new URL(BASE).origin));
+  ok(!!worker, "reached the service worker itself");
+  await worker.evaluate(() => {
+    const reg = self.registration, real = reg.showNotification.bind(reg);
+    self.__cmShows = [];
+    reg.showNotification = async (title, o) => { const had = (await reg.getNotifications({ tag: o.tag })).length; self.__cmShows.push({ tag: o.tag, buzz: !had || !!o.renotify }); return real(title, o); };
+  });
+  const C = "?push=crewchat&id=10000000-0000-4000-8000-000000000003";
+  await Promise.all([1, 2, 3, 4].map((i) => deliver({ title: "Sam in Index", body: "burst " + i, url: C, tag: "crewchat-C" })));
+  await page.waitForTimeout(3000);
+  const cNow = (await shown()).filter((n) => n.tag === "crewchat-C");
+  const log = (await worker.evaluate(() => self.__cmShows)).filter((x) => x.tag === "crewchat-C");
+  ok(cNow.length === 1 && log.length === 4, "a back-to-back burst of 4 about one chat is ONE notification (" + log.length + " shown)");
+  ok(log.filter((x) => x.buzz).length === 1, "...that buzzed ONCE, though the handlers overlapped (" + log.map((x) => (x.buzz ? "buzz" : "quiet")).join(", ") + ")");
+
   await deliver({ title: "Blake", body: "other chat", url: "?push=dm&id=20000000-0000-4000-8000-000000000002", tag: "dm-B" });
   await page.waitForTimeout(1500);
   const other = (await shown()).find((n) => n.tag === "dm-B");

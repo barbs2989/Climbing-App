@@ -1,4 +1,4 @@
--- 0616: an objective you have CLIMBED is done (owner, 2026-12-09: "logged means done").
+-- 0644: an objective you have CLIMBED is done (owner, 2026-12-09: "logged means done").
 --
 -- An objective is an intent: the app finds partners for it, warns about it and says when somebody else climbs it.
 -- Logging the climb did not end any of that. The row gained a Logged pill in the Logbook and nothing else changed,
