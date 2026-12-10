@@ -31,5 +31,5 @@ export default function TypicalConditions({route,activity,recentN,reportsUnavail
     so with no reports every pattern above is the generic discipline picture, and calling that
     "a consensus from recent trip reports" claimed a consensus that does not exist. On the route
     this was found on the page header read "0 Reports" a few hundred pixels above this line. */}
-<Lbl s={reportsUnavailable?"The general picture for the discipline":reportsPackedAt?("No signal — this reads the trip reports "+reportsSavedWith+" "+savedAgo(reportsPackedAt)+". Newer ones need a connection"):rtags.size?"From recent trip reports":(activity.length?("No reports in the last "+RECENT_DAYS+" days — general picture for the discipline"):"The general picture for the discipline")}/></div></div>;
+<Lbl s={reportsUnavailable?"The general picture for the discipline":reportsPackedAt?("No signal. This reads the trip reports "+reportsSavedWith+" "+savedAgo(reportsPackedAt)+". Newer ones need a connection"):rtags.size?"From recent trip reports":(activity.length?("No reports in the last "+RECENT_DAYS+" days — general picture for the discipline"):"The general picture for the discipline")}/></div></div>;
 }
