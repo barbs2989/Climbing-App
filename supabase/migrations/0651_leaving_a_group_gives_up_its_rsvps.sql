@@ -1,4 +1,4 @@
--- 0641 — LEAVING A GROUP GIVES UP ITS EVENT RSVPS.
+-- 0651 — LEAVING A GROUP GIVES UP ITS EVENT RSVPS.
 --
 -- Owner, 2026-12-09 (review of the Groups redesign): a climber who left a group, was removed from it, or was
 -- banned (ban_group_member deletes the membership, 0260) kept their RSVPs to its events. On a capped event that

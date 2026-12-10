@@ -9,7 +9,7 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
-- **Leaving a group gives up its event RSVPs** (owner 2026-12-09; migration 0641). When an active membership ends -- the
+- **Leaving a group gives up its event RSVPs** (owner 2026-12-09; migration 0651). When an active membership ends -- the
   climber leaves, is removed or is banned (`ban_group_member` deletes the row) -- `group_member_left_drop_rsvps` deletes
   their RSVPs, going or waitlisted, to the group's events still ahead, unless they were invited to that event; a freed
   going seat goes to the first on the waitlist through 0621's trigger. RSVPs to past events stay as the record of who went.
