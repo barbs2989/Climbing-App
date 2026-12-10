@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import OverlaySkeleton from "./OverlaySkeleton.tsx";
-import { C, MOUNTAINS, cById, pubFirst, ME, missingFacts } from "../../ClimbMatchCore.jsx";
+import { C, MOUNTAINS, cById, pubFirst, ME } from "../../ClimbMatchCore.jsx";
 import { LogAscent } from "../../lib/lazyScreens.js";
 import { deleteLogEntry } from "../../lib/deleteLogEntry.js";
-import { giveVouch, updateVouch } from "../../lib/db";
+import { giveVouch, updateVouch, deleteClimbLog } from "../../lib/db";
 
 /* logModal&& — the body of that branch of App, lifted verbatim by extract-from-parent.mjs (branch mode);
    every binding it read from App is a prop of the same name. */
@@ -12,9 +12,9 @@ interface LogClimbSheetArea { lat?: number | null; lng?: number | null; name?: s
 /** A route as the log form opens it: a catalog row or a thin database one. */
 interface LogClimbSheetRoute { id: string | number; name?: string; mountainId?: string; _dbArea?: LogClimbSheetArea | null; [k: string]: unknown }
 /** A logged climb or a conditions report. */
-interface LogClimbSheetEntry { _dbId?: string | number | null; gpxTrack?: unknown; sunVote?: unknown; [k: string]: unknown }
+interface LogClimbSheetEntry { id?: string | number; _dbId?: string | number | null; gpxTrack?: unknown; sunVote?: unknown; [k: string]: unknown }
 /** What the log form hands back on save. */
-interface LogClimbSheetSaved { editIndex?: number | null; scoutOnly?: boolean; routeId: string | number; sunVote?: string; sunNote?: string; vouchFor: Array<string | number>; crewId?: string | number; fa?: boolean; user?: unknown; date?: string; tickType: string; visibility?: string; gpxTrack?: unknown; [k: string]: unknown }
+interface LogClimbSheetSaved { id?: string | number; /** the stored row an opened log came from */ _editDbId?: string | number; /** made in this visit of the form (so it is found by its id, never by a position) */ _fresh?: boolean; /** the kind it was saved as: a conditions report or a climb */ _srcCond?: boolean; editIndex?: number | null; scoutOnly?: boolean; routeId: string | number; sunVote?: string; sunNote?: string; vouchFor: Array<string | number>; crewId?: string | number; fa?: boolean; user?: unknown; date?: string; tickType: string; visibility?: string; gpxTrack?: unknown; [k: string]: unknown }
 interface LogClimbSheetPerson { id: string | number; name?: string; avatar?: string }
 interface LogClimbSheetVouch { _targetId: string | number; _dbId?: string | number | null; [k: string]: unknown }
 interface LogClimbSheetNotif { id: string; recap?: string | number; [k: string]: unknown }
@@ -39,7 +39,6 @@ export interface LogClimbSheetProps {
   logs: LogClimbSheetEntry[];
   routeById: (id: string | number) => LogClimbSheetRoute | undefined;
   setBadgeAt: Dispatch<SetStateAction<number>>;
-  setCelebrate: Dispatch<SetStateAction<{ tick: string } | null>>;
   setCondReports: Dispatch<SetStateAction<LogClimbSheetEntry[]>>;
   /** The vouches you have given that are LIVE now: the log form ticks a vouch only if it is here, and a save gives only the ones not here. */
   givenVouches: LogClimbSheetList<LogClimbSheetVouch>;
@@ -47,20 +46,25 @@ export interface LogClimbSheetProps {
   givenVouchesUnavailable: boolean;
   setGivenVouches: (update: (pp: LogClimbSheetList<LogClimbSheetVouch>) => unknown) => void;
   setLogEditData: (v: null) => void;
-  setLogFixPrompt: (route: LogClimbSheetRoute) => void;
   setLogModal: (v: null) => void;
   setLogModalFocus: (v: null) => void;
   setLogs: Dispatch<SetStateAction<LogClimbSheetEntry[]>>;
   setNotifs: (update: (ns: LogClimbSheetList<LogClimbSheetNotif>) => unknown) => void;
   showToast: (t: string, d?: number) => void;
-  /** Saves the entry to the account. Resolves to the log's row id, or null when it did not save (signed out, or the write failed). */
-  syncLogToDb: (entry: LogClimbSheetEntry, scoutOnly: boolean, dbId: string | number | null | undefined) => Promise<string | null>;
+  /** Saves the entry to the account. Resolves to the log's row id, or null when it did not save (signed out, or the write failed). quiet: say nothing on failure (the open form shows it). */
+  syncLogToDb: (entry: LogClimbSheetEntry, scoutOnly: boolean, dbId: string | number | null | undefined, opts?: { quiet?: boolean }) => Promise<string | null>;
   tripReportsDefault: string;
   uid: string | null | undefined;
-  /** A NEW log that tags partners was saved: App offers what follows a shared climb (PostClimbSheet). */
-  onSharedClimb?: (e: LogClimbSheetSaved, route: LogClimbSheetRoute) => void;
+  /** The account's row id for a log made in this visit, once its first save has come back. */
+  logDbIdOf: (id: string | number) => string | number | null | undefined;
+  /** Marks a log made in this visit as deleted, so no save still on its way writes it back, and resolves with its account row id once any such save has finished (null: it never reached the account). */
+  logDeleted: (id: string | number) => Promise<string | number | null | undefined>;
+  /** The form's "this climb's page is still missing…" row: opens the climb with its contribute form. */
+  onSuggestFix: (route: LogClimbSheetRoute) => void;
+  /** The form's "Climb with them again" row. */
+  onClimbAgain: (people: LogClimbSheetPerson[], route: LogClimbSheetRoute, date: string) => void;
 }
-export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withdrawSunReport,addWaypointEdit,condReports,connections,crews,logCrewMates,logEditData,logModal,logModalFocus,logs,routeById,setBadgeAt,setCelebrate,setCondReports,givenVouches,givenVouchesUnavailable,setGivenVouches,setLogEditData,setLogFixPrompt,setLogModal,setLogModalFocus,setLogs,setNotifs,showToast,syncLogToDb,tripReportsDefault,uid,onSharedClimb}: LogClimbSheetProps){
+export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withdrawSunReport,addWaypointEdit,condReports,connections,crews,logCrewMates,logEditData,logModal,logModalFocus,logs,routeById,setBadgeAt,setCondReports,givenVouches,givenVouchesUnavailable,setGivenVouches,setLogEditData,setLogModal,setLogModalFocus,setLogs,setNotifs,showToast,syncLogToDb,tripReportsDefault,uid,logDbIdOf,logDeleted,onSuggestFix,onClimbAgain}: LogClimbSheetProps){
 
   /* ONE-TAP VOUCHES FROM THE LOG FORM, one path for a new log and an edit (owner 2026-12-09, fourth review).
      Who to vouch for is decided ONCE, here, against the vouches that are LIVE now (givenVouches), not inside a state
@@ -91,5 +95,84 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
     bringBack(uid);
     made.forEach(function(m){saved.then(function(logId){if(!logId)throw new Error("the climb did not save");return giveVouch(uid,m.id,JSON.stringify({ratings:{},skills:[],text:"",wouldClimbAgain:true}),{kind:"log",logId:logId}).then(function(row){return {row:row,logId:logId};});}).then(function(got){const row=got.row;if(!row)throw new Error("the vouch did not post");/* The vouch carries the climb it rests on, so editing it later opens on THIS log rather than falling to the newest shared climb. */setGivenVouches(function(pp2){return pp2.map(function(x: LogClimbSheetVouch){return x===m.v?Object.assign({},x,{_dbId:row.id,removed:!!row.removed,held:!!row.held,climb:{kind:"log",logId:got.logId,crewId:null,date:date,routeId:null,areaId:null,place:routeName}}):x;});});setTimeout(function(){showToast(row.removed?"ClimbMatch Safety removed your vouch for "+m.first+" earlier, and it is still removed. You can appeal from Profile → Vouches.":row.held?"ClimbMatch Safety is still reviewing your vouch for "+m.first+", so it isn’t showing yet.":"Vouched for "+m.first+" — added to their record");},600);}).catch(function(err: { message?: string } | null){/* a typed list has map, not filter: map is the copy filter needs */setGivenVouches(function(pp2){return pp2.map(function(x: LogClimbSheetVouch){return x;}).filter(function(x: LogClimbSheetVouch){return x!==m.v;});});/* The database's own reason when it gave one (already vouched, the partner said they were not on this climb, a block): "tick it again" would send the climber round a loop that cannot succeed. */const _why=err&&err.message&&!/did not save|did not post/.test(err.message)?err.message:"";setTimeout(function(){showToast(_why?("Couldn’t post that vouch — "+_why):"Couldn’t post that vouch — it hasn’t reached their profile. Open the log and tick it again to retry.");},700);});});
   };
-  return <Suspense fallback={<OverlaySkeleton C={C} label="Loading…"/>}><LogAscent liveVouchesUnavailable={givenVouchesUnavailable} liveVouchIds={givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);})} route={logModal} existing={logEditData} defaultVisibility={tripReportsDefault} connections={connections} crewMates={logCrewMates} meId={uid} peakCoord={(function(){const m=MOUNTAINS.find(function(mm){return mm.id===logModal.mountainId;})||logModal._dbArea||{};return m.lat!=null?{lat:m.lat,lng:m.lng,name:m.name}:null;})()} onAddWaypoint={(wp: unknown)=>addWaypointEdit(logModal,wp,"logged")} onAddGpxTrack={(pts: unknown)=>addGpxTrack(logModal,pts)} onAddTopo={(t: unknown)=>addLogTopo(logModal,t)} focus={logModalFocus} onClose={()=>{setLogModal(null);setLogEditData(null);setLogModalFocus(null);}} /* The delete was announced before the DB round trip and its rejection was swallowed, so a failed delete looked identical to a successful one — the entry came back on the next refresh with no explanation. Put it back where it was and say what happened, the same way updateCrew reverts a rejected crew edit. */onDelete={(idx: number)=>{deleteLogEntry({idx:idx,scoutOnly:!!(logEditData&&logEditData.scoutOnly),logs:logs,condReports:condReports,setLogs:setLogs,setCondReports:setCondReports,showToast:showToast,uid:uid});}} onSave={(e: LogClimbSheetSaved)=>{/* A badge this save earns is celebrated: BadgeWatcher counts what appears just after this stamp, then lets go. */const _bAt=Date.now();setBadgeAt(_bAt);setTimeout(function(){setBadgeAt(function(a){return a===_bAt?0:a;});},7000);if(e.editIndex!=null){const _srcCond=!!(logEditData&&logEditData.scoutOnly);const _tgtCond=!!e.scoutOnly;const _oldE=_srcCond?condReports[e.editIndex]:logs[e.editIndex];const _eDbId=_oldE&&_oldE._dbId;const _merged=Object.assign({},e,{_dbId:_eDbId});if(!_merged.gpxTrack&&_oldE&&_oldE.gpxTrack)_merged.gpxTrack=_oldE.gpxTrack;if(_srcCond===_tgtCond){(_tgtCond?setCondReports:setLogs)(function(p){return p.map(function(y,k){return k===e.editIndex?_merged:y;});});}else{(_srcCond?setCondReports:setLogs)(function(p){return p.filter(function(_,k){return k!==e.editIndex;});});(_tgtCond?setCondReports:setLogs)(function(p){return p.concat([_merged]);});}/* A sun vote is filed, under the climber's NAME, only for a report KNOWN to be public: a new log takes its visibility from the stored setting (0272), so until tripReportsDefault has loaded it counts as private -- fail closed. A private report's vote reaches the route through route_private_conditions (0515), never as a contribution, whose contributor column anyone can read. */const _isPub=function(x: LogClimbSheetEntry){return x.visibilityFromSetting?tripReportsDefault==="public":x.visibility==="public";};/* THE SUN VOTE FOLLOWS THE EDIT (review 2026-11-23): on a public report it is re-filed, replacing the climber's earlier row (0515), when the vote or its note changed; a vote cleared on edit, or a report made private, takes the filed vote back. */const _pubNow=_isPub(_merged),_pubWas=!!_oldE&&_isPub(_oldE);if(_merged.sunVote&&_pubNow){if(!(_oldE&&_pubWas&&_oldE.sunVote===_merged.sunVote&&String(_oldE.sunNote||"")===String(_merged.sunNote||"")))addSunReport(_merged.routeId,{vote:_merged.sunVote,note:_merged.sunNote});}else if(_oldE&&_oldE.sunVote&&_pubWas)withdrawSunReport(_merged.routeId);const _saved=syncLogToDb(_merged,_tgtCond,_eDbId);giveLogVouches(_merged.vouchFor||[],(routeById(_merged.routeId)||{}).name||"a climb",_merged.date||"",_saved);showToast(uid?(_tgtCond?"Report updated ✓":"Log updated ✓"):(_tgtCond?"Report updated on this device — sign in to keep it":"Log updated on this device — sign in to keep it"));return;}if(e.scoutOnly){setCondReports(function(p){return p.concat([e]);});syncLogToDb(e,true,null);/* A sun vote is filed, under the climber's NAME, only for a report KNOWN to be public: a new log takes its visibility from the stored setting (0272), so until tripReportsDefault has loaded it counts as private -- fail closed. A private report's vote reaches the route through route_private_conditions (0515), never as a contribution, whose contributor column anyone can read. */const _isPub=function(x: LogClimbSheetEntry){return x.visibilityFromSetting?tripReportsDefault==="public":x.visibility==="public";};if(e.sunVote&&_isPub(e))addSunReport(e.routeId,{vote:e.sunVote,note:e.sunNote});showToast(uid?"Conditions reported":"Report saved on this device — sign in so the next party sees it");(function(){const _fr=routeById(e.routeId);if(_fr&&missingFacts(_fr).length){const _mf=missingFacts(_fr).slice(0,2).join(", ");setLogFixPrompt(_fr);setNotifs(function(ns){return [{id:"fix_"+e.routeId+"_"+ns.length,icon:"",route:e.routeId,text:"You just reported conditions on "+_fr.name+" — it's still missing "+_mf+". Open it to add what you know.",fix:true,tab:"routes",routeId:e.routeId,cat:"conditions"}].concat(ns);});}})();return;}setLogs(p=>[...p,e]);const _savedNew=syncLogToDb(e,false,null);(function(){const _fr=routeById(e.routeId);if(_fr&&missingFacts(_fr).length){const _mf2=missingFacts(_fr).slice(0,2).join(", ");setLogFixPrompt(_fr);setNotifs(function(ns){return [{id:"fix_"+e.routeId+"_"+ns.length,icon:"",route:e.routeId,text:"You just logged "+_fr.name+" — it's still missing "+_mf2+". Open the route to add what you know.",fix:true,tab:"routes",routeId:e.routeId,cat:"conditions"}].concat(ns);});}})();if(e.crewId){const _rc=crews.find(function(cc){return cc.id===e.crewId;});if(_rc&&(_rc.members||[]).some(function(m){return m.climberId!==0;})){setNotifs(function(ns){if(ns.some(function(n){return n.recap===e.crewId;}))return ns;return [{id:"nshow_"+e.crewId,icon:"",recap:e.crewId,text:"Did your crew make it? Mark who showed, then vouch for who you climbed with.",read:false,cat:"crew"}].concat(ns);});}}if(["Summit","Send","Onsight","Flash","Redpoint","Lead","Repeat"].indexOf(e.tickType)>=0){const _cel={tick:e.tickType};setCelebrate(_cel);try{if(navigator.vibrate)navigator.vibrate([12,40,18]);}catch(_e){/* vibration is optional; a device without it simply does not buzz */}/* Clears only ITS OWN overlay: a badge this log earned replaces it, and must not be cut short. */setTimeout(function(){setCelebrate(function(c){return c===_cel?null:c;});},2300);}/* A sun vote is filed, under the climber's NAME, only for a report KNOWN to be public: a new log takes its visibility from the stored setting (0272), so until tripReportsDefault has loaded it counts as private -- fail closed. A private report's vote reaches the route through route_private_conditions (0515), never as a contribution, whose contributor column anyone can read. */const _isPub=function(x: LogClimbSheetEntry){return x.visibilityFromSetting?tripReportsDefault==="public":x.visibility==="public";};if(e.sunVote&&_isPub(e))addSunReport(e.routeId,{vote:e.sunVote,note:e.sunNote});showToast(uid?(e.visibility==="private"?"Logged ✓ — saved to your logbook (only you can see it)":e.visibility==="friends"?"Logged ✓ — saved to your logbook and shared with your friends":e.visibility==="crew"?"Logged ✓ — saved to your logbook and shared with your crew":"Logged ✓ — saved to your logbook and shared to this climb's conditions"):"Logged on this device — sign in to keep it and share the conditions");/* AFTER A SHARED CLIMB: App decides whether the log tagged anyone it can name. */if(!e.scoutOnly&&onSharedClimb){/* after the send celebration above (2.3 s), not underneath it */const _shared=onSharedClimb;const _route=logModal;const _after=["Summit","Send","Onsight","Flash","Redpoint","Lead","Repeat"].indexOf(e.tickType)>=0?2400:0;setTimeout(function(){_shared(e,_route);},_after);}giveLogVouches(e.vouchFor||[],(routeById(e.routeId)||{}).name||"a climb",e.date||"",_savedNew);}}/></Suspense>;
+  /* A sun vote is filed, under the climber's NAME, only for a report KNOWN to be public: a new log takes its visibility
+     from the stored setting (0272), so until tripReportsDefault has loaded it counts as private -- fail closed. A private
+     report's vote reaches the route through route_private_conditions (0515), never as a contribution, whose contributor
+     column anyone can read. */
+  const isPub=function(x: LogClimbSheetEntry){return x.visibilityFromSetting?tripReportsDefault==="public":x.visibility==="public";};
+  /* WHICH ENTRY IS THIS LOG? The form saves the same log many times in one visit (the tick, then each section), and App
+     may re-read the list from the account in between, so a position cannot be trusted: it would write one climb over
+     another. A log is found by its own id, then by its account row; only a log from before this (no id, no row: a
+     guest's, or an example) falls back to the position the form opened it at. -1: not in the list (yet). */
+  const locate=function(list: LogClimbSheetEntry[], e: { id?: string | number; _editDbId?: string | number; _fresh?: boolean; editIndex?: number | null }){
+    let k=-1;
+    if(e.id!=null)k=list.findIndex(function(y){return !!y&&y.id===e.id;});
+    if(k<0){const d=e._editDbId!=null?e._editDbId:(e.id!=null?logDbIdOf(e.id):null);if(d!=null)k=list.findIndex(function(y){return !!y&&y._dbId===d;});}
+    if(k<0&&!e._fresh&&e._editDbId==null&&typeof e.editIndex==="number")k=e.editIndex;
+    return k;
+  };
+  /* stay: the form is still open (the tick just saved, a section was left, a pause in typing). The screen itself says
+     Logged and Saved, so nothing is toasted over it (owner, 2026-12-09); a save that FAILS still says so (syncLogToDb). */
+  const onSave=function(e: LogClimbSheetSaved, opts?: { stay?: boolean; onResult?: (ok: boolean) => void }){
+    const stay=!!(opts&&opts.stay);
+    /* The form is told whether the write LANDED: it said Saved the moment it handed the log over, and a save that failed stayed "Saved" and was never sent again (review, 2026-12-09). */
+    const told=opts&&opts.onResult;const sync=function(entry: LogClimbSheetEntry, cond: boolean, dbId: string | number | null | undefined){const p=syncLogToDb(entry,cond,dbId,{quiet:stay});/* a signed-in save resolves to the row id, or null when it did not land */if(told)p.then(function(rowId){told(!!rowId);});return p;};
+    /* A badge this save earns is celebrated: BadgeWatcher counts what appears just after this stamp, then lets go. */
+    const _bAt=Date.now();setBadgeAt(_bAt);setTimeout(function(){setBadgeAt(function(a){return a===_bAt?0:a;});},7000);
+    const routeName=(routeById(e.routeId)||{}).name||"a climb";
+    if(e.editIndex!=null){
+      const srcCond=!!e._srcCond,tgtCond=!!e.scoutOnly;
+      const list=srcCond?condReports:logs;
+      const k=locate(list,e);
+      const old=k>=0?list[k]:undefined;
+      const dbId=(old&&old._dbId)||e._editDbId||(e.id!=null?logDbIdOf(e.id):null)||null;
+      const merged: LogClimbSheetEntry=Object.assign({},e,{_dbId:dbId});
+      if(!merged.gpxTrack&&old&&old.gpxTrack)merged.gpxTrack=old.gpxTrack;
+      if(srcCond===tgtCond){(tgtCond?setCondReports:setLogs)(function(p){return k>=0&&k<p.length?p.map(function(y,i){return i===k?merged:y;}):p.concat([merged]);});}
+      else{(srcCond?setCondReports:setLogs)(function(p){return p.filter(function(_,i){return i!==k;});});(tgtCond?setCondReports:setLogs)(function(p){return p.concat([merged]);});}
+      /* THE SUN VOTE FOLLOWS THE EDIT (review 2026-11-23): on a public report it is re-filed, replacing the climber's
+         earlier row (0515), when the vote or its note changed; a vote cleared on edit, or a report made private, takes
+         the filed vote back. */
+      const pubNow=isPub(merged),pubWas=!!old&&isPub(old);
+      if(merged.sunVote&&pubNow){if(!(old&&pubWas&&old.sunVote===merged.sunVote&&String(old.sunNote||"")===String(merged.sunNote||"")))addSunReport(e.routeId,{vote:merged.sunVote,note:merged.sunNote});}
+      else if(old&&old.sunVote&&pubWas)withdrawSunReport(e.routeId);
+      const saved=sync(merged,tgtCond,dbId);
+      /* A vouch rests on THIS log (0640) and is posted once it has reached the account. Only when the climber finishes: a save made in the background gives none. */
+      if(!stay)giveLogVouches(e.vouchFor||[],routeName,e.date||"",saved);
+      if(!stay)showToast(uid?(tgtCond?"Report updated ✓":"Log updated ✓"):(tgtCond?"Report updated on this device — sign in to keep it":"Log updated on this device — sign in to keep it"));
+      return k;
+    }
+    if(e.scoutOnly){
+      const at=condReports.length;
+      setCondReports(function(p){return p.concat([e]);});
+      sync(e,true,null);
+      if(e.sunVote&&isPub(e))addSunReport(e.routeId,{vote:e.sunVote,note:e.sunNote});
+      if(!stay)showToast(uid?"Conditions reported":"Report saved on this device — sign in so the next party sees it");
+      return at;
+    }
+    const at=logs.length;
+    setLogs(function(p){return p.concat([e]);});
+    const saved=sync(e,false,null);
+    if(e.crewId){const _rc=crews.find(function(cc){return cc.id===e.crewId;});if(_rc&&(_rc.members||[]).some(function(m){return m.climberId!==0;})){setNotifs(function(ns){if(ns.some(function(n){return n.recap===e.crewId;}))return ns;return [{id:"nshow_"+e.crewId,icon:"",recap:e.crewId,text:"Did your crew make it? Mark who showed, then vouch for who you climbed with.",read:false,cat:"crew"}].concat(ns);});}}
+    /* A SEND IS FELT, NOT COVERED: the form's own Logged band is the celebration now, so the buzz stays and the overlay does not. */
+    if(["Summit","Send","Onsight","Flash","Redpoint","Lead","Repeat"].indexOf(e.tickType)>=0){try{if(navigator.vibrate)navigator.vibrate([12,40,18]);}catch(_e){/* vibration is optional; a device without it simply does not buzz */}}
+    if(e.sunVote&&isPub(e))addSunReport(e.routeId,{vote:e.sunVote,note:e.sunNote});
+    if(!stay)giveLogVouches(e.vouchFor||[],routeName,e.date||"",saved);
+    if(!stay)showToast(uid?"Logged ✓ — saved to your logbook":"Logged on this device — sign in to keep it and share the conditions");
+    return at;
+  };
+  /* The delete was announced before the DB round trip and its rejection was swallowed, so a failed delete looked
+     identical to a successful one. deleteLogEntry puts the entry back and says so. A log made in this visit may still be
+     on its way to the account (no row id yet): its row is deleted once that save lands, or it would come back on reload. */
+  const onDelete=function(idx: number, scoutOnly?: boolean, id?: string | number, dbId?: string | number){
+    const cond=scoutOnly!==undefined?!!scoutOnly:!!(logEditData&&logEditData.scoutOnly);
+    const list=cond?condReports:logs;
+    const k=locate(list,{id:id,_editDbId:dbId,_fresh:id!=null&&dbId==null&&!(logEditData&&(logEditData as { _idx?: number })._idx!=null),editIndex:idx});
+    if(k<0)return;
+    const had=!!list[k]._dbId;
+    deleteLogEntry({idx:k,scoutOnly:cond,logs:logs,condReports:condReports,setLogs:setLogs,setCondReports:setCondReports,showToast:showToast,uid:uid});
+    /* Told about every delete of a log made in this visit, so a save still uploading cannot write it back. Its row is deleted once known; and because the save's own re-read of the account may have listed that row again in the meantime, it is taken out of both lists when the delete lands. */
+    if(id!=null){const settled=logDeleted(id);if(uid&&!had)settled.then(function(d){if(d==null)return;return deleteClimbLog(d).then(function(){const drop=function(p: LogClimbSheetEntry[]){return p.filter(function(y){return !(y&&y._dbId===d);});};setLogs(drop);setCondReports(drop);});}).catch(function(){showToast("Couldn’t delete that from your account. It may come back when the app reloads; delete it again from Completed.");});}
+  };
+  return <Suspense fallback={<OverlaySkeleton C={C} label="Loading…"/>}><LogAscent liveVouchesUnavailable={givenVouchesUnavailable} liveVouchIds={givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);})} route={logModal} existing={logEditData} defaultVisibility={tripReportsDefault} connections={connections} crewMates={logCrewMates} meId={uid} peakCoord={(function(){const m=MOUNTAINS.find(function(mm){return mm.id===logModal.mountainId;})||logModal._dbArea||{};return m.lat!=null?{lat:m.lat,lng:m.lng,name:m.name}:null;})()} onAddWaypoint={(wp: unknown)=>addWaypointEdit(logModal,wp,"logged")} onAddGpxTrack={(pts: unknown)=>addGpxTrack(logModal,pts)} onAddTopo={(t: unknown)=>addLogTopo(logModal,t)} focus={logModalFocus} onClose={()=>{setLogModal(null);setLogEditData(null);setLogModalFocus(null);}} onDelete={onDelete} onSave={onSave} onSuggestFix={onSuggestFix} onClimbAgain={onClimbAgain}/></Suspense>;
 }

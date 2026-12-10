@@ -373,7 +373,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     owner approves it in the proposal queue; `approve_new_route` then writes every field the form asks into
     a new `routes` row (`check:add-route-fields`, `check:approve-route-columns`), keeping the proposal
     verbatim in `provenance`. *Add an area* is the same with kind `new_area` (0360).
-  - *Log a climb* (`LogAscent`, `QuickLog`) records one VISIT as a `climb_logs` row, live at once. It never
+  - *Log a climb* (`LogAscent`) records one VISIT as a `climb_logs` row, live at once. It never
     changes the climb's facts: it feeds the Reports tab, the conditions consensus, crowds, camps, the rating
     fallback and *Recently climbed* (the full map is in [logbook-crews-home.md](logbook-crews-home.md)). Its
     bridges to the facts are the *still missing …* alert (`missingFacts`) that opens the contribute form, the
