@@ -639,7 +639,7 @@ function roadReportOf(a){if(!a)return null;const tags=a.condTags||[];const first
 
 const RECENT_DAYS=45;
 function ago(d){if(!d)return "";const t=new Date(d).getTime();if(isNaN(t))return "";const days=Math.floor((Date.now()-t)/86400000);if(days<=0)return "today";if(days===1)return "1d ago";if(days<7)return days+"d ago";if(days<30)return Math.floor(days/7)+"w ago";if(days<365)return Math.floor(days/30)+"mo ago";return Math.floor(days/365)+"y ago";}
-function isRecent(d){if(!d)return false;const t=new Date(d).getTime();return !isNaN(t)&&(Date.now()-t)<=RECENT_DAYS*86400000;}
+/* Whole LOCAL calendar days (audit of #4344): a date-only "2026-10-25" parsed as UTC midnight, so a report from exactly RECENT_DAYS days ago — or, on a US evening, one a day younger — fell outside the window the screen calls "the last 45 days". */function isRecent(d){if(!d)return false;const s=String(d);const t=/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+"T12:00:00"):new Date(s);if(isNaN(t.getTime()))return false;const day=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime(),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();return Math.round((today-day)/86400000)<=RECENT_DAYS;}
 
 
 
