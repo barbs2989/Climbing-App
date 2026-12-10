@@ -270,7 +270,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - **And it was, for the Groups screen (2026-10-14):** *"You haven’t joined a group yet"* has no
       `no` and no zero, so neither branch could spell it. `haven’t joined` is in the vocabulary and
       the phrase is in `MUST_SPELL`. Groups is walked from `TABS` now (it left the Crew tab), and the
-      injection suite's `groups` case neutralises For you's `groupsUnavailable` test and names the
+      injection suite's `groups` case neutralises Your groups' `groupsUnavailable` test (For you's until 2026-12-02) and names the
       FINDING line (`/^ {2}Groups — /m`) — every run prints a table naming every screen, so a bare
       `/Groups/` would match a failure about any screen at all.
   - **THE STALE-BOOKKEEPING ALARM FIRED, AND CLOSING IT TOOK TWO FIXES, NOT ONE.** The
