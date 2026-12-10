@@ -35,7 +35,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   already uses (`notification_state.prefs`, 0469) mute push too, for every device. *Discussion* mutes the
   reply and @mention pushes (0595, owner 2026-12-09) — "a new comment in a thread you posted in" stays in the bell only.
 - **Lock screen** (decision 6): the sender's public name (`show_name` respected, else `@username`) and, for a message,
-  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members, and a trip report's only climbers who can open that report — theirs, public, their confirmed crew's, or a friend's friends-only one (`push_comment_readable_by`, 0603). A reply or mention push is not sent at insert: it waits in `push_comment_pending` and `push_comment_flush()` (pg_cron, every minute) sends it once it is 45 seconds old and the comment is still visible, so a comment the screening MODEL holds after the insert never reaches a lock screen (0603). Everything else is name + action.
+  up to 80 characters of it (*Sent a photo* / *Sent a video* when it has no words). A reply or a mention is *<name> replied to you* / *<name> mentioned you* over *On <climb, area or group>: <up to 80 characters, the format bar's marks removed>*. A group post's thread reaches only the group's active members, and a trip report's only climbers who can open that report — theirs, public, their confirmed crew's, or a friend's friends-only one (`push_comment_readable_by`, 0603). A reply or mention push is not sent at insert: it waits in `push_comment_pending` and `push_comment_flush()` (pg_cron, every minute) sends it once it is 45 seconds old and the comment is still visible, so a comment the screening MODEL holds after the insert never reaches a lock screen (0603). A queued push goes out only while the words it was queued with are still the comment's words: an edit inside the wait queues it again with the NEW words and a new wait (a mention only if the edit still names that climber), because the model screens the comment's CURRENT text (0624). A held group post's author is still pushed on their own post. One recipient's failing row is dropped, never retried, and cannot stop the flush for others (0608, 0624). Everything else is name + action.
 - **What else silences a push** (0598, the 2026-12-09 review): a climber you **restricted** (0270: they reach you
   "without a badge or a notification") never pushes you, whatever they do; a chat you **muted** (0422,
   `conversation_state.muted_until`, *until you turn it back on* included) sends no push until the mute runs out. A
@@ -49,7 +49,9 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   lost by a brand-new device, or refused by the push service no longer silences the rest of the chat. One queued in the
   last **5 minutes** also counts (0610; 30 seconds in 0600), so two quick messages do not buzz twice and a phone out of
   signal, which shows nothing, is not queued one push per message. A phone back in signal that is handed a backlog buzzes
-  **once a minute per chat** (`public/sw.js`: a push whose tag already buzzed in the last minute replaces it quietly).
+  **once a minute per chat** (`public/sw.js`: a push whose tag already buzzed in the last minute replaces it quietly;
+  the look-then-show runs one push at a time per tag, `oneAtATime`, because overlapping handlers all buzzed). Not on an
+  iPhone: Safari ignores `renotify`, so there every push alerts.
   **No Web Push Topic** (it was tried in #4343 and removed): FCM maps a Topic to a collapse key and keeps at most four
   per device, so a phone offline for a day could silently lose a fifth chat or a once-only fire alert. A chat under a
   popup (a profile, the résumé, the Menu, Settings) does not count as on screen, so its push shows. The read time the
@@ -162,7 +164,7 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
-| `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
+| `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings or device read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
 | `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
 | `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
 | `supabase/migrations/0603_push_comment_after_screening_and_report_readers.sql` | `push_comment_pending`, `push_comment_flush` (the every-minute `push-comment-flush` job), `push_comment_readable_by` for trip reports |
