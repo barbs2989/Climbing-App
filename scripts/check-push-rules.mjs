@@ -259,6 +259,15 @@ g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by
 ok(g[O] === 1 && /^Asked to join your .* crew$/.test(g.last[O].body) && g.last[O].url === `?push=crew&id=${C2}`, "a join request pushes the organiser, and opens the crew");
 g = await pushes(`update crew_members set status = 'confirmed' where crew_id = $1 and user_id = $2`, [C2, F]);
 ok(g[O] === 0 && g[F] === 0, "accepting it pushes nothing");
+// 0633: a join request taken back and sent again buzzes the organiser once a day, not every time. (A friend request
+// cannot be re-sent at all: the database refuses asking again for 30 days.)
+const C3 = "10000000-0000-4000-8000-000000000003";
+await db.exec(`insert into crews (id, route_id, created_by) values ('${C3}', 'r_liberty', '${O}')`);
+g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by) values ($1, $2, 'pending', $2)`, [C3, E]);
+ok(g[O] === 1, "(control) a request to join pushes the organiser");
+await db.exec(`delete from crew_members where crew_id = '${C3}' and user_id = '${E}'`);
+g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by) values ($1, $2, 'pending', $2)`, [C3, E]);
+ok(g[O] === 0, "taken back and asked again, it does not push again the same day (0633)");
 
 console.log("\nA proposed day (e)");
 const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
@@ -269,6 +278,17 @@ g = await pushes(`update crews set meet_place = 'the park and ride' where id = $
 ok(g[O] === 0 && g[E] === 0, "any other change to the crew pushes nothing");
 g = await pushes(`update crews set agreed_date = $2, dates = dates || to_jsonb($3::text) where id = $1`, [CREW, day(10), day(11)]);
 ok(g[O] === 0 && g[E] === 0, "once the crew has its day, another proposal pushes nothing");
+// 0633: the push names whoever WROTE the day, not whoever date_proposers claims. The organiser writing the crew
+// directly, naming another member as proposer, must not get past a block of the organiser.
+// push_open for this case only: S, the climber named as proposer, is off the allow-list, and is the one who can say
+// whose name the push carries.
+await db.exec(`update crews set agreed_date = null where id = '${CREW}'; insert into blocked_users (blocker, blocked) values ('${E}', '${O}'); insert into app_settings (key, value) values ('push_open', 'true')`);
+await db.query("select set_config('request.jwt.claim.sub', $1, false)", [O]);
+g = await pushes(`update crews set dates = dates || to_jsonb($2::text), date_proposers = date_proposers || jsonb_build_object($2::text, $3::text) where id = $1`, [CREW, day(12), S]);
+await db.query("select set_config('request.jwt.claim.sub', '', false)");
+await db.exec(`delete from blocked_users; delete from app_settings where key = 'push_open'`);
+ok(g[E] === 0, "an organiser who names someone else as proposer cannot reach a member who blocked the organiser (0633)");
+ok(g[S] === 1 && g.last[S] && g.last[S].title === "@owen", "...and the push is named for the organiser who wrote it (" + (g.last[S] && g.last[S].title) + ", " + g[S] + " push)");
 
 console.log("\nA group invite and a join request (f)");
 const G = "20000000-0000-4000-8000-000000000001";
@@ -346,6 +366,13 @@ ok(g[E] === 0 && g[F] === 0, "a group post's thread does not reach climbers who 
 await db.exec(`update group_members set status = 'active' where group_id = '${G}' and user_id = '${F}'`);
 g = await comment(O, "gp_" + GP, "@casey you in?");
 ok(g[F] === 1 && g.last[F].body.startsWith("On Cascade Alpine Club: "), "...an active member is reached, and the body names the group");
+// 0633: an EVENT thread (0621, ge_<event id>) reaches only who can read the event: an active member or an invitee.
+const GE = "41000000-0000-4000-8000-000000000001";
+await db.exec(`insert into group_events (id, group_id, host, title, event_date) values ('${GE}', '${G}', '${O}', 'Crag day', current_date + 7)`);
+g = await comment(O, "ge_" + GE, "@avery carpool from the north lot?");
+ok(g[E] === 0, "an event thread in a group the climber is not an active member of does not reach their lock screen (0633)");
+g = await comment(O, "ge_" + GE, "@casey carpool from the north lot?");
+ok(g[F] === 1, "...an active member of the group is reached");
 g = await comment(F, R, "queued reply", Q, null, false);
 ok(g[E] === 0, "a reply is NOT pushed at insert: it waits in the queue for screening (0603)");
 g = await pushes(FLUSH, []);
