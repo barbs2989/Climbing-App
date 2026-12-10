@@ -1,0 +1,21 @@
+{
+ "sd_vertigo_view": {
+  "_expect": {"name": "Vertigo View", "region": "South Dakota"},
+  "blurb": "Vertigo View is a crag near Hill City. It has six roped routes graded from 5.6 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106626052/vertigo-view", "https://www.mountainproject.com/area/105714243/outlets"]}
+ },
+ "sd_great_north_wall": {
+  "_expect": {"name": "Great North Wall", "region": "South Dakota"},
+  "blurb": "Great North Wall is a crag near Garretson. It has six roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106726973/great-north-wall", "https://www.mountainproject.com/area/105874281/palisades-state-park"]}
+ },
+ "_skipped": {
+  "sd_eastern_area": "page calls its map location a best guess; also no town supported",
+  "sd_bell_tower": "page calls its map location a best guess",
+  "sd_shady_acres": "lowest stored bucket is 5.1 (class-terrain end; three 5.1 lines) mixed with real roped routes",
+  "sd_tower_of_the_gods": "stored/page grades include a 5.3 line (class-terrain end) mixed with roped routes",
+  "sd_atomic_boulder": "page carries Access Issue 'Check NPS for Closures' (Mount Rushmore parent chain)",
+  "sd_two_perspectives_boulder": "page carries Access Issue 'Check NPS for Closures' (Mount Rushmore parent chain)"
+ },
+ "_conflicts": {}
+}

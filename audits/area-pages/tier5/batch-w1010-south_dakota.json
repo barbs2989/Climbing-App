@@ -1,0 +1,65 @@
+{
+ "sd_gold_mine": {
+  "_expect": {
+   "name": "Gold Mine",
+   "region": "South Dakota"
+  },
+  "blurb": "Gold Mine is a crag near Lead. It has seven roped routes graded from 5.10 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108612792/gold-mine",
+    "https://www.mountainproject.com/area/107229283/the-dark-side",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "sd_bradyism_wall": {
+  "_expect": {
+   "name": "Bradyism Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "Bradyism Wall is a crag near Lead. It has seven roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107282746/bradyism-wall",
+    "https://www.mountainproject.com/area/105864643/big-picture-gully",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "sd_prow_the": {
+  "_expect": {
+   "name": "Prow, The",
+   "region": "South Dakota"
+  },
+  "blurb": "The Prow is a limestone crag near Lead. It has seven roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106882214/the-prow",
+    "https://www.mountainproject.com/area/105868936/sunshine",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "sd_green_mile_the": {
+  "_expect": {
+   "name": "Green Mile, The",
+   "region": "South Dakota"
+  },
+  "blurb": "The Green Mile is a limestone crag near Lead. It has seven roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108057877/the-green-mile",
+    "https://www.mountainproject.com/area/107298605/shadowlands",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_needle_s_eye": "own page lists 4 climbs against 7 in the input and the input mixes boulder problems with trad routes, so a count would mislead",
+  "sd_the_demising_wall": "its page carries an Access Issue 'Check NPS for Closures' notice (parent chain under the national memorial)",
+  "sd_ephel_duath": "own page is a stub (one-line description, 'Walk' for directions) and lists 5 of 7 climbs",
+  "sd_primal_wall_area": "access unclear: about 2.5 km from Mount Rushmore, beside the memorial whose pages carry Check NPS for Closures (consistency with sd_sledgehammer)"
+ },
+ "_conflicts": {}
+}
