@@ -7,7 +7,7 @@ run from the repo root. Rules and their reasons are in `.claude/skills/route-res
 `docs/codebase/research-ledger.md`; the coverage measure is `npm run audit:coverage` (notes in
 `docs/guards/route-prose.md`).
 
-## Where it stands (updated 2026-12-09, after IC8)
+## Where it stands (updated 2026-12-09, after IC8 and the IC1–IC7 retro re-read)
 
 - **Applied:** Indian Creek’s 1080 most-used routes (IC1 30, IC2–IC8 150 each), every batch owner-approved.
   Coverage after IC8 (`audits/coverage/2026-12-09-after-ic8.json`): Indian Creek 68.8% stored, 31.86% sourced,
@@ -20,8 +20,18 @@ run from the repo root. Rules and their reasons are in `.claude/skills/route-res
   the WRITE brief does not ask for hedges. Fixed live by `batch-ic8-review-corrections.sql` (routes + ledger, old
   value in every WHERE; rollback beside it). **Make this review a pipeline step before the dry run** (reviewers
   read prose.json against raw<N>.json; their fixes go through the same copy/voice/number checks — 21 of their 58
-  first drafts copied 8-word runs or named the first ascent). **IC1–IC7 very likely carry the same omissions**
-  — they were never re-read this way; that retro pass is the next owner decision.
+  first drafts copied 8-word runs or named the first ascent).
+- **Done 2026-12-09: the IC1–IC7 safety/hedge retro re-read.** 881 pages re-read (3 paced fetchers), 840 routes
+  with live text and a page; 8 offline reviewers found 176 problems, a strict claim-by-claim verify pass reworded
+  33 and dropped 3, and 173 were applied on 159 routes (120 safety, 38 hedge, 14 wrong, 1 unsupported) by
+  `batch-ic-retro-safety-corrections.sql` (routes + ledger, old value in every WHERE; rollback beside it;
+  row-match 346/346, re-read 173/173). Lessons: (1) the verify pass matters — reviewers stated DATED warnings
+  ("as of fall '05") in the present tense and twice reversed the page; (2) a reviewer can misreport its own
+  count (said 50 of 105; its findings spread across all four quarters), so check the spread, not the claim;
+  (3) fetchers sharing one browser tab overwrite each other — give each its own tab, and check every saved page's
+  h1 against its url. Not reviewable: 19 routes with live text but no page url, 1 empty page. Found in passing:
+  `ut_airwolf` and `ut_sparks_wall_best_in_show_airwolf` are ONE page (a likely duplicate route, not merged);
+  `ut_bongo_flake` and `ut_meow_mix` rack text on the row no longer matches the ledger (changed after us).
 - **Also IC8:** the database timed out twice mid-enrich (stopped at the last route; finished later), and the
   machine's low-memory reaper killed three queued background DB runs — run slot work in the foreground. Numeric
   re-checks can run OFFLINE against raw<N>.json (no second crawl).
@@ -41,8 +51,8 @@ run from the repo root. Rules and their reasons are in `.claude/skills/route-res
 - **Rules added in IC5:** pace Mountain Project (`PACED.md`: ≤3 agents, one page per agent at least 4 s apart, stop
   on repeated 429s — 8 parallel agents got rate-limited); verifiers set `rack_complete` and `stage.mjs` holds any
   rack that omits gear the page lists; read the page's Descent section.
-- **Next:** the IC1–IC7 safety/hedge re-read (offline, ~780 routes, needs each batch's page text — IC1–IC6 saved
-  none, so their pages must be read again, paced), then IC9 or Clear Creek Canyon (#2).
+- **Next:** IC9 (Indian Creek, ~633 left) or Clear Creek Canyon (#2) — with the safety/hedge review as a
+  pipeline step before the dry run.
 
 ## Where it stopped earlier (paused by the owner, 2026-11-24)
 
