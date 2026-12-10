@@ -1,0 +1,21 @@
+{
+ "ri_back_woods_slab": {
+  "_expect": {"name": "Back Woods Slab", "region": "Rhode Island"},
+  "blurb": "Back Woods Slab is a bouldering spot near Lincoln. It has seven problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120739978/back-woods-slab", "https://www.mountainproject.com/area/120739912/back-woods-boulders"]}
+ },
+ "ri_hurricane_boulder": {
+  "_expect": {"name": "Hurricane Boulder", "region": "Rhode Island"},
+  "blurb": "Hurricane Boulder is a bouldering spot near Lincoln. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117746426/hurricane-boulder", "https://www.mountainproject.com/area/121779247/the-talus-area"]}
+ },
+ "_skipped": {
+  "ri_farewell_boulder": "place unsure: Beach Pond straddles RI/CT and no fetched page names a town",
+  "ri_fox_cave": "parent Connors Farm page: houses within earshot, town permission could change (neighbour goodwill)",
+  "ri_you_must_be_this_tall_boulder": "page list holds a V-easy placeholder entry (Glass Tube)",
+  "ri_the_blues_boulder": "place unsure (page names only the hamlet Rockville) and parent Rockville page says access is a patchwork and complicated",
+  "ri_stone_dune_boulder": "parent Riverwood page: keep it low key, neighbours object, land trust has not voiced an opinion on climbing",
+  "ri_bean_boulder": "page list holds a V-easy placeholder entry and sits on an estate"
+ },
+ "_conflicts": {}
+}
