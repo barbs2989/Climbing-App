@@ -1,0 +1,29 @@
+{
+ "sd_backside_damn_boulder": {
+  "_expect": {"name": "Backside Damn Boulder", "region": "South Dakota"},
+  "blurb": "Backside Damn Boulder is a bouldering spot near Custer. It has five problems graded from V5 to V12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106887962/backside-damn-boulder", "https://www.mountainproject.com/area/113759738/sylvan-lake-bouldering"]}
+ },
+ "sd_big_chief_boulder": {
+  "_expect": {"name": "Big Chief Boulder", "region": "South Dakota"},
+  "blurb": "Big Chief Boulder is a limestone bouldering spot near Custer. It has five problems graded from V0 to V13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121965848/big-chief-boulder", "https://www.mountainproject.com/area/121936848/land-of-the-frontier-bouldering"]}
+ },
+ "sd_bogus_jim_boulder": {
+  "_expect": {"name": "Bogus Jim Boulder", "region": "South Dakota"},
+  "blurb": "Bogus Jim Boulder is a sandstone bouldering spot near Piedmont. It has five problems graded from V4 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121687938/bogus-jim-boulder", "https://www.mountainproject.com/area/121687903/bogus-jim-boulders"]}
+ },
+ "sd_seepy_creepy_wall": {
+  "_expect": {"name": "Seepy Creepy Wall", "region": "South Dakota"},
+  "blurb": "Seepy Creepy Wall is a limestone crag near Lead. It has five roped routes graded from 5.11 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107589823/seepy-creepy-wall", "https://www.mountainproject.com/area/107298605/shadowlands"]}
+ },
+ "_skipped": {
+  "sd_voting_booth_boulders": "about 1.4 km from Mount Rushmore and under the national memorial (Check NPS for Closures)",
+  "sd_jellyfish_wall": "about 1.6 km from Mount Rushmore (within 3 km)",
+  "sd_center_stable_wall": "about 2.5 km from Mount Rushmore (within 3 km)",
+  "sd_1880_wall_west": "its page carries an Access Issue 'Check NPS for Closures' notice (parent chain under Mt Rushmore National Memorial)"
+ },
+ "_conflicts": {}
+}
