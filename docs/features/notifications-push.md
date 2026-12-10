@@ -48,10 +48,12 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   `{ kind: "shown", id, ack }` back to `send-push`, which sets `push_outbox.shown_at`. A push hidden over the open chat,
   lost by a brand-new device, or refused by the push service no longer silences the rest of the chat. One queued in the
   last **5 minutes** also counts (0610; 30 seconds in 0600), so two quick messages do not buzz twice and a phone out of
-  signal, which shows nothing, is not queued one push per message. Every push also carries a Web Push **Topic** made
-  from its tag (`pushTopic`, RFC 8030): the push service keeps only the newest waiting push per chat, so a phone back
-  in signal wakes to one buzz per chat, not a backlog. A chat under a popup (a profile, the résumé, the Menu, Settings)
-  does not count as on screen, so its push shows.
+  signal, which shows nothing, is not queued one push per message. A phone back in signal that is handed a backlog buzzes
+  **once a minute per chat** (`public/sw.js`: a push whose tag already buzzed in the last minute replaces it quietly).
+  **No Web Push Topic** (it was tried in #4343 and removed): FCM maps a Topic to a collapse key and keeps at most four
+  per device, so a phone offline for a day could silently lose a fifth chat or a once-only fire alert. A chat under a
+  popup (a profile, the résumé, the Menu, Settings) does not count as on screen, so its push shows. The read time the
+  rule compares is the **database's** (0632: a climber's `crew_reads` write is stamped `now()`), not the phone's clock.
 - **A muted crew chat still hears a proposed day** (owner, 2026-12-09): muting silences the conversation; a day put
   forward is a plan that waits on your answer, so it still pushes (category *Crew updates* off silences it).
 - **No app quiet hours** (decision 7): the phone's Focus / Do Not Disturb handles nights. **Narrowed 2026-12-09 (owner):**
@@ -153,7 +155,8 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `supabase/migrations/0600_push_counts_shown.sql` | `push_outbox.ack` / `shown_at`, `push_on_crew_message` (only a shown push counts), `push_on_crew_day` and `push_on_group_member` (one failing recipient is skipped) |
 | `supabase/functions/send-push/index.ts` | `vapidKeys`, the `setup`, `push` and `shown` calls |
 | `supabase/migrations/0610_push_unshown_grace_five_minutes.sql` | `push_on_crew_message` (an unshown push holds the chat for 5 minutes) |
-| `supabase/functions/_shared/webpush.ts` | `pushTopic`, `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
+| `supabase/migrations/0632_crew_read_time_from_the_server.sql` | `crew_reads_server_time` (a climber's read mark is stamped by the database) |
+| `supabase/functions/_shared/webpush.ts` | `encryptPushPayload`, `decryptPushPayload`, `vapidAuthorization`, `allowedPushEndpoint`, `isYoungAndUnproven` |
 | `supabase/functions/_shared/hooksig.ts` | `checkHook` (shared with screen-content) |
 | `public/sw.js` | the `push` and `notificationclick` handlers, `isWebKit`, `askShowing` |
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
@@ -179,8 +182,11 @@ reads their own, writes go through `push_subscribe` / `push_unsubscribe`), `push
 - A message the model screener holds AFTER it was sent (screen-content runs once the row is in) has already been pushed.
   A message that matches the term list is held on insert and never pushes.
 - The "once until opened" rule reads `crew_reads.last_read_at`; a member who reads the chat on a device that never
-  writes that row is pushed for the next message after their last recorded read. That row's time comes from the
-  phone's clock (`markCrewRead`), so a badly wrong phone clock bends the rule.
+  writes that row is pushed for the next message after their last recorded read. Since 0632 the database stamps that
+  time, so a wrong phone clock no longer bends the rule.
+- A chat counts as on screen unless a profile, the résumé, the Menu or Settings covers it; a rarer overlay over the
+  chat (a photo viewer, a report sheet) still counts as on screen and hides that chat's push. It recovers: the next
+  message after 5 minutes pushes.
 - Safari on an iPhone always shows the push, even over the chat it is about (see decision 7 above).
 - A lost "shown" report (the phone went offline between showing and reporting) only means the next crew message
   buzzes too: the safe direction. Turning it on can take most of a minute the first time Chrome registers with its

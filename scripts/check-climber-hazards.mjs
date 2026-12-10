@@ -179,7 +179,8 @@ const ch = fs.readFileSync(path.join(ROOT, "lib/climberHazards.js"), "utf8");
 const help = fs.existsSync(path.join(ROOT, "lib/Help.jsx")) ? fs.readFileSync(path.join(ROOT, "lib/Help.jsx"), "utf8") : "";
 check(!/not in the route info/.test(ov + sm + help) && /hazards recently/.test(ov) && /" recently"/.test(sm), "the banner, the Safety line and Help say 'reported ... recently' and claim nothing about the route info");
 check(/recentReportCount\(h\)/.test(ov) && /recentReporterCount\(rkFlagged\)/.test(ov) && /recentReporterCount\(flaggedHaz\)/.test(sm), "the banner and the Safety line count RECENT reports and the climbers who filed them");
-check(/const hz=rkFlagged\.map\(h=>h\.label\);/.test(ov) && /hzN=rkFlagged\.length;/.test(ov), "the Overview card's recent-hazards line and its hazard count are the banner's own list, on every discipline");
+/* any OTHER hazard count on Overview must be the banner's too (the non-alpine reports line that counted tags was removed from main on 2026-12-09) */
+check(/const hz=rkFlagged\.map\(h=>h\.label\);/.test(ov) && [...ov.matchAll(/hzN=([^;]*);/g)].every((m) => m[1] === "rkFlagged.length"), "the Overview card's recent-hazards line, and any hazard count beside it, are the banner's own list");
 check(/export function climberFlaggedHazards\(route, activity\) \{/.test(ch) && /export function isClimberFlagged\(h\) \{/.test(ch), "the announcing functions' signatures take no votes (a defaulted third parameter would not show in .length)");
 check(/const extra=uncategorisedRecentHazards\(activityAll\)/.test(cp), "the HAZARDS list's uncategorised rows come from the same builder the announcement uses");
 check(!/recent report"/.test(crow), "a row's 'said it was not present' count is not called 'recent' (it counts reports of any age)");
