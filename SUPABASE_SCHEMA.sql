@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 99 tables, 978 columns, 548 keyed/checked constraints (176 foreign keys), 274 RLS policies.
+-- Counts: 100 tables, 993 columns, 555 keyed/checked constraints (179 foreign keys), 274 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -1806,6 +1806,8 @@ CREATE TABLE public.push_comment_pending (
   kind text NOT NULL,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   text_snapshot text,
+  first_at timestamp with time zone NOT NULL DEFAULT now(),
+  requeues integer NOT NULL DEFAULT 0,
   CONSTRAINT push_comment_pending_pkey PRIMARY KEY (comment_id, user_id),
   CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text]))),
   CONSTRAINT push_comment_pending_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
