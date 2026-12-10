@@ -69,14 +69,14 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
      per (from_id, to_id) and giveVouch upserts it, so a second one-tap vouch would replace a full vouch with an empty
      one. "Vouched for" is said only once the post SUCCEEDS; a failed post comes back out of givenVouches, so the form
      shows it unticked and ticking it again retries.
-     WHAT IT SAYS, AND WHAT IT RESTS ON (owner 2026-12-09, migration 0620): the row is labelled "I'd climb with them again",
+     WHAT IT SAYS, AND WHAT IT RESTS ON (owner 2026-12-09, migration 0640): the row is labelled "I'd climb with them again",
      so the tap posts exactly that statement and no stars, skills or words. Every vouch rests on a climb the two share, and
      this one rests on THIS log: `saved` resolves to the log's row id once it has reached the account, and the vouch is
      posted then. A log that did not save backs nothing, so the vouch is taken back out and the toast says so. */
   const giveLogVouches=function(ids: ReadonlyArray<string | number>, routeName: string, date: string, saved: Promise<string | null>){
     /* YOUR VOUCHES UNREAD: givenVouches is [] then, so every stored id would look new and be re-posted. Give nothing until they have loaded (the form offers no vouch row then either). */
     if(givenVouchesUnavailable)return;
-    /* A VOUCH THAT IS NOT SHOWING IS NOT LIVE (0620): one whose climb is gone (needsClimb) is off their profile, so ticking that partner here brings it back, resting on THIS log. Its stars and words are kept; "I'd climb with them again" is set, since that is what the row says. */
+    /* A VOUCH THAT IS NOT SHOWING IS NOT LIVE (0640): one whose climb is gone (needsClimb) is off their profile, so ticking that partner here brings it back, resting on THIS log. Its stars and words are kept; "I'd climb with them again" is set, since that is what the row says. */
     /* ...unless the team holds or removed it: that vouch cannot be given again or brought back from here, so it counts as given and the tick does nothing. */
     const live=givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);});
     const stale=givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !!v.needsClimb&&!!v._dbId&&!v.removed&&!v.held&&ids.some(function(cid){return String(cid)===String(v._targetId);});});

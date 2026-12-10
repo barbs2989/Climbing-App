@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check:vouch-rules — A VOUCH RESTS ON A CLIMB, executed against the real migrations (0620).
+// check:vouch-rules — A VOUCH RESTS ON A CLIMB, executed against the real migrations (0640).
 //
 // Owner, 2026-12-09: you can vouch for a climber only off a climb you two share (a log of yours naming them, or a
 // crew trip you were both on, once its day has passed); the vouch stores and shows that climb; one per pair; a vouch
@@ -48,8 +48,8 @@ await db.exec(`
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `);
 const files = fs.readdirSync(DIR).filter((f) => /^\d+_.*\.sql$/.test(f)).sort();
-const MIG = files.find((f) => /^0620_/.test(f));
-if (!MIG) dead("migration 0620 (a vouch rests on a climb) is not in supabase/migrations");
+const MIG = files.find((f) => /^0640_/.test(f));
+if (!MIG) dead("migration 0640 (a vouch rests on a climb) is not in supabase/migrations");
 for (const f of files) {
   try { await db.exec("begin"); await db.exec(fs.readFileSync(path.join(DIR, f), "utf8")); await db.exec("commit"); }
   catch (e) { await db.exec("rollback").catch(() => {}); dead(`${f} did not replay: ${e.message}`); }
@@ -386,7 +386,7 @@ let V;   // A's vouch for B
 {
   const src = fs.readFileSync(path.join(DIR, MIG), "utf8").replace(/\r\n/g, "\n");
   const a = src.indexOf("-- 7. the vouches that already exist"), b = src.lastIndexOf("commit;");
-  if (a < 0 || b < a) dead("could not find the existing-vouch pass in 0620");
+  if (a < 0 || b < a) dead("could not find the existing-vouch pass in 0640");
   const pass = src.slice(a, b);
   // As they were before the rule: no climb. D->A has a log (D's, naming A), E->D has nothing, C->B has the crew trip.
   await db.exec(`

@@ -68,7 +68,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
   hosts. Pure WebCrypto under Node, no network.
 
-- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0620, owner 2026-12-09).** Replays every migration into
+- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0640, owner 2026-12-09).** Replays every migration into
   PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
   who would try to break it: 60 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
   `check:guard-wiring`'s EXCLUDED with its trigger.
