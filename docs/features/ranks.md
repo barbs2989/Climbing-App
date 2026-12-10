@@ -72,8 +72,10 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   "Climbs they keep private add the rest" with a value on Send points, Onsight and Vert, "N more days / climbs they keep
   private" on the count boards ("you keep private" on your own sheet). Nothing is worked out on the phone any more: the
   freshness, rounding and float handling #4291-#4297 added for a phone-side subtraction are gone with it. A server before
-  0601 sends no summary, and then the sheet draws no private line. **Each opening is its own query** (`useRankBreakdown`: the opening's time is part of
-  the key, `gcTime` 0, no refetch on mount, focus or reconnect; owner 2026-12-09 after four review rounds kept finding
+  0601 sends no summary, and then the sheet draws no private line. **Each opening is its own query** (`useRankBreakdown`: an id for the opening -- made by the
+  sheet itself, one per target, so no caller can leave it out -- is part of the key; the query is REMOVED when the sheet
+  closes, so a stalled read is not kept; `gcTime` 0; no refetch on mount, focus or reconnect; the app's own retry policy;
+  a read ends within lib/supabase.js's 25 s request deadline, so a stall ends in the error with Try again; owner 2026-12-09 after four review rounds kept finding
   cache bugs): the sheet shows this opening's one read -- "Loading climbs…", its rows, or "Couldn’t load the climbs behind
   this number" with a Try again -- and never rows another read fetched, so a climb made private a moment ago cannot come
   back from a cache, a stalled read on one opening cannot hold the next one on "Loading", and nothing refetches behind the

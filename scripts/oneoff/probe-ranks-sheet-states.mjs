@@ -10,7 +10,9 @@
 //   5. focus, visibilitychange and online events while the sheet is open fire NO read and keep the list on screen;
 //   6. an opening whose read HANGS shows the loading state, never an earlier opening's rows;
 //   7. when the server's total differs from the tapped row, the board is asked to re-read ONCE (not again on focus);
-//   8. when that re-read failed (boardBehind), the sheet says the row may be behind.
+//   8. when that re-read failed (boardBehind), the sheet says the row may be behind;
+//   9. a hung opening's query is REMOVED from the cache when the sheet closes (no pile-up of stalled queries).
+// The targets carry NO openedAt, as a careless caller would: the sheet makes its own id per opening.
 //   node scripts/oneoff/probe-ranks-sheet-states.mjs
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
@@ -44,10 +46,11 @@ const qc = new QueryClient({ defaultOptions: { queries: { networkMode: "always",
 function App() {
   const [t, setT] = useState(null);
   window.__open = (extra) => setT({ userId: "u1", areaId: null, version: "v", board: "points", disc: "all", name: "Mia", isMe: false,
-    label: "Send points", total: "79", fmt: "79 pts", suffix: "pts", totalNum: 79, onNewer: () => { window.__newer++; }, openedAt: Date.now() + Math.random(), ...(extra || {}) });
+    label: "Send points", total: "79", fmt: "79 pts", suffix: "pts", totalNum: 79, onNewer: () => { window.__newer++; }, ...(extra || {}) });
   window.__close = () => setT(null);
   return t ? React.createElement(RankBreakdown, { target: t, onClose: () => setT(null), boardBehind: !!window.__boardBehind }) : null;
 }
+window.__qc = qc;
 createRoot(document.getElementById("root")).render(React.createElement(QueryClientProvider, { client: qc }, React.createElement(App)));
 `;
 const out = path.join(tmp, "bundle.js");
@@ -100,6 +103,10 @@ try {
   // 6
   await page.evaluate(() => window.__close()); await set({ __mode: "hang" }); await page.evaluate(() => window.__open());
   ok(await waitFor(/Loading climbs/) && !/Climb (Alpha|Bravo)/.test(await text()), "6: an opening whose read hangs shows loading, never an earlier opening's rows");
+  // 9
+  await page.evaluate(() => window.__close()); await page.waitForTimeout(200);
+  const left = await page.evaluate(() => window.__qc.getQueryCache().findAll({ queryKey: ["rank_breakdown"] }).length);
+  ok(left === 0, `9: closing a hung opening removes its query (${left} rank_breakdown queries left in the cache)`);
   // 7
   await page.evaluate(() => window.__close()); await set({ __mode: "ok", __rows: ROWS_A, __newer: 0 }); await page.evaluate(() => window.__open({ totalNum: 70 }));
   await waitFor(/Climb Alpha One/); await page.waitForTimeout(200);
