@@ -1095,3 +1095,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `check:signed-in` asserts the Crew tab names "World Wall" and prints no `undefined`;
   `check:new-climber-journey` opens an area crew as the owner and the mate must find "World Wall" under
   Any Crew. Both walk the second shape of a crew through the real app, which no static guard can.
+
+- **`check:target-ask`** asserts that **the *Did you climb it?* notification asks only about a target day the account holds, that has passed, with nothing logged since** (`lib/targetAsk.js`, a pure function), and that App builds the rows from it behind three gates: the logs read, the done list (`my_done_objectives`) and the account's target days must each have ANSWERED.
+  Why it exists: on 2026-12-09 the rule was inline in App and wrong three times in one day, each by reading something that had not arrived: `logs` while that read was out (it asked about climbs already in Completed, and counted in the bell), this device's copy of the days (a day moved on another phone), and then the account's days off the wrong shape (`useMyTargetDays` answers `{ days, startedAt }`, so it would never have asked). No browser walk stages a signed-in account with a passed day and no log, which is why it is a function and a guard and not a walk.
+  What it pins besides the rule: the bail ticks are ONE list in three places (migration `*_a_logged_objective_is_done.sql` `private.objective_live`, `lib/db-logs.js` `NOT_A_COMPLETION`, `lib/targetAsk.js`), and a scout report (no tick, no stars: `isScoutRow`) is not a completed climb in any of them.
+  What it cannot see: whether the row renders, counts toward the bell, or opens the log form.

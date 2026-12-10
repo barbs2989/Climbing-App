@@ -33,7 +33,8 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
   const [practicedOn,setPracticedOn]=useState(initial&&initial.practicedOn?initial.practicedOn:_today);
   // An older vouch can hold stars for a category the form no longer asks (Punctuality, Gear prep, Belay). Show those rows when editing it, so the voucher can keep, change or clear them -- otherwise they would ride along unseen on every save. Fixed at open, so clearing one does not make its row vanish mid-edit.
   const [rows]=useState(()=>VOUCH_RATINGS.concat(VOUCH_RATINGS_RETIRED.filter(r=>initial&&initial.ratings&&initial.ratings[r.k]).map(r=>Object.assign({},r,{hint:"No longer asked — left blank, it comes off this vouch"}))));
-  const fn=friend.name.split(" ")[0];
+  /* WHAT TO CALL THEM, as their profile does: the first name when they show it, else their @username. The sheet read "Vouch for Climber" for a climber who hides their real name (their `name` arrives as a placeholder), opened from a profile headed @robin_x. The first word of the name stays the fallback for a climber with neither (an example climber). */
+  const fn=(friend.showName&&friend.name)?friend.name.split(" ")[0]:friend.username?"@"+friend.username:String(friend.name||"them").split(" ")[0];
   const toggle=k=>setSkills(pp=>pp.indexOf(k)>=0?pp.filter(x=>x!==k):[...pp,k]);
   // Tapping the star that is already the rating clears it, so a category can be put back to unrated.
   const rate=(k,n)=>setRatings(r=>{const o=Object.assign({},r);if(o[k]===n)delete o[k];else o[k]=n;return o;});
