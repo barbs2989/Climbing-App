@@ -68,7 +68,7 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
      per (from_id, to_id) and giveVouch upserts it, so a second one-tap vouch would replace a full vouch with an empty
      one. "Vouched for" is said only once the post SUCCEEDS; a failed post comes back out of givenVouches, so the form
      shows it unticked and ticking it again retries. The vouch rates NOTHING and says nothing in the voucher's name. */
-  const giveLogVouches=function(ids: ReadonlyArray<string | number>, routeName: string, date: string){
+  const giveLogVouches=function(ids: ReadonlyArray<string | number>, routeName: string, date: string){/* YOUR VOUCHES UNREAD: givenVouches is [] then, so every stored id would look new and be re-posted — an upsert that blanks a full vouch, or brings back one taken back. Give nothing until they have loaded (the form offers no vouch row then either). */if(givenVouchesUnavailable)return;
     const live=givenVouches.map(function(v: LogClimbSheetVouch){return String(v._targetId);});
     const made: Array<{ id: string | number; first: string; v: LogClimbSheetVouch }>=[];
     ids.forEach(function(cid){const cl=cById(cid)||(connections||[]).find(function(c){return c.id===cid;});if(!cl)return;const k=String(cl.id);if(live.indexOf(k)>=0||made.some(function(m){return String(m.id)===k;}))return;made.push({id:cl.id,first:pubFirst(cl),v:{_targetId:cl.id,targetName:cl.name||null,targetAvatar:cl.avatar||null,from:ME.name,avatar:ME.avatar,route:routeName,date:date,ratings:{},skills:[],text:""}});});
