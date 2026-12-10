@@ -160,6 +160,8 @@
 -- route_flags (route_flags_reporter_fkey): FOREIGN KEY (reporter) REFERENCES auth.users(id) ON DELETE CASCADE
 -- route_flags (route_flags_resolved_by_fkey): FOREIGN KEY (resolved_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- route_flags (route_flags_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
+-- route_pairs (route_pairs_route_a_fkey): FOREIGN KEY (route_a) REFERENCES routes(id) ON DELETE CASCADE
+-- route_pairs (route_pairs_route_b_fkey): FOREIGN KEY (route_b) REFERENCES routes(id) ON DELETE CASCADE
 -- route_partner_listings (route_partner_listings_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
 -- route_partner_listings (route_partner_listings_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- route_ratings (route_ratings_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
@@ -1999,6 +2001,19 @@ CREATE TABLE public.route_link_ups (
 );
 ALTER TABLE public.route_link_ups ENABLE ROW LEVEL SECURITY;
 CREATE POLICY route_link_ups_read ON public.route_link_ups AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
+
+CREATE TABLE public.route_pairs (
+  route_a text NOT NULL,
+  route_b text NOT NULL,
+  note text NOT NULL,
+  checked_at date NOT NULL DEFAULT CURRENT_DATE,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT route_pairs_pkey PRIMARY KEY (route_a, route_b),
+  CONSTRAINT route_pairs_note_check CHECK (((char_length(note) >= 20) AND (char_length(note) <= 280))),
+  CONSTRAINT route_pairs_ordered CHECK ((route_a < route_b))
+);
+ALTER TABLE public.route_pairs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY route_pairs_read ON public.route_pairs AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
 
 CREATE TABLE public.route_partner_listings (
   user_id uuid NOT NULL,
