@@ -321,6 +321,27 @@ await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '
 g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
 await db.exec(`delete from notification_state`);
+// LOGGED MEANS DONE (0644). An objective its owner has climbed is over: no "somebody climbed it" push and no
+// fire push for it, until Still want it stamps it live again. Each is asked both ways, and E (who has not
+// climbed it) is the control that the push still goes out at all.
+await db.exec(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, created_at) values ('${O}', '${R}', 'alpine', current_date, 'Summit', 'private', now() + interval '1 minute')`);
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(g[O] === 0 && g[E] === 1, "a climber who has climbed the objective is not pushed when somebody else logs it; one who has not still is (0644)");
+if (area) {
+  await db.query(`update areas set lat = 47.0, lng = -121.0 where id = $1`, [area.id]);
+  if (!(await q(`select 1 from push_subscriptions where user_id = '${O}'`)).length) await device(O);
+  if (!(await q(`select 1 from push_subscriptions where user_id = '${E}'`)).length) await device(E);
+  let ft = (await q(`select user_id from push_fire_targets() where route_id = '${R}'`)).map((x) => x.user_id);
+  ok(ft.includes(E) && !ft.includes(O), "fire pushes leave out an objective its owner has climbed, and keep one still wanted (0644)");
+  await db.exec(`update objectives set revived_at = now() + interval '2 minutes' where user_id = '${O}' and route_id = '${R}'`);
+  ft = (await q(`select user_id from push_fire_targets() where route_id = '${R}'`)).map((x) => x.user_id);
+  ok(ft.includes(O), "Still want it puts the objective back among the fire targets");
+} else {
+  await db.exec(`update objectives set revived_at = now() + interval '2 minutes' where user_id = '${O}' and route_id = '${R}'`);
+}
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(g[O] === 1, "Still want it: the climber is pushed about that objective again");
+await db.exec(`delete from climb_logs where user_id = '${O}' and route_id = '${R}'; update objectives set revived_at = null where route_id = '${R}'`);
 
 console.log("\nA reply and an @mention in a discussion (h, i — 0595; queued until screening has answered, 0603)");
 const FLUSH = "select push_comment_flush('0 seconds')";
@@ -393,6 +414,16 @@ ok(g[F] === 1 && g.last[F].body.startsWith("On a trip report: "), "...a friend o
 await db.query(`update climb_logs set trip_report_visibility = 'public' where id = $1`, [TRL]);
 g = await comment(F, "tr_" + TRL, "@owen public now");
 ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
+// j (0645): the report's AUTHOR hears every comment on it that is not their own.
+ok(g[E] === 1 && g.last[E].title === "@casey commented on your trip report" && g.last[E].body.startsWith("On Liberty Ridge: ") && g.last[E].url === `?push=comment&id=${g.id}`, "a comment on YOUR trip report pushes you, names the climb, and opens that comment (0645)");
+g = await comment(E, "tr_" + TRL, "thanks both");
+ok(g[E] === 0, "...your own comment on your own report pushes nobody (0645)");
+g = await comment(O, "tr_" + TRL, "@avery what rack did you take?");
+ok(g[E] === 1 && g.last[E].title === "@owen mentioned you", "...a comment there that also names you is ONE push, the mention (0645)");
+await db.exec("set app.moderation_bypass = 'on'");
+g = await comment(O, "tr_" + TRL, "held words", null, "held");
+await db.exec("set app.moderation_bypass = 'off'");
+ok(g[E] === 0, "...a HELD comment on your report pushes nothing (0645)");
 g = await comment(F, R, "see you there @avery", null, null, false);
 await db.query("update comments set text = 'EDITED: see you there @avery', edited = true where id = $1", [g.id]);
 g = await pushes(FLUSH, []);
