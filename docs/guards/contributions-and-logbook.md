@@ -291,6 +291,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   section measures that it holds. It expands **every** list card in turn (Discipline Quiver
   excepted: it draws discipline chips, not rows) at **390 and 320px**, and compares the box of
   every text run in a row with every other run in that row and with the row's right edge.
+  - **It WAITS for the Challenges sub-tab (2026-12-09).** It used to load the Logbook, wait a fixed
+    2.5s and tap. The Logbook is a lazy screen the dev server compiles on first request; on a slow
+    runner it had not drawn, the tap found nothing and all eight checks failed at once (run
+    48441409415, the same commit green an hour before). It now polls for up to 60s. Eight failures
+    that all say "nothing rendered" are this, not eight findings.
   - **Blind from about 2026-11-26 to 2026-12-02, and how it went blind.** The chip it clicks to open the
     panel was found with `find()` over every span/div whose text starts "The Bulgers": the first hit was the
     STRIP wrapping every chip, whose click opens nothing, so every later step measured nothing (0 cards, "added
