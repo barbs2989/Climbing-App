@@ -1,0 +1,37 @@
+{
+ "ut_gnar_wall": {
+  "_expect": {
+   "name": "Gnar Wall",
+   "region": "Utah"
+  },
+  "blurb": "Gnar Wall is a quartzite crag near Cottonwood Heights. It has nine roped routes graded from 5.9 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117626765/gnar-wall",
+    "https://www.mountainproject.com/route/117626780/gnar-trek"
+   ]
+  }
+ },
+ "ut_riptide_wall": {
+  "_expect": {
+   "name": "Riptide Wall",
+   "region": "Utah"
+  },
+  "blurb": "Riptide Wall is a crag near Holladay. It has nine roped routes graded from 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739497/riptide-wall",
+    "https://www.mountainproject.com/route/105740345/riptide"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_dove_creek_wall": "Indian Creek: nearest incorporated town Monticello 31.4 km (over 20 km), place unsure; page also carries a raptor closure notice",
+  "ut_shock_and_awe": "no Mountain Project area page found (only route pages); Indian Creek, Monticello 33.1 km, place unsure",
+  "ut_vitamin_d_wall": "Indian Creek: nearest incorporated town Monticello 28.0 km (over 20 km), place unsure; raptor closure notice on page",
+  "ut_coffin_buttress": "Little Cottonwood Gate Buttress area is on land under a private recreational lease (access agreement could be withdrawn)",
+  "ut_allen_s_ridge_area": "same leased-land access note; also mixes an ice route with roped routes",
+  "ut_parowan_gap_wall": "Parowan Gap: raptor closures on neighbouring walls and a petroglyph cultural site; cautious skip"
+ },
+ "_conflicts": {}
+}
