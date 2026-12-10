@@ -5,7 +5,7 @@
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -50,7 +50,10 @@ function itemsFor(board, rows) {
 export default function RankBreakdown({ target, onClose, boardBehind }) {
   /* This opening's own id: one per target (a tap makes a new target object), made HERE so no caller can leave it out and
      put every opening back on one shared query. A caller's openedAt is used when given (tests seed by it). */
-  const opening = useMemo(() => (target && target.openedAt) || (target ? Date.now() + Math.random() : null), [target]);
+  /* Held in a ref keyed by the target object: React may drop a useMemo value, and a new id mid-opening would start a new read. */
+  const openRef = useRef({ target: null, id: null });
+  if (openRef.current.target !== target) openRef.current = { target, id: target ? (target.openedAt || Date.now() + Math.random()) : null };
+  const opening = openRef.current.id;
   const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version, opening });
   /* The server's number for this board and type, once this opening's read has landed; when it differs from the number
      the board showed at the tap, the board is asked to re-read so the row behind the sheet catches up. */

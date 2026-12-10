@@ -28,7 +28,7 @@ export function renderSheet(target, seed) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   // the sheet keys its query by the opening (target.openedAt, else its own id): a fixed one the seeds are keyed by
   (seed || []).forEach(([k, v]) => qc.setQueryData(k[0] === "rank_breakdown" ? [k[0], k[1], k[2], k[3], 1] : k, v));
-  return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: qc }, React.createElement(RankBreakdown, { target: { openedAt: 1, ...target }, onClose: () => {} })));
+  return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: qc }, React.createElement(RankBreakdown, { target: { ...target, openedAt: 1 }, onClose: () => {} })));
 }
 import { ME } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export const me = ME;

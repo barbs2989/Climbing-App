@@ -7,7 +7,7 @@
 //   2. a SECOND opening shows the second read's rows, never the first's (a climb made private since must not come back);
 //   3. an opening whose read FAILS shows the error and Try again, never an earlier opening's rows;
 //   4. Try again reads afresh and shows the rows;
-//   5. focus, visibilitychange and online events while the sheet is open fire NO read and keep the list on screen;
+//   5. visibilitychange (React Query v5's focus signal; a bare focus event is not one) and online events while the sheet is open fire NO read and keep the list on screen;
 //   6. an opening whose read HANGS shows the loading state, never an earlier opening's rows;
 //   7. when the server's total differs from the tapped row, the board is asked to re-read ONCE (not again on focus);
 //   8. when that re-read failed (boardBehind), the sheet says the row may be behind;
@@ -99,7 +99,7 @@ try {
   await page.evaluate(() => { window.dispatchEvent(new Event("focus")); document.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("online")); });
   await page.waitForTimeout(1200);
   const after = await page.evaluate(() => window.__calls);
-  ok(after === before && /Climb Alpha One/.test(await text()), `5: focus, visibilitychange and online fire no read (${after - before}) and keep the list`);
+  ok(after === before && /Climb Alpha One/.test(await text()), `5: visibilitychange (the focus signal) and online fire no read (${after - before}) and keep the list`);
   // 6
   await page.evaluate(() => window.__close()); await set({ __mode: "hang" }); await page.evaluate(() => window.__open());
   ok(await waitFor(/Loading climbs/) && !/Climb (Alpha|Bravo)/.test(await text()), "6: an opening whose read hangs shows loading, never an earlier opening's rows");
@@ -120,6 +120,7 @@ try {
   ok(false, "threw: " + e.message.split("\n")[0]);
 } finally {
   await browser.close().catch(() => {});
+  fs.rmSync(tmp, { recursive: true, force: true });
 }
 console.log(fails ? `\nprobe-ranks-sheet-states: ${fails} failed.` : "\nprobe-ranks-sheet-states: all ok");
 process.exit(fails ? 1 : 0);
