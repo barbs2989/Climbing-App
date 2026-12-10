@@ -57,7 +57,7 @@ const LEGACY = { id: "aaaaaaaa-0000-4000-8000-000000000001", user_id: UID, route
 
 const table = [LEGACY];           // climb_logs
 const calls = [];                 // every write the app attempted: { m, id, body, at }
-const net_ = { slowInsertMs: 0, cutUpdates: false };
+const net_ = { slowInsertMs: 0, cutUpdates: false, cutAll: false, loseInsertOnce: false, dupSeen: 0 };
 let seq = 1;
 const newId = () => "bbbbbbbb-0000-4000-8000-" + String(seq++).padStart(12, "0");
 
@@ -100,15 +100,20 @@ try {
       let body = null; try { body = JSON.parse(req.postData() || "null"); } catch { /* no body */ }
       if (m === "POST") {
         calls.push({ m, body, at: Date.now() });
+        if (net_.cutAll) return route.abort("internetdisconnected");
         if (net_.slowInsertMs) await sleep(net_.slowInsertMs);
         const row = { id: newId(), created_at: new Date().toISOString(), fa_ascent: false, developed: false, ...(Array.isArray(body) ? body[0] : body) };
+        // the primary key, as the database enforces it
+        if (table.some((r) => r.id === row.id)) { net_.dupSeen++; return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ code: "23505", details: null, hint: null, message: 'duplicate key value violates unique constraint "climb_logs_pkey"' }) }); }
         table.push(row);
+        // the request landed and its ANSWER was lost: the row exists, the browser is told the connection dropped
+        if (net_.loseInsertOnce) { net_.loseInsertOnce = false; return route.abort("internetdisconnected"); }
         return send([row], 201);
       }
       if (m === "PATCH") {
         const id = idEq && decodeURIComponent(idEq);
         calls.push({ m, id, body, at: Date.now(), cut: net_.cutUpdates });
-        if (net_.cutUpdates) return route.abort("internetdisconnected");
+        if (net_.cutUpdates || net_.cutAll) return route.abort("internetdisconnected");
         const row = table.find((r) => r.id === id);
         if (!row) return send([]);
         Object.assign(row, body);
@@ -195,8 +200,8 @@ try {
   net_.cutUpdates = true;
   const beforeCut = writes("PATCH").length;
   await page.fill(DLG + ' input[aria-label="Car-to-car time in hours"]', "9:30").catch(() => {});
-  await waitHead(/Not saved/, 15000);
-  must(/Not saved/.test(await head()), 'the form says "Not saved to your account yet"');
+  await waitHead(/Not in your account yet/, 15000);
+  must(/Not in your account yet/.test(await head()), 'the form says "Not in your account yet"');
   must(writes("PATCH").filter((c) => c.cut).length >= 1, "that update really was cut");
   const toasts = await page.evaluate(() => [...document.querySelectorAll('[role="status"],[role="alert"]')].map((x) => (x.textContent || "").trim()).filter((t) => /didn.t (save|reach)/i.test(t)));
   must(toasts.length === 0, `no toast was raised over the form for it (${toasts.length})`);
@@ -248,6 +253,63 @@ try {
   must(writes("DELETE").length === 1, `one delete went out (${writes("DELETE").length})`);
   const n3 = await completedCount();
   must(n3 === 2, `Completed still counts 2: no ghost of the deleted climb (${n3})`);
+
+  // ── F. no connection at all ──
+  console.log("\nF. no connection: the climb waits on the device, across a reload, and sends itself");
+  const rowsOf = (rid) => table.filter((r) => r.route_id === rid);
+  await openRoute("co_mt_belford_mt_belford_falls");
+  net_.cutAll = true;
+  must(await tap("Log this climb"), "opened the form");
+  await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
+  await sleep(600);
+  must(await tap("Lead", DLG), "picked Lead");
+  await sleep(250);
+  must(await tap("✓ Log it", DLG), "pressed Log it");
+  await waitHead(/Not in your account yet/, 20000);
+  must(/Not in your account yet/.test(await head()), 'the form says "Not in your account yet. Kept on this device"');
+  must(await tap("Done", DLG), "pressed Done");
+  await sleep(700);
+  must(!(await page.$(DLG)), "the form closed");
+  must(rowsOf("co_mt_belford_mt_belford_falls").length === 0, "nothing reached the account");
+  const nF1 = await completedCount();
+  const tF1 = await page.evaluate(() => document.body.innerText);
+  must(nF1 === 3 && /Waiting to send/.test(tF1), `Completed lists it, marked Waiting to send (${nF1} climbs)`);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await sleep(7000); // past the first send attempt, which is still cut
+  const nF2 = await completedCount();
+  const tF2 = await page.evaluate(() => document.body.innerText);
+  must(nF2 === 3 && /Waiting to send/.test(tF2), `after a RELOAD with no connection it is still listed, still waiting (${nF2} climbs)`);
+  must(rowsOf("co_mt_belford_mt_belford_falls").length === 0, "...and still not in the account");
+  net_.cutAll = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  for (let i = 0; i < 40 && !rowsOf("co_mt_belford_mt_belford_falls").length; i++) await sleep(500);
+  const sent = rowsOf("co_mt_belford_mt_belford_falls");
+  must(sent.length === 1 && sent[0].tick_type === "Lead", `when the connection returned it was sent by itself, once (${sent.length} row, ${sent[0] && sent[0].tick_type})`);
+  await sleep(2500);
+  const nF3 = await completedCount();
+  const tF3 = await page.evaluate(() => document.body.innerText);
+  must(nF3 === 3 && !/Waiting to send/.test(tF3), `Completed still counts 3 and nothing says Waiting to send (${nF3})`);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await sleep(7000);
+  must(rowsOf("co_mt_belford_mt_belford_falls").length === 1, "a reload after that sends nothing more (the outbox is empty)");
+
+  // ── G. the insert lands, its answer is lost ──
+  console.log("\nG. the insert reaches the account but its answer never arrives");
+  await openRoute("wa_just_enough");
+  const before = rowsOf("wa_just_enough").length;
+  net_.loseInsertOnce = true;
+  must(await tap("Log this climb") || await tap("Logged. Log this climb again"), "opened the form");
+  await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
+  await sleep(600);
+  must(await tap("Redpoint", DLG), "picked Redpoint");
+  await sleep(250);
+  must(await tap("✓ Log it", DLG), "pressed Log it");
+  await waitHead(/\bSaved\b/, 40000);
+  must(/\bSaved\b/.test(await head()), "the form ends on Saved after trying again");
+  must(net_.dupSeen >= 1, `the retry asked for the SAME row and the database refused a second one (${net_.dupSeen} refusal(s))`);
+  must(rowsOf("wa_just_enough").length === before + 1, `ONE new row for this climb, not two (${before} -> ${rowsOf("wa_just_enough").length})`);
+  must(await tap("Done", DLG), "pressed Done");
+  await sleep(700);
 
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
   console.log(`\n  writes seen: ${writes("POST").length} insert(s), ${writes("PATCH").length} update(s), ${writes("DELETE").length} delete(s)`);

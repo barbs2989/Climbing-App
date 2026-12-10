@@ -215,8 +215,8 @@ try {
   // ---- 2b'. a save that cannot reach the account is NOT called saved, and is sent again ----
   net.failUpdates = true;
   await page.fill(DLG + ' input[aria-label="Car-to-car time in hours"]', "9:30").catch(() => {});
-  await waitHead(/Not saved/, 15000);
-  must(/Not saved/.test(await head()), 'with the connection cut, the form says "Not saved to your account yet"');
+  await waitHead(/Not in your account yet/, 15000);
+  must(/Not in your account yet/.test(await head()), 'with the connection cut, the form says "Not in your account yet"');
   must(net.failed >= 1, `...and that save really was refused (${net.failed} request(s) cut)`);
   net.failUpdates = false;
   await waitHead(/\bSaved\b/, 25000);
