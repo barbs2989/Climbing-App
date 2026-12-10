@@ -1,0 +1,32 @@
+{"batch":27,
+"pairs":[
+{"a":"wa_pinnacle_peak_tatoosh_r1","b":"wa_plummer_peak_r1","note":"Pinnacle Peak and Plummer Peak both start from the Reflection Lakes trail and meet at the Pinnacle-Plummer saddle, so Plummer is an easy add-on to a Pinnacle outing.","sources":["https://www.mountaineers.org/activities/routes-places/pinnacle-plummer-denman-lane-the-castle","https://www.summitpost.org/unicorn-to-plummer-traverse/624998/c-"],"confidence":"high","evidence":"Mountaineers route lists Pinnacle and Plummer from the shared saddle; search text says Plummer is traditionally combined with Pinnacle and Castle."},
+{"a":"wa_pinnacle_peak_tatoosh_r1","b":"wa_castle_peak_tatoosh_southeast_face","note":"Pinnacle Peak and The Castle share the Reflection Lakes trail and the saddle approach, with a contour across Pinnacle's south side linking the two summits.","sources":["https://www.mountaineers.org/activities/activities/alpine-scramble-pinnacle-peak-the-castle","https://www.mountaineers.org/activities/trip-reports/basic-alpine-climb-the-castle-pinnacle-plummer-and-denman-peaks"],"confidence":"high","evidence":"Club trip listings combine Pinnacle and Castle from Reflection Lakes via the saddle traverse."},
+{"a":"wa_pinnacle_peak_tatoosh_r1","b":"wa_classic_route_3","note":"Lane Peak and Pinnacle Peak both fit one outing from the Reflection Lakes area, linked along the Tatoosh ridge via Plummer and Denman.","sources":["https://www.mountaineers.org/activities/routes-places/pinnacle-plummer-denman-lane-the-castle","https://www.mountaineers.org/activities/trip-reports/alpine-scramble-pinnacle-plummer-lane-denman-peaks-1"],"confidence":"high","evidence":"Mountaineers route covers Lane, Pinnacle, Plummer, Denman, Castle from the Pinnacle Peak trailhead; trip report did Pinnacle, Plummer, Lane, Denman in a day."},
+{"a":"wa_plummer_peak_r1","b":"wa_classic_route_3","note":"Plummer Peak and Lane Peak are strung together along the Tatoosh ridge from the Reflection Lakes trailhead, with Denman between them.","sources":["https://www.mountaineers.org/activities/routes-places/pinnacle-plummer-denman-lane-the-castle","https://mountaineers.org/activities/trip-reports/alpine-scramble-pinnacle-plummer-denman-lane-the-castle"],"confidence":"high","evidence":"Trip reports did Denman, Lane and Plummer together, and Pinnacle, Plummer, Lane, Denman in one day."},
+{"a":"wa_plummer_peak_r1","b":"wa_castle_peak_tatoosh_southeast_face","note":"Plummer Peak and The Castle both branch off the Pinnacle-Plummer saddle reached by the Reflection Lakes trail, so they pair on one outing.","sources":["https://www.mountaineers.org/activities/trip-reports/basic-alpine-climb-the-castle-pinnacle-plummer-and-denman-peaks","https://www.mountaineers.org/activities/routes-places/pinnacle-plummer-denman-lane-the-castle"],"confidence":"medium","evidence":"Club trip lists Castle, Pinnacle, Plummer and Denman together from the shared saddle."},
+{"a":"wa_castle_peak_tatoosh_southeast_face","b":"wa_classic_route_2","note":"Unicorn Peak and The Castle are joined by a ridge traverse; parties go from the Snow Lake basin over Unicorn and on to The Castle, finishing back at the trailhead.","sources":["https://mountaineers.org/activities/activities/basic-alpine-climb-unicorn-peak-the-castle-traverse","https://www.mountaineers.org/activities/routes-places/unicorn-foss-boundary-stevens-peaks"],"confidence":"high","evidence":"Mountaineers lists a Unicorn-Castle traverse with segment times; route page and trip reports describe it from Snow Lake."},
+{"a":"wa_plummer_peak_r1","b":"wa_classic_route_2","note":"Unicorn Peak and Plummer Peak are connected by a Tatoosh ridge traverse, so a party can climb Unicorn from the Snow Lake basin and carry on west.","sources":["https://www.summitpost.org/unicorn-to-plummer-traverse/624998/c-","https://www.mountaineers.org/activities/routes-places/tatoosh-range-traverse"],"confidence":"medium","evidence":"SummitPost has a Unicorn to Plummer traverse page and climber log; Mountaineers describes the full Tatoosh traverse."},
+{"a":"wa_old_snowy_mountain_r1","b":"wa_ives_peak_r1","note":"Old Snowy Mountain and Ives Peak are joined by a ridge and both start from the Snowgrass Flat trail, so parties combine them in a traverse.","sources":["https://www.mountaineers.org/activities/trip-reports/alpine-scramble-old-snowy-mountain2013ives-peak-traverse","https://www.wta.org/go-hiking/trip-reports/trip_report.2019-06-13.3658657176"],"confidence":"high","evidence":"Mountaineers runs an Old Snowy-Ives traverse from Snowgrass Flat/Berry Patch; WTA reports traverse the ridge south to Ives."}
+],
+"searched":[
+{"peak":"Observation Rock","result":"no page joins it to a neighbour in the catalog (Ptarmigan bivy sits above it, but no page pairs the climbs)"},
+{"peak":"Mount Rainier","result":"no page joins its routes to another peak in this batch; same-peak routes excluded"},
+{"peak":"Point Success","result":"no page joins it to a neighbour (Columbia Crest is Rainier's own summit)"},
+{"peak":"Lane Peak","result":"pair (Pinnacle, Plummer)"},
+{"peak":"Pinnacle Peak","result":"pair (Plummer, Castle, Lane)"},
+{"peak":"The Castle","result":"pair (Pinnacle, Plummer, Unicorn)"},
+{"peak":"Eagle Peak","result":"no pair in batch; cross-batch: Chutla"},
+{"peak":"Plummer Peak","result":"pair"},
+{"peak":"Unicorn Peak","result":"pair (Castle, Plummer)"},
+{"peak":"Umtanum Creek Falls","result":"skipped: one-peak cluster"},
+{"peak":"Little Tahoma Peak","result":"skipped: one-peak cluster"},
+{"peak":"Chilltopia","result":"skipped: one ice venue"},
+{"peak":"White Pass","result":"skipped: one-peak cluster"},
+{"peak":"The Motherlode","result":"skipped: one ice venue"},
+{"peak":"Old Snowy Mountain","result":"pair (Ives)"},
+{"peak":"Ives Peak","result":"pair (Old Snowy)"},
+{"peak":"Gilbert Peak","result":"no page joins it to a neighbour (an Old Snowy-Ives-Gilbert traverse was only planned in one report)"}
+],
+"none":20,
+"remarks":"cross-batch: wa_scramble_route (Eagle Peak) with Chutla Peak. Mount Rainier routes not paired; Lane Peak ice couloirs and Castle La Villa not paired (no page); wa_glacier_peak_* ids are Rainier routes misfiled by id."}

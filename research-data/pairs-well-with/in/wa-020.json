@@ -1,0 +1,678 @@
+{
+ "state": "wa",
+ "batch": 20,
+ "clusters": [
+  [
+   {
+    "id": "wa_mount_hinman_east_route",
+    "name": "East Route",
+    "peak": "Mount Hinman",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5686,
+     -121.2148
+    ]
+   },
+   {
+    "id": "wa_mount_hinman_hinman_glacier",
+    "name": "Hinman Glacier / Standard",
+    "peak": "Mount Hinman",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Necklace Valley Trailhead",
+    "camps": [
+     "La Bohn Lakes, La Bohn Gap and the Chain Lakes benches",
+     "Necklace Valley — Jade, Emerald and Opal Lakes",
+     "Money Creek and Miller River campgrounds, Foss River roadhead",
+     "Jade Lake"
+    ],
+    "approach": "Park at the Necklace Valley Trailhead (~1,650 ft) at the end of FR 68 and start up Necklace Valley Trail #1062. The first ~5 miles are deceptively easy, gaining only about 600 ft as the trail follows the East Fork Foss River through regenerated second-growth f…",
+    "at": [
+     47.5686,
+     -121.2148
+    ]
+   },
+   {
+    "id": "wa_mount_hinman_southeast_route",
+    "name": "Southeast Route",
+    "peak": "Mount Hinman",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Necklace Valley Trailhead",
+    "camps": [],
+    "approach": "Park at the Necklace Valley (East Fork Foss) trailhead at the end of FR 68 and follow the East Fork Foss trail up the valley. The first five miles are gentle forest, gaining only about 600 ft, until a footlog crossing of the East Fork Foss River, then the trai…",
+    "at": [
+     47.5686,
+     -121.2148
+    ]
+   },
+   {
+    "id": "wa_mount_hinman_west_ridge",
+    "name": "West Ridge",
+    "peak": "Mount Hinman",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "trailhead": "Necklace Valley Trailhead",
+    "camps": [],
+    "approach": "Park at the Necklace Valley (East Fork Foss) trailhead at the end of FR 68 and follow the East Fork Foss trail up the valley. The first five miles are gentle forest, gaining only about 600 ft, until a footlog crossing of the East Fork Foss River, then the trai…",
+    "at": [
+     47.5686,
+     -121.2148
+    ]
+   },
+   {
+    "id": "wa_mount_hinman_west_route",
+    "name": "West Route",
+    "peak": "Mount Hinman",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Necklace Valley Trailhead",
+    "camps": [],
+    "approach": "From the Necklace Valley Trailhead, follow the Necklace Valley Trail up the East Fork Foss River, over the river crossing and the steep climb beyond it, to the hanging valley holding La Bohn Lakes, where parties camp. From the lakes, climb the snow chute or ta…",
+    "at": [
+     47.5686,
+     -121.2148
+    ]
+   },
+   {
+    "id": "wa_mount_daniel_daniel_glacier",
+    "name": "Daniel Glacier / Southeast Slopes",
+    "peak": "Mount Daniel",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Tucquala Meadows Trailhead",
+    "camps": [
+     "Peggys Pond",
+     "Squaw Lake",
+     "East summit bivouac"
+    ],
+    "approach": "From the Cathedral Rock/Deception Pass trailhead at the end of FR-4330 (elev. ~3400 ft), start on Cathedral Rock Trail #1345 (not the Deception Pass Trail #1376, which leaves the north end of the same lot), which climbs steadily through forest. At about 2 mile…",
+    "at": [
+     47.565,
+     -121.1809
+    ]
+   },
+   {
+    "id": "wa_mount_daniel_lynch_glacier",
+    "name": "Lynch Glacier",
+    "peak": "Mount Daniel",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Tucquala Meadows Trailhead",
+    "camps": [
+     "Peggy's Pond, below Cathedral Rock",
+     "Hyas Lake and Upper Hyas Lake"
+    ],
+    "approach": "From the Deception Pass Trailhead, hike to Marmot/Jade Lakes, continue to Dip Top Gap, then traverse west to the shoulder overlooking the Foss River drainage and descend to the outlet of Pea Soup Lake.",
+    "at": [
+     47.565,
+     -121.1809
+    ]
+   },
+   {
+    "id": "wa_la_bohn_peak_southwest_slopes",
+    "name": "East Ridge",
+    "peak": "La Bohn Peak",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "East Fork Foss River / Necklace Valley Trailhead",
+    "camps": [
+     "Necklace Valley — Jade, Emerald and Opal Lakes",
+     "La Bohn Lakes, La Bohn Gap and the Chain Lakes benches",
+     "Money Creek and Miller River campgrounds, Foss River roadhead",
+     "Jade Lake"
+    ],
+    "approach": "From the East Fork Foss River Trailhead (~1,650 ft, reached via a signed spur off US 2 near Skykomish), follow the Necklace Valley Trail #1062. The first ~5 miles are easy, gaining only about 600 ft as the trail parallels the East Fork Foss River through old-g…",
+    "at": [
+     47.5625,
+     -121.2498
+    ]
+   },
+   {
+    "id": "wa_cathedral_rock_northeast_buttress",
+    "name": "Northeast Buttress",
+    "peak": "Cathedral Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Cathedral Rock Trailhead (Trail #1345)",
+    "camps": [],
+    "approach": "Approach as for the Cathedral Pass trail/Southwest Face route via Salmon la Sac and Forest Road 4330 to the Cathedral Rock trailhead, then to Cathedral Pass, from which the Northeast Buttress is reached.",
+    "at": [
+     47.5552,
+     -121.1356
+    ]
+   },
+   {
+    "id": "wa_cathedral_rock_northeast_ridge_2003_variation",
+    "name": "Northeast Ridge (2003 Variation)",
+    "peak": "Cathedral Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Cathedral Rock Trailhead (Trail #1345)",
+    "camps": [],
+    "approach": "Drive to the Cathedral Rock trailhead (Trail #1345, ~3,350 ft) via I-90 Exit 80, SR-903 north through Roslyn and Ronald about 14.8 miles, then 12.3 miles of gravel Cle Elum Valley Road / FR 4330 and the NF-153 spur. Sign the free wilderness permit at the regis…",
+    "at": [
+     47.5552,
+     -121.1356
+    ]
+   },
+   {
+    "id": "wa_cathedral_rock_northwest_couloir",
+    "name": "Northwest Couloir",
+    "peak": "Cathedral Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Cathedral Rock Trailhead (Trail #1345)",
+    "camps": [
+     "Peggy's Pond — standard base camp and water source"
+    ],
+    "approach": "Approached the same way as the Southwest Face route, via Salmon la Sac, Forest Road 4330, and the Cathedral Rock trail to Cathedral Pass, then around toward the northwest side of the summit block. In September a cairned line crosses heather benches up the west…",
+    "at": [
+     47.5552,
+     -121.1356
+    ]
+   },
+   {
+    "id": "wa_cathedral_rock_southeast_face_chimney",
+    "name": "Southeast Face Chimney",
+    "peak": "Cathedral Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Cathedral Rock Trailhead (Trail #1345)",
+    "camps": [],
+    "approach": "From I-90 take Exit 80 (Roslyn/Salmon la Sac) about 1 mile west of Cle Elum. Follow Bullfrog Road to the roundabouts, then SR-903 north through Roslyn and Ronald along Cle Elum Lake, roughly 14.8 miles to the end of maintained pavement just past the Salmon la …",
+    "at": [
+     47.5552,
+     -121.1356
+    ]
+   },
+   {
+    "id": "wa_cathedral_rock_standard",
+    "name": "Standard Route (Southwest Face)",
+    "peak": "Cathedral Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Cathedral Rock Trailhead (Trail No. 1345)",
+    "camps": [
+     "Peggy's Pond and Squaw Lake, Cathedral Pass"
+    ],
+    "approach": "Park at the Cathedral Rock Trailhead (elev. ~3,350 ft) at the end of FR-4330 past Salmon La Sac, and start on the signed Cathedral Pass Trail (#1345, Okanogan-Wenatchee NF / Alpine Lakes Wilderness). The trail crosses the Cle Elum River on a footbridge near th…",
+    "at": [
+     47.5552,
+     -121.1356
+    ]
+   },
+   {
+    "id": "wa_iron_cap_mountain_northeast_shoulder",
+    "name": "North Ridge via Northeast Shoulder",
+    "peak": "Iron Cap Mountain",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 2-3",
+    "trailhead": "Necklace Valley Trailhead (East Fork Foss River)",
+    "camps": [],
+    "approach": "Reached from the Tank Lakes side of the Alpine Lakes high route, via the Foss River trails, not from Chetwoot Lake.",
+    "at": [
+     47.554,
+     -121.2848
+    ]
+   },
+   {
+    "id": "wa_iron_cap_mountain_south_route",
+    "name": "West Ridge / North Ridge via Chetwoot Lake",
+    "peak": "Iron Cap Mountain",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "West Fork Foss Trailhead",
+    "camps": [
+     "Chetwoot Lake",
+     "Big Heart Lake",
+     "Big Heart Lake (trail end)",
+     "Chetwoot Lake camp"
+    ],
+    "approach": "Start at the West Fork Foss River trailhead (~1,650 ft): from US 2 at Skykomish, turn south on Foss River Road (FR 68), then left on FR 6835 (signed for Trail 1064) for its last 1.9 miles to the trailhead. Self-issue Alpine Lakes Wilderness permits are at the …",
+    "at": [
+     47.554,
+     -121.2848
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_treen_peak_scramble",
+    "name": "Standard Scramble",
+    "peak": "Treen Peak",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Unsigned climbers' path off FS Road 56",
+    "camps": [
+     "Upper Garfield Mountain Lake",
+     "Middle Fork Campground",
+     "Green Ridge Lake"
+    ],
+    "approach": "From North Bend take I-90 exit 34, then follow 468th Ave SE north about 0.6 mi to Middle Fork Snoqualmie River Road (FS Road 56). The road is rough gravel/dirt for its upper miles; high-clearance is recommended. Continue roughly 16 miles up FS 56 (it bends rig…",
+    "at": [
+     47.5638,
+     -121.4705
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_east_rib",
+    "name": "East Rib",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_infinite_bliss",
+    "name": "Infinite Bliss",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "trailhead": "Parking pull-off",
+    "camps": [],
+    "approach": "Park at the gravel pull-off (~47.54604, -121.52151, ~1,174 ft). Walk 100-200 yards farther east along the road to the climbers' path leaving on the left at a cairn, then hike about 45 minutes, mostly uphill through forest switchbacks, to the route start near 4…",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_leaning_spire_west_route",
+    "name": "Leaning Spire West Route",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Approach the same as the Main Peak's South Route to 'the Y', then turn up Gully #1 and follow it to the notch below the spire. Midway are 20 ft rock steps, climbable directly or bypassed via loose, brushy scrambling.",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_north_route",
+    "name": "North Route",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_preiss_route",
+    "name": "Preiss Route",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Garfield Ledges trailhead — NF-110 spur leaves here; park about 1/3 mile up the spur",
+    "camps": [],
+    "approach": "Hike basically straight up, taking a line of least resistance for roughly 1,500 ft while staying left of the lower rocky slabs, with up to 3rd-class scrambling. A 20 ft dirty downclimb leads to the base of the first pitch.",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_south_route",
+    "name": "South Route (Main Peak)",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": null,
+    "camps": [
+     "Glade Saddle"
+    ],
+    "approach": "I-90 Exit 34 near North Bend, then the Middle Fork Snoqualmie Road (FR 56) past the Taylor River bridge junction to a pullout roughly 2.6 miles further on, by a gravel wash. From the car the whole route is only about 1.5 miles horizontally, but 4,400 vertical …",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_southeast_face",
+    "name": "Southeast Face",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   },
+   {
+    "id": "wa_garfield_mountain_southwest_ledges",
+    "name": "Southwest Ledges",
+    "peak": "Garfield Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "NF-110 gravel pull-off (Infinite Bliss / Southwest Ledges parking)",
+    "camps": [],
+    "approach": "Leave the climber's path and head into steep forest, continuing upward nearly 1,000 ft through class 4 terrain and thick brush until dropping into a gully on the left; descend several hundred feet to reach the ledge system.",
+    "at": [
+     47.5527,
+     -121.4936
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_hubba_hubba_2_center_flow",
+    "name": "Center Flow",
+    "peak": "Hubba Hubba",
+    "region": "Icicle Creek",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Bridge Creek Campground junction, follow the dirt road over the bridge to a gate on the right, go past it for about 100 feet, then turn uphill to the left toward the falls. The upper half is a steep slope of 30 to 45 degrees that avalanches often.",
+    "at": [
+     47.5611,
+     -120.7924
+    ]
+   },
+   {
+    "id": "wa_hubba_hubba_2_left_of_hubba_hubba",
+    "name": "Left of Hubba Hubba",
+    "peak": "Hubba Hubba",
+    "region": "Icicle Creek",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Bridge Creek Campground junction, follow the dirt road over the bridge to a gate on the right, go past it for about 100 feet, then turn uphill to the left toward the falls. The upper half is a steep slope of 30 to 45 degrees that avalanches often.",
+    "at": [
+     47.5611,
+     -120.7924
+    ]
+   },
+   {
+    "id": "wa_hubba_hubba_2_right_of_hubba_hubba",
+    "name": "Right of Hubba Hubba",
+    "peak": "Hubba Hubba",
+    "region": "Icicle Creek",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Bridge Creek Campground junction, follow the dirt road over the bridge to a gate on the right, go past it for about 100 feet, then turn uphill to the left toward the falls. The upper half is a steep slope of 30 to 45 degrees that avalanches often.",
+    "at": [
+     47.5611,
+     -120.7924
+    ]
+   },
+   {
+    "id": "wa_eightmile_buttress_ice_2_buttress_left",
+    "name": "Buttress Left",
+    "peak": "Eightmile Buttress",
+    "region": "Icicle Creek",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Eightmile Campground, walk west along Icicle Creek Road (away from town) for a few hundred feet, then turn right and climb the slope to the buttress.",
+    "at": [
+     47.5549,
+     -120.7638
+    ]
+   },
+   {
+    "id": "wa_icicle_buttress_ice_climbs_icicle_buttress",
+    "name": "Icicle buttress",
+    "peak": "Icicle Buttress Routes",
+    "region": "Icicle Buttress",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Icicle Buttress pullout, the crag rises right beside the road, so the base is a short walk up from the pullout.",
+    "at": [
+     47.5482,
+     -120.7518
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_cashmere_mountain_northeast_ridge",
+    "name": "Northeast Ridge",
+    "peak": "Cashmere Mountain",
+    "region": "Stuart-Enchantments",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Eightmile Lake Trailhead",
+    "camps": [],
+    "approach": "Approached from the mountain's north side; traverse in below the summit pyramid to reach the low point on the northeast ridge before climbing the ridge itself.",
+    "at": [
+     47.5586,
+     -120.8472
+    ]
+   },
+   {
+    "id": "wa_cashmere_mountain_se_route",
+    "name": "SE Route",
+    "peak": "Cashmere Mountain",
+    "region": "Stuart-Enchantments",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Eightmile Trailhead",
+    "camps": [],
+    "approach": "Leave the Eightmile Trail onto an old logging road, then boot up an ashen, deadfall-choked burn-zone hillside for about 1,000 ft of gain. Above the burn, continue cross-country up and left toward the SE gullies, crossing a snowfield before reaching the base of…",
+    "at": [
+     47.5586,
+     -120.8472
+    ]
+   },
+   {
+    "id": "wa_cashmere_mountain_west_ridge",
+    "name": "West Ridge",
+    "peak": "Cashmere Mountain",
+    "region": "Stuart-Enchantments",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Eightmile Lake Trailhead",
+    "camps": [
+     "Lake Caroline and Little Caroline"
+    ],
+    "approach": "From the Eightmile Lake Trailhead (~3,300 ft, reached via Icicle Creek Road and Road 7601/Eightmile Road as in the drive note), start on the Eightmile Lake Trail (Trail #1552). The trail climbs through partly burned forest and brushy slopes for about 2.8 miles…",
+    "at": [
+     47.5586,
+     -120.8472
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_pershing_standard",
+    "name": "Standard Scramble (Jefferson Creek / Hamma Hamma approach)",
+    "peak": "Mount Pershing",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Jefferson Creek Crossing (FR 2401)",
+    "camps": [
+     "Jefferson Creek roadside pull-outs, FR 2401",
+     "Hamma Hamma River road campgrounds — Lena Creek and Hamma Hamma"
+    ],
+    "approach": "From Hoodsport, drive about 14 miles north on US 101 to Hamma Hamma River Road (FR 25); follow it roughly 6.5 miles to FR 2480, then FR 2480 about 3 miles to FR 2401, then FR 2401 roughly 7–7.5 miles to the Jefferson Creek crossing / Jefferson Lake Trailhead a…",
+    "at": [
+     47.5521,
+     -123.2559
+    ]
+   },
+   {
+    "id": "wa_mount_washington_olympic_standard",
+    "name": "Standard Scramble (above Lake Cushman)",
+    "peak": "Mount Washington",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Mount Washington Trailhead (FR-2419)",
+    "camps": [
+     "Big Creek Campground, Lake Cushman"
+    ],
+    "approach": "From the T-intersection at the end of North Lake Cushman Road, continue right onto FS Road 24 for about 1.5 miles, then turn left onto FS Road 2419 and follow it up the Big Creek drainage for roughly 6.6 miles to its end at a small trailhead/parking area at ab…",
+    "at": [
+     47.5313,
+     -123.2461
+    ]
+   },
+   {
+    "id": "wa_mount_washington_olympic_winter_direct",
+    "name": "Winter Direct",
+    "peak": "Mount Washington",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Jefferson Pass Trailhead (end of FR 2419)",
+    "camps": [],
+    "approach": "Start at the Jefferson Pass trailhead at the end of FR-2419, beside the Mount Washington trailhead, and follow the drainages west/toward the mountain, mixing bushwhacking with snow travel; parties have reported getting off-route on this approach.",
+    "at": [
+     47.5313,
+     -123.2461
+    ]
+   },
+   {
+    "id": "wa_se_ridge_aka_shield_wall",
+    "name": "SE Ridge AKA Shield Wall",
+    "peak": "Mount Washington",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Mount Washington Trailhead (FR 2419)",
+    "camps": [
+     "Big Creek Campground, Lake Cushman"
+    ],
+    "approach": "From the road-end parking on Forest Road 2419 (off North Lake Cushman Road/FR-24), shared with the standard route, walk the old roadbed past the standard route's trail entrance to just beyond the Big Creek crossing (~3,100 ft); a way trail leads to the base of…",
+    "at": [
+     47.5313,
+     -123.2461
+    ]
+   },
+   {
+    "id": "wa_washington_ellinor_traverse_ridge",
+    "name": "Washington Ellinor Traverse (Ridge)",
+    "peak": "Mount Washington",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Mount Washington Trailhead (FR 2419)",
+    "camps": [
+     "Big Creek Campground, Lake Cushman"
+    ],
+    "approach": "Climb Mount Washington first via its standard south route from the FR 2419 trailhead (see the Standard Route). The traverse itself has no separate trailhead or approach — it begins directly from Washington's summit, heading southwest along the connecting ridge…",
+    "at": [
+     47.5313,
+     -123.2461
+    ]
+   },
+   {
+    "id": "wa_mount_ellinor_southeast_chute",
+    "name": "Southeast Chute",
+    "peak": "Mount Ellinor",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "trailhead": "Mount Ellinor Lower Trailhead",
+    "camps": [],
+    "approach": "Two trailheads serve this climb. The Upper Trailhead (about 3,500 ft, at the end of the short spur off Forest Road 2419, pass required) is the usual start from roughly June through October, once the road has melted out. From about December into May the road is…",
+    "at": [
+     47.5216,
+     -123.2607
+    ]
+   },
+   {
+    "id": "wa_mount_ellinor_standard",
+    "name": "Standard Trail (Upper Trailhead, NFR 24)",
+    "peak": "Mount Ellinor",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "Mount Ellinor Upper Trailhead (NFR 24)",
+    "camps": [
+     "Big Creek Campground, Lake Cushman"
+    ],
+    "approach": "From the Upper Trailhead (elev. ~3,500 ft, at the end of FS Road 2419-014 off FS 24/FS 2419 — the lot has a vault toilet, picnic table, and requires a Northwest Forest Pass), Trail #812 climbs immediately. The first 0.3 mile is a set of stacked, stairstep swit…",
+    "at": [
+     47.5216,
+     -123.2607
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_north_face_of_the_mole",
+    "name": "North Face of The Mole",
+    "peak": "Hook Creek Drainage",
+    "region": "Icicle Creek",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Icicle Creek Road roadside parking (Hook Creek Drainage)",
+    "camps": [],
+    "approach": "The North Face of The Mole (Edward Peak, 7,280 ft) is an amazing alpine rock route offering 500 feet of easy, adventurous 5.7 climbing on the tallest of a quartet of granite spires at the northern fringe of the Enchantments, with unique views of the Icicle Riv…",
+    "at": [
+     47.5427,
+     -120.7106
+    ]
+   },
+   {
+    "id": "wa_south_face_of_the_mole",
+    "name": "South Face",
+    "peak": "Hook Creek Drainage",
+    "region": "Icicle Creek",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Two main approach options: via the Snow Creek trail (leaving it around 3,200 ft) or via the Hook Creek drainage from Icicle Creek Lane. Both lead up to Edward Mesa (the 'Lost World Plateau'), from which climbers descend to the south side of Edward Peak to a st…",
+    "at": [
+     47.5427,
+     -120.7106
+    ]
+   }
+  ]
+ ]
+}

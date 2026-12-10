@@ -1,0 +1,328 @@
+{
+ "state": "wa",
+ "batch": 16,
+ "clusters": [
+  [
+   {
+    "id": "wa_mount_cameron_standard",
+    "name": "Standard Route (Southeast Slopes)",
+    "peak": "Mount Cameron",
+    "region": "North-Central Olympic Mountains (Deception–Gray Wolf)",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Obstruction Point Trailhead",
+    "camps": [
+     "Cameron Basin",
+     "Cameron Basin camp"
+    ],
+    "approach": "Primary approach: drive the narrow, one-lane gravel Obstruction Point Road (Olympic NP's highest road, topping out at 6,135 ft; usually open only early/mid-July through mid-October) 8 miles east from the Hurricane Ridge Visitor Center to the Obstruction Point …",
+    "at": [
+     47.8258,
+     -123.3341
+    ]
+   },
+   {
+    "id": "wa_mount_claywood_standard",
+    "name": "Standard Route",
+    "peak": "Mount Claywood",
+    "region": "North-Central Olympic Mountains (Deception–Gray Wolf)",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Obstruction Point Trailhead",
+    "camps": [
+     "Upper Cameron Basin high camp",
+     "Dose Meadows",
+     "Cameron Basin",
+     "Lost Basin camp"
+    ],
+    "approach": "From the Obstruction Point Trailhead (6,150 ft), reached by the narrow, unpaved Obstruction Point Road that leaves Hurricane Ridge Road just below Hurricane Ridge, follow the Grand Pass Trail along open Lillian Ridge, then down into Grand Valley past Grand and…",
+    "at": [
+     47.8008,
+     -123.3704
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_the_towers_towers_area_brush_station",
+    "name": "++ Towers area brush station",
+    "peak": "The Towers",
+    "region": "Planet Index",
+    "discipline": "mixed",
+    "grade": "5.12a M3 A1 Easy Snow",
+    "trailhead": null,
+    "camps": [],
+    "approach": "A mixed line where three tools are hooked in beneath a lid that shelters from rain.",
+    "at": [
+     47.8257,
+     -121.5581
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_gunnshy_peak_standard_route",
+    "name": "Gunnshy Peak Standard Route (Barclay Lake Approach)",
+    "peak": "Gunnshy Peak",
+    "region": "Skykomish Valley",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Barclay Lake Trailhead (FR-6024)",
+    "camps": [
+     "Money Creek Campground"
+    ],
+    "approach": "From Monroe, drive east on US-2 to the town of Baring. Near milepost 41-42, across from a convenience store, turn left (north) onto 635th Place NE. Cross the railroad tracks and continue about 0.3 mile to a junction; keep left on 635th Place NE for another 0.1…",
+    "at": [
+     47.8223,
+     -121.4604
+    ]
+   },
+   {
+    "id": "wa_gunn_peak_southeast_route",
+    "name": "Southeast Route",
+    "peak": "Gunn Peak Routes",
+    "region": "Gunn Peak",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Barclay Lake Trailhead",
+    "camps": [
+     "Money Creek Campground"
+    ],
+    "approach": "From the Barclay Lake Trailhead (~2,200 ft, end of FS Rd 6024 out of Baring) do not follow the maintained Barclay Lake Trail #1055; instead walk back down the access road roughly a quarter mile and pick up the old, deactivated Barclay Creek spur road (parties …",
+    "at": [
+     47.8163,
+     -121.4479
+    ]
+   },
+   {
+    "id": "wa_tailgunner_peak_w_route",
+    "name": "West Ridge Scramble",
+    "peak": "Tailgunner",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "Barclay Lake Trailhead (FR-6024)",
+    "camps": [
+     "Gunn Basin, below Tailgunner Pass",
+     "Barclay Creek roadhead pullouts"
+    ],
+    "approach": "From the Barclay Lake Trailhead (2,300 ft, ~20-car lot with privy), walk about a quarter mile back down the road to a short spur road and follow it down to Barclay Creek — as of spring 2026 the footlog crossing has been removed for safety with no announced rep…",
+    "at": [
+     47.8101,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_wing_peak_northwest_ridge",
+    "name": "Northwest Ridge (Standard Route)",
+    "peak": "Wing Peak",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Barclay Lake Trailhead",
+    "camps": [],
+    "approach": "From the Barclay Lake Trailhead (~2,300 ft, reached via Forest Road 6024 off US Highway 2 in Baring), follow Barclay Creek Trail 1055, then leave the maintained trail to bushwhack along Barclay Creek and up Tailgunner Creek to an old, overgrown logging road. A…",
+    "at": [
+     47.8069,
+     -121.4434
+    ]
+   },
+   {
+    "id": "wa_merchant_peak_south_route",
+    "name": "South Route",
+    "peak": "Merchant Peak",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Barclay Lake Trailhead (FR-6024)",
+    "camps": [
+     "Money Creek Campground"
+    ],
+    "approach": "From the Barclay Lake Trailhead at the end of FR-6024 (Barclay Creek Road, ~2,280 ft), start up the maintained Barclay Lake Trail #1055 — an easy, well-graded path through old-growth forest paralleling Barclay Creek. After a little over a mile, a few hundred f…",
+    "at": [
+     47.8013,
+     -121.4317
+    ]
+   },
+   {
+    "id": "wa_baring_mountain_east_face",
+    "name": "East Face",
+    "peak": "Main Peak",
+    "region": "Baring Mountain",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "trailhead": "Barclay Lake Trailhead (end of FS Road 6024)",
+    "camps": [],
+    "approach": "No approach is known for this route. The only fixed reference point is the Barclay Lake trailhead at about 2,280 ft, reached by turning north off US Highway 2 at milepost 42 in Baring onto Barclay Creek Road (FS Road 6024), crossing the railroad tracks, bearin…",
+    "at": [
+     47.7794,
+     -121.4359
+    ]
+   },
+   {
+    "id": "wa_baring_mountain_northwest_ridge",
+    "name": "Northwest Ridge",
+    "peak": "Main Peak",
+    "region": "Baring Mountain",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Barclay Lake Trailhead (end of FS Road 6024)",
+    "camps": [
+     "Money Creek Campground",
+     "Basin under the twin summits"
+    ],
+    "approach": "Drive US Highway 2 to milepost 42 in Baring — the turnoff is directly across from Der Baring Store — and turn north onto Barclay Creek Road (Forest Service Road 6024). Cross the railroad tracks immediately, and about 0.2 miles up bear left at the fork. Follow …",
+    "at": [
+     47.7794,
+     -121.4359
+    ]
+   },
+   {
+    "id": "wa_baring_mountain_oatmeal_man",
+    "name": "Oatmeal Man",
+    "peak": "Main Peak",
+    "region": "Baring Mountain",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "trailhead": "Barclay Lake Trailhead",
+    "camps": [],
+    "approach": "From US Highway 2 at milepost 42 in the town of Baring (directly across from Der Baring Store), turn north onto Barclay Creek Road, Forest Service Road 6024, cross the BNSF railroad tracks and bear left at the fork about 0.2 miles up. Follow FS 6024 roughly 4.…",
+    "at": [
+     47.7794,
+     -121.4359
+    ]
+   },
+   {
+    "id": "wa_baring_mountain_r1",
+    "name": "North Face",
+    "peak": "Main Peak",
+    "region": "Baring Mountain",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "trailhead": "Barclay Lake Trailhead",
+    "camps": [
+     "Couloir Camp",
+     "Barclay Lake",
+     "Dolomite Camp"
+    ],
+    "approach": "Park at the Barclay Lake Trailhead (~2,280 ft, end of gravel Forest Road 6024/Barclay Creek Road off US-2 near the town of Baring); a Northwest Forest Pass is required at the self-issue kiosk. This is the same trailhead used for the Barclay Lake day-hike and f…",
+    "at": [
+     47.7794,
+     -121.4359
+    ]
+   },
+   {
+    "id": "wa_vanishing_point",
+    "name": "Vanishing Point",
+    "peak": "Dolomite Tower",
+    "region": "Baring Mountain",
+    "discipline": "alpine",
+    "grade": "5.12b",
+    "trailhead": "Barclay Lake Trailhead (FR-6024)",
+    "camps": [
+     "Dolomite Tower bivy caves"
+    ],
+    "approach": "Start at Barclay Lake trailhead (74920 NE Stevens Pass Hwy, Skykomish, WA 98288). Follow the pleasant level main trail for about 20 minutes to a bridge crossing a large creek (~1 mile). Before the bridge, break right into forest around a large boulder, then wa…",
+    "at": [
+     47.7792,
+     -121.436
+    ]
+   },
+   {
+    "id": "wa_grotto_mountain_e_route",
+    "name": "East Ridge Scramble",
+    "peak": "Grotto Mountain",
+    "region": "Skykomish Valley",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "NF-6514-410 road's end",
+    "camps": [
+     "Beckler River Campground"
+    ],
+    "approach": "Grotto Mountain (5,618') sits east of the more famous Baring Mountain, above the South Fork Skykomish River near the Wild Sky Wilderness boundary. The drive-in is variable and should be reconfirmed with the Skykomish Ranger District, but the trailhead itself i…",
+    "at": [
+     47.7632,
+     -121.4207
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_mastiff_south_route",
+    "name": "South Route",
+    "peak": "Mount Mastiff",
+    "region": "Nason Ridge / Chiwaukum Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Merritt Lake Trailhead",
+    "camps": [
+     "Merritt Lake",
+     "Nason Creek Campground and the Lake Wenatchee drive-in camps"
+    ],
+    "approach": "From US-2 near milepost 76 (about 11.5 miles east of Stevens Pass / 24 miles west of Leavenworth), turn onto Forest Road 657 (rough, high-clearance recommended) and drive 1.5 miles to the Merritt Lake Trailhead (3,050 ft). Hike the Merritt Lake Trail up toward…",
+    "at": [
+     47.8179,
+     -120.9359
+    ]
+   },
+   {
+    "id": "wa_mount_howard_south_slope",
+    "name": "South Slope",
+    "peak": "Mount Howard",
+    "region": "Nason Ridge / Chiwaukum Mountains",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Merritt Lake Trailhead",
+    "camps": [
+     "Crescent Lake",
+     "Nason Creek Campground and the Lake Wenatchee drive-in camps",
+     "Merritt Lake",
+     "Mount Howard summit-area bivouac"
+    ],
+    "approach": "Two common trailheads on US-2 in Chelan County give access. Merritt Lake Trailhead (3,000 ft, high-clearance/AWD recommended on the access road): from Leavenworth take US-2 west about 24 miles (or from Stevens Pass, east about 11.5 miles) to milepost 76, turn …",
+    "at": [
+     47.8145,
+     -120.9545
+    ]
+   },
+   {
+    "id": "wa_rock_mountain_northeast_ridge",
+    "name": "Northeast Ridge (Nason Ridge Traverse)",
+    "peak": "Rock Mountain",
+    "region": "Nason Ridge / Chiwaukum Mountains",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Old Merritt Lake Trailhead",
+    "camps": [
+     "Crescent Lake",
+     "Merritt Lake",
+     "Mount Howard summit-area bivouac",
+     "Rock Lake"
+    ],
+    "approach": "Begin at the Old Merritt Lake Trailhead off US-2 (~2,950 ft). Climb via Mahar Creek Ridge to Merritt Lake, then continue over Mt. Mastiff's Southeast Ridge and Mt. Howard's Northeast Ridge (both reported as snow climbs/rock scrambles) before dropping to the Ho…",
+    "at": [
+     47.7998,
+     -120.9745
+    ]
+   },
+   {
+    "id": "wa_rock_mountain_west_route",
+    "name": "West Route (Rock Mountain Trail)",
+    "peak": "Rock Mountain",
+    "region": "Nason Ridge / Chiwaukum Mountains",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "trailhead": "Rock Mountain Trailhead (US-2, MP 73)",
+    "camps": [
+     "Nason Creek Campground and the Lake Wenatchee drive-in camps",
+     "Rock Lake"
+    ],
+    "approach": "From the Rock Mountain Trail #1587 pullout on US-2 (small dirt lot on the north side of the highway near the powerlines, no facilities), the trail launches immediately uphill on what was formerly a service road. At about 0.33 mile a signed junction marks where…",
+    "at": [
+     47.7998,
+     -120.9745
+    ]
+   }
+  ]
+ ]
+}

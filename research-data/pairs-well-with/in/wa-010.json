@@ -1,0 +1,929 @@
+{
+ "state": "wa",
+ "batch": 10,
+ "clusters": [
+  [
+   {
+    "id": "wa_north_ridge_7",
+    "name": "North Ridge",
+    "peak": "Aiguille de l'M",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "Boston Basin Trailhead",
+    "camps": [
+     "Boston Basin upper (high) camp",
+     "Boston Basin lower camp"
+    ],
+    "approach": "From Seattle, drive I-5 north to Burlington, then WA-20 east through Marblemount, and turn onto Cascade River Road, following its paved-then-gravel surface about 21.7 miles to a small pullout at 3,200 ft that marks the unmaintained Boston Basin Trailhead (a di…",
+    "at": [
+     48.5066,
+     -121.0668
+    ]
+   },
+   {
+    "id": "wa_south_ridge_6",
+    "name": "South Ridge",
+    "peak": "Aiguille de l'M",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Boston Basin Trailhead",
+    "camps": [
+     "Boston Basin upper (high) camp",
+     "Boston Basin lower camp",
+     "Boston Basin high camp"
+    ],
+    "approach": "From Seattle, drive I-5 north to Burlington, then WA-20 east through Marblemount, and turn onto Cascade River Road, following its paved-then-gravel surface about 21.7 miles to a small pullout at 3,200 ft that marks the unmaintained Boston Basin Trailhead (a di…",
+    "at": [
+     48.5066,
+     -121.0668
+    ]
+   },
+   {
+    "id": "wa_sharkfin_tower_flakes_and_chimneys_south_face",
+    "name": "Flakes and Chimneys (South Face)",
+    "peak": "Sharkfin Tower",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "5.7 Mod. Snow",
+    "trailhead": "Boston Basin climbers' trailhead (Cascade River Road)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.4996,
+     -121.0398
+    ]
+   },
+   {
+    "id": "wa_sharkfin_tower_southeast_ridge",
+    "name": "Southeast Ridge",
+    "peak": "Sharkfin Tower",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Boston Basin Trailhead",
+    "camps": [
+     "Boston Basin upper (high) camp",
+     "Boston Basin lower camp",
+     "Informal snow and rock bivouacs above the basins",
+     "Boston Basin"
+    ],
+    "approach": "From the Boston Basin climbers' trailhead on Cascade River Road (~3,200–3,400 ft, ~21.7 mi from Marblemount; the upper road is prone to washouts, so check its status), pick up the unmaintained but well-worn Boston Basin climbers' path. It switchbacks steeply u…",
+    "at": [
+     48.4996,
+     -121.0398
+    ]
+   },
+   {
+    "id": "wa_southeast_face",
+    "name": "Southeast Face",
+    "peak": "Sharkfin Tower",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "trailhead": "Boston Basin Trailhead (Cascade River Road)",
+    "camps": [
+     "Boston Basin upper (high) camp",
+     "Boston Basin lower camp",
+     "Informal snow and rock bivouacs above the basins"
+    ],
+    "approach": "Drive Cascade River Road roughly 21.7 miles from Marblemount to the small, unsigned Boston Basin pulloff/trailhead at about 3,200-3,300 ft (a rough, sometimes rutted gravel road best driven with a bit of clearance). From the trailhead, follow the old abandoned…",
+    "at": [
+     48.4996,
+     -121.0398
+    ]
+   },
+   {
+    "id": "wa_boston_peak_southeast_face",
+    "name": "Southeast Face",
+    "peak": "Boston Peak",
+    "region": "Boston Basin",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Boston Basin Trailhead",
+    "camps": [
+     "Boston Basin high camp",
+     "Boston Basin low camp",
+     "Boston Basin"
+    ],
+    "approach": "From the Boston Basin Trailhead, a pullout on Cascade River Road below the road end (~3,200 ft, roughly mile 21.7), follow the unmaintained but well-established boot path through forest and slide alder, climbing steeply into Boston Basin (~3.2 mi, ~3,100 ft ga…",
+    "at": [
+     48.4954,
+     -121.0362
+    ]
+   },
+   {
+    "id": "wa_boston_peak_west_face",
+    "name": "West Face of Boston",
+    "peak": "Boston Peak",
+    "region": "Boston Basin",
+    "discipline": "ice",
+    "grade": null,
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [],
+    "approach": "Winter approach: Cascade River Road to the Eldorado Trailhead gate, then bike/ski up Cascade Pass trail to the highest switchback, angle up to about 6,400 ft and drop into the Soldier Boy drainage, then rising-traverse to the Quien Sabe Glacier's NW corner and…",
+    "at": [
+     48.4954,
+     -121.0362
+    ]
+   },
+   {
+    "id": "wa_northwest_ridge_2",
+    "name": "Northwest Ridge",
+    "peak": "Boston Peak",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "Boston Basin Trailhead",
+    "camps": [
+     "Boston Basin upper (high) camp",
+     "Boston Basin lower camp",
+     "Informal snow and rock bivouacs above the basins",
+     "Lower Boston Basin Camp"
+    ],
+    "approach": "There is no standalone approach described for this ridge. What is confirmed is that the ridge connecting Boston Peak toward Forbidden Peak passes over Sharkfin Tower (8,120+ ft), and the only known ascent reached it via a multi-day connecting traverse begun on…",
+    "at": [
+     48.4954,
+     -121.0362
+    ]
+   },
+   {
+    "id": "wa_buckner_mountain_north_face",
+    "name": "North Face",
+    "peak": "Buckner Mountain",
+    "region": "Boston Basin",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "trailhead": "Boston Basin Trailhead",
+    "camps": [
+     "Boston Basin high camp",
+     "Boston Glacier bivy",
+     "Sahale–Boston col bivy",
+     "Sahale Glacier Camp"
+    ],
+    "approach": "Start from the Boston Basin Trailhead (~3,200 ft), about 21.7 miles up Cascade River Road from Marblemount (a separate, shorter-drive trailhead than the Cascade Pass TH used for the SW route). The unmaintained climbers' path follows an old, overgrown mining ro…",
+    "at": [
+     48.4951,
+     -120.9979
+    ]
+   },
+   {
+    "id": "wa_buckner_mountain_southwest_face",
+    "name": "Southwest Face / Southwest Slopes",
+    "peak": "Buckner Mountain",
+    "region": "Boston Basin",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Sahale Glacier Camp",
+     "Upper Horseshoe Basin bivy"
+    ],
+    "approach": "Start from the Cascade Pass Trailhead (~3,600 ft) at the end of Cascade River Road/FR-15. Take the maintained Cascade Pass Trail, which switchbacks through old-growth forest and then traverses subalpine meadows to Cascade Pass (5,400 ft) at 3.7 mi / ~1,700 ft …",
+    "at": [
+     48.4951,
+     -120.9979
+    ]
+   },
+   {
+    "id": "wa_horseshoe_peak_scramble",
+    "name": "Standard Route",
+    "peak": "Horseshoe Peak",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Buckner cross-country zone bivy",
+     "Sahale Glacier Camp",
+     "Pelton Basin Camp",
+     "Basin Creek Camp",
+     "Doubtful Lake Camp"
+    ],
+    "approach": "From the Cascade Pass Trailhead (end of the Cascade River Road — gravel/washboard, high-clearance/AWD recommended), climb the well-graded Cascade Pass Trail switchbacks 3.7 mi and about 1,800 ft to the broad 5,400-ft saddle at Cascade Pass. Two standard lines …",
+    "at": [
+     48.4939,
+     -121.0085
+    ]
+   },
+   {
+    "id": "wa_storm_king_north_face",
+    "name": "North Face",
+    "peak": "Storm King",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "High Bridge Camp",
+    "camps": [
+     "Five Mile Camp, Park Creek trail"
+    ],
+    "approach": "From High Bridge, take the Park Creek trail up the Park Creek valley and climb to the snow line on the south side of the saddle between Goode and Storm King; the first party camped there. Gain the saddle, make one rappel onto the glacier on the north side, and…",
+    "at": [
+     48.4913,
+     -120.9228
+    ]
+   },
+   {
+    "id": "wa_storm_king_southwest_scramble",
+    "name": "Southwest Scramble",
+    "peak": "Storm King",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Colonial Creek Campground Trailhead",
+    "camps": [
+     "Rib camp below Storm King/Goode basin",
+     "Neve Camp",
+     "Junction Camp",
+     "Skagit Queen Camp",
+     "Thunder Basin Hiker Camp"
+    ],
+    "approach": "Storm King sits at the head of Thunder Creek in the North Cascades and is one of the range's most remote 'Bulger/Top 100' summits — a three-day car-to-car trip is the norm, and three separate trailhead approaches converge on the same high basin below Mount Goo…",
+    "at": [
+     48.4913,
+     -120.9228
+    ]
+   },
+   {
+    "id": "wa_sahale_mountain_r1",
+    "name": "Quien Sabe Glacier",
+    "peak": "Sahale Mountain",
+    "region": "Boston Basin",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Boston Basin Trailhead (Cascade River Road pullout)",
+    "camps": [
+     "Boston Basin high camp",
+     "Boston Basin low camp"
+    ],
+    "approach": "The Boston Basin approach starts at an unmarked climbers' pullout on Cascade River Road roughly 21.5-23 miles from Marblemount (about 3,200-3,300 ft) - there's no formal trailhead sign, so watch your odometer. From the pullout, follow an old mining road/track …",
+    "at": [
+     48.4912,
+     -121.039
+    ]
+   },
+   {
+    "id": "wa_sahale_mountain_sahale_glacier",
+    "name": "Sahale Arm / Sahale Glacier",
+    "peak": "Sahale Mountain",
+    "region": "Boston Basin",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Sahale Glacier Camp",
+     "Doubtful Lake"
+    ],
+    "approach": "From the Cascade Pass Trailhead (3,600 ft) at the end of Cascade River Road, follow the Cascade Pass Trail through old-growth timber via roughly 35 well-graded switchbacks, gaining about 1,800 ft in the first 2 miles before the grade eases through subalpine me…",
+    "at": [
+     48.4912,
+     -121.039
+    ]
+   },
+   {
+    "id": "wa_goode_mountain_megalodon_ridge",
+    "name": "Megalodon Ridge",
+    "peak": "Mount Goode",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Bridge Creek Trailhead",
+    "camps": [
+     "Bench bivy below Megalodon Ridge",
+     "Fireweed Camp, Bridge Creek / PCT",
+     "North Fork Camp, Bridge Creek / PCT junction",
+     "Walker Park Camp"
+    ],
+    "approach": "Start at the Bridge Creek Trailhead on Highway 20 near milepost 159, just over a mile east of Rainy Pass (paved lot on the north side of the highway at about 4,400 ft), where a short connector trail crosses the highway to the Pacific Crest Trail, and head sout…",
+    "at": [
+     48.483,
+     -120.9114
+    ]
+   },
+   {
+    "id": "wa_goode_mountain_northeast_face",
+    "name": "Northeast Face",
+    "peak": "Mount Goode",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Bridge Creek Trailhead",
+    "camps": [
+     "Goode Glacier approach bivy, timbered knoll",
+     "Upper bivy in the rock bands east of the buttress toe",
+     "Fireweed Camp, Bridge Creek / PCT",
+     "North Fork Camp, Bridge Creek / PCT junction",
+     "Walker Park Camp"
+    ],
+    "approach": "South on Pacific Crest Trail along Bridge Creek for 9.6 miles to North Fork Bridge Creek Trail junction; then north with final bushwhacking to glacier base camp",
+    "at": [
+     48.483,
+     -120.9114
+    ]
+   },
+   {
+    "id": "wa_goode_mountain_southwest_couloir",
+    "name": "Southwest Couloir",
+    "peak": "Mount Goode",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Bridge Creek Trailhead",
+    "camps": [
+     "5,500 ft bivy below the slabs",
+     "Goode Glacier toe",
+     "5,200 ft camp to the west",
+     "West Tower ledge, upper mountain",
+     "Lateral moraine camp above Goode Glacier"
+    ],
+    "approach": "From the Bridge Creek/PCT trailhead on SR-20 near milepost 159 (just over a mile east of Rainy Pass, ~4,400 ft), follow the Pacific Crest Trail southbound along Bridge Creek. This stretch loses elevation steadily — roughly 1,600 ft over about 9.5-9.6 miles — d…",
+    "at": [
+     48.483,
+     -120.9114
+    ]
+   },
+   {
+    "id": "wa_mount_goode_northeast_buttress",
+    "name": "Northeast Buttress",
+    "peak": "Mount Goode",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "Bridge Creek Trailhead",
+    "camps": [
+     "Valley bivy below the buttress",
+     "Goode Glacier moraine",
+     "Summit bivy",
+     "High Camp"
+    ],
+    "approach": "Southbound on the Pacific Crest Trail (PCT) down Bridge Creek, then northwest up North Fork Bridge Creek",
+    "at": [
+     48.483,
+     -120.9114
+    ]
+   },
+   {
+    "id": "wa_booker_mountain_northeast_face",
+    "name": "Northeast Face",
+    "peak": "Booker Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Colonial Creek Campground (Thunder Creek Trail)",
+    "camps": [
+     "Thunder Basin Hiker Camp",
+     "Neve Camp",
+     "Junction Camp",
+     "Skagit Queen Camp",
+     "Five Mile Camp, Park Creek trail"
+    ],
+    "approach": "Approach via a multi-day backpack toward Park Creek Pass/the head of Park Creek (from the Thunder Creek Trail out of Colonial Creek Campground, or as part of a Buckner-area traverse), then camp near the base of the face for an alpine start.",
+    "at": [
+     48.4754,
+     -120.9793
+    ]
+   },
+   {
+    "id": "wa_booker_mountain_northwest_route",
+    "name": "Northwest Route",
+    "peak": "Booker Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Thunder Creek Trailhead (Colonial Creek Campground)",
+    "camps": [
+     "Thunder Basin Hiker Camp",
+     "Neve Camp",
+     "Junction Camp",
+     "Skagit Queen Camp",
+     "Five Mile Camp, Park Creek trail"
+    ],
+    "approach": "Reached via a multi-day backpack up the Thunder Creek Trail from Colonial Creek Campground to Park Creek Pass (roughly 40 miles round trip with on the order of 7,000 ft of cumulative gain including the bonus climb to Junction Camp), or as part of a Ptarmigan-s…",
+    "at": [
+     48.4754,
+     -120.9793
+    ]
+   },
+   {
+    "id": "wa_booker_mountain_south_ridge",
+    "name": "South Ridge",
+    "peak": "Booker Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Sahale Camp"
+    ],
+    "approach": "Drive the Cascade River Road (paved then gravel) 23.1 miles from Marblemount to the Cascade Pass Trailhead (~3,600 ft). Hike the Cascade Pass Trail 3.7 miles/1,700 ft gain to Cascade Pass (5,392 ft), then continue up the Sahale Arm Trail toward Sahale Glacier/…",
+    "at": [
+     48.4754,
+     -120.9793
+    ]
+   },
+   {
+    "id": "wa_johannesburg_mountain_cj_couloir",
+    "name": "Cascade-Johannesburg Couloir (East Ridge)",
+    "peak": "Johannesburg Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Road (near trailhead)",
+    "camps": [
+     "Cascade-Johannesburg Col bivy",
+     "Johannesburg Camp"
+    ],
+    "approach": "Shares its start with the Northeast Buttress: from the Cascade Pass trailhead (~3,600 ft), descend briefly from the parking lot, cross the creek/river drainage, and work through brush and a terminal moraine to reach a permanent snowfield around 3,300 ft. It's …",
+    "at": [
+     48.4648,
+     -121.0921
+    ]
+   },
+   {
+    "id": "wa_johannesburg_mountain_northeast_buttress",
+    "name": "Northeast Buttress",
+    "peak": "Johannesburg Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Cascade Pass Road (near trailhead)",
+    "camps": [
+     "Buttress bivy at the heather-to-rock transition",
+     "Chopped platforms on the upper glacier"
+    ],
+    "approach": "Start at the Cascade Pass Trailhead (~3,600 ft) at the end of Cascade River Road. Rather than taking the maintained Cascade Pass Trail, leave the trail near the parking lot/hairpin area and descend a dirt/brush embankment down to the Cascade River, then ford i…",
+    "at": [
+     48.4648,
+     -121.0921
+    ]
+   },
+   {
+    "id": "wa_johannesburg_mountain_northeast_rib_1951_route",
+    "name": "Northeast Rib (1951 Route)",
+    "peak": "Johannesburg Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Cascade Pass Trailhead (Cascade River Road end)",
+    "camps": [
+     "Bivy ledge below the glacier"
+    ],
+    "approach": "From the Cascade Pass trailhead, descend to and cross the Cascade River, cross the terminal moraine, then downclimb into an avalanche moat to gain the rock and reach the base of the rib — a quick approach directly from the car.",
+    "at": [
+     48.4648,
+     -121.0921
+    ]
+   },
+   {
+    "id": "wa_northeast_ridge_1963_route",
+    "name": "Northeast Ridge (1963 Route)",
+    "peak": "Johannesburg Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [
+     "Johannesburg Camp"
+    ],
+    "approach": "East/Northeast from Cascade Pass trailhead; descend and cross Cascade River, then approach the northeast face via C-J couloir",
+    "at": [
+     48.4648,
+     -121.0921
+    ]
+   },
+   {
+    "id": "wa_cascade_peak_east_ridge",
+    "name": "East Ridge and NW Chimney",
+    "peak": "Cascade Peak",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Cascade Pass Road (near trailhead)",
+    "camps": [
+     "Cascade-Johannesburg Col bivy",
+     "Johannesburg Camp"
+    ],
+    "approach": "Start from the Cascade Pass Road trailhead (elevation 3,600 ft). Hike to the base of the CJ Couloir (approximately 0.7 mi). Enter the couloir and ascend to the East Ridge proper. The route then transitions to the NW Chimney section for the final approach to th…",
+    "at": [
+     48.4635,
+     -121.0802
+    ]
+   },
+   {
+    "id": "wa_cascade_peak_nw_chimney",
+    "name": "Northwest Chimney",
+    "peak": "Cascade Peak",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [],
+    "approach": "Same approach as the East Ridge to the C-J col (Cascade River Road to Cascade Pass Trailhead, Cascade Pass Trail to Cascade Pass, then cross-country via Mixup Arm/Cache Glacier to the C-J col). From a bivy at the col, cross the moat below Cascade Peak's northw…",
+    "at": [
+     48.4635,
+     -121.0802
+    ]
+   },
+   {
+    "id": "wa_mix_up_peak_east_face",
+    "name": "East Face / East Buttress",
+    "peak": "Mix-up Peak",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Johannesburg Camp"
+    ],
+    "approach": "Start at the Cascade Pass Trailhead at the end of the Cascade River Road (Forest Road 15), elevation ~3,600 ft. Follow the Cascade Pass Trail (a well-graded, switchbacking National Park trail, unnumbered but universally called the Cascade Pass Trail) 3.5-3.7 m…",
+    "at": [
+     48.4539,
+     -121.0604
+    ]
+   },
+   {
+    "id": "wa_mixup_peak_pbs_late_night_special",
+    "name": "PBS Late Night Special",
+    "peak": "Mix-up Peak",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.7 PG13",
+    "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.4539,
+     -121.0604
+    ]
+   },
+   {
+    "id": "wa_magic_mountain_north_face",
+    "name": "North Face",
+    "peak": "Magic Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [
+     "Pelton Basin"
+    ],
+    "approach": "Same trailhead and Cascade Pass approach as the South Ridge route, but continue toward Pelton Basin (rather than Kool-Aid Lake) as the camp for this route.",
+    "at": [
+     48.446,
+     -121.0414
+    ]
+   },
+   {
+    "id": "wa_magic_mountain_northeast_couloir",
+    "name": "Northeast Couloir",
+    "peak": "Magic Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [
+     "Pelton Basin"
+    ],
+    "approach": "Cascade River Road 23.1 miles from Marblemount to the Cascade Pass trailhead (~3,600 ft). Hike 3.7 miles to Cascade Pass (5,392 ft), then cross the pass and descend east toward the Stehekin side; Pelton Basin Camp is about 0.5 miles downhill and east of the pa…",
+    "at": [
+     48.446,
+     -121.0414
+    ]
+   },
+   {
+    "id": "wa_magic_mountain_northwest_ridge",
+    "name": "Northwest Ridge",
+    "peak": "Magic Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [],
+    "approach": "Same Cascade Pass Trailhead / Cascade Pass approach as the South Ridge route, then continue to easy slopes on Magic Mountain's southwest side rather than dropping to Kool-Aid Lake.",
+    "at": [
+     48.446,
+     -121.0414
+    ]
+   },
+   {
+    "id": "wa_magic_mountain_south_ridge",
+    "name": "South Ridge / Southeast Slopes",
+    "peak": "Magic Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Kool-Aid Lake"
+    ],
+    "approach": "From the Cascade Pass Trailhead (3,660 ft) at the end of Cascade River Road (FR-15), follow the Cascade Pass Trail — a well-graded, heavily switchbacked National Park trail — 3.7 miles and about 1,700 ft of gain to Cascade Pass (5,360-5,400 ft), the low notch …",
+    "at": [
+     48.446,
+     -121.0414
+    ]
+   },
+   {
+    "id": "wa_magic_mountain_southwest_cirque",
+    "name": "Southwest Cirque",
+    "peak": "Magic Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [
+     "Kool-Aid Lake"
+    ],
+    "approach": "Same Cascade Pass Trailhead / Cascade Pass / Kool-Aid Lake approach as the South Ridge route, diverting into the cirque southwest of the summit rather than continuing to the Hurry-up col.",
+    "at": [
+     48.446,
+     -121.0414
+    ]
+   },
+   {
+    "id": "wa_magic_mountain_west_ridge",
+    "name": "West Ridge",
+    "peak": "Magic Mountain",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [
+     "Kool-Aid Lake"
+    ],
+    "approach": "Approach via the general Cascade Pass/Ptarmigan Traverse access to reach the pocket glacier below Magic Mountain's west face.",
+    "at": [
+     48.446,
+     -121.0414
+    ]
+   },
+   {
+    "id": "wa_hurry_up_peak_south_ridge",
+    "name": "South Ridge",
+    "peak": "Hurry-Up Peak",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Kool-Aid Lake"
+    ],
+    "approach": "Start at the Cascade Pass Trailhead (~3,600 ft) at the end of Cascade River Road (about 23 miles of pavement then gravel from Marblemount; the upper gravel section is gated and typically doesn't open until snow clears, often not until late June/July). From the…",
+    "at": [
+     48.433,
+     -121.0371
+    ]
+   },
+   {
+    "id": "wa_trapper_mountain_south_slopes",
+    "name": "South Slopes",
+    "peak": "Trapper Mountain",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Trapper Lake",
+     "Cottonwood Camp"
+    ],
+    "approach": "Start at the Cascade Pass Trailhead at the end of Cascade River Road and follow the maintained trail over Cascade Pass and down the Stehekin side to Pelton Basin. From the lowest tent sites at Pelton Basin, leave the trail on a faint boot path dropping toward …",
+    "at": [
+     48.4318,
+     -121.0181
+    ]
+   },
+   {
+    "id": "wa_trapper_mountain_north_couloir",
+    "name": "North Couloir",
+    "peak": "Trapper Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+    "camps": [
+     "Trapper Lake",
+     "Pelton Basin Camp"
+    ],
+    "approach": "From the Cascade Pass Trailhead (end of Cascade River Road, ~23.1 mi from Marblemount), travel via Cascade Pass or the nearby Alliteration Col and descend/traverse east through the Pelton Basin area to Trapper Lake (el. ~4,170 ft), sitting just northeast of Tr…",
+    "at": [
+     48.4318,
+     -121.0184
+    ]
+   },
+   {
+    "id": "wa_mount_formidable_south_face",
+    "name": "South Face / Southeast Ledges",
+    "peak": "Mount Formidable",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Kool-Aid Lake",
+     "Spider-Formidable Col",
+     "Ridge benches above Yang Yang Lakes",
+     "Yang Yang Lakes"
+    ],
+    "approach": "From the Cascade Pass Trailhead (3,600 ft) at the end of Cascade River Road, follow the maintained Cascade Pass Trail 3.7 miles and about 1,800 ft of gain to Cascade Pass (5,392 ft) — a well-graded trail, roughly 1.5-2 hours at a steady pace. This is the last …",
+    "at": [
+     48.4164,
+     -121.0672
+    ]
+   },
+   {
+    "id": "wa_northeast_face_direct",
+    "name": "Northeast Face Direct",
+    "peak": "Mount Formidable",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Spider-Formidable Col",
+     "Kool-Aid Lake",
+     "Cache Col and the Cache Glacier shoulder"
+    ],
+    "approach": "Mount Formidable is a deep objective on the Ptarmigan Traverse, reached from the Cascade Pass Trailhead at the end of the Cascade River Road. Take the maintained trail to Cascade Pass, then leave it and work across the Mixup flank on boot path, talus and snow,…",
+    "at": [
+     48.4164,
+     -121.0672
+    ]
+   },
+   {
+    "id": "wa_spider_mountain_north_face",
+    "name": "North Face (Kloke-Tindall Route)",
+    "peak": "Spider Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead (Cascade River Road)",
+    "camps": [
+     "Kool-Aid Lake",
+     "Cache Col and the Cache Glacier shoulder",
+     "Spider-Formidable Col"
+    ],
+    "approach": "Via the Cascade Pass Trail and Cache Col to a high camp near Kool-Aid Lake/Cache Col, then across to Art's Knoll — the saddle directly across the valley from Spider Mountain — which gives access to and a view of the north face and its bergschrund before commit…",
+    "at": [
+     48.4095,
+     -121.0361
+    ]
+   },
+   {
+    "id": "wa_spider_mountain_north_ridge",
+    "name": "Southeast Gully / East Ridge (Spider-Formidable Col)",
+    "peak": "Spider Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead (end of Cascade River Road)",
+    "camps": [
+     "Spider-Formidable Col",
+     "Kool-Aid Lake",
+     "Cache Col and the Cache Glacier shoulder"
+    ],
+    "approach": "From the Cascade Pass Trailhead (3,600 ft, at the end of the 23.1-mile Cascade River Road from Marblemount), hike the Cascade Pass Trail 3.7 miles to Cascade Pass (~5,400-5,560 ft). Continue on a climbers' path across talus to Cache Col (~6,900 ft), then desce…",
+    "at": [
+     48.4095,
+     -121.0361
+    ]
+   },
+   {
+    "id": "wa_mcgregor_mountain_scramble",
+    "name": "Summit Block Scramble (from Stehekin)",
+    "peak": "McGregor Mountain",
+    "region": "Washington Pass",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "High Bridge Trailhead",
+    "camps": [
+     "Heaton Camp",
+     "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+     "Purple Point and Harlequin — the landing camps, and the boat that decides the trip"
+    ],
+    "approach": "McGregor Mountain is only reachable via Stehekin, at the head of Lake Chelan, which has no outside road access — get there by the Lady of the Lake ferry, floatplane, or the long trail from Cascade Pass/Bridge Creek. From Stehekin Landing, take the NPS shuttle …",
+    "at": [
+     48.4082,
+     -120.7982
+    ]
+   },
+   {
+    "id": "wa_le_conte_mountain_northern_aspect",
+    "name": "Northern Aspect",
+    "peak": "Le Conte Mountain",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Le Conte Pass",
+     "Yang Yang Lakes",
+     "Cache Col and the Cache Glacier shoulder",
+     "Spider-Formidable Col",
+     "Kool-Aid Lake"
+    ],
+    "approach": "Drive Cascade River Road from Marblemount (paved for roughly the first third, then gravel, narrow and steep near the end) 23.1 miles to the Cascade Pass Trailhead (road-end elevation about 3,660 ft). Hike the Cascade Pass Trail 3.7 miles / 1,700 ft gain to Cas…",
+    "at": [
+     48.3794,
+     -121.062
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_east_ridge_2",
+    "name": "East Ridge",
+    "peak": "Snowking Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Kindy Creek Trailhead",
+    "camps": [
+     "Cyclone Lake and the lakes just north of it",
+     "Found Lake and the Kindy Ridge saddle",
+     "Kindy Ridge crest camps",
+     "Cyclone Lake"
+    ],
+    "approach": "From Marblemount, drive Cascade River Road ~14.2 miles to the signed FR-1570 (Kindy Creek Road) junction and turn right. Cross the Cascade River on a concrete bridge and continue ~0.4 mile to a Y junction where the right fork is blocked by boulders — park here…",
+    "at": [
+     48.4084,
+     -121.2782
+    ]
+   },
+   {
+    "id": "wa_snowking_mountain_standard",
+    "name": "Standard Route / Snowking Glacier",
+    "peak": "Snowking Mountain",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Kindy Creek Road (FR-1570) Y-junction parking",
+    "camps": [
+     "Cyclone Lake and the lakes just north of it",
+     "Found Lake and the Kindy Ridge saddle",
+     "Kindy Ridge crest camps",
+     "Boggy meadow low camp",
+     "High camp on rock/snow benches"
+    ],
+    "approach": "Drive Cascade River Road ~14.2 miles from Marblemount and turn right onto FR-1570 (Kindy Creek Road). The road crosses the Cascade River on a concrete bridge; within roughly 0.4 mile the right fork is blocked by boulders/washout and parking is at that Y-juncti…",
+    "at": [
+     48.4084,
+     -121.2782
+    ]
+   },
+   {
+    "id": "wa_mutchler_peak_scramble",
+    "name": "Mutchler Peak Scramble",
+    "peak": "Mutchler Peak",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "trailhead": "FR-1570 Washout Parking (Cascade River crossing)",
+    "camps": [
+     "Cyclone Lake and the lakes just north of it",
+     "Found Lake and the Kindy Ridge saddle",
+     "Kindy Ridge crest camps",
+     "Cyclone Lake Basin"
+    ],
+    "approach": "Park at the Cascade River Road washout roughly 14.2 miles from Marblemount, about 100 yards past the Cascade River crossing near the FR 1570 junction (signed for Kindy Ridge/Found Lake). The old FR 1570 spur is now permanently closed to vehicles, so the hike s…",
+    "at": [
+     48.3893,
+     -121.2485
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_chaval_north_ridge",
+    "name": "North Ridge",
+    "peak": "Mount Chaval",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Shares the same general approach drainage as the West Route (Jug Creek/Bluff Lake/Cliff Lake benches) to gain the west side of the mountain, then continues around/up to the base of the north ridge rather than the west-ridge saddle system.",
+    "at": [
+     48.3761,
+     -121.3254
+    ]
+   },
+   {
+    "id": "wa_mount_chaval_scramble",
+    "name": "West Route",
+    "peak": "Mount Chaval",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Arrow Creek switchback (Illabot Creek Road / FR-16)",
+    "camps": [
+     "Jug Lake"
+    ],
+    "approach": "The hike-in starts where FR-16 (Illabot Creek Road) reaches the Arrow Creek switchback (~2,220 ft) — this is the trailhead, not a formal one. A boot/fisherman's path leaves the road roughly 20 yards west of the Arrow Creek crossing and follows the south (right…",
+    "at": [
+     48.3761,
+     -121.3254
+    ]
+   }
+  ]
+ ]
+}

@@ -1,0 +1,27 @@
+{"batch":13,"pairs":[
+{"a":"wa_emerald_peak_se_ridge","b":"wa_saska_peak_emerald_saska_col","note":"Emerald Peak and Saska Peak both rise from the basin between them at the head of the North Fork Entiat, so one camp there serves both summits.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://www.wta.org/go-hiking/trip-reports/trip_report.2023-08-27.7645404826","https://trailcatjim.com/milham-pass-traverse-cardinal-peak-emerald-peak-saska-peak-pinnacle-mountain/"],"confidence":"high","evidence":"Several trip reports camp in the Emerald-Saska basin and climb both."},
+{"a":"wa_pinnacle_mountain_entiat_scramble","b":"wa_saska_peak_emerald_saska_col","note":"Pinnacle Mountain and Saska Peak both work from the Emerald-Saska basin camp up the North Fork Entiat, so they fit the same stay.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://www.wta.org/go-hiking/trip-reports/trip_report.2023-08-27.7645404826","http://www.ericsbasecamp.net/trips/NFEntiat1/NFEntiat1.htm"],"confidence":"high","evidence":"Trip reports climb Pinnacle and Saska together from the basin camp."},
+{"a":"wa_pinnacle_mountain_entiat_scramble","b":"wa_emerald_peak_se_ridge","note":"Pinnacle Mountain and Emerald Peak share the North Fork Entiat trailhead and the basin camp below Emerald and Saska, so both fit one backpacking trip.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://www.wta.org/go-hiking/trip-reports/trip_report.2023-08-27.7645404826"],"confidence":"high","evidence":"Both reports list Emerald and Pinnacle among peaks climbed from one basin camp."},
+{"a":"wa_cardinal_peak_nw_couloir_north_ridge","b":"wa_emerald_peak_se_ridge","note":"Cardinal Peak and Emerald Peak both start from the North Fork Entiat trailhead and the camp in the Emerald basin, so Cardinal fits as another summit of the same stay.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://www.wta.org/go-hiking/trip-reports/trip_report.2023-09-20.5098410593","https://trailcatjim.com/milham-pass-traverse-cardinal-peak-emerald-peak-saska-peak-pinnacle-mountain/"],"confidence":"high","evidence":"Reports reach Cardinal from the Emerald basin camp and climb Emerald on the same trip."},
+{"a":"wa_cardinal_peak_nw_couloir_north_ridge","b":"wa_saska_peak_emerald_saska_col","note":"Cardinal Peak and Saska Peak are both reached from the North Fork Entiat trail and the basin camp near Saska and Emerald, so they combine on one stay.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://trailcatjim.com/milham-pass-traverse-cardinal-peak-emerald-peak-saska-peak-pinnacle-mountain/"],"confidence":"high","evidence":"Reports climb Cardinal, Saska and others from one basin camp."},
+{"a":"wa_cardinal_peak_nw_couloir_north_ridge","b":"wa_pinnacle_mountain_entiat_scramble","note":"Cardinal Peak and Pinnacle Mountain share the North Fork Entiat approach and the basin camp, so both fit one backpacking trip.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://trailcatjim.com/milham-pass-traverse-cardinal-peak-emerald-peak-saska-peak-pinnacle-mountain/"],"confidence":"high","evidence":"Both pages list Cardinal and Pinnacle in the same trip."},
+{"a":"wa_cardinal_peak_se_slopes","b":"wa_emerald_peak_se_ridge","note":"Cardinal Peak and Emerald Peak both start from the North Fork Entiat trailhead and the basin camp, so the southeast slopes of Cardinal fit with an Emerald summit day.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2016-11-23.3827069600","https://www.wta.org/go-hiking/trip-reports/trip_report.2023-09-20.5098410593"],"confidence":"medium","evidence":"Reports pair Cardinal and Emerald from the basin camp; the specific Cardinal route used is not stated, so medium."}
+],
+"searched":[
+{"peak":"Comb, The Routes","result":"skipped: one-peak cluster"},
+{"peak":"Mount Pugh","result":"skipped: one-peak cluster"},
+{"peak":"Pinnacle Mountain","result":"pair"},
+{"peak":"Emerald Peak","result":"pair"},
+{"peak":"Saska Peak","result":"pair"},
+{"peak":"Cardinal Peak","result":"pair"},
+{"peak":"Glacier Peak","result":"no page joins it to a neighbour (Kololo shares the White Chuck basin only by approach)"},
+{"peak":"Painted Mountain","result":"no page joins it to a neighbour"},
+{"peak":"Kololo Peaks","result":"no page joins it to a neighbour"},
+{"peak":"Glacier Peak Wilderness Traverses","result":"no page joins it to a neighbour"},
+{"peak":"Indian Head Peak","result":"no page joins it to a neighbour (reports pair it with Pilot Ridge, not a catalog climb)"},
+{"peak":"Bedal Peak","result":"skipped: one-peak cluster"},
+{"peak":"Mount Pilchuck","result":"skipped: one-peak cluster"},
+{"peak":"Big Four Mountain","result":"skipped: one-peak cluster"}
+],
+"none":16,
+"remarks":"Entiat cluster is well attested; Emerald West Route not paired separately to stay within the shared-basin rule. Glacier Peak cluster has no combined-trip page."}
