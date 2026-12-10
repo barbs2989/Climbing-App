@@ -5,12 +5,11 @@
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
 import { useRankBreakdown } from "./db";
-import { supabase } from "./supabase";
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 
@@ -49,15 +48,18 @@ function itemsFor(board, rows) {
 }
 
 export default function RankBreakdown({ target, onClose, boardBehind }) {
-  const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version });
+  /* This opening's own id: one per target (a tap makes a new target object), made HERE so no caller can leave it out and
+     put every opening back on one shared query. A caller's openedAt is used when given (tests seed by it). */
+  /* Held in a ref keyed by the target object: React may drop a useMemo value, and a new id mid-opening would start a new read. */
+  const openRef = useRef({ target: null, id: null });
+  if (openRef.current.target !== target) openRef.current = { target, id: target ? (target.openedAt || Date.now() + Math.random()) : null };
+  const opening = openRef.current.id;
+  const q = useRankBreakdown({ userId: target && target.userId, areaId: target && target.areaId, enabled: !!target, version: target && target.version, opening });
   /* The server's number for this board and type, once this opening's read has landed; when it differs from the number
      the board showed at the tap, the board is asked to re-read so the row behind the sheet catches up. */
-  /* fresh = this opening has had a SUCCESSFUL read: the rows' time is after the sheet mounted. Cached rows from an earlier
-     opening never count (a failed read also sets isFetchedAfterMount, and would have shown them as current), and once
-     this opening's read lands a later refetch keeps the list rather than blanking it. No database (a render probe):
-     nothing to re-read. */
-  const [mountedAt] = useState(() => Date.now());
-  const fresh = !supabase || (!!q.data && q.dataUpdatedAt >= mountedAt);
+  /* The query is this opening's alone (its key holds the opening's time; nothing is cached between openings), so any data
+     is this opening's read. */
+  const fresh = !!q.data;
   const sumNow = fresh && q.data ? q.data.find((r) => r.hidden && r.summary) : null;
   const serverTotal = sumNow && target && sumNow.summary[target.disc] && sumNow.summary[target.disc][target.board] ? Number(sumNow.summary[target.disc][target.board].total) : null;
   const tapped = target ? target.totalNum : null, onNewer = target ? target.onNewer : null;
@@ -110,7 +112,7 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
       <div style={{ padding: "12px 16px 16px" }}>
         {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 6 }}>{HOW[board]}</div> : null}
         {rowBehind ? <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.45, marginBottom: 6 }}>This number has changed since the board loaded, and the board couldn’t refresh: its row may be behind.</div> : null}
-        {q.isError && !fresh && !q.isFetching ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number.{" "}<button onClick={() => q.refetch()} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
+        {q.isError && !q.data && !q.isFetching ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number.{" "}<button onClick={() => q.refetch()} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
           : !fresh ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
           : !items.length && !unscored.length && !showPriv ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
