@@ -393,6 +393,16 @@ ok(g[F] === 1 && g.last[F].body.startsWith("On a trip report: "), "...a friend o
 await db.query(`update climb_logs set trip_report_visibility = 'public' where id = $1`, [TRL]);
 g = await comment(F, "tr_" + TRL, "@owen public now");
 ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
+// j (0645): the report's AUTHOR hears every comment on it that is not their own.
+ok(g[E] === 1 && g.last[E].title === "@casey commented on your trip report" && g.last[E].body.startsWith("On Liberty Ridge: ") && g.last[E].url === `?push=comment&id=${g.id}`, "a comment on YOUR trip report pushes you, names the climb, and opens that comment (0645)");
+g = await comment(E, "tr_" + TRL, "thanks both");
+ok(g[E] === 0, "...your own comment on your own report pushes nobody (0645)");
+g = await comment(O, "tr_" + TRL, "@avery what rack did you take?");
+ok(g[E] === 1 && g.last[E].title === "@owen mentioned you", "...a comment there that also names you is ONE push, the mention (0645)");
+await db.exec("set app.moderation_bypass = 'on'");
+g = await comment(O, "tr_" + TRL, "held words", null, "held");
+await db.exec("set app.moderation_bypass = 'off'");
+ok(g[E] === 0, "...a HELD comment on your report pushes nothing (0645)");
 g = await comment(F, R, "see you there @avery", null, null, false);
 await db.query("update comments set text = 'EDITED: see you there @avery', edited = true where id = $1", [g.id]);
 g = await pushes(FLUSH, []);
