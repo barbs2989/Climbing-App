@@ -2,6 +2,7 @@ import { noteBox } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
 import { C, catOf, ROUTE_GAP, DLOCALE, uTemp, uPrecip, uWind, RSL as SL, uTempN, uWindN, uImp } from "../../ClimbMatchCore.jsx";
 import { CRAG_SCORE_DISCIPLINES, scoreForecast, starsLabel, FACTOR_LABEL, aqiCategory, WEIGHTS, clockAt } from "../../lib/conditionsScore";
+import { aidCard } from "../../lib/alpineConditions.js";
 import { useState, useEffect, useMemo } from "react";
 import { useCondPrefs, scorePrefs, CondPrefsControls } from "../../lib/CondPrefs.jsx";
 import { fetchCragForecastMeasured, fetchCragAir, fetchCragClimate, fetchAlpineSpread } from "../../lib/forecast";
@@ -91,7 +92,7 @@ const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,pa
 const aqiTone=function(a: number | null | undefined){return a==null?C.textMuted:a<=50?C.green:a<=100?C.amber:a<=150?C.orange:C.red;};
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
 export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsScoreCardProps){
-  const disc=catOf(route);const on=CRAG_SCORE_DISCIPLINES.includes(disc);
+  const disc=catOf(route);const on=CRAG_SCORE_DISCIPLINES.includes(disc)||aidCard(route)==="crag";/* crag aid gets the star score too (owner, 2026-12-02; aidCard) */
   const lat=mtn&&typeof mtn.lat==="number"?mtn.lat:(mtn&&mtn.lat!=null?+mtn.lat:null),lng=mtn&&typeof mtn.lng==="number"?mtn.lng:(mtn&&mtn.lng!=null?+mtn.lng:null);
   const hasPt=lat!=null&&lng!=null&&isFinite(lat)&&isFinite(lng);
   const ck=hasPt?lat.toFixed(3)+","+lng.toFixed(3):"";
