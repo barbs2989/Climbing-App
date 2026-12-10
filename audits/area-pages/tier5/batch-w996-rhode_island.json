@@ -1,0 +1,27 @@
+{
+ "ri_bowling_pin_boulder": {
+  "_expect": {"name": "Bowling Pin Boulder", "region": "Rhode Island"},
+  "blurb": "Bowling Pin Boulder is a bouldering spot near Lincoln. It has five problems graded from V1 to V14.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112512224/bowling-pin-boulder", "https://www.mountainproject.com/area/112512211/super-crack-2-area"]}
+ },
+ "ri_beehive_boulder": {
+  "_expect": {"name": "Beehive Boulder", "region": "Rhode Island"},
+  "blurb": "Beehive Boulder is a bouldering spot near Lincoln. It has five problems graded from V2 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111598724/beehive-boulder", "https://www.mountainproject.com/area/106721481/sit-down-area-druids-circle"]}
+ },
+ "ri_dark_side": {
+  "_expect": {"name": "Dark Side", "region": "Rhode Island"},
+  "blurb": "Dark Side is a bouldering spot near Warwick. It has five problems graded from V3 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111345419/dark-side", "https://www.mountainproject.com/area/111341222/caves-and-troll-toll"]}
+ },
+ "_skipped": {
+  "ri_near_dam": "page list holds Unknown placeholder entries (Lakeside Unknown, Near Dam Arete Unknown, Mid Slab Unknown)",
+  "ri_pettaquamscutt_rock_1": "no page for this name; the nearest page (Pettaquamscutt Rock) mixes 4th-class, trad, sport and boulder problems, and sits in a named town park",
+  "ri_mars_boulder": "parent Connors Farm: houses within earshot, town permission could change (neighbour goodwill); also only four listed climbs against five",
+  "ri_crystal_palace": "parent Connors Farm: neighbour goodwill access; own page is a near-stub with no route list",
+  "ri_clamshell_boulder": "place unsure (page names only the hamlet Rockville) and parent Rockville access is a patchwork"
+ },
+ "_conflicts": {
+  "ri_dark_side": "stored grade range tops out at V10 but its page lists V2-3, V3, V3, V4- and V8 (https://www.mountainproject.com/area/111345419/dark-side); blurb uses the stored V3 to V10 per instructions"
+ }
+}
