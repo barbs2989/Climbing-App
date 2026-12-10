@@ -1,0 +1,25 @@
+{
+ "or_tide_gods": {
+  "_expect": {"name": "Tide Gods", "region": "Oregon"},
+  "blurb": "Tide Gods is a bouldering spot near Yachats. It has eight problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200821522/tide-gods", "https://www.mountainproject.com/area/125859336/yachats"]}
+ },
+ "or_harris_beach": {
+  "_expect": {"name": "Harris Beach", "region": "Oregon"},
+  "blurb": "Harris Beach is a bouldering spot near Brookings. It has eight problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116785249/harris-beach", "https://www.mountainproject.com/area/118254761/coastal-region"]}
+ },
+ "or_fogerty_creek_beach": {
+  "_expect": {"name": "Fogerty Creek Beach", "region": "Oregon"},
+  "blurb": "Fogerty Creek Beach is a bouldering spot near Depoe Bay. It has eight problems graded from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126506171/fogerty-creek-beach", "https://www.mountainproject.com/area/118254761/coastal-region"]}
+ },
+ "_skipped": {
+  "or_the_barbershop": "page Access Issue: private logging land, CLOSED/currently leased",
+  "or_southern_tip": "Lytle Ridge is remote forest; no town on any page and nearest incorporated town is over 20 km away, so place unsure",
+  "or_mouse_cave": "page mixes boulder problems with dry-tool routes",
+  "or_salmon_river_slab": "page mixes an ice route (WI3) with roped sport routes",
+  "or_clock_tower": "Honeycombs parent page says the South Comb is on private land"
+ },
+ "_conflicts": {}
+}
