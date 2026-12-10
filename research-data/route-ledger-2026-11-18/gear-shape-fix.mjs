@@ -1,8 +1,8 @@
-// node gearfix.mjs <repo> [--apply] — wrap every plain-text routes.gear in a one-item array (owner go 2026-12-09).
+// node gearfix.mjs <repo> [--apply] â€” wrap every plain-text routes.gear in a one-item array (owner go 2026-12-09).
 // Dry by default: lists rows + any ledger rows on (route, gear). --apply writes rollback.json first, then patches.
-import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import { pathToFileURL, fileURLToPath } from "node:url";
 const repo = process.argv[2]; const APPLY = process.argv.includes("--apply");
-const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const here = path.dirname(fileURLToPath(import.meta.url));
 const { SUPABASE_URL, requireServiceKey, patchRow } = await import(pathToFileURL(path.join(repo, "scripts/lib/supabase-env.mjs")).href);
 const k = requireServiceKey(); const H = { apikey: k, Authorization: "Bearer " + k };
 const all = []; for (let o = 0; ; o += 1000) { const pg = await (await fetch(`${SUPABASE_URL}/rest/v1/routes?select=id,gear&gear=not.is.null&order=id&offset=${o}&limit=1000`, { headers: H })).json(); all.push(...pg); if (pg.length < 1000) break; }
