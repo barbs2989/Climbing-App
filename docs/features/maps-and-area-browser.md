@@ -22,6 +22,14 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   `DbAreaTree` / `DbAreaTreeNode` / `DbAreaTreeRoots` give an expandable tree to jump around.
 - **The area tree opens on where you are** (owner note 2026-11-26: "the drop-down in the area that I am on or just clicked from is in the middle ... I often have to scroll way down the page to find out where I am"): `DbAreaTree` pins EVERY area on your path first among its siblings (`pinFirst` over `pathIds`: the country, the state, each area drilled through and the current one), not just the country and state, so the tree opens reading straight down, country, state, region, ..., the *You are here* row and what is inside it, with each level's other areas after. Every other row keeps its A-to-Z order. Once the *You are here* row (`data-tree-current`) renders, the list scrolls it into view (`block: "nearest"`, once, so later scrolling is never undone).
 - **The open arrow** (`AreaRowArrow`, owner 2026-11-25: "remove view area button the right and just have an arrow to indicate that you can click on it"): every row that OPENS an area ends in a plain muted right arrow (the `Chevron` the Settings and Calendar rows end in) — the phone sub-area list (`AreaChildrenList`), the All areas tree, the in-page Areas search (`DbSearchSplit`), the add-a-climb country search (`DbCountryAreaHits`) and the Places hits of the top *Search climbs & crags* box (`lib/DesktopShell.jsx`); the 3D map card still says *View area*, a button in a popup, not a row. It replaced the solid blue *View area ›* pill of 2026-11-18. In the All areas tree the EXPAND control stays a 44px bordered blue box on the LEFT whose chevron turns down when open; the open arrow is unboxed, on the right, and never turns, and the hint under the search box names the two. It is drawn inside the row's own control (aria-hidden), so the whole row stays one target. The website sidebar keeps its blue link names.
+- **Print guide** (theCrag audit item 3, 2026-12-09): a button in a crag's or wall's header row (beside Save, Log and
+  Area tree) opens one printable page, saved as a PDF from the browser's print dialog: the crag's facts (climb count,
+  season, aspect, rock, walk-in, the parking pin), About and Approach, **Best at each grade** (the best-rated classic,
+  3-star guidebook or 3.5-star climb in each band), then every area holding climbs (the crag, then its walls A to Z,
+  depth-first), each wall's climbs left to right with grade, stars, and length, pitches and bolts where any climb has
+  them, plus a Done column ticked from your own logs when signed in. `fetchCragGuide` reads it once, on the tap (capped
+  at 300 areas / 1,500 climbs; past that the page says PARTIAL); a failed tick read prints without ticks and says
+  so. Not on a peak (each climb has its own route sheet) or a region. No topo images yet.
 - **Area page sections** (0304, `lib/AreaPageSections.jsx`): on a crag, peak or wall — **ABOUT** (`areas.blurb`, or an invitation to write one; past 600 characters it opens at about nine lines with *Read more* / *Show less*, like the route page's comment clamp),
   **AREA FACTS** (drawn directly under the description, in both page orders, owner 2026-11-18; rock, which way it faces, elevation, walk-in minutes, parking name, and a 12-month **Season** strip from `areas.season_months`;
   **every fact is listed whether or not it is stored** (owner note 2026-11-25: "It should show all even if there's no data for it so that we can allow users to add that information via the edit"):
@@ -365,6 +373,8 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/DbAreaBrowser.jsx` | `DbAreaBrowser`, the browser shell (its components moved to `src/components/` in PR65 and PR66, below) |
 | `lib/climbsReturn.js` | `getClimbsAreaPos` / `setClimbsAreaPos` (the browser's position across tab switches), `readAppScroll`, `restoreAppScroll` |
 | `src/components/AreaPage.tsx` | `AreaPage`, an area's page; `PARTNER_CARD_TYPES` |
+| `lib/cragGuide.js` | `cragGuideHtml`, `guideSections`, `bestAtEachGrade`, `wallOrder`, `gradeBand`: the printable crag guide's page |
+| `lib/db-catalog-more.js` | `fetchCragGuide`, `CRAG_GUIDE_MAX_ROUTES`: the guide's one read, on the tap |
 | `src/components/RouteFinderPanel.tsx` | `RouteFinderPanel`, the route finder and its filters |
 | `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card; signed in, its lower half is `PlaceFind` (Crews › Find set to this area, five climbers, See more in Crews) |
 | `src/components/StatePicker.tsx` | `StatePicker`, Pick a state |
@@ -443,7 +453,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 `check:search-norm`, `check:list-row-columns`, `check:schema`, `check:counts` (`areas.route_count`), `check:area-surfaces`, `check:area-name-embed`,
 `check:area-duplicates`, `check:area-sort-labels`, `check:generic-area-names`, `check:wp-styles`, `check:waypoint-placement`, `check:waypoint-dedupe`,
 `check:track-caveat`, `check:gpx-caveats`, `check:waypoint-caveat`, `check:bottom-panels`, `check:overlays`, `check:overflow`, `check:ui`, `check:zero`,
-`check:area-edit-fields` (the seven editable fields are one list), `check:area-page-honest` (gated facts, chart headline = its bars, one drive control), `check:write-readers`.
+`check:area-edit-fields` (the seven editable fields are one list), `check:area-page-honest` (gated facts, chart headline = its bars, one drive control), `check:crag-guide` (the printable guide), `check:write-readers`.
 A place filed twice is refused at insert by `refuse_duplicate_area` (0216/0218, a same-named area within 1.5 km; since 0385 also a same-named SIBLING under one parent, coordinate or not, by `catalog_sibling_key` — "Pine River" beside "Pine River Area", "X Ice" beside "X") and `refuse_bucket_copy_area` (0340/0341, an area NAMED by a list of two or more places the state already files, spacing variants included — MP's "Cascade River Drainage (Eldorado, Forbidden, …)" beside North Cascades Core); `check:area-duplicates` sweeps for both daily, and also for names listing NEARBY places without brackets ("Devils Den, Gettysburg").
 Notes: `docs/guards/README.md`.
 
