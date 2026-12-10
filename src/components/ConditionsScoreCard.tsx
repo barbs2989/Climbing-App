@@ -92,7 +92,7 @@ const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,pa
 const aqiTone=function(a: number | null | undefined){return a==null?C.textMuted:a<=50?C.green:a<=100?C.amber:a<=150?C.orange:C.red;};
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
 export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsScoreCardProps){
-  const disc=catOf(route);const on=CRAG_SCORE_DISCIPLINES.includes(disc)||aidCard(route)==="crag";/* crag aid gets the star score too (owner, 2026-12-02; aidCard) */
+  const cat=catOf(route);const disc=cat==="aid"?"trad":cat;const on=CRAG_SCORE_DISCIPLINES.includes(cat)||aidCard(route,cat)==="crag";/* crag aid gets the star score too (owner, 2026-12-02; aidCard), read on the TRAD temperature scope: aid is climbed on trad gear, and with no "aid" scope the settings under the card opened on All climbing with the mountain scopes shown (review of #4379) */
   const lat=mtn&&typeof mtn.lat==="number"?mtn.lat:(mtn&&mtn.lat!=null?+mtn.lat:null),lng=mtn&&typeof mtn.lng==="number"?mtn.lng:(mtn&&mtn.lng!=null?+mtn.lng:null);
   const hasPt=lat!=null&&lng!=null&&isFinite(lat)&&isFinite(lng);
   const ck=hasPt?lat.toFixed(3)+","+lng.toFixed(3):"";
