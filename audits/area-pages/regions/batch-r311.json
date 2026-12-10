@@ -1,0 +1,34 @@
+{
+ "wa_peshastin_pinnacles_state_park": {
+  "_expect": {
+   "name": "Peshastin Pinnacles State Park",
+   "region": "Washington"
+  },
+  "blurb": "Peshastin Pinnacles is a small hillside park of sandstone slabs and towers looking over Wenatchee River Valley orchards, near Cashmere and east of Leavenworth. Slab climbing is the specialty, with some cracks as well. Trad routes outnumber sport routes here, and nearly all of the climbing falls between 5.5 and 5.11, with the most between 5.8 and 5.10. Martian Slabs holds the most climbs, followed by Austrian Slab, Grand Central Tower and Sunset Slab. Summer can get very hot.",
+  "review": {
+   "sources": [
+    "https://parks.wa.gov/565/Peshastin-Pinnacles",
+    "https://www.mountainproject.com/area/105874324/peshastin-pinnacles-state-park"
+   ]
+  }
+ },
+ "wi_03_the_reserve": {
+  "_expect": {
+   "name": "The Reserve",
+   "region": "Wisconsin"
+  },
+  "blurb": "The Reserve is a bouldering area on South Bluff, at Devil's Lake in Wisconsin's Baraboo Range. The bouldering on South Bluff sits on quartzite ledges and boulders, mostly near the rim of the mesa-like ridge. The bluff has no official trails, but easy user trails lead to The Reserve, while other areas on the bluff need bushwhacking or boulder-hopping. Problems run from the easiest grades up to about V10, with most between V0 and V3 and a smaller group of hard ones. The Reserve and Amazing Pillar are its two parts, and The Reserve holds the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106272436/the-reserve",
+    "https://www.mountainproject.com/area/106554306/south-bluff"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_upchurch_area": "Only the area's own page says anything useful; the second page fetched (a state park bouldering blog) does not describe the area, rock or sub-areas",
+  "va_upper_lightside": "Wrapper region: holds only Upper Lightside Bouldering (the other input region), plus an empty routes crag",
+  "va_upper_lightside_bouldering": "No fetched page describes Upper Lightside; only a page on Lower Lightside (rock not named) and Center Lightside routes could be read",
+  "wa_sunshine_s_lower_cliffs": "Only one page describes the cliffs themselves; the parent Echo Basin page only lists them, and the guide PDFs and Mountaineers page could not be read"
+ }
+}
