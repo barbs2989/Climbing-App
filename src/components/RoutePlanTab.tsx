@@ -37,7 +37,7 @@ import RouteBreakdown from "./RouteBreakdown.tsx";
 import { gapPitches, _gapDist, gapTrack } from "../../lib/routeGaps.js";
 import DescentLegStrip from "./DescentLegStrip.tsx";
 import { descentBeta } from "../../lib/descentBeta.js";
-import { rappelsAreNone, rappelNoteText, rappelHeadingCount } from "../../lib/rappelText.js";
+import { rappelsAreNone, rappelNoteText, rappelHeadingCount, descentMentionsRappel } from "../../lib/rappelText.js";
 import { pitchCountOf, multiPitchByLength, estPitchesByLength } from "../../lib/pitchCount.js";
 import RappelTable from "./RappelTable.tsx";
 import ItineraryView from "./ItineraryView.tsx";
@@ -275,7 +275,7 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
   const openEdit=function(){openFix("rap");};
   /* EMPTY IS A PLACEHOLDER, NOT AN ABSENCE — but only where rappelling is a question the route can
      have: not a boulder problem, not a walk-up, and not a single-pitch crag line (it lowers off). */
-  /* No empty RAPPELS invitation on a Class 1-3 route that crosses no glacier (lib/rack.js isNoRopeClass): it is not roped, so there is no rappel to add. */if(!hasTable&&!heading&&!prose&&!crepCard)return (route.discipline!=="bouldering"&&!isNoRopeClass(route)&&!["scrambling","hiking","scramble","hike"].includes(route.discipline)&&(!cragOnly||pitchCountOf(route)>1||multiPitchByLength(route)))?<EmptySection title="RAPPELS" what="No rappel information" why="Nothing says whether you rappel off this, how many raps, or how long a rope they need." cta="Add the rappels" onFix={openEdit}/>:null;
+  /* No empty RAPPELS invitation on a Class 1-3 route that crosses no glacier (lib/rack.js isNoRopeClass): it is not roped, so there is no rappel to add. */if(!hasTable&&!heading&&!prose&&!crepCard)return (route.discipline!=="bouldering"&&!isNoRopeClass(route)&&!["scrambling","hiking","scramble","hike"].includes(route.discipline)&&(!cragOnly||pitchCountOf(route)>1||multiPitchByLength(route)))?<EmptySection title="RAPPELS" what={descentMentionsRappel(route)?"No rappel breakdown":"No rappel information"} why={descentMentionsRappel(route)?"The descent notes above mention rappelling, but how many raps, how long they are and what rope they need is not written down here.":"Nothing says whether you rappel off this, how many raps, or how long a rope they need."} cta="Add the rappels" onFix={openEdit}/>:null;
   return <div style={{marginBottom:12}}>
     {hasTable?<Capped><RappelTable route={route} onEdit={openEdit}/></Capped>:<>
       <SL action={<EditIconButton onClick={openEdit} title="Edit rappel information"/>}>{"RAPPELS"+(heading?" · "+heading:"")}</SL>

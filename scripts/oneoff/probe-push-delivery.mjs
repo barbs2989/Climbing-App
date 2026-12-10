@@ -93,6 +93,8 @@ try {
   if (Array.isArray(subs) && subs[0]) step("push service: " + new URL(subs[0].endpoint).host);
 
   const send = async (text) => {
+    // A direct conversation pushes once until it is read (0660): each probe message is a new one Avery has read up to.
+    await fetch(`${SUPABASE_URL}/rest/v1/messages?sender_id=eq.${BLAKE.id}&recipient_id=eq.${AVERY.id}&read=eq.false`, { method: "PATCH", headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE, "Content-Type": "application/json" }, body: JSON.stringify({ read: true }) }).catch(() => {});
     const r = await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
       method: "POST", headers: { apikey: ANON, Authorization: "Bearer " + blake.access_token, "Content-Type": "application/json", Prefer: "return=representation" },
       body: JSON.stringify({ sender_id: BLAKE.id, recipient_id: AVERY.id, body: text }),
