@@ -340,13 +340,15 @@ try {
     // groups yet") measured 346 characters and failed as "blank or broken" (run 47034511289).
     // The floor now sits under that, and the screen must say YOUR GROUPS, which is what proves
     // the account's own group list rendered.
+    // Since the 2026-12-02 redesign (#4206) the list is headed "All your groups · N", drawn as ALL YOUR
+    // GROUPS · N; the old YOUR GROUPS · N spelling is still accepted.
     // HOME takes the same 300 floor, as in check:ui: on 2026-12-03 it measured 386 with every section drawn
     // (greeting, Notifications · 10 new, FIND, JUMP BACK IN, the list prompt, PINNED STATES) once the fixture
     // crew's day had passed and COMING UP fell away (run 47039292239). Short is not blank; 300 catches a blank one.
     const text = await capture(tab, tab === "Groups" || tab === "Home" ? { min: 300 } : {});
     if (tab === "Groups") {
       asserted++;
-      if (!/^YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the YOUR GROUPS · N heading is absent for an account that owns a group");
+      if (!/^(?:ALL )?YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the ALL YOUR GROUPS · N heading is absent for an account that owns a group");
     }
   }
 
@@ -417,8 +419,31 @@ try {
   // near-empty screen, which the floor above catches.
   let chatOpened = false;
   let chatText = "";
-  for (const label of ["Crew chat", "Chat", "Messages"]) {
-    if (await clickText(label)) { chatOpened = true; chatText = await capture("Crew:chat", { min: 200 }); break; }
+  // THE FIXTURE'S OWN CREW, BY ITS CARD. This used to press the FIRST "Crew chat" on the tab. The CI
+  // accounts are shared, so another job's World Wall crew could be first, and mid-teardown it holds
+  // only the owner: the header read "Just you so far" and this walk failed on a crew it never made
+  // (run 48378558768, green re-run alone). The assertions below are unchanged; they are now about
+  // the crew the fixture seated two climbers in. The text search stays as the fallback for a
+  // fixture that hands back no id, or whose card carries no button.
+  // The app names a database crew "db_" + its row id (ClimbMatch.jsx, where a crews row becomes a
+  // crew), so the card is #crewcard-db_<uuid>. Asking for #crewcard-<uuid> found nothing and this
+  // fell back to the first button every time (run 48441409415); the bare id stays as a second try.
+  const ownChat = fixture.crew?.id ? await page.evaluate((id) => {
+    const card = document.getElementById("crewcard-db_" + id) || document.getElementById("crewcard-" + id);
+    if (!card) return "no-card";
+    const btn = [...card.querySelectorAll('button,[role="button"],a')].find((e) => /^Crew chat\s*\d*$/.test((e.textContent || "").trim()));
+    if (!btn) return "no-button";
+    btn.scrollIntoView({ block: "center" });
+    btn.click();
+    return "opened";
+  }, fixture.crew.id) : "no-id";
+  if (ownChat === "opened") { chatOpened = true; chatText = await capture("Crew:chat", { min: 200 }); log("  opened the chat from the fixture's own crew card"); }
+  else {
+    if (ownChat === "no-card") log("  the fixture's own crew card is not on the tab — falling back to the first Crew chat on it");
+    if (ownChat === "no-button") log("  the fixture's own crew card carried no Crew chat button — falling back to the first one on the tab");
+    for (const label of ["Crew chat", "Chat", "Messages"]) {
+      if (await clickText(label)) { chatOpened = true; chatText = await capture("Crew:chat", { min: 200 }); break; }
+    }
   }
   asserted++;
   if (!chatOpened) fail("Crew:chat", "could not open the crew chat — the screen that blanked in #569 went unwalked");

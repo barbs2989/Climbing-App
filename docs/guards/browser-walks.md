@@ -424,6 +424,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     groups stopped coming back, the complete screen for an account in one group measured 346
     characters and failed as "blank or broken" (run 47034511289). A floor set by somebody
     else's rows passes or fails with them; the heading is what proves this account's list drew.
+    The Groups redesign (#4206) renamed it "All your groups · N" and nobody updated this test, so
+    every signed-in walk on main failed with the screen drawn correctly (found 2026-12-10). The
+    test now accepts `ALL YOUR GROUPS · N` as well as the old spelling. A PR that renames a heading
+    a walk tests should grep `scripts/` for the old wording.
   - **A fixture crew proposes days counted from TODAY** (`fixtureCrewDays()` in
     `scripts/lib/ui-fixture.mjs`, 2026-11-24). Every fixture crew carried a fixed day from
     September or October 2026. Since #3816 a crew whose last proposed day is more than 14 days
@@ -735,14 +739,22 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   any profile tab, and the entry is gone. **Fix a sub-view-only flag in the app where you can**; a
   `FLAG_PREP` entry needs a baseline taken on that same sub-view. "Added a line" is evidence a
   screen changed, not that the named overlay is what changed it.
-  **A known race, NOT fixed:** `check:signed-in` opens the FIRST *Crew chat* on the Crews tab, and
+  **A race, fixed 2026-12-09:** `check:signed-in` now opens *Crew chat* from the fixture's OWN crew
+  card (`#crewcard-db_<fixture.crew.id>`; `durableFixture` hands the durable card crew's id back, as
+  `createFixture` always did), falling back to the first button only when that card carries none.
+  **The `db_` matters:** the app names a database crew `"db_" + row.id`, so the first version of
+  this, which asked for `#crewcard-<uuid>`, found no card and fell back on every run without
+  failing (run 48441409415). A fallback that logs and carries on hides its own miss: the proof the
+  own-card path works is the line `opened the chat from the fixture's own crew card` in the job
+  log, not a green job.
+  What it replaced: `check:signed-in` opened the FIRST *Crew chat* on the Crews tab, and
   the durable accounts are shared, so another job's World Wall crew (`check:message-delivery`
   makes one per run and tears it down, and a second run in flight doubles that) can be first, and
   mid-teardown it holds only the owner: the header reads *Just you so far* and the walk fails
   *the "You + N climbers" header is not on screen* (run 48378558768; it passed re-run alone). The
   assertion must not be relaxed, since *Just you so far* is also what a dropped uuid member (#569)
-  would print. The repair is to open the fixture's OWN crew; until then, do not dispatch two walk
-  runs at once, and re-run the one job before believing this failure.
+  would print, and it was not relaxed: it is now asked of the crew the fixture seated two climbers
+  in. Two walk runs at once still share the accounts, so one at a time remains the safer habit.
 - **`check:message-delivery`** is the **first guard here that involves two people**. Every other
   browser guard signs in as at most one account and reads its own screens — `check:ui` walks the
   demo logged out, `check:zero` a new account with nothing, `check:signed-in` and `check:outage` a
@@ -1830,6 +1842,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   that flag was false**, so `_anniv` produced `[]` and no anniversary could **ever** fire. Being spread into
   `mergedNotifs` beside four live sources hid that completely: the notification list worked,
   so nothing looked wrong. It now derives from the user's real `logs`.
+  - **One surface's read answering and the other's not is the DATABASE's, not a severed feed**
+    (2026-12-09). Each surface is a fresh page load and waits on its own `climb_logs` read. Run
+    48411802364 printed "notifications panel: ok" and then failed the Home dropdown with the read
+    still "pending" after 80s, on two attempts running; the same commit was green locally and on a
+    third attempt. The inconclusive exit ("the signed-in query never resolved", which
+    `ci-db-inconclusive.mjs` checks against a live one-row probe) used to need NOTHING to have
+    rendered. Now a surface whose read is still pending is loaded once more, and the run takes
+    that exit when EVERY failure is a still-pending read. A read that ANSWERS with the line missing
+    is never pending, so a severed path stays red, and a healthy database keeps a hang red too.
   - **Its anchors name App's own lines, so a rename there turns it red with the feature intact**
     (2026-11-24). #3787 gave your own logs their own reader, `useMyLogs(uid)`, and the scaffold
     still looked for `const myLogsQ=useUserLogs(uid);`. Two scheduled walks failed on ANCHOR LOST

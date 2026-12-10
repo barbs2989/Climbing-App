@@ -96,7 +96,9 @@ async function pushes(sql, params, opts = {}) {
   got.last = Object.fromEntries((await q(`select distinct on (user_id) user_id, title, body, url, tag from push_outbox order by user_id, created_at desc`)).map((r) => [r.user_id, r]));
   return got;
 }
-const dm = (from, to, body = "hi", extra = "", opts = {}) => pushes(`insert into messages (sender_id, recipient_id, body${extra ? ", moderation" : ""}) values ($1, $2, $3${extra ? ", $4" : ""})`, extra ? [from, to, body, extra] : [from, to, body], opts);
+// Each case's message is a new one in a conversation the recipient has READ (0660: a DM pushes once until read), so
+// earlier messages between the two are marked read first; the once-until-read cases insert directly instead.
+const dm = async (from, to, body = "hi", extra = "", opts = {}) => { await db.query(`update messages set read = true where sender_id = $1 and recipient_id = $2`, [from, to]); return pushes(`insert into messages (sender_id, recipient_id, body${extra ? ", moderation" : ""}) values ($1, $2, $3${extra ? ", $4" : ""})`, extra ? [from, to, body, extra] : [from, to, body], opts); };
 
 console.log("\nA direct message (a)");
 let g = await dm(S, O, "Are you still up for Saturday? I can drive and leave at 5am from the park and ride near the highway exit");
@@ -110,6 +112,9 @@ g = await dm(S, O, "held for review", "held");
 await db.exec("set app.moderation_bypass = 'off'");
 ok(g[O] === 0, "a HELD message pushes nothing");
 
+// 0660's ceiling (10 an hour, 30 a day) would silence most cases here, which push the same few climbers over and over:
+// it is lifted for them, and tested on its own in "Volume".
+await db.exec(`insert into app_settings (key, value) values ('push_cap_hour', '100000'), ('push_cap_day', '100000')`);
 console.log("\nThe allow-list");
 g = await dm(O, S);
 ok(g[S] === 0, "a climber off the allow-list gets nothing, though their device is subscribed");
@@ -274,6 +279,8 @@ const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10
 g = await pushes(`update crews set dates = dates || to_jsonb($2::text), date_proposers = date_proposers || jsonb_build_object($2::text, $3::text) where id = $1`, [CREW, day(10), S]);
 ok(g[O] === 1 && g[E] === 1 && g[S] === 0, "every member and the organiser hear of it, never the climber who proposed it");
 ok(g.last[E] && /^Proposed .+ for the .* crew\. Can you make it\?$/.test(g.last[E].body) && g.last[E].url === `?push=crew&id=${CREW}`, "says the day and asks, opens the crew");
+g = await pushes(`update crews set dates = dates || to_jsonb($2::text), date_proposers = date_proposers || jsonb_build_object($2::text, $3::text) where id = $1`, [CREW, day(11), S]);
+ok(g[O] === 0 && g[E] === 0, "a second date put forward the same day pushes nobody again (0660: once a day per crew)");
 g = await pushes(`update crews set meet_place = 'the park and ride' where id = $1`, [CREW]);
 ok(g[O] === 0 && g[E] === 0, "any other change to the crew pushes nothing");
 g = await pushes(`update crews set agreed_date = $2, dates = dates || to_jsonb($3::text) where id = $1`, [CREW, day(10), day(11)]);
@@ -302,30 +309,33 @@ ok(g[O] === 1 && g.last[O].body === "Asked to join Cascade Alpine Club", "a join
 
 console.log("\nA climb on your objectives (g)");
 const R = "wa_push_rules_test_route";
+// 0660 pushes a logged objective once a day per climb; these cases log the same climb many times, so each one starts
+// without the earlier cases' pushes about it. The once-a-day rule has its own case in "Fewer pushes".
+const freshLog = async (sql, params, opts) => { await db.exec(`delete from push_outbox where tag like 'objlog-%'`); return pushes(sql, params, opts); };
 const area = (await q(`select id from areas limit 1`))[0];
 try { await db.query(`insert into routes (id, name${area ? ", area_id" : ""}) values ($1, 'Liberty Ridge'${area ? ", $2" : ""})`, area ? [R, area.id] : [R]); }
 catch (e) { dead("could not insert a fixture route: " + e.message); }
 await db.exec(`insert into objectives (user_id, route_id) values ('${O}', '${R}'), ('${E}', '${R}')`);
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 1 && g.last[O].title === "Liberty Ridge" && g.last[O].body.startsWith("@sam logged it") && g.last[O].url === `?route=${R}`, "a public log names the climber, and opens the climb");
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'private')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'private')`, [S, R]);
 ok(g[O] === 1 && g.last[O].body.startsWith("A climber logged it"), "a private log is anonymous (as 0368 puts it in the bell)");
 await db.exec(`insert into connections (requester, addressee, status) values ('${S}', '${E}', 'accepted')`);
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'friends')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'friends')`, [S, R]);
 ok(g[E] === 1 && g.last[E].body.startsWith("@sam logged it") && g[O] === 1 && g.last[O].body.startsWith("A climber logged it"), "a friends-only log names the climber to a friend, and to nobody else");
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date - 40, 'public')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date - 40, 'public')`, [S, R]);
 ok(g[O] === 0, "an old climb logged late is not news");
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date + 5, 'public')`, [S, R], { mayRefuse: true });
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date + 5, 'public')`, [S, R], { mayRefuse: true });
 ok(g[O] === 0, "a climb dated in the future is not news either (0598)");
 await db.exec(`insert into notification_state (user_id, prefs) values ('${O}', '{"objectives": false}')`);
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "Your objectives off: muted for that climber only");
 await db.exec(`delete from notification_state`);
 // LOGGED MEANS DONE (0644). An objective its owner has climbed is over: no "somebody climbed it" push and no
 // fire push for it, until Still want it stamps it live again. Each is asked both ways, and E (who has not
 // climbed it) is the control that the push still goes out at all.
 await db.exec(`insert into climb_logs (user_id, route_id, discipline, date_climbed, tick_type, trip_report_visibility, created_at) values ('${O}', '${R}', 'alpine', current_date, 'Summit', 'private', now() + interval '1 minute')`);
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 0 && g[E] === 1, "a climber who has climbed the objective is not pushed when somebody else logs it; one who has not still is (0644)");
 if (area) {
   await db.query(`update areas set lat = 47.0, lng = -121.0 where id = $1`, [area.id]);
@@ -339,7 +349,7 @@ if (area) {
 } else {
   await db.exec(`update objectives set revived_at = now() + interval '2 minutes' where user_id = '${O}' and route_id = '${R}'`);
 }
-g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+g = await freshLog(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
 ok(g[O] === 1, "Still want it: the climber is pushed about that objective again");
 await db.exec(`delete from climb_logs where user_id = '${O}' and route_id = '${R}'; update objectives set revived_at = null where route_id = '${R}'`);
 
@@ -462,9 +472,45 @@ g = await comment(O, "gp_" + GP2, "@casey still selling the rack?");
 ok(g[F] === 0, "a post's author who has LEFT the group is not pushed from it (0634)");
 
 console.log("\nVolume");
-await db.exec(`delete from push_outbox where user_id = '${O}'`);
-for (let i = 0; i < 65; i++) await db.query(`insert into messages (sender_id, recipient_id, body) values ($1, $2, 'x')`, [E, O]);
-ok((await q(`select count(*)::int n from push_outbox where user_id = '${O}'`))[0].n === 60, "at most 60 an hour per climber");
+// 0660: the ceiling in force, 10 an hour and 30 a day, whatever the pushes are about; a fire alert is exempt.
+await db.exec(`delete from push_outbox where user_id = '${O}'; delete from app_settings where key in ('push_cap_hour', 'push_cap_day')`);
+const enq = (tag) => db.query(`select push_enqueue($1, null, null, 't', 'b', '?', $2) as ok`, [O, tag]).then((r) => r.rows[0].ok);
+for (let i = 0; i < 15; i++) await enq("cap-" + i);
+const nO = async () => (await q(`select count(*)::int n from push_outbox where user_id = '${O}'`))[0].n;
+ok((await nO()) === 10, "at most 10 pushes an hour per climber (0660; it was 60)");
+await db.exec(`update push_outbox set created_at = created_at - interval '2 hours' where user_id = '${O}'`);
+for (let i = 0; i < 25; i++) await enq("cap2-" + i);
+ok((await nO()) === 20, "...the next hour another 10");
+await db.exec(`update push_outbox set created_at = created_at - interval '2 hours' where user_id = '${O}'`);
+for (let i = 0; i < 25; i++) await enq("cap3-" + i);
+ok((await nO()) === 30, "...and no more than 30 in a day");
+ok((await enq("fire-test-alert")) === true, "...but a fire alert still goes out past the ceiling");
+await db.exec(`insert into app_settings (key, value) values ('push_cap_hour', '100000'), ('push_cap_day', '100000'); delete from push_outbox where user_id = '${O}'`);
+
+console.log("\nFewer pushes (0660)");
+// A direct conversation pushes once until it is read.
+await db.exec(`update messages set read = true where sender_id = '${F}' and recipient_id = '${E}'`);
+g = await pushes(`insert into messages (sender_id, recipient_id, body) values ($1, $2, 'one')`, [F, E]);
+ok(g[E] === 1, "(control) a message pushes");
+g = await pushes(`insert into messages (sender_id, recipient_id, body) values ($1, $2, 'two')`, [F, E]);
+ok(g[E] === 0, "a second message before the first is read does not push again");
+await db.exec(`update messages set read = true where sender_id = '${F}' and recipient_id = '${E}'`);
+g = await pushes(`insert into messages (sender_id, recipient_id, body) values ($1, $2, 'three')`, [F, E]);
+ok(g[E] === 1, "...once the conversation is read, the next message pushes");
+// A logged objective: once a day per climb.
+await db.exec(`delete from push_outbox where tag like 'objlog-%'`);
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+const objE = g[E];
+g = await pushes(`insert into climb_logs (user_id, route_id, discipline, date_climbed, trip_report_visibility) values ($1, $2, 'alpine', current_date, 'public')`, [S, R]);
+ok(objE === 1 && g[E] === 0, "a climb on your objectives logged twice in a day pushes once (" + objE + ", then " + g[E] + ")");
+
+// 0655: queuing a push no longer purges the queue; a daily job does.
+await db.exec(`insert into push_outbox (user_id, title, body, url, tag, created_at) values ('${E}', 'old', 'old', '?', 'old-row', now() - interval '3 days'), ('${E}', 'new', 'new', '?', 'new-row', now() - interval '1 day')`);
+await dm(F, E, "after the old rows");
+ok((await q(`select count(*)::int n from push_outbox where tag = 'old-row'`))[0].n === 1, "queuing a push leaves the queue's old rows to the daily purge (0655)");
+await db.exec(`select push_outbox_purge()`);
+ok((await q(`select count(*)::int n from push_outbox where tag = 'old-row'`))[0].n === 0 && (await q(`select count(*)::int n from push_outbox where tag = 'new-row'`))[0].n === 1,
+  "...which removes rows older than two days and keeps the rest");
 
 console.log("\nWhat a climber can and cannot touch");
 async function as(uid, sql, params = []) {
