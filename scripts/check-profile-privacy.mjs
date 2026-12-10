@@ -422,7 +422,7 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   await db.exec(`delete from objectives where route_id like 'priv_%'`);
 }
 
-// ── 10. a LOGGED objective is done: nobody is told its owner still wants it (0616) ────────────────
+// ── 10. a LOGGED objective is done: nobody is told its owner still wants it (0644) ────────────────
 // An objective acts for its owner (partner search, counts, alerts) until they log a COMPLETED climb
 // of it; a bail keeps it live, Still want it revives it, and a log older than the save never ends
 // it. private.objective_live() is the one test, and every stored function that reads objectives for
@@ -524,7 +524,7 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
     where n.nspname in ('public', 'private') and p.prokind = 'f' and p.prosrc ~* '(from|join)\\s+(public\\.)?objectives\\M'`)).rows;
   const blind = readers.filter((f) => !OWN_LIST.includes(f.proname) && !/private\.objective_live\(/.test(f.prosrc));
   if (blind.length) fail(`function(s) read objectives without private.objective_live(), so a climbed objective still counts there: ${blind.map((f) => f.proname).join(", ")}`);
-  if (readers.length < 7) fail(`only ${readers.length} function(s) read objectives; 0616 rewrote 7 — re-read this section's census`);
+  if (readers.length < 7) fail(`only ${readers.length} function(s) read objectives; 0644 rewrote 7 — re-read this section's census`);
   if (failures === before) ok(`a logged objective is done, a bail or an older log is not, Still want it revives it; all ${readers.length} readers ask objective_live()`);
   await db.exec(`delete from climb_logs where route_id like 'done_%'; delete from objectives where route_id like 'done_%'; delete from routes where id = 'done_r1'`);
 }

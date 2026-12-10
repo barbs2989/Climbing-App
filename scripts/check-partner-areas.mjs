@@ -166,7 +166,7 @@ for (const name of ["match_objectives_of_users", "partners_by_objective"]) {
   // The SOURCE half (0303): the viewer's side of every score is the match list, and no screen can feed
   // compat() the raw objectives — the raw per-user read no longer exists.
   const app = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
-  // liveWishlist since 0616: the wishlist less the objectives the server says are done (climbed), so the
+  // liveWishlist since 0644: the wishlist less the objectives the server says are done (climbed), so the
   // viewer is not matched on a route they finished. Both halves are pinned: the filter and what it filters.
   (/ME\.matchObjectiveIds=liveWishlist\.filter\(/.test(app) && /const liveWishlist=wishlist\.filter\(function\(id\)\{return !doneObjIds\.includes\(id\)&&/.test(app) ? ok : fail)("App derives ME.matchObjectiveIds from the wishlist less the done objectives (the viewer's side of every match)");
   (/\bCRAG_CATS\.includes\(catOf\(r\)\)/.test(app) ? ok : fail)("...and excludes crag-family routes with the imported CRAG_CATS + catOf, the same rule as the SQL");
