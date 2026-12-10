@@ -1,0 +1,21 @@
+{
+ "qc_11_la_valse_des_l_gumes": {
+  "_expect": {"name": "La valse des légumes", "region": "Quebec"},
+  "blurb": "La valse des légumes is a quartzite crag near Saint-André-de-Kamouraska. It has seven roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109432486/la-valse-des-legumes", "https://www.mountainproject.com/area/107704715/lamphitheatre"]}
+ },
+ "qc_12_thrombose": {
+  "_expect": {"name": "Thrombose", "region": "Quebec"},
+  "blurb": "Thrombose is a quartzite crag near Saint-André-de-Kamouraska. It has seven roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110499942/thrombose", "https://www.mountainproject.com/area/107704715/lamphitheatre"]}
+ },
+ "_skipped": {
+  "qc_le_secteur_de_l_exposition": "Access box: FQME insured cliff",
+  "qc_premier_bloc_guindonville": "Page access note references FQME members' rebate on the park fee (FQME pass mention)",
+  "qc_les_escaliers": "FQME membership or day pass required",
+  "qc_north_wall": "Grade list mixes 4th-class (buckets 1-4) with roped 5.x",
+  "qc_main_corner": "Grade list mixes 4th-class (buckets 1-3) with roped 5.x",
+  "qc_la_croix_saint_anne": "Page and parent carry a respect-the-neighbourhood parking note"
+ },
+ "_conflicts": {}
+}

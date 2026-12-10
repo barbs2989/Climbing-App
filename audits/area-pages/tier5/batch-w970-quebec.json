@@ -1,0 +1,24 @@
+{
+ "qc_05_antre_du_dragon": {
+  "_expect": {"name": "Antre du dragon", "region": "Quebec"},
+  "blurb": "Antre du dragon is a crag near La Conception. Its roped routes are graded from 5.8 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108990391/05-antre-du-dragon", "https://www.mountainproject.com/area/108127866/montagne-dargent"]}
+ },
+ "qc_17_l_hippocampe": {
+  "_expect": {"name": "L'Hippocampe", "region": "Quebec"},
+  "blurb": "L'Hippocampe is a crag near La Conception. Its roped routes are graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109283588/17-lhippocampe", "https://www.mountainproject.com/area/108127866/montagne-dargent"]}
+ },
+ "qc_b_la_maternelle": {
+  "_expect": {"name": "La maternelle", "region": "Quebec"},
+  "blurb": "La maternelle is a crag near Amos. It has seven roped routes graded from 5.4 to 5.7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118870839/la-maternelle", "https://www.mountainproject.com/area/118775943/dalquier"]}
+ },
+ "_skipped": {
+  "qc_les_monts_et_merveilles": "own page carries FQME membership / day-pass requirement; approach crosses private land",
+  "qc_c_secteur_forteresse": "page Access Issue: must register at the welcome center to climb; also lists an aid route",
+  "qc_i_n_vroses": "parent Lanaudiere carries FQME membership / day-pass note; Lac du Cap sits in a wildlife reserve, place unsure",
+  "qc_g_vire_a_bicyclette": "own page carries FQME membership / day-pass requirement and a peregrine closure",
+  "qc_h_le_grand_di_dre": "own page carries FQME membership / day-pass requirement and falcon closure note"
+ }
+}
