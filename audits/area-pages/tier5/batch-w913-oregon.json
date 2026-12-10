@@ -1,0 +1,32 @@
+{
+  "or_bill_s_buttress": {
+    "_expect": {"name": "Bill's Buttress", "region": "Oregon"},
+    "blurb": "Bill's Buttress is a crag near Portland. Its roped routes are graded from 5.8 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/105913989/bills-buttress", "https://www.mountainproject.com/area/105788995/rocky-butte"]}
+  },
+  "or_3_phoenix": {
+    "_expect": {"name": "Phoenix", "region": "Oregon"},
+    "blurb": "Phoenix is an east-facing tuff crag near Terrebonne. It has nine roped routes graded from 5.6 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/105790319/phoenix", "https://www.mountainproject.com/area/105803939/smith-rock-group"]}
+  },
+  "or_4_warmup_zone": {
+    "_expect": {"name": "Warmup Zone", "region": "Oregon"},
+    "blurb": "Warmup Zone is a bouldering spot near Redmond. It has nine problems graded from V0 to V3.",
+    "review": {"sources": ["https://www.mountainproject.com/area/126971587/warmup-zone", "https://www.mountainproject.com/area/121654936/main-area-boulders"]}
+  },
+  "or_intro_boulders": {
+    "_expect": {"name": "Intro Boulders", "region": "Oregon"},
+    "blurb": "Intro Boulders is a bouldering spot near Oakridge. It has nine problems graded from V0 to V5.",
+    "review": {"sources": ["https://www.mountainproject.com/area/125288885/intro-boulders", "https://www.mountainproject.com/area/124940143/the-crops"]}
+  },
+  "or_salty_arch": {
+    "_expect": {"name": "Salty Arch", "region": "Oregon"},
+    "blurb": "Salty Arch is a bouldering spot near Cannon Beach. It has nine problems graded from V0 to V4.",
+    "review": {"sources": ["https://www.mountainproject.com/area/122247000/salty-arch", "https://www.mountainproject.com/area/122246969/hug-point"]}
+  },
+  "_skipped": {
+    "or_1_shawty_wall": "parent West page carries a no-trespassing / private property note; page lists 10 problems vs input 9",
+    "or_einstein_the": "Leslie Gulch parent describes a bolting ban and talk of removing routes (access uncertain); no town supported by any page, nearest incorporated town too far (place unsure)",
+    "or_christian_brothers_west_side": "own page is a stub (route list only, no description)"
+  }
+}

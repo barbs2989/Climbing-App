@@ -1,0 +1,84 @@
+{
+ "or_r_pleasure_palace": {
+  "_expect": {
+   "name": "Pleasure Palace",
+   "region": "Oregon"
+  },
+  "blurb": "Pleasure Palace is a crag near Terrebonne. It has nine roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105803515/pleasure-palace",
+    "https://www.mountainproject.com/area/105788989/smith-rock"
+   ]
+  }
+ },
+ "or_c_atmosphere_wall": {
+  "_expect": {
+   "name": "Atmosphere Wall",
+   "region": "Oregon"
+  },
+  "blurb": "Atmosphere Wall is a crag near Terrebonne. It has nine roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118660365/atmosphere-wall",
+    "https://www.mountainproject.com/area/108939634/marsupial-wall"
+   ]
+  }
+ },
+ "or_1_adit_rock": {
+  "_expect": {
+   "name": "Adit Rock",
+   "region": "Oregon"
+  },
+  "blurb": "Adit Rock is a crag near Terrebonne. It has nine roped routes graded from 5.5 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105843062/adit-rock",
+    "https://www.mountainproject.com/area/105819648/staender-ridge"
+   ]
+  }
+ },
+ "or_wizard_wall": {
+  "_expect": {
+   "name": "Wizard Wall",
+   "region": "Oregon"
+  },
+  "blurb": "Wizard Wall is a crag near Portland. It has nine roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106950993/wizard-wall",
+    "https://www.mountainproject.com/area/105788995/rocky-butte"
+   ]
+  }
+ },
+ "or_8_sunset_wall": {
+  "_expect": {
+   "name": "Sunset Wall",
+   "region": "Oregon"
+  },
+  "blurb": "Sunset Wall is a welded tuff crag near Shady Cove. It has nine roped routes graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106557609/sunset-wall",
+    "https://www.mountainproject.com/area/106557406/rattlesnake"
+   ]
+  }
+ },
+ "or_non_aggro_gully_right_side": {
+  "_expect": {
+   "name": "Non-Aggro Gully, Right Side",
+   "region": "Oregon"
+  },
+  "blurb": "Non-Aggro Gully, Right Side is a crag near Terrebonne. It has nine roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123584909/non-aggro-gully-right-side",
+    "https://www.mountainproject.com/area/109707430/the-zoo"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_2_schoolroom_cracks": "place unsure: no fetched page names a town within about 20 km (page directions start at Hood River, about 35 km away)",
+  "or_b_tim_s_boulder": "private property; page requires paid club membership to enter"
+ }
+}
