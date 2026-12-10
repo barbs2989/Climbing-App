@@ -1,0 +1,20 @@
+{
+ "ut_bridge_boulders": {
+  "_expect": {"name": "Bridge Boulders", "region": "Utah"},
+  "blurb": "Bridge Boulders is a sandstone bouldering spot near Orangeville. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106832662/bridge-boulders", "https://www.mountainproject.com/area/105880388/new-joes"]}
+ },
+ "ut_behind_the_rocks_boulders": {
+  "_expect": {"name": "Behind the rocks boulders", "region": "Utah"},
+  "blurb": "Behind the rocks boulders is a sandstone bouldering spot near Moab. It has seven problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201643425/behind-the-rocks-boulders", "https://www.mountainproject.com/area/108438676/191-south"]}
+ },
+ "_skipped": {
+  "ut_kingfisher": "Fisher Towers crag mixing aid (A-grades) with free trad routes; also remote Castle Valley",
+  "ut_batteries_not_included_boulder": "page is a stub (description 'soon', directions 'same')",
+  "ut_always_sunny_boulder": "both pages for this name list only 4 climbs against 7 stored (two or more below)",
+  "ut_buffalo_bill_wall": "remote House Range / Marjum Canyon crag; no incorporated town within 20 km; place unsure",
+  "ut_cadillac_stretch_mark": "page lists 'Project' entries (Cadillac Crimper Project, Escalade Project); count and grades would rest on placeholders",
+  "ut_clamshell_the": "page carries the Gate Buttress Area Recreational Lease access box (LDS Church land)"
+ }
+}
