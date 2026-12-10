@@ -118,7 +118,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Classic climbs**: different classic routes sent.
 - **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.all.by.<type>`
   (sport and trad also roll up as `rock`), so the Bouldering board's Days are bouldering days.
-- **No Vouched board** (removed 2026-12-09, owner: a board made a vouch something to collect, and it was the one board ranking what other people said about a climber; the Belay board went 2026-11-05 with belay catches). `Leaderboards` no longer lists it; `leaderboard()` still computes the figure until the Ranks redesign restates that function.
+- **No Vouched board** (removed 2026-12-09, owner: a board made a vouch something to collect, and it was the one board ranking what other people said about a climber; the Belay board went 2026-11-05 with belay catches). `Leaderboards` no longer lists it, and since 0650 `leaderboard()` no longer ranks it; the `vouches` figure a row still carries counts only vouches that show (0640).
 - **Contributions** points from `contribution_points()` (0333) — all server-side.
 - **Contribution points (0333)**: ONE ledger, `contribution_points()`, feeds this board, every area's and route's
   TOP CONTRIBUTORS (`area_top_contributors`, rendered by `TopContributors` in `src/components/TopContributors.tsx`) and the profile's
