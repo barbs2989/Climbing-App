@@ -1,0 +1,29 @@
+{
+ "ri_ivy_wall_the": {
+  "_expect": {"name": "Ivy Wall, The", "region": "Rhode Island"},
+  "blurb": "The Ivy Wall is a granite bouldering spot near Exeter. It has nine problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107029701/the-ivy-wall", "https://www.mountainproject.com/area/107029590/mt-tom"]}
+ },
+ "ri_pond_scum_boulder": {
+  "_expect": {"name": "Pond Scum Boulder", "region": "Rhode Island"},
+  "blurb": "Pond Scum Boulder is a bouldering spot near Lincoln. It has nine problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120372915/pond-scum-boulder", "https://www.mountainproject.com/area/120739699/northeast-area"]}
+ },
+ "ri_avacado_the": {
+  "_expect": {"name": "Avacado, The", "region": "Rhode Island"},
+  "blurb": "The Avacado is a bouldering spot near Charlestown. It has nine problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108383185/the-avocado", "https://www.mountainproject.com/area/107405557/the-buckeye-boulders"]}
+ },
+ "ri_lilypad_boulders": {
+  "_expect": {"name": "Lilypad Boulders", "region": "Rhode Island"},
+  "blurb": "Lilypad Boulders is a bouldering spot near Lincoln. Its problems are graded from V1 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107310085/lilypad-boulders", "https://www.mountainproject.com/area/106666234/warm-up-area-aka-the-tomato-overhangs"]}
+ },
+ "_skipped": {
+  "ri_butt_cave_the": "Page list includes a placeholder 'V-easy' entry, so count and range would rest on it",
+  "ri_fat_and_happy_area": "Page list has two 'V-easy' placeholder entries and 8 entries against 9 stored",
+  "ri_hazard_rock": "Page says it sits right near a house and asks climbers to watch noise levels (neighbour note)",
+  "ri_s_m_boulder": "Parent Connors Farm page: town permission that could change, many houses within earshot (neighbour goodwill)"
+ },
+ "_conflicts": {}
+}

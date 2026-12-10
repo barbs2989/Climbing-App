@@ -1,0 +1,13 @@
+{
+ "ri_bit_boulder": {"_expect": {"name": "Bit Boulder", "region": "Rhode Island"}, "blurb": "Bit Boulder is a bouldering spot near Lincoln. It has nine problems graded from V0 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/202873551/bit-boulder", "https://www.mountainproject.com/area/105913161/lincoln-woods", "https://www.mountainproject.com/area/106842810/rhode-island"]}},
+ "ri_gemstone_boulder": {"_expect": {"name": "Gemstone Boulder", "region": "Rhode Island"}, "blurb": "Gemstone Boulder is a bouldering spot near Lincoln. It has nine problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/200670277/gemstone-boulder", "https://www.mountainproject.com/area/125059719/handy-pond-preserve", "https://www.mountainproject.com/area/106842810/rhode-island"]}},
+ "ri_iron_boulder": {"_expect": {"name": "Iron Boulder", "region": "Rhode Island"}, "blurb": "Iron Boulder is a bouldering spot near Lincoln. It has nine problems graded from V0 to V5.", "review": {"sources": ["https://www.mountainproject.com/area/111549206/iron-boulder", "https://www.mountainproject.com/area/111549029/beyond-summit-area", "https://www.mountainproject.com/area/106842810/rhode-island"]}},
+ "ri_betty_boulder": {"_expect": {"name": "Betty Boulder", "region": "Rhode Island"}, "blurb": "Betty Boulder is a bouldering spot near Lincoln. It has nine problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/107004905/betty-boulder", "https://www.mountainproject.com/area/107004881/the-alcove", "https://www.mountainproject.com/area/106842810/rhode-island"]}},
+ "_skipped": {
+  "ri_reputation_boulder": "count rests on a placeholder (Project, V-easy)",
+  "ri_upper_wall": "list includes three open Project entries (placeholders); count and range would rest on them",
+  "ri_fern_gully_area": "parent Riverwood: land trust has not endorsed climbing, keep it low key, neighbours object, unofficial entrance crosses train tracks",
+  "ri_lost_crag": "count rests on a placeholder (Decadorks, V-easy)"
+ },
+ "_conflicts": {}
+}
