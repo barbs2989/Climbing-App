@@ -1,0 +1,24 @@
+{
+ "ut_cliffside_boulder": {
+  "_expect": {
+   "name": "Cliffside Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Cliffside Boulder is a quartzite bouldering spot near Ogden. It has seven problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108262991/cliffside-boulder",
+    "https://www.mountainproject.com/area/106431763/lower-boulder-field"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_wall_of_jericho": "page lists four routes against seven stored; count three below stored",
+  "ut_baby_s_got_biceps_boulder": "page GPS (39.838,-110.982) is about 7.7 km from the input coordinates; page also lists five problems against seven",
+  "ut_c_canyon_main_area": "grade range's top end rests on a placeholder 'Project' V12-13 entry; remote Price-area crag",
+  "ut_sunday_boulder": "list includes a placeholder 'V-easy' entry, so count and grade range would rest on it",
+  "ut_voodoo_lounge": "mostly mixed M routes with a single WI bucket, so no ice range; single-grade skip",
+  "ut_battle_creek_canyon": "page GPS (40.366,-111.697) is about 21 km from the input coordinates; page lists two routes",
+  "ut_buttress_two_bond_buttress": "Long Canyon bighorn sheep seasonal notice (consistency with ut_first_switchback)"
+ }
+}
