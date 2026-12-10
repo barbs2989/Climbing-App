@@ -1,0 +1,20 @@
+{
+ "ut_rock_island": {
+  "_expect": {"name": "Rock Island", "region": "Utah"},
+  "blurb": "Rock Island is a conglomerate crag near Fountain Green. It has seven roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106277200/rock-island", "https://www.mountainproject.com/area/105739298/maple-canyon"]}
+ },
+ "ut_asteroid_the": {
+  "_expect": {"name": "Asteroid, The", "region": "Utah"},
+  "blurb": "The Asteroid is a bouldering spot near Springville. It has seven problems graded from V2 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108376662/the-asteroid", "https://www.mountainproject.com/area/108376315/bouldering", "https://www.mountainproject.com/area/106287182/hobble-creek-canyon"]}
+ },
+ "_skipped": {
+  "ut_lost_and_found": "no Mountain Project page for this Little Cottonwood boulder found (the only Utah 'Lost & Found' is a Uinta sport area elsewhere); parent Boulders - Little Cottonwood carries the Gate Buttress recreational-lease access box; skipped",
+  "ut_red_arch_mountain": "inside Zion National Park (parent Zion National Park)",
+  "ut_h_crags": "remote San Rafael Swell crag; no incorporated town within 20 km (Green River about 28 km); place unsure",
+  "ut_p_crags": "remote San Rafael Swell crag; no incorporated town within 20 km (Green River about 28 km); place unsure",
+  "ut_middle_earth": "page list includes an 'Unknown' placeholder entry and an A0 aid-graded route, so count and range would rest on them; Potash Road page also carries raptor-closure box",
+  "ut_thing_1_the": "remote West Desert quartzite boulders (38.99,-113.39); no incorporated town within 20 km; place unsure"
+ }
+}

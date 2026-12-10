@@ -1,0 +1,12 @@
+{
+ "ut_autumnal_wall": {"_expect": {"name": "Autumnal Wall", "region": "Utah"}, "blurb": "Autumnal Wall is a south-facing quartzite crag near Cottonwood Heights. It has seven roped routes graded from 5.6 to 5.10.", "review": {"sources": ["https://www.mountainproject.com/area/105739464/autumnal-wall", "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"]}},
+ "ut_cosmic_thing_wall": {"_expect": {"name": "Cosmic Thing Wall", "region": "Utah"}, "blurb": "Cosmic Thing Wall is an east-facing crag near Cottonwood Heights. It has seven roped routes graded from 5.8 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/122977881/cosmic-thing-wall", "https://www.mountainproject.com/area/105739289/ferguson-canyon"]}},
+ "_skipped": {
+  "ut_rappel_wall_area": "page list mixes an aid climb (5.8 A2+) with free routes, so a count and grade range would mislead",
+  "ut_monk_s_hollow": "no Mountain Project page found for this crag (not listed under Spanish Fork Canyon); only one unrelated photo hit",
+  "ut_south_six_shooter_peak": "remote Indian Creek crag (38.12,-109.65); no incorporated town within 20 km; place unsure",
+  "ut_jax_cliff": "page GPS (40.667,-110.969) is far more than 3 km from the input coordinates (40.747,-111.878); location mismatch",
+  "ut_long_canyon_2": "Burr Trail Road, Grand Staircase / Escalante country (national monument land); remote, place unsure",
+  "ut_union_boulders": "page lists a V-easy placeholder; also on University of Utah property"
+ }
+}
