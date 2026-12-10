@@ -1057,6 +1057,7 @@ their own Résumé showed an amber **"Unverified"** chip.
     defect apart one link at a time, so the guard cannot pass on the strength of its neighbours;
     **case 5 must stay SILENT** — a comment naming the flag is documentation.
   - What it does **not** prove: that the toast is legible, or that a climber ever meets the refusal.
+  - **2026-12-09: the early return may be `return false`.** `openEdit` now reports a refusal, so the callers that close their own screen first (the résumé, the Menu, Settings) keep it open beside the toast; it also refuses while the profile is still LOADING, not only after a failure. The "returns rather than falling through" assertion accepts `return;` or `return false;` right before `setEditDraft(`; injection case 4 still fails, on the BEFORE assertion.
 - **`check:overlay-absence` was CREDITING AN OVERLAY WITH ITS NEIGHBOUR'S FLAG**, and it had written
   the reason down itself. Its closing note says *"an overlay rendered NEXT TO others picks up their
   copy … the count is an upper bound"* — then fed that same 3000-char window to `gated`, and fed
