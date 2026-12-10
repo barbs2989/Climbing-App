@@ -1,0 +1,29 @@
+{
+ "ut_88": {
+  "_expect": {"name": "88+", "region": "Utah"},
+  "blurb": "88+ is a west-facing sandstone bouldering spot near Orangeville. It has nine problems graded from V2 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106391681/88", "https://www.mountainproject.com/area/105880388/new-joes"]}
+ },
+ "ut_large_chinese_boulder": {
+  "_expect": {"name": "Large Chinese Boulder", "region": "Utah"},
+  "blurb": "Large Chinese Boulder is a bouldering spot near Alta. It has nine problems graded from V0 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105835147/large-chinese-boulder", "https://www.mountainproject.com/area/105835123/chinese-boulders"]}
+ },
+ "ut_syringe_boulder": {
+  "_expect": {"name": "Syringe Boulder", "region": "Utah"},
+  "blurb": "Syringe Boulder is a bouldering spot near Sandy. It has nine problems graded from V3 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107237285/syringe-boulder", "https://www.mountainproject.com/area/107237282/the-riverside"]}
+ },
+ "ut_lower_bridel_veil_falls": {
+  "_expect": {"name": "Lower Bridel Veil Falls", "region": "Utah"},
+  "blurb": "Lower Bridel Veil Falls is a crag near Orem. Its ice routes are graded from WI3 to WI5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202201778/lower-bridel-veil-falls", "https://www.mountainproject.com/area/120025085/bridal-veil-falls-area"]}
+ },
+ "_skipped": {
+  "ut_doom_boulder": "place unsure: nearest incorporated town about 33 km (Castle Valley) / 47 km (Moab), over 20 km; page also carries a general raptor-closure note",
+  "ut_flat_face_boulder": "page list includes a placeholder 'V-easy' entry (Backbone), so count/grade range would rest on it",
+  "ut_rick_and_morty_boulder": "page list includes a placeholder 'V-easy' entry (Morty)",
+  "ut_cannabis_crew_wall": "remote desert crag: nearest incorporated town Grantsville is 21.5 km away (over 20 km), place unsure; page list also has an 'Unknown' placeholder entry"
+ },
+ "_conflicts": {}
+}
