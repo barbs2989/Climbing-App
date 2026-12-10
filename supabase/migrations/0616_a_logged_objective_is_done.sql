@@ -7,7 +7,8 @@
 --
 -- Now an objective is LIVE until its owner logs a completed climb of that route. Completed is the rule route_stats
 -- already uses for a send: any tick except Attempt, Turned around, Fell, Hung, Project and Conditions, so a bail
--- keeps the objective live. The row stays in the list; nothing is deleted.
+-- keeps the objective live. So does a report with no tick and no stars: that is an older conditions-only (scout)
+-- report, the rule lib/tripReportRow.js isScoutRow reads, not a climb. The row stays in the list; nothing is deleted.
 --
 --   * objectives.revived_at: "Still want it" (revive_objective) stamps it, and only a completed log made AFTER that
 --     moment ends the objective again. A climber who means to repeat a route is one tap from being matched on it.
@@ -36,6 +37,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
     select 1 from climb_logs l
      where l.user_id = p_user and l.route_id = p_route
        and coalesce(l.tick_type, '') not in ('Attempt', 'Turned around', 'Fell', 'Hung', 'Project', 'Conditions')
+       and not (coalesce(l.tick_type, '') = '' and l.stars is null)
        and l.created_at > coalesce(p_since, '-infinity'::timestamptz));
 $$;
 revoke all on function private.objective_live(uuid, text, timestamptz) from public, anon, authenticated;

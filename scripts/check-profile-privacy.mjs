@@ -506,6 +506,18 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   await readersSay("after Still want it", true);
   await log(A, "done_r1", "Summit", "now() + interval '1 minute'");
   if ((await done(A)) !== "done_r1") fail(`a completed log made AFTER Still want it did not end the objective again: ${await done(A)}`);
+  // A SCOUT report is not a climb (code review, 2026-12-09): no tick and no stars is an older
+  // conditions-only report (lib/tripReportRow.js isScoutRow). It must not end an objective; the same
+  // row WITH stars is a starred climb whose tick was never picked, and does.
+  {
+    const scout = async (route, stars) => db.exec(`insert into climb_logs (user_id, route_id, date_climbed, tick_type, stars, created_at${needs.map((c) => ", " + c.column_name).join("")})
+       values ('${A}', '${route}', current_date, null, ${stars}, now() - interval '1 day'${needs.map(() => ", 'x'").join("")})`);
+    await db.exec(`insert into objectives (user_id, route_id, created_at) values ('${A}', 'done_r4', now() - interval '10 days'), ('${A}', 'done_r5', now() - interval '10 days')`);
+    await scout("done_r4", "null");
+    await scout("done_r5", "4");
+    if ((await count("done_r4")) !== 1) fail(`a scout report (no tick, no stars) ended the objective done_r4: counted ${await count("done_r4")}`);
+    if ((await count("done_r5")) !== 0) fail(`a starred log with no tick did not end the objective done_r5: counted ${await count("done_r5")}`);
+  }
   // Structural: every function that reads objectives for others asks the one test.
   const OWN_LIST = ["objective_live", "my_done_objectives", "revive_objective", "push_fire_alert"]; // the test itself, its two callers on the owner's own rows, and a function that only names the 'objectives' switch
   const readers = (await db.query(`select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace
