@@ -1,0 +1,12 @@
+{
+ "pa_babs_boulder": {"_expect": {"name": "Babs Boulder", "region": "Pennsylvania"}, "blurb": "Babs Boulder is a north-facing bouldering spot near Perryopolis. It has six problems graded from V1 to V3.", "review": {"sources": ["https://www.mountainproject.com/area/112570046/babs-boulder", "https://www.mountainproject.com/area/112547721/baby-ak-boulders"]}},
+ "pa_picnic_boulder_the": {"_expect": {"name": "Picnic Boulder, The", "region": "Pennsylvania"}, "blurb": "The Picnic Boulder is a schist bouldering spot near Philadelphia. It has six problems graded from V0 to V2.", "review": {"sources": ["https://www.mountainproject.com/area/120398305/the-picnic-boulder", "https://www.mountainproject.com/area/120398282/toleration-statue"]}},
+ "_skipped": {
+  "pa_6_lothlorien": "under LRC Bouldering - Red Trail, Laurelville Retreat Center private retreat-center land (same skip as earlier batches)",
+  "pa_7_trap_queen": "under LRC Bouldering - Red Trail, Laurelville Retreat Center private retreat-center land (same skip as earlier batches)",
+  "pa_the_playground": "parent Bilger's Rocks page: bouldering and climbing technically not permitted, private property",
+  "pa_snip_block": "page Access Issue: State Game Lands closed to rock climbing; parent titled closed to climbing; list mixes sport and top-rope",
+  "pa_twin_soldiers": "page Access Issue: private property, lease subject to change; stub description; page count seven vs input six",
+  "pa_left_side": "page Access Issue: Donation Rocks requires a signed waiver; list mixes trad and top-rope"
+ }
+}

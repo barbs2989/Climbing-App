@@ -1,0 +1,24 @@
+{
+  "pa_upper_matrix": {
+    "_expect": {"name": "Upper Matrix", "region": "Pennsylvania"},
+    "blurb": "Upper Matrix is a diabase bouldering spot near Mount Gretna. It has seven problems graded from V1 to V8.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106761375/upper-matrix", "https://www.mountainproject.com/area/107245016/the-matrix-area"]}
+  },
+  "pa_walnut_bottom": {
+    "_expect": {"name": "Walnut Bottom", "region": "Pennsylvania"},
+    "blurb": "Walnut Bottom is a bouldering spot near Shippensburg. It has seven problems graded from V1 to V10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107772828/walnut-bottom", "https://www.mountainproject.com/area/109481375/south-central-pa"]}
+  },
+  "pa_shingletown_gap": {
+    "_expect": {"name": "Shingletown Gap", "region": "Pennsylvania"},
+    "blurb": "Shingletown Gap is a bouldering spot near State College. It has seven problems graded from V0 to V2.",
+    "review": {"sources": ["https://www.mountainproject.com/area/125750439/shingletown-gap", "https://www.mountainproject.com/area/109481682/central-pa"]}
+  },
+  "_skipped": {
+    "pa_light_side": "own page carries an Access Issue: the game lands including this area are closed to rock climbing",
+    "pa_main_block_front_side": "parent Library carries an Access Issue: Library, Paradise and Hawk Rock closed to climbing (conservancy land)",
+    "pa_lickmaster_block": "own page carries an Access Issue: the game lands including this area are closed to rock climbing",
+    "pa_quarantine_boulders": "count and grades rest on placeholder entries (two V-easy lines); also inside a deer enclosure",
+    "pa_vulture_view_area": "list includes a placeholder V-easy line; parent Whiskey Springs carries a delicate land-manager relationship access note"
+  }
+}
