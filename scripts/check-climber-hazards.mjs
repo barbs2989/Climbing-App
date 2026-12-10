@@ -116,12 +116,19 @@ check(recentReporterCount(climberFlaggedHazards(ROUTE, [{ ...rep(day(2), "Cornic
 check(recentReporterCount(climberFlaggedHazards(ROUTE, [{ ...rep(day(2), "Cornice."), user: PRIV, _authorId: "u1" }, { ...rep(day(3), "Cornice."), user: PRIV, _authorId: "u1" }])) === 1,
   "...but one author's two reports are one climber");
 check(labels([rep(day(2), "x", ["No flash flood risk"])]) === "(none)", "a typed tag that DENIES a hazard ('No flash flood risk') is not announced (review of #4344)");
+/* ONE private report naming two hazards is one climber: counted by the report, not per hazard (review of #4344) */
+check(recentReporterCount(climberFlaggedHazards(ROUTE, [{ ...rep(day(2), "Cornice over the gully and rockfall below it."), user: PRIV, _dbId: "r9" }])) === 1, "one private report naming two hazards reads 'A climber' (keyed by the report)");
+check(recentReporterCount(climberFlaggedHazards(ROUTE, [{ ...rep(day(2), "Cornice."), user: PRIV, _reporterKey: "k1", _dbId: "a" }, { ...rep(day(3), "Cornice."), user: PRIV, _reporterKey: "k1", _dbId: "b" }])) === 1, "one private reporter's two reports read 'A climber' (keyed by the reporter key)");
+check(recentReporterCount(climberFlaggedHazards(ROUTE, [{ ...rep(day(2), "Cornice."), user: "A climber named Bo" }, { ...rep(day(3), "Cornice."), user: "A climber named Bo" }])) === 1, "a REAL name that starts 'A climber' is a name, not the hidden placeholder");
+/* An announced hazard always has a recent report and a reporter, undated reports mixed in or not. */
+const withUndated = climberFlaggedHazards(ROUTE, [{ ...rep(day(2), "Cornice."), user: "Ana" }, { ...rep(null, "Cornice."), user: "Ben" }, { ...rep(null, "Cornice again."), user: "Cy" }]);
+check(withUndated.length === 1 && recentReportCount(withUndated[0]) >= 1 && recentReporterCount(withUndated) >= 1, "an announced hazard never shows '(0 reports)' or no reporter, undated reports beside it or not");
 /* "Recently" is whole LOCAL days: the screen says "the last ${RECENT_DAYS} days" (audit of #4344: UTC parsing dropped a day). */
 check(isRecent(day(RECENT_DAYS)) === true && isRecent(day(RECENT_DAYS + 1)) === false, `a report ${RECENT_DAYS} days old is recent, ${RECENT_DAYS + 1} is not`);
 /* The "in route info" hint (never decides what is announced): whole word, not negated, either hazard list. */
 const hint = (route) => (routeKw({ ...route, activity: [rep(day(2), "A cornice over the gully.")] }).hazards.find((h) => h.label === "Cornice") || {}).official;
-check(hint({ hazards: ["No cornices after July"] }) === false && hint({ hazards: ["Cornices usually gone by July"] }) === false && hint({ hazards: [], objHaz: ["Cornice on the summit ridge"] }) === true && hint({ hazards: ["Cornice on the ridge"] }) === true,
-  "the 'in route info' / 'confirmed' hint: 'No cornices after July' and 'usually gone' are not, a hazards or objective-hazards entry naming it is");
+check(hint({ hazards: ["No cornices after July"] }) === false && hint({ hazards: ["Cornices usually gone by July"] }) === false && hint({ hazards: [], objHaz: ["Cornice on the summit ridge"] }) === true && hint({ hazards: ["Cornice on the ridge"] }) === true && hint({ hazards: "Cornice on the ridge; minor loose rock near the top" }) === true,
+  "the 'in route info' / 'confirmed' hint: 'No cornices after July' and 'usually gone' are not; an entry naming it is, a play-down word in ANOTHER clause ('; minor loose rock') included");
 const stripped = withoutRoadTags([{ date: day(1), condTags: ["Road: washout", "Cornice"] }, { date: day(1), condTags: ["Cornice"] }]);
 check(stripped[0].condTags.join() === "Cornice" && stripped[1].condTags.join() === "Cornice", "withoutRoadTags takes road tags off and leaves the rest");
 
@@ -180,7 +187,7 @@ const help = fs.existsSync(path.join(ROOT, "lib/Help.jsx")) ? fs.readFileSync(pa
 check(!/not in the route info/.test(ov + sm + help) && /hazards recently/.test(ov) && /" recently"/.test(sm), "the banner, the Safety line and Help say 'reported ... recently' and claim nothing about the route info");
 check(/recentReportCount\(h\)/.test(ov) && /recentReporterCount\(rkFlagged\)/.test(ov) && /recentReporterCount\(flaggedHaz\)/.test(sm), "the banner and the Safety line count RECENT reports and the climbers who filed them");
 /* any OTHER hazard count on Overview must be the banner's too (the non-alpine reports line that counted tags was removed from main on 2026-12-09) */
-check(/const hz=rkFlagged\.map\(h=>h\.label\);/.test(ov) && [...ov.matchAll(/hzN=([^;]*);/g)].every((m) => m[1] === "rkFlagged.length"), "the Overview card's recent-hazards line, and any hazard count beside it, are the banner's own list");
+check(/const hz=rkFlagged\.map\(h=>h\.label\);/.test(ov) && [...ov.matchAll(/hzN=([^;]*);/g)].every((m) => m[1] === "rkFlagged.length") && !/"Hazards in the last "/.test(ov), "the Overview card's hazard edge is the banner's own list, and it does not repeat the banner's names");
 check(/export function climberFlaggedHazards\(route, activity\) \{/.test(ch) && /export function isClimberFlagged\(h\) \{/.test(ch), "the announcing functions' signatures take no votes (a defaulted third parameter would not show in .length)");
 check(/const extra=uncategorisedRecentHazards\(activityAll\)/.test(cp), "the HAZARDS list's uncategorised rows come from the same builder the announcement uses");
 check(!/recent report"/.test(crow), "a row's 'said it was not present' count is not called 'recent' (it counts reports of any age)");
