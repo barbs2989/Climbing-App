@@ -1,0 +1,21 @@
+{
+ "tn_buddha_wall": {
+  "_expect": {"name": "Buddha Wall", "region": "Tennessee"},
+  "blurb": "Buddha Wall is a sandstone bouldering spot near Wartburg. It has nine problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109609442/buddha-wall", "https://www.mountainproject.com/area/108541475/lilly-boulders"]}
+ },
+ "tn_twins_the": {
+  "_expect": {"name": "Twins, The", "region": "Tennessee"},
+  "blurb": "The Twins is a bouldering spot near Chattanooga. It has nine problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118197249/the-twins", "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"]}
+ },
+ "_skipped": {
+  "tn_paradox_wall": "Foster Falls state-park daily climbing registration required",
+  "tn_h_the_ledge": "Canyon at Pond Creek is private land with a waiver required",
+  "tn_graham_cracker_boulder": "own page is a stub; Stone Fort is private golf-course land with sign-in and fee",
+  "tn_upper_leda_left": "own page is a stub (needs description)",
+  "tn_woodshed_the": "Deep Creek state-park daily climbing registration required",
+  "tn_land_between_wall": "Deep Creek state-park daily climbing registration required"
+ },
+ "_conflicts": {}
+}
