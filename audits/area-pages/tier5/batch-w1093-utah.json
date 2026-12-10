@@ -1,0 +1,61 @@
+{
+ "ut_church_fork_wall": {
+  "_expect": {
+   "name": "Church Fork Wall",
+   "region": "Utah"
+  },
+  "blurb": "Church Fork Wall is a limestone crag near Holladay. It has seven roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105889780/church-fork-wall",
+    "https://www.mountainproject.com/area/105889773/millcreek-canyon"
+   ]
+  }
+ },
+ "ut_dixie_cave": {
+  "_expect": {
+   "name": "Dixie Cave",
+   "region": "Utah"
+  },
+  "blurb": "Dixie Cave is a sandstone bouldering spot near St. George. It has seven problems graded from V3 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123104418/dixie-cave",
+    "https://www.mountainproject.com/area/106723123/pioneer-park"
+   ]
+  }
+ },
+ "ut_hot_zone_the": {
+  "_expect": {
+   "name": "Hot Zone, The",
+   "region": "Utah"
+  },
+  "blurb": "The Hot Zone is a southwest-facing conglomerate crag near Fountain Green. It has seven roped routes graded from 5.11 to 5.14.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107689477/the-hot-zone",
+    "https://www.mountainproject.com/area/106479933/middle-fork",
+    "https://www.mountainproject.com/area/105739298/maple-canyon"
+   ]
+  }
+ },
+ "ut_layer_cake": {
+  "_expect": {
+   "name": "Layer Cake",
+   "region": "Utah"
+  },
+  "blurb": "Layer Cake is a crag near Provo. It has seven roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106351418/layer-cake",
+    "https://www.mountainproject.com/area/105739292/rock-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_hogum_fork": "stored list mixes ice (WI) with alpine roped routes, so a count and grade range would mislead",
+  "ut_beer_can_alley": "stored lowest bucket is 5.3 (class terrain mixed with roped routes)",
+  "ut_the_outlaw_crag": "stored lowest bucket is 5.0 (class terrain mixed with roped routes)",
+  "ut_humane_society_wall": "page carries the Gate Buttress lease box (consistency with other LCC skips); page text says about 14 routes vs list 7"
+ }
+}
