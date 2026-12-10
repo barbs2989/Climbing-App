@@ -72,18 +72,18 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   "Climbs they keep private add the rest" with a value on Send points, Onsight and Vert, "N more days / climbs they keep
   private" on the count boards ("you keep private" on your own sheet). Nothing is worked out on the phone any more: the
   freshness, rounding and float handling #4291-#4297 added for a phone-side subtraction are gone with it. A server before
-  0601 sends no summary, and then the sheet draws no private line. Every opening reads afresh (`useRankBreakdown`:
-  refetch on mount; the sheet shows its loading state until this opening's FIRST read lands, then keeps its list on
-  screen; it is not re-read on focus or reconnect), so a climb made private
-  a moment ago never comes back from cache; and when the server's total differs from the number the row showed at the tap,
-  the board is asked to re-read, once per opening, so the row behind the sheet catches up (a failed background re-read
-  keeps the board's rows rather than showing an error, Top climbs included; the sheet then says the row may be behind).
-  A failed read shows "Couldn’t load the climbs behind this number" with a Try again (the sheet is not re-read on reconnect),
-  and only when THIS opening has nothing: rows count only once this opening has read them (`dataUpdatedAt` after the
-  sheet mounted), so rows cached from an earlier opening are never shown as current; a failed later refetch keeps the list;
-  Try again shows the loading state while it runs. The "row may be behind" line reads the board's state live each render.
-  A board whose refresh failed while earlier rows stay on screen says "Couldn’t refresh the rankings; showing earlier
-  results" (climber boards and Top climbs). Modelled on 8a.nu's
+  0601 sends no summary, and then the sheet draws no private line. **Each opening is its own query** (`useRankBreakdown`: an id for the opening -- made by the
+  sheet itself, one per target, so no caller can leave it out -- is part of the key; the query is REMOVED when the sheet
+  closes, so a stalled read is not kept; `gcTime` 0; no refetch on mount, focus or reconnect; the app's own retry policy;
+  a read ends within lib/supabase.js's 25 s request deadline, so a stall ends in the error with Try again; owner 2026-12-09 after four review rounds kept finding
+  cache bugs): the sheet shows this opening's one read -- "Loading climbs…", its rows, or "Couldn’t load the climbs behind
+  this number" with a Try again -- and never rows another read fetched, so a climb made private a moment ago cannot come
+  back from a cache, a stalled read on one opening cannot hold the next one on "Loading", and nothing refetches behind the
+  sheet's back. When the server's total differs from the number the row showed at the tap, the board is asked to re-read,
+  once per opening, so the row behind the sheet catches up; if that re-read fails the board keeps its rows, says "Couldn’t
+  refresh the rankings; showing earlier results" (climber boards and Top climbs alike), and the sheet says the row may be
+  behind (a live prop, `boardBehind`). `scripts/oneoff/probe-ranks-sheet-states.mjs` drives all of this in Chrome against
+  the real component and the app's own React Query defaults, with the server stubbed to succeed, fail or hang. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
@@ -168,6 +168,9 @@ self-logged climb: only the first two score points, every board else counts all 
 `scripts/oneoff/probe-ranks-live-0568.mjs` (LIVE, a throwaway signed-in account through the API: no self-logged or photo-only
 log scores, and Send points, Onsight points and Days equal their `rank_breakdown`, for every climber the overall board returns
 to a fresh account, those who keep some logs private included (since 0596 a mixed route or day is one key));
+`scripts/oneoff/probe-ranks-sheet-states.mjs` (NO database: the real breakdown sheet and React Query in Chrome, the server
+stubbed: across openings, failures, hangs and refocus it shows only this opening's read; it FAILS on #4339's sheet (old rows
+after a failed reopen) and on the one-key sheet before it (a reopen joins a stalled read and loads forever));
 `scripts/oneoff/probe-ranks-live-ui-0568.mjs` (LIVE site in Chrome, signed in: no Backed switch, no Logged or Total sends,
 opens on Days, rows print a match %, and the #1 Send points sheet scores only partner/GPS lines that ADD UP to the row's
 number — the sheet's printed Total is the row's number copied, so it is not what is compared; no axe, since the production
