@@ -102,6 +102,11 @@ begin
     end if;
     n := _jnum(raw);
     if n is null then return null; end if;
+    -- An adjusted value at approval (p_value) is not range-checked the way a climber's is, and ::int on a
+    -- huge number aborted the approval with "integer out of range". Say what is wrong instead.
+    if abs(n) > 100000000 then
+      raise exception 'That number is too large for this field.' using errcode = 'P0001';
+    end if;
     -- The edit sheet sends canonical units (SuggestFix CANON): length and high point in FEET, gain and loss in
     -- METRES, distance in km. The columns are length_m, gain_ft, loss_ft, dist_km.
     return case p_field
@@ -229,6 +234,19 @@ alter table public.contributions add column if not exists prior_column jsonb;
 comment on column public.contributions.prior_column is
   'The routes column''s own stored value just before this edit was approved and written to it (0623), as {"v": value}, so withdraw_approval can put the column back. Carried forward from the previous approval when the column held that approval''s write. Null for fields that are not written back and for approvals made before 0623.';
 
+-- prior_column is the database's to set, at approval: a value sent with the insert is dropped, so "null"
+-- keeps meaning "approved before 0623" (guard_contribution_status nulls prior_value the same way).
+create or replace function public.trg_prior_column_is_not_the_senders() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  new.prior_column := null;
+  return new;
+end $$;
+revoke all on function public.trg_prior_column_is_not_the_senders() from public, anon, authenticated;
+drop trigger if exists trg_contribution_prior_column_unset on public.contributions;
+create trigger trg_contribution_prior_column_unset before insert on public.contributions
+  for each row execute function public.trg_prior_column_is_not_the_senders();
+
 create or replace function public.trg_capture_prior_value() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare col text; cur jsonb; lp jsonb; lraw jsonb;
@@ -236,18 +254,30 @@ begin
   if new.kind = 'field' and old.status = 'pending' and new.status = 'approved' and new.field is not null then
     if new.route_id is not null then
       new.prior_value := jsonb_build_object('v', route_field_page_value(new.route_id, new.field));
-      -- 0623: the column a written field lands in, as it is now
-      col := _route_field_column(new.field);
+      -- 0623: the column a written field lands in, as it is now. The GRADE is kept the same way (its
+      -- column is written by apply_agreed_grade): prior_value is the PAGE's value, which is the previous
+      -- approval's, so two grade approvals taken back older-first used to leave the withdrawn older grade
+      -- in the column. prior_column carries the column's own original forward instead.
+      col := case when new.field = 'grade' then 'grade' else _route_field_column(new.field) end;
       if col is not null then
         cur := _route_column_value(new.route_id, col);
-        select c.prior_column, coalesce(c.applied_value, c.value) into lp, lraw
+        -- The column's ORIGINAL value is the one the OLDEST approval still standing recorded, and it is
+        -- carried forward while the column holds ANY standing approval's write. (Carried from the latest
+        -- approval only, an approval the column refused in the middle of a stack broke the chain, and the
+        -- next one recorded an earlier approval's value as "the original".)
+        select c.prior_column into lp
           from contributions c
          where c.id <> new.id and c.route_id = new.route_id and c.kind = 'field' and c.field = new.field
-           and c.status = 'approved'
-         order by c.reviewed_at desc nulls last, c.created_at desc
+           and c.status = 'approved' and c.prior_column is not null
+         order by c.reviewed_at asc nulls first, c.created_at asc
          limit 1;
-        if lp is not null and _route_field_to_column(new.field, lraw) is not distinct from cur then
-          new.prior_column := lp;                              -- the column holds that approval's write
+        if lp is not null and exists (
+             select 1 from contributions c
+              where c.id <> new.id and c.route_id = new.route_id and c.kind = 'field' and c.field = new.field
+                and c.status = 'approved'
+                and (case when new.field = 'grade' then coalesce(c.applied_value, c.value)
+                          else _route_field_to_column(new.field, coalesce(c.applied_value, c.value)) end) is not distinct from cur) then
+          new.prior_column := lp;                              -- the column holds a standing approval's write
         else
           new.prior_column := jsonb_build_object('v', cur);
         end if;
@@ -299,6 +329,15 @@ begin
          review_note = left('Approval taken back: ' || v_reason, 2000)
    where id = c.id;
 
+  -- An approval made before 0623 recorded no column value. If one is still standing it is about to be
+  -- written into the column for the first time (re-applied below), so hand it the original this approval
+  -- recorded: otherwise taking THAT one back later could not put the column back.
+  if not is_area and c.prior_column is not null then
+    update contributions x set prior_column = c.prior_column
+     where x.id <> c.id and x.route_id = c.route_id and x.kind = 'field' and x.field = c.field
+       and x.status = 'approved' and x.prior_column is null;
+  end if;
+
   if is_area then
     if left_approved then
       perform apply_approved_area_field(c.area_id, c.field);
@@ -324,13 +363,35 @@ begin
     if c.field = 'grade' then
       if left_approved then
         perform apply_agreed_grade(c.route_id);
+        -- The grade left standing may be one its scale REFUSED (V3 on a sport route): then nothing was
+        -- written and the column still holds the grade being taken back. Put the original back.
+        if c.prior_column is not null
+           and (select btrim(r.grade) from routes r where r.id = c.route_id) is not distinct from btrim(coalesce(c.applied_value, c.value) #>> '{}')
+           and (select btrim(coalesce(x.applied_value, x.value) #>> '{}') from contributions x
+                 where x.route_id = c.route_id and x.kind = 'field' and x.field = 'grade' and x.status = 'approved'
+                 order by x.reviewed_at desc nulls last, x.created_at desc limit 1)
+               is distinct from (select btrim(r.grade) from routes r where r.id = c.route_id) then
+          prior := c.prior_column -> 'v';
+          if jsonb_typeof(prior) = 'string' then
+            select * into conv from picker_grade_num(prior #>> '{}');
+            update routes set grade = prior #>> '{}',
+                   grade_system = coalesce(conv.sys, grade_system), grade_num = coalesce(conv.num, grade_num)
+             where id = c.route_id;
+          else
+            update routes set grade = null, grade_num = null where id = c.route_id;
+          end if;
+        end if;
       else
-        prior := c.prior_value -> 'v';
+        -- The column's own earlier value when this approval recorded one (0623), else the page's (0530).
+        prior := case when c.prior_column is not null then c.prior_column -> 'v' else c.prior_value -> 'v' end;
         if jsonb_typeof(prior) = 'string' then
           select * into conv from picker_grade_num(prior #>> '{}');
           update routes set grade = prior #>> '{}',
                  grade_system = coalesce(conv.sys, grade_system), grade_num = coalesce(conv.num, grade_num)
            where id = c.route_id;
+        elsif c.prior_column is not null and (prior is null or jsonb_typeof(prior) = 'null') then
+          -- the route had NO grade before this approval: taking it back leaves none
+          update routes set grade = null, grade_num = null where id = c.route_id;
         end if;
       end if;
     end if;
@@ -342,6 +403,16 @@ begin
     if col is not null then
       if left_approved then
         perform apply_approved_route_field(c.route_id, c.field);
+        -- The approval left standing may be one the column REFUSED (a CHECK): then nothing was written just
+        -- now and the column still holds the value being taken back. Put the column's earlier value back.
+        if c.prior_column is not null
+           and _route_column_value(c.route_id, col) is not distinct from _route_field_to_column(c.field, coalesce(c.applied_value, c.value))
+           and _route_field_to_column(c.field, (select coalesce(x.applied_value, x.value) from contributions x
+                 where x.route_id = c.route_id and x.kind = 'field' and x.field = c.field and x.status = 'approved'
+                 order by x.reviewed_at desc nulls last, x.created_at desc limit 1))
+               is distinct from _route_column_value(c.route_id, col) then
+          perform _write_route_column(c.route_id, col, coalesce(c.prior_column -> 'v', 'null'::jsonb));
+        end if;
       elsif c.prior_column is not null
             and _route_column_value(c.route_id, col) is not distinct from _route_field_to_column(c.field, coalesce(c.applied_value, c.value)) then
         perform _write_route_column(c.route_id, col, coalesce(c.prior_column -> 'v', 'null'::jsonb));
@@ -352,6 +423,12 @@ begin
     if not left_approved then
       delete from route_field_confidence
        where route_id = c.route_id and field = c.field and reason = 'Approved by ClimbMatch';
+    end if;
+    -- The research ledger follows, LAST: it has to see the column as this function left it (a trigger on
+    -- the status change ran before the column was put back, and guessed). The function is 0624's; called
+    -- by name so this file stands without it.
+    if to_regprocedure('public._ledger_after_withdrawal(uuid)') is not null then
+      execute 'select public._ledger_after_withdrawal($1)' using c.id;
     end if;
   end if;
 

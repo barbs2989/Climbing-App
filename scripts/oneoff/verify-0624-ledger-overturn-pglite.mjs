@@ -179,13 +179,13 @@ const x1 = await must(await edit("climber", "pitchCount", 4, WHY), "send");
 const x2 = await must(await edit("other", "pitchCount", 5, WHY), "send");
 await must(await as("owner", () => q("select public.approve_field_contribution($1, null, $2::uuid[])", [x1, [x2]])), "approve both");
 l = await L("pitches");
-ok((await col("pitches")) === 5, "the column holds the latest of the two");
-ok(l.value === 5 && l.method === "owner" && l.level === "locked" && l.history.length === 1 && l.evidence[0].contribution === x2, "the ledger row is that approval's, still LOCKED, with one history entry", JSON.stringify(l));
-await must(await takeBack(x2), "take back");
-l = await L("pitches");
-ok((await col("pitches")) === 4 && l.value === 4 && l.method === "owner" && l.level === "locked" && l.evidence[0].contribution === x1, "taking that one back leaves the OTHER approval, in the column and the ledger", JSON.stringify(l));
-ok(l.history.length === 1 && l.history[0].method === "agree-2", "with the research record still underneath it");
+ok((await col("pitches")) === 4, "the column holds the value of the row the reviewer PICKED, not the newest row's");
+ok(l.value === 4 && l.method === "owner" && l.level === "locked" && l.history.length === 1 && l.evidence[0].contribution === x1 && l.evidence[0].by === "owner", "the ledger row is that approval's, still LOCKED, with one history entry, and says who approved", JSON.stringify(l));
 await must(await takeBack(x1), "take back");
+l = await L("pitches");
+ok((await col("pitches")) === 5 && l.value === 5 && l.method === "owner" && l.level === "locked" && l.evidence[0].contribution === x2, "taking that one back leaves the OTHER approval, in the column and the ledger", JSON.stringify(l));
+ok(l.history.length === 1 && l.history[0].method === "agree-2", "with the research record still underneath it");
+await must(await takeBack(x2), "take back");
 l = await L("pitches");
 ok((await col("pitches")) === 3 && l.value === 3 && l.method === "agree-2" && l.level === "locked" && l.history.length === 0, "taking both back returns to the research record", JSON.stringify(l));
 
@@ -206,6 +206,45 @@ ok((await lvl("pitchCount")) === "high" && /^research:/.test((await conf("pitchC
 const un = await as("owner", () => q("select public.set_route_field_confidence($1, 'pitchCount', null, null)", [R.id]));
 ok(!un.e && (await conf("pitchCount")) === null && (await lvl("pitchCount")) !== "high", "the owner's Unlock really unlocks a research lock", errOf(un) || ("still " + (await conf("pitchCount"))));
 ok((await L("pitches")).level === "locked", "and the ledger's own record is untouched");
+
+console.log("\n12. two GRADE approvals, taken back older first (the page's earlier value is the other approval's)");
+const g1 = await must(await edit("climber", "grade", "5.10a", WHY), "send"); await must(await approve(g1), "approve");
+const g2 = await must(await edit("other", "grade", "5.10b", WHY), "send"); await must(await approve(g2), "approve");
+await must(await takeBack(g1), "take back");
+ok((await col("grade")) === "5.10b" && (await L("grade")).value === "5.10b", "taking the older back leaves the newer grade");
+await must(await takeBack(g2), "take back");
+l = await L("grade");
+ok((await col("grade")) === "5.9", "taking the newer back returns the COLUMN to the original grade, not to the withdrawn one", String(await col("grade")));
+ok(l.value === "5.9" && l.method === "agree-2" && l.level === "locked" && l.history.length === 0, "and the ledger agrees with it", JSON.stringify(l));
+
+console.log("\n13. a ledger row a batch wrote AFTER the approval, agreeing with it");
+await q("delete from public.route_field_evidence where route_id = $1 and field = 'bolts'", [R.id]);
+ok((await col("bolts")) === 9, "(bolts holds an approved 9, with no ledger row)");
+await led("bolts", 9, "agree-2", "locked");
+await must(await takeBack(bo), "take back");
+l = await L("bolts");
+ok((await col("bolts")) === null && l.value === 9 && l.level === "disputed", "taking the approval back returns the column and marks that row disputed, not locked at a value the column lost", JSON.stringify(l) + " col " + (await col("bolts")));
+
+console.log("\n14. an approval the column REFUSES, stacked with one it accepts");
+await db.exec("set session_replication_role = replica");
+await q("update public.routes set sun = 'Morning sun' where id = $1", [R.id]);
+await db.exec("set session_replication_role = origin");
+await led("sun", "Morning sun", "agree-2", "locked");
+const LONG = "Sun reaches the wall " + "late in the day and stays ".repeat(12) + "until dusk.";
+const s1 = await must(await edit("climber", "sun", "Afternoon sun", WHY), "send"); await must(await approve(s1), "approve");
+const s2 = await must(await edit("other", "sun", LONG, WHY), "send");
+const s2a = await approve(s2);
+if (s2a.e) { ok(true, "(the long value is refused before approval here; the stacked case cannot arise) " + errOf(s2a).slice(0, 60)); }
+else {
+  ok((await col("sun")) === "Afternoon sun", "the column refuses the long value and keeps the accepted one");
+  await must(await takeBack(s1), "take back");
+  l = await L("sun");
+  ok((await col("sun")) === "Morning sun", "taking the accepted one back returns the column to its original, not left at the withdrawn value", String(await col("sun")));
+  ok(l.value === "Morning sun" && l.level === "disputed" && l.method === "agree-2", "the ledger returns to its record, disputed while the refused approval still stands", JSON.stringify(l));
+  await must(await takeBack(s2), "take back");
+  l = await L("sun");
+  ok((await col("sun")) === "Morning sun" && l.value === "Morning sun" && l.level === "locked" && l.history.length === 0, "taking that back too locks it again as it was", JSON.stringify(l));
+}
 
 console.log(fails ? `\nverify-0624: ${fails} FAILED` : "\nverify-0624: ok — an approval overturns the ledger and the column; taking it back restores both");
 process.exit(fails ? 1 : 0);

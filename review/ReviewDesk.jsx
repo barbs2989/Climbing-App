@@ -395,7 +395,7 @@ function EditsTable({ admin }) {
           const isOpen = open === r.key;
           return [
             <tr key={r.key} className={"rd-row" + (isOpen ? " rd-open" : "")} onClick={() => setOpen(isOpen ? null : r.key)} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? null : r.key); } }} aria-expanded={isOpen}>
-              <td><span className="rd-lab">Type</span><span style={{ fontWeight: 700, color: r.kind === "flag" ? C.orange : r.kind === "order" ? C.amber : C.blue }}>{r.kind === "flag" ? "⚑ Flag" : r.kind === "order" ? "⇄ Order" : "✎ Edit"}</span>{r.climbers > 1 ? <span style={{ color: C.textMuted }}> ×{r.climbers}</span> : null}{r.removes ? <div style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>removes</div> : null}</td>
+              <td><span className="rd-lab">Type</span><span style={{ fontWeight: 700, color: r.kind === "flag" ? C.orange : r.kind === "order" ? C.amber : C.blue }}>{r.kind === "flag" ? "⚑ Flag" : r.kind === "order" ? "⇄ Order" : "✎ Edit"}</span>{r.climbers > 1 ? <span style={{ color: C.textMuted }}> ×{r.climbers}</span> : null}{r.removes ? <div style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>removes</div> : null}{r.challenge ? <div style={{ color: C.amber, fontSize: 11, fontWeight: 700 }}>locked detail</div> : null}</td>
               <td><span className="rd-lab">Route</span><span style={{ fontWeight: 700 }}>{r.name}</span> <span style={{ color: C.textMuted, fontSize: 11.5 }}>{r.state}{r.kind === "order" ? " · wall" : r.area_id ? " · area" : ""}</span></td>
               <td><span className="rd-lab">Field</span>{r.label}</td>
               <td style={{ color: C.textSub }}><span className="rd-lab">Now</span>{r.kind === "order" && !r.order.loaded ? <i style={{ color: r.order.failed ? C.red : C.textMuted }}>{r.order.failed ? "could not load the wall" : "loading…"}</i> : isEmpty(r.cur) ? <i style={{ color: C.textMuted }}>{r.kind === "order" ? "no order stored" : "empty"}</i> : short(r.cur)}</td>
@@ -485,9 +485,15 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   // that edit, then close the flag — so the page, the confidence lock and the reporter all update.
   const fixFlagWith = async (value) => {
     if (!r.field) throw new Error("This flag is about the whole route — open the route and fix it there.");
-    const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value });
+    // The reason is what lets a REVIEWER's value for a locked detail be saved at all (0622 refuses one without);
+    // the owner passes the lock. A reviewer cannot approve it, so it then waits on the desk as a correction.
+    const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value, reason: "Corrected from a climber’s flag on the Review desk." });
     if (!c || !c.id) throw new Error("The edit was not saved.");
-    await approveFieldContribution(c.id, null, []);
+    try { await approveFieldContribution(c.id, null, []); }
+    catch (e) {
+      if (e && e.code === "42501") throw new Error("This detail is locked, so only the owner can approve the change. Your value is saved as a correction waiting for them; the flag stays open.");
+      throw e;
+    }
     await resolveRouteFlag(r.ids[0], "fixed", note || "Thanks — corrected.");
   };
   const aiVal = ai && !isEmpty(ai.ai_value) ? ai.ai_value : null;

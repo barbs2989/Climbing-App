@@ -121,15 +121,23 @@ begin
       old.status, new.status;
   end if;
   -- 0622: a challenge to a locked field is the owner's alone to approve.
-  -- The lock is re-asked NOW, as 0553 re-asks a removal: an edit sent while the field was open is not
-  -- marked, and a research batch (or another approval) may have locked the field since.
-  if new.kind = 'field'
+  -- (An edit sent while the field was open is not marked; whether the field is locked NOW is asked once per
+  -- approval call, in approve_field_contribution below. Asked here, per row, the second row of one call saw
+  -- the first already approved and read an empty field as locked.)
+  if new.kind = 'field' and old.challenges_lock
      and new.status = 'approved' and old.status is distinct from 'approved'
+     and (not is_admin(auth.uid()) or _is_review_bot(auth.uid())) then
+    raise exception 'this edit corrects a detail that was locked; only the owner approves one'
+      using errcode = '42501';
+  end if;
+  -- 0622: what the owner approved, only the owner takes back. Without this a reviewer (or the autopilot's
+  -- account) undid the owner's approval of a correction, which put the old value back on a locked field
+  -- and dropped the lock, and could then approve a different waiting value in its place.
+  if new.kind = 'field' and old.status = 'approved' and new.status is distinct from 'approved'
      and (not is_admin(auth.uid()) or _is_review_bot(auth.uid()))
      and (old.challenges_lock
-          or (new.route_id is not null and new.field is not null
-              and route_field_level(new.route_id, new.field) = 'high')) then
-    raise exception 'this edit corrects a detail that was locked; only the owner approves one'
+          or (old.reviewed_by is not null and is_admin(old.reviewed_by) and not _is_review_bot(old.reviewed_by))) then
+    raise exception 'the owner approved this edit; only the owner takes it back'
       using errcode = '42501';
   end if;
   -- 0553: an approval that would take something off the page AS IT IS NOW is the owner's alone.
@@ -172,13 +180,15 @@ begin
   if c.kind <> 'field' then raise exception 'contribution % is not a field edit', p_id; end if;
   if c.status <> 'pending' then raise exception 'contribution % is already %', p_id, c.status; end if;
   is_area := c.area_id is not null and c.route_id is null;
-  strike := coalesce(p_strike, not c.challenges_lock);        -- 0622
 
   select coalesce(array_agg(x.id), '{}') into ids
     from contributions x
    where x.id = any (coalesce(p_also, '{}')) and x.id <> c.id and x.status = 'pending'
      and x.kind = 'field' and x.route_id is not distinct from c.route_id and x.area_id is not distinct from c.area_id and x.field is not distinct from c.field;
   ids := array_prepend(c.id, ids);
+  -- 0622: with no choice made, a strike only when NO row of the call corrects a locked detail (one call
+  -- strikes every author alike, so a marked row among them makes the whole call strike-free).
+  strike := coalesce(p_strike, not exists (select 1 from contributions x where x.id = any (ids) and x.challenges_lock));
 
   update contributions
      set status = 'rejected', reviewed_by = uid, reviewed_at = now(), review_note = left(v_reason, 2000)
@@ -206,5 +216,135 @@ end;
 $$;
 revoke all on function public.reject_field_contribution(uuid, text, uuid[], boolean) from public, anon;
 grant execute on function public.reject_field_contribution(uuid, text, uuid[], boolean) to authenticated;
+
+-- approve_field_contribution: 0536's body (the latest) with two marked changes.
+--   (a) THE LOCK IS ASKED HERE, ONCE PER CALL, against the field as it is before anything is approved: a
+--       field that is locked now, or any marked row in the call, is the owner's alone. It is the only
+--       function that approves a field edit (contributions has no UPDATE policy).
+--   (b) THE ROW THE REVIEWER PICKED WINS. One call approves p_id and its p_also siblings in one UPDATE, and
+--       the desk groups values that are close, not identical. Every reader (the page's overlay, the column
+--       write in 0623, the ledger in 0624) takes "the latest approved" by reviewed_at; with one shared
+--       timestamp the newest-CREATED sibling won, so approving the "4" row wrote 5. p_id is stamped last.
+create or replace function public.approve_field_contribution(p_id uuid, p_value jsonb default null, p_also uuid[] default '{}')
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  uid uuid := auth.uid();
+  c   contributions%rowtype;
+  ids uuid[];
+  who uuid;
+  r   record;
+  is_area boolean;
+  place text;
+  flabel text;
+begin
+  if not can_review(uid) then raise exception 'only ClimbMatch Safety can approve a route edit' using errcode = '42501'; end if;  -- 0530: a reviewer too
+  select * into c from contributions where id = p_id for update;
+  if not found then raise exception 'no contribution with id %', p_id; end if;
+  is_area := c.area_id is not null and c.route_id is null;
+  if c.kind <> 'field' or c.field is null or (c.route_id is null and not is_area) then raise exception 'contribution % is not a field edit', p_id; end if;
+  if c.status <> 'pending' then raise exception 'contribution % is already %', p_id, c.status; end if;
+  if is_area then
+    if c.field not in ('blurb','approach','approach_min','parking_note','parking_pin','rock','aspect','season_months','elevation_ft') then raise exception 'unknown area field: %', c.field; end if;
+  else
+    if not exists (select 1 from contribution_fields where form_key = c.field) then raise exception 'unknown field: %', c.field; end if;
+  end if;
+  if p_value is not null and length(p_value::text) > 20000 then raise exception 'the approved value is too long'; end if;
+
+  select coalesce(array_agg(x.id), '{}') into ids
+    from contributions x
+   where x.id = any (coalesce(p_also, '{}')) and x.id <> c.id and x.status = 'pending'
+     and x.kind = 'field' and x.route_id is not distinct from c.route_id and x.area_id is not distinct from c.area_id and x.field = c.field;
+  ids := array_prepend(c.id, ids);
+
+  -- (a) 0622
+  if (not is_admin(uid) or _is_review_bot(uid))
+     and (exists (select 1 from contributions x where x.id = any (ids) and x.challenges_lock)
+          or (not is_area and route_field_level(c.route_id, c.field) = 'high')) then
+    raise exception 'this edit corrects a detail that is locked; only the owner approves one'
+      using errcode = '42501';
+  end if;
+
+  update contributions
+     set status = 'approved', reviewed_by = uid,
+         reviewed_at = case when id = c.id then now() else now() - interval '1 millisecond' end,   -- (b) 0622
+         review_note = null,
+         applied_value = case when p_value is not null and p_value is distinct from value then p_value end
+   where id = any (ids);
+
+  if not is_area then
+    insert into route_field_confidence (route_id, field, level, reason, set_by, set_at)
+    values (c.route_id, c.field, 'high', 'Approved by ClimbMatch', uid, now())
+    on conflict (route_id, field) do update
+      set level = 'high', reason = excluded.reason, set_by = excluded.set_by, set_at = excluded.set_at;
+  end if;
+
+  place  := case when is_area then coalesce((select name from areas where id = c.area_id), 'an area')
+                 else coalesce((select name from routes where id = c.route_id), 'a route') end;
+  flabel := case when is_area then area_field_label(c.field)
+                 else coalesce((select label from contribution_fields where form_key = c.field), c.field) end;
+
+  for r in select x.id, x.contributor from contributions x where x.id = any (ids) loop
+    who := _contributor_uuid(r.contributor);
+    insert into moderation_actions (actor, action, target_kind, target_id, target_owner, note)
+    values (uid, 'approve_contribution', 'contribution', r.id::text, who,
+            coalesce(c.route_id, c.area_id) || '/' || c.field || case when p_value is not null then ' (edited)' else '' end);
+  end loop;
+  for who in select distinct _contributor_uuid(x.contributor) from contributions x where x.id = any (ids) loop
+    perform _notify(who, 'contribution_approved', case when is_area then 'Your area edit is live' else 'Your route edit is live' end,
+      'Thanks — your edit to ' || flabel || ' on ' || place ||
+      case when p_value is not null then ' was applied with a small adjustment.' else ' was checked and applied.' end,
+      case when is_area then jsonb_build_object('area', c.area_id, 'field', c.field)
+           else jsonb_build_object('route', c.route_id, 'field', c.field) end);
+  end loop;
+end;
+$$;
+revoke all on function public.approve_field_contribution(uuid, jsonb, uuid[]) from public, anon;
+grant execute on function public.approve_field_contribution(uuid, jsonb, uuid[]) to authenticated;
+
+-- set_route_field_confidence: 0309's body; the autopilot's account may not move a lock. It is an admin, so
+-- it could lower a lock (or delete the ledger's mirror row with p_level null), then file and approve its own
+-- unmarked edit: the second review renamed a locked route that way. Locks are the owner's.
+create or replace function public.set_route_field_confidence(p_route_id text, p_field text, p_level text, p_reason text default null)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare uid uuid := auth.uid();
+begin
+  if not is_admin(uid) or _is_review_bot(uid) then raise exception 'only ClimbMatch Safety can set a confidence level' using errcode = '42501'; end if;
+  if not exists (select 1 from routes where id = p_route_id) then raise exception 'no route with id %', p_route_id; end if;
+  if not exists (select 1 from contribution_fields where form_key = p_field) then raise exception 'unknown field: %', p_field; end if;
+  if p_level is null then
+    delete from route_field_confidence where route_id = p_route_id and field = p_field;
+  else
+    if p_level not in ('high', 'medium', 'low') then raise exception 'unknown level: %', p_level; end if;
+    insert into route_field_confidence (route_id, field, level, reason, set_by, set_at)
+    values (p_route_id, p_field, p_level, nullif(btrim(coalesce(p_reason, '')), ''), uid, now())
+    on conflict (route_id, field) do update
+      set level = excluded.level, reason = excluded.reason, set_by = excluded.set_by, set_at = excluded.set_at;
+  end if;
+  insert into moderation_actions (actor, action, target_kind, target_id, note)
+  values (uid, case when p_level = 'high' then 'lock_field' else 'unlock_field' end, 'route_field',
+          p_route_id || '/' || p_field, coalesce(p_level, 'computed') || coalesce(': ' || nullif(btrim(p_reason), ''), ''));
+end;
+$$;
+revoke all on function public.set_route_field_confidence(text, text, text, text) from public, anon;
+grant execute on function public.set_route_field_confidence(text, text, text, text) to authenticated;
+
+-- 0611's replace trigger, corrected: ONE insert carrying two edits to the same field deleted BOTH (each
+-- row's trigger removed the other). Only an OLDER waiting row is replaced; of two made in the same
+-- instant the lower id goes, so exactly one is left.
+create or replace function public.contribution_replaces_own_waiting() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  delete from public.contributions c
+   where c.id <> new.id
+     and c.kind = 'field' and c.status = 'pending'
+     and c.contributor = new.contributor
+     and c.field = new.field
+     and c.route_id is not distinct from new.route_id
+     and c.area_id  is not distinct from new.area_id
+     and (c.created_at < new.created_at or (c.created_at = new.created_at and c.id < new.id));
+  return null;
+end;
+$$;
+revoke all on function public.contribution_replaces_own_waiting() from public, anon, authenticated;
 
 commit;

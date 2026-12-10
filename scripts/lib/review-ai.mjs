@@ -188,7 +188,7 @@ export function decide(it, v, extra = {}) {
   // 0622: an edit sent against a LOCKED detail. Only the owner approves one (the database refuses this account's
   // approval), so the AI acts in one case alone: two sources support the page exactly as it is.
   if (it.challenges_lock) {
-    if (v.verdict === "disagree" && (!aiVal || sameValue(aiVal, it.current_value))) return { action: "turn_down", note: "Two sources support the locked value; turned down (no strike).", reason: "Thanks for the correction. We checked published sources and they support what the page already says. " + why };
+    if (v.verdict === "disagree" && (!aiVal || sameValue(aiVal, it.current_value))) return { action: "turn_down", note: "Two sources support the locked value; turned down (no strike).", reason: "Thanks for the correction. We checked it, and what the page already says holds up. " + why };
     return owner(v.verdict === "agree" ? "This corrects a locked detail, and two sources agree with the climber; only you approve one." : "This corrects a locked detail, and the sources give a different value again; only you approve one.");
   }
   if (v.verdict === "agree") {

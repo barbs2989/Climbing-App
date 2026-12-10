@@ -163,5 +163,45 @@ ok(/only the owner approves/.test(errOf(eB)) && (await row(early.r)).status === 
 const eO = await as("owner", () => q("select public.approve_field_contribution($1)", [early.r]));
 ok(!eO.e && (await row(early.r)).status === "approved", "the owner can", errOf(eO));
 
+console.log("\n6. locks are the owner's to move");
+const lower = await as("bot", () => q("select public.set_route_field_confidence($1, 'pitchCount', 'low', null)", [R.id]));
+ok(!!lower.e && (await lvl("pitchCount")) === "high", "the autopilot's account cannot lower a lock", errOf(lower) || "lowered");
+const unl = await as("bot", () => q("select public.set_route_field_confidence($1, 'angle', null, null)", [R.id]));
+ok(!!unl.e && (await lvl("angle")) === "high", "nor delete one", errOf(unl) || "deleted");
+ok(!!(await as("rev", () => q("select public.set_route_field_confidence($1, 'pitchCount', 'low', null)", [R.id]))).e, "nor can a reviewer");
+
+console.log("\n7. what the owner approved, only the owner takes back");
+const tbR = await as("rev", () => q("select public.withdraw_approval($1, 'I think the earlier value was right')", [ch]));
+ok(/only the owner takes it back/.test(errOf(tbR)) && (await row(ch)).status === "approved", "a reviewer cannot take back the owner's approval of a correction", errOf(tbR) || "taken back");
+const tbB = await as("bot", () => q("select public.withdraw_approval($1, 'Two sources support the earlier value')", [ch]));
+ok(/only the owner takes it back/.test(errOf(tbB)) && (await row(ch)).status === "approved", "nor can the autopilot's account", errOf(tbB) || "taken back");
+const tbOwn = await as("rev", () => q("select public.withdraw_approval($1, 'I approved this one too quickly')", [plainX.r]));
+ok(!tbOwn.e && (await row(plainX.r)).status === "rejected", "a reviewer still takes back an approval a reviewer made", errOf(tbOwn));
+
+console.log("\n8. a reviewer approves two climbers' agreeing edits to an EMPTY field in one call");
+await db.exec("set session_replication_role = replica");
+await q("update public.routes set grade = null where id = $1", [R.id]);
+await q("delete from public.contributions where route_id = $1 and field = 'grade'", [R.id]);
+await q("delete from public.route_field_confidence where route_id = $1 and field = 'grade'", [R.id]);
+await db.exec("set session_replication_role = origin");
+ok((await lvl("grade")) !== "high", "(with no grade on file the grade is open)");
+const e1 = await edit("climber", "grade", "5.10a"), e2 = await edit("other", "grade", "5.10a");
+const both = await as("rev", () => q("select public.approve_field_contribution($1, null, $2::uuid[])", [e1.r, [e2.r]]));
+ok(!both.e && (await row(e1.r)).status === "approved" && (await row(e2.r)).status === "approved", "both rows are approved (the lock is asked once, before the first is)", errOf(e1) || errOf(e2) || errOf(both));
+
+console.log("\n9. one turn-down over a marked and an unmarked row, with no strike choice made");
+await q("delete from public.route_field_confidence where route_id = $1 and field = 'rock'", [R.id]);
+const m1 = await edit("other", "rock", "gneiss");
+await q("insert into public.route_field_confidence (route_id, field, level, reason) values ($1, 'rock', 'high', 'research: agree-2') on conflict (route_id, field) do update set level = 'high'", [R.id]);
+const m2 = await edit("climber", "rock", "basalt", WHY);
+const sBefore = [await strikes("other"), await strikes("climber")];
+const mix = await as("owner", () => q("select public.reject_field_contribution($1, 'The rock here is granite, as the page says', $2::uuid[])", [m1.r, [m2.r]]));
+ok(!mix.e && (await row(m2.r)).challenges_lock === true && (await strikes("other")) === sBefore[0] && (await strikes("climber")) === sBefore[1], "nobody is struck when a correction to a locked detail is among them", errOf(m1) || errOf(m2) || errOf(mix));
+
+console.log("\n10. one insert carrying two edits to the same field");
+const two = await as("climber", () => q("insert into public.contributions (kind, route_id, field, value, contributor) values ('field', $1, 'anchor', '\"Two bolts\"'::jsonb, $2), ('field', $1, 'anchor', '\"Two bolts and chains\"'::jsonb, $2) returning id", [R.id, U.climber]));
+const left = (await q("select count(*)::int n from public.contributions where route_id = $1 and field = 'anchor' and status = 'pending' and contributor = $2", [R.id, U.climber])).rows[0].n;
+ok(!two.e && left === 1, "leaves exactly one waiting, not none", errOf(two) || ("left " + left));
+
 console.log(fails ? `\nverify-0622: ${fails} FAILED` : "\nverify-0622: ok — a locked field takes a held correction with a reason; owner-only approval; no strike by default");
 process.exit(fails ? 1 : 0);
