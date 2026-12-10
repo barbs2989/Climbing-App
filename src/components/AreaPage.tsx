@@ -24,7 +24,6 @@ import DbSearchSplit from "./DbSearchSplit.tsx";
 import SummitBriefing from "./SummitBriefing.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
-import CommentMenu from "./CommentMenu.tsx";
 import { discLabel } from "../../lib/areaDiscLabel.js";
 import { gradeNumFor, gradeSystemForDiscipline } from "../../lib/grade.js";
 import RouteRow from "./RouteRow.tsx";
@@ -162,7 +161,7 @@ export interface AreaPageProps {
   /** Saves or unsaves ONE climb on My Objectives (App toggleWish): the star at the end of each row of this wall's climb list. Absent hides it. */
   onToggleWish?: ((id: string | number) => void) | null;
   /** The header's ONE Log button: the climb picker opened at this area, for a quick or a full log. Absent hides it. */
-  onLog?: ((area: AreaPageArea, mode: "quick" | "full") => void) | null;
+  onLog?: ((area: AreaPageArea) => void) | null;
   onDrill: (a: AreaPageArea) => void;
   /** Opens the route finder, optionally preset to a discipline. */
   onFinder: (disc?: unknown) => void;
@@ -206,7 +205,6 @@ const HEAD_BTN: CSSProperties = { flexShrink: 0, boxSizing: "border-box", displa
 export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, headerNav}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
   // The Log button's choice sheet: Quick log or Full log, then the climb.
-  const [logChoice, setLogChoice] = useState(false);
   // ORDER WRONG? (0485): the sheet where a climber puts this wall's climbs in left-to-right order. A suggestion only.
   const [orderOpen, setOrderOpen] = useState(false);
   const listEndRef = useRef(null);
@@ -493,10 +491,10 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
               {booked ? "Saved" : area.area_type === "peak" ? "Save peak" : "Save area"}
             </button>
           ) : null;
-          // ONE LOG BUTTON (owner note, 2026-11-25: "have log button there too. Make it just 1 log button and when they
-          // click that they can choose full log or quick log"): it asks which, then opens the climb picker AT this area.
+          // ONE LOG BUTTON (owner note, 2026-11-25): it opens the climb picker AT this area. It no longer asks quick or
+          // full first (owner, 2026-12-09): there is one log form, and its first screen is the quick log.
           const log = onLog && (typeof area.route_count !== "number" || area.route_count > 0) ? (
-            <button onClick={() => setLogChoice(true)} aria-haspopup="dialog" aria-label={"Log a climb at " + area.name} style={{ ...HEAD_BTN, background: C.greenBg, border: "1px solid " + C.greenDim, color: C.text }}>
+            <button onClick={() => onLog(area)} aria-label={"Log a climb at " + area.name} style={{ ...HEAD_BTN, background: C.greenBg, border: "1px solid " + C.greenDim, color: C.text }}>
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               {"Log"}
             </button>
@@ -508,7 +506,6 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
               <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{fire}</div>
-              {logChoice && onLog ? <CommentMenu buttons label={"Log a climb at " + area.name} items={[["Quick log: tick, date and stars", () => onLog(area, "quick")], ["Full log: partners, notes and a report", () => onLog(area, "full")]]} onClose={() => setLogChoice(false)} /> : null}
             </div>
           );
         })()}
