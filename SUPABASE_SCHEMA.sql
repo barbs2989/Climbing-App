@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 100 tables, 996 columns, 555 keyed/checked constraints (179 foreign keys), 274 RLS policies.
+-- Counts: 103 tables, 1006 columns, 564 keyed/checked constraints (183 foreign keys), 275 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -45,6 +45,7 @@
 -- content_reports (content_reports_reporter_fkey): FOREIGN KEY (reporter) REFERENCES profiles(id) ON DELETE SET NULL
 -- content_reports (content_reports_reviewed_by_fkey): FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- content_reports (content_reports_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE SET NULL
+-- contribution_sends (contribution_sends_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- contribution_standing (contribution_standing_set_by_fkey): FOREIGN KEY (set_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- contribution_standing (contribution_standing_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- contributions (contributions_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
@@ -152,6 +153,7 @@
 -- restricted_users (restricted_users_restrictor_fkey): FOREIGN KEY (restrictor) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
+-- review_bot_accounts (review_bot_accounts_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_worklist (review_worklist_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- review_worklist (review_worklist_resolved_by_fkey): FOREIGN KEY (resolved_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- review_worklist (review_worklist_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
@@ -670,6 +672,15 @@ CREATE TABLE public.contribution_fields (
 );
 ALTER TABLE public.contribution_fields ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "contribution fields public read" ON public.contribution_fields AS PERMISSIVE FOR SELECT TO public USING (true);
+
+CREATE TABLE public.contribution_sends (
+  id bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
+  user_id uuid NOT NULL,
+  sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT contribution_sends_pkey PRIMARY KEY (id),
+  CONSTRAINT contribution_sends_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.contribution_sends ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE public.contribution_standing (
   user_id uuid NOT NULL,
@@ -1920,6 +1931,14 @@ ALTER TABLE public.review_ai_verdicts ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "ai verdicts read by admin" ON public.review_ai_verdicts AS PERMISSIVE FOR SELECT TO public USING (is_admin(auth.uid()));
 CREATE POLICY "reviewers read ai verdicts" ON public.review_ai_verdicts AS PERMISSIVE FOR SELECT TO public USING (can_review(( SELECT auth.uid() AS uid)));
 
+CREATE TABLE public.review_bot_accounts (
+  user_id uuid NOT NULL,
+  added_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT review_bot_accounts_pkey PRIMARY KEY (user_id),
+  CONSTRAINT review_bot_accounts_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.review_bot_accounts ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.review_worklist (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   audit text NOT NULL,
@@ -2104,7 +2123,9 @@ CREATE TABLE public.route_pairs (
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT route_pairs_pkey PRIMARY KEY (route_a, route_b),
   CONSTRAINT route_pairs_note_check CHECK (((char_length(note) >= 20) AND (char_length(note) <= 280))),
-  CONSTRAINT route_pairs_ordered CHECK ((route_a < route_b))
+  CONSTRAINT route_pairs_ordered CHECK ((route_a < route_b)),
+  CONSTRAINT route_pairs_route_a_fkey FOREIGN KEY (route_a) REFERENCES routes(id) ON DELETE CASCADE,
+  CONSTRAINT route_pairs_route_b_fkey FOREIGN KEY (route_b) REFERENCES routes(id) ON DELETE CASCADE
 );
 ALTER TABLE public.route_pairs ENABLE ROW LEVEL SECURITY;
 CREATE POLICY route_pairs_read ON public.route_pairs AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
