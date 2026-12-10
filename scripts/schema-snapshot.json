@@ -1,6 +1,6 @@
 {
   "note": "Generated from the live database by scripts/refresh-schema-snapshot.mjs. Do not hand-edit.",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-10",
   "tables": {
     "accessibility_reports": [
       "assistive",
@@ -79,6 +79,7 @@
       "elevation",
       "elevation_ft",
       "id",
+      "is_grouping",
       "lat",
       "lng",
       "name",
@@ -286,11 +287,13 @@
     "contributions": [
       "applied_value",
       "area_id",
+      "challenges_lock",
       "contributor",
       "created_at",
       "field",
       "id",
       "kind",
+      "prior_column",
       "prior_value",
       "reason",
       "result_id",
@@ -431,6 +434,7 @@
       "cap",
       "created_at",
       "created_by",
+      "date_auto",
       "date_forced",
       "date_proposers",
       "dates",
@@ -531,9 +535,12 @@
     "group_event_rsvps": [
       "created_at",
       "event_id",
+      "promoted_at",
+      "status",
       "user_id"
     ],
     "group_events": [
+      "area_id",
       "capacity",
       "created_at",
       "descr",
@@ -705,8 +712,15 @@
       "updated_at",
       "user_id"
     ],
+    "objective_target_days": [
+      "route_id",
+      "target_day",
+      "updated_at",
+      "user_id"
+    ],
     "objectives": [
       "created_at",
+      "revived_at",
       "route_id",
       "user_id"
     ],
@@ -803,6 +817,43 @@
       "username",
       "username_changes",
       "username_set_at"
+    ],
+    "push_comment_pending": [
+      "comment_id",
+      "created_at",
+      "first_at",
+      "kind",
+      "requeues",
+      "text_snapshot",
+      "user_id"
+    ],
+    "push_fire_sent": [
+      "alert_id",
+      "sent_at",
+      "user_id"
+    ],
+    "push_outbox": [
+      "ack",
+      "body",
+      "created_at",
+      "id",
+      "sent_at",
+      "shown_at",
+      "tag",
+      "title",
+      "url",
+      "user_id"
+    ],
+    "push_subscriptions": [
+      "auth",
+      "channel",
+      "created_at",
+      "endpoint",
+      "id",
+      "last_ok_at",
+      "p256dh",
+      "user_agent",
+      "user_id"
     ],
     "restricted_users": [
       "created_at",
@@ -1177,12 +1228,27 @@
       "verification_type",
       "verified_at"
     ],
+    "vouch_marks": [
+      "from_id",
+      "hidden_at",
+      "moderation",
+      "to_id",
+      "vouch_id"
+    ],
     "vouches": [
       "created_at",
       "from_id",
+      "hidden_at",
       "id",
+      "log_id",
+      "moderation",
       "reason",
-      "to_id"
+      "to_id",
+      "trip_area_id",
+      "trip_crew",
+      "trip_date",
+      "trip_route_id",
+      "updated_at"
     ],
     "zip_centroids": [
       "lat",

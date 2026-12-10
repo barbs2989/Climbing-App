@@ -23,7 +23,90 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Cannot see:** a day the organizer locked anyway is the organizer's (`date_forced`), so the guard only checks it is
     left alone; and a stored day that has come is frozen by design, so after it the card (which re-reads the ticks) and
     the database can differ — the trip's day is the database's.
+- **`check:push-rules` — WHO A PHONE NOTIFICATION REACHES, executed (0562, owner 2026-12-02).** The owner's rollout
+  rule: push stays on the allow-list until a guard proves a BLOCK and the climber's own SWITCHES silence it. Replays
+  every migration into PGlite, builds an admin, three example accounts and a stranger, and writes the rows each action
+  writes, counting the `push_outbox` rows the triggers queue per recipient: 52 checks. In CI on any PR that touches a
+  migration (build-check.yml, beside `check:profile-privacy`).
+  - **What it proves:** each of the seven events pushes exactly whom it should, with the title, body, tag and tap target
+    the app reads; the allow-list and `push_open`; no device, held content and the actor get nothing; a block in either
+    direction (including inside a crew chat, where the database does NOT refuse the message, so `push_enqueue`'s block
+    clause is the only defence); each category switch mutes only its own category; a crew chat buzzes once until
+    `crew_reads` moves, an `@mention` always, and `@sammy` is not `@sam`; 60 an hour; a signed-in climber cannot read
+    the queue, call the gate, write a subscription directly, read another's devices or remove one, and `push_subscribe`
+    refuses an address that is not a push service (the SSRF door: `send-push` POSTs to it).
+  - **A refused fixture write FAILS** unless the case expects one (the block cases). The first draft let "Requests off:
+    no push" pass because the database had refused the request for a different reason (a 30-day cooldown on asking
+    again): a case whose write never landed proves nothing.
+  - **Measured non-findings:** removing the block clause, the switch clause, the allow-list line or the once-per-chat
+    test from 0562 each fails it (2-3 named FAILs apiece, 2026-12-02).
+  - **The 0598 cases (review, 2026-12-09):** restricted actor, muted DM and crew chat, one member's malformed switch
+    value, and once-per-chat counting PUSHES (a blocked sender's unpushed message must not silence the next). With 0598
+    moved aside, exactly those 7 fail. The future-dated-log case passes either way — the database already refuses a log
+    dated in the future — so 0598's date bound is a backstop the guard cannot prove.
+  - **The 0600 cases (owner, 2026-12-09):** only a SHOWN push silences a crew chat. A second message within 30 s of
+    an unanswered push stays quiet; once those 30 s pass, a push never reported shown no longer counts; a shown one
+    counts however old; every queued row has its own `ack` token. The section clears the recipient's earlier pushes
+    and moves their last read ten minutes back, because the cases age a push by a minute and it must still fall after
+    the read. With 0600 moved aside, the "never showed" case fails. The report itself (`send-push` kind `shown`,
+    `public/sw.js`) is outside PGlite: `scripts/oneoff/probe-push-delivery.mjs` checks it live.
+  - **The 0610 cases (review, 2026-12-09):** an unshown push holds the chat 2 minutes on and stops after 5; a push
+    shown before the last read no longer counts. The old "every push has an ack" case was removed: the column is
+    `not null default`, so it could not fail. With 0610 moved aside, the 2-minute case fails. A 4.5-minute case pins the
+    number from below (a 3-minute grace fails it), the 6-minute one from above.
+  - **The 0632 cases:** a signed-in climber writing a read mark a day ahead, or a day behind, gets the database's time.
+    With 0632 moved aside both fail. The fixture's own reads are written with no signed-in caller, so they keep their times.
+  - **Clock trap:** the once-per-chat rule compares `crew_reads.last_read_at` with `push_outbox.created_at`, strictly.
+    A fake future clock for messages (the first fix for a Linux-only flake) broke once the outbox decided it; the fixture
+    now stamps reads with `clock_timestamp()` and waits 10 ms around each step.
+  - **Cannot see:** the delivery itself (`send-push`, the push services, the service worker). That half is
+    `check:push-crypto` (the bytes) and a real phone.
+- **`check:push-crypto` — the push sender speaks the standard (in build).** Push encryption fails SILENTLY: the push
+  service answers 201 to bytes the phone then cannot decrypt and drops. So `_shared/webpush.ts` is checked against
+  RFC 8291 Appendix A byte for byte (the RFC's keys, salt and plaintext must give its header and ciphertext), a fresh
+  message must decrypt with the receiver's key, the VAPID JWT must verify with the public key (ES256, `aud` = the
+  service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
+  hosts. Pure WebCrypto under Node, no network.
 
+- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0640, owner 2026-12-09).** Replays every migration into
+  PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
+  who would try to break it: 60 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
+  `check:guard-wiring`'s EXCLUDED with its trigger.
+  - **What it proves:** signed out reads nothing; a vouch is refused with no climb, off a log that does not name the
+    receiver, off someone else's log, off a trip that has not happened or they were not on, and when it says nothing;
+    one per pair; a reader gets the climb and its MONTH; the voucher cannot move it or touch hidden/moderation; a vouch
+    never stops its own log being deleted, and with the log gone, the partner untagged, the partner's "I wasn't on
+    this climb" or a take-down it leaves the function, the TABLE and the count until re-pointed; only the receiver
+    hides it, and the voucher's own read does not say so; a block either way, a ban and a live suspension silence it
+    and lifting each brings it back; it can be reported and taken down; and the one-time pass in the migration attaches
+    an older vouch to a log or a crew trip and leaves one with no shared climb uncounted.
+  - **Every state is asserted three ways** (`shown`): `vouches_about`, `partner_counts`, and a direct read of the
+    TABLE, which must hand a third party nothing at all. The first version of the read policy re-applied the rules to
+    the table, and an independent review (2026-12-09) found it looser than the function three ways: a viewer the
+    receiver had blocked could still read it, it gave the climb's exact day and crew id where the function gives a
+    month, and the voucher could select `hidden_at` and learn what they are not told. So the table is now readable by
+    a vouch's voucher (minus `hidden_at` and `moderation`, by column grant) and the team only.
+  - **Also from that review, each now asserted:** withdrawing a hidden or removed vouch and vouching again leaves it
+    hidden or removed (`vouch_marks`); a crew trip the crew called off, or that a revealed and undisputed report says
+    one of the two missed, backs no vouch (`vouch_trip_ok`); a held vouch is told to its voucher, who can appeal.
+  - **A second review of those fixes found the edges, each now asserted too:** the voucher could still work out a hide
+    from the RECEIVER's profile (their vouch missing there while their own list said nothing was wrong), so
+    `vouches_about` and the count hand a hidden vouch to its own voucher, unmarked; a re-posted vouch got a NEW id,
+    which shed pending reports and broke the team's action on the old one, so it now takes its old id back; one
+    crewmate's "called off" silenced the two who went, so calling off takes one of the two or two crewmates; and a
+    mark is deleted with either account.
+  - **A third review found two more ways to the same two secrets:** `report_content` answered "not available" for the
+    voucher's own HIDDEN vouch and "your own content" otherwise, which told them; and a voucher could send the `id`
+    of a new vouch, so it could take over the reports of another pair's withdrawn one. The voucher's own vouch is now
+    always found by the report function, and the id is always the database's. It also showed section 9b's called-off
+    check passing with either branch deleted (both were satisfied by one fixture); each branch now has its own case.
+  - **Still not asserted:** `set_account_standing`'s remove-content line for vouches (it needs an admin caller).
+  - **The bug it caught while being written:** the says-something test was `not (a or b or c)` with `b` comparing a
+    key the vouch did not carry. That is `not (false or NULL)`, which is NULL, which a PL/pgSQL `IF` reads as "do not
+    raise", so an empty vouch was written. Every term is now coalesced.
+  - **What it cannot see:** the screens. Nothing here proves the sheet lists the shared climbs, that Hide is drawn, or
+    that the feed leaves the button out. (The live project and those screens are
+    `scripts/oneoff/probe-vouch-rules-e2e.mjs`'s subject: two real accounts, the API the app uses, and Chrome.)
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like
@@ -465,7 +548,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and over the ones it orders. Most relevant = (1 + reactions + 2 × comments) ÷ (age in days +
     2)^1.5; Recent activity = the newest comment, else the post. Comments are read only for the
     OPEN group, which is the only place these sorts run.
-  - **Saved left the sort.** Save/Unsave is in the ⋯ menu, and **Groups › Your activity** lists
+  - **Saved left the sort.** Save/Unsave is in the ⋯ menu, and **Groups › Your groups › Saved posts** (Your activity until 2026-12-02) lists
     *Saved posts*, gated on `myPostSavesQ.isError` so a failed read is not "nothing saved".
   - **Block is in the ⋯ menu of someone else's post** (Apple 1.2: block an abusive user from the
     content). A **blocked climber's posts leave the feeds you read** — the Discussion,
@@ -1012,3 +1095,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `check:signed-in` asserts the Crew tab names "World Wall" and prints no `undefined`;
   `check:new-climber-journey` opens an area crew as the owner and the mate must find "World Wall" under
   Any Crew. Both walk the second shape of a crew through the real app, which no static guard can.
+
+- **`check:target-ask`** asserts that **the *Did you climb it?* notification asks only about a target day the account holds, that has passed, with nothing logged since** (`lib/targetAsk.js`, a pure function), and that App builds the rows from it behind three gates: the logs read, the done list (`my_done_objectives`) and the account's target days must each have ANSWERED.
+  Why it exists: on 2026-12-09 the rule was inline in App and wrong three times in one day, each by reading something that had not arrived: `logs` while that read was out (it asked about climbs already in Completed, and counted in the bell), this device's copy of the days (a day moved on another phone), and then the account's days off the wrong shape (`useMyTargetDays` answers `{ days, startedAt }`, so it would never have asked). No browser walk stages a signed-in account with a passed day and no log, which is why it is a function and a guard and not a walk.
+  What it pins besides the rule: the bail ticks are ONE list in three places (migration `*_a_logged_objective_is_done.sql` `private.objective_live`, `lib/db-logs.js` `NOT_A_COMPLETION`, `lib/targetAsk.js`), and a scout report (no tick, no stars: `isScoutRow`) is not a completed climb in any of them.
+  What it cannot see: whether the row renders, counts toward the bell, or opens the log form.

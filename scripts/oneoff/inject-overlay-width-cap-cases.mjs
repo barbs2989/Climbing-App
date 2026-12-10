@@ -56,7 +56,7 @@ const CASES = [
   {
     name: "brokenscan",
     // ClimbMatch.jsx, not core: the full-screen views moved out into src/components, so core now
-    // holds none of 28 and ClimbMatch.jsx's 4 are the largest single-file loss a reformat can cause.
+    // holds none of 36 and ClimbMatch.jsx's 6 are the largest single-file loss a reformat can cause.
     file: "ClimbMatch.jsx",
     why: "ONE file's `style={{` is reformatted to `style = {{` — whitespace around a JSX attribute's " +
          "`=` is legal, React renders it IDENTICALLY and check:refs cannot see it, so this is the " +

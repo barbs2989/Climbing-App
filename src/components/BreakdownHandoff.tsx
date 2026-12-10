@@ -18,5 +18,5 @@ export default function BreakdownHandoff({route}: BreakdownHandoffProps){
   const what=pitchCount
     ?(pitchCount+" roped pitch"+(pitchCount!==1?"es":"")+(ice?" "+ice:"")+(stageCount?" and "+stageCount+" leg"+(stageCount!==1?"s":""):""))
     :(stageCount+" leg"+(stageCount!==1?"s":""));
-  return <div data-handoff="" style={{display:"flex",alignItems:"center",gap:10,padding:"0 0 0 24px"}}><div aria-hidden="true" style={{width:2,height:22,background:C.blueDim,flexShrink:0}}/><span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4}}>{"↓ "+(pitchCount?"Pitch by pitch":"Leg by leg")+" below — "+what+" in the route breakdown."}</span></div>;
+  return <div data-handoff="" style={{display:"flex",alignItems:"center",gap:12,padding:"0 0 0 24px"}}><div aria-hidden="true" style={{width:2,height:22,background:C.blueDim,flexShrink:0}}/><span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4}}>{"↓ "+(pitchCount?"Pitch by pitch":"Leg by leg")+" below — "+what+" in the route breakdown."}</span></div>;
 }

@@ -25,7 +25,7 @@ export default function NightByNight({plan,dayCount}: NightByNightProps){
       const lbl=campNightRowLabel(r.nights);
       /* A camp slept at again after a night that differed only in its options keeps its reason on its first row. */
       const said=!!r.main&&plan.slice(0,ri).some(function(q){return q.main===r.main;});
-      return <div key={lbl} style={{display:"flex",gap:10,padding:"8px 0",borderTop:"1px solid "+C.borderLight}}>
+      return <div key={lbl} style={{display:"flex",gap:12,padding:"8px 0",borderTop:"1px solid "+C.borderLight}}>
         <div style={{width:62,flexShrink:0,fontSize:11.5,fontWeight:800,color:C.green,lineHeight:1.35,paddingTop:1}}>{lbl}</div>
         <div style={{flex:1,minWidth:0}}>
           {r.main?<>

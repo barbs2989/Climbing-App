@@ -1,4 +1,4 @@
--- 0591 — researched PAIRS WELL WITH (owner's note: "Can you research pairs well with for me for all
+-- 0656 — researched PAIRS WELL WITH (owner's note: "Can you research pairs well with for me for all
 -- WA routes?").
 --
 -- PAIRS WELL WITH (0223) showed only what climbers suggested (contributions of kind 'pair') and the

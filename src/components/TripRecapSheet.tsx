@@ -96,25 +96,25 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
         {tripToday() < String(data.tripDate).slice(0, 10) ? "Reports for this trip open on its day — later today if that is today where you are." : "Trip reports closed 14 days after the trip. What you said is shown below."}
       </div> : null}
       <button onClick={toggleCallOff} disabled={!open || busy || anyPending} aria-pressed={calledOff}
-        style={{ width: "100%", textAlign: "left", display: "block", boxSizing: "border-box", padding: "12px 14px", borderRadius: 8, marginBottom: 14, cursor: open ? "pointer" : "default",
+        style={{ width: "100%", textAlign: "left", display: "block", boxSizing: "border-box", padding: "12px 16px", borderRadius: 8, marginBottom: 14, cursor: open ? "pointer" : "default",
           border: "1px solid " + (calledOff ? C.green : C.border), background: calledOff ? C.greenBg : C.card, color: C.text, opacity: open ? 1 : 0.7 }}>
         <span style={{ display: "block", fontSize: 14, fontWeight: 700, color: calledOff ? C.green : C.text }}>{(calledOff ? "✓ " : "") + "We called it off, or didn’t go"}</span>
         <span style={{ display: "block", fontSize: 12.5, color: C.textSub, lineHeight: 1.45, marginTop: 3 }}>Weather, conditions, safety, or plans fell through for everyone. Nobody is marked.</span>
       </button>
-      {calledOff ? null : !data.mates.length ? <div style={{ fontSize: 13.5, color: C.textSub, padding: "6px 2px 14px" }}>Nobody else was on this crew.</div> :
+      {calledOff ? null : !data.mates.length ? <div style={{ fontSize: 13.5, color: C.textSub, padding: "8px 2px 16px" }}>Nobody else was on this crew.</div> :
         data.mates.map((m) => {
           const cur = m.id in mine ? mine[m.id] : m.outcome;
           const nm = nameOf(m.id);
           const opts = TRIP_OUTCOMES;
           return <div key={m.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 10 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 9 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 9 }}>
               <Av src={profs[m.id] ? profs[m.id].avatar : null} size={32} />
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{nm}</div>
                 {m.departed ? <div style={{ fontSize: 12, color: C.textMuted }}>Left the crew</div> : null}
               </div>
             </div>
-            <div role="group" aria-label={"How it went for " + nm} style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <div role="group" aria-label={"How it went for " + nm} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {opts.map(([k, label]) => {
                 const on = cur === k;
                 return <button key={k} onClick={() => pick(m, k)} disabled={!open || !!pending[m.id] || busy} aria-pressed={on} aria-label={label + " — " + nm}
@@ -138,14 +138,14 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
 
   return createPortal(<div role="dialog" aria-modal="true" aria-label="How did it go?" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1300, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
     <div style={{ minHeight: "100%" }}>
-      <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 10, zIndex: 2 }}>
+      <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         <button onClick={onClose} style={POP_BACK}>← Back</button>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>How did it go?</div>
           <div style={{ fontSize: 12, color: C.textMuted, overflowWrap: "anywhere" }}>{(placeName || "Your crew’s trip") + (day ? " · " + day : "")}</div>
         </div>
       </div>
-      <div style={{ padding: "14px 16px 40px" }}>
+      <div style={{ padding: "16px 16px 40px" }}>
         {body}
         <button onClick={onClose} style={{ width: "100%", marginTop: 16, padding: 12, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 11, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Done</button>
       </div>
