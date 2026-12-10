@@ -53,6 +53,7 @@ eq(readDate("2025-07-14", false), "2025-07-14", "ISO date as it stands");
 eq(dateOrder(["03/04/2024", "14/07/2025"]), "dmy", "a first part over 12 makes the column day-first");
 eq(dateOrder(["07/14/2025", "03/04/2024"]), "mdy", "a second part over 12 makes it month-first");
 eq(dateOrder(["03/04/2024"]), "unknown", "a column that cannot tell says so");
+eq(dateOrder(["2024-03-04", "2025-07-14", ""]), "none", "an ISO column (every Mountain Project export) has nothing to ask about");
 eq([readDate("03/04/2024", true), readDate("03/04/2024", false)], ["2024-04-03", "2024-03-04"], "the climber's answer decides an ambiguous date");
 eq(readDate("31/02/2024", true), null, "31 February is refused, not rolled into March");
 eq(readDate("14 Jul 2025", false), "2025-07-14", "'14 Jul 2025' read");
