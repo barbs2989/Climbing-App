@@ -153,6 +153,7 @@ npm run check:real-profile-rows # no row prints a level/trust a real profile lac
 # ── Social, crews and groups — notes: docs/guards/social-and-crews.md ──
 npm run check:mutual-friends # a mutual friend is real, named as they asked, and counted as the list that renders (in build)
 npm run check:crew  # guards the crew "Ready" calculation (in build)
+npm run check:target-ask # "Did you climb it?" asks only about a target day the ACCOUNT holds, that has passed, with nothing logged since (lib/targetAsk.js); App goes through it, behind its three reads (in build)
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)
@@ -176,7 +177,7 @@ npm run check:declination # the base-of-the-climb arrow turns a MAGNETIC phone c
 npm run check:summit-briefing # a peak page states only what its routes AGREE on — and does not withhold what they do
 npm run check:token-boxes  # no element shaped like a chip holds a paragraph
 npm run check:pitch-split # every pitch_detail entry is a row of ROUTE BREAKDOWN, in order (in build)
-npm run check:climber-hazards # a hazard climbers reported is announced by ONE rule on Overview, Safety and Conditions, and climber votes NEVER hide it (in build)
+npm run check:climber-hazards # every hazard climbers reported RECENTLY is announced on Overview and Safety by ONE rule; neither votes nor the route's own text hide one (in build)
 npm run check:approach-overlay # the PICKED way in drives the page, nothing from another leaks, edits hit the stored row (in build)
 npm run audit:approach-hazards # does every way in you can pick show its OWN hazard list? (MISSING / IDENTICAL, read-only)
 npm run audit:next-door    # are the climbs NEXT DOOR right? every wall's left/right vs Mountain Project's own order: ties, order, a position from another wall, a climb stored twice, a climb MP places that we leave unplaced (--refresh re-reads the DB)
@@ -273,6 +274,7 @@ npm run check:contrib-summary # ...and its CURRENT-VALUE line never prints [obje
 npm run check:correction-readers # no enrichment column out-votes an agreed correction (in build)
 npm run check:suggestion-discs # suggestions cover EVERY discipline you climb (in build)
 npm run check:log  # BOTH climb_logs hydrations keep every column worth showing (in build)
+npm run check:log-import # IMPORT CLIMBS reads a Mountain Project / theCrag / 8a CSV as meant: quoted cells, the date order, tick words our log form uses, and two climbs of one name are a CHOICE, never a guess (in build)
 npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320px
 npm run check:route-tags # real list prose still reaches a list key, and each key renders (in build)
 npm run check:list-summit-audit # a peak list ticks only from a route that reaches the SUMMIT; every list peak was audited (in build)
@@ -314,6 +316,7 @@ npm run check:migrations # two migrations must never share a number (in build)
 npm run check:migration-replay # does supabase/migrations rebuild an EMPTY database, as a Supabase preview does? (--compare-live: into the LIVE schema)
 npm run check:profile-privacy # PGlite replay, then profiles read as anon/authenticated: hidden name/photos and private columns refused, every app select list still allowed; and signed out, climb_logs.partners is refused while every other climb_logs column is granted, and every invoker function a guest can call that reads climb_logs still runs (CI on a PR touching a migration or lib/db.js; 0434/0501/0540)
 npm run check:trip-reports # PGlite replay, then RELIABILITY (0519) driven as each climber: one report counts, hidden until the climber files or 7 days pass, "I was there" takes it out, called off marks nobody, leaving stays reportable (hand-run)
+npm run check:vouch-rules # PGlite replay, then VOUCHES (0640) driven as each climber: a vouch rests on a shared climb (your log naming them, or a crew trip you were both on), says at least one thing, can be hidden by its receiver, is silenced by a block or a ban, is read signed-in only, and the counts count only what shows (hand-run)
 npm run check:crew-trip-day # PGlite replay, then crews driven through ticks, orders, picks and locks: the STORED day (what trip reports read) is the day the card says is Locked in, after every write (hand-run, 0560)
 npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys (in build)
 npm run check:hook-signature # does the screen-content hook signature (0429) agree between pgcrypto in the trigger and the edge function, and refuse stale/forged calls? (in build)
@@ -375,7 +378,7 @@ Everything else — crews, messages, connections, vouches, logs, trip reports, a
     prose naming the absent id would fail on its own explanation.
 - `discover` — **the Crews tab's FIND view** since 2026-12-02 (owner: the crew, a plan, is the unit; a partner is how you fill one). Partners left the bar: NAV marks `discover` `bar:false, view:"crew"` (label "Find"), the bar's Crews button stays lit on it (`_navOn`), and a `CrewsViewSwitch` (*Mine · Find*) heads both screens. Tapping Crews opens Mine once you have a crew and Find while you have none, and a failed crews read opens Mine, never Find (`_crewsTarget`). Inside is ONE search (2026-12-02, PR 2): the place picked under *Search by* lists **open crews** first (`lib/CrewFinder.jsx` in its embedded mode, `embed`), then **climbers** (`lib/PartnerSearch.jsx`, which hosts it), then *Start a crew here*. `partnersMode` survives only as a hand-off: `"crews"` scrolls the open crews into view once and is reset to `"partners"`. The guide directory (*Hire a guide*, guide applications and the guide dashboard) was removed on 2026-11-14 (owner: "I don't want that anymore").
 - `crew` — the Crews tab's MINE view: your crews and direct/crew messaging (`crewView`); a line under the switch says how many requests wait on you and opens Requests. Friends and Requests are `crewView`s opened from the Menu's tiles; the tab's own view is crews only.
-- `groups` — the Groups screen, Facebook-style: For you · Your groups · Your activity · Discover · Events (`groupsTab`). **Not on the bottom bar**: NAV marks it `bar:false`, and it opens from the Menu's Groups tile. A group opens as the `openGroupId` overlay over it.
+- `groups` — the Groups screen: Your groups · Events · Discover (`groupsTab`; three since the 2026-12-02 redesign, Your posts and Saved posts open from Your groups). **Not on the bottom bar**: NAV marks it `bar:false`, and it opens from the Menu's Groups tile. A group opens as the `openGroupId` overlay over it.
 - `logbook` — your objectives, completed climbs, trip reports.
 - `me` — profile, verification, trust score. The bottom bar's **right-most tab** (back since 2026-10-24; it left the bar in #2074), and the **Menu** (the three-line button at the top right, `menuOpen`) still leads here too, from its "You" card. The Menu also holds what used to be the footer strip (How ClimbMatch works, Feedback, Rate app, Settings, Privacy, About us), shortcut tiles and sign in/out. Browser walks reach Profile and Menu rows through `scripts/lib/menu-screens.mjs`.
 

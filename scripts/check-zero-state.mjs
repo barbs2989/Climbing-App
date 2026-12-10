@@ -314,10 +314,15 @@ for (const t of TABS) {
 // Each must show the brand-new account's own empty line for that tab -- or, for Vouches, the honest
 // "Couldn’t load your vouches" when that read fails, as it does in CI -- or the switch did not land.
 // Skills reads the PROFILE row, and this walk forces a uid no session backs, so that read always fails
-// here: the honest line is "Couldn’t load this just now" (2026-12-09), never "None listed yet".
+// here: the honest line is "Couldn’t load this just now" (2026-12-09), never "None listed yet" (the walk waits
+// out "Loading…" first). So this walk CANNOT catch a change to the brand-new account's
+// own Skills copy; check:signed-in's real account, whose read succeeds, is where that belongs.
 for (const [mt, mark] of [["skills", /None listed yet|Couldn’t load this just now/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet/]]) {
   const key = "tab:me:" + mt;
-  const lines = await load(`?zt=me&mt=${mt}`, 2600, true);
+  let lines = await load(`?zt=me&mt=${mt}`, 2600, true);
+  // The profile read takes a few seconds to answer (or give up): wait it out rather than accept "Loading…",
+  // which would pass a profile stuck loading for the session -- the bug #4350/#4360 fixed.
+  for (let w = 0; w < 30 && lines.some((l) => /^Loading…$/.test(String(l).trim())); w++) { await new Promise((r) => setTimeout(r, 1000)); lines = await visibleText(); }
   dump[key] = lines;
   const n = lines.join("\n").length;
   log(`  ${key}`.padEnd(24) + String(n).padStart(6) + " chars");

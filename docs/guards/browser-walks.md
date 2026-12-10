@@ -312,11 +312,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `groups`, `bar:false` like Profile, opened by the Menu's "Groups" tile.** So it is in every
     guard's tab list (`check:screen-lists` demanded all twelve), and `MENU_SCREENS` maps it —
     `openFromMenu` now matches a tile by its first line of text when the control has no
-    `aria-label`, which the tiles do not. Its five tabs (For you · Your groups · Your activity ·
-    Discover · Events) are captured by the `groups-tabs-switch` flow, each with a 300 floor and a
-    heading landmark only its own body renders (`ALL YOUR GROUPS`, `EVENTS YOU’RE GOING TO`,
-    `GROUPS TO JOIN`, `UPCOMING IN YOUR GROUPS`); For you is the main walk's `Groups` capture and
-    the round-trip target. The 300 floor is **weak on its own** — the header and tab strip are ~250
+    `aria-label`, which the tiles do not. Its views (Your groups · Events · Discover since the 2026-12-02
+    redesign; For you and Your activity were folded in) are captured by the `groups-tabs-switch` flow,
+    each with a floor and a heading landmark only its own body renders (`GROUPS TO JOIN`,
+    `UPCOMING IN YOUR GROUPS`); Your groups is the main walk's `Groups` capture and the round-trip
+    target. The 300 floor is **weak on its own** — the header and tab strip are ~250
     — which is why the landmarks carry the proof. **Those headings carry their count on the same
     line** ("ALL YOUR GROUPS · 0"), and the landmark test was an exact whole-line match, so all
     five failed in CI on the first push, which I had not walked locally. `capture()` now also
@@ -424,6 +424,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     groups stopped coming back, the complete screen for an account in one group measured 346
     characters and failed as "blank or broken" (run 47034511289). A floor set by somebody
     else's rows passes or fails with them; the heading is what proves this account's list drew.
+    The Groups redesign (#4206) renamed it "All your groups · N" and nobody updated this test, so
+    every signed-in walk on main failed with the screen drawn correctly (found 2026-12-10). The
+    test now accepts `ALL YOUR GROUPS · N` as well as the old spelling. A PR that renames a heading
+    a walk tests should grep `scripts/` for the old wording.
   - **A fixture crew proposes days counted from TODAY** (`fixtureCrewDays()` in
     `scripts/lib/ui-fixture.mjs`, 2026-11-24). Every fixture crew carried a fixed day from
     September or October 2026. Since #3816 a crew whose last proposed day is more than 14 days

@@ -1,11 +1,88 @@
 # Groups
 
-`tab==="groups"` in `ClimbMatch.jsx`, opened from the Menu's Groups tile (NAV marks it `bar:false`). Five
-views under `groupsTab`: For you · Your groups · Your activity · Discover · Events. A group opens as the
-`openGroupId` overlay over it, with four tabs: About · Discussion · Events · Members. There is **no Media tab**
+`tab==="groups"` in `ClimbMatch.jsx`, opened from the Menu's Groups tile (NAV marks it `bar:false`). Its job (owner,
+2026-12-02 redesign): **a standing local climbing community that meets up** — events are the heart of it, the Discussion
+supports them, and *Form a crew* turns a group into a trip. Three views under `groupsTab`: **Your groups** (where a
+visit lands) · **Events** · **Discover**; *Your posts* and *Saved posts* (`"posts"` / `"saved"`) open from the foot of
+Your groups. A group opens as the `openGroupId` overlay over it, with four tabs: Events · Discussion · Members · About
+for a member, About · Discussion · Events · Members for anyone else. There is **no Media tab**
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **The day-before reminder says what the forecast holds** (owner 2026-12-09, Groups redesign follow-up). The soonest event you're
+  going to today or tomorrow that has a catalog place adds that day's forecast word to its *You're going* bell row (*· Rain
+  likely*), from the same read the event sheet shows (`useEventDayForecast`; `_remWxEv` in App). One event per day carries it
+  (a hook cannot loop); a failed or empty read adds nothing. Reporting a public event from outside its group was left out on
+  purpose: an outsider sees only its title in a list, and titles are screened on save (0265's `group_events_screen_floor` and
+  `group_events_screen_after`, both live), which hold or remove a flagged event and so take it off that list; the group itself
+  can still be reported.
+- **Leaving a group gives up its event RSVPs** (owner 2026-12-09; migration 0651). When an active membership ends -- the
+  climber leaves, is removed or is banned (`ban_group_member` deletes the row) -- `group_member_left_drop_rsvps` deletes
+  their RSVPs, going or waitlisted, to the group's events still ahead, unless they were invited to that event; a freed
+  going seat goes to the first on the waitlist through 0621's trigger. RSVPs to past events stay as the record of who went.
+- **A full event takes a waitlist** (owner 2026-12-02, Groups redesign part 3; migration 0621). An RSVP to a capped
+  event that is full is no longer refused: the database files it as `group_event_rsvps.status = 'waitlist'` (it decides,
+  never the app; `guard_group_event_capacity` counts *going* under the event's row lock), and the sheet's button reads
+  *Join the waitlist*, then *#N on the waitlist · Leave*; the count line adds *· N on the waitlist*, and the toast says
+  which one you got (`rsvpGroupEvent` returns the status). When someone going withdraws, or the host raises or removes
+  the cap, `group_event_fill_from_waitlist` moves the earliest waiting in (by when they asked) and stamps
+  `promoted_at`; the bell then says *A spot opened — you're going to …* for a fortnight while the event is ahead
+  (`_eventWaitNotifs`). Lowering a cap moves nobody out. *Form a crew from who's going* and every going count read
+  going only. Who is going, and who waits, stay readable only by members and invitees.
+- **Every event has its own thread** (0621). The sheet's *About this event* is ordinary comments on target
+  `ge_<event id>` (as a post's are `gp_<post id>`), so it has the comments' replies, reactions, moderation and reports;
+  `comment_target_readable` lets whoever can read the event (members and invitees) read and post. From the day before
+  an event you're going to, each new message in its thread from someone else is a bell row (`geCommentTargets` reads
+  those threads); the group's *off* level silences it.
+- **An event can be at a place the app knows** (owner 2026-12-02, Groups redesign part 2; migration 0570). The event form
+  asks **Where** (`GroupPlaceSearch`: any crag, peak or area in the catalog, stored as `group_events.area_id`) above
+  **Meeting spot**, the free-text `location` it always had; leaving Where empty is for a gym night or a slideshow. With a
+  place, the event sheet shows *At <place> ›* (`GroupEventPlace`; it opens the place's page) and, once the date is
+  within six days, the forecast for that day there (`useEventDayForecast` in `lib/eventForecast.js`): *Snow likely*,
+  *Rain likely*, *Showers possible* or *Looks dry*, with the highest chance of rain over that date's daylight hours in the
+  place's own time zone, read from the crag forecast the route page uses. A failed read says it could not load; it is
+  never read as dry. No temperature is shown. Editing an event, or a series' later events, keeps or changes its place.
+- **A public group's events can be found by anyone signed in** (0570, 0591; owner 2026-12-02, Meetup's rule), through
+  ONE read: `upcoming_group_events_in_area(aid)`, a security definer that answers a signed-in caller only and returns the
+  title, date, time, place and group name, never the host, the meeting spot or the description, and leaves out a group
+  that banned the caller. The `group_events` table stays members-and-invitees (0230): 0570 had opened whole rows of
+  public groups' events, which handed outsiders the host's id although 0318 keeps every roster for members, and let a
+  climber with a pending join request load events they could not RSVP to; 0591 closed it. **Who is going is never
+  shown** to an outsider, and RSVPing still needs a member. The read lists the events still ahead at an area or anywhere
+  under it, public groups only, soonest first; `GroupEventsHere` draws them
+  as *Upcoming group events here* on a crag or area page's partners card (`PartnersHereCard`) and in Partners › Find
+  when you search by a place (`PartnerSearch`), and draws nothing when there are none. A tap (`openGroupEvent` in App)
+  opens the event for a member, and the group's page with *Join … to RSVP and see who's going* for anyone else.
+- **Form a crew from who's going** (owner 2026-12-02): on the event sheet, for someone going, before the day is over, once
+  anyone else is going. `GroupCrewPicker` (its `event` mode) lists only who is going, all ticked (you and anyone you
+  blocked left out, 11 at most); with a place it offers *Start a crew at <place> · <day>*, which opens the Start a crew
+  sheet with the place, the day, the people and the group's privacy filled in. A place-less event goes through *Crag
+  session at an area…* with the day filled in. Members › *Form a crew from this group* stays for a trip not tied to an event.
+- **Three views, not five** (owner 2026-12-02, Groups redesign). *For you* repeated *Your groups*, and *Your activity*'s
+  three lists each belonged somewhere else. **Your groups** now leads with *Your next event* (the soonest upcoming event
+  you said you're going to, with *All events ›*), then pending requests and group invites, *All your groups* (a row each,
+  with unread and next-meet lines; a search box once you are in more than five), *Recent posts from your groups*,
+  *Recommended for you* only while you are in fewer than three groups, and two rows at the foot: *Your posts · N* and
+  *Saved posts · N*, each its own view with *‹ Your groups*. **Events** has an *All · Going* switch; Going is what
+  *Events you're going to* used to list. The toast after saving a post says where it is: *Groups › Your groups › Saved posts*.
+- **Where a group opens** (owner 2026-12-02; it was About for everyone from 2026-11-13). Someone not in the group opens on
+  **About**. A member opens on **Events** when the group has an upcoming event (`nextMeetup`), and on **Discussion** when
+  it has none, so they never land on an empty list; their tab order is Events · Discussion · Members · About. A link to a
+  post or an event sets its own tab first (`groupPageTab`).
+- **Discover opens on groups near you** (owner 2026-12-02). With a zip on file (`useMyZip`), and no search, state or picked
+  place, Discover lists the groups within 100 mi of it, nearest first (`groupNearYou`, `groupNearEff` in App), titled
+  *Climbing groups near you*, under a *Groups near you · within N mi* card; when fewer than 5 are that close it reaches
+  250 mi and says so. *Every place* turns it off for the visit and *Show groups near you ›* brings it back. The zip is only
+  where the search starts: each group's distance is measured from its own public point, as `partners_near` keeps it, so
+  nobody learns your zip. Signed in with no zip: *Add your zip to see groups near you ›* opens Edit profile at the zip. A
+  guest keeps Recommended. Within the radius the order is plain nearest-first (`discover_groups`' existing near sort).
+- **Group events in the bell** (owner 2026-12-02; `_eventReminders` in `ClimbMatch.jsx`). Tell once, then remind only who
+  said yes: one **New event** row when someone else posts an event in a group you're in, while it is ahead and for 14 days
+  after it was posted (`group_events.created_at`), ONE row for a whole series at its first date to come ("and N more
+  dates"); **You're going** only for an event you RSVP'd to, the day before and the day of; and, for a series' host, *The
+  last event in your series is in N days* from ten days out, so it can be extended. The rolling ten-day *Upcoming* rows
+  for every event in every group are gone. A group's *Event notifications* switch (About; it was *Event reminders*) set to
+  Off silences all three. In the app only: group events are not in the push plan's first events.
 - **The Discussion draws 10 posts at a time** (`GROUP_POSTS_PAGE` in `GroupDiscussionTab`; owner note 2026-11-26,
   "the screen freezes when I click on groups that I have joined"). Pinned posts always show; under the rest,
   *Show more posts (N more)* adds the next 10. Before, every post was drawn at once: at 150 posts the tab built ~5,000
@@ -54,7 +131,7 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
 - **Discover — sorts.** *Recommended* (or *Nearest* with a place picked), *Most active* (the most recent post that
   is still up, newest first) and *Most members*. All three are ordered in the database, over every group the filters
   match, not over the page on screen. A non-member is shown the order only, never a post or when it was made.
-- **A group opens on About** (owner 2026-11-13), for members too; closing the group forgets the tab it was left on.
+- Closing a group forgets the tab it was left on.
 - **Its own avatar and cover photo** (owner 2026-11-18, 0454). The group form's *Photos* section (`GroupPhotoFields`)
   takes an avatar and a cover. Picking a file uploads it at once (`uploadGroupPhoto`: the camera's location stripped,
   scaled to screen size, the uploader's `{uid}/` prefix in `topo-photos`) and the group row takes the address when the
@@ -124,7 +201,7 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
   own coordinate, else its descendants' average, else its nearest ancestor's), so a client cannot place a group
   somewhere its area is not. The About tab reads *Climbs around <area>*. A group without one is never claimed to be
   near anywhere; it is still found by state and by search.
-- **Recommended** order on Discover and For you: groups sharing a discipline with you first, then home state, then
+- **Recommended** order on Discover and Your groups: groups sharing a discipline with you first, then home state, then
   where you climb.
 - Private groups are listed only to their members; an invitee finds one under Requests.
 - **Form a crew from a group** (owner 2026-11-14): any active member sees *Form a crew from this group* at the top of the
@@ -134,16 +211,16 @@ views under `groupsTab`: For you · Your groups · Your activity · Discover · 
   accept or decline. The group is only where the names came from: the crew has no `group_id` and does not name it. The
   crew starts **private** (0426) when the group is private, so its roster stays as closed as the group's; the climber can
   switch it to *Listed* before starting.
-- **Recent posts from your groups shows three** (owner 2026-11-18): *For you* lists the first three of its (up to 15) posts, and a full-width *Show N more posts* dropdown (`recentOpen`, `aria-expanded`, a `Chevron`) opens the rest in place; *Show fewer posts* folds them back. Three or fewer posts draw no button.
-- **Long text opens in place** (2026-10-28): a post in *For you* (`groupPostPreview`) stops at five lines with *See more*, and a Discover card's blurb (`groupDiscoverCard`) at three. Both use the `groupPostMore` key the group's own post view uses, so a post opened in the feed is open in the group too.
+- **Recent posts from your groups shows three** (owner 2026-11-18): *Your groups* lists the first three of its (up to 15) posts, and a full-width *Show N more posts* dropdown (`recentOpen`, `aria-expanded`, a `Chevron`) opens the rest in place; *Show fewer posts* folds them back. Three or fewer posts draw no button.
+- **Long text opens in place** (2026-10-28): a post in *Your groups* (`groupPostPreview`) stops at five lines with *See more*, and a Discover card's blurb (`groupDiscoverCard`) at three. Both use the `groupPostMore` key the group's own post view uses, so a post opened in the feed is open in the group too.
 
 ## 2. How it works
 **Two reads, since 0487.** `useMyGroups` reads the groups you have a row in (member, asked to join, or invited),
-with their rosters, and copies them into `createdGroups`: Your groups, For you, Events and Requests are built from
+with their rosters, and copies them into `createdGroups`: Your groups, Events and Requests are built from
 that. The groups you are NOT in are never read whole. `useDiscoverGroups` asks `discover_groups()` for one page of
-20 (the text query, the state held in `groupPlace` as `"st:<region>"`, the point and radius from `groupNearPt`, the
+20 (the text query, the state held in `groupPlace` as `"st:<region>"`, the point and radius from `groupNearEff` (a picked place's, else your zip's under Near you), the
 sort, and what *Recommended* ranks by: your disciplines, home region and climbing regions) and returns the loaded
-pages with the total; `useDiscoverGroupFacets` reads the chip counts; For you's *Recommended for you* is the same
+pages with the total; `useDiscoverGroupFacets` reads the chip counts; Your groups' *Recommended for you* is the same
 function with a limit of 3. App hands the tab one object, `groupDiscover`, and a failed read is
 `groupDiscoverUnavailable`, which the list says in place of its empty state. A group you are not in that is open on
 its own page or in the join sheet is read by id (`useGroupById`), so a filter change or your own join cannot pull it
@@ -193,7 +270,7 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 | `src/components/GroupEventForm.tsx` | `GroupEventForm`, the create-an-event sheet, and the editor for one |
 | `lib/eventSeries.js` | `SERIES_COUNTS`, `seriesDates`, `seriesExtension`, `seriesLater`: the dates of a repeating series |
 | `lib/groupRules.js` | `groupVisOf`, `groupCanHostEvent`, `groupJoinPath`, `groupJoinLabel`, `GROUP_TOPICS`, `groupWhere` (moved out of `ClimbMatch.jsx`, PR62) |
-| `src/components/GroupsTab.tsx` | `GroupsTab`, the Groups screen body (For you / Your groups / Your activity / Discover / Events), lifted from App in PR61; App passes it the helpers above |
+| `src/components/GroupsTab.tsx` | `GroupsTab`, the Groups screen body (Your groups, with Your posts / Saved posts; Events; Discover), lifted from App in PR61; App passes it the helpers above |
 | `lib/db.js` | `useMyGroups`, `useDiscoverGroups`, `useDiscoverGroupFacets`, `useGroupById`, `refreshGroupDiscovery`, `createGroupRow`, `updateGroupSettings`, `uploadGroupPhoto`, `setGroupVisibility`, `createGroupEvents`, `updateGroupEvents`, `deleteGroupEvents`, `regionOfPlace`, `regionAbbr`, `groupRegionOf`, `splitTypedPlace`, `PLACE_REGION_LIST`, `knownRegion`, `useMyPartnerAreas`, `useStates`, `useGroupFeed`, `useAreaPoint` |
 | `lib/search.js` | `searchMatches` |
 | `lib/live.js` | `useLiveQuery` — the Realtime subscription behind the live feed |

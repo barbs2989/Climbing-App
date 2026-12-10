@@ -340,13 +340,15 @@ try {
     // groups yet") measured 346 characters and failed as "blank or broken" (run 47034511289).
     // The floor now sits under that, and the screen must say YOUR GROUPS, which is what proves
     // the account's own group list rendered.
+    // Since the 2026-12-02 redesign (#4206) the list is headed "All your groups · N", drawn as ALL YOUR
+    // GROUPS · N; the old YOUR GROUPS · N spelling is still accepted.
     // HOME takes the same 300 floor, as in check:ui: on 2026-12-03 it measured 386 with every section drawn
     // (greeting, Notifications · 10 new, FIND, JUMP BACK IN, the list prompt, PINNED STATES) once the fixture
     // crew's day had passed and COMING UP fell away (run 47039292239). Short is not blank; 300 catches a blank one.
     const text = await capture(tab, tab === "Groups" || tab === "Home" ? { min: 300 } : {});
     if (tab === "Groups") {
       asserted++;
-      if (!/^YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the YOUR GROUPS · N heading is absent for an account that owns a group");
+      if (!/^(?:ALL )?YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the ALL YOUR GROUPS · N heading is absent for an account that owns a group");
     }
   }
 
@@ -477,7 +479,7 @@ try {
   log("a group the signed-in account owns:");
   await reset();
   // Groups is a screen of its own, opened from the Menu's "Groups" tile (it used to be a Crew
-  // sub-tab whose label carried a count, "Groups1"). It opens on For you, which leads with a tile
+  // sub-tab whose label carried a count, "Groups1"). It opens on Your groups, which lists a row
   // per group you are in -- so this run's group is one tap away by name.
   const toGroups = await tapMenuItem(page, "Groups");
   asserted++;
@@ -506,8 +508,8 @@ try {
 
        Waiting here cannot mask a real defect: the assertions below are unchanged, so a control
        that genuinely never renders still fails, with the same message, just later. */
-    // The group page is TABS (About · Discussion · Events · Members) and a member lands on
-    // the Discussion, so the roster is one tap away: on Members, which renders it for a member and
+    // The group page is TABS (Events · Discussion · Members · About for a member, who lands on
+    // Events or the Discussion since 2026-12-02), so the roster is one tap away: on Members, which renders it for a member and
     // only a count for anyone else. The tap is scoped to THIS group's dialog and matches the tab's
     // whole label -- a page-wide "contains" would also match "2 members" in the header.
     asserted++;

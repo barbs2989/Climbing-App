@@ -185,6 +185,12 @@ export function decide(it, v, extra = {}) {
 
   // a field edit (route or area)
   if (it.removes_something) return owner("This edit removes something from the page; only you approve a removal.");
+  // 0641: an edit sent against a LOCKED detail. Only the owner approves one (the database refuses this account's
+  // approval), so the AI acts in one case alone: two sources support the page exactly as it is.
+  if (it.challenges_lock) {
+    if (v.verdict === "disagree" && (!aiVal || sameValue(aiVal, it.current_value))) return { action: "turn_down", note: "Two sources support the locked value; turned down (no strike).", reason: "Thanks for the correction. We checked it, and what the page already says holds up. " + why };
+    return owner(v.verdict === "agree" ? "This corrects a locked detail, and two sources agree with the climber; only you approve one." : "This corrects a locked detail, and the sources give a different value again; only you approve one.");
+  }
   if (v.verdict === "agree") {
     if (aiVal && !sameValue(aiVal, it.suggested_value)) {
       if (!shapeFits(aiVal, it.suggested_value, it.current_value)) return owner("The AI's value does not fit this field's format.");
