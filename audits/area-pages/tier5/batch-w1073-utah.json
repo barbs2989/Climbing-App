@@ -1,0 +1,24 @@
+{
+ "ut_army_of_darkness_boulder": {
+  "_expect": {
+   "name": "Army of Darkness Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Army of Darkness Boulder is a bouldering spot near Moab. It has nine problems graded from V1 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106960661/army-of-darkness-boulder",
+    "https://www.mountainproject.com/area/105716862/big-bend-bouldering-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_pawn_the": "page mixes aid with trad routes (four aid), and sits under the Little Cottonwood Canyon leased-land access box",
+  "ut_titan_the": "Fisher Towers crag whose list mixes aid with free routes",
+  "ut_snakepit_the": "page lists several A0 starts, so aid grades mix with free routes; description lists ten lines against nine stored",
+  "ut_alcove": "own page list has two 'Unknown' placeholder entries (ten listed vs nine stored)",
+  "ut_wardle_fields": "artificial wall in a city park",
+  "ut_dark_tower_the": "own page list includes an 'Unknown' placeholder entry",
+  "ut_euro_roof_boulder": "stored top bucket V16 is doubtful and page count differs (8 vs 9); grade recheck"
+ }
+}

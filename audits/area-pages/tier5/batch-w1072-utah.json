@@ -1,0 +1,32 @@
+{
+ "ut_mom_boulder": {
+  "_expect": {"name": "Mom boulder", "region": "Utah"},
+  "blurb": "Mom boulder is a bouldering spot near Alta. It has nine problems graded from V1 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106908812/mom-boulder", "https://www.mountainproject.com/area/105855130/party-pit-area"]}
+ },
+ "ut_king_s_hand": {
+  "_expect": {"name": "King's Hand", "region": "Utah"},
+  "blurb": "King's Hand is a crag near Moab. It has nine roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105938658/kings-hand", "https://www.mountainproject.com/area/105716901/wall-street-north"]}
+ },
+ "ut_meat_wall_the": {
+  "_expect": {"name": "Meat Wall, The", "region": "Utah"},
+  "blurb": "The Meat Wall is a crag near Provo. It has nine roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105866945/the-meat-wall", "https://www.mountainproject.com/area/105739292/rock-canyon"]}
+ },
+ "ut_pocket_boulder": {
+  "_expect": {"name": "Pocket Boulder", "region": "Utah"},
+  "blurb": "Pocket Boulder is a bouldering spot near Provo. It has nine problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108311059/pocket-boulder", "https://www.mountainproject.com/area/118763989/bouldering"]}
+ },
+ "ut_rest_area": {
+  "_expect": {"name": "Rest Area", "region": "Utah"},
+  "blurb": "Rest Area is a crag near Provo. It has nine roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105963663/rest-area", "https://www.mountainproject.com/area/105739292/rock-canyon"]}
+ },
+ "_skipped": {
+  "ut_melting_mud_west": "parent East Hellgate page carries a parking restriction (no parking on the dirt road on weekdays), a don't-block-the-road style note",
+  "ut_device_ignitor_boulder": "list holds a placeholder problem (V-easy); page also carries a Sensitive Area access box",
+  "ut_north_summit": "list mixes ice/mixed (WI3 M5), Easy 5th and roped routes (Mount Olympus)"
+}
+}
