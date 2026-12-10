@@ -1,7 +1,7 @@
 import { noteBox } from "../../lib/accents.js";
 import { catOf, C, enrichRoute, CRAG_CATS } from "../../ClimbMatchCore.jsx";
 import { routeTerrain, saysNotApplicable } from "../../lib/terrain";
-import { routeKw, hintStates } from "../../lib/routeKw.js";
+import { routeKw, hintStates, HAZ_KW, _hits } from "../../lib/routeKw.js";
 import { flaggedFrom, recentReporterCount, withoutRoadTags } from "../../lib/climberHazards.js";
 import { knownHazards } from "../../lib/hazards";
 import { avyCenterFor } from "../../lib/avyCenter.js";
@@ -59,7 +59,7 @@ const avyRelevant=["ice","mixed","alpine","mountaineering","scrambling"].include
      the ⚠ lines — printed a hazards line AND the longer watchOut line that restates it, on 250
      routes. knownHazards merges once and splits the survivors by field. */
   const _known=knownHazards(route.hazards,_objHaz,route.watchOut);const _allHaz=_known.hazards;
-  const _watchOut=_known.watchOut;const envHaz=envRelevant?_allHaz.filter(h=>ENV_HAZ_RE.test(h)):[];const physHaz=envRelevant?_allHaz.filter(h=>!ENV_HAZ_RE.test(h)):_allHaz;const avyCenter=avyCenterFor(mountain);
+  const _watchOut=_known.watchOut;/* A line goes to the green WILDLIFE card only when it names NO physical hazard: "Rockfall kicked down by mountain goats" left KNOWN HAZARDS for the green card, and with every line gone KNOWN HAZARDS said nobody had recorded rockfall (audit of #4344). Bees/wasps and raptor closures are wildlife themselves. *//* the OBJECTIVE hazards only: a loose word like "exposed" in "goats on the exposed ridge" kept a wildlife line out of the wildlife card (review of #4378) */const _OBJECTIVE=["Rockfall","Loose rock","Avalanche","Cornice","Crevasse","Serac / icefall","Deep / unstable snow","Verglas / thin ice","Lightning / storms","Weak snow bridges","Moat / bergschrund"];const _physical=(line: string)=>{const t=line.toLowerCase();return _OBJECTIVE.some(lab=>((HAZ_KW as Record<string,string[]>)[lab]||[]).some((k: string)=>_hits(t,k).pos>0));};const _wildlifeOnly=(line: string)=>ENV_HAZ_RE.test(line)&&!_physical(line);const envHaz=envRelevant?_allHaz.filter(_wildlifeOnly):[];const physHaz=envRelevant?_allHaz.filter(h=>!_wildlifeOnly(h)):_allHaz;const avyCenter=avyCenterFor(mountain);
   return <div>
     <CragSafetyNotes route={route} onOpenHazards={onOpenHazards}/>
     {/* watchOut is rendered inside this box but was not part of its condition, so a route
