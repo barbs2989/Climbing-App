@@ -1,0 +1,24 @@
+{
+ "or_lolly_wall": {
+  "_expect": {"name": "Lolly Wall", "region": "Oregon"},
+  "blurb": "Lolly Wall is a basalt crag near Terrebonne. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200685286/lolly-wall", "https://www.mountainproject.com/area/125643021/metal-metal-land"]}
+ },
+ "or_bear_ridge": {
+  "_expect": {"name": "Bear Ridge", "region": "Oregon"},
+  "blurb": "Bear Ridge is a sandstone crag near Roseburg. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119690713/bear-ridge", "https://www.mountainproject.com/area/109532066/southwest-oregon"]}
+ },
+ "or_g_quarantine_wall": {
+  "_expect": {"name": "Quarantine Wall", "region": "Oregon"},
+  "blurb": "Quarantine Wall is a crag near Lowell. It has six roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120664177/quarantine-wall", "https://www.mountainproject.com/area/119993066/eagles-rest"]}
+ },
+ "_skipped": {
+  "or_illumination_rock": "page mixes ice, mixed and alpine routes with roped rock",
+  "or_cougar_rock_boulders": "page Access Issue: private property; also lists a V-easy placeholder problem",
+  "or_kissing_rock": "page comments say a sign forbids climbing and legality is a grey area; shore rock",
+  "or_orphan_rock": "page Access Issue: permit required; also mixes aid with free routes",
+  "or_twin_cracks": "parent Willow Creek page says first half mile of approach is private land both sides; page mixes trad/sport/top-rope"
+ }
+}

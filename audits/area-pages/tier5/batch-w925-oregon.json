@@ -1,0 +1,21 @@
+{
+ "or_cedar_grove": {
+  "_expect": {"name": "Cedar Grove", "region": "Oregon"},
+  "blurb": "Cedar Grove is a bouldering spot near Troutdale. It has seven problems graded from VB to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201358219/cedar-grove", "https://www.mountainproject.com/area/201357741/phone-home-boulders"]}
+ },
+ "or_vader_s_helmet_boulder_2": {
+  "_expect": {"name": "Vader's Helmet Boulder", "region": "Oregon"},
+  "blurb": "Vader's Helmet Boulder is a bouldering spot near Bend. Its problems are graded from V1 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117795688/vaders-helmet-boulder", "https://www.mountainproject.com/area/113843678/c-widgi-right"]}
+ },
+ "_skipped": {
+  "or_t_kiss_of_the_lepers_buttress": "page carries seasonal raptor nesting closure naming Kiss of the Lepers; also mixes aid (A0) and multi-pitch",
+  "or_a_animal_magnetism": "Mountain Project's Animal Magnetism area is in Squamish; no Oregon page found; stored coordinates are in Carver (private land, membership required)",
+  "or_a_reggae_recipe": "parent Carver is private property with paid club membership required",
+  "or_mt_thielsen": "list mixes 4th class, ice (WI) and 5.x alpine routes",
+  "or_c_red_ant": "parent Carver is private property with paid club membership required",
+  "or_uu_easy_s_playhouse": "Smith Rock seasonal raptor closure note naming the area; page lists only a few routes against input"
+ },
+ "_conflicts": {}
+}

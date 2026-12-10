@@ -1,0 +1,25 @@
+{
+ "or_bridge_cliff": {
+  "_expect": {"name": "Bridge Cliff", "region": "Oregon"},
+  "blurb": "Bridge Cliff is a basalt crag near Troutdale. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120107981/bridge-cliff", "https://www.mountainproject.com/area/105788998/broughton-bluff"]}
+ },
+ "or_port_orford_bouldering": {
+  "_expect": {"name": "Port Orford Bouldering", "region": "Oregon"},
+  "blurb": "Port Orford Bouldering is a bouldering spot near Port Orford. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116839628/port-orford-bouldering", "https://www.mountainproject.com/area/109532066/southwest-oregon"]}
+ },
+ "or_main_street": {
+  "_expect": {"name": "Main Street", "region": "Oregon"},
+  "blurb": "Main Street is a crag near Oakridge. It has six roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105889996/main-street", "https://www.mountainproject.com/area/105889927/hills-creek-spires"]}
+ },
+ "_skipped": {
+  "or_main_forest_climbs": "Carver parent page: private property, membership required",
+  "or_cracked_block": "Carver parent page: private property, membership required",
+  "or_warmup_hangout_zone": "identity unsure: no page by that name; the nearest page (Warmup Zone) lists nine problems with different grades vs input six",
+  "or_north_sister": "mixes class 4 scrambling and WI ice lines; wilderness peak",
+  "or_6_roof_utopia": "place unsure: Klinger Spring is ~33 km from Hood River, no incorporated town within about 20 km"
+ },
+ "_conflicts": {}
+}
