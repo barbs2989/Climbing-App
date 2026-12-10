@@ -259,6 +259,15 @@ g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by
 ok(g[O] === 1 && /^Asked to join your .* crew$/.test(g.last[O].body) && g.last[O].url === `?push=crew&id=${C2}`, "a join request pushes the organiser, and opens the crew");
 g = await pushes(`update crew_members set status = 'confirmed' where crew_id = $1 and user_id = $2`, [C2, F]);
 ok(g[O] === 0 && g[F] === 0, "accepting it pushes nothing");
+// 0635: a join request taken back and sent again buzzes the organiser once a day, not every time. (A friend request
+// cannot be re-sent at all: the database refuses asking again for 30 days.)
+const C3 = "10000000-0000-4000-8000-000000000003";
+await db.exec(`insert into crews (id, route_id, created_by) values ('${C3}', 'r_liberty', '${O}')`);
+g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by) values ($1, $2, 'pending', $2)`, [C3, E]);
+ok(g[O] === 1, "(control) a request to join pushes the organiser");
+await db.exec(`delete from crew_members where crew_id = '${C3}' and user_id = '${E}'`);
+g = await pushes(`insert into crew_members (crew_id, user_id, status, invited_by) values ($1, $2, 'pending', $2)`, [C3, E]);
+ok(g[O] === 0, "taken back and asked again, it does not push again the same day (0635)");
 
 console.log("\nA proposed day (e)");
 const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
@@ -269,6 +278,17 @@ g = await pushes(`update crews set meet_place = 'the park and ride' where id = $
 ok(g[O] === 0 && g[E] === 0, "any other change to the crew pushes nothing");
 g = await pushes(`update crews set agreed_date = $2, dates = dates || to_jsonb($3::text) where id = $1`, [CREW, day(10), day(11)]);
 ok(g[O] === 0 && g[E] === 0, "once the crew has its day, another proposal pushes nothing");
+// 0635: the push names whoever WROTE the day, not whoever date_proposers claims. The organiser writing the crew
+// directly, naming another member as proposer, must not get past a block of the organiser.
+// push_open for this case only: S, the climber named as proposer, is off the allow-list, and is the one who can say
+// whose name the push carries.
+await db.exec(`update crews set agreed_date = null where id = '${CREW}'; insert into blocked_users (blocker, blocked) values ('${E}', '${O}'); insert into app_settings (key, value) values ('push_open', 'true')`);
+await db.query("select set_config('request.jwt.claim.sub', $1, false)", [O]);
+g = await pushes(`update crews set dates = dates || to_jsonb($2::text), date_proposers = date_proposers || jsonb_build_object($2::text, $3::text) where id = $1`, [CREW, day(12), S]);
+await db.query("select set_config('request.jwt.claim.sub', '', false)");
+await db.exec(`delete from blocked_users; delete from app_settings where key = 'push_open'`);
+ok(g[E] === 0, "an organiser who names someone else as proposer cannot reach a member who blocked the organiser (0635)");
+ok(g[S] === 1 && g.last[S] && g.last[S].title === "@owen", "...and the push is named for the organiser who wrote it (" + (g.last[S] && g.last[S].title) + ", " + g[S] + " push)");
 
 console.log("\nA group invite and a join request (f)");
 const G = "20000000-0000-4000-8000-000000000001";
@@ -367,6 +387,13 @@ ok(g[E] === 0 && g[F] === 0, "a group post's thread does not reach climbers who 
 await db.exec(`update group_members set status = 'active' where group_id = '${G}' and user_id = '${F}'`);
 g = await comment(O, "gp_" + GP, "@casey you in?");
 ok(g[F] === 1 && g.last[F].body.startsWith("On Cascade Alpine Club: "), "...an active member is reached, and the body names the group");
+// 0635: an EVENT thread (0621, ge_<event id>) reaches only who can read the event: an active member or an invitee.
+const GE = "41000000-0000-4000-8000-000000000001";
+await db.exec(`insert into group_events (id, group_id, host, title, event_date) values ('${GE}', '${G}', '${O}', 'Crag day', current_date + 7)`);
+g = await comment(O, "ge_" + GE, "@avery carpool from the north lot?");
+ok(g[E] === 0, "an event thread in a group the climber is not an active member of does not reach their lock screen (0635)");
+g = await comment(O, "ge_" + GE, "@casey carpool from the north lot?");
+ok(g[F] === 1, "...an active member of the group is reached");
 g = await comment(F, R, "queued reply", Q, null, false);
 ok(g[E] === 0, "a reply is NOT pushed at insert: it waits in the queue for screening (0603)");
 g = await pushes(FLUSH, []);
@@ -387,10 +414,35 @@ ok(g[F] === 1 && g.last[F].body.startsWith("On a trip report: "), "...a friend o
 await db.query(`update climb_logs set trip_report_visibility = 'public' where id = $1`, [TRL]);
 g = await comment(F, "tr_" + TRL, "@owen public now");
 ok(g[O] === 1, "a mention on a PUBLIC trip report pushes whoever is named");
+// j (0645): the report's AUTHOR hears every comment on it that is not their own.
+ok(g[E] === 1 && g.last[E].title === "@casey commented on your trip report" && g.last[E].body.startsWith("On Liberty Ridge: ") && g.last[E].url === `?push=comment&id=${g.id}`, "a comment on YOUR trip report pushes you, names the climb, and opens that comment (0645)");
+g = await comment(E, "tr_" + TRL, "thanks both");
+ok(g[E] === 0, "...your own comment on your own report pushes nobody (0645)");
+g = await comment(O, "tr_" + TRL, "@avery what rack did you take?");
+ok(g[E] === 1 && g.last[E].title === "@owen mentioned you", "...a comment there that also names you is ONE push, the mention (0645)");
+await db.exec("set app.moderation_bypass = 'on'");
+g = await comment(O, "tr_" + TRL, "held words", null, "held");
+await db.exec("set app.moderation_bypass = 'off'");
+ok(g[E] === 0, "...a HELD comment on your report pushes nothing (0645)");
 g = await comment(F, R, "see you there @avery", null, null, false);
-await db.query("update comments set text = 'EDITED words the model has not judged', edited = true where id = $1", [g.id]);
+await db.query("update comments set text = 'EDITED: see you there @avery', edited = true where id = $1", [g.id]);
 g = await pushes(FLUSH, []);
-ok(g[E] === 1 && g.last[E].body.includes("see you there") && !g.last[E].body.includes("EDITED"), "an edit inside the wait pushes the words AS QUEUED, never the unscreened edit (0608)");
+ok(g[E] === 0, "an edit inside the wait is not pushed on the old words: it is queued again for its own wait (0624)");
+g = await pushes(FLUSH, []);
+ok(g[E] === 1 && g.last[E].body.includes("EDITED") , "...and the next flush pushes the words now on the comment (0624)");
+g = await comment(F, R, "lunch at the col @avery?", null, null, false);
+await db.query("update comments set text = 'lunch at the col?', edited = true where id = $1", [g.id]);
+let g1 = await pushes(FLUSH, []);
+g = await pushes(FLUSH, []);
+ok(g1[E] === 0 && g[E] === 0, "an edit that takes the @mention out pushes nothing, on either flush (0624)");
+g = await comment(F, R, "typo fest @avery", null, null, false);
+let total = 0;
+for (let i = 1; i <= 5; i++) {
+  await db.query("update comments set text = $2, edited = true where id = $1", [g.id, "typo fest @avery v" + i]);
+  total += (await pushes(FLUSH, []))[E];
+}
+total += (await pushes(FLUSH, []))[E];
+ok(total === 0 && (await q(`select count(*)::int n from push_comment_pending where comment_id = '${g.id}'`))[0].n === 0, "a comment edited out from under every flush is dropped after three re-queues, not put off forever (0634)");
 await db.exec("set app.moderation_bypass = 'on'");
 await db.query("update climb_logs set moderation = 'removed' where id = $1", [TRL]);
 await db.exec("set app.moderation_bypass = 'off'");
@@ -400,7 +452,14 @@ await db.exec("set app.moderation_bypass = 'on'");
 await db.query("update group_posts set moderation = 'held' where id = $1", [GP]);
 await db.exec("set app.moderation_bypass = 'off'");
 g = await comment(O, "gp_" + GP, "@casey held post?");
-ok(g[F] === 0, "a mention on a HELD group post pushes nobody (0608)");
+ok(g[F] === 0, "a mention on a HELD group post pushes no member (0608)");
+g = await comment(F, "gp_" + GP, "@owen your post is held?");
+ok(g[O] === 1, "...but its AUTHOR, who can still open it, is pushed (0624)");
+const GP2 = "40000000-0000-4000-8000-000000000002";
+await db.exec(`insert into group_posts (id, group_id, author, body) values ('${GP2}', '${G}', '${F}', 'Gear swap?')`);
+await db.exec(`delete from group_members where group_id = '${G}' and user_id = '${F}'`);
+g = await comment(O, "gp_" + GP2, "@casey still selling the rack?");
+ok(g[F] === 0, "a post's author who has LEFT the group is not pushed from it (0634)");
 
 console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);

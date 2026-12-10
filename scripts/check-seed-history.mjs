@@ -244,101 +244,21 @@ if (!demo.includes(MARK)) {
 // USE_DB is a module constant read from import.meta.env, so it is set here by STUBBING
 // ./lib/supabase rather than standing up a client -- which on node 20 would also need the
 // WebSocket constructor RealtimeClient builds at construction.
+// SUPERSEDED 2026-12-09 (migration 0640). The picker described above is gone: a vouch now rests on a climb the two
+// climbers SHARE, the sheet lists only those (a log of yours naming them, or a crew trip you were both on, from
+// vouch_climbs_with under USE_DB), and the database refuses anything else. There is no catalog search and no
+// `suggest` list, so no seed climb can be offered or written onto a real vouch by ANY path. What is left to hold is
+// that the catalog and the seed routes do not come back into that component.
 {
-  const VOUCH_ENTRY = `
-import React from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import ReactDOM from "react-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import GiveVouch from ${JSON.stringify(path.join(ROOT, "lib", "GiveVouch.jsx"))};
-import { ROUTES } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
-const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-const noop = () => {};
-export function render(friend, names) {
-  const suggest = names ? ROUTES.filter((r) => names.includes(r.name)).map((route) => ({ route, date: "", together: false })) : undefined;
-  // GiveVouch is portalled to document.body since 2026-10-21 (it draws above a climber's profile), which
-  // the server renderer refuses: flattened for THIS call only, the same scoped patch as Resume above.
-  const orig = ReactDOM.createPortal, hadDoc = "document" in globalThis;
-  ReactDOM.createPortal = (children) => children;
-  if (!hadDoc) globalThis.document = { body: {} };
-  try {
-    return renderToStaticMarkup(
-      React.createElement(QueryClientProvider, { client: qc },
-        React.createElement(GiveVouch, { friend, suggest, onClose: noop, onSave: noop })));
-  } finally { ReactDOM.createPortal = orig; if (!hadDoc) delete globalThis.document; }
-}
-`;
-  const stub = (useDb) => ({
-    name: "stub-supabase",
-    setup(b) {
-      // `./lib/supabase` from core and `./supabase` from inside lib/ — GiveVouch moved to lib/ to
-      // load lazily, so matching only the first spelling silently left the picker in seed mode.
-      b.onResolve({ filter: /(^|\/)supabase$/ }, () => ({ path: "stub", namespace: "sb" }));
-      b.onLoad({ filter: /.*/, namespace: "sb" }, () => ({
-        // Every export lib/supabase.js has: the stub now also answers lib/auth.js's import.
-        contents: `export const USE_DB = ${useDb}; export const supabase = null; export const RECOVERY_LINK = false;`, loader: "js",
-      }));
-    },
-  });
-  const bundleFor = async (useDb) => {
-    const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-vouch-")), "b.cjs");
-    await build({
-      stdin: { contents: VOUCH_ENTRY, resolveDir: ROOT, loader: "js" },
-      bundle: true, format: "cjs", platform: "node", jsx: "automatic",
-      loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" },
-      plugins: [stub(useDb)], outfile: out, logLevel: "error",
-    });
-    return require_(out).render;
-  };
-  const flat = (html) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
-
-  // A DB-derived friend: a uuid id and NO objectiveIds, which is why the shared-objectives
-  // pinning in that picker can never fire for a real connection.
-  const dbFriend = { id: "8f14e45f-ce9a-4b0e-9c1a-2b3c4d5e6f70", name: "Robin Belay", avatar: "" };
-  // Seed route names READ FROM THE APP rather than typed, so this cannot pass on a stale guess.
-  const seedNames = [...core.matchAll(/\{id:"(?:kings_hf|olympus_wf|lcc_[a-z_]+)",[^]{0,400}?name:"([^"]{4,60})"/g)]
-    .map((m) => m[1]).slice(0, 6).filter(Boolean);
-
-  if (seedNames.length < 3) fail(`ANCHOR LOST: only ${seedNames.length} seed route name(s) parsed — the comparison below would be vacuous`);
+  const gv = fs.readFileSync(path.join(ROOT, "lib", "GiveVouch.jsx"), "utf8");
+  const code = gv.replace(/\/\*[^]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ");
+  if (!/export default function GiveVouch\(\{[^)]*\bclimbs\b/.test(code)) fail("ANCHOR LOST: GiveVouch no longer takes a `climbs` prop — the shared-climb picker this section guards could not be found");
   else {
-    const dbBody = flat(await (await bundleFor(true))(dbFriend, seedNames));
-    const seedBody = flat(await (await bundleFor(false))(dbFriend, seedNames));
-    const hits = (b) => seedNames.filter((n) => b.includes(n));
-
-    // CONTROL FIRST. Without it, "no seed route offered" is equally true of a component that
-    // rendered nothing at all — the vacuous pass this file's case 4 already records.
-    if (!hits(seedBody).length) fail("the seed build offered no routes either, so the USE_DB assertion below proves nothing");
-    else {
-      ok(`the vouch picker still lists seed climbs on the seed path (${hits(seedBody).length} of ${seedNames.length} sampled)`);
-
-      const offered = hits(dbBody);
-      if (offered.length) fail(`the vouch picker offers DEMO climbs to a real climber (${offered.join(", ")}) — and the pick is written onto the vouch`);
-      else ok("no seed climb is offered under USE_DB");
-
-      // ...and the empty list must not claim a search found nothing when none was run.
-      if (/No climbs match\./.test(dbBody)) fail('the empty picker says "No climbs match." before anything has been searched');
-      else ok("the empty picker does not claim a search came back empty");
-      // The prompt is DERIVED from the source, never restated here: a loose /search/i test is
-      // vacuous (the picker's own input placeholder is "Search by climb name or area…", 13
-      // matches in that component), and pinning the exact words would forbid rewording it. A
-      // reword now updates one place and this follows; deleting the branch fails closed.
-      const promptM = core.match(/:!q\?"([^"]{8,80})":"No climbs match\./);
-      if (!promptM) fail("ANCHOR LOST: the picker's unsearched-yet branch could not be read out of ClimbMatchCore.jsx");
-      else if (!dbBody.includes(promptM[1])) fail(`the empty picker does not render its own prompt ("${promptM[1]}") — it is blank with no way forward`);
-      else ok(`the empty picker asks the climber to search ("${promptM[1]}")`);
-
-      // THE TYPED-SEARCH PATH, read from the source. This render cannot type: q is component state
-      // and a static render never leaves q === "", where seedMs is [] under ANY gate. When the
-      // picker stopped listing seed climbs on an empty query (seedMs=USE_DB||!q?[]:ROUTES.filter),
-      // reverting the USE_DB gate became invisible to every assertion above -- injection case 1 of
-      // inject-vouch-picker-cases went MISSED. So the seed list a search offers must still be
-      // gated on USE_DB, checked on the declaration itself.
-      const gv = fs.readFileSync(path.join(ROOT, "lib", "GiveVouch.jsx"), "utf8");
-      const seedDecl = gv.match(/var seedMs=([^;]*?)ROUTES\.filter\(/);
-      if (!seedDecl) fail("ANCHOR LOST: the vouch picker's seed-search list (var seedMs=...ROUTES.filter) could not be found in lib/GiveVouch.jsx");
-      else if (!/USE_DB/.test(seedDecl[1])) fail("the vouch picker's typed search offers the seed demo catalog to a real climber (seedMs is not gated on USE_DB) - and the pick is written onto the vouch");
-      else ok("the vouch picker's typed search withholds seed climbs under USE_DB");
-    }
+    const back = ["ROUTES", "useRouteSearch", "fuzzyMatchAny", "suggest"].filter((n) => new RegExp("\\b" + n + "\\b").test(code));
+    if (back.length) fail(`the vouch sheet reads ${back.join(", ")} again — a vouch rests on a climb the two share (0640), so it lists those and never a catalog or a seed climb`);
+    else ok("the vouch sheet lists only the climbs two climbers share: no seed routes, no catalog search");
+    if (!/!initial&&ready&&!list\.length/.test(code)) fail("ANCHOR LOST: the vouch sheet's no-shared-climb branch could not be found — with none, it must say so, not offer a form that cannot post");
+    else ok("with no shared climb the vouch sheet says so instead of offering a form");
   }
 }
 
@@ -355,10 +275,8 @@ process.exit(fails ? 1 : 0);
 //   5. re-point MARK at a route with no seed activity       -> ANCHOR LOST, not a silent pass
 //   6. restore one `a.user===ME.name?ME:CLIMBERS.find(…)`   -> the author scan, naming file:line
 //   7. remove seedAuthor from ClimbMatchCore                -> the seedAuthor presence check
-//   8. revert `seedMs=USE_DB||!q?[]:ROUTES.filter(` to ROUTES.filter -> the vouch-picker section,
-//      which then names the demo climbs it offers a real climber
-//   9. drop `&&!(USE_DB&&ROUTES.some(` from GiveVouch's suggest loop -> the same section: the
-//      signed-out seed logbook is offered to a real climber (re-tested 2026-10-01)
+//   8. import ROUTES (or useRouteSearch) into lib/GiveVouch.jsx again -> the vouch-sheet section
+//      (cases 8 and 9 were about the catalog picker 0640 removed; this is what replaced them)
 //
 // Case 4 is the one that shaped the render half: gating on `!c.id` looks equivalent and
 // silently empties EVERY seed climber, and a fixed length threshold would not have caught it

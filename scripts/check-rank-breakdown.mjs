@@ -179,6 +179,8 @@ function check({ lb, rb, ui, boards }) {
     if (same(sqlDiscs, boards.discs)) ok(`Climbing types agree (${sqlDiscs.length})`);
     else fail(`Climbing types: leaderboard() ranks [${sqlDiscs}] but the tab offers [${boards.discs}]`);
     // Boards ranked only on the server, each with why that is harmless; any other difference fails.
+    // (Empty again since 0650: the Vouched board, retired on screen on 2026-12-09, was the one entry here until
+    // leaderboard() dropped it too.)
     const SERVER_ONLY = {};
     const missing = boards.ids.filter((x) => !sqlBoards.includes(x));
     const extra = sqlBoards.filter((x) => !boards.ids.includes(x) && !SERVER_ONLY[x]);

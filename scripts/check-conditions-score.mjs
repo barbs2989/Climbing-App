@@ -143,12 +143,12 @@ console.log("check:conditions-score");
   const mask = src.replace(/\/\*[\s\S]*?\*\//g, "");
   /* Since 2026-12-02 (owner) the Conditions tab is on EVERY route — Reports merged into it — and its head card
      is chosen by discipline: the alpine FLAGS card (lib/AlpineConditionsCard.jsx, held by check:alpine-conditions)
-     where showAlpineCond, the star score where showScore, neither on aid. What this guard keeps true is that the
+     where showAlpineCond, the star score where showScore; aid by lib/alpineConditions.js aidCard (big wall: flags; else stars). What this guard keeps true is that the
      STARS stay off alpine routes: the two sets stay disjoint, and the head card is picked from them in that order. */
   const head = /tab==="forecast"\?<div>\{showAlpineCond\?<AlpineConditionsCard [^>]*\/>:showScore\?<ConditionsScoreCard route=\{route\} mtn=\{mtn\}[^\n]*?\/>:null\}/.test(mask);
   if (head && /\["forecast","Conditions"\]/.test(mask)) ok("ConditionsScoreCard heads the Conditions tab (sub-tab `forecast`) where the score applies");
   else fail("ConditionsScoreCard is no longer the head of the Conditions tab (sub-tab `forecast`) on scored routes");
-  if (/\.filter\(x=>x\[0\]==="planner"\?showPlan:true\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask) && /const showAlpineCond=!showScore&&ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)/.test(mask)) ok("the Conditions tab is on every route, and the flags only where the score is not");
+  if (/\.filter\(x=>x\[0\]==="planner"\?showPlan:true\)/.test(mask) && /const showScore=CRAG_SCORE_DISCIPLINES\.includes\(catOf\(route\)\)\|\|aidCard\(route,catOf\(route\)\)==="crag"/.test(mask) && /const showAlpineCond=!showScore&&\(ALPINE_COND_DISCIPLINES\.includes\(catOf\(route\)\)\|\|aidCard\(route,catOf\(route\)\)==="alpine"\)/.test(mask)) ok("the Conditions tab is on every route, and the flags only where the score is not");
   else fail("the Conditions tab is gated again, or the score and flag sets are no longer disjoint");
   /* The alpine branch itself, cut out and read on its own (review of #4160): the head regex above cannot tell an alpine
      branch that ALSO mounts the stars (`showAlpineCond?<><AlpineConditionsCard/><ConditionsScoreCard/></>:...`) from a
@@ -170,8 +170,14 @@ console.log("check:conditions-score");
     else fail("the card no longer says what was left out of the score");
     if (/wx&&wx\.error\)return[\s\S]{0,300}not a rating/.test(card)) ok("a failed forecast shows no stars and says it is not a rating");
     else fail("a failed forecast no longer says it is not a rating");
-    if (/if\(!on\)return null/.test(card) && /CRAG_SCORE_DISCIPLINES\.includes\(disc\)/.test(card)) ok("the card is gated to crag disciplines");
+    if (/if\(!on\)return null/.test(card) && /CRAG_SCORE_DISCIPLINES\.includes\(cat\)\|\|aidCard\(route,cat\)==="crag"/.test(card)) ok("the card is gated to crag disciplines, and crag aid (aidCard)");
     else fail("the card's crag-only gate is gone");
+    // Review of #4379: crag aid reads the TRAD temperature scope (no "aid" scope exists), and the live "In sun now" line in
+    // ASPECT & SUN stays off on aid's Conditions tab, where the card times the sun itself.
+    const cm = readAppFile(path.join(ROOT, "ClimbMatch.jsx"));
+    if (/const disc=cat==="aid"\?"trad":cat;/.test(card) && /live=\{!\(CRAG_SCORE_DISCIPLINES\.includes\(catOf\(selRoute\)\)\|\|ALPINE_COND_DISCIPLINES\.includes\(catOf\(selRoute\)\)\|\|!!aidCard\(selRoute,catOf\(selRoute\)\)\)\}/.test(cm))
+      ok("crag aid reads the trad temperature scope, and aid's Conditions tab draws no live 'In sun now' beside its card");
+    else fail("crag aid's temperature scope or the live sun line on aid regressed (ConditionsScoreCard `disc`, ClimbMatch AspectSunPanel `live`)");
   }
   const banned = ["alpine", "scrambling", "mountaineering", "ice", "mixed"].filter((d) => CRAG_SCORE_DISCIPLINES.includes(d));
   if (!banned.length) ok(`scored disciplines: ${CRAG_SCORE_DISCIPLINES.join(", ")} — no alpine, scrambling, mountaineering, ice or mixed`);

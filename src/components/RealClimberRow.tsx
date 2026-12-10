@@ -88,7 +88,7 @@ export interface RealClimberCand {
 /** RELIABILITY (0519): what crewmates reported after crew trips, as counts, and the vouch Reliability stars. */
 export interface ReliabilityRecord {
   trips: number; onTime: number; late: number; cancelledEarly: number; cancelledLate: number; noShow: number;
-  relN: number; relAvg: number | null;
+
 }
 
 export interface RealClimberRowProps {
