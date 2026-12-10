@@ -1,0 +1,50 @@
+{
+ "batch": 24,
+ "pairs": [
+  {
+   "a": "wa_ingalls_peak_south_scramble",
+   "b": "wa_fortune_peak_east_slope",
+   "note": "Ingalls Peak South Peak and Fortune Peak both leave from the Esmeralda trailhead and are reached through Headlight Basin, so the two summits fit a single outing or one night camped in the basin.",
+   "sources": ["https://www.mountaineers.org/activities/trip-reports/alpine-scramble-not-hinkhouse-south-ingalls-fortune-peaks", "https://mountaineers.org/activities/trip-reports/south-ingalls-and-fortune-peak-alpine-scramble", "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-10-08-4292706612"],
+   "confidence": "high",
+   "evidence": "Several club trip reports cover South Ingalls plus Fortune in one day; a solo report uses Headlight Basin for Fortune and another party camped there before the climb (from search result text)."
+  },
+  {
+   "a": "wa_earl_peak_southwest_ridge",
+   "b": "wa_iron_peak_teanaway_scramble",
+   "note": "Earl Peak and Iron Peak are linked by the ridge and trail system around the Beverly Turnpike trail, so one loop from the Beverly area can take in both summits.",
+   "sources": ["https://summitpost.org/earl-peak-and-iron-peak/450977", "https://climberkyle.com/2020/06/21/the-teanaway-traverse/"],
+   "confidence": "medium",
+   "evidence": "A trip report climbs Earl then Iron in one day from the Beverly Creek trailhead; a second blog calls Iron to Earl the compact core loop from the Beverly/Bean trailhead. Iron's catalog trailhead differs from Earl's."
+  },
+  {
+   "a": "wa_hibox_mountain_standard",
+   "b": "wa_alta_mountain_scramble",
+   "note": "Hibox Mountain and Alta Mountain both start on the Rachel Lake trail, so they fit one long day or a stay at Rachel Lake or the Rampart Lakes basin, one summit each day.",
+   "sources": ["https://www.wta.org/go-hiking/trip-reports/trip_report-2025-09-09.081229111143", "https://www.wta.org/go-hiking/trip-reports/trip_report.2019-08-06.3691286898"],
+   "confidence": "high",
+   "evidence": "A 2025 report does Hibox then Rachel Lake and Alta in one trip; a 2019 report climbs Hibox, camps at Rampart Lakes and climbs Alta the next morning."
+  }
+ ],
+ "searched": [
+  {"peak": "Ingalls Peak - South Peak", "result": "pair (Fortune Peak)"},
+  {"peak": "Fortune Peak", "result": "pair (Ingalls South); also an Esmeralda-Fortune loop report exists but could not be read"},
+  {"peak": "Esmeralda Peaks", "result": "no page joins it to a neighbour that could be verified (one Mountaineers loop report with Fortune returned 403; left out)"},
+  {"peak": "Crystal Lake Tower", "result": "no page joins it to a neighbour"},
+  {"peak": "Little Annapurna", "result": "no page joins it to a neighbour (no report with Crystal Lake Tower)"},
+  {"peak": "Iron Peak", "result": "pair (Earl Peak)"},
+  {"peak": "Earl Peak", "result": "pair (Iron Peak)"},
+  {"peak": "Lake Lenore and Soap Lake", "result": "skipped: one ice venue cluster"},
+  {"peak": "Summer-Fall (rock) / The Tooth / The Tooth Routes", "result": "no page joins it to a neighbour (Tooth-Chair is its own route; no report pairing Voie de Chaise with Tooth)"},
+  {"peak": "Kendall Peak", "result": "no page joins it to a neighbour"},
+  {"peak": "Guye Peak", "result": "no pair inside this batch; reports pair it with Snoqualmie Mountain scramble (cross-batch)"},
+  {"peak": "Snoqualmie Mountain Northwest Face", "result": "no page joins it to a neighbour (ice/mixed venue)"},
+  {"peak": "Alta Mountain", "result": "pair (Hibox Mountain)"},
+  {"peak": "Denny Mountain", "result": "no page joins it to a neighbour"},
+  {"peak": "Stellar Falls", "result": "skipped: ice venue"},
+  {"peak": "Hibox Mountain", "result": "pair (Alta Mountain)"},
+  {"peak": "Franklin Falls", "result": "skipped: ice venue"}
+ ],
+ "none": 38,
+ "remarks": "cross-batch: wa_guye_peak_r2 with Snoqualmie Mountain (scramble route, not in this input); cross-batch: wa_guye_peak_southeast_gully with Snoqualmie Mountain. Esmeralda Peaks + Fortune loop report exists (Mountaineers, 2023) but was unreadable, so omitted. Chair Peak Voie de Chaise is filed under peak 'Summer-Fall (rock)' / region 'The Tooth'."
+}

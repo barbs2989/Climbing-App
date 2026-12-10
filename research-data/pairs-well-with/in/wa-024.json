@@ -1,0 +1,799 @@
+{
+ "state": "wa",
+ "batch": 24,
+ "clusters": [
+  [
+   {
+    "id": "wa_ingalls_peak_south_scramble",
+    "name": "South Peak Scramble",
+    "peak": "Ingalls Peak - South Peak",
+    "region": "Stuart-Enchantments",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Esmeralda / Ingalls Way Trailhead",
+    "camps": [
+     "Beverly and De Roux campgrounds and the North Fork Teanaway roadside camps",
+     "Headlight Basin designated sites"
+    ],
+    "approach": "Park at the Esmeralda (Lake Ingalls) Trailhead at the end of the Teanaway River Road (FS-9737), roughly 4,300 ft, on the edge of the Alpine Lakes Wilderness. Start on Ingalls Way Trail #1390: at about 0.4 mile a junction splits off the Esmeralda Basin Trail (s…",
+    "at": [
+     47.4692,
+     -120.9495
+    ]
+   },
+   {
+    "id": "wa_southwest_rib_2",
+    "name": "Southwest Rib",
+    "peak": "Crystal Lake Tower",
+    "region": "Stuart-Enchantments",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Ingalls Creek Trailhead (Trail #1215)",
+    "camps": [
+     "Crystal Creek basin below the Southwest Rib"
+    ],
+    "approach": "A long, moderate alpine rock line that follows the crest of Crystal Lake Tower's prominent southwest rib for roughly 1,400-1,500 feet from its toe in Crystal Creek Basin to the summit, mixing an indistinct lower crest, a knife-edged ridge section, corner syste…",
+    "at": [
+     47.4687,
+     -120.7953
+    ]
+   },
+   {
+    "id": "wa_little_annapurna_boola_boola_buttress",
+    "name": "Boola Boola Buttress",
+    "peak": "Little Annapurna",
+    "region": "Stuart-Enchantments",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4682,
+     -120.8143
+    ]
+   },
+   {
+    "id": "wa_little_annapurna_northeast_face",
+    "name": "Northeast Face",
+    "peak": "Little Annapurna",
+    "region": "Stuart-Enchantments",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4682,
+     -120.8143
+    ]
+   },
+   {
+    "id": "wa_little_annapurna_northwest_buttress",
+    "name": "Northwest Buttress",
+    "peak": "Little Annapurna",
+    "region": "Stuart-Enchantments",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4682,
+     -120.8143
+    ]
+   },
+   {
+    "id": "wa_little_annapurna_south_face",
+    "name": "South Face",
+    "peak": "Little Annapurna",
+    "region": "Stuart-Enchantments",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "Ingalls Creek Trailhead",
+    "camps": [],
+    "approach": "From Highway 97 south of the Y-junction, drive ~7.5 miles and turn onto Ingalls Creek Road/Trailhead. Hike the Ingalls Creek Trail roughly 8 miles, then leave the trail (right/north) into brushy terrain up Crystal Creek, gaining about 2,200 ft to a base-camp m…",
+    "at": [
+     47.4682,
+     -120.8143
+    ]
+   },
+   {
+    "id": "wa_little_annapurna_south_slopes",
+    "name": "North Slopes",
+    "peak": "Little Annapurna",
+    "region": "Stuart-Enchantments",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Stuart Lake Trailhead",
+    "camps": [
+     "Perfection Lake and Inspiration Lake basin camps",
+     "Bridge Creek and Eightmile campgrounds, Icicle Creek Road",
+     "Colchuck Lake designated campsites",
+     "Core Enchantments"
+    ],
+    "approach": "From the Stuart Lake/Colchuck Lake Trailhead (~3,500 ft, end of Eightmile Road/FR-7601), follow the Stuart Lake Trail (#1599) about 2.5 miles to the signed fork where the Colchuck Lake Trail (#1599.1) splits left/south. Continue roughly 1.8 more miles — crossi…",
+    "at": [
+     47.4682,
+     -120.8143
+    ]
+   },
+   {
+    "id": "wa_fortune_peak_east_slope",
+    "name": "East Slope Route (Headlight Basin)",
+    "peak": "Fortune Peak",
+    "region": "Teanaway",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Esmeralda Trailhead (#1394)",
+    "camps": [
+     "Headlight Basin"
+    ],
+    "approach": "From the Esmeralda Trailhead, hike the Esmeralda Basin Trail and Ingalls Way Trail up to Ingalls Pass (~6,500 ft), then traverse into Headlight Basin below the Ingalls/Fortune ridge.",
+    "at": [
+     47.4627,
+     -120.9531
+    ]
+   },
+   {
+    "id": "wa_fortune_peak_standard_route",
+    "name": "Standard Route (Esmeralda Basin – Lake Ann Pass)",
+    "peak": "Fortune Peak",
+    "region": "Teanaway",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Esmeralda Trailhead (#1394)",
+    "camps": [
+     "Lake Ann bench and the upper Esmeralda Basin camps"
+    ],
+    "approach": "From the Esmeralda Trailhead (#1394, 4,269 ft), hike the Esmeralda Basin Trail (shared with the Lake Ingalls/Ingalls Way trail for the first 0.4 mi), then stay on the Esmeralda Basin Trail past the Ingalls Way junction to the trail toward Lake Ann. At the trai…",
+    "at": [
+     47.4627,
+     -120.9531
+    ]
+   },
+   {
+    "id": "wa_esmeralda_peaks_east_gully",
+    "name": "East Gully Route (East Peak)",
+    "peak": "Esmeralda Peaks",
+    "region": "Teanaway",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Esmeralda/Ingalls Trailhead (end of FR 9737)",
+    "camps": [],
+    "approach": "From the Esmeralda/Ingalls trailhead, cross the North Fork Teanaway River near a jam of small trees, then follow a backcountry route up talus and (early-season) snow slopes to reach the base of the east-facing gully on the East Peak.",
+    "at": [
+     47.4411,
+     -120.9698
+    ]
+   },
+   {
+    "id": "wa_esmeralda_peaks_scramble",
+    "name": "Southwest Slope (De Roux Creek)",
+    "peak": "Esmeralda Peaks",
+    "region": "Teanaway",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "De Roux Trailhead",
+    "camps": [
+     "De Roux trailhead campground"
+    ],
+    "approach": "Start at the De Roux trailhead and campground (~3,800 ft), on the left about 8.5 miles up gravel FR-9737 beyond the end of the paved North Fork Teanaway Road. Take the Boulder-De Roux Trail #1392 west, crossing the North Fork Teanaway and then De Roux Creek on…",
+    "at": [
+     47.4411,
+     -120.9698
+    ]
+   },
+   {
+    "id": "wa_iron_peak_teanaway_scramble",
+    "name": "Standard Scramble",
+    "peak": "Iron Peak",
+    "region": "Teanaway",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Iron Peak Trailhead (Trail #1399)",
+    "camps": [
+     "Iron Peak saddle dry camp"
+    ],
+    "approach": "Start from the Iron Peak trailhead (~3,800 ft) on Forest Road 9737, a short way past De Roux Campground in the North Fork Teanaway drainage. Pick up the Iron Peak Trail, USFS Trail No. 1399, which climbs immediately and steeply alongside an unnamed creek on cl…",
+    "at": [
+     47.4154,
+     -120.901
+    ]
+   },
+   {
+    "id": "wa_earl_peak_southwest_ridge",
+    "name": "Southwest Ridge",
+    "peak": "Earl Peak",
+    "region": "Teanaway",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Beverly Turnpike Trailhead",
+    "camps": [
+     "Bean Creek Basin meadows",
+     "Teanaway Community Forest campgrounds — 29 Pines, Teanaway Campground and Indian Camp"
+    ],
+    "approach": "In 2026 FR-9737-112 is washed out and barricaded at the bottom, so walk its final mile-plus to the Beverly Creek Trailhead (at ~3,600 ft); from there, start on the Beverly Turnpike Trail #1391. After a short, mellow half mile paralleling Beverly Creek, bear ri…",
+    "at": [
+     47.41,
+     -120.8429
+    ]
+   },
+   {
+    "id": "wa_earl_peak_standup_creek_route",
+    "name": "Standup Creek Route",
+    "peak": "Earl Peak",
+    "region": "Teanaway",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Access is via Standup Creek Road, reached from Stafford Creek Road off the Teanaway River Road near Cle Elum. The Standup Creek Trail #1369 follows an old road with little early elevation gain, crosses Standup Creek six to seven times, passes through brushy se…",
+    "at": [
+     47.4099,
+     -120.8428
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_lake_lenore_and_soap_lake_ice_bavarian_dark",
+    "name": "Bavarian Dark",
+    "peak": "Lake Lenore and Soap Lake",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4509,
+     -119.5103
+    ]
+   },
+   {
+    "id": "wa_lake_lenore_and_soap_lake_ice_champagne",
+    "name": "Champagne",
+    "peak": "Lake Lenore and Soap Lake",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4509,
+     -119.5103
+    ]
+   },
+   {
+    "id": "wa_lake_lenore_and_soap_lake_ice_guiness",
+    "name": "Guiness",
+    "peak": "Lake Lenore and Soap Lake",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4509,
+     -119.5103
+    ]
+   },
+   {
+    "id": "wa_lake_lenore_and_soap_lake_ice_rainier_light",
+    "name": "Rainier Light",
+    "peak": "Lake Lenore and Soap Lake",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4509,
+     -119.5103
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_chair_peak_voie_de_chaise",
+    "name": "Voie de Chaise",
+    "peak": "Summer-Fall (rock)",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "5.9-",
+    "trailhead": "Alpental parking lot / Snow Lake TH #1013",
+    "camps": [],
+    "approach": "From the Alpental parking lot, follow the standard summer trail toward Source Lake and the East Face approach, crossing talus fields and a snow patch, then a final stretch of loose scree to the base of the route; about 2-3 hours from the parking lot.",
+    "at": [
+     47.4459,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_southwest_face",
+    "name": "Southwest Face",
+    "peak": "Summer-Fall (rock)",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley"
+    ],
+    "approach": "From Alpental parking (~3,100 ft) off I-90 Exit 52, take the Snow Lake Trail about 1.5 miles, fork toward Source Lake, cross talus, and climb the steep gully to Pineapple Pass. This route takes the standard Tooth approach but breaks off north of the Pineapple …",
+    "at": [
+     47.4459,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_the_tooth_fairy",
+    "name": "The Tooth Fairy",
+    "peak": "Summer-Fall (rock)",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley"
+    ],
+    "approach": "Same Alpental to Snow Lake Trail to Source Lake fork to Pineapple Pass approach as the standard Tooth routes (~3,100 ft trailhead); near the top, continue left past the Southwest Face to a bolted line on the west-facing wall. Early season, a moat between snow …",
+    "at": [
+     47.4459,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_the_tooth_indentured_servant",
+    "name": "Indentured Servant",
+    "peak": "Summer-Fall (rock)",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [],
+    "approach": "Follow the normal South Face/Tooth Fairy approach (Snow Lake Trail from Alpental to the Source Lake talus/climbers' path, up toward Pineapple Pass), but below the pass continue further left (west), past The Tooth Fairy, to a route starting on the left side of …",
+    "at": [
+     47.4459,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_the_tooth_north_ridge",
+    "name": "North Ridge",
+    "peak": "Summer-Fall (rock)",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Alpental lot, hike the Snow Lake Trail to the signed split onto the Source Lake Overlook trail, and take it. Past Source Lake the path crosses talus, then a cairned climbers' path leaves left and skirts beneath the cliffs into the basin below Bryant, …",
+    "at": [
+     47.4459,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_tooth_chair_traverse",
+    "name": "Tooth - Chair Traverse",
+    "peak": "Summer-Fall (rock)",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley",
+     "Chair Peak basin snow camp"
+    ],
+    "approach": "Begin via any Tooth route (historically the South Face) from the Alpental/Source Lake approach (~3,100 ft trailhead), then follow the crest toward Chair Peak: a short forested walking section right after the Tooth, exposed 4th/low-5th-class ridge travel, and a…",
+    "at": [
+     47.4459,
+     -121.4544
+    ]
+   },
+   {
+    "id": "wa_the_tooth_south_face",
+    "name": "South Face (Standard)",
+    "peak": "The Tooth Routes",
+    "region": "The Tooth",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley"
+    ],
+    "approach": "From the Alpental (Snow Lake) trailhead at the end of Alpental Road (~3,100–3,250 ft), follow the Snow Lake Trail (Trail #1013) north for about 2 miles, climbing steadily through forest to roughly 4,100 ft, where a small signed junction splits the Source Lake …",
+    "at": [
+     47.4459,
+     -121.4545
+    ]
+   },
+   {
+    "id": "wa_kendall_peak_cliff_north_face",
+    "name": "Kendall Cliff – North Face",
+    "peak": "Kendall Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI3+",
+    "trailhead": "PCT North Trailhead",
+    "camps": [],
+    "approach": "From the PCT North Trailhead, follow the PCT toward Kendall Katwalk. At an early fork, break left onto the old, overgrown Commonwealth Creek trail and follow it until the trees open into a clearing where the cliff and ice come into view. Do not cross Commonwea…",
+    "at": [
+     47.443,
+     -121.3849
+    ]
+   },
+   {
+    "id": "wa_kendall_peak_standard",
+    "name": "Standard Scramble (off the PCT)",
+    "peak": "Kendall Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "PCT Northbound Trailhead (Kendall Peak / Kendall Katwalk access)",
+    "camps": [],
+    "approach": "From I-90 Exit 52 (West Snoqualmie Pass), the Pacific Crest Trailhead (PCT northbound) lot sits just off the exit ramp on a short dirt spur (Northwest Forest Pass required; the ~50-car lot fills early on weekends). From the trailhead (~3,000 ft), follow the PC…",
+    "at": [
+     47.443,
+     -121.3849
+    ]
+   },
+   {
+    "id": "wa_guye_peak_improbable_traverse",
+    "name": "Improbable Traverse",
+    "peak": "Guye Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Alpental Ski Area / Snow Lake Trailhead parking lot",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "From Alpental Ski Area parking lot (3,120 ft), reach the talus cone below the west face by a line that stays off the private Alpental Community Club roads; the 'Strasse' roads off the access road are closed to walking and driving, and no established path exist…",
+    "at": [
+     47.4429,
+     -121.4091
+    ]
+   },
+   {
+    "id": "wa_guye_peak_r1",
+    "name": "West Face",
+    "peak": "Guye Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Snow Lake / Alpental Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "From the Alpental/Snow Lake trailhead (~3,100-3,120 ft, I-90 Exit 52), make your way to the talus cone below the west face. There is no established path to it: the old direct line up through the houses on the 'Strasse' roads crosses private land the Alpental C…",
+    "at": [
+     47.4429,
+     -121.4091
+    ]
+   },
+   {
+    "id": "wa_guye_peak_r2",
+    "name": "North Route (\"Hidden Ridge\" variation)",
+    "peak": "Guye Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "The documented north-side line to Guye Peak leaves from the Alpental/Snow Lake trailhead (~3,080-3,120 ft) via the separate, unsigned Cave Ridge/Snoqualmie Mountain boot path, which splits off about 100 ft south of the Snow Lake Trail sign — this is a differen…",
+    "at": [
+     47.4429,
+     -121.4091
+    ]
+   },
+   {
+    "id": "wa_guye_peak_southeast_gully",
+    "name": "Southeast Gully",
+    "peak": "Guye Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "trailhead": "PCT North / Snoqualmie Pass North Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "Start from the Pacific Crest Trail North (Snoqualmie Pass North) trailhead, just off I-90 exit 52. Follow the old Commonwealth Basin trail north for approximately 1.4 miles, until Guye Peak lies directly west or northwest of you. From there head straight upslo…",
+    "at": [
+     47.4429,
+     -121.4091
+    ]
+   },
+   {
+    "id": "wa_south_gully_south_spur",
+    "name": "South Gully/South Spur",
+    "peak": "Guye Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Alpental / Snow Lake Trailhead parking",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "From I-90 Exit 52, follow Alpental Road up to the ski area and park at the Alpental ski-area lot (the Snow Lake trailhead parking) or in a legal spot along Alpental Road itself. The side roads named 'Strasse' are private, and since 2021 residents have barred c…",
+    "at": [
+     47.4429,
+     -121.4091
+    ]
+   },
+   {
+    "id": "wa_south_rib",
+    "name": "South Rib",
+    "peak": "Guye Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Alpental / Snow Lake Trailhead parking",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "From I-90 Exit 52, follow Alpental Road up to the ski area and park at the Alpental ski-area lot (the Snow Lake trailhead parking) or in a legal spot along Alpental Road itself. The side roads named 'Strasse' are private, and since 2021 residents have barred c…",
+    "at": [
+     47.4429,
+     -121.4091
+    ]
+   },
+   {
+    "id": "wa_new_york_gully",
+    "name": "New York Gully",
+    "peak": "Snoqualmie Mountain Northwest Face",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4 M5",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [],
+    "approach": "Park in the Alpental groomer lot, about 200 ft past the main day-lot at the end of WA-906/Alpental Rd (reached via I-90 Exit 52). From the lot, walk up the open, south-facing hillside toward the Alpental waterfalls. At the base of the falls, cut left into the …",
+    "at": [
+     47.4419,
+     -121.4088
+    ]
+   },
+   {
+    "id": "wa_snoqualmie_mountain_boogie_wonderland",
+    "name": "Boogie Wonderland",
+    "peak": "Snoqualmie Mountain Northwest Face",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.7 M5-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Same NW-face approach as New York Gully; the route sits just right of the end of the Snot Couloir, around the end of the ridge that divides the right side of the NW Face.",
+    "at": [
+     47.4419,
+     -121.4088
+    ]
+   },
+   {
+    "id": "wa_snoqualmie_mountain_the_snostril",
+    "name": "The Snostril",
+    "peak": "Snoqualmie Mountain Northwest Face",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4+ M5+",
+    "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+    "camps": [],
+    "approach": "Same NW-face approach as New York Gully via the Phantom Slide path. Pitch 1 starts in a corner roughly halfway between the Thunder Basin exit gully and the Snot Couloir; cross-reference New York Gully's approach beta and aerial photos of the face to find the s…",
+    "at": [
+     47.4419,
+     -121.4088
+    ]
+   },
+   {
+    "id": "wa_winter_spring_ice_snow_mixed_2_east_face_variation",
+    "name": "East Face Variation",
+    "peak": "Snoqualmie Mountain Northwest Face",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "5.8 AI3-4 M4-5 Steep Snow PG13",
+    "trailhead": "Alpental Parking Lot",
+    "camps": [],
+    "approach": "From the Alpental/Snow Lake trailhead (~3,100 ft, 1.5 mi north of I-90 Exit 52 via Alpental Rd), hike/skin up the main trail toward Source Lake, then turn south into the valley/basin below The Tooth's east face. In winter, avoid the summer approach path/gully …",
+    "at": [
+     47.4419,
+     -121.4088
+    ]
+   },
+   {
+    "id": "wa_winter_spring_ice_snow_mixed_2_northeast_slabs",
+    "name": "Northeast Slabs",
+    "peak": "Snoqualmie Mountain Northwest Face",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "Easy 5th WI3 Mod. Snow",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley"
+    ],
+    "approach": "Start at the Alpental Ski Area parking lot (~3,100 ft; I-90 Exit 52, north on Alpental Rd). Follow the Snow Lake Trail north into the valley on climber's-left of the outlet creek. In summer, stay on the maintained tread about 1.8-2 miles to the signed Source L…",
+    "at": [
+     47.4419,
+     -121.4088
+    ]
+   },
+   {
+    "id": "wa_alta_mountain_scramble",
+    "name": "Rampart Ridge Scramble",
+    "peak": "Alta Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "Rachel Lake Trailhead",
+    "camps": [
+     "Rachel Lake designated sites",
+     "Rampart Lakes basin",
+     "Kachess Campground, I-90 exit 62"
+    ],
+    "approach": "From the Rachel Lake Trailhead (2,800 ft, end of FS Rd 4930 off Kachess Lake Rd, Exit 62 from I-90), start on Rachel Lake Trail #1313. The first ~2.75 miles follow Box Canyon Creek on gentle grade, crossing several side streams and cascades (reliable water thr…",
+    "at": [
+     47.441,
+     -121.3319
+    ]
+   },
+   {
+    "id": "wa_denny_mountain_north_slopes",
+    "name": "North Slopes",
+    "peak": "Denny Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Alpental / Snow Lake Trailhead Parking Lot",
+    "camps": [],
+    "approach": "Park at the large Alpental Ski Area lot at the end of Alpental Road (about 1.4 miles/2 miles up from I-90 Exit 52, per differing trip-report odometers), elevation roughly 3,100 ft. There is no signed trailhead or maintained trail for Denny Mountain itself — cl…",
+    "at": [
+     47.4391,
+     -121.4441
+    ]
+   },
+   {
+    "id": "wa_stellar_falls_butter_chicken_party",
+    "name": "Butter Chicken Party",
+    "peak": "Stellar Falls",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Alpental parking lot, climb the slope on the left side of the chairlift, then drop down easy snow to the falls, which can be seen from the lift. In winter the falls are inside the ski area, so check its rules for uphill travel first.",
+    "at": [
+     47.4364,
+     -121.4304
+    ]
+   },
+   {
+    "id": "wa_hibox_mountain_south_face",
+    "name": "South Face",
+    "peak": "Hibox Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "trailhead": "Rachel Lake Trailhead",
+    "camps": [],
+    "approach": "Once up the chossy gully, find the flake heading up and right and follow it to the crest. Belay from good cracks on the higher slabs. From there, either pitch it out to the top or scramble. Could suit soloing as an alternative to the scramble up the back side.",
+    "at": [
+     47.4317,
+     -121.3008
+    ]
+   },
+   {
+    "id": "wa_hibox_mountain_southeast_ridge",
+    "name": "Southeast Ridge",
+    "peak": "Hibox Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Rachel Lake Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4317,
+     -121.3008
+    ]
+   },
+   {
+    "id": "wa_hibox_mountain_standard",
+    "name": "Standard Scramble",
+    "peak": "Hibox Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Rachel Lake Trailhead",
+    "camps": [
+     "Rachel Lake designated sites",
+     "Kachess Campground, I-90 exit 62"
+    ],
+    "approach": "Start at the Rachel Lake Trailhead (Trail #1313, elev. ~2,800 ft) at the end of Box Canyon Road/FR-4930. Follow the Rachel Lake Trail as it climbs gently through forest along the Box Canyon Creek drainage — the grade is easy and well-graded here, mostly Class …",
+    "at": [
+     47.4317,
+     -121.3008
+    ]
+   },
+   {
+    "id": "wa_franklin_falls_erebus",
+    "name": "Erebus",
+    "peak": "Franklin Falls",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Franklin Falls trailhead, the falls are about a 5 minute walk. If you start from the I-90 pullout because the road is closed, expect closer to an hour.",
+    "at": [
+     47.4248,
+     -121.4331
+    ]
+   },
+   {
+    "id": "wa_franklin_falls_left_flow",
+    "name": "Left Flow",
+    "peak": "Franklin Falls",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Franklin Falls trailhead, the falls are about a 5 minute walk. If you start from the I-90 pullout because the road is closed, expect closer to an hour.",
+    "at": [
+     47.4248,
+     -121.4331
+    ]
+   },
+   {
+    "id": "wa_franklin_falls_northwest_passage",
+    "name": "Northwest Passage",
+    "peak": "Franklin Falls",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Franklin Falls trailhead, the falls are about a 5 minute walk. If you start from the I-90 pullout because the road is closed, expect closer to an hour.",
+    "at": [
+     47.4248,
+     -121.4331
+    ]
+   },
+   {
+    "id": "wa_franklin_falls_terror",
+    "name": "Terror",
+    "peak": "Franklin Falls",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Franklin Falls trailhead, the falls are about a 5 minute walk. If you start from the I-90 pullout because the road is closed, expect closer to an hour.",
+    "at": [
+     47.4248,
+     -121.4331
+    ]
+   }
+  ]
+ ]
+}
