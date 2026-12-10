@@ -144,7 +144,7 @@ try {
     headers: { apikey: ANON, Authorization: `Bearer ${fixture.session.access_token}`, "Content-Type": "application/json", ...(init.headers || {}) },
   });
   const logRows = async () => {
-    const r = await asUser(`climb_logs?user_id=eq.${uid}&select=id,route_id,tick_type,crowd_level,snow_condition,car_to_car_minutes,cond_tags`);
+    const r = await asUser(`climb_logs?user_id=eq.${uid}&select=id,route_id,tick_type,crowd_level,snow_condition,car_to_car_minutes,cond_tags,partners`);
     return r.ok ? await r.json() : null;
   };
   const baseline = await logRows();
@@ -223,6 +223,30 @@ try {
   must(/\bSaved\b/.test(await head()), "with the connection back, the form sends it again by itself and says Saved");
   must(net.inserts === 1, `one insert was sent for this climb, however many saves followed (${net.inserts})`);
   await new Promise((r) => setTimeout(r, 1500));
+  // ---- 2b''. a partner tagged and vouched for: the vouch is given when the climber FINISHES, and rests on this log ----
+  // Since 0640 a vouch must rest on a climb the two did together, here this log's own row, so it can only be
+  // posted once that row exists; and the form gives a vouch on Done, never from a save made in the background.
+  const inSection = (sec, re) => page.evaluate(({ q, sec, src }) => {
+    const box = document.querySelector(q + " #log-sec-" + sec); if (!box) return "no section " + sec;
+    const head = box.querySelector("h3 button"); if (head && head.getAttribute("aria-expanded") !== "true") { head.click(); return "opened"; }
+    const b = [...box.querySelectorAll("button")].filter((x) => x !== head).find((x) => new RegExp(src, "i").test(x.textContent || "")); // a friend who hides their name shows as an @handle, in lower case
+    if (!b) return "no button matching " + src + " among: " + [...box.querySelectorAll("button")].map((x) => (x.textContent || "").trim().slice(0, 24)).join(" | ");
+    b.scrollIntoView({ block: "center" }); b.click(); return "ok";
+  }, { q: DLG, sec, src: re.source });
+  const vouchesNow = async () => { const r = await asUser(`vouches?from_id=eq.${uid}&select=id,to_id,log_id`); return r.ok ? await r.json() : null; };
+  await inSection("climb", /Robin/); await new Promise((r) => setTimeout(r, 400));
+  const tagged = await inSection("climb", /Robin/);
+  must(tagged === "ok", "tagged the fixture's friend under Climbed with" + (tagged === "ok" ? "" : " (" + tagged + ")"));
+  await new Promise((r) => setTimeout(r, 400));
+  await inSection("party", /Robin/); await new Promise((r) => setTimeout(r, 600));
+  const ticked = await inSection("party", /Robin/);
+  must(ticked === "ok", "ticked the vouch for them in Your party" + (ticked === "ok" ? "" : " (" + ticked + ")"));
+  // the tag is saved by itself a moment later; the vouch must NOT be
+  await waitHead(/\bSaved\b/, 20000);
+  await new Promise((r) => setTimeout(r, 3000));
+  const vBefore = await vouchesNow();
+  must(Array.isArray(vBefore) && vBefore.length === 0, `no vouch was posted by a background save (${Array.isArray(vBefore) ? vBefore.length : "unreadable"})`);
+
   must(await tap("Done", DLG), "Done was pressed");
   await settledText(page);
   must(!(await page.$(DLG)), "the form closed");
@@ -282,6 +306,14 @@ try {
       must(f.snow_condition === "Patchy", `...and the snow answer given after the tick (${f.snow_condition})`);
       must(f.crowd_level === "Busy", `...and the crowds answer (${f.crowd_level})`);
       must(f.car_to_car_minutes === 570, `...and the one car-to-car total, 9:30 = 570 min (${f.car_to_car_minutes})`);
+      must(Array.isArray(f.partners) && f.partners.length === 1, `...and the partner tagged after the tick (${Array.isArray(f.partners) ? f.partners.length : "none"})`);
+      // the vouch ticked before Done: posted once, to that partner, resting on THIS log's row
+      const vAfter = await vouchesNow();
+      must(Array.isArray(vAfter) && vAfter.length === 1, `one vouch was posted when the climber finished (${Array.isArray(vAfter) ? vAfter.length : "unreadable"})`);
+      if (Array.isArray(vAfter) && vAfter.length) {
+        must(vAfter[0].log_id === f.id, `...resting on this log's row (${vAfter[0].log_id === f.id ? "same id" : vAfter[0].log_id + " vs " + f.id})`);
+        must(vAfter[0].to_id === f.partners[0], "...and given to the partner who was tagged");
+      }
     }
   }
 
@@ -290,6 +322,8 @@ try {
   // Remove the rows this probe created. The fixture deletes its OWN seeded rows explicitly rather
   // than trusting FK cascades, and its comment says why; a row created here is not on that list,
   // so it is cleaned up the same way instead of leaning on the account cascade.
+  // a vouch rests on a log's row, so it goes first
+  await asUser(`vouches?from_id=eq.${uid}`, { method: "DELETE" }).catch(() => null);
   const finalRows = await logRows();
   if (Array.isArray(finalRows) && finalRows.length) {
     const del = await asUser(`climb_logs?user_id=eq.${uid}`, { method: "DELETE" }).catch(() => null);
