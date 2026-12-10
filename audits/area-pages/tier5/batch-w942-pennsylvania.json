@@ -1,0 +1,20 @@
+{
+  "pa_f_cramped_face": {
+    "_expect": {"name": "Cramped Face", "region": "Pennsylvania"},
+    "blurb": "Cramped Face is an argillite crag near New Hope. It has eight roped routes graded from 5.3 to 5.9.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106164215/cramped-face", "https://www.mountainproject.com/area/106133953/ralph-stover-state-park-high-rocks"]}
+  },
+  "pa_the_highball_boulder": {
+    "_expect": {"name": "The Highball Boulder", "region": "Pennsylvania"},
+    "blurb": "The Highball Boulder is a diabase bouldering spot near Mount Gretna. Its problems are graded from V0 to V10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/116775009/the-highball-boulder", "https://www.mountainproject.com/area/107023704/highball-area", "https://www.mountainproject.com/area/106746577/governor-dick-park-aka-mount-gretna"]}
+  },
+  "_skipped": {
+    "pa_devils_den": "page Access Issue: no technical rock climbing, boulder pads or chalk allowed there; list also holds V-easy placeholder entries",
+    "pa_northwest_buttress": "list holds an ungraded Easy 5th line mixed with graded routes, page lists 9 against input 8",
+    "pa_birthday_boulder": "parent page says climbing and rappelling are prohibited on rocks along any road in the park; this boulder is on that road; list also has a malformed entry",
+    "pa_f_land_of_the_giants": "page Access Issue: peregrine closure of the Mount Minsi cliffs to climbing",
+    "pa_1_75_her_wall": "list holds an ungraded Easy 5th line mixed with graded routes, page lists 9 against input 8; reached on a rail trail (railroad grade)",
+    "pa_2_2_downtown_wall": "approach follows a railroad grade; parent pages carry a seasonal peregrine closure note"
+  }
+}

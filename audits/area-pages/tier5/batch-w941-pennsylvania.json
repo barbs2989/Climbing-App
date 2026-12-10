@@ -1,0 +1,12 @@
+{
+ "pa_funky_slab_the": {"_expect": {"name": "Funky Slab, The", "region": "Pennsylvania"}, "blurb": "The Funky Slab is a schist bouldering spot near Philadelphia. It has eight problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/107261994/the-funky-slab", "https://www.mountainproject.com/area/106860437/wissahickon-valley-park"]}},
+ "pa_g_the_great_buttress": {"_expect": {"name": "The Great Buttress", "region": "Pennsylvania"}, "blurb": "The Great Buttress is an argillite crag near New Hope. Its roped routes are graded from 5.2 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/106164318/the-great-buttress", "https://www.mountainproject.com/area/106133953/ralph-stover-state-park-high-rocks"]}},
+ "_skipped": {
+  "pa_j_train_in_vain_sector": "approach is along an abandoned railroad bed (parent Safe Harbor South page)",
+  "pa_4_0_austin_powers_buttress": "on the Enola rail trail (railroad bed) under Safe Harbor; own page has no route list",
+  "pa_sunshine_boulders": "parent Crum Woods is college land; own page lists only 2 climbs vs 9",
+  "pa_reservoir_boulders": "page carries a parking Access Issue note (past lot owner refused parking); access not secure",
+  "pa_j_screaming_eagle_area": "Mt Minsi falcon closure of the cliffs on its parent page",
+  "pa_main_area_the_climbs": "only match is The Main Area at Hunter's Rocks: 28+ climbs vs input 8, includes a private-property sub-area, identity unsure"
+ }
+}

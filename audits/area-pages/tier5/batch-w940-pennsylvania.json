@@ -1,0 +1,60 @@
+{
+ "pa_hammond_rocks": {
+  "_expect": {
+   "name": "Hammond Rocks",
+   "region": "Pennsylvania"
+  },
+  "blurb": "Hammond Rocks is a bouldering spot near Mount Holly Springs. It has nine problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117796862/hammond-rocks",
+    "https://www.mountainproject.com/area/109481375/south-central-pa"
+   ]
+  }
+ },
+ "pa_el_camino_boulder": {
+  "_expect": {
+   "name": "El Camino Boulder",
+   "region": "Pennsylvania"
+  },
+  "blurb": "El Camino Boulder is a bouldering spot near Apollo. Its problems are graded from V0 to V2.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203755770/el-camino-boulder",
+    "https://www.mountainproject.com/area/201092751/rock-furnace-trailhead"
+   ]
+  }
+ },
+ "pa_4_right_shoulder": {
+  "_expect": {
+   "name": "Right Shoulder",
+   "region": "Pennsylvania"
+  },
+  "blurb": "Right Shoulder is a quartzite crag near Wrightsville. It has nine roped routes graded from 5.4 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123198110/right-shoulder",
+    "https://www.mountainproject.com/area/123197805/susquehanna-riverlands-state-park"
+   ]
+  }
+ },
+ "pa_l_hawk_s_nest": {
+  "_expect": {
+   "name": "Hawk's Nest",
+   "region": "Pennsylvania"
+  },
+  "blurb": "Hawk's Nest is an argillite crag near New Hope. It has nine roped routes graded from 5.4 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106489023/hawks-nest",
+    "https://www.mountainproject.com/area/106133953/ralph-stover-state-park-high-rocks"
+   ]
+  }
+ },
+ "_skipped": {
+  "pa_trail_valley": "page list includes a Boulder-type route (Chickies Traverse, TR + Boulder) alongside roped routes, and input carries a V9 entry; mixed",
+  "pa_woodcock_valley": "page mixes boulder problems and roped routes; private property on the left of the trail",
+  "pa_brutal_block": "Access Issue box: Lost Crag / State Game Lands closed to rock climbing (parent titled CLOSED)",
+  "pa_b_practice_face": "page list mixes boulder problems with roped routes (Ralph Stover)"
+ }
+}
