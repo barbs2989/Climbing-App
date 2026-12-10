@@ -129,6 +129,16 @@ check(isRecent(day(RECENT_DAYS)) === true && isRecent(day(RECENT_DAYS + 1)) === 
 const hint = (route) => (routeKw({ ...route, activity: [rep(day(2), "A cornice over the gully.")] }).hazards.find((h) => h.label === "Cornice") || {}).official;
 check(hint({ hazards: ["No cornices after July"] }) === false && hint({ hazards: ["Cornices usually gone by July"] }) === false && hint({ hazards: [], objHaz: ["Cornice on the summit ridge"] }) === true && hint({ hazards: ["Cornice on the ridge"] }) === true && hint({ hazards: "Cornice on the ridge; minor loose rock near the top" }) === true,
   "the 'in route info' / 'confirmed' hint: 'No cornices after July' and 'usually gone' are not; an entry naming it is, a play-down word in ANOTHER clause ('; minor loose rock') included");
+/* The keyword scan's gaps (audit of #4344), and the review of #4378: a fix must never HIDE a real report. */
+const says = (text, tags = []) => labels([rep(day(2), text, tags)], { id: "r1", hazards: [] });
+check(says("Wasp nest at the second anchor.") === "Bees / wasps" && says("Got a bee sting at the belay.") === "Bees / wasps" && says("Stung by a hornet on the approach.") === "Bees / wasps", "'wasp nest', 'bee sting', 'stung by' are bees/wasps");
+check(says("Warmed up on Queen Bee, then the main line.") === "(none)" && says("It has been windy all week, beer at the car.") === "(none)", "a route called 'Queen Bee', 'been' and 'beer' are not bees (review of #4378)");
+check(says("Rock-fall in the couloir all morning.") === "Rockfall", "'rock-fall' is rockfall");
+check(says("The rockfall was not bad this time, a few rocks came down.") === "Rockfall", "'was not bad' still REPORTS it: it was there, just mild (review of #4378)");
+check(says("Loose rock wasn’t a problem.") === "(none)" && says("Crevasses were not a problem.") === "(none)" && says("Cornice not an issue now.") === "(none)", "'wasn’t a problem' (curly), 'were not a problem' (plural), 'not an issue' deny it");
+check(/High exposure/.test(says("Summit ridge very exposed to a huge drop on both sides.")), "'exposed to a huge drop' IS exposure (review of #4378: skipping 'exposed to' hid it)");
+check(says("Unconsolidated scree on the descent gully.") === "Loose scree / talus" && says("Unconsolidated rock all over the gully.") === "Loose rock", "'unconsolidated scree' is loose scree and 'unconsolidated rock' loose rock, not deep snow");
+check(says("x", ["Avalanche-prone approach"]) === "(none)", "the 'Avalanche-prone approach' chip describes terrain: not an avalanche report (NOT_HAZARD_TAGS)");
 const stripped = withoutRoadTags([{ date: day(1), condTags: ["Road: washout", "Cornice"] }, { date: day(1), condTags: ["Cornice"] }]);
 check(stripped[0].condTags.join() === "Cornice" && stripped[1].condTags.join() === "Cornice", "withoutRoadTags takes road tags off and leaves the rest");
 
@@ -191,6 +201,7 @@ check(/const hz=rkFlagged\.map\(h=>h\.label\);/.test(ov) && [...ov.matchAll(/hzN
 check(/export function climberFlaggedHazards\(route, activity\) \{/.test(ch) && /export function isClimberFlagged\(h\) \{/.test(ch), "the announcing functions' signatures take no votes (a defaulted third parameter would not show in .length)");
 check(/const extra=uncategorisedRecentHazards\(activityAll\)/.test(cp), "the HAZARDS list's uncategorised rows come from the same builder the announcement uses");
 check(!/recent report"/.test(crow), "a row's 'said it was not present' count is not called 'recent' (it counts reports of any age)");
+check(/const _wildlifeOnly=\(line: string\)=>ENV_HAZ_RE\.test\(line\)&&!_physical\(line\);/.test(sm) && /const envHaz=envRelevant\?_allHaz\.filter\(_wildlifeOnly\)/.test(sm) && /const _OBJECTIVE=\[/.test(sm), "a KNOWN HAZARDS line that names a physical hazard stays there, even if it also names wildlife");
 check(/if \(!wasFolded\) \{ unhook\(\); ringIt\(el\); return; \}/.test(pin), "landOn takes its listeners off on every ending, an open section included");
 const targets = [...(rd + ov).matchAll(/setTab\("([a-z]+)"\);landOn\("climber-hazards"/g)].map((m) => m[1]);
 const uniq = [...new Set(targets)];

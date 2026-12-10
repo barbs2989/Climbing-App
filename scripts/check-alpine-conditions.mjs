@@ -602,6 +602,15 @@ for (const disc of ["mountaineering", "scrambling", "alpine", "ice", "mixed"]) {
 }
 const sportHtml = A.render(Object.assign({}, BASE, { discipline: "sport", grade: "5.10a" }), "forecast");
 eq("a sport route keeps the STAR score, not the alpine flags", [/CONDITIONS SCORE/.test(sportHtml), /CONDITIONS · /.test(sportHtml)], [true, false]);
+// AID (owner, 2026-12-02 round 6, wired 2026-12-09): a big wall mounts the alpine-rock FLAGS card, crag aid the STAR score.
+const aidBigHtml = A.render(Object.assign({}, BASE, { discipline: "aid", grade: "A2", pitches: 12, _dbArea: Object.assign({}, BASE._dbArea, { areaType: "crag" }) }), "forecast"); // crag-typed, so only pitches can make it a big wall (review of #4379)
+const aidCragHtml = A.render(Object.assign({}, BASE, { discipline: "aid", grade: "C1", pitches: 1, _dbArea: Object.assign({}, BASE._dbArea, { areaType: "crag" }) }), "forecast");
+// Review of #4379: a legacy {discipline:"rock", style:"Aid"} row is aid by catOf, and aidCard reads that category.
+eq("...aidCard takes the CATEGORY: a rock route catOf calls aid gets a card, and a non-aid category none",
+  [A.aidCard({ discipline: "rock", style: "Aid", pitches: 1 }, "aid"), A.aidCard({ discipline: "rock", style: "Aid", pitches: 12 }, "aid"), A.aidCard({ discipline: "aid", pitches: 1 }, "trad")],
+  ["crag", "alpine", null]);
+eq("aid: a big wall (12 pitches) mounts the alpine FLAGS card, a one-pitch aid route at a crag the STAR score",
+  [/CONDITIONS · /.test(aidBigHtml), /CONDITIONS SCORE/.test(aidBigHtml), /CONDITIONS · /.test(aidCragHtml), /CONDITIONS SCORE/.test(aidCragHtml)], [true, false, false, true]);
 // A crag route has no trailhead-to-summit line, so its forecast is ONE point at the crag (owner, 2026-10-14),
 // even when it carries pins -- a parking pin is not where you climb.
 // The area is typed a CRAG: trad filed on a PEAK is alpine by catOf's rule, and would rightly keep its key points.

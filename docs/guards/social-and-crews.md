@@ -68,6 +68,45 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
   hosts. Pure WebCrypto under Node, no network.
 
+- **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0640, owner 2026-12-09).** Replays every migration into
+  PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
+  who would try to break it: 60 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
+  `check:guard-wiring`'s EXCLUDED with its trigger.
+  - **What it proves:** signed out reads nothing; a vouch is refused with no climb, off a log that does not name the
+    receiver, off someone else's log, off a trip that has not happened or they were not on, and when it says nothing;
+    one per pair; a reader gets the climb and its MONTH; the voucher cannot move it or touch hidden/moderation; a vouch
+    never stops its own log being deleted, and with the log gone, the partner untagged, the partner's "I wasn't on
+    this climb" or a take-down it leaves the function, the TABLE and the count until re-pointed; only the receiver
+    hides it, and the voucher's own read does not say so; a block either way, a ban and a live suspension silence it
+    and lifting each brings it back; it can be reported and taken down; and the one-time pass in the migration attaches
+    an older vouch to a log or a crew trip and leaves one with no shared climb uncounted.
+  - **Every state is asserted three ways** (`shown`): `vouches_about`, `partner_counts`, and a direct read of the
+    TABLE, which must hand a third party nothing at all. The first version of the read policy re-applied the rules to
+    the table, and an independent review (2026-12-09) found it looser than the function three ways: a viewer the
+    receiver had blocked could still read it, it gave the climb's exact day and crew id where the function gives a
+    month, and the voucher could select `hidden_at` and learn what they are not told. So the table is now readable by
+    a vouch's voucher (minus `hidden_at` and `moderation`, by column grant) and the team only.
+  - **Also from that review, each now asserted:** withdrawing a hidden or removed vouch and vouching again leaves it
+    hidden or removed (`vouch_marks`); a crew trip the crew called off, or that a revealed and undisputed report says
+    one of the two missed, backs no vouch (`vouch_trip_ok`); a held vouch is told to its voucher, who can appeal.
+  - **A second review of those fixes found the edges, each now asserted too:** the voucher could still work out a hide
+    from the RECEIVER's profile (their vouch missing there while their own list said nothing was wrong), so
+    `vouches_about` and the count hand a hidden vouch to its own voucher, unmarked; a re-posted vouch got a NEW id,
+    which shed pending reports and broke the team's action on the old one, so it now takes its old id back; one
+    crewmate's "called off" silenced the two who went, so calling off takes one of the two or two crewmates; and a
+    mark is deleted with either account.
+  - **A third review found two more ways to the same two secrets:** `report_content` answered "not available" for the
+    voucher's own HIDDEN vouch and "your own content" otherwise, which told them; and a voucher could send the `id`
+    of a new vouch, so it could take over the reports of another pair's withdrawn one. The voucher's own vouch is now
+    always found by the report function, and the id is always the database's. It also showed section 9b's called-off
+    check passing with either branch deleted (both were satisfied by one fixture); each branch now has its own case.
+  - **Still not asserted:** `set_account_standing`'s remove-content line for vouches (it needs an admin caller).
+  - **The bug it caught while being written:** the says-something test was `not (a or b or c)` with `b` comparing a
+    key the vouch did not carry. That is `not (false or NULL)`, which is NULL, which a PL/pgSQL `IF` reads as "do not
+    raise", so an empty vouch was written. Every term is now coalesced.
+  - **What it cannot see:** the screens. Nothing here proves the sheet lists the shared climbs, that Hide is drawn, or
+    that the feed leaves the button out. (The live project and those screens are
+    `scripts/oneoff/probe-vouch-rules-e2e.mjs`'s subject: two real accounts, the API the app uses, and Chrome.)
 - **`check:trip-reports` — RELIABILITY'S RULES, executed (0519, owner 2026-11-23).** Replays every migration into PGlite
   with Supabase's default grants, builds four climbers and four crews (yesterday, 20 days ago, next week, and one a
   member LEFT), and drives each rule as the climber who would try to break it: 24 assertions. Hand-run like
