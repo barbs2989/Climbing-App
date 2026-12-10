@@ -175,24 +175,54 @@ try {
   must(!/SNOW ON ROUTE|Getting there/.test(before), "the first screen asks only for the tick (no conditions, no sections)");
 
   // ---- 2. the tick saves first ----
+  // THE NETWORK THIS PROBE CONTROLS. Two things a trailhead connection does, and that the form's
+  // repeated saves have to survive (both were real defects found in review, 2026-12-09):
+  //   slowInsert — the FIRST save (the insert) takes 4 s to come back, so answers given meanwhile
+  //                are saved before the log knows its own row. They must update that row, not
+  //                create a second one.
+  //   failUpdates — a later save cannot reach the account at all. The form must say so, not
+  //                 "Saved", and must send it again by itself once the connection is back.
+  const net = { slowInsert: true, failUpdates: false, inserts: 0, failed: 0 };
+  await page.route("**/rest/v1/climb_logs*", async (route) => {
+    const m = route.request().method();
+    if (m === "POST") { net.inserts++; if (net.slowInsert) await new Promise((r) => setTimeout(r, 4000)); return route.continue(); }
+    if (m === "PATCH" && net.failUpdates) { net.failed++; return route.abort("internetdisconnected"); }
+    return route.continue();
+  });
+  const head = async () => (await dlgText()).slice(0, 220);
+  const waitHead = (re, ms) => page.waitForFunction(({ q, src }) => { const d = document.querySelector(q); return !!d && new RegExp(src).test(d.innerText.slice(0, 220)); }, { q: DLG, src: re.source }, { timeout: ms }).catch(() => {});
+
   must(await tap("Summit", DLG), "an outcome was picked");
   const clicked = await tap("✓ Log it", DLG);
   must(clicked, 'the "✓ Log it" button was found and clicked');
   if (!clicked) { console.error("\ncould not press the save control — nothing below was tested."); process.exit(1); }
-  await settledText(page);
+  // No settledText here: it waits for the text to stop changing, and the header is ABOUT to change (Saving -> Saved)
+  // when the slowed insert returns. The band is drawn by the same render that saved the tick.
+  await page.waitForFunction((q) => { const d = document.querySelector(q); return !!d && /Logged: /.test(d.innerText); }, DLG, { timeout: 15000 }).catch(() => {});
   const afterSave = await dlgText();
   // The form's own promise: it stays open and says the climb is logged, in place of a toast.
   must(/Logged: Summit/.test(afterSave), 'the form stayed open and says "Logged: Summit"');
   must(/How was it\?/.test(afterSave), "the How was it? card is offered next");
 
-  // ---- 2b. answers given after the tick save THEMSELVES ----
-  must(await tap("Patchy", DLG), "answered snow on route");
+  // ---- 2b. answers given BEFORE the first save has come back, with no button pressed ----
+  must(/Saving/.test(await head()), 'while the first save is out, the form says "Saving", not "Saved"');
+  must(await tap("Patchy", DLG), "answered snow on route (the insert is still in flight)");
   must(await tap("Busy", DLG), "answered crowds");
+  await waitHead(/\bSaved\b/, 25000);
+  must(/\bSaved\b/.test(await head()), 'the form says "Saved" once the account has answered, without a button being pressed');
+  net.slowInsert = false;
+
+  // ---- 2b'. a save that cannot reach the account is NOT called saved, and is sent again ----
+  net.failUpdates = true;
   await page.fill(DLG + ' input[aria-label="Car-to-car time in hours"]', "9:30").catch(() => {});
-  // no button is pressed: the form writes a saved log again a moment after its last change
-  await page.waitForFunction((q) => { const d = document.querySelector(q); return !!d && /\bSaved\b/.test(d.innerText.slice(0, 200)); }, DLG, { timeout: 15000 }).catch(() => {});
-  must(/\bSaved\b/.test((await dlgText()).slice(0, 200)), 'the form says "Saved" without a button being pressed');
-  await new Promise((r) => setTimeout(r, 2500)); // let the write itself land before Done
+  await waitHead(/Not saved/, 15000);
+  must(/Not saved/.test(await head()), 'with the connection cut, the form says "Not saved to your account yet"');
+  must(net.failed >= 1, `...and that save really was refused (${net.failed} request(s) cut)`);
+  net.failUpdates = false;
+  await waitHead(/\bSaved\b/, 25000);
+  must(/\bSaved\b/.test(await head()), "with the connection back, the form sends it again by itself and says Saved");
+  must(net.inserts === 1, `one insert was sent for this climb, however many saves followed (${net.inserts})`);
+  await new Promise((r) => setTimeout(r, 1500));
   must(await tap("Done", DLG), "Done was pressed");
   await settledText(page);
   must(!(await page.$(DLG)), "the form closed");
