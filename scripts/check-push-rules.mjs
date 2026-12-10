@@ -465,6 +465,13 @@ console.log("\nVolume");
 await db.exec(`delete from push_outbox where user_id = '${O}'`);
 for (let i = 0; i < 65; i++) await db.query(`insert into messages (sender_id, recipient_id, body) values ($1, $2, 'x')`, [E, O]);
 ok((await q(`select count(*)::int n from push_outbox where user_id = '${O}'`))[0].n === 60, "at most 60 an hour per climber");
+// 0655: queuing a push no longer purges the queue; a daily job does.
+await db.exec(`insert into push_outbox (user_id, title, body, url, tag, created_at) values ('${E}', 'old', 'old', '?', 'old-row', now() - interval '3 days'), ('${E}', 'new', 'new', '?', 'new-row', now() - interval '1 day')`);
+await dm(F, E, "after the old rows");
+ok((await q(`select count(*)::int n from push_outbox where tag = 'old-row'`))[0].n === 1, "queuing a push leaves the queue's old rows to the daily purge (0655)");
+await db.exec(`select push_outbox_purge()`);
+ok((await q(`select count(*)::int n from push_outbox where tag = 'old-row'`))[0].n === 0 && (await q(`select count(*)::int n from push_outbox where tag = 'new-row'`))[0].n === 1,
+  "...which removes rows older than two days and keeps the rest");
 
 console.log("\nWhat a climber can and cannot touch");
 async function as(uid, sql, params = []) {

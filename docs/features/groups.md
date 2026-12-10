@@ -9,6 +9,17 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **The day-before reminder says what the forecast holds** (owner 2026-12-09, Groups redesign follow-up). The soonest event you're
+  going to today or tomorrow that has a catalog place adds that day's forecast word to its *You're going* bell row (*· Rain
+  likely*), from the same read the event sheet shows (`useEventDayForecast`; `_remWxEv` in App). One event per day carries it
+  (a hook cannot loop); a failed or empty read adds nothing. Reporting a public event from outside its group was left out on
+  purpose: an outsider sees only its title in a list, and titles are screened on save (0265's `group_events_screen_floor` and
+  `group_events_screen_after`, both live), which hold or remove a flagged event and so take it off that list; the group itself
+  can still be reported.
+- **Leaving a group gives up its event RSVPs** (owner 2026-12-09; migration 0651). When an active membership ends -- the
+  climber leaves, is removed or is banned (`ban_group_member` deletes the row) -- `group_member_left_drop_rsvps` deletes
+  their RSVPs, going or waitlisted, to the group's events still ahead, unless they were invited to that event; a freed
+  going seat goes to the first on the waitlist through 0621's trigger. RSVPs to past events stay as the record of who went.
 - **A full event takes a waitlist** (owner 2026-12-02, Groups redesign part 3; migration 0621). An RSVP to a capped
   event that is full is no longer refused: the database files it as `group_event_rsvps.status = 'waitlist'` (it decides,
   never the app; `guard_group_event_capacity` counts *going* under the event's row lock), and the sheet's button reads

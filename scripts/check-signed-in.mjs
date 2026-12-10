@@ -340,13 +340,15 @@ try {
     // groups yet") measured 346 characters and failed as "blank or broken" (run 47034511289).
     // The floor now sits under that, and the screen must say YOUR GROUPS, which is what proves
     // the account's own group list rendered.
+    // Since the 2026-12-02 redesign (#4206) the list is headed "All your groups · N", drawn as ALL YOUR
+    // GROUPS · N; the old YOUR GROUPS · N spelling is still accepted.
     // HOME takes the same 300 floor, as in check:ui: on 2026-12-03 it measured 386 with every section drawn
     // (greeting, Notifications · 10 new, FIND, JUMP BACK IN, the list prompt, PINNED STATES) once the fixture
     // crew's day had passed and COMING UP fell away (run 47039292239). Short is not blank; 300 catches a blank one.
     const text = await capture(tab, tab === "Groups" || tab === "Home" ? { min: 300 } : {});
     if (tab === "Groups") {
       asserted++;
-      if (!/^YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the YOUR GROUPS · N heading is absent for an account that owns a group");
+      if (!/^(?:ALL )?YOUR GROUPS · \d+$/m.test(text || "")) fail("Groups", "the ALL YOUR GROUPS · N heading is absent for an account that owns a group");
     }
   }
 

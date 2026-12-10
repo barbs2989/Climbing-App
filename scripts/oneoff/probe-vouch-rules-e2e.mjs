@@ -78,7 +78,6 @@ try {
   const aS = await signIn(A), bS = await signIn(B);
   const a = as(aS.access_token), b = as(bS.access_token), anon = as(null);
   const aRpc = rpcOf(a), bRpc = rpcOf(b), anonRpc = rpcOf(anon);
-  const firstB = B.name.split(" ")[0];
 
   // ── 1. the rules, live, through PostgREST ─────────────────────────────────────────────────────────────────────
   const anonTable = await anon("vouches?select=id&limit=1"), anonFn = await anonRpc("vouches_about", { p_user: B.id });
@@ -101,30 +100,40 @@ try {
   if (await crewsTab.count()) { await crewsTab.click(); await pA.waitForTimeout(2500); }
   const findBtn = pA.getByRole("button", { name: /^Find$/ }).first();
   if (await findBtn.count()) { await findBtn.click(); await pA.waitForTimeout(2000); }
-  const search = pA.getByPlaceholder(/Search climbers by name/).first();
-  if (await appear(search, 15000)) { await search.fill(B.name); await pA.waitForTimeout(4000); }
-  const openProfile = pA.getByRole("button", { name: /Full profile/ }).first();
-  const found = await appear(openProfile, 20000);
-  check(found, "A finds B by name in Crews › Find");
+  // B is A's FRIEND in the fixture, and Find lists friends under "Friends". (A first version searched B by name and
+  // clicked the first "Full profile" on the page: the name search found nobody, the list under it began with a
+  // different account, and the probe went looking for B's Vouch button on that climber's profile.) The card is found
+  // by B's own name or username, and the profile it opens is checked before anything is tapped on it.
+  const friendsBtn = pA.getByRole("button", { name: /^Friends$/ }).first();
+  if (await appear(friendsBtn, 15000)) { await friendsBtn.click(); await pA.waitForTimeout(4000); }
+  const who = new RegExp(B.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + String(B.username || "~none~").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const cardOfB = pA.locator("div").filter({ hasText: who }).filter({ has: pA.getByRole("button", { name: /Full profile/ }) }).last();
+  const openProfile = cardOfB.getByRole("button", { name: /Full profile/ }).first();
+  const found = await appear(openProfile, 25000);
+  check(found, "A finds B's card under Crews › Find › Friends");
   await pA.screenshot({ path: path.join(OUT, "1-find-b.png") });
   if (found) { await openProfile.click(); await pA.waitForTimeout(3000); }
-  const vouchBtn = pA.getByRole("button", { name: "Vouch for " + firstB }).first();
+  const profile = pA.getByRole("dialog").filter({ hasText: who }).last();
+  check(await appear(profile, 20000), "...and it is B's profile that opens", (await pA.getByRole("dialog").last().innerText().catch(() => "")).slice(0, 80));
+  const vouchBtn = profile.getByRole("button", { name: /^Vouch for / }).first();
   check(await appear(vouchBtn, 20000), "B's profile offers Vouch");
   if (await vouchBtn.count()) { await vouchBtn.click(); }
   const sheet = pA.getByRole("dialog", { name: "Vouch for a climber" });
   await appear(sheet, 20000);
-  const radio = sheet.getByRole("radio").first();
-  const listed = await appear(radio, 20000);
+  // The CLIMB list's own radios: the star ratings are radios too, and a bare getByRole("radio") found those while the
+  // list was still loading, so "the sheet lists the climb" passed on the stars and the next check read the loading line.
+  const radio = sheet.getByRole("radiogroup", { name: "Climb you did together" }).getByRole("radio").first();
+  const listed = await appear(radio, 45000);
   check(listed, "the vouch sheet lists the climb A and B share (not the \"climb together first\" explainer)", (await sheet.innerText().catch(() => "")).slice(0, 160));
   check(/Crew trip/.test(await sheet.innerText().catch(() => "")), "...as a crew trip, with its day");
   const post = sheet.getByRole("button", { name: "Post vouch" });
   check(await post.isDisabled().catch(() => false), "Post is disabled until the vouch says something");
   await pA.screenshot({ path: path.join(OUT, "2-vouch-sheet.png") });
-  const again = sheet.getByText(new RegExp("I.d climb with " + firstB + " again")).first();
+  const again = sheet.getByText(/I.d climb with .+ again/).first();
   if (await again.count()) { await again.click(); await pA.waitForTimeout(500); }
   check(!(await post.isDisabled().catch(() => true)), "ticking \"I'd climb with them again\" enables it");
   if (await post.count()) await post.click();
-  const toast = pA.getByText("Vouch posted for " + firstB).first();
+  const toast = pA.getByText(/^Vouch posted for /).first();
   check(await appear(toast, 20000), "the app says \"Vouch posted\" once the write has landed");
   await pA.screenshot({ path: path.join(OUT, "3-posted.png") });
   const given = ((await aRpc("vouches_given", {})).json || [])[0];
