@@ -108,7 +108,7 @@ export function RateForm({ uid, onFeedback }) {
   // Arrow keys move the choice, as a radio group does.
   const key = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setStars(Math.min(5, stars + 1)); } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setStars(Math.max(1, stars - 1)); } };
   if (state === "sent") return <div role="status" style={{ textAlign: "center", padding: "8px 0 2px" }}>
-    <div aria-hidden="true" style={{ fontSize: 30, color: "#e3b341", letterSpacing: 4 }}>{"★".repeat(stars)}</div>
+    <div aria-hidden="true" style={{ fontSize: 30, color: "#d9b44a", letterSpacing: 4 }}>{"★".repeat(stars)}</div>
     <div style={{ fontSize: 14, color: C.text, fontWeight: 700, marginTop: 8 }}>Thanks — your rating reached the ClimbMatch team.</div>
     {uid ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, lineHeight: 1.5 }}>Rate again any time; your newest rating replaces this one.</div> : null}
     {onFeedback ? <button type="button" onClick={onFeedback} style={{ marginTop: 12, padding: "8px 16px", minHeight: 44, background: "transparent", color: C.blue, border: "1px solid " + C.blue, borderRadius: 8, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>Tell us more in Feedback</button> : null}
@@ -119,7 +119,7 @@ export function RateForm({ uid, onFeedback }) {
       <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, margin: "10px 0 4px" }}>{"A rating on " + store.name + " helps other climbers find ClimbMatch. Or rate us here — that one comes only to the team."}</div>
     </> : <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginBottom: 4 }}>How is ClimbMatch working for you? Your rating goes straight to the ClimbMatch team.</div>}
     <div role="radiogroup" aria-label="Your rating, out of 5 stars" onKeyDown={key} style={{ display: "flex", justifyContent: "center", gap: 4, margin: "10px 0 2px" }}>
-      {[1, 2, 3, 4, 5].map((s) => <button key={s} type="button" role="radio" aria-checked={stars === s} aria-label={s + (s === 1 ? " star" : " stars")} tabIndex={stars === s || (!stars && s === 1) ? 0 : -1} onClick={() => setStars(s)} style={{ width: 52, height: 52, padding: 0, border: "none", background: "transparent", fontSize: 40, lineHeight: 1, cursor: "pointer", color: s <= stars ? "#e3b341" : C.textMuted, opacity: s <= stars ? 1 : 0.55 }}>★</button>)}
+      {[1, 2, 3, 4, 5].map((s) => <button key={s} type="button" role="radio" aria-checked={stars === s} aria-label={s + (s === 1 ? " star" : " stars")} tabIndex={stars === s || (!stars && s === 1) ? 0 : -1} onClick={() => setStars(s)} style={{ width: 52, height: 52, padding: 0, border: "none", background: "transparent", fontSize: 40, lineHeight: 1, cursor: "pointer", color: s <= stars ? "#d9b44a" : C.textMuted, opacity: s <= stars ? 1 : 0.55 }}>★</button>)}
     </div>
     <div aria-hidden="true" style={{ textAlign: "center", fontSize: 12.5, color: C.textMuted, minHeight: 18 }}>{[tx("Tap a star"), "Poor", "Fair", "Good", "Very good", "Excellent"][stars]}</div>
     {stars ? <>
