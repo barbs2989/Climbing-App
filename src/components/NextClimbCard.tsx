@@ -8,6 +8,8 @@ export type NextClimb =
   | { state: "unavailable" }
   /** `asked`: crews you asked to join that the organizer has not answered (Mine lists them). */
   | { state: "none"; asked?: number }
+  /** No crew, but an objective with a target day still ahead: the soonest one. Only the climber sees a target day. */
+  | { state: "target"; routeId: string | number; name: string; when: string; asked?: number }
   | {
     state: "some";
     crewId: string | number;
@@ -30,6 +32,10 @@ interface NextClimbCardProps {
   onFind: () => void;
   /** Crews › Mine with + Create a crew open. */
   onStart: () => void;
+  /** Start a crew for that climb with the target day filled in. */
+  onStartForDay: (routeId: string | number, day: string) => void;
+  /** Partner search set to that climb. */
+  onFindFor: (routeId: string | number) => void;
 }
 
 /**
@@ -37,7 +43,7 @@ interface NextClimbCardProps {
  * next one). With a crew: its place and its day (Locked in, or the soonest day proposed), and Open crew. With none:
  * Get out climbing -- Find a crew or partner, or Start a crew. A failed crews read says so; it is not "no plan".
  */
-export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, onStart }: NextClimbCardProps) {
+export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, onStart, onStartForDay, onFindFor }: NextClimbCardProps) {
   if (!next || next.state === "loading") return null;
   const box = { ...CARD(C), marginBottom: 14 };
   const title = { fontSize: 16, fontWeight: 800, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" as const };
@@ -53,6 +59,22 @@ export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, on
       {next.asked ? <button type="button" onClick={onSeeCrews} style={{ ...BTN_SECONDARY(C), flex: "1 1 110px", minHeight: 44 }}>Your crews</button> : null}
     </div>
   </section>;
+  /* A FALLBACK, NOT A RIVAL (owner, 2026-12-09): a crew always wins this card. With no crew, an objective you gave a
+     target day is the plan you have, so the card names it and offers the two ways to turn it into a trip. */
+  if (next.state === "target") {
+    const t = next;
+    const tDay = new Date(t.when + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" });
+    return <section aria-label="Your next climb" data-cm-next-climb="target" style={box}>
+      <div style={EYEBROW(C.blue)}>Your next climb</div>
+      <div style={title}>{t.name}</div>
+      <div style={sub}>{"Your target day is " + tDay + " · no crew yet. Only you see this day."}</div>
+      <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
+        <button type="button" onClick={function () { onStartForDay(t.routeId, t.when); }} style={{ ...BTN_PRIMARY(C), flex: "1 1 150px", minHeight: 44 }}>Start a crew for that day</button>
+        <button type="button" onClick={function () { onFindFor(t.routeId); }} style={{ ...BTN_SECONDARY(C), flex: "1 1 110px", minHeight: 44 }}>Find partners</button>
+        {t.asked ? <button type="button" onClick={onSeeCrews} style={{ ...BTN_SECONDARY(C), flex: "1 1 110px", minHeight: 44 }}>Your crews</button> : null}
+      </div>
+    </section>;
+  }
   const day = next.when ? new Date(next.when + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }) : "";
   const line = next.set ? day + " · Locked in" : next.when ? "Proposed " + day + " · no day agreed yet" : "No day picked yet";
   return <section aria-label="Your next climb" data-cm-next-climb="some" style={box}>
