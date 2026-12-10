@@ -1,0 +1,19 @@
+{
+ "ri_penny_hill_boulders_the": {"_expect": {"name": "Penny Hill Boulders, The", "region": "Rhode Island"},
+  "blurb": "The Penny Hill Boulders is a bouldering spot near West Greenwich. It has five problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107533738/the-penny-hill-boulders", "https://www.mountainproject.com/route/107558295/porcelain-hook-slide", "https://www.mountainproject.com/area/107478460/arcadia-management-area"]}},
+ "ri_social_distancing_boulder": {"_expect": {"name": "Social Distancing Boulder", "region": "Rhode Island"},
+  "blurb": "Social Distancing Boulder is a bouldering spot near Warwick. It has five problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118822552/social-distancing-boulder", "https://www.mountainproject.com/area/111259332/rocky-point"]}},
+ "ri_the_whale_boulder": {"_expect": {"name": "The Whale Boulder", "region": "Rhode Island"},
+  "blurb": "The Whale Boulder is a bouldering spot near Lincoln. It has five problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112540780/the-whale-boulder", "https://www.mountainproject.com/area/112540776/slick-50-whale-area", "https://www.mountainproject.com/area/105913161/lincoln-woods"]}},
+ "_skipped": {
+  "ri_quarry_the": "page list mixes one top-rope route with boulder problems",
+  "ri_sean_timothy_gilman_boulder": "parent Rockville page carries a be-discreet access note (patchwork of owners); land status of the crag itself not stated",
+  "ri_zeezus_wall": "page list mixes a top-rope route with boulder problems",
+  "ri_treasure_trove": "Beach Pond (RI/CT border), place unsure",
+  "ri_the_om_boulder": "page list holds a V-easy placeholder entry; parent is the De Coppet Estate (private land)"
+ },
+ "_conflicts": {}
+}
