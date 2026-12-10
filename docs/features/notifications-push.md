@@ -49,7 +49,9 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   lost by a brand-new device, or refused by the push service no longer silences the rest of the chat. One queued in the
   last **5 minutes** also counts (0610; 30 seconds in 0600), so two quick messages do not buzz twice and a phone out of
   signal, which shows nothing, is not queued one push per message. A phone back in signal that is handed a backlog buzzes
-  **once a minute per chat** (`public/sw.js`: a push whose tag already buzzed in the last minute replaces it quietly).
+  **once a minute per chat** (`public/sw.js`: a push whose tag already buzzed in the last minute replaces it quietly;
+  the look-then-show runs one push at a time per tag, `oneAtATime`, because overlapping handlers all buzzed). Not on an
+  iPhone: Safari ignores `renotify`, so there every push alerts.
   **No Web Push Topic** (it was tried in #4343 and removed): FCM maps a Topic to a collapse key and keeps at most four
   per device, so a phone offline for a day could silently lose a fifth chat or a once-only fire alert. A chat under a
   popup (a profile, the résumé, the Menu, Settings) does not count as on screen, so its push shows. The read time the
@@ -162,7 +164,7 @@ this sends the same alerts to the phone for climbers whose app is closed.
 | `lib/push.js` | `pushSupport`, `enablePush`, `disablePush`, `forgetThisDevice`, `askSnoozed`, `snoozeAsk`, `usePush` |
 | `lib/auth.js` | `signOut` (forgets this device first) |
 | `src/components/PushAskCard.tsx` | `PushAskCard`, the app's own ask |
-| `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
+| `src/components/SettingsNotifsSheet.tsx` | `PhoneRow`, the *Phone notifications* switch; a failed settings or device read (`usePush` `failed`) shows *Couldn’t check phone notifications* with **Try again**, never a missing row |
 | `ClimbMatch.jsx` | `maybeAskPush`, `turnOnPush`, `turnOffPush`, `pushOpen` (a tapped push), `pushViewRef` (which chat is on screen), `openCommentThread` (a bell alert and a comment push open the same place) |
 | `supabase/migrations/0595_push_comment_replies_and_mentions.sql` | `push_on_comment`, `push_comment_place`, `push_comment_readable_by`, `push_comment_preview` |
 | `supabase/migrations/0603_push_comment_after_screening_and_report_readers.sql` | `push_comment_pending`, `push_comment_flush` (the every-minute `push-comment-flush` job), `push_comment_readable_by` for trip reports |
