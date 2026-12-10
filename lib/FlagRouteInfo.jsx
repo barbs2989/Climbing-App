@@ -32,7 +32,7 @@ export default function FlagRouteSheet({ target, busy, onClose, onSubmit }) {
         <textarea aria-label="What looks wrong" value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} rows={4} placeholder="What looks wrong, and when you were there" style={{ width: "100%", boxSizing: "border-box", background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "9px 12px", fontSize: 13.5, fontFamily: "inherit", resize: "vertical", lineHeight: 1.5 }} />
         <div style={{ fontSize: 11, color: C.textMuted, marginTop: 4, textAlign: "right" }}>{text.length + " / 1000"}</div>
         <button disabled={!can} onClick={() => onSubmit(text.trim())} style={{ width: "100%", marginTop: 8, padding: 12, borderRadius: 8, border: "none", background: can ? C.actionSolid : C.surface,boxShadow:(can)?SOLID_LEDGE(C):"none", color: can ? C.onSolid : C.textMuted, fontSize: 13.5, fontWeight: 700, cursor: can ? "pointer" : "default" }}>{busy ? "Sending…" : "Send flag"}</button>
-        <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>A flag never changes the page by itself. If the detail is open to edits and you know the right value, use Edit instead; a locked detail can only be flagged.</div>
+        <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>A flag never changes the page by itself. If you know the right value, use Edit instead: a locked detail takes a correction when you say why. The name and the discipline can only be flagged.</div>
       </div>
     </div>
   </div>, document.body);

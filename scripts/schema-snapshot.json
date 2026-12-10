@@ -1,6 +1,6 @@
 {
   "note": "Generated from the live database by scripts/refresh-schema-snapshot.mjs. Do not hand-edit.",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10",
   "tables": {
     "accessibility_reports": [
       "assistive",
@@ -287,11 +287,13 @@
     "contributions": [
       "applied_value",
       "area_id",
+      "challenges_lock",
       "contributor",
       "created_at",
       "field",
       "id",
       "kind",
+      "prior_column",
       "prior_value",
       "reason",
       "result_id",
@@ -533,6 +535,8 @@
     "group_event_rsvps": [
       "created_at",
       "event_id",
+      "promoted_at",
+      "status",
       "user_id"
     ],
     "group_events": [
@@ -716,6 +720,7 @@
     ],
     "objectives": [
       "created_at",
+      "revived_at",
       "route_id",
       "user_id"
     ],
@@ -816,7 +821,10 @@
     "push_comment_pending": [
       "comment_id",
       "created_at",
+      "first_at",
       "kind",
+      "requeues",
+      "text_snapshot",
       "user_id"
     ],
     "push_fire_sent": [
@@ -1213,12 +1221,27 @@
       "verification_type",
       "verified_at"
     ],
+    "vouch_marks": [
+      "from_id",
+      "hidden_at",
+      "moderation",
+      "to_id",
+      "vouch_id"
+    ],
     "vouches": [
       "created_at",
       "from_id",
+      "hidden_at",
       "id",
+      "log_id",
+      "moderation",
       "reason",
-      "to_id"
+      "to_id",
+      "trip_area_id",
+      "trip_crew",
+      "trip_date",
+      "trip_route_id",
+      "updated_at"
     ],
     "zip_centroids": [
       "lat",

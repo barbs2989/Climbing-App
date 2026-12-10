@@ -107,7 +107,7 @@ ok("openEdit consults profileUnavailable at all", guardAt >= 0,
   "the entry point is ungated — this is the discriminator the class turns on");
 ok("...and it does so BEFORE setEditDraft", guardAt >= 0 && draftAt > guardAt,
   "a guard placed after the draft is unreachable in exactly the case it exists for");
-ok("...and it returns rather than falling through", /return;\}setEditDraft\(/.test(oe),
+ok("...and it returns rather than falling through", /return(?: false)?;\}setEditDraft\(/.test(oe) /* `return false` since 2026-12-09: callers that close their own screen first (résumé, Menu, Settings) keep it open when the editor refuses */,
   "without the early return the draft is built anyway and the refusal is decorative");
 
 // ---- 4. the stake, executed rather than asserted -------------------------------------------------
