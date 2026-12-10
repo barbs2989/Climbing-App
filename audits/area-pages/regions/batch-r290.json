@@ -1,0 +1,70 @@
+{
+ "ca_ryan_campground": {
+  "_expect": {
+   "name": "Ryan Campground",
+   "region": "California"
+  },
+  "blurb": "Ryan Campground is a climbing area in central Joshua Tree National Park, with boulders and trad crags scattered around the Ryan area. Bouldering makes up the biggest share, mostly easy to moderate problems with a few reaching into the V6 to V7 range, and trad comes next, with only a handful of sport and top-rope routes. Trad grades run from about 5.4 to 5.12, spread fairly evenly. Headstone Rock, a small formation east of Ryan, is the area's main attraction and holds a couple of classic moderates. The Manure Pile is a large central formation with relatively few routes. Facet Boulder, Master Boulder, Sacred Land and Lost Rocks add more to climb.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105720630/ryan-campground",
+    "https://mountainproject.com/area/105721560/ryan-campground-bouldering"
+   ]
+  }
+ },
+ "ca_silver_lake_2": {
+  "_expect": {
+   "name": "Silver Lake",
+   "region": "California"
+  },
+  "blurb": "Silver Lake is a climbing area in a lake basin along Highway 88, just west of Kirkwood. It suits a wide range of climbers, with crags, a lot of bouldering and some easy multipitch. Trad is the largest share, followed by bouldering, sport and top-rope, with routes from easy 5.5 up to 5.13 and boulders from V2 to V12. Old Camp Bluff holds the most climbs and offers lead and top-rope routes on short, steep rock. Emigrant Wall is a long, easy multipitch on low-angle granite. The Freaks is mainly a bouldering area with many problems, and Approach Boulder is a smaller area in the basin.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/112064293/silver-lake",
+    "https://sites.google.com/site/climbhwy88/climbing-sites/silverlake"
+   ]
+  }
+ },
+ "co_badger_flats": {
+  "_expect": {
+   "name": "Badger Flats",
+   "region": "Colorado"
+  },
+  "blurb": "Badger Flats is a crag area in the South Platte region of Colorado, northwest of Lake George, roughly an hour's drive west of Colorado Springs, at roughly 9,200 feet. Sport routes lead, with a good number of trad lines and a few boulder problems. Grades run from 5.4 to 5.11, mostly 5.8 to 5.10. The rock is Pikes Peak granite and pegmatite, mostly good and sometimes excellent, from smooth and fine-grained to covered in chickenheads. Valley of the Chickens holds the most climbs, with short approaches to its formations, such as Chicken Rock, Rooster Tail and The Egg. Feral Petunia, Duck Rock and Upper Feral hold the rest. Summer and fall are the usual seasons, with south-facing rock workable in winter and spring.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113186062/badger-flats",
+    "https://www.mountainproject.com/area/113332116/valley-of-the-chickens?print=1"
+   ]
+  }
+ },
+ "co_tunnel_1_trail_boulders": {
+  "_expect": {
+   "name": "Tunnel 1 Trail Boulders",
+   "region": "Colorado"
+  },
+  "blurb": "Tunnel 1 Trail Boulders is a bouldering area low in Clear Creek Canyon near Golden, close to the canyon's east mouth, below the Canal Zone routes. Every climb is a boulder problem, from V0 to V10, with the greatest numbers between V1 and V7 and a thinner tail of harder problems above. The area is known as a winter spot, because the boulders catch sun for most of the day. Long Boulder, Magnum 40 and Fridge With No Name Boulder hold the most problems, and Fridge With No Name Boulder sits at the base of a gully directly below Canal Zone, with problems from V1 to V7. Welch Ditch Bridge, The Flume Trail Boulders and Super Shrimp Wall add smaller groups.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/121275895/tunnel-1-trail-boulders",
+    "https://www.mountainproject.com/area/121457708/fridge-with-no-name-boulder"
+   ]
+  }
+ },
+ "il_b_west_falls": {
+  "_expect": {
+   "name": "West Falls",
+   "region": "Illinois"
+  },
+  "blurb": "West Falls is the western section of the Jackson Falls canyon in southern Illinois, running from the Gallery along to Dynasty Wall. Sport climbing dominates, with a few trad routes, and grades run from 5.8 to 5.13, concentrated at 5.10 to 5.12. Jackson Falls has tight-grained sandstone cliffs, and its climbing includes friction slabs and near-vertical walls as well as overhanging ground. Within West Falls, the Gallery has big-holds climbing, Dynasty Wall is overhung, and Battle Axe Tower has classic sandstone slabs. Applejack Wall holds the most climbs, with Exam Wall also among the larger sectors. At Jackson Falls the weather is most agreeable from September through December, with spring pleasant but wetter and summer hard going.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113717843/west-falls",
+    "https://climbinghouse.com/jackson-falls-guide/"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_badger_mountain": "wrapper region that holds only one other input region (Badger Flats, 83 of 83 climbs)"
+ }
+}
