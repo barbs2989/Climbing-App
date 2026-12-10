@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_northwest_buttress",
+  "last_processed_id": "wa_nw_face_var_remsberg_variation",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_north_ridge_3 through wa_northwest_buttress (Cutthroat Peak, Primus Peak, North Star Mountain, Colchuck Peak, Mount Formidable, Johannesburg Mountain, Argonaut Peak, Sloan Peak). Four routes skipped as area_type=crag (wa_north_ridge_7/Aiguille de l'M, wa_north_ridge_west_side/Molar Tooth, wa_north_tower_ridge_route/North Face Tiffany Mountain, wa_northwest_face/Vasiliki Tower). No confirmed errors -- all eight high_point_ft values already matched their area elevation_ft exactly. Flagged (both reaffirming existing on-file gaps, not new): wa_northeast_ridge_1963_route (Johannesburg) -- the 1963 FA still cannot be pinned to this specific ridge line vs. a separate 1963 NE Face climb or a 1957 NE Rib found this pass; wa_north_star_mountain_east_route -- no source documents an East Route by that name, and its gain_ft (4500) runs slightly below the simple trailhead-to-summit difference (4868), though unverifiable without a GPS track. Also newly corroborated (no fix needed, already correct): wa_northwest_buttress (Sloan Peak) FA 2000 confirmed by a CascadeClimbers TR literally titled \"FA 09/23/2000\", resolving the row's own flagged 2000-vs-2020 conflict in favor of the stored value; wa_north_ridge_4 (Primus Peak) FA Mark Bebie 1986 corroborated by his own AAJ 1987 account. WebFetch to mountainproject.com/cascadeclimbers.com/americanalpineclub.org blocked by network allowlist all run; WebSearch snippets only.",
+  "pass_note": "Eight routes id-ascending from wa_northwest_face_2 through wa_nw_face_var_remsberg_variation (Kangaroo Temple, Little Big Chief Mountain, South Early Winters Spire, Northwest Mox Peak x2, Dorado Needle, Boston Peak, Liberty Bell). No confirmed errors -- all eight high_point_ft values and peak coordinates already matched their area rows exactly. Flagged: wa_northwest_mox_peak_northeast_ridge and wa_northwest_mox_peak_standard both claim the same 1941 Beckey-brothers FA on Northwest Mox Peak for two differently-described lines -- only one can be the real 1941 route, and web search snippets corroborate the peak-level 1941 history but not which named line it was, so this needs a direct guidebook/AAJ-note look rather than a guess. Also newly corroborated (no fix needed, already correct): wa_northwest_face_2 (Kangaroo Temple) FA 1942 confirmed by Mountaineers.org and a CascadeClimbers TR titled '1942 Route - North West Face'; wa_northwest_ridge (Dorado Needle) FA July 1940 (Anderson/Boyer/Gorton) confirmed by Wikipedia, Mountain Project and an NPS blog post. WebFetch to mountainproject.com/summitpost.org/publications.americanalpineclub.org/stevensong.com blocked by network allowlist all run; WebSearch snippets only.",
   "batches": [
     {
       "batch_number": 1,
@@ -12280,6 +12280,25 @@
       "flagged_for_human_review": 2,
       "clean": 6,
       "note": "Eight routes id-ascending from wa_north_ridge_3 through wa_northwest_buttress (Cutthroat Peak, Primus Peak, North Star Mountain, Colchuck Peak, Mount Formidable, Johannesburg Mountain, Argonaut Peak, Sloan Peak). Four routes skipped as area_type=crag (wa_north_ridge_7/Aiguille de l'M, wa_north_ridge_west_side/Molar Tooth, wa_north_tower_ridge_route/North Face Tiffany Mountain, wa_northwest_face/Vasiliki Tower). No confirmed errors -- all eight high_point_ft values already matched their area elevation_ft exactly. Flagged (both reaffirming existing on-file gaps, not new): wa_northeast_ridge_1963_route (Johannesburg) -- the 1963 FA still cannot be pinned to this specific ridge line vs. a separate 1963 NE Face climb or a 1957 NE Rib found this pass; wa_north_star_mountain_east_route -- no source documents an East Route by that name, and its gain_ft (4500) runs slightly below the simple trailhead-to-summit difference (4868), though unverifiable without a GPS track. Also newly corroborated (no fix needed, already correct): wa_northwest_buttress (Sloan Peak) FA 2000 confirmed by a CascadeClimbers TR literally titled \"FA 09/23/2000\", resolving the row's own flagged 2000-vs-2020 conflict in favor of the stored value; wa_north_ridge_4 (Primus Peak) FA Mark Bebie 1986 corroborated by his own AAJ 1987 account. WebFetch to mountainproject.com/cascadeclimbers.com/americanalpineclub.org blocked by network allowlist all run; WebSearch snippets only."
+    },
+    {
+      "batch_number": 617,
+      "date": "2026-12-09",
+      "pass": 9,
+      "route_ids": [
+        "wa_northwest_face_2",
+        "wa_northwest_face_4",
+        "wa_northwest_face_boving_pollock",
+        "wa_northwest_mox_peak_northeast_ridge",
+        "wa_northwest_mox_peak_standard",
+        "wa_northwest_ridge",
+        "wa_northwest_ridge_2",
+        "wa_nw_face_var_remsberg_variation"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 2,
+      "clean": 6,
+      "note": "No SQL file this batch -- nothing cleared the two-source confirmation bar for a fix. Flagged: wa_northwest_mox_peak_northeast_ridge and wa_northwest_mox_peak_standard both claim the identical 1941 Beckey-brothers FA on Northwest Mox Peak for two differently-described lines; unresolved by search snippets alone. See audits/wa-alpine-audit-log.md for full detail."
     }
   ],
   "outage_runs": [

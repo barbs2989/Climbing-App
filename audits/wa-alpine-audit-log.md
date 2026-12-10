@@ -42266,3 +42266,58 @@ the full page.
 Next batch continues id-ascending from `wa_northwest_buttress` (next in-scope id in this pass:
 to be determined by querying `routes` for the next `area_type = 'peak'` alpine/mountaineering row
 after this id).
+
+## 2026-12-09 — Pass 9, Batch 617
+
+Eight routes id-ascending from `wa_northwest_face_2` through `wa_nw_face_var_remsberg_variation`:
+Kangaroo Temple's Northwest Face, Little Big Chief Mountain's Northwest Face (Falcon Route),
+South Early Winters Spire's Northwest Face (Boving-Pollock), Northwest Mox Peak's Northeast Ridge
+and Standard Route/Northwest Spire, Dorado Needle's Northwest Ridge, Boston Peak's Northwest
+Ridge, and Liberty Bell's NW Face Var. (Remsberg Variation).
+
+**Confirmed errors, fixed (0):** none this batch. All eight routes' `high_point_ft` already
+matched their parent area's `elevation_ft` exactly (Kangaroo Temple 7,572; Little Big Chief
+Mountain 7,225; South Early Winters Spire 7,807; Northwest Mox Peak 8,407; Dorado Needle 8,440;
+Boston Peak 8,894; Liberty Bell Mountain 7,720), and every route's `approach_logistics` peak
+coordinate matched its area row's lat/lng.
+
+**Flagged, unresolved (2):** `wa_northwest_mox_peak_northeast_ridge` and
+`wa_northwest_mox_peak_standard` both claim the identical first ascent — Fred and Helmy Beckey,
+1941 — on Northwest ("Easy") Mox Peak, for two differently-described lines (the Northeast Ridge's
+snow-finger-to-saddle line vs. the Standard Route's description). Only one line can be the actual
+1941 route. Web research corroborates the *peak-level* history (Beckey brothers made the FA of
+both Mox spires in June 1941, NW before SE — Wikipedia's "Mox Peaks" article and several
+trip-report summaries agree), but no source found (via search snippets only; WebFetch to
+mountainproject.com/summitpost.org/publications.americanalpineclub.org/stevensong.com was blocked
+by this session's network policy) ties the 1941 ascent to one named line over the other. The one
+dated AAJ reference surfaced (AAJ 1965, vol. 14 no. 2, p. 411) describes a 1965 ascent as the
+"third ascent and new route" via a West Ridge, implying the 1941 FA and 1965's predecessor used
+some other, still-unidentified line — consistent with a genuine duplicate/mix-up between these two
+database rows, but not enough to say which row is wrong. Needs a direct look at Beckey's Cascade
+Alpine Guide or the original AAJ first-ascent note (neither surfaced via search) rather than a
+guessed fix.
+
+**Clean (6):** `wa_northwest_face_2` (Kangaroo Temple) — FA (Fred & Helmy Beckey, 1942)
+corroborated independently by Mountaineers.org and a CascadeClimbers trip report literally titled
+"1942 Route - North West Face." `wa_northwest_face_4` (Little Big Chief Mountain) — FA date
+discrepancy (AAC's Sept 10, 2001 vs. Mountain Project's rounded "August 2001") already resolved in
+this row's own `corrections` field; nothing new. `wa_northwest_face_boving_pollock` (South Early
+Winters Spire) — the route name credits "Boving-Pollock" while the `fa` column reads "Boving and
+Kerns, 1977"; not a contradiction, since the row's own `overview` already explains this as two
+different ascents of the same line (aid FA by Boving & Pollock, 1976; free ascent by Boving &
+Kerns, 1977) — internally consistent, no fix needed. `wa_northwest_ridge` (Dorado Needle) — FA
+(Lloyd Anderson, Karl Boyer, Tom Gorton, July 1940) confirmed by Wikipedia, Mountain Project, and
+an NPS blog post, all agreeing on party and date (one source spells the third climber "Gordon,"
+but the majority, including Mountain Project, agree with the stored "Gorton"). `wa_northwest_ridge_2`
+(Boston Peak) — the FA month discrepancy (Mountain Project's July 2018 vs. AAJ's August 2018, same
+Boyce-Willis "Boston Marathon" enchainment) is already resolved in this row's own `corrections`
+field; nothing new. `wa_nw_face_var_remsberg_variation` (Liberty Bell) — no issues found; FA party
+(Dale Remsberg & Scott Stimpson) has no year on file, which is a data gap rather than a
+contradiction.
+
+WebFetch to mountainproject.com, summitpost.org, publications.americanalpineclub.org, and
+stevensong.com remained blocked by this session's network allowlist throughout; WebSearch
+snippets were the only source available for all three FA checks this batch.
+
+Next batch continues id-ascending from `wa_nw_face_var_remsberg_variation` (next in-scope id in
+this pass: `wa_nw_ridge_2`, Colchuck Balanced Rock).
