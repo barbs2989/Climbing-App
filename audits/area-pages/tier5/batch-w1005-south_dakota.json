@@ -1,0 +1,60 @@
+{
+ "sd_meridian_boulder": {
+  "_expect": {
+   "name": "Meridian Boulder",
+   "region": "South Dakota"
+  },
+  "blurb": "Meridian Boulder is a bouldering spot near Custer. It has nine problems graded from V2 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110660386/meridian-boulder",
+    "https://www.mountainproject.com/area/110659967/american-outlaw-boulders"
+   ]
+  }
+ },
+ "sd_hipster_cave": {
+  "_expect": {
+   "name": "Hipster Cave",
+   "region": "South Dakota"
+  },
+  "blurb": "Hipster Cave is a southwest-facing bouldering spot near Keystone. It has eight problems graded from V3 to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118104178/hipster-cave",
+    "https://www.mountainproject.com/area/118104092/hippie-hole"
+   ]
+  }
+ },
+ "sd_bunny_slope_the": {
+  "_expect": {
+   "name": "Bunny Slope, The",
+   "region": "South Dakota"
+  },
+  "blurb": "The Bunny Slope is a south-facing limestone crag near Lead. It has eight roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106459684/the-bunny-slope",
+    "https://www.mountainproject.com/area/105868936/sunshine"
+   ]
+  }
+ },
+ "sd_tears_wall": {
+  "_expect": {
+   "name": "Tears Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "Tears Wall is a crag near Lead. Its roped routes are graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105906415/tears-wall",
+    "https://www.mountainproject.com/area/105866143/the-mohican"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_dmz_the": "VC parent page: landowners pressing trespassing issues, access from one road only",
+  "sd_chopping_block_2": "Input mixes a boulder problem with sport/trad; page lists 8 vs input 9; sits in a national memorial",
+  "sd_reardon_s_rock": "Input mixes boulder problems with trad; own page lists 5 climbs vs 8; sits under a national memorial",
+  "sd_sledgehammer": "access unclear: about 2 km from Mount Rushmore, inside the memorial area whose pages carry Check NPS for Closures (consistency with sd_bull_rock, sd_monster_gully)"
+ }
+}

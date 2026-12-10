@@ -1,0 +1,33 @@
+{
+ "sd_mystery_spires": {
+  "_expect": {"name": "Mystery Spires", "region": "South Dakota"},
+  "blurb": "Mystery Spires is a crag near Custer. It has eight roped routes graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111027185/mystery-spires", "https://www.mountainproject.com/area/105714294/picket-fence", "https://www.mountainproject.com/area/106058091/custer-state-park"]}
+ },
+ "sd_scavanger_wall": {
+  "_expect": {"name": "Scavanger Wall", "region": "South Dakota"},
+  "blurb": "Scavanger Wall is a limestone crag near Lead. Its roped routes are graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105880167/scavanger-wall", "https://www.mountainproject.com/area/105866191/blue-sky", "https://www.mountainproject.com/area/105714282/spearfish-canyon"]}
+ },
+ "sd_fabled_creatures_wall": {
+  "_expect": {"name": "Fabled Creatures Wall", "region": "South Dakota"},
+  "blurb": "Fabled Creatures Wall is a limestone crag near Lead. It has eight roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107298622/fabled-creatures-wall", "https://www.mountainproject.com/area/107298605/shadowlands", "https://www.mountainproject.com/area/105714282/spearfish-canyon"]}
+ },
+ "sd_glamrock": {
+  "_expect": {"name": "Glamrock", "region": "South Dakota"},
+  "blurb": "Glamrock is a limestone crag near Lead. It has eight roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107196745/glamrock", "https://www.mountainproject.com/area/105864643/big-picture-gully", "https://www.mountainproject.com/area/105714282/spearfish-canyon"]}
+ },
+ "sd_the_tiger_wall": {
+  "_expect": {"name": "The Tiger Wall", "region": "South Dakota"},
+  "blurb": "The Tiger Wall is a limestone crag near Lead. It has eight roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200734206/the-tiger-wall", "https://www.mountainproject.com/area/200734083/the-wildcat-wall", "https://www.mountainproject.com/area/105714282/spearfish-canyon"]}
+ },
+ "_skipped": {
+  "sd_crucible_cave": "page says stay north of the fence and respect private property; only one problem established; mixes V and 5.13/5.14 roped grades",
+  "sd_hole_in_the_wall": "parent Dark Side page has a park-away-from-the-private-residence-bridge note (don't-block-the-drive)",
+  "sd_half_dome": "parent pages carry Access Issue 'Check NPS for Closures' plus climber sign-in kiosks (registration)"
+ },
+ "_conflicts": {}
+}
