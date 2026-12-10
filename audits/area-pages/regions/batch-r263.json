@@ -1,0 +1,22 @@
+{
+ "wi_1_north_side": {
+  "_expect": { "name": "North Side", "region": "Wisconsin" },
+  "blurb": "North Side is the part of High Cliff State Park near Appleton, Wisconsin where most of the climbing is bouldering, with a smaller number of top-rope and trad lines. The park's cliff stands roughly 20 to 35 feet tall, and cracks can be wet and muddy early in the season. Boulder problems mostly fall between V1 and V4, with a handful of harder ones up to V8, and the roped climbs run from about 5.5 to 5.12. Pavilion Block Bouldering holds the most climbs. Red Bird Statue Area carries the roped climbing, and The Chamber of Solitude and The Bulge add more boulders.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105890502/north-side", "https://www.mountainproject.com/area/105889013/high-cliff-state-park"] }
+ },
+ "az_oasis_the": {
+  "_expect": { "name": "Oasis, The", "region": "Arizona" },
+  "blurb": "The Oasis sits on the far side of Granite Creek in Granite Gardens, part of the Granite Dells just east of Prescott, Arizona. The Dells are rounded formations of medium-grained desert granite that can feel grainy. This corner holds a mix of trad and sport with a few top-ropes, spread over more than a dozen small walls. Grades run from about 5.3 to 5.12, mostly between 5.7 and 5.11 with the biggest group at 5.10. Corndog Wall and Shady Grove hold the most climbs, followed by Driftwood Wall and Auto Shop.",
+  "review": { "sources": ["https://www.mountainproject.com/area/116496891/the-oasis", "https://www.mountainproject.com/area/105787844/granite-dells"] }
+ },
+ "ca_08_bishop_pass_evolution": {
+  "_expect": { "name": "Bishop Pass & Evolution", "region": "California" },
+  "blurb": "Bishop Pass and Evolution covers the high Sierra between Bishop Pass and Piute Pass, in two clusters of peaks, the Bishop Group and the Evolution Group, and none of the summits reaches 14,000 feet. The Evolution peaks are light granite, glacially polished, set around a chain of lakes and a forested valley in the northern corner of Kings Canyon National Park. Alpine routes make up about half of the climbing, alongside scrambles, trad lines and a few ice climbs and snow couloirs. Mount Mendel's north face has difficult ice, and Huxley's north face has 5.10 and 5.11 routes. Mt. Goode, Trapezoid Peak, Mount Lamarck and Hurd Peak hold the most climbs. Grades run from class 1 to 5.13, with a cluster at 5.10.",
+  "review": { "sources": ["https://mountainproject.com/area/110819748/08-bishop-pass-evolution", "https://summitpost.org/evolution-group/183633"] }
+ },
+ "_skipped": {
+  "wv_lower_rock_city": "Only pages about the parent Coopers Rock State Forest describe it; nothing fetched is about Lower Rock City itself.",
+  "ak_wookie_wall_weiner_lake": "Only one fetchable page (Mountain Project's Weiner Lake Routes); the second (ukclimbing) returned 402 and rockclimbing.com timed out.",
+  "bc_cypress_falls": "Only one fetchable page (Mountain Project); theCrag returned 403 and the KAYA page had no content."
+ }
+}
