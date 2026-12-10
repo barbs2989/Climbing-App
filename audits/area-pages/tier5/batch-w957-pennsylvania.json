@@ -1,0 +1,12 @@
+{
+ "pa_hobo_boulder": {"_expect": {"name": "Hobo Boulder", "region": "Pennsylvania"}, "blurb": "Hobo Boulder is a bouldering spot near Richlandtown. It has five problems graded from V1 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/111277524/hobo-boulder", "https://www.mountainproject.com/area/109509145/the-hobo-trail"]}},
+ "pa_owen_s_boulder": {"_expect": {"name": "Owen's Boulder", "region": "Pennsylvania"}, "blurb": "Owen's Boulder is a bouldering spot near Philadelphia. It has five problems graded from V0 to V1.", "review": {"sources": ["https://www.mountainproject.com/area/116837792/owens-boulder", "https://www.mountainproject.com/area/114566833/pennypack-park"]}},
+ "pa_trail_split_boulders": {"_expect": {"name": "Trail Split Boulders", "region": "Pennsylvania"}, "blurb": "Trail Split Boulders is a bouldering spot near Richlandtown. It has five problems graded from V0 to V1.", "review": {"sources": ["https://www.mountainproject.com/area/120916948/trail-split-boulders", "https://www.mountainproject.com/area/120916529/top-rock-approach-boulders"]}},
+ "pa_rollercoaster": {"_expect": {"name": "Rollercoaster", "region": "Pennsylvania"}, "blurb": "Rollercoaster is a bouldering spot near Mount Gretna. It has five problems graded from V2 to V6.", "review": {"sources": ["https://www.mountainproject.com/area/109691039/rollercoaster", "https://www.mountainproject.com/area/109690909/otherlands"]}},
+ "_skipped": {
+  "pa_amber_boulders": "page list includes a 'Project' entry (placeholder) among its five climbs",
+  "pa_nectar_boulder": "page list includes two 'V-easy' placeholder entries",
+  "pa_great_white": "page is a 'misc problem page' stub listing four climbs against input five",
+  "pa_right_side_2": "Access Issue box on the page: climbing requires a signed online waiver"
+ }
+}

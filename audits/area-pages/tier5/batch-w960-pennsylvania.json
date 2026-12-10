@@ -1,0 +1,13 @@
+{
+ "pa_adjustor_boulder_the": {"_expect": {"name": "Adjustor Boulder, The", "region": "Pennsylvania"}, "blurb": "The Adjustor Boulder is a bouldering spot near Mount Gretna. It has five problems graded from V2 to V9.", "review": {"sources": ["https://www.mountainproject.com/area/108643612/the-adjustor-boulder", "https://www.mountainproject.com/area/106761332/45-area"]}},
+ "pa_beautiful_day": {"_expect": {"name": "Beautiful Day", "region": "Pennsylvania"}, "blurb": "Beautiful Day is a bouldering spot near Mount Gretna. It has five problems graded from V0 to V7.", "review": {"sources": ["https://www.mountainproject.com/area/109721222/beautiful-day", "https://www.mountainproject.com/area/106746577/governor-dick-park-aka-mount-gretna"]}},
+ "pa_bookend_boulder": {"_expect": {"name": "Bookend Boulder", "region": "Pennsylvania"}, "blurb": "Bookend Boulder is a bouldering spot near Mount Gretna. It has five problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/109712061/bookend-boulder", "https://www.mountainproject.com/area/106760299/shamu-area"]}},
+ "_skipped": {
+  "pa_bokow_boulder": "own page is a stub (description is only the name) and lists four climbs against five stored",
+  "pa_bridge_area": "list holds a placeholder V-easy entry, and a problem named for an iron bridge suggests a structure",
+  "pa_breakneck_bridge": "artificial structure (bridge) and the list mixes boulder, top-rope and trad grades",
+  "pa_conglomerate_a": "roadside rubble hill beside an interstate with unclear land and access, no town supported, thin description",
+  "pa_devil_s_pool_boulder": "list holds placeholder Unknown entries (Unknown Herb, Unknown Undercling)"
+ },
+ "_conflicts": {}
+}
