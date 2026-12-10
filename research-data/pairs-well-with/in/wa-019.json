@@ -1,0 +1,832 @@
+{
+ "state": "wa",
+ "batch": 19,
+ "clusters": [
+  [
+   {
+    "id": "wa_mount_persis_the_hexorcist",
+    "name": "The Hexorcist",
+    "peak": "Mount Persis",
+    "region": "Skykomish Valley",
+    "discipline": "mountaineering",
+    "grade": null,
+    "trailhead": null,
+    "camps": [
+     "Money Creek Campground"
+    ],
+    "approach": "No maintained trail reaches the north face. Parties generally leave the West Ridge boot path or approach cross-country from the Anderson Creek drainage / FR 6220 area, bushwhacking through steep second-growth and old-growth timber to gain the base of the wall;…",
+    "at": [
+     47.7904,
+     -121.6118
+    ]
+   },
+   {
+    "id": "wa_mount_persis_west_ridge",
+    "name": "West Ridge",
+    "peak": "Mount Persis",
+    "region": "Skykomish Valley",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Mount Persis Trailhead (FR-62 road's end)",
+    "camps": [
+     "Money Creek Campground"
+    ],
+    "approach": "From US Highway 2 near Index, turn onto Forest Road 62 (also called No Name Creek Road / Proctor Creek Road / Cavanaugh Lake Road). Follow FR-62 about 3.4-3.5 miles to the first junction (~1,600-1,650 ft) and bear left. Continue about 1 mile to a second juncti…",
+    "at": [
+     47.7904,
+     -121.6118
+    ]
+   },
+   {
+    "id": "wa_mount_index_north_face",
+    "name": "North Face (North Peak)",
+    "peak": "North Peak",
+    "region": "Mount Index",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Lake Serene Trailhead",
+    "camps": [],
+    "approach": "Lake Serene Trail (#1068) from the Mount Index Road trailhead, 3.6 miles / roughly 1,920 ft gain to Lake Serene (about 1.5-2 hours), then talus and grass slopes on the west side of the lake (near an old rockslide) to reach the base of the North Peak's broken, …",
+    "at": [
+     47.7826,
+     -121.5827
+    ]
+   },
+   {
+    "id": "wa_philadelphia_mountain_scramble",
+    "name": "Standard Scramble",
+    "peak": "Philadelphia Mountain",
+    "region": "Skykomish Valley",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Lake Serene Trailhead",
+    "camps": [
+     "Money Creek Campground"
+    ],
+    "approach": "Park at the Lake Serene Trailhead (from Hwy 2 ~21 mi east of Monroe, turn onto FR 6020, then FR 6020-109; Northwest Forest Pass required, two outhouses at the lot) and start up Lake Serene Trail #1068, a well-graded, heavily-used maintained trail through secon…",
+    "at": [
+     47.7796,
+     -121.5432
+    ]
+   },
+   {
+    "id": "wa_j_tnar",
+    "name": "Jötnar",
+    "peak": "Jötunheim",
+    "region": "Middle Peak",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Lake Serene Trailhead (Mount Index Rd / Trail 1068)",
+    "camps": [
+     "On-wall ledges, Jotunheim and the Norwegian Buttresses",
+     "Lake Serene basin and the talus under the Norwegian Buttresses"
+    ],
+    "approach": "From the Lake Serene Trailhead, hike Trail #1068 about 4 miles and 2,000 ft of gain to Lake Serene, then follow the unofficial path around the right-hand (west) side of the lake and traverse talus and huge boulders toward its south end below the Middle Peak (J…",
+    "at": [
+     47.7775,
+     -121.5754
+    ]
+   },
+   {
+    "id": "wa_mount_index_bluebell",
+    "name": "Bluebell",
+    "peak": "North Norwegian Buttress",
+    "region": "Middle Peak",
+    "discipline": "alpine",
+    "grade": "5.13-",
+    "trailhead": "Lake Serene Trailhead (Trail #1068)",
+    "camps": [],
+    "approach": "From the Lake Serene Trailhead (~600 ft) off Mount Index Road, follow the maintained Lake Serene Trail — roughly 3.6-4.1 miles (accounts vary slightly) and about 2,000 ft of gain, passing the Bridal Veil Falls spur around mile 1.6 and switchbacking up to Lake …",
+    "at": [
+     47.7775,
+     -121.5754
+    ]
+   },
+   {
+    "id": "wa_hourglass_gully_winter",
+    "name": "Hourglass Gully (Winter)",
+    "peak": "Main Peak",
+    "region": "Mount Index",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Lake Serene Trailhead",
+    "camps": [
+     "Lake Serene basin and the talus under the Norwegian Buttresses"
+    ],
+    "approach": "Start at the Lake Serene Trailhead and follow Trail #1068 about 4 miles and 2,000 ft of gain to Lake Serene, then traverse talus and boulders around the west side of the lake to its south end. From there head east to a saddle and climb the ridge/gully system s…",
+    "at": [
+     47.7745,
+     -121.5809
+    ]
+   },
+   {
+    "id": "wa_traverse_of_mount_index",
+    "name": "Traverse of Mount Index",
+    "peak": "Main Peak",
+    "region": "Mount Index",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "trailhead": "Lake Serene Trailhead (Bridal Veil Falls TH, US-2 near Index, WA)",
+    "camps": [
+     "Middle Peak crest bivouac, Mount Index traverse",
+     "Lake Serene basin and the talus under the Norwegian Buttresses"
+    ],
+    "approach": "From the Lake Serene Trailhead, follow the maintained Lake Serene Trail #1068 roughly 4 miles and about 2,000 ft of gain to the lake basin. Traverse around the west side of the lake over talus and boulders to its south end, then climb steep brush and a gully s…",
+    "at": [
+     47.7745,
+     -121.5809
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_whitepine_ice_mixed_2_alpine_topout",
+    "name": "Alpine Topout",
+    "peak": "Whitepine",
+    "region": "Leavenworth",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Whitepine Road trestle parking, do not walk across the trestle, since trains come without warning. Continue on foot along the road beneath it and over Nason Creek on a small bridge. Just past the bridge turn back to the main wall across the creek, or clim…",
+    "at": [
+     47.7828,
+     -120.8758
+    ]
+   },
+   {
+    "id": "wa_whitepine_ice_mixed_2_doctors_orders",
+    "name": "Doctors Orders",
+    "peak": "Whitepine",
+    "region": "Leavenworth",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Whitepine Road trestle parking, do not walk across the trestle, since trains come without warning. Continue on foot along the road beneath it and over Nason Creek on a small bridge. Just past the bridge turn back to the main wall across the creek, or clim…",
+    "at": [
+     47.7828,
+     -120.8758
+    ]
+   },
+   {
+    "id": "wa_whitepine_ice_mixed_2_gneiss_pillar",
+    "name": "Gneiss Pillar",
+    "peak": "Whitepine",
+    "region": "Leavenworth",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Whitepine Road trestle parking, do not walk across the trestle, since trains come without warning. Continue on foot along the road beneath it and over Nason Creek on a small bridge. Just past the bridge turn back to the main wall across the creek, or clim…",
+    "at": [
+     47.7828,
+     -120.8758
+    ]
+   },
+   {
+    "id": "wa_whitepine_ice_mixed_2_iced_beef",
+    "name": "Iced Beef",
+    "peak": "Whitepine",
+    "region": "Leavenworth",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Whitepine Road trestle parking, do not walk across the trestle, since trains come without warning. Continue on foot along the road beneath it and over Nason Creek on a small bridge. Just past the bridge turn back to the main wall across the creek, or clim…",
+    "at": [
+     47.7828,
+     -120.8758
+    ]
+   },
+   {
+    "id": "wa_whitepine_ice_mixed_2_slushfest",
+    "name": "Slushfest",
+    "peak": "Whitepine",
+    "region": "Leavenworth",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Whitepine Road trestle parking, do not walk across the trestle, since trains come without warning. Continue on foot along the road beneath it and over Nason Creek on a small bridge. Just past the bridge turn back to the main wall across the creek, or clim…",
+    "at": [
+     47.7828,
+     -120.8758
+    ]
+   },
+   {
+    "id": "wa_whitepine_ice_mixed_2_whitepine_pillar",
+    "name": "Whitepine Pillar",
+    "peak": "Whitepine",
+    "region": "Leavenworth",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Whitepine Road trestle parking, do not walk across the trestle, since trains come without warning. Continue on foot along the road beneath it and over Nason Creek on a small bridge. Just past the bridge turn back to the main wall across the creek, or clim…",
+    "at": [
+     47.7828,
+     -120.8758
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_eagle_rock_scramble",
+    "name": "Standard Scramble",
+    "peak": "Eagle Rock",
+    "region": "Skykomish Valley",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "FR6517 Roadside Parking",
+    "camps": [
+     "Beckler River Campground"
+    ],
+    "approach": "Drive the Beckler River Road (FR-65) out of Skykomish and follow it into the FR-6510/FR-6514/FR-6517 spur network (about 10.8 miles of gravel/dirt forest road past the pavement) to road's end, roughly 0.5 mile east of Eagle Rock's summit at about 4,150 ft — th…",
+    "at": [
+     47.776,
+     -121.3553
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_arrowhead_mountain_south_route",
+    "name": "South Route",
+    "peak": "Arrowhead Mountain",
+    "region": "Nason Ridge / Chiwaukum Mountains",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "US-2 roadside pullout at WSDOT maintenance yard",
+    "camps": [
+     "Tumwater Canyon campgrounds on US 2",
+     "The US 2 pullout by the maintenance yard",
+     "The lower spur and Henry Creek flat",
+     "The clearcut benches on the north ridge, around 4,200 feet"
+    ],
+    "approach": "From the unofficial roadside pullout on US-2 (room for roughly 2-3 cars, no permit needed but watch for posted no-parking signs) about 6-7 miles east of Stevens Pass near a WSDOT maintenance/tunnel-entrance yard, walk back (west) along the highway shoulder and…",
+    "at": [
+     47.7578,
+     -120.9658
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_big_chiwaukum_west_ridge",
+    "name": "West Ridge via Wildhorse Creek",
+    "peak": "Big Chiwaukum",
+    "region": "Chiwaukum Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Whitepine Creek Trailhead",
+    "camps": [],
+    "approach": "From the Whitepine Creek Trailhead (about 2,800 ft), follow Whitepine Creek Trail #1582 up the valley for about 2.5 miles to the junction with Wildhorse Creek Trail #1592. Bear left onto the Wildhorse Creek Trail and climb through forest into the Wildhorse bas…",
+    "at": [
+     47.7023,
+     -120.9347
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_chimney_peak_standard",
+    "name": "Standard Route",
+    "peak": "Chimney Peak",
+    "region": "Mount Anderson / Dosewallips-Duckabush",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Graves Creek Trailhead",
+    "camps": [
+     "Pyrites Creek — where the Chimney Peak approach leaves the trail",
+     "Pyrites Creek Camp",
+     "O'Neil Creek Camp"
+    ],
+    "approach": "From the Graves Creek Trailhead in the SW corner of Olympic National Park, follow the East Fork Quinault River Trail (Enchanted Valley Trail) east. The first roughly 2 miles follow an old roadbed through big firs and cedar before a short, steep drop to river l…",
+    "at": [
+     47.6895,
+     -123.4026
+    ]
+   },
+   {
+    "id": "wa_chimney_peak_the_chimney",
+    "name": "The Chimney",
+    "peak": "Chimney Peak",
+    "region": "Mount Anderson / Dosewallips-Duckabush",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "Graves Creek Trailhead",
+    "camps": [
+     "Enchanted Valley Chalet (emergency shelter and camp area beneath the peak)"
+    ],
+    "approach": "From US 101 about 36 miles north of Hoquiam (one mile south of Amanda Park), turn east on the Lake Quinault South Shore Road and follow it toward the head of the valley; the first ~10 miles are paved and the remainder is gravel, ending after roughly 20 miles a…",
+    "at": [
+     47.6895,
+     -123.4026
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_lichen_rock_east_face",
+    "name": "East Face",
+    "peak": "Lichen Rock",
+    "region": "Minnehaha",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6882,
+     -117.3252
+    ]
+   },
+   {
+    "id": "wa_lichen_rock_northeast_rib",
+    "name": "Northeast Rib",
+    "peak": "Lichen Rock",
+    "region": "Minnehaha",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6882,
+     -117.3252
+    ]
+   },
+   {
+    "id": "wa_lichen_rock_south_face",
+    "name": "South Face",
+    "peak": "Lichen Rock",
+    "region": "Minnehaha",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6882,
+     -117.3252
+    ]
+   },
+   {
+    "id": "wa_lichen_rock_southeast_rib",
+    "name": "Southeast Rib",
+    "peak": "Lichen Rock",
+    "region": "Minnehaha",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6882,
+     -117.3252
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_slippery_slab_tower_ne_face",
+    "name": "Slippery Slab Tower NE Face",
+    "peak": "Thunder Mountain and Slippery Slab Tower",
+    "region": "Skykomish Valley",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Tunnel Creek Trailhead",
+    "camps": [
+     "Trap Lake",
+     "Surprise Lake and Glacier Lake"
+    ],
+    "approach": "From either trailhead, climbers first gain the Pacific Crest Trail — via the Tunnel Creek Trail climbing about 1,170 ft in 1.45 miles to Hope Lake, or via the Surprise Creek Trail to Surprise Lake — then follow the PCT to Trap Pass (~5,800 ft), south from Hope…",
+    "at": [
+     47.6689,
+     -121.1263
+    ]
+   },
+   {
+    "id": "wa_thunder_mountain_north_face",
+    "name": "Thunder Mountain North Face",
+    "peak": "Thunder Mountain and Slippery Slab Tower",
+    "region": "Skykomish Valley",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Surprise Creek Trailhead",
+    "camps": [
+     "Trap Lake",
+     "Thunder Mountain Lakes",
+     "Surprise Lake and Glacier Lake"
+    ],
+    "approach": "Reached via the same Trap Pass approach used for Slippery Slab Tower (Tunnel Creek or Surprise Creek trailheads to the PCT at Trap Pass), continuing past Slippery Slab Meadows toward Thunder Mountain Pass and the Thunder Mountain Lakes basin, then approaching …",
+    "at": [
+     47.6689,
+     -121.1263
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_the_brothers_south_couloir",
+    "name": "South Couloir (Standard Route)",
+    "peak": "The Brothers",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Lena Lake Trailhead (Hamma Hamma Rd)",
+    "camps": [
+     "Brothers base camp at Lena Forks",
+     "Lower Lena Lake",
+     "Upper camp above the forks",
+     "Lena Lake"
+    ],
+    "approach": "From the Lena Lake Trailhead (Trail #810) off FS-25 at roughly 700 ft, hike the maintained Lena Lake Trail about 3 miles and ~1,100 ft of gain through second-growth and old-growth forest, crossing several creek drainages on the way, to Lena Lake (~1,800 ft) — …",
+    "at": [
+     47.6538,
+     -123.1409
+    ]
+   },
+   {
+    "id": "wa_the_brothers_traverse",
+    "name": "Brothers Traverse (North Peak to South Peak)",
+    "peak": "The Brothers",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Lena Lake Trailhead (FR-25, Hamma Hamma)",
+    "camps": [
+     "The Brothers climbers camp, Valley of the Silent Men",
+     "Hamma Hamma River road campgrounds — Lena Creek and Hamma Hamma",
+     "Lena Lake designated sites"
+    ],
+    "approach": "Follow the same Lena Lake / Brothers Trail approach used for the South Couloir to established climbers' camp (~6 miles from the trailhead), then cross the creek westward, cross a slide meadow and old burn scar, and climb a wide gully north to about 5,500 ft to…",
+    "at": [
+     47.6538,
+     -123.1409
+    ]
+   },
+   {
+    "id": "wa_lena_lake_to_mt_stone_traverse",
+    "name": "Lena Lake to Mt Stone traverse",
+    "peak": "Mount Stone",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Lena Lake Trailhead",
+    "camps": [
+     "Upper Lena Lake",
+     "Hamma Hamma River road campgrounds — Lena Creek and Hamma Hamma",
+     "Lena Lake designated sites",
+     "Lake of the Angels"
+    ],
+    "approach": "Start at the Lena Lake Trailhead on Hamma Hamma River Road (FS 25, ~600-750 ft). Follow the well-maintained Lena Lake Trail (#810) about 3 miles through second-growth and old-growth forest along Lena Creek to Lena Lake (~1,800 ft), a popular backpacking destin…",
+    "at": [
+     47.6063,
+     -123.2666
+    ]
+   },
+   {
+    "id": "wa_mount_stone_lake_of_angels",
+    "name": "South Route via Lake of the Angels",
+    "peak": "Mount Stone",
+    "region": "Eastern Olympic Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Putvin Trailhead (Trail #813)",
+    "camps": [
+     "Lake of the Angels",
+     "Hamma Hamma River road campgrounds — Lena Creek and Hamma Hamma"
+    ],
+    "approach": "From the Putvin Trailhead on Hamma Hamma River Road (FS 25, ~1,600 ft), the Putvin Trail (#813) is a steep, primitive trail, unmaintained in its upper reaches, that climbs steeply and directly from the start — expect root-staircase steps and a boot-track tread…",
+    "at": [
+     47.6063,
+     -123.2666
+    ]
+   },
+   {
+    "id": "wa_mount_skokomish_standard",
+    "name": "Standard Scramble (Putvin Trail / Lake of the Angels approach)",
+    "peak": "Mount Skokomish",
+    "region": "Southern Olympic Mountains (Mount Skokomish Wilderness)",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Putvin Trailhead (Trail #813, FR-25/Hamma Hamma Rd)",
+    "camps": [
+     "Lake of the Angels",
+     "Hamma Hamma River road campgrounds — Lena Creek and Hamma Hamma",
+     "Mildred Lakes basin (Lower/Upper Mildred Lake)"
+    ],
+    "approach": "The standard-route trailhead is the Putvin Trailhead (Trail #813) on Hamma Hamma Road (FR-25), about 11.8-12.1 miles west of Hwy 101 and about 4.5 miles past the Lena Lake trailhead, at roughly 1,600 ft elevation. Mount Skokomish's standard route goes via Putv…",
+    "at": [
+     47.5911,
+     -123.294
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_indian_canyon_falls_mystic_falls_mystic_falls",
+    "name": "Mystic Falls",
+    "peak": "Indian Canyon Falls (Mystic Falls)",
+    "region": "Spokane Area",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Indian Canyon upper parking lot, follow the trail for less than a mile to the creek bed, where the short flow forms.",
+    "at": [
+     47.6488,
+     -117.4822
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_lincoln_park_a_thousand_suns",
+    "name": "A Thousand Suns",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_armstrong",
+    "name": "Armstrong",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M8",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_bleed_it_out",
+    "name": "Bleed It Out",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M7+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_bonsai",
+    "name": "Bonsai",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_hybrid_theory",
+    "name": "Hybrid Theory",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M4+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_living_things",
+    "name": "Living Things",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_meteora",
+    "name": "Meteora",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   },
+   {
+    "id": "wa_lincoln_park_waiting_for_the_end",
+    "name": "Waiting for the End",
+    "peak": "Lincoln Park",
+    "region": "Spokane Area",
+    "discipline": "mixed",
+    "grade": "M6-7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Lincoln Park lot on Southeast Blvd, take the paved path and keep right at the first fork. At the next fork go right for the base of the cliff (left leads to the top). The base is roughly 400 ft beyond that second fork.",
+    "at": [
+     47.6383,
+     -117.3735
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_moses_coulee_butch_cassidy",
+    "name": "Butch Cassidy",
+    "peak": "Moses Coulee",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6349,
+     -119.681
+    ]
+   },
+   {
+    "id": "wa_moses_coulee_sundance_kid",
+    "name": "Sundance Kid",
+    "peak": "Moses Coulee",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Dutch Henry Falls trailhead pullout (Jameson Lake Road), follow the short, easy path through open shrub-steppe to the creek below the falls, where the ice forms; it is about half a mile out and back. The land is a conservation preserve, so no motor ve…",
+    "at": [
+     47.6349,
+     -119.681
+    ]
+   },
+   {
+    "id": "wa_moses_coulee_the_wild_bunch",
+    "name": "The Wild Bunch",
+    "peak": "Moses Coulee",
+    "region": "Central Region",
+    "discipline": "ice",
+    "grade": "WI6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6349,
+     -119.681
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_bald_eagle_peak_scramble",
+    "name": "Standard Scramble",
+    "peak": "Bald Eagle Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "FR 6835 roadside pullout past the East Fork Foss bridge",
+    "camps": [
+     "Money Creek and Miller River campgrounds, Foss River roadhead"
+    ],
+    "approach": "From the pullout along FR 6835 (West Fork Foss Road) — just past the concrete bridge over the East Fork Foss River, about half a mile from its junction with FR 68 and roughly 5.2 miles from US-2 at Skykomish — there is no maintained trail. Climbers cross to th…",
+    "at": [
+     47.6168,
+     -121.2716
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_winter_ice_climbs_in_tumwater_comic_book_hero",
+    "name": "Comic Book Hero",
+    "peak": "Winter ice climbs in Tumwater",
+    "region": "Tumwater Canyon",
+    "discipline": "ice",
+    "grade": "WI3-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6008,
+     -120.7157
+    ]
+   },
+   {
+    "id": "wa_winter_ice_climbs_in_tumwater_drury_falls",
+    "name": "Drury Falls",
+    "peak": "Winter ice climbs in Tumwater",
+    "region": "Tumwater Canyon",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the US 2 pullouts near milepost 94, find a safe way across the river, which is the main obstacle and may not be frozen at its slow stretches. Follow the bank to the Fall Creek drainage and hike up it through avalanche terrain, about 2 hours from the river…",
+    "at": [
+     47.6008,
+     -120.7157
+    ]
+   },
+   {
+    "id": "wa_winter_ice_climbs_in_tumwater_plastic_fantastic",
+    "name": "Plastic Fantastic",
+    "peak": "Winter ice climbs in Tumwater",
+    "region": "Tumwater Canyon",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6008,
+     -120.7157
+    ]
+   },
+   {
+    "id": "wa_winter_ice_climbs_in_tumwater_the_drip",
+    "name": "The Drip",
+    "peak": "Winter ice climbs in Tumwater",
+    "region": "Tumwater Canyon",
+    "discipline": "ice",
+    "grade": "WI6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.6008,
+     -120.7157
+    ]
+   },
+   {
+    "id": "wa_winter_ice_climbs_in_tumwater_the_pencil",
+    "name": "The Pencil",
+    "peak": "Winter ice climbs in Tumwater",
+    "region": "Tumwater Canyon",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the US 2 pullouts near milepost 94, find a safe way across the river, which is the main obstacle and may not be frozen at its slow stretches. Follow the bank to the Fall Creek drainage and hike up it through avalanche terrain, about 2 hours from the river…",
+    "at": [
+     47.6008,
+     -120.7157
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_olson_standard",
+    "name": "Standard Scramble",
+    "peak": "Mount Olson",
+    "region": "Central Olympic Mountains",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Upper South Fork Skokomish Trailhead (Trail #873)",
+    "camps": [
+     "Lake Sundown",
+     "Belview and the Six Ridge camps — for Mount Olson only",
+     "Tarn below Olson's summit block"
+    ],
+    "approach": "Multi-day approach: hike the Skokomish Lower/Upper South Fork Trail (Olympic National Forest Trail #873) to the Six Ridge Trail and Sundown Pass/Lake, then follow the primitive \"Mount Olson Way\" boot path along Six Ridge off-trail to Olson's upper slopes. Expe…",
+    "at": [
+     47.5785,
+     -123.471
+    ]
+   }
+  ]
+ ]
+}

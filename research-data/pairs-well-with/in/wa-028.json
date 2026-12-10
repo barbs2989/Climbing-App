@@ -1,0 +1,381 @@
+{
+ "state": "wa",
+ "batch": 28,
+ "clusters": [
+  [
+   {
+    "id": "wa_gully_1",
+    "name": "Gully 1",
+    "peak": "Amphitheater, The",
+    "region": "Cape Disappointment",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.2959,
+     -124.0739
+    ]
+   },
+   {
+    "id": "wa_gully_2",
+    "name": "Gully 2",
+    "peak": "Amphitheater, The",
+    "region": "Cape Disappointment",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.2959,
+     -124.0739
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_ez_way",
+    "name": "EZ Way",
+    "peak": "Shark Rock",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Elk Pass / Boundary Trailhead",
+    "camps": [],
+    "approach": "From Randle, drive south on Forest Road 25 to Forest Road 2551, just south of Elk Pass, then east on FR2551 for about 1.6 miles to an unmarked spur on the left; park at or just past the spur. From the parking spur, short flagged connector paths lead to the Bou…",
+    "at": [
+     46.2702,
+     -121.8603
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_dog_park_boulders_chicken_dance",
+    "name": "Chicken dance",
+    "peak": "Dog park boulders",
+    "region": "Rabbit ridge Micro",
+    "discipline": "mixed",
+    "grade": "M3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.2385,
+     -119.2794
+    ]
+   },
+   {
+    "id": "wa_dog_park_boulders_heel_deal",
+    "name": "Heel deal",
+    "peak": "Dog park boulders",
+    "region": "Rabbit ridge Micro",
+    "discipline": "mixed",
+    "grade": "M6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.2385,
+     -119.2794
+    ]
+   },
+   {
+    "id": "wa_dog_park_boulders_juggernaut",
+    "name": "Juggernaut",
+    "peak": "Dog park boulders",
+    "region": "Rabbit ridge Micro",
+    "discipline": "mixed",
+    "grade": "M1",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.2385,
+     -119.2794
+    ]
+   },
+   {
+    "id": "wa_dog_park_boulders_pulp_fixion",
+    "name": "Pulp fixion",
+    "peak": "Dog park boulders",
+    "region": "Rabbit ridge Micro",
+    "discipline": "mixed",
+    "grade": "M7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.2385,
+     -119.2794
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_adams_adams_glacier",
+    "name": "Adams Glacier",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "Killen Creek Trailhead",
+    "camps": [
+     "High Camp (Adams Creek Meadows)",
+     "Adams Glacier moraine bivy",
+     "High Camp"
+    ],
+    "approach": "Start at the Killen Creek Trailhead (~4,600 ft), accessed via Forest Roads 23, 21, and 2329 from the Randle/Trout Lake side (FR-2329 is frequently snow-blocked into early summer — several parties have had to park lower and walk or bushwhack an extra mile-plus …",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_avalanche_white_salmon_glaciers",
+    "name": "Avalanche-White Salmon Glaciers",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "trailhead": "Cold Springs Campground/Trailhead",
+    "camps": [],
+    "approach": "Start at the Cold Springs trailhead (about 5,600 ft) at the end of FR 8040 and walk the South Climb Trail up the old roadbed to its junction with the Round the Mountain Trail near 6,200 ft. Turn right (northwest) onto the Round the Mountain Trail and follow it…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_lava_glacier_headwall",
+    "name": "Lava Glacier Headwall",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Killen Creek Trailhead #113",
+    "camps": [
+     "High Camp (Adams Creek Meadows)"
+    ],
+    "approach": "Same trailhead and trail as the Lyman Glacier approach: Killen Creek Trail #113 from the Killen Creek Trailhead, about 3.1 miles through lodgepole forest (crossing East Fork Adams Creek near mile 2.5) to the PCT at ~6,100 ft, then the High Camp Trail #10 anoth…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_lyman_glacier",
+    "name": "Lyman Glacier",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Killen Creek Trailhead (Trail #113, FR-2329)",
+    "camps": [
+     "High Camp (Adams Creek Meadows)"
+    ],
+    "approach": "From the Killen Creek Trailhead (FS Rd 2329, ~3 miles from Takhlakh Lake), follow Killen Creek Trail #113 through open, dusty lodgepole forest. Around 2.5 miles in you cross East Fork Adams Creek and its meadows (last reliable easy water before the high basin)…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_mazama_glacier_headwall",
+    "name": "Mazama Glacier Headwall",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Bird Creek Road Trailhead",
+    "camps": [
+     "Sunrise Camp"
+    ],
+    "approach": "Start from the Bird Creek Road trailhead (~5,700 ft) on the Yakama Reservation side; route-finding across moraines and glacier fields begins around 6,700 ft, reaching Sunrise Camp at 8,300 ft. The Yakama Nation decides each year whether overnight stays are all…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_mount_adams_circumnavigation",
+    "name": "Mount Adams circumnavigation",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "ice",
+    "grade": "Easy 5th WI1 PG13",
+    "trailhead": "Killen Creek Trailhead",
+    "camps": [],
+    "approach": "A multi-day loop around Mount Adams, not a route to the summit. It links the Round the Mountain, Pacific Crest and Highline trails, and closes the loop with a trailless stretch of about 4-5 miles on the east side ('The Gap'). That stretch crosses the Mazama, K…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_north_ridge",
+    "name": "North Ridge",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Killen Creek Trailhead",
+    "camps": [
+     "High Camp (Adams Creek Meadows)",
+     "High Camp"
+    ],
+    "approach": "Killen Creek Trailhead (Trail #113, off FR 2329 via FR 23) climbs through forest and meadow ~3.1 mi/1,400 ft to the PCT, then continues to High Camp — roughly 4 mi and 2,300 ft of gain total from the trailhead — the shared base camp for the North Ridge, Adams …",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_northwest_ridge",
+    "name": "North Ridge (West Face)",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "trailhead": "Killen Creek Trailhead (Trail #113, FR-2329)",
+    "camps": [
+     "High Camp (Adams Creek Meadows)",
+     "Adams Glacier moraine bivy"
+    ],
+    "approach": "Start at the Killen Creek trailhead on FR 2329 north of Takhlakh Lake and follow Killen Creek Trail 113 south for about 3.2 miles through lodgepole forest and meadows to the Pacific Crest Trail junction near 6,100 ft. Cross the PCT onto the High Camp Trail, a …",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_pinnacle_glacier_headwall",
+    "name": "Pinnacle Glacier Headwall",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "trailhead": "Riley Camp Trailhead",
+    "camps": [],
+    "approach": "A free wilderness permit is self-issued at the trailhead. From the Riley Camp Trailhead, hike the Riley Camp Trail, staying off the Riley Cut-Off at the first junction, until it meets the Pacific Crest Trail. Turn south on the Pacific Crest Trail for a few min…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_south_climb",
+    "name": "South Climb (South Spur)",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "South Climb / Cold Springs Trailhead",
+    "camps": [
+     "The Lunch Counter",
+     "Morrison Creek drainage"
+    ],
+    "approach": "From Trout Lake, drive north on Mt Adams Rd to the Forest Road 23 junction; bear right about a mile to the signed FR 80 junction for South Climb, turn left and follow FR 80 for 3.7 miles to FR 8040, then follow FR 8040 (steep, narrow, sharp switchbacks — no RV…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "wa_mount_adams_wilson_glacier_headwall",
+    "name": "Wilson Glacier Headwall",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "South Climb / Cold Springs Trailhead",
+    "camps": [
+     "Avalanche Valley",
+     "Cold Springs / South Climb trailhead"
+    ],
+    "approach": "The Wilson Glacier sits on the east side of Mount Adams, descending from around 10,600 ft to a terminus near 7,400 ft — a less-visited, less-documented flank than the standard south or north-side routes. Parties reach it via the Cold Springs/South Climb trailh…",
+    "at": [
+     46.2025,
+     -121.4907
+    ]
+   },
+   {
+    "id": "adams_avalanche_glacier",
+    "name": "Avalanche Glacier",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": null,
+    "trailhead": "Cold Springs Campground/Trailhead",
+    "camps": [
+     "Cold Springs / South Climb trailhead",
+     "Avalanche Glacier high bivy",
+     "Lunch Counter",
+     "Morrison Creek Campground"
+    ],
+    "approach": "From Cold Springs trailhead, traverse via round-the-mountain trail to the southwest side of Mount Adams, approach glacier directly from southwest.",
+    "at": [
+     46.2007,
+     -121.5022
+    ]
+   },
+   {
+    "id": "adams_northwest_ridge",
+    "name": "North Face of the Northwest Ridge",
+    "peak": "Mount Adams",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI2-3 Mod. Snow PG13",
+    "trailhead": "Killen Creek Trailhead",
+    "camps": [
+     "High Camp (Adams Creek Meadows)",
+     "Adams Glacier moraine bivy",
+     "High Camp"
+    ],
+    "approach": "Forest Service Road 2329 from Taklakh Lake area (5.7 miles). Killen Creek Trail (#113) to Pacific Crest Trail junction, then High Camp Trail (#10) to meadow camp at 6,900 ft.",
+    "at": [
+     46.2007,
+     -121.5022
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_st_helens_monitor_ridge",
+    "name": "Monitor Ridge",
+    "peak": "Mount St. Helens",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Climbers Bivouac Trailhead",
+    "camps": [
+     "Climbers Bivouac"
+    ],
+    "approach": "From the Climbers Bivouac trailhead (3,700 ft, the highest vehicle access on this side of the mountain, reached via FR-90/FR-83/FR-81/FR-830 from Cougar), the route starts on the signed Ptarmigan Trail #216A through open forest. This trail climbs a moderate 1,…",
+    "at": [
+     46.1914,
+     -122.1958
+    ]
+   },
+   {
+    "id": "wa_mount_st_helens_worm_flows",
+    "name": "Worm Flows",
+    "peak": "Mount St. Helens",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Marble Mountain Sno-Park",
+    "camps": [
+     "Marble Mountain Sno-Park"
+    ],
+    "approach": "From the Marble Mountain Sno-Park (about 2,700 ft) trailhead, the route follows the Swift Creek Trail #244 (blue diamond blazes on trees in winter) north into forest. The trail climbs steadily through timber for roughly 2 miles, gaining to about 3,700-3,750 ft…",
+    "at": [
+     46.1914,
+     -122.1958
+    ]
+   }
+  ]
+ ]
+}
