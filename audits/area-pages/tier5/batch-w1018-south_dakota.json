@@ -1,0 +1,39 @@
+{
+ "sd_overlook_north": {
+  "_expect": {"name": "Overlook North", "region": "South Dakota"},
+  "blurb": "Overlook North is a west-facing quartzite crag near Dell Rapids. It has six roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123806002/overlook-north", "https://www.mountainproject.com/area/123805971/dells-of-the-sioux-river"]}
+ },
+ "sd_bartizan_wall": {
+  "_expect": {"name": "Bartizan Wall", "region": "South Dakota"},
+  "blurb": "Bartizan Wall is a crag near Hill City. It has six roped routes graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106037158/bartizan-wall", "https://www.mountainproject.com/area/105714246/cathedral-spires"]}
+ },
+ "sd_the_tufa_crag": {
+  "_expect": {"name": "The Tufa Crag", "region": "South Dakota"},
+  "blurb": "The Tufa Crag is a limestone crag near Custer. Its roped routes are graded from 5.12 to 5.14.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200541705/the-tufa-crag", "https://www.mountainproject.com/route/200541960/taste-the-rainbow"]}
+ },
+ "sd_intimacy_wall": {
+  "_expect": {"name": "Intimacy Wall", "region": "South Dakota"},
+  "blurb": "Intimacy Wall is a limestone crag near Rapid City. It has six roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116147412/intimacy-wall", "https://www.mountainproject.com/area/105714240/falling-rock"]}
+ },
+ "sd_pig_boulders_the": {
+  "_expect": {"name": "Pig Boulders, The", "region": "South Dakota"},
+  "blurb": "The Pig Boulders is a bouldering spot near Garretson. It has six problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114552378/the-pig-boulders", "https://www.mountainproject.com/area/114552241/palisades-state-park-bouldering"]}
+ },
+ "sd_spire_two": {
+  "_expect": {"name": "Spire Two", "region": "South Dakota"},
+  "blurb": "Spire Two is a crag near Hill City. It has five roped routes graded from 5.5 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714423/spire-two", "https://www.mountainproject.com/area/105714246/cathedral-spires"]}
+ },
+ "_skipped": {
+  "sd_duck_wall_the": "parent page (The VC) says landowners are pressing trespassing issues",
+  "sd_tessarete_boulder": "access unclear: approach runs along a residential road past houses and a ranch sign, page says please respect this area"
+ },
+ "_conflicts": {
+  "sd_tessarete_boulder": "stored rock greywacke vs parent page American Outlaw Boulders saying granite"
+ }
+}
