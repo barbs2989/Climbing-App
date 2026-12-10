@@ -1,0 +1,32 @@
+{
+ "ut_ambush_wall_lower": {
+  "_expect": {"name": "Ambush Wall Lower", "region": "Utah"},
+  "blurb": "Ambush Wall Lower is a crag near Alta. Its roped routes are graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105990056/ambush-wall-lower", "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"]}
+ },
+ "ut_projects_the_2": {
+  "_expect": {"name": "Projects, The", "region": "Utah"},
+  "blurb": "The Projects is a crag near Provo. It has eight roped routes graded from 5.11 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106236640/the-projects", "https://www.mountainproject.com/area/105739292/rock-canyon"]}
+ },
+ "ut_tinker_toys": {
+  "_expect": {"name": "Tinker Toys", "region": "Utah"},
+  "blurb": "Tinker Toys is a quartzite crag near Provo. It has eight roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739766/tinker-toys", "https://www.mountainproject.com/area/105739292/rock-canyon"]}
+ },
+ "ut_jarem_s_boulder": {
+  "_expect": {"name": "Jarem's Boulder", "region": "Utah"},
+  "blurb": "Jarem's Boulder is a bouldering spot near Cedar City. It has eight problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106770522/jarems-boulder", "https://www.mountainproject.com/area/105854419/cedar-city"]}
+ },
+ "ut_tower_of_babel_2": {
+  "_expect": {"name": "Tower Of Babel", "region": "Utah"},
+  "blurb": "Tower Of Babel is a crag near Cottonwood Heights. It has eight roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739853/tower-of-babel", "https://www.mountainproject.com/area/105739289/ferguson-canyon"]}
+ },
+ "_skipped": {
+  "ut_crackity_project_the": "Moe's Valley (Upper Jones Valley): sensitive area / at-risk-of-sale; skipped per Utah rule",
+  "ut_burner_buttress": "Little Cottonwood Canyon parent page carries the Gate Buttress private recreational lease access box; skipped per Utah rule",
+  "ut_narrow_the": "page mixes boulder problems (V-easy placeholder, V1) with roped routes and a Class 5.2 line; placeholder entries"
+ }
+}
