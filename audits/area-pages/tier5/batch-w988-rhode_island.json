@@ -1,0 +1,25 @@
+{
+ "ri_brown_boulders": {
+  "_expect": {"name": "Brown Boulders", "region": "Rhode Island"},
+  "blurb": "Brown Boulders is a bouldering spot near Narragansett. It has eight problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203796764/brown-boulders", "https://www.mountainproject.com/area/113887632/bass-rock"]}
+ },
+ "ri_chromatic_ribbon_boulder": {
+  "_expect": {"name": "Chromatic Ribbon Boulder", "region": "Rhode Island"},
+  "blurb": "Chromatic Ribbon Boulder is a bouldering spot near Lincoln. It has eight problems graded from V0 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119007466/chromatic-ribbon-boulder", "https://www.mountainproject.com/area/112540800/pond-cave-area"]}
+ },
+ "ri_super_crack_2": {
+  "_expect": {"name": "Super Crack 2", "region": "Rhode Island"},
+  "blurb": "Super Crack 2 is a bouldering spot near Lincoln. Its problems are graded from V0 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106886220/super-crack-2", "https://www.mountainproject.com/area/112512211/super-crack-2-area"]}
+ },
+ "_skipped": {
+  "ri_pond_cave_parking_boulder": "page list holds a V-easy placeholder entry (Downclimb Slab)",
+  "ri_whale_shark_boulders": "page list holds a V-easy placeholder entry (Whale sharks back)",
+  "ri_pond_ledge": "page list holds a V-easy placeholder entry (Largemouth Bass)",
+  "ri_the_soon_boulder_work_in_progress": "page list holds V-easy placeholder entries; also on an estate",
+  "ri_comealong_boulder": "stored upper grade (V11-12) rests on two project entries"
+ },
+ "_conflicts": {}
+}

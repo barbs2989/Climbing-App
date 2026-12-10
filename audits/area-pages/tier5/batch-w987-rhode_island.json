@@ -1,0 +1,19 @@
+{
+ "ri_fox_den": {"_expect": {"name": "Fox Den", "region": "Rhode Island"},
+  "blurb": "Fox Den is a bouldering spot near Lincoln. Its problems are graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117828567/fox-den", "https://www.mountainproject.com/area/105913161/lincoln-woods"]}},
+ "ri_vatican": {"_expect": {"name": "Vatican", "region": "Rhode Island"},
+  "blurb": "Vatican is a bouldering spot near Lincoln. Its problems are graded from V3 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112512264/vatican", "https://www.mountainproject.com/area/112512211/super-crack-2-area"]}},
+ "ri_fish_and_chips_wall": {"_expect": {"name": "Fish and Chips wall", "region": "Rhode Island"},
+  "blurb": "Fish and Chips wall is a bouldering spot near Lincoln. Its problems are graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107422332/fish-and-chips-wall", "https://www.mountainproject.com/area/112540800/pond-cave-area"]}},
+ "_skipped": {
+  "ri_mack_s_traverse": "stub page (one-line description), lists 4 entries incl. a variation vs input 8, grades V0-V5 vs stored V0-V7",
+  "ri_font_boulder": "page lists only 3 problems (V4-V6) vs input 8 with grades VB-V8; count and range unsupported",
+  "ri_little_tomato": "stub page, lists only 3 problems vs input 8",
+  "ri_riverbed_boulder": "page lists a single problem vs input 8; parent is a management area; stub-like",
+  "ri_dam_high": "page lists only 2 problems vs input 8; page describes a top-rope face next to a dam (artificial structure), no bouldering confirmed"
+ },
+ "_conflicts": {}
+}
