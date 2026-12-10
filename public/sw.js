@@ -329,7 +329,10 @@ self.addEventListener("notificationclick", (event) => {
   if (/^\?[A-Za-z0-9=&_.%-]*$/.test(q)) target.search = q;
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    const win = wins.find((w) => w.url.startsWith(self.registration.scope));
+    // The APP's window: a page under the scope that is not another file (review.html, the owner's Review desk, is
+    // under it too, and told to open a chat it would do nothing; review 2026-12-10).
+    const isApp = (w) => w.url.startsWith(self.registration.scope) && !/\.html?($|[?#])/.test(new URL(w.url).pathname.slice(new URL(self.registration.scope).pathname.length));
+    const win = wins.find(isApp);
     if (win) {
       // An app already open is told where to go, rather than reloaded (a reload would lose a half-written message).
       win.postMessage({ type: "cm-push-open", search: target.search });
