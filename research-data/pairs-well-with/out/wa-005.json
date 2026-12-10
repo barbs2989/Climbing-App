@@ -1,0 +1,255 @@
+{
+ "batch": 5,
+ "pairs": [
+  {
+   "a": "wa_kimtah_peak_scramble",
+   "b": "wa_cosho_peak_scramble",
+   "note": "Both are reached from the Easy Pass trailhead and the camp on the south side of Ragged Ridge. Kimtah and Cosho are linked on one day by traversing between them.",
+   "sources": [
+    "https://lemkeclimbs.com/?p=2610",
+    "https://cascadeclimbers.com/forum/topic/95412-tr-ragged-ridge-katsuk-kimtah-cosho-south-side-traverse-from-easy-pass-7282014"
+   ],
+   "confidence": "high",
+   "evidence": "2014 south-side traverse: Kimtah then Cosho in one day from basin camp; second page title lists same trip."
+  },
+  {
+   "a": "wa_kimtah_peak_scramble",
+   "b": "wa_katsuk_peak_gully",
+   "note": "Kimtah and Katsuk both sit on the south side of Ragged Ridge and share the Easy Pass approach and basin camp. They were climbed on consecutive days of one trip.",
+   "sources": [
+    "https://lemkeclimbs.com/?p=2610",
+    "https://cascadeclimbers.com/forum/topic/95412-tr-ragged-ridge-katsuk-kimtah-cosho-south-side-traverse-from-easy-pass-7282014"
+   ],
+   "confidence": "high",
+   "evidence": "Same 2014 trip: Kimtah and Cosho day 2, Katsuk day 3 from the basin camp."
+  },
+  {
+   "a": "wa_katsuk_peak_gully",
+   "b": "wa_cosho_peak_scramble",
+   "note": "Katsuk and Cosho share the Easy Pass approach and the Ragged Ridge south-side camp, and parties have taken both on a single outing along with Kimtah.",
+   "sources": [
+    "https://lemkeclimbs.com/?p=2610",
+    "https://cascadeclimbers.com/forum/topic/95412-tr-ragged-ridge-katsuk-kimtah-cosho-south-side-traverse-from-easy-pass-7282014"
+   ],
+   "confidence": "medium",
+   "evidence": "Lemke report lists Katsuk, Kimtah and Cosho on one trip from one camp."
+  },
+  {
+   "a": "wa_mesahchie_peak_west_ridge",
+   "b": "wa_katsuk_peak_gully",
+   "note": "Mesahchie and Katsuk are neighbours on Ragged Ridge reached from Easy Pass and the Mesahchie basin camp. Parties climb both on one two-day trip.",
+   "sources": [
+    "https://yellowleaf.org/scramble/g/r/2013-07-20-21-mesachie-kimtah.html",
+    "https://www.mountaineers.org/activities/activities/basic-alpine-climb-mesahchie-katsuk-peaks"
+   ],
+   "confidence": "high",
+   "evidence": "2013 two-day Mesahchie plus Katsuk from Easy Pass; Mountaineers trip listing pairs the two."
+  },
+  {
+   "a": "wa_mesahchie_peak_west_ridge",
+   "b": "wa_kimtah_peak_scramble",
+   "note": "Mesahchie and Kimtah are Ragged Ridge peaks with a shared Easy Pass approach and basin camp. Parties have combined them on one south-side trip.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/101924-tr-ragged-ridge-mesahchie-kimtah-coshosouth-side-07062018/",
+    "https://cascadeclimbers.com/forum/topic/102994-tr-ragged-ridge-mesahchie-katsuk-kimtah-cosho-standards-07272019"
+   ],
+   "confidence": "medium",
+   "evidence": "Two Cascade Climbers trip report titles list Mesahchie with Kimtah on one trip (bodies not readable)."
+  },
+  {
+   "a": "wa_east_slope",
+   "b": "wa_tricouni_peak_southwest_slopes",
+   "note": "Primus and Tricouni both come off the Thunder Creek approach and the high camp near the Borealis Glacier and Lucky Pass. Tricouni fits on the second day of a longer trip.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/primus-peak-borealis-glacier",
+    "https://cascadeclimbers.com/forum/topic/104536-tr-primus-peak-8508-tricouni-peak-8102-east-ridge-north-ridge-08132022"
+   ],
+   "confidence": "high",
+   "evidence": "Mountaineers route page says a three-day plan allows tagging Tricouni; a 2022 report climbed both."
+  },
+  {
+   "a": "wa_mount_torment_south_ridge",
+   "b": "wa_forbidden_peak_west_ridge",
+   "note": "Torment and Forbidden are both climbed from the Boston Basin camps. Guided and club trips link them on one outing by following the ridge between the summits.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/mount-torment-forbidden-peak-traverse",
+    "https://www.skywardmountaineering.com/torment-forbidden-traverse"
+   ],
+   "confidence": "high",
+   "evidence": "Mountaineers and a guide service describe summiting Torment then the ridge to Forbidden and its West Ridge."
+  },
+  {
+   "a": "wa_big_craggy_peak_scramble",
+   "b": "wa_west_craggy_peak_standard_route",
+   "note": "Both peaks start from the Copper Glance trailhead and the basin above the lake. They are joined by a saddle between the summits and are scrambled on one trip.",
+   "sources": [
+    "https://mountaineers.org/activities/routes-places/big-craggy-west-craggy-peaks",
+    "https://www.yellowleaf.org/scramble/g/r/2006-06-24-25-craggy.html"
+   ],
+   "confidence": "high",
+   "evidence": "Mountaineers route climbs both via the saddle; Yellowleaf report did both over two days."
+  },
+  {
+   "a": "wa_mount_blum_south_ridge",
+   "b": "wa_hagan_mountain_north_slopes_blum_lakes",
+   "note": "Blum and Hagan share the Baker River trailhead and the Blum Lakes basin, with a pass between them. Trips climb both together.",
+   "sources": [
+    "https://mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/mount-blum-mount-hagan",
+    "https://turns-all-year.com/trip-reports/february-19-21-2005-hagan-peaks-and-mt-blum"
+   ],
+   "confidence": "high",
+   "evidence": "Route listing is titled Mount Blum and Mount Hagan; ski report climbed both from the lakes."
+  },
+  {
+   "a": "wa_eldorado_peak_east_ridge",
+   "b": "wa_northwest_ridge",
+   "note": "Eldorado and Dorado Needle share the Eldorado Creek approach and the high camp by the Inspiration Glacier. The Needle is reached by crossing the glaciers from that camp.",
+   "sources": [
+    "https://summitpost.org/dorado-needle-tepeh-towers-and-eldorado/464593",
+    "https://www.nps.gov/noca/blogs/dorado-needle-nw-ridge.htm"
+   ],
+   "confidence": "high",
+   "evidence": "One party climbed the Needle and Eldorado from the same ridge camp; NPS says approach matches Eldorado East Ridge."
+  },
+  {
+   "a": "wa_eldorado_peak_east_ridge",
+   "b": "wa_primus_peak_south_ridge",
+   "note": "Eldorado and Primus both start from the Eldorado Creek trailhead and the Inspiration Glacier camps. Primus is reached from Klawatti Col across the glacier.",
+   "sources": [
+    "https://countryhighpoints.com/eldorado-primus-and-austera-peaks",
+    "https://fastestknowntime.com/route/inspiration-traverse-wa"
+   ],
+   "confidence": "high",
+   "evidence": "One trip climbed Eldorado, Primus and Austera with Klawatti Col base; the traverse lists both summits."
+  },
+  {
+   "a": "wa_eldorado_peak_east_ridge",
+   "b": "wa_austera_peak",
+   "note": "Eldorado and Austera share the Eldorado Creek trailhead and the glacier route to Klawatti Col. Austera is climbed from that col after Eldorado's camp.",
+   "sources": [
+    "https://countryhighpoints.com/eldorado-primus-and-austera-peaks",
+    "https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/inspiration-mcallister-klawatti-ice-cap"
+   ],
+   "confidence": "high",
+   "evidence": "Same 2018 trip; Mountaineers ice cap route lists Austera from Klawatti Col with Eldorado optional."
+  },
+  {
+   "a": "wa_austera_peak",
+   "b": "wa_primus_peak_south_ridge",
+   "note": "Austera and Primus are neighbours reached from Klawatti Col off the Eldorado Creek approach. Parties climb Austera and then continue to Primus.",
+   "sources": [
+    "https://countryhighpoints.com/eldorado-primus-and-austera-peaks",
+    "https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/inspiration-mcallister-klawatti-ice-cap"
+   ],
+   "confidence": "high",
+   "evidence": "Both pages describe Austera and Primus from the Klawatti Col camp."
+  },
+  {
+   "a": "wa_austera_peak",
+   "b": "wa_klawatti_peak_southeast_face",
+   "note": "Austera and Klawatti are both reached from the Klawatti Col camp. Klawatti is sometimes added as an extra outing from the col.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/inspiration-mcallister-klawatti-ice-cap",
+    "https://summitpost.org/austera-day-trip/169565"
+   ],
+   "confidence": "medium",
+   "evidence": "Route listing gives times from the col to both; report weighed adding Klawatti on the same trip."
+  }
+ ],
+ "searched": [
+  {
+   "peak": "Sherman Peak",
+   "result": "no page joins it to a neighbour in this batch (Baker summit not in input)"
+  },
+  {
+   "peak": "Ruby Mountain",
+   "result": "no page joins it to a neighbour; same-peak routes only"
+  },
+  {
+   "peak": "Alpine and Technical Traverses",
+   "result": "no pair: traverses cover many peaks; not paired as route-to-peak"
+  },
+  {
+   "peak": "Cosho Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Kimtah Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Katsuk Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Mesahchie Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Tricouni Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Primus Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Austera Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Klawatti Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Early Morning Spire",
+   "result": "no page joins it to a neighbour (approach only)"
+  },
+  {
+   "peak": "Dorado Needle",
+   "result": "pair"
+  },
+  {
+   "peak": "Main Peak (Eldorado)",
+   "result": "pair"
+  },
+  {
+   "peak": "Mount Arriva",
+   "result": "no page joins it to a neighbour (Fisher Peak not in input)"
+  },
+  {
+   "peak": "Mount Logan",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "The Triad",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Torment",
+   "result": "pair"
+  },
+  {
+   "peak": "Forbidden Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Big Craggy Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "West Craggy Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Mount Blum",
+   "result": "pair"
+  },
+  {
+   "peak": "Hagan Mountain",
+   "result": "pair"
+  }
+ ],
+ "none": 16,
+ "remarks": "Cluster 1 is a large mixed North Cascades set; Ragged Ridge, Inspiration Traverse, Ptarmigan not paired with their peaks. Mesahchie-Kimtah is medium (report bodies were 403). Sherman Peak's Baker partner is not in the input."
+}

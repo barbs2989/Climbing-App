@@ -1,0 +1,21 @@
+{ "batch": 2,
+  "pairs": [
+    { "a": "wa_cathedral_peak_southwest_route", "b": "wa_amphitheater_mountain_west_route",
+      "note": "Both peaks are reached from a camp at Upper Cathedral Lake, and parties do Cathedral Peak and Amphitheater Mountain as the two summits of one backpacking trip, one per day.",
+      "sources": ["https://www.mountaineers.org/activities/routes-places/cathedral-peak-amphitheater-mountain", "https://www.mountaineers.org/activities/trip-reports/cathedral-peak-amphitheater-mountain-1", "https://www.summitpost.org/cathedral-peak/155205"],
+      "confidence": "high",
+      "evidence": "Club trip listing and report pair Cathedral Peak and Amphitheater from the Upper Cathedral Lake camp; SummitPost calls the lake camping close to both peaks. Pages returned 403 to fetch; relied on search text." },
+    { "a": "wa_cathedral_peak_pasayten_se_buttress", "b": "wa_amphitheater_mountain_west_route",
+      "note": "Cathedral Peak's southeast buttress and the Amphitheater Mountain west route both start from the Upper Cathedral Lake camp, so a party can climb one peak each day of the same trip.",
+      "sources": ["https://stephabegg.com/trip-reports/washington/pasayten-2016/"],
+      "confidence": "medium",
+      "evidence": "2016 personal trip report: Cathedral SE Buttress and Amphitheater West Ridge on one Pasayten trip, camped at the lake. Search snippet only." },
+    { "a": "wa_cathedral_peak_southwest_route", "b": "wa_remmel_mountain_southeast_slope",
+      "note": "Remmel Mountain is a walk-up that fits the same Pasayten loop as Cathedral Peak, reached along the Boundary Trail on the way to or from the Cathedral Lakes basin.",
+      "sources": ["https://trailcatjim.com/cathedral-peak-remmel-mtn-cathedral-lakes-loop-2022/", "https://www.mountaineers.org/activities/trip-reports/cathedral-peak-amphitheater-mountain-1"],
+      "confidence": "medium",
+      "evidence": "Personal report covers Cathedral Peak plus Remmel on one Cathedral Lakes loop; club report lists Remmel with Cathedral and Amphitheater in one outing. Catalog shares Andrews Creek approach." }
+  ],
+  "none": 22,
+  "remarks": "WebFetch got 403 on Mountaineers, WTA and CascadeClimbers, so evidence is search-result text only. Hozomeen, Tomyhoi, Bearpaw, Goat, Windy, Pee Wee and Shuksan Crag clusters: no pair (same-peak, ice/mixed venue, or singletons). Monk, Apex and Wolframite not paired (no page found)."
+}

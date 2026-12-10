@@ -1,0 +1,940 @@
+{
+ "state": "wa",
+ "batch": 6,
+ "clusters": [
+  [
+   {
+    "id": "wa_mount_despair_east_route",
+    "name": "East Route / Standard",
+    "peak": "Mount Despair",
+    "region": "Picket Range",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Thornton Lakes Trailhead",
+    "camps": [
+     "Thornton Pass (camp knob)",
+     "Upper Despair Lake"
+    ],
+    "approach": "Start at the Thornton Lakes Trailhead (~2,500 ft), reached via the rough spur road off SR-20 near milepost 117. Follow the Thornton Lakes Trail/old roadbed on a nearly flat first mile to a crossing of Thornton Creek — the last reliable, easy water source befor…",
+    "at": [
+     48.7372,
+     -121.3767
+    ]
+   },
+   {
+    "id": "wa_mount_despair_northeast_buttress",
+    "name": "Northeast Buttress (\"Bipolar Buttress\")",
+    "peak": "Mount Despair",
+    "region": "Picket Range",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Approach is up a brush-choked valley low in the Goodell Creek drainage — rough enough that even seasoned Cascades climbers have balked at it. This is the opposite (northeast) side of the peak from the standard Triumph Pass/Despair Lakes approach.",
+    "at": [
+     48.7372,
+     -121.3767
+    ]
+   },
+   {
+    "id": "wa_mount_triumph_northeast_ridge",
+    "name": "Northeast Ridge",
+    "peak": "Mount Triumph",
+    "region": "Picket Range",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Thornton Lakes Trailhead",
+    "camps": [
+     "The Triumph col",
+     "Thornton Lakes camp",
+     "On-ridge bivy above the notch",
+     "Bivy col above middle Thornton Lake"
+    ],
+    "approach": "From Marblemount, drive SR-20 east to the Thornton Lakes Road spur (near milepost 117, just west of Newhalem) and follow the rough, unpaved, high-clearance road about 5 miles to the Thornton Lakes Trailhead (~2,500 ft). Hike the Thornton Lakes Trail — an old l…",
+    "at": [
+     48.7067,
+     -121.356
+    ]
+   },
+   {
+    "id": "wa_mount_triumph_west_route",
+    "name": "West Route",
+    "peak": "Mount Triumph",
+    "region": "Picket Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Reached via the longer, rougher Triumph Pass climbers' route rather than the standard Thornton Lakes approach used for the Northeast Ridge; used far less often and much less documented than the NE Ridge approach.",
+    "at": [
+     48.7067,
+     -121.356
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_north_twin_sister_west_ridge",
+    "name": "West Ridge",
+    "peak": "North Twin Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Middle Fork Nooksack River Bridge / FR 38 Gate",
+    "camps": [
+     "Orsino Creek Basin",
+     "Dailey Prairie road end (staging and bike stash, not a camp)",
+     "Col between the Twins and the Sisters Glacier margin",
+     "South Twin Sister summit bivies"
+    ],
+    "approach": "Via Mosquito Lake Road (off SR 542 east of Deming) to a bridge over the Middle Fork Nooksack River, then Forest Road 38; park at the gate and continue roughly 5-6 miles with about 2,000-2,500 ft of gain on private-timberland logging roads (commonly covered by …",
+    "at": [
+     48.7154,
+     -121.9983
+    ]
+   },
+   {
+    "id": "wa_south_twin_sister_north_ridge",
+    "name": "North Ridge",
+    "peak": "South Twin Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Middle Fork Nooksack River Bridge / FR 38 Gate",
+    "camps": [
+     "Orsino Creek Basin",
+     "Dailey Prairie road end (staging and bike stash, not a camp)",
+     "Col between the Twins and the Sisters Glacier margin",
+     "South Twin Sister summit bivies"
+    ],
+    "approach": "Access is via the Dailey Prairie logging-road network reached from the Middle Fork Nooksack River bridge (~1,200 ft) on the north side of the Twin Sisters Range — the DNR/private gate situation there changes year to year, so treat the drive-in as unverified un…",
+    "at": [
+     48.7049,
+     -121.9874
+    ]
+   },
+   {
+    "id": "wa_south_twin_sister_west_ridge",
+    "name": "West Ridge",
+    "peak": "South Twin Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Middle Fork Nooksack River Bridge / FR 38 Gate",
+    "camps": [
+     "Orsino Creek Basin",
+     "Dailey Prairie road end (staging and bike stash, not a camp)",
+     "Col between the Twins and the Sisters Glacier margin",
+     "South Twin Sister summit bivies",
+     "Orsino Creek Basin / Red Talus Slope"
+    ],
+    "approach": "Park at the gated bridge over the Middle Fork Nooksack River (~1,200 ft) at the end of FR 38, reached via Mosquito Lake Road off WA-542. From the gate, most parties mountain-bike the old quarry/logging road system for roughly 6-7 miles and well over 2,000 ft o…",
+    "at": [
+     48.7049,
+     -121.9874
+    ]
+   },
+   {
+    "id": "wa_skookum_peak_twinsisters_jaw_s_tooth_and_northwest_ridge",
+    "name": "Jaw's Tooth and Northwest Ridge",
+    "peak": "Skookum Peak",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Off Skookum's north ridge stands Jaw's Tooth, a shark-tooth pinnacle of 65 feet; the two combine into a fine route. Start in the basin northwest of Skookum and zigzag upward through fourth class and low fifth class ground to the striking layback corner, a sust…",
+    "at": [
+     48.7001,
+     -121.9839
+    ]
+   },
+   {
+    "id": "wa_skookum_peak_twinsisters_scramble",
+    "name": "North Ridge via Jaws' Tooth",
+    "peak": "Skookum Peak",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Elbow Lake Trail - North Trailhead (FR 38)",
+    "camps": [
+     "Green Creek cirque dispersed camp"
+    ],
+    "approach": "From the Mount Baker Ranger District office in Sedro-Woolley, drive north on WA-9 to Acme, turn right (east) on Mosquito Lake Road for about 9 miles, cross the Middle Fork Nooksack River, and continue onto Forest Road 38 for roughly 11 miles to the Elbow Lake …",
+    "at": [
+     48.7001,
+     -121.9839
+    ]
+   },
+   {
+    "id": "wa_little_sister_north_face",
+    "name": "North Face",
+    "peak": "Little Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Elbow Lake Trailhead (Trail #697, FR-38)",
+    "camps": [
+     "Green Creek cirque dispersed camp"
+    ],
+    "approach": "Same range approach as the standard line: Elbow Lake Trailhead, cross the Middle Fork Nooksack (unofficial log crossing ~1/4 mile downstream of the marked ford), off-trail to Green Creek, cross Green Creek, ascend a rock buttress near 3,800 ft, then travel the…",
+    "at": [
+     48.6923,
+     -121.9765
+    ]
+   },
+   {
+    "id": "wa_little_sister_south_couloir",
+    "name": "South Couloir",
+    "peak": "Little Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "ice",
+    "grade": null,
+    "trailhead": "Elbow Lake Trailhead (FR 38, Middle Fork Nooksack)",
+    "camps": [],
+    "approach": "From the Elbow Lake Trailhead on Forest Road 38 (Middle Fork Nooksack Road), the Elbow Lake Trail reaches the Middle Fork Nooksack River within a few minutes. The bridge is gone and has been for decades — the Forest Service states plainly that there is no brid…",
+    "at": [
+     48.6923,
+     -121.9765
+    ]
+   },
+   {
+    "id": "wa_little_sister_southeast_ridge",
+    "name": "Southeast Ridge",
+    "peak": "Little Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "Elbow Lake Trailhead",
+    "camps": [],
+    "approach": "Elbow Lake Trailhead, cross the Middle Fork Nooksack (unofficial log crossing recommended), off-trail through brush to Green Creek, cross Green Creek, ascend the rock buttress near 3,800 ft, then travel the Green Creek Glacier — staying on the lookers-left (so…",
+    "at": [
+     48.6923,
+     -121.9765
+    ]
+   },
+   {
+    "id": "wa_little_sister_west_face",
+    "name": "West Face",
+    "peak": "Little Sister",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Elbow Lake Trailhead (Trail #697, FR-38)",
+    "camps": [
+     "Green Creek cirque dispersed camp"
+    ],
+    "approach": "Best reached via the Green Creek Circuit: Elbow Lake Trailhead, cross the Middle Fork Nooksack, off-trail to Green Creek and the Green Creek Glacier, then around to the west side of Little Sister (often linked with Skookum Peak on the circuit).",
+    "at": [
+     48.6923,
+     -121.9765
+    ]
+   },
+   {
+    "id": "wa_cinderella_peak_scramble",
+    "name": "Twin Sisters Olivine Scramble",
+    "peak": "Cinderella Peak",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Elbow Lake Trailhead (FR-38)",
+    "camps": [
+     "Green Creek cirque dispersed camp"
+    ],
+    "approach": "Start at the Elbow Lake Trailhead (USFS Trail #697), at the end of FS Road 38 (the Mosquito Lake Road / FS-38 drive from Deming/Acme). The trail immediately meets the Middle Fork Nooksack River — there is no bridge at the marked crossing, and fording can be da…",
+    "at": [
+     48.691,
+     -121.9713
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_berdeen_peak_scramble",
+    "name": "Berdeen Peak Scramble",
+    "peak": "Berdeen Peak",
+    "region": "Picket Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Bacon Creek Road End",
+    "camps": [
+     "High camp above Berdeen Lake",
+     "Berdeen Lake benches",
+     "Bacon Creek road end and Porkbelly Ridge"
+    ],
+    "approach": "From the end of Bacon Creek Road (~850 ft, Mt. Baker-Snoqualmie NF), an intermittent boot path continues briefly along the old roadbed and the east-bank benches of Bacon Creek before angling up onto Porkbelly Ridge, the broad forested spur that climbs northeas…",
+    "at": [
+     48.7068,
+     -121.4567
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_pyramid_peak_colonial_standard",
+    "name": "Standard Route / Southeast Scramble",
+    "peak": "Pyramid Peak",
+    "region": "North Cascades Core",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Pyramid Lake Trailhead",
+    "camps": [
+     "Colonial Basin bench camps, below the Pyramid-Colonial col"
+    ],
+    "approach": "From the SR-20 pullout near milepost 126.8 (about 6.5 miles east of Newhalem, on the north shoulder just east of Diablo Lake), cross the highway to the signed Pyramid Lake trailhead (roughly 1,150–1,200 ft) at the base of Pyramid Creek's cascades. The maintain…",
+    "at": [
+     48.6748,
+     -121.1462
+    ]
+   },
+   {
+    "id": "wa_colonial_peak_west_ridge",
+    "name": "West Ridge / Colonial Glacier",
+    "peak": "Colonial Peak",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Pyramid Lake Trailhead",
+    "camps": [
+     "Basin camp below Colonial Glacier",
+     "Colonial Basin bench camps, below the Pyramid-Colonial col"
+    ],
+    "approach": "Start at the signed Pyramid Lake Trailhead on SR 20 (small pullout on the north side of the highway, ~21 miles east of Marblemount and just past the Diablo turnoff, elev. ~1,150 ft; no parking pass needed, NPS backcountry permit if camping). Follow the maintai…",
+    "at": [
+     48.6614,
+     -121.1217
+    ]
+   },
+   {
+    "id": "wa_the_needle_neve_glacier",
+    "name": "Neve Glacier Approach / Standard",
+    "peak": "The Needle",
+    "region": "North Cascades Core",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Pyramid Lake Trailhead",
+    "camps": [
+     "Colonial Glacier moraine-lake camp"
+    ],
+    "approach": "From the Pyramid Lake Trailhead (an unmarked gravel pullout on the north shoulder of WA-20, about 21 mi east of Marblemount and just west of Diablo Dam), follow the maintained Pyramid Lake Trail 2.1 mi and roughly 1,500 ft to Pyramid Lake. Pick up the unmainta…",
+    "at": [
+     48.6459,
+     -121.1584
+    ]
+   },
+   {
+    "id": "wa_snowfield_peak_neve_glacier",
+    "name": "Neve Glacier / Standard Route",
+    "peak": "Snowfield Peak",
+    "region": "North Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Pyramid Lake Trailhead",
+    "camps": [
+     "Colonial-Neve col",
+     "Colonial Basin",
+     "Lower camp below the basin",
+     "Colonial Glacier moraine camp"
+    ],
+    "approach": "From the Pyramid Lake Trailhead (~1,150-1,200 ft, a signed gravel pullout on the north side of SR-20 near milepost 126.8, about 21 miles east of Marblemount just past the Diablo turnoff), follow the well-maintained Pyramid Lake Trail as it climbs steadily thro…",
+    "at": [
+     48.6353,
+     -121.1388
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_ne_couloir",
+    "name": "NE Couloir",
+    "peak": "North Face Tiffany Mountain",
+    "region": "SE Pasaytens",
+    "discipline": "ice",
+    "grade": "AI2",
+    "trailhead": "Tiffany Springs Campground",
+    "camps": [],
+    "approach": "From Tiffany Springs Campground (6,760 ft), hike trail #373 east past Tiffany Lake to Honeymoon Pass (7,150 ft, ~45 min). From the pass, traverse SW/south along the east slope below the ridge crest to the small cirque at the base of the North Face (7,360 ft), …",
+    "at": [
+     48.6709,
+     -119.9321
+    ]
+   },
+   {
+    "id": "wa_north_tower_ridge_route",
+    "name": "North Tower Ridge Route",
+    "peak": "North Face Tiffany Mountain",
+    "region": "SE Pasaytens",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Tiffany Springs Campground",
+    "camps": [
+     "Tiffany Springs Campground",
+     "Tiffany Lake and Little Tiffany Lake",
+     "Honeymoon Pass",
+     "The talus and benches below the north face"
+    ],
+    "approach": "From Tiffany Springs Campground (6,760 ft), hike trail #373 east past Tiffany Lake to Honeymoon Pass (7,150 ft, ~45 minutes). From the pass, either traverse south on the grassy east slope to the small cirque at the base of the North Face (7,360 ft) and climb t…",
+    "at": [
+     48.6709,
+     -119.9321
+    ]
+   },
+   {
+    "id": "wa_tower_arete",
+    "name": "Tower Arete",
+    "peak": "North Face Tiffany Mountain",
+    "region": "SE Pasaytens",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Tiffany Springs Campground",
+    "camps": [
+     "Tiffany Springs Campground",
+     "Tiffany Lake and Little Tiffany Lake",
+     "Honeymoon Pass",
+     "The talus and benches below the north face"
+    ],
+    "approach": "Drive to Tiffany Springs Campground (elev. ~6,760 ft) via Forest Road 39, accessed either from Conconully (south, via FR-37) or from Winthrop (southwest, via East Chewuch Road and FR-37) — both are long gravel-road drives of an hour or more. From the campgroun…",
+    "at": [
+     48.6709,
+     -119.9321
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_bacon_peak_diobsud",
+    "name": "Diobsud Creek Glacier",
+    "peak": "Bacon Peak",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Watson Lakes Trailhead",
+    "camps": [
+     "Upper Diobsud Lakes",
+     "Anderson Creek road end, Watson Lakes trailhead",
+     "Lower Anderson Lake",
+     "Watson Lakes designated camps",
+     "Northeast Bacon camp, above the glacier"
+    ],
+    "approach": "Drive Baker Lake Road (FR-11) to FR-1106, then FR-1107 to its end at the Watson Lakes Trailhead (~4,360 ft, Noisy-Diobsud Wilderness boundary nearby). Start on the Anderson-Watson Lakes Trail (Trail #611), which climbs gently through forest for about 1 mile to…",
+    "at": [
+     48.6627,
+     -121.5205
+    ]
+   },
+   {
+    "id": "wa_mount_watson_scramble",
+    "name": "South/East Scramble",
+    "peak": "Mount Watson",
+    "region": "Bellingham and Mt Baker Hwy",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Watson Lakes Trailhead",
+    "camps": [
+     "Watson Lakes designated camps",
+     "Camp on slopes below Mount Watson (~5,400 ft)",
+     "Anderson Creek road end, Watson Lakes trailhead",
+     "Lower Anderson Lake"
+    ],
+    "approach": "Park at the Watson Lakes Trailhead at the end of FS Road 1107 (elev. ~4,300 ft), reached via Baker Lake Road (FS-11) south around Baker Lake on FS-1106 and out FS-1107 to road's end. From the trailhead, follow the Anderson-Watson Lakes Trail #611 into the wood…",
+    "at": [
+     48.6557,
+     -121.5767
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_azurite_peak_southeast",
+    "name": "South Ridge / Southwest Gully",
+    "peak": "Azurite Peak",
+    "region": "Washington Pass",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Rattlesnake Trailhead (West Fork Methow Trail #480)",
+    "camps": [
+     "Horse Heaven Camp, West Fork Methow",
+     "Azurite Pass",
+     "River Bend and Ballard campgrounds, Lost River Road",
+     "Horse Heaven Camp"
+    ],
+    "approach": "From the West Fork Methow River Trailhead (River Bend Campground, ~2,700 ft, at the end of Lost River Road/FR 5400), follow the West Fork Methow River Trail roughly 8 miles up-valley to its junction with the Pacific Crest Trail (PCT) at Brush Creek. Turn left …",
+    "at": [
+     48.6566,
+     -120.7519
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_goat_wall_claymore_aka_czech_gully",
+    "name": "Claymore (aka Czech Gully)",
+    "peak": "Goat Wall Routes",
+    "region": "Goat Wall",
+    "discipline": "ice",
+    "grade": "5.7+ WI2-3 M3-4 Steep Snow",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.6228,
+     -120.4487
+    ]
+   },
+   {
+    "id": "wa_goat_wall_goat_s_beard_ice",
+    "name": "Goat's Beard Ice",
+    "peak": "Goat Wall Routes",
+    "region": "Goat Wall",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.6228,
+     -120.4487
+    ]
+   },
+   {
+    "id": "wa_goat_wall_mazama_queen",
+    "name": "Mazama Queen",
+    "peak": "Goat Wall Routes",
+    "region": "Goat Wall",
+    "discipline": "ice",
+    "grade": "WI3 M6 Steep Snow PG13",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Mostly dry route, though verglas, snow, ice, gravel, wood and frozen moss also aid upward movement. Natural gear is part of the intended style. It took 3 years, opened ground-up on lead with a power drill for belays plus some lead bolts. For descent, extra bol…",
+    "at": [
+     48.6228,
+     -120.4487
+    ]
+   },
+   {
+    "id": "wa_goat_wall_the_standard",
+    "name": "The Standard",
+    "peak": "Goat Wall Routes",
+    "region": "Goat Wall",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Goat Wall Creek drainage pullout, hike uphill in the drainage, which narrows and gets brushy. Allow roughly 30 to 40 minutes depending on snow; The Standard is the farthest right of the climbs here.",
+    "at": [
+     48.6228,
+     -120.4487
+    ]
+   },
+   {
+    "id": "wa_the_gentlemen_s_club_fulcrum",
+    "name": "Fulcrum",
+    "peak": "The Gentlemen’s Club",
+    "region": "Fun (Phun) Rocks",
+    "discipline": "mixed",
+    "grade": "M3+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Fun Rocks parking lot, follow the Spokane Gulch trail toward Mazama, bearing right at the base of Fun Rock. After the A-Wall the trail reaches a broad bench high above the valley. Just before the trail swings east, leave it and go north toward a patch…",
+    "at": [
+     48.6099,
+     -120.4299
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_golden_horn_east_face",
+    "name": "East Face",
+    "peak": "Golden Horn",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "trailhead": "Rainy Pass North Trailhead (PCT)",
+    "camps": [],
+    "approach": "From a camp at Snowy Lakes (reached either on the PCT from Rainy Pass or, as the first-ascent party did, off-trail up Swamp Creek), the first-ascent party scrambled the ridge and traversed a scree field on the mountain's southwest side, then descended to the b…",
+    "at": [
+     48.6037,
+     -120.7322
+    ]
+   },
+   {
+    "id": "wa_golden_horn_north_face",
+    "name": "North Face",
+    "peak": "Golden Horn",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Rainy Pass North Trailhead (PCT)",
+    "camps": [
+     "Snowy Lakes basin",
+     "Swamp Creek highway pullout, for Mount Hardy's south face",
+     "Methow Pass and the PCT meadow camps below Snowy Lakes"
+    ],
+    "approach": "The standard access to Golden Horn's north side starts from the Rainy Pass PCT North trailhead on Hwy 20, following the PCT north over Cutthroat and Granite Passes and up the small, unsigned spur to Snowy Lakes (~6,700 ft); a rougher, off-trail alternative bus…",
+    "at": [
+     48.6037,
+     -120.7322
+    ]
+   },
+   {
+    "id": "wa_golden_horn_northeast_arete",
+    "name": "Northeast Arête",
+    "peak": "Golden Horn",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Rainy Pass North Trailhead (PCT)",
+    "camps": [],
+    "approach": "Same general Snowy Lakes basecamp approach as the standard route (PCT from Rainy Pass), continuing to the base of the northeast side of the peak; expect to find your own way from there.",
+    "at": [
+     48.6037,
+     -120.7322
+    ]
+   },
+   {
+    "id": "wa_golden_horn_southwest_route",
+    "name": "Southwest Route",
+    "peak": "Golden Horn",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Rainy Pass North Trailhead (PCT)",
+    "camps": [],
+    "approach": "Drive SR-20 (North Cascades Highway) to Rainy Pass (4,880 ft) near milepost 158, about 35 miles west of Winthrop or 51 miles east of Marblemount. Park at the Rainy Pass North (PCT) trailhead. Hike north on the Pacific Crest Trail through forest and switchbacks…",
+    "at": [
+     48.6037,
+     -120.7322
+    ]
+   },
+   {
+    "id": "wa_tower_mountain_southwest_route",
+    "name": "Southwest Route / Standard",
+    "peak": "Tower Mountain",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "trailhead": "Rainy Pass PCT Trailhead",
+    "camps": [
+     "Rainy Pass PCT north trailhead",
+     "Snowy Lakes basin",
+     "Cutthroat Pass, PCT crest camps",
+     "Granite Pass",
+     "Snowy Lakes basin camp"
+    ],
+    "approach": "Start at the Rainy Pass PCT trailhead (~4,875 ft) on SR-20, 4.7 miles west of Washington Pass. Follow the Pacific Crest Trail northbound as it switchbacks up through forest and into larch parkland to Cutthroat Pass (~6,800 ft, ~4.9 mi) — this stretch has only …",
+    "at": [
+     48.5885,
+     -120.7042
+    ]
+   },
+   {
+    "id": "wa_mount_hardy_snow_scramble",
+    "name": "Southeast Slope via Methow Pass",
+    "peak": "Mount Hardy",
+    "region": "Washington Pass",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Rainy Pass North Trailhead (PCT)",
+    "camps": [
+     "Rainy Pass PCT north trailhead",
+     "Methow Pass and the PCT meadow camps below Snowy Lakes",
+     "Cutthroat Pass, PCT crest camps",
+     "Granite Pass",
+     "Upper Snowy Lake basin"
+    ],
+    "approach": "From the PCT-Northbound (Rainy Pass) trailhead on SR 20 (elev. ~4,855-4,900 ft), follow the Pacific Crest Trail north. The trail climbs steadily through subalpine forest and larch parkland past Porcupine Creek, reaching Cutthroat Pass (6,820 ft) at about 4.9 m…",
+    "at": [
+     48.5819,
+     -120.7552
+    ]
+   },
+   {
+    "id": "wa_ne_arete",
+    "name": "NE Arete",
+    "peak": "Molar Tooth",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Cutthroat Trailhead (~4,500 ft, via SR-20 and FS Road 400 about 28 miles west of Winthrop), follow the Cutthroat Creek Trail/PCT toward Cutthroat Pass, then branch onto scree slopes to reach the base of the NE Face/NE Arete.",
+    "at": [
+     48.5394,
+     -120.7081
+    ]
+   },
+   {
+    "id": "wa_ne_chimney",
+    "name": "NE Chimney",
+    "peak": "Molar Tooth",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Cutthroat Trailhead (~4,500 ft, via SR-20 and FS Road 400 about 28 miles west of Winthrop), follow the Cutthroat Creek Trail/PCT toward Cutthroat Pass, then branch onto scree slopes to reach the base of the NE Face.",
+    "at": [
+     48.5394,
+     -120.7081
+    ]
+   },
+   {
+    "id": "wa_north_ridge_west_side",
+    "name": "North Ridge - West Side",
+    "peak": "Molar Tooth",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Rainy Pass PCT Trailhead",
+    "camps": [
+     "Cutthroat Creek trailhead",
+     "Cutthroat Lake basin, outside the quarter-mile closure"
+    ],
+    "approach": "Two primary approaches: (1) From the Cutthroat Lake trailhead on Highway 20, hike 1.8 miles with 500 feet elevation gain to Cutthroat Lake (4,800 ft). Continue another 3.7 miles with 1,800 feet elevation gain to Cutthroat Pass (6,800 ft), then follow the ridge…",
+    "at": [
+     48.5394,
+     -120.7081
+    ]
+   },
+   {
+    "id": "wa_complete_south_buttress",
+    "name": "Complete South Buttress",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass)",
+    "camps": [
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat basin climbers' bivy, south side"
+    ],
+    "approach": "Follow the same approach as the standard South Buttress: from the long pullout on the north side of SR 20 about 1.5 miles west of Washington Pass, take the climbers' trail down through forest, across the creek (last reliable water — fill up here), and up into …",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_cutthroat_peak_cauthorn_wilson_couloir",
+    "name": "Cauthorn-Wilson Couloir",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "WI4",
+    "trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass, north side)",
+    "camps": [
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat basin climbers' bivy, south side"
+    ],
+    "approach": "This route is on the east face, so the approach is the South Buttress approach with one extra step. From the long pullout on the north side of SR-20 about a mile and a half west of Washington Pass, take the cairned climbers' track from its east end, drop throu…",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_cutthroat_peak_northeast_face",
+    "name": "East Face",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass, north side)",
+    "camps": [
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat basin climbers' bivy, south side"
+    ],
+    "approach": "From the long pullout on the north side of SR-20 about a mile and a half west of Washington Pass, follow the cairned climbers' track from its east end down through timber, cross State Creek, and climb toward the basin below the south side of the peak. Then tra…",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_cutthroat_south_buttress",
+    "name": "South Buttress",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "SR 20 pullout (1.5 mi W of pass)",
+    "camps": [
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat basin climbers' bivy, south side"
+    ],
+    "approach": "From the long pullout on the north side of SR-20 about a mile and a half west of Washington Pass, pick up the cairned climbers' track that leaves its east end and drops through timber to State Creek. Cross the creek — this is the last reliable water, so fill u…",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_cutthroat_the_swarm",
+    "name": "The Swarm",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass, north side)",
+    "camps": [],
+    "approach": "Begin as for the North Ridge (via the South Buttress approach trail or the Rainy Pass/PCT option), then continue toward the East Face, avoiding steep, loose scree chimneys directly below the wall.",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_cutthroat_west_ridge",
+    "name": "West Ridge",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "SR 20 / State Creek Pullout",
+    "camps": [
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby"
+    ],
+    "approach": "Park on the broad shoulder of SR-20 roughly half a mile west of the Blue Lake trailhead, where there is a view through the trees to the peak; parties often meet at the Blue Lake lot and drive the short distance west to it. Head up from there into the basin bel…",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_north_ridge_3",
+    "name": "North Ridge",
+    "peak": "Cutthroat Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass)",
+    "camps": [
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat basin climbers' bivy, south side"
+    ],
+    "approach": "Two viable approaches. From the south (standard, same SR 20 pullout as the South Buttress, 1.5 miles west of Washington Pass): follow the South Buttress approach — creek crossing, brushy climbers' path into the meadow, up into the boulder field — but bear righ…",
+    "at": [
+     48.5265,
+     -120.7037
+    ]
+   },
+   {
+    "id": "wa_black_peak_east_buttress",
+    "name": "East Buttress",
+    "peak": "Black Peak",
+    "region": "Washington Pass",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Rainy Pass / Lake Ann-Maple Pass Trailhead",
+    "camps": [
+     "Wing Lake",
+     "Rainy Pass trailhead lots, and the quarter-mile camping closures",
+     "Lewis Lake"
+    ],
+    "approach": "As for the other routes: Rainy Pass/Lake Ann trailhead on SR-20, via Heather Pass and Lewis Lake to Wing Lake camp; the East Buttress is accessed from the east side of the Wing Lake basin rather than the south col or NE ridge notch.",
+    "at": [
+     48.5236,
+     -120.8162
+    ]
+   },
+   {
+    "id": "wa_black_peak_northeast_ridge",
+    "name": "Northeast Ridge",
+    "peak": "Black Peak",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "Rainy Pass / Lake Ann-Maple Pass Trailhead",
+    "camps": [
+     "Wing Lake",
+     "Rainy Pass trailhead lots, and the quarter-mile camping closures",
+     "Lewis Lake",
+     "Wing Lake camp"
+    ],
+    "approach": "As for the South Ridge: Rainy Pass/Lake Ann trailhead on SR-20, via Heather Pass and Lewis Lake to a camp at Wing Lake (~6,900 ft). From camp, ascend snow (a small permanent snowfield/mini-glacier can persist below the col into September) toward the low point …",
+    "at": [
+     48.5236,
+     -120.8162
+    ]
+   },
+   {
+    "id": "wa_south_ridge_3",
+    "name": "South Ridge",
+    "peak": "Black Peak",
+    "region": "Washington Pass",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Rainy Pass Trailhead (SR 20)",
+    "camps": [
+     "Wing Lake",
+     "Lewis Lake",
+     "Wing Lake camp"
+    ],
+    "approach": "Start at the Rainy Pass Picnic Area/Lake Ann trailhead on SR 20 (milepost ~157.5, elev. ~4,850 ft; 40-car lot with privy). Follow the Lake Ann/Maple Pass Trail (#740) about 1-1.5 miles to a signed junction and take the right fork toward Heather Pass (the left …",
+    "at": [
+     48.5236,
+     -120.8162
+    ]
+   },
+   {
+    "id": "wa_whistler_mountain_north_ridge",
+    "name": "North Ridge",
+    "peak": "Whistler Mountain",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Park on the wide paved shoulder of SR-20 about three quarters of a mile west of the signed Blue Lake trailhead lot, on the north side, where there is no guard rail. A good climbers' trail leads from the road through forest into the basin. No pass is needed at …",
+    "at": [
+     48.5156,
+     -120.7079
+    ]
+   },
+   {
+    "id": "wa_whistler_mountain_scramble",
+    "name": "South Ridge / Southwest Slope",
+    "peak": "Whistler Mountain",
+    "region": "Washington Pass",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Rainy Pass Trailhead (PCT North parking lot, SR-20)",
+    "camps": [
+     "Rainy Pass PCT north trailhead"
+    ],
+    "approach": "Two trailheads serve this scramble, both off SR-20 between Rainy Pass and Washington Pass. Option A (PCT approach, most commonly used): park at the marked Pacific Crest Trail North trailhead lot on the north side of Rainy Pass (~4,850 ft, next to the Road 600 …",
+    "at": [
+     48.5156,
+     -120.7079
+    ]
+   },
+   {
+    "id": "wa_corteo_peak_southwest_ridge",
+    "name": "Southwest Ridge / Standard Route",
+    "peak": "Corteo Peak",
+    "region": "Washington Pass",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Rainy Pass / Lake Ann–Maple Pass Trailhead (Trail #740)",
+    "camps": [
+     "Wing Lake",
+     "Lewis Lake",
+     "Rainy Pass trailhead lots, and the quarter-mile camping closures",
+     "Lewis Lake larch bench"
+    ],
+    "approach": "From the paved pullout at Rainy Pass (4,855 ft) on SR-20 — signed 'Rainy Pass Trailhead,' 52 miles east of Marblemount, right where the PCT crosses the highway — start on the Lake Ann/Maple Pass Trail (well-graded, heavily used). At roughly 1.25 miles, stay ri…",
+    "at": [
+     48.5045,
+     -120.7885
+    ]
+   }
+  ]
+ ]
+}
