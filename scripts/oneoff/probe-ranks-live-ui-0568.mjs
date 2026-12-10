@@ -11,6 +11,7 @@
 import { chromium } from "playwright-core";
 import path from "node:path";
 import { createFixture, sessionForStorage, STORAGE_KEY } from "../lib/ui-fixture.mjs";
+import { patchRow } from "../lib/supabase-env.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
 assertQuietBox("probe-ranks-live-ui-0568.mjs");
 
@@ -19,6 +20,10 @@ const SHOTS = process.argv[3] || null;
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "  ok    " : "  FAIL  ") + m); if (!c) fails++; };
 const fixture = await createFixture(() => {});
+/* The % hides at three unknowns (compatUnknown >= 3, #612): the bare fixture viewer has no countable objective, no
+   listed area, no pace and no availability, so it scored no % for anybody -- correctly, and step 2 failed on the
+   fixture, not on Ranks (2026-12-09). Give it availability, as a climber who filled in their profile has. */
+await patchRow("profiles", fixture.session.user.id, { avail_week: ["sat_am", "sat_pm", "sun_am"] });
 let browser = null;
 try {
   browser = await chromium.launch({ channel: "chrome" });

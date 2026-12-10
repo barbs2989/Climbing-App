@@ -27,10 +27,11 @@ project documentation as a whole — `CLAUDE.md`, `docs/codebase/` and `docs/gua
     `check:match-percent` section 8 pins all four, and `scripts/oneoff/inject-match-percent-cases.mjs` reverts each
     one on its own (19/19 as expected).
   - **RELIABILITY (`CMAX_REL` 24, 0519, owner 2026-11-23; reweighted 2026-11-24).** Each climber's record (`relRecordOf`:
-    crewmates' trip reports from `reliability_of_users`, plus their vouches' Reliability stars, or the retired "punctuality"
-    stars on a vouch that has no reliability rating) becomes a rate (`relRate`): a trip is worth 1 on time,
-    0.9 cancelled with notice, 0.75 late, 0.35 cancelled last minute, 0 no-show; each vouch's stars half a trip at
-    (stars−1)/4; pulled toward `REL_PRIOR` (0.85, a typical climber) by two imaginary trips, so one bad day on a short record
+    crewmates' trip reports from `reliability_of_users`, and nothing else) becomes a rate (`relRate`): a trip is worth 1 on time,
+    0.9 cancelled with notice, 0.75 late, 0.35 cancelled last minute, 0 no-show. Vouch Reliability stars counted here as
+    half a trip each until 2026-12-09 (owner, migration 0640): a climber can now hide a vouch they received, and this
+    record is the one figure on a profile its owner cannot shape, so a climber with vouches and no crew trips has NO
+    record (`check:match-percent` section 9). The rate is pulled toward `REL_PRIOR` (0.85, a typical climber) by two imaginary trips, so one bad day on a short record
     does not sink it (one no-show alone reads 0.57). The term is `12 × r(me) + 12 × r(them)`, a missing record counting
     `REL_PRIOR`, so it stays SYMMETRIC like verified and no record is never a bad mark.
     - **No record caps a perfect pair at 97, by design (second review 2026-11-24).** Two climbers who match on everything

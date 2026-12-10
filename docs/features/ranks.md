@@ -34,7 +34,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   found by that probe): the row is a plain container, and rank + avatar + name are ONE real `<button>` that opens the
   profile and carries the row's `lbRowName` name ("#1, …", which probes find rows by). The points button (*How X got
   N pts*, drawn as plain text) sits BESIDE it, so each is reached and announced on its own. Where a row has no points
-  button (signed out, Vouched, Contributions) the number stays inside the profile button, so the whole row still opens
+  button (signed out, Contributions) the number stays inside the profile button, so the whole row still opens
   the profile. `scripts/oneoff/probe-ranks-row-a11y.mjs` drives it signed in and as a guest, with axe (13/13).
 - **Climbing type** (All, Sport, Trad, Top rope, Bouldering, Alpine, Mountaineering, Scrambling, Ice, Mixed, Aid)
   and **Ranking**, grouped Performance · Lists · Reliability · Community. Which boards a type offers is the `ids`
@@ -58,7 +58,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   scores nothing there (any new photo passes 0208's first-use test, so it proves a picture, not the climb). Every
   other board counts every logged climb. The *Backed climbs only* switch is gone. With nothing backed, your row on
   those two boards reads *Have a partner confirm a climb, or record it with GPS, to place here.*
-- **The climbs behind a number (0357)**: on every board counted from logs (not Vouched, Contributions
+- **The climbs behind a number (0357)**: on every board counted from logs (not Contributions
   or Top climbs), a real row's value is a button, drawn as plain text like the guest board's numbers, that opens `RankBreakdown`, *How N points add up*: a sentence on
   how that board scores, then one line per counted climb — name, grade, date, tick, area, its backing tier
   (Partner confirmed ×1 · GPS recorded ×1 · Photo only, not counted here · Self-logged, not counted here) on the points boards, and what it added. On Send points the sends that scored nothing (photo only, or self-logged) are listed under **Not counted here**, below the Total, so a climber sees which climbs did not count and why. Send
@@ -72,14 +72,18 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   "Climbs they keep private add the rest" with a value on Send points, Onsight and Vert, "N more days / climbs they keep
   private" on the count boards ("you keep private" on your own sheet). Nothing is worked out on the phone any more: the
   freshness, rounding and float handling #4291-#4297 added for a phone-side subtraction are gone with it. A server before
-  0601 sends no summary, and then the sheet draws no private line. Every opening reads afresh (`useRankBreakdown`:
-  refetch on mount; the sheet shows its loading state until this opening's FIRST read lands, then keeps its list on
-  screen; it is not re-read on focus or reconnect), so a climb made private
-  a moment ago never comes back from cache; and when the server's total differs from the number the row showed at the tap,
-  the board is asked to re-read, once per opening, so the row behind the sheet catches up (a failed background re-read
-  keeps the board's rows rather than showing an error, Top climbs included; the sheet then says the row may be behind).
-  A failed read shows "Couldn’t load the climbs behind this number" with a Try again (the sheet is not re-read on reconnect),
-  and only when nothing has loaded: a failed later refetch keeps the list. Modelled on 8a.nu's
+  0601 sends no summary, and then the sheet draws no private line. **Each opening is its own query** (`useRankBreakdown`: an id for the opening -- made by the
+  sheet itself, one per target, so no caller can leave it out -- is part of the key; the query is REMOVED when the sheet
+  closes, so a stalled read is not kept; `gcTime` 0; no refetch on mount, focus or reconnect; the app's own retry policy;
+  a read ends within lib/supabase.js's 25 s request deadline, so a stall ends in the error with Try again; owner 2026-12-09 after four review rounds kept finding
+  cache bugs): the sheet shows this opening's one read -- "Loading climbs…", its rows, or "Couldn’t load the climbs behind
+  this number" with a Try again -- and never rows another read fetched, so a climb made private a moment ago cannot come
+  back from a cache, a stalled read on one opening cannot hold the next one on "Loading", and nothing refetches behind the
+  sheet's back. When the server's total differs from the number the row showed at the tap, the board is asked to re-read,
+  once per opening, so the row behind the sheet catches up; if that re-read fails the board keeps its rows, says "Couldn’t
+  refresh the rankings; showing earlier results" (climber boards and Top climbs alike), and the sheet says the row may be
+  behind (a live prop, `boardBehind`). `scripts/oneoff/probe-ranks-sheet-states.mjs` drives all of this in Chrome against
+  the real component and the app's own React Query defaults, with the server stubbed to succeed, fail or hang. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
 - **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
@@ -114,8 +118,8 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Classic climbs**: different classic routes sent.
 - **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.all.by.<type>`
   (sport and trad also roll up as `rock`), so the Bouldering board's Days are bouldering days.
-- **Vouched** distinct vouchers (the Belay board was removed 2026-11-05 with the rest of belay catches),
-  **Contributions** points from `contribution_points()` (0333) — all server-side.
+- **No Vouched board** (removed 2026-12-09, owner: a board made a vouch something to collect, and it was the one board ranking what other people said about a climber; the Belay board went 2026-11-05 with belay catches). `Leaderboards` no longer lists it, and since 0650 `leaderboard()` no longer ranks it; the `vouches` figure a row still carries counts only vouches that show (0640).
+- **Contributions** points from `contribution_points()` (0333) — all server-side.
 - **Contribution points (0333)**: ONE ledger, `contribution_points()`, feeds this board, every area's and route's
   TOP CONTRIBUTORS (`area_top_contributors`, rendered by `TopContributors` in `src/components/TopContributors.tsx`) and the profile's
   ★ Top Contributor badge (`user_top_contributor_areas`). Only live work scores: an approved new climb 10, a photo of
@@ -164,6 +168,9 @@ self-logged climb: only the first two score points, every board else counts all 
 `scripts/oneoff/probe-ranks-live-0568.mjs` (LIVE, a throwaway signed-in account through the API: no self-logged or photo-only
 log scores, and Send points, Onsight points and Days equal their `rank_breakdown`, for every climber the overall board returns
 to a fresh account, those who keep some logs private included (since 0596 a mixed route or day is one key));
+`scripts/oneoff/probe-ranks-sheet-states.mjs` (NO database: the real breakdown sheet and React Query in Chrome, the server
+stubbed: across openings, failures, hangs and refocus it shows only this opening's read; it FAILS on #4339's sheet (old rows
+after a failed reopen) and on the one-key sheet before it (a reopen joins a stalled read and loads forever));
 `scripts/oneoff/probe-ranks-live-ui-0568.mjs` (LIVE site in Chrome, signed in: no Backed switch, no Logged or Total sends,
 opens on Days, rows print a match %, and the #1 Send points sheet scores only partner/GPS lines that ADD UP to the row's
 number — the sheet's printed Total is the row's number copied, so it is not what is compared; no axe, since the production

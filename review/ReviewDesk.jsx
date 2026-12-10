@@ -270,6 +270,7 @@ function EditsTable({ admin }) {
           // Removal is re-asked against the page AS IT IS NOW, not only read off the note 0351 stamped when the edit was sent:
           // the page may have gained rows since, and approving a stale edit then wipes them (0553 refuses that from a reviewer).
           removes: g.some((x) => x.review_note === REMOVAL_NOTE) || (cur !== undefined && editRemoves(cur, r0.value)), climbers: new Set(g.map((x) => x.contributor)).size,
+          challenge: g.some((x) => x.challenges_lock === true),   // 0641: sent against a locked detail
           created_at: r0.created_at, ai: verdict,
         });
       });
@@ -334,7 +335,7 @@ function EditsTable({ admin }) {
     finally { setBusy(null); }
   };
   // Bulk: edits the AI agrees with at 2-source confidence, approved as the climber sent them.
-  const bulk = shown.filter((r) => r.kind === "edit" && r.ai && r.ai.verdict === "agree" && r.ai.confidence === "2-source" && !r.removes);
+  const bulk = shown.filter((r) => r.kind === "edit" && r.ai && r.ai.verdict === "agree" && r.ai.confidence === "2-source" && !r.removes && !r.challenge);
   const runBulk = async () => {
     if (!window.confirm("Approve " + bulk.length + " edit(s) the AI confirmed with two independent sources?")) return;
     setBusy("bulk"); setMsg(null);
@@ -394,7 +395,7 @@ function EditsTable({ admin }) {
           const isOpen = open === r.key;
           return [
             <tr key={r.key} className={"rd-row" + (isOpen ? " rd-open" : "")} onClick={() => setOpen(isOpen ? null : r.key)} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? null : r.key); } }} aria-expanded={isOpen}>
-              <td><span className="rd-lab">Type</span><span style={{ fontWeight: 700, color: r.kind === "flag" ? C.orange : r.kind === "order" ? C.amber : C.blue }}>{r.kind === "flag" ? "⚑ Flag" : r.kind === "order" ? "⇄ Order" : "✎ Edit"}</span>{r.climbers > 1 ? <span style={{ color: C.textMuted }}> ×{r.climbers}</span> : null}{r.removes ? <div style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>removes</div> : null}</td>
+              <td><span className="rd-lab">Type</span><span style={{ fontWeight: 700, color: r.kind === "flag" ? C.orange : r.kind === "order" ? C.amber : C.blue }}>{r.kind === "flag" ? "⚑ Flag" : r.kind === "order" ? "⇄ Order" : "✎ Edit"}</span>{r.climbers > 1 ? <span style={{ color: C.textMuted }}> ×{r.climbers}</span> : null}{r.removes ? <div style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>removes</div> : null}{r.challenge ? <div style={{ color: C.amber, fontSize: 11, fontWeight: 700 }}>locked detail</div> : null}</td>
               <td><span className="rd-lab">Route</span><span style={{ fontWeight: 700 }}>{r.name}</span> <span style={{ color: C.textMuted, fontSize: 11.5 }}>{r.state}{r.kind === "order" ? " · wall" : r.area_id ? " · area" : ""}</span></td>
               <td><span className="rd-lab">Field</span>{r.label}</td>
               <td style={{ color: C.textSub }}><span className="rd-lab">Now</span>{r.kind === "order" && !r.order.loaded ? <i style={{ color: r.order.failed ? C.red : C.textMuted }}>{r.order.failed ? "could not load the wall" : "loading…"}</i> : isEmpty(r.cur) ? <i style={{ color: C.textMuted }}>{r.kind === "order" ? "no order stored" : "empty"}</i> : short(r.cur)}</td>
@@ -469,7 +470,8 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   }, [keyCmd]); // eslint-disable-line react-hooks/exhaustive-deps -- runs once per key press; busy, mode, act and r are read at that moment on purpose
   const textDiff = r.kind === "edit" && typeof r.said === "string" && typeof r.cur === "string" && r.cur.trim() && r.said.trim();
   const [reason, setReason] = useState(ai && ai.verdict === "disagree" ? ai.reasoning.slice(0, 500) : "");
-  const [noStrike, setNoStrike] = useState(false);
+  // A correction to a locked detail (0641) is not a strike unless the reviewer says it was reckless: the tick is inverted for those rows.
+  const [noStrike, setNoStrike] = useState(!!r.challenge);
   const [draft, setDraft] = useState(() => { const v = ai && !isEmpty(ai.ai_value) ? ai.ai_value : r.said; return isPrim(v) ? String(v == null ? "" : v) : JSON.stringify(v, null, 1); });
   const [note, setNote] = useState("");
   const parse = (text) => {
@@ -483,9 +485,15 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   // that edit, then close the flag — so the page, the confidence lock and the reporter all update.
   const fixFlagWith = async (value) => {
     if (!r.field) throw new Error("This flag is about the whole route — open the route and fix it there.");
-    const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value });
+    // The reason is what lets a REVIEWER's value for a locked detail be saved at all (0641 refuses one without);
+    // the owner passes the lock. A reviewer cannot approve it, so it then waits on the desk as a correction.
+    const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value, reason: "Corrected from a climber’s flag on the Review desk." });
     if (!c || !c.id) throw new Error("The edit was not saved.");
-    await approveFieldContribution(c.id, null, []);
+    try { await approveFieldContribution(c.id, null, []); }
+    catch (e) {
+      if (e && e.code === "42501" && /locked/.test(String(e.message || ""))) throw new Error("This detail is locked, so only the owner can approve the change. Your value is saved as a correction waiting for them; the flag stays open.");
+      throw e;
+    }
     await resolveRouteFlag(r.ids[0], "fixed", note || "Thanks — corrected.");
   };
   const aiVal = ai && !isEmpty(ai.ai_value) ? ai.ai_value : null;
@@ -496,7 +504,8 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.blue }}>{r.kind === "flag" ? "CLIMBER’S FLAG" : "CLIMBER SUGGESTS" + (r.climbers > 1 ? " (" + r.climbers + " climbers)" : "")}</div>
         <div style={box}>{r.kind === "flag" ? "“" + r.note + "”" : fmtVal(r.said) || "(empty)"}</div>
         {r.kind === "edit" && r.note ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 4 }}><b>Why:</b> {r.note}</div> : null}
-        {r.removes ? <div style={{ fontSize: 12, color: C.red, fontWeight: 700, marginTop: 4 }}>This edit removes something from the page.</div> : null}</div>
+        {r.removes ? <div style={{ fontSize: 12, color: C.red, fontWeight: 700, marginTop: 4 }}>This edit removes something from the page.</div> : null}
+        {r.challenge ? <div style={{ fontSize: 12, color: C.amber, fontWeight: 700, marginTop: 4 }}>This corrects a locked detail. Only the owner can approve it; a reviewer can turn it down.</div> : null}</div>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.green }}>AI THINKS IT SHOULD BE</div><div style={{ ...box, borderColor: aiVal ? C.greenDim : C.border }}>{aiVal ? fmtVal(aiVal) : ai ? "(no value proposed)" : "(not checked yet)"}</div></div>
     </div>
     {textDiff ? <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>WHAT CHANGES, WORD BY WORD</div><WordDiff from={r.cur} to={r.said} /></div> : null}
@@ -513,7 +522,7 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
 
     {mode === "reject" ? <div style={{ display: "grid", gap: 8 }}>
       <textarea className="rd-in" rows={3} aria-label="Why this edit is turned down (the climber reads this)" placeholder="Why? The climber is shown this (at least 10 characters)." value={reason} onChange={(e) => setReason(e.target.value)} />
-      <label style={{ fontSize: 12, color: C.textSub, display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" checked={noStrike} onChange={(e) => setNoStrike(e.target.checked)} /> Honest mistake — don’t count it as a strike</label>
+      <label style={{ fontSize: 12, color: C.textSub, display: "flex", gap: 8, alignItems: "center" }}>{r.challenge ? <><input type="checkbox" checked={!noStrike} onChange={(e) => setNoStrike(!e.target.checked)} /> Reckless — count it as a strike (a correction to a locked detail is not one unless you tick this)</> : <><input type="checkbox" checked={noStrike} onChange={(e) => setNoStrike(e.target.checked)} /> Honest mistake — don’t count it as a strike</>}</label>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button className="rd-btn rd-bad" disabled={busy} onClick={() => act(r, () => rejectFieldContribution(r.ids[0], reason, r.ids.slice(1), !noStrike), !noStrike ? "turned down with a strike; the climber was told." : "turned down; the climber was told.")}>{busy ? "Working…" : "Confirm — turn down"}</button>
         <button className="rd-btn" onClick={() => setMode(null)}>Cancel</button>

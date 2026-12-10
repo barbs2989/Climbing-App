@@ -221,7 +221,7 @@ export function LocksSection() {
   const { busy, msg, act } = useAct();
   const d = q.data;
   return <div>
-    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Field levels set by hand or by an approval. High is locked: climbers can only flag it. Unlock sends a field back to the level the app computes from the route.</p>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Field levels set by hand or by an approval. High is locked: a climber can flag it, or send a correction with a reason that only the owner can approve. Unlock sends a field back to the level the app computes from the route.</p>
     <form onSubmit={(e) => { e.preventDefault(); setTerm(s); }} style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
       <input aria-label="Route name or id" className="rd-in" placeholder="Route name or id" value={s} onChange={(e) => setS(e.target.value)} style={{ flex: "1 1 220px" }} />
       <button className="rd-btn" type="submit">Search</button>{term ? <button className="rd-btn" type="button" onClick={() => { setS(""); setTerm(""); }}>Clear</button> : null}
