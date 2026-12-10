@@ -1,0 +1,48 @@
+{
+ "ut_alcove_the_4": {
+  "_expect": {
+   "name": "Alcove, The",
+   "region": "Utah"
+  },
+  "blurb": "The Alcove is a limestone crag near Ivins. It has nine roped routes graded from 5.8 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110587192/the-alcove",
+    "https://www.mountainproject.com/area/109455297/sunset-alley"
+   ]
+  }
+ },
+ "ut_jump_off_canyon_2": {
+  "_expect": {
+   "name": "Jump Off Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Jump Off Canyon is a crag near North Ogden. It has nine roped routes graded from 5.5 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106524587/jump-off-canyon",
+    "https://www.mountainproject.com/area/106524454/jump-off-canyon"
+   ]
+  }
+ },
+ "ut_asteroid_the_2": {
+  "_expect": {
+   "name": "Asteroid, The",
+   "region": "Utah"
+  },
+  "blurb": "The Asteroid is a bouldering spot near Brian Head. It has nine problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119202395/the-asteroid",
+    "https://www.mountainproject.com/area/115178247/springfield"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_buttopia": "page list holds a placeholder problem (V-easy), so the count and grade range would rest on it",
+  "ut_a_crags": "place unsure: San Rafael Swell, no incorporated town within about 20 km",
+  "ut_gangsters_paradise": "place unsure: Indian Creek, nearest incorporated town (Monticello) about 26 km away",
+  "ut_north_six_shooter_peak": "place unsure: Indian Creek, nearest incorporated town (Monticello) about 40 km away",
+  "ut_east_battle_ship": "Red Fleet: approach toward the state park dinosaur trackway; likely state-park land (cautious skip)"
+ }
+}
