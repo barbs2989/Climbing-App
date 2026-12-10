@@ -518,6 +518,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   31 February refused); every tick word the importer writes being in the route's own
   `tickTypesFor` list, with the vocabulary READ from `ClimbMatchCore.jsx` rather than copied; and
   `judge()` treating two climbs of one name as a choice, never a guess. In build.
+  - **Review of #4154 (2026-12-09), each held by a case:** a blank stars cell is no rating
+    (`Number("")` is 0, which read as one star); `14-Jul-2025`, a date with a time and year-first
+    slashes are read; `tickOrDefault` never writes a blank tick, over every list and word (a log
+    with no tick and no stars is a conditions report, and section 5b fails if `isScoutRow` changes);
+    an all-ISO column says `none`. Section 8 is WIRING, by regex over the sheet, `importClimbLogs`
+    and App: the date order is derived from the chosen column, a new file clears the old, Find
+    waits on `logsReady`, a hand-picked clash stays in the chooser, the insert does not throw, short
+    returns count as failed, and a failed chunk is checked for what landed before any re-send.
   - **Injection case** (2026-12-02): renaming the importer's "Top-rope" to "Toprope" fails
     "MP TR is Top-rope" (got null). The reverse drift, `TICKTYPES` renaming the word, fails the
     same line, because the list is read from source.

@@ -22,7 +22,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { parseCsv, guessColumns, exportKind, dateOrder, readDate, tickFor, starsFor, placeParts, judge } from "../lib/logImport.js";
+import { parseCsv, guessColumns, exportKind, dateOrder, readDate, tickFor, tickOrDefault, starsFor, placeParts, judge } from "../lib/logImport.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let failures = 0;
@@ -47,6 +47,8 @@ eq([g.route, g.date, g.place, g.style, g.leadStyle, g.notes, g.stars, g.pitches]
 eq(exportKind(rows[0]), "mp", "MP header recognised as Mountain Project");
 eq(exportKind(["Ascent Date", "Route Name", "Crag Path", "Ascent Type"]), "thecrag", "theCrag header recognised");
 eq([starsFor("mp", "4"), starsFor("mp", "0"), starsFor("mp", "-1"), starsFor("thecrag", "3")], [5, 1, null, null], "MP stars 0-4 -> 1-5; none and other sites stay blank");
+// Number("") is 0, so a blank cell was MP's "bomb" and written as a 1-star rating (review, 2026-12-09).
+eq([starsFor("mp", ""), starsFor("mp", "  "), starsFor("mp", undefined), starsFor("mp", "2.5"), starsFor("mp", " 3 ")], [null, null, null, null, 4], "a BLANK stars cell is no rating, never one star");
 
 // 3. Dates.
 eq(readDate("2025-07-14", false), "2025-07-14", "ISO date as it stands");
@@ -58,6 +60,12 @@ eq([readDate("03/04/2024", true), readDate("03/04/2024", false)], ["2024-04-03",
 eq(readDate("31/02/2024", true), null, "31 February is refused, not rolled into March");
 eq(readDate("14 Jul 2025", false), "2025-07-14", "'14 Jul 2025' read");
 eq(readDate("", false), null, "a blank date is no date");
+// Spellings that were refused as unreadable, so the whole file landed in Skipped (review, 2026-12-09).
+eq([readDate("14-Jul-2025", false), readDate("14 July, 2025", false), readDate("Jul 14, 2025", false)], ["2025-07-14", "2025-07-14", "2025-07-14"], "a month by name is read with a hyphen, a space or a comma");
+eq([readDate("07/14/2025 10:30", false), readDate("14/07/2025 09:00", true), readDate("2025-07-14T10:30:00Z", false), readDate("2025-07-14 10:30", false)], ["2025-07-14", "2025-07-14", "2025-07-14", "2025-07-14"], "a time after the date is dropped, not a reason to skip");
+eq([readDate("2025/07/14", false), readDate("2025.07.14", true)], ["2025-07-14", "2025-07-14"], "year-first is read as it stands whatever the separator, and never asks which way round");
+eq([readDate("2025-13-01", false), readDate("20250714", false), readDate("07/14/20255", false), readDate("sometime in May", false)], [null, null, null, null], "what is not a date is still refused");
+eq(dateOrder(["07/14/2025 10:30"]), "mdy", "a slashed date with a time still tells the column's order");
 
 // 4. The vocabulary, from the app's own source.
 const core = fs.readFileSync(path.join(ROOT, "ClimbMatchCore.jsx"), "utf8");
@@ -90,6 +98,20 @@ else {
   eq(tickFor("TR", "", LISTS.roped), "Top-rope", "MP TR is Top-rope");
   eq(tickFor("Tick", "", LISTS.roped), null, "a bare tick claims no style");
   eq(tickFor("Solo", "", LISTS.roped), null, "a style we have no word for stays blank");
+
+  // 5b. WHAT IS WRITTEN is never blank. A log with no tick word and no stars is a CONDITIONS REPORT
+  // to every reader (isScoutRow), so a climb imported with a bare "tick" and no rating left My
+  // ascents and the same file added it again (review, 2026-12-09).
+  let blank = [];
+  for (const [disc, list] of Object.entries(LISTS)) for (const w of [...words, "", "tick", "Solo", "ticked", "done"]) for (const lead of ["", "Onsight"]) {
+    const out = tickOrDefault(w, lead, list);
+    if (!out || !list.includes(out)) blank.push(disc + ":" + (w || "(blank)") + "->" + out);
+  }
+  blank.length ? fail("an imported climb would be written with no tick word, or one outside the route's list: " + blank.slice(0, 6).join(", ")) : ok("every imported climb is written with a tick word of the route's own list, a bare tick included");
+  eq([tickOrDefault("Tick", "", LISTS.roped), tickOrDefault("", "", LISTS.boulder), tickOrDefault("", "", LISTS.walk), tickOrDefault("", "", LISTS.alpine)], ["Lead", "Send", "Summit", "Summit"], "a climb the file only says was DONE takes the plain word: Lead, Send, Summit");
+  eq(tickOrDefault("Lead", "Onsight", LISTS.roped), "Onsight", "a style the file does state is kept");
+  const scout = /export function isScoutRow\(row\) \{\s*return !!row && \(row\.tick_type === "Conditions" \|\| \(!row\.tick_type && row\.stars == null\)\);/.test(fs.readFileSync(path.join(ROOT, "lib/tripReportRow.js"), "utf8"));
+  scout ? ok("isScoutRow still reads 'no tick, no stars' as a conditions report (the reason for 5b)") : fail("isScoutRow changed in lib/tripReportRow.js — re-read 5b: is a blank tick still a conditions report?");
 }
 
 // 6. Matching.
@@ -122,6 +144,25 @@ eq(judge("Outer Space", placeParts("Washington"), [osw]).status, "choose", "a pl
     for (const ch of sel[1]) { if (ch === "(") depth++; else if (ch === ")") { depth--; if (depth < 0) bad = true; } }
     bad || depth !== 0 ? fail("IMPORT_CAND_SEL's parentheses do not balance (depth " + depth + ") — PostgREST refuses every lookup") : ok("IMPORT_CAND_SEL's embeds balance");
   }
+}
+
+// 8. WIRING of the review's fixes (2026-12-09): each is one line that a later edit could drop.
+{
+  const sheet = fs.readFileSync(path.join(ROOT, "src/components/LogImportSheet.tsx"), "utf8");
+  const db = fs.readFileSync(path.join(ROOT, "lib/db-logs.js"), "utf8");
+  const app = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
+  const imp = (/export async function importClimbLogs[\s\S]*?\n}\n/.exec(db) || [""])[0];
+  const wired = (cond, what) => (cond ? ok(what) : fail(what));
+  wired(/tick_type: tickOrDefault\(/.test(sheet) && !/\btickFor\b/.test(sheet), "the sheet writes tickOrDefault, never the bare tickFor");
+  wired(/const order = dateOrder\(body\.map\(\(r\) => \(cols\.date >= 0 \? r\[cols\.date\] : ""\)\)\);/.test(sheet) && /readDate\(cell\(r, "date"\), dayFirstNow\)/.test(sheet), "the date order is worked out from the column chosen NOW, and that is what reads each date");
+  wired(/setFileName\(""\); setTable\(\[\]\); setCols\(\{\}\);[\s\S]{0,200}let text = "";/.test(sheet), "choosing a file clears the one before it, before any early return");
+  wired(/disabled=\{cols\.route < 0 \|\| cols\.date < 0 \|\| !logsReady\}/.test(sheet) && /<LogImportSheet [^>]*logsReady=\{!!myLogsQ\.data&&!myLogsQ\.isFetching\}/.test(app), "Find waits until the logbook has been read: the repeat check needs it");
+  wired(!/status: "dupe" as const, route: r/.test(sheet) && /const clashOf = /.test(sheet), "a climb picked by hand stays in the chooser; a clash is said under it, not filed as Skipped");
+  wired(/if \(res\.written\.length \|\| res\.failed\.length \|\| unsure\) onImported\(/.test(sheet), "the logbook is refreshed whenever a row may have landed");
+  wired(!!imp && /catch \(e\) \{ return \{ data: \[\], error:/.test(imp), "importClimbLogs' insert reports a dropped connection, it does not throw past the chunks already written");
+  wired(!!imp && /if \(data\.length < part\.length\)/.test(imp), "rows a chunk did not hand back are counted as failed");
+  wired(!!imp && /const there = await landed\(part\);\s*if \(there === null\)/.test(imp) && /if \(hit\) \{ written\.push\(hit\); continue; \}/.test(imp), "a failed chunk is checked for what already landed before any row is sent again");
+  wired(!!imp && !/created_at: new Date/.test(imp), "an imported log carries no phone-clock created_at");
 }
 
 console.log(failures ? `\ncheck:log-import FAILED — ${failures} finding(s).` : "\ncheck:log-import passed.");
