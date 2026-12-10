@@ -17,7 +17,6 @@
  {"a": "wa_dome_peak_dome_glacier", "b": "wa_gunsight_peak_standard", "drop": "One page. Gunsight with Sinister from the same camps is kept on two pages; this third side of the triangle is not separately attested."},
  {"a": "wa_three_fingers_r1", "b": "wa_three_fingers_south_peak_lookout", "drop": "Two routes of one peak in one catalog area: the page already lists them under More on Three Fingers."},
  {"a": "wa_nw_ridge_2", "b": "wa_dragontail_peak_east_ridge_aasgard_pass", "drop": "The page describes Dragontail by the Colchuck Glacier and col, not the Aasgard Pass route this was pinned to; sharing the Colchuck Lake approach alone is proximity."},
- {"a": "wa_cannon_mountain_south_slopes", "b": "wa_enchantment_peak_east_ridge", "drop": "Medium, and the Snow Lakes camp the note names is not where either route starts from; the northwest ridge pairing with Enchantment Peak is kept on three pages."},
  {"a": "wa_mount_mathias_scramble", "b": "wa_mount_olympus_blue_glacier", "drop": "One page only; Mount Tom from the same camp is kept on three."},
  {"a": "wa_lena_lake_to_mt_stone_traverse", "b": "wa_mount_skokomish_standard", "drop": "One page; the traverse ending in the same basin is an inference. Stone's Lake of the Angels route with Skokomish is kept."},
  {"a": "wa_slippery_slab_tower_ne_face", "b": "wa_thunder_mountain_north_face", "drop": "Both climbs sit in one catalog area, so the page already lists them under More on."},
@@ -28,5 +27,11 @@
  {"a": "wa_northwest_arete", "b": "wa_colchuck_peak_south_route", "drop": "Medium, one page or an inferred route: the pages join the two peaks along the crest but do not establish these two routes as the ones combined. The well-attested pairings of these peaks are kept."},
  {"a": "wa_sherpa_peak_north_ridge", "b": "wa_northwest_arete", "drop": "Medium, one page or an inferred route: the pages join the two peaks along the crest but do not establish these two routes as the ones combined. The well-attested pairings of these peaks are kept."},
  {"a": "wa_mount_stuart_north_ridge", "b": "wa_sherpa_peak_west_ridge", "drop": "Medium, one page or an inferred route: the pages join the two peaks along the crest but do not establish these two routes as the ones combined. The well-attested pairings of these peaks are kept."},
- {"a": "wa_upper_north_ridge_w_great_gendarme", "b": "wa_sherpa_peak_west_ridge", "drop": "Medium, one page or an inferred route: the pages join the two peaks along the crest but do not establish these two routes as the ones combined. The well-attested pairings of these peaks are kept."}
+ {"a": "wa_upper_north_ridge_w_great_gendarme", "b": "wa_sherpa_peak_west_ridge", "drop": "Medium, one page or an inferred route: the pages join the two peaks along the crest but do not establish these two routes as the ones combined. The well-attested pairings of these peaks are kept."},
+ {"a": "wa_earl_peak_southwest_ridge", "b": "wa_iron_peak_teanaway_scramble", "drop": "Medium, and the two routes start from different trailheads in the catalog, so the shared-approach test fails."},
+ {"a": "wa_pinnacle_peak_tatoosh_r1", "b": "wa_plummer_peak_r1", "note": "Pinnacle Peak and Plummer Peak both start from the Reflection Lakes trail and meet at the Pinnacle-Plummer saddle, so the two summits fit one outing."},
+ {"a": "wa_plummer_peak_r1", "b": "wa_classic_route_2", "drop": "Medium; Unicorn starts from the Snow Lake trail and Plummer from Reflection Lakes, and the note is one traverse line rather than a shared base."},
+ {"a": "wa_colchuck_peak_colchuck_glacier", "b": "wa_dragontail_peak_east_ridge_aasgard_pass", "drop": "Medium, and the note is a loop story (Aasgard as the way down). Colchuck Glacier with Dragontail's west couloir over Colchuck Col is kept on three pages."},
+ {"a": "wa_witches_tower_south_face", "b": "wa_dragontail_peak_east_ridge_aasgard_pass", "drop": "One page."},
+ {"a": "wa_witches_tower_south_face", "b": "wa_little_annapurna_south_slopes", "drop": "One page."}
 ]
