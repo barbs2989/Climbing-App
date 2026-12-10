@@ -1,0 +1,22 @@
+{
+ "mt_whiskey_gulch": {
+  "_expect": { "name": "Whiskey Gulch", "region": "Montana" },
+  "blurb": "Whiskey Gulch is a granite bouldering area near Butte in southwest Montana, around 6,000 feet up, with boulders scattered across grassy clearings. Problems run from V0 to V8, with most between V0 and V4 and a few harder ones. The styles vary: slabs, crimpy traverses and tall highballs at every grade. The boulders face all directions, so something is usually climbable through the year; sunny winter days and cool summer mornings and evenings both work, and spring and fall are the best seasons. Whiskey Proper holds the most climbs by a wide margin, with End of the Road and Southern Comfort the other sub-areas.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112269065/whiskey-gulch", "https://www.madboulder.org/whiskey-gulch"] }
+ },
+ "nm_mills_canyon": {
+  "_expect": { "name": "Mills Canyon", "region": "New Mexico" },
+  "blurb": "Mills Canyon is a boulder-only area out from Roy, a high-plains town east of Santa Fe, where the Canadian River has cut canyons into the grassland. The boulders are sandstone, and it is fragile: the rock can be damaged when recently wet, so it needs time to dry after rain or snow. Problems run from V0 to V8 with an even spread through the lower and middle grades, reaching V5 in good numbers and a few harder ones above. Roadside Attraction holds the most climbs, then Mushroom Boulder, The Bench and First Streambed.",
+  "review": { "sources": ["https://mountainproject.com/area/116551142/mills-canyon", "https://www.newmexicomagazine.org/blog/post/roy-rock-climbing-secrets/"] }
+ },
+ "nc_west_walls": {
+  "_expect": { "name": "West Walls", "region": "North Carolina" },
+  "blurb": "West Walls is the western third of Cooks Wall in Hanging Rock State Park, in North Carolina's Piedmont. Rather than one big face, it is a set of smaller cliffs stepping down a hillside along a broken cliff line. The climbing is a close mix of sport and trad, with most grades between 5.8 and 5.11 and a few at 5.12 and 5.13. At The Fin Area the routes are mostly steep sport and trad with some top-rope options, and the rock is weaker than elsewhere on Cooks Wall because the cliff begins to break down there. The Fin Area holds the most climbs, followed by Breakfast Wall, DC Cave and Upper Wall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/111931428/west-walls", "https://www.mountainproject.com/area/106906714/the-fin-area", "https://www.mountainproject.com/area/106906707/cooks-wall"] }
+ },
+ "_skipped": {
+  "nh_the_high_watch_tower": "No page found describing bouldering here; only unrelated hiking pages for a fire tower, so two region pages could not be fetched.",
+  "nm_el_camino_real_cave": "Only one fetched page describes the cave (via the wrapper La Bajada page); the second page (NPS La Bajada Mesa) never mentions the cave and may describe a different place.",
+  "nm_la_bajada_climbing_area": "Wrapper region that holds only one other input region (El Camino Real Cave)."
+ }
+}
