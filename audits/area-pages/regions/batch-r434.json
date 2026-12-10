@@ -1,0 +1,34 @@
+{
+ "ny_rock_dojo": {
+  "_expect": {
+   "name": "Rock Dojo",
+   "region": "New York"
+  },
+  "blurb": "Rock Dojo is a bouldering zone within the Powerlinez area of New York. The problems are packed into a small footprint, and nearly everything is bouldering, with a couple of top-rope lines. The terrain covers tall vertical highballs, slabs and overhangs. Grades run from V0 to V10 with a wide spread: plenty from V1 to V4 and a solid group between V6 and V8. Fern Cliff holds the most climbs, followed by High Heel Boulder, Dojo Left and Godzilla Boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111788865/rock-dojo",
+    "https://rakkup.com/guidebook/powerlinez-rock-climbing/rock-dojo/s14503"
+   ]
+  }
+ },
+ "sd_falling_rock": {
+  "_expect": {
+   "name": "Falling Rock",
+   "region": "South Dakota"
+  },
+  "blurb": "Falling Rock is a limestone-walled canyon near Rapid City, South Dakota. Sport routes make up about half the climbing, many of them bolted, with boulder problems in the drainage and a few trad lines. Roped climbs mostly run from 5.8 to 5.11, and the boulders from V0 to V8. The routes are vertical and shorter than half a rope length. The South Canyon Wall faces south and stays warm enough to climb in winter. The North Canyon Wall holds the most climbs, and Falling Rock Drainage is where the boulder problems are.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105714240/falling-rock",
+    "https://www.mountainproject.com/area/105714312/north-canyon-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "oh_big_cliffs": "Fetched pages and search results conflict about whether climbing is permitted (private property vs city property); skipped rather than guess.",
+  "or_britt_nichols_county_park": "Wrapper region that holds only one other input region (Scorpion Buttress).",
+  "or_scorpion_buttress": "Only one fetchable page about it (the second candidate returned 403).",
+  "tx_monster_rock": "second source is a gym/guide business page"
+ }
+}

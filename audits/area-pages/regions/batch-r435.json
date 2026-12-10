@@ -1,0 +1,34 @@
+{
+ "ut_santaquin_canyon": {
+  "_expect": {
+   "name": "Santaquin Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Santaquin Canyon is in the Southern Wasatch of Utah, reached from the town of Santaquin. It holds winter ice and mixed climbing along with limestone sport cliffs. Ice is normally in its best shape between mid-December and February, and most of the ice sits on the south side of the canyon, shaded from the sun, in gullies that can slide. Ice grades run mostly from WI4 to WI6, with mixed lines around M7 and M8. Sport routes span 5.6 to 5.11, concentrated at 5.9 and 5.10. Santaquin Canyon Ice holds the most climbs, followed by Game Time Wall, Avalanche Wall and Circle The Wagon.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105879666/santaquin-canyon",
+    "https://www.mountainproject.com/area/106458405/santaquin-canyon-ice"
+   ]
+  }
+ },
+ "va_grayson_county_recreation_park": {
+  "_expect": {
+   "name": "Grayson County Recreation Park",
+   "region": "Virginia"
+  },
+  "blurb": "Grayson County Recreation Park is a bouldering area just outside Independence, in Southwest Virginia. Almost all of the climbing is bouldering, with a trad line and a pair of top-rope problems. Grades run from V0 to V7 and cluster low, with the largest groups at V1 and V2. Nature Loop Area holds the most climbs, and Overlook Area has the rest. A third area, Sendgarden, has no climbs yet.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125904636/grayson-county-recreation-park",
+    "https://carolinaclimbers.org/climbing-areas/grayson-county-park.html"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_blaster_blocks": "Only the Blaster Blocks page and its grandparent HKL West page were fetched; no second page about the region itself, and naming of sub-areas conflicts with the input.",
+  "va_flowstones": "Only pages found were about the parent Grayson Highlands park or search snippets; no fetchable page about Flowstones.",
+  "va_new_growth_creek_closed_private": "Region is marked closed/private.",
+  "wa_bridge_creek_area": "Only pages found were the Icicle Creek parent and snippets mentioning a closure; no two fetched pages about the area itself."
+ }
+}

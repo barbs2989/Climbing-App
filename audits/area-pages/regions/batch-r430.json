@@ -1,22 +1,34 @@
 {
- "az_howard_draw": {
-  "_expect": { "name": "Howard Draw", "region": "Arizona" },
-  "blurb": "Howard Draw is a bouldering area near Flagstaff, Arizona, in a shallow canyon beside the better-known Priest Draw. The two draws lie side by side with a meadow between them. Every climb here is a boulder problem, and the grades spread from the easiest problems up to hard ones, with a fairly even share across the V1 to V7 range. The rock is limestone, shaped into overhangs, slabby shelves and cracks. Sixteen sub-areas are scattered through the draw, many of them roofs and single boulders. Schlotski Roof holds the most climbs, followed by Bad Ass Roof and The Island. Compared with Priest Draw it has less stone to climb on, but the atmosphere is similarly easygoing.",
-  "review": { "sources": ["https://www.mountainproject.com/area/107095662/howard-draw", "https://www.phoenixmag.com/?p=130427"] }
- },
  "bc_gilpin_grasslands": {
-  "_expect": { "name": "Gilpin Grasslands", "region": "British Columbia" },
+  "_expect": {
+   "name": "Gilpin Grasslands",
+   "region": "British Columbia"
+  },
   "blurb": "Gilpin Grasslands is a cluster of small crags near Grand Forks, in British Columbia's Boundary Country. Sport routes make up the larger share, with trad climbing alongside, and most routes fall between 5.8 and 5.10, with a few easier ones and a couple harder. Corral Crag holds the most climbs, followed by River View Crag, Gilpin Crag and Rail Grade Crag. The crags climb well from March through June and get too hot in July and August, though a sunny day above freezing makes climbing possible through the winter as well. Gilpin Crag lies a few minutes' drive east of town among trees, and next to its rock routes is a short wall of bolted drytooling routes.",
-  "review": { "sources": ["https://www.mountainproject.com/area/121944819/grand-forks", "https://www.mountainproject.com/area/122412536/gilpin-crag"] }
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121944819/grand-forks",
+    "https://www.mountainproject.com/area/122412536/gilpin-crag"
+   ]
+  }
  },
  "bc_the_zen_garden": {
-  "_expect": { "name": "The Zen Garden", "region": "British Columbia" },
+  "_expect": {
+   "name": "The Zen Garden",
+   "region": "British Columbia"
+  },
   "blurb": "The Zen Garden is a trad crag on the cliffs beside Shannon Falls, in Squamish, British Columbia. It holds around two dozen roped routes of one to three pitches, mostly steep crack climbing with some face climbing on granite, and most of them sit in the 5.10 range. Nearly thirty boulder problems run along the base of the wall, so the area is split almost evenly between boulders and routes. The Zen Garden Main Area holds the most roped climbs, with Below the Deck, Kaleidoscope Ledge and Shakedown Ledge as smaller sections, and Zen Garden Bouldering gathers the problems along the base.",
-  "review": { "sources": ["https://gripped.com/routes/the-zen-garden-is-an-awesome-new-squamish-trad-crag/", "https://www.mountainproject.com/area/124705574/the-zen-garden"] }
+  "review": {
+   "sources": [
+    "https://gripped.com/routes/the-zen-garden-is-an-awesome-new-squamish-trad-crag/",
+    "https://www.mountainproject.com/area/124705574/the-zen-garden"
+   ]
+  }
  },
  "_skipped": {
   "ab_castle_wildland_provincial_park": "No fetched page about climbing in this park or North Drywood Mountain; the only climbing page that loaded described a different Castle (Nova Scotia).",
   "az_panther_peak": "Only one climbing page (the area's own); the second fetched page is a hiking page that never mentions bouldering there.",
   "ca_curry_village": "Only one useful page; the second fetched page gave no rock, grades, season or character.",
-}
+  "az_howard_draw": "rock comes only from a magazine hiking article"
+ }
 }
