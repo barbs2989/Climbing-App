@@ -1,0 +1,25 @@
+{
+ "ri_white_point": {
+  "_expect": {"name": "White Point", "region": "Rhode Island"},
+  "blurb": "White Point is a granite bouldering spot near Narragansett. It has six problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112068931/white-point", "https://www.mountainproject.com/area/112494723/narragansett"]}
+ },
+ "ri_flume_arete_the": {
+  "_expect": {"name": "Flume Arete, The", "region": "Rhode Island"},
+  "blurb": "The Flume Arete is a bouldering spot near Warwick. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112463465/the-flume-arete", "https://www.mountainproject.com/area/112330988/puddingstone-heights"]}
+ },
+ "ri_fudge_sharpsicle_boulder": {
+  "_expect": {"name": "Fudge Sharpsicle Boulder", "region": "Rhode Island"},
+  "blurb": "Fudge Sharpsicle Boulder is a bouldering spot near Warwick. It has six problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112389286/fudge-sharpsicle-boulder", "https://www.mountainproject.com/area/112330988/puddingstone-heights"]}
+ },
+ "_skipped": {
+  "ri_beached_whale": "place unsure: pond straddles RI/CT, no fetched page names a town",
+  "ri_hideout_the": "place unsure: same Beach Pond location, no supported town",
+  "ri_deception_boulder": "parent Rockville page: neighbouring Audubon/Nature Conservancy land is anti-climbing, be discreet, boundary just past the boulder (low-profile note)",
+  "ri_45s_the": "parent Connors Farm: climbing allowed on town goodwill and could change; houses within earshot",
+  "ri_yellow_boulder": "parent Connors Farm: same goodwill/neighbour note"
+ },
+ "_conflicts": {}
+}
