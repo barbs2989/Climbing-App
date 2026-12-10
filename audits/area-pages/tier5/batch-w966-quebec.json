@@ -1,0 +1,36 @@
+{
+ "qc_3_center_wall": {
+  "_expect": {
+   "name": "Center Wall",
+   "region": "Quebec"
+  },
+  "blurb": "Center Wall is a south-facing crag near Val-David. It has eight roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108332329/center-wall",
+    "https://www.mountainproject.com/area/108332248/la-bleue"
+   ]
+  }
+ },
+ "qc_10_complicit": {
+  "_expect": {
+   "name": "Complicité",
+   "region": "Quebec"
+  },
+  "blurb": "Complicité is a quartzite crag near Saint-André-de-Kamouraska. It has eight roped routes graded from 5.6 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109432483/complicite",
+    "https://www.mountainproject.com/area/107704715/lamphitheatre"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_l_tang_et_le_mur_central": "page Access Issue: FQME Acces Montagne membership or day pass required",
+  "qc_b_secteur_du_centre": "page and parent Lac Castor Access Issue: FQME Acces Montagne membership or day pass required",
+  "qc_baby_pneu": "page Access Issue: area closed to climbing by the land manager; map location is a best guess",
+  "qc_la_droguerie": "page Access Issue: private land with hunting closures and landowner may withdraw access",
+  "qc_vache_noire_closed": "page titled Closed; ice crag",
+  "qc_4_les_dalles": "access unverified: inside a Sepaq national park where climbers usually register at the welcome post"
+ }
+}
