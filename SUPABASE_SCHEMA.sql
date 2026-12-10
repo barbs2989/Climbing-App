@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 100 tables, 993 columns, 555 keyed/checked constraints (179 foreign keys), 274 RLS policies.
+-- Counts: 100 tables, 994 columns, 555 keyed/checked constraints (179 foreign keys), 274 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -1607,6 +1607,7 @@ CREATE TABLE public.objectives (
   user_id uuid NOT NULL,
   route_id text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
+  revived_at timestamp with time zone,
   CONSTRAINT objectives_pkey PRIMARY KEY (user_id, route_id),
   CONSTRAINT objectives_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
@@ -1809,7 +1810,7 @@ CREATE TABLE public.push_comment_pending (
   first_at timestamp with time zone NOT NULL DEFAULT now(),
   requeues integer NOT NULL DEFAULT 0,
   CONSTRAINT push_comment_pending_pkey PRIMARY KEY (comment_id, user_id),
-  CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text]))),
+  CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text, 'own'::text]))),
   CONSTRAINT push_comment_pending_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
   CONSTRAINT push_comment_pending_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
