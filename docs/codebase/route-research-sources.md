@@ -24,3 +24,11 @@ Use sources according to the facts they can support. Keep URLs and evidence in t
 
 ## Use
 Prioritize official land managers for current access, closures and permits. Use climbing databases and accessible guidebooks for route features, grades, protection and descent. Date evidence for changeable information. Recent local reports can clarify current conditions. Treat a database page and its comments as one publisher. Leave unsupported facts blank.
+
+## Mapping, geology and conditions
+
+- OpenStreetMap — map context and road/trail geometry. Verify the feature against the exact crag; mapped lines can be informal or outdated. https://www.openstreetmap.org/
+- Arizona Geological Survey — statewide geology publications and maps for lithology context. Do not use regional geology to assert the rock at an individual route without a location match. https://azgs.arizona.edu/
+- USGS 3DEP and topo products — useful elevation and terrain references when their services are reachable. Current automated requests received access denials, so verify access in a browser before relying on them.
+- National Weather Service Phoenix — forecast and weather alerts. The tested endpoint blocked automated requests, so use a currently accessible official product when checking live weather.
+- Arizona Game and Fish seasonal closure pages — potential raptor closure information. The tested path was missing. Find the current official closure page or district notice before making a closure claim.
