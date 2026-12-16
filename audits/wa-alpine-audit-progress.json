@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_rapple_grapple",
+  "last_processed_id": "wa_ridge_traverse_from_east_fury",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_prusik_peak_solid_gold through wa_rapple_grapple (Prusik Peak x5, Ptarmigan Peak Pasayten, Vesper Peak, Liberty Bell). No confirmed errors -- Solid Gold FA (Wayne Wallace/Tim Olson 1989), Ragged Edge FA (Berdinka/Pires Aug 18 2013) and Rapple Grapple FA (Bryan Burdo) all checked out; all high_point_ft values matched their area row elevation_ft exactly, coordinates plausible. Flagged: wa_prusik_peak_south_face_burgner_stanley and wa_prusik_peak_stanley_burgner look like the same 1968 South Face route catalogued twice -- identical pitches(6)/length_m(152), near-identical beta, and grades that split exactly along the real MP(5.10a)/SummitPost(5.9+) source disagreement, as if two enrichment passes each caught one route page for what is one historic line known by three interchangeable names. A catalog-duplicate call for a human, not a SQL fix. Also flagged wa_prusik_peak_west_ridge: FA names three extra partners (Rupley, Gordon, Ayres) beyond the well-corroborated Beckey/1957 that no source could confirm or deny for this specific route -- plausible (all three were real Beckey-era partners) but unverified. See audits/wa-alpine-audit-log.md for full detail.",
+  "pass_note": "Eight routes id-ascending from wa_raven_ridge_southeast_ridge_crater_lake through wa_ridge_traverse_from_east_fury (Raven Ridge, Red Mountain Snoqualmie Pass x4, Remmel Mountain x2, Mount Fury traverse). wa_waterfall_basin (Roan Wall) routes in between were skipped -- area_type crag, not peak. No confirmed errors -- Raven Ridge's 8,572 ft matched its area row and outside sources; Remmel's two routes give summit coords 15m apart for the same 8,685 ft summit (GPS noise, not a conflict); Red Mountain's 5,890 ft and shared trailhead coords (at Snoqualmie Pass itself) check out; Mount Fury traverse's East-higher-than-West ordering matches every source despite wide absolute-elevation spread across sources for that rarely-surveyed pair. Flagged: wa_red_mountain_snoqualmie_west_ridge.fa is truncated mid-word (\"Fred Beckey, Helmy Beckey, Rob-\") -- a data-integrity bug, not a fact question, but no source reached this run supplies the missing name(s) to fix it with. Also flagged two more FAs (Red Mountain Southeast Face: Blair/Winder 1934; Remmel Southeast Slope: Tatum/Louden 1904 boundary survey) as plausible but unconfirmed by any reachable source. See audits/wa-alpine-audit-log.md for full detail.",
   "batches": [
     {
       "batch_number": 1,
@@ -12394,6 +12394,25 @@
       "flagged_for_human_review": 3,
       "clean": 5,
       "note": "Eight routes id-ascending from wa_prusik_peak_solid_gold through wa_rapple_grapple (Prusik Peak x5, Ptarmigan Peak Pasayten, Vesper Peak, Liberty Bell). No confirmed errors -- Solid Gold FA (Wayne Wallace/Tim Olson 1989), Ragged Edge FA (Berdinka/Pires Aug 18 2013) and Rapple Grapple FA (Bryan Burdo) all checked out; all high_point_ft values matched their area row elevation_ft exactly, coordinates plausible. Flagged: wa_prusik_peak_south_face_burgner_stanley and wa_prusik_peak_stanley_burgner look like the same 1968 South Face route catalogued twice -- identical pitches(6)/length_m(152), near-identical beta, and grades that split exactly along the real MP(5.10a)/SummitPost(5.9+) source disagreement, as if two enrichment passes each caught one route page for what is one historic line known by three interchangeable names. A catalog-duplicate call for a human, not a SQL fix. Also flagged wa_prusik_peak_west_ridge: FA names three extra partners (Rupley, Gordon, Ayres) beyond the well-corroborated Beckey/1957 that no source could confirm or deny for this specific route -- plausible (all three were real Beckey-era partners) but unverified. See audits/wa-alpine-audit-log.md for full detail."
+    },
+    {
+      "batch_number": 623,
+      "date": "2026-12-16",
+      "pass": 9,
+      "route_ids": [
+        "wa_raven_ridge_southeast_ridge_crater_lake",
+        "wa_red_mountain_snoqualmie_east_face",
+        "wa_red_mountain_snoqualmie_east_ridge",
+        "wa_red_mountain_snoqualmie_southeast_face",
+        "wa_red_mountain_snoqualmie_west_ridge",
+        "wa_remmel_mountain_nw_ridge",
+        "wa_remmel_mountain_southeast_slope",
+        "wa_ridge_traverse_from_east_fury"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 3,
+      "clean": 5,
+      "note": "Eight routes id-ascending from wa_raven_ridge_southeast_ridge_crater_lake through wa_ridge_traverse_from_east_fury (Raven Ridge, Red Mountain Snoqualmie Pass x4, Remmel Mountain x2, Mount Fury traverse). wa_waterfall_basin (Roan Wall) routes in between were skipped -- area_type crag, not peak. No confirmed errors -- Raven Ridge's 8,572 ft matched its area row and outside sources; Remmel's two routes give summit coords 15m apart for the same 8,685 ft summit (GPS noise, not a conflict); Red Mountain's 5,890 ft and shared trailhead coords (at Snoqualmie Pass itself) check out; Mount Fury traverse's East-higher-than-West ordering matches every source despite wide absolute-elevation spread across sources for that rarely-surveyed pair. Flagged: wa_red_mountain_snoqualmie_west_ridge.fa is truncated mid-word (\"Fred Beckey, Helmy Beckey, Rob-\") -- a data-integrity bug, not a fact question, but no source reached this run supplies the missing name(s) to fix it with. Also flagged two more FAs (Red Mountain Southeast Face: Blair/Winder 1934; Remmel Southeast Slope: Tatum/Louden 1904 boundary survey) as plausible but unconfirmed by any reachable source. See audits/wa-alpine-audit-log.md for full detail."
     }
   ],
   "outage_runs": [

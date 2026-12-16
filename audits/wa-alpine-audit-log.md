@@ -42594,3 +42594,57 @@ corroboration again came from WebSearch's synthesized snippets rather than direc
 pages. `route_field_evidence` remains RLS-protected and empty under the anon key.
 
 Next batch continues id-ascending from `wa_rapple_grapple`.
+
+## Batch 623 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_raven_ridge_southeast_ridge_crater_lake` through
+`wa_ridge_traverse_from_east_fury` (Raven Ridge, Red Mountain [Snoqualmie Pass] x4, Remmel
+Mountain x2, Mount Fury traverse). `wa_waterfall_basin` (Roan Wall) routes between
+`wa_remmel_mountain_southeast_slope` and `wa_rock_mountain_northeast_ridge` were skipped per
+scope: that area's `area_type` is `crag`, not `peak`.
+
+Elevation/coordinate sanity: Raven Ridge's 8,572 ft `high_point_ft` matches its area row exactly
+and matches the figure most Wikipedia-derived/PeakVisor sources give (PeakVisor's "Corax Peak,"
+the east-end high point, lines up with the route's own summit waypoint name "Raven Ridge / Corax
+Peak summit" — consistent, not a coincidence worth flagging). Remmel Mountain's two routes give
+summit coordinates 15 m apart (48.9232028/-120.196762 vs 48.923342/-120.196887) for the same
+8,685 ft summit — within GPS noise, no conflict. Red Mountain (Snoqualmie)'s shared
+`trailhead_lat/lng` (47.428012, -121.413484) sits right at Snoqualmie Pass itself, consistent
+with the real peak's position ~3 mi north of the pass; its 5,890 ft elevation matches Wikipedia,
+Mountaineers and ListsOfJohn (one secondary source, TopoQuest, gives 5,803 ft — within normal
+USGS-map-vs-modern-survey spread, not flagged). Mount Fury's traverse route states East Fury
+8,322 ft / West Fury 8,301 ft (East higher, which matches every source that ranks the two peaks);
+published absolute values for the Fury summits vary widely across sources (8,280–8,356 ft
+depending on the source and survey method), which is normal for this rarely-surveyed pair and not
+itself a finding.
+
+**Flagged for human review (3):**
+- `wa_red_mountain_snoqualmie_west_ridge.fa` — stored as `"Fred Beckey, Helmy Beckey, Rob-"`,
+  cut off mid-word. This is a data-integrity bug independent of whether the underlying fact is
+  right: the string is visibly truncated, not merely short. No SQL fix is proposed because the
+  correct completion isn't known — Beckey-era Cascades first-ascent records for this specific
+  route aren't indexed in any web-searchable source this run could reach (no Mountain Project,
+  SummitPost or AAJ page ties a Beckey/Beckey/Rob- party to a "West Ridge" on this Red Mountain),
+  so guessing the missing name(s) would violate the audit's own rule against fabricating a fix.
+  Needs a human with access to Beckey's *Cascade Alpine Guide* text (the likely original source)
+  to supply the correct full field.
+- `wa_red_mountain_snoqualmie_southeast_face.fa` — "Don Blair and Art Winder on August 11, 1934."
+  Both names are real, period-correct Mountaineers climbers (Blair has credited 1931-annual first
+  ascents of Lundin Peak and Bryant Peak; Winder was a Mountaineer-annual editor in 1934), so the
+  claim is plausible, but no source this run could reach ties either of them to a Red Mountain
+  Southeast Face climb specifically — plausible but unconfirmed, not contradicted.
+- `wa_remmel_mountain_southeast_slope.fa` — "Sledge Tatum and George E. Louden Jr. (US-Canada
+  Boundary Survey), July 26, 1904." The US-Canada boundary survey was active in this exact area in
+  1904-1905 (a Harvard Peabody Museum photo of Remmel Mountain itself is dated July 1905 and
+  described as boundary-survey-era), so the circumstantial fit is good, but no source names either
+  Tatum or Louden in connection with Remmel specifically — plausible but unconfirmed.
+
+**Clean (5):** `wa_raven_ridge_southeast_ridge_crater_lake`, `wa_red_mountain_snoqualmie_east_face`
+(approach/trailhead fields only, nothing to contradict), `wa_red_mountain_snoqualmie_east_ridge`
+(same), `wa_remmel_mountain_nw_ridge`, `wa_ridge_traverse_from_east_fury`.
+
+No SQL fix this batch — nothing cleared the two-independent-source confirmed-wrong bar; the one
+clear-cut structural defect (the truncated FA string) has no verifiable correct replacement to
+write. `route_field_evidence` remains RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_ridge_traverse_from_east_fury`.
