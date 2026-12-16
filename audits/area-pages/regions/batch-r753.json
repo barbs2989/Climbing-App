@@ -1,0 +1,58 @@
+{
+ "ab_prairie_creek": {
+  "_expect": {
+   "name": "Prairie Creek",
+   "region": "Alberta"
+  },
+  "blurb": "Prairie Creek is a sport-only cluster of crags in Kananaskis, roughly an hour from Calgary. The limestone here is pocketed and the routes are steep. The cliffs face northeast and stand among trees, so they stay shaded and cool even on hot days. Grades run from 5.9 to 5.12, with about half of the routes at 5.12 and a smaller group each at 5.10 and 5.11. Petra holds the most climbs, with steep pocketed lines up to 18 meters long. Korova Milk Bar, Le Sector Bumbly and Illusion Buttress hold the other routes.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/119339858/prairie-creek",
+    "https://www.mountainproject.com/area/119339877/petra"
+   ]
+  }
+ },
+ "ab_watchtower_creek": {
+  "_expect": {
+   "name": "Watchtower Creek",
+   "region": "Alberta"
+  },
+  "blurb": "Watchtower Creek is a sport climbing area in Jasper National Park, with walls on both sides of the creek. Nearly everything is bolted sport. Most routes are around 5.12, with a smaller group of 5.10 and 5.11 lines and a few 5.13s. Kiss the Sky Wall holds the most climbs. It faces south-southeast and gets sun until late afternoon. Upper Tier and Voodoo Lounge add smaller sets of routes.",
+  "review": {
+   "sources": [
+    "https://summitpost.org/watchtower-creek/399037",
+    "https://mountainproject.com/area/119488739/kiss-the-sky-wall"
+   ]
+  }
+ },
+ "az_cathedral_rock_area": {
+  "_expect": {
+   "name": "Cathedral Rock Area",
+   "region": "Arizona"
+  },
+  "blurb": "Cathedral Rock Area is a group of mesas and towers in Sedona, Arizona, with Highway 179 to the east. Almost all of the climbing is trad, plus a single top-rope line. Grades are mostly 5.10 and 5.11, with a few at 5.9 and 5.12. The Mace and North Mesa hold the most climbs, followed by South Mesa and Middle Mesa. Routes on North Mesa face nearly every direction, so sun and shade vary by route, and it has two- and four-pitch climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105808332/cathedral-rock-area",
+    "https://www.mountainproject.com/area/105814808/north-mesa"
+   ]
+  }
+ },
+ "az_church_spires_area": {
+  "_expect": {
+   "name": "Church Spires Area",
+   "region": "Arizona"
+  },
+  "blurb": "Church Spires Area is a collection of desert towers and walls in the Twin Buttes area near the Chapel of the Holy Cross in Sedona, Arizona. The stone is desert-tower sandstone, and the climbing is mainly trad with a few sport routes. Grades run from 5.8 up to 5.12, with most between 5.10 and 5.11. Church Wall and Religion Wall hold the most climbs. Minister and the Pulpit, Christianity Spire, North Tower and Streaker Spire each carry only a route or two. Spring and fall are the main seasons.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105808350/church-spires-area",
+    "https://summitpost.org/church-spires/762981"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_lower_middle_elden_canyon": "Only the parent Middle Elden Canyon page covers it; no page I could fetch is about Lower Middle Elden Canyon or its sub-areas (theCrag returned 403, and the Middle Elden page is a different, bouldering area).",
+  "wy_kemmerer_area": "No page about the region itself; both sources are single sub-area pages."
+ }
+}
