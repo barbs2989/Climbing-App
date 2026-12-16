@@ -1,0 +1,85 @@
+{
+ "wa_dildome": {
+  "_expect": {
+   "name": "Dildome",
+   "region": "Washington"
+  },
+  "blurb": "Dildome is a crag near Leavenworth. It has nine roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108400423/dildome",
+    "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+   ]
+  }
+ },
+ "wa_drip_wall": {
+  "_expect": {
+   "name": "Drip Wall",
+   "region": "Washington"
+  },
+  "blurb": "Drip Wall is a crag near Leavenworth. Its roped routes are graded from 5.10 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110263707/drip-wall",
+    "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+   ]
+  }
+ },
+ "wa_evil_petting_zoo": {
+  "_expect": {
+   "name": "Evil Petting Zoo",
+   "region": "Washington"
+  },
+  "blurb": "Evil Petting Zoo is a bouldering spot near Leavenworth. Its problems are graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118760155/evil-petting-zoo",
+    "https://www.mountainproject.com/area/115327971/the-forest"
+   ]
+  }
+ },
+ "wa_fish_wall": {
+  "_expect": {
+   "name": "Fish Wall",
+   "region": "Washington"
+  },
+  "blurb": "Fish Wall is a crag near Leavenworth. It has nine roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105825934/fish-wall",
+    "https://www.mountainproject.com/area/105825918/duty-dome-warrior-wall-peek-a-boo-area"
+   ]
+  }
+ },
+ "wa_eagle_rock_a_k_a_school_rock": {
+  "_expect": {
+   "name": "Eagle Rock (a.k.a School Rock)",
+   "region": "Washington"
+  },
+  "blurb": "Eagle Rock is a crag near Port Orchard. It has nine roped routes graded from 5.5 to 5.8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107754236/eagle-rock-aka-school-rock",
+    "https://www.mountainproject.com/area/127283155/kitsap-peninsula-puget-sound-islands"
+   ]
+  }
+ },
+ "wa_doja_boulder": {
+  "_expect": {
+   "name": "Doja Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Doja Boulder is a bouldering spot near Index. Its problems are graded from V2 to V12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115561697/doja-boulder",
+    "https://www.mountainproject.com/area/118251836/central-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_excellent_adventure_wall_2": "ice and mixed routes mixed with rock grades",
+  "wa_face_only_a_mutha_could_love": "page lists 8 of 9 and its parent SW Face approach squeezes through an orchard fence; fence/private-edge access"
+ },
+ "_conflicts": {}
+}
