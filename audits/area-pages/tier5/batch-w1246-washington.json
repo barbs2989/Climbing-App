@@ -1,0 +1,25 @@
+{
+ "wa_goicoechea_boulder": {
+  "_expect": {
+   "name": "Goicoechea Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Goicoechea Boulder is a bouldering spot near Leavenworth. It has six problems graded from V2 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201940983/goicoechea-boulder",
+    "https://www.mountainproject.com/area/115327971/the-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_in_the_woods": "Sehome Arboretum (city/university park land) by place",
+  "wa_the_face": "place unsure: nearest incorporated town Republic is 27 km away (>20 km)",
+  "wa_zelda_rails_boulder": "page for Zelda has nine problems vs six stored; approach via Lookout Point trail and Index Town Walls state park lot; Index Lookout Point skip by place",
+  "wa_east_slab": "Marymoor Park (park) by place",
+  "wa_desperation": "Larrabee State Park by place",
+  "wa_east_faces_dihedral": "Marymoor Park (park) by place",
+  "wa_indiana_bones_boulder": "page location (47.795,-121.065, Smithbrook) is about 31 km from input coordinates"
+ },
+ "_conflicts": {}
+}
