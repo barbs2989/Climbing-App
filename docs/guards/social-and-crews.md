@@ -67,6 +67,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   message must decrypt with the receiver's key, the VAPID JWT must verify with the public key (ES256, `aud` = the
   service's origin, `exp` within 24 h), and the endpoint allow-list must refuse http, ports, credentials and look-alike
   hosts. Pure WebCrypto under Node, no network.
+  - **It loads `webpush.ts` through `scripts/lib/import-ts.mjs`, not a static import** (2026-12-16). Node before
+    22.18 cannot load a `.ts` file and threw at LINK time, so on a Node 20 machine this guard and
+    `check:hook-signature` failed before checking anything and `npm run build` was red for everyone not on CI.
+    The loader tries the native import, and only when Node refuses the extension transpiles the file with the
+    project's TypeScript into a temp `.mjs`. It handles a self-contained module only and refuses one with a
+    relative import by name. Mutation-tested on Node 20: swapping SHA-256 for SHA-1 in `hooksig.ts` fails 11 checks.
 
 - **`check:vouch-rules` — A VOUCH RESTS ON A CLIMB, executed (0640, owner 2026-12-09).** Replays every migration into
   PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
