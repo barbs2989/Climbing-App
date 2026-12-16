@@ -56,6 +56,7 @@ export function lineProblem(line, own) {
     if (/^\s*ropes?\b/i.test(s.slice(m.index + m[0].length)) && /^m/.test(unit) && v <= 70) continue; /* a rope's length, not a drop */
     if (/^m/.test(unit) ? v > 37 : v > 121) return `a ${m[1]} ${m[2]} drop is past one 70 m rope`;
   }
+  if (/\b80\s?-?\s?(?:m|meters?|metres?)\b/i.test(own) && /\b80\s?-?\s?m(?:eters?|etres?)?\s+ropes?\b|\b80\s?m\b/i.test(own) && !/\b80\b/.test(s)) return "the route's text calls for an 80 m rope and the line hides it";
   const have = textNums(own);
   for (const n of numsOf(s)) if (!have.has(n)) return `number ${n} is not in the route's own text`;
   const none = /^none\b/i.test(s);
@@ -84,6 +85,7 @@ function selftest() {
   t("markup", lineProblem("**One** rappel.", "one rappel"), "markup");
   t("over 240", lineProblem("x".repeat(241), ""), "over 240 characters");
   t("a rope length is not a drop", lineProblem("The line can be rappelled with a single 60 m rope.", "a single 60 m rope"), null);
+  t("an 80 m rope the line leaves out", lineProblem("Rappel Blowhard.", "rappel Blowhard with an 80 m rope"), "the route's text calls for an 80 m rope and the line hides it");
   t("an elevation is not a drop", lineProblem("Rappel from the anchor at 1,200 ft.", "anchor at 1200 ft, rappel"), null);
   console.log(fail ? `rappel-gap-validate selftest: ${fail} FAILURE(S)` : "rappel-gap-validate selftest: ok");
   process.exit(fail ? 1 : 0);
