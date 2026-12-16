@@ -1,0 +1,47 @@
+{
+ "wa_eight_mile_area": {
+  "_expect": {
+   "name": "Eight Mile Area",
+   "region": "Washington"
+  },
+  "blurb": "The Eight Mile Area is a set of crags flanking the Icicle Creek road, near Leavenworth in the Central-East Cascades of Washington. Nearly all of the crags face roughly south. Trad dominates, with many crack climbs, along with a good number of sport routes. Grades run from 5.6 to 5.12, with most routes between 5.8 and 5.10. Several buttresses have multi-pitch routes of three or four pitches. Stone's Throw and Veteran's Club are mainly sport crags, Eight-Mile Rock is mainly trad, and one small crag offers easy cracks that can be led or top-roped.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111405834/eight-mile-area",
+    "https://www.mountainproject.com/area/106605301/xy-crag-chromosome-cracks"
+   ]
+  }
+ },
+ "wa_main_wall": {
+  "_expect": {
+   "name": "Main Wall",
+   "region": "Washington"
+  },
+  "blurb": "Main Wall is a group of cliffs on Mount Erie in northwest Washington, offering steep sport lines, slabs and longer multi-pitch routes protected by bolts or gear. The rock is solid, fairly clean diorite that dries quickly after rain. The cliffs face south to southwest and take sun from mid-morning until sunset. Grades run from 5.7 to 5.12, with the most routes around 5.10 and 5.11, and Snag Buttress has a good selection of 5.11s. Main Wall West holds the most climbs, alongside Snag Buttress, Main Wall East and The Headwall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106516979/main-wall",
+    "https://www.mountainproject.com/area/114859186/main-wall-west",
+    "https://rakkup.com/guidebook/mt-erie-rock-climbing/main-wall-group/s12344"
+   ]
+  }
+ },
+ "wa_morning_rock": {
+  "_expect": {
+   "name": "Morning Rock",
+   "region": "Washington"
+  },
+  "blurb": "Morning Rock is a large formation near Curlew in the Okanogan of Washington. Its main face is more than 250 feet tall and carries a mix of trad, sport and mixed routes, with trad the most common. The best climbing is on the central and east faces, while the middle and lower cliffs are smaller and more moderate. Rope climbs run from 5.7 to 5.12, with most at 5.10 and 5.11. Boulders sit just beneath the formation, including the Morning Rock Bouldering sub-area and the Roadside Boulders, and the problems are mostly easy, at V2 and below.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108209753/morning-rock",
+    "https://www.mountainproject.com/area/112349441/morning-rock-bouldering"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_upper_boulder_field": "Only one page about the region itself (Mountain Project, no rock named); the other pages found describe the parent Ogden Boulder Field.",
+  "va_main_wall_spooky": "Only sub-area and parent (Spooky Rocks) pages were readable; the Main Wall page itself could not be fetched.",
+  "wv_1st_pull_off": "Its own Mountain Project page could not be found; the pages fetched are about the parent Darnell Hollow and one sub-boulder area."
+ }
+}

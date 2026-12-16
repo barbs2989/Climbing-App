@@ -1,0 +1,60 @@
+{
+ "bc_bugaboos": {
+  "_expect": {
+   "name": "Bugaboos",
+   "region": "British Columbia"
+  },
+  "blurb": "The Bugaboos are a cluster of granite spires rising above glaciers in Bugaboo Provincial Park, in the Purcell Mountains of British Columbia. The climbing is split about evenly between trad and alpine routes, ranging from scrambles along ridges and moderate free routes up to very hard lines, with a little aid, ice and bouldering as well. Roped grades run from 5.6 to 5.12, mostly between 5.9 and 5.12. The rock quality is high even away from the classics. Snowpatch Spire holds the most climbs, followed by Howser Towers, Crescent Spire and Pigeon Spire. Many approaches cross glaciers, so an ice axe and crampons are needed. The season runs from about June through September, with July and August offering the best odds of settled weather.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105868061/bugaboos",
+    "https://www.outdoorresearch.com/blogs/stories/exactly-how-good-is-the-climbing-in-the-bugaboos",
+    "https://en.wikipedia.org/wiki/Bugaboos"
+   ]
+  }
+ },
+ "az_south_side": {
+  "_expect": {
+   "name": "South Side",
+   "region": "Arizona"
+  },
+  "blurb": "South Side is a cliff of columnar basalt on the south side of Volunteer Canyon, in Sycamore Canyon in Northern Arizona. It is almost entirely trad, with a few sport routes. Grades run from 5.8 to 5.13, mostly 5.10 to 5.12, so true moderates are scarce. Expect splitter cracks and powerful face climbing, sometimes within one pitch, with steep jam cracks among the 5.10s. The walls run from East End and Pillar near the head of the canyon through Canary, Iron and Memorial to West End, which holds the most climbs. East End and Pillar face northwest and stay shaded late into the day in midsummer, and the others keep their shade until early afternoon. Most routes are reached by rappelling to a specific belay.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106898052/south-side",
+    "https://www.mountainproject.com/area/106638073/volunteer-canyon-the-cwm"
+   ]
+  }
+ },
+ "ca_box_canyon_west": {
+  "_expect": {
+   "name": "Box Canyon West",
+   "region": "California"
+  },
+  "blurb": "Box Canyon West is a single-pitch sport area in the high desert near Barstow, part of the New Jack City crags, just west of Box Canyon East. Nearly all of the climbing is sport on well-spaced bolts, with routes of about 60 to 80 feet. Grades run from 5.6 to 5.13, and the bulk fall between 5.10 and 5.12. Predator Wall is a south-facing cliff that holds the most climbs, and walls such as The Dude Ranch, Cliffs of Insanity and Arch Rocks lie around it. The south-facing walls get hot with little shade, so summer climbers start in the morning. Fall through early spring is the better time to go, and approaches take 5 to 15 minutes.",
+  "review": {
+   "sources": [
+    "https://app.advcollective.com/climbing/box-canyon-west-climbing-guide-quiet-crags-in-californias-high-desert",
+    "https://mountainproject.com/area/105865045/new-jack-city"
+   ]
+  }
+ },
+ "ca_lucerne_valley_area": {
+  "_expect": {
+   "name": "Lucerne Valley Area",
+   "region": "California"
+  },
+  "blurb": "Lucerne Valley Area gathers the crags around the town of Lucerne Valley, in California's High Desert. Sport climbing dominates, with some trad and top rope. Grades run from 5.6 to 5.12, and most climbs fall between 5.7 and 5.10. The five groups are Cougar Buttes, Lucerne Limestone, Chimney Rock, Monastery Crags and Hercules Finger. At Monastery Crags the routes are single-pitch trad and sport lines of roughly 50 to 80 feet, mostly 5.7 to 5.10b, and its north-facing walls catch steady breezes. Chimney Rock is a large, jumbled formation whose routes are mostly moderate single-pitch trad.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119558364/lucerne-valley-area",
+    "https://app.advcollective.com/climbing/monastery-crags-lucerne-valleys-quiet-desert-climbing-escape",
+    "https://app.advcollective.com/climbing/chimney-rock-climbing-guide-californias-hidden-high-desert-gem"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_northern_devils_canyon": "Only the parent Queen Creek Canyon page describes it (it has no description of its own), so no two pages about this region",
+  "ca_lover_s_leap_limestone": "Only one page about it could be fetched (theCrag refused and searches found nothing else readable)"
+ }
+}

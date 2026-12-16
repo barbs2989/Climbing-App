@@ -1,0 +1,18 @@
+{
+ "wy_upper_blair": { "_expect": { "name": "Upper Blair", "region": "Wyoming" },
+  "blurb": "Upper Blair is a small band of tightly grouped rock formations at Vedauwoo in southeast Wyoming, between Laramie and Cheyenne. Vedauwoo's rock is Sherman Granite, and the area is known for technical climbing and offwidth cracks. Upper Blair is mostly trad, with boulder problems, a little sport and a few aid lines. Expect thin finger cracks, hard offwidths and big roofs. Trad grades run from about 5.5 to 5.12, with the largest groups at 5.10 and 5.11. Many routes face north, so they are shaded all or part of the day. John's Tower and The Heap hold the most climbs, followed by Upper Blair Boulder Problems and East Corner.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105745897/upper-blair", "https://en.wikipedia.org/wiki/Vedauwoo"] } },
+ "ca_downtown": { "_expect": { "name": "Downtown", "region": "California" },
+  "blurb": "Downtown is the southern sector of Margheritaville, near Apple Valley in California's High Desert, on the south side of a ridge at the northeast end of Fairview Valley. Many routes are drive-up. Sport climbing dominates, with some trad, at grades from about 5.8 to 5.12; most routes sit at 5.10 and 5.11. Margheritaville's rock is quartz monzonite, with smooth faces alongside grainier patches. The cooler months, spring and fall, make up the prime season there. Main Face, Dragon Fang, The Cove and Border Crossing Area are among its 19 sub-areas.",
+  "review": { "sources": ["https://www.mountainproject.com/area/118741773/downtown", "https://app.advcollective.com/climbing/margheritaville-climbing-guide-quartz-domes-of-fairview-valley"] } },
+ "ca_pocketopia": { "_expect": { "name": "Pocketopia", "region": "California" },
+  "blurb": "Pocketopia is a bouldering area on the Sherwin Plateau near Mammoth Lakes, in California's Eastern Sierra. The landings are generally flat and the rock is full of pockets. Nearly all of the climbing is bouldering, and most of it is easy to moderate: V0 and V1 problems are plentiful, with a tail up to about V6. Three sub-areas share the problems: the Central Maximum Joy Area holds the most, followed by the South Pocket Rocket Area and the North Goldenrod Area. At Maximum Joy Boulder, the problems run from V2 to V5 and most are fairly tall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106064850/pocketopia", "https://mountainproject.com/area/106183655/maximum-joy-boulder"] } },
+ "ca_towers_of_uncertainty": { "_expect": { "name": "Towers of Uncertainty", "region": "California" },
+  "blurb": "Towers of Uncertainty is a cluster of formations off Geology Tour Road in Joshua Tree National Park, California. The formations are light-colored boulder piles, the eroded cores of ancient hills. Trad leads the way, with a large number of boulder problems and a handful of top-ropes and sport routes. Roped grades run from easy up to about 5.11, with 5.10 the most common, and the boulder problems range from very easy to around V5. Lava Dome, Cave Rock, Reef Rock and Crow's Nest hold the most roped climbs, while Stoney Point Boulder, Sunlight Rock and Uncertain Boulder are among the bouldering spots.",
+  "review": { "sources": ["https://mountainproject.com/area/105720615/towers-of-uncertainty", "https://www.nps.gov/places/towers-of-uncertainty-pullout.htm"] } },
+ "_skipped": {
+  "ca_margheritaville": "Wrapper region that holds only one other input region (Downtown, same 86 climbs); Uptown holds none.",
+  "ca_pinnacles_north": "Fetched pages cover only the parent Holcomb Valley Pinnacles (and list Pinnacles North with counts only); no page about Pinnacles North itself."
+ }
+}
