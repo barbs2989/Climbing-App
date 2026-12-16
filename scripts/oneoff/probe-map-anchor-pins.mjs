@@ -12,6 +12,9 @@
 // Browser results on an oversubscribed box: a MISS may be load, re-run it before believing it.
 import { chromium } from "playwright-core";
 import fs from "fs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+
+assertQuietBox("probe-map-anchor-pins.mjs");
 const BASE = process.argv[2] || "http://localhost:5173/Climbing-App/";
 const routes = JSON.parse(fs.readFileSync(new URL("./map-anchor-probe-routes.json", import.meta.url), "utf8"));
 // Pins are drawn SVG icons tagged data-wp-icon="<Type>" (#4460), so a pin and a legend chip are read by that type.
