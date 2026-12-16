@@ -263,14 +263,17 @@ if (ran < CASES.length) { console.error("check:grade-parser: fewer cases ran tha
      panel's stored chips and returns the one to draw first, or null. */
   const { headlineChip } = await import(pathToFileURL(truth).href);
   const H = [
-    [{ discipline: "trad", grade: "5.7", aid_grade: "A4-" }, [["Aid", "A4-"]], ["Rock", "5.7"], "Blotter is my Spotter: the free grade the header states joins the aid chip"],
-    [{ discipline: "trad", grade: "5.8 C1 PG13", aid_grade: "C1" }, [["Aid", "C1"]], ["Rock", "5.8"], "a compound grade gives its free part alone"],
-    [{ discipline: "trad", grade: "5.11-", commitment: "III" }, [["Commitment", "III"]], ["Rock", "5.11-"], "a commitment chip does not stand in for the grade"],
-    [{ discipline: "scrambling", grade_system: "class", grade: "Class 3", commitment: "II" }, [["Commitment", "II"]], ["Grade", "Class 3"], "a class grade is a Grade chip"],
-    [{ discipline: "aid", grade: "Easy 5th A0 X", aid_grade: "A0" }, [["Aid", "A0"]], ["Grade", "Easy 5th"], "...without the aid grade or the rating"],
-    [{ discipline: "ice", grade: "AI3", commitment: "III" }, [["Commitment", "III"]], ["Ice", "AI3"], "an ice headline is an Ice chip"],
+    [{ discipline: "trad", grade: "5.7", aid_grade: "A4-" }, [["Aid", "A4-"]], ["Rock", "5.7", false], "Blotter is my Spotter: the free grade the header states joins the aid chip"],
+    [{ discipline: "trad", grade: "5.8 C1 PG13", aid_grade: "C1" }, [["Aid", "C1"]], ["Rock", "5.8", false], "a compound grade gives its free part alone"],
+    [{ discipline: "trad", grade: "5.11-", commitment: "III" }, [["Commitment", "III"]], ["Rock", "5.11-", false], "a commitment chip does not stand in for the grade"],
+    [{ discipline: "scrambling", grade_system: "class", grade: "Class 3", commitment: "II" }, [["Commitment", "II"]], ["Grade", "Class 3", false], "a class grade is a Grade chip"],
+    [{ discipline: "aid", grade: "Easy 5th A0 X", aid_grade: "A0" }, [["Aid", "A0"]], ["Grade", "Easy 5th", false], "...without the aid grade or the rating"],
+    [{ discipline: "ice", grade: "AI3", commitment: "III" }, [["Commitment", "III"]], ["Ice", "AI3", false], "an ice headline is an Ice chip"],
     [{ discipline: "alpine", grade: "5.11a C2", rock_grade: "5.11a", aid_grade: "C2" }, [["Rock", "5.11a"], ["Aid", "C2"]], null, "MUST NOT ADD: the panel already says it"],
-    [{ discipline: "mountaineering", grade_system: "class", grade: "Class 4", rock_grade: "Class 3 (isolated class 4 moves)" }, [["Rock", "Class 3 (isolated class 4 moves)"]], null, "MUST NOT ADD: a stored Rock chip is the breakdown"],
+    [{ discipline: "mountaineering", grade_system: "class", grade: "Class 4", rock_grade: "Class 3 (isolated class 4 moves)" }, [["Rock", "Class 3 (isolated class 4 moves)"]], ["Rock", "Class 4", true], "a stored Rock chip that shows another grade takes the header's (third element true: replace, and note the stored text whole)"],
+    [{ discipline: "alpine", grade_system: "yds", grade: "5.5", rock_grade: "Loose, exposed ridge climbing; a few moves of 5.4-5.5" }, [["Rock", "Loose, exposed ridge climbing; a few moves of 5.4-5.5"]], ["Rock", "5.5", true], "...a Rock chip of prose most of all (it drew 'Rock Loose')"],
+    [{ discipline: "mountaineering", grade_system: "class", grade: "Class 4", rock_grade: "Class 3-4" }, [["Rock", "Class 3-4"]], null, "MUST NOT REPLACE: a range chip already shows the headline it contains"],
+    [{ discipline: "mountaineering", grade_system: "wi", grade: "AI3", ice_grade: "Steep alpine ice", commitment: "III" }, [["Commitment", "III"], ["Ice", "Steep alpine ice"]], ["Ice", "AI3", true], "...and an Ice chip the same way"],
     [{ discipline: "aid", grade: "C1", aid_grade: "C1" }, [["Aid", "C1"]], null, "MUST NOT ADD: an aid-only route has no free grade"],
     [{ alpine_grade: "II", commitment: "II" }, [["Commitment", "II"], ["Alpine", "II"]], null, "MUST NOT ADD: a commitment grade is not a climbing grade"],
     [{ discipline: "bouldering", grade: "V4", aid_grade: "A0" }, [["Aid", "A0"]], null, "MUST NOT ADD: the V scale has no chip of its own here"],
@@ -279,8 +282,8 @@ if (ran < CASES.length) { console.error("check:grade-parser: fewer cases ran tha
     const got = headlineChip(route, chips);
     if (JSON.stringify(got) !== JSON.stringify(want)) { console.error(`check:grade-parser FAILED — headlineChip(${JSON.stringify(route)}) returned ${JSON.stringify(got)}, expected ${JSON.stringify(want)}\n  ${why}`); process.exit(1); }
   }
-  if (!/headlineChip\(route,P\);if\(_hc\)P\.unshift\(_hc\)/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))) {
-    console.error("check:grade-parser FAILED — the route page's grade panel no longer puts headlineChip() first: a free grade stored only in `grade` would vanish beside an Aid or Commitment chip again (Blotter is my Spotter).");
+  if (!/headlineChip\(route,P\);[\s\S]{0,500}P\.unshift\(\[_hc\[0\],_hc\[1\]\]\)/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))) {
+    console.error("check:grade-parser FAILED — the route page's grade panel no longer draws headlineChip(): a free grade stored only in `grade` would vanish beside an Aid or Commitment chip again (Blotter is my Spotter).");
     process.exit(1);
   }
   // stitched: the Composite Grade lives in TechStats.tsx since PR58
