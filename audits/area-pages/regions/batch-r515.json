@@ -1,0 +1,59 @@
+{
+ "ok_meadows_the": {
+  "_expect": {
+   "name": "Meadows, The",
+   "region": "Oklahoma"
+  },
+  "blurb": "The Meadows is a section of climbing in the Wichita Mountains of Oklahoma. The range's rock is granite, and it offers trad, sport, top-rope and bouldering. Here bouldering makes up nearly half of the climbs, and the rest are split between sport, trad and a few top-ropes. Boulder problems run from V0 to V4, and the roped climbs range from 5.7 to 5.12. Across the Wichitas, climbing is possible year-round, and spring and fall are the main seasons. Thunderdome Wall holds the most climbs, with Pumbaa Boulder and Atlantis wall among the other spots.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105858670/wichita-mountains-wildlife-refuge",
+    "https://www.mountainproject.com/area/118741064/thunderdome-wall"
+   ]
+  }
+ },
+ "on_kenora": {
+  "_expect": {
+   "name": "Kenora",
+   "region": "Ontario"
+  },
+  "blurb": "Kenora is a climbing area in Ontario east of Winnipeg, on the Canadian Shield, where the cliffs are granite. It offers trad, sport, top-rope and bouldering, though the routes here are mostly sport climbs, with a big concentration at 5.10 and a good number at 5.11. Climbing usually lasts from May into October, and the spring and fall months are the prime ones, and biting insects are worst in June and July. Many of the older cliffs stand beside the road, while others are reached by canoe. Jones Road Cliff (aka Jones Rhode) holds the most climbs and has face, crack and roof lines. Forbidden, Whiskeyjacks and Echo Creek follow.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112788508/kenora",
+    "https://www.accmanitoba.ca/jones"
+   ]
+  }
+ },
+ "or_brogan_spire": {
+  "_expect": {
+   "name": "Brogan Spire",
+   "region": "Oregon"
+  },
+  "blurb": "Brogan Spire is a spire in the Marsupials, a corner on the east side of Smith Rock in Central Oregon that takes a long approach to reach. The climbing is mostly sport, with a few trad routes, and most of it is graded 5.10 to 5.13, plus a couple of easier lines. The North Face holds the most climbs, with Southside and Trilogy Wall as smaller sections. In the Marsupials, spring and fall are the main seasons, summer can be hot, and winter snow often covers the rock.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105803786/brogan-spire",
+    "https://www.mountainproject.com/area/105793197/the-marsupials",
+    "https://www.summitpost.org/view_object.php?object_id=151512"
+   ]
+  }
+ },
+ "sd_1st_pigtail_bridge": {
+  "_expect": {
+   "name": "1st Pigtail Bridge",
+   "region": "South Dakota"
+  },
+  "blurb": "1st Pigtail Bridge is a cluster of boulders on Iron Mountain in the Needles of Rushmore area of South Dakota, with face and crack problems in the sections nearby. Nearly all of the climbing is bouldering, from V0 up to V9, with most problems between V0 and V5 and a few harder ones. Iron Mountain around it is mainly granite bouldering, with mostly short face climbs and some high-ball problems. 1st Pigtail Bridge Boulders holds the most climbs, and Big Bad Woll, Twelve Teats Ridge and Lower Lumbar are smaller.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115401268/1st-pigtail-bridge",
+    "https://www.mountainproject.com/area/105714285/iron-mountain"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_11_gasp_sie_les_de_la_madeleine": "The only useful page (theCrag) refused the fetch, and no second fetched page described the region.",
+  "tx_new_wall": "Only one fetched page (Mountain Project) was readable and it gave no description; search results say the area may be closed, so it was not written."
+ }
+}
