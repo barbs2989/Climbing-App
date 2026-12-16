@@ -54,7 +54,7 @@ export interface RouteReportsTabProps {
   /** Opens the Safety tab, where the route's STANDING hazards are (this tab lists what climbers saw lately). */
   onSeeSafety?: (() => void) | null;
   /** Drawn between WHAT CLIMBERS FOUND (consensus, road reports) and the trip-report list: the Conditions tab's
-      ASPECT & SUN, SEASON and ROCK facts, so the long list closes the tab instead of burying them. */
+      ROCK facts (and ASPECT & SUN and SEASON on a route with no conditions card, which otherwise draws them), so the long list closes the tab instead of burying them. */
   between?: ReactNode;
   /** The merged trip reports listed here. */
   activity: ReportsTabRow[];

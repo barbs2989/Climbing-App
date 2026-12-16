@@ -32,7 +32,11 @@ export function forecastPoint(route, mtn) {
   return { lat, lng, elevFt: elev != null && isFinite(elev) ? elev : null, campFt, name: top ? (top.name || "the summit") : (area.name || "the area"), pinned: !!top };
 }
 
-export default function AlpineConditionsCard({ route, mtn, calc, activity, reportsUnavailable }) {
+/* aspectEl: ASPECT & SUN, drawn right after the forecast box, whose last section is SUN AND SHADE (owner, 2026-12-16:
+   "Aspect and sun needs to be near shade map"). seasonEl: the route's one SEASON section, drawn right after CLIMATE AT
+   THE TOP (owner, 2026-12-16: "Climate by month needs to be near season"). Both draw even when the card has nothing
+   else to say, so neither is lost. */
+export default function AlpineConditionsCard({ route, mtn, calc, activity, reportsUnavailable, aspectEl = null, seasonEl = null }) {
   /* Read as of TODAY: a route whose usual line melts out (routes.snow_free_from, lib/terrain.js snowFreeOn) is a dry
      route past that date, so it loses its snow and glacier flags then and keeps them before. The card covers this
      week, so today's date stands for all seven days. */
@@ -40,7 +44,7 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
   const terrain = useMemo(function () { return routeTerrain(route, { on: new Date(day) }); }, [route, day]);
   const kind = condKind(route, terrain, catOf(route));
   const pt = useMemo(function () { return forecastPoint(route, mtn); }, [route, mtn]);
-  if (!kind) return null;
+  if (!kind) return aspectEl || seasonEl ? <div>{aspectEl}{seasonEl ? <div style={{ marginTop: ROUTE_GAP }}>{seasonEl}</div> : null}</div> : null;
   /* Avalanche danger unless the route's own data rules avalanche terrain out (terrain.avalanche
      "no": a dry rock scramble). "unknown" still shows it -- suppression needs evidence. */
   const avyOn = terrain.avalanche !== "no";
@@ -48,6 +52,7 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
   const trailhead = th ? { lat: +th.lat, lng: +th.lng, name: th.name || "the trailhead" } : pt ? { lat: pt.lat, lng: pt.lng, name: null } : null;
   return <div>
     <ForecastBox route={route} calc={calc} kind={kind} terrain={terrain} pt={pt} />
+    {aspectEl ? <div style={{ marginTop: ROUTE_GAP }}>{aspectEl}</div> : null}
     {pt ? <div style={BOX}>
       {avyOn ? <AvalancheSection pt={pt} /> : null}
       <div style={{ marginTop: avyOn ? ROUTE_GAP : 0 }}><SnowSection pt={pt} /></div>
@@ -56,6 +61,7 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
       <ReportFreshness activity={activity} unavailable={reportsUnavailable} />
       <div style={{ marginTop: 14 }}><SeasonSection pt={pt} /></div>
     </div> : null}
+    {seasonEl ? <div style={{ marginTop: ROUTE_GAP }}>{seasonEl}</div> : null}
   </div>;
 }
 
