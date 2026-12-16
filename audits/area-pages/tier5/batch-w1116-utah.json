@@ -1,0 +1,60 @@
+{
+ "ut_plantain_paradise": {
+  "_expect": {
+   "name": "Plantain Paradise",
+   "region": "Utah"
+  },
+  "blurb": "Plantain Paradise is a bouldering spot near St. George. It has six problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124905669/plantain-paradise",
+    "https://www.mountainproject.com/area/112517396/mario-land"
+   ]
+  }
+ },
+ "ut_power_to_the_polls_boulder": {
+  "_expect": {
+   "name": "Power to the Polls Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Power to the Polls Boulder is a basalt bouldering spot near St. George. It has six problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200492312/power-to-the-polls-boulder",
+    "https://www.mountainproject.com/area/200492287/turkey-valley"
+   ]
+  }
+ },
+ "ut_baller_boulder": {
+  "_expect": {
+   "name": "Baller Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Baller Boulder is a bouldering spot near Huntington. It has six problems graded from V6 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121784123/baller-boulder",
+    "https://www.mountainproject.com/area/121784073/baller-area"
+   ]
+  }
+ },
+ "ut_billy_the_kid_wall": {
+  "_expect": {
+   "name": "Billy the Kid Wall",
+   "region": "Utah"
+  },
+  "blurb": "Billy the Kid Wall is an east-facing conglomerate crag near Fountain Green. It has six roped routes graded from 5.6 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106843408/billy-the-kid-wall",
+    "https://www.mountainproject.com/area/106479929/left-fork"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_the_shard_boulder": "page carries an Access Issue box saying bouldering here may be construed as trespassing",
+  "ut_leave_me_here_boulder": "place unsure: about 25 km from the nearest incorporated town (St. George), only unincorporated places closer",
+  "ut_grandma_s_hideout": "place unsure: about 25 km from the nearest incorporated town (St. George), only unincorporated places closer",
+  "ut_jess_s_boulder": "place unsure: about 25 km from the nearest incorporated town (St. George), only unincorporated places closer"
+ }
+}
