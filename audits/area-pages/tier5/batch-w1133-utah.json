@@ -1,0 +1,25 @@
+{
+ "ut_platform_the_2": {
+  "_expect": {
+   "name": "Platform, The",
+   "region": "Utah"
+  },
+  "blurb": "The Platform is a bouldering spot near Ogden. It has five problems graded from V1 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108101963/the-platform",
+    "https://www.mountainproject.com/area/106855858/upper-boulder-field"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_double_dyno_boulder": "Gate Buttress / LDS Church lease box on its own page",
+  "ut_goldy_area": "parent Secret Garden carries the Gate Buttress / LDS Church lease box",
+  "ut_river_tower": "aid and free routes mixed (aid buckets stored)",
+  "ut_temp_holding_area": "page found under this id is 'Temp Holding Area' (9 climbs, 'temp holding area while we get things organized' placeholder), not a Warm-up Boulder page; stub and count mismatch",
+  "ut_spring_wall": "page list includes an 'Unknown Route' entry, so count/grades rest on a placeholder",
+  "ut_mt_moroni": "Zion area page carries a seasonal raptor closure notice; broad wall catch-all",
+  "ut_isolated_climbs": "catch-all of unnamed one-route walls; page says its map location is a best guess"
+ },
+ "_conflicts": {}
+}
