@@ -29,8 +29,6 @@ export interface CampSiteProps {
   b: CampRow;
   /** Index in the list; names an unnamed site "Camp N". */
   i: number;
-  /** True for the site that opens expanded: the camp most parties sleep at (campPrimaryIndex), not simply the first. */
-  first: boolean;
   /** The planner's fitness and pack inputs, for the walk-in time. */
   calc?: { fit?: string | null; pack?: number | null } | null;
   /** Length of the trip plan in days. */
@@ -55,11 +53,11 @@ export interface CampSiteProps {
    So the summary line carries only what somebody wrote into a field that holds a VALUE, and the
    prose is one tap away rather than one guess away.
    Moved verbatim from RouteDetail.jsx; only the types were added. */
-export default function CampSite({b,i,first,calc,dayCount,slept,prev,hideWhy}: CampSiteProps){
-  /* The FIRST site opens expanded: above it sits the overnight-permit panel, and a section that
-     shows only a permit and then a column of collapsed rows does not read as naming a place to
-     sleep. One full site (capacity, water, permit) proves the rest are real; the others stay one tap away. */
-  const [open,setOpen]=useState(!!first);
+export default function CampSite({b,i,calc,dayCount,slept,prev,hideWhy}: CampSiteProps){
+  /* Every site starts COLLAPSED (owner 2026-12-16: "I don't like how 1 camping spot is open, keep
+     all dropped down at start"). It used to open the camp most parties sleep at; NIGHT BY NIGHT above
+     already names that camp and why, and each row's name and height say where it is. */
+  const [open,setOpen]=useState(false);
   const detail=campDetail(b);
   /* WHY HERE leads the open card: it is the line that tells a party choosing between camps what this one gives or costs. */
   const why=hideWhy?"":String((b&&b.why)||"").trim();

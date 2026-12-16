@@ -57,14 +57,12 @@ export default function CampingPanel({route,onEdit,calc,activity}: CampingPanelP
         removed) plus the permit panel filled the 400px a capped block shows — so the first thing under "Show more"
         was every actual camp, and the section read as a permit and nothing else. */}
     {(function(){
-      /* The FIRST site sits outside the cap entirely, so one camp is always shown whole — a cap
-         that slices through it (its Notes cut off, the next camp hidden) leaves the same doubt the
-         cap was moved to remove. Everything after it is capped. ONE list, in the order the walk in
-         reaches the sites (campRouteOrder, applied by campSites); each says what parties use it for. */
-      /* The site that opens is the camp most parties sleep at (campPrimaryIndex, owner note 2026-11-26),
-         and every site down to it sits outside the cap, so the open camp is never behind Show more. */
+      /* ONE list, in the order the walk in reaches the sites (campRouteOrder, applied by campSites);
+         each says what parties use it for. Every card starts collapsed (CampSite). The camp most
+         parties sleep at (campPrimaryIndex, owner note 2026-11-26) and every site down to it sit
+         outside the cap, so the main camp is never behind Show more. */
       const top=Math.max(0,campPrimaryIndex(sites,slept.by));
-      const one=function(b: CampRow,i: number){return <CampSite key={i} b={b} i={i} first={i===top} hideWhy={inPlan.has(b)} calc={calc} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
+      const one=function(b: CampRow,i: number){return <CampSite key={i} b={b} i={i} hideWhy={inPlan.has(b)} calc={calc} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
       const head=sites.slice(0,top+1).map(function(b: CampRow,k: number){return one(b,k);});
       const rest=sites.slice(top+1).map(function(b: CampRow,k: number){return one(b,k+top+1);});
       return <>{head}{rest.length?<Capped>{rest}</Capped>:null}</>;
