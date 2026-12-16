@@ -1388,6 +1388,7 @@ that they had none — on the one screen whose whole subject is who you climb wi
     1,036-character render asserted so the negative cases cannot pass vacuously. Same two bundling
     traps as the Inbox probe — the provider, and `@tanstack/react-query` as `--external`.
 
+  - Trap met (2026-12-16, #4424): an overlay's site is the FIRST `name &&` / `name ?` after its state is declared, and a HOOK ARGUMENT matches (`useAreaContributions(areaFixOpen&&…)`). While that line stood in App the scan read 3000 characters of hook code for `areaFixOpen` and the real render site was never examined; removing the hook moved the window onto the render site and the row appeared, red, on a PR that had made nothing worse. A new NOT YET READ row after a refactor can mean the overlay is being read for the first time.
 - **`check:chunk-reload`** — a lazy screen whose file a DEPLOY removed must reload once, not show
   *This screen hit a bug*. Every Pages deploy replaces every hashed chunk, so a tab opened before it
   asks for a file that 404s the first time it visits a lazy screen (hit on Partners 2026-09-24,
