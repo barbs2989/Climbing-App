@@ -242,6 +242,13 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   *Wrong place claims* (`AreaPlacementQueue`, 0372; `review.html#placements`) and *Feedback & ratings* (`AppFeedbackQueue`, 0365;
   `review.html#feedback`, counted by open notes) followed on 2026-11-25, the last of the Menu's admin Review tiles: the app's Menu
   has no Review section, no review sheet and no count on its button any more (owner: "remove since we created the admin page").
+- **Area warnings on the desk (0662, `review.html#warnings`, admin only)**: a climber's time-limited access or hazard warning
+  on an area is LIVE from the moment it is sent (owner, 2026-12-09), so the *Area warnings* section (`AreaWarningQueue` in
+  `lib/RouteProposals.jsx`) is a review, not a gate: each card shows the area, the kind, the text, the dates and who raised it
+  (the desk is the one place that does), with *Keep* (`approved`) and *Take down* (`rejected`, gone from every page at once)
+  through `resolve_area_warning`; the climber is told either way. Counted in `useAdminQueueCounts().warnings`. Warnings are
+  NOT in the nightly AI export (`scripts/review-queue-export.mjs` reads `field`, `new_route` and `new_area` only) or the
+  autopilot: whether the AI should judge them is left to the owner.
 - **Safety reports on the desk (2026-11-26, `review.html#safety`, `review/SafetySection.jsx`, admin only)**: the owner
   asked for reports to be "pushed to my admin dashboard". The in-app queues #2727 removed come back here, not in the app:
   *Waiting* (`useSafetyReports`: `user_reports` open/reviewing, severe reasons first then oldest, red from 20 h, the
@@ -540,7 +547,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `supabase/migrations/0530_route_edits_private_checked_undoable.sql`, `scripts/oneoff/verify-0530-route-edits-pglite.mjs` | the read policy, `_field_value_problem`, `withdraw_approval`, `prior_value`, `can_review` / `set_reviewer`, `review_worklist`; and its offline proof |
 | `scripts/review-worklist-load.mjs` | fills `review_worklist` from the data audits |
 | `scripts/oneoff/probe-route-edit-gates.mjs` | every gate a climber meets, against the live database, with no admin needed |
-| `lib/RouteProposals.jsx` | `RouteProposalQueue`, `AreaProposalQueue`, `PossibleDuplicates`, `RejectBox`, `AiNote` (proposal review, 0505) |
+| `lib/RouteProposals.jsx` | `RouteProposalQueue`, `AreaProposalQueue`, `PossibleDuplicates`, `RejectBox`, `AiNote` (proposal review, 0505), `AreaWarningQueue` (0662) |
 | `supabase/migrations/0505_proposals_share_the_edit_rules.sql` | `guard_field_contribution` with the proposal branch, the standing policy over both proposal kinds, `reject_new_route` with `p_strike` |
 | `lib/confidence.jsx` | `ConfidenceCtx`, `HEAD_KEYS`, `headKey`, `ConfChip` |
 | `lib/FlagRouteInfo.jsx` | `FlagRouteSheet` |
