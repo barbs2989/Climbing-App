@@ -17,7 +17,7 @@
 //      is extracted from BOTH bodies and must be the same text once table aliases are dropped.
 //   2. The sheet's own sentences (lib/RankBreakdown.jsx HOW + TIER) state the constants the SQL uses:
 //      8 + grade² × 0.35, 10 + grade² × 0.3, partner and GPS ×1 (nothing else scores points; 0568),
-//      one letter = 0.25, 12 months = 365 days, "since the 1st of this month" = date_trunc('month') (0663).
+//      one letter = 0.25, 12 months = 365 days, "since the 1st of this month" = date_trunc('month') of the Pacific clock (0663, 0664).
 //   3. The sheet filters by Climbing type the way leaderboard() keys a log (sport and trad also rank
 //      as rock), and neither side still has the Backed-climbs-only switch (removed 2026-12-02, 0568).
 //   4. The boards and Climbing types leaderboard() ranks (0379's metric CTE) are the boards and types
@@ -107,7 +107,7 @@ const RULES = [
   ["what a GPS backing is", /coalesce\(gps, false\) as gps/],
   ["the backing weight", /case when tier = '[a-z]+' or gps then [\d.]+ else [\d.]+ end::numeric as w/],
   ["what counts as recent", /\(date_climbed >= current_date - \d+\) as recent/],
-  ["what counts as this month", /\(date_climbed >= date_trunc\('[a-z]+', current_date\)::date\) as this_mo/],
+  ["what counts as this month", /\(date_climbed >= date_trunc\('[a-z]+', now\(\) at time zone '[A-Za-z_\/]+'\)::date\) as this_mo/],
   ["the grade scale", /rank_grade\([a-z_, ]+\) as g\b/],
   ["which ticks are not sends", /\(tt not in (\([^)]*\))\) as [a-z_]+/, 1],
   ["first-log order on a route", /row_number\(\) over \(partition by (?:user_id, )?route_id order by ([^)]*)\) as nth_on_route/, 1],
@@ -156,7 +156,7 @@ function check({ lb, rb, ui, boards }) {
     [`a backed climb scores ×${w[0]?.replace(/\.0$/, "")} and nothing else scores (${w[1]}), as the sheet prints`, w.length === 2 && w[0] === "1.0" && w[1] === "0" && ui.includes(`confirmed: "Partner confirmed · ×1"`) && ui.includes(`gps: "GPS recorded · ×1"`) && /photo: "[^"]*not counted/.test(ui) && /self: "[^"]*not counted/.test(ui)],
     [`"each letter a quarter" and "one letter lower" match a penalty of ${pen}`, pen === "0.25" && /each letter a quarter/.test(ui) && /one letter lower/.test(ui)],
     [`"12 months" matches recent = ${days} days`, days === "365" && /12 months/.test(ui)],
-    [`"since the 1st of this month" matches this_mo = the calendar month`, /date_trunc\('month', current_date\)/.test(got["what counts as this month"] || "") && /since the 1st of this month/.test(ui)],
+    [`"since the 1st of this month" matches this_mo = the calendar month`, /date_trunc\('month', now\(\) at time zone 'america\/los_angeles'\)/.test(got["what counts as this month"] || "") && /since the 1st of this month/.test(ui)],
   ];
   for (const [m, pass] of claims) (pass ? ok : fail)(m);
 
@@ -231,7 +231,8 @@ if (process.argv.includes("--selftest")) {
     ["summit test narrowed in rank_breakdown() only", { rb: input.rb.replace(/or c\.summited is true/, "or false") }],
     ["onsight formula changed in rank_breakdown() only", { rb: input.rb.replace("c.g * c.g * 0.3", "c.g * c.g * 0.25") }],
     ["recent window changed in leaderboard() only", { lb: input.lb.replace("current_date - 365", "current_date - 366") }],
-    ["month window changed in rank_breakdown() only", { rb: input.rb.replace("date_trunc('month', current_date)", "date_trunc('week', current_date)") }],
+    ["month window changed in rank_breakdown() only", { rb: input.rb.replace("date_trunc('month', now()", "date_trunc('week', now()") }],
+    ["month's time zone changed in leaderboard() only", { lb: input.lb.replace("at time zone 'America/Los_Angeles'", "at time zone 'UTC'") }],
     ["sheet stops saying when the month starts", { ui: input.ui.split("since the 1st of this month").join("this month") }],
     ["sheet sentence states a stale constant", { ui: input.ui.replace("8 + grade² × 0.35", "8 + grade² × 0.3") }],
     ["sheet keys types differently", { ui: input.ui.replace(`(d === "sport" || d === "trad") ? [d, "rock"] : [d]`, `[d]`) }],

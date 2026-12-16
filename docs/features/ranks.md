@@ -118,8 +118,9 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **This month** (0663, 2026-12-16; theCrag audit item 5, theCrag's monthly competitions): three boards in their own
   *This month* group of the Ranking menu, signed in only (the signed-out board offers none): **Days this month**
   (different dates with a counted log), **Sends this month** (different routes sent) and **Vert this month** (the Vert
-  height of the climbs sent), each from the 1st of the calendar month by `current_date`, the clock "recent" uses, so the
-  window turns at midnight UTC. Like Days and Vert they count every counted log, backed or not (a confirmation often
+  height of the climbs sent), each from the 1st of the calendar month at midnight PACIFIC time (0664: `current_date` is UTC, which turned the
+  month at 4pm Pacific on the last day and emptied the board for a US evening; Pacific is the last of the lower 48 to
+  reach the 1st). A climber with nothing this month reads "Log a climb this month to place here". Like Days and Vert they count every counted log, backed or not (a confirmation often
   lands days later, so a backed-only month board would read low at each month's start); Send points stay all-time.
   `leaderboard()` carries `daysMo`, `vertMo`, `sendsMo` in `stats.all` and in every `by.<type>` and ranks the three
   boards in its `metric` CTE; `rank_breakdown()` marks each line `this_mo` and its summary holds the three boards, so
