@@ -47,6 +47,17 @@ room for side-panel ads later. The phone app keeps its own look.
     `<body>` (it rendered inside `#appscroll`, under the app header, which hid its ✕). Hidden file
     inputs (`.cm-file-input`) are `position:fixed`, so they no longer stretch a popup's backdrop into a
     second scroller that carried Log a climb off the screen. `check:pinned-dismiss` walks every popup.
+  - **On a route page the phone's top bar names the climb** (owner 2026-12-16: "add the name of the climb and
+    specific last area tree name ... at the top of every tab on the route as you scroll down ... squeeze the top
+    right buttons further right"). `_rtHead` in `ClimbMatch.jsx` (phone, `tab==="routes"`, a `selRoute`): beside
+    Back, the climb's name (15px; a long one shrinks in half-pixel steps to 12px to fit, then ends in "…"; the area line under it 10px; tapping it calls `scrollAppTop`), and under it the LAST area in the
+    tree, resolved as RouteDetail does (`MOUNTAINS` by `mountainId`, else the row's `_dbArea`); no grade (owner).
+    Tapping the area calls `openAreaById`. The bar is sticky, so it shows on every tab. On that screen only, the five
+    icons (Saved, Notifications, Calendar, Messages, Menu) lose their boxes and close up to 32px with no gap; the
+    owner chose to keep all five rather than move Calendar and Messages into the Menu. **An area page gets the same bar** (owner, same day): the area's own name, and under it the area
+    above it, from `dbAreaCtx` (DbAreaBrowser's `onAreaContext` now also reports `parentId`, `parentName` and `page`,
+    true only while its area list is the screen showing). The area line ends in "…" if it
+    runs out.
   - **The phone's top bar: an icon-only ☰ and ONE Back beside it** (owner 2026-11-18: "remove the text, menu from
     the menu box ... persist the back button on the top left so it's always visible even as you scroll ... If there's
     already a back button on the screen, just have 1 ... app view only"). The Menu is a 44px ☰ square like the bar's
