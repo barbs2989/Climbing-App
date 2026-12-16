@@ -1,0 +1,49 @@
+{
+ "wa_surf_city": {
+  "_expect": {
+   "name": "Surf City",
+   "region": "Washington"
+  },
+  "blurb": "Surf City is a crag near Leavenworth. It has eight roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106597979/surf-city",
+    "https://www.mountainproject.com/area/106255416/lower-icicle-canyon"
+   ]
+  }
+ },
+ "wa_parasol_the": {
+  "_expect": {
+   "name": "Parasol, The",
+   "region": "Washington"
+  },
+  "blurb": "The Parasol is a crag near Leavenworth. It has eight roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111906415/the-parasol",
+    "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+   ]
+  }
+ },
+ "wa_ogre_the": {
+  "_expect": {
+   "name": "Ogre, The",
+   "region": "Washington"
+  },
+  "blurb": "The Ogre is a crag near Leavenworth. It has eight roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117334700/the-ogre",
+    "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_sandpaper_wall": "Frenchman Coulee Access Issue (most areas effectively closed, May 2026) on page and parents",
+  "wa_riverview_columns": "Frenchman Coulee Access Issue (most areas effectively closed, May 2026) on page and parents",
+  "wa_jigsaw_right": "Frenchman Coulee Access Issue (most areas effectively closed, May 2026) on page and parents",
+  "wa_bow_boulder_the": "Under Exit 38 (Olallie State Park); page also describes a boulder with 5 routes vs 8 listed incl. traverses",
+  "wa_morning_wall": "Place unsure: nearest incorporated town (Deer Park) is 22.9 km away, over the 20 km limit; page text says 3 routes vs 8 listed"
+ },
+ "_conflicts": {}
+}
