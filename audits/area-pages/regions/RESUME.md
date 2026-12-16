@@ -37,6 +37,12 @@ strip are formation-only, so a region needs only `blurb`.
 - Inputs: `node tools/build-regions.cjs 20 49 t20.json` (same 2026-12-09 snapshot) = 2,573 regions, split 6 per batch = r459-r887
   (job tmp `inr/`). Prompts per triple: job tmp `prompts/pNNN.txt` (prompt-v3 with the numbers swapped).
 - Research: Sonnet agents, 3 batches each, 8 at a time. Same review, lint, precheck, apply, verify steps as tier 50-99.
+- RESEARCH COMPLETE 2026-12-16: all 429 batches r459-r887 reviewed, 1031 written, 1542 skipped (= 2573). Fix scripts
+  `tools/fix-tier20-w*.cjs` record each cut. Lower tiers skip far more: most of these regions are small boulder or crag
+  sub-areas with only their own Mountain Project page. co_grenadiers_the (r868) skipped because SummitPost would not load
+  for the copy check.
+- Apply: started 2026-12-16 (DONE=job tmp t20.done, LOG=job tmp t20-apply1.log). Restart from the worktree root with the same
+  DONE file and `apply-regions.sh $(seq 459 887)`; then grep the log for refusals and `node tools/verify-regions.mjs 459 887` through dbslot.
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
