@@ -261,11 +261,11 @@ npm run audit:optimal-season # does the HEADER season, the OPTIMAL WINDOW and it
 npm run audit:prose-length   # does a route's DESCRIPTION state a length or pitch count its own STATS contradict? (--selftest needs no DB)
 npm run audit:partner-grade  # does PARTNER REQUIREMENTS ask for a lead grade the route's own GRADE contradicts? (--selftest needs no DB)
 npm run audit:multi-approach # a climb reached MORE THAN ONE WAY that the page cannot switch between yet
-npm run enrich:next-batch  # next unpitched routes still needing a climbing_route
+npm run enrich:next-batch  # next unpitched routes still needing a route breakdown (sections)
 npm run check:enrichment-traceable # does a climbing_route batch invent anything?
 npm run audit:terrain      # does a route's safety advice match the terrain it crosses?
 npm run audit:hazard-redundancy # how much repetition the KNOWN HAZARDS merge removes (NOT a backlog)
-npm run enrich:apply       # write approach_variants / climbing_route / bivy (--dry first)
+npm run enrich:apply       # write approach_variants / breakdown sections / bivy (--dry first)
 npm run check:research-locks # can a research batch overwrite a field the evidence ledger has locked? (in build)
 npm run audit:coverage     # how much of each STATE × DISCIPLINE is filled / sourced / LOCKED (approach, descent, protection, pitches, coordinates…), and which destinations to research next, most-used first (writes audits/coverage/<date>.json; --compare an older one; --selftest needs no DB)
 

@@ -126,9 +126,7 @@ const STRUCTURED = new Set(["waypoints", "pitches", "itinerary", "road", "access
   // Keyed jsonb objects rendered by their own panel. Each reuses the generic OBJ_KEYS editor,
   // so they serialise to an object exactly as road/access do.
   "crowds", "partnerRequirements", "seasonalGuidance", "emergency", "approachLogistics",
-  // `sections` builds the {n,label,class,notes} array ClimbingRouteTable reads, exactly as
-  // `pitches` builds pitchDetail's — structuredVal emits the shape, so no CONV applies.
-  "sections", "variants", "difficulty", "climate", "seasonalHazards",
+  "variants", "difficulty", "climate", "seasonalHazards",
   // `rappels` builds rappel_detail's [{n,lengthM,anchor,station?,hazards?,notes}] the way `pitches` builds pitch_detail.
   "rappels"]);
 

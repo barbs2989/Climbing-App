@@ -26,14 +26,15 @@ const STRONG = [/\bbelay(?:s|ed|ing)?\b/i, /\bpitch(?:es)?\b/i, /\brappel|\brap\
 const WEAK = [/\bclass\s*[45]\b/i, /\bexposed\b/i, /\bscrambl/i, /\bdownclimb/i, /\bgendarme/i, /\bknife-?edge\b/i, /\bto the (?:true )?summit\b/i];
 const UNPITCHED = new Set(["mountaineering", "scrambling", "hiking", "scramble", "hike", "glacier", "snow"]);
 
-const rows = await selectAll("routes", "id,name,discipline,pitches,approach,climbing_route", "", { pageSize: 1000 })
+const rows = await selectAll("routes", "id,name,discipline,pitches,approach,pitch_detail", "", { pageSize: 1000 })
   .catch(e => { console.error("read failed:", e.message); process.exit(1); });
 if (!rows.length) { console.error("FAIL — read 0 routes; refusing to emit an empty worklist as if it were done."); process.exit(1); }
 
 const out = [];
 for (const r of rows) {
   if (!String(r.id).startsWith(STATE + "_")) continue;
-  if (Array.isArray(r.climbing_route) && r.climbing_route.length) continue;
+  // Sections are rows of the route breakdown now (pitch_detail, kind:"section"), so a route with any breakdown is done.
+  if (Array.isArray(r.pitch_detail) && r.pitch_detail.length) continue;
   if (!(UNPITCHED.has(String(r.discipline || "")) || !r.pitches)) continue;
   const a = String(r.approach || ""); if (a.length < 120) continue;
   const ss = a.split(/(?<=[.!?])\s+(?=[A-Z(])/).filter(Boolean);

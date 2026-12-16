@@ -1,0 +1,543 @@
+[
+ {
+  "id": "wa_mount_washington_olympic_standard",
+  "name": "Standard Scramble (above Lake Cushman)",
+  "discipline": "scrambling",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 6260,
+  "approach": "From the T-intersection at the end of North Lake Cushman Road, continue right onto FS Road 24 for about 1.5 miles, then turn left onto FS Road 2419 and drive up the Big Creek drainage for roughly 6.6 miles to its end at a small trailhead/parking area at about 3,026 ft. From here the 'trail' quickly becomes a boot path and then largely off-trail scrambling — there is no numbered maintained trail for most of the route. The path climbs directly and steeply through forest for the first stretch, hand-over-hand on roots and rock in places, gaining several hundred feet before breaking out of the trees into a couple of open meadow benches (the most reliable early-season water, via lingering snowmelt […]",
+  "descent_text": "Descend the same ridge and gully line used on ascent — this is a walk-down/downclimb route with no fixed or standard rappels. From the summit, reverse the short class 3–4 step to the wind-shelter ridge, downclimb the scree field, and carefully re-trace the exposed 'Dog Walk Ledge' ridge-crest section facing in and moving one at a time through the narrowest, one-boot-width spots — this is the secti […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Scree and talus gully",
+    "notes": "Above the meadows the route enters scree and talus slopes and stays primarily on the climber's-left side of a large, loose rocky gully; this section is tight in spots with a lot of unconsolidated rock, so groups should stay spread out (not stacked directly above/below each other) to avoid raining rocks on people below. In spring and early summer this gully can hold avalanche-prone snow and may require an ice axe."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "class 3, with a couple of class 3+/4 moves",
+    "label": "South ridgeline / 'Dog Walk Ledge'",
+    "notes": "The path winds above the gully until it gains Mount Washington's southern ridgeline, then follows a faint, exposed climbers'/goat trail along the ridge crest — in multiple spots the tread narrows to barely one boot-width with real exposure on both sides. Not a place for hesitant scramblers."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Scree field and goat trail to the wind shelter",
+    "notes": "The ridge trail leads to a scree field below the false summit, greasy and slick if wet, and a 'goat trail' up its climbers'-right edge to a stone wind shelter on the ridge."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "class 3–4",
+    "label": "Final summit scramble",
+    "notes": "From the wind shelter a final short scramble gains the true 6,255 ft summit."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": null,
+    "notes": "Forest climber's trail from the FR 2419 trailhead (3,026 ft), gaining through timber to an open basin.",
+    "pitch": "Approach trail"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2-3",
+    "notes": "Boulder and scree slopes on the climber's-left side of the gully, up to the south ridge.",
+    "pitch": "Scree/talus gully"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 4",
+    "notes": "Exposed ledge on the ridge crest above the south saddle, where the tread narrows to a boot-width with drops on both sides; the route's crux.",
+    "pitch": "The Catwalk"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3-4",
+    "notes": "Exposed ridge walk/scramble to the true summit.",
+    "pitch": "Summit ridge"
+   }
+  ]
+ },
+ {
+  "id": "wa_navaho_peak_south_slopes",
+  "name": "South Slopes",
+  "discipline": "mountaineering",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 7223,
+  "approach": "Start at the Stafford Creek Trailhead (Trail #1359), Cle Elum Ranger District, Okanogan-Wenatchee National Forest, at the end of Stafford Creek Road (FR 9703), which leaves North Fork Teanaway River Road (FR 9737) past 29 Pines Campground — a small, often-overflowing lot for roughly 20 cars (Northwest Forest Pass required). From the trailhead, Stafford Creek Trail #1359 climbs at a gentle-to-moderate grade through dry ponderosa/lodgepole forest, staying close to Stafford Creek for the first mile (a short rerouted, steeper switchback section around 0.5 mile bypasses old avalanche-damaged tread). The trail continues gaining gradually along the creek — figure roughly 3,000 ft of gain spread ove […]",
+  "descent_text": "Descend by reversing the ascent line: drop off the summit back down the broad south/southeast ridge to Navaho Pass (easy Class 2 scrambling, no rope or rappelling needed), then rejoin Stafford Creek Trail #1359 and retrace it past the Moon Landing section, the meadow camp/water source, the Standup Creek Trail (#1369) junction at ~3.5–3.8 miles, and back down along Stafford Creek to the trailhead.  […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "Class 2",
+    "label": "South ridge to the summit",
+    "notes": "From Navaho Pass (~6,000 ft), leave the maintained trail and traverse/climb east along the broad south ridge of Navaho Peak: an easy, mostly open scramble on rock and heather with no technical exposure, gaining the final 1,100–1,200 ft to the 7,223 ft summit over about 0.8–1 mile."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 (trail)",
+    "notes": "Stafford Creek Trail #1359 from the trailhead to Navaho Pass (~5.5 mi one-way, ~3,000 ft gain) -- maintained trail, not technical.",
+    "pitch": "Trail to Navaho Pass",
+    "lengthM": null
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "Leave the pass and follow a boot path east/northeast up loose scree/talus, gaining the final ~1,000-1,200 ft over roughly one mile to the summit block; can involve snow and route-finding into July.",
+    "pitch": "Summit scramble",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_northeast_buttress_4",
+  "name": "Northeast Buttress",
+  "discipline": "alpine",
+  "grade": "5.8+",
+  "pitches": 14,
+  "high_point_ft": 8705,
+  "approach": "Approach as for the Colchuck Glacier route: Stuart Lake Trailhead (end of FS 7601/Eightmile Road, ~3,400 ft) via Stuart Lake Trail #1599 (2.5 mi/1,100 ft to the fork) and then the Colchuck Lake Trail (1.6 mi/1,100 ft of switchbacks) to Colchuck Lake (5,570 ft, ~4 mi/2,200 ft in) — the last reliable water. From the lake's east-shore boot path, continue to the inlet at the south end, then climb talus/snow up the basin to the toe of the Colchuck Glacier (~6,600–6,800 ft). Rather than continuing to the col, angle up and across the glacier's true-right margin toward Colchuck Peak's northeast side to reach the base of the buttress itself; parties describe crossing the moat via a snow bridge or sno […]",
+  "descent_text": "This is a walk-off, not a rappel descent: from the summit plateau, downclimb/traverse to Colchuck–Dragontail Col (Colchuck Col/Banshee Pass) and descend the Colchuck Glacier's east/true-right lobe — the same standard line used to descend the Colchuck Glacier route — back into the basin above Colchuck Lake, then follow the boot path and trail out. Staying on the glacier's margin (rather than its ce […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Moat and the toe of the buttress",
+    "notes": "Cross the Colchuck Glacier on its true-right margin in crampons to reach the lowest point of the buttress. The moat where snow meets rock is the variable here — it can be a step across a snow bridge or block in a good year and the technical crux of the day in a lean one, and parties do rope for it. There is no water above the lake, and the rock start is where the day's timing is decided."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "5.8",
+    "label": "Lower buttress pitches",
+    "notes": "The lower section, most commonly climbed by the left-hand start, takes wide broken cracks on solid rock to gain the crest below a large headwall. Above that, downclimb about 15 ft off the crest, then angle rightward and upward over ramps to a vertical seam and return leftward to a ledge at around 5.7. The pitch into the main dihedral includes a shallow chimney at 5.7 to 5.8 and is the dirtiest part of the route — moss, loose gravel and old fixed pins marking the way. Two established starts exist and mixing them up is the usual route-finding error."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "5.5",
+    "label": "Rising ledge traverse",
+    "notes": "A long rising traverse on ledge systems at roughly 5.0 to 5.5 links several pitches. Rock quality improves through this section and most parties simul-climb or move together in approach shoes to save time; on a 14-pitch route this is where the schedule is made up. Loose debris on the ledges is the hazard for anyone below."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "5.8-5.9",
+    "label": "Crux corner to the ridge crest",
+    "notes": "The route's technical crux climbs the wall above the ledges, meandering left before traversing back right into a left-facing corner that is run to the ridge crest, generally reported at 5.8 to 5.9. Rock here is solid and the movement varied, but the crux involves steep, smooth climbing before a cam can be placed blind in a horizontal crack. A rack to 3 inches with doubles from about .5 to 2 is what parties report using."
+   },
+   {
+    "cr": 5,
+    "n": 5,
+    "class": "5.6",
+    "label": "Upper crest, headwall and summit",
+    "notes": "Follow the buttress crest, then traverse right onto ledges to reach the base of the headwall at around 5.6. The final pitch traverses right roughly 80 ft under large blocks into a north-facing dihedral, finishing on blocky terrain to the summit plateau; the last move has been reported as a mantel past a loose block. Budget for nine hours or so on rock at Grade IV. Descent is the Colchuck Glacier, taking the skier's-right fork back toward the lake. Benighted parties are common — the length, not the grade, is what catches people."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.8",
+    "notes": "From the lowest point of the buttress (Kearney start), get onto the rock and make for the broken, wide cracks.",
+    "pitch": 1,
+    "anchor": "Gear",
+    "lengthM": 35
+   },
+   {
+    "pd": 2,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.7",
+    "notes": "A shorter pitch reaching the buttress crest below a large headwall.",
+    "pitch": 2,
+    "anchor": "Gear",
+    "lengthM": 30
+   },
+   {
+    "pd": 3,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.7",
+    "notes": "Downclimb the crest about 15 feet, then ascend rightward on ramps to a vertical seam before returning left to a ledge.",
+    "pitch": 3,
+    "anchor": "Gear",
+    "lengthM": 30
+   },
+   {
+    "pd": 4,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.7-5.8",
+    "notes": "Work into the main dihedral, where a run of harder moves awaits, among them a shallow and rather dirty chimney; the Kearney and Beckey start variations converge above here.",
+    "pitch": 4,
+    "anchor": "Gear",
+    "lengthM": 30
+   },
+   {
+    "pd": 5,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.0-5.5",
+    "notes": "A rising traverse on ledges begins the long combined section of the route.",
+    "pitch": 5,
+    "anchor": "Gear",
+    "lengthM": 40
+   },
+   {
+    "pd": 6,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.5",
+    "notes": "A rising traverse across broken ledges and short steps on the buttress crest; this section is commonly simul-climbed to keep pace on the long route.",
+    "pitch": 6,
+    "anchor": "Gear",
+    "lengthM": 40
+   },
+   {
+    "pd": 7,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.5",
+    "notes": "More of the ledge traverse toward the upper wall.",
+    "pitch": 7,
+    "anchor": "Gear",
+    "lengthM": 40
+   },
+   {
+    "pd": 8,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.0-5.5",
+    "notes": "Final section of the rising ledge traverse before the wall steepens again.",
+    "pitch": 8,
+    "anchor": "Gear",
+    "lengthM": 40
+   },
+   {
+    "pd": 9,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.8",
+    "notes": "Ascend the wall via a left-facing corner toward the ridge crest.",
+    "pitch": 9,
+    "anchor": "Gear",
+    "lengthM": 35
+   },
+   {
+    "pd": 10,
+    "crux": true,
+    "bolts": 0,
+    "grade": "5.8-5.9",
+    "notes": "Continue up the left-facing corner system, the route's technical crux section, gaining the ridge crest.",
+    "pitch": 10,
+    "anchor": "Gear",
+    "lengthM": 35
+   },
+   {
+    "pd": 11,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.6",
+    "notes": "Buttress crest climbing with a rightward traverse onto ledges.",
+    "pitch": 11,
+    "anchor": "Gear",
+    "lengthM": 35
+   },
+   {
+    "pd": 12,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.6",
+    "notes": "More crest climbing over solid granite blocks with occasional loose flakes on the upper buttress; test holds before committing weight.",
+    "pitch": 12,
+    "anchor": "Gear",
+    "lengthM": 35
+   },
+   {
+    "pd": 13,
+    "crux": false,
+    "bolts": 0,
+    "grade": "low 5th",
+    "notes": "Traverse right on ledges underneath big blocks.",
+    "pitch": 13,
+    "anchor": "Gear",
+    "lengthM": 35
+   },
+   {
+    "pd": 14,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.6",
+    "notes": "Follow the dihedral, then blocky terrain to the summit plateau.",
+    "pitch": 14,
+    "anchor": "Walk-off (no belay)",
+    "lengthM": 35
+   }
+  ]
+ },
+ {
+  "id": "wa_northwest_ridge",
+  "name": "Northwest Ridge",
+  "discipline": "alpine",
+  "grade": "5.4",
+  "pitches": 3,
+  "high_point_ft": 8440,
+  "approach": "Reach the base via the shared Eldorado Peak approach: from the large trailhead parking area on Cascade River Road (~2,100 ft, about 20 miles from Marblemount), backtrack a short distance downstream to find a log or ford crossing of the Cascade River, then pick up the climbers' path heading east/upstream on the far bank. The unmaintained boot path climbs through forest and then talus (roughly 1,500 ft of gain) before breaking into open slopes; stay right of the large windfall area and avoid crossing Eldorado Creek. Cairns and flagging lead up and right into a broad basin around 5,500-5,800 ft (Roush Creek/Eldorado Basin), where scattered camps exist near 6,100 ft; most parties push on to an I […]",
+  "descent_text": "Descend by downclimbing or rappelling the same Northwest Ridge line used on ascent. A single rappel down the final snow/rock step back to the glacier is typical, though parties sometimes downclimb this section instead if conditions allow; a 30m rope suffices for the short rock pitches, but bring a 60m single if you intend to rappel the snow pitch in one go rather than making two shorter raps. Anch […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "short low-5th-class",
+    "label": "Moat crossing and pitch to the ridge crest",
+    "notes": "At the top of the McAllister Glacier's steep upper apron (~30°), below a line of gendarmes on Dorado Needle's northwest ridge crest, watch for a moat where the glacier meets the rock - find a safe crossing point, which can deteriorate significantly by late summer - then climb a short low-5th-class pitch to gain the ridge."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": true,
+    "bolts": 0,
+    "grade": "5.4",
+    "notes": "Cross the moat where the McAllister Glacier meets the rock — footing can be tricky and the gap widens through the season — then pull a short low-5th-class step to gain the ridge crest.",
+    "pitch": 1,
+    "anchor": "Sling (horn)",
+    "lengthM": 25
+   },
+   {
+    "pd": 2,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.3",
+    "notes": "Follow the clean, solid granite ridge crest with sustained exposure on both sides; the NW Ridge carries a lot of old fixed slings on rock horns left by prior parties.",
+    "pitch": 2,
+    "anchor": "Sling (horn)",
+    "lengthM": 35
+   },
+   {
+    "pd": 3,
+    "crux": false,
+    "bolts": 0,
+    "grade": "5.4",
+    "notes": "A final short, low-5th-class step gains the narrow, exposed summit block; watch for loose flakes and cracks that can catch the rope on the rappel/downclimb back down this same line.",
+    "pitch": 3,
+    "anchor": "Walk-off (no belay)",
+    "lengthM": 25
+   }
+  ]
+ },
+ {
+  "id": "wa_northwest_ridge_2",
+  "name": "Northwest Ridge",
+  "discipline": "alpine",
+  "grade": "5.5",
+  "pitches": 10,
+  "high_point_ft": 8894,
+  "approach": "There is no standalone approach described for this ridge. What is confirmed is that the ridge connecting Boston Peak toward Forbidden Peak passes over Sharkfin Tower (8,120+ ft), and the only known ascent reached it via a multi-day connecting traverse begun on Forbidden Peak rather than as a direct approach to Boston. For a party attempting it directly, the most logical line mirrors the standard access used for the Forbidden/Torment/Sharkfin ridge system: from the Cascade River Road pullout just past mile marker 22 (across from Johannesburg Mountain), follow the old mining road about 0.75 mile to the historic mine site, then the steep, eroded Boston Basin climbers' path — with four stream cr […]",
+  "descent_text": "No descent-only beta exists for this ridge — the first-ascent party continued their traverse onward (over to Sahale Peak and down Sahale Arm) rather than retreating back down it, so going down this way is undescribed. A party that climbed the ridge and topped out on Boston's summit would most sensibly descend via the Southeast Face route's established rappel line (3 rappels down the southeast/east […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Hanging snow slope to the ridge base",
+    "notes": "The only documented ascent gained this ridge after climbing Sharkfin Tower, descending from it, and crossing a steep, hanging snow slope that leads straight to the foot of the ridge. There is no established independent approach to the foot of the crest, so the snow condition on that traverse is the gatekeeper and it is committing terrain to cross in poor conditions."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "5.5",
+    "label": "A cheval section",
+    "notes": "The distinctive feature of the ridge is two pitches climbed a cheval, straddling a crest of rock described as having the consistency of feta cheese. The ridge carries an X rating in its only published account, meaning protection is effectively absent and a fall would not be held. Nothing on this section should be trusted as an anchor."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Upper ridge to the summit",
+    "notes": "Roughly another 1,000 ft of climbing remains above the a cheval section to reach the 8,894 ft summit, all of it on previously unclimbed and consistently chossy rock. Retreat is the defining hazard: the ridge has no fixed stations, and the only party known to have climbed it went over the summit and on toward Sahale rather than reversing any of it. There is no route description for the crest beyond, and the line has not been repeated — treat it as unrepeated ground rather than an established route."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Loose, unprotected rock",
+    "notes": "The ridge is reached from the Sharkfin Tower end after some rappelling and traversing off the tower. From there the crest is loose rock that had never been climbed. The ridge as a whole is rated 5.5 X: protection is essentially absent and a fall would not be held. No individual pitches have been described for this section.",
+    "pitch": "Ridge traverse (multiple pitches)"
+   },
+   {
+    "pd": 2,
+    "grade": "À cheval, rotten rock",
+    "notes": "The most distinctive ground on the ridge: two pitches climbed straddling the crest, on rock that crumbles under hands and feet. Nothing here can be trusted to hold a fall or to serve as an anchor. Test every hold and keep your weight centred over the crest.",
+    "pitch": "À cheval section (2 pitches)"
+   },
+   {
+    "pd": 3,
+    "grade": "Loose rock, ~1,000 ft",
+    "notes": "About 1,000 ft of equally poor climbing leads from the end of the à cheval section to the 8,894 ft summit. The line has one known ascent, made as part of a traverse that carried on over the summit toward Sahale, so nothing is known about reversing it. Plan to descend another way.",
+    "pitch": "Upper ridge (~1,000 ft)"
+   }
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "name": "West Side (LeConte Glacier)",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8260,
+  "approach": "Drive Cascade River Road east from Marblemount roughly 23 miles (paved for about the first 10, then good gravel) to its end at the Cascade Pass Trailhead (3,660 ft; parking area and vault toilet, North Cascades NP wilderness permit required for overnight camps). In some seasons, including 2026, the road is gated to vehicles at Eldorado (mile 20), leaving the last 3 miles to the trailhead on foot or bike. From the trailhead, follow the Cascade Pass Trail, which switchbacks about 30 times up a forested rib, gaining roughly 1,400 ft in the first 2 miles before the grade eases into a long ascending traverse through meadows, talus, and lingering snowfields to Cascade Pass (5,400 ft) at about 3.7  […]",
+  "descent_text": "Reverse the line of ascent: the short rock scramble and the Class 2-3 snow couloir back down to the LeConte Glacier, then cross the glacier to the Le Conte-Sentinel col camp. In a high-snow year a couple of very short rappels off nuts or slings may be needed on the way down, so bring a few small pieces and cord. Watch the moat and bergschrund at the foot of the couloir, and rope up for the crevass […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "LeConte Glacier contour from Sentinel Pass",
+    "notes": "Old Guard Peak is climbed from Sentinel Pass: contour onto the LeConte Glacier. Committing, remote glacier terrain — carry a full topo map and glacier gear; there is no easy bail once past Cache Col."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Northwest snow couloir/snowfinger",
+    "notes": "Ascend a moderate, gradually-angled snow couloir/snowfinger on the peak's northwest side to gain the summit ridge; watch for a bergschrund/moat late season."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "low-Class-3",
+    "label": "Summit ridge",
+    "notes": "Finish on short scrambling on solid, high-friction gabbro to the true summit (8,240-8,260 ft)."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Glacier travel / low-angle snow",
+    "notes": "Roped crossing of the Le Conte Glacier from the Le Conte-Sentinel col, skirting crevasses and a bergschrund to reach the base of Old Guard's northwest snow ramp.",
+    "pitch": "Col to snow ramp"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2-3",
+    "notes": "Snow couloir/ramp gains a short, somewhat loose rock scramble (class 2-3) to the summit.",
+    "pitch": "Snow ramp to summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_old_snowy_mountain_r1",
+  "name": "Northwest Ridge / PCT approach",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 7880,
+  "approach": "From the Snowgrass Flats Trailhead (end of FR-2150, elev. ~4,600 ft), start on Trail 96 (Snowgrass Flat Trail). When the Snowgrass Flats lot is full, park at Berry Patch Trailhead, about half a mile west along FR 2150 near Chambers Lake, where Trail 96 begins; it joins this route about 0.6 mile in, at the junction where the short hikers' path from the Snowgrass Flats lot comes in. The first stretch climbs gently through forest, crossing Goat Creek on a footbridge at about 1.9 miles. Around 2.4-2.6 miles in you'll hear and then reach the springs that form the head of Snowgrass Creek just off the trail to the right - the last reliable, easy water source before treeline. About 0.8 mile past tha […]",
+  "descent_text": "This is a walk-off, not a technical descent - there is no rappelling on the standard northwest ridge/PCT route. Reverse the ascent line: downclimb the Class 2-3 scramble off the summit block (the loose scree and blocky talus here is the descent crux - go slow, test holds, and stay alert for rock knocked loose by parties above or below you), then pick up the climbers' path back down to the PCT. Fro […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Climbers' path to the northwest-ridge saddle",
+    "notes": "Watch for an unmarked climbers' path branching right (east) off the PCT toward a rocky saddle on Old Snowy's northwest ridge; take it and switchback steeply uphill for about a half mile. Many parties stash poles here for the final scramble."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "Class 2-3",
+    "label": "Final few hundred feet to the 7,880 ft summit",
+    "notes": "The last few hundred feet are Class 2-3 hand-and-foot scrambling on loose rock, moderately exposed but not technical. Loose talus and rockfall kicked down by parties above are the main hazard on this final pitch, so avoid stacking directly below other climbers."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail",
+    "notes": "~5.4 mi, gentle forest and meadow hiking to the Pacific Crest Trail.",
+    "pitch": "Trailhead to PCT junction"
+   },
+   {
+    "pd": 2,
+    "grade": "Trail",
+    "notes": "Follow PCT north across Old Snowy's west flank, gaining benches with Adams/Goat Rocks views.",
+    "pitch": "PCT to high point (~7,650 ft)"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2–3 scramble",
+    "notes": "Unsigned spur path off PCT high point; loose rock, mild exposure in the final ~50 ft to the true summit.",
+    "pitch": "Boot path to summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_olympus_traverse",
+  "name": "Mount Olympus Traverse (West–Middle–East Peaks)",
+  "discipline": "alpine",
+  "grade": "5.4",
+  "pitches": null,
+  "high_point_ft": 7980,
+  "approach": "Same Hoh River Trail (17.4 mi) and Blue Glacier approach to Glacier Meadows as the standard route (5-Mile Island, Olympus Guard Station/High Hoh Bridge, Lewis Meadow ~11 mi as the common overnight, Elk Lake, Glacier Meadows at 4,300 ft), then the ~1-mi lateral-moraine crossing onto the glacier. From Snow Dome (~6,600–6,800 ft), the traverse follows the standard Crystal Pass line — over Crystal Pass, south of (below) Five Fingers Ridge, over the false summit — to the West Peak (7,980 ft), then continues east across intervening terrain to the Middle Peak (7,929 ft) and finally the East Peak (7,762 ft). This is a multi-day, largely off-trail glacier and ridge outing; expect sustained glacier tr […]",
+  "descent_text": "Descending the West Peak summit block uses the same rappel as the standard route — a boulder/sling/rap-ring anchor giving a rappel of roughly 80 to 100 ft, comfortably inside a 60 m rope doubled. Continuing the traverse toward the Middle Peak, conditions matter a lot: the snow moat on the Middle Peak's east side is reported to run very deep in some seasons, and if it's not passable, parties have h […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Snow Dome to West Peak via Crystal Pass",
+    "notes": "From Snow Dome (~6,600–6,800 ft) the traverse follows the standard Crystal Pass line — over Crystal Pass, south of (below) Five Fingers Ridge, over the false summit — to the West Peak (7,980 ft). Sustained glacier travel with crevasse and icefall exposure."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "East to Middle Peak",
+    "notes": "Continues east across intervening terrain to the Middle Peak (7,929 ft); largely off-trail glacier and ridge outing with crevasse and icefall exposure the entire way."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "East Peak",
+    "notes": "Finally the East Peak (7,762 ft). Carry a full rescue kit for the whole traverse, not just the West Peak summit pitch."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 5.3-5.4",
+    "notes": "Same as standard route. Time: 4-6 hours to summit from Glacier Meadows.",
+    "pitch": "West Peak summit block (standard route)"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 3-4 scramble",
+    "notes": "Descend to saddle between peaks, then ascend Middle Peak. Loose rock and exposure. Time: 1.5-2 hours.",
+    "pitch": "West to Middle Peak traverse and descent"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3-4 scramble, exposure on ridge",
+    "notes": "Traverse the narrow ridge from Middle to East Peak. Significant exposure on both sides. Time: 1.5-2 hours.",
+    "pitch": "Middle Peak summit and traverse to East Peak"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3-4 scramble",
+    "notes": "Descend from the East Peak toward Glacier Pass, watching for icefall. Time: 2-3 hours.",
+    "pitch": "East Peak descent toward Glacier Pass"
+   },
+   {
+    "pd": 5,
+    "grade": "Glacier descent",
+    "notes": "From Glacier Pass descend the glacier to Glacier Meadows, keeping clear of the icefall. Time: 3-4 hours to Glacier Meadows.",
+    "pitch": "Glacier Pass to Glacier Meadows"
+   }
+  ]
+ }
+]

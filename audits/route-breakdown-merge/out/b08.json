@@ -1,0 +1,428 @@
+[
+ {
+  "id": "wa_kendall_peak_standard",
+  "merged": [
+   {
+    "pitch": "PCT approach",
+    "grade": "Class 1 (trail)",
+    "notes": "~4.6-5 mi one-way on maintained PCT tread from the trailhead (3,000 ft) to the boot-path junction near 5,200 ft; watch for the large trailside stump landmark.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Boot path to the north summit",
+    "grade": "Class 2",
+    "notes": "Leave the PCT about 15 ft past the large, distinctive stump that partially blocks the left side of the trail at about 5,200 ft, on a faint boot path that forks right (east) and climbs straight uphill through open slopes and talus. Follow it for the final ~400-500 vertical feet to Kendall Peak's northernmost (highest) summit: steep, loose dirt and scree with occasional hands-on Class 2 moves. Snow can linger in the boot-path gully well into early summer. No water past the Commonwealth Creek crossings.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "East ridge crest (alternative)",
+    "grade": "Class 3-4",
+    "notes": "Parties who overshoot the stump and continue on the PCT to where it crosses the ridge on the east side can scramble the ridge crest south to the true summit. Abundant loose rock, and notably more exposed and dangerous than the boot path. This is explicitly not the standard route.",
+    "from": {
+     "pd": [],
+     "cr": [
+      2
+     ]
+    }
+   }
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_klawatti_peak_southeast_face",
+  "merged": [
+   {
+    "pitch": 1,
+    "grade": "5.2 (Class 4-5)",
+    "notes": "From the base above Klawatti Col, lead a short low-5th-class rock step (Class 4-5) to clear the bergschrund/moat where the glacier has pulled away from the face; it is the technical crux of the route. The base is guarded by a bergschrund and, later in the season, a moat where the snow has pulled back from the rock. Depending on how much snow remains, you get either a short lead of 4th to easy 5th class rock or several 4th-class moves in the steep gully above the moat. Rock is compact but can be loose in spots, so test holds and build the belay off slung horns or small gear rather than bolts (none present). Snow bridges here are thin and receding by midsummer, and rappel slings have been found on the east side of the constriction. Late in the season the face below loses its snow and turns slabby, which is when the moat becomes the deciding problem.",
+    "bolts": 0,
+    "anchor": "Horn/gear (sling)",
+    "lengthM": 30,
+    "crux": true,
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": 2,
+    "grade": "Snow 40-55°",
+    "notes": "Above the rock step, climb a rope-length of 40-55° snow (steepening over a pseudo-cornice bulge on the upper southwest side), belayed off pickets or a deadman in firm snow; bergschrund bridges higher on the face can be tricky and should be probed. Several hundred feet of snow lead to the top of the face. It is a south-facing slope, so it is icy in the pre-dawn shade and softens fast once the sun is on it: parties leave the col around 4 a.m. specifically to be off it before the heat, and more than one has wished for a second tool on the ice. The angle is steep enough that a slip would not be arrested, and the schrund is directly below. Finish with a short unroped snow walk to the exposed, corniced summit. Descending is the harder direction; expect to downclimb the steps you kicked and to make at least one rappel over the schrund.",
+    "bolts": 0,
+    "anchor": "Snow picket/deadman",
+    "lengthM": 60,
+    "crux": false,
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Summit ridge",
+    "grade": "Easy scrambling",
+    "notes": "From the top of the face gain the southwest ridge, from which the summit is essentially a walk with easy scrambling. The rock on top is crumbly and the summit is elongated, so the true high point is genuinely hard to pick out: one party found no register and could not confirm which bump was highest. Cairns mark a line back down the ridge toward the col, which some parties use instead of reversing the gully; old rappel anchors there have been found needing backup webbing.",
+    "from": {
+     "pd": [],
+     "cr": [
+      3
+     ]
+    }
+   }
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_kololo_peaks_standard",
+  "merged": [
+   {
+    "pitch": "Approach trail",
+    "grade": "Trail",
+    "notes": "North Fork Sauk Trail #649 and the PCT for roughly 9 miles to White Pass, where maintained trail ends.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Cross-country ridge/talus",
+    "grade": "Class 2",
+    "notes": "Off-trail travel below the White Mountain ridge into Foam Basin and over Foam Pass to camp in the White Chuck basin.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Glacier crossing",
+    "grade": "PD (glacier)",
+    "notes": "Roped travel from camp across the White Chuck Glacier and over Glacier Gap onto the White River Glacier, negotiating crevasses and, late season, a shallow icefall. Rope, crampons and axe are standard gear here; crevasses are typically open and visible to weave around by late summer but can be harder to read under early-season snow bridges.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "White River Glacier and summit headwall",
+    "grade": "Glacier, snow headwall",
+    "notes": "From Glacier Gap, drop a short way onto the White River Glacier and cross it toward the peak's south side. Near the middle, where the grade steepens, expect a band of open blue ice about 200 yards long; above it, climb the snow-covered headwall to the summit ridge.",
+    "from": {
+     "pd": [],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Summit scramble",
+    "grade": "Class 2-3",
+    "notes": "From the top of the snow, an easy talus-and-ledge scramble (Class 2+) leads to the summit ridge and its twin tops, a short scramble apart. The eastern one is the true high point by 10-15 ft, so tag both.",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      3
+     ]
+    }
+   }
+  ],
+  "research": [],
+  "unsure": "One list ends the cross-country leg with Foam Pass before camp, the other starts from camp and climbs to Foam Pass; research found nothing on it, so the breakdown order (Foam Pass crossed before camp) is kept."
+ },
+ {
+  "id": "wa_la_bohn_peak_southwest_slopes",
+  "merged": [
+   {
+    "pitch": "1",
+    "grade": "Class 2-3",
+    "notes": "Talus/scree gully ('Waterfall Route') from the upper Necklace Valley basin near Opal Lake up to the shelf/ridge below La Bohn Gap; loose rock, short 3rd-class steps, occasional snow patches. La Bohn Gap is the broad 5,900-ft saddle above. Route-finding trap at the gap: USGS maps mislabel it roughly 2/3 mile southeast of its true position, so verify you are at the correct broad saddle before committing to slopes east of it, which end in a precipitous drop toward Lake Rowena. Water is scarce above La Bohn Lakes.",
+    "lengthM": null,
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "2",
+    "grade": "Class 2",
+    "notes": "From La Bohn Gap, head west up boulders and heather onto the east ridge and follow it, past a false summit and a short knife-edge, to the 6,585 ft summit: a boulder and talus ridge walk of roughly 1/8 mile of exposed scrambling. The north side of the summit block is a cliff.",
+    "lengthM": null,
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": [
+      1
+     ]
+    }
+   }
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_lake_mountain_pasayten_scramble",
+  "merged": [
+   {
+    "pitch": "1",
+    "grade": "Class 2-3",
+    "notes": "Off-trail scramble from the Lake of the Woods basin to the summit via the east ridge (larches, boulder fields, scree, occasional exposed Class 2-3 granite moves) - approximately 1,600 ft of gain from camp. A subsidiary rock knob (Pk. 8165) blocks a direct line up the south side, so the route bends onto the east ridge, a sustained but pleasant scramble on exposed, blocky granite. From the Lake of the Woods camp this final push runs about 2-4 miles round trip and takes under 2 hours each way for a fit party; an easier Class 2 line exists via the west slope/southwest ramp.",
+    "lengthM": null,
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Northwest ridge variation",
+    "grade": "",
+    "notes": "An older, less-used line to the summit follows the northwest ridge from Pistol Pass before cutting southeast, as an alternative to the west-slope/east-ridge line from the Lake of the Woods camp.",
+    "from": {
+     "pd": [],
+     "cr": [
+      2
+     ]
+    }
+   }
+  ],
+  "research": [
+   {
+    "question": "Gain from the Lake of the Woods camp to the summit of Lake Mountain: about 1,600 ft or 1,300-1,400 ft?",
+    "answer": "A 2025 trip report puts the summit day at about 1,600 ft of gain from camp, a little over a mile each way, which supports the breakdown figure. The other published figures are whole-trip totals.",
+    "sources": [
+     "https://adminonly.wta.org/go-hiking/trip-reports/trip_report-2025-10-09.143019513121",
+     "https://adminonly.wta.org/go-hiking/trip-reports/trip_report-2025-08-10.215319498004",
+     "https://mountaineers.org/activities/routes-places/monument-peak-lake-mountain"
+    ]
+   }
+  ],
+  "unsure": null
+ },
+ {
+  "id": "wa_lemah_mountain_east_route",
+  "merged": [
+   {
+    "pitch": "Glacier ascent and ice/snow climbing",
+    "grade": "Grade I, 35-45 degree snow",
+    "notes": "From glacier terminus (~5,000 ft) to exit around 6,200 ft. Snow and ice intermixed with glacial remnants. Rope team recommended for crevasse protection, though crevasses are minimal. Crampons essential. Allow 2-3 hours.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Moat crossing and cliff step",
+    "grade": "Class 2-3",
+    "notes": "Cross the moat (water and crevasse hazard), then climb a short cliff step, exiting left (south) from about 6,200 ft, onto the glacial remnants and snowfields on the peak's southeast side. This can be difficult if the moat is wide; an alternative route exists via a rock rib to the east.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Cliff bands to the Lemah Two / Main Peak col",
+    "grade": "Class 2-3",
+    "notes": "From the snowfields, traverse to just southwest of the main summit, then southwest across a series of cliff bands toward the col between Lemah Two and the main (east) peak. Pleasant scrambling with good rock and natural protection available in places, though parts are loose and exposed. This is the technical crux for both route-finding and loose rock: locating the correct gully and cliff-band line up to the col is hard, especially in fog, low visibility, or lingering snow. Exposed but manageable. About 1 hour.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Col to summit block",
+    "grade": "Class 3-4",
+    "notes": "From the col between Lemah Two and main peak, a short exposed step of class 3-4 climbing guards the final summit block. Climb north toward summit, then traverse west across exposed ridge. Rock is mostly stable with good holds. Navigate around or over a small summit block (Class 2-3). Final 30 feet below true summit traverses west and climbs northwest ridge (Class 2).",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      3
+     ]
+    }
+   }
+  ],
+  "research": [
+   {
+    "question": "What grade is the summit block and the step below it on Lemah Mountain from the Lemah Two col?",
+    "answer": "Sources give Class 2-3 for the summit block on the northwest approach and Class 3-4 for the steeper ridge and chute sections, so both values are kept, with the higher on the row grade.",
+    "sources": [
+     "https://www.mountaineers.org/activities/routes-places/lemah-mountain-southeast-approach",
+     "https://summitpost.org/lemah-glacier-via-lemah-creek/911905"
+    ]
+   }
+  ],
+  "unsure": "The lists differ on rock quality on the cliff bands (good rock versus loose) and on the summit block grade (Class 2-3 versus 3-4); the row says good rock with loose parts and keeps the higher grade on the step."
+ },
+ {
+  "id": "wa_lena_lake_to_mt_stone_traverse",
+  "merged": [
+   {
+    "pitch": "Lena Lake TH to Upper Lena Lake",
+    "grade": "Class 1-2 trail",
+    "notes": "Graded trail to Lena Lake, then a steep, primitive tread up the West Fork Lena Creek to Upper Lena Lake (about 6.5 mi and 4,000 ft from the trailhead). Upper Lena is the last maintained-trail camp and the last dependable water before the traverse leaves the trail.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Upper Lena Lake to Scout Pass",
+    "grade": "Class 2 way trail",
+    "notes": "Take the primitive Scout Lake way trail past Lena Tarn on a southwesterly traverse over meadows and huckleberry-heather slopes to Scout Pass (~5,200 ft). The tread is overgrown but mostly easy to follow; slow going in berry season.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Scout Basin to Ullin's Pass",
+    "grade": "Class 2 cross-country",
+    "notes": "Drop to Upper Scout Lake and stay high around Scout Lake rather than descending the steep trail to its shore, then cross Scout Basin to Ullin's Pass (~5,000 ft) above the two small tarns called Ullin's Bathtubs. Off-trail from here on; carry a track, since fog is common and has turned parties around.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "St. Peter's Ramp to St. Peter's Gate",
+    "grade": "Snow, moraine, loose",
+    "notes": "Contour over the Bathtubs, then traverse upward to a snow ramp that angles across the steep slope below Mt Stone; it ends at a loose moraine with a permanent snow/ice patch, and the last ~200 ft to the Gate (5,950 ft) is steep dirt, mud and sliding scree. The snow can be hard ice late season: axe and traction are needed, and the snow-filled line on the right is the one to take.",
+    "crux": true,
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Mount Stone south face gully",
+    "grade": "Class 3-4 gully",
+    "notes": "From St. Peter's Gate, most parties descend about 300 ft to the base of a basalt cliff and cache overnight packs there, then follow a vague climber's path; a steep class 3-4 gully on the south face leads into a large rock bowl directly below the summit block. In fog, which is common and has caused parties to lose the route, it is easy to end up in the wrong gully, so pick the line before the cloud comes in.",
+    "from": {
+     "pd": [
+      5
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "West ridge finish",
+    "grade": "Class 2-3",
+    "notes": "From the bowl continue up to the west-ridge crest and join the standard route's boot path heading east; the final ~100 ft is enjoyable scrambling on solid pillow basalt to the true (south) summit. Descend the well-trodden standard west-ridge and southwest-slope path back toward the cache.",
+    "from": {
+     "pd": [
+      6
+     ],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Lake of the Angels to Putvin TH",
+    "grade": "Class 2-3, handline",
+    "notes": "Half a mile southwest of the Gate lies Lake of the Angels; from there the historic Putvin Trail drops about 3,500 ft through Whitehorse Basin, brutally steep with loose tread. One cliff step has a fixed handline and another is passed using a large exposed tree root; downclimb both carefully.",
+    "from": {
+     "pd": [
+      7
+     ],
+     "cr": []
+    }
+   }
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_lichtenberg_mountain_se_route",
+  "merged": [
+   {
+    "pitch": "Gully",
+    "grade": "Class 2, low third-class near the top",
+    "notes": "Steep talus/dirt gully from the unmaintained Lake Valhalla lakeshore path up to the southeast ridge crest, with views to Lichtenwasser Lake near the top. The standard line aims for a prominent gully on the south/southwest side of the summit tower, climbed as scree/talus with a bit of low third-class scrambling near the top to gain the final summit block. Often snow-filled into early summer: an ice axe and sometimes light traction are worth carrying outside of peak summer. There is no maintained trail above the lake: expect real route-finding, increasingly loose talus, and a few short cliff bands that force minor backtracking.",
+    "lengthM": null,
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Ridge walk",
+    "grade": "Class 2",
+    "notes": "Broad, mostly snow-free ridge crest west to the summit; easy walking with some talus.",
+    "lengthM": null,
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   }
+  ],
+  "research": [],
+  "unsure": "The climbing route puts its gully on the south/southwest of the summit tower and ends at the summit block, while the breakdown ends its gully on the southeast ridge crest and then walks west; research did not settle the exact line, so both are on the gully row."
+ }
+]
