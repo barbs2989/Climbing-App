@@ -219,7 +219,7 @@ export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq
     setClimbsAreaPos({ stateNode, stack, screen, finderDisc, finderInit });
   }, [stateNode, stack, screen, finderDisc, finderInit]);
 
-  const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, flexShrink: 0, padding: "0 13px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
+  const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, width: "auto", gap: 5, fontSize: 14, flexShrink: 0, padding: "0 13px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
   // THE AREA PAGE'S HEADER CARD draws these two (AreaPage headerNav): a Back that names where it goes, and the path
   // ABOVE the area (the card's title names the area itself). The Back is marked data-cm-step-back because it sits at
   // the foot of the card, past the 140px a page Back is looked for in: the phone's top bar takes it over wherever it
@@ -227,7 +227,7 @@ export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq
   const onAreaPage = screen === "areas" && !!stateNode && !!current && crumbs.length > 0;
   const areaNav = onAreaPage ? {
     names: crumbs.map(c => c.name),
-    back: <button data-cm-step-back="true" onClick={back} style={{ ...POP_BACK, flexShrink: 1, minWidth: 0, maxWidth: "100%" }}><span aria-hidden="true">{"←"}</span><span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")}</span></button>,
+    back: <button data-cm-step-back="true" onClick={back} aria-label={"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>,
     path: (
       <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 5, minWidth: 0 }}>
         {[null, ...crumbs.slice(0, -1)].map((c, i) => (
@@ -268,10 +268,7 @@ export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq
                 find on the top left with a small button, make that more clear that is a button"). It used to be a 12px
                 "All areas" text link in the website's sub-area column only; this bar is on every Climbs screen, phone too. */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-            <button onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} style={{ ...POP_BACK, maxWidth: "100%" }}>
-              <span aria-hidden="true">{"←"}</span>
-              <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")}</span>
-            </button>
+            <button onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} aria-label={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>
             {wide ? treeBtn : null}
             </div>
             {/* The path ends on the area you are IN (owner, 2026-11-11: "The area name needs to be on the top header

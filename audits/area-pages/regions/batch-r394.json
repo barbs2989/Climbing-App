@@ -1,0 +1,58 @@
+{
+ "tx_brownwood": {
+  "_expect": {
+   "name": "Brownwood",
+   "region": "Texas"
+  },
+  "blurb": "Brownwood is a limestone bouldering and top-rope area next to Lake Brownwood, near the town of Brownwood, Texas. Bouldering and top-roping are close to evenly split. Most boulder problems fall between V0 and V2, with a few going as hard as V6 and V7, and the top-ropes run from about 5.7 to 5.10. There are plenty of highball boulders, and many of them have bolted anchors so they can be top-roped. Trees and canyon walls give shade on hot days. The Maze / Stairs holds the most climbs, followed by Cottonmouth Canyon and Trifecta Boulders, where the pyramid-shaped boulders include easy V0 arêtes.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/climbing-near-me/brownwood-tx",
+    "https://abileneclimbers.blogspot.com/2011/03/lake-brownwood-climbing-guidebook.html"
+   ]
+  }
+ },
+ "ut_east_hellgate": {
+  "_expect": {
+   "name": "East Hellgate",
+   "region": "Utah"
+  },
+  "blurb": "East Hellgate is the eastern section of the Hellgate Cliffs in Little Cottonwood Canyon, Utah. The rock is limestone, and the climbing is entirely sport. Routes run from about 5.8 to 5.11, with the bulk at 5.10 and a solid group at 5.11. The walls are built mostly of pockets and edges, so the climbing mixes powerful pulling with more delicate footwork, and some lines stretch to two pitches. The Melting Mud Wall sits at roughly 8,500 feet and holds the most climbs, ahead of Goatland Wall, Melting Mud West and The Clamshell.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106636547/east-hellgate",
+    "https://www.mountainproject.com/area/106024903/the-melting-mud-wall"
+   ]
+  }
+ },
+ "ut_huntington_canyon": {
+  "_expect": {
+   "name": "Huntington Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Huntington Canyon is a canyon in Central Utah with sandstone cliffs and boulders. Bouldering makes up nearly all of the climbing, with problems from V2 up to V12 and many in the V6 to V10 range. A few ice lines at WI4 and WI5 and one mixed route round it out, and the canyon is better known for its ice than for its rock. Burma Road holds the most climbs. Huntington Canyon Bouldering is newer, with boulders that are largely untouched, and many of them need cleaning before they can be climbed. Huntington Canyon Ice and Little Bear Canyon are smaller pieces of the area.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106678148/huntington-canyon",
+    "https://www.mountainproject.com/area/116674998/huntington-canyon-bouldering"
+   ]
+  }
+ },
+ "ut_pine_valley": {
+  "_expect": {
+   "name": "Pine Valley",
+   "region": "Utah"
+  },
+  "blurb": "Pine Valley is a basalt climbing area in southwest Utah, in the Saint George climbing region, set beside a river among ponderosa pines. Sport routes dominate, with a smaller number of trad lines that call for a double rack up to roughly four inches. The climbing is technical face climbing on routes up to about 100 feet, mostly from 5.9 to 5.12 with the heaviest concentration at 5.10 and 5.11. In winter the wall gets sun from about 9:30 until mid-afternoon, then falls into shade, which helps in warmer weather. Tetas De Cabre holds the most climbs and mixes sport and trad, followed by Unemployment wall, Lewis Carroll Wall and Hero Wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107227371/pine-valley",
+    "https://www.mountainproject.com/area/107233743/tetas-de-cabre"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_val_b_lair_closed": "Name marks the area as closed; climbing there is not open, and no pages were fetched that would support a blurb.",
+  "qc_mont_pinacle": "second source is a classics list"
+ }
+}

@@ -114,6 +114,17 @@ for (const f of fields) {
     else { const t = f.fmt({ lat: 47.1, lng: -121.2, name: "Main lot" }); if (typeof t !== "string" || !/47\.1/.test(t) || t.includes("[object")) fail(`AREA_EDIT_FIELDS.${f.k}.fmt prints "${t}" for a real pin`); if (f.fmt({ oops: 1 }) !== "") fail(`AREA_EDIT_FIELDS.${f.k}.fmt prints something for a value with no coordinate`); }
   }
 }
+// The Review desk prints a HELD area value through areaValueLabel(): a season is month NAMES, never the stored
+// numbers ("4, 5" on the desk, found live 2026-12-16), and both desk files go through it.
+if (typeof mod.areaValueLabel !== "function") fail("lib/areaFields.js no longer exports areaValueLabel: the Review desk would print a held season as month numbers");
+else {
+  const sv = mod.areaValueLabel("season_months", [4, 5]);
+  if (typeof sv !== "string" || !/Apr/.test(sv) || /\d/.test(sv)) fail(`areaValueLabel("season_months", [4, 5]) prints "${sv}": the desk must read month names, not numbers`);
+  if (mod.areaValueLabel("rock", "granite") !== "") fail("areaValueLabel must return \"\" for a field with no fmt(), so the desk falls back to its own printer");
+  for (const file of ["review/ReviewDesk.jsx", "review/DeskSections.jsx"]) {
+    if (!/areaValueLabel\(/.test(fs.readFileSync(path.join(ROOT, file), "utf8"))) fail(`${file} no longer prints area values through areaValueLabel()`);
+  }
+}
 if (typeof mod.myPendingAreaEdits !== "function") fail("lib/areaFields.js no longer exports myPendingAreaEdits — the page cannot show a climber their own held edit");
 else {
   const mine = mod.myPendingAreaEdits([{ kind: "field", field: "rock", status: "pending", contributor: "a" }, { kind: "field", field: "rock", status: "pending", contributor: "b" }, { kind: "field", field: "rock", status: "approved", contributor: "a" }], "a");

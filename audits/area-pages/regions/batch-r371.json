@@ -1,0 +1,18 @@
+{
+ "qc_mont_c_saire": {
+  "_expect": { "name": "Mont-Césaire", "region": "Quebec" },
+  "blurb": "Mont-Césaire is a climbing area at Val-David in the Laurentides region of Quebec. Trad routes are the most common, with a good number of sport lines and a couple of top-rope options. One longer route on the most obvious wall beside the trail goes up in three pitches. Grades run from about 5.4 to 5.11 and are spread fairly evenly, with a sizable number of easy and moderate routes. The crags are grouped into named sectors: Gémini-Jumelée and Dizzy Rapture lean toward sport, while Chico-Valse, Champs-Élysées and Les Demoiselles are mostly trad.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108373767/mont-cesaire", "https://gripped.com/routes/east/five-fun-val-david-trad-routes-to-5-10/"] }
+ },
+ "sd_tenpins_switchbacks": {
+  "_expect": { "name": "Tenpins/Switchbacks", "region": "South Dakota" },
+  "blurb": "Tenpins/Switchbacks is a spread of spires and small crags along Needles Highway in the Black Hills of South Dakota. The Ten Pins themselves are a cluster of slender granite spires beside the road's descending switchbacks, and many more spires lie beyond them. Trad climbing dominates, with a smaller set of sport routes. Grades run from about 5.5 to 5.11, with the largest groups around 5.8 and 5.10. Most individual formations carry only a handful of routes. Moby Dick holds the most climbs, with Picture Rock, Queen Pin, King Pin and High Point also among the larger formations.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105714264/tenpinsswitchbacks", "https://www.summitpost.org/area/range/201202/ten-pins.html"] }
+ },
+ "_skipped": {
+  "nh_owl_s_head_cliff_oliverian_notch": "Only one distinct page about the cliff could be fetched (the two Mountain Project URLs are the same page); the EMS blog would not load.",
+  "nm_corkscrew_boulders": "Only the area's own page is about it; the other page found is the parent range (Dona Ana Mountains).",
+  "ok_shotgun": "Only one page (thetopo) was fetched for it; the other candidates 404ed or covered the parent Tulsa area.",
+  "ri_handy_pond_preserve": "No page about Handy Pond Preserve could be found, only a state-level list."
+ }
+}

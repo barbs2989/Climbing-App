@@ -1,0 +1,71 @@
+{
+ "nh_mount_osceola": {
+  "_expect": {
+   "name": "Mount Osceola",
+   "region": "New Hampshire"
+  },
+  "blurb": "Mount Osceola rises above Waterville Valley, New Hampshire, with granite found across the mountain. The climbing is a mix of sport, trad and alpine routes, mostly between 5.8 and 5.12, with 5.10 and 5.11 the most common grades. Exile Crag holds the most climbs and is known for its sport routes. High Camp Crags sit in the alpine zone, and their walls of about 100 feet offer trad and alpine routes on everything from slabs to steep cracks and faces. Approaches are long on every side of the mountain, and High Camp takes a little over an hour on foot.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120605155/mount-osceola",
+    "https://www.mountainproject.com/area/120605174/high-camp-crags"
+   ]
+  }
+ },
+ "on_lower_gold_mine": {
+  "_expect": {
+   "name": "Lower Gold Mine",
+   "region": "Ontario"
+  },
+  "blurb": "Lower Gold Mine is the lower zone of the Gold Mine boulder area near Elliot Lake in northern Ontario, where the boulders are granite. Blocks here sit densely packed and close to the road, and this zone has the highest concentration of large boulders in the area, with flat landings and a number of classic lines. All of the climbing is bouldering, graded V0 to V7, with a fairly even spread from V0 through V5 and a few harder problems. Alexander the Great Boulder, 615 Dollar Boulder and Magic Mushroom Boulder hold the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118166272/gold-mine",
+    "https://gripped.com/?p=41647"
+   ]
+  }
+ },
+ "pa_chickies_rock": {
+  "_expect": {
+   "name": "Chickies Rock",
+   "region": "Pennsylvania"
+  },
+  "blurb": "Chickies Rock is a traditional crag on the east bank of the Susquehanna River in Lancaster County, Pennsylvania. The rock is Lower Cambrian quartzite, pale, hard and massive. Trad dominates, with some top-rope routes and a small amount of bouldering at The Cave. Grades run from 5.3 to 5.11, with many routes between 5.4 and 5.9, and easy slabs at the south end suit beginners. Main Wall holds the most climbs and is a popular top-rope wall, followed by The Block, Trail Valley and Northwest Buttress. Climbs are single pitch and multi-pitch.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106106270/chickies-rock",
+    "https://lancastercountypa.gov/262/Chickies-Rock-County-Park"
+   ]
+  }
+ },
+ "sd_middle_earth": {
+  "_expect": {
+   "name": "Middle Earth",
+   "region": "South Dakota"
+  },
+  "blurb": "Middle Earth is a climbing area near Sylvan Lake in South Dakota, divided into 13 small crags whose names borrow from Tolkien. Routes are mostly trad with some sport, from 5.5 to 5.12, with the bulk between 5.8 and 5.10. Many climbs use most of a rope length. Finding the routes can be confusing, because they sit down gullies between separate rock formations on the far side of a crest. Near Downs and Towers of Teeth hold the most climbs, followed by Far Downs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/middle-earth/105714258",
+    "https://www.mountainproject.com/area/106887955/sylvan-lake"
+   ]
+  }
+ },
+ "ut_middle_fork": {
+  "_expect": {
+   "name": "Middle Fork",
+   "region": "Utah"
+  },
+  "blurb": "Middle Fork is a drainage of Maple Canyon in central Utah, with its crags strung along a footpath that heads west from the road. Maple Canyon's walls are conglomerate, with rounded cobbles embedded in them. Nearly all the climbing here is sport, with a single trad line. Most routes fall between 5.9 and 5.12, with a few easier ones and a couple of 5.14s. The Matrix holds the most climbs, with routes facing southwest to southeast and shade across most of the day from the walls opposite. The Hot Zone is a steep, secluded, southwest-facing crag, and Short Chossy wall above the Matrix and Lou's Tavern are among the other crags.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106479933/middle-fork",
+    "https://www.mountainproject.com/area/105836291/the-matrix",
+    "https://www.mountainproject.com/area/105739298/maple-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_beaver_dam_road": "wrapper whose only climbing is Sunset Alley, another input region"
+ }
+}

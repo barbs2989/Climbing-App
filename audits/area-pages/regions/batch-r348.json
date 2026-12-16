@@ -1,0 +1,48 @@
+{
+ "ri_sit_down_area_druid_s_circle": {
+  "_expect": {
+   "name": "Sit Down area / Druid's Circle",
+   "region": "Rhode Island"
+  },
+  "blurb": "The Sit Down area and Druid's Circle form a main boulder cluster in Lincoln Woods State Park, a short drive north of Providence. Across Lincoln Woods the bouldering is on sharply textured granite, and the season runs deep into winter. The boulders sit on either side of a spur road: Druid's Circle, with the Pedestal, is on the right, and the Sit Down area, with Split Rock, is on the left. Split Rock is cleft in two, with climbing inside the gap, and holds the most climbs. It is all bouldering from VB to V8, weighted toward the easier grades. The Pedestal Boulder, Backside Boulder and Lower Boulders follow.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106721481/sit-down-area-druids-circle",
+    "https://www.mountainproject.com/area/108192955/split-rock",
+    "https://thetopo.com/crags/lincoln-woods/description"
+   ]
+  }
+ },
+ "ut_lake_powell": {
+  "_expect": {
+   "name": "Lake Powell",
+   "region": "Utah"
+  },
+  "blurb": "Lake Powell climbing is shoreline cliff climbing in the red-rock canyons of south-central Utah, and a boat is needed to reach it. The rock is Navajo and Wingate sandstone, and the routes are overwhelmingly trad, much of it cracks, with a handful of sport routes and a few boulder problems. Most grades fall between 5.8 and 5.11, with a few harder. Canyons are grouped by arm and bay: Bullfrog Bay Area, Escalante Arm, Hite Area and Dangling Rope Area hold the most climbs. It is generally warmer than around Moab; the cooler off-season has the best weather, summer is too hot, and rock near the high-water line is poor for climbing.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106382313/lake-powell",
+    "https://www.mountainproject.com/area/111858736/bullfrog-bay-area",
+    "https://www.mountainproject.com/area/111855772/escalante-arm"
+   ]
+  }
+ },
+ "ut_riverside_boulders_2": {
+  "_expect": {
+   "name": "Riverside Boulders",
+   "region": "Utah"
+  },
+  "blurb": "Riverside Boulders is a bouldering area in the Dolores River canyon at Utah's eastern edge, not far from Gateway, Colorado. The blocks sit on the bank, out in the water and up a side wash, on sandstone with good natural landings. Everything here is bouldering, from V0 to V4, with V1 the most common grade and V2 next. The problems are spread over about two dozen named blocks. The Empire Block holds the most climbs, with Doom Boulder, Clandestine Block and Papacy Block also among the larger ones.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/112816408/riverside-boulders",
+    "https://www.mountainproject.com/area/112816254/dolores-river-canyon-bouldering"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_dolores_river_canyon_bouldering": "Wrapper region that holds only one other input region (Riverside Boulders).",
+  "va_2_sls_area": "No page found that describes this area or its sub-areas; only a page about the parent trail.",
+  "va_crescent_boulders": "Only one page about the boulders (no rock or conditions); the second page describes the neighbouring Crescent Rocks crag, not the boulders."
+ }
+}
