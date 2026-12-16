@@ -8,6 +8,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 - **What it is for** (owner grilling, 2026-12-02): a reason to log and get climbs confirmed, a fair standing, and a way to
   find partners. **It opens on Near me · All · Days 1yr** (signed in; until the climber picks a scope it is derived from their own zip, read first with `useMyZip`: Near me with one,
   Overall without, the board waiting meanwhile, so no Near-me board of one flashes by; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
+- **An empty board draws a ridge** (2026-12-16): a board nobody is on (Friends, Near me, or no one scored) draws `EmptyDrawing` *ridge* over its unchanged sentence, and Top climbs with none in scope a *peak*; *This board couldn’t be read* keeps no drawing.
 - **Scope** row: Overall · Near me (home zip + radius) · Friends · By area —
   four equal-width boxes across the full row, 46px tall at 14px type (a 44px touch target), not small scrolling chips.
 - **By area is chosen the way a climb is found** (`RankAreaPicker`, owner 2026-11-18: "ranks by area on phone needs

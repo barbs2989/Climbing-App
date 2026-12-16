@@ -28,6 +28,7 @@ import PlaceMatches from "../src/components/PlaceMatches.tsx";
 import DiscIcon from "../src/components/DiscIcon.tsx";
 import { POP_REMOVE } from "./popupChrome.js";
 import ActionIcon from "../src/components/ActionIcon.tsx";
+import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
 import DbClimbPicker from "../src/components/DbClimbPicker.tsx";
 import Chevron from "../src/components/Chevron.tsx";
 import LoadingRows from "../src/components/LoadingRows.tsx";
@@ -322,7 +323,7 @@ const filtered=ALL_CLIMBERS.filter(c=>{
   /* NO DEAD ENDS (owner, 2026-11-13): an empty search was a grey "Try a wider radius, or Anywhere." nobody could tap, in every mode. Now it is one card of one-tap next steps -- each shown only when it would change the list. Invite a climbing friend is gone from it (owner note 2026-11-25): the card is for finding a partner already on the app. The "Meanwhile, climbers …" list that sat under it is gone (owner, 2026-11-18): it read as a second version of the results. */
   const _nextR=RADII.find(function(m){return m>nearMi;});
   const emptyCard=function(title,o){o=o||{};var _b=function(t,fn,primary){return <button type="button" onClick={fn} style={{...(primary?BTN_PRIMARY(C):BTN_SECONDARY(C)),minHeight:40}}>{t}</button>;};return <div>
-    <div data-partner-empty="" style={{...CARD(C),marginBottom:14}}><div style={EYEBROW(C.blue)}>Ways to find a partner</div>
+    <div data-partner-empty="" style={{...CARD(C),marginBottom:14}}><EmptyDrawing kind="rope" style={{marginBottom:8}}/><div style={EYEBROW(C.blue)}>Ways to find a partner</div>
       <div style={{fontSize:14,fontWeight:800,color:C.text,marginBottom:3,overflowWrap:"anywhere"}}>{title}</div>
       {o.body||_lock?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{o.body||/* set to one place there is no other place to try here: the page's own List me, and See more in Crews */"List yourself here and climbers searching it can find you, or see more in Crews."}</div>:<div style={{height:8}}/>}
       <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
