@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_ruth_mountain_south_slopes",
+  "last_processed_id": "wa_sharkfin_tower_southeast_ridge",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_rikki_tikki_tavi through wa_ruth_mountain_south_slopes (Colchuck Balanced Rock, Rock Mountain x2, Ruby Mountain x3, Ruth Mountain x2). Two Roan Wall routes and wa_safe_sex were skipped -- area_type crag, not peak. Confirmed error fixed: wa_ruby_mountain.elevation_ft was 7426, a figure no outside source gives (SummitPost/WTA say 7408; Wikipedia 7412 NAVD88); all three of its own routes already carry high_point_ft 7408, and two of them (northwest_ridge, south_ridge) had their own summit waypoint disagreeing with their own high_point_ft at 7426 -- fixed area row + both waypoints to 7408. Flagged: wa_rock_mountain_west_route's elevation is a genuine three-way source split (6840/6847/6852/6860) plus an internal high_point_ft-vs-waypoint mismatch (6852 vs 6856) -- no value clears a 2-independent-source bar, and WTA's own 6852 undercuts the earlier correction to the sibling route's 6841, so no fix proposed. Also flagged wa_rikki_tikki_tavi.fa (Tom Ramier and Abe Traven) -- neither name found in any source tied to this route or Cascades climbing; Mountain Project's same-named route is an unrelated 2025 Colorado sport climb. See audits/wa-alpine-audit-log.md for full detail.",
+  "pass_note": "Eight routes id-ascending from wa_sahale_mountain_r1 through wa_sharkfin_tower_southeast_ridge (Sahale Mountain x2, Colchuck Balanced Rock, Mount Washington Olympic, Sentinel Peak, South Early Winters Spire, Sharkfin Tower x2). wa_safe_sex was skipped -- area_type crag (Green Giant Buttress), not peak. No confirmed errors -- every checkable elevation matched (Sahale 8680, Colchuck Balanced Rock 8240, Mount Washington 6260, Sharkfin Tower 8120, South Early Winters Spire 7807, all against 2+ independent sources), and three FAs confirmed exactly (Sahale 1897 Charlton/Sylvester, Sharkfin SE Ridge 1947 Grande/Todd/Vance, SEWS Southwest Rib 1964 Anderson/Scott); Sharkfin Tower SE Ridge's hazard text about the 2005 triple-fatality rappel anchor failure also checked out in detail (boulder anchor, ~10ft into the rappel) against AAC/news coverage. Flagged: wa_scarface_3.fa names \"Nate F.\" as a partner -- the 2010 Cascade Climbers thread that corroborates the route's existence and era names other climbers (Colin, a poster going by NoahT) but nobody matching \"Nate\"; wa_sentinel_peak_standard's gain_ft/loss_ft (8500/9200) look high against its 8257ft summit but are plausible, not contradicted, given this peak's remote multi-pass Glacier Peak Wilderness approach (comparable Dome Peak trip reports nearby show 10000-11000ft gain over similar mileage) -- no source gives this route's own stat to confirm or deny it; wa_sharkfin_tower_flakes_and_chimneys_south_face is missing high_point_ft/gain_ft/loss_ft/fa/season/hazards entirely, a completeness gap for a future enrichment pass, not an error. See audits/wa-alpine-audit-log.md for full detail.",
   "batches": [
     {
       "batch_number": 1,
@@ -12432,6 +12432,25 @@
       "flagged_for_human_review": 2,
       "clean": 4,
       "note": "Eight routes id-ascending from wa_rikki_tikki_tavi through wa_ruth_mountain_south_slopes (Colchuck Balanced Rock, Rock Mountain x2, Ruby Mountain x3, Ruth Mountain x2). Two Roan Wall routes and wa_safe_sex were skipped -- area_type crag, not peak. Confirmed error fixed: wa_ruby_mountain.elevation_ft was 7426, a figure no outside source gives (SummitPost/WTA say 7408; Wikipedia 7412 NAVD88); all three of its own routes already carry high_point_ft 7408, and two of them (northwest_ridge, south_ridge) had their own summit waypoint disagreeing with their own high_point_ft at 7426 -- fixed area row + both waypoints to 7408. Flagged: wa_rock_mountain_west_route's elevation is a genuine three-way source split (6840/6847/6852/6860) plus an internal high_point_ft-vs-waypoint mismatch (6852 vs 6856) -- no value clears a 2-independent-source bar, and WTA's own 6852 undercuts the earlier correction to the sibling route's 6841, so no fix proposed. Also flagged wa_rikki_tikki_tavi.fa (Tom Ramier and Abe Traven) -- neither name found in any source tied to this route or Cascades climbing; Mountain Project's same-named route is an unrelated 2025 Colorado sport climb. See audits/wa-alpine-audit-log.md for full detail."
+    },
+    {
+      "batch_number": 625,
+      "date": "2026-12-16",
+      "pass": 9,
+      "route_ids": [
+        "wa_sahale_mountain_r1",
+        "wa_sahale_mountain_sahale_glacier",
+        "wa_scarface_3",
+        "wa_se_ridge_aka_shield_wall",
+        "wa_sentinel_peak_standard",
+        "wa_sews_sw_rib",
+        "wa_sharkfin_tower_flakes_and_chimneys_south_face",
+        "wa_sharkfin_tower_southeast_ridge"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 3,
+      "clean": 5,
+      "note": "Eight routes id-ascending from wa_sahale_mountain_r1 through wa_sharkfin_tower_southeast_ridge (Sahale Mountain x2, Colchuck Balanced Rock, Mount Washington Olympic, Sentinel Peak, South Early Winters Spire, Sharkfin Tower x2). wa_safe_sex was skipped -- area_type crag (Green Giant Buttress), not peak. No confirmed errors -- every checkable elevation matched its area row and 2+ independent outside sources (Sahale 8680, Colchuck Balanced Rock 8240, Mount Washington 6260, Sharkfin Tower 8120, South Early Winters Spire 7807, Sentinel Peak 8257 vs a precision LiDAR survey of 8256.9), and three FAs confirmed exactly (Sahale 1897 Charlton/Sylvester, Sharkfin Tower SE Ridge 1947 Grande/Todd/Vance, SEWS Southwest Rib 1964 Anderson/Scott, the last also matching MP's own pitch count and grade). wa_sharkfin_tower_southeast_ridge's hazard text about the July 2005 triple-fatality rappel anchor failure checked out in detail against AAC/news coverage (boulder anchor, ~10ft into the rappel, three Mountaineers members killed). Flagged, not fixed: wa_scarface_3.fa names a partner \"Nate F.\" -- the 2010 Cascade Climbers thread that corroborates the route's existence and era names other climbers (a poster called Colin, another called NoahT) but nobody matching \"Nate\"; wa_sentinel_peak_standard's gain_ft/loss_ft (8500/9200) read high against its 8257ft summit but aren't contradicted by any source -- this peak's standard approach is a remote, multi-pass Glacier Peak Wilderness route, and comparable nearby Dome Peak trip reports show 10000-11000ft of gain over similar ~30-mile round trips, so the figures are plausible but this route's own stat isn't independently confirmable; wa_sharkfin_tower_flakes_and_chimneys_south_face is missing high_point_ft/gain_ft/loss_ft/fa/season/hazards entirely -- a completeness gap for a future enrichment pass, not a factual error. See audits/wa-alpine-audit-log.md for full detail."
     }
   ],
   "outage_runs": [

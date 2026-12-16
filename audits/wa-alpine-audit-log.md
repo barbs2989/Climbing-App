@@ -42698,3 +42698,60 @@ corroboration came from WebSearch's synthesized snippets only. `route_field_evid
 RLS-protected and empty under the anon key.
 
 Next batch continues id-ascending from `wa_ruth_mountain_south_slopes`.
+
+## Batch 625 — 2026-12-16
+
+Eight routes id-ascending from `wa_sahale_mountain_r1` through `wa_sharkfin_tower_southeast_ridge`
+(Sahale Mountain x2, Colchuck Balanced Rock, Mount Washington (Olympic), Sentinel Peak, South Early
+Winters Spire, Sharkfin Tower x2). `wa_safe_sex` was skipped — its area, Green Giant Buttress, is a
+crag, not a peak.
+
+**Confirmed errors fixed: 0.**
+
+Every checkable elevation matched its own area row *and* at least two independent outside sources:
+Sahale Mountain 8,680 ft (Wikipedia + several others), Colchuck Balanced Rock 8,240 ft (Wikipedia +
+Peakbagger-style consensus), Mount Washington 6,260 ft (Wikipedia, and a LiDAR-based survey giving
+the same figure against a 6,255/6,273 scatter from lesser sources), Sharkfin Tower 8,120 ft
+(Wikipedia + SummitPost), South Early Winters Spire 7,807 ft (internally consistent, area row ==
+route `high_point_ft`), and Sentinel Peak 8,257 ft, which actually lines up better against a
+precision LiDAR survey (8,256.9 ft, countryhighpoints.com) than the rounder Wikipedia/SummitPost
+figures (8,266/8,261) do.
+
+Three first-ascent credits checked out exactly: Sahale Mountain's 1897 ascent by John Charlton and
+Albert H. Sylvester (corroborated by a Sylvester biography independently of the mountain's own
+page); Sharkfin Tower Southeast Ridge's August 1947 ascent by Wesley Grande, Jay Todd, and Joseph
+Vance (Wikipedia, Mountain Project, and OpenBeta all agree, and none credit Beckey despite his
+guidebook documenting the tower's routes); and South Early Winters Spire's Southwest Rib, 1964,
+Donald Anderson and Larry Scott (Mountain Project), whose stored pitch count (7) and grade (5.8)
+also match that source exactly.
+
+`wa_sharkfin_tower_southeast_ridge`'s hazard/watch_out text about a rappel-anchor fatality checked
+out in unusual detail: AAC and 2005 news coverage confirm a six-person Mountaineers party lost
+three members (Jo Backus, Mark Harrison, John Augenstein) on July 10, 2005, when a sling anchor
+around a ~5-ton boulder failed roughly ten feet into the rappel — matching our stored "overloaded,
+unbacked anchor failed roughly 10 ft into a rappel" almost word for word, independently arrived at.
+
+**Flagged for human review (3):**
+- `wa_scarface_3.fa` — "Colin B. and Nate F., August 15, 2010." A 2010 Cascade Climbers thread
+  does corroborate Scarface's existence and era at Colchuck Balanced Rock, and a commenter named
+  "Colin" does discuss the route's history there — but no "Nate" turns up anywhere in that thread
+  or any other source found; the thread's other named poster goes by "NoahT." Not enough to call
+  the stored name wrong (forum handles and real names routinely don't match, and a different,
+  unindexed source may well confirm "Nate F." directly), but not confirmable either.
+- `wa_sentinel_peak_standard` — `gain_ft`/`loss_ft` of 8500/9200 look disproportionate next to an
+  8,257 ft summit, but nothing contradicts them: this route's standard approach is the remote,
+  multi-pass Glacier Peak Wilderness corridor (Cascade Pass/Cache Col side), and comparable nearby
+  Dome Peak trip reports (same wilderness, similar mileage) log 10,000–11,000 ft of total gain on
+  round trips of 28–35 miles. No source gives this specific route's own gain/loss figures to check
+  against, so this is plausible-but-unconfirmed rather than a fact to fix.
+- `wa_sharkfin_tower_flakes_and_chimneys_south_face` — missing `high_point_ft`, `gain_ft`,
+  `loss_ft`, `fa`, `season`, and `hazards` entirely. A completeness gap for a future enrichment
+  pass, not a factual error this audit can act on.
+
+**Clean (5):** `wa_sahale_mountain_r1`, `wa_sahale_mountain_sahale_glacier`,
+`wa_se_ridge_aka_shield_wall`, `wa_sews_sw_rib`, `wa_sharkfin_tower_southeast_ridge`.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebSearch only.
+
+Next batch continues id-ascending from `wa_sharkfin_tower_southeast_ridge`.
