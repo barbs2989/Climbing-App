@@ -1,0 +1,46 @@
+{
+ "qc_baie_au_ch_ne": {
+  "_expect": {
+   "name": "Baie au Chêne",
+   "region": "Quebec"
+  },
+  "blurb": "Baie au Chêne is a sport climbing area in the Gaspésie region of Quebec, made up of four sectors: Les Terrasses, which holds the most climbs, then Le Bayou, La salamandre and Le nid. Every climb is sport, and grades run from 5.8 to 5.13, with the biggest groups at 5.10 and 5.11. Les Terrasses faces east, so it catches the morning sun and falls into shade by afternoon. Its routes are sustained face climbs on vertical ground, with most between 5.9+ and 5.10d.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/classics/122337806/baie-au-chene",
+    "https://www.mountainproject.com/area/122337863/les-terrasses"
+   ]
+  }
+ },
+ "sd_olton_s_shoulder": {
+  "_expect": {
+   "name": "Olton's Shoulder",
+   "region": "South Dakota"
+  },
+  "blurb": "Olton's Shoulder is a climbing area in the Needles of Rushmore in South Dakota. It mixes boulder problems with trad and sport routes. Oltons Shoulder holds the most climbs, and smaller sections include Hidden Tower, The Holler, Liason and Outcast Rock. The boulder problems run from V0 to V4, while the roped climbs include a few at 5.11 and 5.13. Many of the boulders here get a lot of sun.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/106939391",
+    "https://www.mountainproject.com/area/119855839/oltons-shoulder-bouldering"
+   ]
+  }
+ },
+ "ri_caves_and_troll_toll": {
+  "_expect": {
+   "name": "Caves and Troll Toll",
+   "region": "Rhode Island"
+  },
+  "blurb": "Caves and Troll Toll is a bouldering area at Rocky Point in Rhode Island. The climbing centers on a large boulder with several caves, alongside a flat boulder that makes a tunnel. Four sections hold the problems: Small Cave, which has the most, then Troll Toll, Dark Side and Large Cave. Grades run from V3 to V8, and most problems fall between V3 and V5. Rocky Point as a whole is used mainly by boulderers.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111341222/caves-and-troll-toll",
+    "https://climbri.org/RockyPoint.htm"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_paul_boulders": "Only one fetched page (Mountain Project); no second page found.",
+  "qc_ste_rose_du_nord": "Only route-level Mountain Project pages and a rockclimbing.com page that failed to load; no two fetched pages about the area.",
+  "tx_hill_of_life_bouldering": "Only a listing and trail pages found; no fetched page describing the bouldering."
+ }
+}
