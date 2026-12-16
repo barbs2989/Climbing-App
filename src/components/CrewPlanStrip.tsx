@@ -52,19 +52,24 @@ export default function CrewPlanStrip({ stage, placeName, onOpenPlace, onOpenSte
   const cur = stage.current ? stage.steps[stage.index] : null;
   const next = cur ? NEXT[cur.key] : null;
   const line = crewStepLine(stage);
-  return <section aria-label="The plan" style={{ flexShrink: 0, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
-    <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+  /* SLIM (owner 2026-12-16: "takes too much of the screen", keep every detail): two rows, no divider. Row 1 the climb
+     and the day; row 2 the step, who it waits on, and the one button. The two buttons keep a 44px hit area, but a
+     negative margin stops that area adding to the strip's height; the button's visible pill is its inner span. */
+  return <section aria-label="The plan" style={{ flexShrink: 0, background: C.card, border: "1px solid " + C.border, borderRadius: 10, padding: "6px 10px", marginBottom: 8 }}>
+    <div style={{ display: "flex", alignItems: "baseline", columnGap: 8, flexWrap: "wrap" }}>
       {onOpenPlace
-        ? <button type="button" onClick={onOpenPlace} style={{ minHeight: 44, padding: 0, border: "none", background: "transparent", color: C.blue, fontSize: 14, fontWeight: 800, cursor: "pointer", textAlign: "left", overflowWrap: "anywhere" }}>{placeName + " ›"}</button>
+        ? <button type="button" onClick={onOpenPlace} style={{ minHeight: 44, margin: "-12px 0", padding: 0, border: "none", background: "transparent", color: C.blue, fontSize: 14, fontWeight: 800, cursor: "pointer", textAlign: "left", overflowWrap: "anywhere" }}>{placeName + " ›"}</button>
         : <span style={{ fontSize: 14, fontWeight: 800, color: C.text, overflowWrap: "anywhere" }}>{placeName}</span>}
-      <span style={{ fontSize: 13, fontWeight: 700, color: stage.agreed ? C.text : C.textMuted }}>{when}</span>
+      <span style={{ fontSize: 12.5, fontWeight: 700, color: stage.agreed ? C.text : C.textMuted }}>{when}</span>
     </div>
-    {cur && next && line ? <div style={{ display: "flex", alignItems: "center", gap: 12, borderTop: "1px solid " + C.border, marginTop: 8, paddingTop: 8 }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: line.mine ? C.amber : C.textSub }}>{line.text}</div>
-        {line.mine ? null : <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.4, overflowWrap: "anywhere" }}>{cur.summary}</div>}
+    {cur && next && line ? <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 4 }}>
+      <div style={{ flex: 1, minWidth: 0, fontSize: 12, lineHeight: 1.35, overflowWrap: "anywhere" }}>
+        <span style={{ fontWeight: 800, color: line.mine ? C.amber : C.textSub }}>{line.text}</span>
+        {line.mine || !cur.summary ? null : <span style={{ color: C.textMuted }}>{" · " + cur.summary}</span>}
       </div>
-      <button type="button" onClick={() => onOpenStep(next.k)} style={{ flexShrink: 0, minHeight: 44, padding: "0 16px", borderRadius: 8, border: "none", background: line.mine ? C.actionSolid : C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{next.label + " ›"}</button>
+      <button type="button" onClick={() => onOpenStep(next.k)} style={{ flexShrink: 0, minHeight: 44, margin: "-10px 0", padding: 0, border: "none", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center" }}>
+        <span style={{ display: "block", padding: "5px 12px", borderRadius: 999, background: line.mine ? C.actionSolid : C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 800, whiteSpace: "nowrap" }}>{next.label + " ›"}</span>
+      </button>
     </div> : null}
   </section>;
 }
