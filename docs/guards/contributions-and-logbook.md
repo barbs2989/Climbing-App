@@ -705,6 +705,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **What it cannot see.** Whether the LIVE function matches the file (`check:function-drift`),
     whether the trigger actually fires (hand-run: suggest `aspect` on a crag with none and watch
     the row), and whether a renderer reads a field only to print nothing.
+  Since 2026-12-16 it also holds the Review desk's printing of a held area value: `areaValueLabel("season_months", [4, 5])`
+  must read month names with no digit (the desk showed *4, 5*, found in a live test), must return `""` for a field with no
+  `fmt` so the desk falls back to its own printer, and both `review/ReviewDesk.jsx` and `review/DeskSections.jsx` must call it.
+  It cannot see whether every display site in those files goes through it, only that each file uses it.
 - **`check:area-page-honest`** asserts three things about the area page's new sections
   (2026-10-15): every `facts.push` in `AreaFactsCard` sits on a line gated `if (area.<col>` (a
   fact nobody stored is not printed — `check:untracked-factors`' rule) and, since 2026-11-25 (owner:
