@@ -11,7 +11,7 @@ const DRY = process.argv.includes("--dry");
 const ids = JSON.parse(fs.readFileSync(path.join(ROOT, "audits/aid-free-grade/rollback.json"), "utf8")).map((r) => r.id);
 const key = requireServiceKey();
 const read = async () => { const r = await fetch(`${SUPABASE_URL}/rest/v1/routes?id=in.(${ids.join(",")})&select=id,aid_grade,aid_grade_num`, { headers: headers(key), signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error("read " + r.status); return r.json(); };
-const top = (a) => { const m = /^[AC]([0-5])[+-]?(?:\s*[-–/]\s*([0-5]))?/.exec(a || ""); return m ? Math.max(+m[1], +(m[2] || 0)) : null; };
+const top = (a) => { const m = /^[AC]([0-5])(?:[+-](?!\s*\d))?(?:\s*[-–/]\s*([0-5]))?/ /* a +/- is a modifier only when no digit follows: "A1-2" is a range (the first run read it as A1- and filed Norris' Aid Route at 1) */.exec(a || ""); return m ? Math.max(+m[1], +(m[2] || 0)) : null; };
 let n = 0;
 for (const r of await read()) {
   const want = top(r.aid_grade);
