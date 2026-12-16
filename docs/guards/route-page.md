@@ -1318,7 +1318,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   its own "Not on file yet" row, and there are at most five "Not on file yet" lines (the card,
   WHERE IT STARTS, RACK, GEAR & SAFETY, CONDITIONS). New cases: a crag with `seasonMonths` shows
   Season "(the crag's season)" and offers no `+ Season`; a wall with only an ancestor season shows
-  "(the area's season)"; with `onSuggestAreaEdit` wired, Season and Aspect read `+ … · crag` while
+  "(the area's season)"; with `onSubmitAreaEdits` wired (it was `onSuggestAreaEdit` until 2026-12-16, when the crag's rows moved into the route's own sheet), Season and Aspect read `+ … · crag` while
   Location stays the route's; on an `areaType: "area"` (not editable on the area page) nothing goes
   to the area editor. `render()` now takes a third `extra` props argument for such cases.
   - Trap met: react-dom/server escapes the apostrophe, so a regex on "crag's" must also accept
