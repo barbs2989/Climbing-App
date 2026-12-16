@@ -1,0 +1,25 @@
+{
+ "wa_underhill": {
+  "_expect": {"name": "Underhill", "region": "Washington"},
+  "blurb": "Underhill is a crag near Leavenworth. It has six roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106596634/underhill", "https://www.mountainproject.com/area/106255416/lower-icicle-canyon"]}
+ },
+ "wa_whale_boulder": {
+  "_expect": {"name": "Whale Boulder", "region": "Washington"},
+  "blurb": "Whale Boulder is a bouldering spot near Leavenworth. It has six problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118766514/whale-boulder", "https://www.mountainproject.com/area/109739700/mitchell-plateau"]}
+ },
+ "wa_west_face_slabs": {
+  "_expect": {"name": "West Face Slabs", "region": "Washington"},
+  "blurb": "West Face Slabs is a crag near Oroville. It has six roped routes graded from 5.4 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108169848/west-face-slabs", "https://www.mountainproject.com/area/108169789/west-face"]}
+ },
+ "_skipped": {
+  "wa_un_dammed_boulder": "page list includes an 'Unknown' placeholder problem",
+  "wa_ufo_wall": "Minnehaha / John Shields Park (city park), skip by place",
+  "wa_upper_tier_3": "Rattlesnake Ledge: approach from Rattlesnake Lake trailhead through county park land; page lists 7 vs stored 6",
+  "wa_upper_slabs_dodge_dart_area": "no incorporated town within 20 km (Darrington about 25.7 km); place unsure",
+  "wa_whitepine_ice_mixed": "nearest incorporated town Leavenworth about 21 km (over 20 km limit); ice/mixed, place unsure"
+ },
+ "_conflicts": {}
+}
