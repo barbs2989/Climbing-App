@@ -18,10 +18,13 @@ import {
 import { ContributorStandingQueue } from "../lib/RouteQualityQueues";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
+import { areaValueLabel } from "../lib/areaFields";
 
 const BASE = import.meta.env.BASE_URL;
 const isPrim = (v) => v == null || typeof v !== "object";
 const show = (v) => (v == null || v === "" ? "" : isPrim(v) ? String(v) : JSON.stringify(v));
+// An AREA edit's value reads as the app prints it (Season "Apr–May", not the stored month numbers).
+const showFor = (c, v) => (c && c.area_id && !c.route_id && areaValueLabel(c.field, v)) || show(v);
 const clip = (s, n = 90) => { const t = String(s || "").replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const day = (iso) => { try { return new Date(iso).toLocaleDateString(DLOCALE, { month: "short", day: "numeric", year: "numeric" }); } catch (_e) { return String(iso || "").slice(0, 10); } };
 const ago = (iso) => { const h = (Date.now() - Date.parse(iso)) / 36e5; return h < 1 ? "under an hour" : h < 48 ? Math.round(h) + " h" : Math.round(h / 24) + " days"; };
@@ -91,7 +94,7 @@ export function FieldHistory({ routeId, areaId, field, label }) {
           const s = ST[r.status] || [r.status, C.textSub];
           const taken = /^Approval taken back:/.test(r.review_note || "");
           return <tr key={r.id}><td style={{ whiteSpace: "nowrap" }}>{day(r.created_at)}</td><td>{who(r.by, r.contributor)}</td>
-            <td>{clip(show(r.applied_value != null ? r.applied_value : r.value), 140)}{r.applied_value != null ? <span style={{ color: C.textMuted }}> (adjusted)</span> : null}</td>
+            <td>{clip(showFor({ area_id: areaId, route_id: routeId, field }, r.applied_value != null ? r.applied_value : r.value), 140)}{r.applied_value != null ? <span style={{ color: C.textMuted }}> (adjusted)</span> : null}</td>
             <td><b style={{ color: s[1] }}>{taken ? "Taken back" : s[0]}</b>{r.reviewed_at ? " · " + day(r.reviewed_at) : ""}{r.decider ? " · " + who(r.decider, r.reviewed_by) : ""}{r.review_note && r.status === "rejected" ? <div style={{ color: C.textMuted, fontSize: 11.5 }}>{clip(r.review_note, 160)}</div> : null}</td></tr>;
         })}</tbody></table>}
     </div> : null}
@@ -134,7 +137,7 @@ export function HistorySection({ admin }) {
           <td>{r.actor ? who(r.actorProfile, r.actor) : "system"}</td>
           <td>{canUndo ? <button className="rd-btn" disabled={!!busy} onClick={() => { setUndo(undo === r.id ? null : r.id); setReason(""); }}>Take back…</button> : null}</td>
         </tr>, undo === r.id ? <tr key={r.id + ":u"} className="rd-detail"><td colSpan={6}><div style={{ display: "grid", gap: 8, padding: "8px 4px 12px" }}>
-          <div style={{ fontSize: 12.5 }}>Now on the page: <b>{clip(show(c.applied_value != null ? c.applied_value : c.value), 200)}</b>. {c.prior_value ? <>Before it: <b>{clip(show(c.prior_value.v), 200) || "(empty)"}</b>.</> : "The value before it was not recorded (approved before 0530); a grade or area value will ask you to use Edit value instead."}</div>
+          <div style={{ fontSize: 12.5 }}>Now on the page: <b>{clip(showFor(c, c.applied_value != null ? c.applied_value : c.value), 200)}</b>. {c.prior_value ? <>Before it: <b>{clip(showFor(c, c.prior_value.v), 200) || "(empty)"}</b>.</> : "The value before it was not recorded (approved before 0530); a grade or area value will ask you to use Edit value instead."}</div>
           <textarea className="rd-in" rows={2} aria-label="Why it is taken back (the climber reads this)" placeholder="Why? The climber is shown this (at least 10 characters). Not a strike." value={reason} onChange={(e) => setReason(e.target.value)} />
           <div style={{ display: "flex", gap: 8 }}><button className="rd-btn rd-bad" disabled={!!busy || reason.trim().length < 10} onClick={async () => { if (await act(r.id, () => withdrawApproval(c.id, reason.trim()), (place || "Edit") + " — approval taken back; the earlier value is on the page.")) { setUndo(null); q.refetch(); } }}>{busy === r.id ? "Working…" : "Confirm — take back"}</button>
             <button className="rd-btn" onClick={() => setUndo(null)}>Cancel</button></div>
@@ -161,7 +164,7 @@ function ClimberDrawer({ c, admin, onClose }) {
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Contributions ({d.contributions.length})</h3>
         {d.contributions.map((x) => { const s = ST[x.status] || [x.status, C.textSub]; return <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}>
           <b style={{ color: s[1] }}>{/^Approval taken back:/.test(x.review_note || "") ? "Taken back" : s[0]}</b> · {x.kind === "field" ? x.field : x.kind} · {(x.routes && x.routes.name) || (x.areas && x.areas.name) || x.route_id || x.area_id || ""} · {day(x.created_at)}
-          <div style={{ color: C.textSub }}>{clip(show(x.applied_value != null ? x.applied_value : x.value), 200)}</div>
+          <div style={{ color: C.textSub }}>{clip(showFor(x, x.applied_value != null ? x.applied_value : x.value), 200)}</div>
           {x.reason ? <div style={{ color: C.textMuted }}>Why: {clip(x.reason, 200)}</div> : null}{x.review_note && x.status === "rejected" ? <div style={{ color: C.textMuted }}>Reason given: {clip(x.review_note, 200)}</div> : null}</div>; })}
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Flags ({d.flags.length})</h3>
         {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
