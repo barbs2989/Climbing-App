@@ -42,7 +42,7 @@
    {
     "pitch": 2,
     "grade": "low 5th",
-    "notes": "The last roughly 100 ft below the summit steepens into a short, sustained mid/low-5th-class step on compact rock (occasionally dirty), the technical crux of the route, beginning about 100 ft below the top. These are the roped mid-5th-class pitches of the East Face/East Buttress. It tops out onto the exposed summit ridge a few yards from the true summit, after which it's an unroped scramble to the top before starting the rappel descent back toward Gunsight/V-notch.",
+    "notes": "The last roughly 100 ft below the summit steepens into a short, sustained mid/low-5th-class step on compact rock (occasionally dirty), the technical crux of the route. These are the roped mid-5th-class pitches of the East Face/East Buttress. It tops out onto the exposed summit ridge a few yards from the true summit, after which it's an unroped scramble to the top before starting the rappel descent back toward Gunsight/V-notch.",
     "crux": true,
     "bolts": 0,
     "anchor": "Walk-off (no belay) — short scramble to the summit",
@@ -57,8 +57,17 @@
     }
    }
   ],
-  "research": [],
-  "unsure": "The climbing_route list says the staircase leads to a point about 100 ft below the summit where the roped pitches begin, yet the breakdown gives a 40 m Class 4 pitch above the staircase before a 30 m low-5th pitch; the two lengths do not obviously add up."
+  "research": [
+   {
+    "question": "Where does the 5th class start on the East Face of Mixup Peak, and how long are the pitches?",
+    "answer": "Published descriptions agree the roped climbing begins roughly 70-100 ft below the summit and is low to mid 5th class, listed as two pitches on the face. That matches the 30 m summit pitch. No source gives pitch lengths or says how the Class 4 pitch fits between the White Staircase and the 5th class, so the breakdown's values stay.",
+    "sources": [
+     "https://www.mountainproject.com/route/110928504/east-face",
+     "https://www.mountainproject.com/area/110928479/mix-up-peak"
+    ]
+   }
+  ],
+  "unsure": "Research puts the start of the 5th class roughly 70-100 ft below the summit, which fits the 30 m summit pitch. The 40 m Class 4 pitch listed between the White Staircase and that point could not be confirmed or located more exactly, so the breakdown's lengths were kept."
  },
  {
   "id": "wa_monument_peak_pasayten_scramble",
@@ -253,7 +262,7 @@
    {
     "pitch": "Anderson Glacier moraine and tarn traverse",
     "grade": "Class 2-3 snow/ice",
-    "notes": "From Anderson Pass, ascend the moraine into the Anderson Glacier basin (~5,200 ft), where little glacier remains; traverse above the tarn along the right side of the basin. From high camp on the snowy saddle (~5,100 ft), the traverse passes above Anderson/Valkyrie Lake, which is often still frozen.",
+    "notes": "From Anderson Pass, ascend the moraine into the Anderson Glacier basin (~5,200 ft), where little glacier remains. From high camp on the snowy saddle (~5,100 ft), traverse above the tarn (Anderson/Valkyrie Lake, often still frozen) along the right side of the basin.",
     "from": {
      "pd": [
       5
@@ -574,8 +583,17 @@
     }
    }
   ],
-  "research": [],
-  "unsure": "The climbing_route list says the upper ice is around 60 degrees and the bergschrund area eases near 10,200 ft, while the pitch rows give 65-80 degrees on pitch 7 and put the bergschrund near 10,000 ft; each was kept where it was stated, not resolved."
+  "research": [
+   {
+    "question": "Coleman Headwall: is the upper ice about 60 degrees or 65-80 degrees, and is the bergschrund near 10,000 ft or does the angle ease near 10,200 ft?",
+    "answer": "The published profile puts the start near 8,500 ft and the angle easing to a lower angle near 10,200 ft, with the upper terrain around 55 degrees or more. No source states 65-80 degree ice or gives an elevation for the upper bergschrund, so neither the pitch 7 angle nor the 10,000 ft bergschrund figure could be confirmed or refuted. The pitch-by-pitch values were kept.",
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-mt-baker-coleman-headwall/",
+     "https://summitpost.org/coleman-headwall/157636"
+    ]
+   }
+  ],
+  "unsure": "Research could not settle the upper ice angle (about 60 degrees in one list, 65-80 degrees on pitch 7 in the other) or the bergschrund elevation (near 10,000 ft versus the angle easing near 10,200 ft); the breakdown's values were kept on their pitches."
  },
  {
   "id": "wa_mount_baker_north_ridge",
@@ -694,7 +712,7 @@
    {
     "pitch": "Summit gully",
     "grade": "Class 3",
-    "notes": "Find the gully that leads to the summit block and scramble it, with a few short steps near the top, to the higher south summit. Watch for the correct gully to the true summit block.",
+    "notes": "Find the gully that leads to the summit block and scramble it, with a few short steps near the top, to the higher south summit.",
     "from": {
      "pd": [
       3

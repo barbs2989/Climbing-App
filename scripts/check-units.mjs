@@ -1051,7 +1051,9 @@ async function runVariants() {
   const storeKey = 'if(f.type==="variants")return (vals.approachVariants||[])';
   const storeAt = src.indexOf(storeKey);
   if (storeAt < 0) dead("the variants submit branch is not where this section reads it");
-  const storeEnd = src.indexOf('if(f.type==="sections")', storeAt);
+  // The branch that FOLLOWS the variants one bounds it. That was `sections` until CLIMBING ROUTE's editor was
+  // folded into the pitch editor (2026-12-16); `rappels` follows it now.
+  const storeEnd = src.indexOf('if(f.type==="rappels")return (vals.rappelDetail', storeAt);
   if (storeEnd < 0) dead("could not bound the variants submit branch");
   const storeExpr = src.slice(storeAt + 'if(f.type==="variants")return '.length, storeEnd).replace(/;\s*$/, "");
   if (!/\.map\(/.test(storeExpr) || !/\.filter\(/.test(storeExpr)) dead("the variants branch is not the map/filter shape this section reads");

@@ -19,7 +19,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { patchRow, SUPABASE_URL, requireServiceKey, headers } from "../lib/supabase-env.mjs";
-import { sectionsAsEntries } from "../../lib/breakdownRows.js";
+import { sectionsAsEntries, pitchEntryKind } from "../../lib/breakdownRows.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DIR = path.join(ROOT, "audits/route-breakdown-merge");
@@ -50,6 +50,7 @@ export function foldFor(r) {
   if (!has(pd)) return { next: sectionsAsEntries(cr), kind: "sections only" };
   const m = fixes[r.id] || merged.get(r.id);
   if (!m || !has(m.merged)) return { skip: "holds both lists and has no merge yet" };
+  const flips = [];
   const next = m.merged.map(row => {
     const from = row.from || { pd: [], cr: [] };
     const sole = from.pd.length === 1 && m.merged.filter(x => x.from && x.from.pd.includes(from.pd[0])).length === 1;
@@ -62,9 +63,16 @@ export function foldFor(r) {
     if (row.crux) o.crux = true; else if (!base.crux) delete o.crux;
     // Ground only CLIMBING ROUTE described is a section, whatever its class reads like.
     if (!from.pd.length) o.kind = "section";
+    // A breakdown row keeps the KIND the page drew it as. A leg that took a section's "low 5th" as its
+    // grade would otherwise turn into a roped pitch (P1) nobody recorded.
+    else {
+      const was = pitchEntryKind(pd[from.pd[0] - 1], r), now = pitchEntryKind(o, r);
+      if (was === "stage" && now === "pitch") o.kind = "section";
+      if (was === "pitch" && now === "stage") flips.push(`${r.id}: "${o.pitch}" was a roped pitch and now reads as a section`);
+    }
     return o;
   });
-  return { next, kind: "merged" };
+  return { next, kind: "merged", flips };
 }
 
 async function readRows(ids) {
@@ -93,6 +101,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (now.area_id !== c.area_id) { console.log(`SKIP ${c.id} — area_id is ${now.area_id}, the census had ${c.area_id}`); skipped++; continue; }
     const f = foldFor(c);
     if (f.skip) { console.log(`SKIP ${c.id} — ${f.skip}`); skipped++; continue; }
+    for (const x of f.flips || []) console.log(`  NOTE ${x}`);
     const folded = canon(now.pitch_detail) === canon(f.next);
     if (CLEAR) {
       if (!has(now.climbing_route)) { done++; continue; }

@@ -2,10 +2,56 @@
  {
   "id": "wa_mount_degenhardt_southwest_route",
   "merged": [
-   {"pitch": "Approach", "grade": "", "notes": "The climb begins at the Barrier's upper notch, immediately south of the summit. From Terror Basin, go to the top of the Terror Glacier, walking around any open slots, then up broken rock and heather benches to the notch; from Crescent Creek Basin, a snow ramp leads up to the same notch.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Lower wall", "grade": "", "notes": "From the notch, climb unstable boulders and broken rock bedded in steep dirt to the crest of the south ridge. This is the chossiest ground on the route and the poorest rock: keep the party close together and out of each other's fall line, and expect to want a rope even though the moves are not hard.", "from": {"pd": [2], "cr": [1]}},
-   {"pitch": "West-side ledge traverse", "grade": "", "notes": "Follow the ridge north. A short steep section on the crest is passed by a ledge system traversing left onto the west side of the ridge, which leads to easier scrambling above. This is where parties go wrong: the line is ambiguous and hard to read from below, and traversing too low on the west side leads onto roped climbing of about 5.7 instead of the 4th class ground higher up.", "from": {"pd": [3], "cr": [2]}},
-   {"pitch": "Summit ridge", "grade": "Class 4", "notes": "Near the top the ridge steepens into a few short, exposed steps and crosses small gendarmes before the summit. The climbing is mostly 4th class with a few moves of low 5th; the rock stays loose, so most parties belay these steps. Rappel stations for the descent are found along this upper section. Degenhardt is widely regarded as the chossiest peak in the Southern Pickets, so helmets and careful rope management matter more than the grade suggests.", "from": {"pd": [4], "cr": [3]}}
+   {
+    "pitch": "Approach",
+    "grade": "",
+    "notes": "The climb begins at the Barrier's upper notch, immediately south of the summit. From Terror Basin, go to the top of the Terror Glacier, walking around any open slots, then up broken rock and heather benches to the notch; from Crescent Creek Basin, a snow ramp leads up to the same notch.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Lower wall",
+    "grade": "",
+    "notes": "From the notch, climb unstable boulders and broken rock bedded in steep dirt to the crest of the south ridge. This is the chossiest ground and the poorest rock on the route: keep the party close together and out of each other's fall line, and expect to want a rope even though the moves are not hard.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "West-side ledge traverse",
+    "grade": "",
+    "notes": "Follow the ridge north. A short steep section on the crest is passed by a ledge system traversing left onto the west side of the ridge, which leads to easier scrambling above. This is where parties go wrong: the line is ambiguous and hard to read from below, and traversing too low on the west side leads onto roped climbing of about 5.7 instead of the 4th class ground higher up.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Summit ridge",
+    "grade": "Class 4",
+    "notes": "Near the top the ridge steepens into a few short, exposed steps and crosses small gendarmes before the summit. The climbing is mostly 4th class with a few moves of low 5th; the rock stays loose, so most parties belay these steps. Rappel stations for the descent are found along this upper section. Degenhardt is widely regarded as the chossiest peak in the Southern Pickets, so helmets and careful rope management matter more than the grade suggests.",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      3
+     ]
+    }
+   }
   ],
   "research": [],
   "unsure": null
@@ -13,11 +59,63 @@
  {
   "id": "wa_mount_fernow_southeast_face",
   "merged": [
-   {"pitch": "Trailhead to Leroy Creek cutoff", "grade": "Trail", "notes": "About 3.5 miles of maintained, mostly flat Phelps Creek Trail through forest.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Cutoff to Leroy Basin", "grade": "Class 1-2 climbers' trail", "notes": "Steep, dusty/loose climbers' path gaining about 2,000 ft in 1.5-1.9 miles to camp/water at ~6,100 ft.", "from": {"pd": [2], "cr": []}},
-   {"pitch": "Basin to ridge saddle and glacier crossing", "grade": "Class 2-3", "notes": "Cross-country over heather/scree/talus to a saddle, then a 700-1,000 ft descent and traverse of a small remnant glacier/snowfield below the ridge.", "from": {"pd": [3], "cr": []}},
-   {"pitch": "South/southeast talus and scree slopes", "grade": "Class 2-3", "notes": "Broad talus and scree on Fernow's south/southeast side, roughly a mile of mostly class 2-3 talus toward the summit block. It holds one notably exposed 'unexpected crux': a sloped, gravel-covered slab with about a 30 m drop below and a 10 m traverse across it; rated only class 2 but consequential.", "from": {"pd": [], "cr": [1]}},
-   {"pitch": "Glacier basin to summit block", "grade": "Class 3-4 (brief class 5 moves reported)", "notes": "Loose gullies and ridge terrain lead to multiple route options above ~8,800 ft; parties note short, exposed class 4-5 moves near the top. Above about 8,800 ft the terrain steepens into class 3-4 choss for the final several hundred feet up to the base of the summit block.", "from": {"pd": [4], "cr": [2]}}
+   {
+    "pitch": "Trailhead to Leroy Creek cutoff",
+    "grade": "Trail",
+    "notes": "About 3.5 miles of maintained, mostly flat Phelps Creek Trail through forest.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Cutoff to Leroy Basin",
+    "grade": "Class 1-2 climbers' trail",
+    "notes": "Steep, dusty/loose climbers' path gaining about 2,000 ft in 1.5-1.9 miles to camp/water at ~6,100 ft.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Basin to ridge saddle and glacier crossing",
+    "grade": "Class 2-3",
+    "notes": "Cross-country over heather/scree/talus to a saddle, then a 700-1,000 ft descent and traverse of a small remnant glacier/snowfield below the ridge.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "South/southeast talus and scree slopes",
+    "grade": "Class 2-3",
+    "notes": "Broad talus and scree on Fernow's south/southeast side, roughly a mile of mostly class 2-3 talus toward the summit block. It holds one notably exposed 'unexpected crux': a sloped, gravel-covered slab with about a 30 m drop below and a 10 m traverse across it; rated only class 2 but consequential.",
+    "from": {
+     "pd": [],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Glacier basin to summit block",
+    "grade": "Class 3-4 (brief class 5 moves reported)",
+    "notes": "Loose gullies and ridge terrain lead to multiple route options. Above about 8,800 ft the terrain steepens into class 3-4 choss for the final several hundred feet up to the base of the summit block, and parties note short, exposed class 4-5 moves near the top.",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      2
+     ]
+    }
+   }
   ],
   "research": [],
   "unsure": "The south/southeast talus section (cr 1) has no matching breakdown row and could overlap the cross-country ground of pd 3; it is placed between pd 3 and pd 4."
@@ -25,40 +123,271 @@
  {
   "id": "wa_mount_fury_east_southeast_glaciers",
   "merged": [
-   {"pitch": "Approach: Big Beaver Creek Trail (maintained)", "grade": "Class 1–2", "notes": "Well-maintained 11.5-mile trail, pleasant hiking with stream crossings. Elevation gain 950 ft. Typically 4–5 hours.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Access Creek Bushwhack", "grade": "Class 2", "notes": "Dense brush, devil's club, and talus. Off-trail navigation. Steep scree above 3,800 ft. Approximately 4–5 hours, 1,500 ft gain.", "from": {"pd": [2], "cr": []}},
-   {"pitch": "Access Col to Luna Pass ridge traverse", "grade": "Class 3", "notes": "Steep heather and talus slopes. Possible crampon use for icy patches. Approximately 4.6 hours, 1,800 ft gain.", "from": {"pd": [3], "cr": []}},
-   {"pitch": "Luna Pass to summit ridge approach", "grade": "Class 3–4", "notes": "Skirt the rock knob that towers ~100 ft over Luna Pass via a broad ledge on its northwest face to reach the surprisingly gentle Northeast Ridge crest, then follow the ridge's many short ups and downs toward Fury. Winding ridge with alternating ups/downs. Narrow ramp descent on left (steep, exposed). Vertical drop-offs present. Approximately 2.5 hours.", "from": {"pd": [4], "cr": [1]}},
-   {"pitch": "Class 5.0 rock step", "grade": "5.0", "notes": "A ~25-ft rock step with a climbable vertical crack. Unroped passage feasible for experienced scramblers. Can be rope-protected or downclimbed. Rock quality poor (granodiorite with choss). 30–60 minutes.", "from": {"pd": [5], "cr": [1]}},
-   {"pitch": "Heather chute descent to talus", "grade": "Class 3–4", "notes": "Where the ridge crest drops away, descend a steep, narrow heather chute (~500 ft) into a talus basin around 6,500 ft. Steep chute, loose rock, exposure. Route-finding required. 1–1.5 hours.", "from": {"pd": [6], "cr": [2]}},
-   {"pitch": "Talus and polished slabs to glacier", "grade": "Class 3", "notes": "Contour southwest across talus, heather, and polished slabs to a rocky rib that blocks easy passage. Exposed ledge traverse (described as the 'diciest' section of the route). Rotten rock. The lower of two ledge options, exposed scrambling on wet, mossy rock and steep heather, is generally preferred to the looser, more exposed upper ledge. Approximately 1 hour to glacier base.", "from": {"pd": [7], "cr": [2]}},
-   {"pitch": "Southeast Glacier ascent", "grade": "II", "notes": "Beyond the rib, rope up for the crevassed Southeast Glacier (starting ~6,500-7,000 ft): ascend its true right/climber's-right side on moderate 20-40° snow. Approximately 300 ft vertical of 30–40 degree slopes, steepening to 50 degrees near summit. Work around a bergschrund near 7,900 ft, usually passable on its left side. S-shaped snowfield with crevasses. Running belay or solo travel depending on party experience. Approximately 1.5–2 hours to summit snowpatch.", "from": {"pd": [8], "cr": [3]}},
-   {"pitch": "Final summit snowpatch", "grade": "50 degrees", "notes": "The final summit snowfield steepens from ~30-40° to nearly 50° near the top, firm enough for front-pointing but not always secure for flat-footing, with snow flukes commonly used for running belays before a short snow arête leads to the summit rocks. 40–50 degree slope, approximately 100 ft, poor runout. Narrow snow arête at top with two rocky points. Southwest point is higher, more accessible summit. Rock quality poor. Crampons essential. 30–45 minutes.", "from": {"pd": [9], "cr": [4]}}
+   {
+    "pitch": "Approach: Big Beaver Creek Trail (maintained)",
+    "grade": "Class 1–2",
+    "notes": "Well-maintained 11.5-mile trail, pleasant hiking with stream crossings. Elevation gain 950 ft. Typically 4–5 hours.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Access Creek Bushwhack",
+    "grade": "Class 2",
+    "notes": "Dense brush, devil's club, and talus. Off-trail navigation. Steep scree above 3,800 ft. Approximately 4–5 hours, 1,500 ft gain.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Access Col to Luna Pass ridge traverse",
+    "grade": "Class 3",
+    "notes": "Steep heather and talus slopes. Possible crampon use for icy patches. Approximately 4.6 hours, 1,800 ft gain.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Luna Pass to summit ridge approach",
+    "grade": "Class 3–4",
+    "notes": "Skirt the rock knob that towers ~100 ft over Luna Pass via a broad ledge on its northwest face to reach the surprisingly gentle Northeast Ridge crest, then follow the ridge's many short ups and downs toward Fury. Winding ridge with alternating ups/downs. Narrow ramp descent on left (steep, exposed). Vertical drop-offs present. Approximately 2.5 hours.",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Class 5.0 rock step",
+    "grade": "5.0",
+    "notes": "A ~25-ft rock step with a climbable vertical crack. Unroped passage feasible for experienced scramblers. Can be rope-protected or downclimbed. Rock quality poor (granodiorite with choss). 30–60 minutes.",
+    "from": {
+     "pd": [
+      5
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Heather chute descent to talus",
+    "grade": "Class 3–4",
+    "notes": "Where the ridge crest drops away, descend a steep, narrow heather chute (~500 ft) into a talus basin around 6,500 ft. Steep chute, loose rock, exposure. Route-finding required. 1–1.5 hours.",
+    "from": {
+     "pd": [
+      6
+     ],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Talus and polished slabs to glacier",
+    "grade": "Class 3",
+    "notes": "Contour southwest across talus, heather, and polished slabs to a rocky rib that blocks easy passage. Exposed ledge traverse (described as the 'diciest' section of the route). Rotten rock. The lower of two ledge options, exposed scrambling on wet, mossy rock and steep heather, is generally preferred to the looser, more exposed upper ledge. Approximately 1 hour to glacier base.",
+    "from": {
+     "pd": [
+      7
+     ],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Southeast Glacier ascent",
+    "grade": "II",
+    "notes": "Beyond the rib, rope up for the crevassed Southeast Glacier (starting ~6,500-7,000 ft): ascend its true right/climber's-right side on moderate 20-40° snow. Approximately 300 ft vertical of 30–40 degree slopes, steepening to 50 degrees near summit. Work around a bergschrund near 7,900 ft, usually passable on its left side. S-shaped snowfield with crevasses. Running belay or solo travel depending on party experience. Approximately 1.5–2 hours to summit snowpatch.",
+    "from": {
+     "pd": [
+      8
+     ],
+     "cr": [
+      3
+     ]
+    }
+   },
+   {
+    "pitch": "Final summit snowpatch",
+    "grade": "50 degrees",
+    "notes": "The final summit snowfield steepens from ~30-40° to nearly 50° near the top, firm enough for front-pointing but not always secure for flat-footing, with snow flukes commonly used for running belays before a short snow arête leads to the summit rocks. 40–50 degree slope, approximately 100 ft, poor runout. Narrow snow arête at top with two rocky points. Southwest point is higher, more accessible summit. Rock quality poor. Crampons essential. 30–45 minutes.",
+    "from": {
+     "pd": [
+      9
+     ],
+     "cr": [
+      4
+     ]
+    }
+   }
   ],
   "research": [
-   {"question": "Is the rock step on the northeast ridge Class 3 or 5.0, and which side is the bergschrund passed on?", "answer": "The published route description rates the rock on this route from Class 3 to Class 5, so the higher grade (5.0) is kept for the step. Descriptions say to go around the bergschrund on the left, so the pd 'requires direct ascent' phrase was dropped.", "sources": ["https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/mount-fury-southeast-glacier", "https://summitpost.org/normal-from-luna-saddle/159970"]}
+   {
+    "question": "Is the rock step on the northeast ridge Class 3 or 5.0, and which side is the bergschrund passed on?",
+    "answer": "The published route description rates the rock on this route from Class 3 to Class 5, so the higher grade (5.0) is kept for the step. Descriptions say to go around the bergschrund on the left, so the pd 'requires direct ascent' phrase was dropped.",
+    "sources": [
+     "https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/mount-fury-southeast-glacier",
+     "https://summitpost.org/normal-from-luna-saddle/159970"
+    ]
+   },
+   {
+    "question": "Rock step on the northeast ridge (Class 3 or 5.0) and which side the bergschrund is passed on (second check).",
+    "answer": "A published route page for the Luna Saddle line says to go around the bergschrund on the left and then climb the final steep glacier, which supports passing on the left. No page found states the grade of the 25-ft vertical crack step; one other Fury ridge step is rated 5.4, but that is a different ridge. The 5.0 value (the pitch_detail value, and the higher of the two) stays.",
+    "sources": [
+     "https://summitpost.org/normal-from-luna-saddle/159970",
+     "https://www.summitpost.org/mount-fury/152299"
+    ]
+   }
   ],
-  "unsure": "The rock step was given as Class 3 by one list and 5.0 by the other; 5.0 kept. The bergschrund was given as 'passable on the left' versus 'requires direct ascent'; left kept per research, the direct-ascent phrase dropped."
+  "unsure": "The rock step is Class 3 in one list and 5.0 in the other; no source could confirm it, so the breakdown's 5.0 is kept. The bergschrund is passed on the left per the published route page."
  },
  {
   "id": "wa_mount_fury_west_west_ridge",
   "merged": [
-   {"pitch": "Approach", "grade": "", "notes": "Hannegan Pass Trail to Whatcom Pass (~18 mi one-way per the original account), then across the crevassed Whatcom Icefall to the cliffs above the Challenger Glacier, descending to a Perfect Pass base camp.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Small glacier northwest of the peak", "grade": "Glacier", "notes": "The northwest side is reached by a small glacier tucked beneath the peak, gained from the ridge system running toward Luna. Snow travel here is straightforward and kickable in good conditions, but it is glacier terrain and the surrounding ground is broken. This line is documented mainly as a descent by parties traversing the Northern Pickets rather than as a commonly repeated ascent, so expect to be route-finding from first principles.", "from": {"pd": [], "cr": [1]}},
-   {"pitch": "Ledges to the ridge crest", "grade": "", "notes": "Leave the glacier and work up dirty, ledge-broken terrain on the northwest flank to gain the west ridge crest. The rock is poor and vegetated, with few obvious anchors; parties descending this ground have found it slow and awkward rather than technically hard. Route-finding through the ledge bands is the real difficulty and a wrong tier can cliff you out.", "from": {"pd": [], "cr": [2]}},
-   {"pitch": "Chimneys", "grade": "Class 4-5", "notes": "Two steep, loose, 'unpromising' shallow chimneys directly beneath and about 1,000 ft below the west summit; the first-ascent party split to scout alternate lines. From the crest, an ascending traverse east across loose rock leads into a chute that tops out slightly east of the summit. Everything on this upper section is choss, including shockingly mobile large talus on the summit ridges of the massif generally. Retreat is the concern that dominates: this is one of the most remote summits in the range, the rock takes gear poorly, and there is no quick way off.", "from": {"pd": [2], "cr": [3]}},
-   {"pitch": "Summit scramble", "grade": "Class 3-4", "notes": "Short, easy scramble from the top of the chimneys to the true summit.", "from": {"pd": [3], "cr": []}}
+   {
+    "pitch": "Approach",
+    "grade": "",
+    "notes": "Hannegan Pass Trail to Whatcom Pass (~18 mi one-way per the original account), then across the crevassed Whatcom Icefall to the cliffs above the Challenger Glacier, descending to a Perfect Pass base camp.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Small glacier northwest of the peak",
+    "grade": "Glacier",
+    "notes": "The northwest side is reached by a small glacier tucked beneath the peak, gained from the ridge system running toward Luna. Snow travel here is straightforward and kickable in good conditions, but it is glacier terrain and the surrounding ground is broken. This line is documented mainly as a descent by parties traversing the Northern Pickets rather than as a commonly repeated ascent, so expect to be route-finding from first principles.",
+    "from": {
+     "pd": [],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Ledges to the ridge crest",
+    "grade": "",
+    "notes": "Leave the glacier and work up dirty, ledge-broken terrain on the northwest flank to gain the west ridge crest. The rock is poor and vegetated, with few obvious anchors; parties descending this ground have found it slow and awkward rather than technically hard. Route-finding through the ledge bands is the real difficulty and a wrong tier can cliff you out.",
+    "from": {
+     "pd": [],
+     "cr": [
+      2
+     ]
+    }
+   },
+   {
+    "pitch": "Ascending traverse and summit chute",
+    "grade": "",
+    "notes": "From the crest, an ascending traverse east across loose rock leads into a chute that tops out slightly east of the summit. Everything on this upper section is choss, including shockingly mobile large talus on the summit ridges of the massif generally. Retreat is the concern that dominates: this is one of the most remote summits in the range, the rock takes gear poorly, and there is no quick way off.",
+    "from": {
+     "pd": [],
+     "cr": [
+      3
+     ]
+    }
+   },
+   {
+    "pitch": "Chimneys",
+    "grade": "Class 4-5",
+    "notes": "Two steep, loose, 'unpromising' shallow chimneys directly beneath and about 1,000 ft below the west summit; the first-ascent party split to scout alternate lines.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Summit scramble",
+    "grade": "Class 3-4",
+    "notes": "Short, easy scramble from the top of the chimneys to the true summit.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": []
+    }
+   }
   ],
-  "research": [],
-  "unsure": "The climbing_route list describes a northwest line (glacier, ledges, traverse and chute) while the breakdown describes chimneys below the west summit; the two may be different lines, and cr 3 is attached to the chimneys row as the closest upper ground."
+  "research": [
+   {
+    "question": "Do the northwest glacier/ledge/chute line and the chimneys below the west summit describe the same line on West Fury?",
+    "answer": "No published description of a west ridge route with chimneys or a northwest glacier line was found. The nearby documented line on West Fury is the Mongo Ridge on the south buttress, a different route. This could not be settled.",
+    "sources": [
+     "https://publications.americanalpineclub.org/articles/12200713002/North-America-United-States-Washington-Cascade-Range-Mt-Fury-West-Peak-Mongo-Ridge",
+     "https://www.summitpost.org/mount-fury/152299"
+    ]
+   }
+  ],
+  "unsure": "Research could not settle whether the northwest glacier, ledge and chute list and the chimneys breakdown are the same line, so the rows follow each list's own order and the chimneys row is kept as the breakdown has it."
  },
  {
   "id": "wa_mount_hinman_hinman_glacier",
   "merged": [
-   {"pitch": "Approach (Necklace Valley trailhead to Emerald Lake)", "grade": "Class 1 trail", "notes": "4-5 hours, 2,700 ft gain on maintained trail through dense forest and up into Necklace Valley", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Off-trail scramble (head of Necklace Basin to La Bohn Lakes)", "grade": "Class 2-3 scramble", "notes": "1-2 hours, steep waterfall bypass slope is Class 3; loose, broken rock and minimal switchbacks; steep and rooty", "from": {"pd": [2], "cr": []}},
-   {"pitch": "Hinman/Foss Glacier basin from La Bohn Gap", "grade": "Class 2-3, snowfield", "notes": "From La Bohn Gap the route continues north onto what remains of the Hinman/Foss Glacier basin, now much diminished and largely bare rock/permanent snowfield rather than a true crevassed glacier in most recent seasons, but still worth crampons/axe and glacier-travel judgment in early season or after a big snow year. Potential crevasse/bergschrund hazard on the lingering glacier remnant, mostly early-season. From La Bohn Lakes this stretch takes part of the 3-4 hours and 1,500 ft gain of the ridge traverse, through talus and mixed Class 2-3 terrain.", "from": {"pd": [3], "cr": [1]}},
-   {"pitch": "Summit ridge to the true summit", "grade": "Class 2, brief Class 3", "notes": "Ridge/scree scrambling to the summit ridge and along it about half a mile to the true summit (7,492 ft). Heavily fractured summit ridge with questionable footing and 100-500 ft exposure; loose rock throughout, including on the final scramble.", "from": {"pd": [3], "cr": [2]}}
+   {
+    "pitch": "Approach (Necklace Valley trailhead to Emerald Lake)",
+    "grade": "Class 1 trail",
+    "notes": "4-5 hours, 2,700 ft gain on maintained trail through dense forest and up into Necklace Valley",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Off-trail scramble (head of Necklace Basin to La Bohn Lakes)",
+    "grade": "Class 2-3 scramble",
+    "notes": "1-2 hours, steep waterfall bypass slope is Class 3; loose, broken rock and minimal switchbacks; steep and rooty",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Hinman/Foss Glacier basin from La Bohn Gap",
+    "grade": "Class 2-3, snowfield",
+    "notes": "From La Bohn Gap the route continues north onto what remains of the Hinman/Foss Glacier basin, now much diminished and largely bare rock/permanent snowfield rather than a true crevassed glacier in most recent seasons, but still worth crampons/axe and glacier-travel judgment in early season or after a big snow year. Potential crevasse/bergschrund hazard on the lingering glacier remnant, mostly early-season. The whole ridge traverse from La Bohn Lakes to the summit takes 3-4 hours and gains 1,500 ft, through talus and mixed Class 2-3 terrain.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Summit ridge to the true summit",
+    "grade": "Class 2, brief Class 3",
+    "notes": "Ridge/scree scrambling to the summit ridge and along it about half a mile to the true summit (7,492 ft). Heavily fractured summit ridge with questionable footing and 100-500 ft exposure; loose rock throughout, including on the final scramble.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      2
+     ]
+    }
+   }
   ],
   "research": [],
   "unsure": "The single breakdown row for the ridge traverse was split in two to hold the glacier basin and the summit ridge."
@@ -66,9 +395,41 @@
  {
   "id": "wa_mount_la_crosse_scramble",
   "merged": [
-   {"pitch": "Approach", "grade": "Trail", "notes": "Duckabush Trailhead to the LaCrosse Pass Trail junction via Duckabush River Trail #803, roughly 15-16 miles with about 3,600 ft of gain over the Little/Big Hump benches.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Pass crossing", "grade": "Class 1", "notes": "LaCrosse Pass Trail over the Duckabush/West Fork Dosewallips divide, about 6.4 miles; from the Duckabush side it climbs roughly 3,000 ft to the pass.", "from": {"pd": [2], "cr": []}},
-   {"pitch": "Summit scramble", "grade": "Class 2-3", "notes": "Leave the trail for the off-trail scramble to the summit: talus and heather ridge running roughly a mile from near LaCrosse Pass to the summit; no roped climbing, straightforward route-finding in good visibility.", "from": {"pd": [3], "cr": [1]}}
+   {
+    "pitch": "Approach",
+    "grade": "Trail",
+    "notes": "Duckabush Trailhead to the LaCrosse Pass Trail junction via Duckabush River Trail #803, roughly 15-16 miles with about 3,600 ft of gain over the Little/Big Hump benches.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Pass crossing",
+    "grade": "Class 1",
+    "notes": "LaCrosse Pass Trail over the Duckabush/West Fork Dosewallips divide, about 6.4 miles; from the Duckabush side it climbs roughly 3,000 ft to the pass.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Summit scramble",
+    "grade": "Class 2-3",
+    "notes": "Leave the trail for the off-trail scramble to the summit: talus and heather ridge running roughly a mile from near LaCrosse Pass to the summit; no roped climbing, straightforward route-finding in good visibility.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      1
+     ]
+    }
+   }
   ],
   "research": [],
   "unsure": null
@@ -76,10 +437,54 @@
  {
   "id": "wa_mount_larrabee_south_ridge",
   "merged": [
-   {"pitch": "Trailhead to High Pass", "grade": "Trail, Class 1-2", "notes": "Maintained High Pass Trail via Low Pass then High Pass, roughly 2.3 miles one-way; can hold snow/avalanche debris into summer.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "High Pass basin to SW spur", "grade": "Class 2", "notes": "Leave the trail a short way past High Pass, traverse/descend about 100-200 ft into the basin, then ascend boulder fields, scree, and dirt to the southwest spur near 6,900 ft.", "from": {"pd": [2], "cr": []}},
-   {"pitch": "Summit gully", "grade": "Class 3-4", "notes": "From the southwest spur at approximately 6,900 ft is the route-finding crux: locate a gully system cut into the rock face. Two narrow gully channels about 30 ft apart split the rocky face; take the right-hand one, ascending the narrowing gully, which opens into broken rock, to gain the crest of the south ridge. The rock here is notoriously loose and crumbly by Cascades standards; helmets are strongly recommended and parties should keep group size small (6 or fewer) and spread out to manage rockfall risk to those below.", "from": {"pd": [3], "cr": [1]}},
-   {"pitch": "Ridge to summit", "grade": "Class 3", "notes": "Follow the ridge crest, favoring the west side, to the summit. A faint boot path and scattered cairns mark much of this stretch but both disappear for long sections, so be prepared to route-find. The upper ridge rock is loose and crumbly.", "from": {"pd": [4], "cr": [2]}}
+   {
+    "pitch": "Trailhead to High Pass",
+    "grade": "Trail, Class 1-2",
+    "notes": "Maintained High Pass Trail via Low Pass then High Pass, roughly 2.3 miles one-way; can hold snow/avalanche debris into summer.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "High Pass basin to SW spur",
+    "grade": "Class 2",
+    "notes": "Leave the trail a short way past High Pass, traverse/descend about 100-200 ft into the basin, then ascend boulder fields, scree, and dirt to the southwest spur near 6,900 ft.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Summit gully",
+    "grade": "Class 3-4",
+    "notes": "From the southwest spur at approximately 6,900 ft is the route-finding crux: locate a gully system cut into the rock face. Two narrow gully channels about 30 ft apart split the rocky face; take the right-hand one, ascending the narrowing gully, which opens into broken rock, to gain the crest of the south ridge. The rock here is notoriously loose and crumbly by Cascades standards; helmets are strongly recommended and parties should keep group size small (6 or fewer) and spread out to manage rockfall risk to those below.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Ridge to summit",
+    "grade": "Class 3",
+    "notes": "Follow the ridge crest, favoring the west side, to the summit. A faint boot path and scattered cairns mark much of this stretch but both disappear for long sections, so be prepared to route-find. The upper ridge rock is loose and crumbly.",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      2
+     ]
+    }
+   }
   ],
   "research": [],
   "unsure": null
@@ -87,10 +492,57 @@
  {
   "id": "wa_mount_lyall_south_route",
   "merged": [
-   {"pitch": "Approach", "grade": "Brush, windfall", "notes": "From Swamp Creek Camp, take the unmaintained Swamp Creek Trail and cross Swamp Creek at about 3,600 ft on a big log. Beyond it the valley is choked with down trees. At about 4,000 ft turn uphill beside a side stream into the brushy, rocky west basin. That stream near 5,200 ft is the first water above the creek. Then work east, gaining about 600 ft, into the broad basin below the peak.", "from": {"pd": [1], "cr": []}},
-   {"pitch": "Lower SW Ridge", "grade": "Talus, scree, snow", "notes": "From the basin, turn south along the edge of a steep, larch-dotted scree slope. Climb talus and heather to gain the southwest ridge, heading straight for the notch at about 7,300 ft over talus and any lingering snow. Sable Ridge comes into view at the notch.", "from": {"pd": [2], "cr": [1]}},
-   {"pitch": "Traverse", "grade": "Class 3, exposed", "notes": "The southwest ridge above the notch soon runs into cliffs. Drop about 100 ft on grass around the buttress, then traverse upward below a striking band of white vertical rock, passing below the distinctive band of white rock. Hug the base of the wall beneath an overhang, where the sloping slabs are sprinkled with small loose stones that roll underfoot.", "from": {"pd": [3], "cr": [1]}},
-   {"pitch": "Summit Gully", "grade": "Class 3-4, exposed", "notes": "Enter the exposed Class 3 gully, which narrows as it nears the summit. The final 200 ft or so is choss, climbed through stacked Class 3-4 boulders to the summit block. Test every hold and keep the party out of each other's fall line. Descend the same way.", "from": {"pd": [4], "cr": [2, 3]}}
+   {
+    "pitch": "Approach",
+    "grade": "Brush, windfall",
+    "notes": "From Swamp Creek Camp, take the unmaintained Swamp Creek Trail and cross Swamp Creek at about 3,600 ft on a big log. Beyond it the valley is choked with down trees. At about 4,000 ft turn uphill beside a side stream into the brushy, rocky west basin. That stream near 5,200 ft is the first water above the creek. Then work east, gaining about 600 ft, into the broad basin below the peak.",
+    "from": {
+     "pd": [
+      1
+     ],
+     "cr": []
+    }
+   },
+   {
+    "pitch": "Lower SW Ridge",
+    "grade": "Talus, scree, snow",
+    "notes": "From the basin, turn south along the edge of a steep, larch-dotted scree slope. Climb talus and heather to gain the southwest ridge, heading straight for the notch at about 7,300 ft over talus and any lingering snow. Sable Ridge comes into view at the notch.",
+    "from": {
+     "pd": [
+      2
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Traverse",
+    "grade": "Class 3, exposed",
+    "notes": "The southwest ridge above the notch soon runs into cliffs. Drop about 100 ft on grass around the buttress, then traverse upward below a striking band of white vertical rock. Hug the base of the wall beneath an overhang, where the sloping slabs are sprinkled with small loose stones that roll underfoot.",
+    "from": {
+     "pd": [
+      3
+     ],
+     "cr": [
+      1
+     ]
+    }
+   },
+   {
+    "pitch": "Summit Gully",
+    "grade": "Class 3-4, exposed",
+    "notes": "Enter the exposed Class 3 gully, which narrows as it nears the summit. The final 200 ft or so is choss, climbed through stacked Class 3-4 boulders to the summit block. Test every hold and keep the party out of each other's fall line. Descend the same way.",
+    "from": {
+     "pd": [
+      4
+     ],
+     "cr": [
+      2,
+      3
+     ]
+    }
+   }
   ],
   "research": [],
   "unsure": null

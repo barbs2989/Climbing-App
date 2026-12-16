@@ -45,7 +45,7 @@
    {
     "pitch": "Snow arete",
     "grade": "Exposed snow arete traverse",
-    "notes": "Knife-edge arete requiring careful tool and crampon placement. Climb a short knife-edge snow arête, then traverse left across more runnels toward a leaning rock tower, using the moat where the snow meets the rock face. The drop-offs are steep on both sides; protect with pickets and keep each placement deliberate.",
+    "notes": "Knife-edge snow arete requiring careful tool and crampon placement, then a traverse left across more runnels toward a leaning rock tower, using the moat where the snow meets the rock face. The drop-offs are steep on both sides; protect with pickets and keep each placement deliberate.",
     "from": {
      "pd": [
       4
@@ -144,7 +144,7 @@
    {
     "pitch": "Upper Whitman Glacier",
     "grade": "Snow to ~45°",
-    "notes": "Traverse the upper Whitman Glacier at low angle to get past cliffs, then turn uphill on steepening snow toward the peak's high shoulder, reported at 45° or more on its upper part, stepping over a bergschrund. Big sun cups make it slow and tiring later in the season; in soft snow pickets need burying as deadmen, and some parties run belays here.",
+    "notes": "Traverse the upper Whitman Glacier at low angle to get past cliffs, then turn uphill on steepening snow toward the peak's high shoulder, at 45° or more on its upper part, stepping over a bergschrund. Big sun cups make it slow and tiring later in the season; in soft snow pickets need burying as deadmen, and some parties run belays here.",
     "from": {
      "pd": [
       2
@@ -188,7 +188,7 @@
    {
     "pitch": "1",
     "grade": "Class 3 (direct) / Class 2 (talus-bench bypass)",
-    "notes": "County-line ridge from the Sentinel Peak-Lizard Mountain saddle (6,940 ft), reached from Lizard Col, to the summit (7,420 ft), ~480 ft of relief. Direct ridge crest is Class 3; an easier bypass traverses talus and duff benches on the west face. The South Route gains the south ridge directly to the summit, a straightforward but loose scramble; stay near the crest to avoid the worst rubble on the flanks (Class 2).",
+    "notes": "County-line ridge from the Sentinel Peak-Lizard Mountain saddle (6,940 ft) to the summit (7,420 ft), ~480 ft of relief. The direct ridge crest is Class 3; an easier bypass traverses talus and duff benches on the west face. It is a straightforward but loose scramble, so stay near the crest to avoid the worst rubble on the flanks.",
     "lengthM": null,
     "from": {
      "pd": [
@@ -203,9 +203,10 @@
   "research": [
    {
     "question": "Lizard Mountain: ~480 ft of relief from the saddle at 6,940 ft or ~600 vertical ft from Lizard Col; and Class 2 vs Class 3 on the ridge?",
-    "answer": "No source found gave a height or class for the south ridge from Lizard Col, so nothing settled it.",
+    "answer": "Not settled. One trip report gives Lizard Col as 6,798 ft, which would be about 620 ft below the 7,420 ft summit, but that does not match the 6,940 ft saddle and no source gives a class for the ridge, so the breakdown figures are kept.",
     "sources": [
-     "https://www.mountainproject.com/route/116969398/ptarmigan-traverse"
+     "https://www.mountainproject.com/route/116969398/ptarmigan-traverse",
+     "https://www.mountaineers.org/activities/trip-reports/intermediate-alpine-climb-ptarmigan-traverse"
     ]
    }
   ],
@@ -234,7 +235,7 @@
    {
     "pitch": 2,
     "grade": "Class 4",
-    "notes": "Where the narrows end, turn to the north and go over a short rock step to arrive at the highest snowfield on the peak, below the summit ridge. Solid Pickets gneiss with moderate 4th-class moves and minimal protection. This is the transition from snow to rock and the point at which the party commits to the upper route; the whole climb above the cirque is only about 400 ft in four pitches.",
+    "notes": "A short rock step above the glacier, where the narrows end, gains the highest snowfield on the peak, below the summit ridge. Solid Pickets gneiss with moderate 4th-class moves and minimal protection. This is the transition from snow to rock and the point at which the party commits to the upper route; the whole climb above the cirque is only about 400 ft in four pitches.",
     "bolts": 0,
     "anchor": "Gear",
     "lengthM": 20,
@@ -268,7 +269,7 @@
    {
     "pitch": 4,
     "grade": "Easy 5th (5.4)",
-    "notes": "Final slab leads traverse the ridge avoiding towers to the south before climbing the exposed 25-foot summit block, the technical high point of the route. The climbing overall is rated 4th class with a move of easy 5th, Grade II. Descend by rappelling where possible or downclimbing the route back to the snowfield and snow, with rappels recommended for the steeper sections. Because the hanging glacier below has to be recrossed to get home, a party that finds it in poor condition on the way up should treat that as the turnaround decision rather than pressing on.",
+    "notes": "Final slab leads traverse the ridge avoiding towers to the south before climbing the exposed 25-foot summit block, the technical high point of the route. The climbing overall is rated 4th class with a move of easy 5th, Grade II. Descend by downclimbing the route back to the snowfield, rappelling where possible and recommended for the steeper sections. Because the hanging glacier below has to be recrossed to get home, a party that finds it in poor condition on the way up should treat that as the turnaround decision rather than pressing on.",
     "bolts": 0,
     "anchor": "Rock horn/sling",
     "lengthM": 25,
@@ -286,13 +287,13 @@
   "research": [
    {
     "question": "Is the slab climbing above the snowfield on Luna Glacier 4th class or low 5th?",
-    "answer": "A route listing gives 4th-class leads overall with a move of easy 5th, Grade II, which does not settle the slab grade. The breakdown's 5.2-5.4 is kept as the higher grade.",
+    "answer": "A route listing gives a few leads of class 4 rock to the summit, rated easy 5th overall, so the sources straddle the line. The breakdown's 5.2-5.4 is kept as the higher grade.",
     "sources": [
      "https://open-tacos-3kyf6na7z-openbeta-dev.vercel.app/climb/f42fd574-7061-5c6b-883d-22623473d8e2/luna-glacier"
     ]
    }
   ],
-  "unsure": "The climbing route calls the slabs class 4 while the breakdown grades them 5.2-5.4; the breakdown (higher) grade is kept. The breakdown marks pitch 1 crux false although its own notes call the glacier the crux."
+  "unsure": "The climbing route calls the slabs class 4 while the breakdown grades them 5.2-5.4; the higher breakdown grade is kept. The breakdown marks pitch 1 crux false although its own notes call the glacier the crux."
  },
  {
   "id": "wa_luna_peak_southwest_ridge",
@@ -335,7 +336,7 @@
    {
     "pitch": "Ridge traverse to the true summit",
     "grade": "Class 3-4",
-    "notes": "~500 ft of loose, exposed ridge from the false summit to the true summit; the true summit lies beyond a short connecting ridge that is the only technical part of the peak. Drop roughly 5 ft off the false summit and scramble a narrow, very exposed 4th-class crest: a snow-covered cliff falls several hundred feet down the northwest face on one side and a snow-free cliff drops the southeast face on the other. One party reported a ~15 ft Class 4 chimney off the false summit followed by narrow ledges. Following east-side ledges avoids most Class 4 moves; a commonly used variation drops onto a ledge on the southeast side, scrambles back to the ridge behind the summit and finishes with a few 4th-class moves from the back. Descent reverses the route; there is no water above the Access Creek basin, so the summit push is done on what you carry.",
+    "notes": "~500 ft of loose, exposed ridge from the false summit to the true summit; the true summit lies beyond a short connecting ridge that is the only technical part of the peak. Drop roughly 5 ft off the false summit and scramble a narrow, very exposed 4th-class crest: a snow-covered cliff falls several hundred feet down the northwest face on one side and a snow-free cliff drops the southeast face on the other. One party found a ~15 ft Class 4 chimney off the false summit followed by narrow ledges. Following east-side ledges avoids most Class 4 moves; a commonly used variation drops onto a ledge on the southeast side, scrambles back to the ridge behind the summit and finishes with a few 4th-class moves from the back. Descent reverses the route; there is no water above the Access Creek basin, so the summit push is done on what you carry.",
     "from": {
      "pd": [
       4
@@ -346,8 +347,17 @@
     }
    }
   ],
-  "research": [],
-  "unsure": "The breakdown says to stay off the broad south ridge on the way to the false summit while the climbing route climbs a broad ridge there; I kept the breakdown wording and dropped 'ridge' for the climbing route's slopes. The ridge is ~500 ft long in one list and called short in the other."
+  "research": [
+   {
+    "question": "How hard and how long is the connecting ridge from the false to the true summit of Luna Peak?",
+    "answer": "Descriptions range from exposed Class 3 to a narrow 4th-class crest with a short drop off the false summit, so the Class 3-4 range and the ledge variation are kept; no source settles the 5 ft versus 15 ft drop.",
+    "sources": [
+     "https://summitpost.org/luna-pass-sw-ridge/158668",
+     "https://stephabegg.com/?p=8951"
+    ]
+   }
+  ],
+  "unsure": "Sources differ on the connecting ridge (Class 3 to 4, a 5 ft versus a 15 ft drop off the false summit); the row keeps the Class 3-4 range. The breakdown says to stay off the broad south ridge while the climbing route climbs a broad ridge, and the two lengths (about 500 ft versus a short ridge) were not reconciled."
  },
  {
   "id": "wa_mcmillan_spire_west_west_ridge",

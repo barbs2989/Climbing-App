@@ -35,7 +35,12 @@ const read = (f) => readAppFile(path.join(ROOT, f));
 const dead = (m) => { console.error(`check:contrib-field-columns FAILED — ${m}. Nothing was checked.`); process.exit(1); };
 
 // Rows for keys no form offers yet, each with the reason it is allowed to exist.
-const EXTRA = {};
+const EXTRA = {
+  // 2026-12-16: CLIMBING ROUTE was folded into ROUTE BREAKDOWN (pitchDetail), so no form offers this key any
+  // more. The row stays so an edit filed under it before the fold still names its column when the owner
+  // reviews it; lib/db-route-row.js shows an approved one as breakdown sections on a route with no breakdown.
+  climbingRoute: "retired from the form when its sections became rows of pitchDetail; kept for edits already filed",
+};
 // Rows whose key has no routes column, each with the reason (the level is computed as 'low' when
 // nothing is stored, which for these means: until the owner approves something).
 const NO_COLUMN = {

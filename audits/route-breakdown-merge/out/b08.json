@@ -47,7 +47,7 @@
    {
     "pitch": 1,
     "grade": "5.2 (Class 4-5)",
-    "notes": "From the base above Klawatti Col, lead a short low-5th-class rock step to clear the bergschrund/moat where the glacier has pulled away from the face. The base is guarded by a bergschrund and, later in the season, a moat where the snow has pulled back from the rock. Parties describe a short Class 4-5 pitch, the technical crux of the route, of 4th to easy 5th class rock, and separately several 4th-class moves in the steep gully above the moat; which of these you get depends entirely on how much snow remains. Rock is compact but can be loose in spots, so test holds and build the belay off slung horns or small gear rather than bolts (none present). Snow bridges here are thin and receding by midsummer, and rappel slings have been found on the east side of the constriction. Late in the season the face below loses its snow and turns slabby, which is when the moat becomes the deciding problem.",
+    "notes": "From the base above Klawatti Col, lead a short low-5th-class rock step (Class 4-5) to clear the bergschrund/moat where the glacier has pulled away from the face; it is the technical crux of the route. The base is guarded by a bergschrund and, later in the season, a moat where the snow has pulled back from the rock. Depending on how much snow remains, you get either a short lead of 4th to easy 5th class rock or several 4th-class moves in the steep gully above the moat. Rock is compact but can be loose in spots, so test holds and build the belay off slung horns or small gear rather than bolts (none present). Snow bridges here are thin and receding by midsummer, and rappel slings have been found on the east side of the constriction. Late in the season the face below loses its snow and turns slabby, which is when the moat becomes the deciding problem.",
     "bolts": 0,
     "anchor": "Horn/gear (sling)",
     "lengthM": 30,
@@ -121,7 +121,7 @@
    {
     "pitch": "Glacier crossing",
     "grade": "PD (glacier)",
-    "notes": "Roped travel from camp, climbing to Foam Pass and crossing the White Chuck Glacier and over Glacier Gap onto the White River Glacier, negotiating crevasses and, late season, a shallow icefall. Rope, crampons and axe are standard gear here; crevasses are typically open and visible to weave around by late summer but can be harder to read under early-season snow bridges.",
+    "notes": "Roped travel from camp across the White Chuck Glacier and over Glacier Gap onto the White River Glacier, negotiating crevasses and, late season, a shallow icefall. Rope, crampons and axe are standard gear here; crevasses are typically open and visible to weave around by late summer but can be harder to read under early-season snow bridges.",
     "from": {
      "pd": [
       3
@@ -145,7 +145,7 @@
    {
     "pitch": "Summit scramble",
     "grade": "Class 2-3",
-    "notes": "From the top of the snow, an easy talus-and-ledge scramble (Class 2+) leads to the summit ridge and its twin tops. Scramble talus and ledges to the true summit; Kololo Peaks has twin summits a short scramble apart, and the eastern one is the true high point by 10-15 ft, so tag both.",
+    "notes": "From the top of the snow, an easy talus-and-ledge scramble (Class 2+) leads to the summit ridge and its twin tops, a short scramble apart. The eastern one is the true high point by 10-15 ft, so tag both.",
     "from": {
      "pd": [
       4
@@ -157,7 +157,7 @@
    }
   ],
   "research": [],
-  "unsure": "Foam Pass appears both as the end of the cross-country leg (pd 2) and as something climbed to from camp (cr 1); kept as written. Row 4 is a snow-and-ice section the breakdown did not list."
+  "unsure": "One list ends the cross-country leg with Foam Pass before camp, the other starts from camp and climbs to Foam Pass; research found nothing on it, so the breakdown order (Foam Pass crossed before camp) is kept."
  },
  {
   "id": "wa_la_bohn_peak_southwest_slopes",
@@ -226,14 +226,15 @@
   "research": [
    {
     "question": "Gain from the Lake of the Woods camp to the summit of Lake Mountain: about 1,600 ft or 1,300-1,400 ft?",
-    "answer": "Not settled. Sources found give only whole-trip totals and no figure for the east ridge push alone.",
+    "answer": "A 2025 trip report puts the summit day at about 1,600 ft of gain from camp, a little over a mile each way, which supports the breakdown figure. The other published figures are whole-trip totals.",
     "sources": [
-     "https://mountaineers.org/activities/routes-places/monument-peak-lake-mountain",
-     "https://www.summitpost.org/mountain/rock/151507/lake-mountain.html"
+     "https://adminonly.wta.org/go-hiking/trip-reports/trip_report-2025-10-09.143019513121",
+     "https://adminonly.wta.org/go-hiking/trip-reports/trip_report-2025-08-10.215319498004",
+     "https://mountaineers.org/activities/routes-places/monument-peak-lake-mountain"
     ]
    }
   ],
-  "unsure": "The two lists give different gains from camp (about 1,600 ft in the breakdown, 1,300-1,400 ft in the climbing route); research did not settle it, so the breakdown value is kept and the other figure left out."
+  "unsure": null
  },
  {
   "id": "wa_lemah_mountain_east_route",
@@ -252,7 +253,7 @@
    {
     "pitch": "Moat crossing and cliff step",
     "grade": "Class 2-3",
-    "notes": "Cross moat (water and crevasse hazard), then climb small cliff to glacial remnants. From about 6,200 ft, exit left (south) up a short cliff step onto the glacial remnants and snowfields on the peak's southeast side. Can be difficult if moat is wide; alternative route exists via rock rib to the east.",
+    "notes": "Cross the moat (water and crevasse hazard), then climb a short cliff step, exiting left (south) from about 6,200 ft, onto the glacial remnants and snowfields on the peak's southeast side. This can be difficult if the moat is wide; an alternative route exists via a rock rib to the east.",
     "from": {
      "pd": [
       2
@@ -265,7 +266,7 @@
    {
     "pitch": "Cliff bands to the Lemah Two / Main Peak col",
     "grade": "Class 2-3",
-    "notes": "From the snowfields, traverse to just southwest of the main summit, then southwest across a series of cliff bands toward the col between Lemah Two and the main (east) peak. Pleasant scrambling with good rock and natural protection available in places, though parts are loose and exposed. This is the technical crux for both route-finding and loose rock: locating the correct gully and cliff-band line up to the col is a genuine route-finding crux, especially in fog, low visibility, or lingering snow. Exposed but manageable. About 1 hour.",
+    "notes": "From the snowfields, traverse to just southwest of the main summit, then southwest across a series of cliff bands toward the col between Lemah Two and the main (east) peak. Pleasant scrambling with good rock and natural protection available in places, though parts are loose and exposed. This is the technical crux for both route-finding and loose rock: locating the correct gully and cliff-band line up to the col is hard, especially in fog, low visibility, or lingering snow. Exposed but manageable. About 1 hour.",
     "from": {
      "pd": [
       3
@@ -300,7 +301,7 @@
     ]
    }
   ],
-  "unsure": "The lists disagree on rock quality on the cliff bands (good rock versus loose) and on the summit block grade (Class 2-3 versus 3-4); both are kept side by side."
+  "unsure": "The lists differ on rock quality on the cliff bands (good rock versus loose) and on the summit block grade (Class 2-3 versus 3-4); the row says good rock with loose parts and keeps the higher grade on the step."
  },
  {
   "id": "wa_lena_lake_to_mt_stone_traverse",
@@ -422,6 +423,6 @@
    }
   ],
   "research": [],
-  "unsure": "The climbing route puts its gully on the south/southwest of the summit tower and ends at the summit block, while the breakdown ends its gully on the southeast ridge crest and then walks west; both are kept on the gully row and the exact line is unclear."
+  "unsure": "The climbing route puts its gully on the south/southwest of the summit tower and ends at the summit block, while the breakdown ends its gully on the southeast ridge crest and then walks west; research did not settle the exact line, so both are on the gully row."
  }
 ]
