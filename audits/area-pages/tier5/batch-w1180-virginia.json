@@ -1,0 +1,25 @@
+{
+ "va_casino_boulder": {
+  "_expect": {
+   "name": "Casino Boulder",
+   "region": "Virginia"
+  },
+  "blurb": "Casino Boulder is a sandstone bouldering spot near Big Stone Gap. It has seven problems graded from V2 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123088077/casino-boulder",
+    "https://www.mountainproject.com/area/119774017/stock-blocks"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_flower_boulder": "parent Herb Boulders sits just south of train tracks and is reached via a path or yard from a nearby road (railroad/unofficial access)",
+  "va_crisman_hollow_left": "list includes a placeholder 'Mandible Project' entry (count would rest on a project)",
+  "va_battle_boulder": "Harkening Hill (Blue Ridge Parkway land)",
+  "va_beast_boulder": "Grayson Highlands State Park",
+  "va_bicentennial_boulder": "Grayson Highlands State Park",
+  "va_boss_boulder": "under Mill Creek Nature Park (town-owned park, partly national forest)",
+  "va_bad_boulder": "coordinates identical to the Coeburn/Lightside cluster 0.5 km from Guest River Gorge; multiple landowners"
+ },
+ "_conflicts": {}
+}
