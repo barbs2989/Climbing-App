@@ -12,7 +12,7 @@ const outAt = argv.indexOf("--out");
 const out = outAt >= 0 ? argv[outAt + 1] : null;
 const SITE = "https://barbs2989.github.io/Climbing-App";
 const has = a => Array.isArray(a) && a.length > 0;
-const KEEP = ["id", "name", "discipline", "disciplines", "grade", "pitches", "area_id", "climbing_route", "pitch_detail", "description", "approach", "descent_text", "elevation_ft", "high_point_ft"];
+const KEEP = ["id", "name", "discipline", "disciplines", "grade", "pitches", "area_id", "climbing_route", "pitch_detail", "description", "approach", "descent_text", "high_point_ft"];
 
 let rows = [], total = 0, where = "";
 if (argv.includes("--db")) {

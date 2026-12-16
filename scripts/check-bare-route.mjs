@@ -577,7 +577,7 @@ for (const d of [...CRAG, "alpine"]) {
 //    (lib/fieldScope.js); each must be drawn on a route that has nothing in it, under its heading,
 //    in the order the filled page draws it. Measured 2026-11-25 against the three most-filled real
 //    routes of each discipline and the same rows emptied: a mountain route lost ROUTE DESCRIPTION,
-//    BETA, CLIMBING ROUTE (pitched), ROUTE BREAKDOWN (unpitched), ACCESS & REGULATIONS, KNOWN
+//    BETA, ROUTE BREAKDOWN (the one section for the climb since 2026-12-16; CLIMBING ROUTE was folded into it), ACCESS & REGULATIONS, KNOWN
 //    HAZARDS and CLIMATE & SEASON when they were empty (that card is part of SEASON since #4002, whose
 //    empty state already shows); a crag route lost ACCESS & REGULATIONS, KNOWN HAZARDS and (under a crag walk-in) the APPROACH heading. #3908 had
 //    folded every empty section into one "Help fill this in" list the day before, which is what
@@ -608,7 +608,7 @@ for (const d of [...CRAG, "alpine"]) {
   /* TRIP PROFILE on a route walked to a summit, empty or not (owner note, 2026-11-26: "Is trip profile on all
      routes that it should be on? Even if there's no data on it?"). Ice and mixed mount it only with legs or a
      trailhead waypoint (tripProfilePertinent), so their bare page does not draw it. */
-  const PLAN = (raps, profile) => ["GETTING THERE", "ACCESS & REGULATIONS", "ROUTE TRACK", "WAYPOINTS", "APPROACH", "CLIMBING ROUTE", "ROUTE BREAKDOWN", "DESCENT", ...(raps ? ["RAPPELS"] : []), "GEAR", ...(profile ? ["TRIP PROFILE"] : []), "FULL TRIP TIME", "TRIP PLAN", "CAMPING & BIVY"];
+  const PLAN = (raps, profile) => ["GETTING THERE", "ACCESS & REGULATIONS", "ROUTE TRACK", "WAYPOINTS", "APPROACH", "ROUTE BREAKDOWN", "DESCENT", ...(raps ? ["RAPPELS"] : []), "GEAR", ...(profile ? ["TRIP PROFILE"] : []), "FULL TRIP TIME", "TRIP PLAN", "CAMPING & BIVY"];
   const MTN_OV = ["ROUTE DESCRIPTION", "BETA", "TOPO"];
   /* ALPINE (owner grilling, 2026-12-09): THE OUTING, then THE CLIMB with TOPO right under it, then the description and BETA.
      The bare mountaineering and scrambling routes here are graded 5.9, which catOf() files as alpine, so they read this order too. */
