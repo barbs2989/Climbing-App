@@ -1,5 +1,6 @@
-import { C, DLOCALE, SL, SUB_LABEL, realProfileId, FALLBACK_AV } from "../ClimbMatchCore.jsx";
+import { ADDR_GRADES, ADDR_YDS, C, DLOCALE, SL, SUB_LABEL, realProfileId, FALLBACK_AV } from "../ClimbMatchCore.jsx";
 import { useRouteStats } from "./db.js";
+import { GRADE_VOTE_MIN, gradeVoteScale, gradeVoteSummary } from "./gradeVotes.js";
 import Chevron from "../src/components/Chevron.tsx";
 import Av from "../src/components/Av.tsx";
 import { clickable } from "./clickable";
@@ -82,7 +83,7 @@ function Tile({ label, value, sub, onOpen, go }) {
    to the climbers looking for the same route). On an alpine route that tab lists the climbers who saved
    it; a crag route's partners are found by the CRAG (0300/0303), so its link says that instead.
    `live` is the <ViewingNow/> line, drawn under the heading. */
-export default function RouteStats({ routeId, cragOnly, onOpenPartners, live }) {
+export default function RouteStats({ routeId, disc, cragOnly, onOpenPartners, live }) {
   const q = useRouteStats(routeId);
   if (!routeId) return null;
   if (q.isError) return <div style={{ marginBottom: 12 }}><SL>ROUTE STATS</SL>{live}<div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>Route stats aren’t reachable right now. Try again in a moment.</div></div>;
@@ -104,6 +105,11 @@ export default function RouteStats({ routeId, cragOnly, onOpenPartners, live }) 
   const gf = s.grade_feel && typeof s.grade_feel === "object" ? s.grade_feel : {};
   const feel = [["Soft", Number(gf.soft) || 0], ["About right", Number(gf.right) || 0], ["Stiff", Number(gf.stiff) || 0]];
   const feelN = feel.reduce((a, t) => a + t[1], 0), topFeel = Math.max(1, ...feel.map((t) => t[1]));
+  /* 0661: the grades climbers voted, one vote a climber, on this discipline's own ladder. The count
+     in the heading is the sum of the bars drawn; the middle vote is stated only from GRADE_VOTE_MIN
+     votes (lib/gradeVotes.js). The route's own grade is never changed by them. */
+  const voteScale = gradeVoteScale(disc, ADDR_GRADES, ADDR_YDS);
+  const gv = gradeVoteSummary(s.grade_votes, voteScale), topVote = Math.max(1, ...gv.rows.map((t) => t[1]));
   const typical = [];
   if (sumAns) typical.push(["Reached the summit", n(sums) + " of " + plural(sumAns, "climb", "climbs") + " · " + Math.round(sums / sumAns * 100) + "%"]);
   if (s.c2c_median_min != null) typical.push(["Typical car-to-car", hrMin(s.c2c_median_min) + " · median of " + plural(s.c2c_n, "climb", "climbs")]);
@@ -133,6 +139,11 @@ export default function RouteStats({ routeId, cragOnly, onOpenPartners, live }) 
     {feelN ? <div data-grade-feel="" style={{ marginTop: 12 }}>
       <div style={{ ...SUB_LABEL, marginBottom: 5 }}>How the grade felt · {plural(feelN, "answer", "answers")}</div>
       {feel.map(([k, v]) => <BarRow key={k} label={k} value={v} top={topFeel} color={C.amber} labelWidth={96} />)}
+    </div> : null}
+    {gv.n ? <div data-grade-votes="" style={{ marginTop: 12 }}>
+      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>Climbers’ grade · {plural(gv.n, "vote", "votes")}</div>
+      <div style={{ fontSize: 13, color: gv.middle ? C.text : C.textSub, fontWeight: gv.middle ? 700 : 500, marginBottom: 6 }}>{gv.middle ? "Climbers say " + gv.middle : "Climbers’ grade shows once " + GRADE_VOTE_MIN + " climbers have voted"}</div>
+      {gv.rows.map(([k, v]) => <BarRow key={k} label={k} value={v} top={topVote} color={C.blue} labelWidth={96} />)}
     </div> : null}
     {ticks.length ? <div style={{ marginTop: 12 }}>
       <div style={{ ...SUB_LABEL, marginBottom: 5 }}>How it was climbed · {plural(ticks.reduce((a, t) => a + t[1], 0), "climb", "climbs")}</div>

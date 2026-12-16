@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 100 tables, 996 columns, 555 keyed/checked constraints (179 foreign keys), 274 RLS policies.
+-- Counts: 103 tables, 1007 columns, 566 keyed/checked constraints (183 foreign keys), 276 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -45,6 +45,7 @@
 -- content_reports (content_reports_reporter_fkey): FOREIGN KEY (reporter) REFERENCES profiles(id) ON DELETE SET NULL
 -- content_reports (content_reports_reviewed_by_fkey): FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- content_reports (content_reports_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE SET NULL
+-- contribution_sends (contribution_sends_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- contribution_standing (contribution_standing_set_by_fkey): FOREIGN KEY (set_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- contribution_standing (contribution_standing_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- contributions (contributions_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
@@ -152,6 +153,7 @@
 -- restricted_users (restricted_users_restrictor_fkey): FOREIGN KEY (restrictor) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
+-- review_bot_accounts (review_bot_accounts_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_worklist (review_worklist_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- review_worklist (review_worklist_resolved_by_fkey): FOREIGN KEY (resolved_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- review_worklist (review_worklist_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
@@ -491,9 +493,11 @@ CREATE TABLE public.climb_logs (
   summited boolean,
   pitches_climbed integer,
   grade_feel text,
+  grade_vote text,
   CONSTRAINT climb_logs_pkey PRIMARY KEY (id),
   CONSTRAINT climb_logs_camp_names_sane CHECK (((camp_names IS NULL) OR (((cardinality(camp_names) >= 1) AND (cardinality(camp_names) <= 10)) AND (char_length(array_to_string(camp_names, ''::text)) <= 1200)))),
   CONSTRAINT climb_logs_grade_feel_chk CHECK ((grade_feel = ANY (ARRAY['soft'::text, 'right'::text, 'stiff'::text]))),
+  CONSTRAINT climb_logs_grade_vote_chk CHECK (((grade_vote IS NULL) OR (((length(grade_vote) >= 1) AND (length(grade_vote) <= 16)) AND (grade_vote !~ '[\r\n]'::text)))),
   CONSTRAINT climb_logs_moderation_chk CHECK ((moderation = ANY (ARRAY['visible'::text, 'held'::text, 'removed'::text]))),
   CONSTRAINT climb_logs_nights_out_sane CHECK (((nights_out IS NULL) OR ((nights_out >= 0) AND (nights_out <= 60)))),
   CONSTRAINT climb_logs_pitches_climbed_range CHECK (((pitches_climbed >= 1) AND (pitches_climbed <= 99))),
@@ -671,6 +675,15 @@ CREATE TABLE public.contribution_fields (
 ALTER TABLE public.contribution_fields ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "contribution fields public read" ON public.contribution_fields AS PERMISSIVE FOR SELECT TO public USING (true);
 
+CREATE TABLE public.contribution_sends (
+  id bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
+  user_id uuid NOT NULL,
+  sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT contribution_sends_pkey PRIMARY KEY (id),
+  CONSTRAINT contribution_sends_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.contribution_sends ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.contribution_standing (
   user_id uuid NOT NULL,
   status text NOT NULL DEFAULT 'ok'::text,
@@ -712,6 +725,7 @@ CREATE TABLE public.contributions (
   CONSTRAINT contributions_pkey PRIMARY KEY (id),
   CONSTRAINT contributions_applied_value_len_ck CHECK (((applied_value IS NULL) OR (length((applied_value)::text) <= 20000))),
   CONSTRAINT contributions_area_field_ck CHECK (((NOT ((area_id IS NOT NULL) AND (route_id IS NULL) AND (kind = 'field'::text))) OR (field = ANY (ARRAY['blurb'::text, 'approach'::text, 'approach_min'::text, 'parking_note'::text, 'parking_pin'::text, 'rock'::text, 'aspect'::text, 'season_months'::text, 'elevation_ft'::text])))),
+  CONSTRAINT contributions_area_warning_shape_ck CHECK (((kind IS DISTINCT FROM 'area_warning'::text) OR COALESCE(((area_id IS NOT NULL) AND (route_id IS NULL) AND (jsonb_typeof(value) = 'object'::text) AND ((value ->> 'kind'::text) = ANY (ARRAY['closure'::text, 'nesting'::text, 'loose_rock'::text, 'fixed_gear'::text, 'road'::text, 'other'::text])) AND (jsonb_typeof((value -> 'text'::text)) = 'string'::text) AND ((char_length(btrim((value ->> 'text'::text))) >= 10) AND (char_length(btrim((value ->> 'text'::text))) <= 400)) AND ((value ->> 'text'::text) !~ '[\r\n]'::text) AND (_ymd_or_null((value ->> 'starts'::text)) IS NOT NULL) AND (_ymd_or_null((value ->> 'ends'::text)) IS NOT NULL) AND (_ymd_or_null((value ->> 'ends'::text)) >= _ymd_or_null((value ->> 'starts'::text))) AND (_ymd_or_null((value ->> 'ends'::text)) <= (_ymd_or_null((value ->> 'starts'::text)) + 180))), false))),
   CONSTRAINT contributions_pair_shape_ck CHECK (((kind IS DISTINCT FROM 'pair'::text) OR ((route_id IS NOT NULL) AND (jsonb_typeof(value) = 'object'::text) AND (COALESCE((value ->> 'with'::text), ''::text) <> ''::text) AND ((value ->> 'with'::text) <> route_id) AND (length(COALESCE((value ->> 'note'::text), ''::text)) <= 280)))),
   CONSTRAINT contributions_photo_url_is_https CHECK (((kind IS DISTINCT FROM 'photo'::text) OR
 CASE jsonb_typeof(value)
@@ -728,6 +742,7 @@ END)),
   CONSTRAINT contributions_route_id_fkey FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
 );
 ALTER TABLE public.contributions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "area warnings are read through area_warnings_at" ON public.contributions AS RESTRICTIVE FOR SELECT TO public USING (((kind IS DISTINCT FROM 'area_warning'::text) OR (contributor = (( SELECT auth.uid() AS uid))::text) OR can_review(( SELECT auth.uid() AS uid))));
 CREATE POLICY "authed can contribute" ON public.contributions AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (contributor = (( SELECT auth.uid() AS uid))::text)));
 CREATE POLICY "contribution standing allows field edits" ON public.contributions AS RESTRICTIVE FOR INSERT TO public WITH CHECK (((kind <> ALL (ARRAY['field'::text, 'new_route'::text, 'new_area'::text])) OR can_contribute_fields(auth.uid())));
 CREATE POLICY "contributions read: live, own, or a reviewer" ON public.contributions AS PERMISSIVE FOR SELECT TO public USING (((status = 'approved'::text) OR (kind = ANY (ARRAY['photo'::text, 'pair'::text, 'sun'::text])) OR (contributor = (( SELECT auth.uid() AS uid))::text) OR can_review(( SELECT auth.uid() AS uid))));
@@ -1920,6 +1935,14 @@ ALTER TABLE public.review_ai_verdicts ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "ai verdicts read by admin" ON public.review_ai_verdicts AS PERMISSIVE FOR SELECT TO public USING (is_admin(auth.uid()));
 CREATE POLICY "reviewers read ai verdicts" ON public.review_ai_verdicts AS PERMISSIVE FOR SELECT TO public USING (can_review(( SELECT auth.uid() AS uid)));
 
+CREATE TABLE public.review_bot_accounts (
+  user_id uuid NOT NULL,
+  added_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT review_bot_accounts_pkey PRIMARY KEY (user_id),
+  CONSTRAINT review_bot_accounts_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.review_bot_accounts ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.review_worklist (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   audit text NOT NULL,
@@ -2104,7 +2127,9 @@ CREATE TABLE public.route_pairs (
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT route_pairs_pkey PRIMARY KEY (route_a, route_b),
   CONSTRAINT route_pairs_note_check CHECK (((char_length(note) >= 20) AND (char_length(note) <= 280))),
-  CONSTRAINT route_pairs_ordered CHECK ((route_a < route_b))
+  CONSTRAINT route_pairs_ordered CHECK ((route_a < route_b)),
+  CONSTRAINT route_pairs_route_a_fkey FOREIGN KEY (route_a) REFERENCES routes(id) ON DELETE CASCADE,
+  CONSTRAINT route_pairs_route_b_fkey FOREIGN KEY (route_b) REFERENCES routes(id) ON DELETE CASCADE
 );
 ALTER TABLE public.route_pairs ENABLE ROW LEVEL SECURITY;
 CREATE POLICY route_pairs_read ON public.route_pairs AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);

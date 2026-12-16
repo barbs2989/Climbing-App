@@ -515,6 +515,24 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `Conditions`, or no tick and no stars) over 5 rows, and fails if `scoutOnly:row.stars==null` or
   `if(row.stars==null)dbConds.push` comes back, or if fewer than 3 places call `isScoutRow(row)`.
   Injected both reverts: each fails naming itself.
+- **`check:grade-votes`** (2026-12-09, theCrag audit item 2, migration 0661) guards CLIMBERS' GRADE:
+  a log can name the grade the climber thinks the climb is (`climb_logs.grade_vote`), `route_stats`
+  counts one vote a climber as `grade_votes`, and Overview › Route stats draws the spread with
+  "Climbers say X" from 5 votes (`lib/gradeVotes.js`). It replays the summary on sample counts
+  (ladder order, the LOWER middle vote at an even count, nothing under `GRADE_VOTE_MIN`, a grade off
+  the ladder left out of the count), reads the ladders from `ClimbMatchCore.jsx`'s `ADDR_GRADES`
+  (every voting discipline has one, every rung fits the 16-character CHECK), and holds the round trip
+  by text: the log form saves `gradeVote`, App writes and hydrates `grade_vote`, `useMyLogs` selects
+  it, `LOG_COLS_0121` knows it, and the NEWEST migration defining `route_stats` still returns
+  `grade_votes` with `distinct on (user_id)`.
+  **Why no number column:** `gradeNumFor` is too coarse to rank votes (V3-, V3 and V3+ all score 3;
+  "Class 4" scores above "5.0"); the ladder's index is the order, so votes are counted per grade
+  string and ordered in the app.
+  **Cannot see:** whether the live database has 0661 applied (`check:schema` / `check:column-drift`
+  do), or what a climber picks on screen.
+  **Injection:** make the middle vote the UPPER one (`Math.floor(n / 2) + 1`) and the even-count case
+  fails ("got 5.10c, want 5.10a").
+
 - **`check:log-import`** replays IMPORT CLIMBS' rules (`lib/logImport.js`, theCrag audit
   2026-12-02) on sample files, with no browser and no database. It checks: quoted CSV cells
   (Mountain Project writes locations like "Central-East Cascades, Wenatchee, & Leavenworth"; a
