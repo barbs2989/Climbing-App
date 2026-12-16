@@ -42544,3 +42544,53 @@ corroboration came from WebSearch's synthesized snippets rather than directly-re
 `route_field_evidence` remains RLS-protected and empty under the anon key.
 
 Next batch continues id-ascending from `wa_prusik_peak_sail_away`.
+
+## Batch 622 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_prusik_peak_solid_gold` through `wa_rapple_grapple` (Prusik
+Peak x5, Ptarmigan Peak [Pasayten], Vesper Peak, Liberty Bell). All four peaks' `high_point_ft`
+matched their own area row's `elevation_ft` exactly (8008, 8008, 8614, 6214, 7720), and all four
+areas' stored lat/lng fall inside a plausible bounding box for the named peak (Enchantments,
+central Pasayten, Mountain Loop Highway, Washington Pass respectively) — no coordinate anomalies.
+Checked FAs: `wa_prusik_peak_solid_gold` (Wayne Wallace & Tim Olson, 1989) matches Mountain
+Project, OpenBeta and a Steph Abegg trip report independently. `wa_ragged_edge` (Darin Berdinka &
+Gene Pires, August 18, 2013) matches Mountain Project and Steph Abegg exactly, including the date.
+`wa_rapple_grapple`'s FA (Bryan Burdo, no date given) matches Mountain Project, which also gives no
+date — consistent rather than contradicted. No SQL fix this batch — nothing cleared the
+two-independent-source confirmed-wrong bar.
+
+**Flagged for human review (3):**
+- `wa_prusik_peak_south_face_burgner_stanley` and `wa_prusik_peak_stanley_burgner` — these two
+  rows look like the same historic 1968 South Face route catalogued twice under different names.
+  Both carry the identical `pitches` (6) and `length_m` (152); their `pitch_detail`/`beta` text
+  describes the same opening sequence (a 5.6–5.8 chimney/wide-crack start to trees, P1+P2 and
+  P3+P4 linkable) in different words; and the stored grades split exactly along the real-world
+  source disagreement — `south_face_burgner_stanley` carries 5.10a (matching Mountain Project) and
+  `stanley_burgner` carries 5.9+ (matching SummitPost), as if two separate enrichment passes each
+  picked up one guidebook's grade for what is one route known interchangeably as "Burgner-Stanley,"
+  "Stanley-Burgner," and "the Chockstone Route." `stanley_burgner` also has no `fa` field populated
+  at all, while `south_face_burgner_stanley` has "Ron Burgner and Fred Stanley, 1968." This reads
+  as a catalog duplicate (the kind `check:catalog-duplicates`/the 0216 area-duplicate guard exists
+  to prevent), not a fact error — deciding which id is canonical and reconciling two different
+  rich JSON payloads needs a human call, not an automated UPDATE, so no SQL is proposed.
+- `wa_prusik_peak_west_ridge` — FA stored as "Fred Beckey, John Rupley, Don Gordon & Fred Ayres,
+  May 1957." Three independent sources (a Fred Beckey photo-caption page, SummitPost, and
+  Wikipedia) all credit Beckey with the West Ridge FA in 1957, matching the stored month/year, but
+  none of the three names Rupley, Gordon or Ayres as co-first-ascensionists of this specific route.
+  All three are real, era-contemporary Beckey climbing partners (Rupley's AAC obituary names
+  Beckey and "Don Gordon" as regular partners of his; Fred Donald Ayres, 1906–1970, was an active
+  Beckey-era Cascades/Canadian Rockies climber, ruling out an earlier mix-up with an unrelated
+  Fred Ayres who died in March 1957), so the claim is plausible but unconfirmed rather than
+  contradicted — flagging per the audit's own rule not to fix what can't be verified.
+
+**Clean (5):** `wa_prusik_peak_solid_gold`, `wa_prusik_peak_taylor_wood_route`,
+`wa_ptarmigan_peak_pasayten_scramble` (its `data_quality.gaps` already self-discloses the
+8,614–8,620 ft elevation-source spread; no new finding beyond what the row already states),
+`wa_ragged_edge`, `wa_rapple_grapple`.
+
+WebFetch was refused for every host tried this run (mountainproject.com, mountaineers.org,
+alpenglow.org, publications.americanalpineclub.org — none on this session's network allowlist), so
+corroboration again came from WebSearch's synthesized snippets rather than directly-read primary
+pages. `route_field_evidence` remains RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_rapple_grapple`.
