@@ -66,7 +66,8 @@ const READERS = [
   [/const sec=disc==="bouldering"\?"pads":disc==="sport"\?"draws":"rack";/, "the crag RACK pencil opening draws on sport (CragRack)"],
   [/<CragLocationCard route=\{route\} mtn=\{mtn\} onEditParking=\{onEditArea\?\(\)=>\{onEditArea\("parking_pin"\);\}:\(\)=>\{openFix\("waypoints"\);\}\} onEditRoutePin=\{\(\)=>\{openFix\("waypoints"\);\}\}\/>/, "the crag parking card editing the CRAG's pin, the route pin only as fallback (RoutePlanTab)"],
   [/park&&onEditParking\?<EditIconButton onClick=\{!parkIsCrag&&onEditRoutePin\?onEditRoutePin:onEditParking\}/, "the parking pencil editing the pin it SHOWS — the route's own when trailheadPoint() picked it (CragLocationCard)"],
-  [/const areaFactEdit=onSuggestAreaEdit&&cragAreaEditable\(route\)\?/, "the crag-area editor offered exactly where fieldScope's cragPin says (RouteDetail areaFactEdit)"],
+  [/const _rdArea=useMemo\(function\(\)\{return cragAreaEditable\(route\)\?areaOfRoute\(route\):null;\},\[route\]\);[\s\S]{0,1500}?const areaFactEdit=onSubmitAreaEdits&&_rdArea\?function\(k\)\{openFix\("area_"\+k\);\}:null;/, "the crag's facts offered exactly where fieldScope's cragPin says, in the ROUTE's own sheet (RouteDetail areaFactEdit)"],
+  [/<SuggestFix route=\{routeRow\} area=\{areaFactEdit\?_rdArea:null\} /, "the route sheet handed the crag whenever a pencil can open at one of its rows (RouteDetail)"],
   [/<RoutePlanTab onEditArea=\{areaFactEdit\} /, "the Plan tab handed the crag-area editor (RouteDetail)"],
   /* The Overview tab no longer takes the crag-area editor: a crag's Plan body (where every area fact renders) left
      Overview for the crag's own Plan tab on 2026-12-02 (owner), so the one hand-off above is the whole path. */
