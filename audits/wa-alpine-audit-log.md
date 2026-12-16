@@ -42481,3 +42481,66 @@ directly. `route_field_evidence` is RLS-protected and returned empty under the a
 status for these fields could not be checked this run either.
 
 Next batch continues id-ascending from `wa_preacher_mountain_south_gully_south_spur`.
+
+## Batch 621 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_preacher_mountain_south_rib` through
+`wa_prusik_peak_sail_away` (Preacher Mountain x2, Primus Peak, Prusik Peak x5). Elevations checked
+independently: Primus Peak's 8,508 ft high point matches Wikipedia/WTA/TopoZone's majority value
+(one TopoZone outlier at 8,419 ft, not treated as a confirmed error), and Prusik Peak's 8,008 ft
+(via `wa_prusik_peak_der_sportsman.high_point_ft`) matches Wikipedia/PeakVisor exactly. Primus
+Peak's stored coordinate (48.5819, -121.092) matches TopoZone/WTA's GNIS-derived figure; Wikipedia's
+infobox carries an off-by-one-degree longitude typo (120.09°W, which would place the peak near
+Winthrop) and was correctly NOT the value on file. The $10/person + $6 reservation-fee NCNP
+wilderness permit structure on `wa_primus_peak_south_ridge` matches NPS's current fee schedule
+exactly. Three recent, highly specific FA attributions all checked out against named sources:
+`wa_prusik_peak_der_sportsman` (Brooke Sandahl, developed over ~3 undated years in the 1990s — Mountain
+Project's own entry hedges the decade with a "(?)" the same way), `wa_prusik_peak_sail_away`
+(Fletch Taylor & David Wood, August 9, 2025 — matches Mountain Project's route page exactly,
+including the 403 ft / 122 m / 6-pitch stats), and the aid-to-free history on
+`wa_prusik_peak_prayer_for_a_friend` (opened 2003 by Fitz Cahall, Becca Cahall & Aaron Webb at
+5.12- C1; freed by Adrian Vanoni, October 2023 — matches both the AAC Publications writeup and
+Mountain Project).
+
+**Fixed (1):**
+- `wa_prusik_peak_prayer_for_a_friend` — `pitches` was stored as 6. AAC Publications ("Prusik
+  Peak, Prayer for a Friend, Free Ascent") and Mountain Project both independently give 7 pitches
+  for the route's 600 ft / 182 m length (the stored `length_m` of 183 already matches); only
+  theCrag's aggregator entry agrees with the stored value of 6. SQL in
+  `audits/sql/2026-12-16-batch-621.sql`.
+
+**Flagged, not fixed (2):**
+- `wa_prusik_peak_der_sportsman` — the route's own `descent` field ("five single-rope rappels...
+  then a sixth from the balanced-rock landmark... to reach easier ground") reads as describing a
+  mandatory 5-6 rappel descent, while `rappels` and `descent_text` both describe a shorter "4
+  rappels, then downclimb" descent with "1-2 optional extra rappels" as an alternative to the
+  downclimb, plus a further avoidable rappel near the balanced rock. A Steph Abegg trip report (a
+  secondary source, per this audit's own sourcing tier) numbers a first-hand descent "Rappel 1 of
+  5" through "Rappel 5 of 5" down the north side plus one more avoidable rappel near the notch —
+  closer to the `descent` field's count than to `rappels`/`descent_text`'s "4 + downclimb," but a
+  single trip report isn't the authoritative corroboration this audit requires before rewriting a
+  prose field, and `rappels` is prose that must never be parsed for a count regardless. This looks
+  like exactly what `audit:rappels`/`check:rappel-single-rope` exist to catch — flagging for a
+  guard run and human read rather than guessing which prose is right.
+- `wa_prusik_peak_east_face` — FA is stored as "Fred Beckey and Dan Davis," a real and prolific
+  Cascades FA pair, but every source found names Beckey & Davis's Prusik Peak first ascent as the
+  well-documented **South Face** (June 29, 1962, AAC/Mountain Project/SummitPost all agree), not an
+  "East Face." Could not find any source confirming (or denying) a separate Beckey/Davis East Face
+  line — this is a stub row (only `approach_logistics` beyond name/FA), so there isn't enough on
+  file to tell a second, obscure FA from a mislabeled duplicate of the South Face route. Flagging
+  for human review rather than fixing on an absence of sources.
+
+**Nothing to audit (2):** `wa_preacher_mountain_south_rib`, `wa_preacher_mountain_west_face` are
+stub rows carrying only `approach_logistics` (Middle Fork Snoqualmie Trailhead info, which matches
+Trailforks/WTA coordinates within ~100m), same pattern as the Preacher Mountain stubs noted in
+batch 620.
+
+**Clean (3):** `wa_primus_peak_south_ridge`, `wa_prusik_peak_alpine_craggers_delight`,
+`wa_prusik_peak_sail_away`.
+
+WebFetch was refused for every host tried this run (publications.americanalpineclub.org,
+americanalpineclub.org, mountainproject.com — none on this session's network allowlist), so all
+corroboration came from WebSearch's synthesized snippets rather than directly-read primary pages.
+`route_field_evidence` remains RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_prusik_peak_sail_away`.

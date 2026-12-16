@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_preacher_mountain_south_gully_south_spur",
+  "last_processed_id": "wa_prusik_peak_sail_away",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_philadelphia_mountain_scramble through wa_preacher_mountain_south_gully_south_spur (Philadelphia Mountain, Point Success via Success Cleaver, Poltergeist Pinnacle x2, Preacher Mountain x4). No confirmed errors -- Philadelphia Mountain (4258 ft) and Preacher Mountain (5924 ft) elevations both matched independent sources exactly; Point Success (14158 ft) and Mount Challenger/Poltergeist Pinnacle elevations sit within normal source scatter; the on-file $82/climber Rainier registration fee matches NPS's current 2026 figure exactly. Flagged for human review: wa_poltergeist_pinnacle and wa_poltergeist_pinnacle_north_route are the same climb under two ids but their gain_ft/loss_ft/dist_km diverge wildly (day-trip-only numbers vs full round-trip numbers) -- a duplicate-merge question, not something resolvable by picking a 'correct' figure from sources. Three Preacher Mountain stub routes (east_gully, north_route, south_gully_south_spur) carry only approach_logistics and nothing else to audit yet.",
+  "pass_note": "Eight routes id-ascending from wa_preacher_mountain_south_rib through wa_prusik_peak_sail_away (Preacher Mountain remainder, Primus Peak, half of Prusik Peak). One confirmed error fixed: wa_prusik_peak_prayer_for_a_friend.pitches was 6, AAC Publications and Mountain Project both give 7 (length_m 183 already correct). Flagged for human review: wa_prusik_peak_der_sportsman's own descent field disagrees with its rappels/descent_text fields on rappel count (5-6 vs 4+downclimb); wa_prusik_peak_east_face's FA (Beckey/Davis) could not be matched to any source -- every source names their Prusik FA as the South Face, not an East Face, but the row is a bare stub so there's not enough on file to call it a mislabel. Two Preacher Mountain stub routes (south_rib, west_face) carry only approach_logistics and nothing else to audit yet.",
   "batches": [
     {
       "batch_number": 1,
@@ -12356,6 +12356,25 @@
       "flagged_for_human_review": 2,
       "clean": 6,
       "note": "No SQL file this batch -- nothing cleared the two-source confirmed-wrong bar. Flagged: the Poltergeist Pinnacle duplicate pair's internal gain_ft/loss_ft/dist_km mismatch (one climb, two rows, wildly different trip-stat conventions). The three Preacher Mountain stub routes (east_gully, north_route, south_gully_south_spur) are counted as clean -- only approach_logistics populated, nothing else on file to check. See audits/wa-alpine-audit-log.md for full detail."
+    },
+    {
+      "batch_number": 621,
+      "date": "2026-12-16",
+      "pass": 9,
+      "route_ids": [
+        "wa_preacher_mountain_south_rib",
+        "wa_preacher_mountain_west_face",
+        "wa_primus_peak_south_ridge",
+        "wa_prusik_peak_alpine_craggers_delight",
+        "wa_prusik_peak_der_sportsman",
+        "wa_prusik_peak_east_face",
+        "wa_prusik_peak_prayer_for_a_friend",
+        "wa_prusik_peak_sail_away"
+      ],
+      "confirmed_errors_fixed": 1,
+      "flagged_for_human_review": 2,
+      "clean": 5,
+      "note": "SQL fix: wa_prusik_peak_prayer_for_a_friend.pitches 6 -> 7 (AAC Publications + Mountain Project both give 7 pitches / 600ft; length_m 183 already correct). Flagged: wa_prusik_peak_der_sportsman has an internal descent-count mismatch between its own descent field (5-6 raps) and rappels/descent_text (4 raps + downclimb) -- a job for audit:rappels/check:rappel-single-rope, not this audit. Also flagged wa_prusik_peak_east_face: FA stored as Beckey/Davis but every source names their Prusik FA as the South Face (1962), not an East Face -- stub row, not enough on file to tell an obscure second FA from a mislabel. See audits/wa-alpine-audit-log.md for full detail."
     }
   ],
   "outage_runs": [
