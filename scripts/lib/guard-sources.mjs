@@ -204,6 +204,8 @@ export const MOVED = {
     "src/components/PolicyUpdateNotice.tsx",
     // Ranks › By area's card and picker, out of lib/Leaderboards.jsx (itself moved from core).
     "src/components/RankAreaPicker.tsx",
+    // The Day step's per-day tally, out of lib/CrewCard.jsx (itself moved from core).
+    "src/components/DayTally.tsx",
   ],
   "lib/AlpineConditionsCard.jsx": [
     "src/components/AirSection.tsx",
