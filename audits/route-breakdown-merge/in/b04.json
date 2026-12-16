@@ -1,0 +1,450 @@
+[
+ {
+  "id": "wa_colfax_peak_polish_route",
+  "name": "Polish Route",
+  "discipline": "alpine",
+  "grade": "WI6",
+  "pitches": 4,
+  "high_point_ft": 9440,
+  "approach": "Same trailhead and lower approach as Cosley-Houston: from the Heliotrope Ridge trailhead (~3,700 ft) follow Trail #677 roughly 2 miles through forest (last reliable water near treeline/moraine) to the Coleman Glacier moraine, then join the standard Coleman-Deming boot track onto the glacier. Rope up for crevasse travel. Head climber's right toward the bench beneath Colfax's north face — parties leaving the car around 3:30 am in good conditions have reported reaching the bench in under 3 hours with a well-consolidated track, though this varies a lot with snowpack and traffic. From the bench, gear up and cross the bergschrund, which guards the Polish Route directly: it is frequently large and  […]",
+  "descent_text": "The way down is on foot, not by rappel: from the top, continue to the Colfax-Baker saddle and descend the Coleman Glacier, the same walk-off used from the neighbouring lines on this face.\n\nRetreating from partway up is a different matter. A V-thread in the ice is the normal way off if you bail on or below the dagger pitch, so carry screws and cord for building fresh threads rather than trusting an […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Bergschrund to the first ice pitch",
+    "notes": "From the bench, gear up and cross the bergschrund, which guards the Polish Route directly: it is frequently large and overhanging and has required climbers to traverse right and tunnel through overhanging snow/ice to gain the first ice pitch. This aspect avalanches after new snow, so the bergschrund/lower-face should not be done after recent loading."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Continuous ice line up the north face",
+    "notes": "The route climbs the obvious continuous ice line up the middle of Colfax's north face, just left of (and parallel to) the Cosley-Houston gully. The face is northwest-facing, so it holds ice longest in the shade of an early start but catches afternoon sun — be off the technical ground before then."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": false,
+    "bolts": 0,
+    "grade": "WI4+",
+    "notes": "From above a bergschrund that often requires a tenuous mixed traverse in from the right, a long sustained pitch of WI4+ ice leads to a snow slope below the crux band.",
+    "pitch": 1,
+    "anchor": "Ice screws",
+    "lengthM": null
+   },
+   {
+    "pd": 2,
+    "crux": true,
+    "belay": "At the lip at the top of the ice dagger.",
+    "bolts": 0,
+    "grade": "WI6",
+    "notes": "The signature pitch: 30 ft of steep ice easing before a transfer onto a free-hanging ice dagger - back-step from the main wall, hang from both tools, and move onto the dagger's vertical-to-overhanging face, which eases after a couple of body lengths.",
+    "pitch": 2,
+    "anchor": "Ice screws (thin/hollow near dagger)",
+    "lengthM": 50
+   },
+   {
+    "pd": 3,
+    "crux": false,
+    "bolts": 0,
+    "grade": "WI3",
+    "notes": "Above the dagger, a couple more steep ice steps in the right-hand gully lead toward the upper snowfield.",
+    "pitch": 3,
+    "anchor": "Ice screws",
+    "lengthM": 70
+   },
+   {
+    "pd": 4,
+    "crux": false,
+    "bolts": 0,
+    "grade": "Moderate snow",
+    "notes": "The upper snowfield, with occasional patches of blue ice, cuts between rock buttresses and trends up and right to the summit; watch for afternoon sun softening this northwest-facing finish.",
+    "pitch": 4,
+    "anchor": "Snow picket",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_colonial_peak_west_ridge",
+  "name": "West Ridge / Colonial Glacier",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 7771,
+  "approach": "Start at the signed Pyramid Lake Trailhead on SR 20 (small pullout on the north side of the highway, ~21 miles east of Marblemount and just past the Diablo turnoff, elev. ~1,150 ft; no parking pass needed, NPS backcountry permit if camping). Follow the maintained Pyramid Lake Trail — a well-used boot path through second-growth and old-growth forest — which climbs a steady, unrelenting ~1,500-1,600 ft over about 2.1-2.3 miles to Pyramid Lake (~2,600 ft). This maintained-trail portion ends at the lake; everything above is climbers'-trail/off-trail travel. Pick up the boot path around the right (east/north) side of the lake and continue climbing, now through brush, heather, and talus, gaining r […]",
+  "descent_text": "Reverse the ascent line: downclimb the east ridge back to the head of the Northeast Gully, then downclimb/plunge-step the snow gully back down to the Colonial-Snowfield col, drop back onto the Colonial Glacier, and retrace the rope-up glacier traverse and the loose scree/boulder traverse beneath Pyramid Peak back to the Pyramid Ridge camp, then follow the climbers' path and maintained Pyramid Lake […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Colonial Glacier to the Colonial-Snowfield col",
+    "notes": "From the flat 6,100 ft basin at the glacier toe, rope up for glacier travel and ascend the Colonial Glacier, trending southeast/east across the upper glacier to the Colonial-Snowfield col or the base of the historic Northeast Gully. Crevasses are usually well-bridged under seasonal snow but are present and have been reported as a hazard, along with cornices along the traverse toward the col that are invisible from camp below."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Loose gully from the col onto the West Ridge",
+    "notes": "From the col, leave the ice for a loose gully leading up onto the West Ridge."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3-4",
+    "label": "West Ridge to the summit horn",
+    "notes": "The West Ridge is followed via Class 3-4 rock scrambling to the summit horn."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": null,
+    "notes": "Pyramid Lake Trail to Pyramid Ridge to high camp (~5,400-6,100 ft), partly off-trail.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": null,
+    "notes": "Roped travel across the Colonial Glacier, crevasse hazard present.",
+    "pitch": "Glacier crossing"
+   },
+   {
+    "pd": 3,
+    "grade": null,
+    "notes": "Exposed running-belay snow traverse beneath cornices, moving from the NW to NE side of the peak; steep snow up to ~30 degrees.",
+    "pitch": "North-side traverse"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "Short, occasionally loose rock scramble along the west ridge to the summit.",
+    "pitch": "Summit scramble"
+   }
+  ]
+ },
+ {
+  "id": "wa_columbia_peak_scramble",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 7172,
+  "approach": "From the Verlot Public Service Center, continue east on the (now fully paved) Mountain Loop Highway roughly 19.5 miles to the large Barlow Pass trailhead/parking area (permit required). From the parking lot, follow the old Monte Cristo mining road — gated to public vehicles — east for about 4 miles (roughly 500 ft of gentle gain); this stretch is popular to mountain-bike to save time and is a fairly flat, wide roadbed with one notable washout-prone reroute near the start and a South Fork Sauk River crossing (log/footbridge) about a mile in. The road ends at the Monte Cristo ghost-town townsite (old mining buildings, informal camping). Pick up the signed Poodle Dog Pass/Twin Lakes trail behin […]",
+  "descent_text": "Descend by reversing the ascent line exactly — this is a downclimb/walk-off with no rappelling anywhere on the route (rappels: 0). From the summit block, reverse the class 3 corkscrew moves and downclimb the southwest-facing slabs and scree back to the buttress; reverse the class 3-4 crack/chimney (or the gully move used on the way up), taking care with loose rock in the gully — do not descend dir […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "class 3-4",
+    "label": "Buttress step above 6,300 ft",
+    "notes": "Above roughly 6,300 ft the route works past a buttress via one of two class 3-4 options: a crack/chimney move on the left, or an easier move right into a ~50-ft gully. This short section has minimal exposure. Route-finding through the boulder fields and buttress is the main crux."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "~50-ft gully",
+    "notes": "The gully above the buttress is steep with loose rock — parties should stay close together and wear helmets."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "class 2-3",
+    "label": "Southwest face slabs and scree",
+    "notes": "Above the gully, class 2-3 slabs and scree lead across the southwest face to the base of the summit block. Snow lingering into early summer on the upper ledges makes the route significantly more hazardous; best attempted after it has melted out."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "class 3",
+    "label": "Summit block corkscrew",
+    "notes": "Finish with a short class 3 corkscrew move around the final cliff band to the top."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 3-4",
+    "notes": "~800 ft of sustained scrambling: boulder field and heather slopes onto the ridge, a ~5 ft class 4 chimney/crack move near a buttress, loose southwest-face slabs, and a class 3 cliff-band bypass to the summit.",
+    "pitch": "Twin Lakes saddle to summit",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_copper_peak_south_route",
+  "name": "South Route",
+  "discipline": "mountaineering",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 8965,
+  "approach": "Copper Peak has no drivable trailhead — access is via the Lake Chelan ferry from Fields Point/Chelan to Lucerne Landing, then the Holden Village shuttle bus up to Holden Village (~3,300 ft) in the Railroad Creek valley, Glacier Peak Wilderness. From the village, follow the old mine road/Railroad Creek Trail east roughly 0.5 mile and cross Railroad Creek (footbridge or ford, depending on season) to reach a large tailings pile at about 3,320 ft, where the Copper Creek Trail branches off. This climbers'/boot trail climbs steeply for about 0.7 mile up a hillside (partly burned) before entering the Copper Creek drainage, then parallels the creek south for roughly 3 miles, gaining to about 5,600 f […]",
+  "descent_text": "Nearly all parties reverse the ascent line (Southeast Glacier / upper Northeast Ridge route) rather than finding a separate walk-off: downclimb the Class 3 ridge (one short, more exposed Class 3+/4 move is commonly reported near the summit ridge, and some parties carry a short hand line for one airy notch — this is a fixed handline, not a rappel) back to the north-side notch, downclimb (or belay,  […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Southeast Glacier",
+    "notes": "Loose Class 3 talus/scree approaches the glacier on the peak's east face; rope up for glacier travel, as there is real crevasse hazard on the much-diminished but still present Southeast Glacier, especially early in the season."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "Class 3",
+    "label": "Loose gully to the notch",
+    "notes": "Above the glacier a loose Class 3 gully gains a notch on the ridge's north side."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Steep snowfield/snow gully above the notch",
+    "notes": "A steep snowfield/snow gully beyond the notch can require crampons and, if icy, a belay."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": null,
+    "notes": "Holden Village to Railroad Creek Trail to Copper Creek Trail through a burn zone, reaching a camp in Copper Basin (~5,600 ft).",
+    "pitch": "Approach to basin"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "Talus and slabs above camp lead to the base of the east-face snowfield; crampons typically go on here.",
+    "pitch": "Basin to snowfield"
+   },
+   {
+    "pd": 3,
+    "grade": "Snow travel",
+    "notes": "Traverse the far-right side of the snowfield rather than climbing it directly — its top is guarded by cliff bands.",
+    "pitch": "Snowfield crossing"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "Scramble from the snowfield's right edge up to the crest of the Northeast Ridge.",
+    "pitch": "Gain the ridge"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 3-4",
+    "notes": "Mostly class 3 with routefinding among several notches; one short, exposed class 4 step near the top.",
+    "pitch": "Ridge to summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_corteo_peak_southwest_ridge",
+  "name": "Southwest Ridge / Standard Route",
+  "discipline": "mountaineering",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 8107,
+  "approach": "From the paved pullout at Rainy Pass (4,855 ft) on SR-20 — signed 'Rainy Pass Trailhead,' 52 miles east of Marblemount, right where the PCT crosses the highway — start on the Lake Ann/Maple Pass Trail (well-graded, heavily used). At roughly 1.25 miles, stay right at the Lake Ann junction (the lake itself, just below the junction, is the last reliable on-trail water source) and continue climbing switchbacks through heather meadows to Heather Pass (~6,080 ft, about 2 miles in), Leave the maintained trail here and head west across talus, keeping south of Lewis Lake (~5,700 ft), to the crest of the Lewis Glacier's east lateral moraine near 6,400 ft. Follow the moraine onto the glacier remnant an […]",
+  "descent_text": "The standard descent reverses the same Southwest Ridge line used on ascent, down into the west-face cirque. From the summit, downclimb blocky, exposed class 3 (plus several class 4 moves) south/southwest along the ridge crest to a large notch roughly a third of the way down (approximately 7,600-7,700 ft), reached through an easy connecting gully. That gully has one distinctly steeper step, which i […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Lewis Glacier to the Southwest Ridge notch",
+    "notes": "From the Lewis Glacier's east moraine near 6,400 ft, climb the glacier remnant southeast, bearing left near the top, to a ridge notch at about 7,500 ft. From there go west along the ridge to a second notch, downclimb roughly 400 ft of dirt or snow into the west-face cirque, and take an easy gully up to a large notch on the southwest ridge. Crampons and an axe are needed while snow lingers, and the downclimb is loose, so space the party out."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "class 3",
+    "label": "Summit block finish",
+    "notes": "Finish through blocky class 3 terrain to the 8,107 ft summit; some parties rope up for a few class 4 moves near the top."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 3",
+    "notes": "Crest of the southwest ridge from the large notch reached by an easy gully out of the west-face cirque to the 8,107 ft summit; exposed in spots with loose rock underfoot.",
+    "pitch": "Southwest Ridge scramble",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_cosho_peak_scramble",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8332,
+  "approach": "Start at the Easy Pass Trailhead on the south side of SR 20 (Easy Pass Trail, North Cascades National Park, backcountry permit required for camping). The trail climbs steadily through forest, crossing Easy Pass Creek three times, and breaks out into subalpine meadows and heather benches before the final push to Easy Pass at about 6,550 ft — roughly 3.5-3.6 miles and 2,700-2,800 ft of gain, typically 2-3 hours. Steep snow can linger on this stretch well into July, and an ice axe is recommended; the tread can be hard to follow across snowfields, and the meadows are fragile, so stay on trail/rock where possible. From the pass, leave the high traverse and descend the Fisher Creek side: the trail […]",
+  "descent_text": "This is a scramble, not a technical rock route, and no rappels are used — descend by reversing the ascent line. From the summit, downclimb the class 2-4 upper section back to the saddle (accounts vary on the exact character here: some parties describe a short, fun class 2-3 scramble from a notch just below the true summit; others describe roughly 250 vertical feet of class 3-4 terrain near the top […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "class 3",
+    "label": "Saddle to the upper east face",
+    "notes": "From the saddle west of the peak the line goes onto the upper east face and east ridge. Cairns mark the way where the terrain is ambiguous, and the traverse into the face crosses loose ground before it improves. No technical rock and no serious glacier travel is required on this peak, but the terrain is rough throughout — talus, sidehill traversing and occasional lingering snowfields, and a small snow patch or the Kimtah Glacier margin may have to be crossed depending on season and which saddle is used."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "class 3",
+    "label": "Upper east face to the summit",
+    "notes": "A couple of hundred feet of third-class scrambling on rock that is reported mostly solid finishes at the summit. Descent normally reverses the line; parties continuing to a col on the far side have plunge-stepped scree and then downclimbed a talus-choked gully, described as steep and tedious enough that it is better as a descent than an ascent. Cosho is remote and rarely visited, so route-finding in poor visibility is the main hazard — carry the ability to navigate back to the correct gully, since the wrong one leads into brush."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail",
+    "notes": "3.5 mi, ~2,800 ft gain to the 6,500 ft pass; steep snow common into July on the north side.",
+    "pitch": "Easy Pass Trail to Easy Pass"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2-3 talus/sidehill",
+    "notes": "Several miles along the ~6,600-7,400 ft contour on Ragged Ridge's south side, past Mesahchie and Katsuk; numerous ribs and gullies, largely trail-less.",
+    "pitch": "Ridge traverse, Easy Pass to Kimtah-Cosho saddle area"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2 talus",
+    "notes": "~500 ft of loose talus up to the 7,830-7,900 ft saddle between Kimtah and Cosho.",
+    "pitch": "Saddle approach"
+   },
+   {
+    "pd": 4,
+    "grade": "Moderate snow",
+    "notes": "From the saddle, ascend the north-side snowfield to about 8,100 ft; ice axe required.",
+    "pitch": "Snowfield to base of summit rock"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 3",
+    "notes": "~200 ft of mostly solid 3rd-class rock on the upper east face/ridge to the 8,332 ft summit.",
+    "pitch": "Summit scramble"
+   }
+  ]
+ },
+ {
+  "id": "wa_courtney_peak_scramble",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 8394,
+  "approach": "From the West Fork Buttermilk Trailhead (elev. ~3,960 ft, at the end of FR-4300-500 off East Buttermilk Creek Road/FR-43, reached via Twisp River Road west of Twisp), follow the West Fork Buttermilk Trail #411 into the Lake Chelan–Sawtooth Wilderness. The trail climbs steadily up the West Fork of Buttermilk Creek through ponderosa pine and larch forest. Expect several unbridged crossings of the creek and its side drainages that can run high and fast with snowmelt through June — plan on wet feet or careful boulder-hopping in early season. Maintenance is light and blowdowns are common in the lower miles in recent years; a GPS track is worth carrying since flagging/tread can thin out where dead […]",
+  "descent_text": "Descend by reversing the ascent line exactly: downclimb the class 2+ boulder field below the summit back onto the boot path, then follow the use trail down the southeast ridge to Fish Creek Pass. From the pass, rejoin the West Fork Buttermilk Trail #411 for the full hike back down to the trailhead. This is a walk-off/downclimb the entire way — there is no rappelling on the standard route, and most […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "class 2",
+    "label": "Open ridge above Fish Creek Pass",
+    "notes": "From the pass, leave the maintained trail and pick up the obvious boot path/climbers' trail that switchbacks northwest up the open ridge toward Courtney Peak, gaining roughly 900-1,000 ft on easy class 2 tundra and talus with a good game/climbers' path most of the way."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "class 2+",
+    "label": "Upper boulders to the summit block",
+    "notes": "A few hundred feet below the summit it steepens into larger class 2+ boulders that require careful hopping and some route-finding to the summit block. Snow can linger in the gullies near the pass and on the upper ridge into July, so an ice axe is worth carrying for early-season (June) attempts."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 trail",
+    "notes": "~7.5-8 mi, ~3,500 ft gain on maintained Trail #411; several fords and a large washout crossing",
+    "pitch": "Trailhead to Fish Creek Pass"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "~0.4 mi, ~900 ft gain; open ridge boot path becoming boulder-hopping near the top",
+    "pitch": "Fish Creek Pass to summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_dark_peak_dark_glacier_route",
+  "name": "Dark Glacier Route",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8507,
+  "approach": "Access begins in Chelan via the Lady of the Lake passenger ferry (Lady Express ~2.5 hrs or Lady II ~4 hrs) or floatplane to the roadless village of Stehekin, then a scheduled valley shuttle bus/van up the Stehekin Valley Road to High Bridge (~1,700 ft), the trailhead for the Agnes Creek Trail/PCT and the end of the road. From High Bridge there are two documented approach options to the base of the peak: (1) Traditional Swamp Creek approach -- hike the Agnes Creek Trail (PCT) south about 5-5.5 miles to Fivemile Camp (2,200 ft), continuing about 3 more miles (roughly 8-9 miles total from High Bridge) to Swamp Creek Camp (2,800 ft); leave the maintained trail and follow the long-unmaintained, h […]",
+  "descent_text": "There is no separate descent route documented -- parties down-climb the same line they climbed. From the summit, reverse the short scramble to the moat, get a belay or careful downclimb across the bergschrund/moat back onto glacier ice, and descend the Dark Glacier roped as a team, staying alert for crevasses that may be less obvious on the way down and for wet, loose rock along the glacier's rock […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Dark Fin Col onto the glacier",
+    "notes": "At the col, harness up and put on glacier gear before moving. Gaining the Dark Glacier means descending a loose slope off the col — poor footing over the glacier, and the place where a party strung out above another will send rock down. This is also the crux on the return, tired and often in the afternoon."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "glacier travel",
+    "label": "Dark Glacier, roughly 7,000 to 8,250 ft",
+    "notes": "The glacier is genuinely crevassed and roped travel with crevasse rescue capability is the expectation; it runs from about 8,200 down to 6,800 ft. Route-finding matters as much as the crevasses: the line has to be picked to stay out from under wet-loose runouts coming off snow slabs perched on wet rock along the margins, so avoid the temptation to hug the rock for easier walking."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Moat crossing onto the rock ridge",
+    "notes": "Leave the glacier around 8,250 ft by crossing the moat onto the rock of the summit ridge. This crossing is normally belayed — the gap and the quality of its lip vary through the season, and it can be the single hardest move of the climb late in a dry year."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "label": "Summit ridge",
+    "notes": "By roughly late June the final ridge traverse is bare rock and the finish is a straightforward walk up scree to the summit. Early in the season the same traverse can be heavily snow-covered and is reported as dicey, with cornices to be expected along the crest — stay well back from the edge and treat an early-season attempt as a different, more serious proposition. Descent reverses the route, with the moat and the loose slope back up to the col the two places to allow time for."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": null,
+    "notes": "Agnes Creek Trail/PCT, ~8-9 mi, 1,700-2,800 ft; maintained trail via Fivemile Camp (2,200 ft, ~5-5.5 mi)",
+    "pitch": "High Bridge to Swamp Creek Camp"
+   },
+   {
+    "pd": 2,
+    "grade": null,
+    "notes": "Off-trail on the abandoned Swamp Creek climbers' path; log crossing of Swamp Creek, ~0.25 mi of heavy brush, hard to follow",
+    "pitch": "Swamp Creek Camp to lower basin"
+   },
+   {
+    "pd": 3,
+    "grade": null,
+    "notes": "Cross-country, roughly 4-5 hours of further travel",
+    "pitch": "Lower basin to upper basin (~4,300 ft)"
+   },
+   {
+    "pd": 4,
+    "grade": null,
+    "notes": "~3,000 ft of steep terrain, often snow, no established track; alternatively reached via ~3,500 ft of open-forest climbing from Hemlock Camp on the PCT variant",
+    "pitch": "Upper basin to Dark Fin Col"
+   },
+   {
+    "pd": 5,
+    "grade": "Roped glacier travel",
+    "notes": "Crevassed; right side of the glacier reported as the better line; travel from roughly 7,000 ft to 8,250 ft",
+    "pitch": "Dark Glacier crossing"
+   },
+   {
+    "pd": 6,
+    "grade": "Belayed",
+    "notes": "Technical crux; exits the glacier onto rock at the top",
+    "pitch": "Moat/bergschrund crossing to summit ridge"
+   },
+   {
+    "pd": 7,
+    "grade": null,
+    "notes": "Short rock scramble to the true summit",
+    "pitch": "Summit ridge scramble"
+   }
+  ]
+ }
+]

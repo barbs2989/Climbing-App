@@ -31,7 +31,7 @@ export const HEAD_KEYS = {
   "ACCESS & REGULATIONS": "access", "ROAD CONDITIONS": "road", "GETTING THERE": "road",
   "TRAILHEAD": "approachLogistics", "APPROACH": "approach", "WALK-IN": "approach",
   "DESCENT": "descentText", "RAPPELS": "rap",
-  "ROUTE BREAKDOWN": "pitchDetail", "CLIMBING ROUTE": "climbingRoute",
+  "ROUTE BREAKDOWN": "pitchDetail",
   "CLIMATE & SEASON": "climate", "ASPECT & SUN": "aspect",
   "SEASONAL GUIDANCE": "seasonalGuidance", "CROWDS": "crowds", "CROWDS & SOLITUDE": "crowds",
   "PARTNER REQUIREMENTS": "partnerRequirements", "EMERGENCY & RESCUE": "emergency",

@@ -1,0 +1,407 @@
+[
+ {
+  "id": "wa_mount_mystery_standard",
+  "name": "Standard Scramble (Deception Creek / Royal Basin)",
+  "discipline": "mountaineering",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 7639,
+  "approach": "From the Upper Dungeness Trailhead (Forest Road 2870, Olympic National Forest), follow the Upper Dungeness Trail (#833.2) about 1 mile, then Royal Creek Trail (#832) into Buckhorn Wilderness and across the park boundary to Royal Lake / Royal Basin (roughly 6-7 miles and ~2,500 ft of gain from the trailhead). From upper Royal Basin, continue off-trail cross-country over Royal Pass (~6,500 ft) into Deception Basin, then up basins/gullies (via the Mystery Glacier or the south ridge) to the base of the summit block. Expect a multi-day backcountry trip for most parties.",
+  "descent_text": "Reverse the ascent line. The technical crux is downclimbing back from the summit block to the south ridge notch through the same loose, exposed class 3–4 gully; some parties make two single-rope rappels from near the summit down to the saddle/notch rather than downclimbing the whole thing, then downclimbing the remaining class 2–3 terrain. A single 60m rope is sufficient for each of the two rappel […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Col east of Mystery",
+    "notes": "From camps around 6,200 ft in Deception Basin, drop west to about 6,000 ft and climb a stagnant glacier remnant to the col east of the peak at roughly 6,700 ft. Loose scree on the descent into the basin and again below the col; the ice here is small and largely dormant but still carries a moat at its margins that grows through the season."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Snow slopes above the col",
+    "notes": "From the col, traverse mixed rock and snow to reach open snow about 200 ft south of the col, then climb those slopes staying south of the blocky rock band immediately above. Snow angles reach around 40 degrees and take pickets well. The gullies feeding this section are the rockfall problem on the route — accounts recommend moving one at a time and keeping the party to three or fewer."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "4",
+    "label": "Notch at about 7,500 ft",
+    "notes": "A short 4th class step on poor rock, with steep runout dirt below it, gains a notch near 7,500 ft; the common advice is to trend climber's left on the approach to it. This is the commitment point — it has to be downclimbed on the way out, usually unroped, and one party rated a single move on the reverse at 5.8. A moat over 30 ft deep has been reported below the gully late in the season, which can change how this section is entered and exited."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "3",
+    "label": "Summit gully and block",
+    "notes": "Beyond the notch a clean class 3 gully leads to the summit block, where the rock is markedly better than anything below and the line to the 7,639 ft top is obvious. The peak is sometimes given an overall class 3 rating by the easiest line, with the 4th class step being the deciding feature; loose rock, scree and dirt that cannot be avoided, along with exposure, mark the entire ascent whatever its rating."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 (trail)",
+    "notes": "Upper Dungeness Trailhead (~2,500 ft) to Royal Lake (5,100 ft), ~7.2 mi, then on to Upper Royal Basin high camp (~5,700-5,800 ft).",
+    "pitch": "1"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2, steep snow to ~35-40°",
+    "notes": "High camp up a steepening snow/scree slope to the Royal Pass/Deception divide notch (~6,500-6,560 ft); crampons recommended.",
+    "pitch": "2"
+   },
+   {
+    "pd": 3,
+    "grade": "Glacier travel",
+    "notes": "Descend into Deception Basin, then crampon across the low-angle, minimally-crevassed Mystery Glacier to a col (~6,700 ft) on Mystery's east side.",
+    "pitch": "3"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "From the col, ascend mixed scree, snow, and rock on the south side toward the summit block.",
+    "pitch": "4"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 4",
+    "notes": "Short, exposed breccia slot/gully leading to the summit (7,639 ft); the technical crux of the route.",
+    "pitch": "5"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_olympus_blue_glacier",
+  "name": "Blue Glacier (Standard Route)",
+  "discipline": "alpine",
+  "grade": "5.4",
+  "pitches": 1,
+  "high_point_ft": 7980,
+  "approach": "Start at the Hoh Ranger Station/Hoh Rain Forest trailhead (578 ft) inside Olympic National Park and follow the Hoh River Trail east. The first 10.5 miles, past the Olympus Guard Station (~9.5 mi) to Lewis Meadows (1,005 ft), are gentle, shaded old-growth rainforest walking along the braided, glacially-fed Hoh River, with numerous log/stream crossings and abundant water the whole way. Continue and cross the High Hoh Bridge (a dramatic span hundreds of feet above the gorge, ~13.2 mi) into steeper, more exposed terrain. Reach Elk Lake (2,500 ft) around mile 15, where the trail begins climbing in earnest toward Glacier Meadows (4,200-4,300 ft, ~17.2-17.5 mi), the standard base camp. In early sea […]",
+  "descent_text": "Descend the same North Ridge/Blue Glacier line in reverse. Starting at the foot of the summit rock, about 80 ft tall, the roughly Class 4 with one Class 5 (5.4-ish) step is reversed by rappel rather than downclimbed by most parties: build/clip the fixed summit anchor (recent parties note slung horns/blocks and a semi-permanent thin rappel line has appeared in some seasons, though this should not b […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Blue Glacier to Snow Dome and the upper mountain",
+    "notes": "From Glacier Meadows the summit is roughly 4-6 more miles and about 3,700 ft of gain, roped up for crevasse travel from the glacier's edge, by way of Snow Dome (~6,600 ft) and the upper mountain. A notable hazard en route is a large crevasse near Crystal Pass that is often 'impassable' except via a snow bridge that must be scouted each season. Late June to mid-August is the best window for a straightforward glacier crossing."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "5.4",
+    "notes": "~100 ft summit-pyramid pitch on the north side, more solid and protectable than the NW class 4 scramble alternative; rappel descends this side.",
+    "pitch": 1
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_pershing_standard",
+  "name": "Standard Scramble (Jefferson Creek / Hamma Hamma approach)",
+  "discipline": "scrambling",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 6154,
+  "approach": "From Hoodsport, drive about 14 miles north on US 101 to Hamma Hamma River Road (FR 25); follow it roughly 6.5 miles to FR 2480, then FR 2480 about 3 miles to FR 2401, then FR 2401 roughly 7–7.5 miles to the Jefferson Creek crossing / Jefferson Lake Trailhead area (~2,440 ft). A faint boot path on the north side of the creek leads through forest and brush into the basins below Pershing's east side, then up gullies to the summit ridge. Confirm current road status with Olympic National Forest before driving — FR 2480/2401 have a history of washouts and occasional fire closures. From the boot path, the route rises via a rocky gully to a small basin around 4,300 ft, then continues into a basin ea […]",
+  "descent_text": "Reverse the route: down-climb the ridge crest and the short Class 4 step, then descend the snow/rock gully and basins back to the Jefferson Creek trail and trailhead.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Rocky gully to the 4,300 ft basin",
+    "notes": "From the boot path the route rises via a rocky gully to a small basin around 4,300 ft, then continues into a basin east of the summit near 5,400 ft."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Final snow/rock gully to the ridge",
+    "notes": "From the basin east of the summit near 5,400 ft, the final snow/rock gully leads to the summit ridge."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 2 with occasional Class 3",
+    "label": "Ridge crest to the true (south) summit",
+    "notes": "The ridge crest to the true (south) summit is mostly Class 2 with occasional Class 3, and an exposed knife-edge section reported by some parties."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 2-3 (talus, sometimes snow-filled)",
+    "notes": "From where the flagged boot path leaves the Jefferson Creek forest/brush approach and turns into a rocky gully, up the gully to a small basin at ~4,300 ft, then straight up and left up a second gully to the basin east of the summit at ~5,400 ft.",
+    "pitch": "Approach gully (basin approach)",
+    "lengthM": null
+   },
+   {
+    "pd": 2,
+    "grade": "Class 3-4 (45-50° snow, short loose class 4 rock step, then class 2-3 ridge with an exposed class 3/4 knife-edge finish)",
+    "notes": "From the ~5,400 ft basin via center or left-hand gully option (left has steep snow then a short loose/brushy class 4 step) to gain the south ridge, then along the ridge crest — mostly class 2-3 with one exposed knife-edge class 3/4 move — to the 6,154 ft summit.",
+    "pitch": "Upper gully and summit ridge",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_pulitzer_standard",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 6283,
+  "approach": "Begins on the High Divide Trail from the Sol Duc Trailhead, leaving maintained trail near the 'Catwalk' below Mount Carrie to join the cross-country Bailey Range traverse. A multi-day approach over rugged, mostly off-trail terrain reaches a high camp below Pulitzer and Mount Ferry (Ferry Basin, or Lone Tree Pass just south of Pulitzer), from which the east ridge is scrambled to the summit.",
+  "descent_text": "For an out-and-back side trip from Ferry Basin, reverse the east ridge to the Ferry–Pulitzer col and descend to camp. Parties continuing the full Bailey Range Traverse instead push on south off Pulitzer toward Lone Tree Pass and Bear Pass rather than retracing their steps, dropping into Queets Basin en route toward Mount Olympus and the Elwha Snowfinger exit.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "East ridge to the summit",
+    "notes": "From the high camp in Ferry Basin (or at Lone Tree Pass, just south of Pulitzer), the east ridge is scrambled to the summit."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 3",
+    "notes": "Talus and scree ridge scramble on the 1961 first-ascent line; relaxed but loose in sections.",
+    "pitch": "Ferry-Pulitzer col to false summit"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 3-4, exposed",
+    "notes": "Badly fractured sedimentary rock ridge; several parties have declined this section due to loose rock and exposure and did not reach the true summit.",
+    "pitch": "False summit to true summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_gibraltar_ledges",
+  "name": "Gibraltar Ledges",
+  "discipline": "mountaineering",
+  "grade": "AI2",
+  "pitches": null,
+  "high_point_ft": 14410,
+  "approach": "From Paradise (5,400 ft), follow the Skyline Trail up past Panorama Point and Pebble Creek onto the Muir Snowfield, climbing roughly 4.5 miles and about 4,700 ft to Camp Muir (10,080 ft) — the standard high camp for this route as well as the Disappointment Cleaver and Ingraham Direct routes. There is a seasonal water source at Pebble Creek lower on the Skyline Trail, but nothing reliable above it; melt snow at Camp Muir. From Camp Muir, the technical route begins almost immediately: climb the Cowlitz Cleaver (roped) along the western edge of the upper Cowlitz Glacier, then gain the ledge system running along the southern flank of Gibraltar Rock. These ledges are the crux — narrow, sometimes  […]",
+  "descent_text": "Most parties reverse the ledges to descend — this is a downclimb/walk-off, not a rappel descent, though the terrain is exposed enough that some parties choose to belay or protect short sections. One documented ledge-traverse variation includes a short (~20 ft) rappel off the back side of a rock feature climbers call 'the beehive,' but that's not part of the standard line and isn't needed on most a […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Cowlitz Cleaver to Gibraltar Rock",
+    "notes": "From Camp Muir the technical route begins almost immediately: climb the Cowlitz Cleaver roped, along the western edge of the upper Cowlitz Glacier, to the base of Gibraltar Rock."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Gibraltar Ledges",
+    "notes": "Gain the ledge system running along the southern flank of Gibraltar Rock. These ledges are the crux — narrow, sometimes icy, and exposed. Rockfall is the dominant hazard on the ledges themselves; move through quickly, ideally while the rock is still frozen in the early morning."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Gibraltar Chute",
+    "notes": "The ledges connect to the Gibraltar Chute, a roughly 50° snow slope dropping to the Nisqually Glacier."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Glacier, rockfall",
+    "notes": "Climb the western edge of the upper Cowlitz Glacier beneath the Cowlitz Cleaver, pass under the Beehive (~10,800 ft), and get over the cleaver via a notch to reach the saddle at the base of Gibraltar Rock. Early-morning snow is usually firm here. Both the Beehive and Gibraltar drop rock onto this line; go only in cold conditions and start early.",
+    "pitch": "Camp Muir to Gibraltar Rock"
+   },
+   {
+    "pd": 2,
+    "grade": "Exposed snow ledges",
+    "notes": "From the saddle traverse west along the obvious ledge system at the foot of Gibraltar Rock, with the cliff overhead and steep, firm slopes falling away below. Ideally the ledges carry firm snow or ice; in thinner conditions there is short rock scrambling. Place pickets where the exposure demands it. Overhead rockfall is the main hazard, so be across before the sun reaches the south face.",
+    "pitch": "Gibraltar Ledges"
+   },
+   {
+    "pd": 3,
+    "grade": "Exposed downclimb, steep snow",
+    "notes": "Part way along, the ledge has fallen away: make a short, very exposed downclimb onto a steep snow slope, cross it, and climb a steep gully to regain the ledges. Several more exposed stretches follow before the ledges meet the upper part of Gibraltar Chute. This section changes with snow cover, so expect the exact line to vary from trip to trip.",
+    "pitch": "Broken ledge and gully"
+   },
+   {
+    "pd": 4,
+    "crux": true,
+    "grade": "40–50° snow/ice",
+    "notes": "Climb the chute between Gibraltar Rock and the upper Nisqually ice cliff to the saddle on top of Gibraltar (Camp Comfort, ~12,600 ft). Wind-packed snow may need only one tool and running belays; firm or icy conditions call for two tools and ice screws. The chute is exposed to rock- and icefall from both sides, so keep moving.",
+    "pitch": "Gibraltar Chute"
+   },
+   {
+    "pd": 5,
+    "grade": "Glacier, crevassed",
+    "notes": "From Camp Comfort rope up for about 2,000 ft of glacier over the upper Nisqually and Ingraham glaciers up to the east crater rim, typically tying into the Ingraham Direct or Disappointment Cleaver track around 13,500 ft. Crevasses and unstable snow bridges are the hazard here. Cross the crater to Columbia Crest for the true summit.",
+    "pitch": "Summit slopes"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_ingraham_direct",
+  "name": "Ingraham Direct",
+  "discipline": "mountaineering",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 14406,
+  "approach": "The Ingraham Direct on Mount Rainier begins at Paradise (5,400 ft). Follow the paved Skyline Trail through subalpine meadows and past Panorama Point (~5-7 hours) to Camp Muir (10,080 ft), gaining about 4,700 ft. Above Camp Muir, traverse the heavily crevassed Ingraham Glacier—rope-team travel mandatory. A hard overnight freeze is essential for safe glacier travel; start the summit push at 1-2 AM to climb the final 3,400 ft while snow is firm. Non-technical but exposed; the crux is route-finding through crevasse fields and steep snowfield sections.",
+  "descent_text": "From the crater rim descend the upper glacier and traverse onto the Disappointment Cleaver, following it down to the Ingraham Flats, then Cathedral Gap and the Cowlitz to Camp Muir; from Muir, plunge-step or glissade the Muir Snowfield to Paradise. Stay roped across all glaciated terrain. Reversing the steep Ingraham headwall is possible early when it is firm, but most parties prefer the Cleaver f […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "Glacier",
+    "label": "Ingraham Glacier above Camp Muir",
+    "notes": "Rope up at Camp Muir (10,080 ft) and cross the upper Cowlitz Glacier east to Cathedral Gap, then climb through its rock band and round the corner onto the Ingraham Glacier; the steeper, shorter Cadaver Gap is the alternative. Start around 1–2 AM, and only after a hard overnight freeze, so the snow bridges are firm."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "Glacier, crevassed",
+    "label": "Ingraham Flats and the crevassed zone",
+    "notes": "Drop into Ingraham Flats (~11,100 ft), a flat bench used as an alternate high camp, then climb into the heavily crevassed band between roughly 11,400 and 11,800 ft. Large cracks here are crossed on thinning snow bridges or on short seasonal ladders with hand lines and fixed protection; these crossings are bottlenecks, and when they fail the route moves over to the Cleaver."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "35–45° snow",
+    "label": "Ingraham headwall",
+    "notes": "Climb the headwall directly beneath the icefall; the slope is around 45°, but the switchbacking boot track usually lowers it to 35–40°. Large seracs sit on the west side near 12,500 ft — the line trends east above the top of the Cleaver in some years and toward the top of Gibraltar Rock in others, with fixed pickets for running belays on the steepest steps. Do not stop under the serac band."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "30–40° snow",
+    "label": "Final 3,400 ft to the crater rim",
+    "notes": "Above about 13,000 ft the crevasses are enormous but fewer; expect sagging snow bridges and wide end-runs. Lower-angle switchbacks lead to the crater rim at about 14,100 ft; the altitude, not the terrain, is the difficulty here, and a slip on firm snow when tired is the main hazard."
+   },
+   {
+    "cr": 5,
+    "n": 5,
+    "class": "Snow walk",
+    "label": "Crater to Columbia Crest",
+    "notes": "The route reaches the southeast crater rim near Guide Rock. From there, cross the snow-filled summit crater to Columbia Crest (14,411 ft), the high point on the far side, about 20–30 minutes on foot from the rim."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "snow slog",
+    "notes": "Skyline Trail past Glacier Vista and Panorama Point, then the Muir Snowfield once the trail ends near 7,200 ft; about 4,600 ft of gain to Muir. Fog and whiteout are common and wind can erase the boot track, so carry navigation. Weather-exposed but not glaciated.",
+    "pitch": "Paradise → Camp Muir"
+   },
+   {
+    "pd": 2,
+    "grade": "glacier",
+    "notes": "Rope up on the Cowlitz Glacier, where crevasses are a constant hazard, and cross it gently east to Cathedral Gap, which holds snow early in the season.",
+    "pitch": "Camp Muir → Cathedral Gap"
+   },
+   {
+    "pd": 3,
+    "grade": "glacier",
+    "notes": "Crevassed bench near 11,100 ft, a common place to rest or camp before the summit push. Here the Direct parts from the Disappointment Cleaver line and heads straight up the Ingraham Glacier; crevasse widths change through the season.",
+    "pitch": "Ingraham Flats"
+   },
+   {
+    "pd": 4,
+    "grade": "steep snow/ice 40–50°",
+    "notes": "climb directly up the headwall past the bergschrund, under the icefall — the crux and the hazard",
+    "pitch": "Ingraham Glacier headwall (direct)"
+   },
+   {
+    "pd": 5,
+    "grade": "snow 30–40°",
+    "notes": "Weave through crevasses on the established line to the southeast crater rim. Early in the season ladders and fixed pickets may be in place, and bridges sag as the day warms. From the rim, Columbia Crest (14,411 ft) is a short walk across the crater.",
+    "pitch": "Upper glacier to crater rim"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_kautz_headwall",
+  "name": "Kautz Headwall",
+  "discipline": "alpine",
+  "grade": "AI3",
+  "pitches": 2,
+  "high_point_ft": 14406,
+  "approach": "From Paradise (5,400 ft), the most common approach follows the Skyline Trail to Glacier Vista and the Nisqually Moraine, then drops west onto the Nisqually Glacier; alternatively climbers use the Comet Falls/Van Trump Park approach from the Comet Falls Trailhead (~3,650 ft), directly from the Nisqually entrance area. Either way, the route crosses the lower Nisqually Glacier and gains the Wilson Glacier, ascending to the Turtle Snowfield, with established camps at the Castle (9,200-9,500 ft) and Camp Hazard (10,800 ft, at the top of the snowfield). This is a glaciated approach requiring roped travel and crevasse-rescue readiness once you leave the Nisqually; water is available from snowmelt s […]",
+  "descent_text": "Descent is normally either back down the Kautz Glacier itself (the way you came) or a carryover down the Disappointment Cleaver route to Paradise. On the headwall's ice steps specifically, a party on a single 60m rope can expect about three rappels plus some downclimbing to get back down through the steepest sections to the base of the ice pitches — rappel anchors on the ice steps are typically ic […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "AI1-AI2",
+    "label": "Lower ice step",
+    "notes": "The headwall presents as two ice steps separated by a band of lower-angle snow; the lower step runs around 35-40°, alpine ice in typical conditions and harder if thin. Rockfall and icefall from the Wapowety Cleaver and Kautz Icefall above are the main hazards — move through exposed sections early and efficiently."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Lower-angle snow band",
+    "notes": "A band of lower-angle snow separating the two ice steps."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "AI2-AI3",
+    "label": "Upper ice step",
+    "notes": "The upper step runs around 45-50°, with individual pitches reported anywhere from a short steep section up to 400-450 ft of alpine ice, harder if thin. Continued exposure to rockfall and icefall from the Wapowety Cleaver and Kautz Icefall above."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": false,
+    "bolts": 0,
+    "grade": "AI1-2, ~35-40°",
+    "notes": "Rope up on the Turtle/Wilson Glacier below the headwall (often after a short rappel or fixed-line downclimb from the Camp Hazard bivy rock); this lower ice step is broad and 'stepped out,' rarely steeper than about 35-40°, and most parties get by with a single tool and just a few screws for protection.",
+    "pitch": 1,
+    "anchor": "Ice screws",
+    "lengthM": 55
+   },
+   {
+    "pd": 2,
+    "crux": true,
+    "bolts": 0,
+    "grade": "AI2-AI3, up to ~45-50°",
+    "notes": "The upper step is the technical crux: noticeably steeper and more sustained, usually requiring two tools and screws placed in harder or more brittle ice than below; seracs and rockfall off the Wapowety Cleaver/Kautz Icefall loom above, so climb it efficiently before the angle eases toward 12,000 ft.",
+    "pitch": 2,
+    "anchor": "Ice screws",
+    "lengthM": 35
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_roosevelt_standard",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 5835,
+  "approach": "Trailhead: Alpental Ski Area day-use lot at the end of Alpental Road, reached via I-90 Exit 52 (Snoqualmie Pass) — go north on Alpental Rd about 1.3 miles to the upper lot (~3,100 ft), the same trailhead used for Snow Lake, Denny Creek and Source Lake. Follow Snow Lake Trail #1013 about 3 miles (steady climbing through forest and brush) to Snow Lake at about 4,000 ft. Continue on the High Lakes Trail #1012 along the east shore and around the lake's north end roughly 2 more miles to Gem Lake, then pick up the unmaintained boot path on Gem Lake's west side that gains the ridge toward Roosevelt. From the ridge crest, the boot path skirts left (east) of a band of buttresses to reach a high snow/ […]",
+  "descent_text": "Descend by reversing the ascent gully: from the summit, downclimb the class 2-3 step back to the ramp, then drop into the boulder field below it. Follow the trail/gully down to the open talus slope on the southeast side and retrace the boot path back to Gem Lake and the Snow Lake Trail. Parties combining Roosevelt with Kaleetan sometimes continue traversing south toward Chair Peak Lake instead — o […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Ridge crest to the summit basin",
+    "notes": "From the ridge crest the boot path skirts left (east) of a band of buttresses to reach a high snow/talus basin below the two summit humps, then a steep, semi-exposed climbers' trail leads to the base of the final step."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "Class 2-3",
+    "label": "Final ~20 ft step",
+    "notes": "The final ~20 ft Class 2-3 step is loose and essentially unprotectable — the route's crux. Be sure to top out on the higher, more southerly summit; the lower north peak is a common false-summit stopping point."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 2-3",
+    "notes": "Cairn-marked traverse below a cliff band near 5,400 ft into a small basin, then a gully of steep dirt/heather (often partly snow-filled) to the 5,835 ft summit.",
+    "pitch": "Final scramble",
+    "lengthM": null
+   }
+  ]
+ }
+]

@@ -451,7 +451,7 @@ for (const d of [...CRAG, "alpine"]) {
     if (!/const seasonEdit=function\(\)\{if\(String\(route\.season\|\|""\)\.trim\(\)\|\|!areaFactEdit\)openFix\("season"\);else areaFactEdit\("season_months"\);\};/.test(rd)) fail("crag-wide Add: SEASON's pencil no longer opens the crag's editor for a route with no season of its own");
     else if (!/if\(_k==="aspect"&&areaFactEdit&&!String\(route\.aspect\|\|""\)\.trim\(\)\)areaFactEdit\("aspect"\)/.test(rd)) fail("crag-wide Add: ASPECT & SUN's pencil no longer opens the crag's editor for a route with no facing of its own");
     else ok("crag-wide Add: SEASON's and ASPECT & SUN's pencils open the crag's editor when the route states none");
-    const sg4 = segs(factsHtml({ ...bare("sport", "5.10a"), _dbArea: { ...bare("sport", "5.10a")._dbArea, areaType: "area" } }, "sport", { onSuggestAreaEdit: () => {} }));
+    const sg4 = segs(factsHtml({ ...bare("sport", "5.10a"), _dbArea: { ...bare("sport", "5.10a")._dbArea, areaType: "area" } }, "sport", { onSubmitAreaEdits: () => Promise.resolve(true) }));
     if (sg4.some((x) => / · (crag|area)$/.test(x))) fail("crag-wide Add: an area the area page does not let climbers edit (area_type 'area') still sends Season/Aspect to its editor");
     else ok("crag-wide Add: on a non-editable area type, Season/Aspect fall back to the route's own Add");
   }
@@ -577,7 +577,7 @@ for (const d of [...CRAG, "alpine"]) {
 //    (lib/fieldScope.js); each must be drawn on a route that has nothing in it, under its heading,
 //    in the order the filled page draws it. Measured 2026-11-25 against the three most-filled real
 //    routes of each discipline and the same rows emptied: a mountain route lost ROUTE DESCRIPTION,
-//    BETA, CLIMBING ROUTE (pitched), ROUTE BREAKDOWN (unpitched), ACCESS & REGULATIONS, KNOWN
+//    BETA, ROUTE BREAKDOWN (the one section for the climb since 2026-12-16; CLIMBING ROUTE was folded into it), ACCESS & REGULATIONS, KNOWN
 //    HAZARDS and CLIMATE & SEASON when they were empty (that card is part of SEASON since #4002, whose
 //    empty state already shows); a crag route lost ACCESS & REGULATIONS, KNOWN HAZARDS and (under a crag walk-in) the APPROACH heading. #3908 had
 //    folded every empty section into one "Help fill this in" list the day before, which is what
@@ -608,7 +608,7 @@ for (const d of [...CRAG, "alpine"]) {
   /* TRIP PROFILE on a route walked to a summit, empty or not (owner note, 2026-11-26: "Is trip profile on all
      routes that it should be on? Even if there's no data on it?"). Ice and mixed mount it only with legs or a
      trailhead waypoint (tripProfilePertinent), so their bare page does not draw it. */
-  const PLAN = (raps, profile) => ["GETTING THERE", "ACCESS & REGULATIONS", "ROUTE TRACK", "WAYPOINTS", "APPROACH", "CLIMBING ROUTE", "ROUTE BREAKDOWN", "DESCENT", ...(raps ? ["RAPPELS"] : []), "GEAR", ...(profile ? ["TRIP PROFILE"] : []), "FULL TRIP TIME", "TRIP PLAN", "CAMPING & BIVY"];
+  const PLAN = (raps, profile) => ["GETTING THERE", "ACCESS & REGULATIONS", "ROUTE TRACK", "WAYPOINTS", "APPROACH", "ROUTE BREAKDOWN", "DESCENT", ...(raps ? ["RAPPELS"] : []), "GEAR", ...(profile ? ["TRIP PROFILE"] : []), "FULL TRIP TIME", "TRIP PLAN", "CAMPING & BIVY"];
   const MTN_OV = ["ROUTE DESCRIPTION", "BETA", "TOPO"];
   /* ALPINE (owner grilling, 2026-12-09): THE OUTING, then THE CLIMB with TOPO right under it, then the description and BETA.
      The bare mountaineering and scrambling routes here are graded 5.9, which catOf() files as alpine, so they read this order too. */

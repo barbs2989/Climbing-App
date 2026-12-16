@@ -128,7 +128,9 @@ for (const disc of ["trad", "sport", "aid"]) {
   if (!row) { problems.push(`synthetic: no single-pitch ${disc} row to test with`); continue; }
   // A short climb: a long stated length is now its own multi-pitch signal (below), so the 1-pitch base is
   // pinned under a rope length.
-  const base = { ...dbRouteToCamel(row), routeFt: 100 };
+  // ...and with NO stored pitch list: since the sport fill, a single-pitch row often carries a one-row
+  // pitch_detail, which rightly draws ROUTE BREAKDOWN and would fail every "shows nothing" case below.
+  const base = { ...dbRouteToCamel(row), routeFt: 100, pitchDetail: [] };
   const t1 = text(render(base, "overview"));
   if (HAS_BREAKDOWN.test(t1)) problems.push(`synthetic ${base.id}: a 1-pitch ${disc} route already shows ROUTE BREAKDOWN`);
   if (HAS_RAPPELS.test(t1)) problems.push(`synthetic ${base.id}: a 1-pitch ${disc} route already shows RAPPELS (it lowers off)`);

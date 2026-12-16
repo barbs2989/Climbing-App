@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { scrollToWhenReady } from "../../lib/routeThread.js";
 import { breakdownRows, pitchIceWords } from "../../lib/breakdownRows.js";
 import { pitchAnchorSummary, pitchShortfall } from "../../lib/pitchAnchors.js";
-import { ROUTE_GAP, RSL as SL, C, SUB_LABEL } from "../../ClimbMatchCore.jsx";
+import { ROUTE_GAP, RSL as SL, C, SUB_LABEL, renderProse } from "../../ClimbMatchCore.jsx";
 import EditIconButton from "./EditIconButton.tsx";
 import { BTN_SM, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { uLen } from "../../lib/uLen.js";
@@ -188,7 +188,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
               </div>
               {(isPitch&&pitchStyles(r).length)?<div data-pitch-style="" style={{fontSize:11.5,fontWeight:600,color:C.textSub,margin:"1px 0 "+(r._note?"4px":"0")}}>{pitchStyles(r).join(" · ")}</div>:null}
               {longTerrain?<div data-terrain="" style={{fontSize:11.5,fontWeight:600,color:C.amber,lineHeight:1.45,margin:"3px 0 "+(r._note?"4px":"0"),wordBreak:"break-word",overflowWrap:"break-word"}}>{r.grade}</div>:null}
-              {r._note?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,wordBreak:"break-word",overflowWrap:"break-word"}}>{r._note}</div>:null}
+              {/* A section's notes are written in the formatting editor (they were CLIMBING ROUTE's, and run to a paragraph), so they are drawn through renderProse; a pitch's note is one plain line. */}{r._note?(isPitch?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,wordBreak:"break-word",overflowWrap:"break-word"}}>{r._note}</div>:<div data-section-notes="" style={{wordBreak:"break-word",overflowWrap:"break-word"}}>{renderProse(r._note,{fontSize:12,color:C.textSub,lineHeight:1.5})}</div>):null}
             </div>
             {isOpen?<div style={{padding:"0 12px 12px"}}>{onEdit?<button onClick={function(e){e.stopPropagation();onEdit(r._i);}} style={{...editBtnStyle(C),marginTop:8}}><EditPencil C={C}/>{isPitch?"Edit this pitch":"Edit this section"}</button>:null}
               {stageTiles.length?<div style={{marginTop:2,paddingTop:9,borderTop:"1px solid "+C.borderLight,display:"grid",gridTemplateColumns:isPitch?"repeat(2,1fr)":"repeat(3,1fr)",gap:8,marginBottom:isPitch?9:0}}>

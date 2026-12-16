@@ -26,6 +26,7 @@
 
 import fs from "fs";
 import { patchRow, SUPABASE_URL, anonKey, requireServiceKey } from "./lib/supabase-env.mjs";
+import { sectionsAsEntries } from "../lib/breakdownRows.js";
 import { shoutedStrings } from "./lib/shouted-prose.mjs";
 import { checkEntry, proseStrings } from "./lib/source-overlap.mjs";
 import { validateEntry, lockViolations, ledgerValueMatches, nextLedgerRow } from "./lib/research-ledger.mjs";
@@ -412,6 +413,7 @@ for (const id of ids) {
   }
 
   const body = {};
+  let sectionRows = null;
   if (spec.approach_variants) body.approach_variants = spec.approach_variants;
   // A batch that REPLACES existing sections must say so per route, the same opt-in pitch_detail and
   // rappel_detail demand: sections on file may carry a climber's correction.
@@ -428,7 +430,25 @@ for (const id of ids) {
     });
     if (errs.length) { errs.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
   }
-  if (spec.climbing_route) body.climbing_route = spec.climbing_route;
+  /* ONE LIST (owner, 2026-12-16: CLIMBING ROUTE and ROUTE BREAKDOWN are the same section). A batch still
+     writes its sections as `climbing_route` (label, class, notes), and they are stored as rows of
+     pitch_detail marked kind:"section" — the column the page reads. On a route that already has a
+     breakdown the sections cannot simply be appended: where each sits among the pitches is the batch
+     author's call, so such a batch must carry the whole ordered `pitch_detail` itself
+     (replace_pitch_detail), sections included. The four hand-written entries in DATA were folded long
+     ago and are passed over without a failure. */
+  if (spec.climbing_route) {
+    const hadPd = Array.isArray(before.pitch_detail) ? before.pitch_detail : [];
+    if (Array.isArray(spec.pitch_detail) && spec.pitch_detail.length) {
+      console.error(`REFUSING ${id} — the batch carries both climbing_route and pitch_detail. They are one list now: put the sections in pitch_detail, in climbing order, as {pitch,grade,notes,kind:"section"}.`);
+      process.exitCode = 1; continue;
+    }
+    if (hadPd.length && !fromIds.has(id)) { console.log(`skip ${id} — its sections are already part of its route breakdown`); delete spec.climbing_route; }
+    else if (hadPd.length) {
+      console.error(`REFUSING ${id} — it already has a route breakdown of ${hadPd.length} entries, and sections are rows of that list now. Send the whole ordered pitch_detail (with "replace_pitch_detail": true), the sections marked kind:"section".`);
+      process.exitCode = 1; continue;
+    } else sectionRows = sectionsAsEntries(spec.climbing_route);
+  }
   if (spec.bivy) body.bivy = spec.bivy;
   // A WHOLE table, for a route that has none — and, with an explicit opt-in, for one whose stored
   // table is itself the thing being corrected. Replacing is refused by default: a table already on
@@ -512,6 +532,7 @@ for (const id of ids) {
     if (errs.length) { errs.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
     body.pitch_detail = spec.pitch_detail;
   }
+  if (sectionRows && sectionRows.length) body.pitch_detail = sectionRows;
   // A CORRECTION path for the scalar prose columns beside the table. It exists because the
   // rappel-length defect is not repairable without it: a table can be fixed while
   // `rappel_count_note` still states the methodology that produced the wrong number, and the
@@ -617,11 +638,10 @@ for (const id of ids) {
     continue;
   }
 
-  if (body.pitch_detail || (body.climbing_route && (before.climbing_route || []).length) || spec.set || ("rappel_detail" in body && (before.rappel_detail || []).length)) {
+  if (body.pitch_detail || spec.set || ("rappel_detail" in body && (before.rappel_detail || []).length)) {
     rollback[id] = { area: before.area_id };
     if (body.pitch_detail) rollback[id].pitch_detail = before.pitch_detail;
     if ("rappel_detail" in body) rollback[id].rappel_detail = before.rappel_detail;
-    if (body.climbing_route) rollback[id].climbing_route = before.climbing_route;
     // A `set` correction replaces a whole prose value, so the value it replaced is kept too.
     if (spec.set) for (const k of Object.keys(spec.set)) rollback[id][k] = before[k];
     fs.writeFileSync(ROLLBACK, JSON.stringify(rollback, null, 1) + "\n");
@@ -638,7 +658,6 @@ for (const id of ids) {
   // looked at an empty set. Build the checks from what was actually written.
   const checks = [];
   if (body.approach_variants) checks.push((after.approach_variants || []).length === body.approach_variants.length);
-  if (body.climbing_route) checks.push((after.climbing_route || []).length === body.climbing_route.length);
   if (body.bivy) checks.push((after.bivy || []).length === body.bivy.length);
   // Compare what came back against what was SENT, key by key, rather than testing for the
   // presence of `station`. That earlier test only described an enrichment batch: a CORRECTION

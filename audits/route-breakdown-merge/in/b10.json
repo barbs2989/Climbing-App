@@ -1,0 +1,577 @@
+[
+ {
+  "id": "wa_mix_up_peak_east_face",
+  "name": "East Face / East Buttress",
+  "discipline": "alpine",
+  "grade": "5.3",
+  "pitches": 2,
+  "high_point_ft": 7440,
+  "approach": "Start at the Cascade Pass Trailhead at the end of the Cascade River Road (Forest Road 15), elevation ~3,600 ft. Follow the Cascade Pass Trail (a well-graded, switchbacking National Park trail, unnumbered but universally called the Cascade Pass Trail) 3.5-3.7 miles and about 1,800 ft of gain to Cascade Pass (5,392 ft) — a broad, scenic saddle with no reliable water beyond seasonal snowmelt, so top off at a creek crossing lower on the trail. From the pass, do not continue on the maintained Pacific Crest/Stehekin trail; instead pick up a climbers' path on the right (south) side that bends SSE and makes a rising traverse across the heather-and-talus flanks of Mixup Arm and Mixup Peak's east slop […]",
+  "descent_text": "Descend by reversing the final scramble pitches/downclimbing back to the top of the technical face (the uppermost section is a downclimb/scramble to the top of the East Face), then begin a rappel sequence rather than trying to downclimb the buttress itself — the rock is loose enough that down-climbing the route is not recommended. From a small ledge/anchor on the east side just below the summit, a […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "class 3-4",
+    "label": "Ramps on the east side above the notch",
+    "notes": "From the notch/saddle below and left of the summit (the 'V-notch', just north of Gunsight Notch), gained via a short snow or scree gully, work up class 3-4 ramps on the east side. Rockfall — both natural and climber-triggered — is a real hazard on the upper approach gullies and staircase; keep parties tight and helmets on well before roping up."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "exposed class 3",
+    "label": "The 'White Staircase'",
+    "notes": "The ramps lead to a feature climbers call the 'White Staircase', exposed class 3, which leads to a point roughly 100 ft below the summit. Rockfall on the staircase is a real hazard."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "mid-5th-class",
+    "label": "Roped East Face/East Buttress pitches",
+    "notes": "Roughly 100 ft below the summit the roped mid-5th-class pitches of the East Face/East Buttress begin."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": false,
+    "bolts": 0,
+    "grade": "Class 4",
+    "notes": "Above the White Staircase (exposed Class 3) the route gains a shoulder below the summit pyramid, then follows ramps and a short gully on the upper east side — sustained, exposed Class 4 on rock that is generally solid but has loose, dirty sections; many parties belay this pitch even though it is mostly scrambling terrain. Natural gear (horns, boulders, occasional slung block) protects it, matching the descent's reliance on natural anchors rather than bolts.",
+    "pitch": 1,
+    "anchor": "Gear",
+    "lengthM": 40
+   },
+   {
+    "pd": 2,
+    "crux": true,
+    "bolts": 0,
+    "grade": "low 5th",
+    "notes": "The last roughly 100 ft below the summit steepens into a short, sustained mid/low-5th-class step on compact rock (occasionally dirty) — the technical crux of the route, beginning about 100 ft below the top. It tops out onto the exposed summit ridge a few yards from the true summit, after which it's an unroped scramble to the top before starting the rappel descent back toward Gunsight/V-notch.",
+    "pitch": 2,
+    "anchor": "Walk-off (no belay) — short scramble to the summit",
+    "lengthM": 30
+   }
+  ]
+ },
+ {
+  "id": "wa_monument_peak_pasayten_scramble",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8597,
+  "approach": "Four approaches reach Monument Peak, all long and remote — this is deep in the Pasayten Wilderness near the Canadian border, and most parties treat it as a 2-3 day trip with a high camp. The most common is via the Monument Creek Trailhead on Lost River Road/FR 5400 (about 22 miles northwest of Winthrop via Mazama), starting at roughly 2,400 ft. From the trailhead, follow Monument Creek Trail No. 484 up the Lost River valley; the first ~4 miles are well-maintained through old-growth forest and along rock slopes to the Eureka Creek confluence (Eureka Falls Camp) — this is your last easy, reliable water before a long dry stretch. Beyond Eureka Creek the trail has been essentially unmaintained f […]",
+  "descent_text": "This is a walk-off — there is no rappelling on the standard scramble route. Reverse the ascent line: downclimb the Class 3 (occasionally 3-4) rock/talus off the summit block to regain the south/southeast ridge at roughly 6,900 ft, then descend the left-angling ramp system back into Lower Monument Basin, topping off water at the lake-outlet creek if needed, before climbing back up to the Lake Mount […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Left-angling ramp system to the south/southeast ridge",
+    "notes": "From Lower Monument Basin (~6,100 ft), climb a left-angling ramp system to gain Monument Peak's south/southeast ridge at about 6,900 ft. The lake-outlet creek in the basin is the last dependable water for the summit push and can shrink to a trickle late in the season."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Long talus traverse toward the summit",
+    "notes": "Follow the ridge on a long talus traverse toward the summit."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3 (locally Class 3-4)",
+    "label": "Final half-pitch where the ridge merges with the southeast slopes",
+    "notes": "Roughly a half-pitch of Class 3 (locally Class 3-4) scrambling where the ridge merges with the southeast slopes, sometimes complicated by a steep snowfield just below the true summit that can still require an ice axe — or a class 3/4 rock detour around its left side — into midsummer."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 2 (light class 3 in spots)",
+    "notes": "From the ~6,900 ft south ridge crest, a long (over a mile) class 2 talus ridge walk heading northwest toward the summit.",
+    "pitch": "South Ridge traverse",
+    "lengthM": null
+   },
+   {
+    "pd": 2,
+    "grade": "Class 3",
+    "notes": "Light class 3 scrambling to surmount a false summit at roughly 8,000 ft.",
+    "pitch": "False summit scramble",
+    "lengthM": null
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3",
+    "notes": "One or two class 3 moves on the steep upper mountain to reach the true 8,597 ft summit and its leaning summit horn.",
+    "pitch": "Final summit block",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_morning_star_peak_standard",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 6020,
+  "approach": "From the Sunrise Mine Trailhead (2,350 ft, end of FR-4065 off the Mountain Loop Highway), follow the Sunrise Mine Trail (Trail #707) about half a mile. Just before the trail crosses the South Fork Stillaguamish River, leave it for a faint abandoned path on the river's east side, or take the line of least resistance along that side. The path soon fades into slide alder, brush and rock debris; fording the river to dodge the brush is hazardous in high runoff, especially in late spring and early summer. Work up the valley past a house-sized boulder near 3,100 ft, then either cross the river and climb a ridge ramp southwest to the upper basin (about 4,000 ft), or continue to a broad basin at abou […]",
+  "descent_text": "This is a walk-off/downclimb — reverse the ascent line, there is no rappelling on the standard route (0 rappels). From the 6,020 ft summit, descend on or near the south ridge to the broad gully, downclimb it into the southeast basin, traverse back below the cliffs and climb about 200 ft through trees to the notch in the southeast ridge. The gully (icy in early/mid-season) is often easier to face i […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "South Fork Stillaguamish valley",
+    "notes": "Leave the Sunrise Mine Trail about half a mile in, just before it crosses the South Fork Stillaguamish, and work up the east side of the valley through brush, slide alder and rock debris past a house-sized boulder near 3,100 ft. Either cross the river and climb a ridge ramp southwest to the upper basin (about 4,000 ft), or continue to the broad basin near 3,700 ft and climb the steep gully, or the slabs to its right, directly east."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Slabs to the southeast-ridge notch (~5,600 ft)",
+    "notes": "Climb snow-covered slabs to the notch in Morning Star's southeast ridge. These slabs hold snow well into the season and are the route's main avalanche concern."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3",
+    "label": "Gully, then the south ridge, to reach the summit (6,020 ft)",
+    "notes": "From the notch drop about 200 ft through trees into the southeast basin, traverse right below the cliffs to the first broad gully, and climb it to the south ridge about 250 ft below the summit. Finish on or near the south ridge. The gully is steep and often icy when snow-filled; helmet, ice axe and crampons are standard early in the season."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail, then brushy path",
+    "notes": "Follow the Sunrise Mine Trail about half a mile. Just before it crosses the South Fork Stillaguamish, leave it for a faint abandoned path on the river's east side. The path comes and goes and soon vanishes into slide alder and brush, worst around 2,700 ft. Fording the river to dodge the brush is not safe when the water is high.",
+    "pitch": "1"
+   },
+   {
+    "pd": 2,
+    "grade": "Brush, boulders, debris",
+    "notes": "Keep working up the east side of the valley past a house-sized boulder near 3,000–3,100 ft. One option crosses the river here and climbs a ridge ramp southwest to an upper basin at 4,000 ft, which is brushier. The other follows the river to the broad basin at about 3,700 ft below Del Campo's north face. In spring this ground is piled with hard, lumpy avalanche debris shed off the slabs.",
+    "pitch": "2"
+   },
+   {
+    "pd": 3,
+    "grade": "Steep gully or slabs",
+    "notes": "From the 3,700-ft basin turn sharply right up the steep gully directly east, or the slabs on its right. Leave it to the right once that is easy. At a headwall near 4,400 ft you can climb directly up it or detour through the trees, which is the easier line on snow and on the way down. The gully often holds snow into early summer, with water running down its middle.",
+    "pitch": "3"
+   },
+   {
+    "pd": 4,
+    "grade": "Snow-covered slabs",
+    "notes": "Climb the slabs east up to the notch at about 5,600 ft in Morning Star's southeast ridge. The summit comes into view on this flatter ground. These slabs hold snow well into the season and are the route's main avalanche concern. Close to the notch the snow can be icy under fresh snow, so put crampons on before it steepens.",
+    "pitch": "4"
+   },
+   {
+    "pd": 5,
+    "grade": "Steep gully, ~45° snow",
+    "notes": "From the notch drop roughly 100–200 ft through trees into the southeast basin (about 5,400 ft). Traverse right below the cliffs to the first broad gully and climb it to the south ridge about 250 ft below the summit. Filled with snow, the gully runs near 45° and is often icy, so crampons are standard. When the snow is bad, the rocks on its right are an alternative, but they are exposed.",
+    "pitch": "5"
+   },
+   {
+    "pd": 6,
+    "grade": "Steep rock and snow",
+    "notes": "Climb north on or near the south ridge over the last 200–250 ft of steep ground to the 6,020-ft summit. Early in the day the west-facing slope below the top can stay icy, so mix rock, heather and snow to avoid the iced patches. Descend the same way, taking particular care in the gully below.",
+    "pitch": "6"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_anderson_eel_glacier",
+  "name": "Eel Glacier / Flypaper Pass",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": 0,
+  "high_point_ft": 7330,
+  "approach": "From US-101 at Brinnon, turn onto Dosewallips Road and drive roughly 8.5 miles to the road-end parking — the road beyond has been closed to vehicles since a 2002 flood, with no reopening date on the Olympic National Park road-conditions page updated August 7, 2026; park here (a mountain bike is a real time-saver for the road-walk ahead). Walk about a mile up the closed road and follow the bypass trail around the washout — a short ~0.3-mile detour with a few switchbacks past old-growth trees — then rejoin the abandoned roadbed and continue roughly 5.6 more miles to the Dosewallips Ranger Station (1,600 ft). From the ranger station, pick up the Dosewallips River Trail for 1.4 miles to its junc […]",
+  "descent_text": "Descend the same line used on the ascent — no rappels are required on the standard Eel Glacier/Flypaper Pass route. From the summit, reverse the class 3 scramble and the traverse across the upper Eel Glacier, working back around the rock buttress and re-crossing the bergschrund that cuts across the glacier below Flypaper Pass; the 'schrund forces an end-around to one side or the other, and there i […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Traverse above the tarn",
+    "notes": "From high camp on the snowy saddle (~5,100 ft), traverse above Anderson/Valkyrie Lake, which is often still frozen."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Snow finger to Flypaper Pass (~6,500 ft)",
+    "notes": "Climb the steep snow finger to the pass. Glacier recession has steepened it considerably beyond older published descriptions, with the crux section now estimated at 40+ degrees late in the season. Plan to be through it before it melts out — ideally spring or early summer — and expect firm or icy snow requiring an ice axe and crampons. Carry water from the tarn near high camp; there is none above."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 hike/bike",
+    "notes": "About 6.5 miles on closed road from parking to Ranger Station (1,611 ft). Road in good hiking condition despite washouts further up.",
+    "pitch": "Approach 1: Dosewallips Road (closed to vehicles)"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 1-2",
+    "notes": "1.4 miles of trail through old-growth forest alongside river to junction (1,750 ft). Well-maintained tread.",
+    "pitch": "Approach 2: Dosewallips River Trail to West Fork junction"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 1-2",
+    "notes": "8 miles through montane forest with elevation gain to Honeymoon Meadows camp (3,527 ft). Includes river ford. Trail moderately steep in upper sections.",
+    "pitch": "Approach 3: West Fork Dosewallips River Trail to Honeymoon Meadows"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 2",
+    "notes": "1.2 miles with 937 ft of gain to Anderson Pass (4,464 ft). Trail becomes steeper and more exposed, gaining alpine meadows.",
+    "pitch": "Approach 4: Honeymoon Meadows to Anderson Pass"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 2-3 snow/ice",
+    "notes": "From Anderson Pass, ascend the moraine into the Anderson Glacier basin (~5,200 ft), where little glacier remains; traverse above the tarn along the right side of the basin and climb to Flypaper Pass (6,500 ft). Main feature: steep snow finger (300 vertical ft), now 40+ degrees in its steepest section.",
+    "pitch": "Glacier traverse: Anderson Glacier moraine to Flypaper Pass"
+   },
+   {
+    "pd": 6,
+    "grade": "Class 2-3 snow/rock",
+    "notes": "From Flypaper Pass, drop 200 ft onto Eel Glacier, traverse north around rock buttress, climb east on upper glacier to saddle north of summit (7,200 ft).",
+    "pitch": "Upper Eel Glacier to summit ridge"
+   },
+   {
+    "pd": 7,
+    "grade": "Class 3 rock",
+    "notes": "Final 121 ft to summit via loose meta-sedimentary rock and snow patches. Exposed scramble with poor quality holds. Rock improves near summit block.",
+    "pitch": "Summit approach"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_baker_coleman_deming",
+  "name": "Coleman–Deming Glacier",
+  "discipline": "mountaineering",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 10781,
+  "approach": "Coleman-Deming on Mount Baker starts at Heliotrope Ridge TH (about 3,700 ft) via Glacier Creek Road (FS 39). Gain about 2,300 ft over roughly 3 miles through forest and alpine meadows, crossing Grouse, Kulshan, and Heliotrope Creeks to reach Hogsback Camp (6,000 ft). Cross creeks in early morning before afternoon glacial melt surge. From Hogsback, rope up on Coleman and Deming Glaciers (crevasses, route-finding). Roman Wall (~40°) is the crux—steep snow between Deming Glacier and summit plateau. Most parties summit on day two.",
+  "descent_text": "This is a walk-off, not a rappel descent - reverse the ascent line. From the summit plateau, descend the Roman Wall carefully (many parties down-climb facing in on the steepest section, especially if icy or in a whiteout), back onto the Deming Glacier, across the Baker-Colfax saddle, and back down the Coleman Glacier icefall to the Hogsback and high camp. Route-finding through the Coleman icefall' […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Coleman and Deming Glaciers",
+    "notes": "From Hogsback Camp, rope up on the Coleman and Deming Glaciers — crevasses and route-finding."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Roman Wall",
+    "notes": "The crux: steep snow at roughly 40 degrees between the Deming Glacier and the summit plateau."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail, then snow",
+    "notes": "Heliotrope Ridge trail climbs about 2,300 ft through forest and meadow, crossing Grouse, Kulshan and Heliotrope creeks, to camps on and around the Hogsback moraine near 6,000 ft. The creeks swell with afternoon melt, so cross them early in the day.",
+    "pitch": "Trailhead → Hogsback camp"
+   },
+   {
+    "pd": 2,
+    "grade": "Glacier 20–30°, crevassed",
+    "notes": "Rope up and climb south then southeast toward the Black Buttes, weaving through crevasse zones; late in the season some cracks span the whole slope and leave a single snowbridge. Higher up the track swings east under Colfax Peak, where the icefall off Colfax threatens the route: cross beneath it without stopping. Gain about 3,000 ft to the saddle.",
+    "pitch": "Coleman Glacier"
+   },
+   {
+    "pd": 3,
+    "grade": "Ice saddle, pumice ridge",
+    "notes": "The broad ice saddle at about 9,000 ft sits between Colfax Peak and the summit cone; it is a common rest stop. From it, climb roughly 300 ft east up the exposed pumice ridge on a boot-beaten path, where the terrain turns noticeably steeper and the Deming side opens up on the right.",
+    "pitch": "Black Buttes saddle / Pumice Ridge"
+   },
+   {
+    "pd": 4,
+    "crux": true,
+    "grade": "Snow/ice to 40°",
+    "notes": "From the top of the pumice ridge, climb the steep snow slope to the right of the Roman Wall's rock, roughly 9,300 to 10,400 ft. In low-snow years or after a freeze it is hard ice that demands careful crampon work, and it is the most exposed ground on the route. Descending, most parties face in on the steepest part, especially in whiteout.",
+    "pitch": "Roman Wall"
+   },
+   {
+    "pd": 5,
+    "grade": "Snow walk",
+    "notes": "The slope eases onto a level snowfield lying between the former crater and the real summit, about ten minutes of walking to the Grant Peak high point. The plateau is fully exposed to wind and loses all definition in cloud, so mark the top of the Roman Wall before heading across.",
+    "pitch": "Summit dome"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_baker_coleman_headwall",
+  "name": "Coleman Headwall",
+  "discipline": "alpine",
+  "grade": "AI4",
+  "pitches": 12,
+  "high_point_ft": 10781,
+  "approach": "Start from the Heliotrope Ridge Trailhead (~3,700 ft, reached via Glacier Creek Rd 39, which reopened to vehicles all the way to the trailhead in August 2026 after flood repairs; it has washed out before, so check its status with the Mount Baker Ranger District before you go). Trail 677 climbs through old-growth forest and flower-filled avalanche chutes; watch for a couple of unbridged creek crossings that can be awkward early season or after rain. At roughly 2.25 mi the maintained trail forks — the left fork continues to the Coleman Glacier overlook, the right fork is the climbers' path that drops toward the moraine and begins the real work. Past Kulshan Cabin's former site (~4,800–5,000 ft […]",
+  "descent_text": "Descent is via the standard Coleman-Deming route, not back down the headwall, and it is a non-technical walk/downclimb with no rappelling required. From the summit plateau, drop down the Roman Wall — a ~35-45° snow slope that most parties downclimb or glissade in a boot-ski — to the saddle between the Black Buttes and Baker's summit dome. From there continue down onto the lower Coleman Glacier, ro […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Bergschrund entry at the base",
+    "notes": "The face begins near 8,500 ft on the northwest side, with the Roman Nose forming the right-hand edge as you face it and serac walls the left. Getting established means crossing a bergschrund, and there are two on the route; depending on the year the crossing can involve a very short vertical step and is often the most committing and least reversible move of the day. Two general lines exist: the right-hand one has more crevasses and schrunds but far less overhead exposure and is the usual recommendation, while it melts out and becomes unreliable from around the start of July; the left-hand line is threatened by icefall from the seracs for its lower half."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Lower face, moderate snow and ice",
+    "notes": "Most of the lower and middle face runs at 40 to 50 degrees on snow and alpine ice with occasional short steeper steps, and is commonly simul-climbed by competent parties to save time. Depending on the line chosen the middle either follows an ice arete or takes long moderate slopes broken by large crevasses. Protection is pickets in soft snow and screws where ice is exposed, with long runners; signs of avalanche activity have been noted on the face. Being here after sunrise is the main hazard — the upper mountain begins shedding ice and rock as it warms, and even small pieces can knock a climber off, so pre-dawn starts are standard."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Upper headwall ice",
+    "notes": "The upper roughly 800 ft is the sustained part: ice reported at around 60 degrees, rated in the AI3-4 and WI3 range, with short vertical steps. Reliable protection is scarce here — above the second rock band the ice is thin enough over rock that pickets get punched through it rather than set — so this section is usually pitched out with screw belays rather than simul-climbed. Parties should expect to be moving steadily on 45 to 50 degree ice for around a dozen pitches with the steeper steps on top of that, and to carry a pair of technical tools each."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "label": "Exit to the summit plateau",
+    "notes": "The angle kicks back near 10,200 ft, but the final ice face is broken by a large bergschrund that can give the steepest and most exciting climbing on the route depending on how it has opened. Above it, easier ground leads onto the summit plateau. Eight to twelve hours from camp to the top is typical. There is no reasonable retreat down the face once established on the upper headwall, and the standard descent is the Coleman-Deming route on the other side of the mountain rather than a reversal, so the plan has to account for getting back around to camp."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": false,
+    "bolts": 0,
+    "grade": "40-45°",
+    "notes": "Rope up at the base of the headwall around 8,500 ft after crossing the broken lower Coleman Glacier; firm snow gives way to consolidated neve as the face steepens, with the Roman Nose rock band looming above to the right.",
+    "pitch": 1,
+    "anchor": "Picket",
+    "lengthM": 60
+   },
+   {
+    "pd": 2,
+    "crux": false,
+    "bolts": 0,
+    "grade": "45°",
+    "notes": "Sustained 45-degree snow/ice on the lower headwall; parties describe hard, dirty ice on leftward-trending traverses here with rockfall exposure from a choss band above.",
+    "pitch": 2,
+    "anchor": "Ice screws",
+    "lengthM": 60
+   },
+   {
+    "pd": 3,
+    "crux": false,
+    "bolts": 0,
+    "grade": "45-50°",
+    "notes": "Continue up the sustained snow/ice apron as the angle builds toward 50 degrees; parties generally move right, away from the rockfall line, onto firmer mixed ice and firn ramps.",
+    "pitch": 3,
+    "anchor": "Ice screws",
+    "lengthM": 60
+   },
+   {
+    "pd": 4,
+    "crux": false,
+    "bolts": 0,
+    "grade": "50°",
+    "notes": "Belayed pitch on consistent 50-degree neve/ice — the broad, sustained mid-face climbing that gives the route its Grade III+ rating rather than any single hard move.",
+    "pitch": 4,
+    "anchor": "Ice screws",
+    "lengthM": 55
+   },
+   {
+    "pd": 5,
+    "crux": false,
+    "bolts": 0,
+    "grade": "50-55°",
+    "notes": "Angle steepens slightly approaching the first of the route's short steeper steps; ice quality can be thin here, at times forming a brittle plate over wet snow underneath.",
+    "pitch": 5,
+    "anchor": "Ice screws",
+    "lengthM": 60
+   },
+   {
+    "pd": 6,
+    "crux": false,
+    "bolts": 0,
+    "grade": "55-60°",
+    "notes": "First of the short steep steps that punctuate the headwall; screws go into variable ice and belays are built off whatever is soundest since the surface layer can be only an inch or two thick.",
+    "pitch": 6,
+    "anchor": "Ice screws",
+    "lengthM": 50
+   },
+   {
+    "pd": 7,
+    "crux": true,
+    "bolts": 0,
+    "grade": "65-80°",
+    "notes": "The steepest, most sustained ice on the route — roughly 800 vertical feet is pitched out through here in most seasons; parties describe brittle plated ice of questionable overall stability that still takes screws well.",
+    "pitch": 7,
+    "anchor": "Ice screws",
+    "lengthM": 45
+   },
+   {
+    "pd": 8,
+    "crux": true,
+    "bolts": 0,
+    "grade": "60-70°",
+    "notes": "Continuation of the steep headwall band; sustained front-pointing through a mix of decent ice and aerated, sun-affected surface junk near the top of the step.",
+    "pitch": 8,
+    "anchor": "Ice screws",
+    "lengthM": 50
+   },
+   {
+    "pd": 9,
+    "crux": false,
+    "bolts": 0,
+    "grade": "50-55°",
+    "notes": "Angle eases back to sustained neve as the route approaches 10,000 ft; fast, rhythmic climbing but still exposed enough that most parties keep pitching rather than simul-climbing.",
+    "pitch": 9,
+    "anchor": "Ice screws",
+    "lengthM": 60
+   },
+   {
+    "pd": 10,
+    "crux": true,
+    "bolts": 0,
+    "grade": "60-70°",
+    "notes": "The route's other well-known crux: a bergschrund passage near 10,000 ft where the schrund lip often forces a short, steep, occasionally overhanging step; parties sometimes build a quick screw or picket anchor here to belay or lower across it if it won't go clean.",
+    "pitch": 10,
+    "anchor": "Ice screws / picket",
+    "lengthM": 40
+   },
+   {
+    "pd": 11,
+    "crux": false,
+    "bolts": 0,
+    "grade": "40-45°",
+    "notes": "Above the schrund the angle relents to moderate snow slopes; parties continue belaying or shift to running protection as the terrain eases toward the summit ice cap.",
+    "pitch": 11,
+    "anchor": "Picket",
+    "lengthM": 60
+   },
+   {
+    "pd": 12,
+    "crux": false,
+    "bolts": 0,
+    "grade": "30-35°",
+    "notes": "Final easy snow slope onto Baker's summit plateau; unroped or short-roped travel from here before starting the standard Coleman-Deming descent down the Roman Wall.",
+    "pitch": 12,
+    "anchor": "Walk-off (no belay)",
+    "lengthM": 60
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_baker_north_ridge",
+  "name": "North Ridge",
+  "discipline": "alpine",
+  "grade": "WI3",
+  "pitches": 5,
+  "high_point_ft": 10781,
+  "approach": "Shares the Heliotrope Ridge Trailhead (~3,500-3,700 ft) and the same Trail 677 approach as the Coleman-Deming route: switchback through old growth to the Kulshan Cabin site/treeline fork (~2.25 mi), then up the Hogsback moraine to the standard high camp at ~6,000 ft (about 3 mi and 2,300 ft of gain, 4-5 hours for a laden party). From high camp, the North Ridge approach diverges from Coleman-Deming: rope up and cross the Coleman Glacier heading climbers' left (east), navigating crevasses and icefall, to gain the base of the North Ridge proper on the glacier's true right side. The standard start crosses a double bergschrund via a bridge or narrow snow ramp (can be a difficult, exposed step dep […]",
+  "descent_text": "The North Ridge is climbed as an ascent-only line - parties do not reverse it. From the ridge crest, 2.5 to 6 belayed pitches of 60-85 degree alpine ice (hardest near the bottom, closer to WI2-3, easing higher) lead up past a prominent ice cliff/ice bulge around 9,600 ft, the route's steepest and most technical section, then the angle eases onto the upper ice cap; trend climbers' left (east) throu […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Double bergschrund start",
+    "notes": "The base of the North Ridge proper is on the Coleman Glacier's true right side. The standard start crosses a double bergschrund via a bridge or narrow snow ramp — can be a difficult, exposed step depending on the season, and can close out entirely by late summer."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Snow gully to the ridge crest",
+    "notes": "A broad snow gully of 40 degrees leads up to the ridge crest. The route sees far less traffic than Coleman-Deming, so tracks and bridges may be unbroken."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "crux": false,
+    "bolts": 0,
+    "grade": "glacier travel",
+    "notes": "Rope up at high camp and cross the Coleman Glacier climbers' left (east) to reach the base of the North Ridge; icefall exposure is a recognized hazard on this traverse, and crevasse navigation is required throughout.",
+    "pitch": 1,
+    "anchor": "Glacier travel (roped, no belay)",
+    "lengthM": null
+   },
+   {
+    "pd": 2,
+    "crux": false,
+    "bolts": 0,
+    "grade": "30-40°",
+    "notes": "Cross the double bergschrund at the base of the ridge via a snow bridge or narrow ramp — season-dependent, and sometimes a committing, exposed step — then climb a broad snow gully to gain the ridge crest.",
+    "pitch": 2,
+    "anchor": "Picket",
+    "lengthM": null
+   },
+   {
+    "pd": 3,
+    "crux": true,
+    "bolts": 0,
+    "grade": "60-70° (AI3+)",
+    "notes": "The route's technical crux: recent parties describe roughly 15 ft of dead-vertical ice followed by a small bulge and another ~20 ft of near-vertical climbing, protected with a full screw rack (6-7 screws typical) and back-cleaning as needed. Ice quality is often brittle and steep here.",
+    "pitch": 3,
+    "anchor": "Ice screws",
+    "lengthM": 55
+   },
+   {
+    "pd": 4,
+    "crux": true,
+    "bolts": 0,
+    "grade": "60-65° (AI2-3)",
+    "notes": "Continuation above the initial bulge on sustained 60-65 degree ice that eases slightly; the exact line and ice quality vary by year — a lower-angle 'secret passage' opens on the left later in the season, while a steeper alternate (WI4) exists further right on the serac wall.",
+    "pitch": 4,
+    "anchor": "Ice screws",
+    "lengthM": 45
+   },
+   {
+    "pd": 5,
+    "crux": false,
+    "bolts": 0,
+    "grade": "30-40°",
+    "notes": "Above the ice cliff the angle relents to moderate snow/ice; trend climbers' left through crevasses on the upper ice cap, watching for cornices and a possible crevasse crossing just below the summit plateau before joining the standard Coleman-Deming descent.",
+    "pitch": 5,
+    "anchor": "Picket",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_ballard_south",
+  "name": "South Slopes",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8371,
+  "approach": "Standard approach: drive Highway 20 to the Canyon Creek Trailhead near milepost 141, west of Rainy Pass and follow the Mill Creek/Azurite Pass Trail (#755) up Canyon Creek then Mill Creek — about 11 miles (roughly 6 along Canyon Creek, then 5 up Mill Creek) to the site of the defunct Azurite Mine, then a further ~3 increasingly faint, brush-choked miles (slide alder and downed timber are common since the trail has seen little maintenance since the mine closed) to roughly the 14-mile mark, where a boot path continues about 1.5 more miles to Azurite Pass (6,680+ ft). A longer alternate, more often used for combined Azurite-Ballard trips, starts at the West Fork Methow River Trailhead (#480) ne […]",
+  "descent_text": "Descend the south slopes, retracing the ascent into the basin.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "South slopes and gullies from the Mill Creek basin",
+    "notes": "From the basin above the old Azurite Mine (about 6,600 ft), leave the trail and scramble north up Ballard's broad south-facing slopes and gullies, watching for the correct gully to the true summit block."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": null,
+    "notes": "Canyon Creek trail about 6 miles to the Mill Creek trail, then roughly 5 brushy, poorly maintained miles to camp at the old Azurite Mine.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": null,
+    "notes": "From camp, push through the brush band low on the south slopes onto steep, rocky ground.",
+    "pitch": "Lower south slopes"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3",
+    "notes": "Find the gully that leads to the summit block and scramble it, with a few short steps near the top, to the higher south summit.",
+    "pitch": "Summit gully"
+   }
+  ]
+ }
+]
