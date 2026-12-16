@@ -266,7 +266,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
       {h.missing.length?<div style={{fontSize:11.5,color:C.textMuted,marginTop:9,...noteBox(null,C.surface),lineHeight:1.5}}>{"Not measured, so left out of the score: "+h.missing.map(notMeasured).join("; ")+"."}{h.missing.indexOf("sun")>=0&&onAddAspect?<button onClick={onAddAspect} style={{display:"block",marginTop:4,padding:"3px 0",border:"none",background:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",textAlign:"left"}}>{"Know which way it faces? Add the wall direction →"}</button>:null}</div>:null}
     </div>:null}
     </div>)}
-    {sec("Day by day",<div ref={dayRowRef} data-day-table="1" style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:8,scrollSnapType:"x proximity"}}>
+    {sec("Day by day",<div ref={dayRowRef} data-day-table="1" data-cm-scroll-x="" style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:8,scrollSnapType:"x proximity"}}>
       {days.map(function(d,i){const on=i===Math.min(dayI,days.length-1);const trace=d.rain!=null&&d.rain>0&&uImp()&&d.rain<0.005;
         const tLine=d.hi!=null?uTemp(d.hi)+" / "+uTemp(d.lo)+(d.feelsHi!=null?", feels "+uTemp(d.feelsHi)+" / "+uTemp(d.feelsLo):""):"Temperature not measured";
         const rWhen=d.rain>0&&d.rainFrom!=null?clockHr(d.rainFrom)+"–"+clockHr(d.rainTo):"";
