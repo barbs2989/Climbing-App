@@ -77,7 +77,7 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8, padding: "0 16px" }}>
       <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Photos" + (n ? " · " + n + (n >= 40 ? "+" : "") : "")}</h2>
       {feed.error && !fd ? <span style={{ fontSize: 11.5, color: C.textMuted }}>{"Couldn't load photos"}</span> : null}
-      {n > 2 ? <button onClick={() => setAll(a => !a)} aria-expanded={all} style={{ minHeight: 36, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{all ? "Show less" : "See all"}</button> : null}
+      {n > 2 ? <button onClick={() => setAll(a => !a)} aria-expanded={all} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{all ? "Show less" : "See all"}</button> : null}
     </div>
     {err ? <div role="alert" style={{ fontSize: 12, color: C.red, marginBottom: 6, lineHeight: 1.4, padding: "0 16px" }}>{err}</div> : null}
     {all
