@@ -19,7 +19,7 @@ export interface EmptyStateProps {
  * What a LIST shows when it has nothing in it: a muted line icon in a circle over the sentence that
  * says so, and an optional next step. Polish round 4 (2026-10-25) replaced the bare centred grey
  * sentences with it, so every empty list in the app reads the same way. Inline helper lines
- * ("No coordinate on file — add it…") stay as text; this is for a whole list standing empty.
+ * ("No coordinate on file. Add it…") stay as text; this is for a whole list standing empty.
  */
 export default function EmptyState({ C, icon = "info", children, action, style }: EmptyStateProps) {
   return (

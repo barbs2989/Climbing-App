@@ -17,6 +17,8 @@ import { headerValue } from "../../lib/headerValue.js";
 import ClassicsList from "./ClassicsList.tsx";
 import SavedHereList from "./SavedHereList.tsx";
 import { BTN_LG, CHIP, BTN } from "../../lib/buttonStyles.js";
+import { FONT_MONO } from "../../lib/fonts.js";
+import { TYPE } from "../../lib/scale.js";
 import Chevron from "./Chevron.tsx";
 import AreaGettingThere from "./AreaGettingThere.tsx";
 import PartnersHereCard from "./PartnersHereCard.tsx";
@@ -44,6 +46,9 @@ import { showsLatestReports } from "../../lib/areaScope.js";
 import NearbyPeaks from "./NearbyPeaks.tsx";
 import type { ComponentType, ReactNode } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
+import { escHtml, printSheet } from "../../ClimbMatchCore.jsx";
+import { fetchCragGuide } from "../../lib/db";
+import { cragGuideHtml } from "../../lib/cragGuide.js";
 import type { RouteRowRoute } from "./RouteRow.tsx";
 import type { ClassicsListRow } from "./ClassicsList.tsx";
 import type { NearbyPeaksRow } from "./NearbyPeaks.tsx";
@@ -226,6 +231,25 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
   const { data: liveArea }: AreaPageQuery<AreaPageArea> = useArea(areaRow.id);
   const area = liveArea && liveArea.id === areaRow.id ? liveArea : areaRow;
   const formation = ["crag", "peak", "wall"].includes(area.area_type);
+  // PRINT GUIDE (theCrag audit item 3): a crag or wall, its walls and every climb on one printable page. The window
+  // opens INSIDE the tap, before the reads, or the browser blocks it as an unasked pop-up; it says what it is doing
+  // while the reads run, and closes again if they fail.
+  const [guideBusy, setGuideBusy] = useState(false);
+  const printGuide = async () => {
+    if (guideBusy) return;
+    let w: Window | null = null;
+    try { w = window.open("", "_blank"); } catch { w = null; }
+    if (!w) { if (notify) notify("Your browser blocked the print page — allow pop-ups for this site and try again"); return; }
+    try { w.document.write("<!doctype html><title>Building the guide</title><p style=\"font:15px sans-serif;padding:24px\">Building the guide to " + escHtml(area.name) + "…</p>"); } catch { /* the sheet below rewrites the page either way */ }
+    setGuideBusy(true);
+    try {
+      const g = await fetchCragGuide(area.id, uid || null);
+      printSheet(area.name + " — crag guide", cragGuideHtml({ area, crumbs: headerNav ? headerNav.names : [], ...g }), notify, w);
+    } catch {
+      try { w.close(); } catch { /* already closed by the climber */ }
+      if (notify) notify("Couldn't build the guide — check your connection and try again");
+    } finally { setGuideBusy(false); }
+  };
   // The chart runs on everything below a country: the whole catalog in one call is ~2 s against
   // a 3 s statement timeout, and a country page is a list of states anyway.
   const chartable = !["world", "country"].includes(area.area_type);
@@ -461,7 +485,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
           on the left, Save area, Area tree and Fire map on the right. SAVE lives in the foot row, left of Area tree
           (owner, 2026-11-25: "move save area to the left of area tree. That would give us more space for the area
           name"): the title row is the name alone, full width, so a long name wraps less. */}
-      <ScreenHero C={C} title={area.name}>
+      <ScreenHero C={C} title={area.name} bleed={!wide}>
         {headerNav ? <div style={{ marginTop: 6 }}>{headerNav.path}</div> : null}
         <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
@@ -472,7 +496,8 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
           {/* A jump from the Route finder's wall heading hands over { id, name } and hydrates the full row first; when
               that read FAILS the narrow row arrives with no route_count, and this line threw ("This section hit a bug",
               2026-11-26). An unknown count is left out, never printed as 0. */}
-          <span style={{ color: C.text, fontWeight: 800 }}>{[children && children.length ? children.length + " " + noun : "", typeof area.route_count === "number" ? area.route_count.toLocaleString() + " climb" + (area.route_count !== 1 ? "s" : "") : ""].filter(Boolean).join(" · ")}</span>
+          {/* The counts read as one figure in the mono face, the total first in the brand colour (2026-12-02 restyle): "49,196 climbs in 23 areas". It was "23 areas · 49,196 climbs" in bold body text. */}
+          <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.text }}>{typeof area.route_count === "number" ? <><span style={{ color: C.brand, fontWeight: 600 }}>{area.route_count.toLocaleString()}</span>{" climb" + (area.route_count !== 1 ? "s" : "")}</> : null}{children && children.length ? (typeof area.route_count === "number" ? " in " : "") + children.length + " " + noun : null}</span>
           {metaParts.length ? " · " + metaParts.join(" · ") : null}
         </div>
         {parentPeak ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 3 }}>{"Parent peak — " + parentPeak}</div> : null}
@@ -510,13 +535,21 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
               {"Log"}
             </button>
           ) : null;
-          if (!fire && !tree && !save && !log && !headerNav) return null;
+          // PRINT GUIDE on a crag or a wall only: a region or a state is far more than one guide can carry, and a peak's
+          // climbs are each their own route sheet.
+          const guide = (area.area_type === "crag" || area.area_type === "wall") && (typeof area.route_count !== "number" || area.route_count > 0) ? (
+            <button onClick={printGuide} disabled={guideBusy} aria-label={"Print a guide to " + area.name + " — or save it as a PDF"} style={{ ...HEAD_BTN, background: "rgba(255,255,255,0.08)", border: "1px solid " + C.border, color: C.text, opacity: guideBusy ? 0.6 : 1 }}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2" /><rect x="6" y="14" width="12" height="7" rx="1" /></svg>
+              {guideBusy ? "Building…" : "Print guide"}
+            </button>
+          ) : null;
+          if (!fire && !tree && !save && !log && !guide && !headerNav) return null;
           // Three 100px buttons (and the website's Back) outgrow a small phone's card, so the row WRAPS, right-aligned,
           // rather than running off the edge.
           return (
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
-              <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{fire}</div>
+              <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{guide}{fire}</div>
             </div>
           );
         })()}

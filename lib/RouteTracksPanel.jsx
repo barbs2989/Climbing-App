@@ -97,7 +97,7 @@ export function useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly
 export function TracksEmpty({ reportsFailed, tracksLoading, tracksFailed, loggedOnly, onLog }) {
   if (reportsFailed) return <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5 }}>Trip reports couldn’t load. Pull to refresh, or try again later.</div>;
   if (tracksLoading) return <LoadingRows C={C} label={loggedOnly ? "Loading recent logged climbs…" : "Loading recent tracks and trip reports…"}/>;
-  return <div style={{ fontSize: 12.5, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet — log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 6 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
+  return <div style={{ fontSize: 12.5, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet. Log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 6 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
 }
 
 /* The failed-read lines above a list that still has rows. */

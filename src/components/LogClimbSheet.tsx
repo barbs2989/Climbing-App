@@ -155,7 +155,7 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
     const saved=sync(e,false,null);
     if(e.crewId){const _rc=crews.find(function(cc){return cc.id===e.crewId;});if(_rc&&(_rc.members||[]).some(function(m){return m.climberId!==0;})){setNotifs(function(ns){if(ns.some(function(n){return n.recap===e.crewId;}))return ns;return [{id:"nshow_"+e.crewId,icon:"",recap:e.crewId,text:"Did your crew make it? Mark who showed, then vouch for who you climbed with.",read:false,cat:"crew"}].concat(ns);});}}
     /* A SEND IS FELT, NOT COVERED: the form's own Logged band is the celebration now, so the buzz stays and the overlay does not. */
-    if(["Summit","Send","Onsight","Flash","Redpoint","Lead","Repeat"].indexOf(e.tickType)>=0){try{if(navigator.vibrate)navigator.vibrate([12,40,18]);}catch(_e){/* vibration is optional; a device without it simply does not buzz */}}
+    if(["Summit","Send","Onsight","Flash","Redpoint","Pinkpoint","Lead","Repeat"].indexOf(e.tickType)>=0){try{if(navigator.vibrate)navigator.vibrate([12,40,18]);}catch(_e){/* vibration is optional; a device without it simply does not buzz */}}
     if(e.sunVote&&isPub(e))addSunReport(e.routeId,{vote:e.sunVote,note:e.sunNote});
     if(!stay)giveLogVouches(e.vouchFor||[],routeName,e.date||"",saved);
     if(!stay)showToast(uid?"Logged ✓ — saved to your logbook":"Logged on this device — sign in to keep it and share the conditions");

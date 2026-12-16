@@ -13,7 +13,7 @@ import Chevron from "./Chevron.tsx";
    model, GFS, ICON, Canada's GEM, the UK Met Office -- with the forecast this card prints on top, so a climber
    can see for themselves whether the day is settled or the models split. The read is the same one behind the
    "Forecast models disagree" flag (fetchAlpineSpread); a failed read says nothing about agreement, and a field a
-   model does not publish is a dash with the reason under the table, never a zero.
+   model does not publish is a dash, never a zero. The alpine card explains the dashes under the table.
    Windy re-audit (2026-11-26): the table now does what Windy's compare leaves to the reader -- a MIDDLE row gives
    the range the flag is judged on, the one model the trim set aside at each end of a column is dimmed, a column
    that splits says so, gusts are coloured by the same limits the flags use, new snow sits under the rain, and
@@ -29,7 +29,7 @@ export interface ForecastModelsProps {
   shown: { hi: number | null; lo: number | null; gust: number | null; rain: number | null; fl: number | null; snow?: number | null } | null;
   /** "loading" until the read returns, "error" when it failed. */
   state: "loading" | "error" | "ok";
-  /** Show the freezing-level column and the new snow (alpine); a crag card leaves them out. */
+  /** Show the freezing-level column, new snow and alpine forecast note; a crag card leaves them out. */
   showFl: boolean;
   /** Where the models are read, e.g. "at 10,781 ft". */
   where: string;
@@ -184,9 +184,9 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           </button>
           {byHour ? hourTable(hours) : null}
         </> : null}
-        <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
-          {"Read " + where + ". Rain is the day’s total, snow melted in" + (showFl ? "; new snow is under it" : "") + ". When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; a model outside it is dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
-        </div>
+        {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
+          {"Read " + where + ". Rain is the day’s total, snow melted in; new snow is under it. When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; a model outside it is dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
+        </div> : null}
       </div>}
   </div>;
 }
