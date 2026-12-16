@@ -1,0 +1,22 @@
+{
+ "ut_graveside_matter_wall": {
+  "_expect": {
+   "name": "Graveside Matter Wall",
+   "region": "Utah"
+  },
+  "blurb": "Graveside Matter Wall is a cliff in Cedar Canyon, in the Cedar City area of southwest Utah, surrounded by aspen and pine. Sport routes dominate, with a handful of boulder problems, a few trad lines and a single aid line. Most routes run between 5.10 and 5.12, with a few 5.8s and a small group of 5.13s. The terrain ranges from slab through vertical to overhanging. Most of the wall faces south or slightly southwest, so it is shaded at first light, then sunny through the day until the mountains block the late-afternoon sun. It climbs from spring through fall, and winter is too cold and snowy. Lower Tier holds the most climbs, followed by Upper Tier and Graveside Matter Slab, while Graveside Boulder gathers the six boulder problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106266589/graveside-matter-wall",
+    "https://summitpost.org/graveside-matter-5-6-5-12a/295835"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_stonebleau_boulder": "only one usable page (the second source was unreadable or a closed-format PDF; no second fetched page about the boulders)",
+  "ut_pete_s_rock_area": "only one solid climbing page; the second page was a local visitor-guide style site and the guidebook page had no content on it",
+  "va_central_district": "pages describe closures and restrictions on parts of the district, rock is stated only for one sub-area, and no second page about the district as a whole",
+  "wa_roslyn": "only one fetched page about Roslyn; the other candidate pages were truncated or about the parent",
+  "wa_lost_river_road": "both pages are about the parent Mazama bouldering"
+ }
+}

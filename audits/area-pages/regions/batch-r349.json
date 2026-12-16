@@ -1,0 +1,14 @@
+{
+ "ca_landers_area": { "_expect": { "name": "Landers Area", "region": "California" },
+  "blurb": "Landers sits in the California high desert near the town of Landers, northwest of Joshua Tree. Sport routes make up the largest share of the climbing, with a good number of boulder problems, a few trad lines and a couple of top-ropes. The roped grades run from 5.6 to 5.11, with the bulk between 5.8 and 5.11, while most of the boulder problems fall between V0 and V4 and a few are much harder. Giant Rock is a large freestanding boulder about seventy feet high, and it combines bouldering with several bolted routes on its faces. It is shady and windy there. University Boulders, Hondo and Flamingo Depths are boulder clusters, and Rim Rock has a few sport routes.",
+  "review": { "sources": ["https://www.mountainproject.com/area/119558328/landers-area", "https://www.mountainproject.com/area/106107165/giant-rock"] } },
+ "ca_danland": { "_expect": { "name": "Danland", "region": "California" },
+  "blurb": "Danland is a southwest-facing wall in the Mineral King area. Trad climbing dominates, built around cracks that run from thin seams to chimneys, and the sport routes cluster in the Valhalla area, along with a couple of aid lines. Most routes sit around 5.10. The wall is often climbable year-round, and because development is recent, some routes can be dirty. Squirrel Creek holds the most climbs, followed by Race Crack Area, where a polished stretch of wall carries splitters and seams. The Silly Pinnacle is another trad crag along the same wall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/110080892/danland", "https://www.mountainproject.com/area/110093864/race-crack-area"] } },
+ "_skipped": {
+  "ak_savage_river": "Only one page about climbing at Savage River (Mountain Project); the other fetched pages are a park page that never mentions climbing and a machine-generated listing.",
+  "ab_carrot_creek": "Only the Mountain Project area page is about Carrot Creek; the other fetched page covers the parent Bow Valley, and other pages were blocked or missing.",
+  "az_hairpin_boulders": "The only page found for the name is a different Hairpin Boulders in Idaho; the Arizona one has only its parent Lower Highway page.",
+  "bc_paradise_valley_boulders": "Pages disagree with the input on boulders versus sport and the second page is nearly empty of facts; no usable second page."
+ }
+}
