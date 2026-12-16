@@ -769,3 +769,26 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 
 
 **The lookup select (added 2026-12-02, audit).** Section 7 counts the parentheses of `IMPORT_CAND_SEL`. The first build shipped 7 opening and 6 closing: PostgREST answered every lookup with 400 PGRST100, so every row of every import would have read "Couldn't be checked". Type-check, lint and all of CI passed it; only a live read found it. Injection: drop the last `)` of the string and the check fails at depth 1.
+- **`check:area-warnings`** holds the promises of a climber's AREA WARNING (0662, owner-approved 2026-12-09, theCrag
+  audit item 4): a time-limited access or hazard warning on an area, live at once, marked "Reported by a climber",
+  also waiting on the Review desk (Area warnings section, Keep / Take down). Static text reads of the newest migration
+  defining each object plus `lib/areaWarnings.js`, `lib/db-contributions.js`, `lib/AreaWarningSheet.jsx`,
+  `src/components/AreaWarningsBanner.tsx`, `AreaPage.tsx` and `RouteOverviewTab.tsx`; in `npm run build`.
+  - **Rules (13):** `area_warnings_at` returns no contributor column, is definer + `pg_temp`, granted to anon and
+    authenticated, drops rejected and expired rows, walks ancestors by `areas.path @>`, newest first; the RESTRICTIVE
+    read policy keeps the rows from everyone but the raiser and a reviewer (a KEPT row would otherwise be public,
+    contributor uid included, under 0530's "approved" branch); the shape CHECK caps `ends` at `starts + 180`, needs
+    `ends >= starts`, an area and no route, 10-400 characters on one line, and is coalesced to false; the kinds in
+    `AREA_WARNING_KINDS` are the kinds the CHECK accepts; `guard_area_warning` caps 5 per rolling 24 hours, BEFORE
+    INSERT; `resolve_area_warning` is admin-only, pending-only, revoked from anon, and tells the raiser on a take-down;
+    `useAreaWarnings` throws its error and `contributionsReaders` names `["area-warnings"]`; the banner prints
+    "Couldn't check for access warnings" on a failed read, "Reported by a climber", no name-shaped field, and its
+    dates through `shortDate`; the sheet sends `starts: localYmd()` and claims sent only after the write; both pages
+    draw the banner (the area page under `</ScreenHero>`).
+  - **Its injection cases run on EVERY invocation, in memory** (20 cases, no file is edited, so it cannot collide with
+    `check:injection-anchors` or a parallel build). A case that does not change its text fails as "never landed", and a
+    rule with no case fails. Two cases first read clean because `String.replace` hit the phrase in the banner's header
+    COMMENT, not the JSX: a phrase that also appears in a comment needs `replaceAll`.
+  - **What it cannot see:** it reads text, not behaviour. That the rate limit or the CHECK actually refuse a row is the
+    database's to prove (`check:migration-replay` only proves the migration applies); the banner rendering is the
+    browser walks'. The Review desk queue is not covered here.

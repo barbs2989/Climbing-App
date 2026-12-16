@@ -1,7 +1,7 @@
 import { DISCIPLINES, ATYPE } from "../../lib/areaBrowserShared.js";
 import { useState, useRef, useContext, useEffect, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion } from "../../lib/db";
+import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion, submitAreaWarning } from "../../lib/db";
 import type { WallGradeRow } from "./WallGradeBars.tsx";
 import AreaActionRow from "./AreaActionRow.tsx";
 import AreaChildrenList from "./AreaChildrenList.tsx";
@@ -34,6 +34,9 @@ import type { RouteFinderPanelFilters } from "./RouteFinderPanel.tsx";
 import { finderRowFilter } from "../../lib/offline.js";
 import AddHereFooter from "./AddHereFooter.tsx";
 import AreaWrongSpot from "../../lib/AreaWrongSpot";
+import AreaWarningSheet from "../../lib/AreaWarningSheet.jsx";
+import AreaWarningsBanner from "./AreaWarningsBanner.tsx";
+import { USE_DB } from "../../lib/supabase";
 import { fetchCragForecastMeasured } from "../../lib/forecast";
 import { CRAG_SCORE_DISCIPLINES } from "../../lib/conditionsScore.js";
 import WallOrderSuggest from "./WallOrderSuggest.tsx";
@@ -209,6 +212,8 @@ export interface AreaPageProps {
 const HEAD_BTN: CSSProperties = { flexShrink: 0, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 100, padding: "0 12px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
 export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, headerNav}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
+  // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
+  const [warnOpen, setWarnOpen] = useState(false);
   // The Log button's choice sheet: Quick log or Full log, then the climb.
   // ORDER WRONG? (0485): the sheet where a climber puts this wall's climbs in left-to-right order. A suggestion only.
   const [orderOpen, setOrderOpen] = useState(false);
@@ -297,6 +302,12 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
   const division = ["region", "range"].includes(area.area_type);
   const { data: parentArea }: AreaPageQuery<AreaPageArea> = useArea(division ? area.parent_id || null : null);
   const fixedPlace = ["world", "country", "state"].includes(area.area_type) || (division && (!parentArea || parentArea.id !== area.parent_id || ["state", "country"].includes(parentArea.area_type)));
+  // RAISE A WARNING (0662) is offered on a PLACE, as the Fire map is: not the world, a country or a state, far too broad
+  // for "the gate is locked". Only with a database (the warning is a contributions row), and only signed in: signed out,
+  // the button asks to sign in and nothing is written.
+  const signedIn = !!(myId || uid);
+  const warnable = USE_DB && !["world", "country", "state"].includes(area.area_type) && (signedIn || !!onSignIn);
+  const raiseWarning = () => { if (signedIn) setWarnOpen(true); else if (onSignIn) onSignIn(); };
   const cellBox: CSSProperties = { flex: "1 1 180px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" };
   const cellQ: CSSProperties = { fontSize: 13.5, fontWeight: 700, color: C.text, marginBottom: 8, overflowWrap: "anywhere" };
   const cellBtn: CSSProperties = { ...BTN_LG, background: C.surface, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
@@ -544,6 +555,10 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
         })()}
       </ScreenHero>
 
+      {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
+          so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
+      <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
+
       {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} /> : null}
 
       {/* EVERY SECTION ITS OWN CARD, with space between (owner, 2026-11-18: "every section needs to be it's own
@@ -612,6 +627,10 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
           <div style={cellQ}>{"Wrong place?"}</div>
           <button onClick={() => setWrongOpen(true)} aria-label={"Tell us where " + area.name + " belongs"} style={{ ...cellBtn, border: "1px solid " + C.border, color: C.textSub }}>{"Tell us where"}</button>
         </div> : null}
+        {warnable ? <div style={cellBox}>
+          <div style={cellQ}>{"Closure or hazard here?"}</div>
+          <button onClick={raiseWarning} aria-label={signedIn ? "Raise an access or hazard warning on " + area.name : "Sign in to raise a warning on " + area.name} style={{ ...cellBtn, border: "1px solid " + C.amber, color: C.text }}>{signedIn ? "Raise a warning" : "Sign in to raise a warning"}</button>
+        </div> : null}
       </div> : <>
         <AddHereFooter area={area} onAddClimb={onAddClimb} onAddArea={onAddArea} C={C} />
 
@@ -628,8 +647,15 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
         {!fixedPlace ? <button onClick={() => setWrongOpen(true)} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.border, background: C.surface, color: C.textSub, marginBottom: 14 }}>
           {"Wrong place? Tell us where " + area.name + " belongs"}
         </button> : null}
+
+        {/* RAISE A WARNING (0662): beside the page's other "tell us" entries, not in the header's locked button row. A
+            signed-out climber gets a sign-in button and no sheet. */}
+        {warnable ? <button onClick={raiseWarning} aria-label={signedIn ? "Raise an access or hazard warning on " + area.name : "Sign in to raise a warning on " + area.name} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.amber, background: C.surface, color: C.text, marginBottom: 14 }}>
+          {signedIn ? "Closure or hazard here? Raise a warning" : "Closure or hazard here? Sign in to raise a warning"}
+        </button> : null}
       </>}
       {orderOpen && routes ? <WallOrderSuggest area={area} routes={sortAreaRoutes(routes.filter(r => r.discipline !== "bouldering" && r.sort_order != null), "lr")} unplaced={sortAreaRoutes(routes.filter(r => r.discipline !== "bouldering" && r.sort_order == null), "az")} C={C} onClose={() => setOrderOpen(false)} onSubmit={(order, note) => submitWallOrderSuggestion(area.id, order, note)} onSignIn={onSignIn} /> : null}
+      {warnOpen ? <AreaWarningSheet area={{ id: String(area.id), name: area.name }} C={C} onClose={() => setWarnOpen(false)} onSubmit={(w: { kind: string; text: string; starts: string; ends: string }) => submitAreaWarning(area.id, w)} onSignIn={onSignIn} /> : null}
       {wrongOpen ? <AreaWrongSpot area={area} C={C} onClose={() => setWrongOpen(false)} onSubmit={(note: string, place: string | null) => submitAreaPlacementClaim(area.id, note, place)} onSignIn={onSignIn} /> : null}
 
       {/* Tail order is the owner's (2026-10-15): nearby peaks, then Top contributors LAST (Suggested climbs sat
