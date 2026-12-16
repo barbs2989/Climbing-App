@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Friends: people rows scroll on desktop** (owner, 2026-12-16): *People you've climbed with* and *People you may know* stay one sideways-scrolling row on the website, as on a phone, instead of wrapping into a grid of person cards. `src/components/CrewFriendsView.tsx`.
 - **Crag Day by day scrolls sideways** (owner, 2026-12-16: "On desktop, all days should be on one line that you can scroll ... same for phone"): the crag Conditions card's *Day by day* is one row of day cards on every screen, as the alpine card's already was, instead of a stacked list. `src/components/ConditionsScoreCard.tsx`; see [conditions.md](docs/features/conditions.md).
 - **No "Unverified" label on a route** (owner, 2026-12-16): the one muted line under *Face / where on the peak* that read *Unverified* or *Community-reported* (the row's internal `verif.status`) is gone, with its component `VerifNote`; the app prints no unverified label for a route anywhere. `check:field-renders` records `verif` as unread on purpose. See [route-page](docs/features/route-page.md).
 - **Profile tabs fit, no Preview** (owner, 2026-12-16): the profile's *Overview · Skills · Vouches · Objectives* row no longer scrolls sideways, and the Profile tab's *Preview* button is gone, since the tab is already the page others see. `src/components/FullProfile.tsx`, `src/components/MeTab.tsx`; see `docs/features/profile-and-settings.md`.
