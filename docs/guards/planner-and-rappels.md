@@ -441,6 +441,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       Mount Rahm's camp-to-summit whole day, Nooksack Tower's three confused rows, Mount Washington
       (Olympics, two search-snippet club reports at 7-7.5 hr against 5), Stuart West Ridge (two
       trailheads mixed; 14% short of the Longs Pass parties alone), and more.
+      **ALL SETTLED BY 2026-12-16** (`audits/2026-12-16-route-timing-held-rows.json`): Golden Horn East
+      Face, Rahm, Prusik Burgner-Stanley, Spider North Ridge and the Nooksack Beckey row by the
+      2026-11-18 trip-time passes; Nooksack South Face (camp round trip 12 against its own 17 hr
+      first-ascent figure, now 8 / 9 / 13 / 30) and Blum North Ridge (legs 6 / 9 / 5 under its stored
+      20) written; Mount Washington re-read (5 reports, median 5.9 hr, 15% short) and Liberty Crack
+      (free 10 hr vs aid 18.5 hr, no third party) kept under the unchanged bar.
     - **THE 211 EMPTY ROWS WERE SAMPLED, NOT FINISHED, AND THAT WAS DELIBERATE.** After the pass,
       211 WA alpine-family rows were left that store no time and no distance or gain. The first 32
       (two batches of 16) were researched the same way. NONE has a timed report of its own. The

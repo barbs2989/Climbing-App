@@ -113,6 +113,11 @@ ok("the topo prints under its wall's heading, before the climb table", apron.inc
 ok("each drawn climb carries its row number", />2<\/span>/.test(apron) && />3<\/span>/.test(apron) && !/>1<\/span>/.test(apron));
 ok("a variant is drawn dashed", apron.includes("stroke-dasharray"));
 ok("the photo URL, alt and caption are escaped", apron.includes("a.jpg?v=1&amp;w=2") && apron.includes("&quot;Apron&quot;") && apron.includes("&lt;b&gt;Morning"));
+const redrawn = { ...T1, lines: [{ route_id: "r1", points: P([[10, 90], [10, 10]]), created_at: "2026-01-01" }, { route_id: "r1", points: P([[40, 90], [40, 10]]), created_at: "2026-06-01" }] };
+const rp = [...G.topoPlacements(tsecs, [redrawn]).values()][0][0].lines;
+eq("a climb redrawn on one photo prints ONCE, its newest line", rp.map((l) => [l.n, l.points[0].x]), [[2, 40]]);
+ok("a cut topo read is SAID", G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, topos: [T1], topoCut: true }).includes("more topo photos than one guide prints"));
+ok("each climb table can scroll sideways on a phone", (th.match(/<div style="overflow-x:auto;[^"]*"><table><thead>/g) || []).length === tsecs.length);
 ok("no topos, no figure", !G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, topos: [] }).includes("<figure"));
 ok("a failed topo read is SAID", G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, topos: [], topoFailed: true }).includes("topo photos could not be read"));
 
@@ -124,11 +129,13 @@ ok("the window opens BEFORE the reads", fn.indexOf("window.open(") > -1 && fn.in
 ok("the opened window is handed to printSheet", /printSheet\([^;]*,\s*notify,\s*w\)/.test(fn));
 ok("a failed read closes the window and says so", /catch\s*\{[\s\S]*w\.close\(\)[\s\S]*notify\(/.test(fn));
 const core = readAppFile("ClimbMatchCore.jsx");
+ok("printSheet waits for the page's images before the print dialog, with a cap", /w\.document\.images/.test(core) && /addEventListener\("load",f/.test(core) && /addEventListener\("error",f/.test(core) && /setTimeout\(_go,8000\)/.test(core));
 ok("printSheet takes an opened window", /function printSheet\(title,bodyHtml,toast,opened\)\{var w=opened\|\|null;/.test(core));
 const db = readDbSource();
 const reader = (db.match(/export async function fetchCragGuide[\s\S]*?\n\}/) || [""])[0];
 ok("the tick read's failure sets ticksFailed", /catch \(e\) \{ ticksFailed = true; \}/.test(reader));
 ok("the reader marks a cut read", /cut = true/.test(reader));
+ok("a photo with no drawn line does not count toward the topo cap, and the cut is marked", /\.filter\(\(t\) => t\.url && t\.lines\.length\)[\s\S]*topoCut = drawn\.length > CRAG_GUIDE_MAX_TOPOS/.test(reader));
 ok("the topo read's failure sets topoFailed, and it reads visible wall photos only", /catch \(e\) \{ topos = \[\]; topoFailed = true; \}/.test(reader) && /\.eq\("moderation", "visible"\)\.eq\("area_photo", false\)/.test(reader) && /l\.moderation === "visible"/.test(reader));
 
 // INJECTION: each rule above must be able to fail.
@@ -136,12 +143,13 @@ console.log("6. injection cases (each must FAIL the rule it targets)");
 const inj = [
   ["an unescaped name reads as escaped", () => "<td><script>".includes("&lt;script&gt;")],
   ["a window opened after the await reads as before", () => { const f = "const g = await fetchCragGuide(a); window.open(\"\")"; return f.indexOf("window.open(") < f.indexOf("await fetchCragGuide("); }],
+  ["two lines of one climb on a photo read as one", () => [...G.topoPlacements(tsecs, [{ ...redrawn, lines: redrawn.lines.map((l) => ({ ...l, route_id: l.created_at < "2026-03" ? "r1" : "r3" })) }]).values()][0][0].lines.length === 1],
   ["a javascript: photo reads as printable", () => G.topoPlacements(tsecs, [T2]).size > 0],
   ["a section order by insertion reads as A to Z", () => JSON.stringify(G.guideSections([areas[0], areas[1], areas[2]].map((a, i) => ({ ...a, name: ["Test Crag", "B", "A"][i] })), routes).map((s) => s.path.join(">"))) === JSON.stringify(["", "B", "A"])],
 ];
 inj.forEach(([label, f]) => ok("injection refused: " + label, !f()));
 
-const FLOOR = 41;
+const FLOOR = 47;
 if (ran < FLOOR) { console.log(`\nFAIL  only ${ran} assertion(s) ran against a floor of ${FLOOR}`); fail++; }
 fs.rmSync(path.dirname(out), { recursive: true, force: true });
 console.log(fail ? `\ncheck:crag-guide: ${fail} FAILURE(S)` : `\ncheck:crag-guide: ok — the printed guide shows stored facts in wall order, in your units, escaped, and says what it could not read (${ran} assertions).`);

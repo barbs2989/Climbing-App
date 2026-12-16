@@ -45,6 +45,8 @@ export interface AreaGettingThereProps {
   /** A climb filed directly on this crag. A trail is submitted against a climb and approved onto THAT climb's area
    *  (review_gps_submission, 0397), so only a climb on this area lands it here; absent hides Draw the trail. */
   trailRoute?: { id: string | number; name: string } | null;
+  /** The discipline most of this area's climbs are (catOf): the crag pin draws its icon; absent draws the carabiner. */
+  disc?: string | null;
 }
 // In the sheet, long directions open at about five lines with Show more (owner, 2026-11-11: "a getting there text
 // description with maps below that").
@@ -67,7 +69,7 @@ function Step({ icon, tone, title, meta, last, children, C }: StepProps) {
 }
 
 // ── GETTING THERE: drive & park, walk in, and the maps links — the area's own columns only ──
-export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: AreaGettingThereProps) {
+export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute, disc }: AreaGettingThereProps) {
   const [more, setMore] = useState(false);
   const [view3d, setView3d] = useState(false);
   const [drawOpen, setDrawOpen] = useState(false);
@@ -99,7 +101,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
   const pinLink = { display: "inline-flex", alignItems: "center", minHeight: 44, background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" };
   const long = !!flat && ((note || "").length + (walk || "").length) > FLAT_CLAMP_CHARS;
   const clampSt: CSSProperties | undefined = long && !more ? { maxHeight: FLAT_CLAMP_PX, overflow: "hidden", WebkitMaskImage: "linear-gradient(to bottom, #000 65%, transparent)", maskImage: "linear-gradient(to bottom, #000 65%, transparent)" } : undefined;
-  // No recorded walk in: in the sheet the map still comes after the words, with the parking (P) and crag (C) pins.
+  // No recorded walk in: in the sheet the map still comes after the words, with the parking and crag pins.
   const pinMap = flat && !trail && dest && !area.coords_approx;
   // DRAW THE TRAIL (owner, 2026-11-24: "allow people to draw the approach to crags"). The form already existed, but only
   // a crag climb's Planner reached it, so in production nobody had ever sent one. A walk in is one line per crag
@@ -121,11 +123,11 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
     </Step> : null}
     </div>
     {long ? <button onClick={(e) => foldKeepingPlace(e, () => setMore(m => !m), more)} aria-expanded={more} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", background: "none", border: "none", padding: "0 0 8px 41px", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{more ? "Show less" : "Show more"}</button> : null}
-    {pinMap && dest ? <div style={{ marginTop: 4, marginBottom: 12 }}><WalkInMap pts={[]} park={park} crag={crag} summit={isPeak} height={180} zoom={14} label={"Map of " + area.name + (park ? " with the parking pin (P)" : "")} on3d={() => setView3d(true)} expandable title={"Getting to " + area.name} /></div> : null}
+    {pinMap && dest ? <div style={{ marginTop: 4, marginBottom: 12 }}><WalkInMap pts={[]} park={park} crag={crag} summit={isPeak} disc={disc} height={180} zoom={14} label={"Map of " + area.name + (park ? " with the parking pin" : "")} on3d={() => setView3d(true)} expandable title={"Getting to " + area.name} /></div> : null}
     {trail ? <div style={{ marginTop: 4, marginBottom: 12 }}>
       <div style={lbl}>{"Trail to the " + place + " · " + fmtTrailLen(trailLenM(trail))}</div>
-      <WalkInMap pts={trail} park={park} crag={crag} summit={isPeak} on3d={() => setView3d(true)} expandable title={"Trail to " + area.name} />
-      <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 6 }}>{"From the parking (P) to the " + (isPeak ? "summit (S)" : "crag (C)") + ". " + (area.walkin_kind === "traced" ? "A climber traced it on the map; it is not a GPS recording. " : "") + (isPeak ? "" : "Every climb here shows it on its crag map.")}</div>
+      <WalkInMap pts={trail} park={park} crag={crag} summit={isPeak} disc={disc} on3d={() => setView3d(true)} expandable title={"Trail to " + area.name} />
+      <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 6 }}>{"From the parking to the " + (isPeak ? "summit" : "crag") + ". " + (area.walkin_kind === "traced" ? "A climber traced it on the map; it is not a GPS recording. " : "") + (isPeak ? "" : "Every climb here shows it on its crag map.")}</div>
     </div> : null}
     {canDraw ? <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0 10px", marginTop: trail || pinMap ? -6 : 4, marginBottom: 10 }}>
       {trail ? null : <span style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>No trail to the crag on file yet.</span>}
@@ -134,10 +136,10 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute }: 
     {canDraw && drawOpen && trailRoute ? createPortal(<Suspense fallback={null}><CragTrailForm routeId={String(trailRoute.id)} routeName={area.name} crag parkAt={park} cragAt={crag} initialPts={null} initialShape={null} onClose={() => setDrawOpen(false)} onSuccess={() => { /* the form shows its own receipt; its Done closes it */ }} /></Suspense>, document.body) : null}
     {/* The crag over the terrain: the same pins as the flat map above, and the walk in where one is on file, with the
         same caveat when the line was traced rather than recorded. No crag has a walk in on file yet (2026-11-18), so the
-        pin map is the one climbers meet. "P" and "C" (a peak's "S") are fixed letters, not data. */}
+        pin map is the one climbers meet. The pins are fixed types (Trailhead, Crag or Summit), not data. */}
     {(trail || pinMap) && view3d ? <Suspense fallback={null}><WalkIn3DView title={trail ? area.name + " walk in" : area.name} kind={trail ? "walk-in map" : place + " map"} maxZoom={trail || (park && crag) ? 17.5 : 16} exaggeration={1} onClose={() => setView3d(false)}
       tracks={trail ? [{ id: "walkin", color: C.orange, label: "Trail to the " + place + (area.walkin_kind === "traced" ? " (traced on the map, not a GPS recording)" : ""), pts: trail }] : []}
-      waypoints={(park ? [{ lat: park.lat, lng: park.lng, name: parkName && parkName !== "Trailhead" ? parkName : "Parking", color: C.blue, iconHtml: "P" }] : []).concat(crag ? [{ lat: crag.lat, lng: crag.lng, name: area.name, color: C.orange, iconHtml: isPeak ? "S" : "C" }] : [])} /></Suspense> : null}
+      waypoints={(park ? [{ lat: park.lat, lng: park.lng, name: parkName && parkName !== "Trailhead" ? parkName : "Parking", type: "Trailhead", disc: null as string | null | undefined }] : []).concat(crag ? [{ lat: crag.lat, lng: crag.lng, name: area.name, type: isPeak ? "Summit" : "Crag", disc }] : [])} /></Suspense> : null}
     {dest ? <div style={{ padding: "12px 12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
       <div style={{ ...lbl, display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><ActionIcon name="nav" size={13} color={C.label} />{park ? "Directions to parking" : "Directions"}</div>
       {park ? null : <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{note ? noParkingPinButNoteLine(place) : noParkingPinLine(place)}{onEdit ? <>{" "}<button onClick={() => onEdit("parking_pin")} style={pinLink}>Add the parking pin</button></> : null}</div>}

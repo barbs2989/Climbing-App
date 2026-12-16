@@ -547,7 +547,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
               looked for it (owner, 2026-10-24). ← Back leads, as on every other screen. */}
           {fullscreen ? (
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 9 }}>
-              <button onClick={() => setFullscreen(false)} aria-label="Back" style={POP_BACK}>← Back</button>
+              <button title="Back" onClick={() => setFullscreen(false)} aria-label="Back" style={POP_BACK}>{"←"}</button>
               <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</span>
             </div>
           ) : null}

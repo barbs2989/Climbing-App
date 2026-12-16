@@ -24,5 +24,5 @@ peaks.forEach((p, pi) => {
     if (i % 5 === 0) index += d; else thin += d;
   }
 });
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none"><path d="${thin}" stroke="#f1ede6" stroke-opacity=".075"/><path d="${index}" stroke="#ff8a3d" stroke-opacity=".27"/></svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none"><path d="${thin}" stroke="#f1ede6" stroke-opacity=".075"/><path d="${index}" stroke="#ff8a3d" stroke-opacity=".16"/></svg>`;
 process.stdout.write(svg);

@@ -153,7 +153,7 @@ if (words.length) {
 if (findings.length) {
   console.error(`\ncheck:no-rendered-sources FAILED — ${findings.length} screen(s) print a source field.`);
   console.error("The app carries no sources. Keep the honest signal if there is one — a status, a");
-  console.error("caveat — and drop the attribution; see VerifNote for how that was done.");
+  console.error("caveat — and drop the attribution.");
   process.exit(1);
 }
 console.log("\nok — no screen prints a field named source, sources or sourceNote, and no literal talks about sources");

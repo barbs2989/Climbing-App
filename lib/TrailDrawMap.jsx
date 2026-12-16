@@ -2,7 +2,7 @@ import { tx } from "./tapWords.js";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe } from "./mapKit";
-import { C as APP_C } from "../ClimbMatchCore.jsx";
+import { C as APP_C, WpIcon, wpColor, wpDivIcon } from "../ClimbMatchCore.jsx";
 import { loadUnits } from "./units-pref";
 import { MIN_RECORDED_PTS } from "./track";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
@@ -67,9 +67,9 @@ function dropNear(via, at, end, m = 40, toward) {
 // Remembered for the session, not across them: a climber tracing two crags in one sitting keeps the mode.
 let followDefault = false;
 
-/* `marks` names the two pins: the crag default (P parking, C crag), or the desktop drawing tool's
-   T trailhead and S summit / B base on a route that is not a crag. */
-const CRAG_MARKS = { start: "P", end: "C", startName: "the parking pin", endName: "the crag" };
+/* `marks` names the two pins as waypoint types: the crag default (the parking, a Trailhead, and the Crag), or the
+   desktop drawing tool's trailhead and summit / top of the climb on a route that is not a crag. */
+const CRAG_MARKS = { start: "Trailhead", end: "Crag", startName: "the parking pin", endName: "the crag" };
 const HIT = 32; // the whole hit box of an anchor or handle; the dot inside is smaller
 // The point ON the leg nearest a tap: the hit line is 18px wide, and a tap at its edge would otherwise bend the leg out to it.
 function onLeg(map, L, leg, latlng) {
@@ -85,7 +85,7 @@ function onLeg(map, L, leg, latlng) {
 // `initialShape` / `onShape` carry the line as anchors + routed points between two drawers (the
 // desktop tool hands its line to the submission sheet): flat `pts` alone would come back as one
 // anchor per routed point.
-export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title, active, initialShape, onShape, minPts }) {
+export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title, active, initialShape, onShape, minPts, disc = null }) {
   const need = minPts || MIN_RECORDED_PTS; // what the host can do with the line needs this many points
   const mk = marks || CRAG_MARKS;
   const mapDiv = useRef(null), mapRef = useRef(null), tileRef = useRef(null), drawn = useRef([]);
@@ -424,10 +424,11 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     drawn.current = [];
     const keep = (l) => { l.addTo(map); drawn.current.push(l); return l; };
     const dot = (size, fill, border, ring) => L.divIcon({ className: "", iconSize: [HIT, HIT], iconAnchor: [HIT / 2, HIT / 2], html: '<div style="width:' + size + "px;height:" + size + "px;margin:" + (HIT - size) / 2 + "px;border-radius:50%;background:" + fill + ";border:2px solid " + border + ";box-sizing:border-box;box-shadow:" + (ring ? "0 0 0 3px " + ring + "," : "") + '0 1px 4px rgba(0,0,0,.5)"></div>' });
-    const pin = (p, label, color) => keep(L.marker([p.lat, p.lng], { keyboard: false, interactive: false, icon: L.divIcon({ className: "", iconSize: [24, 24], iconAnchor: [12, 12], html: '<div style="width:24px;height:24px;border-radius:50%;background:' + color + ';border:2px solid #fff;color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)">' + label + "</div>" }) }));
+    // The two ends are the route map's own pins (core's wpDivIcon): a Trailhead, and the Crag (its discipline's icon), Summit or Topout.
+    const pin = (p, t) => keep(L.marker([p.lat, p.lng], { keyboard: false, interactive: false, icon: wpDivIcon(L, t, 24, null, false, disc) }));
     const { start: s0, end: e0 } = propsRef.current;
-    if (s0) pin(s0, mk.start, C.accent);
-    if (e0) pin(e0, mk.end, C.warning);
+    if (s0) pin(s0, mk.start);
+    if (e0) pin(e0, mk.end);
     // One polyline per leg, dashed while its trail is being looked up; a wide invisible twin takes the taps.
     for (let i = 1; i < nodes.length; i++) {
       const leg = legPts(nodes, i), n = nodes[i];
@@ -459,7 +460,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     });
   // The pins are read through propsRef and keyed by VALUE (startKey/endKey): the host builds fresh
   // {lat,lng} objects every render, and keying on the objects rebuilt every layer per tick.
-  }, [nodes, ready, zoomN, startKey, endKey, selectedId, C.accent, C.warning, C.bg70, C.border, mk.start, mk.end]);
+  }, [nodes, ready, zoomN, startKey, endKey, selectedId, C.accent, C.warning, C.bg70, C.border, mk.start, mk.end, disc]);
 
   const flat = flatten(nodes), n = flat.length, selected = selectedId != null && nodes.some((x) => x.id === selectedId);
   const anyPending = nodes.some((x) => x.pending);
@@ -486,8 +487,8 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const tools = (
     <>
       <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-        {start ? <button onClick={() => { if (!nodesRef.current.length) append(start.lat, start.lng); }} disabled={n > 0} style={b(!n)}>{"Start at " + mk.start}</button> : null}
-        {end ? <button onClick={() => append(end.lat, end.lng)} disabled={!n || atEnd} style={b(n && !atEnd)}>{"Finish at " + mk.end}</button> : null}
+        {start ? <button onClick={() => { if (!nodesRef.current.length) append(start.lat, start.lng); }} disabled={n > 0} style={b(!n)}>{"Start at " + mk.startName}</button> : null}
+        {end ? <button onClick={() => append(end.lat, end.lng)} disabled={!n || atEnd} style={b(n && !atEnd)}>{"Finish at " + mk.endName}</button> : null}
         <button onClick={undo} disabled={!histN.undo} style={b(histN.undo)}>Undo</button>
         <button onClick={redo} disabled={!histN.redo} style={b(histN.redo)}>Redo</button>
         {selected ? <button onClick={() => deleteAnchor(selectedId)} style={Object.assign({}, btn, { border: "1px solid " + C.error, color: C.error })}>Delete point</button> : null}
@@ -496,7 +497,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       </div>
       {note ? <div role="status" style={{ fontSize: 12, color: C.warning, margin: "8px 0 0", lineHeight: 1.45 }}>{note}</div> : null}
       <p style={{ fontSize: 12, color: C.text70, margin: "8px 0 0", lineHeight: 1.45 }}>
-        {start ? <><b style={{ color: C.accent }}>{mk.start}</b>{" is " + mk.startName + (end ? " and " : ". ")}</> : null}{end ? <><b style={{ color: C.warning }}>{mk.end}</b>{(start ? " " : " is ") + mk.endName + ". "}</> : null}
+        {start ? <><span style={{ color: wpColor(mk.start) }}><WpIcon t={mk.start} size={13} disc={disc} /></span>{" is " + mk.startName + (end ? " and " : ". ")}</> : null}{end ? <><span style={{ color: wpColor(mk.end) }}><WpIcon t={mk.end} size={13} disc={disc} /></span>{(start ? " " : " is ") + mk.endName + ". "}</> : null}
         {tx("Tap along the trail the way you walk it. Drag a point to move it, drag or tap the hollow dot between two points to add one, tap a point and Delete to remove it.")} <b>Follow trails</b> {tx("bends each leg along the mapped footpaths between your points, so a switchbacking path takes two taps.")} Zoom in: Topo shows mapped paths, Satellite shows the ones that aren't.
       </p>
     </>

@@ -874,7 +874,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     now fails on `auto-generated`, `source(s/d)`, `attribution` or `provenance` — after removing
     "water source(s)". Fails closed under 2,000 literals (it sees ~44,800). Injection-tested by
     restoring the old road line: FAIL, exit 1. **Kept on purpose:** the NWS/MET badges on the
-    forecast's comparison rows (they label which forecast a row is) and `VerifNote`'s status. **The one credit the app DOES carry is the map-tile credit** (`TILE_CREDIT` in `lib/mapKit.jsx`), because the OSM, OpenTopoMap and Esri licences make it a condition of use; owner rule 2026-10-04 is "credit only if we are legally supposed to". Do not remove it as a source mention, and do not add credits anywhere else.
+    forecast's comparison rows (they label which forecast a row is). **The one credit the app DOES carry is the map-tile credit** (`TILE_CREDIT` in `lib/mapKit.jsx`), because the OSM, OpenTopoMap and Esri licences make it a condition of use; owner rule 2026-10-04 is "credit only if we are legally supposed to". Do not remove it as a source mention, and do not add credits anywhere else.
   - Fails **closed**: fewer than 5 files parsed, or fewer than 500 rendered expressions seen, is a
     broken traversal rather than a clean app (it sees 4,461 today).
   - Injection-tested, 4 cases at the bottom of the script; cases 1 and 2 are the REAL defects from
@@ -1752,6 +1752,12 @@ rows. Its build script is gone; new reviews write the column.
   step, which is why the guard reads the LATEST body rather than 0357/0379 (a reader of the feature doc would have
   checked those). `--selftest` mutates each side in memory (10 cases) and requires every one to fail; it refuses to
   run on a tree that already fails.
+
+**The month boards (0663, 2026-12-16).** A 16th rule, "what counts as this month"
+(`date_climbed >= date_trunc('month', current_date)::date as this_mo`), must match in both bodies, and the sheet's HOW must say
+"since the 1st of this month" while the SQL cuts at `date_trunc('month', …)`. Two selftest mutations cover them (a week window
+in `rank_breakdown()` only; the sheet dropping "since the 1st"), 14 in all. Still unseen: that `daysMo`/`vertMo`/`sendsMo` in
+`scored` read the same stats as `moOf()` (ids only, as before).
 
 **A definition made with plain `create function` (2026-12-09).** 0597 changes `rank_breakdown()`'s result type, so it drops the
 function and makes it again with `CREATE FUNCTION`. The guard matched only `create or replace function`, so it silently kept
