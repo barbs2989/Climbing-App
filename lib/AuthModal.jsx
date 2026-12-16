@@ -14,7 +14,7 @@ import { signIn, signUp, rememberEmail, recallEmail, requestPasswordReset, updat
 // the old 6-character minimum must still be able to sign in.
 const MIN_PASSWORD = 8;
 import { POLICY_VERSION } from "./policy";
-import { POP_CLOSE } from "./popupChrome.js";
+import { POP_BACK, POP_CLOSE } from "./popupChrome.js";
 import { TEXT_TAP, TEXT_TAP_INLINE } from "./buttonStyles.js";
 import { CAPTCHA_ON, Turnstile } from "./captcha.jsx";
 import BrandMark from "../src/components/BrandMark.tsx";
@@ -345,7 +345,7 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
         {(mode === "in" || mode === "up") && a11yLink}
         {mode === "forgot" ? (
           <div style={{ textAlign: "center", marginTop: 14, fontSize: 13, color: c.sub }}>
-            <button onClick={() => { setErr(""); setInfo(""); setMode("in"); }} style={{ background: "none", border: "none", color: c.blue, fontWeight: 700, cursor: "pointer", fontSize: 13, padding: 0 }}>Back to sign in</button>
+            <button onClick={() => { setErr(""); setInfo(""); setMode("in"); }} aria-label="Back to sign in" title="Back to sign in" style={POP_BACK}>{"←"}</button>
           </div>
         ) : mode === "reset" ? null : (
           <div style={{ textAlign: "center", marginTop: 14, fontSize: 13, color: c.sub }}>
