@@ -29,6 +29,14 @@ strip are formation-only, so a region needs only `blurb`.
   articles, news stories about new routes, gym/guide-business pages, classics lists, both pages about the parent.
 - Apply: r250-r405 ALL DONE 2026-12-10 00:35 (156 batches, 0 refused; log job-tmp t50-apply1.log). r406-r458 ALL DONE
   2026-12-10 00:45 (t50-apply2.log). Totals 905 written, 0 refused. Then `node tools/verify-regions.mjs 250 458` through dbslot.
+- VERIFIED 2026-12-16: 904 of 905 live. nc_stone_mountain differs only because another session (2026-12-15, not on this machine)
+  appended an "Online access check ... Source: <url>" paragraph to 13 big-name region blurbs; left in place, flagged to the owner.
+  PR #4429 MERGED 2026-12-16 (c99a14f19).
+
+## Tier 20-49 climbs (started 2026-12-16, branch `area-pages-regions-tier20`)
+- Inputs: `node tools/build-regions.cjs 20 49 t20.json` (same 2026-12-09 snapshot) = 2,573 regions, split 6 per batch = r459-r887
+  (job tmp `inr/`). Prompts per triple: job tmp `prompts/pNNN.txt` (prompt-v3 with the numbers swapped).
+- Research: Sonnet agents, 3 batches each, 8 at a time. Same review, lint, precheck, apply, verify steps as tier 50-99.
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
