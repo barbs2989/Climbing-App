@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { FONT_DISPLAY } from "./fonts.js";
 // THE HEADLINE BOX at the top of a screen. Every main tab used to hand-inline its own copy, each
 // titled for the TAB ("Logbook") while the sub-view under it changed -- so Logbook › Completed drew
@@ -17,7 +18,10 @@ import { FONT_DISPLAY } from "./fonts.js";
 // natural 520px; owner, 2026-11-23: "i would like the top on desktop to be larger", then the app too)
 // from the box's top-right corner, at ONE size everywhere, the splash and sign-in screen included,
 // so the hand-over between them does not jump. A fixed width, never a size tied to the box: stretched
-// to the box height it ran orange lines through body text. Regenerate
+// to the box height it ran orange lines through body text. The index line is 16% orange, not the 27%
+// it was drawn at (owner approved, 2026-12-16): text DOES sit over it in a header's right half, and at 27%
+// a contour crossing a glyph on the glow's warmest spot (#2a1a12) left C.textMuted at 3.69:1, C.blue
+// 4.11, C.brand 4.21, C.green 4.31; at 16% the lowest is textMuted at 4.67, every one AA. Regenerate
 // it with scripts/oneoff/gen-topo.mjs. The base path is read the way lib/offline.js reads it, so a
 // guard that loads this file under Node (no import.meta.env) still gets a string.
 const BASE = (() => { try { return (import.meta.env && import.meta.env.BASE_URL) || "/"; } catch (e) { return "/"; } })();
@@ -26,6 +30,37 @@ export const HERO_BG = TOPO + ", radial-gradient(130% 120% at 50% 0%, #2a1a12 0%
 // Home's banner wears the sign-in screen's own background, unchanged: Home is the screen you land
 // on from it, so the hand-over keeps the same light.
 export const HOME_GLOW = TOPO + ", radial-gradient(120% 100% at 50% 0%, #2a1a12 0%, #12110f 70%)";
+// ONE TOPO ACROSS HOME'S HEADER ON A PHONE (owner 2026-12-16: "the good morning nate top header topo image need to
+// share the same topo image, there's 2 seperate ones"). The top bar (search, bell, menu) sits OUTSIDE #appscroll and
+// the greeting INSIDE it, so each painted its own HOME_GLOW: the contour rings started again at the greeting's corner
+// and the glow lit up twice. Now the greeting paints the SAME picture shifted by where the bar sits (useSharedHomeGlow
+// measures it), and the bar's glow is stretched over both boxes through --cm-home-glow-h, so the two read as one
+// image. Until the measure lands (or with no bar, the website) each falls back to HOME_GLOW's own look.
+const HOME_RADIAL = "radial-gradient(120% 100% at 50% 0%, #2a1a12 0%, #12110f 70%)";
+export const HOME_BAR_GLOW = TOPO + ", " + HOME_RADIAL + " left top / 100% var(--cm-home-glow-h, 100%) no-repeat, #12110f";
+/** @param {boolean} on @returns {[import("react").RefObject<HTMLDivElement>, string]} */
+export function useSharedHomeGlow(on) {
+  const ref = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const [bg, setBg] = useState(HOME_GLOW);
+  useLayoutEffect(function () {
+    const el = ref.current;
+    const bar = on && typeof document !== "undefined" ? /** @type {HTMLElement | null} */ (document.querySelector("[data-cm-home-bar]")) : null;
+    if (!el || !bar) { setBg(HOME_GLOW); return; }
+    const measure = function () {
+      const b = bar.getBoundingClientRect(), g = el.getBoundingClientRect();
+      const sc = document.getElementById("appscroll");
+      const dy = Math.round(g.top + (sc ? sc.scrollTop : 0) - b.top), left = Math.round(g.left - b.left), right = Math.round(b.right - g.right);
+      const h = dy + Math.round(g.height);
+      bar.style.setProperty("--cm-home-glow-h", h + "px");
+      setBg('url("' + BASE + 'topo.svg") right ' + (-right) + "px top " + (-dy) + "px / 830px auto no-repeat, " + HOME_RADIAL + " left " + (-left) + "px top " + (-dy) + "px / " + Math.round(b.width) + "px " + h + "px no-repeat, #12110f");
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (ro) { ro.observe(el); ro.observe(bar); }
+    return function () { if (ro) ro.disconnect(); bar.style.removeProperty("--cm-home-glow-h"); };
+  }, [on]);
+  return [ref, bg];
+}
 export const HERO_SHEEN = "inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 26px -14px rgba(255,138,61,0.4)";
 
 // `right` sits beside the title (a Save button); `children` run under the line (a count, a button).
