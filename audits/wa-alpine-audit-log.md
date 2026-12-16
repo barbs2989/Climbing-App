@@ -42648,3 +42648,53 @@ clear-cut structural defect (the truncated FA string) has no verifiable correct 
 write. `route_field_evidence` remains RLS-protected and empty under the anon key.
 
 Next batch continues id-ascending from `wa_ridge_traverse_from_east_fury`.
+
+## Batch 624 — 2026-12-16 (pass 9)
+
+Eight routes id-ascending from `wa_rikki_tikki_tavi` through `wa_ruth_mountain_south_slopes`
+(Colchuck Balanced Rock, Rock Mountain x2, Ruby Mountain x3, Ruth Mountain x2). Two Roan Wall
+routes (`wa_roan_wall_center_stage`, `wa_roan_wall_stage_right`, area `wa_waterfall_basin`) and
+`wa_safe_sex` (Green Giant Buttress) were skipped per scope — both areas are `crag`, not `peak`.
+
+**Confirmed error, fixed (1 underlying fact, 2 routes + the area row):** `wa_ruby_mountain`'s
+`elevation_ft` was stored as 7426 ft — a figure no outside source gives. SummitPost and WTA both
+state the summit as 7,408 ft; Wikipedia gives 7,412 ft (NAVD88, a few feet off for likely-datum
+reasons, not a real disagreement). All three of Ruby Mountain's own routes already carry
+`high_point_ft` 7408, agreeing with the two independent outside sources against the area row.
+Two of those three routes' own summit waypoints disagreed with their *own* `high_point_ft`,
+carrying `elev`/`elevFt` 7426 (`wa_ruby_mountain_northwest_ridge`, `wa_ruby_mountain_south_ridge`);
+the third (`wa_ruby_mountain_happy_creek`) was already internally consistent at 7408. Fixed the
+area row and both routes' waypoints to 7408 to match. SQL in
+`audits/sql/2026-12-16-batch-624.sql`, pre-flighted with `check:sql` against both tables.
+
+**Flagged for human review (2):**
+- `wa_rock_mountain_west_route` — elevation is a genuine three-way mess, not a confirmed error:
+  this route's own `high_point_ft` (6852) disagrees with its own "Rock Mountain summit" waypoint
+  in the same row (6856), and both disagree with the sibling route
+  `wa_rock_mountain_northeast_ridge`'s `high_point_ft` (6841, corrected from 6852 on 2026-07-31
+  per that route's `corrections` note, citing Wikipedia/GNIS). Checking that correction's own
+  citation against WTA found WTA's own hike page gives Rock Mountain's high point as 6,852 ft —
+  the exact number still stored on `west_route`, not the "corrected" 6841. External sources
+  genuinely split 6,840 (Wikipedia, PeakVisor) / 6,847 (TopoQuest) / 6,852 (WTA) / 6,860
+  (ListsOfJohn per Wikipedia's own citation) — no single value clears a 2-independent-source bar
+  over the others, so no further SQL is proposed; the 2026-07-31 fix to the sibling route may
+  itself deserve a second look given WTA's number, but that's a human call between two
+  similarly-credentialed sources, not a fact this audit can settle.
+- `wa_rikki_tikki_tavi.fa` — "Tom Ramier and Abe Traven." Neither name turned up in any search
+  tied to Cascades climbing, Colchuck Balanced Rock, or this route; Mountain Project does list a
+  route named "Rikki Tikki Tavi," but it's a 2025 Colorado sport route by a different climber,
+  not this one. "Abe Traven" also echoes "B. Traven," the pseudonym of a 20th-century novelist —
+  worth a second look, but not evidence of fabrication on its own. Can't confirm or deny; marking
+  needs-human-verification rather than guessing.
+
+**Clean (4):** `wa_rock_mountain_northeast_ridge` (consistent after its earlier correction),
+`wa_ruby_mountain_happy_creek`, `wa_ruth_icy_traverse` (Icy Peak's 7,073 ft waypoint matches two
+independent sources, Peakbagger/Wikipedia and ListsOfJohn's LiDAR reading), `wa_ruth_mountain_south_slopes`
+(FA year 1916 already independently verified in an earlier pass; elevation and waypoints all agree
+at 7115 ft).
+
+WebFetch was again refused for mountainproject.com (not on this session's network allowlist), so
+corroboration came from WebSearch's synthesized snippets only. `route_field_evidence` remains
+RLS-protected and empty under the anon key.
+
+Next batch continues id-ascending from `wa_ruth_mountain_south_slopes`.

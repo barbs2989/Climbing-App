@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_ridge_traverse_from_east_fury",
+  "last_processed_id": "wa_ruth_mountain_south_slopes",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Eight routes id-ascending from wa_raven_ridge_southeast_ridge_crater_lake through wa_ridge_traverse_from_east_fury (Raven Ridge, Red Mountain Snoqualmie Pass x4, Remmel Mountain x2, Mount Fury traverse). wa_waterfall_basin (Roan Wall) routes in between were skipped -- area_type crag, not peak. No confirmed errors -- Raven Ridge's 8,572 ft matched its area row and outside sources; Remmel's two routes give summit coords 15m apart for the same 8,685 ft summit (GPS noise, not a conflict); Red Mountain's 5,890 ft and shared trailhead coords (at Snoqualmie Pass itself) check out; Mount Fury traverse's East-higher-than-West ordering matches every source despite wide absolute-elevation spread across sources for that rarely-surveyed pair. Flagged: wa_red_mountain_snoqualmie_west_ridge.fa is truncated mid-word (\"Fred Beckey, Helmy Beckey, Rob-\") -- a data-integrity bug, not a fact question, but no source reached this run supplies the missing name(s) to fix it with. Also flagged two more FAs (Red Mountain Southeast Face: Blair/Winder 1934; Remmel Southeast Slope: Tatum/Louden 1904 boundary survey) as plausible but unconfirmed by any reachable source. See audits/wa-alpine-audit-log.md for full detail.",
+  "pass_note": "Eight routes id-ascending from wa_rikki_tikki_tavi through wa_ruth_mountain_south_slopes (Colchuck Balanced Rock, Rock Mountain x2, Ruby Mountain x3, Ruth Mountain x2). Two Roan Wall routes and wa_safe_sex were skipped -- area_type crag, not peak. Confirmed error fixed: wa_ruby_mountain.elevation_ft was 7426, a figure no outside source gives (SummitPost/WTA say 7408; Wikipedia 7412 NAVD88); all three of its own routes already carry high_point_ft 7408, and two of them (northwest_ridge, south_ridge) had their own summit waypoint disagreeing with their own high_point_ft at 7426 -- fixed area row + both waypoints to 7408. Flagged: wa_rock_mountain_west_route's elevation is a genuine three-way source split (6840/6847/6852/6860) plus an internal high_point_ft-vs-waypoint mismatch (6852 vs 6856) -- no value clears a 2-independent-source bar, and WTA's own 6852 undercuts the earlier correction to the sibling route's 6841, so no fix proposed. Also flagged wa_rikki_tikki_tavi.fa (Tom Ramier and Abe Traven) -- neither name found in any source tied to this route or Cascades climbing; Mountain Project's same-named route is an unrelated 2025 Colorado sport climb. See audits/wa-alpine-audit-log.md for full detail.",
   "batches": [
     {
       "batch_number": 1,
@@ -12413,6 +12413,25 @@
       "flagged_for_human_review": 3,
       "clean": 5,
       "note": "Eight routes id-ascending from wa_raven_ridge_southeast_ridge_crater_lake through wa_ridge_traverse_from_east_fury (Raven Ridge, Red Mountain Snoqualmie Pass x4, Remmel Mountain x2, Mount Fury traverse). wa_waterfall_basin (Roan Wall) routes in between were skipped -- area_type crag, not peak. No confirmed errors -- Raven Ridge's 8,572 ft matched its area row and outside sources; Remmel's two routes give summit coords 15m apart for the same 8,685 ft summit (GPS noise, not a conflict); Red Mountain's 5,890 ft and shared trailhead coords (at Snoqualmie Pass itself) check out; Mount Fury traverse's East-higher-than-West ordering matches every source despite wide absolute-elevation spread across sources for that rarely-surveyed pair. Flagged: wa_red_mountain_snoqualmie_west_ridge.fa is truncated mid-word (\"Fred Beckey, Helmy Beckey, Rob-\") -- a data-integrity bug, not a fact question, but no source reached this run supplies the missing name(s) to fix it with. Also flagged two more FAs (Red Mountain Southeast Face: Blair/Winder 1934; Remmel Southeast Slope: Tatum/Louden 1904 boundary survey) as plausible but unconfirmed by any reachable source. See audits/wa-alpine-audit-log.md for full detail."
+    },
+    {
+      "batch_number": 624,
+      "date": "2026-12-16",
+      "pass": 9,
+      "route_ids": [
+        "wa_rikki_tikki_tavi",
+        "wa_rock_mountain_northeast_ridge",
+        "wa_rock_mountain_west_route",
+        "wa_ruby_mountain_happy_creek",
+        "wa_ruby_mountain_northwest_ridge",
+        "wa_ruby_mountain_south_ridge",
+        "wa_ruth_icy_traverse",
+        "wa_ruth_mountain_south_slopes"
+      ],
+      "confirmed_errors_fixed": 2,
+      "flagged_for_human_review": 2,
+      "clean": 4,
+      "note": "Eight routes id-ascending from wa_rikki_tikki_tavi through wa_ruth_mountain_south_slopes (Colchuck Balanced Rock, Rock Mountain x2, Ruby Mountain x3, Ruth Mountain x2). Two Roan Wall routes and wa_safe_sex were skipped -- area_type crag, not peak. Confirmed error fixed: wa_ruby_mountain.elevation_ft was 7426, a figure no outside source gives (SummitPost/WTA say 7408; Wikipedia 7412 NAVD88); all three of its own routes already carry high_point_ft 7408, and two of them (northwest_ridge, south_ridge) had their own summit waypoint disagreeing with their own high_point_ft at 7426 -- fixed area row + both waypoints to 7408. Flagged: wa_rock_mountain_west_route's elevation is a genuine three-way source split (6840/6847/6852/6860) plus an internal high_point_ft-vs-waypoint mismatch (6852 vs 6856) -- no value clears a 2-independent-source bar, and WTA's own 6852 undercuts the earlier correction to the sibling route's 6841, so no fix proposed. Also flagged wa_rikki_tikki_tavi.fa (Tom Ramier and Abe Traven) -- neither name found in any source tied to this route or Cascades climbing; Mountain Project's same-named route is an unrelated 2025 Colorado sport climb. See audits/wa-alpine-audit-log.md for full detail."
     }
   ],
   "outage_runs": [
