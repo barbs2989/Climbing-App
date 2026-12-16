@@ -5,7 +5,6 @@ import type { Dispatch, ReactElement, ReactNode, SetStateAction } from "react";
 import type { PlanActivity, PlanRoute, RoutePlanTabProps } from "./RoutePlanTab.tsx";
 import type { NeighbourRow } from "./WallNeighbours.tsx";
 import type { RouteTagRowProps } from "./RouteTagRow.tsx";
-import type { VerifNoteProps } from "./VerifNote.tsx";
 import type { CragRackProps } from "./CragRack.tsx";
 import type { TopoSectionProps } from "./TopoSection.tsx";
 import type { PairsWellWithProps, PairRoute } from "./PairsWellWith.tsx";
@@ -20,7 +19,6 @@ import GapNote from "./GapNote.tsx";
 import IceFormationLine from "./IceFormationLine.tsx";
 import ActionIcon from "./ActionIcon.tsx";
 import Chevron from "./Chevron.tsx";
-import VerifNote from "./VerifNote.tsx";
 import CardHead from "./CardHead.tsx";
 import PhotoRow from "./PhotoRow.tsx";
 import DiffRadar from "./DiffRadar.tsx";
@@ -71,7 +69,7 @@ interface OvOwnRoute {
   _dbAreaReadFailed?: boolean | null;
 }
 /** The route; only what the Overview body and the cards it mounts read. */
-export type OvRoute = OvOwnRoute & PlanRoute & RouteTagRowProps["route"] & NonNullable<VerifNoteProps["route"]> & CragRackProps["route"] & TopoSectionProps["route"] & PairsWellWithProps["route"];
+export type OvRoute = OvOwnRoute & PlanRoute & RouteTagRowProps["route"] & CragRackProps["route"] & TopoSectionProps["route"] & PairsWellWithProps["route"];
 
 export interface RouteOverviewTabProps {
   /** The peak's "About this peak" geology text. */
@@ -147,7 +145,7 @@ export default function RouteOverviewTab({requirementsEl,statsLive,_peakGeo,acti
     the two are different claims; the fix is to open the field the card actually reads. */}
       {(route.overview||route.desc||_peakGeo)?null:<EmptySection title={ClimbNoun(route)+" description"} what={"No "+climbNoun(route)+" description yet"} why="Nobody has written up what this line actually climbs or how it goes." cta="Write the description" editTitle={"Write the "+climbNoun(route)+" description"} onFix={()=>{openFix("overview");}}/>}{route.face?<div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px",marginBottom:12}}><div style={{...SUB_LABEL,marginBottom:3}}>FACE / WHERE ON THE PEAK</div><div style={{fontSize:13,color:C.textSub,lineHeight:1.5}}>{route.face}</div></div>:null}{/* The Protection/Anchor card lived here. It moved to Plan without the Anchor half (no
         `routes.anchor` column existed then), and was removed there on 2026-10-23: the RACK card says it all. */}{/* AREA WARNINGS (0662): access and hazard warnings climbers raised on this climb's area or any area above it, while they run, each naming the area it was raised on. Directly above the climbers' recent-hazards banner: both answer "is anything wrong here now?". */}{USE_DB&&route.mountainId?<AreaWarningsBanner areaId={String(route.mountainId)} C={C} mb={13}/>:null}{rkFlagged.length?<button onClick={()=>{/* Lands ON the HAZARDS rows of the Reports tab, ringed for two seconds. They lived on Safety until 2026-12-02, when the owner made Safety answer one question (what can hurt me here, and what do I do if it goes wrong) and dated climber reports went to Reports, which already listed the same hazards with the same votes. */setTab("forecast");landOn("climber-hazards",C.amber);}} aria-label={((recentReporterCount(rkFlagged)===1?"A climber":"Climbers")+(rkFlagged.length===1?" reported a hazard recently: ":" reported "+rkFlagged.length+" hazards recently: "))+rkFlagged.slice(0,3).map(h=>h.label).join(", ")+". See them in Conditions"} style={{display:"block",width:"100%",textAlign:"left",fontFamily:"inherit",background:C.amberBg,border:`1px solid ${C.amber}`,borderRadius:8,padding:"12px 13px",marginBottom:13,cursor:"pointer"}}><span style={{display:"flex",alignItems:"flex-start",gap:8}}><span aria-hidden="true" style={{flexShrink:0,display:"inline-flex",marginTop:1}}><ActionIcon name="alert" size={17} color={C.amber}/></span><span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13,fontWeight:700,color:C.amber,lineHeight:1.35}}>{/* ANNOUNCE EVERY RECENT REPORT (owner, 2026-12-09): every hazard reported recently, listed in the route info or not — no claim about it */(recentReporterCount(rkFlagged)===1?"A climber":"Climbers")+(rkFlagged.length===1?" reported a hazard recently":" reported "+rkFlagged.length+" hazards recently")}</span><span style={{display:"block",fontSize:12.5,color:C.textSub,lineHeight:1.45,marginTop:3}}>{/* the RECENT reports: the line says "recently" (audit of #4344: "(5 reports)" with one of them recent) */rkFlagged.slice(0,3).map(h=>{const n=recentReportCount(h);return h.label+" ("+n+(n===1?" report)":" reports)");}).join(", ")+(rkFlagged.length>3?", and "+(rkFlagged.length-3)+" more":"")}</span></span></span><span style={{display:"flex",alignItems:"center",justifyContent:"center",gap:4,minHeight:40,marginTop:10,borderRadius:8,border:"1px solid "+C.amber,color:C.amber,fontSize:13,fontWeight:700}}>See them in Conditions<span aria-hidden="true" style={{display:"inline-flex"}}><Chevron size={15} color={C.amber}/></span></span></button>:null}
-        <VerifNote route={route}/>{route._dbAreaReadFailed&&!route._dbArea?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.6,marginBottom:8}}>Couldn’t load this climb’s area — the peak, range and walk-in are missing until the connection returns.</div>:null}<Capped><PeakMetadataPanel route={enrichRoute(route)} C={C} ActionIcon={ActionIcon}/></Capped>{/* DATA CONFIDENCE (ProvenancePanel) and DATA QUALITY (DataQualityPanel, mounted from
+        {route._dbAreaReadFailed&&!route._dbArea?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.6,marginBottom:8}}>Couldn’t load this climb’s area — the peak, range and walk-in are missing until the connection returns.</div>:null}<Capped><PeakMetadataPanel route={enrichRoute(route)} C={C} ActionIcon={ActionIcon}/></Capped>{/* DATA CONFIDENCE (ProvenancePanel) and DATA QUALITY (DataQualityPanel, mounted from
         ClimbMatch.jsx) both sat on Overview and both answered "how complete/trusted is this
         route's data" — two boxes for one question, ahead of the route itself. Gaps are now
         reported only by the section that owns the missing field (GapNote), so the reader is

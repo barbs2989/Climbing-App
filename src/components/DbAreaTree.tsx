@@ -174,7 +174,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
   return createPortal(
     <div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 400, display: "flex", flexDirection: "column" ,maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-        <button onClick={onClose} aria-label="Back" style={POP_BACK}>{"← Back"}</button>
+        <button title="Back" onClick={onClose} aria-label="Back" style={POP_BACK}>{"←"}</button>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ color: C.text, fontSize: 17, fontWeight: 800, ...knotHead(C.brand) }}>All areas</div>
           {/* The subtitle used to read "<state> — tap a name to jump, ▸ to expand", which
