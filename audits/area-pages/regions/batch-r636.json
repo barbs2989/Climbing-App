@@ -1,0 +1,14 @@
+{
+ "ri_bass_rock": {
+  "_expect": { "name": "Bass Rock", "region": "Rhode Island" },
+  "blurb": "Bass Rock is a bouldering area on a point in Narragansett, Rhode Island, right beside the water. Every climb is a boulder problem, running from V0 up to V7, with most falling between V0 and V3. The point has many small outcroppings, large enough to climb around, and much of the climbing is easy eliminates and short traverses. Brown Boulders, Bait Fridge, Overhang and Creeping Tide Boulder are among its sub-areas. The Overhang is a short, steep wall where a large foot block along the base helps. Tides matter here: the landing zones can sit under a foot or two of water at times, and a pool lies at the base of the Overhang.",
+  "review": { "sources": ["https://mountainproject.com/area/113887632/bass-rock", "https://mountainproject.com/area/114499547/overhang"] }
+ },
+ "_skipped": {
+  "or_yachats": "only one fetched page describes the place, and it gives no rock, season or character beyond tide dependence",
+  "pa_shamu_area": "no fetched page about the Shamu Area itself; the only pages found describe the parent park",
+  "qc_s_r_nit": "only one readable page (the FQME topo pdfs and theCrag were unreadable or refused)",
+  "qc_saint_c_me_centre_ville": "the fetched pages for its two sub-areas give only counts and a location, and the topo pdf was unreadable",
+  "qc_secteur_de_droite": "the two fetched pages give only a location and counts, with no rock, season or character"
+ }
+}
