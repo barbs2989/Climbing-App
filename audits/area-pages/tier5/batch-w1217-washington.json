@@ -1,13 +1,37 @@
 {
- "_skipped": {
-  "wa_pimpsqueak_boulder": "Access Issue box (seasonal raptor closure, Icicle Creek parent chain) on crag page",
-  "wa_portage_cliffs_bouldering": "page lists only 3 of 9 stored problems; parent Sillusi Bluffs describes railroad-track access and very early development",
-  "wa_positive_vibrations_boulder": "Gold Bar / Reiter boulders: Access Issue says do not block gates, park off road; page has no description",
-  "wa_ruminator_boulder_the": "Access Issue box (seasonal raptor closure) on crag page",
-  "wa_running_gear_death_wall": "Frenchman Coulee Access Issue: most areas effectively closed (May 2026)",
-  "wa_russian_boulders": "parent Empire Boulders says surrounding private property and landowner goodwill; page lists 3 of 10 problems",
-  "wa_salami_slabs": "page lists 6 routes vs 9 stored (three below); multi-pitch trad mixed in; grades differ from stored range",
-  "wa_sausage_links_boulder": "Gold Bar / Reiter boulders: Access Issue says do not block gates; page lists 1 of 9 problems"
- },
- "_conflicts": {}
+  "_skipped": {
+    "wa_pimpsqueak_boulder": "List includes a placeholder 'Unknown' problem (V2-)",
+    "wa_portage_cliffs_bouldering": "page lists only 3 of 9 stored problems; parent Sillusi Bluffs describes railroad-track access and very early development",
+    "wa_positive_vibrations_boulder": "Page is a stub: template description and directions never filled in, and one problem is named 'Unnamed' (placeholder)",
+    "wa_running_gear_death_wall": "Frenchman Coulee Access Issue: most areas effectively closed (May 2026)",
+    "wa_russian_boulders": "parent Empire Boulders says surrounding private property and landowner goodwill; page lists 3 of 10 problems",
+    "wa_salami_slabs": "page lists 6 routes vs 9 stored (three below); multi-pitch trad mixed in; grades differ from stored range"
+  },
+  "_conflicts": {},
+  "wa_ruminator_boulder_the": {
+    "_expect": {
+      "name": "Ruminator Boulder, The",
+      "region": "Washington"
+    },
+    "blurb": "The Ruminator Boulder is a bouldering spot near Leavenworth. It has nine problems graded from V2 to V10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120249368/the-ruminator-boulder",
+        "https://www.mountainproject.com/area/105792632/forestland-boulders"
+      ]
+    }
+  },
+  "wa_sausage_links_boulder": {
+    "_expect": {
+      "name": "Sausage Links Boulder",
+      "region": "Washington"
+    },
+    "blurb": "Sausage Links Boulder is a bouldering spot near Index. It has nine problems graded from V0 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120440201/sausage-links-boulder",
+        "https://www.mountainproject.com/area/120437032/the-far-east-forest"
+      ]
+    }
+  }
 }

@@ -1,13 +1,37 @@
 {
- "_skipped": {
-  "wa_lighthouse_the": "Index Town Walls (Upper Wall approach crosses the train tracks from the Country; state heritage site under place rules)",
-  "wa_que_luna_boulders": "Gold Bar Boulders DNR land: page access box says do not block gates and park well off the road (don't-block / parking note)",
-  "wa_straw_hat_boulder": "Gold Bar Boulders DNR land: same do-not-block-gates / park-off-road access box on the page",
-  "wa_moai": "Index Lookout Point Area: approach is hiking down the railroad tracks and parking is in a residential area (be quiet and respectful); state heritage site under place rules",
-  "wa_3_prospect_point": "nearest incorporated town (Winthrop) is about 33 km from the coordinates, over the 20 km limit; place unsure",
-  "wa_pretty_boulders_climbs": "Pretty Boulders page carries an Access Issue seasonal raptor closure (golden eagle, USFS); page also lists 21 climbs against 9 stored",
-  "wa_f_central_skyline_arete": "Mt Erie crag, Anacortes Community Forest Lands (city land); also mixes ropes with unclear landing/rap access",
-  "wa_g_bowling_to_cringe": "Index Lookout Point Area: approach down the railroad tracks and residential parking note; state heritage site under place rules"
- },
- "_conflicts": {}
+  "_skipped": {
+    "wa_lighthouse_the": "Index Town Walls (Upper Wall approach crosses the train tracks from the Country; state heritage site under place rules)",
+    "wa_moai": "Index Lookout Point Area: approach is hiking down the railroad tracks and parking is in a residential area (be quiet and respectful); state heritage site under place rules",
+    "wa_3_prospect_point": "nearest incorporated town (Winthrop) is about 33 km from the coordinates, over the 20 km limit; place unsure",
+    "wa_pretty_boulders_climbs": "Page is an umbrella of sub-areas listing 21 climbs against 9 stored (Lower 4, Main Area 17), so the stored crag has no matching page list; identity unsure (also Access Issue raptor box, 1.3 km from Bridge Creek Wall, which alone would not skip)",
+    "wa_f_central_skyline_arete": "Mt Erie crag, Anacortes Community Forest Lands (city land); also mixes ropes with unclear landing/rap access",
+    "wa_g_bowling_to_cringe": "Index Lookout Point Area: approach down the railroad tracks and residential parking note; state heritage site under place rules"
+  },
+  "_conflicts": {},
+  "wa_que_luna_boulders": {
+    "_expect": {
+      "name": "Que Luna Boulders",
+      "region": "Washington"
+    },
+    "blurb": "Que Luna Boulders is a bouldering spot near Index. It has nine problems graded from V0 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112936614/que-luna-boulders",
+        "https://www.mountainproject.com/area/112936602/clearcut"
+      ]
+    }
+  },
+  "wa_straw_hat_boulder": {
+    "_expect": {
+      "name": "Straw Hat boulder",
+      "region": "Washington"
+    },
+    "blurb": "Straw Hat boulder is a bouldering spot near Index. Its problems are graded from V1 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119113312/straw-hat-boulder",
+        "https://www.mountainproject.com/area/119113207/grand-line-boulders"
+      ]
+    }
+  }
 }
