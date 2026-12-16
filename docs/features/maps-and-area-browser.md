@@ -31,7 +31,11 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   depth-first), each wall's climbs left to right with grade, stars, and length, pitches and bolts where any climb has
   them, plus a Done column ticked from your own logs when signed in. `fetchCragGuide` reads it once, on the tap (capped
   at 300 areas / 1,500 climbs; past that the page says PARTIAL); a failed tick read prints without ticks and says
-  so. Not on a peak (each climb has its own route sheet) or a region. No topo images yet.
+  so. Not on a peak (each climb has its own route sheet) or a region. **Topos** (2026-12-16): each wall's visible topo
+  photos print under its heading with their visible lines drawn over them (a percent SVG, as `TopoDrawer` stores them;
+  variants dashed), each line numbered with its climb's row in that wall's table (`topoPlacements`). A photo goes to the
+  section holding most of its drawn climbs, only `https:` photos print, at most 60, and a failed topo read prints the
+  guide without them and says so (`topoFailed`).
 - **Area page sections** (0304, `lib/AreaPageSections.jsx`): on a crag, peak or wall — **ABOUT** (`areas.blurb`, or an invitation to write one; past 600 characters it opens at about nine lines with *Read more* / *Show less*, like the route page's comment clamp),
   **AREA FACTS** (drawn directly under the description, in both page orders, owner 2026-11-18; rock, which way it faces, elevation, walk-in minutes, parking name, and a 12-month **Season** strip from `areas.season_months`;
   **every fact is listed whether or not it is stored** (owner note 2026-11-25: "It should show all even if there's no data for it so that we can allow users to add that information via the edit"):
@@ -376,7 +380,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/DbAreaBrowser.jsx` | `DbAreaBrowser`, the browser shell (its components moved to `src/components/` in PR65 and PR66, below) |
 | `lib/climbsReturn.js` | `getClimbsAreaPos` / `setClimbsAreaPos` (the browser's position across tab switches), `readAppScroll`, `restoreAppScroll` |
 | `src/components/AreaPage.tsx` | `AreaPage`, an area's page; `PARTNER_CARD_TYPES` |
-| `lib/cragGuide.js` | `cragGuideHtml`, `guideSections`, `bestAtEachGrade`, `wallOrder`, `gradeBand`: the printable crag guide's page |
+| `lib/cragGuide.js` | `cragGuideHtml`, `guideSections`, `bestAtEachGrade`, `wallOrder`, `gradeBand`, `topoPlacements`: the printable crag guide's page |
 | `lib/db-catalog-more.js` | `fetchCragGuide`, `CRAG_GUIDE_MAX_ROUTES`: the guide's one read, on the tap |
 | `src/components/RouteFinderPanel.tsx` | `RouteFinderPanel`, the route finder and its filters |
 | `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card; signed in, its lower half is `PlaceFind` (Crews › Find set to this area, five climbers, See more in Crews) |

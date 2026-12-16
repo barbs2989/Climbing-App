@@ -39,7 +39,7 @@ import { AccessibilityReportQueue } from "../lib/AccessibilityReports";
 import { RouteProposalQueue, AreaProposalQueue, AreaPlacementQueue, AreaWarningQueue } from "../lib/RouteProposals";
 import { AppFeedbackQueue } from "../lib/AppFeedback";
 import { C, DLOCALE, sameEditValue } from "../ClimbMatchCore";
-import { AREA_EDIT_FIELDS } from "../lib/areaFields";
+import { AREA_EDIT_FIELDS, areaValueLabel } from "../lib/areaFields";
 import { safeHref } from "../lib/safeUrl.js";
 
 const BASE = import.meta.env.BASE_URL;
@@ -63,6 +63,8 @@ function fmtVal(v) {
   }
   return Object.keys(v).map((k) => k + ": " + (isPrim(v[k]) ? String(v[k]) : JSON.stringify(v[k]))).join("\n");
 }
+// An AREA edit's value reads as the app prints it (Season "Apr–May", not the stored month numbers).
+const rowVal = (r, v) => (r && r.area_id && !r.route_id && areaValueLabel(r.field, v)) || v;
 const short = (v, n = 90) => { const t = fmtVal(v).replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const when = (iso) => { try { return new Date(iso).toLocaleDateString(DLOCALE, { month: "short", day: "numeric" }); } catch (_e) { return String(iso || "").slice(0, 10); } };
 const ageDays = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
@@ -323,7 +325,7 @@ function EditsTable({ admin }) {
     return rows.filter((r) => (f.type === "all" || r.kind === f.type)
       && (f.verdict === "all" || (f.verdict === "none" ? !r.ai && r.kind !== "order" : f.verdict === "needs" ? needsOwner(r.ai) : r.ai && r.ai.verdict === f.verdict))
       && (f.state === "all" || r.state === f.state) && (f.field === "all" || r.label === f.field)
-      && (!q || (r.name + " " + r.note + " " + fmtVal(r.said)).toLowerCase().includes(q)))
+      && (!q || (r.name + " " + r.note + " " + fmtVal(rowVal(r, r.said))).toLowerCase().includes(q)))
       .sort((a, b) => {
         const k = sort.k;
         const va = k === "age" ? a.created_at : k === "route" ? String(a.name).toLowerCase() : k === "field" ? a.label : k === "verdict" ? (a.ai ? vRank[a.ai.verdict] : 9) : a.kind;
@@ -403,9 +405,9 @@ function EditsTable({ admin }) {
               <td><span className="rd-lab">Route</span><span style={{ fontWeight: 700 }}>{r.name}</span> <span style={{ color: C.textMuted, fontSize: 11.5 }}>{r.state}{r.kind === "order" ? " · wall" : r.area_id ? " · area" : ""}</span></td>
               <td><span className="rd-lab">Field</span>{r.label}</td>
               <td style={{ color: C.textSub }}><span className="rd-lab">Now</span>{r.kind === "order" && !r.order.loaded ? <i style={{ color: r.order.failed ? C.red : C.textMuted }}>{r.order.failed ? "could not load the wall" : "loading…"}</i> : isEmpty(r.cur) ? <i style={{ color: C.textMuted }}>{r.kind === "order" ? "no order stored" : "empty"}</i> : short(r.cur)}</td>
-              <td><span className="rd-lab">Climber</span>{r.kind === "flag" ? <i>“{short(r.note, 120)}”</i> : short(r.said)}</td>
+              <td><span className="rd-lab">Climber</span>{r.kind === "flag" ? <i>“{short(r.note, 120)}”</i> : short(rowVal(r, r.said))}</td>
               <td><span className="rd-lab">AI</span>{r.kind === "order" ? <span style={{ color: C.textMuted }}>—</span> : <VerdictChip v={r.ai} />}</td>
-              <td><span className="rd-lab">AI value</span>{r.ai && !isEmpty(r.ai.ai_value) ? short(r.ai.ai_value) : <span style={{ color: C.textMuted }}>—</span>}</td>
+              <td><span className="rd-lab">AI value</span>{r.ai && !isEmpty(r.ai.ai_value) ? short(rowVal(r, r.ai.ai_value)) : <span style={{ color: C.textMuted }}>—</span>}</td>
               <td style={{ whiteSpace: "nowrap", color: C.textMuted }}><span className="rd-lab">Age</span>{when(r.created_at)} · {ageDays(r.created_at)}d</td>
             </tr>,
             isOpen ? <tr key={r.key + ":d"} className="rd-detail"><td colSpan={8}>{r.kind === "order" ? <OrderDetail row={r} busy={busy === r.key} act={act} refresh={wallsQ.refetch} fetching={wallsQ.isFetching} readError={wallsQ.error} /> : <Detail row={r} busy={busy === r.key} act={act} admin={admin} keyCmd={keyCmd && keyCmd.row === r.key ? keyCmd : null} />}</td></tr> : null,
@@ -506,11 +508,11 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 12 }}>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>ON THE PAGE NOW</div><div style={box}>{fmtVal(r.cur) || "(empty)"}</div></div>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.blue }}>{r.kind === "flag" ? "CLIMBER’S FLAG" : "CLIMBER SUGGESTS" + (r.climbers > 1 ? " (" + r.climbers + " climbers)" : "")}</div>
-        <div style={box}>{r.kind === "flag" ? "“" + r.note + "”" : fmtVal(r.said) || "(empty)"}</div>
+        <div style={box}>{r.kind === "flag" ? "“" + r.note + "”" : fmtVal(rowVal(r, r.said)) || "(empty)"}</div>
         {r.kind === "edit" && r.note ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 4 }}><b>Why:</b> {r.note}</div> : null}
         {r.removes ? <div style={{ fontSize: 12, color: C.red, fontWeight: 700, marginTop: 4 }}>This edit removes something from the page.</div> : null}
         {r.challenge ? <div style={{ fontSize: 12, color: C.amber, fontWeight: 700, marginTop: 4 }}>This corrects a locked detail. Only the owner can approve it; a reviewer can turn it down.</div> : null}</div>
-      <div><div style={{ fontSize: 11, fontWeight: 700, color: C.green }}>AI THINKS IT SHOULD BE</div><div style={{ ...box, borderColor: aiVal ? C.greenDim : C.border }}>{aiVal ? fmtVal(aiVal) : ai ? "(no value proposed)" : "(not checked yet)"}</div></div>
+      <div><div style={{ fontSize: 11, fontWeight: 700, color: C.green }}>AI THINKS IT SHOULD BE</div><div style={{ ...box, borderColor: aiVal ? C.greenDim : C.border }}>{aiVal ? fmtVal(rowVal(r, aiVal)) : ai ? "(no value proposed)" : "(not checked yet)"}</div></div>
     </div>
     {textDiff ? <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>WHAT CHANGES, WORD BY WORD</div><WordDiff from={r.cur} to={r.said} /></div> : null}
     {r.field && (r.route_id || r.area_id) ? <FieldHistory routeId={r.route_id} areaId={r.route_id ? null : r.area_id} field={r.field} label={r.label} /> : null}

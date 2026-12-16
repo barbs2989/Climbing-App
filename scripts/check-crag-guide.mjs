@@ -10,6 +10,7 @@
 //   4. cragGuideHtml: every stored string escaped; no "undefined", "null" or "NaN" printed; a column no climb fills
 //      is dropped; lengths in the climber's units; no tick column when ticks were not read, a NOTE when the read
 //      failed; a cut guide says PARTIAL.
+//   4b. Topos: each wall's photo under its heading, lines numbered to its rows, https only, escaped, a failed read SAID.
 //   5. Wiring: the area page opens the print window BEFORE the reads (a window opened after an await is a
 //      blocked pop-up), printSheet takes that window, and the tick read's failure sets ticksFailed.
 // Each check is proven able to fail by an injection case at the bottom.
@@ -94,6 +95,27 @@ const cut = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, cut: t
 ok("a cut guide says PARTIAL", cut.includes("PARTIAL"));
 ok("names no source", !/mountain ?project|thecrag|8a\.nu|source/i.test(html));
 
+console.log("4b. topos");
+const tsecs = secs;
+const P = (pts) => pts.map(([x, y]) => ({ x, y }));
+const T1 = { id: "t1", area_id: "w1", url: "https://x.supabase.co/storage/v1/object/public/topo-photos/a.jpg?v=1&w=2", alt: 'The "Apron"', caption: "<b>Morning</b> light",
+  lines: [{ route_id: "r1", points: P([[20, 90], [25, 40], [150, -5]]), variants: [P([[25, 40], [30, 20]])] }, { route_id: "r3", points: P([[60, 95], [62, 30]]) },
+    { route_id: "r4", points: P([[5, 5], [6, 6]]) }, { route_id: "r2", points: P([[1, 1]]) }] };
+const T2 = { id: "t2", area_id: "w1", url: "javascript:alert(1)", lines: [{ route_id: "r1", points: P([[1, 1], [2, 2]]) }] };
+const T3 = { id: "t3", area_id: "w1", url: "https://x/b.jpg", lines: [{ route_id: "nope", points: P([[1, 1], [2, 2]]) }] };
+const placed = G.topoPlacements(tsecs, [T1, T2, T3]);
+eq("a topo goes to the section holding most of its climbs, numbered to that section's rows; a one-point line, a non-https photo and a photo of no listed climb are left out",
+  [...placed.entries()].map(([si, ps]) => [tsecs[si].path.join(">"), ps.map((p) => p.lines.map((l) => l.n))]), [["Apron", [[2, 3]]]]);
+eq("a point off the photo is pulled back onto it", [...placed.values()][0][0].lines[0].points[2], { x: 100, y: 0 });
+const th = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, topos: [T1] });
+const apron = th.slice(th.indexOf("<h2>Apron</h2>"), th.indexOf("<table>", th.indexOf("<h2>Apron</h2>")));
+ok("the topo prints under its wall's heading, before the climb table", apron.includes("<img src=") && apron.includes("<svg"));
+ok("each drawn climb carries its row number", />2<\/span>/.test(apron) && />3<\/span>/.test(apron) && !/>1<\/span>/.test(apron));
+ok("a variant is drawn dashed", apron.includes("stroke-dasharray"));
+ok("the photo URL, alt and caption are escaped", apron.includes("a.jpg?v=1&amp;w=2") && apron.includes("&quot;Apron&quot;") && apron.includes("&lt;b&gt;Morning"));
+ok("no topos, no figure", !G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, topos: [] }).includes("<figure"));
+ok("a failed topo read is SAID", G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, topos: [], topoFailed: true }).includes("topo photos could not be read"));
+
 console.log("5. wiring");
 const page = readAppFile("src/components/AreaPage.tsx");
 const fn = (page.match(/const printGuide = async[\s\S]*?\n {2}\};/) || [""])[0];
@@ -107,17 +129,19 @@ const db = readDbSource();
 const reader = (db.match(/export async function fetchCragGuide[\s\S]*?\n\}/) || [""])[0];
 ok("the tick read's failure sets ticksFailed", /catch \(e\) \{ ticksFailed = true; \}/.test(reader));
 ok("the reader marks a cut read", /cut = true/.test(reader));
+ok("the topo read's failure sets topoFailed, and it reads visible wall photos only", /catch \(e\) \{ topos = \[\]; topoFailed = true; \}/.test(reader) && /\.eq\("moderation", "visible"\)\.eq\("area_photo", false\)/.test(reader) && /l\.moderation === "visible"/.test(reader));
 
 // INJECTION: each rule above must be able to fail.
 console.log("6. injection cases (each must FAIL the rule it targets)");
 const inj = [
   ["an unescaped name reads as escaped", () => "<td><script>".includes("&lt;script&gt;")],
   ["a window opened after the await reads as before", () => { const f = "const g = await fetchCragGuide(a); window.open(\"\")"; return f.indexOf("window.open(") < f.indexOf("await fetchCragGuide("); }],
+  ["a javascript: photo reads as printable", () => G.topoPlacements(tsecs, [T2]).size > 0],
   ["a section order by insertion reads as A to Z", () => JSON.stringify(G.guideSections([areas[0], areas[1], areas[2]].map((a, i) => ({ ...a, name: ["Test Crag", "B", "A"][i] })), routes).map((s) => s.path.join(">"))) === JSON.stringify(["", "B", "A"])],
 ];
 inj.forEach(([label, f]) => ok("injection refused: " + label, !f()));
 
-const FLOOR = 31;
+const FLOOR = 41;
 if (ran < FLOOR) { console.log(`\nFAIL  only ${ran} assertion(s) ran against a floor of ${FLOOR}`); fail++; }
 fs.rmSync(path.dirname(out), { recursive: true, force: true });
 console.log(fail ? `\ncheck:crag-guide: ${fail} FAILURE(S)` : `\ncheck:crag-guide: ok — the printed guide shows stored facts in wall order, in your units, escaped, and says what it could not read (${ran} assertions).`);
