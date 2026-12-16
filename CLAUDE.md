@@ -278,6 +278,7 @@ npm run check:suggestion-discs # suggestions cover EVERY discipline you climb (i
 npm run check:log  # BOTH climb_logs hydrations keep every column worth showing (in build)
 npm run check:log-import # IMPORT CLIMBS reads a Mountain Project / theCrag / 8a CSV as meant: quoted cells, the date order, tick words our log form uses, and two climbs of one name are a CHOICE, never a guess (in build)
 npm run check:area-warnings # a climber's AREA WARNING (0662) is live at once, never names who raised it, ends within 180 days, 5 a day; a failed read says it could not check; the area page and a climb's Overview both draw it (in build)
+npm run check:grade-votes # CLIMBERS' GRADE (0661): one vote a climber, in the LADDER's order, the middle vote only from 5, a vote off the ladder never counted; the log form, App, the own-logs read and the newest route_stats keep grade_vote (in build)
 npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320px
 npm run check:route-tags # real list prose still reaches a list key, and each key renders (in build)
 npm run check:list-summit-audit # a peak list ticks only from a route that reaches the SUMMIT; every list peak was audited (in build)
