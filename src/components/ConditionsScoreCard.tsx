@@ -53,6 +53,10 @@ export interface ConditionsScoreCardProps {
   mtn?: { lat?: number | string | null; lng?: number | string | null } | null;
   /** Opens the editor on the wall direction; none hides the "Add the wall direction" link. */
   onAddAspect?: (() => void) | null;
+  /** ASPECT & SUN, drawn right after the shade map: the facing and the shade it casts are one question (owner, 2026-12-16). */
+  aspectEl?: ReactNode;
+  /** The route's one SEASON section, drawn right after Climate by month: the stated window beside the weather history (owner, 2026-12-16). */
+  seasonEl?: ReactNode;
 }
 
 /** One hour of a scored day, as the strip and the "Why" list read it. `precip` is null when unmeasured; every comparison here treats that as none. */
@@ -91,7 +95,7 @@ const agoH=function(h: number){return h<48?h+" h ago":Math.round(h/24)+" days ag
 const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px"};
 const aqiTone=function(a: number | null | undefined){return a==null?C.textMuted:a<=50?C.green:a<=100?C.amber:a<=150?C.orange:C.red;};
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsScoreCardProps){
+export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seasonEl}: ConditionsScoreCardProps){
   const cat=catOf(route);const disc=cat==="aid"?"trad":cat;const on=CRAG_SCORE_DISCIPLINES.includes(cat)||aidCard(route,cat)==="crag";/* crag aid gets the star score too (owner, 2026-12-02; aidCard), read on the TRAD temperature scope: aid is climbed on trad gear, and with no "aid" scope the settings under the card opened on All climbing with the mountain scopes shown (review of #4379) */
   const lat=mtn&&typeof mtn.lat==="number"?mtn.lat:(mtn&&mtn.lat!=null?+mtn.lat:null),lng=mtn&&typeof mtn.lng==="number"?mtn.lng:(mtn&&mtn.lng!=null?+mtn.lng:null);
   const hasPt=lat!=null&&lng!=null&&isFinite(lat)&&isFinite(lng);
@@ -147,13 +151,15 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
     return scoreForecast(wx.data,{lat:lat,lng:lng,aspect:aspectText,family:rk?rk.family:null,rock:rk?rk.rock:null,discipline:disc},scorePrefs(cp),undefined,aq&&aq.data?aq.data:null);
   },[wx,aq,cp,route.id,rk&&rk.family,aspectText]); // eslint-disable-line react-hooks/exhaustive-deps -- keyed on rock family and route id; lat/lng/disc/rk follow the route and rk is rebuilt each render
   if(!on)return null;
+  /* With no score drawn (no location, a failed or loading forecast, no days), ASPECT & SUN and SEASON still close the card, so they are never lost. */
+  const tail=<>{aspectEl}{seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}</>;
   const box={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px",marginBottom:ROUTE_GAP};
   const head=<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}><CardHead style={{marginBottom:0}}>CONDITIONS SCORE</CardHead>{hasPt?<button onClick={function(){setShowPrefs(!showPrefs);}} aria-expanded={showPrefs} aria-label="Your ideal conditions" style={{minHeight:44,background:"none",border:"1px solid "+(showPrefs?C.blue:C.border),color:showPrefs?C.blue:C.textSub,borderRadius:8,padding:"4px 8px",fontSize:11.5,fontWeight:700,cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><ActionIcon name="settings" size={12} color="currentColor"/>Your conditions</button>:null}</div>;
-  if(!hasPt)return <div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>;
-  if(wx&&wx.error)return <div style={box}>{head}<div style={{fontSize:12.5,color:C.amber,lineHeight:1.55,marginBottom:8}}>Couldn’t load the forecast, so there is no score. This is not a rating of the conditions.</div><button onClick={function(){setTries(tries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>;
-  if(!score)return <div style={box} aria-busy="true">{head}<LoadingRows C={C} label="Loading the forecast…"/></div>;
+  if(!hasPt)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>{tail}</>;
+  if(wx&&wx.error)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.amber,lineHeight:1.55,marginBottom:8}}>Couldn’t load the forecast, so there is no score. This is not a rating of the conditions.</div><button onClick={function(){setTries(tries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>{tail}</>;
+  if(!score)return <><div style={box} aria-busy="true">{head}<LoadingRows C={C} label="Loading the forecast…"/></div>{tail}</>;
   const days=score.days;const day=days[Math.min(dayI,days.length-1)];
-  if(!day)return <div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub}}>The forecast came back with no days ahead to score.</div></div>;
+  if(!day)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub}}>The forecast came back with no days ahead to score.</div></div>{tail}</>;
   const col=function(s: number | null | undefined){return s==null?C.border:s>=4?C.green:s>=2.5?C.amber:C.red;};
   const fmt=function(s: number | null | undefined){return s==null?"–":s.toFixed(1);};
   const starRow=function(s: number | null | undefined){const out=[];for(let i=1;i<=5;i++)out.push(<span key={i} style={{color:s!=null&&s>=i-0.25?col(s):C.borderHi}}>★</span>);return out;};
@@ -304,11 +310,12 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
     {sec("Sun on the wall",<div style={condBox}>
       {day.sun?condRow("Sunrise",clockAt(score,day.sun.rise)):null}
       {day.sun&&day.sun.set!=null?condRow("Sunset",clockAt(score,day.sun.set)):null}
-      {/* No "Wall faces" row: ASPECT & SUN, right under this card, states the facing once (owner note 2026-11-25, "same with sun aspect? can we combine"). */}
+      {/* No "Wall faces" row: ASPECT & SUN, right under the shade map, states the facing once (owner note 2026-11-25, "same with sun aspect? can we combine"). */}
       {score.bearing!=null&&day.wallSun?condRow("Sun on the wall",day.wallSun.on!=null?"Hits the wall at "+clockAt(score,day.wallSun.on)+" · leaves at "+clockAt(score,day.wallSun.off):"No direct sun on this wall today",day.wallSun.on!=null?C.yellow:C.textSub):null}
       {score.bearing==null?condRow("Sun on the wall",(score.aspectVaries?"The wall faces several ways, so when the sun reaches it isn’t worked out, and sun isn’t scored":"No wall direction on file for this climb, so when the sun reaches it isn’t worked out")+". The shade map below shows where the terrain casts shadow.",C.textMuted):null}
     </div>)}
     {sec("Shade map",<div style={condBox}>{shadeAt!=null?<ShadeMap lat={lat} lng={lng} rise={day.sun.rise} set={day.sun.set} at0={shadeAt} dayKey={day.date} clock={function(u){return clockAt(score,u);}} C={C}/>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>The forecast has no sunrise and sunset for this day, so the shade can’t be drawn.</div>}</div>)}
+    {/* ASPECT & SUN right under the shade map (owner, 2026-12-16: "Aspect and sun needs to be near shade map"): which way the wall faces, beside the shade the terrain casts on it. */}{aspectEl?<div style={{marginTop:ROUTE_GAP}}>{aspectEl}</div>:null}
     {sec("Air quality",<div style={condBox}>
       {!aq?<LoadingRows C={C} label="Loading air quality…"/>:aq.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading.</div><button onClick={function(){setAqTries(aqTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<div>
         {condRow("Now",aqNow!=null?"AQI "+Math.round(aqNow)+" · "+(aqCat as {label: string}).label:"Not measured",aqNow!=null?aqiTone(aqNow):C.textMuted)}
@@ -317,8 +324,9 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
         <div style={condNote}>{"Above AQI "+score.aqLimits[0]+" the score is held to 2 ★, above "+score.aqLimits[1]+" to 1 ★ — smoke makes hard breathing the day’s real hazard."+(cp.aq?" (Your air-quality setting.)":"")}</div>
       </div>}
     </div>)}
-    {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section below (owner note 2026-11-25). */}{sec("Climate by month",<div style={condBox}>
+    {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section right under it (owner note 2026-11-25; beside it since owner, 2026-12-16: "Climate by month needs to be near season"). */}{sec("Climate by month",<div style={condBox}>
       {!clim?<LoadingRows C={C} label="Loading the climate history…"/>:clim.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load the climate history for this crag. This says nothing about its season.</div><button onClick={function(){setClimTries(climTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<SeasonChart clim={clim.data as ScoreClimate} band={score.band}/>}
     </div>)}
+    {seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}
   </div>;
 }
