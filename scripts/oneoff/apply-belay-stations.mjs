@@ -22,9 +22,14 @@ import { htmlToText, words, sourceIndex, copiedRuns, proseStrings } from "../lib
 // The copy check fetches each listed source with a PLAIN request (no browser user agent): a page
 // that refuses an automated read cannot be checked, so the route is refused rather than the block
 // worked around. (lib/source-overlap.mjs's checkEntry sends a browser agent; this does not.)
+// Round 3 (2026-12-16): a batch may instead name LOCAL saved texts (`review.source_text_paths`, the
+// owner's licensed route descriptions, kept outside this public repo). Each must be readable, or the
+// route is refused exactly as an unreadable URL is.
 async function checkEntry(spec) {
   const urls = Array.isArray(spec?.review?.sources) ? spec.review.sources.filter(u => /^https?:\/\//.test(u)) : [];
+  const locals = Array.isArray(spec?.review?.source_text_paths) ? spec.review.source_text_paths : [];
   const texts = [], unread = [];
+  for (const f of locals) { let t = null; try { t = fs.readFileSync(String(f).replace(/^~(?=\/)/, process.env.HOME), "utf8"); } catch { /* unreadable */ } if (t && words(t).length > 20) texts.push(t); else unread.push(f); }
   for (const u of urls) {
     let t = null;
     try { const res = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(20000) }); if (res.ok) { const x = htmlToText(await res.text()); if (words(x).length > 150) t = x; } } catch { /* unreadable */ }
@@ -32,7 +37,7 @@ async function checkEntry(spec) {
   }
   const grams = sourceIndex(texts), hits = [];
   for (const s of proseStrings({ belay: spec.belay })) { const runs = copiedRuns(s.text, grams); if (runs.length) hits.push({ path: s.path, runs }); }
-  return { listed: urls.length, read: texts.length, unread, hits };
+  return { listed: urls.length + locals.length, read: texts.length, unread, hits };
 }
 import { shoutedStrings } from "../lib/shouted-prose.mjs";
 
