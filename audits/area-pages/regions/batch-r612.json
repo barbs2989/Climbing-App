@@ -1,0 +1,36 @@
+{
+ "ca_erratica": {
+  "_expect": {
+   "name": "Erratica",
+   "region": "California"
+  },
+  "blurb": "Erratica is a bouldering area near Silver Lake, off Carson Pass Highway 88 in the Lake Tahoe region, at about 7,250 feet. It is divided into two zones, Erratica Central and Erratica West. Every climb here is a boulder problem, spread from V3 through V7 with a handful of harder ones up to V11. Erratica Central holds the most climbs and includes the Geeks, the Painter Boulder and the Shade Grove Boulder. Erratica West is a large area that is hard to find your way around.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119013948/erratica",
+    "https://www.mountainproject.com/area/119013980/erratica-central",
+    "https://www.mountainproject.com/area/119013964/erratica-west"
+   ]
+  }
+ },
+ "ca_mad_max_area": {
+  "_expect": {
+   "name": "Mad Max Area",
+   "region": "California"
+  },
+  "blurb": "Mad Max Area is one of the bouldering sections at Hartley Springs, in the June Lake area of the Eastern Sierra. Hartley Springs sits at about 8,200 feet, and because of that height its season runs from spring to late fall. The boulders there are volcanic tuff, scattered through Jeffrey pine forest, and most have flat pumice landings. Every climb at Mad Max Area is a boulder problem, from the easiest grades up to V9, with most in the lower and middle grades. The Mad Max Boulder holds the most climbs, mostly on a steep south face shaded by trees. A few warm-up boulders nearby are shorter and easier.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108207051/mad-max-area",
+    "https://www.mountainproject.com/area/108207230/mad-max-boulder",
+    "https://www.mountainproject.com/area/108162038/hartley-springs"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_hillside_area": "Only pages about the parent Santee Boulders (no Hillside description) and a neighbouring Beehive Boulders page were found; no page describes the Hillside Area itself.",
+  "ca_house_of_the_setting_sun_aka_the_ammo_dump": "One real page found; the only other fetched page (Cougar Country, a sub-area) holds just one line and nothing usable, so there is no second substantive page.",
+  "ca_lakeview_boulders": "Fetched pages cover the parent Mount Tamalpais and list Lakeview as a sub-area with no description; no second page about Lakeview itself.",
+  "ca_jbmf_boulders": "Name is an all-caps initialism the apply step refuses."
+ }
+}
