@@ -428,7 +428,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 | `src/components/CrewListView.tsx` | `CrewListView`, the crew tab's crews view: active and past crews, the All crews and Past crews pages, `archiveCrew`, `clearPastCrew` |
 | `src/components/StartCrewFriendPage.tsx` | `StartCrewFriendPage`, the Start a crew with a friend page |
 | `src/components/ListPage.tsx` | `ListPage`, the page a long list opens as (Back, search, sort, filter chips), and `ListPageEmpty` |
-| `src/components/CrewFriendsView.tsx` | `CrewFriendsView`, the Friends `crewView` |
+| `src/components/CrewFriendsView.tsx` | `CrewFriendsView`, the Friends `crewView`. Its *People you've climbed with* and *People you may know* card rows scroll sideways on desktop too (`data-cm-scroll-x`, 2026-12-16), as on a phone; without it the website's chip-row rule wrapped them into a grid |
 | `src/components/CrewRequestsView.tsx` | `CrewRequestsView`, the Requests `crewView` |
 | `src/components/DirectChatScreen.tsx` | `DirectChatScreen`, a direct chat |
 | `src/components/CrewChatScreen.tsx` | `CrewChatScreen`, a crew chat |
