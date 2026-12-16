@@ -1,0 +1,22 @@
+{
+ "az_oak_creek_spire_area": {
+  "_expect": {
+   "name": "Oak Creek Spire Area",
+   "region": "Arizona"
+  },
+  "blurb": "The Oak Creek Spire Area lies in the Village of Oak Creek, just south of Sedona in northern Arizona. All of its climbing is traditional, with many multi-pitch lines of three to six pitches on spires, towers and walls, and the grades run from 5.9 to 5.12, with most climbs at 5.11 and 5.12. Oak Creek Spire itself is a twin-summited sandstone tower. Other formations here include Beef Wall, Tempeh Wall and Destination Tower, and the area holds only about two dozen climbs in all.",
+  "review": {
+   "sources": [
+    "https://summitpost.org/oak-creek-spire/271894",
+    "https://www.mountainproject.com/area/107439449/village-of-oak-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_ricochet": "only one page about Ricochet itself; the second candidate described a different crag (Peaks Crag)",
+  "az_secret_gully": "usable pages are the parent Windy Ridge and one single boulder (Swamp Boulder); no second page about Secret Gully as a whole",
+  "az_the_observatory": "only one page about The Observatory; the Forest Service page does not mention it",
+  "ar_alexander_mountain": "wrapper region that holds only one other input region (Alexandria); no usable pages",
+  "ar_alexandria": "no fetched page about Alexandria beyond catalog listings; search found nothing to read"
+ }
+}
