@@ -26,6 +26,10 @@ const HOW = {
   days: "Different days with a logged climb in the last 12 months.",
   peaksYr: "Different summits in the last 12 months: a Summit tick, or a climb you topped out on.", peaksLife: "Different summits: a Summit tick, or a climb you topped out on.",
   classics_b: "Different classic climbs sent.",
+  /* 0663: the month boards start again on the 1st, and count every logged climb, as Days and Vert do. */
+  sendsMo: "Different climbs sent since the 1st of this month.",
+  vertMo: "For each climb finished since the 1st of this month: a peak’s gain from the trailhead, else the climb’s length.",
+  daysMo: "Different days with a logged climb since the 1st of this month.",
 };
 
 // One line per scoring item for this board: {key, r | day, val}. Since 0599 every row is one the viewer may read;
@@ -37,11 +41,13 @@ function itemsFor(board, rows) {
   if (board === "points") return bestPer(sent, (r) => +r.send_pts).filter((r) => +r.send_pts > 0).map((r) => one(r, +r.send_pts)).sort((a, b) => b.val - a.val);
   if (board === "onsight") return rows.filter((r) => +r.onsight_pts > 0).map((r) => one(r, +r.onsight_pts)).sort((a, b) => b.val - a.val);
   if (board === "sendsYr") return bestPer(sent.filter((r) => r.recent), (r) => r.date_climbed || "").map((r) => one(r, 1));
+  if (board === "sendsMo") return bestPer(sent.filter((r) => r.this_mo), (r) => r.date_climbed || "").map((r) => one(r, 1));
+  if (board === "vertMo") return sent.filter((r) => r.this_mo && +r.climb_ft > 0).map((r) => one(r, +r.climb_ft));
   if (board === "classics_b") return bestPer(sent.filter((r) => r.classic), (r) => r.date_climbed || "").map((r) => one(r, 1));
   if (board === "vert") return sent.filter((r) => r.recent && +r.climb_ft > 0).map((r) => one(r, +r.climb_ft));
   if (board === "peaksYr" || board === "peaksLife") { const m = new Map(); rows.filter((r) => r.peak_key && (board === "peaksLife" || r.recent)).forEach((r) => { if (!m.has(r.peak_key)) m.set(r.peak_key, r); }); return [...m.values()].map((r) => one(r, 1)); }
-  if (board === "days") {
-    const m = new Map(); rows.filter((r) => r.recent).forEach((r) => { const o = m.get(r.day_key) || { key: r.day_key, rs: [] }; o.rs.push(r); m.set(r.day_key, o); });
+  if (board === "days" || board === "daysMo") {
+    const m = new Map(); rows.filter((r) => board === "daysMo" ? r.this_mo : r.recent).forEach((r) => { const o = m.get(r.day_key) || { key: r.day_key, rs: [] }; o.rs.push(r); m.set(r.day_key, o); });
     return [...m.values()].map((o) => ({ key: o.key, day: o, val: 1 }));
   }
   return [];
@@ -80,14 +86,15 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
   const items = itemsFor(board, rows);
   /* Send points: the logs sent that scored nothing here (no partner confirmation and no GPS track), named so a climber sees why. */
   const unscored = board === "points" ? (() => { const m = new Map(); rows.filter((r) => r.sent && !(+r.send_pts > 0)).forEach((r) => { if (!m.has(r.route_key) && !items.some((x) => x.r && x.r.route_key === r.route_key)) m.set(r.route_key, r); }); return [...m.values()]; })() : [];
-  const countBoard = board !== "points" && board !== "onsight" && board !== "vert";
-  const valText = (v) => v == null ? "" : board === "points" || board === "onsight" ? (Math.round(v * 10) / 10).toLocaleString() + " pts" : board === "vert" ? uElev(v) : "";
+  const vertBoard = board === "vert" || board === "vertMo";
+  const countBoard = board !== "points" && board !== "onsight" && !vertBoard;
+  const valText = (v) => v == null ? "" : board === "points" || board === "onsight" ? (Math.round(v * 10) / 10).toLocaleString() + " pts" : vertBoard ? uElev(v) : "";
   /* What private climbs add = the board's number minus what the visible lines add, both from the server's one snapshot.
      A points remainder under a twentieth of a point is the board's own rounding, not a private climb. */
   const privAdd = S && S.priv ? Number(S.total) - Number(S.vis) : 0;
   const showPriv = countBoard ? privAdd >= 1 : privAdd >= 0.05;
   const totalNum = S ? Number(S.total) : null;
-  const totalText = totalNum == null ? total : board === "vert" ? uElev(totalNum) : countBoard ? String(totalNum) : totalNum.toLocaleString();
+  const totalText = totalNum == null ? total : vertBoard ? uElev(totalNum) : countBoard ? String(totalNum) : totalNum.toLocaleString();
   const totalFmt = totalNum == null ? fmt : totalText + (suffix ? " " + suffix : "");
 
   const title = "How " + (isMe ? "you got " : name + " got ") + totalText + " " + label.toLowerCase();
@@ -117,7 +124,7 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
           : !items.length && !unscored.length && !showPriv ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
           : <div>
             {items.map(line)}
-            {showPriv ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privAdd + " more " + (board === "days" ? (privAdd === 1 ? "day" : "days") : (privAdd === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privAdd)}</div>}</div> : null}
+            {showPriv ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privAdd + " more " + (board === "days" || board === "daysMo" ? (privAdd === 1 ? "day" : "days") : (privAdd === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privAdd)}</div>}</div> : null}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{totalFmt}</span></div>
             {unscored.length ? <div style={{ marginTop: 16 }}><div style={{ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.4, textTransform: "uppercase" }}>Not counted here</div><div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 3 }}>No partner confirmed these logs and no GPS track backs them, so they score nothing on Send points. They still count on the other boards.</div>{unscored.map((r) => line({ key: "u" + r.log_id, r, val: null, hidden: false }))}</div> : null}
           </div>}
