@@ -42755,3 +42755,57 @@ unbacked anchor failed roughly 10 ft into a rappel" almost word for word, indepe
 could not be checked this run either. WebSearch only.
 
 Next batch continues id-ascending from `wa_sharkfin_tower_southeast_ridge`.
+
+## Batch 626 — 2026-12-16 (pass 9)
+
+Nine routes id-ascending from `wa_sherman_peak_baker_route` through `wa_sherpa_peak_west_ridge`
+(Sherman Peak/Mt. Baker crater rim x2, Sherpa Balanced Rock's own NE Couloir + its Standard Route,
+Mount Stuart's Sherpa Glacier, and Sherpa Peak's East/North/Northeast Face/West Ridge).
+
+**Confirmed errors fixed: 0.**
+
+Two items confirmed clean: `wa_sherpa_glacier.fa` ("Bill & Gene Prater, Don & Nelson Torrey, 1956")
+matches SummitPost's own account (June 1956, same four names) with no conflicting attribution
+found anywhere. And both Sherman Peak routes correctly describe their high point as Sherman
+Peak/the crater rim (~10,130–10,165 ft across sources) rather than Mount Baker's true summit,
+Grant Peak (10,781 ft) — confirmed against Mountaineers/USFS route descriptions.
+
+**Flagged for human review (5):**
+- Sherpa Peak's summit elevation, stored consistently as `high_point_ft` 8630 across all four of
+  its own routes (East Ridge, North Ridge, West Ridge, and the Balanced Rock NE Couloir, which is
+  filed under the `wa_sherpa_peak` area despite its route id), has no clean 2-source agreement
+  outside the app: Wikipedia/Peakbagger-style sources say 8,630 ft, SummitPost/PeakVisor say
+  8,605 ft, listsofjohn.com gives 8,635 ft from LiDAR but 8,605 ft off the map. Our figure sits at
+  one end of a genuine 8,605–8,635 ft source spread, and is at least internally self-consistent
+  across every route on the peak — not touching it.
+- `wa_sherpa_balanced_rock_standard.high_point_ft` (8605, on the separate `wa_sherpa_balanced_rock`
+  area/pinnacle, ~100 yards from and a bit lower than Sherpa Peak's true summit per the sources
+  found) lines up with the SummitPost/PeakVisor cluster above — plausible, not contradicted.
+- `wa_sherman_peak_baker_route`/`wa_sherman_peak_baker_squak_glacier.high_point_ft` (10133) sits
+  close to one source (PeakVisor, 10,128 ft) but about 30 ft below a cluster of others (USFS,
+  Mountaineers, SummitPost all ~10,160–10,165 ft). A real source spread, not a clean-cut error.
+- `wa_sherpa_peak_west_ridge.fa` ("Fred Dunham, Ray Lilleby, and James Wickwire, August 13, 1961")
+  — OpenBeta lists the same party and date but spells the third name "James Wick," not "Wickwire,"
+  and a Wenatchee Outdoors trip-report recollection gives 1962 instead. Route-database sourcing
+  only, with one conflicting secondary date — not confirmable either way.
+- `wa_sherpa_peak_north_ridge.fa` ("Rick La Belle and Pat Derr, 1971") matches Mountain Project and
+  OpenBeta, but both are route databases, not primary/historical sources — no AAJ or club-journal
+  corroboration found.
+- `wa_sherpa_balanced_rock_standard.fa` ("Dave Mahre, Gene Prater, Bill Prater — 1955") is the
+  strongest flag this batch: no source for a 1955 Balanced Rock ascent by this party turned up at
+  all. The only dated climb found pairing Mahre with a Prater is their 1959 first ascent of Little
+  Tahoma's north face (AAC) — a different peak, a different year. This may simply be an unindexed
+  fact, or it may be a mixed-up date/peak carried over from import; no source gives the actual
+  correct FA to fix it to, so flagging rather than guessing.
+
+**Completeness gap, not an error:** `wa_sherpa_peak_northeast_face` has no data beyond its id,
+area, name, and discipline — grade, description, FA, hazards, everything else is empty.
+
+**Clean (2):** `wa_sherpa_glacier`, and the Sherman Peak high-point framing on both its routes.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebSearch only; WebFetch to summitpost.org/mountaineers.org
+was blocked by this run's network policy, so all of the above comes from WebSearch's own page
+retrieval rather than direct fetches.
+
+Next batch continues id-ascending from `wa_sherpa_peak_west_ridge`.
