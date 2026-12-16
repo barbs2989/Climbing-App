@@ -171,7 +171,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
   return createPortal(<div onKeyDown={(e) => { if (e.key === "Escape") { if (draft) leaveDraft(); else onClose(); } }} tabIndex={-1} role="dialog" aria-label="My listed areas" aria-modal="true" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1200, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
     <div style={{ minHeight: "100%" }}>
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(env(safe-area-inset-top) + 12px) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
-        {draft ? <button onClick={leaveDraft} style={POP_BACK}>← Back</button> : <button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button>}
+        {draft ? <button title="Back" aria-label="Back" onClick={leaveDraft} style={POP_BACK}>{"←"}</button> : <button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button>}
         <div style={{ fontSize: 17, fontWeight: 800, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</div>
       </div>
       <div style={{ padding: "16px 16px calc(env(safe-area-inset-bottom) + 40px)" }}>
