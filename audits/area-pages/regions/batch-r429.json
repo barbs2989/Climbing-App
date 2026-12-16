@@ -1,0 +1,70 @@
+{
+ "ut_far_side": {
+  "_expect": {
+   "name": "Far Side",
+   "region": "Utah"
+  },
+  "blurb": "Far Side is a bouldering area in Little Cottonwood Canyon, in the Central Wasatch of Utah's Wasatch Range. It holds boulder problems only, spanning V0 to V10. A good number sit in the V2 to V5 range, with a second bump at V7 and V8. Farside holds the most problems, followed by Paul's and Jason's Boulder. This is an isolated corner of the canyon, set apart from its busier boulder fields.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107237296/far-side",
+    "https://www.mountainproject.com/area/120716154/farside"
+   ]
+  }
+ },
+ "ut_north_ogden": {
+  "_expect": {
+   "name": "North Ogden",
+   "region": "Utah"
+  },
+  "blurb": "North Ogden is part of the Northern Wasatch, near Ogden in Utah's Wasatch Range. Boulder problems, trad routes and sport routes each make up a sizeable share, with a couple of top-rope lines and a single ice climb. The boulder problems run from V0 to V6, and the roped routes mostly sit between 5.10 and 5.12, with a handful of easier ones. At Nature Center Wall the rock is Ogden quartzite, the cliffs face mainly west and south, and most routes are a single pitch. Jump Off Canyon is full of long routes. Madison Wall and North Ogden Bouldering round out the area.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106983822/nature-center-wall",
+    "https://www.mountainproject.com/area/106524454/jump-off-canyon"
+   ]
+  }
+ },
+ "wv_cotton_top": {
+  "_expect": {
+   "name": "Cotton Top",
+   "region": "West Virginia"
+  },
+  "blurb": "Cotton Top lies in the New River Gorge of West Virginia, on Cotton Hill, one of the most downstream crags in the gorge, some miles past Bubba City and Hawk's Nest Dam. It pairs a cliff of mostly sport routes, with a couple of trad lines, with boulders at the foot of the cliff. Cotton Top Routes holds the most climbs, while Taper Point Boulder and The Cave are the main boulder areas. After heavy rain, expect runoff, and parts of the cliff can stay wet for a couple of days.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117079406/cotton-top",
+    "https://www.mountainproject.com/area/111074340/cotton-top"
+   ]
+  }
+ },
+ "wy_teton_canyon": {
+  "_expect": {
+   "name": "Teton Canyon",
+   "region": "Wyoming"
+  },
+  "blurb": "Teton Canyon cuts into the Teton Range from the Wyoming-Idaho side, at about 7,000 feet. Climbers reach it from Driggs, Idaho, though the climbing itself is in Wyoming. It holds sport and trad routes, a few boulders and winter ice. Rock routes run from 5.8 to 5.13, with the largest group at 5.11, and ice runs from WI3 to WI5. Granite dominates at the road's end and along the North Fork, with dolomite and limestone to the west, and the ice forms on limestone cliffs on the south side. Rock routes mostly face south and can be hot in summer. Grand Wall holds sport routes and a few cracks, and stays shady until about 12:30. South Fork is the main ice venue.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105999752/teton-canyon",
+    "https://www.mountainproject.com/area/106025249/grand-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "al_hurricane_creek_park_tuscaloosa": "Wrapper region that holds only one other input region (Hurricane Creek Bouldering Problems, written in this batch)."
+ },
+ "al_hurricane_creek_bouldering_problems": {
+  "_expect": {
+   "name": "Hurricane Creek Bouldering Problems",
+   "region": "Alabama"
+  },
+  "blurb": "Hurricane Creek Bouldering Problems is a bouldering area in Hurricane Creek Park near Tuscaloosa, Alabama. The climbing is on boulders and small cliff faces roughly 10 to 25 feet tall, with cracks and underclings among the features. Problems run from V0 to V6, and most fall between V0 and V3. At the main bouldering area the rock is sandstone and conglomerate, and the problems suit beginners. Peace Cave and Roof Rock Area each hold a dozen problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116072812/the-rocks-that-are-higher-than-i-bouldering-area",
+    "https://mountainproject.com/area/115965038/hurricane-creek-park-tuscaloosa"
+   ]
+  }
+ }
+}

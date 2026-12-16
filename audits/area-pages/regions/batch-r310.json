@@ -1,0 +1,46 @@
+{
+ "tx_lake_palo_duro": {
+  "_expect": {
+   "name": "Lake Palo Duro",
+   "region": "Texas"
+  },
+  "blurb": "Lake Palo Duro lies in the northern Texas Panhandle, east of Spearman, where the landscape is otherwise flat. Palo Duro Creek and its tributary Horse Creek have cut small canyons here, and they hold scattered boulders, caves and low bluffs. This is a bouldering spot, and most of the faces stand 15 feet or less. Problems run from V0 to about V5, with an even spread through the lower and middle grades. The rock varies a lot, from very hard to crumbly and sandy, and some holds are sharp; where it is good it is featured with crimps, pockets, knobs and edges. Late fall through early spring is the best time to climb, since summers are very hot. Bike Trail Area holds the most climbs, followed by Fourth Canyon and Hillside Boulders.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/118726977/lake-palo-duro",
+    "https://mountainproject.com/area/123586783/texas-panhandle"
+   ]
+  }
+ },
+ "ut_mount_olympus": {
+  "_expect": {
+   "name": "Mount Olympus",
+   "region": "Utah"
+  },
+  "blurb": "Mount Olympus, in the Central Wasatch, towers over Salt Lake City's eastern edge. The climbing is varied: trad and bouldering are about evenly matched, with a few sport lines, a handful of top ropes and ice routes, and a couple of mountaineering objectives. Boulder problems sit mostly around V0, while the roped climbs run mainly from 5.7 to 5.10, with some easier ones below that. The mountain's appeal lies in long, moderate routes that can take most or all of a day, with sparse protection and an alpine feel; some approaches may call for an ice axe. Pete's Rock Area holds the most climbs, and North Summit, South Summit and the Sport Utility Wall add more. Tolcat Canyon has the ice climbing.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739304/mount-olympus",
+    "https://climb-utah.com/WM/olympus.htm"
+   ]
+  }
+ },
+ "ut_storm_mountain_picnic_area": {
+  "_expect": {
+   "name": "Storm Mountain Picnic Area",
+   "region": "Utah"
+  },
+  "blurb": "Storm Mountain Picnic Area sits a few miles up Big Cottonwood Canyon in the Central Wasatch, and many walls and aretes are packed close together here. Trad climbing leads, with sport not far behind, plus a little ice, top rope and bouldering. Roped grades run from 5.4 to 5.13, with most climbs between 5.6 and 5.12. Storm Mountain Island holds the most climbs, from easy routes to very steep overhangs, with some short multipitch lines. Bumble Bee Wall, Reservoir Ridge and Psychobabble Wall follow, and Static Wall has pumpy sport routes. The cliffs of the canyon are smooth, hard quartzite with angular holds that suit crimping and edging, and rock routes in the canyon are generally in good shape from April to late October.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/105798348",
+    "https://Summitpost.org/big-cottonwood-canyon/154148"
+   ]
+  }
+ },
+ "_skipped": {
+  "ok_jug_city_holy_city": "Only one page about the place itself; the other fetched pages are about the parent refuge or the Central Peak summit and do not support text for this region",
+  "pa_caves_trail": "Only one page about Caves Trail itself; the other fetched page is about Haycock Mountain as a whole (parent)",
+  "pa_laurelville_retreat_center_lrc": "Searches and the Pennsylvania state page found no climbing page for this place at all, so no two fetched pages exist"
+ }
+}

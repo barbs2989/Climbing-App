@@ -1,0 +1,26 @@
+{
+ "mt_hellgate_gulch": {
+  "_expect": { "name": "Hellgate Gulch", "region": "Montana" },
+  "blurb": "Hellgate Gulch is a sport climbing canyon in the Big Belt Mountains of Montana, roughly forty-five minutes by road from Helena. The walls are pocketed limestone, and this gulch is the sunnier of two neighbouring canyons, with larger, more exposed walls. Winter Wall stays sunny even in the cold months. Nearly everything is bolted, grading from 5.9 to 5.13, with most routes between 5.10 and 5.12 and a handful of 5.13s. Trad lines are few. Winter Wall holds the most climbs, followed by Jurassic Rock, Dante's Wall and Winter Wall Northeast Face.",
+  "review": { "sources": ["https://www.mountainproject.com/area/107984928/hellgate-gulch", "https://www.mountainproject.com/area/108098649/winter-wall"] }
+ },
+ "mt_hold_up_roadside": {
+  "_expect": { "name": "Hold Up - Roadside", "region": "Montana" },
+  "blurb": "Hold Up - Roadside is the roadside part of Hold Up Bluffs at Stone Hill, a climbing area near Eureka in northwest Montana, on Highway 37 beside Koocanusa Reservoir. Hold Up Bluffs is the most popular crag at Stone Hill, and many routes need only a short walk. The rock at Stone Hill is solid, which sets it apart in northwest Montana, and summer is its main season. Here the climbing is a mix of sport and trad, mostly from 5.8 to 5.12, with the largest group at 5.10. Bat Buttresses and The Route 37 Roadcuts hold the most climbs.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105942120/stone-hill", "https://www.mountainproject.com/area/106080002/hold-up-bluffs-north?print=1"] }
+ },
+ "mt_wolverine_bowl": {
+  "_expect": { "name": "Wolverine Bowl", "region": "Montana" },
+  "blurb": "Wolverine Bowl is a sub-alpine limestone area in the Bridger Range near Bozeman, Montana, just south of Ross Pass, reached by a hike of about an hour. The rock is weathered Madison limestone, and the climbing is sport, mostly 5.10 to 5.12 with a few 5.9s and 5.13s. Routes tend to be technical, from gently overhanging to just off vertical, and many are long. The whole crag falls into shade for a couple of hours in the middle of the day, from roughly 11:45 to 2:00, and summer is the pleasant time to visit. Lower Replica, where modern development started, holds the most climbs, followed by The Bud Wall and Summer Triangle (aka Upper Replica).",
+  "review": { "sources": ["https://www.mountainproject.com/area/109341880/wolverine-bowl?print=1", "https://www.mountainproject.com/area/113068624/lower-replica"] }
+ },
+ "nm_cockscomb_crag": {
+  "_expect": { "name": "Cockscomb Crag", "region": "New Mexico" },
+  "blurb": "Cockscomb Crag is a basalt crag in the Santa Fe Area of New Mexico, roughly a mile below Diablo Canyon along the main arroyo. Almost all of it is sport climbing with a few trad lines, and it has a good run of moderates from 5.10 to 5.11, plus some 5.8 and 5.9 and a couple of 5.12s. At Chicken Little Area the rock is generally solid, with crimping and side-pulling. The crag gets shade on summer afternoons, though sun reaches it until noon, so midsummer can still be warm. Spring from March to May and fall from September to November are its seasons, and little sun reaches the rock from December to February, so it is not a winter crag. Chicken Little Area, The Cockpit and Poultrygeist Area hold the most climbs.",
+  "review": { "sources": ["https://www.mountainproject.com/v/112805705", "https://www.mountainproject.com/area/105824909/chicken-little-area"] }
+ },
+ "_skipped": {
+  "mn_silver_creek_tunnel_area_north_shore": "only one usable page (the sub-area page, which says nothing on rock and is mostly access restrictions); the area page returned 404 and the other results are tourism/news pages about the tunnel",
+  "nv_big_sandy": "only the parent Henderson Crags page was fetched; no page about Big Sandy itself loaded (rockclimbing.com timed out)"
+ }
+}

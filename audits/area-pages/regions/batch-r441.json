@@ -1,0 +1,16 @@
+{
+ "oh_lake_vesuvius": { "_expect": { "name": "Lake Vesuvius", "region": "Ohio" },
+  "blurb": "Lake Vesuvius is a climbing and bouldering area in southeast Ohio, built around a recreation lake. Most of the climbing runs along the shore, close to the water, where trees block the wind and most routes are shaded. Climbs are short, at most 35 to 40 feet, and most can be set up as top-ropes. Bouldering is the largest share, with sport, trad and top-rope routes alongside it. Boulder problems mostly run V0 to V4, and roped routes mostly fall between 5.5 and 5.10, with a few at 5.11. The Dam Area holds the most climbs, followed by The Rock and Baseball Field, with Ambush Gap Boulders a smaller boulder zone.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108007898/lake-vesuvius", "https://www.ohioclimberscoalition.org/lake-vesuvius"] } },
+ "sd_danks_the": { "_expect": { "name": "Danks, The", "region": "South Dakota" },
+  "blurb": "The Danks is a sport-climbing area in Spearfish Canyon, South Dakota, at around 5,900 feet. The rock is limestone with a lot of features, and the routes are long and pumpy. Nearly every climb is bolted sport, with one boulder problem. Grades run from 5.9 to 5.13, with most routes between 5.10 and 5.12. The walls get sun in the morning and fall into shade in the afternoon. Blowin' Kisses Wall holds the most climbs, followed by The Booze Wall, Lower Danks and Upper Danks, with Hangover Wall, Party Wall and Half-Baked Wall holding fewer.",
+  "review": { "sources": ["https://mountainproject.com/area/107559658/the-danks", "https://www.mountainproject.com/area/117135843/the-booze-wall"] } },
+ "sd_wrinkled_rock_campground": { "_expect": { "name": "Wrinkled Rock Campground", "region": "South Dakota" },
+  "blurb": "Wrinkled Rock is a mixed climbing area near Mount Rushmore in the Black Hills of South Dakota, on granite formations. Bouldering is the largest share, with trad, sport and top-rope climbing as well. Boulder problems run from V1 to V9, with most between V1 and V6, and roped routes mostly fall between 5.7 and 5.11. Scuttlebutt Boulders holds the most climbs, followed by The Trash Can Boulders. For roped climbing, The Love Knob is mostly trad, Sherpa Wall is sport, and Borglum Rock is a smaller trad crag.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108270553/wrinkled-rock-campground", "https://www.fs.usda.gov/r02/blackhills/recreation/wrinkled-rock-climbing-area"] } },
+ "_skipped": {
+  "oh_wayne_national_forest_ironton_unit": "Wrapper region: it holds only Lake Vesuvius (plus an empty Symmes Creek), which is written separately.",
+  "pa_lrc_bouldering_red_trail": "Searches found no page describing climbing or bouldering at this place; only retreat-center and general Pennsylvania pages.",
+  "qc_lac_gervais_mont_la_tuque": "Only one fetchable page about a sub-area (Cote droit); the approach page has no climbing facts and theCrag refused the fetch, so no second page."
+ }
+}

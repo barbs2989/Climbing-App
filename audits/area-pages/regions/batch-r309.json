@@ -1,0 +1,16 @@
+{
+ "nh_longstack_precipice": { "_expect": { "name": "Longstack Precipice", "region": "New Hampshire" },
+  "blurb": "Longstack Precipice, also known as Blueberry Ledges, is a cliff in the New Durham area of New Hampshire's Lakes Region, with routes that look out over Knights Pond and Lake Winnipesaukee. Routes run from 35 to 170 feet, making it among the taller climbing in the southern part of the state, and some are two pitches. It is almost entirely trad, with grades from 5.5 to 5.11 and most between 5.8 and 5.10. The cliff is described as one of the faster drying in New Hampshire. Indigenous Wall holds the most climbs, followed by Wonderland Wall and The Big Wall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/107651935/longstack-precipice", "https://mountainproject.com/area/107651982/wonderland-wall", "https://www.mountainproject.com/area/107145595/new-durham-area-longstack-devils-den-rines-hill-etc"] } },
+ "nm_pecos_river_canyon": { "_expect": { "name": "Pecos River Canyon", "region": "New Mexico" },
+  "blurb": "Pecos River Canyon lies northeast of Santa Fe, with crags among the pines above the Pecos River. The rock is pink granite, and the climbing is mostly single-pitch: face climbing on thin slabs and steep, juggy walls, with some blocky cracks and trad dihedrals. Sport leads, with a good amount of trad and a handful of boulder problems, and the grades concentrate between 5.9 and 5.12, with 5.10 and 5.11 most common. The Rim of the World and Cathedral Rock hold the most climbs, followed by The Grandstand and The Bleachers. At the Rim of the World, which faces southwest, the shade lasts until about 2 pm in summer.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105901945/pecos-river-canyon", "https://mountainproject.com/area/106230428/the-rim-of-the-world"] } },
+ "nm_u_mound": { "_expect": { "name": "U-Mound", "region": "New Mexico" },
+  "blurb": "U-Mound is a bouldering area in the Sandia foothills on the east edge of Albuquerque, a short hike along a trail from the end of Copper Avenue. The boulders are granite, which can be quite rough on the skin. Every problem here is a boulder problem, spread over clusters of boulders. Most fall between V0 and V4, with a smaller run of harder problems up to V10. The Lower Mound, to the west, and the main Upper Mound cluster hold the most climbs, and the corridor on the Upper Mound adds more. It is described as a cool-season spot, mainly from late fall to early spring.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105789950/u-mound", "https://summitpost.org/u-mound/404041"] } },
+ "_skipped": {
+  "ky_cfrp_cave_fork_recreational_preserve": "Wrapper region that holds only Wilson Hollow (the other input region), and the only page found says the preserve is not yet open for climbing",
+  "ky_wilson_hollow": "No fetched page describes Wilson Hollow or The Venue; the only page found is the preserve's land page, which says nothing about the climbing and says the land is not yet open to climb",
+  "nc_eagle_rock": "Only one substantive page (the Eagle Rock area page, whose coordinates also differ from the input); the second page found has no climbing description"
+ }
+}
