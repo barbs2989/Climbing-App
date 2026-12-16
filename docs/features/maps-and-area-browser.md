@@ -34,8 +34,10 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   so. Not on a peak (each climb has its own route sheet) or a region. **Topos** (2026-12-16): each wall's visible topo
   photos print under its heading with their visible lines drawn over them (a percent SVG, as `TopoDrawer` stores them;
   variants dashed), each line numbered with its climb's row in that wall's table (`topoPlacements`). A photo goes to the
-  section holding most of its drawn climbs, only `https:` photos print, at most 60, and a failed topo read prints the
-  guide without them and says so (`topoFailed`).
+  section holding most of its drawn climbs (the other wall's lines are left off it), each climb's NEWEST line only (as the
+  app's own topo draws it), only `https:` photos print, at most 60 photos that carry a line (a cut is said, `topoCut`),
+  and a failed topo read prints the guide without them and says so (`topoFailed`). The print dialog waits for the
+  page's images, up to 8 seconds (`printSheet`), so a slow photo is not printed blank.
 - **Area page sections** (0304, `lib/AreaPageSections.jsx`): on a crag, peak or wall — **ABOUT** (`areas.blurb`, or an invitation to write one; past 600 characters it opens at about nine lines with *Read more* / *Show less*, like the route page's comment clamp),
   **AREA FACTS** (drawn directly under the description, in both page orders, owner 2026-11-18; rock, which way it faces, elevation, walk-in minutes, parking name, and a 12-month **Season** strip from `areas.season_months`;
   **every fact is listed whether or not it is stored** (owner note 2026-11-25: "It should show all even if there's no data for it so that we can allow users to add that information via the edit"):
