@@ -3,7 +3,7 @@ import { tx } from "../../lib/tapWords.js";
 import { C, catOf, ROUTE_GAP, DLOCALE, uTemp, uPrecip, uWind, RSL as SL, uTempN, uWindN, uImp } from "../../ClimbMatchCore.jsx";
 import { CRAG_SCORE_DISCIPLINES, scoreForecast, starsLabel, FACTOR_LABEL, aqiCategory, WEIGHTS, clockAt } from "../../lib/conditionsScore";
 import { aidCard } from "../../lib/alpineConditions.js";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useCondPrefs, scorePrefs, CondPrefsControls } from "../../lib/CondPrefs.jsx";
 import { fetchCragForecastMeasured, fetchCragAir, fetchCragClimate, fetchAlpineSpread } from "../../lib/forecast";
 import { routeRock } from "../../lib/rockType";
@@ -136,6 +136,10 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
     return function(){live=false;};
   },[ck,hasPt,on,lat,lng,spTries]);
   useEffect(function(){setDayI(0);setHrI(null);},[route.id]);
+  // DAY BY DAY is one sideways row (owner, 2026-12-16: "on desktop, all days should be on one line that you can scroll ... same for phone").
+  // Keep the picked day's card in view when it is stepped from Hour by hour; scrollLeft only, so the page never jumps.
+  const dayRowRef=useRef<HTMLDivElement|null>(null);
+  useEffect(function(){const row=dayRowRef.current;const card=row&&(row.children[dayI] as HTMLElement|undefined);if(!row||!card)return;const l=card.offsetLeft-row.offsetLeft,r=l+card.offsetWidth;if(l<row.scrollLeft)row.scrollLeft=Math.max(0,l-14);else if(r>row.scrollLeft+row.clientWidth)row.scrollLeft=r-row.clientWidth+14;},[dayI]);
   const rk=routeRock(route);
   const aspectText=route.aspect||route.face||(route._dbArea&&route._dbArea.aspect)||null;
   const score=useMemo(function(){
@@ -262,7 +266,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
       {h.missing.length?<div style={{fontSize:11.5,color:C.textMuted,marginTop:9,...noteBox(null,C.surface),lineHeight:1.5}}>{"Not measured, so left out of the score: "+h.missing.map(notMeasured).join("; ")+"."}{h.missing.indexOf("sun")>=0&&onAddAspect?<button onClick={onAddAspect} style={{display:"block",marginTop:4,padding:"3px 0",border:"none",background:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",textAlign:"left"}}>{"Know which way it faces? Add the wall direction →"}</button>:null}</div>:null}
     </div>:null}
     </div>)}
-    {sec("Day by day",<div data-day-table="1" style={Object.assign({},condBox,{padding:0,overflow:"hidden"})}>
+    {sec("Day by day",<div ref={dayRowRef} data-day-table="1" style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:8,scrollSnapType:"x proximity"}}>
       {days.map(function(d,i){const on=i===Math.min(dayI,days.length-1);const trace=d.rain!=null&&d.rain>0&&uImp()&&d.rain<0.005;
         const tLine=d.hi!=null?uTemp(d.hi)+" / "+uTemp(d.lo)+(d.feelsHi!=null?", feels "+uTemp(d.feelsHi)+" / "+uTemp(d.feelsLo):""):"Temperature not measured";
         const rWhen=d.rain>0&&d.rainFrom!=null?clockHr(d.rainFrom)+"–"+clockHr(d.rainTo):"";
@@ -271,7 +275,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
         /* The day name and its stars sit on their OWN line above the boxes: beside them, at 390 px, three boxes
            shared what was left of a 50 px column and broke "52° / 38°" mid-number. A missing value is "—" here
            (the row's spoken label still says "not measured"); "Not measured" did not fit a third of a phone. */
-        return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+(d.stars==null?"no score":fmt(d.stars)+" stars")+". "+tLine+". "+rLine+". "+wLine+"."} style={{display:"block",width:"100%",textAlign:"left",padding:"12px 16px",margin:0,border:"none",borderTop:i?"1px solid "+C.border:"none",borderRadius:0,background:on?C.greenBg:"transparent",boxShadow:on?"inset 0 0 0 1px "+C.green:"none",color:C.text,cursor:"pointer",font:"inherit"}}>
+        return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+(d.stars==null?"no score":fmt(d.stars)+" stars")+". "+tLine+". "+rLine+". "+wLine+"."} style={{display:"block",flexShrink:0,width:256,boxSizing:"border-box",textAlign:"left",padding:"12px 12px",margin:0,border:"1px solid "+(on?C.green:C.border),borderRadius:12,background:on?C.greenBg:C.card,boxShadow:on?"inset 0 0 0 1px "+C.green:"none",color:C.text,cursor:"pointer",font:"inherit",scrollSnapAlign:"start"}}>
           <span style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:6}}><span style={{fontSize:12.5,fontWeight:800}}>{dayName(d,i)}</span><span style={{fontSize:11.5,color:C.textMuted}}>{dayDate(d)}</span><span style={{fontSize:12,fontWeight:800,color:col(d.stars)}}>{fmt(d.stars)+" ★"}</span></span>
           <span style={{minWidth:0,display:"block"}}>
             <span style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4}}>
