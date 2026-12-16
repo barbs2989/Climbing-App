@@ -1,0 +1,91 @@
+[
+ {
+  "id": "wa_sentinel_peak_standard",
+  "merged": [
+   {"pitch": "Snow basin against the west face", "grade": "Steep snow", "notes": "From the Le Conte-Sentinel Col (~7,300 ft), easy scrambling leads onto snow filling the basin against Sentinel's west face; climb increasingly steep snow (can exceed 35-40 degrees, crampons/axe useful) to its top. A steep snow ramp near 7,400 ft leads on from here.", "from": {"pd": [1], "cr": [1]}},
+   {"pitch": "Ledge leftward (north) across the face", "grade": "", "notes": "Follow an obvious ledge leftward (north) across the face past a short cliff band.", "from": {"pd": [], "cr": [2]}},
+   {"pitch": "Gravelly terrain to a short rock step", "grade": "Upper class 3 / low class 5", "notes": "Turn straight up steep, gravelly/scree terrain to a short step of upper-class-3/low-class-5 climbing (a short low-5th-class rock step into a gully), the only technical section on this route.", "from": {"pd": [1], "cr": [3]}},
+   {"pitch": "Broad west ridge to the summit", "grade": "", "notes": "Finish with roughly 600 ft up the broad west ridge to the summit, ridge scrambling all the way.", "from": {"pd": [1], "cr": [4]}}
+  ],
+  "research": [],
+  "unsure": "The breakdown has one row for the whole climb, so its snow ramp, rock step and ridge scramble were spread over the four coarse sections in travel order."
+ },
+ {
+  "id": "wa_seven_fingered_jack_southwest_slopes",
+  "merged": [
+   {"pitch": "Section 1 - Leroy Basin to the flat bench", "grade": "Class 2", "notes": "From Leroy Basin (~6,000 ft; about 6,100 ft at camp) ascend the prominent gully NE toward the Maude-7FJ col on somewhat loose talus; terrain eases at a large bench (~6,800 ft). Two parallel lines lead out of the basin, a rock gully straight up to the lower southwest slope or a gentler ridge to its right, and they merge in a flat spot around 6,700-6,800 ft where the wide, rocky southwest slope proper begins. Some parties climb to the base of cliffs near 7,200 ft then cut right to the 7,800 ft bench, described as the easiest line. A lingering snow gully in the entry couloir in early season may require an ice axe.", "lengthM": null, "from": {"pd": [1], "cr": [1]}},
+   {"pitch": "Section 2 - Southwest slope and couloir to the ridge", "grade": "Class 2-3 (or steep snow)", "notes": "From the bench, either climb the obvious snow couloir directly (ice axe required) or take an easier scree ramp on its left to the SW ridge - both reach the same ridge. An extended ascent of loose talus and scree - boulder-hop and pick the cleanest line, favoring rock over scree where possible - trending slightly left up the slope toward the summit rocks, with a few short steeper steps that can be passed on either side without real difficulty. Loose talus/scree underfoot the entire upper mountain, exposed ridge/slope travel above treeline with no shelter from weather, and route-finding that gets harder in poor visibility since there is no single defined trail above Leroy Basin.", "lengthM": null, "from": {"pd": [2], "cr": [2]}},
+   {"pitch": "Ravine below the summit spires to the true summit", "grade": "Class 2-3", "notes": "Ascend ridge talus toward the leftmost visible rock 'finger' to the true summit. Near the top, cross a shallow ravine below the summit spires and follow a faint climbers' trail up to the left-most (true) summit block at 9,078 ft.", "from": {"pd": [2], "cr": [3]}}
+  ],
+  "research": [],
+  "unsure": "Elevations differ slightly (basin about 6,000 vs 6,100 ft, bench 6,700-6,800 vs ~6,800 ft); treated as rounding and both kept."
+ },
+ {
+  "id": "wa_sharkfin_tower_southeast_ridge",
+  "merged": [
+   {"pitch": 1, "grade": "5.0", "notes": "Skirts the ridge on its climber's-right side across large blocks, then follows a short dihedral to the crest for the belay, onto the north face before reaching the notch at the base of the steep south-facing ridge; solid, featured granite throughout. The granite here is solid, the tower is regarded as some of the best rock in the state, and the pitch protects well with a light alpine rack. The blocks at the start are the loosest thing on the route and sit directly above anyone still in the gully.", "lengthM": 30, "bolts": 0, "anchor": "Gear (block/horn)", "belay": "On the ridge crest, at the top of the dihedral above the notch.", "crux": false, "from": {"pd": [1], "cr": [1]}},
+   {"pitch": 2, "grade": "5.0", "notes": "Continues up the exposed crest on solid rock with good gear, staying a few feet left of the crest; passes an old fixed rappel anchor about 30 ft below where the ridge steepens into a layback. It is graded 5.0, but several parties feel it climbs nearer 5.4, harder and more awkward than the route's nominal grade, largely because of how exposed it is rather than how hard the moves are, making it the pitch most people remember. A weakness slightly left of the crest offers the same difficulty with less air under your feet if the position is unwelcome.", "lengthM": 35, "bolts": 0, "anchor": "Gear (near an old fixed rap anchor)", "crux": true, "from": {"pd": [2], "cr": [2]}},
+   {"pitch": 3, "grade": "5.0", "notes": "Combines the route's final rope-lengths: moderate class-4/low-5th climbing at or just right of the crest through the summit blocks, finishing with a few reachy, exposed moves to the small, airy summit (8,120 ft) with views into the Ptarmigan Traverse country. Scramble at or just right of the crest to the summit on continued solid rock. Exposure increases toward the top while the climbing eases. Descent reverses the route with some downclimbing plus several rappels; fixed tat and rings exist at various stances but are of unknown age and blocky terrain means anchor choice matters - a 2005 accident on this peak involved a rappel anchor failure after a party had already committed to the wrong gully on approach, so build or back up your own anchors rather than trusting what is there.", "lengthM": 30, "bolts": 0, "anchor": "Walk-off (no belay)", "crux": false, "from": {"pd": [3], "cr": [3]}}
+  ],
+  "research": [],
+  "unsure": "The listed summit height (8,120 ft) differs from the route's high point figure of 8,160 ft; not settled here."
+ },
+ {
+  "id": "wa_sheep_gap_mountain_scramble",
+  "merged": [
+   {"pitch": "Weden Pass traverse and northeast ridge", "grade": "Class 2-3", "notes": "Weden Pass to the notch below the north side of the main summit via cross-country talus/heather traverse. From Weden Pass (5,120 ft), traverse southwest toward the notch lying north of the main summit of Sheep Gap, dropping to around 4,900 ft on the traverse, then climb the northeast ridge toward the middle/main summit. Class 2-3 talus and heather. The talus traverses between Weden Pass and the summit are exposed and sometimes wet; a helmet is recommended.", "from": {"pd": [1], "cr": [1]}},
+   {"pitch": "Final summit block and step", "grade": "Class 3-4, with a Class 4 step (~50-60 ft)", "notes": "The final summit block turns into sustained class 3-4 rock and brush with one short step requiring a rope belay. Loose rock and brush on the class 3/4 sections are the named hazard here. The step is the one section most parties rope up for; protect with slings over horns/trees, then rappel the same pitch on descent using the same anchor tree.", "from": {"pd": [2], "cr": [2]}}
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_sherman_peak_baker_route",
+  "merged": [
+   {"pitch": "Trailhead to Railroad Grade", "grade": "Class 1 (trail)", "notes": "Park Butte Trailhead through Schriebers Meadow to the creek crossing (~3,600 ft), then up onto Railroad Grade Ridge.", "from": {"pd": [1], "cr": []}},
+   {"pitch": "Railroad Grade to glacier", "grade": "Class 1-2", "notes": "Ridge walk above treeline to roughly 6,700-7,200 ft, where the route leaves rock/moraine and gains the Easton Glacier.", "from": {"pd": [2], "cr": []}},
+   {"pitch": "Easton Glacier to crater rim", "grade": "Glacier travel, roped", "notes": "Moderately sloped glacier travel avoiding crevasses, ascending to the crater rim below Baker's summit plateau. Rope up for glacier travel around 6,800-7,200 ft (conditions-dependent) and ascend the Easton Glacier heading north toward the Sherman Crater rim; the standard line stays east (climber's right) of the glacier's major crevasse bands. Route-finding through the crevasse field shifts season to season, and wanding the route is standard practice given frequent whiteout/cloud cap conditions on Baker's south side.", "from": {"pd": [3], "cr": [1]}},
+   {"pitch": "Crater rim traverse to Sherman saddle", "grade": "Class 2, exposed", "notes": "Rising traverse around the south rim of Sherman Crater past active fumaroles to a saddle on Sherman Peak's ridge. Above roughly 9,600-9,800 ft the route skirts the rim of Sherman Crater, where active fumaroles vent sulfurous steam (occasionally noticeable by smell and visible venting). Stay on the established boot path here and keep gear away from the acidic, degraded rock near the vents.", "from": {"pd": [4], "cr": [2]}},
+   {"pitch": "Saddle to Sherman Peak summit", "grade": "Class 2-3", "notes": "Final ~400 ft of steep snow (firm step-kicking when in condition) or loose scree/rock if snow-free, to the small summit.", "from": {"pd": [5], "cr": []}}
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_sinister_peak_southwest_route",
+  "merged": [
+   {"pitch": "Dome-Sinister col (7,640')", "grade": "", "notes": "Reached by traversing right (east) across the Chikamin Glacier from about 7,200'. A bergschrund at the col can be hard to cross late season and has sometimes required a short rappel to get down onto or across it, and the same feature is met again on the way out.", "from": {"pd": [], "cr": [1]}},
+   {"pitch": "1-3: Southwest Gully approach", "grade": "Class 3", "notes": "From the col contour an easy snowfield, then climb a loose, unpleasant gully on Sinister's south side to gain the upper west ridge. Loose, poorly consolidated granodiorite rock. Among the loosest, most unpleasant gullies around. Prone to rockfall; loose rock in this gully is the main climbing-specific hazard. Width and steepness variable by season. Fast party movement essential. Some parties skip it and go straight up the exposed Class 3+ ridge starting at the col instead.", "from": {"pd": [1], "cr": [2]}},
+   {"pitch": "4-5: Upper west ridge", "grade": "Class 2-3 snow/scramble", "notes": "Moderate snow climbing ending in easy scramble to roomy summit. Class 2-3 scrambling along the ridge to the 8,444' summit. May ice up overnight; better in afternoon after sun exposure. Fixed anchor present at lower ridge crux spot.", "from": {"pd": [2], "cr": [3]}}
+  ],
+  "research": [],
+  "unsure": null
+ },
+ {
+  "id": "wa_sloan_peak_corkscrew",
+  "merged": [
+   {"pitch": "Trailhead to climber's trail junction (2,790-3,500 ft)", "grade": "Class 1 trail", "notes": "Maintained forest trail; leaves the tread near 3,500 ft, marked with pink flagging.", "from": {"pd": [1], "cr": []}},
+   {"pitch": "Trail junction to Bedal/Sloan saddle (3,500-5,300 ft)", "grade": "Class 2, talus/heather", "notes": "Route exits forest into talus and turns southeast toward the saddle between Bedal Peak and Sloan Peak.", "from": {"pd": [2], "cr": []}},
+   {"pitch": "Saddle to glacier access (5,300-5,800 ft)", "grade": "Class 2-3, rock ridge", "notes": "Cross a rock ridge for first views of/access to the Sloan Glacier.", "from": {"pd": [3], "cr": []}},
+   {"pitch": "Sloan Glacier traverse (5,800-7,300 ft)", "grade": "Glacier travel, roped", "notes": "Basic glacier travel beneath the East Face; crevasse rescue capability required. Cache snow gear near 7,300 ft.", "from": {"pd": [4], "cr": []}},
+   {"pitch": "Glacier exit onto the east rock", "grade": "", "notes": "Head southwest across the glacier toward the obvious corner, the spot at which the summit massif's left skyline joins the east ridge, staying high and right on the glacier and then angling left to within about 100 ft of the east rock face. The face above sheds rock, so move left if debris is coming down and do not linger under it. Leaving the snow for rock near 7,100 ft is where the route gets awkward late in the season: the moat opens and crevasses lower on the slope may force a detour to a lower crossing. Glacier gear can be left at this transition.", "from": {"pd": [], "cr": [1]}},
+   {"pitch": "Heather shelf across the south face", "grade": "Class 2-3", "notes": "Boot path corkscrews around the South ridge and up the Upper West Face; exposed heather ledges with roughly 500 ft of drop exposure. The corkscrew itself is a rock-and-heather shelf carrying a well-worn goat and climber path running high along the whole south face, turning the corner and continuing part of the way across the west face. The tread is good and the scrambling easy, but above roughly 7,200 ft the ledge is edged by a drop of around 500 ft, so this is the section where a slip is not survivable despite the modest grade. Wet or frosted heather and lingering snow patches on the shelf are the thing to watch.", "from": {"pd": [5], "cr": [2]}},
+   {"pitch": "Summit gully to the ridge crest", "grade": "Class 3", "notes": "A prominent gully at the far end of the traverse is climbed straight up to its top at the ridge crest. Mostly second and third class with a few sections where hands are needed; loose material in the gully means keeping the party close together or spread out sideways.", "from": {"pd": [5], "cr": [3]}},
+   {"pitch": "Class 4 step and summit scramble (to 7,835 ft)", "grade": "Class 4", "notes": "Once on the crest, shift east (left) and stay just beneath the ridge, climb a short steep step of about class 4, then scramble a further 200-300 ft of exposed third class on granite to the summit. Descent reverses the whole line, and the corkscrew is easy to lose from above: note where the shelf leaves the ridge on the way up, because dropping off the wrong side of the south face leads into cliffs.", "from": {"pd": [5], "cr": [4]}}
+  ],
+  "research": [],
+  "unsure": "The breakdown's single corkscrew row (Class 3, occasional Class 4) was split across the four finer climbing sections; its 500 ft drop exposure is stated on the shelf row."
+ },
+ {
+  "id": "wa_snowfield_peak_neve_glacier",
+  "merged": [
+   {"pitch": "Approach", "grade": "", "notes": "Pyramid Lake Trail (~2 mi) then a steep climbers' trail up the East Ridge of Pyramid Peak to a camp around 5,900 ft at the Colonial Glacier moraine.", "from": {"pd": [1], "cr": []}},
+   {"pitch": "Colonial Glacier to the Colonial-Neve col", "grade": "Easy glacier travel, ~30° snow", "notes": "Rope up and cross the Colonial Glacier past the east flank of Paul Bunyan's Stump, climbing ~30-degree snow to the Colonial-Neve col (~6,800-6,840 ft). From the moraine camp at the base of the Colonial Glacier (~5,900-6,100 ft), rope up for glacier travel - crevasses present - and climb the Colonial Glacier south to the broad col (~6,800-6,900 ft), where a stream/waterfall makes a second good camp and water source.", "from": {"pd": [2], "cr": [1]}},
+   {"pitch": "Neve Glacier crossing", "grade": "Glacier travel, short ice steps to ~I2", "notes": "Descend about 200 ft (~150-250 ft) from the col onto the Neve Glacier and cross it roped through its central, less-crevassed section - a moderate, usually well-tracked but crevassed glacier crossing requiring a rope - to the ridge near The Horseman on Snowfield's west side (~7,700 ft), at the rocks just below Snowfield's summit pyramid on its northwest side.", "from": {"pd": [3], "cr": [2]}},
+   {"pitch": "Long gully to the notch below the summit", "grade": "Class 3", "notes": "From the rocks on the northwest side, a long class 3 gully leads to a notch below the true summit. This is part of the final ~400-600 ft of class 3-4 rock scrambling, occasionally verglas/rime-covered early season, to the summit; it can be taken as difficult as class 5 on alternate lines.", "from": {"pd": [4], "cr": [3]}},
+   {"pitch": "Notch traverse to the summit", "grade": "Class 3-4 (up to 5.0 on variants)", "notes": "The final short traverse/scramble across the notch to the south side and up to the summit (8,351 ft) is exposed class 3, with one move occasionally rated low class 4.", "from": {"pd": [4], "cr": [4]}}
+  ],
+  "research": [],
+  "unsure": "Col height is given as ~6,800-6,840 ft in one list and ~6,800-6,900 ft in the other; both are kept as stated."
+ }
+]

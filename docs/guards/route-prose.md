@@ -490,6 +490,7 @@ the correction knows the screen is wrong, and they have no way to report it.
     `CORPUS_COLUMNS` and requires it to surface, so the scan is shown to see the general defect
     rather than only this one.
   - Read-only; **not a build gate** (it reads the DB), same reasoning as `check:counts`.
+- **2026-12-16: `climbing_route` is RETIRED as a store.** The owner asked for CLIMBING ROUTE and ROUTE BREAKDOWN to be one section, so every stored section was folded into `pitch_detail` (rows marked `kind:"section"`; per-route merges in `audits/route-breakdown-merge/`) and the column emptied. The entries below describe the sweep as it ran; what holds now: `enrich:apply` still accepts a batch's `climbing_route` sections but STORES them as `pitch_detail` rows (through `sectionsAsEntries`, `lib/breakdownRows.js`), refuses them on a route that already has a breakdown (the batch must send the whole ordered `pitch_detail`), `enrich:next-batch` skips a route with any breakdown, and `audit:approach-scope` compares the approach against the breakdown. `check:token-boxes` samples on `approach_variants` instead.
 - **The `climbing_route` sweep** is a pipeline, not a single script, and the three parts are
   separate on purpose. `audit:approach-scope` REPORTS (for a human to read);
   `enrich:next-batch` emits a WORKLIST (for a batch to consume); `enrich:apply` WRITES. Keeping

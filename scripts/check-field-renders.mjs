@@ -89,7 +89,8 @@ const FIELDS = [
   // adds it — and these three were the ones most worth watching: `bivy`'s panel has already been
   // left defined and mounted NOWHERE once, by a merge that kept main's copy of the dense line the
   // mount lived on. The guard that exists to catch exactly that could not see the column.
-  ["approach_variants", "approachVariants"], ["climbing_route", "climbingRoute"], ["bivy", "bivy"],
+  ["approach_variants", "approachVariants"], ["bivy", "bivy"], // climbing_route left this list 2026-12-16: its sections were folded into pitch_detail (above) and the column is empty
+ 
   ["gear", "gear"], ["detailed_rack", "detailedRack"], ["what_to_bring", "whatToBring"],
   ["gear_confidence", "gearConfidence"],
   ["pro_tips", "proTips"], ["pro_needs", "proNeeds"], ["beta", "beta"],

@@ -33,7 +33,7 @@ const FILES = {
   overview: "src/components/RouteOverviewTab.tsx",
   approach: "src/components/ApproachVariants.tsx",
   descent: "src/components/RoutePlanTab.tsx",
-  sections: "src/components/ClimbingRouteTable.tsx",
+  sections: "src/components/RouteBreakdown.tsx",
   location: "src/components/TechStats.tsx",
 };
 
@@ -67,7 +67,7 @@ function check(src) {
     ["approach", /renderProse\(v\.notes,/, /splitParagraphs\(v\.notes/],
     ["approach", /renderProse\(prose,/, /splitParagraphs\(prose/],
     ["descent", /renderProse\(x\[1\],/, /splitParagraphs\(x\[1\]/],
-    ["sections", /renderProse\(s\.notes,/, /\{s\.notes\}/],
+    ["sections", /renderProse\(r\._note,/, /<div>\{r\._note\}<\/div>/],
     ["location", /renderProse\(_loc,/, /facts\.unshift\(\["Location",_loc\]\)/],
   ];
   for (const [f, want, gone] of READERS) {
@@ -106,7 +106,7 @@ const INJECT = [
   ["a link button comes back", "sf", "<RichEditor noLink ariaLabel={\"Section ", "<RichEditor ariaLabel={\"Section "],
   ["Add a climb's descent back to a textarea", "add", "<RichEditor noLink ariaLabel=\"Descent\" value={descent}", "<textarea aria-label=\"Descent\" value={descent}"],
   ["the description reader goes back to splitParagraphs", "overview", "renderProse(route.overview||route.desc,", "splitParagraphs(route.overview||route.desc,"],
-  ["a section's notes print raw", "sections", "renderProse(s.notes,{fontSize:12,color:C.textSub,lineHeight:1.55})", "<div>{s.notes}</div>"],
+  ["a section's notes print raw", "sections", "renderProse(r._note,{fontSize:12,color:C.textSub,lineHeight:1.5})", "<div>{r._note}</div>"],
   ["proseHasMarkup stops seeing a line break", "core", "function proseHasMarkup(s){return /\\n|", "function proseHasMarkup(s){return /"],
 ];
 let missed = 0;

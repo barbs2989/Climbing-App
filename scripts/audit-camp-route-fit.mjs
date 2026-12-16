@@ -61,7 +61,7 @@ const bivyIds = (await selectAll("routes", "id", "bivy=not.is.null", { pageSize:
 const rows = [];
 for (let i = 0; i < bivyIds.length; i += 100) {
   const chunk = bivyIds.slice(i, i + 100).map((x) => `"${x}"`).join(",");
-  rows.push(...await q(`routes?select=id,name,area_id,high_point_ft,bivy,overview,approach,beta,climbing_route,approach_logistics&id=in.(${chunk})`));
+  rows.push(...await q(`routes?select=id,name,area_id,high_point_ft,bivy,overview,approach,beta,climbing_route,pitch_detail,approach_logistics&id=in.(${chunk})`));
 }
 if (rows.length !== bivyIds.length) { console.log(`FAIL: read ${rows.length} of ${bivyIds.length} bivy routes`); process.exit(1); }
 if (!rows.length) { console.log("FAIL: read no routes carrying bivy"); process.exit(1); }
@@ -128,7 +128,7 @@ for (const r of rows) {
       else if (Array.isArray(v)) v.forEach(walk);
       else if (v && typeof v === "object") Object.values(v).forEach(walk);
     };
-    walk(r.overview); walk(r.approach); walk(r.beta); walk(r.climbing_route); walk(r.approach_logistics);
+    walk(r.overview); walk(r.approach); walk(r.beta); walk(r.climbing_route); walk(r.pitch_detail); walk(r.approach_logistics);
     const prose = leaves.join("  ").toLowerCase();
     const key = norm(hit.name).replace(/\s+(peaks?|mountain)$/, "");
     const mentioned = prose.includes(norm(hit.name)) || (key.length > 3 && prose.includes(key));

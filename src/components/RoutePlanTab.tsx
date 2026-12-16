@@ -12,8 +12,6 @@ import type { TrailheadCardProps } from "./TrailheadCard.tsx";
 import type { SummitLegsCardProps } from "./SummitLegsCard.tsx";
 import type { CragWalkInProps } from "./CragWalkIn.tsx";
 import type { ApproachVariantsProps } from "./ApproachVariants.tsx";
-import type { ClimbingRouteTableProps } from "./ClimbingRouteTable.tsx";
-import type { BreakdownHandoffProps } from "./BreakdownHandoff.tsx";
 import type { DescentLegStripProps } from "./DescentLegStrip.tsx";
 import type { RappelTableProps } from "./RappelTable.tsx";
 import type { TripProfileCardProps } from "./TripProfileCard.tsx";
@@ -30,9 +28,7 @@ import CardHead from "./CardHead.tsx";
 import CragWalkIn from "./CragWalkIn.tsx";
 import ApproachVariants from "./ApproachVariants.tsx";
 import EmptySection from "./EmptySection.tsx";
-import ClimbingRouteTable from "./ClimbingRouteTable.tsx";
-import BreakdownHandoff from "./BreakdownHandoff.tsx";
-import { isPitched } from "../../lib/breakdownRows.js";
+import { isPitched, breakdownRows } from "../../lib/breakdownRows.js";
 import RouteBreakdown from "./RouteBreakdown.tsx";
 import { gapPitches, _gapDist, gapTrack } from "../../lib/routeGaps.js";
 import DescentLegStrip from "./DescentLegStrip.tsx";
@@ -110,7 +106,7 @@ interface PlanOwnRoute {
   whatToBring?: RouteGearCheckProps["essentials"];
 }
 /** The route; only what the Plan body and the cards it mounts read. */
-export type PlanRoute = PlanOwnRoute & TrailheadCardProps["route"] & SummitLegsCardProps["route"] & CragWalkInArea2 & ApproachVariantsProps["route"] & ClimbingRouteTableProps["route"] & BreakdownHandoffProps["route"] & RouteBreakdownProps["route"] & DescentLegStripProps["route"] & RappelTableProps["route"] & TripProfileCardProps["route"] & CalculatorProps["route"] & CampingPanelProps["route"] & CragLocationCardProps["route"] & BaseCheckinPanelProps["route"] & RouteGearCheckProps["route"] & ItineraryViewProps["route"];
+export type PlanRoute = PlanOwnRoute & TrailheadCardProps["route"] & SummitLegsCardProps["route"] & CragWalkInArea2 & ApproachVariantsProps["route"] & Parameters<typeof breakdownRows>[0] & RouteBreakdownProps["route"] & DescentLegStripProps["route"] & RappelTableProps["route"] & TripProfileCardProps["route"] & CalculatorProps["route"] & CampingPanelProps["route"] & CragLocationCardProps["route"] & BaseCheckinPanelProps["route"] & RouteGearCheckProps["route"] & ItineraryViewProps["route"];
 /** The `_dbArea` and `approach` reads of the crag walk-in. */
 type CragWalkInArea2 = NonNullable<CragWalkInProps["route"]>;
 
@@ -240,20 +236,12 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
     one fact only it carried, and it is a line in RACK now. Mountain Project prints one protection
     box per route, not two. */}
 </>;
-  const climbEl=()=><>{/* OVERVIEW, THEN DETAIL. CLIMBING ROUTE (the climb at a glance, section by section) comes
-    BEFORE ROUTE BREAKDOWN (every pitch and leg), the order a climber reads a route in and the
-    order guidebooks print it: the line as a whole, then pitch by pitch (owner, 2026-10-22). It
-    used to sit AFTER the breakdown, and on a pitched route it was not drawn at all: 121
-    scramble/mountaineering routes showed the detail before the overview, and 46 alpine routes
-    held a written CLIMBING ROUTE nobody saw. It now renders wherever it is written, and its EMPTY state shows on every
-    discipline whose edit sheet offers it (lib/fieldScope.js climbingRoute: the mountain family),
-    pitched or not (owner note 2026-11-25: a section that matches the discipline is drawn even when
-    empty, so it can be added to). When both are on the page they are drawn as one piece: the
-    overview ends in a connector that hands off to the breakdown directly under it. No section
-    is matched to a pitch — nothing in the record says which pitches a section spans, and
-    guessing from words would be a claim the record never made. */}
-{route.discipline!=="bouldering"&&(route.climbingRoute||[]).length?<div id="climbing-route" style={{marginBottom:14,scrollMarginTop:"80px"}}><Capped><ClimbingRouteTable route={route} onEdit={()=>{openFix("climbingRoute");}}/></Capped>{route.pitchDetail&&route.pitchDetail.length?<BreakdownHandoff route={route}/>:null}</div>:(fieldScope("climbingRoute",scopeCtx(route,catOf(route)))&&route.discipline!=="bouldering"?<EmptySection title="CLIMBING ROUTE" what="No climbing route breakdown" why="Nothing describes the climbing section by section — where it steepens, where it gets exposed, where the crux is." cta="Describe the climbing" onFix={()=>{openFix("climbingRoute");}}/>:null)}
-{route.discipline!=="bouldering"&&route.pitchDetail&&route.pitchDetail.length?<Capped><RouteBreakdown route={route} logged={logged} comments={comments} commentsUnavailable={commentsUnavailable} onCommentAdd={commentApi.canPost===false?null:commentApi.onAdd} threadApi={commentApi} focusThread={commentApi.focusThread} dbPhotos={dbPhotos} onAddPitchPhoto={onAddPhotos?function(files,n){return onAddPhotos(files,files.map(function(){return "";}),n);}:null} onEdit={(pIdx)=>{setFixFocusPitch(typeof pIdx==="number"?pIdx:null);openFix("pitchDetail");}}/></Capped>:(gapPitches(route)?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={route.pitches+" pitches are listed, but none of them are described — no per-pitch grades, belays or crux."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:(fieldScope("pitchDetail",scopeCtx(route,catOf(route)))&&route.discipline!=="bouldering"?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={multiPitchByLength(route)?"No pitch count is on file, but at "+uElev(route.routeFt)+" this climb is longer than one rope reaches, so it takes more than one pitch (about "+estPitchesByLength(route)+" at 35 m each). Nothing describes them yet.":isPitched(route)?"Nothing records how many pitches this climbs or what each one asks of you.":"Nothing breaks this climb into its pitches or legs yet: where it gets steep, exposed or roped."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:null))}
+  const climbEl=()=><>{/* ONE SECTION FOR THE CLIMB (owner, 2026-12-16: "Should climbing route and route breakdown sections
+    just be the same? I feel like it should be"). CLIMBING ROUTE (a few coarse sections) used to be
+    drawn above ROUTE BREAKDOWN (every pitch and leg) with a hand-off line between them, and on a
+    scramble both described the same ground. Every stored section was folded into pitch_detail, in
+    the order the ground is climbed, so ROUTE BREAKDOWN is the one list and the one editor. */}
+{route.discipline!=="bouldering"&&route.pitchDetail&&route.pitchDetail.length?<Capped><RouteBreakdown route={route} logged={logged} comments={comments} commentsUnavailable={commentsUnavailable} onCommentAdd={commentApi.canPost===false?null:commentApi.onAdd} threadApi={commentApi} focusThread={commentApi.focusThread} dbPhotos={dbPhotos} onAddPitchPhoto={onAddPhotos?function(files,n){return onAddPhotos(files,files.map(function(){return "";}),n);}:null} onEdit={(pIdx)=>{setFixFocusPitch(typeof pIdx==="number"?pIdx:null);openFix("pitchDetail");}}/></Capped>:(gapPitches(route)?<EmptySection title="ROUTE BREAKDOWN" what="No pitch-by-pitch breakdown" why={route.pitches+" pitches are listed, but none of them are described — no per-pitch grades, belays or crux."} cta="Add the pitches" onFix={()=>{openFix("pitchDetail");}}/>:(fieldScope("pitchDetail",scopeCtx(route,catOf(route)))&&route.discipline!=="bouldering"?<EmptySection title="ROUTE BREAKDOWN" what={isPitched(route)?"No pitch-by-pitch breakdown":"No route breakdown"} why={multiPitchByLength(route)?"No pitch count is on file, but at "+uElev(route.routeFt)+" this climb is longer than one rope reaches, so it takes more than one pitch (about "+estPitchesByLength(route)+" at 35 m each). Nothing describes them yet.":isPitched(route)?"Nothing records how many pitches this climbs or what each one asks of you.":"Nothing breaks this climb into its pitches or legs yet: where it gets steep, exposed or roped."} cta={isPitched(route)?"Add the pitches":"Describe the climbing"} onFix={()=>{openFix("pitchDetail");}}/>:null))}
 {/* No DESCENT on a single-pitch sport, trad or top-rope line, or a boulder (owner, 2026-11-11: "We don't need descent section for sport, trad and bouldering routes on overview"): you lower off, walk off or step down, so the section was a blank or a stub. A MULTI-pitch sport or trad line gets it back (owner, 2026-11-18), and so does any crag line that already stores a descent, so it is shown whole and stays editable. The rule is the edit sheet's own (lib/fieldScope.js), so the section shows exactly where the sheet offers "Descent detail". Rappels below are unchanged. */}{!fieldScope("descentText",scopeCtx(route,catOf(route)))?null:(route.descent||route.descentText)?<div style={{marginBottom:ROUTE_GAP}}><SL action={<EditIconButton onClick={()=>{openFix("descentText");}} title="Edit descent information"/>}>DESCENT</SL><Capped><DescentLegStrip route={route} calc={calcInputs}/></Capped><Capped>{[["Descent",descentBeta(route)]].filter(x=>x[1]).map(x=><div key={x[0]} style={{background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:8,border:`1px solid ${C.border}`}}><div style={{fontSize:12,fontWeight:700,color:C.blue,marginBottom:5}}>{x[0]}</div>{renderProse(x[1],{fontSize:13,color:C.textSub,lineHeight:1.7})}</div>)}</Capped></div>:(route.discipline==="bouldering"?null:<><DescentLegStrip route={route} calc={calcInputs}/><EmptySection title="DESCENT" what="No descent recorded" why="Nothing says how you get off this route." cta="Describe the descent" onFix={()=>{openFix("descentText");}}/></>)}{/* The rappel table and its prose/count summary, immediately after the descent they belong
     to. Both were on Overview; keeping them adjacent is what matters — see the note where
     they used to sit. */}

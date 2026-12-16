@@ -57,7 +57,6 @@ import { BTN, SOLID_LEDGE } from "./lib/buttonStyles.js";
 import SeasonalGuidancePanel from "./src/components/SeasonalGuidancePanel.tsx";
 import RoadReports from "./src/components/RoadReports.tsx";
 import { EMPTY_ARR } from "./lib/emptyArr.js";
-import ClimbingRouteTable from "./src/components/ClimbingRouteTable.tsx";
 import Capped from "./src/components/Capped.tsx";
 import PitchComments from "./src/components/PitchComments.tsx";
 import ApproachPicker from "./src/components/ApproachPicker.tsx";
@@ -103,7 +102,6 @@ export { ApproachVariants };
 export { APPROACH_CROSSING_RE, APPROACH_LOG_CROSSING_RE, approachHasCrossing, primaryApproachIndex, longFormApproachIndex };
 export { samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campSites, campRouteOrder, campOrderNote, campRoleLabel, campFromPrev, campFromTrailhead, campDetail, campReportsOf, campSleptLine, campPrimaryIndex, campNightPlan, campNightRowLabel, campStoredNights };
 export { PitchComments };
-export { ClimbingRouteTable };
 export { overnightPermitOf } from "./lib/overnightPermit.js";
 const GpsSubmissionModal = lazy(() => import("./lib/GpsSubmissionModal"));
 
