@@ -252,6 +252,8 @@ export const MOVED = {
     "src/components/CrewRequestsView.tsx",
     "src/components/CrewFriendsView.tsx",
     "src/components/CrewListView.tsx",
+    "src/components/PastMonthHead.tsx",
+    "src/components/PastDateTile.tsx",
     "src/components/DirectChatScreen.tsx",
     "src/components/CrewChatScreen.tsx",
     "src/components/TodayTab.tsx",
