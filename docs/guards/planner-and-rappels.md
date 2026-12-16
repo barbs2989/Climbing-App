@@ -817,6 +817,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     every number in a line appears in that route's own text, no two-rope wording (the
     `audit:rappel-one-rope` pattern) and no stated drop past one rope's reach, and a line opening *None* must read as none to `rappelsAreNone`
     while any other line must not.
+  - **Trap the checks could not see (2026-12-16 review):** the fixed two-rope sentence (*"A single rope
+    does not reach the stations…"*) passed the checks on routes whose text gives a one-rope option for
+    PART of the descent (*"the first works on a single rope"*, *"or one 80 m"*, the Diamond's *"one
+    double-rope or two single-rope rappels"*). 24 of about 2,000 lines, found by two readers plus a
+    sweep, were taken out before writing; one already written was corrected. A future fill must not
+    use that sentence where the route's own text says *single rope*, *one rope* or *80 m* anywhere.
+    Also check `rappels` is still empty on the LIVE row before writing (`enrich:apply` overwrites):
+    `scripts/oneoff/rappel-gap-live-filter.mjs`.
   - The render half is `descentMentionsRappel()` in `lib/rappelText.js`: the empty box now says the
     descent notes mention rappelling and that the breakdown is what is missing.
 - **`audit:rappel-one-rope`** — the RAPPELS section describes ONE rope only (owner note, 2026-11-26).
