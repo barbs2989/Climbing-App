@@ -24,6 +24,7 @@ import LoadingRows from "../src/components/LoadingRows.tsx";
 import { INPUT } from "./buttonStyles.js";
 import { climbNoun } from "./discLabels.js";
 import GradePicker from "../src/components/GradePicker.tsx";
+import GradeFeelLadder from "../src/components/GradeFeelLadder.tsx";
 import { gradeVoteScale, cleanGradeVote } from "./gradeVotes.js";
 /* The route page's topo drawer, loaded only when a climber taps Add topo photo: RouteDetail.jsx is the largest chunk
    in the app, and the log form must not carry it for a control most logs never use. */
@@ -197,7 +198,7 @@ export default function LogAscent({route,onClose,onSave,connections,crewMates,me
             </div>:null,
             
             scout?null:<div key="rate" style={{marginBottom:8}}><div style={FL}>RATING</div><div style={{display:"flex",gap:4}}>{[1,2,3,4,5].map(n=><button aria-label={"Rate "+n+" star"+(n===1?"":"s")} key={n} onClick={()=>setStars(n)} aria-pressed={n<=stars} style={{background:"transparent",border:"none",cursor:"pointer",fontSize:27,color:n<=stars?C.amber:C.textMuted,padding:"2px 5px",lineHeight:1}}>★</button>)}</div></div>,
-            (scout||!_shownGrade)?null:<div key="gradefeel" style={{marginBottom:12}}><div style={FL}>{"HOW DID "+_shownGrade.toUpperCase()+" FEEL?"}</div><div role="group" aria-label={"How the grade "+_shownGrade+" felt"} style={{display:"flex",gap:8,flexWrap:"wrap"}}>{[["soft","Soft"],["right","About right"],["stiff","Stiff"]].map(function(o){var on=gradeFeel===o[0];return <button key={o[0]} onClick={function(){setGradeFeel(on?null:o[0]);}} aria-pressed={on} style={chipSt(on,C.blue,C.blueBg)}>{o[1]}</button>;})}</div></div>,
+            (scout||!_shownGrade)?null:<GradeFeelLadder key="gradefeel" C={C} grade={_shownGrade} value={gradeFeel} onChange={setGradeFeel}/>,
             (scout||!_voteScale)?null:<div key="gradevote" style={{marginBottom:12}}>{!voteOpen?<button type="button" onClick={function(){setVoteOpen(true);}} aria-expanded={false} style={{...chipSt(false,C.blue,C.blueBg),minHeight:44}}>Suggest a grade</button>:<><div style={FL}>YOUR GRADE FOR THIS CLIMB</div><div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:8}}>{"Optional. Once five climbers have voted, the route shows what climbers say"+(_shownGrade?" beside "+_shownGrade:"")+". Its grade is never changed by votes."}</div><GradePicker scale={_voteScale} value={gradeVote||""} onChange={function(g){setGradeVote(g||null);}} label="Your grade"/>{gradeVote?<div style={{fontSize:12.5,color:C.text,marginTop:8}}>{"Your vote: "+gradeVote}</div>:null}</>}</div>,
           ];
           /* 2 — GETTING THERE: the road, the trail, and the walk in. */
