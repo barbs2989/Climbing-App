@@ -227,7 +227,10 @@ room for side-panel ads later. The phone app keeps its own look.
     button (and a lone `flex:1` one) in the page column or a page-view. List rows (space-between,
     left-aligned, flex-start) still run edge to edge; dialogs keep full-width footer buttons; on the route
     page the action buttons sit in one row across the header.
-  - The **bell** opens the full Notifications page in the column (`openAllNotifs`), not a drop-down: its
+  - The **bell** opens the full Notifications page (`openAllNotifs`), not a drop-down. The page is WIDE
+    (owner 2026-12-16: "needs to fill the screen wider"): `data-cm-wide-page` on `NotifPanel`'s page
+    lays it across the left panel, column and rail (`--cm-wide-left` / `--cm-wide-w`, `wideGeom` in
+    `lib/wideLayout.js`), or across the window between its edges below 1280px. The old drop-down: its
     drop-down sat over the right rail directly above the rail's own Notifications card (owner 2026-11-24:
     "right panel has 2 dropdowns, remove the upper one"). On a phone it still opens the sheet. Home's Alerts button shows
     at every width (#2734), so a desktop Home has it beside the rail's card; both read `_alerts` and agree.
