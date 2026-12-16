@@ -829,13 +829,13 @@ const WP_TYPES=["Trailhead","Junction","Water","Campsite","Summit","Topout","Haz
    does not. Hues are spread deliberately: the three warm ones (Hazard/Summit/Junction) are
    the closest pair set, so they take the three most distinct glyphs. */
 const WP_STYLE={
- Trailhead:{color:C.green,glyph:"◈"},
- Junction:{color:C.yellow,glyph:"⊕"},
- Water:{color:C.blue,glyph:"≈"},
- Campsite:{color:"#a371f7",glyph:"⌂"},/* A MAP PIN colour, not text: C has no purple since the owner disliked purple TEXT (2026-11-25); the pin keeps it because check:wp-styles spaced all twelve pins around it. */
- Summit:{color:C.orange,glyph:"▲"},
- Topout:{color:"#aaeeff",glyph:"△"},
- Hazard:{color:C.red,glyph:"!"},
+ Trailhead:{color:C.green},
+ Junction:{color:C.yellow},
+ Water:{color:C.blue},
+ Campsite:{color:"#a371f7"},/* A MAP PIN colour, not text: C has no purple since the owner disliked purple TEXT (2026-11-25); the pin keeps it because check:wp-styles spaced all twelve pins around it. */
+ Summit:{color:C.orange},
+ Topout:{color:"#aaeeff"},
+ Hazard:{color:C.red},
  
  /* The five below are DESCRIPTIVE, not navigational, and that is why they deliberately share
     one neutral colour instead of taking five more hues. `WP_TYPE_MAP` has always canonicalised
@@ -882,14 +882,50 @@ const WP_STYLE={
     the primary signal, as Gaia GPS's icon-plus-coloured-ring does. check:wp-styles now fails a pair
     below 18. These are literals, not C tokens, because C.lime/C.indigo/C.cyan are read elsewhere
     (the Logbook's style chips, the wind chart) and those screens should not move with the map. */
- Base:{color:"#00e0c0",glyph:"⊥"},
- Crag:{color:"#e6e1f0",glyph:"▩"},
- Pass:{color:"#9a9a00",glyph:"◡"},
- Approach:{color:"#8cff1a",glyph:"⇢"},
- Landmark:{color:"#ff8cc6",glyph:"◉"}
+ Base:{color:"#00e0c0"},
+ Crag:{color:"#e6e1f0"},
+ Pass:{color:"#9a9a00"},
+ Approach:{color:"#8cff1a"},
+ Landmark:{color:"#ff8cc6"}
 };
 function wpColor(t){return (WP_STYLE[t]&&WP_STYLE[t].color)||C.textSub;}
-function wpGlyph(t){return (WP_STYLE[t]&&WP_STYLE[t].glyph)||"○";}
+/* THE PINS ARE DRAWN, NOT TYPED (owner, 2026-12-16: "I don't like the crag waypoint on the map", then "do what you
+   recommend"). Every type used to carry a font CHARACTER as its glyph (◈ ⊕ ≈ ⌂ ▲ △ ! ⊥ ▩ ◡ ⇢ ◉). Each phone's font drew
+   them at its own size and weight, some fell back to a box, and several meant nothing on a map: ▩ was the crag, a
+   hatched square. Each type is now one small SVG on a 24-unit box, filled with whatever colour the caller paints,
+   so the map pin, the legend, the waypoint list and a section heading show the same mark on every phone.
+   THE CRAG IS THE CLIMB'S OWN DISCIPLINE ICON (DiscIcon) on the pale stone disc: the colour says "crag" and the icon
+   says which kind (sport, trad, bouldering, ice, mixed, aid), the same marks the overview map and the discipline badges
+   use. A crag of several disciplines, or one whose discipline has no icon of its own, draws the "Rock" carabiner.
+   The discipline's own COLOUR is not used: trad orange is the Summit colour, sport green is close to Trailhead, and top
+   rope and ice blue are close to Water.
+   `data-wp-icon` names the type on every drawn icon, so check:wp-styles can count them on a rendered page. */
+const WP_SVG={
+ Trailhead:'<rect x="11" y="3" width="2" height="18.5" rx=".6"/><path d="M5.5 4.5h11l2.6 2.4-2.6 2.4h-11Z"/><path d="M18.5 11.5h-11l-2.6 2.4 2.6 2.4h11Z"/>',
+ Junction:'<path d="M12 21.5v-8.5M12 13L6 3.5M12 13l6-9.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+ Water:'<path d="M12 2.5c3.6 4.6 6.2 8 6.2 11.3a6.2 6.2 0 0 1-12.4 0c0-3.3 2.6-6.7 6.2-11.3Z"/>',
+ Campsite:'<path fill-rule="evenodd" d="M12 3.5L2 20.5h20ZM12 12l-3.2 8.5h6.4Z"/>',
+ Summit:'<path d="M12 3.5L22 20.5H2Z"/>',
+ Topout:'<path fill-rule="evenodd" d="M12 3.5L22 20.5H2ZM12 8.6L6.3 18.3h11.4Z"/>',
+ Hazard:'<rect x="10.5" y="3" width="3" height="11.5" rx="1.3"/><circle cx="12" cy="18.8" r="1.9"/>',
+ Base:'<rect x="5" y="2.5" width="14" height="11" rx="1"/><rect x="2.5" y="17" width="19" height="3" rx="1"/><path d="M12 13.5v3.5" stroke="currentColor" stroke-width="2"/>',
+ Pass:'<path d="M2 5.5c3.4 0 4.6 9 10 9s6.6-9 10-9v15H2Z"/>',
+ Approach:'<path d="M2.5 10.8h3.4v2.4H2.5ZM7.8 10.8h3.4v2.4H7.8ZM13 10.8h2v2.4h-2ZM14.6 6l7 6-7 6Z"/>',
+ Landmark:'<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm0 2.7a6.8 6.8 0 1 0 0 13.6 6.8 6.8 0 0 0 0-13.6Z"/><circle cx="12" cy="12" r="3.2"/>'
+};
+/* A type WP_STYLE does not know: a hollow ring, the old ○. check:wp-styles fails a render that shows one. */
+const WP_SVG_UNKNOWN='<path fill-rule="evenodd" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm0 2.6a5.4 5.4 0 1 0 0 10.8 5.4 5.4 0 0 0 0-10.8Z"/>';
+const WP_CRAG_DISCS=["sport","trad","bouldering","ice","mixed","aid"];
+/* The discipline the Crag pin draws: one with its own DiscIcon, else the "Rock" carabiner (top rope, a mixed-discipline crag, unknown). */
+function wpCragDisc(d){return WP_CRAG_DISCS.includes(d)?d:"rock";}
+const _wpCragInner={};
+function wpInner(t,disc){if(t==="Crag"){const d=wpCragDisc(disc);if(!_wpCragInner[d])_wpCragInner[d]=renderToStaticMarkup(<DiscIcon d={d} size={24} color="#000"/>).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");return _wpCragInner[d];}return WP_SVG[t]||WP_SVG_UNKNOWN;}
+/* The icon as an HTML string, for Leaflet and MapLibre markers. `color` fills it (default: the type's own colour). */
+function wpIconHtml(t,size,color,disc){const s=size||14,c=color||wpColor(t),k=WP_STYLE[t]?t:"unknown";return '<svg data-wp-icon="'+k+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+c+'" style="color:'+c+';display:block;flex-shrink:0" aria-hidden="true">'+wpInner(t,disc)+'</svg>';}
+/** The icon as a React element; it takes the text colour around it unless `color` is given.
+ * @param {{ t: string, size?: number, color?: string, disc?: string | null }} props */
+function WpIcon({t,size,color,disc}){const c=color||"currentColor",k=WP_STYLE[t]?t:"unknown",s=size||14;return <svg data-wp-icon={k} width={s} height={s} viewBox="0 0 24 24" fill={c} style={{color:c,display:"inline-block",verticalAlign:"middle",flexShrink:0}} aria-hidden="true" dangerouslySetInnerHTML={{__html:wpInner(t,disc)}}/>;}
+function wpGlyph(t,size,disc){return <WpIcon t={t} size={size} disc={disc}/>;}
 /* THE MAP DREW COLOUR-ONLY DOTS WHILE THE LEGEND PROMISED AN ICON. WP_STYLE carries a colour AND a
    glyph, and the comment above it explains why the glyph exists: colour alone fails for red-green
    deficiency on exactly the Trailhead/Summit/Hazard trio, and fails for everyone on a sunlit phone.
@@ -910,8 +946,8 @@ function wpGlyph(t){return (WP_STYLE[t]&&WP_STYLE[t].glyph)||"○";}
    the palette above needs for distance. The ink is whichever of white and the app's near-black has
    the higher WCAG contrast against the fill, the rule map pin sets that mix pale and dark fills use. */
 function wpInk(hex){const h=String(hex||"").replace("#","");if(h.length!==6)return "#fff";const ch=function(i){const c=parseInt(h.slice(i,i+2),16)/255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);};const L=0.2126*ch(0)+0.7152*ch(2)+0.0722*ch(4);return (1.05/(L+0.05))>=((L+0.05)/0.0565)?C.onSolid:C.bg;}
-function wpDivIcon(L,t,size,ring,derived){
-  const s=size||20,col=wpColor(t),g=wpGlyph(t),bw=ring?3:2;
+function wpDivIcon(L,t,size,ring,derived,disc){
+  const s=size||20,col=wpColor(t),bw=ring?3:2,g=wpIconHtml(t,Math.round(s*0.6),derived?col:wpInk(col),disc);
   /* DERIVED markers are hollow and dashed; RECORDED ones are solid. That is a visual grammar rather
      than decoration: a point the app worked out (a trailhead known only from approach_logistics, a
      peak coordinate) must not read as an N+1st pin that somebody surveyed and put in the WAYPOINTS
@@ -944,7 +980,7 @@ function wpDivIcon(L,t,size,ring,derived){
     :'background:'+col+';border:'+bw+'px solid '+(ring||"#fff")+';color:'+wpInk(col);
   const shadow=derived?'0 0 0 2px rgba(255,255,255,0.9),0 1px 4px rgba(0,0,0,0.6)':'0 1px 3px rgba(0,0,0,0.45)';
   return L.divIcon({className:"",iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2],
-    html:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;'+box+';box-shadow:'+shadow+';display:flex;align-items:center;justify-content:center;font-size:'+Math.round(s*0.55)+'px;line-height:1">'+g+'</div>'});
+    html:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;'+box+';box-shadow:'+shadow+';display:flex;align-items:center;justify-content:center">'+g+'</div>'});
 }
 /* type -> colour, for the call sites that index a plain map (`wc[wpType(wp)]`, `wc.Summit`).
    Index it with `wpType(w)`, NEVER the raw `w.type`. Both Leaflet marker call sites did the
@@ -1856,7 +1892,7 @@ const ROUTE_GAP=12;
    unrelated card and read as part of it (owner, 2026-10-24: "clumping against box above"), so a fold takes twice the card gap on both sides. */
 const FOLD_GAP=ROUTE_GAP*2;
 /* On a route page (ConfidenceCtx is provided by App around RouteDetail) a heading whose text names an editable field carries that field's confidence level and a ⚑ Flag control (0307–0309) — the ONLY place the ⚑ Flag button renders; the Add or fix info sheet's field rows show the level alone (owner, 2026-10-15). Outside a route page the context is null and nothing is added.
-   `wp` names a waypoint TYPE whose map-legend icon the heading carries: the same glyph in the same colour the route map's legend and pins draw (WP_STYLE), so a section that IS one of those things reads as the pin it describes — CAMPING & BIVY the ⌂ Campsite, APPROACH the ⇢ Approach, GETTING THERE the ◈ Trailhead. Only where the whole section is that one type: a heading whose content spans several (WAYPOINTS, DESCENT) takes none, because one glyph would mislabel it. aria-hidden, because the heading text already names it. */
+   `wp` names a waypoint TYPE whose map-legend icon the heading carries: the same glyph in the same colour the route map's legend and pins draw (WP_STYLE), so a section that IS one of those things reads as the pin it describes — CAMPING & BIVY the Campsite tent, APPROACH the Approach arrow, GETTING THERE the Trailhead signpost (drawn icons, WP_SVG). Only where the whole section is that one type: a heading whose content spans several (WAYPOINTS, DESCENT) takes none, because one glyph would mislabel it. aria-hidden, because the heading text already names it. */
 /** @param {{children?: import("react").ReactNode, action?: import("react").ReactNode, first?: boolean, divider?: boolean, wp?: string|null}} p — every field optional: Challenges.tsx renders `<MeH>` (= SL) with children alone, and a JS destructuring infers REQUIRED props. */
 const SL=({children,action,first,divider,wp})=>{const _cx=useContext(ConfidenceCtx);const _k=_cx&&_cx.levels?headKey(children):null;const _lv=_k?_cx.levels[_k]:null;return <div data-section-head={divider?"":undefined} style={{display:"flex",alignItems:"center",gap:8,marginTop:first?(divider?0:2):(divider?30:18),marginBottom:divider?ROUTE_GAP:9,...(divider&&!first?{borderTop:"2px solid "+C.borderHi,paddingTop:16}:null)}}><span style={{flex:1,minWidth:0,display:"flex",alignItems:"center",flexWrap:"wrap",columnGap:7,rowGap:4,paddingLeft:wp?21:0}}><span style={{display:"flex",alignItems:"center",gap:8,minWidth:0,marginLeft:wp?-21:0}}>{wp?<span aria-hidden="true" style={{color:wpColor(wp),fontSize:14,lineHeight:1,flexShrink:0,width:14,textAlign:"center"}}>{wpGlyph(wp)}</span>:null}<span role="heading" aria-level={2} style={{fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,lineHeight:1.15,color:C.text,letterSpacing:0.7,textTransform:"uppercase",minWidth:0}}>{children}</span></span>{_k&&_cx.waiting&&_cx.waiting[_k]&&_cx.onWaiting?<WaitingMark label={children} onOpen={function(){_cx.onWaiting(_k);}}/>:null}{_lv?<ConfChip level={_lv} label={children} onFlag={_cx.onFlag?function(){_cx.onFlag(_k,children);}:null}/>:null}</span>{action?<span style={{marginLeft:"auto",display:"inline-flex",alignItems:"center",flexShrink:0}}>{action}</span>:null}</div>;};
 /* ONE LOOK FOR A CARD'S TITLE AND ONE FOR A LABEL INSIDE IT. The route page had 20 card titles in six
@@ -2984,5 +3020,6 @@ export function __set__cbTimer(v){_cbTimer=v;}
 export function __set__cbBatch(v){_cbBatch=v;}
 export {ROAD_STATUS,ROAD_VEHICLE,ROAD_ISSUES,ROAD_LEGACY,ROAD_LABEL,isRoadTag,roadReportOf};
 export {floatPlanText,parseFloatPlanText,fpWhen};
+export {WpIcon,wpIconHtml,wpCragDisc,wpInk};
 export {GENDERS,genderLabel,PRONOUNS,PRONOUNS_MAX,pronounsLabel,genderPronouns};
 export {cragShaped,SEED_CLIMBERS,SEED_ME,sortVouches,suggestSlotQuery,summitedLog,challengeStats,challengeKeys,SUMMIT_STYLES,TAG_HELP,GROUP_HELP,listLink,appLink,BadgeWatcher,wpDivIcon,CRAG_CATS,BASE_CHECKIN_CATS,areaPathsOverlap,crewPlace,placeTrip,placeCap,placeLabel,placeSub,placeMatchesLog,rapSummary,campSummary,campLabel,rappelReportsOf,shareOrCopy,groupPostLink,chatText,localYmd,weekendEndYmd,printSheet,itinShareText,itinSheetHtml,escHtml,routeLink,routeShareBits,climbsAPeak,photoAlt,photoAltsOf,PHOTO_ALT_MAX,crewAllConfirmed,crewChatReaders,crewChatParticipantLine,uLenUnit,uLenN,uLenIn,groupEventsEmptyLine,nextMeetup,dayRankPos,dayRankLabel,rankAgreedDays,pubNameRow,groupMemberFromRow,mentionToken,floatPlanState,uTempU,uTempIn,uElevN,uElevIn,uElevUnit,uDistMiN,uDistMiIn,uDistMiUnit,uMassN,uMassIn,uMassUnit,itinDraftVal,itinStoreVal,uTemp,uTempN,uTempDelta,uWind,uWindN,uPrecip,uSnowfall,normEditStr,SET_FIELDS,climberLine,wpType,wpIs,trailheadPoint,DbAreaBrowser,_enrichmentDbCache,_loadEnrichmentDb,enrichedRoutes,getEnrichment,determineTier,useEnrichmentDb,enrichRoute,C,HERO_BG,HERO_SHEEN,SZ2,SZ3,SZ5,SZ6,DLOCALE,DISC,CAT,UNITS,RESPONSE_RATES,__set_MY_PACE,paceOf,RESPONSE_GRACE_MS,computeResponseRates,protOf,gradeVal,avgStars,uImp,uRateN,uRateUnit,uRate,NOVAL,_uNum,intOnly,uElev,uDist,uDistMi,uApproxDist,uDistMiUnitLong,ROUTE_LENGTHS,routeLengthLabel,routeAscentFt,gainCoversWholeOuting,gainBelowOwnPins,uMass,catOf,rDiscs,gradeLabelRaw,gradeLabel,routeGradeVal,suggGainFt,suggestionProfile,rankSimilarRoutes,suggestDiscSlots,TRIP,tripOf,SKILLS,SKILL_GROUPS,liveSkills,profileSkills,skillKeyOf,CERT_GROUPS,certMatches,VOUCH_RATINGS,VOUCH_RATINGS_RETIRED,VOUCH_RATING_LABEL,vouchRated,vouchAvg,TICKTYPES,NONCOMPLETION_TICKS,OUTCOME_REASONS,tickTypesFor,CONDITION_SETS,HAZARD_TAGS,HAZARD_KEYWORD_RE,isHazardTag,RECENT_DAYS,ago,isRecent,COND_ENUMS,condGroupsFor,condMetricsFor,missingFacts,renderMD,renderProse,proseHasMarkup,mdToEditorHtml,editorHtmlToMd,caretToEnd,useRichTextareas,gpxDownload,buildGpx,WP_TYPES,WP_SINGLE_TYPES,WP_STYLE,WP_COLORS,wpColor,wpGlyph,MAX_WAYPOINTS,MAX_BIVY,guessWpType,parseGpxText,aspectDirs,sunReadout,sunNow,shapeOf,passesFilters,LVL,LEVEL_DESC,MONTHS,FALLBACK_AV,FALLBACK_COVER,onImgErr,MOUNTAINS,ROUTE_EXTRAS,rxOf,ROUTES,areaHasChildren,auditAreaData,CLIMBERS,DEMO_FILLERS,PRIVACY_CONTROLS_LIVE,DEMO_AUTOLOGIN,LOGIN_FIRST,SHOW_COVERS,FILLER_CLIMBERS,ALL_CLIMBERS,ME,_PYR,RISK_LEVELS,PRE_QS,distMiles,rapStr,gn,compat,compatParts,compatWhy,compatSummary,CMAX_DISC,CMAX_GRADE,CMAX_WHERE,CMAX_VERIF,CMAX_PACE,CMAX_AVAIL,CMAX_REL,REL_PRIOR,relRecordOf,relRate,reliabilityText,tripToday,tripReportsOpen,tripDayLocked,COMPAT_BASE,COMPAT_TOP,COMPAT_MAX,compatUnknown,scarfHrs,techHrs,pitchedFraction,loggedTimeStats,fmtDurMin,normTag,buildConsensus,DISC_GEAR,datesAgreed,relTime,agreedDate,dayWaitingOnMe,CREW_ARCHIVE_GRACE_DAYS,isReady,crewStage,crewTimeLabel,isArchivedCrew,daysUntil,futLabel,YDSL,VL,SL,RSL,ROUTE_GAP,FOLD_GAP,MeH,EMOJI_ICON,notifIcon,PARTNER_NUMBERS,EmergencyRescueCard,ticksFor,seedIdentity,pubName,suggestUsername,pubFirst,cById,GROUPS,REACTIONS,reactionEmoji,reactionCounts,groupMentionMatch,extractMentionIds,mutualsFor,mutualIds,mutualCount,mutualLabel,mutualFirstNames,gdisc,gdlabel,VOUCH_RATING_ORDER,trophies,BADWORDS,hasVulgarity,AVAIL_OPTS,availOf,availMatch,availLabel,availSlotLabels,DOW,weekOf,hasSlot,AVAIL_FILTER_OPTS,AVAIL_SLOT_OPTS,availSlotOn,availSlotToggle,availTagsOf,availFits,analyzeAlignment,alignmentFromServer,floatPlanSheetHtml,inArea,_lev,_tol,fuzzyMatch,fuzzyMatchAny,areaPathNames,hlMatch,mtnOf,routeLoc,routeLocText,routePlace,PROFILE_GRADES,profileGradeRows,profileDiscGrades,BELAY_DEVICES,BELAY_LEVELS,belayLabel,certExpiryInfo,condRep,ADDR_YDS,ADDR_VS,ADDR_WIS,ADDR_MS,ADDR_AIDS,ADDR_CLS,ADDR_GRADES,gradeGroups,ADDR_HAZ,ADDR_COMMIT,numsClose,NUM_FIELD_TOL,wpClose,sameEditValue,blankItinDay,itinDaysToDraft,itinDraftToStructured,PACE_TIERS,scaleItinPace,getAvailableItineraries,itinToText,ATYPE,areaClimbCount,areaChildNoun,areaCover,gradeSystemFor,routeGradeSystem,GRADE_BANDS,routeBandIdx,seasonMonths,areaNearMi,areaSort,US_ST,CA_PROV,US_STATES,fmtAgo,AreaBrowse,AreaLatest,AreaCrags,SuggestedClimbs,topContributors,topContribBadges,unfinishedRoutes,routeCompleted,AreaView,crewMax,_discIconCache,getDiscIconMarkup,OverviewMap,OPEN_CREWS,RESUME_STYLES,pitchesClimbed,useBadges,useCuratedLists,haptic,RouteFinder,TIME_BUDGETS,DIST_BUDGETS,QuickMatch,COMMENTS,commentWhen,mentionName,ClassicClimbs,GettingThere,crewInCrew,crewSize,crewIsFull,crewFullError,crewAskedToJoin,notifTarget,_cbBatch,_cbTimer,_toastT,_celebTimer,DB_UID,haveMyLoc,lbRowName,seedHistoryFor,resumeClimbCount,hoursNum,listShareText,listSheetHtml,HELP_FEATS,gradeRoleText};
