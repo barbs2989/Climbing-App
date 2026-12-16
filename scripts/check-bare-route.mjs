@@ -451,7 +451,7 @@ for (const d of [...CRAG, "alpine"]) {
     if (!/const seasonEdit=function\(\)\{if\(String\(route\.season\|\|""\)\.trim\(\)\|\|!areaFactEdit\)openFix\("season"\);else areaFactEdit\("season_months"\);\};/.test(rd)) fail("crag-wide Add: SEASON's pencil no longer opens the crag's editor for a route with no season of its own");
     else if (!/if\(_k==="aspect"&&areaFactEdit&&!String\(route\.aspect\|\|""\)\.trim\(\)\)areaFactEdit\("aspect"\)/.test(rd)) fail("crag-wide Add: ASPECT & SUN's pencil no longer opens the crag's editor for a route with no facing of its own");
     else ok("crag-wide Add: SEASON's and ASPECT & SUN's pencils open the crag's editor when the route states none");
-    const sg4 = segs(factsHtml({ ...bare("sport", "5.10a"), _dbArea: { ...bare("sport", "5.10a")._dbArea, areaType: "area" } }, "sport", { onSuggestAreaEdit: () => {} }));
+    const sg4 = segs(factsHtml({ ...bare("sport", "5.10a"), _dbArea: { ...bare("sport", "5.10a")._dbArea, areaType: "area" } }, "sport", { onSubmitAreaEdits: () => Promise.resolve(true) }));
     if (sg4.some((x) => / · (crag|area)$/.test(x))) fail("crag-wide Add: an area the area page does not let climbers edit (area_type 'area') still sends Season/Aspect to its editor");
     else ok("crag-wide Add: on a non-editable area type, Season/Aspect fall back to the route's own Add");
   }

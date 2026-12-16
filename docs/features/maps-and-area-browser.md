@@ -412,7 +412,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `src/components/ManageAreasSheet.tsx` | `ManageAreasSheet`, Manage areas (pin and download a state; lifted from App, PR62). No intro paragraph for a signed-in climber (owner 2026-11-25); a guest sees one line on what a download saves and that signing in pins it |
 | `src/components/RoutesTab.tsx` | `RoutesTab`, the Climbs tab body (the live `DbAreaBrowser` and the seed-path browser), lifted from App in PR61 |
 | `lib/AddArea.jsx` | default export `AddArea` (mounted by App from its addAreaParent state in `ClimbMatch.jsx`) |
-| `lib/AreaSuggestFix.jsx` | default export `AreaSuggestFix` (mounted by App from its areaFixOpen / areaFixArea / areaFixField state in `ClimbMatch.jsx`) |
+| `lib/AreaSuggestFix.jsx` | default export `AreaSuggestFix` (mounted by App from its areaFixOpen / areaFixArea / areaFixField state in `ClimbMatch.jsx`); `AreaFactsGroup` and `AreaFieldRows`, the folding rows it shares with the route edit sheet (2026-12-16: same title, *Add or fix info*, and same rows as a route's sheet) |
 | `lib/areaChildSort.js` | `childSortOptions`, `sortChildren`, `childSortFigure`, `CHILD_SORT_DEFAULT` |
 | `lib/areaFields.js` | `AREA_EDIT_FIELDS`, `ASPECTS`, `MONTH_ABBR`, `monthsLabel`, `myPendingAreaEdits` |
 | `lib/areaChrome.jsx` | `EditIconButton`, `CopyCoordButton` (shared with `RouteDetail.jsx`), `noParkingPinLine` |
