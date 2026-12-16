@@ -102,7 +102,7 @@ export default function RankAreaPicker({real,ranked,trail,browseId,onBrowse,onRa
   const failed=<div role="alert" style={{fontSize:12.5,color:C.amber,lineHeight:1.45}}>{"Couldn’t load what’s inside "+name+" — this is not a claim it holds nothing. Try again in a moment."}</div>;
   return <div>
     {/* The phone's top bar draws this Back beside the Menu (lib/pageBack.js); the website draws it here. */}
-    <button data-cm-step-back="true" onClick={()=>onBrowse(null)} style={{...POP_BACK,marginBottom:12}}><span aria-hidden="true">{"←"}</span><span>Back to rankings</span></button>
+    <button data-cm-step-back="true" onClick={()=>onBrowse(null)} aria-label="Back to rankings" title="Back to rankings" style={{...POP_BACK,marginBottom:12}}>{"←"}</button>
     <div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.45,marginBottom:10}}>{"Choose the area to rank. Now ranking "}<span style={{color:C.amber,fontWeight:700}}>{ranked.name||"this area"}</span>.</div>
     {real?<GroupPlaceSearch label="Search any crag, peak or area" onPick={p=>onRank(p.id)}/>:null}
 

@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-16",
+ "scope": "The WA rows the 2026-10-28 route-time audit left for the owner, resumed on the owner's standing approval (2026-10-28). Golden Horn East Face, Mount Rahm South Side, Prusik Burgner-Stanley, Spider North Ridge and Nooksack Beckey Route were already settled by the 2026-11-18 trip-time passes (audits/2026-11-18-trip-time-*.json).",
+ "rule": "Unchanged from 2026-10-08: a published figure for the route wins; else 3 timed reports or 2 agreeing within 15%; only a leg more than 20% short changes; a same-trailhead, same-camp leg of a sibling row counts as matching ends.",
+ "written": [
+  {
+   "id": "wa_nooksack_tower_south_face",
+   "from": {
+    "totalHrs": 20,
+    "summitTimeHrs": 8,
+    "descentTimeHrs": 4,
+    "approachTimeHrs": 8,
+    "recommendedStart": "Depart bivouac or camp by 3-4 am to get high on the face before afternoon heating and rockfall acceleration"
+   },
+   "to": {
+    "totalHrs": 30,
+    "summitTimeHrs": 9,
+    "descentTimeHrs": 13,
+    "approachTimeHrs": 8,
+    "recommendedStart": "Depart bivouac or camp by 3-4 am to get high on the face before afternoon heating and rockfall acceleration",
+    "sectionBreakdown": [
+     {
+      "hrs": 8,
+      "section": "Approach",
+      "fromTo": "Trailhead to high camp",
+      "note": "Ruth Creek and the Price Lake moraine, then across to the East Nooksack Glacier"
+     },
+     {
+      "hrs": 9,
+      "section": "Climb",
+      "fromTo": "High camp to summit",
+      "note": "Glacier to the base, then the face"
+     },
+     {
+      "hrs": 8,
+      "section": "Descent",
+      "fromTo": "Summit to high camp",
+      "note": "Many rappels and downclimbing; slower than the way up"
+     },
+     {
+      "hrs": 5,
+      "section": "Descent",
+      "fromTo": "High camp to trailhead",
+      "note": "Hike out"
+     }
+    ]
+   },
+   "why": "Stored camp round trip (8 up + 4 down = 12) against the row's own first-ascent figure of about 17 hr camp to camp; timed parties on the tower's descent took 6.5 hr (1946), about 8 hr (2024, nwhikers, read in full) and about 11 hr (2009, SummitPost, read in full) summit to camp. Summit to camp set to 8 (median), camp to summit 9 (8-10 hr reported), and the missing hike out stored as 5 hr, the sibling Beckey row's figure from the same trailhead (2024 party: 4 hr)."
+  },
+  {
+   "id": "wa_mount_blum_north_ridge",
+   "from": {
+    "totalHrs": 20,
+    "summitTimeHrs": 6,
+    "descentTimeHrs": null,
+    "approachTimeHrs": null,
+    "recommendedStart": "Early — plan for a full day of glacier crossing plus multi-pitch climbing after establishing camp near Blum Lakes."
+   },
+   "to": {
+    "totalHrs": 20,
+    "summitTimeHrs": 9,
+    "descentTimeHrs": 5,
+    "approachTimeHrs": 6,
+    "recommendedStart": "Early — plan for a full day of glacier crossing plus multi-pitch climbing after establishing camp near Blum Lakes.",
+    "sectionBreakdown": [
+     {
+      "hrs": 6,
+      "section": "Approach",
+      "fromTo": "Trailhead to Blum Lakes camp",
+      "note": "Same climbers' path as the South Ridge"
+     },
+     {
+      "hrs": 9,
+      "section": "Climb",
+      "fromTo": "Camp, North Ridge, back to camp",
+      "note": "Glacier crossing, about 6 hr on the ridge, then the gully descent"
+     },
+     {
+      "hrs": 5,
+      "section": "Descent",
+      "fromTo": "Blum Lakes camp to trailhead",
+      "note": "Hike out"
+     }
+    ]
+   },
+   "why": "Stored total 20 sat beside a summit leg of 6 with no approach or hike out, so the Planner could not use the total. The row's own trip note gives about 20 hr car to car over 2 days with about 6 hr on the ridge. The approach and hike out are the South Ridge row's 6 and 5 (same trailhead, same Blum Lakes camp; a 2004 WTA party: 5.1 in, 2.9 out); the camp round trip takes the rest, 9."
+  }
+ ],
+ "kept": [
+  {
+   "id": "wa_mount_washington_olympic_standard",
+   "stored": "5 hr whole day",
+   "evidence": [
+    "Mountaineers 2014 (Wayback, read in full): 7.5 hr car to car",
+    "WTA 2021-07-08 (full): 5.5 hr",
+    "WTA 2022-09-28 (full): 5.5 hr incl. two long stops",
+    "Mountaineers 2026 (snippet): 6.65 hr",
+    "thesuns.net 2011 (snippet): about 5.9 hr"
+   ],
+   "why": "Median 5.9 hr (5.5 from the three read in full): 15% over the stored 5, under the 20% bar. Kept."
+  },
+  {
+   "id": "wa_liberty_crack",
+   "stored": "10 hr whole day",
+   "evidence": [
+    "stephabegg.com 2017 (read): 10.0 hr car to car, free",
+    "stephabegg.com 2009 (read): 18.5 hr car to car after fixing 3 pitches the day before (aid)",
+    "cascadeclimbers 2010 (snippet, 403): 18.5 hr, likely the same party re-quoted"
+   ],
+   "why": "Two independent timed parties that disagree by 85% (free vs aid style); no third. Kept."
+  },
+  {
+   "id": "wa_mount_stuart_west_ridge",
+   "why": "Unchanged since 2026-10-28: 14% short of the Longs Pass parties, under the bar."
+  },
+  {
+   "id": "wa_whitehorse_mountain_nw_shoulder",
+   "why": "Unchanged since 2026-10-28: 18.5% short, under the bar."
+  }
+ ]
+}
