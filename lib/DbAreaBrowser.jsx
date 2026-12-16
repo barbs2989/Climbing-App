@@ -83,9 +83,12 @@ export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq
     // "Artificial Boulders" (fl_artificial_boulders: 30 climbs, lat/lng null). A consumer that
     // needs a position checks lat/lng itself.
     onAreaContext(current
-      ? { id: current.id, name: current.name, lat: current.lat != null ? current.lat : null, lng: current.lng != null ? current.lng : null, areaType: current.area_type }
+      ? { id: current.id, name: current.name, lat: current.lat != null ? current.lat : null, lng: current.lng != null ? current.lng : null, areaType: current.area_type,
+          // The phone's top bar names the area page you are on, and the area above it (owner, 2026-12-16): the parent
+          // is the crumb before this one, and `page` says the area list itself is showing, not Near me or a finder.
+          parentId: crumbs.length > 1 ? crumbs[crumbs.length - 2].id : null, parentName: crumbs.length > 1 ? crumbs[crumbs.length - 2].name : null, page: screen === "areas" }
       : null);
-  }, [onAreaContext, current && current.id, current && current.lat, current && current.lng]); // eslint-disable-line react-hooks/exhaustive-deps -- report the area context only when the area identity or position changes; current is a fresh object each render and onAreaContext is listed
+  }, [onAreaContext, current && current.id, current && current.lat, current && current.lng, screen, crumbs.length]); // eslint-disable-line react-hooks/exhaustive-deps -- report the area context only when the area identity or position changes; current is a fresh object each render and onAreaContext is listed
 
   const jump = i => {
     cancelJump();
