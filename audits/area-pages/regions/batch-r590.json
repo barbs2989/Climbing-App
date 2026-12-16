@@ -1,0 +1,34 @@
+{
+ "ca_summit_lake_area": {
+  "_expect": {
+   "name": "Summit Lake Area",
+   "region": "California"
+  },
+  "blurb": "Summit Lake Area is a bouldering zone of scattered boulders, part of the Donner and Truckee bouldering along the interstate corridor in the Lake Tahoe region. All 36 problems are boulders. Grades run from the easiest problems up to V10, but most fall between V0 and V5, with a small group of V9 and V10 problems at the top end. The climbing splits into three groups: Trailside Boulders, which holds the most climbs, Summit Lake Boulders near the lake, and Roadside Boulders. The Trailside boulders are scattered along the trail toward the lake, and most of the problems there are on a single boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108260472/summit-lake-area",
+    "https://www.mountainproject.com/area/108260476/trailside-boulders"
+   ]
+  }
+ },
+ "co_bowling_alley_the": {
+  "_expect": {
+   "name": "Bowling Alley, The",
+   "region": "Colorado"
+  },
+  "blurb": "The Bowling Alley is a steep sport and trad crag in Boulder Canyon, built around a big dihedral. The east side is a clean slab, while the west side is looser and more crumbly. Sport routes make up about two thirds of the climbs, with around ten trad lines and a couple of boulder problems. Grades run from 5.7 to 5.12, but most routes sit between 5.10 and 5.12, with only a few easier ones. The crag was bolted fairly recently, and the sport routes are well protected. It is split into two sections: Main Crag, which holds the most climbs, and Lower Right Side.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105863546/the-bowling-alley",
+    "https://www.mountainproject.com/area/105744638/main-crag"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_ranger_station_rocks": "Only one page describes the place itself; the other fetched pages are the parent Long Valley (no rock or character) or a different Ranger Station Rock in Joshua Tree.",
+  "ca_splash_zone": "Only one fetched page (Mountain Project) describes it, and it gives no rock or season; the rest are the parent Hidden Springs Area.",
+  "co_matthews_winters_park": "Only one page covers the area; the second fetched page is a single boulder and the county park page never mentions climbing.",
+  "co_oil_well_flats": "Only one page is about it; the second is the parent Four Mile Creek, and the land agency page never mentions climbing."
+ }
+}
