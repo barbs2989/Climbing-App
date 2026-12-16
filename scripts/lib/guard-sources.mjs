@@ -178,7 +178,6 @@ export const MOVED = {
     "src/components/SpeedCompat.tsx",
     "src/components/TrackedLists.tsx",
     "src/components/SpeedProfile.tsx",
-    "src/components/QuickLog.tsx",
     "src/components/TickList.tsx",
     "src/components/CrewInviteModal.tsx",
     "src/components/SearchSplit.tsx",

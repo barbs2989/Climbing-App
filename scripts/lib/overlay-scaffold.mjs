@@ -207,7 +207,6 @@ export const OVERLAY_PAYLOADS = {
   // Start a crew at an AREA (0302): the sheet renders for any payload; the lifted shape is what the area
   // page's "Start a crew here" builds, on a seed area so it resolves without the database.
   startCrew: { expr: '{mode:"area",area:{id:"lcc_hellgate",name:"Hellgate",areaType:"crag",disciplines:["sport"]},partners:[]}' },
-  quickLogFor: { expr: "(ROUTES[0]?{route:ROUTES[0],crewId:undefined,partners:[]}:null)", needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
 
   // Blank drafts — exactly what the "create" buttons open.
   eventForm: { expr: '{groupId:(createdGroups.concat(GROUPS)[0]||{}).id,title:"",date:"",time:"",location:"",desc:"",capacity:""}' },

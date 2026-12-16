@@ -46,6 +46,9 @@ const svc = (p) => fetch(`${SUPABASE_URL}/rest/v1/${p}`, { headers: { apikey: SE
 
 const avery = await signIn(AVERY), blake = await signIn(BLAKE);
 step("signed in Avery and Blake (password grant)");
+// Avery is a test account that takes many pushes a day: the 0660 ceiling (30 a day) would silence this run, so her own
+// queued rows are cleared first.
+await fetch(`${SUPABASE_URL}/rest/v1/push_outbox?user_id=eq.${AVERY.id}`, { method: "DELETE", headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).catch(() => {});
 // A run that died under an outage can leave a device row behind; start from none so the counts below are exact.
 await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${AVERY.id}`, { method: "DELETE", headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE } }).catch(() => {});
 
@@ -84,9 +87,13 @@ try {
   await sw.click();
   // Chrome's first registration with its push service can take a minute on a fresh profile; the switch sits
   // dimmed and disabled until it settles, then a toast says how it went. 30 s was too short (review 2026-12-09).
-  await page.waitForFunction(() => document.body.innerText.includes("Phone notifications are on for this device") || document.body.innerText.includes("Couldn’t turn notifications on"), null, { timeout: 120000 }).catch(() => {});
+  // The toast shows for ~4 s, so its words are taken the moment they appear, not read back afterwards.
+  const toast = await page.waitForFunction(() => (document.body.innerText.match(/Phone notifications are on for this device|Couldn’t turn notifications on[^\n]*|Notifications are blocked[^\n]*/) || [null])[0], null, { timeout: 120000, polling: 250 })
+    .then((h) => h.jsonValue()).catch(() => "");
   step("turning it on took " + Math.round((Date.now() - tOn) / 1000) + "s");
-  const toast = await page.evaluate(() => (document.body.innerText.match(/Phone notifications are on for this device|Couldn’t turn notifications on[^\n]*|Notifications are blocked[^\n]*/) || [""])[0]);
+  // FCM can refuse a brand-new subscription for its first seconds (send-push keeps such a device: isYoungAndUnproven).
+  // A push 3 s after turning on was lost on 2026-12-10; 15 s later they arrive (measured 2026-12-09, 3 of 3).
+  await page.waitForTimeout(15000);
   ok(/are on/.test(toast), "turning it on says so: " + JSON.stringify(toast));
   const subs = await svc(`push_subscriptions?user_id=eq.${AVERY.id}&select=id,endpoint,created_at`);
   ok(Array.isArray(subs) && subs.length >= 1, `the device is stored for Avery (${Array.isArray(subs) ? subs.length : "?"} row)`);
@@ -161,7 +168,8 @@ try {
   await send(body);
 
   let row = null, shown = [];
-  for (let i = 0; i < 30 && !(row && row.sent_at && shown.length); i++) {
+  // Wait for THIS push's words: an earlier notification about the same chat is still on screen until it is replaced.
+  for (let i = 0; i < 30 && !(row && row.sent_at && shown.some((n) => (n.body || "").startsWith("Push test " + stamp))); i++) {
     await page.waitForTimeout(1000);
     const q = await svc(`push_outbox?user_id=eq.${AVERY.id}&order=created_at.desc&limit=1&select=title,body,url,tag,created_at,sent_at`);
     row = Array.isArray(q) && q[0] && q[0].body === body.slice(0, 80) ? q[0] : (Array.isArray(q) && q[0] && Date.parse(q[0].created_at) > Date.now() - 120000 ? q[0] : null);

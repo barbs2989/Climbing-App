@@ -1069,7 +1069,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     (`exposeWalkSeedRoutes`) to hand that list to the walks as `window.__WALK_SEED_ROUTES`, and the
     opener reads it through `__walkRoutes()` when the app's own list is empty. The app's `ROUTES`
     is left as it ships, so no list, count or search gains a seed climb. Payloads that were
-    deliberately made to SKIP after #4089 (`invitePrompt`, `listShareFor`, `quickLogFor`) still
+    deliberately made to SKIP after #4089 (`invitePrompt`, `listShareFor`; `quickLogFor` too, until the quick log was removed on 2026-12-09) still
     skip: only the route opener and the two log-report openers use the fallback. The three
     hand-run configs that rewrite the core file themselves (`camping-expand`, `derived-trailhead`,
     `journey`) are unchanged; the first two still look for `const ROUTES=[`, an anchor #4089 removed.

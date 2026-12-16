@@ -1,0 +1,61 @@
+[
+ {
+  "id": "co_mount_shavano_east_slopes",
+  "waypoints": [
+   {
+    "elev": 9750,
+    "name": "Shavano/Tabeguache trailhead",
+    "type": "Trailhead",
+    "distMi": 0
+   },
+   {
+    "lat": 38.6192,
+    "lng": -106.2393,
+    "elev": 14231,
+    "name": "Mount Shavano summit",
+    "type": "Summit",
+    "distMi": 5
+   }
+  ]
+ },
+ {
+  "id": "ny_mount_marcy_van_hoevenberg_trail",
+  "waypoints": [
+   {
+    "lat": 44.183016,
+    "lng": -73.964047,
+    "name": "Adirondack Loj",
+    "type": "Trailhead",
+    "distMi": 0
+   },
+   {
+    "lat": 44.1127,
+    "lng": -73.9237,
+    "elev": 5344,
+    "name": "Mount Marcy summit",
+    "type": "Summit",
+    "distMi": 7.4
+   }
+  ]
+ },
+ {
+  "id": "or_matterhorn_wallowas_east_ridge_from_ice_lake",
+  "waypoints": [
+   {
+    "lat": 45.26704,
+    "lng": -117.212834,
+    "name": "Wallowa Lake Trailhead",
+    "type": "Trailhead",
+    "distMi": 0
+   },
+   {
+    "lat": 45.22781,
+    "lng": -117.29932,
+    "elev": 9834,
+    "name": "Matterhorn",
+    "type": "Summit",
+    "distMi": 11.5
+   }
+  ]
+ }
+]

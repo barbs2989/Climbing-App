@@ -1,6 +1,6 @@
 {
   "note": "Generated from the live database by scripts/refresh-schema-snapshot.mjs. Do not hand-edit.",
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-16",
   "tables": {
     "accessibility_reports": [
       "assistive",
@@ -170,6 +170,7 @@
       "gear_beta",
       "gpx_track",
       "grade_feel",
+      "grade_vote",
       "id",
       "itinerary",
       "moderation",
@@ -273,6 +274,11 @@
       "is_gear",
       "is_prose",
       "label"
+    ],
+    "contribution_sends": [
+      "id",
+      "sent_at",
+      "user_id"
     ],
     "contribution_standing": [
       "last_strike_at",
@@ -882,6 +888,10 @@
       "sources",
       "suggested_value",
       "verdict"
+    ],
+    "review_bot_accounts": [
+      "added_at",
+      "user_id"
     ],
     "review_worklist": [
       "area_id",

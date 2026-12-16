@@ -3,6 +3,7 @@ import { clickable } from "../../lib/clickable";
 import WallGradeBars from "./WallGradeBars.tsx";
 import type { WallGradeRow } from "./WallGradeBars.tsx";
 import AreaRowArrow from "./AreaRowArrow.tsx";
+import { FONT_MONO } from "../../lib/fonts.js";
 import WalkInMap from "../../lib/WalkInMap.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { childSortOptions, sortChildren, childSortFigure, getChildSort, setChildSort, CHILD_SORT_DEFAULT } from "../../lib/areaChildSort.js";
@@ -96,6 +97,10 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
     const n = a.route_count;
     return n.toLocaleString() + (side ? "" : " climb" + (n !== 1 ? "s" : ""));
   };
+  // THE BAR (owner, 2026-12-02 restyle; the look of the Climbs list's states): the figure each row prints -- its
+  // climbs, or its climbs of the sorted discipline -- against the largest on this list. Nothing new is read.
+  const figure = (a: T) => { const f = childSortFigure(a, key, { discCounts }); return f ? f.n : a.route_count; };
+  const maxFigure = rows.reduce((m, a) => Math.max(m, figure(a) || 0), 0);
   return <div>
     {side && map ? <div style={{ position: "relative", marginBottom: 10 }}>
       <WalkInMap pts={[]} park={null} crag={map.pin ? { lat: map.lat, lng: map.lng } : null} center={{ lat: map.lat, lng: map.lng }} height={120} zoom={map.zoom} label={"Map of " + map.name} />
@@ -117,7 +122,8 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ flex: 1, minWidth: 0, fontSize: side ? 13 : 15, fontWeight: 700, color: side ? C.blue : C.text, overflowWrap: "anywhere", lineHeight: 1.3 }}>{a.name}</span>
             {badge(a.id)}
-            <span style={{ flexShrink: 0, fontSize: 12, color: disc ? C.text : C.textMuted, fontWeight: disc ? 700 : 600, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{count(a)}</span>
+            {side || !maxFigure ? null : <span aria-hidden="true" style={{ flexShrink: 0, width: 48, height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{figure(a) ? <span style={{ display: "block", height: "100%", width: Math.max(4, Math.round(figure(a) / maxFigure * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>}
+            <span style={{ flexShrink: 0, minWidth: side ? undefined : 92, textAlign: "right", fontFamily: FONT_MONO, fontSize: 12, color: disc ? C.text : C.textSub, fontWeight: disc ? 600 : 500, whiteSpace: "nowrap" }}>{count(a)}</span>
             {side ? null : <AreaRowArrow C={C} />}
           </div>
           {g && g.length ? <WallGradeBars rows={g} name={a.name} total={a.route_count} C={C} /> : null}

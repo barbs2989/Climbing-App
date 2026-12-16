@@ -1397,3 +1397,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     a name match there pairs the wrong rows. It matches by name only when MP lists that name ONCE on the wall.
   - **Trap met (the merge tool):** `supabase db query` prints the SQL error on STDOUT and only "Initialising
     login role..." on stderr; reading stderr turned a refused pair into an unexplained stop.
+
+- **`check:crag-guide`** (2026-12-09, theCrag audit item 3) guards the area page's **Print guide** on a crag or
+  wall: `fetchCragGuide` (lib/db-catalog-more.js) reads the areas under it a level at a time and their climbs, and
+  `cragGuideHtml` (lib/cragGuide.js) turns them into one printSheet page. The guard bundles cragGuide.js with esbuild
+  and drives synthetic crags: grade bands ("5.10a" with "5.10d"), wall order (sort_order, an unplaced climb last by
+  name), sections (the crag first, walls depth-first A to Z, an empty wall left out), BEST AT EACH GRADE (worthy
+  climbs only, easiest band first), and the page itself: escaped, no undefined/null/NaN, a column nobody fills
+  dropped, lengths in the climber's units, no tick column when ticks were not read and a NOTE when the read failed,
+  PARTIAL when the read was cut. Wiring: the window opens BEFORE `await fetchCragGuide(` (a window opened after an
+  await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts.
+  - **What it cannot see.** Whether the printed page LOOKS right on paper (print one by hand), whether the live
+    read stays inside the caps on a real crag, and topos: the guide prints no topo images yet.

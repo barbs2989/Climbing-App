@@ -1,0 +1,969 @@
+{
+ "wa_another_man_s_car": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/112154170",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353",
+    "https://rakkup.com/guidebook/index-rock-climbing/another-man's-car/c25314",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11c",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/112154170",
+      "fact": "5.11c YDS, Trad, 2 pitches",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/another-man's-car/c25314",
+      "fact": "Index guide: Another Man's Car, 5.11c, 3 stars",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/112154170",
+      "fact": "Trad, 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_another_man_s_car",
+    "column": "guide_stars",
+    "from": null,
+    "to": 3,
+    "why": "The Index guide's own entry rates Another Man's Car 3 stars; stored null.",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/another-man's-car/c25314",
+     "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_another_man_s_car",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "cams BD #1 to #5 (P1 offwidth)",
+     "quickdraws (P2)",
+     "a few medium pieces for the P2 start"
+    ],
+    "why": "gear is empty. MP protection: P1 all gear, party used BD #1 to #5 (takes up to #5); P2 mostly bolted, a few medium pieces for the start unless approached from the Lamplighter anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/112154170"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_another_man_s_car",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "length_m (null): no source states a length.",
+   "anchor: MP says a bolted anchor tops P1 and P2 ends at the original bolted P2 anchor of Lamplighter; multi-pitch, not proposed."
+  ],
+  "disputed": [],
+  "notes": "Two pitches beside Lamplighter / Heaven's Gate P1: P1 the overhanging offwidth left of Lamplighter (5.11- per MP), P2 a bolted corner (5.11c) ending at Lamplighter's old P2 anchor. Its P1 is also the suggested start of Psilocybe Cyanescens (wa_psilocybe_cyanescens). Stored FA matches MP. No duplicate among the context rows. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_beat_box": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106555299",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/tempitchuous-area/s14681",
+    "https://rakkup.com/guidebook/index-rock-climbing/beat-box/c51795",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11d",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106555299",
+      "fact": "5.11d YDS, Sport, 3 pitches",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/beat-box/c51795",
+      "fact": "Index guide: Beat Box, 5.11d/12a, 4 stars (slash grade, lower half matches)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 3,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106555299",
+      "fact": "Sport, 260 ft (79 m), 3 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 79,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106555299",
+      "fact": "Sport, 260 ft (79 m), 3 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beat_box",
+    "column": "guide_stars",
+    "from": null,
+    "to": 4,
+    "why": "The Index guide's own entry rates Beat Box 4 stars; stored null.",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/beat-box/c51795",
+     "https://rakkup.com/guidebook/index-rock-climbing/tempitchuous-area/s14681"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beat_box",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "12 quickdraws",
+     "1 medium nut",
+     "blue and yellow TCU"
+    ],
+    "why": "gear is empty. MP protection: 12 draws, 1 medium nut, 1 blue and 1 yellow TCU. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106555299"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beat_box",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "commitment (null): MP gives Grade II; a commitment grade from MP alone is held.",
+   "bolts: MP gives draws, not a bolt count; not proposed."
+  ],
+  "disputed": [
+   "pitches: MP counts 3 (P1 shared with Jungle Fun / Tempitchuous); the Index guide calls it a two-pitch route that breaks off from the top of Jungle Fun P1. Same line, different counting; stored 3 kept."
+  ],
+  "notes": "Shares P1 with Jungle Fun (wa_d_dana_s_arch_area_jungle_fun) and Tempitchuous; the guide files all three under its Tempitchuous Area sector, between Dana's Arch and Earwax Wall. Not a duplicate. SAFETY (no stored prose to correct): descent is a lower from the top pitch to the P2 anchor, then two raps of about 100 ft and 70 ft from rap anchors in the plumb line under P2; MP warns to take care with a 60 m rope; the top pitch is still somewhat scruffy. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_dgs": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/107310316",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/107310316",
+      "fact": "5.9 YDS, Trad, 250 ft (76 m), 3 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 3,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/107310316",
+      "fact": "Trad, 250 ft (76 m), 3 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_dgs",
+    "column": "length_m",
+    "from": null,
+    "to": 76,
+    "why": "length_m is empty. MP: Trad, 250 ft (76 m), 3 pitches. Single source (fill from null).",
+    "evidence": [
+     "https://www.mountainproject.com/route/107310316"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_dgs",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "nuts",
+     "cams to fist size",
+     "extra hand-size cams or large nuts"
+    ],
+    "why": "gear is empty. MP protection: nuts and cams to wide-fist size; doubles in hand size or at least doubles of large nuts help on P2. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/107310316"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_dgs",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [],
+  "disputed": [],
+  "notes": "MP only: the Index guide's Upper Town Wall Left sectors (Dana's Arch Area, Tempitchuous Area, Earwax Wall) do not list DGS, and theCrag mirrors MP. Route shape per MP: P1 ~5.8+ to a big-fir ledge (a harder 5.11c alternative first pitch, \"The Death of Abraham Lincoln by Mounties\", has no catalog row), P2 ~5.9 about 150 ft to a bolted belay, P3 short original finish ~5.7, or a better two-pitch 5.9 variation finish out right (exposed ramp, then a bolted arete); the stored 3 pitches is the original line. Descent: rappel the route. Approach: farther left than The Back Road / Jungle Fun, just past the hand line. Not a duplicate of The Back Road (MP calls them the two easiest ways up the wall). Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_golden_road": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106255312",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353",
+    "https://rakkup.com/guidebook/index-rock-climbing/golden-road/c31737",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11c",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106255312",
+      "fact": "5.11c YDS, Sport, 380 ft (115 m), 5 pitches",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/golden-road/c31737",
+      "fact": "Index guide: Golden Road, 5.11c, 3 stars",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 5,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106255312",
+      "fact": "Sport, 380 ft (115 m), 5 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_golden_road",
+    "column": "guide_stars",
+    "from": null,
+    "to": 3,
+    "why": "The Index guide's own entry rates Golden Road 3 stars; stored null.",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/golden-road/c31737",
+     "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_golden_road",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "12 quickdraws"
+    ],
+    "why": "gear is empty. MP protection: 12 draws; all new bolts, double-bolted rap anchors. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106255312"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_golden_road",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP lists FA unknown; left null.",
+   "length_m (stored 116): MP states 380 ft (115 m); 380 ft is 115.8 m, so 116 is the same figure rounded differently. Not changed, not ledgered."
+  ],
+  "disputed": [],
+  "notes": "The arete line right of Heaven's Gate and left of Davis-Holland, starting from a big leaning boulder/flake. MP: every pitch is just under 30 m and the route raps quickly with a single 60 m rope; P1 is now 5.10 with no gear, and splitting it at a ledge avoids a possible ledge fall. Wildest Dreams (context) starts in the same spot and goes right; separate line. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_heaven_s_gate": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105816053",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353",
+    "https://rakkup.com/guidebook/index-rock-climbing/heaven's-gate/c25315",
+    "https://rakkup.com/guidebook/index-rock-climbing/lamplighter/c39572",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "pitches",
+    "value": 4,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/105816053",
+      "fact": "Trad, Sport, 4 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_heaven_s_gate",
+    "column": "guide_stars",
+    "from": null,
+    "to": 4,
+    "why": "The Index guide's own entry rates Heaven's Gate 4 stars; stored null.",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/heaven's-gate/c25315",
+     "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_heaven_s_gate",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "15 quickdraws",
+     "single rack to 3 in (P1)"
+    ],
+    "why": "gear is empty. MP protection: about 15 draws and a single rack to 3 in for the first (Lamplighter) pitch; parties often leave the trad gear at the P1 anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/105816053"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_heaven_s_gate",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [],
+  "disputed": [
+   "grade: MP 5.11a (stored), the Index guide 5.11b. Two sources disagree; stored value kept, not locked."
+  ],
+  "notes": "P1 is Lamplighter (5.10c), which the guide lists as its own route; the catalog has no Lamplighter row (searched by name). The remaining three pitches are bolted face, so MP types it Trad, Sport. SAFETY (no stored prose to correct): MP says a 70 m rope is needed for the rappels; an MP photo caption shows the spot where a crux hold (the \"horn\") used to be, so the crux may have changed. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_pencil_thin_mustache": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117331872",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117331872",
+      "fact": "5.12a YDS, Trad, 60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_pencil_thin_mustache",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: Trad, 60 ft (18 m), one thin corner-to-flake length ending at an anchor. Single pitch.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117331872"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_pencil_thin_mustache",
+    "column": "length_m",
+    "from": null,
+    "to": 18,
+    "why": "length_m is empty. MP: 60 ft (18 m). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117331872"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_pencil_thin_mustache",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "gear: MP's protection line is a guess (\"Small cams?\"); not proposed.",
+   "fa: stored \"Old aid variation. FFA: Erik Thixton, Greg Olsen, Darryl Cramer\" mixes the old aid ascent and the free ascent in one string, with ffa null. Catalog defect (an fa/ffa split); one source, not rewritten."
+  ],
+  "disputed": [],
+  "notes": "Not in the Index guide's sectors; MP only. The second right-facing corner left of Dana's Arch. SAFETY: the 2019 MP page says the route needs a new anchor (the poster planned to add one); no later source confirms it was replaced, so check the anchor before lowering. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_psilocybe_cyanescens": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/114958085",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11b/c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114958085",
+      "fact": "5.11b/c YDS, Trad, 400 ft (121 m), 6 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 6,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114958085",
+      "fact": "Trad, 400 ft (121 m), 6 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_psilocybe_cyanescens",
+    "column": "length_m",
+    "from": null,
+    "to": 121,
+    "why": "length_m is empty. MP: Trad, 400 ft (121 m), 6 pitches. Single source (fill from null).",
+    "evidence": [
+     "https://www.mountainproject.com/route/114958085"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_psilocybe_cyanescens",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "cams to 6 in for the Another Man's Car start",
+     "doubles of small cams to 0.75",
+     "single #1 and #2 cams",
+     "quickdraws and extendable draws"
+    ],
+    "why": "gear is empty. MP protection: gear to 6 in if starting on Another Man's Car; for Lamplighter doubles to .75, single #1 and #2, extendable draws and quickdraws; P4 takes a #3 or #4. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/114958085"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_psilocybe_cyanescens",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [],
+  "disputed": [],
+  "notes": "MP only (2018 line, not in the Index guide's sectors). P1 is Another Man's Car P1 (or Lamplighter) to the Brett and Scott 'Frog Corner' anchor; P3 shares a ledge with Brett and Scott's P2 anchor; P4 tops at Sabbath Ledge. Overlaps but is not a duplicate of Brett and Scott or Another Man's Car. The Ruthless Objectification of Dan Kluskiewicz shares its first three pitches and P4 start. Descent per MP: a plumb-line rappel route from the P5 anchor down past the P3-base anchor to an anchor on a steep wall, away from P1-P2. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_the_brett_thompson_and_scott_fuller_memorial_route": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111825946",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://stephabegg.com/?p=8767",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111825946",
+      "fact": "5.10c YDS, Trad, 5 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 5,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111825946",
+      "fact": "Trad, 5 pitches",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://stephabegg.com/?p=8767",
+      "fact": "trip report: Brett Thompson and Scott Fuller Memorial Route, 5.10+, 5 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_the_brett_thompson_and_scott_fuller_memorial_route",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "12 quickdraws",
+     "nuts including small brass nuts",
+     "cams doubled to 2 in",
+     "single #3 and #4 cams"
+    ],
+    "why": "gear is empty. MP protection: 12 draws, nuts including brassies, doubles to 2 in, single #3/#4 (the large cams are left at the P2 anchor). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111825946"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_brett_thompson_and_scott_fuller_memorial_route",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "length_m (null): no source states a length."
+  ],
+  "disputed": [],
+  "notes": "Pitch lock note: Abegg's trip reports often follow MP, so the two may not be fully independent (brief AK rule); the coordinator may treat pitches as single-source. Abegg gives 5.10+, which does not settle a 5.10c lock, so grade is MP only. Line: Lamplighter to the top of the chimney, left to the Frog Corner (P2 5.9), a bolted roof (P3 crux), then two 5.10- face pitches. SAFETY (no stored prose to correct): rappel the route with a single 70 m rope (MP and Abegg); Abegg notes a horizontal tree at the top that could topple in a windstorm. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_the_crimson_eye": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/111804803",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-crimson-eye/c51541",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "pitches",
+    "value": 4,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/111804803",
+      "fact": "Trad, 4 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_the_crimson_eye",
+    "column": "guide_stars",
+    "from": null,
+    "to": 3,
+    "why": "The Index guide's own entry rates The Crimson Eye 3 stars; stored null.",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/the-crimson-eye/c51541",
+     "https://rakkup.com/guidebook/index-rock-climbing/dana's-arch-area/s12353"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_crimson_eye",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "14 quickdraws",
+     "single rack to 1 in",
+     "single rack to 3 in for P1"
+    ],
+    "why": "gear is empty. MP protection: 14 draws, single rack to 1 in, single rack to 3 in for Lamplighter. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/111804803"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_crimson_eye",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access holds the stale National Forest template (Mt. Baker-Snoqualmie NF, Skykomish RD, Northwest Forest Pass, Mount Persis notes), which is wrong for Index. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored \"5.11\" (MP); the Index guide gives 5.11-. A one-source refinement of an existing grade is held."
+  ],
+  "disputed": [],
+  "notes": "Starts on Lamplighter to Heaven's Gate's P1 anchor, then breaks left into a small corner. SAFETY (no stored prose to correct): MP says it can be rappelled on a single 70 m, but the line traverses, so rapping Heaven's Gate is easier. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_d_dana_s_arch_area_the_ruthless_objectification_of_dan_kluskiewicz": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201362096",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://www.mountainproject.com/route/114958085",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_d_dana_s_arch_area_the_ruthless_objectification_of_dan_kluskiewicz",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Ben Hubbard 2025. One source; a blank FA needs two.",
+   "grade, pitches, length: scope question (below); nothing proposed."
+  ],
+  "disputed": [],
+  "notes": "Scope / clean-up candidate: MP (2025, the only source) describes it as 'sort of a variation' of Psilocybe Cyanescens (wa_psilocybe_cyanescens): the first three pitches ARE Psilocybe P1-P3, P4 starts up Psilocybe's P4 then cuts left to Cheeto Ledge, and only P5-P6 are new; it also gives access to Dana's Arch's upper two pitches. No independent publisher lists it, so per the brief S rule it may be an MP-only variation. Only the access fix is proposed. SAFETY (no stored prose to correct): MP says not to rappel this route (it traverses); walk off or rap the Brett and Scott or Psilocybe anchors; P6 passes a hollow-sounding block. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ },
+ "wa_d_dana_s_arch_area_jungle_fun": {
+  "area": "wa_dana_s_arch_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/112154868",
+    "https://www.mountainproject.com/area/107614498/danas-arch-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/tempitchuous-area/s14681",
+    "https://rakkup.com/guidebook/index-rock-climbing/jungle-fun/c39563",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11c",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/112154868",
+      "fact": "5.11c YDS, Sport, 2 pitches",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/jungle-fun/c39563",
+      "fact": "Index guide: Jungle Fun, 5.11c, 3 stars",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/112154868",
+      "fact": "Sport, 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_d_dana_s_arch_area_jungle_fun",
+    "column": "guide_stars",
+    "from": null,
+    "to": 3,
+    "why": "The Index guide's own entry rates Jungle Fun 3 stars; stored null.",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/jungle-fun/c39563",
+     "https://rakkup.com/guidebook/index-rock-climbing/tempitchuous-area/s14681"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_d_dana_s_arch_area_jungle_fun",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AR section 2: at Dana's Arch Area (47.82355,-121.56685) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56685,47.82355&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP gives '~10 bolts' for P1 only, approximate; not proposed.",
+   "length_m: no source states it."
+  ],
+  "disputed": [],
+  "notes": "P1 (5.10c) is shared with Beat Box and Tempitchuous; P2 (5.11c) takes the right-hand bolt line, not the hollow flake (which leads to Beat Box / Tempitchuous). The guide files it under the Tempitchuous Area. The Back Road (context) starts about 10 ft to its left; separate line. Raptor closure: the WCC's May 2017 notice closed the Upper Town Wall from the waterfall to the Golden Arch (Waterway, Technicians of the Sacred, lower Good Girls Like Bad Boys and Sisu) until July 15, 2017 for nesting peregrines; that section is not the Dana's Arch Area, and no current (2026) closure was found. WCC, State Parks and WDFW monitor the walls each year."
+ }
+}

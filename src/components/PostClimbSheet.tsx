@@ -3,9 +3,9 @@
 // crew card's Log / Vouch / Climb with them again. A climb logged with tagged partners and no crew ended at a
 // toast, and a partner who answered "I was there" got one Vouch link and nothing in their own logbook.
 //
-// This sheet opens at both moments -- the logger's save (LogClimbSheet / QuickLog, when the log tags a
-// real partner) and the partner's "I was there" (LogTagConfirmations' confirmed handler in App) -- and
-// offers the same three moves for that one climb. It writes nothing itself: Log it too opens the log form
+// This sheet opens when a partner answers "I was there" (LogTagConfirmations' confirmed handler in App) and
+// offers three moves for that one climb. Until 2026-12-09 it also opened on the logger's own save; the log form
+// now stays open after the tick and carries Vouch and Climb with them again itself, in Your party. It writes nothing itself: Log it too opens the log form
 // with the climb, the day and the other climber already filled in; Vouch opens GiveVouch with this climb
 // first; Climb with them again opens the Crews tab's own Start-a-crew sheet for these people. So every
 // write is the one those screens already make, and every claim on this sheet is one of theirs.

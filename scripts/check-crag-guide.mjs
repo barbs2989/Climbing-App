@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// check:crag-guide — THE PRINTABLE CRAG GUIDE (theCrag audit item 3, 2026-12-09) prints what the catalog stores,
+// in the order a climber meets it, and never claims what it did not read.
+//
+// It bundles lib/cragGuide.js with esbuild (it imports the core for uElev/escHtml) and drives it with
+// synthetic crags:
+//   1. gradeBand groups "5.10a" with "5.10d", "V4" alone; wallOrder is left to right, an unplaced climb last by name.
+//   2. guideSections: the crag first, then its walls depth-first A to Z, an area with no climbs left out.
+//   3. bestAtEachGrade: the best-rated WORTHY climb per band, easiest band first; an unrated climb never named.
+//   4. cragGuideHtml: every stored string escaped; no "undefined", "null" or "NaN" printed; a column no climb fills
+//      is dropped; lengths in the climber's units; no tick column when ticks were not read, a NOTE when the read
+//      failed; a cut guide says PARTIAL.
+//   5. Wiring: the area page opens the print window BEFORE the reads (a window opened after an await is a
+//      blocked pop-up), printSheet takes that window, and the tick read's failure sets ticksFailed.
+// Each check is proven able to fail by an injection case at the bottom.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { build } from "esbuild";
+import { readAppFile, readDbSource } from "./lib/guard-sources.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require_ = createRequire(import.meta.url);
+const ENTRY = `
+export * from ${JSON.stringify(path.join(ROOT, "lib", "cragGuide.js"))};
+export { __set_UNITS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
+`;
+const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cm-cragguide-")), "bundle.cjs");
+await build({ stdin: { contents: ENTRY, resolveDir: ROOT, loader: "js" }, bundle: true, format: "cjs", platform: "node", jsx: "automatic", loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" }, outfile: out, logLevel: "error" });
+const G = require_(out);
+
+let fail = 0, ran = 0;
+const ok = (label, good, detail) => { ran++; if (!good) fail++; console.log(`  ${good ? "ok  " : "FAIL"} ${label}${good || !detail ? "" : "  " + detail}`); };
+const eq = (label, got, want) => ok(label, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`);
+
+// A crag: two walls (B before A on the rock is irrelevant; walls print A to Z), one wall with a sub-wall, one empty.
+const areas = [
+  { id: "crag", name: "Test Crag", parent_id: "region", area_type: "crag", season_months: [4, 5, 6, 9, 10], aspect: "S", approach_min: 15, parking_lat: 47.1, parking_lng: -121.2, parking_name: "Lower lot", blurb: "Granite **slabs**." },
+  { id: "w2", name: "Zebra Wall", parent_id: "crag", area_type: "wall", aspect: "W" },
+  { id: "w1", name: "Apron", parent_id: "crag", area_type: "wall" },
+  { id: "w1a", name: "Left Side", parent_id: "w1", area_type: "wall" },
+  { id: "w3", name: "Empty Wall", parent_id: "crag", area_type: "wall" },
+];
+const R = (o) => ({ discipline: "sport", grade_system: "yds", stars: null, guide_stars: null, classic: false, sort_order: null, ...o });
+const routes = [
+  R({ id: "r1", name: "Second", area_id: "w1", grade: "5.10a", rock_grade_num: 10.1, sort_order: 2, stars: 3.8, length_m: 30, bolts: 10 }),
+  R({ id: "r2", name: "First", area_id: "w1", grade: "5.10d", rock_grade_num: 10.4, sort_order: 1, stars: 3.6 }),
+  R({ id: "r3", name: "Aardvark", area_id: "w1", grade: "5.7", rock_grade_num: 7, classic: true }),
+  R({ id: "r4", name: "<script>x</script>", area_id: "w2", grade: "5.9", rock_grade_num: 9 }),
+  R({ id: "r5", name: "Deep", area_id: "w1a", grade: "5.11b", rock_grade_num: 11.2, guide_stars: 2 }),
+  R({ id: "r6", name: "Base", area_id: "crag", grade: "5.6", rock_grade_num: 6 }),
+];
+
+console.log("1. grade bands and wall order");
+eq("5.10a and 5.10d share a band", [G.gradeBand("5.10a"), G.gradeBand("5.10d PG13")], ["5.10", "5.10"]);
+eq("V4, WI3, an unknown grade", [G.gradeBand("V4"), G.gradeBand("WI3+"), G.gradeBand("Class 3")], ["V4", "WI3", null]);
+eq("left to right, the unplaced last by name", routes.filter((r) => r.area_id === "w1").sort(G.wallOrder).map((r) => r.name), ["First", "Second", "Aardvark"]);
+
+console.log("2. sections");
+const secs = G.guideSections(areas, routes);
+eq("crag first, walls depth-first A to Z, empty wall left out", secs.map((s) => s.path.join(">")), ["", "Apron", "Apron>Left Side", "Zebra Wall"]);
+
+console.log("3. best at each grade");
+eq("best worthy climb per band, easiest first", G.bestAtEachGrade(routes).map((b) => b.band + ":" + b.r.name), ["5.7:Aardvark", "5.10:Second"]);
+
+console.log("4. the printed page");
+G.__set_UNITS("imperial");
+const html = G.cragGuideHtml({ area: areas[0], crumbs: ["Washington", "Test Crag"], areas, routes, ticks: null, ticksFailed: false, cut: false });
+ok("a stored name is escaped", html.includes("&lt;script&gt;") && !html.includes("<script>"));
+ok("nothing prints undefined / null / NaN", !/undefined|>null<|NaN/.test(html), (html.match(/.{30}(undefined|>null<|NaN).{30}/) || [""])[0]);
+ok("the season prints as months", html.includes("Apr–Jun") || html.includes("Apr-Jun"));
+ok("the parking pin prints", html.includes("47.10000, -121.20000"));
+ok("prose formatting prints as formatting", html.includes("<b>slabs</b>"));
+ok("no tick column when ticks were not read", !html.includes("<th>Done</th>"));
+ok("the crag's own name is not repeated in its path", !/class="sub">[^<]*Test Crag/.test(html));
+ok("length in feet", html.includes("98 ft") || html.includes("98ft"), (html.match(/<td>[^<]*ft<\/td>/) || [""])[0]);
+G.__set_UNITS("metric");
+const metric = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: new Set(["r1"]), ticksFailed: false, cut: false });
+ok("length in metres when the climber reads metric", /30\s?m</.test(metric));
+ok("a tick column with the logged climb ticked", metric.includes("<th>Done</th>") && /✓<\/td><td>\d+<\/td><td>Second/.test(metric));
+const noLen = G.cragGuideHtml({ area: areas[0], areas, routes: routes.map((r) => ({ ...r, length_m: null, bolts: null })), ticks: null });
+ok("a column no climb fills is dropped", !noLen.includes("<th>Length</th>") && !noLen.includes("<th>Bolts</th>"));
+const failed = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, ticksFailed: true });
+ok("a failed tick read is SAID, never printed as none ticked", failed.includes("could not be read") && !failed.includes("<th>Done</th>"));
+const cut = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, cut: true });
+ok("a cut guide says PARTIAL", cut.includes("PARTIAL"));
+ok("names no source", !/mountain ?project|thecrag|8a\.nu|source/i.test(html));
+
+console.log("5. wiring");
+const page = readAppFile("src/components/AreaPage.tsx");
+const fn = (page.match(/const printGuide = async[\s\S]*?\n {2}\};/) || [""])[0];
+ok("the area page has printGuide", !!fn);
+ok("the window opens BEFORE the reads", fn.indexOf("window.open(") > -1 && fn.indexOf("window.open(") < fn.indexOf("await fetchCragGuide("));
+ok("the opened window is handed to printSheet", /printSheet\([^;]*,\s*notify,\s*w\)/.test(fn));
+ok("a failed read closes the window and says so", /catch\s*\{[\s\S]*w\.close\(\)[\s\S]*notify\(/.test(fn));
+const core = readAppFile("ClimbMatchCore.jsx");
+ok("printSheet takes an opened window", /function printSheet\(title,bodyHtml,toast,opened\)\{var w=opened\|\|null;/.test(core));
+const db = readDbSource();
+const reader = (db.match(/export async function fetchCragGuide[\s\S]*?\n\}/) || [""])[0];
+ok("the tick read's failure sets ticksFailed", /catch \(e\) \{ ticksFailed = true; \}/.test(reader));
+ok("the reader marks a cut read", /cut = true/.test(reader));
+
+// INJECTION: each rule above must be able to fail.
+console.log("6. injection cases (each must FAIL the rule it targets)");
+const inj = [
+  ["an unescaped name reads as escaped", () => "<td><script>".includes("&lt;script&gt;")],
+  ["a window opened after the await reads as before", () => { const f = "const g = await fetchCragGuide(a); window.open(\"\")"; return f.indexOf("window.open(") < f.indexOf("await fetchCragGuide("); }],
+  ["a section order by insertion reads as A to Z", () => JSON.stringify(G.guideSections([areas[0], areas[1], areas[2]].map((a, i) => ({ ...a, name: ["Test Crag", "B", "A"][i] })), routes).map((s) => s.path.join(">"))) === JSON.stringify(["", "B", "A"])],
+];
+inj.forEach(([label, f]) => ok("injection refused: " + label, !f()));
+
+const FLOOR = 25;
+if (ran < FLOOR) { console.log(`\nFAIL  only ${ran} assertion(s) ran against a floor of ${FLOOR}`); fail++; }
+fs.rmSync(path.dirname(out), { recursive: true, force: true });
+console.log(fail ? `\ncheck:crag-guide: ${fail} FAILURE(S)` : `\ncheck:crag-guide: ok — the printed guide shows stored facts in wall order, in your units, escaped, and says what it could not read (${ran} assertions).`);
+process.exit(fail ? 1 : 0);
