@@ -8,8 +8,6 @@ const swaps = [
   [/\ba solid (group|number|share) of\b/g, "many"],
   [/\ba solid group at\b/g, "many at"],
   [/\ba good share of\b/g, "many"],
-  [/\bplenty of\b/g, "many"],
-  [/\bwith plenty (at|in|from)\b/g, "with many $1"],
   [/\boffers\b/g, "has"],
   [/\boffer\b/g, "have"],
   [/\bis home to\b/g, "has"],
