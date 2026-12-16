@@ -110,6 +110,13 @@ const CLASSIC_GUIDE_STARS = 3, CLASSIC_CLIMBER_STARS = 3.5;
 function isAreaClassic(r: AreaPageRoute) { return !!r.classic || (r.guide_stars != null && r.guide_stars >= CLASSIC_GUIDE_STARS) || (r.stars != null && r.stars >= CLASSIC_CLIMBER_STARS); }
 // Best first, as area_classics (0393) orders the areas above: the classic score, else guidebook stars, else ours.
 function classicQuality(r: AreaPageRoute) { return Number(r.classic_score ?? r.guide_stars ?? r.stars ?? 0); }
+// The discipline the Getting there map's crag pin draws (owner, 2026-12-16: the crag pin is the climb's discipline icon):
+// ONE discipline when every climb here is it ("rock" split by style, the way catOf does), else none, which draws the
+// carabiner. A crag of sport and trad is not a sport crag.
+function pinDisc(routes: AreaPageRoute[] | null | undefined): string | null {
+  const ds = new Set((routes || []).map(r => { const d = String(r.discipline || "").toLowerCase(); return d === "rock" ? String(r.style || "trad").toLowerCase() : d; }).filter(Boolean));
+  return ds.size === 1 ? [...ds][0] : null;
+}
 function areaClassics(routes: AreaPageRoute[]) {
   return routes.filter(isAreaClassic).sort((a: AreaPageRoute, b: AreaPageRoute) => (b.classic ? 1 : 0) - (a.classic ? 1 : 0) || classicQuality(b) - classicQuality(a) || (b.guide_stars || 0) - (a.guide_stars || 0) || (b.stars || 0) - (a.stars || 0) || a.name.localeCompare(b.name));
 }
@@ -602,7 +609,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
       {/* GETTING THERE -- the one drive control on the area page: the words first, then the map. ONLY where a
           destination is actionable: "Directions to Colorado" routes you to a state centroid. A crag, peak or
           wall has somewhere you can actually park (check:area-surfaces reads this gate). */}
-      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
+      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat disc={pinDisc(routes)} trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
 
       {wide ? null : partnersEl}
 

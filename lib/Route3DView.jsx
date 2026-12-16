@@ -15,7 +15,7 @@
 // own colour, icon, climb count and an Open button.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { C, WP_COLORS, WP_STYLE, wpType } from "../ClimbMatchCore.jsx";
+import { C, WP_COLORS, WP_STYLE, wpType, wpIconHtml, wpInk } from "../ClimbMatchCore.jsx";
 import { MAP_TILE_URLS, TILE_CREDIT } from "./mapKit";
 import { POP_CLOSE } from "./popupChrome.js";
 
@@ -118,7 +118,8 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
           el.setAttribute("aria-label", (w.name || ty || "Waypoint") + (ty && w.name ? ", " + ty : ""));
           el.style.cssText = "width:24px;height:24px;border-radius:12px;border:2px solid #fff;background:" + col + ";color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.6)";
           // iconHtml is the app's own static SVG (discIconMarkup), never text from the data.
-          if (w.iconHtml) el.innerHTML = w.iconHtml; else el.textContent = st ? st.glyph : "•";
+          // A typed pin draws its type's own icon (wpIconHtml, the app's static SVG), the crag one its `disc`, in the ink that reads on its fill.
+          if (w.iconHtml) el.innerHTML = w.iconHtml; else if (st) { el.innerHTML = wpIconHtml(ty, 14, wpInk(col), w.disc); } else el.textContent = "•";
           const pop = new ml.Popup({ offset: 14, closeButton: false, maxWidth: "240px" });
           const card = document.createElement("div");
           card.style.cssText = "font-size:13px;line-height:1.4;color:#111";

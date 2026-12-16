@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { C } from "../ClimbMatchCore.jsx";
+import { C, WpIcon, wpColor, wpDivIcon, wpInk } from "../ClimbMatchCore.jsx";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useSlopeOverlay } from "./mapKit";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 
-// A small map of a crag's walk in (0397): the line over the parking pin (P) and the crag
-// (C), on Topo, which draws the mapped footpaths. Used on the crag's own page (Getting there) and in
+// A small map of a crag's walk in (0397): the line over the parking pin and the crag pin, on Topo, which draws the mapped footpaths. Used on the crag's own page (Getting there) and in
 // the owner's trail queue. `pts` is [[lat,lng],...]; `park` and `crag` are {lat,lng} or null.
 /** @type {(gpx: unknown) => number[][]} */
 export const walkInPts = (gpx) => (Array.isArray(gpx) ? gpx : []).map((p) => (Array.isArray(p) ? [Number(p[0]), Number(p[1])] : p && typeof p === "object" ? [Number(p.lat), Number(p.lng)] : null)).filter((p) => p && isFinite(p[0]) && isFinite(p[1]));
@@ -18,12 +17,15 @@ export const walkInPts = (gpx) => (Array.isArray(gpx) ? gpx : []).map((p) => (Ar
 // `expandable` (the crag page's Getting there, owner 2026-11-24: "getting there map needs to allow you to expand full
 // screen"): the Street / Satellite / Topo row the route map has, with 3D at its end, and a ⤢ that opens the same map
 // full screen, where it can be zoomed to read the mapped trails. `title` names that full-screen view.
-// `summit`: the place pin is a PEAK's summit, drawn "S" and keyed "Summit" (owner note 2026-11-26: "Getting there
+// THE PINS ARE THE ROUTE MAP'S PINS (owner, 2026-12-16): the parking is a Trailhead and the place is the Crag (its
+// icon the crag's discipline, `disc`) or the Summit, drawn by core's wpDivIcon. They were letters, a blue P (the route
+// map's Water colour) and an orange C (its Summit colour), so one crag looked different on every map.
+// `summit`: the place pin is a PEAK's summit, keyed "Summit" (owner note 2026-11-26: "Getting there
 // section on peaks map shows c for crag when it's a peak not a crag"). A peak's own coordinate is its top, the way
 // Peakbagger, CalTopo and our own route map (WP_STYLES "Summit") mark it; every other caller's pin is a crag or wall.
-/** @param {{ pts: any, park: any, crag: any, center?: { lat: number, lng: number } | null, height?: number, zoom?: number, label?: string, on3d?: () => void, expandable?: boolean, title?: string, summit?: boolean }} props */
-export default function WalkInMap({ pts, park, crag, center = null, height = 200, zoom, label, on3d, expandable = false, title, summit = false }) {
-  const [destLetter, destWords] = summit ? ["S", "Summit"] : ["C", "The crag"];
+/** @param {{ pts: any, park: any, crag: any, center?: { lat: number, lng: number } | null, height?: number, zoom?: number, label?: string, on3d?: () => void, expandable?: boolean, title?: string, summit?: boolean, disc?: string | null }} props */
+export default function WalkInMap({ pts, park, crag, center = null, height = 200, zoom, label, on3d, expandable = false, title, summit = false, disc = null }) {
+  const [destType, destWords] = summit ? ["Summit", "Summit"] : ["Crag", "The crag"];
   const div = useRef(null), roRef = useRef(null), mapRef = useRef(null), tileRef = useRef(null), dialogRef = useRef(null), expandBtn = useRef(null);
   const [fail, setFail] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -37,7 +39,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const me = useFollowMe(mapRef, { C, zoom: 16 });
   useSlopeOverlay(mapObj, slopeOn && fullscreen);
   // Each build reads these; the map is rebuilt only when it moves into or out of full screen (its box changes).
-  const init = useRef({ pts, park, crag, center, zoom, destLetter });
+  const init = useRef({ pts, park, crag, center, zoom, destType, disc });
   const layerNow = useRef(baseLayer);
   layerNow.current = baseLayer;
   useEffect(() => {
@@ -45,14 +47,14 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
     loadLeaflet(() => {
       if (cancelled || !div.current || mapRef.current || !window.L) return;
       const L = window.L, map = L.map(div.current, { attributionControl: false, zoomControl: fullscreen });
-      const { pts: p0, park: k0, crag: c0, center: m0, zoom: z0, destLetter: d0 } = init.current;
+      const { pts: p0, park: k0, crag: c0, center: m0, zoom: z0, destType: d0, disc: disc0 } = init.current;
       applyBaseLayer(map, tileRef, layerNow.current);
       // P is drawn ABOVE C (owner note 2026-11-25: a crag whose parking sits a stone's throw from its own coordinate showed
       // only the C, the P hidden underneath it, though the editor's map and Google Maps both showed the parking).
-      const pin = (p, label, color, z) => L.marker([p.lat, p.lng], { keyboard: false, interactive: false, zIndexOffset: z || 0, icon: L.divIcon({ className: "", iconSize: [22, 22], iconAnchor: [11, 11], html: '<div style="width:22px;height:22px;border-radius:50%;background:' + color + ';border:2px solid #fff;color:#fff;font:700 11px/18px system-ui;text-align:center">' + label + "</div>" }) }).addTo(map);
+      const pin = (p, t, z) => L.marker([p.lat, p.lng], { keyboard: false, interactive: false, zIndexOffset: z || 0, icon: wpDivIcon(L, t, 24, null, false, disc0) }).addTo(map);
       const bounds = p0.slice();
-      if (k0) { pin(k0, "P", C.blue, 1000); bounds.push([k0.lat, k0.lng]); }
-      if (c0) { pin(c0, d0, C.orange); bounds.push([c0.lat, c0.lng]); }
+      if (k0) { pin(k0, "Trailhead", 1000); bounds.push([k0.lat, k0.lng]); }
+      if (c0) { pin(c0, d0); bounds.push([c0.lat, c0.lng]); }
       if (m0 && !bounds.length) bounds.push([m0.lat, m0.lng]);
       if (p0.length > 1) L.polyline(p0, { color: C.orange, weight: 4 }).addTo(map);
       // FRAME AGAIN ONCE THE BOX HAS ITS SIZE. Framed at build time, while the page was still laying the map out, the
@@ -77,17 +79,16 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   // Full screen takes focus, so Escape and a screen reader start inside it; leaving hands it back to the ⤢.
   useEffect(() => { if (fullscreen) { try { dialogRef.current && dialogRef.current.focus({ preventScroll: true }); } catch (e) { /* not focusable yet */ } } }, [fullscreen]);
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) { /* the page moved on */ } }, 0); };
-  const name = label || "Map of the walk in from the parking pin (P) to the " + (summit ? "summit (S)" : "crag (C)");
+  const name = label || "Map of the walk in from the parking to the " + (summit ? "summit" : "crag");
   const mapDiv = <div ref={div} role="img" aria-label={name} style={fullscreen ? { flex: "1 1 auto", minHeight: 160, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface } : { height, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface }} />;
   const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} slope={fullscreen} slopeOn={slopeOn} setSlopeOn={setSlopeOn} /> : null;
   const locateBtn = expandable && !fail ? <LocateButton me={me} C={C} /> : null;
   const geoErr = expandable && me.err ? <div style={{ fontSize: 11.5, color: me.asking ? C.textSub : C.amber, marginTop: 6 }}>{me.err}</div> : null;
   const failEl = fail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted }}>The map couldn't load.</div> : null;
-  // A KEY UNDER THE MAP (owner note 2026-11-25: "does the C mean crag? It's unclear"). The pins stay letters, the
-  // way 27 Crags and theCrag mark a crag's parking with a P, but each letter is now named beside a copy of its pin.
-  const dot = (bg, t) => <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 9, background: bg, border: "2px solid #fff", color: "#fff", font: "700 10px/14px system-ui", textAlign: "center", flexShrink: 0, boxSizing: "border-box" }}>{t}</span>;
-  const keyItem = (bg, t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>{dot(bg, t)}{words}</span>;
-  const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 6, fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem(C.blue, "P", "Parking") : null}{crag ? keyItem(C.orange, destLetter, destWords) : null}</div> : null;
+  // A KEY UNDER THE MAP (owner note 2026-11-25: "does the C mean crag? It's unclear"): each pin named beside a copy of it.
+  const dot = (t) => <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 9, background: wpColor(t), border: "2px solid #fff", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxSizing: "border-box" }}><WpIcon t={t} size={11} color={wpInk(wpColor(t))} disc={disc} /></span>;
+  const keyItem = (t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>{dot(t)}{words}</span>;
+  const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 6, fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem("Trailhead", "Parking") : null}{crag ? keyItem(destType, destWords) : null}</div> : null;
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
