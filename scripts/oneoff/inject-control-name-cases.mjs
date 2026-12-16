@@ -45,16 +45,18 @@ const CASES = [
     why: "announced as a plain button, so aria-checked has no role to attach to",
   },
   {
-    // Two claims in one edit: that this button is SCANNED at all, and that <Lbl> is what names it.
+    // Two claims in one edit: that this button is SCANNED at all, and that its name is what passes it.
     // A no-op attribute edit proved neither -- it would have passed against a guard that never
-    // looked at the button. Swapping Lbl for a component that renders NO text must therefore FAIL.
-    name: "4 Lbl is what names a back button",
+    // looked at the button. Since 2026-12-16 every back button is the arrow alone, named by its
+    // aria-label (check:popup-chrome rule 7 requires that label); this guard counts the bare "←" as
+    // text, so the case takes BOTH away -- the aria-label and title, and the arrow for a text-less
+    // icon -- and must therefore FAIL. (Was: <Lbl s={"← Back"}/> swapped for the icon.)
+    name: "4 a back button's name is what passes it",
     file: "src/components/RoutesTab.tsx",
-    find: 'setRouteView("areas")} style={POP_BACK}',
-    repl: 'setRouteView("areas")} data-inj="1" style={POP_BACK}',
-    then: { find: '{<Lbl s={"\u2190 Back"}/>}</button>', repl: '{<ActionIcon name="back" size={14}/>}</button>' },
+    find: '<button title="Back" aria-label="Back" onClick={()=>setRouteView("areas")} style={POP_BACK}>{"\u2190"}</button>',
+    repl: '<button onClick={()=>setRouteView("areas")} data-inj="1" style={POP_BACK}>{<ActionIcon name="back" size={14}/>}</button>',
     expect: "fail",
-    why: "with Lbl swapped for a text-less component the button is genuinely unnamed, so this MUST fail",
+    why: "with no aria-label and a text-less icon for the arrow the button is genuinely unnamed, so this MUST fail",
   },
   {
     name: "5 aria-pressed accepted as state",
