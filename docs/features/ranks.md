@@ -115,6 +115,16 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Peaks**: different summit areas with a Summit tick, or a log marked *Also reached the summit* (`climb_logs.summited`, 0373), on a mountaineering, alpine or scrambling route. `leaderboard()` and `rank_breakdown()` both read `tick_type = 'summit' OR summited`.
 - **Vert 1yr**: for SENT logs in the last 365 days, the route's `gain_ft`, else its length (`length_m`).
 - **Days 1yr**: different dates with a counted log. (`logged`, counted logs with attempts, stays in `stats` for the discipline eligibility test; its board is gone.)
+- **This month** (0663, 2026-12-16; theCrag audit item 5, theCrag's monthly competitions): three boards in their own
+  *This month* group of the Ranking menu, signed in only (the signed-out board offers none): **Days this month**
+  (different dates with a counted log), **Sends this month** (different routes sent) and **Vert this month** (the Vert
+  height of the climbs sent), each from the 1st of the calendar month by `current_date`, the clock "recent" uses, so the
+  window turns at midnight UTC. Like Days and Vert they count every counted log, backed or not (a confirmation often
+  lands days later, so a backed-only month board would read low at each month's start); Send points stay all-time.
+  `leaderboard()` carries `daysMo`, `vertMo`, `sendsMo` in `stats.all` and in every `by.<type>` and ranks the three
+  boards in its `metric` CTE; `rank_breakdown()` marks each line `this_mo` and its summary holds the three boards, so
+  *How N adds up* lists the month's climbs (`itemsFor`) and adds up to the row. `check:rank-breakdown` holds both
+  functions to one `this_mo` rule and the sheet to "since the 1st of this month". Help & FAQ › Ranks has a line on them.
 - **Classic climbs**: different classic routes sent.
 - **Per type**: on any type but All, Days, Vert, Classics and Peaks read `stats.all.by.<type>`
   (sport and trad also roll up as `rock`), so the Bouldering board's Days are bouldering days.
