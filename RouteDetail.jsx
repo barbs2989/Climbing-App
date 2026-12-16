@@ -378,23 +378,6 @@ function strapTrim(s){return String(s||"").replace(/\s*·\s*$/,"").replace(/^\s*
    list of absences rather than a climb. Same words, same fix link, one thin rule and muted
    11.5px text. The button keeps a 30px tap target via padding, since shrinking type must
    not shrink the touch area. */
-/* The one thing worth keeping out of the DATA CONFIDENCE box. That box graded every route
-   ("Not reviewed", "no community confirmations yet") whether or not it had anything to say,
-   which is what made it noise. On 19 routes `verif` says something specific and worth
-   knowing — "UNVERIFIED LOCATION: the parent area could not be found on Mountain Project" —
-   and that is a caveat about a real climb, not a completeness score. It renders only when
-   there is a note AND the verdict is not "verified", so 205,465 routes show nothing, and it
-   renders as one muted line rather than a panel. `corrections` and `data_quality` went with
-   the box on purpose: both are graded bookkeeping, and 501 of the corrections rows say
-   "None — consistent across sources." Recorded in check:field-renders' KNOWN map. */
-/* Shows how far a route's data has been checked. It used to print `verif.source` beside that —
-   a citation on seed routes ("Mountain Project + AAJ") and, on DB routes, an internal review note
-   that named sources and leaked working language at climbers ("recommend spot-checking this
-   route_id", "identity review 2026-07-30"). The app carries no sources, so the note is gone and
-   the STATUS stays: this is the only place the route page discloses that its data is unchecked,
-   and dropping the signal to remove the citation would be the wrong trade.
-   It also stops calling a community-reported route "Unverified", which it did for every status
-   that was not literally "verified". */
 /* AN EMPTY SECTION IS STILL A SECTION (owner, 2026-10-15). A bare GapNote, one muted line with no
    heading, is what a missing pitch breakdown and missing rappels used to be, and on Castleton Tower's
    4-pitch Kor-Ingalls Route the owner read that as "the sections are not there". So a section a climber
