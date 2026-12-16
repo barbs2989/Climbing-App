@@ -1,0 +1,62 @@
+{
+  "vt_balance_rock": {
+    "_expect": {
+      "name": "Balance Rock",
+      "region": "Vermont"
+    },
+    "blurb": "Balance Rock is a gneiss bouldering spot near Winhall. It has seven problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119042370/balance-rock",
+        "https://www.mountainproject.com/area/119041231/right-vale",
+        "https://www.mountainproject.com/area/107483226/bromley-forest"
+      ]
+    }
+  },
+  "vt_cobra_the": {
+    "_expect": {
+      "name": "Cobra, The",
+      "region": "Vermont"
+    },
+    "blurb": "The Cobra is a gneiss bouldering spot near Winhall. Its problems are graded from V0 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118995643/the-cobra",
+        "https://www.mountainproject.com/area/118995123/shipyard",
+        "https://www.mountainproject.com/area/107483226/bromley-forest"
+      ]
+    }
+  },
+  "vt_creature_rock": {
+    "_expect": {
+      "name": "Creature Rock",
+      "region": "Vermont"
+    },
+    "blurb": "Creature Rock is a bouldering spot near Athens. It has seven problems graded from V4 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119511114/creature-rock",
+        "https://www.mountainproject.com/area/111156275/creature-rock-boulders"
+      ]
+    }
+  },
+  "vt_bald_hill": {
+    "_expect": {
+      "name": "Bald Hill",
+      "region": "Vermont"
+    },
+    "blurb": "Bald Hill is a south-facing crag near Westmore. It has seven roped routes graded from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112151367/bald-hill",
+        "https://www.mountainproject.com/area/119666432/northern-vermont"
+      ]
+    }
+  },
+  "_skipped": {
+    "vt_anvil_area": "count rests on a placeholder Project entry (V10+)",
+    "vt_cat_s_ass_wall": "page calls its map location a best guess",
+    "vt_e_the_great_corner": "Wheeler Mountain parent: parking partly on private land, parts on state forest; land unclear",
+    "vt_fat_bastard_boulder": "list includes a V-easy placeholder entry"
+  }
+}
