@@ -64,6 +64,10 @@ eq("crag first, walls depth-first A to Z, empty wall left out", secs.map((s) => 
 
 console.log("3. best at each grade");
 eq("best worthy climb per band, easiest first", G.bestAtEachGrade(routes).map((b) => b.band + ":" + b.r.name), ["5.7:Aardvark", "5.10:Second"]);
+// A crag with routes AND boulders (Jackson Falls, live test 2026-12-16): routes first, then boulders, never interleaved.
+const mixed = [R({ id: "m1", name: "Slab", grade: "5.6", rock_grade_num: 6, classic: true }), R({ id: "m2", name: "Prob", grade: "V6", discipline: "bouldering", grade_num: 6, classic: true }),
+  R({ id: "m3", name: "Easy", grade: "V0", discipline: "bouldering", grade_num: 0, classic: true }), R({ id: "m4", name: "Hard", grade: "5.12a", rock_grade_num: 12, classic: true })];
+eq("routes first, then boulders, each easiest first", G.bestAtEachGrade(mixed).map((b) => b.band), ["5.6", "5.12", "V0", "V6"]);
 
 console.log("4. the printed page");
 G.__set_UNITS("imperial");
@@ -82,6 +86,8 @@ ok("length in metres when the climber reads metric", /30\s?m</.test(metric));
 ok("a tick column with the logged climb ticked", metric.includes("<th>Done</th>") && /✓<\/td><td>\d+<\/td><td>Second/.test(metric));
 const noLen = G.cragGuideHtml({ area: areas[0], areas, routes: routes.map((r) => ({ ...r, length_m: null, bolts: null })), ticks: null });
 ok("a column no climb fills is dropped", !noLen.includes("<th>Length</th>") && !noLen.includes("<th>Bolts</th>"));
+const boulderOnly = G.cragGuideHtml({ area: areas[0], areas: [areas[0]], routes: [R({ id: "b1", name: "Prob", area_id: "crag", grade: "V3", discipline: "bouldering", pitches: 1 })], ticks: null });
+ok("a boulder problem prints no pitch count", !boulderOnly.includes("<th>Pitches</th>"));
 const failed = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, ticksFailed: true });
 ok("a failed tick read is SAID, never printed as none ticked", failed.includes("could not be read") && !failed.includes("<th>Done</th>"));
 const cut = G.cragGuideHtml({ area: areas[0], areas, routes, ticks: null, cut: true });
@@ -111,7 +117,7 @@ const inj = [
 ];
 inj.forEach(([label, f]) => ok("injection refused: " + label, !f()));
 
-const FLOOR = 25;
+const FLOOR = 31;
 if (ran < FLOOR) { console.log(`\nFAIL  only ${ran} assertion(s) ran against a floor of ${FLOOR}`); fail++; }
 fs.rmSync(path.dirname(out), { recursive: true, force: true });
 console.log(fail ? `\ncheck:crag-guide: ${fail} FAILURE(S)` : `\ncheck:crag-guide: ok — the printed guide shows stored facts in wall order, in your units, escaped, and says what it could not read (${ran} assertions).`);

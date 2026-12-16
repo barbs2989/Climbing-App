@@ -233,6 +233,13 @@ const CHECKED = {
   areaTreeOpen: "AreaTree is gated on `selArea`, which is written only on the SEED catalog path — dead in production (VITE_USE_DB=true renders DbAreaBrowser)",
   logPickOpen: "LogRoutePicker filters the seed ROUTES/MOUNTAINS module constants; no DB read to fail",
   logImportOpen: "LogImportSheet: \"no climbs\" describes the UPLOADED FILE, not a read; \"No climb by this name\" is set only when findImportCandidates RETURNED (a thrown lookup is status error, \"Couldn’t be checked\"); and LogbookTab disables Import climbs while logsUnavailable, so the repeat check never runs on an empty logbook that failed to load",
+  /* areaFixOpen (2026-12-16). This row only appeared when the `useAreaContributions(areaFixOpen&&…)` hook line left
+     App (#4424: the sheet reads its own waiting edits now): the scan took THAT line as the overlay's site, far from
+     any copy, so the real render site had never been read. Read now: the sheet (lib/AreaSuggestFix.jsx) and its rows
+     assert no absence at all. A row prints the areas column App already holds ("Not set yet" for an empty one), and a
+     failed read of the climber's own waiting edits only leaves out the "You suggested" box. All three phrases are the
+     neighbours' in the 3000-char window: "No areas" is AreaTree's, "no climbs" / "No climb" LogImportSheet's. */
+  areaFixOpen: 'asserts no absence of its own: its rows print the areas columns App already holds ("Not set yet" for an empty one) and a failed read of the climber\'s waiting edits only omits the "You suggested" box; "No areas" is AreaTree\'s and "no climbs" / "No climb" are LogImportSheet\'s, attributed by the 3000-char window (see areaTreeOpen, logImportOpen)',
   eventInvite: "renders FullProfile; its vouches/objectives come from `climber.vouches` and `climber.objectiveIds`, which a DB-derived profile NEVER carries — empty always, not because of an outage",
   /* The Help FAQ answers "Can I see other people's recorded GPX tracks?" and has to say that
      almost none exist -- `communityTracks` is a SEED-ONLY field and `routes` has no track column
