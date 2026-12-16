@@ -1,0 +1,446 @@
+[
+ {
+  "id": "ak_middle_triple_peak_east_buttress",
+  "state": "Alaska",
+  "name": "East Buttress",
+  "area_id": "ak_middle_triple_peak",
+  "discipline": "alpine",
+  "grade": "5.9 A3",
+  "grade_system": "yds",
+  "grade_num": 9,
+  "alpine_grade": "VI"
+ },
+ {
+  "id": "ak_mt_huntington_west_face",
+  "state": "Alaska",
+  "name": "West Face",
+  "area_id": "ak_mt_huntington",
+  "discipline": "alpine",
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 9
+ },
+ {
+  "id": "az_lost_wall_3_five_eleven",
+  "state": "Arizona",
+  "name": "Five Eleven",
+  "area_id": "az_lost_wall_3",
+  "discipline": "aid",
+  "grade": "5.8 A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "az_praying_monk_the_not_pregnant_lizard",
+  "state": "Arizona",
+  "name": "Not! Pregnant Lizard",
+  "area_id": "az_praying_monk_the",
+  "discipline": "aid",
+  "grade": "5.3 A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "az_rappel_rock_2_climbs_east_face",
+  "state": "Arizona",
+  "name": "East Face",
+  "area_id": "az_rappel_rock_2_climbs",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.8 A4",
+  "grade_system": "yds",
+  "grade_num": 8
+ },
+ {
+  "id": "ca_bubbs_creek_wall_beckey_route",
+  "state": "California",
+  "name": "Beckey Route",
+  "area_id": "ca_bubbs_creek_wall",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.8 A2",
+  "grade_system": "yds",
+  "grade_num": 8
+ },
+ {
+  "id": "ca_incredible_hulk_bard_harrington_suicide_route",
+  "state": "California",
+  "name": "Bard-Harrington Suicide Route",
+  "area_id": "ca_incredible_hulk",
+  "discipline": "alpine",
+  "grade": "5.11 A0",
+  "grade_system": "yds",
+  "grade_num": 11.5
+ },
+ {
+  "id": "ca_incredible_hulk_donaldson_route",
+  "state": "California",
+  "name": "Donaldson Route",
+  "area_id": "ca_incredible_hulk",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.8 A3",
+  "grade_system": "yds",
+  "grade_num": 8
+ },
+ {
+  "id": "ca_incredible_hulk_macedonian_route",
+  "state": "California",
+  "name": "Macedonian Route",
+  "area_id": "ca_incredible_hulk",
+  "discipline": "aid",
+  "grade": "5.9 A4",
+  "grade_system": "yds",
+  "grade_num": 4
+ },
+ {
+  "id": "ca_keeler_needle_east_face_right_side",
+  "state": "California",
+  "name": "East Face Right Side",
+  "area_id": "ca_keeler_needle",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 9
+ },
+ {
+  "id": "ca_lone_pine_peak_three_arrows",
+  "state": "California",
+  "name": "Three Arrows",
+  "area_id": "ca_lone_pine_peak",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 9
+ },
+ {
+  "id": "ca_north_yak_north_face",
+  "state": "California",
+  "name": "North Face",
+  "area_id": "ca_north_yak",
+  "discipline": "aid",
+  "grade": "5.10+ A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "ca_peak_3986_kearney_route",
+  "state": "California",
+  "name": "Kearney Route",
+  "area_id": "ca_peak_3986",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 9
+ },
+ {
+  "id": "ca_rock_hudson_a_bolt_a_bashie_and_a_bold_mantle",
+  "state": "California",
+  "name": "A Bolt, A Bashie And A Bold Mantle",
+  "area_id": "ca_rock_hudson",
+  "discipline": "aid",
+  "grade": "5.8 A4",
+  "grade_system": "yds",
+  "grade_num": 4
+ },
+ {
+  "id": "ca_south_yak_south_face",
+  "state": "California",
+  "name": "South Face",
+  "area_id": "ca_south_yak",
+  "discipline": "aid",
+  "grade": "5.4 A1",
+  "grade_system": "yds",
+  "grade_num": 1
+ },
+ {
+  "id": "ca_sports_challenge_rock_west_face_ankle_breaker",
+  "state": "California",
+  "name": "Ankle Breaker",
+  "area_id": "ca_sports_challenge_rock_west_face",
+  "discipline": "aid",
+  "grade": "A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_chair_rock_old_aid_route",
+  "state": "Colorado",
+  "name": "Old Aid Route",
+  "area_id": "co_chair_rock",
+  "discipline": "aid",
+  "grade": "A1",
+  "grade_system": "yds",
+  "grade_num": 1
+ },
+ {
+  "id": "co_chasm_view_wall_zigzag",
+  "state": "Colorado",
+  "name": "Zigzag",
+  "area_id": "co_chasm_view_wall",
+  "discipline": "aid",
+  "grade": "5.8 A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "co_citadel_the_3_sanctuary",
+  "state": "Colorado",
+  "name": "Sanctuary",
+  "area_id": "co_citadel_the_3",
+  "discipline": "aid",
+  "grade": "5.10 A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_citadel_the_3_uproot",
+  "state": "Colorado",
+  "name": "Uproot",
+  "area_id": "co_citadel_the_3",
+  "discipline": "aid",
+  "grade": "A2+",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "co_crescent_wall_cool_aid",
+  "state": "Colorado",
+  "name": "Cool Aid",
+  "area_id": "co_crescent_wall",
+  "discipline": "aid",
+  "grade": "5.10d A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_deer_ridge_buttress_blockbuster",
+  "state": "Colorado",
+  "name": "Blockbuster",
+  "area_id": "co_deer_ridge_buttress",
+  "discipline": "aid",
+  "grade": "5.7 A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_diamond_the_diamond_star_halo",
+  "state": "Colorado",
+  "name": "Diamond Star Halo",
+  "area_id": "co_diamond_the",
+  "discipline": "aid",
+  "grade": "5.9 A4",
+  "grade_system": "yds",
+  "grade_num": 4
+ },
+ {
+  "id": "co_diamond_the_smash_the_state",
+  "state": "Colorado",
+  "name": "Smash the State",
+  "area_id": "co_diamond_the",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.8 A5-",
+  "grade_system": "yds",
+  "grade_num": 8
+ },
+ {
+  "id": "co_the_diamond_gear_and_clothing",
+  "state": "Colorado",
+  "name": "Gear and Clothing",
+  "area_id": "co_diamond_the",
+  "discipline": "aid",
+  "grade": "5.9 A4",
+  "grade_system": "yds",
+  "grade_num": 4
+ },
+ {
+  "id": "co_matron_the_lower_south_face",
+  "state": "Colorado",
+  "name": "Lower South Face",
+  "area_id": "co_matron_the",
+  "discipline": "trad",
+  "grade": "5.11d A0",
+  "grade_system": "yds",
+  "grade_num": 11.9,
+  "prot_rating": "R"
+ },
+ {
+  "id": "co_mirror_wall_queasy_street",
+  "state": "Colorado",
+  "name": "Queasy Street",
+  "area_id": "co_mirror_wall",
+  "discipline": "aid",
+  "grade": "5.7 A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_pages_wall_area_the_fair_weather_friends",
+  "state": "Colorado",
+  "name": "Fair Weather Friends",
+  "area_id": "co_pages_wall_area_the",
+  "discipline": "aid",
+  "grade": "5.9 A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_ship_s_prow_gangplank",
+  "state": "Colorado",
+  "name": "Gangplank",
+  "area_id": "co_ship_s_prow",
+  "discipline": "aid",
+  "grade": "5.7 A4",
+  "grade_system": "yds",
+  "grade_num": 4
+ },
+ {
+  "id": "co_sundance_buttress_big_flake",
+  "state": "Colorado",
+  "name": "Big Flake",
+  "area_id": "co_sundance_buttress",
+  "discipline": "aid",
+  "grade": "5.9 A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_twin_owls_2_eclipse",
+  "state": "Colorado",
+  "name": "Eclipse",
+  "area_id": "co_twin_owls_2",
+  "discipline": "aid",
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "co_twin_owls_2_idiot_s_delight",
+  "state": "Colorado",
+  "name": "Idiot's Delight",
+  "area_id": "co_twin_owls_2",
+  "discipline": "aid",
+  "grade": "5.6 A4",
+  "grade_system": "yds",
+  "grade_num": 4
+ },
+ {
+  "id": "co_twin_owls_2_jacob_s_ladder",
+  "state": "Colorado",
+  "name": "Jacob's Ladder",
+  "area_id": "co_twin_owls_2",
+  "discipline": "aid",
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "co_twin_owls_2_riders_on_the_storm",
+  "state": "Colorado",
+  "name": "Riders on the Storm",
+  "area_id": "co_twin_owls_2",
+  "discipline": "aid",
+  "grade": "A3+",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "co_window_rock_2_mystery_achievement",
+  "state": "Colorado",
+  "name": "Mystery Achievement",
+  "area_id": "co_window_rock_2",
+  "discipline": "trad",
+  "disciplines": [
+   "trad",
+   "aid"
+  ],
+  "grade": "5.10 A2",
+  "grade_system": "yds",
+  "grade_num": 10.5
+ },
+ {
+  "id": "ky_lower_sky_bridge_ridge_choss_factor",
+  "state": "Kentucky",
+  "name": "Choss Factor",
+  "area_id": "ky_lower_sky_bridge_ridge",
+  "discipline": "aid",
+  "grade": "5.9 A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "ky_pebble_beach_halloween",
+  "state": "Kentucky",
+  "name": "Halloween",
+  "area_id": "ky_pebble_beach",
+  "discipline": "aid",
+  "grade": "A2",
+  "grade_system": "yds",
+  "grade_num": 2
+ },
+ {
+  "id": "nv_buffalo_wall_buffalo_wall",
+  "state": "Nevada",
+  "name": "Buffalo Wall",
+  "area_id": "nv_buffalo_wall",
+  "discipline": "aid",
+  "grade": "5.11 A3",
+  "grade_system": "yds",
+  "grade_num": 3
+ },
+ {
+  "id": "nh_airation_buttress_practice_aid_crack",
+  "state": "New Hampshire",
+  "name": "Practice Aid Crack",
+  "area_id": "nh_airation_buttress",
+  "discipline": "aid",
+  "grade": "A1",
+  "grade_system": "yds",
+  "grade_num": 1
+ },
+ {
+  "id": "nh_wonder_wall_south_buttress_direct",
+  "state": "New Hampshire",
+  "name": "South Buttress Direct",
+  "area_id": "nh_wonder_wall",
+  "discipline": "trad",
+  "grade": "5.11 A1",
+  "grade_system": "yds",
+  "grade_num": 11.5
+ },
+ {
+  "id": "nm_shield_rainbow_route",
+  "state": "New Mexico",
+  "name": "Rainbow Route",
+  "area_id": "nm_shield",
+  "discipline": "trad",
+  "grade": "5.9 A4",
+  "grade_system": "yds",
+  "grade_num": 9
+ }
+]
