@@ -18,7 +18,10 @@ import { FONT_DISPLAY } from "./fonts.js";
 // natural 520px; owner, 2026-11-23: "i would like the top on desktop to be larger", then the app too)
 // from the box's top-right corner, at ONE size everywhere, the splash and sign-in screen included,
 // so the hand-over between them does not jump. A fixed width, never a size tied to the box: stretched
-// to the box height it ran orange lines through body text. Regenerate
+// to the box height it ran orange lines through body text. The index line is 16% orange, not the 27%
+// it was drawn at (owner approved, 2026-12-16): text DOES sit over it in a header's right half, and at 27%
+// a contour crossing a glyph on the glow's warmest spot (#2a1a12) left C.textMuted at 3.69:1, C.blue
+// 4.11, C.brand 4.21, C.green 4.31; at 16% the lowest is textMuted at 4.67, every one AA. Regenerate
 // it with scripts/oneoff/gen-topo.mjs. The base path is read the way lib/offline.js reads it, so a
 // guard that loads this file under Node (no import.meta.env) still gets a string.
 const BASE = (() => { try { return (import.meta.env && import.meta.env.BASE_URL) || "/"; } catch (e) { return "/"; } })();
