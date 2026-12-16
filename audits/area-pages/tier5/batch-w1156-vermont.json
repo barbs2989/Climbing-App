@@ -1,0 +1,20 @@
+{
+ "vt_billy_the_rock": {
+  "_expect": {"name": "Billy the Rock", "region": "Vermont"},
+  "blurb": "Billy the Rock is a bouldering spot near Jay. It has eight problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203742513/billy-the-rock", "https://www.mountainproject.com/area/203792430/amphitheater"]}
+ },
+ "vt_clarendon_gorge_upper_falls": {
+  "_expect": {"name": "Clarendon Gorge Upper Falls", "region": "Vermont"},
+  "blurb": "Clarendon Gorge Upper Falls is a bouldering spot near Clarendon. It has eight problems graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119688758/clarendon-gorge-upper-falls", "https://www.mountainproject.com/area/119608449/vermonts-lonely-rocks-central"]}
+ },
+ "_skipped": {
+  "vt_6_the_pirate_s_cove": "Bolton Dome parent: parking tenuous and a strain with neighbors, no dogs after neighbor incidents; generic raptor box",
+  "vt_7_neighborhood_ledge": "Bolton Dome parent: neighbor strain / tenuous parking note; raptor closure box (cragvt.org)",
+  "vt_top_of_the_notch_easy_gully_boulder": "Smugglers' Notch: state park land, and seasonal raptor box",
+  "vt_easy_gully_buttress": "Smugglers' Notch: state park land, and seasonal raptor box",
+  "vt_barge": "list includes Barge Face Project (placeholder) so count and range rest on a project line",
+  "vt_charge_the_farm": "parent Prospect Rock page: seasonal peregrine closure March 15 to August 1"
+ }
+}
