@@ -292,7 +292,7 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
       <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column"}}>
         {hasTop?<div style={{padding:wide?"18px 44px 6px":"calc(10px + env(safe-area-inset-top)) 14px 8px",flexShrink:0}}>
           <div style={{display:"flex",alignItems:"center",gap:12,minHeight:44}}>
-            {si>0?<button onClick={back} style={POP_BACK}>← Back</button>:null}
+            {si>0?<button title="Back" aria-label="Back" onClick={back} style={POP_BACK}>{"←"}</button>:null}
             <div style={{flex:1,textAlign:wide?"left":"center",fontSize:13,fontWeight:700,color:C.textSub}}>{editing||!stepNo?"":"Step "+stepNo+" of "+counted.length}</div>
             {showOut&&!inRail?<button onClick={outGo} style={{...linkBtn,flexShrink:0,padding:"12px 4px"}}>{canLeave?(editing?"Cancel":"Skip setup"):"Sign out"}</button>:null}
           </div>

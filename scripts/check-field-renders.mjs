@@ -616,12 +616,15 @@ const KNOWN = {
   // belongs next to the data it grades, not above it.
   // `corrections` lost its reader with the same box. Kept out on purpose rather than re-homed:
   // 501 routes carry it and the modal population is boilerplate — "None — consistent across
-  // sources." is a correction that says nothing happened. `verif` did NOT go with it: it says
-  // something specific on 19 routes ("UNVERIFIED LOCATION: the parent area could not be found")
-  // and now renders as one muted line on Overview (VerifNote), so it is absent from this map.
+  // sources." is a correction that says nothing happened. `verif` went later (owner, 2026-12-16):
+  // its one-line "Unverified" / "Community-reported" note under FACE / WHERE ON THE PEAK read as
+  // a verdict on the climb, and the owner wants no "unverified" label anywhere in the app.
   corrections: "reader removed with the DATA CONFIDENCE box — graded bookkeeping, and much of "
     + "the column reads \"None — consistent across sources.\" The substantive half of that box, "
-    + "`verif`, was kept as a one-line note on Overview rather than allowlisted here.",
+    + "`verif`, was kept as a one-line note on Overview for a while; that note is gone too.",
+  verif: "reader removed on purpose (owner, 2026-12-16) — the \"Unverified\" / \"Community-reported\" "
+    + "line on Overview was internal data-check status read by climbers as a verdict on the climb; "
+    + "the app prints no \"unverified\" label for a route anywhere.",
   data_quality: "reader removed on purpose — the DATA QUALITY box duplicated DATA CONFIDENCE "
     + "at the top of Overview and both were replaced by per-section gap notices. Give it a "
     + "home beside the fields it grades if it comes back, not another page-level banner.",

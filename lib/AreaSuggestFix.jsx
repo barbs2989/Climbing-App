@@ -65,6 +65,9 @@ export function AreaFieldRows({ area, rows, myId, C, vals, setVals, problems, fo
   const pinWps = useMemo(() => { const la = Number(pin.lat), ln = Number(pin.lng); return pin.lat !== "" && pin.lng !== "" && isFinite(la) && isFinite(ln) ? [{ type: "Trailhead", name: pin.name || "Parking", lat: la, lng: ln }] : []; }, [pin.lat, pin.lng, pin.name]);
   const pinFar = crag && pinWps.length ? kmApart(crag, pinWps[0]) : 0;
   const mine = myPendingAreaEdits(rows, myId);
+  // What would be SENT decides whether a row reads as changed: a draft equal to what is on file ("5000" over
+  // "5,000 ft") is not an edit, and must not be painted as one (review, 2026-12-16).
+  const sending = new Set(areaEditsFrom(vals, a, imperial).edits.map(e => e.field));
   return <>{AREA_EDIT_FIELDS.map((f, fi) => {
     // The elevation is stored in feet; the row reads in the climber's own unit.
     const cur = f.type === "elev" && f.cur(a) ? uElev(Number(a.elevation_ft)) : f.cur(a);
@@ -72,14 +75,18 @@ export function AreaFieldRows({ area, rows, myId, C, vals, setVals, problems, fo
     const pendStr = pend ? (f.type === "months" ? monthsLabel(pend.value) : f.type === "elev" ? uElev(Number(pend.value)) : f.type === "int" ? String(pend.value) + " min" : f.fmt ? f.fmt(pend.value) : String(pend.value)) : "";
     const v = vals[f.k];
     const draft = areaDraftLabel(f, v, imperial);
-    const filled = !!draft && draft !== cur;
-    const isOpen = open[f.k] != null ? !!open[f.k] : (focus === f.k || !!pend);
-    const shown = filled ? draft : pend ? "Awaiting review: " + pendStr : (cur || "Not set yet");
+    // A REFUSED VALUE CANNOT HIDE (review, 2026-12-16). A problem holds the whole sheet's Submit ("Fix the marked
+    // field"), so its row stays open and says so in its summary: folded, half a parking pin read "Not set yet" and
+    // nothing on the sheet was marked.
+    const bad = !!(problems && problems[f.k]);
+    const filled = sending.has(f.k) || bad;
+    const isOpen = bad || (open[f.k] != null ? !!open[f.k] : (focus === f.k || !!pend));
+    const shown = bad ? "Needs fixing" : filled ? draft : pend ? "Awaiting review: " + pendStr : (cur || "Not set yet");
     const dim = !filled && !pend && !cur;
     return <div key={f.k} id={"sf-section-area_" + f.k} style={{ marginTop: fi ? 9 : 0, paddingTop: fi ? 9 : 0, borderTop: fi ? "1px solid " + C.borderLight : "none", scrollMarginTop: 8 }}>
       <div {...clickable(() => setOpen(o => ({ ...o, [f.k]: !isOpen })))} aria-expanded={isOpen} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", userSelect: "none", padding: "8px 0", minHeight: 44, boxSizing: "border-box" }}>
         <span style={{ flex: "1 1 auto", minWidth: 0, fontSize: 12.5, fontWeight: 700, color: C.text, overflowWrap: "break-word" }}>{f.label}</span>
-        <span style={{ flex: 1, minWidth: 72, textAlign: "right", fontSize: 11.5, color: filled ? C.blue : (pend ? C.amber : (dim ? C.textMuted : C.textSub)), fontWeight: (filled || pend) ? 700 : 400, fontStyle: dim ? "italic" : "normal", overflowWrap: "anywhere", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{shown}</span>
+        <span style={{ flex: 1, minWidth: 72, textAlign: "right", fontSize: 11.5, color: bad ? C.amber : filled ? C.blue : (pend ? C.amber : (dim ? C.textMuted : C.textSub)), fontWeight: (filled || pend) ? 700 : 400, fontStyle: dim ? "italic" : "normal", overflowWrap: "anywhere", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{shown}</span>
         <span style={{ flexShrink: 0, width: 24, height: 24, borderRadius: "50%", background: isOpen ? C.actionSolid : C.blueBg, border: "1px solid " + C.blueDim, display: "flex", alignItems: "center", justifyContent: "center", color: isOpen ? C.onSolid : "#fff", transition: "background .15s" }}><Chevron open={isOpen} size={14} color="currentColor" /></span>
       </div>
       {isOpen ? <div style={{ marginTop: 8 }}>
@@ -147,8 +154,11 @@ export default function AreaSuggestFix({ area, field, C, onClose, onSubmit, onWi
     if (!canSubmit || !onSubmit) return;
     setBusy(true); setErr(null);
     try {
-      const ok = await onSubmit(edits);
-      if (ok) setSent({ n: edits.length });
+      // true = every row written. Otherwise App names the fields that WERE written: they leave the form, so a
+      // retry does not send them again (that deletes and re-makes the waiting row, at the back of the queue).
+      const r = await onSubmit(edits);
+      if (r === true) setSent({ n: edits.length });
+      else { const done = (r && r.sent) || []; if (done.length) setVals(p => Object.fromEntries(Object.entries(p).filter(kv => !done.includes(kv[0])))); setErr(done.length ? done.length + " sent for review; the rest was not sent. What you typed is still here." : "Not sent. What you typed is still here."); }
     } catch (e) { setErr((e && e.message) || "Could not save your suggestion — check your connection and retry."); }
     setBusy(false);
   };

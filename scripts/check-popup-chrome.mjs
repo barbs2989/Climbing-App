@@ -34,6 +34,11 @@
 //      and the route map as a bare ⤤/⤢ square with no name. (b) The ✕ drawn inside a chip that is
 //      itself the button — a <span> holding only ✕/× — must be styled POP_CHIP_X (a small ring in
 //      the same edge and fill), not a bare faded glyph. Floor: 3 POP_CHIP_X uses.
+//   7. Added 2026-12-16, owner: "Some back buttons say back and some just have the arrow. I would like
+//      all of them to just be the arrow and no back text." A back button (its label starts "←" or
+//      "Back", or its aria-label does) shows the ARROW ALONE, and says its words in an aria-label that
+//      starts "Back" — what a screen reader speaks, and what lib/dialogA11y.js (pinned headers, the
+//      phone top bar, the phone Back key) reads to find the way back.
 //   6. Added 2026-09-30, "the cancel button and ok are too close together" (Remove crew) and "the x
 //      on proposed day is too close to Evening". (a) No window.confirm( in the app: the browser
 //      draws its Cancel/OK, side by side, and we cannot space them. Use askConfirm from
@@ -58,6 +63,9 @@ function endOfTag(src, from) {
   for (let z = from; z < src.length; z++) {
     const ch = src[z];
     if (q) { if (ch === q) q = null; continue; }
+    // A /* comment */ inside the tag is skipped whole: its apostrophe ("Facebook's") is not a string, and
+    // read as one it swallowed the rest of the file into this tag, later buttons' labels included.
+    if (ch === "/" && src[z + 1] === "*") { const c = src.indexOf("*/", z + 2); if (c < 0) return -1; z = c + 1; continue; }
     if (ch === '"' || ch === "'" || ch === "`") { q = ch; continue; }
     if (ch === "{") d++; else if (ch === "}") d--; else if (ch === ">" && d === 0) return z;
   }
@@ -79,6 +87,8 @@ function* buttons(src) {
 }
 
 const LONE_CLOSE = /^\s*(?:✕|×|\{\s*"(?:✕|×)"\s*\})\s*</;
+// The whole label is the arrow: ←, {"←"}, or <span aria-hidden="true">←</span>.
+const LONE_ARROW = /^\s*(?:←|\{\s*"←"\s*\}|<span aria-hidden="true">\s*(?:←|\{\s*"←"\s*\})\s*<\/span>)\s*<\/button>/;
 const BACK_LABEL = /^\s*(?:←|\{\s*"←|\{\s*<Lbl\s+s=\{\s*"←|<span[^>]*>\s*\{\s*"←")/;
 const USES_CLOSE = /style=\{\s*(?:POP_CLOSE(?:_MEDIA)?\b|Object\.assign\(\s*\{\s*\}\s*,\s*POP_CLOSE(?:_MEDIA)?\b|\{\s*\.\.\.POP_CLOSE(?:_MEDIA)?\b)/;
 const USES_REMOVE = /style=\{\s*(?:POP_REMOVE(?:_MEDIA)?\b|Object\.assign\(\s*\{\s*\}\s*,\s*POP_REMOVE(?:_MEDIA)?\b|\{\s*\.\.\.POP_REMOVE(?:_MEDIA)?\b)/;
@@ -105,9 +115,15 @@ for (const rel of files) {
       bad.push(`${rel}:${lineOf(b.at)}  full-screen toggle is not styled POP_CLOSE / POP_CLOSE_MEDIA`);
     if (BACK_LABEL.test(b.after) && !USES_BACK.test(b.tag))
       bad.push(`${rel}:${lineOf(b.at)}  back button is not styled POP_BACK`);
+    // Rule 7: a back button is the ARROW ALONE; its words are its aria-label.
+    const isBack = BACK_LABEL.test(b.after) || /^\s*Back(?: to (?!top\b)[^<]*)?\s*</.test(b.after) || /^Back\b/i.test(aria) || (USES_BACK.test(b.tag) && /aria-label\s*=\s*\{[^}]*"Back\b/.test(b.tag));
+    if (isBack && !LONE_ARROW.test(b.after))
+      bad.push(`${rel}:${lineOf(b.at)}  back button shows words — draw the arrow alone: <button aria-label="Back" title="Back" style={POP_BACK}>{"←"}</button>`);
+    else if (isBack && !(/^Back\b/.test(aria) || /aria-label\s*=\s*\{[^}]*"Back\b/.test(b.tag)))
+      bad.push(`${rel}:${lineOf(b.at)}  arrow-only back button has no aria-label starting "Back" — a screen reader would say "left arrow", and lib/dialogA11y.js would not find it`);
   }
   let k = -1;
-  while ((k = src.indexOf("‹ Back", k + 1)) >= 0) bad.push(`${rel}:${lineOf(k)}  "‹ Back" — spell it "← Back"`);
+  while ((k = src.indexOf("‹ Back", k + 1)) >= 0) bad.push(`${rel}:${lineOf(k)}  "‹ Back" — a back button is the arrow alone, ←`);
   const bareArrow = /<(?:span|div)\b[^<]*\{\.\.\.clickable\([^<]*>\s*(?:←|\{\s*"←"\s*\})\s*<\//g;
   let m;
   const bareX = /<(?:span|div)\b[^<]*\{\.\.\.clickable\([^<]*>\s*(?:✕|×|\{\s*"(?:✕|×)"\s*\})\s*<\//g;
@@ -118,7 +134,7 @@ for (const rel of files) {
     if (/style=\{\s*POP_CHIP_X\b/.test(m[1])) chipXUses++;
     else bad.push(`${rel}:${lineOf(m.index)}  a ✕ inside a chip is not styled POP_CHIP_X`);
   }
-  while ((m = bareArrow.exec(src))) bad.push(`${rel}:${lineOf(m.index)}  a clickable "←" that is not a <button> — use <button style={POP_BACK}>← Back</button>`);
+  while ((m = bareArrow.exec(src))) bad.push(`${rel}:${lineOf(m.index)}  a clickable "←" that is not a <button> — use <button aria-label="Back" title="Back" style={POP_BACK}>{"←"}</button>`);
   // Rule 6: a destructive confirm is askConfirm (lib/ConfirmSheet.jsx), never the browser's own.
   const nativeConfirm = /\bwindow\.confirm\s*\(/g;
   while ((m = nativeConfirm.exec(src))) bad.push(`${rel}:${lineOf(m.index)}  window.confirm — its Cancel/OK sit side by side where a thumb hits the wrong one; use askConfirm from lib/ConfirmSheet.jsx`);

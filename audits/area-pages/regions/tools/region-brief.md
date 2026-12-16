@@ -62,3 +62,8 @@ route_count, `stats` (our own climb counts by discipline and grade over the whol
   sub-area names or coordinates; only a fetched page can supply it.
 - A sub-region whose only pages are about its PARENT is skipped (the parent will get its own text).
 - No lodging, camping or cabin mentions (they read as access/visitor text).
+
+## Lessons from the write runs (r001-r249)
+- Never expand an initialism you only saw abbreviated (PSOM, AFPA, SEKI): use the name a page spells out, or leave the item out.
+  An all-caps token the apply script does not know is refused as shouting.
+- Most refusals were 8-word runs kept from a page's location or "what it holds" sentence. Write every sentence from notes, not from the page.

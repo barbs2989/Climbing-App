@@ -242,7 +242,7 @@ try {
   const closePage = () => page.evaluate(() => {
     const pages = [...document.querySelectorAll('[role="dialog"]')].filter(d => !/Challenges & Lists/.test(d.textContent || ""));
     let n = 0;
-    for (const pg of pages.reverse()) { const b = [...pg.querySelectorAll("button")].find(x => /Back/.test(x.textContent || "")); if (b) { b.click(); n++; } }
+    for (const pg of pages.reverse()) { const b = [...pg.querySelectorAll("button")].find(x => /^Back\b/.test(x.getAttribute("aria-label") || "") || /Back/.test(x.textContent || "")); if (b) { b.click(); n++; } }
     return n;
   });
   // The Colorado list above was left open; close it, so each list below is measured against a panel with

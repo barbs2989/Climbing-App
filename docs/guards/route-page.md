@@ -1405,7 +1405,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   name), sections (the crag first, walls depth-first A to Z, an empty wall left out), BEST AT EACH GRADE (worthy
   climbs only, easiest band first), and the page itself: escaped, no undefined/null/NaN, a column nobody fills
   dropped, lengths in the climber's units, no tick column when ticks were not read and a NOTE when the read failed,
-  PARTIAL when the read was cut. Wiring: the window opens BEFORE `await fetchCragGuide(` (a window opened after an
+  PARTIAL when the read was cut. TOPOS (2026-12-16): a photo prints under the wall holding most of its drawn climbs, numbered to
+  that wall's rows; a one-point line, a non-https photo and a photo of no listed climb are left out; URL, alt and caption
+  escaped; a failed topo read SAID. Wiring: the window opens BEFORE `await fetchCragGuide(` (a window opened after an
   await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts.
   - **What it cannot see.** Whether the printed page LOOKS right on paper (print one by hand), whether the live
-    read stays inside the caps on a real crag, and topos: the guide prints no topo images yet.
+    read stays inside the caps on a real crag, and whether a photo has LOADED before the climber prints (the page draws
+    it straight from storage; a slow image prints blank until it arrives).

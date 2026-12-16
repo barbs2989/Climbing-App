@@ -42,3 +42,40 @@ Grade panel: the header's grade is always the first chip. See `docs/features/rou
 `rollback.json` holds each written row as it was. Script: `scripts/oneoff/fix-aid-grade-agreement.mjs`. `aid_grade_num` (the aid range filter's
 column, which no trigger maintains) was then set from each written row's own aid grade by
 `scripts/oneoff/fix-aid-grade-num-after-agreement.mjs`.
+
+## Second pass (same day): odd-scale grades and the Rock chip
+
+Display: on 102 mountain routes the stored rock grade is prose or a lower grade than the researched
+header, so the panel drew "Rock Loose" or "Rock Class 3" under a 5.5 or Class 4 header. The chip now
+shows the header's grade and the stored text is the note under it.
+
+Data (`scripts/oneoff/fix-odd-scale-grades.mjs`, rows as they were in `rollback-odd-scale.json`).
+Twenty rows whose grade mixes scales were read against their own published pages. The extra grades
+are nearly all type boxes ticked on import (Boulder plus Aid, Ice or Mixed):
+
+| Route | Was | Now | Basis |
+|---|---|---|---|
+| Magdalene (NE) | boulder V2-3, aid C1- | aid grade cleared | a highball roof problem; no aid |
+| Tick the Brick (UT) | boulder V4-5, aid A5+, ice AI6 | aid and ice cleared | joke stack (lifting a block) |
+| Little Monster (SD) | boulder "5.15d", aid C0, ice M1 | aid and ice cleared | joke stack; the V grade is disputed, so the grade is left |
+| Guardian of Death (WY) | boulder 5.10+, aid C0- | trad 5.10+ C0-1 | a four-pitch route, aid on the last roof |
+| Gherkin Spire (CO) | top-rope "5.15d V17 A5+" | grade blank, aid cleared | joke stack; no real grade published |
+| Ice caves at the Skillet Glacier (BC) | "5.0 V16 WI1 M1 C0 Easy Snow" | WI1, aid cleared | placeholder stack on an ice-tunnel feature |
+| The Sherminator (UT) | aid "V4 A5+" | boulder V4 | a one-move problem |
+| The Phantom Testicle (WA) | aid "V1+ A1" | boulder V1+ | a one-move problem |
+| Up to the Boss's Office (CO) | boulder V2, mixed M5- | mixed grade cleared | the mixed version is stated as unclimbed |
+| Hit by a Wheeler (NV) | boulder V2, mixed M6 | mixed M6 | an alpine mixed route on Wheeler Peak; the V2 is the first ascensionists' joke |
+| Ms. Inferno (CO) | boulder 5.10+, mixed M7 | mixed (5.10+, M7) | a two-pitch mixed route on Hallett Peak |
+| Mount Triumph, Northeast Ridge (WA) | 5.6, rock "5.7 (crux offwidth)" | 5.7 | three sources give 5.7; the higher grade is kept |
+| Left Turn, Hobo Cave (IL) | A2+, aid "A3/A1" | aid A2+ | the route's page gives A2+ only |
+| Checkered Demon (WA) | 5.6 A3, rock 5.7 | rock 5.6 | 5.7 belongs to the neighbouring Witch Doctor Route |
+
+Left alone: Bolt Ladder to Upper Deck (WI; the A0 is a real bolt ladder). Not found on any page:
+Crack in the Track (WY), Whiskey Throttle TR (PA), Militant Mind (MN), Swanson Pyramid of Greatness
+(WA), Green Wall and Toad Abode (NM), Teabag (MN), Royal Air (NC). Unresolved: Ghost Peak South
+Route (first-ascent report says easy to moderate fifth class against our Class 4 header; a
+mountaineering row cannot hold a 5.x grade, so it needs refiling as alpine first), Forbidden Peak
+Northeast Face (AI2 against AI3; the only published AI2 "Northeast Face" found is on Mount Redoubt),
+Bonanza Northeast Buttress and Mushroom Tower (no source found), Arm and Hammer (only C2 published;
+our 5.5 and A3 unconfirmed). Mount Index North Face and the Olympus traverse already headline the
+supported grade.

@@ -1,0 +1,22 @@
+{
+ "ca_bliss": {
+  "_expect": { "name": "Bliss", "region": "California" },
+  "blurb": "Bliss is on the West Shore of Lake Tahoe in D. L. Bliss State Park, and it is mostly bouldering on free-standing granite erratics, from small blocks to very large ones, with long lines and technical sequences. Problems run from V0 to V7 with a good spread through the middle grades. A smaller set of trad climbs, mostly 5.7 to 5.10, sits at Calawee Cliffs, on solid granite along the water. Middle Bliss holds the most climbs, followed by South Bliss, North Bliss and Bliss Entrance. Summers are hot with little shade, and spring and fall bring cooler temperatures and better friction.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106565355/bliss", "https://mountainproject.com/area/110856726/calawee-cliffs"] }
+ },
+ "id_sawtooth_range_the": {
+  "_expect": { "name": "Sawtooth Range, The", "region": "Idaho" },
+  "blurb": "The Sawtooth Range is in central Idaho, with granite peaks rising near the town of Stanley. Climbing here is mostly alpine and trad, with many multi-pitch routes, from moderate grades up to 5.13, and a few boulder problems. The granite is often fractured vertically, which helps with protection, and it is excellent in places but loose in others. The Elephant's Perch is the range's climbing center, a golden granite wall of roughly 1,000 feet with routes of 4 to 12 pitches. Baron Spire aka Old Smoothie, Finger of Fate and Super Slab are among the other climbing areas. August is the best month, and winter is very cold.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105905571/the-sawtooth-range", "https://www.mountainproject.com/area/105905689/the-elephants-perch"] }
+ },
+ "me_g_capital_region": {
+  "_expect": { "name": "Capital Region", "region": "Maine" },
+  "blurb": "Capital Region stretches across interior Maine from Lewiston to Waterville and takes in Augusta, a river-filled landscape of lakes and low hills. Bouldering dominates, with a few ice climbs and top-rope routes. Belgrade Lakes Bouldering holds the most climbs, on granite boulders in the woods spread across Castle Island, Mt Philips, Sanders Hill and French Mountain. Boulder problems run up to V8, with most between V1 and V5. Devil's Chair - Waterville has the ice climbs, and Mount Apatite and Augusta bouldering add small groups of climbs.",
+  "review": { "sources": ["https://www.mountainproject.com/area/113796917/capital-region", "https://www.mountainproject.com/area/108812333/belgrade-lakes-bouldering"] }
+ },
+ "_skipped": {
+  "ca_squarenail": "only one substantive fetched page (the area page); the second fetched page, the Lower Wall sub-area, supports only minor facts, and the other source timed out",
+  "co_moonshine_area": "second fetched page is the parent Pool of Plenty Boulder Area, and the broad Unaweep article never mentions Moonshine",
+  "id_castle_rocks_bouldering": "fetched page states the BLM land at Castle Rocks is permanently closed to climbing, including bouldering"
+ }
+}

@@ -220,14 +220,17 @@ room for side-panel ads later. The phone app keeps its own look.
     (the app's navy — the one main action), `BTN_SECONDARY` (bordered, plain text), `BTN_LINK` (no box), and
     `BTN_GO` (green, only Accept and Log). Applied to crew join requests, the partner card's Form crew / +
     Invite to crew, the Logbook list's actions and the profile's actions; the profile's four actions sit in
-    ONE row on the website (Edit primary). The ✕ and ← Back stay popupChrome's, and are COMPACT (owner 2026-11-04, "way too large on phone and desktop"): `POP_CLOSE` a 36px circle, `POP_BACK` a 36px pill with 14px type, down from 48px; `lib/tapSlop.js` still lands a near touch on them. Groups' header is `quiet` like the other tabs.
+    ONE row on the website (Edit primary). The ✕ and ← Back stay popupChrome's, and are COMPACT (owner 2026-11-04, "way too large on phone and desktop"): `POP_CLOSE` a 36px circle, `POP_BACK` a 36px pill with 14px type, down from 48px — and since 2026-12-16 a 36px circle holding the arrow alone, its words in an `aria-label` (owner: "all of them to just be the arrow and no back text"; `check:popup-chrome` rule 7); `lib/tapSlop.js` still lands a near touch on them. Groups' header is `quiet` like the other tabs.
   - **Nothing stretches across the page** (owner 2026-10-22): the page column is 700px (720 → 640 on
     2026-10-22, → 700 with the zoom on 2026-11-04), and an
     action button sizes to its label instead of filling the column — `wideCss`' rule for a `width:100%`
     button (and a lone `flex:1` one) in the page column or a page-view. List rows (space-between,
     left-aligned, flex-start) still run edge to edge; dialogs keep full-width footer buttons; on the route
     page the action buttons sit in one row across the header.
-  - The **bell** opens the full Notifications page in the column (`openAllNotifs`), not a drop-down: its
+  - The **bell** opens the full Notifications page (`openAllNotifs`), not a drop-down. The page is WIDE
+    (owner 2026-12-16: "needs to fill the screen wider"): `data-cm-wide-page` on `NotifPanel`'s page
+    lays it across the left panel, column and rail (`--cm-wide-left` / `--cm-wide-w`, `wideGeom` in
+    `lib/wideLayout.js`), or across the window between its edges below 1280px. The old drop-down: its
     drop-down sat over the right rail directly above the rail's own Notifications card (owner 2026-11-24:
     "right panel has 2 dropdowns, remove the upper one"). On a phone it still opens the sheet. Home's Alerts button shows
     at every width (#2734), so a desktop Home has it beside the rail's card; both read `_alerts` and agree.

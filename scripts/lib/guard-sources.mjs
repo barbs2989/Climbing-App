@@ -303,7 +303,6 @@ export const MOVED = {
     "src/components/CRow.tsx",
     "src/components/EditIconButton.tsx",
     "src/components/GapNote.tsx",
-    "src/components/VerifNote.tsx",
     "src/components/TagChip.tsx",
     "src/components/RouteTagRow.tsx",
     "src/components/CragSafetyNotes.tsx",

@@ -1,0 +1,58 @@
+{
+ "ma_agassiz_rock": {
+  "_expect": {
+   "name": "Agassiz Rock",
+   "region": "Massachusetts"
+  },
+  "blurb": "Agassiz Rock is a bouldering-only area on a glaciated hill in Manchester-by-the-Sea, on Cape Ann along Massachusetts' North Shore. A loop trail leads to the two big rocks, and the rest of the problems are spread over many separate blocks. The hilltop boulders catch the sun, and more sit back in the woods. Grades run mostly V3 and V4, with some easier problems below and a handful of harder ones above. Egg Boulder and Little Agassiz hold the most climbs, followed by Halfway to Hell Boulders and Plateau Boulder, while many other blocks carry only a few problems each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106327926/monoliths-bouldering",
+    "https://thetrustees.org/place/the-monoliths/"
+   ]
+  }
+ },
+ "ma_ravenswood_park": {
+  "_expect": {
+   "name": "Ravenswood Park",
+   "region": "Massachusetts"
+  },
+  "blurb": "Ravenswood Park is a large wooded reserve in western Gloucester, on Cape Ann, with hemlock groves, a swamp and miles of trails. The climbing here is all bouldering, on blocks that sit beside the trails; the Ledge Hill Trail passes a stretch of fern-covered boulders. Most problems fall between V2 and V5, with a tail of harder ones that reaches V12. Ledge Hill Trails Boulders holds the most climbs, followed by Wallace Pond Boulders and Fernwood Lake Trail Boulders, with Hermit Boulder the single block holding the most problems beyond those clusters.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108069978",
+    "https://thetrustees.org/place/ravenswood-park/"
+   ]
+  }
+ },
+ "mo_em_amidon": {
+  "_expect": {
+   "name": "Amidon",
+   "region": "Missouri"
+  },
+  "blurb": "Amidon is a bouldering area in Missouri, and most of its problems are in the Secret Valley of Amidon, which lies downriver from the shut-ins. The valley splits into River Left and River Right. River Left is the wilder bank, with freestanding boulders across the hillside plus several cliff lines carrying roofs and slabs. Many boulders sit on the far side of the river, and crossing is easy in summer and at low water. Grades lean easy, with V0 and V1 the most common, a good number of V2 and V3, and a short tail of hard problems up to V9. Warm Up Wall and Hatchet Head Boulder are among the other spots.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113061769/the-secret-valley-of-amidon",
+    "https://www.mountainproject.com/area/113061817/river-left"
+   ]
+  }
+ },
+ "mt_sheep_mountain": {
+  "_expect": {
+   "name": "Sheep Mountain",
+   "region": "Montana"
+  },
+  "blurb": "Sheep Mountain is a granite climbing area a short drive south of Helena, near Clancy, Montana. Trad leads, with cracks and towers in an old-school style, and there is a fair amount of sport as well. Grades center on 5.8 to 5.10, with a few easier lines and some 5.11. Hay Stack Rock holds the most climbs and is mostly sport: its bolted lines grade from 5.7 to 5.10 and run about 50 to 60 feet. The other crags, including Left Rock, Right Rock, Upper Rock and Devils Thumb, are mostly trad, while The Ant Hill adds more sport.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/111589639/sheep-mountain",
+    "https://www.summitpost.org/haystack-rock-5-7-5-10-sheep-mountain-mt/1025333"
+   ]
+  }
+ },
+ "_skipped": {
+  "ma_agassiz_rock_reservation": "wrapper region that holds only one other input region (Agassiz Rock, ma_agassiz_rock)",
+  "nv_lone_mountain": "only one page describes it; the second is a classics list naming two routes"
+ }
+}
