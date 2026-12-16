@@ -204,6 +204,8 @@ export const MOVED = {
     "src/components/PolicyUpdateNotice.tsx",
     // Ranks › By area's card and picker, out of lib/Leaderboards.jsx (itself moved from core).
     "src/components/RankAreaPicker.tsx",
+    // The ridge above the Ranks table (2026-12-16): new, but it is Leaderboards' drawing, so its guards read it.
+    "src/components/RankRidge.tsx",
   ],
   "lib/AlpineConditionsCard.jsx": [
     "src/components/AirSection.tsx",
