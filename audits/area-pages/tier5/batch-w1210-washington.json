@@ -1,0 +1,17 @@
+{
+ "wa_d_awol": {
+  "_expect": {"name": "AWOL", "region": "Washington"},
+  "blurb": "AWOL is a crag near North Bend. Its roped routes are graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105793725/awol", "https://www.mountainproject.com/area/113507004/british-aisles"]}
+ },
+ "_skipped": {
+  "wa_e_civil_wall": "page lists 5 routes vs 9 stored (two or more below)",
+  "wa_i_sac_slabs": "lowest stored bucket 5.0 (5.3 or lower)",
+  "wa_sugar_shack": "Access Issue box (seasonal raptor closure) on page; page lists 8 vs 9",
+  "wa_dishonorable_wall": "page lists 4 routes vs 9 stored; Fisk/state land",
+  "wa_lichen_rock": "Minnehaha, Spokane city park; mixed yds and V grades",
+  "wa_moonshine_wall": "Access Issue box on page (most areas effectively closed)",
+  "wa_missing_bottle_buttress": "page lists 7 routes vs 9 stored; includes top-rope; Index Town Walls state park area"
+ },
+ "_conflicts": {}
+}
