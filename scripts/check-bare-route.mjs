@@ -416,12 +416,20 @@ for (const d of [...CRAG, "alpine"]) {
       fail(`bare ${d} route: a fact renders outside its section (Location under WHERE IT STARTS, Anchor under GEAR & SAFETY, Rock quality under ROCK)`);
     else ok(`bare ${d} route: every ${d} fact is a "+ <Fact>" on its section's one Not-on-file-yet line, and nothing else`);
     if (onTab) {
+      // Since 2026-12-16 the ROCK facts sit INSIDE the score card's ROCK & DRYING (owner: "Rock needs to be near rock
+      // and drying ... it seems redundant"). The card writes its headings in sentence case (CSS uppercases them), and a
+      // server render never has a forecast, so here they sit under the card's fallback "Rock" heading, the one it
+      // draws while the forecast loads or when it fails. Either heading counts; a SECOND one (the old standalone ROCK
+      // section coming back beside the card's) is a duplicate.
       const cg = segs(cache.get(d + "/forecast") || render(bare(d, "5.9"), "forecast"));
-      const h = cg.indexOf(COND_HEAD);
+      const ROCK_HEADS = ["Rock", "Rock &amp; drying", COND_HEAD];
+      const hs = cg.map((x, i) => (ROCK_HEADS.includes(x) && cg[i + 1] !== "Not on file yet" ? i : -1)).filter((i) => i >= 0 && !(cg[i] === "Rock" && i > 0 && ROCK_HEADS.includes(cg[i - 1])));
+      const h = hs.length ? hs[0] : -1;
       const off = COND_FACTS.filter((l) => cg.indexOf("+ " + l) < 0 || cg.indexOf("+ " + l) < h);
-      if (h < 0) fail(`ANCHOR LOST: bare ${d} route's Conditions tab has no ROCK section heading`);
-      else if (off.length) fail(`bare ${d} route: the Conditions tab's ROCK section lacks a "+ <Fact>" for ${off.join(", ")}`);
-      else ok(`bare ${d} route: ROCK (${COND_FACTS.join(", ")}) is on the Conditions tab, not Overview`);
+      if (h < 0) fail(`ANCHOR LOST: bare ${d} route's Conditions tab has no ROCK & DRYING (or ROCK) section heading`);
+      else if (cg.filter((x) => x === COND_HEAD).length) fail(`bare ${d} route: the Conditions tab still draws the standalone ROCK section beside the score card's — its facts belong in ROCK & DRYING`);
+      else if (off.length) fail(`bare ${d} route: the Conditions tab's rock section lacks a "+ <Fact>" for ${off.join(", ")}`);
+      else ok(`bare ${d} route: ROCK (${COND_FACTS.join(", ")}) is in the Conditions tab's rock section, not Overview, and drawn once`);
     }
     if (t.includes("Season TBD")) fail(`bare ${d} route: header strap says "Season TBD" — a crag route states a season only when it has one`);
   }
