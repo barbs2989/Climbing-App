@@ -521,7 +521,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const view3dEl = view3d && bounds ? (
     <Suspense fallback={null}>
       <Route3DView view={bounds} title={name || undefined} onClose={() => setView3d(false)}
-        waypoints={(nearby || []).filter(a => a.lat != null && a.lng != null).slice(0, 200).map(a => ({
+        waypoints={(nearby || []).filter(a => a.lat != null && a.lng != null).map(a => ({
           lat: a.lat, lng: a.lng, name: a.name,
           color: C.brand, iconHtml: discIconMarkup(a.dominant_discipline, 14),
           sub: a.route_count + (a.route_count === 1 ? " climb" : " climbs") + (wlByArea[a.id] ? " · " + onList(wlByArea[a.id]) : ""),
