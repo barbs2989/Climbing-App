@@ -9,16 +9,13 @@
 import { knotHead } from "./accents.js";
 import { createPortal } from "react-dom";
 import { SOLID_LEDGE } from "./buttonStyles.js";
-import { useMemo, useState } from "react";
-import { USE_DB } from "./supabase";
+import { useState } from "react";
 import { POP_CLOSE } from "./popupChrome.js";
-import { useAreaSearch, useStates } from "./db";
 import { discLabel } from "./discLabels.js";
-import { C, CRAG_CATS, MOUNTAINS, SL, crewMax, pubName } from "../ClimbMatchCore.jsx";
+import { C, CRAG_CATS, SL, crewMax, pubName } from "../ClimbMatchCore.jsx";
+import AreaPlacePicker, { crewAreaRefusal } from "../src/components/AreaPlacePicker.tsx";
 import Av from "../src/components/Av.tsx";
 
-const AREA_TYPE_LABEL = { state: "State", region: "Region", range: "Range", canyon: "Canyon", crag: "Crag", wall: "Wall", peak: "Peak" };
-const NO_CREW_TYPES = new Set(["peak", "world", "country", "state"]);
 const CRAG_SET = new Set(CRAG_CATS);
 
 export default function StartCrewSheet({ payload, uid, onClose, onStart, notify }) {
@@ -31,22 +28,16 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
   const [note, setNote] = useState("");
   // Private (0426): unlisted and invite only. A crew formed from a private group's members starts private.
   const [priv, setPriv] = useState(!!p.private);
-  const [q, setQ] = useState("");
-  const [rootId, setRootId] = useState(p.homeStateId || "");
-  const statesQ = useStates();
-  const states = (statesQ.data || []).filter((s) => s && s.id);
-  const searchQ = useAreaSearch(USE_DB && rootId && !area ? rootId : null, q, 30);
-  const hits = (searchQ.data || []).filter((a) => a && a.id);
-  // The demo's own areas, so the sheet works signed out on the seed path too.
-  const seedHits = useMemo(() => !USE_DB && q.trim() ? MOUNTAINS.filter((m) => !NO_CREW_TYPES.has(m.areaType) && (m.name || "").toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12).map((m) => ({ id: m.id, name: m.name, area_type: m.areaType, parent_name: (MOUNTAINS.find((x) => x.id === m.parentId) || {}).name })) : [], [q]);
+  // WHERE is Partners › By Area's picker (AreaPlacePicker, owner 2026-12-16): any crag, canyon or range by name, or down the tree.
   const partners = Array.isArray(p.partners) ? p.partners : [];
   const chip = (on, disabled) => ({ padding: "8px 11px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: disabled ? C.textMuted : on ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: disabled ? "default" : "pointer" });
   const field = { width: "100%", boxSizing: "border-box", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 14 };
-  const pick = (a) => { const next = { id: a.id, name: a.name, areaType: a.area_type || null, disciplines: a.disciplines || [], parentName: a.parent_name || null }; setArea(next); const d = firstDisc(next); if (d) { setDisc(d); setCap(crewMax({ discipline: d })); } setQ(""); };
+  const setPlace = (a) => { setArea(a ? { ...a, disciplines: [] } : null); const d = a ? firstDisc(a) : ""; if (d) { setDisc(d); setCap(crewMax({ discipline: d })); } };
   const pickDisc = (d) => { setDisc(d); setCap(crewMax({ discipline: d })); };
-  const canStart = !!(area && area.id && disc);
+  const areaNo = area ? crewAreaRefusal(area.areaType) : null;
+  const canStart = !!(area && area.id && !areaNo && disc);
   const start = () => {
-    if (!canStart) { notify && notify(!area ? "Pick an area first" : "Pick what the session is — sport, trad, bouldering…"); return; }
+    if (!canStart) { notify && notify(!area ? "Pick an area first" : areaNo ? "Pick a crag, canyon or range — " + area.name + " is " + (area.areaType === "peak" ? "a peak; start its crew from one of its climbs" : "too broad to meet at") : "Pick what the session is — sport, trad, bouldering…"); return; }
     onStart && onStart({ kind: "area", id: area.id, disc, name: area.name }, partners, { date: date || null, note: note.trim(), cap: Math.max(2, Math.min(12, Number(cap) || 4)), private: priv });
   };
   return createPortal(<div onClick={onClose} role="dialog" aria-label="Start a crew" aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 1200, overflowY: "auto", overscrollBehavior: "contain", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "12px 8px" }}>
@@ -55,13 +46,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
       <div style={{ padding: "12px 16px", maxHeight: "76vh", overflowY: "auto", overscrollBehavior: "contain" }}>
         <div style={{ fontSize: 12.5, color: C.textMuted, marginBottom: 12, lineHeight: 1.5 }}>A crag session: the crag, canyon or range you’re meeting at, what you’re climbing, and a day. {priv ? "Private: only the climbers you invite will see it." : "Climbers looking in Crews › Find at that area will find it."}</div>
         <SL>Where</SL>
-        {area ? <div style={{ display: "flex", alignItems: "center", gap: 8, background: C.blueBg, border: "1px solid " + C.blueDim, borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}><div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 14, fontWeight: 700, color: "#fff", overflowWrap: "anywhere" }}>{area.name}</div><div style={{ fontSize: 12, color: C.textSub }}>{(AREA_TYPE_LABEL[area.areaType] || "Area") + (area.parentName ? " · " + area.parentName : "")}</div></div><button onClick={() => { setArea(null); setDisc(""); }} style={{ background: C.surface, border: "1px solid " + C.border, color: C.textSub, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, cursor: "pointer", flexShrink: 0 }}>Change</button></div>
-        : <div style={{ marginBottom: 12 }}>
-          {USE_DB ? <div style={{ display: "flex", gap: 8, marginBottom: 8 }}><select aria-label="State" value={rootId} onChange={(e) => setRootId(e.target.value)} style={{ ...field, flex: "0 0 44%" }}><option value="">State…</option>{states.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={rootId ? "Crag, canyon or range" : "Pick a state first"} disabled={!rootId} aria-label="Search for an area" style={{ ...field, flex: 1 }} /></div>
-            : <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Crag, canyon or range" aria-label="Search for an area" style={{ ...field, marginBottom: 8 }} />}
-          {q.trim() ? (USE_DB ? (searchQ.isError ? <div style={{ fontSize: 12, color: C.amber }}>Couldn’t search areas right now.</div> : searchQ.isPending && !hits.length ? <div style={{ fontSize: 12, color: C.textMuted }}>Searching…</div> : !hits.length ? <div style={{ fontSize: 12, color: C.textMuted }}>That name didn’t match a crag, canyon or range here — try another spelling.</div> : null) : (!seedHits.length ? <div style={{ fontSize: 12, color: C.textMuted }}>That name didn’t match a crag, canyon or range here.</div> : null)) : null}
-          {(USE_DB ? hits : seedHits).map((a) => { const no = NO_CREW_TYPES.has(a.area_type); return <button key={a.id} disabled={no} onClick={() => pick(a)} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", textAlign: "left", padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: no ? C.textMuted : C.text, cursor: no ? "default" : "pointer", marginBottom: 6, opacity: no ? 0.6 : 1 }}><span style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 700, overflowWrap: "anywhere" }}>{a.name}{a.parent_name ? <span style={{ fontWeight: 500, color: C.textMuted }}>{" · " + a.parent_name}</span> : null}</span><span style={{ fontSize: 11, fontWeight: 700, color: C.textMuted, flexShrink: 0 }}>{no ? (a.area_type === "peak" ? "Peak — crews form on its routes" : "Too broad") : (AREA_TYPE_LABEL[a.area_type] || a.area_type)}</span></button>; })}
-        </div>}
+        <div style={{ marginBottom: 12 }}><AreaPlacePicker value={area} onChange={setPlace} homeStateId={p.homeStateId || ""} /></div>
         <SL>What you’re climbing</SL>
         <div role="group" aria-label="Session type" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>{CRAG_CATS.map((d) => <button key={d} aria-pressed={disc === d} onClick={() => pickDisc(d)} style={chip(disc === d)}>{discLabel(d)}</button>)}</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
