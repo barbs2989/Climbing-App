@@ -1,0 +1,39 @@
+{
+ "nh_indian_head_cliff_on_mt_pemigewasset": {
+  "_expect": {"name": "Indian Head Cliff on Mt. Pemigewasset", "region": "New Hampshire"},
+  "blurb": "Indian Head Cliff on Mt. Pemigewasset is a southeast-facing granite crag in Franconia Notch, near Franconia. It has six roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106855968/indian-head-cliff-on-mt-pemigewasset", "https://www.mountainproject.com/area/110931937/wm-franconia-notch"]}
+ },
+ "nh_1_bonsai": {
+  "_expect": {"name": "Bonsai", "region": "New Hampshire"},
+  "blurb": "Bonsai is a north-facing crag near Gilsum. It has six roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202124505/bonsai", "https://www.mountainproject.com/area/202075973/bears-den-natural-area"]}
+ },
+ "nh_dark_tower": {
+  "_expect": {"name": "Dark Tower", "region": "New Hampshire"},
+  "blurb": "Dark Tower is a crag near Marlow. It has six roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202780821/dark-tower", "https://www.mountainproject.com/area/110859632/marlow-profile"]}
+ },
+ "nh_alcohol_wall": {
+  "_expect": {"name": "Alcohol Wall", "region": "New Hampshire"},
+  "blurb": "Alcohol Wall is a crag near Conway. It has six roped routes graded from 5.10 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110594448/alcohol-wall", "https://www.mountainproject.com/area/107756087/sundown-ledge"]}
+ },
+ "nh_lumberjack_wall_the": {
+  "_expect": {"name": "Lumberjack Wall, The", "region": "New Hampshire"},
+  "blurb": "The Lumberjack Wall is a crag near Conway. Its roped routes are graded from 5.11 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107349990/the-lumberjack-wall", "https://www.mountainproject.com/area/107349966/found-ledge"]}
+ },
+ "nh_warmup_walls": {
+  "_expect": {"name": "Warmup Walls", "region": "New Hampshire"},
+  "blurb": "Warmup Walls is a crag near Barrington. Its roped routes are graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203586300/warmup-walls", "https://www.mountainproject.com/area/107723014/stonehouse-pond"]}
+ },
+ "_skipped": {
+  "nh_mt_liberty_franconia_notch": "mountain summit ledge reached by a 4-mile hike, not a crag; only the parent page corroborates it",
+  "nh_cliff_boulders_2": "sits under Woodchuck Bouldering, which is under Woodchuck Ledge (raptor closure)"
+ },
+ "_conflicts": {
+  "nh_dark_tower": "own page says 5.7 through 5.12; input stats say 5.5 to 5.10 (used input)"
+ }
+}

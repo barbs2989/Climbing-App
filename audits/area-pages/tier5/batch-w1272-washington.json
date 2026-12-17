@@ -1,0 +1,49 @@
+{
+ "wa_little_si_ball_boulder": {
+  "_expect": {
+   "name": "Little Si-Ball Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Little Si-Ball Boulder is a bouldering spot near North Bend. It has five problems graded from V3 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203500517/little-si-ball-boulder",
+    "https://www.mountainproject.com/area/203500294/the-boulder-garden"
+   ]
+  }
+ },
+ "wa_lovage_boulder": {
+  "_expect": {
+   "name": "Lovage Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Lovage Boulder is a bouldering spot near Leavenworth. It has five problems graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120249338/lovage-boulder",
+    "https://www.mountainproject.com/area/105792632/forestland-boulders"
+   ]
+  }
+ },
+ "wa_lower_east_wall": {
+  "_expect": {
+   "name": "Lower East Wall",
+   "region": "Washington"
+  },
+  "blurb": "Lower East Wall is a crag near Hamilton. It has five roped routes graded from 5.8 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108472397/lower-east-wall",
+    "https://www.mountainproject.com/area/108211470/coal-mt-crag"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_little_italy": "place: within 0.8 km of Bridge Creek Wall (golden eagle raptor closure buffer)",
+  "wa_little_elvis": "place: Index Town Walls (state park heritage site)",
+  "wa_lookout_slabs": "place: Mount Erie / Anacortes Community Forest Lands (city forest)",
+  "wa_low_tide_boulder": "place: Kalaloch Beach 3, Olympic National Park",
+  "wa_lower_cliff_morning_rock": "lowest stored bucket 5.2 (5.3 or lower), roped crag"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,29 @@
+{
+ "nm_c_reddi_wip_area": {
+  "_expect": {"name": "Reddi-Wip Area", "region": "New Mexico"},
+  "blurb": "Reddi-Wip Area is a crag near Las Cruces. It has eight roped routes graded from 5.5 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106379870/reddi-wip-area", "https://www.mountainproject.com/area/106379854/rough-and-ready-hills"]}
+ },
+ "nm_dig_the": {
+  "_expect": {"name": "Dig, The", "region": "New Mexico"},
+  "blurb": "The Dig is a crag near Alamogordo. It has eight roped routes graded from 5.11 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105923888/the-dig", "https://www.mountainproject.com/area/105916485/the-tunnel"]}
+ },
+ "nm_rose_bud_wall": {
+  "_expect": {"name": "Rose Bud Wall", "region": "New Mexico"},
+  "blurb": "Rose Bud Wall is a crag near Carlsbad. Its roped routes are graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105857298/rose-bud-wall", "https://www.mountainproject.com/area/105854414/sitting-bull-falls"]}
+ },
+ "nm_roadside_distraction": {
+  "_expect": {"name": "Roadside Distraction", "region": "New Mexico"},
+  "blurb": "Roadside Distraction is a south-facing granite crag near Questa. It has eight roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105897460/roadside-distraction", "https://www.mountainproject.com/area/105803979/red-river-area"]}
+ },
+ "_skipped": {
+  "nm_disfunction_area_4": "Page access note: climbs are on private land, permission needed",
+  "nm_east_face": "Parent Enchanted Tower pages carry an access issue: locked gate, private ranch, access negotiations unresolved",
+  "nm_king_for_a_day_boulder": "Directions run through Jemez Pueblo (pueblo mentioned); page count 7 vs input 8",
+  "nm_power_wall": "Access issue on its own page: rock shelters and pictographs, avoid climbing on or around them"
+ },
+ "_conflicts": {}
+}

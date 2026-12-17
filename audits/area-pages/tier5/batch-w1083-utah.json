@@ -1,0 +1,50 @@
+{
+ "ut_rolling_stone_area": {
+  "_expect": {
+   "name": "Rolling Stone Area",
+   "region": "Utah"
+  },
+  "blurb": "Rolling Stone Area is a crag near Cottonwood Heights. It has eight roped routes graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739700/rolling-stone-area",
+    "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"
+   ]
+  }
+ },
+ "ut_the_dojo_area": {
+  "_expect": {
+   "name": "The DOJO Area",
+   "region": "Utah"
+  },
+  "blurb": "The DOJO Area is a bouldering spot near Cottonwood Heights. It has eight problems graded from V3 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123159883/the-dojo-area",
+    "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"
+   ]
+  }
+ },
+ "ut_tang_boulder": {
+  "_expect": {
+   "name": "Tang Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Tang Boulder is a sandstone bouldering spot near Orangeville. Its problems are graded from V3 to V13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107455777/tang-boulder",
+    "https://www.mountainproject.com/area/105880388/new-joes",
+    "https://www.mountainproject.com/area/105880382/joes-valley"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_spaghetti_western_wall": "remote San Rafael Swell crag (Red Canyon, Mexican Mountain Road) with no incorporated town within 20 km; page lists 7 routes vs 8 stored",
+  "ut_warm_up_boulder_the": "no matching Utah page found (all Warm Up Boulder pages are other states); remote West Desert spot with no town within 20 km; place unsure",
+  "ut_sister_superior_group": "page mixes boulder, aid (C1) and placeholder entries with roped routes; Castle Valley page carries raptor closure box",
+  "ut_meat_your_maker_wall": "all-mixed (M grade) stick-clip routes, not roped rock; skipped",
+  "ut_three_coffins": "nearest incorporated town Grantsville 20.3 km (over the 20 km limit); place unsure"
+ },
+ "_conflicts": {}
+}

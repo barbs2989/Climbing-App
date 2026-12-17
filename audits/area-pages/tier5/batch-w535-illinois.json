@@ -1,0 +1,36 @@
+{
+  "il_moon_rock": {
+    "_expect": {
+      "name": "Moon Rock",
+      "region": "Illinois"
+    },
+    "blurb": "Moon Rock is a large freestanding boulder beside the main amphitheater at Cove Hollow, on the east shore of Cedar Lake just south of Carbondale, Illinois. It has five routes: three sport and two that take gear. Three are 5.10, one is 5.11 and one is 5.12. It is within roughly a 15-minute walk of the gravel lot at the trailhead.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107286111/moon-rock",
+        "https://mountainproject.com/area/107286103/cove-hollow"
+      ]
+    }
+  },
+  "il_o_b_d_area": {
+    "_expect": {
+      "name": "O.B.D. Area",
+      "region": "Illinois"
+    },
+    "blurb": "The O.B.D. Area is a cluster of boulders in the canyon at Jackson Falls, Shawnee National Forest, Illinois, set along the creek below the main waterfall. The boulders sit between the Reefer Madness area and the falls. Its namesake boulder is very large and tops out on a big slab, and it stands to the left when you face the Spleef Peak climbs. The problems here run from V3 to V8 on fine-grained sandstone.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122222410/bd-area",
+        "https://www.mountainproject.com/area/108794841/bouldering-in-the-canyon"
+      ]
+    }
+  },
+  "_skipped": {
+    "il_a1_approach_trail": "only one fetched page names this boulder; the parent Other Shawnee Bouldering page and the Beach article do not mention it",
+    "il_3_little_yosemite": "Fountain Bluff (mostly private)",
+    "il_yoda_lowball_boulder": "filed under Z.1 Buildering (city park statue boulder); only the area page itself describes it",
+    "il_logan_square_boulders": "buildering (Chicago Buildering)",
+    "il_metro_wall": "Ghost Dance Canyon / Dixon Springs, climbing not allowed",
+    "il_left_of_waterfall": "closed area on private property, no climbing access"
+  }
+}

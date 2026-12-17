@@ -1,0 +1,18 @@
+{
+ "ca_millerton": {
+  "_expect": { "name": "Millerton", "region": "California" },
+  "blurb": "Millerton is a bouldering area on the Madera side of Millerton Lake, on the western slope of the southern Sierra Nevada and a short drive from Fresno. All 36 climbs are boulder problems on granite, and most sit in the easy range: V0 and V1 account for well over half, with a handful going up to about V6. Parking is close to most of the boulders. Hillis Beach holds the most climbs by a wide margin; its problems sit close together, and the walk between them follows the beach, with sand around the bases of the rocks. Grades there run from the easiest problems to V6. Rocky Point is a smaller cluster nearby.",
+  "review": { "sources": ["https://www.mountainproject.com/area/120322174/millerton", "https://www.mountainproject.com/area/120323706/hillis-beach"] }
+ },
+ "ca_mt_gower": {
+  "_expect": { "name": "Mt. Gower", "region": "California" },
+  "blurb": "Mt. Gower is a granite peak southeast of Ramona in San Diego County. Most of the climbing here is bouldering, from V0 to about V4, with a few sport, trad and top-rope routes in the roughly 5.8 to 5.11 range. Granite slabs and boulder fields lead up toward the summit, so scrambling and bouldering go together on the mountain. East Gower Boulders sits at the foot of the far east face and is a small cluster of crimpy problems, plus a fist crack and a steep overhang. Other boulder groups on the mountain include Caryn Ct. Bouldering and Quiet Oaks Boulders, and West Gower holds a few sport routes.",
+  "review": { "sources": ["https://www.summitpost.org/mount-gower/485254", "https://www.mountainproject.com/area/116357650/east-gower-boulders"] }
+ },
+ "_skipped": {
+  "ca_ortega_falls": "Only one fetched page (Mountain Project) describes the place itself; the other candidates returned errors or are hiking pages.",
+  "ca_otherworld_the": "Only one usable fetched page about it (Mountain Project); the other candidates are the parent Druid Stones or a machine-generated site.",
+  "ca_pinnacles_west": "Every fetched page is about the parent Holcomb Valley Pinnacles; none describes Pinnacles West itself.",
+  "ca_pollen_grains_lidija_boulders": "Only one page is about the area; the other fetched page covers a single boulder, and no other source loaded."
+ }
+}

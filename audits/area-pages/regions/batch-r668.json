@@ -1,0 +1,59 @@
+{
+ "wa_clamshell": {
+  "_expect": {
+   "name": "Clamshell",
+   "region": "Washington"
+  },
+  "blurb": "Clamshell is a group of crags in Icicle Creek canyon, near Leavenworth in the central-east Cascades. Most of the climbing is trad, with a smaller number of sport routes and a few top-rope lines, running from 5.5 to 5.11. The largest group sits at 5.10, with a steady spread of moderates from 5.6 to 5.9. At Clamshell Cave the lines are mostly moderate, including some cracks, and most need trad gear. Upper Clamshell Cave holds the most climbs, followed by The Kennel. Across the canyon the crags are granite, face every direction, and can be climbed year-round.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105869865/clamshell-cave",
+    "https://mountainproject.com/area/105790237/icicle-creek"
+   ]
+  }
+ },
+ "wv_long_mountain": {
+  "_expect": {
+   "name": "Long Mountain",
+   "region": "West Virginia"
+  },
+  "blurb": "Long Mountain is a high ridge above Trout Run Valley in eastern West Virginia, with sandstone cliffs about 45 to 80 feet tall. Nearly all of the climbing is trad, with a few bolts, and there is loose rock in places. Grades run from 5.3 to 5.9, with the largest group at 5.6. Top-roping is possible, but the cliff tops lack good-sized trees, so anchors often mean slinging large boulders. The crags are labeled A-1, A-2, A-4 and B-1, and A-4 and A-2 hold the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107525296/long-mountain",
+    "https://potomacmountainclub.org/climbing-crags-beta/west-virginia-crags/long-mountain-rocktrtrad/"
+   ]
+  }
+ },
+ "wy_shell_canyon": {
+  "_expect": {
+   "name": "Shell Canyon",
+   "region": "Wyoming"
+  },
+  "blurb": "Shell Canyon is a deep red granite gorge cut by Shell Creek on the west flank of the Bighorns, along US Highway 14, with massive dolomite rimrock above. Ice dominates: several climbs are scattered through the gorge, some climbed for decades and others only recently. Ice grades run from WI2 to WI5, with the largest group at WI3. A few rock routes between 5.7 and 5.9 and one mixed line round it out, though many of the canyon's cracks are rarely climbed and some are dirty. Central Gorge holds the most climbs, followed by Post Creek and Brindle Falls. The Shroud is a large, mostly low-angle ice slab whose north-facing aspect keeps it shaded.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106086552/shell-canyon",
+    "https://www.mountainproject.com/area/106086893/the-shroud"
+   ]
+  }
+ },
+ "ak_sheep_creek_3": {
+  "_expect": {
+   "name": "Sheep Creek",
+   "region": "Alaska"
+  },
+  "blurb": "Sheep Creek is a small bouldering area set in a creek bed in the Fairbanks area of Alaska, across the river from Dragonfly Creek. All 30 climbs are boulder problems, spread over five sub-areas: Midway holds the most, with Freight Boulder and Marbless next, then Far Out and Creosote. Grades run from V1 to V7, with most between V2 and V5. Freight Boulder is the first boulder in the creek and gives face climbing with good landings, on problems from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124800765/sheep-creek",
+    "https://www.mountainproject.com/area/124800788/freight-boulder",
+    "https://www.mountainproject.com/area/106905115/fairbanks-and-vicinity"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_jenny_lake_bouldering": "Only the Mountain Project page substantively describes it; the second candidate covered one boulder and mislocated the area.",
+  "wy_white_rock": "Only one sub-area page (Heaven) was fetchable; the other candidate returned 403 and no page describes White Rock as a whole."
+ }
+}

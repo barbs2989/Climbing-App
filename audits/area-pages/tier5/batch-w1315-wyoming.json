@@ -1,0 +1,37 @@
+{
+ "wy_pooh_corner": {
+  "_expect": {
+   "name": "Pooh Corner",
+   "region": "Wyoming"
+  },
+  "blurb": "Pooh Corner is a crag near Ten Sleep. It has eight roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107743306/pooh-corner",
+    "https://www.mountainproject.com/area/105819641/ten-sleep-canyon"
+   ]
+  }
+ },
+ "wy_suicide_point": {
+  "_expect": {
+   "name": "Suicide Point",
+   "region": "Wyoming"
+  },
+  "blurb": "Suicide Point is a dolomite crag near Lander. It has eight roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107787036/suicide-point",
+    "https://www.mountainproject.com/area/110136004/lander-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_ice_climbing": "catch-all page: MP page is 'Ice Climbing' (generic ice around Rock Springs/Green River), not a single place named White Mountain Foothills",
+  "wy_intermission_fire_boulders_a_k_a_fruit_basket": "place unsure: nearest incorporated town Lovell is 39.1 km (limit 20)",
+  "wy_john_prine_wall_the": "place unsure: nearest incorporated town Wheatland is 35.2 km (limit 20)",
+  "wy_south_fork_ice_climbs": "place unsure: nearest incorporated town Jackson is 33.0 km (Teton Village unincorporated, 20.1 km); also Teton Canyon ice, all-ice with granite stored",
+  "wy_strawberry_roan_the": "place unsure: nearest incorporated town Lander is 21.7 km (limit 20.0)",
+  "wy_swift_creek_spire": "page list includes an Open Project (5.13a) and a partway-up second-pitch-to-summit route entry; stored range rests on them"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,22 @@
+{
+ "ca_q_leaning_tower_area": {
+  "_expect": { "name": "Leaning Tower Area", "region": "California" },
+  "blurb": "Leaning Tower Area is on the south side of Yosemite Valley and is almost entirely trad, with a single sport route. Climbs run from 5.7 to 5.13, with the heaviest concentration in the 5.11 to 5.13 range. Fifi Buttress holds the most climbs: a large formation directly west of the Leaning Tower, carrying free and aid lines of seven to ten pitches plus a few one- and two-pitch free climbs at its base. Beyond Fifi Buttress and the Leaning Tower itself, the area includes Leaning Tower Base Routes and Warbler Buttress. Fifi Buttress sits in shade all day in late fall and winter and picks up afternoon sun for much of the rest of the year.",
+  "review": { "sources": ["https://www.mountainproject.com/area/111835804/leaning-tower-area", "https://www.mountainproject.com/area/108513613/fifi-buttress"] }
+ },
+ "ca_sphinx_rock_area_aka_the_cliff_hanger": {
+  "_expect": { "name": "Sphinx Rock Area (aka The Cliff Hanger)", "region": "California" },
+  "blurb": "Sphinx Rock Area sits in the San Bernardino Mountains near Lake Arrowhead and is made up of two neighbouring crags, Sphinx Rock and Temple Rock, divided by a steep gully. Sport climbing dominates, with a few trad routes, and grades run from 5.9 to 5.12, mostly in the 5.10 and 5.11 range. Sphinx Rock is the larger of the two and holds the most climbs; it has walls facing west, southwest, south, east and north. Temple Rock has an east-facing, a south-facing and a west-facing wall, and it also leans toward sport routes, with some trad and top-rope climbs.",
+  "review": { "sources": ["https://www.mountainproject.com/area/109292709/lake-arrowhead-area", "https://www.mountainproject.com/area/111910943/sphinx-rock", "https://www.mountainproject.com/area/111910935/temple-rock"] }
+ },
+ "ca_thurman_flat_bouldering": {
+  "_expect": { "name": "Thurman Flat Bouldering", "region": "California" },
+  "blurb": "Thurman Flat Bouldering is a set of creekside boulders along Mill Creek in the San Bernardino Mountains, and all of its climbing is bouldering. Problems run from V0 to V5, mostly V1 to V4. Butcher Block holds the most climbs: a big, flat-topped boulder rising out of the creek, where most problems are V1 or V2. Beaver Boulder and Trail Boulder come next, and Gumby and Pokey and Sunday Boulder have a problem apiece. Water levels in the creek change through the year, which can affect some of the climbing, and a few starts on Butcher Block may be under water at certain times.",
+  "review": { "sources": ["https://www.mountainproject.com/area/127171237/thurman-flat", "https://www.mountainproject.com/area/127176176/butcher-block"] }
+ },
+ "_skipped": {
+  "ca_rocky_point_2": "No fetched page describes Rocky Point; the Fairview Mountain page does not mention it.",
+  "ca_the_boulder_garden": "Only one page about the Boulder Garden itself; the second fetched page is the park-wide Sugarloaf Ridge bouldering page (parent).",
+  "ca_upper_accomazzo_boulders": "Only one usable page fetched (the other source returned nothing)."
+ }
+}

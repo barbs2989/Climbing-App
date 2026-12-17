@@ -1,0 +1,34 @@
+{
+ "mt_kila_crags": {
+  "_expect": {
+   "name": "Kila Crags",
+   "region": "Montana"
+  },
+  "blurb": "Kila Crags is a sport and top-rope area west of Kalispell, Montana, along Highway 2. The crag faces south, and most approaches are only a couple of minutes long. Routes mostly fall between 5.6 and 5.10, with most from 5.7 through 5.10. The climbing includes precise slab lines and many easier routes. Psychology Wall holds the most climbs, followed by Montana Big Pie East, Locomotion Rock and Upper Wall.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106075527/kila-crags",
+    "https://sendage.com/area/kila-crags-mt-usa"
+   ]
+  }
+ },
+ "nh_yellowjacket_boulders": {
+  "_expect": {
+   "name": "Yellowjacket Boulders",
+   "region": "New Hampshire"
+  },
+  "blurb": "Yellowjacket Boulders is a bouldering area in Waterville Valley, New Hampshire. The boulderfield spreads down the hillside from the summit of Bald Knob, and the stone is crystalline with relatively few holds. Problems range from tall highballs to short one-move sit starts. Nearly everything is bouldering, graded from V0 to V6, with the largest share between V2 and V4. The Hive holds the most problems, followed by Dark Crystal Area and The First Boulders, while Lower Cliff and Skyfall have a handful each. The Hive sits low in the boulderfield.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/108332441/yellowjacket-boulders",
+    "https://www.mountainproject.com/v/the-hive/108332446"
+   ]
+  }
+ },
+ "_skipped": {
+  "mt_skyline_buttress": "Only one fetched page about it (the second page is a canyon-wide article with no rock or style detail for the buttress); others timed out.",
+  "nh_white_ledge": "Only one fetched page (the other candidates were blocked or are hiking pages that never mention climbing).",
+  "nm_rough_and_ready_hills": "Only one usable fetched page; the others were a hiking page with no climbing and blocked or event-listing pages.",
+  "nm_ortegas": "Second source is a top-5 list on a mirror site; only one real page."
+ }
+}

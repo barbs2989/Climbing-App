@@ -1,0 +1,35 @@
+{
+ "az_west_stronghold_bouldering": {
+  "_expect": {
+   "name": "West Stronghold Bouldering",
+   "region": "Arizona"
+  },
+  "blurb": "West Stronghold Bouldering covers the boulders on the west side of Cochise Stronghold in southern Arizona, scattered among granite spires at roughly 5,300 feet. It is almost entirely bouldering, with problems running from V0 to V4. Western Front holds the most climbs, on boulder-covered slopes where the flat ground ends, and those boulders are generally in morning shade. Slavin Gultch is a tight cluster of boulders in a wash, with water-polished granite, slippery holds, powerful moves and a soft sandy landing below its main wall, where moderate problems are concentrated.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/116183638/west-stronghold-bouldering",
+    "https://www.mountainproject.com/area/116549185/western-front",
+    "https://www.mountainproject.com/area/122109681/slavin-gulch-wash"
+   ]
+  }
+ },
+ "bc_alice_lake": {
+  "_expect": {
+   "name": "Alice Lake",
+   "region": "British Columbia"
+  },
+  "blurb": "Alice Lake is a small group of crags near Squamish, British Columbia, with sport and trad climbing at grades from 5.8 up to 5.12 and most routes between 5.10 and 5.12. Debeck's Hill, at the south end of the lake, holds the most climbs. It is granite facing southeast, and large old trees give it filtered shade through the day. Mycology Rock is a west-facing wall where the lines blend bolts with gear. Art Exhibit is the third crag.",
+  "review": {
+   "sources": [
+    "https://squamishclimbingmagazine.ca/new-crag-topo-for-debecks-hill-near-alice-lake-development-news/",
+    "https://gripped.com/?p=48063"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_biscuit_the": "Only one climbing page about the crag could be fetched; the other candidate was a different area.",
+  "az_campground_area_boulders": "Pages found describe only the parent campground boulder area and the wider Stronghold, nothing specific to this region.",
+  "az_main_wall_10": "Pages found are about the parent Peaks Crag, and no second page on the Main Wall itself was fetched.",
+  "az_east_verde": "Second source is a county tourism page; only one real page."
+ }
+}

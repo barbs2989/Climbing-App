@@ -1,0 +1,16 @@
+{
+ "on_c_ripple_wall": {
+  "_expect": {"name": "Ripple Wall", "region": "Ontario"},
+  "blurb": "Ripple Wall is a crag near Calabogie. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203901122/c-ripple-wall", "https://www.mountainproject.com/area/203873590/ripple-wall"]}
+ },
+ "_skipped": {
+  "on_n_ground_zero_area": "under Mount Nemo (permit/reservation parent, in skip list)",
+  "on_neighborhood": "under Niagara Glen (bouldering permit, in skip list)",
+  "on_the_slug_boulder": "under Lower Gold Mine (Nooks / Gold Mine boulders, no clear town, in skip list)",
+  "on_knife_fight_boulder": "under Upper Gold Mine (Nooks / Gold Mine boulders, no clear town, in skip list)",
+  "on_mystery_machine_boulder": "place unsure: its own page coordinates match the input but sit about 8 km from its parent The Crag Next Door (Burlington/Waterdown) and plot in open water; thin page with no directions",
+  "on_paroi_du_lac_clair": "place unsure: the only town its page supports is Field, a hamlet; no incorporated town named by a fetched page",
+  "on_sketchy_top_out_boulder": "parent Bancroft Cottage Boulders carries Access Issue: Private Property, Closed"
+ }
+}

@@ -1,0 +1,480 @@
+{
+ "ak_sawmill_cove_watching_tb": {
+  "area": "ak_sawmill_cove",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2",
+    "lengthM": 9,
+    "notes": "A short ice step of roughly 30 feet above the scree. It is easy enough to solo, or you can rope up for it and belay at its top."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Half a 60 m rope of ice. The crux is a vertical band of hollow ice, about 20-25 feet, with good exposure; ice there can break off in large pieces. Above it the angle eases to WI3 ground that ends at alders. The belay is on the shelf below the overhang, best set as far left as possible so the belayer stays out of the icefall line. Ice screws and screamers."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107473640"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107473640": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_sawmill_cove_watching_tb.txt"
+   },
+   "changed": "Wrote 2 pitches; no rappel table (alder anchors mentioned only as the way down).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_silverfish_wall_blood_in_the_water": {
+  "area": "ak_silverfish_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Easy ground leads to a roof about 15 feet up; place gear on the way, clip a bolt and mantle over it. Weave up the slabby wall on good holds to a second roof, which goes more easily, then finish with delicate slab moves and a steep jugged section to a two-bolt belay under another roof."
+   },
+   {
+    "pitch": "2",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "A bolt shows the line through the middle of the roof above the belay; five bolts in all, with small gear placements here and there. After the fifth bolt, angle up and left over an easy, grassy slab to the two-bolt rap anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126280785"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126280785": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_silverfish_wall_blood_in_the_water.txt"
+   },
+   "changed": "Wrote 2 pitches, no per-pitch grades or lengths stated. No rappel table: the descent is one 70 m rap, or two raps with a single rope, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_slippery_when_wet": {
+  "area": "ak_byron_glacier_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 24,
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Smooth, glacier-polished stone along the left edge of the wall, with bolts about 15 feet apart and the opening clip 20 feet up. Some bolts look to have been sheared off, so protection may be thinner than the count suggests."
+   },
+   {
+    "pitch": "2",
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Cross a shelf with some alders, then climb a steeper face of smooth solid rock on rounded holds and small ledges. This is the crux pitch. A double-rope rappel from the anchor returns to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109123871"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109123871": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_slippery_when_wet.txt"
+   },
+   "changed": "Wrote 2 pitches. No rappel table (only a double-rope rap to the ground).",
+   "pitch_count_found": 2,
+   "other_findings": "Text warns that several bolts on pitch 1 appear to have been sheared off."
+  }
+ },
+ "ak_snowbird_slab_cornerstone_social_drop": {
+  "area": "ak_snowbird_slab_cornerstone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "bolts": 10,
+    "anchor": "rap anchors",
+    "notes": "Slab climbing on chicken heads, ten bolts to a rap anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "bolts": 9,
+    "anchor": "rap anchors",
+    "crux": true,
+    "notes": "The slab turns blanker than below, still with chicken heads to use. Nine bolts lead to a rap anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203575787"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203575787": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_snowbird_slab_cornerstone_social_drop.txt"
+   },
+   "changed": "Wrote 2 pitches. No rappel table: the text only says there are rap anchors, with no lengths or order.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_special_forces": {
+  "area": "ak_left_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.13a",
+    "lengthM": 17,
+    "bolts": 9,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Begins atop big blocks above a small cave, first bolt 8 feet up. Very hard climbing on sloping holds up an overhanging face, trending right along a closely bolted line, through a notch to a ledge, then straight up to the first anchor, about 55 feet up."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "bolts": 10,
+    "anchor": "2 bolts",
+    "notes": "Take the ramp left of the first anchor and follow the bolts beneath the roof to the second belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "bolts": 9,
+    "anchor": "1 bolt + 1 tree",
+    "notes": "Step right from the belay into a corner chimney and follow it past some runout bolts, where gear can supplement. The finish is an anchor shared with a neighbouring route; gear to 2 inches is useful."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109367803"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109367803": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_special_forces.txt"
+   },
+   "changed": "Wrote 3 pitches. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_spit_it_out": {
+  "area": "ak_left_side_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 24,
+    "bolts": 9,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "A right-trending chimney or corner leads to some loose-looking blocks, with the first bolt (a chain link) 20 feet up. Continue to a wave-like overhang about 60 feet off the ground, where the crux sits, pass the bulge and overhanging face, and belay below the roof. Gear to 3 inches supplements the bolts."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 11,
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "notes": "Bolts lead up and right through the roof corner, then a dihedral finishes at the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109330095"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109330095": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_spit_it_out.txt"
+   },
+   "changed": "Wrote 2 pitches; no pitch grades are stated in the text. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "Text puts the total at about 115 feet and advises care on the descent."
+  }
+ },
+ "ak_standing_on_rock": {
+  "area": "ak_falls_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 18,
+    "notes": "A dirty, loose approach pitch, though fairly well protected, to the right end of a comfortable ledge just under the roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 27,
+    "crux": true,
+    "notes": "Begin left along the roof crack, then pull over the roof at the first chance and continue on blocky climbing. One large block is loose and would be deadly to the belayer if dislodged. The top anchor is a slung boulder on the buttress, backed up with a #4 in a crack uphill. Gear from .3 to 2."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112846233"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112846233": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_standing_on_rock.txt"
+   },
+   "changed": "Wrote 2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_standing_with_science": {
+  "area": "ak_falls_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 18,
+    "notes": "A dirty, loose approach pitch, fairly well protected, to the right side of a comfortable ledge just beneath the roof. Keep your belay-ledge footwear from falling off the edge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 27,
+    "crux": true,
+    "notes": "Traverse left under the roof to its high point, pull over, then follow easy, mossy, chossy ground. A solid crack at the buttress top takes the anchor. Gear from .3 to 2, doubles in .5-2; offset nuts and alpine draws help against rope drag."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112846212"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112846212": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_standing_with_science.txt"
+   },
+   "changed": "Wrote 2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_the_left_mandible_gillnet_arete": {
+  "area": "ak_the_left_mandible",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Climb the wide crack right of the arete, then switch left onto the arete at some point and mix face, crack and arete moves; either side of the arete is usable. Grade is uncertain, around 5.10+. Rest where you can before the upper crack. The belay is the higher of two two-bolt anchors. Easier alternatives: stop at the anchor of the neighbouring wide crack, or climb the 5.10- corner to the left. Double rack from .2 to 3."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "Scramble up to the bolt line. The crux comes between the second and third bolts, and the easiest way through uses holds and stances from both faces of the arete. A few pieces from .2 to 1 are useful."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "bolts": 10,
+    "anchor": "2 bolts",
+    "notes": "Ten bolts of 5.8 climbing lead to the third anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123020155"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123020155": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_the_left_mandible_gillnet_arete.txt"
+   },
+   "changed": "Wrote 3 pitches. Pitch 1 grade is hedged (10+?) and has easier alternatives, so left out of the grade field. No rappel table: the text gives 3 x 20 m raps without stations.",
+   "pitch_count_found": 3,
+   "other_findings": "Text also mentions a roughly 60 m tagline rap down the overhanging face right of Jaws."
+  }
+ },
+ "ak_the_left_mandible_small_crack_advisory": {
+  "area": "ak_the_left_mandible",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11+",
+    "anchor": "belay anchor on a small ledge",
+    "notes": "Fully trad. Begin in a small corner facing right and follow a thin crack or seam to an undercling, then break left to the main splitter. Wander either side of the crack, using it with plenty of face holds. The wall steepens near the top, where thin crack climbing and tricky footwork make the crux."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "notes": "Continue up the crack to a four-bolt boulder problem of small holds and tenuous positions; the grade is given as about 5.12b, with a question mark. Above it, climb the flake crack that takes #1 and #2 pieces; a second #2 is worth having."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123097445"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123097445": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_the_left_mandible_small_crack_advisory.txt"
+   },
+   "changed": "Wrote 2 pitches; pitch 2 grade is hedged in the text so it is in the notes only.",
+   "pitch_count_found": 2,
+   "other_findings": "Pitch 2 is given as 5.12b with a question mark, while the stored route grade is 5.12a."
+  }
+ },
+ "ak_the_left_mandible_the_pump_house": {
+  "area": "ak_the_left_mandible",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 9,
+    "notes": "Steep, powerful and technical climbing on textured, consistently overhanging granite, fully bolted with nine bolts. Stands as a worthwhile route on its own."
+   },
+   {
+    "pitch": "2",
+    "bolts": 8,
+    "notes": "Continues at a similar difficulty, mixing eight bolts with gear: a #3 and one or two tips-size pieces."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126930145"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126930145": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_the_left_mandible_the_pump_house.txt"
+   },
+   "changed": "Wrote 2 pitches; no grades or lengths per pitch in the text.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_the_quartz_crack": {
+  "area": "ak_didilkama",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "1 bolt",
+    "notes": "Loose climbing that gets you up to the base of the good crack. The belay at the top has a single bolt."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "notes": "A sustained splitter finger crack, the main attraction of the route. A harder crack and face just left has only been top-roped."
+   },
+   {
+    "pitch": "3",
+    "notes": "Ends in choss, a dead end rather than a worthwhile finish."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109700745"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109700745": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_the_quartz_crack.txt"
+   },
+   "changed": "Wrote 3 pitches as described; pitch 2 grade not stated per pitch, so omitted.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored length 128 m is not echoed by the text; pitch 3 is described as dead-ending in choss."
+  }
+ },
+ "ak_the_unforgiven": {
+  "area": "ak_sunshine_ridge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "bolts": 8,
+    "anchor": "bolted anchor in an alcove behind a tree",
+    "notes": "Scramble right from the base to a grey belay bolt, then climb fun face moves past three bolts to easier ground. The fourth bolt is hidden to the upper left of the small tree; clip it and traverse right to better rock. The belay is in an alcove behind the tree."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "anchor": "bolted anchor",
+    "notes": "A runout to a bolt high on the bulge, guarded by a short boulder problem, then easy climbing past one more bolt to the anchor. An all-gear alternative takes broken cracks up and to the right of the belay, with gear to 2 inches."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110341796"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110341796": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_the_unforgiven.txt"
+   },
+   "changed": "Wrote 2 pitches; no pitch grades stated. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_thunder_mountain_ice_steep_creek": {
+  "area": "ak_thunder_mountain_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 12,
+    "notes": "About 40 feet of ice; an easy warm-up. A short hike follows before the next flow."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3",
+    "lengthM": 46,
+    "notes": "About 150 feet, the longest flow and the bulk of the climbing. Another short hike leads to the last pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "lengthM": 18,
+    "crux": true,
+    "notes": "About 60 feet, short but steep, to finish."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119966594"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119966594": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_thunder_mountain_ice_steep_creek.txt"
+   },
+   "changed": "Wrote 3 pitches. No rappel table (just 'rap the route').",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_tinsel_moose": {
+  "area": "ak_snowbird_slab_cornerstone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "2 bolts, shared",
+    "notes": "Climb the slabby corner right of the neighbouring route, heading for a bolt at the steepest part. Clip it and go left to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "crux": true,
+    "anchor": "2-bolt chain anchor",
+    "notes": "Climb right past a single bolt to small and medium gear, then into a large slabby corner. The corner is dirty, so bring a nut tool, and place plenty of gear in the crack before the wide part. This is the R-rated pitch, with runouts of 30 feet or more."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109165766"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109165766": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_tinsel_moose.txt"
+   },
+   "changed": "Wrote 2 pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says the route can be linked into one long pitch, though rope drag builds."
+  }
+ },
+ "skip_reasons": {
+  "ak_ruby_shoes": "no per-pitch text: only says two short pitches with anchors, no grades or lengths per pitch",
+  "ak_solomon_gulch_2_necromancer": "no per-pitch text",
+  "ak_the_munchkin_big_arapiles": "no per-pitch text; thin snow and rock overview",
+  "ak_tooth_decay": "only one pitch described; a second pitch is rumor",
+  "ak_two_thumbs_up": "stored pitch_detail (1, 2-3, 4) already matches the text; nothing to add"
+ }
+}

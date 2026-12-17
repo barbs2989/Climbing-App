@@ -259,6 +259,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     so a guard firing on exactly the right rule read as a miss. Match on a FAIL **line**, not from
     its start.
 - **`check:wp-styles`** asks whether the app can *draw* every kind of waypoint it *recognises*.
+  - **Section 5: one look per type (owner, 2026-12-16: "the trailhead looks different than the other trailhead
+    waypoints. Make the consistency a rule").** Storm King's North Face stores one waypoint (a camp), so its map drew
+    the trailhead from `approach_logistics` and the summit from the peak's coordinate, both HOLLOW and DASHED (the
+    `derived` variant from #1185) at 22/24px beside solid 20px pins. `wpDivIcon` now has no variant: the section fails
+    a parameter list other than `(L,t,size,ring,disc)`, a dashed/hollow/derived branch in its body, a call with more
+    than 5 arguments, and any call in root/lib/src that passes a size without a selection `ring` (the editor's active
+    pin, the base-check-in spot). Injection cases 11 and 12 measured caught. It reads every app file that calls
+    `wpDivIcon` directly, not through `readAppFile`, because WalkInMap and TrailDrawMap are not MOVED children.
+    Not covered: `Route3DView` draws its own pins (one style per type already, no derived variant).
   - **The icons are drawn, not typed (2026-12-16).** Section 2 used to fail an emoji glyph; WP_STYLE no longer has
     glyphs, so it now fails a WP_STYLE type with no `WP_SVG` entry (the Crag draws `DiscIcon`) and a `glyph:` field
     coming back. Section 4 counts `data-wp-icon="<Type>"` on the rendered page instead of the old characters, and the

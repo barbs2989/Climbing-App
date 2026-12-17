@@ -1,0 +1,454 @@
+[
+ {
+  "id": "ut_delano_peak_north_ridge_from_big_john_flat",
+  "area_id": "ut_delano_peak",
+  "state": "Utah",
+  "peak": "Delano Peak",
+  "route": "North Ridge from Big John Flat",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.3692,
+   "lng": -112.3706,
+   "elevation_ft": 12174
+  },
+  "stored": {
+   "gain_ft": 1500,
+   "dist_km": 3.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Delano Peak via North Ridge / Big John Flat",
+   "grade": "Class 1-2",
+   "trailhead": "Delano Peak TH on FR 123 near Big John Flat (38.3675,-112.3956)",
+   "sources": [
+    "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/",
+    "https://www.visitutah.com/articles/three-summits-tushar-mountains",
+    "https://www.summitpost.org/mountain/rock/152064/delano-peak.html"
+   ],
+   "note": "stavislost: North Ridge, class 1, 4.5 mi, 1,200 ft; visitutah: 1.5 mi up the west ridge from FR 123, +1,500 ft. Summitpost lists only Poison Creek cross-country. Candidate coords (38.3725,-112.3589) slightly off."
+  }
+ },
+ {
+  "id": "ut_deseret_peak_south_willow_canyon_trail",
+  "area_id": "ut_deseret_peak",
+  "state": "Utah",
+  "peak": "Deseret Peak",
+  "route": "South Willow Canyon Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.4596,
+   "lng": -112.6263,
+   "elevation_ft": 11031
+  },
+  "stored": {
+   "gain_ft": 3600,
+   "dist_km": 6.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Deseret Peak Trail (South Willow)",
+   "grade": "Class 1",
+   "trailhead": "South Willow Canyon TH at Loop Campground",
+   "sources": [
+    "https://www.summitpost.org/mountain/151580",
+    "https://en.wikipedia.org/wiki/Deseret_Peak"
+   ],
+   "note": "Candidate coords (40.4778,-112.6208) off. Summitpost: South Willow Creek class 1, ~8 mi, +3,600 ft; Wikipedia 7.4 mi, +3,595 ft. Wikipedia elevation 11,035."
+  }
+ },
+ {
+  "id": "ut_dromedary_peak_triple_traverse_from_sunrise_peak",
+  "area_id": "ut_dromedary_peak",
+  "state": "Utah",
+  "peak": "Dromedary Peak",
+  "route": "Triple Traverse from Sunrise Peak",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.52763,
+   "lng": -111.72408,
+   "elevation_ft": 11107
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Dromedary from Sunrise Peak (Triple Traverse)",
+   "grade": "Class 3-4",
+   "trailhead": "Broads Fork TH (route page names none)",
+   "sources": [
+    "https://www.summitpost.org/route/160024/triple-traverse.html",
+    "https://en.wikipedia.org/wiki/Dromedary_Peak",
+    "https://hikingproject.com/trail/7054066/the-triple-traverse-route",
+    "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"
+   ],
+   "note": "Triple Traverse (Twin Peaks - Sunrise - Dromedary) is described by both Summitpost and Hiking Project: exposed ridge scramble from the Broads Fork Trail, rated class 3 with brief class 4. Hiking Project's page gave 6.5 on its stat line but the unit was unclear, so length/gain left blank. Catalog North Ridge is a different line."
+  }
+ },
+ {
+  "id": "ut_gilbert_peak_west_spur_from_dollar_lake",
+  "area_id": "ut_gilbert_peak",
+  "state": "Utah",
+  "peak": "Gilbert Peak",
+  "route": "West Spur from Dollar Lake",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.8236,
+   "lng": -110.3778,
+   "elevation_ft": 13448
+  },
+  "stored": {
+   "gain_ft": 5200,
+   "dist_km": 18.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "West Spur (Henrys Fork / Dollar Lake)",
+   "grade": "Class 2/2+",
+   "trailhead": "Henrys Fork TH (via Dollar Lake)",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html",
+    "https://en.wikipedia.org/wiki/Gilbert_Peak_(Utah)",
+    "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/",
+    "https://www.hikingproject.com/trail/7010696/gilbert-peak-via-the-west-spur"
+   ],
+   "note": "Stav Is Lost: Henrys Fork TH out-and-back, 23.2 mi, 5,200 ft, class 2, via Dollar Lake. Summitpost says mostly class 2 with some 2+, usually 2 days. Hiking Project also lists the West Spur route. Candidate coords (40.8,-110.5) wrong; Wikipedia 40.8236,-110.3778."
+  }
+ },
+ {
+  "id": "ut_hayden_peak_summit_standard_route",
+  "area_id": "ut_hayden_peak_summit",
+  "state": "Utah",
+  "peak": "Hayden Peak",
+  "route": "Standard Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.7356,
+   "lng": -110.8444,
+   "elevation_ft": 12479
+  },
+  "stored": {
+   "gain_ft": 2050,
+   "dist_km": 2.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Hayden Peak standard walk-up",
+   "grade": "Class 3",
+   "trailhead": "Highline TH, Hwy 150 mile 34.2 (not Bald Mountain TH)",
+   "sources": [
+    "https://climb-utah.com/Uinta/hayden.htm",
+    "https://en.wikipedia.org/wiki/Hayden_Peak_(Utah)",
+    "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"
+   ],
+   "note": "Outbound: 3.63 mi RT, 2,053 ft, one class 3 move through cliff bands, from Highline Trailhead. Climb-utah: class 3, no trail, little over 2 mi each way, +2,100 ft, trailhead at Hwy 150 mile marker 34.2. Distances vary 3.6-4.5 mi RT."
+  }
+ },
+ {
+  "id": "ut_ibapah_peak_granite_creek_canyon",
+  "area_id": "ut_ibapah_peak",
+  "state": "Utah",
+  "peak": "Ibapah Peak",
+  "route": "Granite Creek Canyon",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 39.8282,
+   "lng": -113.9198,
+   "elevation_ft": 12087
+  },
+  "stored": {
+   "gain_ft": 7300,
+   "dist_km": 13
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Granite Creek Canyon",
+   "grade": "Class 2-3",
+   "trailhead": "Granite Creek parking below the steep hill (~6,800 ft, 39.7943,-113.8787); BLM road closed Dec 1-May 31",
+   "sources": [
+    "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/",
+    "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html",
+    "https://en.wikipedia.org/wiki/Ibapah_Peak"
+   ],
+   "note": "Candidate coords (39.8064,-113.9258) off; xmission summit 39°49'41\"N 113°55'11\"W. stavislost rates it class 3, xmission estimates ~12 mi RT (16.2 mi with 4WD-less start)."
+  }
+ },
+ {
+  "id": "ut_kings_peak_swift_creek_trail",
+  "area_id": "ut_kings_peak",
+  "state": "Utah",
+  "peak": "Kings Peak",
+  "route": "Swift Creek Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.7764,
+   "lng": -110.3728,
+   "elevation_ft": 13528
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Kings Peak via Swift Creek / Yellowstone",
+   "grade": "Class 1",
+   "trailhead": "Swift Creek TH (Yellowstone Creek, south side)",
+   "sources": [
+    "https://summitpost.org/kings-peak/150376",
+    "https://www.summitpost.org/kings-emmons-ridge/154702",
+    "https://backcountrypost.com/threads/uintas-kings-peak-from-swift-creek-th.4125/latest"
+   ],
+   "note": "Summitpost and a Backcountry Post trip report agree: Swift Creek trailhead (south side), over Bluebell Pass, join Yellowstone Creek trail up to the Highline and Anderson Pass, then the ridge to Kings. Summitpost calls the full Kings and South Kings trip about 40 mi RT over 4 days. Henrys Fork remains the usual start."
+  }
+ },
+ {
+  "id": "ut_lone_peak_cirque_summit_jacobs_ladder",
+  "area_id": "ut_lone_peak_cirque_summit",
+  "state": "Utah",
+  "peak": "Lone Peak",
+  "route": "Jacob's Ladder",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.5269,
+   "lng": -111.7561,
+   "elevation_ft": 11260
+  },
+  "stored": {
+   "gain_ft": 5650,
+   "dist_km": 9.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Jacob's Ladder (Peak View TH)",
+   "grade": "Class 3",
+   "trailhead": "Jacob's Ladder / Peak View TH, Corner Canyon, Draper",
+   "sources": [
+    "https://www.summitpost.org/route/296534/jacobs-ladder.html",
+    "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/",
+    "https://en.wikipedia.org/wiki/Lone_Peak_(Utah)"
+   ],
+   "note": "Distances vary 11.4-15.6 mi RT, gain 5,600-5,700 ft by source. Class 3 on summit blocks. Old lot closed to cars per 2023 comment."
+  }
+ },
+ {
+  "id": "ut_lone_peak_cirque_summit_bells_canyon",
+  "area_id": "ut_lone_peak_cirque_summit",
+  "state": "Utah",
+  "peak": "Lone Peak",
+  "route": "Bells Canyon",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.5269,
+   "lng": -111.7561,
+   "elevation_ft": 11260
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Lone Peak via Bells Canyon",
+   "grade": "Class 3",
+   "trailhead": "Bells Canyon TH",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lone_Peak_(Utah)",
+    "https://www.summitpost.org/lone-peak/151267",
+    "https://www.onxmaps.com/hiking/nyo652v8960v/upper-bell-canyon-reservoir"
+   ],
+   "note": "Wikipedia and the Summitpost mountain page both name the Bells Canyon trailhead (about 10200 S Wasatch Blvd) as an approach to Lone Peak; Summitpost says all approaches gain 5-6000 ft. Neither gives a Class rating or exact length for this line (Outbound's 14.2 mi / 6,713 ft is Jacobs Ladder, a different route), so grade stays unverified. Draper Ridge is not a separate route."
+  }
+ },
+ {
+  "id": "ut_manns_peak_geyser_pass_trail",
+  "area_id": "ut_manns_peak",
+  "state": "Utah",
+  "peak": "Mann's Peak",
+  "route": "Geyser Pass Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.5147,
+   "lng": -109.2217,
+   "elevation_ft": 12272
+  },
+  "stored": {
+   "gain_ft": 2090,
+   "dist_km": 3.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mann's Peak via Geyser Pass Road",
+   "grade": "Class 1-2 (constructed trail #110)",
+   "trailhead": "Burro Pass / Geyser Pass Rd (FS 071), 4WD to ~10,180 ft",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/150764/manns-peak.html",
+    "https://www.hikingproject.com/trail/7048086/manns-peak-trail-110",
+    "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html",
+    "https://www.fs.usda.gov/r04/manti-lasal/recreation/hiking-peaks-la-sal-mountains"
+   ],
+   "note": "Hiking Project: Mann's Peak Trail #110 starts at Burro Pass and follows the ridge up; American Southwest lists 3.7 mi and 1,830 ft from Geyser Pass; FS says Mann's is the one La Sal peak with a built trail; Summitpost 2.25 mi each way. Burro Pass Trail #315 (2.4 mi) is the approach from Geyser Pass."
+  }
+ },
+ {
+  "id": "ut_mount_belknap_southeast_ridge",
+  "area_id": "ut_mount_belknap",
+  "state": "Utah",
+  "peak": "Mount Belknap",
+  "route": "Southeast Ridge",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.4192011,
+   "lng": -112.4125695,
+   "elevation_ft": 12137
+  },
+  "stored": {
+   "gain_ft": 1400,
+   "dist_km": 2.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Belknap Southeast Ridge (Beaver Creek Road)",
+   "grade": "Class 2 (scramble over broken rock at top)",
+   "trailhead": "Beaver Creek Road switchback (FR 123 area)",
+   "sources": [
+    "https://www.visitutah.com/articles/three-summits-tushar-mountains",
+    "https://summitpost.org/beaver-creek-road/162542",
+    "https://stavislost.com/hikes/trail/mt-belknap-mt-baldy-shelly-baldy-peak/"
+   ],
+   "note": "Visit Utah and a Summitpost route page agree: southeast ridge, 1.5 mi each way, about +1,400-1,450 ft, scramble over broken rock at top. Stav Is Lost's 13.6 mi / 5,700 ft is the Baldy loop. The Skyline Trail is a separate trek. Wikipedia gives the range, not the summit coordinate."
+  }
+ },
+ {
+  "id": "ut_mount_ellen_bull_creek_pass_trail",
+  "area_id": "ut_mount_ellen",
+  "state": "Utah",
+  "peak": "Mount Ellen",
+  "route": "Bull Creek Pass Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.1089,
+   "lng": -110.8128,
+   "elevation_ft": 11522
+  },
+  "stored": {
+   "gain_ft": 1076,
+   "dist_km": 2.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Ellen Summit Trail (Bull Creek Pass)",
+   "grade": "Class 1-2",
+   "trailhead": "Bull Creek Pass (10,500 ft), high-clearance dirt road",
+   "sources": [
+    "https://www.summitpost.org/mount-ellen-ut/154336",
+    "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm",
+    "https://en.wikipedia.org/wiki/Mount_Ellen_(Utah)"
+   ],
+   "note": "Trail most of the way, then ridge to the true high point (register); 1.5-1.9 mi each way, ~1,100 ft. No Mount Ellen-specific area exists; Henry Mountains region is the nearest."
+  }
+ }
+]

@@ -1,0 +1,65 @@
+{
+  "il_jelly_belly": {
+    "_expect": {
+      "name": "Jelly Belly",
+      "region": "Illinois"
+    },
+    "blurb": "Jelly Belly is a single jellybean-shaped boulder with an overhanging face, set in a small ravine within the Forest Boulders section of the Hagler Road bouldering zone in Shawnee National Forest, southern Illinois. A crack problem climbs the overhang beneath the belly of the stone. There are nine problems, running from V2 up to V8: one each at V2, V3, V5 and V8, two at V6 and three at V7. The boulder lies about 500 feet northwest of the Shawnee King boulder, west over a hill from where two creeks meet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125536886/jelly-belly",
+        "https://www.mountainproject.com/route/125577668/whale-tail"
+      ]
+    }
+  },
+  "il_pennywort_boulder": {
+    "_expect": {
+      "name": "Pennywort Boulder",
+      "region": "Illinois"
+    },
+    "blurb": "Pennywort Boulder is a house-sized boulder in the Farside Boulders cluster, part of the Hagler Road bouldering zone in Shawnee National Forest, just north of the Holy Boulders in southern Illinois. Its problems are slabs and aretes, plus a few pocketed lines. There are nine problems from V0 to V4: one at V0, three each at V1 and V2, and one each at V3 and V4. It is the largest boulder in the cluster.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125586675/pennywort-boulder",
+        "https://www.mountainproject.com/area/125586322/farside-boulders"
+      ]
+    }
+  },
+  "il_z_sport": {
+    "_expect": {
+      "name": "Hagler Road Routes",
+      "region": "Illinois"
+    },
+    "blurb": "This short sport cliff line sits east of Hagler Road, just north of the Holy Boulders in Shawnee National Forest, southern Illinois. It has nine bolted routes, all single pitch: three at 5.11, five at 5.12 and one at 5.13. The routes start about 100 meters south along the base of the cliff from the chute that drops down to it, reached by heading east from the Hagler bouldering parking.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200317762/sport-climbing",
+        "https://www.mountainproject.com/area/125536678/hagler-road"
+      ]
+    }
+  },
+  "il_b_texas_revolution_boulder": {
+    "_expect": {
+      "name": "Texas Revolution Boulder",
+      "region": "Illinois"
+    },
+    "blurb": "Texas Revolution Boulder is a tall sandstone boulder in the Holy Boulders in southern Illinois, on Shawnee National Forest ground. It has eight problems from V1 to V9: two each at V1 and V2, and one each at V3, V4, V5 and V9. The V9 line, Texas Revolution, starts on a large jug near the middle of the boulder and finishes with a long move. The boulder sits south of the Red Sea boulder, across a power line clearing.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112464387/texas-revolution-boulder",
+        "https://www.mountainproject.com/route/112464392/texas-revolution"
+      ]
+    }
+  },
+  "_skipped": {
+    "il_k_five_twelve_wall": "Parent page (Fountain Bluff Land & Water Reserve) states most of the climbing occurs on private property",
+    "il_j_amphitheater_wall": "Park closure sign on the wall (own page); wall reported closed to climbing",
+    "il_n2_turkey_jerky_area": "Own page is a stub (placeholder, no description)",
+    "il_other_canyons_2": "Own page says these canyons are all closed to ice climbing; rock climbing banned in the park"
+  },
+  "_conflicts": {
+    "il_jelly_belly": "Stored rock is limestone, but the Holy Boulders parent page (https://www.mountainproject.com/area/108116766/holy-boulders) describes the area's boulders as sandstone; Hagler Road page (https://www.mountainproject.com/area/125536678/hagler-road) is just north of them and does not state rock. No change made.",
+    "il_pennywort_boulder": "Stored rock is limestone, but the Holy Boulders parent page (https://www.mountainproject.com/area/108116766/holy-boulders) describes the area's boulders as sandstone; Hagler Road page (https://www.mountainproject.com/area/125536678/hagler-road) is just north of them and does not state rock. No change made.",
+    "il_z_sport": "Stored rock is limestone, but the Holy Boulders parent page (https://www.mountainproject.com/area/108116766/holy-boulders) describes the area's boulders as sandstone; Hagler Road page (https://www.mountainproject.com/area/125536678/hagler-road) is just north of them and does not state rock. No change made."
+  }
+}

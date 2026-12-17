@@ -1,0 +1,20 @@
+{
+ "nl_german_face": {"_expect": {"name": "German Face", "region": "Newfoundland and Labrador"},
+  "blurb": "German Face is a granite crag near Manuels. It has seven roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108097388/german-face", "https://www.mountainproject.com/area/108094345/manuels"]}},
+ "nl_upper_face": {"_expect": {"name": "Upper Face", "region": "Newfoundland and Labrador"},
+  "blurb": "Upper Face is a granite crag near Manuels. It has seven roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108097391/upper-face", "https://www.mountainproject.com/area/108094345/manuels"]}},
+ "nl_mini_font_boulder": {"_expect": {"name": "Mini Font Boulder", "region": "Newfoundland and Labrador"},
+  "blurb": "Mini Font Boulder is a bouldering spot near St. John's. Its problems are graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111443593/mini-font-boulder", "https://www.mountainproject.com/area/108094426/freshwater-bay"]}},
+ "nl_leamy_s_pond_boulders": {"_expect": {"name": "Leamy's Pond Boulders", "region": "Newfoundland and Labrador"},
+  "blurb": "Leamy's Pond Boulders is a bouldering spot near St. John's. It has seven problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108119025/leamys-pond-boulders", "https://www.mountainproject.com/area/117012996/st-johns-area"]}},
+ "_skipped": {
+  "nl_scattered_boulders": "own page is a stub (one-line description)",
+  "nl_forest_boulder": "own page is a stub (description just refers to other boulders)",
+  "nl_south": "Stiles Cove South mixes bouldering and trad, a count would mislead",
+  "nl_barrens": "town unsure (page names only highway landmarks) and its page lists 1 of 7 climbs; parent is the wider Highway Barrens area"},
+ "_conflicts": {}
+}

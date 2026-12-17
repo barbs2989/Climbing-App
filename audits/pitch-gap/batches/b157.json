@@ -1,0 +1,587 @@
+{
+ "nc_groover_variation_fischesser_finish": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 37,
+    "anchor": "tree",
+    "notes": "Follow a crack or line of weakness straight up to a big tree, where you belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 61,
+    "notes": "Work right onto climbable rock, then angle back left to reach the crack that defines most of the route. Follow it to one of two belay spots in large scoops. Stretch the pitch to the higher scoop so the next lead has enough rope."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7+",
+    "lengthM": 55,
+    "notes": "Stay on the prominent crack, which takes good gear, until it fades. Move up and right across a thin slabby bulge to a big sloping ledge; the last moves onto the ledge are what some climbers find hardest."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "bolts": 2,
+    "notes": "Climb the crack to wide cam placements (#3 and #4 Camalot) and sling the spot with a long runner on the left rope. Down-climb about 30 ft and traverse right along a thin quartz dike to the second water groove. Follow the groove past two bolts added in 2014 to solution pockets and a weakness above. Belay in the crack above on whatever 0 to 3 cams and TCUs you have left; a #2 Camalot also fits a pod there. The ground travelled is around 130 ft with roughly 90 ft of height gained, and the pitch is no longer considered runout."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 37,
+    "anchor": "bolts",
+    "notes": "By now the groove has turned into a crack. Follow it to the bolt anchor that finishes Forbidden Fruit's upper section."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 43,
+    "notes": "From the anchors at the tree island, rappel and swing well to the left to the bolted anchors that serve as the seventh belay of Forbidden Fruit and the fifth of this route."
+   },
+   {
+    "n": 2,
+    "lengthM": 52,
+    "notes": "Rappel down the groove to the sixth-pitch anchors of Forbidden Fruit."
+   },
+   {
+    "n": 3,
+    "lengthM": 40,
+    "notes": "Continue down the groove to the fifth-pitch anchors of Forbidden Fruit."
+   },
+   {
+    "n": 4,
+    "lengthM": 55,
+    "notes": "Continue down Forbidden Fruit, passing the fourth-pitch belay bolts (which have no rappel rings) and a prominent roof. The third-pitch anchors sit a short way below and off to the left."
+   },
+   {
+    "n": 5,
+    "lengthM": 37,
+    "notes": "Trend left while descending; the second-pitch anchors are around 60 ft out to the left of the straight line down, so avoid swinging back right."
+   },
+   {
+    "n": 6,
+    "lengthM": 43,
+    "notes": "Rappel straight to the ground."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105951265"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105951265": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_groover_variation_fischesser_finish.txt"
+   },
+   "changed": "Wrote pitches 1-5 (the only ones the text details; later pitches are deferred to a topo, so nothing beyond 5). P4 length given only as a travel estimate in notes. Rappel table from the Forbidden Fruit station list, 6 raps, double ropes.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored pitches=9; text details 5 pitches and mentions a pitch 7 anchor."
+  }
+ },
+ "nc_ground_control": {
+  "area": "nc_big_green",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "bolts": 4,
+    "notes": "Continuous 5.8 moves up a water groove past four bolts and some gear, then a long run-out to the two-bolt anchor beneath a roof and a corner rising from the right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "About 50 ft more of 5.8 climbing, followed by roughly 50 ft of third-class ground to the top of the mountain. This pitch is probably rarely or never climbed."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106881866"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106881866": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_ground_control.txt"
+   },
+   "changed": "Wrote both pitches; no lengths for P2 as the text gives two 50 ft stretches of different character.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_gunboat_diplomacy": {
+  "area": "nc_flakeview_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted belay",
+    "notes": "The first bolt sits up high, reached by balancy moves. Step left past the second, then go directly up a line of further bolts to the belay. Small cams help reach the first bolt, and a couple more can be placed optionally. Some parties stop here."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue straight up and slightly right to bolts, where you rappel. A cam around 0.75 is worth carrying for the top of the pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105937346"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105937346": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_gunboat_diplomacy.txt"
+   },
+   "changed": "Wrote both pitches without grades, lengths or bolt counts (none stated per pitch).",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_hanging_chain_left_field_huffin_cedar": {
+  "area": "nc_hanging_chain_left_field",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "2 bolts",
+    "notes": "Face climbing on bolts plus gear, passing through a small left-facing corner partway up, ending on a comfortable ledge with two bolts for the belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "A left-angling crack leads onto a bolted face; it curves back to the right on jugs and reaches a ledge under a left-arching corner (a tiny 00 TCU fits low on that ledge). Climb the corner a bit, then step right past a bolt, which is the crux, to the double-bolt belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106333738"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106333738": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hanging_chain_left_field_huffin_cedar.txt"
+   },
+   "changed": "Wrote both pitches; P2 grade not stated so omitted.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_hanging_chain_left_field_spring_training": {
+  "area": "nc_hanging_chain_left_field",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8-",
+    "notes": "Odd-textured rock passes a juniper and a small roof, then shallow cracks lead to a bolt and on to a ledge with another juniper where you belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 40,
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Go up to a horizontal and traverse left on it to a short chimney. Shimmy up, step up and left to a bolt, then follow seams and edges trending up and left, staying just off the edge of the drop. The climbing eases shortly before the double-bolt belay, about 130 ft up."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106333808"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106333808": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hanging_chain_left_field_spring_training.txt"
+   },
+   "changed": "Wrote both pitches. No rappel table: text only says to rappel an adjacent route with one 70 m or two shorter ropes.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_hidden_crack": {
+  "area": "nc_table_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 34,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Start at the tree on the right end of the narrow ledge and angle up and right over clean, lichen-free rock along the outer edge of the bulging buttress. The namesake crack is brief; above it a few bolts guard the slabby crux moves, and the pitch ends to the upper right at a pair of bolts. Two sets of bolts are up here, one for a neighbouring 5.9; either works."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 34,
+    "anchor": "2 bolts",
+    "notes": "Easier ground up and 60 ft right to the far right end of the large tree ledge, where a two-bolt anchor sits beside the roofy corner. Watch for loose rock and deadfall if you head into the trees."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 34,
+    "anchor": "2 bolts",
+    "notes": "Go straight up the steep section, clipping a bolt about 25 ft above the belay, then up and right on big funky holds to get above the roof. Climb up and left past another bolt to a two-bolt anchor on a small ledge above the slab."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Move left and up through blocky ground toward a corner and crack system trending slightly right. Go back left around the overlap on the biggest holds and cleanest rock, then up slabby ground trending right to the third-class terrain at the left end of Lightning Ledge. The anchor has bolts with rings."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106456174"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106456174": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hidden_crack.txt"
+   },
+   "changed": "Wrote all four pitches. No rappel table: descent is a walk-off or a rappel to a ledge described in prose, not a clean station list.",
+   "pitch_count_found": 4,
+   "other_findings": "Text says earlier pitch distances were underestimated; lengths given here are the text's feet converted."
+  }
+ },
+ "nc_hindu_kush": {
+  "area": "nc_main_tier",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "notes": "Three different starts all lead to the big roof overhead. The standard follows the low-angle corner coming in from the right (5.8), which is hard to protect. A slab starting left of it with two bolts is 5.9, and a left-facing corner directly beneath the roof is around 5.10+. A #4 Camalot covers the heel-hook and mantle that top out over the roof; bolts at the ledge serve for the belay or a rappel."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 34,
+    "notes": "Head right to an easy corner and wander up the line of least resistance (5.8), or instead tackle the roof straight off the belay and keep going through corners and bulges (5.10a). The belay is at the cliff top. Splitting this pitch in two eases rope drag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105941036"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105941036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hindu_kush.txt"
+   },
+   "changed": "Wrote both pitches; grades omitted since each pitch has several variations, listed in notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_hypocrite_s_corner": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 40,
+    "anchor": "tree",
+    "bolts": 1,
+    "notes": "Follow a right-facing corner that angles rightward, passing a projecting point, a wider stretch and one bolt, then thrash up through trees to a belay."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 37,
+    "anchor": "tree",
+    "notes": "Climb a face to a little roof, edge out to its right side and pull onto a ledge. Above, rough-textured rock gives exposed moves across a bulge, ending at a second tree. Graded 5.8+ to 5.9."
+   },
+   {
+    "pitch": "3",
+    "anchor": "tree",
+    "notes": "Leave the tree by stepping up and left onto a small ledge, then fight up a fist-width crack using liebacks or jams mixed with stems, smears and knee-bars until you reach a good stance. The top section works along the crack's edge using flakes and a chockstone, finishing at another tree. Bring big cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106494519"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106494519": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hypocrite_s_corner.txt"
+   },
+   "changed": "Wrote 3 pitches; P2 grade is a range so kept in notes. P3 not given a crux flag as the text does not name it so.",
+   "pitch_count_found": 3
+  }
+ },
+ "nc_instant_surreal": {
+  "area": "nc_cereal_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "bolts": 4,
+    "notes": "Thin, balancy slab moves on high steps, edges and sloping dishes pass four well-spaced bolts. Continue to a slabby crack and follow it to a small pine for a natural belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "2 bolts",
+    "notes": "Climb up, then cross leftward under the roof to a notch (5.9), and continue trending up-left to a rappel station with two bolts. It is about 195 ft to the ground from there."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106076876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106076876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_instant_surreal.txt"
+   },
+   "changed": "Wrote both pitches; 5.9 is the grade given at the notch on P2.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_jehovahs_wetness": {
+  "area": "nc_south_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 30,
+    "notes": "From the ground, a slab leads up onto a big bulge; this stretch can be soloed. The top of the bulge makes a good stance for starting the second pitch."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 55,
+    "anchor": "two old rusty bolts with chains, plus a newer bolt with a quick link",
+    "notes": "Work the water groove, which takes hand and fist cracks (bring a couple each of #2 and #3). Once it steepens there are bolts on the face and eyebrows. A single-rope party may find a carabiner left on the first bolt above the first pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116147111"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116147111": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_jehovahs_wetness.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_julia": {
+  "area": "nc_shortoff_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin in the corner shared with the neighbouring route, then shift left into an overhanging finger crack that is climbed by laybacking. Belay once it lies back."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse left on thin holds, then up a short shallow dihedral to a chimney or slot. Commit to the face and continue to a block or flake perched below a roof."
+   },
+   {
+    "pitch": "3",
+    "notes": "Surmount the roof using flakes, then move quickly to the top where the slope relaxes and belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106040826"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106040826": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_julia.txt"
+   },
+   "changed": "Wrote three pitches, no grades, lengths or anchors (none stated).",
+   "pitch_count_found": 3
+  }
+ },
+ "nc_just_another_pretty_face": {
+  "area": "nc_shortoff_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b/c",
+    "lengthM": 46,
+    "crux": true,
+    "anchor": "fixed anchor",
+    "notes": "An easy left-facing corner leads to a ledge. From there angle up and right across the face toward the bolts; the crux is the thin section past two or three of them, on good edges requiring crimps and high steps. Keep going to a roof, shift slightly left beneath it and haul over on big jugs to the fixed anchor. A sideways #6 stopper placement is useful."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 18,
+    "anchor": "tree",
+    "notes": "Easy terrain up to a tree anchor. The two pitches combine with a 70 m rope."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106029525"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106029525": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_just_another_pretty_face.txt"
+   },
+   "changed": "Wrote both pitches. No rappel table: the text describes an approach rappel from above, not the route's own descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_kb_capers": {
+  "area": "nc_main_tier",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 21,
+    "notes": "The original line shares the neighbouring route's start for roughly 30-40 ft, then breaks sharply right and works around the arete beneath a roof. Continue on or near the arete to a good belay ledge below a right-facing corner. Alternatives exist."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 21,
+    "crux": true,
+    "notes": "Climb the corner to a roof, which is the crux, and pull it with some contortion. Easier ground then leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105936891"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105936891": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_kb_capers.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_lakeview": {
+  "area": "nc_lakeview_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "anchor": "rap anchor",
+    "notes": "Start directly (harder) or stem a tree and step across to the wall. Five or six bolts and some small TCU placements protect the route; near the final two bolts, move straight left to the rappel anchor. Graded 5.10a/b."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 23,
+    "bolts": 2,
+    "anchor": "rap anchor",
+    "notes": "Climb straight up past two bolts. The pitch starts steep and eases considerably, finishing at a rappel anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105945079"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105945079": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_lakeview.txt"
+   },
+   "changed": "Wrote both pitches; P1 grade is a range, kept in notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_land_of_the_little_people": {
+  "area": "nc_amphitheater",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11-",
+    "lengthM": 21,
+    "notes": "Technical, awkward face moves pass three fixed pieces in turn: a low rusty pin, a stainless stopper and a stainless bolt. Then a brief rightward traverse reaches a crack with plenty of gear, and a short left-facing crack leads to a fine belay ledge, with a static rope around a chocked block. A slung horn protects the standing belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11-",
+    "lengthM": 29,
+    "notes": "Go up and right past a bolt and two fixed pins. Several belay spots are possible; the original line veers left over the small roof and climbs the lichenous face to a clean stance below the roof."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "All gear: ramps and a roof crack to the top, or bail out right on an easy traverse."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114570487"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114570487": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_land_of_the_little_people.txt"
+   },
+   "changed": "Wrote three pitches; fixed gear is described as old, left to notes.",
+   "pitch_count_found": 3
+  }
+ },
+ "nc_linn_cove_lullaby": {
+  "area": "nc_main_tier",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Start on lower-angle rock right of a conspicuous water streak, aiming for the finger cracks and roofs higher up. Undercling outward and surmount a pair of bulges (the hardest bit) to reach a fixed two-bolt belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 12,
+    "crux": true,
+    "bolts": 1,
+    "notes": "A small right-facing corner leads to a bolt; step right on thin holds (the crux) and surmount a bulge. Steeper ground on huge holds leads to the top. The pitches can be linked if most gear is clipped long."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105888558"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105888558": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_linn_cove_lullaby.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_lost_in_space_2": {
+  "area": "nc_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Trend up the face and pull a right-facing corner, then belay. Nuts and small to medium cams."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "The crux is the large roof to the right of the belay. Beyond it, work up and rightward to a small ledge and stop to belay. Take a long sling for the roof and a blue TCU and doubles of the 0.75 cam. A backpack is awkward at the roof."
+   },
+   {
+    "pitch": "3",
+    "notes": "Continue up and right to the top; cams to #2 work here. Walk off."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106617876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106617876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_lost_in_space_2.txt"
+   },
+   "changed": "Wrote three pitches without grades or lengths (none stated).",
+   "pitch_count_found": 3
+  }
+ },
+ "skip_reasons": {
+  "nc_hyperbola": "Pitch text is a vague recollection with guessed grades for the upper pitches; too uncertain.",
+  "nc_indian_head_direct": "No per-pitch text; the description is about the uncertain start.",
+  "nc_king_of_kings": "Only a one-line first pitch; pitch 2 is hedged and unknown protection; too thin."
+ }
+}

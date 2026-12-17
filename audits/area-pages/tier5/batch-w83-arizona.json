@@ -1,0 +1,36 @@
+{
+  "az_bivy_boulder": {
+    "_expect": {
+      "name": "Bivy Boulder",
+      "region": "Arizona"
+    },
+    "blurb": "A small bouldering spot of six problems in the Cochise Trail Boulders group at Cochise Stronghold, southern Arizona, close to the campground. The centerpiece is a big, blank roof that leans against a pedestal, with lines up the arêtes on either side. The problems run from very easy lowball climbs through to a few hard ones, reaching about V7. Once the main trail crosses the creek, walking up the creek bed gets you to the boulder faster than staying on the trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120709467/bivy-boulder",
+        "https://www.mountainproject.com/area/120036699/cochise-trail-boulders"
+      ]
+    }
+  },
+  "az_dam_wall": {
+    "_expect": {
+      "name": "Dam Wall",
+      "region": "Arizona"
+    },
+    "blurb": "A compact trad wall in the Granite Dells near Prescott, standing out as the biggest face in the stretch downstream of the dam. It holds six routes, all trad, from an easy 5.7 up to 5.11, with a good share in the 5.9 to 5.11 range. There is loose rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106150353/dam-wall",
+        "https://www.mountainproject.com/area/105787844/granite-dells"
+      ]
+    }
+  },
+  "_skipped": {
+    "az_rock_tunnel_area": "No fetched page about this area itself: its Mountain Project listing is only a name and a count of 6 boulder climbs on the Mormon Trail page; no second page found after several searches",
+    "az_eden_2": "The only Eden page found (Mountain Project 124634578) is in Christopher Creek Gorge at 34.311,-111.063, not near the input coordinates (34.81,-112.41); no page for a crag by this name there, and no second page",
+    "az_beast_mode_boulders": "Only appears as a sector line (5 routes, no details) on the Skyline Boulders pages; no page about the sector itself",
+    "az_h_s_canyon": "No fetched page about the canyon itself (the area page URL returned 404; only a route page and the parent Dry Creek Road area page mention it)",
+    "az_table_dome": "access sweep: Mendoza Canyon: access via private ranch land and may be CLOSED",
+    "az_warpaint": "access sweep: Phoenix South Mountain: climbing restricted by the City of Phoenix (Closures in Effect)"
+  }
+}

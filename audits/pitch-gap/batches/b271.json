@@ -1,0 +1,563 @@
+{
+ "skip_reasons": {
+  "bc_crescent_towers_eeyore": "stored 5-pitch table already holds everything the text gives",
+  "bc_crescent_towers_thatcher_cracker": "stored 7-pitch table already holds everything the text gives",
+  "bc_davis_lake_crag_explorer_s_club": "route described as unfinished above the third pitch",
+  "bc_eastern_flank_macho_crap_redemption": "no per-pitch text",
+  "bc_emerald_lake_hamilton_falls": "terse grade/length listing only",
+  "bc_exchamsiks_the_show_must_go_on": "only the second pitch is described"
+ },
+ "bc_creek_wall_micro_hydro": {
+  "area": "bc_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 19,
+    "anchor": "chains",
+    "notes": "Begins from the upper ledge nearly in front of the big fir tree. A line of bolts leads straight up to a chain anchor sitting under the roof. Works well as a stand-alone short route."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 13,
+    "crux": true,
+    "notes": "Goes directly through the roof to the anchor above. Climbers can link it with the first pitch as one long lead if they carry plenty of quickdraws."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200996762"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200996762": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_creek_wall_micro_hydro.txt"
+   },
+   "changed": "Wrote both pitches with grades and lengths; total draws (10) not assigned to a pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_crystal_wall_natural_carpet_ride": {
+  "area": "bc_crystal_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "Scramble up the boulder chimney, then step onto the slab and follow a shallow corner. One bolt and some small gear protect it, and the pitch ends at a large ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Follow the corner on the left past its steepest section, then move left onto a sloping shelf and carry on to the anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "One or two moves above the anchor reach a fissure, which leads to the top and eases as you gain height. Gear is somewhat sparse."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120736767"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120736767": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_crystal_wall_natural_carpet_ride.txt"
+   },
+   "changed": "Wrote all 3 pitches; anchors are bolted per the text but not given per pitch. Descent by rappelling a neighbouring route, no station list.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_deputy_wall_la_gota_fr_a": {
+  "area": "bc_deputy_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in the V-slot or on the arete to its right. Two lines follow: directly up at about 5.10d with bolts and gear, or angling right at about 5.11b on gear alone. Both reach a bolt, then a rightward move to the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Trend up and right to a flake crack, continue up and right, then drop down and right past bolts to the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11b",
+    "lengthM": 30,
+    "notes": "Thirty metres of fingers widening to hands on bomber gear. Sustained and sound."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "notes": "Hands widening to fists, again on bomber gear."
+   },
+   {
+    "pitch": "5",
+    "notes": "Up the dihedral past bolts. It goes free at 5.12d or as 5.9 with a point of aid (A0) on the bolts."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.5",
+    "notes": "A traverse of about 30 to the right past bolts along the exposed Green Line ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.12",
+    "notes": "A leaning corner leading up-left, frequently wet. A bypass exists: walk the Green Line ledge halfway, then use the bolt ladder to reach the top of this pitch."
+   },
+   {
+    "pitch": "8",
+    "notes": "Clumsy sequence clipping bolts, passing a tree and slotting gear, then a mantle and a leftward line on bolts (5.10d). A finger-crack option leaves leftward after the tree and reaches the station at 5.11a."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.9",
+    "notes": "A pleasant corner."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.5",
+    "notes": "Easy scrambling rightward through brush, with bolts for security."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.10d",
+    "notes": "Up a widening corner with a few bolts. A harder variation, around 5.11, breaks right about 10 m up."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.10a",
+    "notes": "Go to the blocks on the right side of the ledge, then climb past bolts and gear."
+   },
+   {
+    "pitch": "13",
+    "grade": "5.10b",
+    "anchor": "tree",
+    "notes": "Climb directly to the underside of a roof, then work left on bolts into a short crack. Belay at a tree."
+   },
+   {
+    "pitch": "14",
+    "grade": "5.10d",
+    "notes": "After a 30 m walk left along the forested ledge, follow a blocky crack trending right, with harder moves on bolts past a short roof."
+   },
+   {
+    "pitch": "15",
+    "grade": "5.8",
+    "notes": "Up a yellow flake, then undercling into the base of the huge V-slot."
+   },
+   {
+    "pitch": "16",
+    "grade": "5.10c",
+    "notes": "Starts with roughly 10 m of easy (5.3) offwidth by one bolt. The V-slot above steepens into hand and fist crack, stemmed and jammed to a ledge; the station is a little up and left of it."
+   },
+   {
+    "pitch": "17",
+    "notes": "Two pitches of meandering slab from the right end of the ledge, with sparse bolts, trees and gear. A grubby fourth-class bypass instead goes up and slightly left to the second summit. This entry covers two pitches of the route's own count."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106825602"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106825602": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_deputy_wall_la_gota_fr_a.txt"
+   },
+   "changed": "Wrote P1-P17 in the text's own numbering; P17 is described as two pitches (matches stored 18). Rappel advice (from P12 down; top of P2 rap 30 m then 25 m) is not a station list, so no rappel table.",
+   "pitch_count_found": 18,
+   "other_findings": "none"
+  }
+ },
+ "bc_desoto_rock_firedome": {
+  "area": "bc_desoto_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "bolts": 12,
+    "anchor": "2 bolts with rings",
+    "crux": true,
+    "notes": "Two starts: pull 3 m up a red fixed line to a two-bolt belay on the ledge, or start from the ground, where one bolt was added. Above the ledge, layback the steep, prominent crack. The first crux is a bouldery sequence leaving the ledge, easing past the third bolt. A short overhang is a lesser crux, followed by good face climbing and a last tricky finger-lock move to the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "bolts": 9,
+    "anchor": "2 bolts with rings",
+    "notes": "Start on the right side of the belay and climb to an overhanging wall. The crux comes after the third bolt, then the face leads to a ramp that goes right to a topout at a viewpoint."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118909164"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118909164": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_desoto_rock_firedome.txt"
+   },
+   "changed": "Wrote both pitches. Descent is two 30 m rappels, no station list, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_devil_s_ladder_space_walk": {
+  "area": "bc_devil_s_ladder",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Start from the climbers' platform at the lake and follow the obvious crack that begins in a shallow corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Begin on a left-leaning flake crack that leads to a steep wide crack. Rest on the ledge in the middle, then reach right to a good crack and over the lip. Easy scrambling goes right to the end of the ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 35,
+    "notes": "Four bolts protect a slab up to a ledge anchor, which you skip. A short steep face then gives onto a slabby crack system and the next large ledge. Belay at the anchor on the right or at the tree."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.5",
+    "lengthM": 50,
+    "notes": "Easy but exposed traversing to the right along the top of the face, clipping bolts or placing gear in cracks. Pass a few anchors and continue on steeper but still easy slab to the top, then walk off."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124791358"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124791358": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_devil_s_ladder_space_walk.txt"
+   },
+   "changed": "Wrote the 4 pitches the text lists. The text calls the line 6 pitches but numbers 4 (some bundle two named climbs). No padding.",
+   "pitch_count_found": 4,
+   "other_findings": "stored count 5 and the text's own '6 pitches' both differ from the 4 listed"
+  }
+ },
+ "bc_dinner_and_dessert_dessert": {
+  "area": "bc_dinner_and_dessert",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Start 5 m right of where the arete meets the ground, below vertical cracks on the west face. Broken cracks give way to easier, loose ground and a small stance with a two-bolt anchor under a steep blocky pillar."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 40,
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Tackle the pillar head-on, then stay on the arete crest throughout, using five bolts and some gear. The two-bolt anchor sits on the ridge crest."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114367749"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114367749": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_dinner_and_dessert_dessert.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_dinner_and_dessert_dinner": {
+  "area": "bc_dinner_and_dessert",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "bolts": 1,
+    "notes": "Begin at the first continuous crack system on the west face. Two starts 5 m apart join at the mid-pitch bolt: left is an arching crack curving rightward with a layback (5.9), right is a broken left-facing corner (5.5). Then move up-left to a ledge with a bolted anchor. Early season, expect a snow patch and moat at the base."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Move up-left onto a leaning pillar, then a double corner with good protection reaches a ledge. A step up-left (5.9) brings you to a broken crack beside an arete. The belay ledge has two bolts, close to the ridge crest."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114367712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114367712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_dinner_and_dessert_dinner.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_dora_the_explorer_wall_dora_the_explorer": {
+  "area": "bc_dora_the_explorer_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2+",
+    "lengthM": 25,
+    "notes": "A featured, easy ice pitch with good protection."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3+",
+    "lengthM": 50,
+    "notes": "An engaging ice chimney with good protection."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 50,
+    "notes": "After a low-angle WI2 walk-up to the base of the last pitch (no number given to it), climb mushroomed, overhanging ice. Steep, but good feet keep it from being pumpy. Protection is adequate."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123535970"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123535970": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_dora_the_explorer_wall_dora_the_explorer.txt"
+   },
+   "changed": "Wrote the three numbered pitches (1, 2, 4); the unnumbered low-angle grade 2 link between 2 and 4 is described in the notes and not given a pitch. Pitch 4 has no stated grade.",
+   "pitch_count_found": 3,
+   "other_findings": "text numbers pitches 1, 2, 4"
+  }
+ },
+ "bc_dragon_s_face_ancalagon_s_spine": {
+  "area": "bc_dragon_s_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7+",
+    "bolts": 7,
+    "anchor": "rings",
+    "notes": "Leave the anchor leftward and climb slab to a mini headwall; a handful of face moves finish at an anchor with rings. Around 17 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "bolts": 9,
+    "anchor": "by a tree",
+    "crux": true,
+    "notes": "Climb a small pillar into an alcove, step out, and meet the crux: thin footholds and airy exposure to a few good jugs and a rest. More face climbing reaches an anchor by a tree. About 20 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 15,
+    "bolts": 7,
+    "notes": "Step left of the anchor and pull on jugs to a dusty ledge under a bouldery crux move. About 15 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203887486"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203887486": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_dragon_s_face_ancalagon_s_spine.txt"
+   },
+   "changed": "Wrote all 3 pitches; lengths marked approximate in the text are left in notes, not as numbers (except P3). Descent: walk-off trail with fixed lines.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_dragon_s_face_shamalamamoomoo": {
+  "area": "bc_dragon_s_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "bolts": 7,
+    "notes": "Fair rock leads to a good ledge where the second pitch starts. Seven bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "bolts": 11,
+    "crux": true,
+    "notes": "Traverses out right to the crux, then follows a weakness back left to above the belay and tops out on good holds. Eleven bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122642915"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122642915": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_dragon_s_face_shamalamamoomoo.txt"
+   },
+   "changed": "Wrote both pitches. A rappel station sits between the pitches, but no station list, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_echelon_wall_upper_echelon": {
+  "area": "bc_echelon_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin 15 m beyond the start of a neighbouring route. The 5.8 version clips a bolt to the right, angles left to a crack, returns right to a two-bolt slab and goes up-left to a roomy ledge. A 5.10a version begins with the diagonal crack instead."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "notes": "Stem up a corner past a bolt and continue up a finger crack. Near the treeline a bolt out right leads to a tree ledge; a fixed line helps toward the next pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "bolts": 4,
+    "crux": true,
+    "notes": "Hike 10 m left to a ledge at the base of a crescent-shaped crack. It gets harder as the holds disappear; mantle, pass a bolt, then a thin corner crack to a ledge. The crux is easily aided and one nut is loose."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "notes": "Climb a corner, then veer right before it becomes a thin dihedral. An undercling to the right reaches a fixed pin; a bolt above precedes committing moves to the treeline."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "notes": "Walk left 30 m to a short hand crack in a corner. Continue up a thin crack, pull the lip into an awkward finger crack, and gain the treeline over dirty mantles."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10c",
+    "notes": "Walk 70 m left to a steep left-trending crack. Gain a ledge, follow a slab to a flake, then turn the lip of the bulge. The anchor is 5 m back."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "notes": "Use the fixed line to gain a ledge, walk left to a belay bolt, then climb a bolted slab and broken cracks to a ledge."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.7",
+    "notes": "Past a bolt to discontinuous hand and finger cracks to the top. Belay off a tree and continue up the slope to the second peak, then walk off."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121202001"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121202001": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_echelon_wall_upper_echelon.txt"
+   },
+   "changed": "Wrote all 8 pitches. Greenery is common; most stations are bolts or trees.",
+   "pitch_count_found": 8,
+   "other_findings": "none"
+  }
+ },
+ "bc_emerald_lake_cold_choice": {
+  "area": "bc_emerald_lake",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 50,
+    "notes": "Steep, sustained ice to a ledge below the last tier."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 60,
+    "notes": "Begins on a vertical shield of ice, then continues over bumps and slabs."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200539834"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200539834": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_emerald_lake_cold_choice.txt"
+   },
+   "changed": "Wrote both pitches, no grades given per pitch. 'Rappel the route' is not a station list; no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_emerald_lake_cold_comfort": {
+  "area": "bc_emerald_lake",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 55,
+    "crux": true,
+    "notes": "The long crux pitch, on steep ice plastered over a dark rock face. Sun can hit it hard and the ice may delaminate later in the season. The belay is built at the base of the next tier, where ice quality can be poor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 55,
+    "notes": "The ice gets better as you go, over bumps and flows to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200539854"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200539854": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_emerald_lake_cold_comfort.txt"
+   },
+   "changed": "Wrote both pitches. No rappel table (text only says to rappel the route).",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_enderby_cliffs_provincial_park_mythologic": {
+  "area": "bc_enderby_cliffs_provincial_park",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3+",
+    "lengthM": 40,
+    "notes": "Short pillar; several options lead to a cave at 40 m height."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5-6",
+    "lengthM": 60,
+    "crux": true,
+    "notes": "The main difficulty. Conditions range from overhanging, unconsolidated chandeliers to sun-baked slush. Expect three-dimensional climbing and careful protection."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4-5",
+    "lengthM": 40,
+    "notes": "Another brief pillar finishes in a groove and a tree belay. Sun can bake the upper section badly."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121954607"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121954607": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_enderby_cliffs_provincial_park_mythologic.txt"
+   },
+   "changed": "Wrote all 3 pitches. Descent by V-thread rappels, no station list.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ }
+}

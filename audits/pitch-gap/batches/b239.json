@@ -1,0 +1,474 @@
+{
+ "ak_echo_bend_hollow_icicle": {
+  "area": "ak_echo_bend",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Ice with a choice of lines: a steeper left side or a blobbier right side. It ends by leaving the ice for a low-angle snowfield that runs to the foot of the second pitch."
+   },
+   {
+    "pitch": "2",
+    "notes": "The main pitch. Parties usually start on the left side of the icicle, then many traverse right to its thickest and best-protected side. The hollow icicle itself is the hard, unpredictable part: thin with water showing just under the surface, or thick with water only audible. Look it over before committing, since retreating from it is hard. A hole near the top looks into the hollow tube, so avoid stepping into it when topping out. Alders at the top serve as the anchor for the rappel."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200234409"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200234409": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_echo_bend_hollow_icicle.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length 94 m and grade not split per pitch; text gives no per-pitch grades or lengths."
+  }
+ },
+ "ak_fire_escape": {
+  "area": "ak_good_vibes_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Runs up a few ledges and cracks. The hard part of the lower section comes right after reaching the first block, pulling onto the second ledge. An old hex on blue cord sits on the first ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "notes": "Starts from the second ledge, where you can follow either of two 5.11 variants straight up or traverse left to the anchor that serves Classic Crack, Arch Crack and Frigid Rigid. An old hanger with tat hangs on the second ledge and should not be clipped."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113156395"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113156395": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_fire_escape.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_garnet_city_garnet_hunter": {
+  "area": "ak_garnet_city",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "Easy 5.7 climbing on good holds, clipping a few bolts, leads into the large crack that slants left. The crack ends at a small ledge, where a two-bolt belay awaits."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11-",
+    "crux": true,
+    "notes": "Straight up the obvious crack or seam. The hard moves, a tricky bouldery move or two, come near the end, then easier climbing leads to the anchors. Gear is good throughout. Also rated 5.9 C1."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125412221"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125412221": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_garnet_city_garnet_hunter.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 76 m total; no per-pitch lengths in text."
+  }
+ },
+ "ak_good_hope_towers_hoping_on_a_hump": {
+  "area": "ak_good_hope_towers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Chossy start, then scrambling up a slab below the steep rock. Aim for the ledge on the right beneath a steep corner; the belay there takes a knifeblade and a #0.5 cam."
+   },
+   {
+    "pitch": "2",
+    "notes": "The corner above, which may be flared at the back and is better dry. Exit left and belay from a big horn. A short pitch."
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb the trough to the left beneath the white rock. The line reaches the base of a clean corner seam before traversing back right; variations are possible. Pitons may be present at the belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Walk the ledge right, make some face moves to a right-facing corner, leave it and swing onto the face, then traverse right under a small roof to a good ledge."
+   },
+   {
+    "pitch": "5",
+    "notes": "Trend up and left toward a small roof split by a crack, pull it, then scramble to a huge shark-fin block for the belay. Walk off to descend."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122806127"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122806127": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_good_hope_towers_hoping_on_a_hump.txt"
+   },
+   "changed": "Wrote 5 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 5,
+   "other_findings": "Text gives no per-pitch grades; most anchors need gear."
+  }
+ },
+ "ak_gray_mountain_sky": {
+  "area": "ak_ravine_lake_main_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "A full rope length past small ledges and bushes, where gear mostly marks the direction. Ends at a good ledge with a built anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Cracks and a slab lead left across a small gully to the foot of a large boulder, which shelters the belay from rockfall while the crux pitch is led."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "anchor": "trees",
+    "crux": true,
+    "notes": "Scramble blocks and boulders to the base of the headwall, then go for the overhanging crack about 10 feet below the top. The anchor is built off trees at the clifftop; walk right to the rappel station."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109221935"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109221935": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_gray_mountain_sky.txt"
+   },
+   "changed": "Wrote 3 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_green_gully_the_green_mile": {
+  "area": "ak_green_gully",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 20,
+    "anchor": "bolted belay",
+    "notes": "Mossy start to a bolt, a traverse across a short steep corner, then up the corner to a small face with wider cracks. Gear to 4 inches. The pitch finishes at the bolted stance where the slab begins."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 25,
+    "bolts": 9,
+    "notes": "Step onto the slab and clip bolts, moving slightly left, then left under the short roof to a notch. Pull the well-protected roof and follow bolts up the arete, which ends in broken ground where the directionals should be clipped. Walk the ledge left to the anchor. Gear to 2 inches helps in the horizontals."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "bolts": 3,
+    "anchor": "bolted anchor",
+    "crux": true,
+    "notes": "Three bolts off the belay lead through bouldery moves to a thin seam needing small gear, then a ledge to rest. Long corners and cracks above reach a bolted anchor. Gear from tiny to 3 inches."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9-",
+    "lengthM": 22,
+    "notes": "Finger cracks and small roofs lead straight up to a bigger roof, which is traversed left to a short fist crack. The anchor follows after easy ground. Gear to 4 inches."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201446804"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201446804": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_green_gully_the_green_mile.txt"
+   },
+   "changed": "Wrote 4 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 4,
+   "other_findings": "Stored length 91 m vs 97 m summed from the text."
+  }
+ },
+ "ak_half_mile_high": {
+  "area": "ak_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "bolts": 1,
+    "notes": "From a sloping ledge, a hand crack studded with chicken heads goes to a small roof, with a single bolt above it. Belay under another roof on a mossy ledge. Gear to 2 inches."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "bolts": 7,
+    "notes": "The first bolt is jump-clipped; the roof is passed on its left side to a small ledge. A balance move right, then a runout featured slab, clipping bolts, reaches a corner splitter facing right. Blocky terrain follows, up to a hanging slab and a bolted technical corner that ends with an airy arete. Gear to 1 inch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12-",
+    "bolts": 5,
+    "notes": "Head for the roof up a slab with one bolt on the way, to underclings in the roof. Change direction and jump for the upper corner, mantle the crystal band, then follow the corner out to a belay below another roof. Gear to 1 inch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12-",
+    "bolts": 3,
+    "notes": "Roof pitch: step right, then work over the roof with a knee bar, finger jams, a lip pinch and palming to reach a jug, and finish up a short bulging finger crack. Gear to 0.3 inch."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117390795"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117390795": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_half_mile_high.txt"
+   },
+   "changed": "Wrote 4 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 4,
+   "other_findings": "Text continues up another pitch to the summit that is not part of the stored 4."
+  }
+ },
+ "ak_hole_in_the_wall_2_ski_race": {
+  "area": "ak_hole_in_the_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 61,
+    "notes": "Shares its first pitch with Second Coming, a fat wide flow of about 200 feet."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continues straight up to the cliff rim. From the top, rappel from alders or V-threads, or walk off right."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108939369"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108939369": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_hole_in_the_wall_2_ski_race.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Text says first pitch is about 200 ft (61 m) vs stored total 91 m."
+  }
+ },
+ "ak_jaw_breaker": {
+  "area": "ak_jaw_man_zone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "notes": "Reached by Lockjaw P1 then Voyagejaw P1. Two finishes. The classic version follows the corner (right-facing) over the belay ledge to anchors at its top, 30 m, and the route is rapped from there. The extended version clips the bolt on the left of the corner, leaves it for the arete a body length below the classic anchor, and follows a layback crack to an anchor on a ledge (40 m)."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 20,
+    "notes": "Climb the crack above the anchor to a ledge with an evergreen, then slabs on the left of the ledge past bolts to the top of the buttress and the Lockjaw P4 anchors. Rappel as for Lockjaw."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119143564"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119143564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_jaw_breaker.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_jaw_cheval": {
+  "area": "ak_jaw_man_zone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Follow the ridge using bolts and some small cams. Reach the next big system of ledges and belay at its far end. Reached by climbing Lockjaw, Voyagejaw or Jaw Dropper to the Lockjaw P4 anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "A steep bolted face leads to a further ledge, then the airy arete. A few bolts and barely any gear placements. Descend the ridge to the Lockjaw rappel."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120923728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120923728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_jaw_cheval.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_jaw_dropper": {
+  "area": "ak_jaw_man_zone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 50,
+    "notes": "The prominent right-facing corner to the top of the buttress, starting from the Jaw Dropper ledge. An intermediate rappel anchor left of the pitch allows a single 60 m rope rappel back to the ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 40,
+    "bolts": 1,
+    "notes": "Scruffy crack trending right above the anchor, then a ramp trending left to a trimmed evergreen. A slab with one bolt joins the last moves of Voyagejaw, finishing at the Lockjaw P4 anchors."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119143586"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119143586": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_jaw_dropper.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_jaw_man_zone_overbite": {
+  "area": "ak_jaw_man_zone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "anchor": "bolted belay",
+    "notes": "Cracks and corners up the line between Jawsome and the second pitch of Lockjaw to a bolted belay at a small triangular roof below the main corner system, which is also the Jawsomer extension anchor. Reached via Lockjaw P1. Still needs cleaning."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "notes": "Follows the right-facing corner system, alternating laybacks and stemming with a juggy roof in the middle, and ends at the second anchor of Voyagejaw."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119138387"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119138387": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_jaw_man_zone_overbite.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Protection listed as pending; pitch 1 flagged as needing cleaning."
+  }
+ },
+ "ak_johnny_cash_ice_falls_doubles_over_the_guardrail": {
+  "area": "ak_johnny_cash_ice_falls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Head up the initial talus to steeper ice, climb a short vertical step, then go left. After about 100 feet of deep snow on easy ground, a second bit of ice appears; belay there."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI1",
+    "notes": "Lead this easy ice to the trees above. Walk off down a steep slope to the left of the climb."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118746728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118746728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_johnny_cash_ice_falls_doubles_over_the_guardrail.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade WI2- PG13; only P2 grade stated (WI1)."
+  }
+ },
+ "ak_keystone_canyon_2_chugach_hookah": {
+  "area": "ak_keystone_canyon_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "anchor": "ice screws",
+    "notes": "The first pitch of Mudslide, then bump the belay about 15 feet further up and left to a semi-standing stance on ice screws. Belaying here limits ice and rockfall onto the belayer."
+   },
+   {
+    "pitch": "2",
+    "bolts": 12,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Follow the bolt line to an ice column, then a left-angling seam. Delicate hooking and side pulls up a slightly overhanging headwall to a two-bolt anchor. Fully bolted, 12 bolts."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121768880"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121768880": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_keystone_canyon_2_chugach_hookah.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade WI3 M7; the text gives no M grade for the pitch."
+  }
+ },
+ "ak_last_call": {
+  "area": "ak_sunshine_ridge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 34,
+    "bolts": 6,
+    "anchor": "rappel anchor",
+    "notes": "Spaced bolts through fun moves on a clean bulge, then easy scrambling and a short final bulge. The anchor sits slightly left in a tundra-covered alcove. About 110 feet, so knot the rope ends when rappelling with 60 m ropes. Gear to 2 inches is possible but not needed."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "notes": "Climbs the bulge straight off the anchor, then trends slightly right on good rock at roughly 5.6."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110171308"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110171308": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_last_call.txt"
+   },
+   "changed": "Wrote 2 pitches the text describes; no rappel table (no station list).",
+   "pitch_count_found": 2,
+   "other_findings": "Pitch 1 length stated as 110 ft (34 m)."
+  }
+ },
+ "skip_reasons": {
+  "ak_cantwell_creek_ice_alpine_dragonfly_jr": "stored 2-entry table already matches the text; nothing to add",
+  "ak_devil_s_thumb_south_pillar_free": "stored table already complete vs text",
+  "ak_gargoyle_buttress": "narrative, not pitch by pitch",
+  "ak_glacier_creek_rhinestone_wizard": "stored 5-pitch table already as good as text",
+  "ak_happy_happy_handcrack": "stored table already as good as text"
+ }
+}

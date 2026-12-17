@@ -22,7 +22,7 @@ const svg={width:14,height:14,viewBox:"0 0 24 24",fill:"none",stroke:"currentCol
 /* The quote or link the caret sits in, if any: neither has a queryCommandState to ask. */
 function inTag(el: HTMLElement | null,sel: string): Element | null{const s=window.getSelection(),n=s?s.anchorNode:null;if(!el||!n||!el.contains(n))return null;const e=n.nodeType===1?(n as Element):n.parentElement;const hit=e?e.closest(sel):null;return hit&&hit!==el&&el.contains(hit)?hit:null;}
 
-/** The markdown-backed rich text box: a bold / italic / strikethrough / list / quote / link toolbar over a contentEditable that round-trips through `mdToEditorHtml` and `editorHtmlToMd`, so the stored text stays markdown. Rendered by the log form and core's comments. */
+/** The markdown-backed rich text box: a bold / italic / list / quote / link toolbar over a contentEditable that round-trips through `mdToEditorHtml` and `editorHtmlToMd`, so the stored text stays markdown. Rendered by the log form and core's comments. */
 export default function RichEditor({value,onChange,elRef,ariaLabel,placeholder,minHeight,noLink}: RichEditorProps){
   const ref=useRef<HTMLDivElement | null>(null),last=useRef<string | null>(null);const [act,setAct]=useState<Record<string, boolean>>({});
   const [linkOpen,setLinkOpen]=useState(false);const [url,setUrl]=useState("");const [linkErr,setLinkErr]=useState(false);const saved=useRef<Range | null>(null);const urlRef=useRef<HTMLInputElement | null>(null);
@@ -33,7 +33,7 @@ export default function RichEditor({value,onChange,elRef,ariaLabel,placeholder,m
      outside (a prompt chip, a mention pick, a reset) — rewriting it on every keystroke would throw
      the caret back to the start. */
   useLayoutEffect(function(){const el=ref.current;if(!el)return;const v=value||"";if(v===last.current)return;last.current=v;el.innerHTML=mdToEditorHtml(v);paintQuotes();if(document.activeElement===el)caretToEnd(el);},[value]);
-  const refresh=function(){try{setAct({b:document.queryCommandState("bold"),i:document.queryCommandState("italic"),s:document.queryCommandState("strikeThrough"),ul:document.queryCommandState("insertUnorderedList"),ol:document.queryCommandState("insertOrderedList"),q:!!inTag(ref.current,"blockquote"),a:!!inTag(ref.current,"a")});}catch{/* no selection to ask about */}};
+  const refresh=function(){try{setAct({b:document.queryCommandState("bold"),i:document.queryCommandState("italic"),ul:document.queryCommandState("insertUnorderedList"),ol:document.queryCommandState("insertOrderedList"),q:!!inTag(ref.current,"blockquote"),a:!!inTag(ref.current,"a")});}catch{/* no selection to ask about */}};
   useEffect(function(){const on=function(){if(ref.current&&document.activeElement===ref.current)refresh();};document.addEventListener("selectionchange",on);return function(){document.removeEventListener("selectionchange",on);};},[]);
   useEffect(function(){if(linkOpen&&urlRef.current)urlRef.current.focus();},[linkOpen]);
   const emit=function(){const el=ref.current;if(!el)return;const md=editorHtmlToMd(el);if(!md.trim()&&el.innerHTML&&!el.querySelector("ul,ol,blockquote"))el.innerHTML="";last.current=md;onChange(md);};
@@ -60,7 +60,6 @@ export default function RichEditor({value,onChange,elRef,ariaLabel,placeholder,m
     <div role="toolbar" aria-label="Text formatting" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:4,marginBottom:6}}>
       <button type="button" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed={!!act.b} onMouseDown={keep} onClick={function(){cmd("bold");}} style={Object.assign({},btn,{fontWeight:800},onB(act.b))}>B</button>
       <button type="button" title="Italic (Ctrl+I)" aria-label="Italic" aria-pressed={!!act.i} onMouseDown={keep} onClick={function(){cmd("italic");}} style={Object.assign({},btn,{fontStyle:"italic",fontWeight:600},onB(act.i))}>I</button>
-      <button type="button" title="Strikethrough" aria-label="Strikethrough" aria-pressed={!!act.s} onMouseDown={keep} onClick={function(){cmd("strikeThrough");}} style={Object.assign({},btn,{textDecoration:"line-through",fontWeight:600},onB(act.s))}>S</button>
       {sep}
       <button type="button" title="Bullet list" aria-label="Bullet list" aria-pressed={!!act.ul} onMouseDown={keep} onClick={function(){cmd("insertUnorderedList");}} style={Object.assign({},btn,onB(act.ul))}>
         <svg {...svg}><circle cx="4.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor" stroke="none"/><line x1="9.5" y1="6" x2="21" y2="6"/><line x1="9.5" y1="12" x2="21" y2="12"/><line x1="9.5" y1="18" x2="21" y2="18"/></svg>

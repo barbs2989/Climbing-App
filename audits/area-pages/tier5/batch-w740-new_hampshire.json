@@ -1,0 +1,25 @@
+{
+ "nh_north_pack_monadnock": {
+  "_expect": {"name": "North Pack Monadnock", "region": "New Hampshire"},
+  "blurb": "North Pack Monadnock is a crag near Greenfield. It has eight roped routes graded from 5.6 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203016366/north-pack-monadnock", "https://www.mountainproject.com/area/119928504/monadnock-region", "https://en.wikipedia.org/wiki/Wapack_Trail"]}
+ },
+ "nh_widowmaker_area_the": {
+  "_expect": {"name": "Widowmaker Area, The", "region": "New Hampshire"},
+  "blurb": "The Widowmaker Area is a granite bouldering spot near Waterville Valley. It has eight problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107901722/the-widowmaker-area", "https://www.mountainproject.com/area/107554121/davis-boulders", "https://www.mountainproject.com/area/107554096/goodrich-rock-trail"]}
+ },
+ "nh_main_cliff_the_2": {
+  "_expect": {"name": "Main Cliff, The", "region": "New Hampshire"},
+  "blurb": "The Main Cliff is a crag near Bartlett. It has eight roped routes graded from 5.5 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107661021/the-main-cliff", "https://www.mountainproject.com/area/107661012/cmc-crag"]}
+ },
+ "_skipped": {
+  "nh_the_duke": "parking is in the lot of a vacant business (private parking)",
+  "nh_sap_wall": "approach and parking run through a hotel's private property; own page has no description",
+  "nh_tidal_wave_wall": "could not locate any page for it (parent 'Main Cliff, The' not found on Mountain Project navigation)",
+  "nh_little_cthulhu_boulder": "parent Exeter Area Bouldering page says some land is private and kept open by landowners",
+  "nh_sleeping_giant": "parent Exeter Area Bouldering page says some land is private and kept open by landowners"
+ },
+ "_conflicts": {}
+}

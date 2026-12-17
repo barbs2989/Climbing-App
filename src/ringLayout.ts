@@ -153,15 +153,16 @@ export function ringHtml(color: string, total: number, look: RingLook): { html: 
   const tag = "<div aria-hidden='true' style='position:absolute;left:" + left.toFixed(1) + "px;top:" + top.toFixed(1) + "px;width:" + w.toFixed(0) + "px;max-width:" + LABEL_MAX + "px;text-align:" + align + ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:" + (look.focus ? 800 : 700) + " 11px/" + LABEL_H + "px system-ui,sans-serif;color:" + (look.focus ? "#9a0000" : "#1a1916") + ";text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none'>" + safe + "</div>";
   return { box, html: "<div style='position:relative;width:" + box + "px;height:" + box + "px;" + op + "'>" + svg + tag + "</div>" };
 }
-// The area you came from, marked as MP marks it (/img/map/locator.svg): a fixed red bullseye, 120px,
-// on the area's own point. It takes no taps; the rings above it do. Drawn heavier than MP's (owner,
-// 2026-11-26: "the circle icon should be more noticeable"): each red ring rides on a white one so it reads
-// on satellite and on a crowded street map alike, and the middle is washed red.
-export const LOCATOR_HTML = "<svg width='120' height='120' viewBox='0 0 120 120' aria-hidden='true' style='overflow:visible'>" +
-  "<circle cx='60' cy='60' r='43' fill='#c00' fill-opacity='0.10'/>" +
-  "<g fill='none' stroke='#fff' stroke-opacity='0.9' stroke-width='5'><circle cx='60' cy='60' r='57'/><circle cx='60' cy='60' r='43'/><circle cx='60' cy='60' r='25.5'/></g>" +
-  "<g fill='none' stroke='#c00'><circle cx='60' cy='60' r='57' stroke-width='3'/><circle cx='60' cy='60' r='43' stroke-width='2'/><circle cx='60' cy='60' r='25.5' stroke-width='3'/>" +
-  "<path d='M60 0v12M60 108v12M0 60h12M108 60h12' stroke-width='3' stroke-linecap='round'/></g></svg>";
+// The area you came from. Was MP's full 120px bullseye, then made heavier (owner, 2026-11-26: "more noticeable");
+// the owner then found it distracting (2026-12-17: "needs to be fainter ... is there something else we can do to
+// highlight the area?"). Now a small, quiet mark: one thin ring and a dot, 44px, at half strength, no white
+// under-rings, no crosshair ticks, no wash. The AREA is highlighted by its outline (a soft red fill inside a
+// dashed line, NearMePanel) and by the framing, not by this mark. It takes no taps; the rings above it do.
+export const LOCATOR_SIZE = 44;
+export const LOCATOR_HTML = "<svg width='44' height='44' viewBox='0 0 44 44' aria-hidden='true' style='overflow:visible;opacity:0.55'>" +
+  "<circle cx='22' cy='22' r='15' fill='none' stroke='#fff' stroke-width='3.5' stroke-opacity='0.8'/>" +
+  "<circle cx='22' cy='22' r='15' fill='none' stroke='#c00' stroke-width='1.5'/>" +
+  "<circle cx='22' cy='22' r='3' fill='#c00'/></svg>";
 // The area's outline: the hull of its pins, each widened by `padM` metres so a crag at the edge sits inside it
 // rather than on the line. Plain geometry over lat/lng scaled to metres (an area is never wide enough for the
 // earth's curve to matter at this scale).

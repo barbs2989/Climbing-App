@@ -1,0 +1,62 @@
+{
+  "nh_main_boulder": {
+    "_expect": {
+      "name": "Main Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Main Boulder is a bouldering spot near Londonderry. It has six problems graded from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108186414/main-boulder",
+        "https://www.mountainproject.com/area/106236418/the-londonderry-boulder"
+      ]
+    }
+  },
+  "nh_5_10_wall_the": {
+    "_expect": {
+      "name": "5.10 Wall, The",
+      "region": "New Hampshire"
+    },
+    "blurb": "The 5.10 Wall is a granite crag near Bartlett. It has six roped routes, all graded 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106928595/the-510-wall",
+        "https://www.mountainproject.com/area/106923073/the-right-cliff",
+        "https://www.mountainproject.com/area/106752126/owls-cliff"
+      ]
+    }
+  },
+  "nh_david_boulder": {
+    "_expect": {
+      "name": "David Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "David Boulder is a bouldering spot near Woodstock. It has six problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125284253/david-boulder",
+        "https://www.mountainproject.com/area/202878331/the-behemoths"
+      ]
+    }
+  },
+  "nh_7_right_side_routes": {
+    "_expect": {
+      "name": "Right Side Routes",
+      "region": "New Hampshire"
+    },
+    "blurb": "Right Side Routes is a crag near Waterville Valley. It has six roped routes graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119530707/7-right-side-routes",
+        "https://www.mountainproject.com/area/108332488/cavern-cliff-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_overhanging_wall_the": "Crag in the Clouds page says it sits on the Castle in the Clouds property (private estate); access unclear",
+    "nh_zombie_cave_boulder": "no own page found on MP navigation or in several searches; only one unconfirmed mention",
+    "nh_05_the_loft": "under Dumplingtown Hill North (excluded parent)",
+    "nh_stream_boulders": "Bayle Mountain Bouldering parent: Access Issue says private land subject to closure, keep a low profile"
+  },
+  "_conflicts": {}
+}

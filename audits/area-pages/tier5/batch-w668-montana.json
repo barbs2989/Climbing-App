@@ -1,0 +1,34 @@
+{
+ "mt_stahl_wall": {
+  "_expect": {"name": "Stahl Wall", "region": "Montana"},
+  "blurb": "Stahl Wall is a southeast-facing wall above Lake Koocanusa in northwest Montana, with eight roped routes between 5.8 and 5.11. The walk in takes about three minutes.",
+  "aspect": "SE",
+  "review": {"sources": ["https://www.mountainproject.com/area/126102054/stahl-wall", "https://www.mountainproject.com/area/126965743/north-of-the-bridge"]}
+ },
+ "mt_libido_formation": {
+  "_expect": {"name": "Libido Formation", "region": "Montana"},
+  "blurb": "Libido Formation is a gneiss crag in Gallatin Canyon, south of Bozeman, with roped routes ranging from 5.9 to 5.14.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106078505/libido-formation", "https://www.mountainproject.com/area/114100785/east-side"]}
+ },
+ "mt_canine_cliffs": {
+  "_expect": {"name": "Canine Cliffs", "region": "Montana"},
+  "blurb": "Canine Cliffs is a gneiss crag in the Stormcastle part of Gallatin Canyon, south of Bozeman. It has eight roped routes from 5.8 to 5.12. The walk in takes roughly 25 minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106110504/canine-cliffs", "https://www.mountainproject.com/area/114100805/stormcastle"]}
+ },
+ "mt_africa": {
+  "_expect": {"name": "Africa", "region": "Montana"},
+  "blurb": "Africa is a crag in Avalanche Gulch in the Big Belt Mountains, east of Helena. It has eight roped routes ranging from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108143656/africa", "https://www.mountainproject.com/area/107984946/avalanche-gulch"]}
+ },
+ "mt_devils_thumb": {
+  "_expect": {"name": "Devils Thumb", "region": "Montana"},
+  "blurb": "Devils Thumb is a crag on Sheep Mountain, south of Helena, with eight roped routes from 5.7 to 5.14. The hike in takes about 10 to 15 minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111936337/devils-thumb", "https://www.mountainproject.com/area/111589639/sheep-mountain"]}
+ },
+ "_skipped": {
+  "mt_main_wall_2": "own page is a one-line stub (no description)",
+  "mt_amphitheater_the": "own page carries an Access Issue: no climbing while peregrine falcons nest (seasonal closure)",
+  "mt_montana_big_pie_east": "parent Kila Crags access box says keep a low profile"
+ },
+ "_conflicts": {}
+}

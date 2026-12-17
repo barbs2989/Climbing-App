@@ -1,0 +1,20 @@
+{
+ "nh_jam_crack_boulder": {
+  "_expect": {"name": "Jam Crack Boulder", "region": "New Hampshire"},
+  "blurb": "Jam Crack Boulder is a bouldering spot in Franconia Notch, near Franconia. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108349295/jam-crack-boulder", "https://www.mountainproject.com/area/108349076/profile-boulders"]}
+ },
+ "nh_little_slab_the": {
+  "_expect": {"name": "Little Slab, The", "region": "New Hampshire"},
+  "blurb": "The Little Slab is a crag near Conway. Its roped routes are graded from 5.7 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107349983/the-little-slab", "https://www.mountainproject.com/area/107349966/found-ledge"]}
+ },
+ "_skipped": {
+  "nh_baker_boulder": "no fetched page names the town (approach text only gives roads); only the parent region page as second page, so place cannot be stated",
+  "nh_valkyrie_main": "page mixes aid and free routes, count would mislead",
+  "nh_cathonian_slab": "approach starts from a hotel parking lot; own page says at least five toprope climbs vs 7 trad in input",
+  "nh_slap_boulder": "no own page found under Culvert Boulders; parent page says access trail crosses private land and parking lot is privately owned",
+  "nh_right_end": "approach on Mt. Molly goes along a private road; access unclear",
+  "nh_alcove_the": "approach to Molly's Lower Area is via Mt. Molly's private-road approach; access unclear"
+}
+}

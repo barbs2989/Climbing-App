@@ -1,0 +1,36 @@
+{
+ "bc_yoho": {
+  "_expect": {
+   "name": "Yoho",
+   "region": "British Columbia"
+  },
+  "blurb": "Yoho covers the climbing around Field, a small village on the Trans-Canada Highway beside the Kicking Horse River in Yoho National Park, in the British Columbia Rockies. Waterfall ice dominates, with a handful of trad climbs and one scramble. Ice grades run from WI2 to WI6, and most of the ice sits at WI4 and WI5, while the trad climbs fall in the 5.7 to 5.9 range. Mount Dennis holds the most climbs, followed by Yoho Valley Road, Takakkaw Falls Area and Mt. Stephen. Mount Dennis lies southwest of the village. The ice season runs from early November to late March, and the ice climbs sit in avalanche terrain, so conditions change with temperature, wind and sun.",
+  "review": {
+   "sources": [
+    "https://summitpost.org/field-yoho-national-park-ice/492798",
+    "https://www.mountainproject.com/area/106985858/yoho",
+    "https://www.field.ca/activities/iceclimbing/"
+   ]
+  }
+ },
+ "ca_atom_smasher_area": {
+  "_expect": {
+   "name": "Atom Smasher Area",
+   "region": "California"
+  },
+  "blurb": "Atom Smasher Area lies in the northern Wonderland of Rocks in Joshua Tree National Park, at roughly 4,200 feet. Its climbs are spread across boulder fields, towers and domes rather than one cliff, and reaching it takes about an hour of walking along the North Wonderland Trail. Trad dominates, with a smaller group of sport routes and a couple of top-ropes. Grades span 5.7 to 5.13, with the largest cluster around 5.10. Hooter Rock holds the most climbs, followed by Atom Smasher Boulders, Timbuktu Towers and Ivory Tower. At Atom Smasher Boulders the big blocks are cleanly cleaved, and the north face of Hooter Rock is shaded.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/110464594/atom-smasher-area",
+    "https://www.mountainproject.com/area/105721187/atom-smasher-boulders",
+    "https://www.mountainproject.com/area/105721094/hooter-rock"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_paradise_alley": "Only readable page is a news item about the parent Paradise Valley area; the topo PDFs would not parse and one news page returned 403, so no two fetched pages about the region.",
+  "bc_ponderosa": "Only one page (outmap waypoint site) is about the boulders; the other readable page is the parent Arrow Lake area.",
+  "bc_south_peak_crags": "Readable pages (Quadra Island tourism page, Mountain Project) are about the parent Chinese Mountains and name different rocks.",
+  "ca_a_slab_city": "Only the Mountain Project Slab City page is substantive; the other fetched page is about the parent Riverside Quarry and mentions Slab City in one line."
+ }
+}

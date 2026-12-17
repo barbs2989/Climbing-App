@@ -11,7 +11,7 @@ export interface WaypointMapPickerProps {
   /** Which waypoint a tap places; its pin draws larger and blue. */
   activeIdx?: number | null;
   onPick?: (lat: number, lng: number) => void;
-  /** The place's own coordinate: a dashed pin of `peakType`, and the view when no waypoint has one yet. */
+  /** The place's own coordinate: a pin of `peakType`, and the view when no waypoint has one yet. */
   peakCoord?: Coord | null;
   /** What that coordinate is, as a waypoint type: "Summit" (the default) or "Crag". */
   peakType?: "Summit" | "Crag";
@@ -71,9 +71,9 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
     const L=window.L,map=mapObj;
     markersRef.current.forEach(function(m){try{map.removeLayer(m);}catch{/* the map is already gone */}});markersRef.current=[];
     if(peakCoord&&peakCoord.lat!=null){
-      /* The place itself is the route map's DERIVED pin (hollow and dashed, the type's icon), not a bare dashed ring:
+      /* The place itself is the route map's own pin of that type (one look per type, wpDivIcon), not a bare dashed ring:
          a colour-only mark is what the legend cannot explain. Not interactive, so a tap on it still places the pin. */
-      const pk=L.marker([peakCoord.lat,peakCoord.lng],{icon:wpDivIcon(L,peakType,20,null,true),keyboard:false,interactive:false});pk.addTo(map);markersRef.current.push(pk);
+      const pk=L.marker([peakCoord.lat,peakCoord.lng],{icon:wpDivIcon(L,peakType),keyboard:false,interactive:false});pk.addTo(map);markersRef.current.push(pk);
     }
     (waypoints||[]).forEach(function(w,i){
       if(!w||w.lat==null||w.lng==null||isNaN(w.lat)||isNaN(w.lng))return;

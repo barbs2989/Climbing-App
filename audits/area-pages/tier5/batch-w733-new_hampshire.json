@@ -1,0 +1,81 @@
+{
+ "nh_elemental_boulder": {
+  "_expect": {
+   "name": "Elemental Boulder",
+   "region": "New Hampshire"
+  },
+  "blurb": "Elemental Boulder is a bouldering spot near Weare. It has nine problems graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114187535/elemental-boulder",
+    "https://www.mountainproject.com/area/116144964/lone-wolf-area",
+    "https://www.nhstateparks.org/visit/state-parks/clough-state-park"
+   ]
+  }
+ },
+ "nh_moonstone_the": {
+  "_expect": {
+   "name": "Moonstone, The",
+   "region": "New Hampshire"
+  },
+  "blurb": "The Moonstone is a bouldering spot near Weare. It has nine problems graded from V0 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114311190/the-moonstone",
+    "https://www.mountainproject.com/area/114309981/amazon",
+    "https://www.nhstateparks.org/visit/state-parks/clough-state-park"
+   ]
+  }
+ },
+ "nh_dynamics_boulder": {
+  "_expect": {
+   "name": "Dynamics Boulder",
+   "region": "New Hampshire"
+  },
+  "blurb": "Dynamics Boulder is a bouldering spot near Nottingham. Its problems are graded from V3 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118954546/dynamics-boulder",
+    "https://www.mountainproject.com/area/118954497/wetworks-area",
+    "https://en.wikipedia.org/wiki/Pawtuckaway_State_Park"
+   ]
+  }
+ },
+ "nh_abel_s_slab": {
+  "_expect": {
+   "name": "Abel's Slab",
+   "region": "New Hampshire"
+  },
+  "blurb": "Abel's Slab is a crag in Crawford Notch, near Hart's Location. It has nine roped routes graded from 5.2 to 5.7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111840511/abels-slab",
+    "https://www.mountainproject.com/area/111840445/ethan-abel-slabs",
+    "https://en.wikipedia.org/wiki/Crawford_Notch"
+   ]
+  }
+ },
+ "nh_alchemist_boulder_the": {
+  "_expect": {
+   "name": "Alchemist Boulder, The",
+   "region": "New Hampshire"
+  },
+  "blurb": "The Alchemist Boulder is a bouldering spot in Sandwich Notch, near Center Sandwich. It has nine problems graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111795254/the-alchemist-boulder",
+    "https://www.mountainproject.com/area/111793537/beede-falls-area",
+    "https://www.mountainproject.com/area/106590302/sandwich-notch"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_garfield_crag": "own page lists only 2 climbs against input 9",
+  "nh_nest_the_2": "parent Lake Potanipo page carries Private Property access issue (summer camp land); own page lists 8 not 9",
+  "nh_portsmouth_fraggle": "own page describes boulders on city forest land, not roped routes; type and grades do not match input"
+ },
+ "_conflicts": {
+  "nh_garfield_crag": "stored rock syenite but page says granite (https://www.mountainproject.com/area/106497457/garfield-crag)",
+  "nh_portsmouth_fraggle": "stored rock schist but page says granite"
+ }
+}

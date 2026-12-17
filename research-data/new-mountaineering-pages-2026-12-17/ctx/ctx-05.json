@@ -1,0 +1,444 @@
+[
+ {
+  "id": "ca_mt_shasta_clear_creek_route",
+  "area_id": "ca_mt_shasta",
+  "state": "California",
+  "peak": "Mount Shasta",
+  "route": "Clear Creek Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.4092,
+   "lng": -122.1949,
+   "elevation_ft": 14179
+  },
+  "stored": {
+   "gain_ft": 7600,
+   "dist_km": 9.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Clear Creek Route",
+   "grade": "Class 2",
+   "trailhead": "Clear Creek TH (FR 41N15 off Hwy 89, east of McCloud)",
+   "sources": [
+    "https://www.summitpost.org/clear-creek-route/157378",
+    "https://www.theoutbound.com/lake-tahoe/backpacking/climb-mt-shasta-via-clear-creek-route",
+    "https://hikemtshasta.com/mount-shasta-trails/clear-creek-trail-2/"
+   ],
+   "note": "SummitPost: roughly 5 mi and 7,600 ft each way; trailhead coordinates 41.3656, -122.1275 (road to it closed in winter and early spring). Outbound: 11.43 mi, 7,615 ft round trip, trailhead 6,390 ft. Older 15.2 mi figure not supported by opened pages. Hikemtshasta confirms it is the least technical Shasta route. Summit coordinates in lat/lng are the mountain, not the trailhead."
+  }
+ },
+ {
+  "id": "ca_mt_shasta_bolam_glacier",
+  "area_id": "ca_mt_shasta",
+  "state": "California",
+  "peak": "Mount Shasta",
+  "route": "Bolam Glacier",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.4092,
+   "lng": -122.1949,
+   "elevation_ft": 14179
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Bolam Glacier",
+   "grade": "Glacier / snow 35-40+ degrees",
+   "trailhead": "North Gate TH (unpaved road)",
+   "sources": [
+    "https://summitpost.org/bolam-glacier-gully/732129",
+    "https://wildsnow.com/22974/mt-shasta-spring-backcountry-skiing-trip-report/"
+   ],
+   "note": "SummitPost route page plus a WildSnow ski trip report agree on a Bolam Glacier ascent from the north side, fully exposed to rockfall (helmet). North Gate: about 5 mi and 7,200 ft one way per SummitPost. Steepness around 35-45 degrees per guide pages seen in search. Shasta Avalanche Center pages did not load as text."
+  }
+ },
+ {
+  "id": "ca_san_gorgonio_mountain_vivian_creek_trail",
+  "area_id": "ca_san_gorgonio_mountain",
+  "state": "California",
+  "peak": "San Gorgonio Mountain",
+  "route": "Vivian Creek Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 34.0992,
+   "lng": -116.8249,
+   "elevation_ft": 11503
+  },
+  "stored": {
+   "gain_ft": 5420,
+   "dist_km": 13.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Vivian Creek Trail",
+   "grade": "Class 1",
+   "trailhead": "Vivian Creek TH, end of Valley of the Falls Rd (Forest Falls)",
+   "sources": [
+    "https://summitpost.org/vivian-creek/155752",
+    "https://sgwa.org/trails"
+   ],
+   "note": "Shortest and steepest route; 8-9.3 mi one way, ~5,420 ft. SGWA calls it the shortest and steepest. Wilderness permit required (sgwa; SummitPost silent)."
+  }
+ },
+ {
+  "id": "ca_san_gorgonio_mountain_south_fork_trail",
+  "area_id": "ca_san_gorgonio_mountain",
+  "state": "California",
+  "peak": "San Gorgonio Mountain",
+  "route": "South Fork Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 34.0992,
+   "lng": -116.8249,
+   "elevation_ft": 11503
+  },
+  "stored": {
+   "gain_ft": 4622,
+   "dist_km": 15.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Fork Trail (via Dollar Lake)",
+   "grade": "Class 1",
+   "trailhead": "South Fork TH, Jenks Lake Road East",
+   "sources": [
+    "https://www.summitpost.org/route/155754/south-fork-trail.html",
+    "https://sgwa.org/trails"
+   ],
+   "note": "9.8 mi one way via Dollar Lake, 11.3 via Dry Lake; permit from Mill Creek Ranger Station."
+  }
+ },
+ {
+  "id": "ca_san_gorgonio_mountain_sky_high_trail",
+  "area_id": "ca_san_gorgonio_mountain",
+  "state": "California",
+  "peak": "San Gorgonio Mountain",
+  "route": "Sky High Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 34.0992,
+   "lng": -116.8249,
+   "elevation_ft": 11503
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Sky High Trail",
+   "grade": "Class 1",
+   "trailhead": "Reached from South Fork or Fish Creek trails (no trailhead of its own)",
+   "sources": [
+    "https://sgwa.org/trails",
+    "https://main.sbcounty.gov/2026/08/06/sbc-through-your-eyes-sky-high-trail/"
+   ],
+   "note": "SGWA: 4.5 mi Sky High Trail from Mineshaft Saddle to the peak; county page: 3.7 mi, from near Mineshaft Saddle (~9,900 ft) climbing to ~11,300 ft and joining the Divide trail; begins at South Fork trailhead (Adventure Pass and free wilderness permit). Summit 11,503 ft. Modern Hiker page was blocked."
+  }
+ },
+ {
+  "id": "ca_mt_san_jacinto_devils_slide_trail",
+  "area_id": "ca_mt_san_jacinto",
+  "state": "California",
+  "peak": "San Jacinto Peak",
+  "route": "Devil's Slide Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 33.8147,
+   "lng": -116.6794,
+   "elevation_ft": 10834
+  },
+  "stored": {
+   "gain_ft": 4384,
+   "dist_km": 12.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Devil's Slide Trail",
+   "grade": "Class 1",
+   "trailhead": "Humber Park (Idyllwild)",
+   "sources": [
+    "https://www.parks.ca.gov/?page_id=30375",
+    "https://www.summitpost.org/route/449669/via-humber-park-devil-s-slide-.html"
+   ],
+   "note": "Humber Park via Devil's Slide to Saddle Junction (~2.5 mi, +1,700 ft), then Wellman Divide to the peak: ~16 mi RT, +4,384-4,500 ft. Wilderness permit required."
+  }
+ },
+ {
+  "id": "ca_mt_san_jacinto_marion_mountain_trail",
+  "area_id": "ca_mt_san_jacinto",
+  "state": "California",
+  "peak": "San Jacinto Peak",
+  "route": "Marion Mountain Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 33.8147,
+   "lng": -116.6794,
+   "elevation_ft": 10834
+  },
+  "stored": {
+   "gain_ft": 4505,
+   "dist_km": 9.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Marion Mountain Trail",
+   "grade": "Class 1",
+   "trailhead": "Marion Mountain TH, between Marion and Fern Basin campgrounds (road 4S71, off CA 243)",
+   "sources": [
+    "https://www.summitpost.org/route/155918/marion-mountain.html",
+    "https://www.theoutbound.com/california/hiking/hike-san-jacinto-peak-via-marion-mountain",
+    "https://en.wikipedia.org/wiki/San_Jacinto_Peak"
+   ],
+   "note": "~5.7 mi one way, +4,500-4,600 ft; shortest route without the tram. Wikipedia lists it among the main routes."
+  }
+ },
+ {
+  "id": "ca_shastina_cascade_gulch",
+  "area_id": "ca_shastina",
+  "state": "California",
+  "peak": "Shastina",
+  "route": "Cascade Gulch",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.409,
+   "lng": -122.2236,
+   "elevation_ft": 12335
+  },
+  "stored": {
+   "gain_ft": 5400,
+   "dist_km": 3.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Cascade Gulch (via Hidden Valley)",
+   "grade": "Class 2 / easy snow",
+   "trailhead": "Bunny Flat (Mount Shasta Wilderness)",
+   "sources": [
+    "https://www.summitpost.org/route/159272/cascade-gulch.html",
+    "https://en.wikipedia.org/wiki/Shastina"
+   ],
+   "note": "No 'Sand Flat / West Face' route exists in any source. The real standard line is Cascade Gulch: Bunny Flat > Horse Camp > Hidden Valley > Shasta-Shastina saddle, then up the cone (Wikipedia: the most common approach). Route to list as 'Cascade Gulch'. SummitPost describes the crux as 50-55 degree snow/ice on the Shasta variant. The '4.5 mi / 5,400 ft' figure came from a search snippet, not an opened page. Catalog only has Lightning couloir."
+  }
+ },
+ {
+  "id": "ca_split_mountain_north_slope",
+  "area_id": "ca_split_mountain",
+  "state": "California",
+  "peak": "Split Mountain",
+  "route": "North Slope",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 37.0209,
+   "lng": -118.4224,
+   "elevation_ft": 14064
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "North Slope (from Red Lake)",
+   "grade": "Class 2",
+   "trailhead": "Red Lake TH (Tinemaha Creek)",
+   "sources": [
+    "https://summitpost.org/north-slope-from-the-east/155680",
+    "https://en.wikipedia.org/wiki/Split_Mountain_(California)"
+   ],
+   "note": "Class 2 per SummitPost (Secor says 3); 5 mi to Red Lake, then ~3,500 ft of cross-country with a short class 3 ridge (Wikipedia: ~6 mi / 4,000 ft to the lake). Summit coordinates not read."
+  }
+ },
+ {
+  "id": "ca_thompson_peak_trinity_alps_south_ridge",
+  "area_id": "ca_thompson_peak_trinity_alps",
+  "state": "California",
+  "peak": "Thompson Peak",
+  "route": "South Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 41.001,
+   "lng": -123.047,
+   "elevation_ft": 9002
+  },
+  "stored": {
+   "gain_ft": 6100,
+   "dist_km": 18.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Ridge from Canyon Creek Lakes",
+   "grade": "Class 2-3",
+   "trailhead": "Canyon Creek TH (end of Canyon Creek Rd, off Hwy 299 near Junction City)",
+   "sources": [
+    "https://summitpost.org/mountain/rock/150978/thompson-peak.html",
+    "https://www.theoutbound.com/california/backpacking/scramble-thompson-peak"
+   ],
+   "note": "Class 2-3 South Ridge from Canyon Creek; Outbound: 22.7 mi RT, +6,100 ft, a couple of class 4+ moves to the summit plaques. Candidate coordinates (41.0, -122.8) were wrong. The catalog's ca_thompson_peak is the unrelated one under Susanville, so area = null."
+  }
+ },
+ {
+  "id": "co_blanca_peak_northwest_face",
+  "area_id": "co_blanca_peak",
+  "state": "Colorado",
+  "peak": "Blanca Peak",
+  "route": "Northwest Face",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 37.5772,
+   "lng": -105.4858,
+   "elevation_ft": 14351
+  },
+  "stored": {
+   "gain_ft": 5700,
+   "dist_km": 11.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Northwest Face (Lake Como Standard)",
+   "grade": "Difficult Class 2",
+   "trailhead": "Lake Como (rough road; ATV/4WD)",
+   "sources": [
+    "https://www.14ers.com/route.php?route=blan1",
+    "https://www.alanarnette.com/co14ers/ellingwoodblanca.php",
+    "https://en.wikipedia.org/wiki/Blanca_Peak"
+   ],
+   "note": "14ers.com names it Northwest Ridge (6 mi, 2700 ft from Lake Como). Not in catalog."
+  }
+ },
+ {
+  "id": "co_el_diente_peak_mount_wilson_southwest_slopes",
+  "area_id": "co_el_diente_peak_mount_wilson",
+  "state": "Colorado",
+  "peak": "El Diente Peak",
+  "route": "Southwest Slopes",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 37.83924,
+   "lng": -108.00096,
+   "elevation_ft": 14165
+  },
+  "stored": {
+   "gain_ft": 4400,
+   "dist_km": 9.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Southwest Slopes / Kilpacker Basin",
+   "grade": "Class 3",
+   "trailhead": "Kilpacker Trailhead (10,100 ft)",
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/climbing-el-diente-peak/",
+    "https://www.14ers.com/route.php?route=kilp0",
+    "https://en.wikipedia.org/wiki/El_Diente_Peak"
+   ],
+   "note": "South Slopes is the standard (replaced North Slopes). Catalog area id is co_el_diente_peak_mount_wilson, not co_el_diente_peak. Summit coords not read."
+  }
+ }
+]

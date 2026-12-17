@@ -1756,7 +1756,9 @@ rows. Its build script is gone; new reviews write the column.
 **The month boards (0663, 2026-12-16).** A 16th rule, "what counts as this month"
 (`date_climbed >= date_trunc('month', current_date)::date as this_mo`), must match in both bodies, and the sheet's HOW must say
 "since the 1st of this month" while the SQL cuts at `date_trunc('month', …)`. Two selftest mutations cover them (a week window
-in `rank_breakdown()` only; the sheet dropping "since the 1st"), 14 in all. Still unseen: that `daysMo`/`vertMo`/`sendsMo` in
+in `rank_breakdown()` only; the sheet dropping "since the 1st"), 14 in all. 0664 moved the cut to the Pacific clock
+(`date_trunc('month', now() at time zone 'America/Los_Angeles')`): the claim now requires that zone (the guard lowercases
+SQL, so it matches `america/los_angeles`), and a 15th mutation puts UTC back in `leaderboard()` only. Still unseen: that `daysMo`/`vertMo`/`sendsMo` in
 `scored` read the same stats as `moOf()` (ids only, as before).
 
 **A definition made with plain `create function` (2026-12-09).** 0597 changes `rank_breakdown()`'s result type, so it drops the

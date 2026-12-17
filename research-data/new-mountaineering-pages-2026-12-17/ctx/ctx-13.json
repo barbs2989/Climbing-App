@@ -1,0 +1,450 @@
+[
+ {
+  "id": "nh_mount_washington_summit_lion_head_trail",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Lion Head Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": 4250,
+   "dist_km": 6.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Lion Head Trail",
+   "grade": "Class 1-2",
+   "trailhead": "AMC Pinkham Notch Visitor Center",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788",
+    "https://en.wikipedia.org/wiki/Mount_Washington_(New_Hampshire)"
+   ],
+   "note": "Branches off Tuckerman Ravine Trail after 2.3 mi; scrambly, rocky; winter route differs from summer. Catalog's Lion's Head Gully is a different (snow) line."
+  }
+ },
+ {
+  "id": "nh_mount_washington_summit_huntington_ravine_trail",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Huntington Ravine Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Huntington Ravine Trail",
+   "grade": "Class 3",
+   "trailhead": "AMC Pinkham Notch Visitor Center / Huntington Ravine trailhead",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788",
+    "https://en.wikipedia.org/wiki/Mount_Washington_(New_Hampshire)"
+   ],
+   "note": "Sources call it one of the hardest trails in the Whites and a headwall scramble; no class or length stated (Class 3-4 comes from the candidate). Candidate's 'up-only' not verified."
+  }
+ },
+ {
+  "id": "nh_mount_washington_summit_boott_spur_trail",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Boott Spur Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Boott Spur Trail",
+   "grade": "Class 1-2",
+   "trailhead": "AMC Pinkham Notch Visitor Center (candidate: Glen Boulder TH)",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788"
+   ],
+   "note": "Summitpost: Class 1-2. Starts at Pinkham Notch, longer than other routes, has a ladder, no major scrambles."
+  }
+ },
+ {
+  "id": "nh_mount_washington_summit_jewell_trail",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Jewell Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": 4000,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Jewell Trail",
+   "grade": "Class 1",
+   "trailhead": "Ammonoosuc Ravine trailhead / Marshfield Station area, Base Station Road",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788",
+    "https://en.wikipedia.org/wiki/Mount_Washington_(New_Hampshire)"
+   ],
+   "note": "Gentlest west-side route; 10 mi out and back via Jewell/Gulfside/Trinity Heights per mountwashington.org, joins Gulfside 1.3 mi from summit."
+  }
+ },
+ {
+  "id": "nh_mount_washington_summit_ammonoosuc_ravine_trail",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Ammonoosuc Ravine Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": 4000,
+   "dist_km": 7.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Ammonoosuc Ravine Trail",
+   "grade": "Class 1-2",
+   "trailhead": "Ammonoosuc Ravine trailhead off Base Station Road ($5 USFS fee)",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788",
+    "https://en.wikipedia.org/wiki/Mount_Washington_(New_Hampshire)"
+   ],
+   "note": "Very steep, two water crossings, to Lakes of the Clouds Hut then Crawford Path; summitpost says Class 1-3. Catalog's Ammonoosuc Ravine entries are winter snow gullies only."
+  }
+ },
+ {
+  "id": "nh_mount_washington_summit_crawford_path",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Crawford Path",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Crawford Path",
+   "grade": "Class 1",
+   "trailhead": "Crawford Notch (Highland Center) - candidate; not named in sources read",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788",
+    "https://en.wikipedia.org/wiki/Mount_Washington_(New_Hampshire)"
+   ],
+   "note": "Appalachian Trail section, loose rocky footing marked by cairns; candidate's 16 mi / 4200 ft unverified."
+  }
+ },
+ {
+  "id": "nm_chicoma_mountain_standard_route",
+  "area_id": "nm_chicoma_mountain",
+  "state": "New Mexico",
+  "peak": "Chicoma Mountain",
+  "route": "Standard Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.0073,
+   "lng": -106.3846,
+   "elevation_ft": 11561
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard route",
+   "grade": "Class 1-2",
+   "trailhead": "FR 144 (Santa Fe NF, north side)",
+   "sources": [
+    "https://summitpost.org/chicoma-mountain/climbers-log/153611",
+    "https://longgreentunnel.blogspot.com/2019/07/w5nse-001-chicoma-mountain.html",
+    "https://en.wikipedia.org/wiki/Chicoma_Mountain"
+   ],
+   "note": "SummitPost climbers' log, a 2019 blog report and Wikipedia agree: trail-less walk-up on public land north of Santa Clara Pueblo land via FR 144 (rough, high clearance, about 26 mi from near Espanola); route-finding through downed timber; summit is sacred and carries cairn shrines. No distance given on opened pages."
+  }
+ },
+ {
+  "id": "nm_mount_taylor_gooseberry_trail",
+  "area_id": "nm_mount_taylor",
+  "state": "New Mexico",
+  "peak": "Mount Taylor",
+  "route": "Gooseberry Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.2387,
+   "lng": -107.6085,
+   "elevation_ft": 11305
+  },
+  "stored": {
+   "gain_ft": 2050,
+   "dist_km": 5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Gooseberry Trail",
+   "grade": "Class 1",
+   "trailhead": "Gooseberry Springs TH, FR 193 off NM 547 (Cibola NF)",
+   "sources": [
+    "https://summitpost.org/gooseberry-springs-trail/157658",
+    "https://www.onxmaps.com/hiking/1edq045xy6ov/gooseberry-springs-trail-to-mount-taylor"
+   ],
+   "note": "SummitPost: Gooseberry Springs Trail class 1, 3.1 mi one way, about 2,000 ft, trailhead near 9,300 ft up NM 547 then a rough forest road. onX: 2,053 ft gain, summit about 11,310 ft. Sacred to several tribes. The Komoot link did not show route text and was dropped."
+  }
+ },
+ {
+  "id": "nm_pecos_baldy_pecos_baldy_lake_trail",
+  "area_id": "nm_pecos_baldy",
+  "state": "New Mexico",
+  "peak": "Pecos Baldy",
+  "route": "Pecos Baldy Lake Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.9089,
+   "lng": -105.6662,
+   "elevation_ft": 12500
+  },
+  "stored": {
+   "gain_ft": 4200,
+   "dist_km": 12.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Pecos Baldy Lake Trail",
+   "grade": "Class 1-2",
+   "trailhead": "Jack's Creek Campground",
+   "sources": [
+    "https://summitpost.org/mountain/709224",
+    "https://ecvoyageurs.com/oa-trails/Pecos/baldy.html"
+   ],
+   "note": "'Pecos Baldy Lake Trail' is only the lake approach. The summit route is Trail 25 > 257 > 251 (Skyline) then a cross-country ridge (class 1 then 2), ~15 mi RT, +4,200 ft from Jack's Creek. Suggest naming it 'Pecos Baldy via Jack's Creek and Skyline Trail'."
+  }
+ },
+ {
+  "id": "nm_sandia_crest_la_luz_trail",
+  "area_id": "nm_sandia_crest",
+  "state": "New Mexico",
+  "peak": "Sandia Crest",
+  "route": "La Luz Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.2101,
+   "lng": -106.4487,
+   "elevation_ft": 10679
+  },
+  "stored": {
+   "gain_ft": 3775,
+   "dist_km": 12.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "La Luz Trail",
+   "grade": "Class 1",
+   "trailhead": "La Luz Trailhead (FR 333 off Tramway Rd)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/La_Luz_Trail",
+    "https://friendsofthesandias.org/la-luz-trail-temp/"
+   ],
+   "note": "~8 mi one way, +3,775 ft; ends at the tram's upper terminal, with the Crest Spur (Trail 84) adding ~0.6 mi to Sandia Crest. Friends of the Sandias says the Sandia Crest recreation area is closed until January 2027 (page date unclear) — check before listing."
+  }
+ },
+ {
+  "id": "nm_santa_fe_baldy_winsor_trail",
+  "area_id": "nm_santa_fe_baldy",
+  "state": "New Mexico",
+  "peak": "Santa Fe Baldy",
+  "route": "Winsor Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.8322,
+   "lng": -105.7575,
+   "elevation_ft": 12632
+  },
+  "stored": {
+   "gain_ft": 2322,
+   "dist_km": 11.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Via Winsor Trail / Lake Katherine",
+   "grade": "Class 1-2",
+   "trailhead": "Santa Fe Ski Basin (Winsor Trail 254)",
+   "sources": [
+    "https://summitpost.org/windsor-trail-southeast-ridge-route/157512",
+    "https://theoutbound.com/new-mexico/hiking/hike-santa-fe-baldy",
+    "https://en.wikipedia.org/wiki/Santa_Fe_Baldy"
+   ],
+   "note": "Winsor 254 to Skyline 251, then an unofficial steep ridge to the summit; walk-up in summer. ~14 mi RT. Gain varies by source (2,300-3,600 ft). Coordinates from SummitPost route page; elevation from Wikipedia (12,632)."
+  }
+ },
+ {
+  "id": "nm_truchas_peaks_summit_via_trampas_lakes",
+  "area_id": "nm_truchas_peaks_summit",
+  "state": "New Mexico",
+  "peak": "Truchas Peak",
+  "route": "via Trampas Lakes",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 35.9625,
+   "lng": -105.645,
+   "elevation_ft": 13102
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 19.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Southern approach via Jack's Creek / Trampas Lakes",
+   "grade": "Class 3",
+   "trailhead": "Jack's Creek Campground (Trails 25 / 257 / 251)",
+   "sources": [
+    "https://www.summitpost.org/truchas-peak-aka-south-truchas-peak/151757",
+    "https://en.wikipedia.org/wiki/Truchas_Peak"
+   ],
+   "note": "SummitPost: ~24 mi RT from the south, easiest route class 3 (Wikipedia says class 2 scramble). Trampas is not mentioned for South Truchas; use Jack's Creek. West Rio Quemado TH is shorter but has access problems. Wikipedia elevation 13,108."
+  }
+ }
+]

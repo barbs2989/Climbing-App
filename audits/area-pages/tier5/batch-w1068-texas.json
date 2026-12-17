@@ -1,0 +1,25 @@
+{
+ "tx_the_submarine": {
+  "_expect": {"name": "the submarine", "region": "Texas"},
+  "blurb": "The submarine is a bouldering spot near Universal City. It has five problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200615161/the-submarine", "https://www.mountainproject.com/area/200615130/cibolo-creek-caves"]}
+ },
+ "tx_unleashed_wall": {
+  "_expect": {"name": "Unleashed Wall", "region": "Texas"},
+  "blurb": "Unleashed Wall is a crag near Briarcliff. It has five roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108326037/unleashed-wall", "https://www.mountainproject.com/area/107788017/reimers-ranch-north-shore"]}
+ },
+ "tx_upstream_wall": {
+  "_expect": {"name": "Upstream Wall", "region": "Texas"},
+  "blurb": "Upstream Wall is a bouldering spot near Austin. It has five problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118206450/upstream-wall", "https://www.mountainproject.com/area/105995719/bull-creek-park"]}
+ },
+ "_skipped": {
+  "tx_oreo_boulder": "Palo Duro Canyon State Park; page marked climbing PROHIBITED",
+  "tx_bow_the": "page list mixes boulder problems with trad and top-rope routes; a count would mislead",
+  "tx_slain_buffalo_ledge": "national park service land (Pecos River); page also mixes trad, sport and top-rope",
+  "tx_tabloid_pass": "Franklin Mountains state park (East Mountain, El Paso)",
+  "tx_redtail_rocks": "Enchanted Rock state natural area (Flag Pole)"
+ },
+ "_conflicts": {}
+}

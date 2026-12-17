@@ -1,0 +1,12 @@
+{
+ "ca_patterson_bluff": { "_expect": { "name": "Patterson Bluff", "region": "California" },
+  "blurb": "Patterson Bluff is a mostly trad cliff on the western slope of the southern Sierra Nevada, in the Shaver Lake and Wishon Reservoir country. Trad makes up most of the climbing, with a few sport routes and four boulder problems. Roped grades run from 5.9 to 5.12, and most fall between 5.10 and 5.12. Patterson Left holds the most climbs. It is a granite cliff more than a thousand feet tall that faces southwest and gets lots of sun, with big routes. Patterson Right is a smaller section of mostly trad climbs, with the cracks and features gathered toward its south end. Down Under Dome and Garlic Dome sit nearby.",
+  "review": { "sources": ["https://www.mountainproject.com/area/114373736/patterson-left", "https://www.mountainproject.com/area/123764898/patterson-right"] } },
+ "_skipped": {
+  "ca_mill_creek_dome": "only one fetchable page about the dome (Southeast Face); the Sonora Pass page that loaded never mentions Mill Creek Dome",
+  "ca_north_rock": "only one page (search snippets) about North Rock itself; no second fetched page, others are about parent Footsteps Rock",
+  "ca_sites_55_78": "pages fetched/found are about parent Idyllwild County Park or single boulders; no second page on the sites themselves",
+  "ca_stinson_beach": "pages found are about the parent Mickey's Beach; no two fetched pages about this region",
+  "ca_the_rincon": "search turned up only Mountain Project pages for the area; could not get two fetched pages that clearly match the Western Sierra Rincon"
+ }
+}
