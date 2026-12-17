@@ -349,8 +349,8 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // A NEW LIST from the save sheet: null while the "+ New list" row is closed, else the name being typed.
   const [newList, setNewList] = useState<string | null>(null);
   const openSave = (r: RouteFinderPanelSaveFor | null) => { setNewList(null); setSaveFor(r); };
-  const { wrapRef: barWrap, barRef, pin } = usePinnedBar();
-  // Routes | Areas. One text box serves both, so switching carries what you typed across.
+  const { wrapRef: barWrap, barRef, pin: pinRaw } = usePinnedBar();
+    // Routes | Areas. One text box serves both, so switching carries what you typed across.
   const [mode, setMode] = useState("routes");
   const AF0 = initial && initial.filters ? { ...DEF, ...initial.filters } : DEF0;
   const [af, setAf] = useState<RouteFinderPanelFilters>(AF0);
@@ -411,6 +411,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // Routes tab can name the areas the words match (SearchModeHint) and switching to Areas shows them from the cache.
 
   const nF = finderFilterCount(af);
+  // With filters applied the bar does NOT follow you down (owner 2026-12-17: "the only instance where I don't want it to stick"):
+  // the chips make it tall, and it scrolls away with the list. Search alone still pins.
+  const pin = nF ? null : pinRaw;
   const afChips = finderChips(af, setAf, uElevN, uElevUnit);
   // The order is not a filter: it has its own Sort menu on the count line, so it neither counts on Filters (N) nor wears a chip.
   const inList = (l: RouteFinderPanelList, id: string | number) => (l.routeIds || []).includes(id);
