@@ -1,0 +1,915 @@
+[
+ {
+  "area_id": "ut_devil_s_dip_cliff",
+  "area": "Devil's Dip Cliff",
+  "area_type": "crag",
+  "path": "Devil's Dip Cliff < Brighton Area < Big Cottonwood Canyon < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ut_lupine",
+    "name": "Lupine",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_phlox",
+    "name": "Phlox",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b/c",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_distant_drum",
+  "area": "Distant Drum",
+  "area_type": "crag",
+  "path": "Distant Drum < Jungle, on the Aquarius Plateau < South Central Utah < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ut_chief_running_bush",
+    "name": "Chief Running Bush",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_congolese_crescendo",
+    "name": "Congolese Crescendo",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_forbidden_coast_line",
+    "name": "Forbidden Coast Line",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_gabonese_grin",
+    "name": "Gabonese Grin",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_hear_no_evil",
+    "name": "Hear No Evil",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.12a",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_me_tarzan",
+    "name": "Me Tarzan",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_monkey_shoulder",
+    "name": "Monkey Shoulder",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "sport"
+    ],
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_distant_drum_running_around_the_bush",
+    "name": "Running Around the Bush",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a",
+    "pitches": 1,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Distant Drum is a remote, shady stretch of cliff beyond the Lower Jungle, split into the Commuter's Wall of shorter routes and the Village Wall of longer ones. ",
+    "descent": ""
+   },
+   {
+    "id": "ut_scapular_arete",
+    "name": "Scapular Arete",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_source_of_de_nile",
+    "name": "The Source of De Nile",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_touch_no_evil",
+    "name": "Touch No Evil",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "sport"
+    ],
+    "grade": "5.10a/b",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_zoo_keeper",
+    "name": "Zoo Keeper",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_dog_wall",
+  "area": "Dog Wall",
+  "area_type": "crag",
+  "path": "Dog Wall < Horseshoe Piles < Lake George < Mammoth Lakes Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_lucy_s_flappin_lips",
+    "name": "Lucy's flappin lips",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "The bolted anchors above have no rap, so walk off to climber's left."
+   },
+   {
+    "id": "ca_moonah_luna",
+    "name": "Moonah Luna",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 17,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_ok_balto_hike",
+    "name": "Ok Balto, hike!",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_we_met_quimet",
+    "name": "We met Quimet",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_dog_s_crag",
+  "area": "Dog's Crag",
+  "area_type": "crag",
+  "path": "Dog's Crag < Ice Lakes Basin < South Mineral Creek < Silverton area < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_black_dog_2",
+    "name": "Black Dog",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_cobb_gobbler",
+    "name": "Cobb Gobbler",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_five_o_clock_jesse",
+    "name": "Five O'Clock Jesse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_milk_bone_2",
+    "name": "Milk Bone",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_red_dog_2",
+    "name": "Red Dog",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_snowcap",
+    "name": "Snowcap",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_tundra",
+    "name": "Tundra",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_yellow_dog",
+    "name": "Yellow Dog",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_dome_baez_aka_outback_dome",
+  "area": "Dome Baez (aka Outback Dome)",
+  "area_type": "crag",
+  "path": "Dome Baez (aka Outback Dome) < Southern Yosemite < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_amy_s_5_3",
+    "name": "Amy's 5.3",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_dome_of_the_immaculate_conception_aka_notre_dome",
+  "area": "Dome of the Immaculate Conception (aka Notre Dome)",
+  "area_type": "crag",
+  "path": "Dome of the Immaculate Conception (aka Notre Dome) < Courtright Reservoir < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_first_communion",
+    "name": "First Communion",
+    "disc": "alpine",
+    "list": [
+     "alpine",
+     "trad"
+    ],
+    "grade": "5.6",
+    "pitches": 1,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_don_t_call_me_dome",
+  "area": "Don't Call Me Dome",
+  "area_type": "crag",
+  "path": "Don't Call Me Dome < Twin Bridges < Glen Aulin Area < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_a_boy_and_his_dog",
+    "name": "A Boy and His Dog",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_big_business",
+    "name": "Big Business",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_big_gulp_2",
+    "name": "Big Gulp",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_charge_card",
+    "name": "Charge Card",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_cole_burner",
+    "name": "Cole Burner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_discount_crack",
+    "name": "Discount Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_fat_boys",
+    "name": "Fat Boys",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_grant_s_gulch",
+    "name": "Grant's Gulch",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_jiffy_pop",
+    "name": "Jiffy Pop",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_le_papillon",
+    "name": "Le Papillon",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_man_s_best_friend_2",
+    "name": "Man's Best Friend",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_one_size_fits_all",
+    "name": "One Size Fits All",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_party_bowl",
+    "name": "Party Bowl",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12c",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_perhaps_another_bowl",
+    "name": "Perhaps Another Bowl?",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12d",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_pit_stop",
+    "name": "Pit Stop",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_quick_stop_2",
+    "name": "Quick Stop",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_two_for_the_price_of_one",
+    "name": "Two For the Price of One",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_wages_of_sin_2",
+    "name": "Wages of Sin",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_double_book",
+  "area": "Double Book",
+  "area_type": "crag",
+  "path": "Double Book < East Rosebud Towers < East Rosebud < Beartooth Mountains < South Central Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "mt_unnamed",
+    "name": "Unnamed",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_dragon_peak",
+  "area": "Dragon Peak",
+  "area_type": "crag",
+  "path": "Dragon Peak < Kearsarge Pass to Cedar Grove < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_dragon_peak_north_arete",
+    "name": "North Arete",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.5 PG13",
+    "pitches": 6,
+    "length_m": 274,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From the Onion Valley parking loop, take the trail that splits from the Kearsarge Pass trail and runs north into the basins holding Golden Trout Lake and the Dr",
+    "descent": ""
+   },
+   {
+    "id": "ca_south_ridge_via_south_chute",
+    "name": "South Ridge via South Chute",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": 3800,
+    "high_pt_ft": null,
+    "approach": "From the Onion Valley trailhead take the Golden Trout Lakes trail, a steep, unmaintained path that takes nearly two hours to reach the lake near 11,400 feet bel",
+    "descent": "Reverse the route: down the south ridge to the crest, down the chute and talus bowl to the lake near 11,400 feet, then b"
+   }
+  ]
+ },
+ {
+  "area_id": "nh_eagle_cliff_climbs",
+  "area": "Eagle Cliff Routes",
+  "area_type": "crag",
+  "path": "Eagle Cliff Routes < Eagle Cliff < Hounds Hump Ridge (Eaglet etc) < Franconia Notch < New Hampshire < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nh_lil_bub_died_bubbing",
+    "name": "Lil Bub Died Bubbing",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_one_bub_too_many",
+    "name": "One Bub Too Many",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_eagle_s_nest",
+  "area": "Eagle's Nest",
+  "area_type": "crag",
+  "path": "Eagle's Nest < Gore Mountain Range < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_eagle_s_nest_powell_traverse",
+    "name": "Eagle's Nest Powell Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.3",
+    "pitches": 0,
+    "length_m": 1524,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_eagle_s_nest_naa_ohn_kara",
+    "name": "Naa Ohn Kara",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.6",
+    "pitches": 1,
+    "length_m": 8230,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_east_buttress_3",
+  "area": "East Buttress",
+  "area_type": "crag",
+  "path": "East Buttress < Emerald Lake / Tyndall Gorge < Bear Lake Trailheads < Rocky Mountain National Park < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_east_ridge_10",
+    "name": "East Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

@@ -1,0 +1,378 @@
+[
+ {
+  "area_id": "ca_carson_peak_alpine",
+  "area_character": "mountain",
+  "approach": "~2 hr from trailheads to the couloir, via snow and Spectacle-style high lakes (SummitPost estimate)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_saint_s_way_aka_y_couloir",
+    "verdict": "alpine",
+    "reason": "A snow-and-rock couloir on the northwest face of a high Sierra peak, with a long approach, pickets suggested, and a summit finish."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/view_object.php?object_id=629233",
+   "https://app.advcollective.com/climbing/saints-way-aka-y-couloir-on-carson-peak",
+   "https://www.mountainproject.com/route/105754798/y-couloir-right-branch?print=1"
+  ]
+ },
+ {
+  "area_id": "nm_castle_the",
+  "area_character": "crag",
+  "approach": "~35 min from the car (Muralla Grande trail from Sandia Crest lot)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nm_crujida_fria",
+    "verdict": "trad",
+    "reason": "A multi-pitch gear route on a fin reached in about 35 minutes and descended by rappel back to the base."
+   },
+   {
+    "id": "nm_crujida_puta",
+    "verdict": "trad",
+    "reason": "Two-pitch trad line (with a little aid) on the same short-approach fin; the 'alpine' tag looks like an importer checkbox."
+   },
+   {
+    "id": "nm_crujida_de_la_reina",
+    "verdict": "trad",
+    "reason": "Two-pitch gear route on the same roadside-high fin with a rappel descent."
+   },
+   {
+    "id": "nm_upper_south_ridge",
+    "verdict": "trad",
+    "reason": "Gear-protected ridge on a narrow fin, short approach and rappel off, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114125617/the-castle",
+   "https://summitpost.org/the-chimney/795490"
+  ]
+ },
+ {
+  "area_id": "ak_castle_the",
+  "area_character": "mixed",
+  "approach": "unknown (hike up the main buttress above Worthington Glacier, then rappel to the base)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_chalkstone_chimney",
+    "verdict": "trad",
+    "reason": "Gear route on a short loose cliff reached by a walk and descended by rappel from top anchors, close to the highway."
+   },
+   {
+    "id": "ak_fingers_to_hands",
+    "verdict": "trad",
+    "reason": "Short crack route reached by hiking the buttress and rappelling in, best read as a crag line."
+   },
+   {
+    "id": "ak_layback_to_jams",
+    "verdict": "trad",
+    "reason": "Short crack route on the same rap-in wall; listed trad by the area page."
+   },
+   {
+    "id": "ak_layback_to_the_future",
+    "verdict": "trad",
+    "reason": "Short crack route on the same rap-in wall; listed trad by the area page."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/117710664/the-castle",
+   "https://visitvaldez.com/things-to-do/rock-climbing"
+  ]
+ },
+ {
+  "area_id": "co_cataract_lake_heeney_colorado",
+  "area_character": "mixed",
+  "approach": "~2.5 mi total: about 1.5 mi to the lake inlet, then ~1 mi uphill by creek (no time given)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_cataract_crack",
+    "verdict": "toprope",
+    "reason": "The only listing for this 12 m crack is as a top-rope climb, on a small dirty cliff, not a mountain line."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106562735/cataract-lake-heeney-colorado",
+   "https://www.uncovercolorado.com/activities/upper-cataract-lake"
+  ]
+ },
+ {
+  "area_id": "ca_cathedral_range_enchainments",
+  "area_character": "mountain",
+  "approach": "Starts from Cathedral Lakes trailhead / Tenaya Lake; full-day ridge link-ups of 9-13 miles",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_cathedral_range_traverse",
+    "verdict": "alpine",
+    "reason": "A 9-mile ridge circuit over about six summits with 4,800 ft of gain on unmarked ground."
+   },
+   {
+    "id": "ca_tenaya_matthes_cathedral_traverse",
+    "verdict": "alpine",
+    "reason": "A roughly 13-hour link of three summit ridges with about 7,350 ft of gain, no fixed gear."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/108298250/cathedral-range-traverse",
+   "https://stephabegg.com/?p=7674",
+   "https://fastestknowntime.com/comment/1633"
+  ]
+ },
+ {
+  "area_id": "ca_central_cottage_dome",
+  "area_character": "crag",
+  "approach": "~5 min from the road pullout via saddle and slabs",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_baby_snakes",
+    "verdict": "trad",
+    "reason": "A 30 m face line from a short walk-in; Mountain Project lists it as trad/top rope, not a mountain day."
+   },
+   {
+    "id": "ca_dead_ranger",
+    "verdict": "trad",
+    "reason": "Short dome face route a few minutes from the road; no source seen saying it is bolted."
+   },
+   {
+    "id": "ca_driller_elite",
+    "verdict": "trad",
+    "reason": "Short dome face route a few minutes from the road; the name hints at bolts but no page confirms it."
+   },
+   {
+    "id": "ca_far_right_2",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   },
+   {
+    "id": "ca_fist_fight_3",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   },
+   {
+    "id": "ca_new_world_order_3",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   },
+   {
+    "id": "ca_polaris",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   },
+   {
+    "id": "ca_rugburn",
+    "verdict": "sport",
+    "reason": "The route page says quickdraws and bolts on a face, with a belay on top of a roadside dome."
+   },
+   {
+    "id": "ca_sex_on_the_flag",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   },
+   {
+    "id": "ca_the_pregnant_virgin",
+    "verdict": "trad",
+    "reason": "Starts at the same spot as Rugburn on a roadside dome; style not confirmed, so left as crag trad."
+   },
+   {
+    "id": "ca_unknown_136",
+    "verdict": "sport",
+    "reason": "A 65 ft 5.11b on this dome listed as a sport route by the neighboring route listing."
+   },
+   {
+    "id": "ca_unknown_135",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   },
+   {
+    "id": "ca_warm_fuzzies_2",
+    "verdict": "trad",
+    "reason": "Short dome route off a roadside walk-in, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/119094150/rugburn?print=1",
+   "https://www.mountainproject.com/route/119094166/baby-snakes",
+   "https://www.mountainproject.com/area/111991997/rd-wall?print=1"
+  ]
+ },
+ {
+  "area_id": "nm_central_slabs",
+  "area_character": "mixed",
+  "approach": "unknown; scramble up from the creek, within the remote Latir Peaks Wilderness near Questa Dome",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_unnamed_17",
+    "verdict": "unsure",
+    "reason": "One easy 5th-class route on a flatiron near a backcountry dome, and no source gives the walk-in time."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120260324/central-slabs",
+   "https://www.mountainproject.com/area/106613543/questa-dome"
+  ]
+ },
+ {
+  "area_id": "co_chicago_creek_rock",
+  "area_character": "crag",
+  "approach": "<0.25 mi from the pullout on Mt. Blue Sky Road, a few minutes",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_badabing",
+    "verdict": "sport",
+    "reason": "One of the two bolted plate routes installed in 2003, 5.10 to 5.12 range."
+   },
+   {
+    "id": "co_badaboom",
+    "verdict": "sport",
+    "reason": "Named as a bolted classic on the main plate."
+   },
+   {
+    "id": "co_ptsd",
+    "verdict": "trad",
+    "reason": "Short crack on a roadside outcrop; the cracks there are gear routes."
+   },
+   {
+    "id": "co_super_d",
+    "verdict": "trad",
+    "reason": "Short roadside outcrop route with crack protection and older fixed gear."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/chicago-creek-rock-hidden-granite-gems-off-mt-blue-sky-road",
+   "https://www.mountainproject.com/route/105761706"
+  ]
+ },
+ {
+  "area_id": "ca_chicken_foot_cracks",
+  "area_character": "crag",
+  "approach": "~0.25 mi across talus from the Queen Jane area off Tioga Road",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_left_chicken_foot_crack",
+    "verdict": "trad",
+    "reason": "A 35 ft crack on a small pedestal a quarter mile off the road."
+   },
+   {
+    "id": "ca_left_chicken_foot_crack_continuation",
+    "verdict": "trad",
+    "reason": "The off-width extension of a roadside pedestal crack, still a gear route."
+   },
+   {
+    "id": "ca_right_chicken_foot_crack",
+    "verdict": "trad",
+    "reason": "A 35 ft crack on the same pedestal, a short walk from the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111079288/chicken-foot-cracks",
+   "https://www.mountainproject.com/route/111079306/right-chicken-foot-crack?print=1"
+  ]
+ },
+ {
+  "area_id": "or_chicken_rock",
+  "area_character": "mixed",
+  "approach": "~2.5 mi and ~2,500 ft of steady uphill from the Rooster Rock trailhead to the Lower Menagerie (page gives no total time)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "or_chicken_rock_rawhide",
+    "verdict": "unsure",
+    "reason": "A bolted-and-horn pinnacle line after a steep wilderness hike; no source says whether the party stays within an hour or two."
+   },
+   {
+    "id": "or_sticky_fingers",
+    "verdict": "unsure",
+    "reason": "No page describing this 5.10c/d line was found, and the approach straddles the crag-or-mountain threshold."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114104048/lower-menagerie",
+   "https://www.mountainproject.com/route/200914002/rawhide",
+   "https://www.oregonhikers.org/field_guide/Chicken_Rock"
+  ]
+ },
+ {
+  "area_id": "nm_chimney_the",
+  "area_character": "crag",
+  "approach": "~30-40 min from the Sandia Crest lot via the North Crest Trail, aspen meadow and gully (SummitPost gives only trail-fork timing)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nm_arrow_heads_and_pitons",
+    "verdict": "trad",
+    "reason": "A gear route on a 210 ft pillar below a road-served crest, done as a same-day crag outing."
+   },
+   {
+    "id": "nm_north_face_direct",
+    "verdict": "trad",
+    "reason": "A 5.4-5.5 line up a short pillar within a short walk of a crest parking lot."
+   },
+   {
+    "id": "nm_chimney_the_rocky_raccoon",
+    "verdict": "trad",
+    "reason": "Two-pitch gear route on the same short-approach pillar."
+   },
+   {
+    "id": "nm_rocky_racoon",
+    "verdict": "trad",
+    "reason": "Duplicate listing of the same two-pitch gear route; a crag day."
+   },
+   {
+    "id": "nm_smoke_on_the_horizon",
+    "verdict": "trad",
+    "reason": "A 5.11b line on the same pillar, climbed from a short walk-in."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/the-chimney/795490",
+   "https://www.mountainproject.com/area/105789228/chimney-canyon"
+  ]
+ },
+ {
+  "area_id": "co_chimneys_of_treasure",
+  "area_character": "mountain",
+  "approach": "long and difficult approach to ~12,800 ft spires on Treasure Mountain (no time given; access via Skyline Mine road on the far side)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_donkey_ear",
+    "verdict": "alpine",
+    "reason": "Spire summit at about 12,800 ft reached by a long backcountry approach, listed trad/alpine."
+   },
+   {
+    "id": "co_chimneys_of_treasure_handcracks",
+    "verdict": "alpine",
+    "reason": "Hand crack on a remote high-altitude spire reached by a long approach."
+   },
+   {
+    "id": "co_roger_s_route",
+    "verdict": "alpine",
+    "reason": "Grade III two-pitch route to a spire top deep in the Elk Mountains, with a long approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/110994350",
+   "https://app.advcollective.com/climbing/exploring-the-wild-spires-of-the-chimneys-of-treasure-adventure-climbing-in-the-elk-mountains",
+   "https://www.mountainproject.com/route/106897117/rogers-route"
+  ]
+ }
+]

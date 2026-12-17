@@ -1,0 +1,244 @@
+[
+ {
+  "area_id": "nv_chocolate_chip",
+  "area_character": "crag",
+  "approach": "park at a hairpin and walk to a small block beside The Cleft",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_chocolate_chip_miner_whipper",
+    "verdict": "trad",
+    "reason": "A 25 ft route on a small roadside block with rap rings at the top; the listing tags it trad/top-rope."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/classics/123359699/chocolate-chip"
+  ]
+ },
+ {
+  "area_id": "co_choice_s_buttress",
+  "area_character": "mountain",
+  "approach": "long hike from a Gore Range trailhead into the high basin near Freya Tower (about 11,600 ft); no time stated",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_choice_s_buttress_door_of_light",
+    "verdict": "alpine",
+    "reason": "A buttress beside a Gore Range tower reached by a long backcountry hike and steep descent into a high basin, per the neighbouring tower's guide; no page covered the buttress itself."
+   },
+   {
+    "id": "co_choice_s_buttress_timeless_visons",
+    "verdict": "alpine",
+    "reason": "A buttress beside a Gore Range tower reached by a long backcountry hike and steep descent into a high basin, per the neighbouring tower's guide; no page covered the buttress itself."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/freya-tower-at-valhalla-peak-remote-climbing-on-colorados-gore-range",
+   "https://www.mountainproject.com/route/112453306"
+  ]
+ },
+ {
+  "area_id": "ab_cinquefoil_right",
+  "area_character": "crag",
+  "approach": "about 1.5 km on the Cinquefoil hiking path from a Hwy 16 pullout",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_cinquefoil_right_fifth_gear",
+    "verdict": "sport",
+    "reason": "The crag is described as a sport crag a short walk from the highway, though I did not see a page naming this exact route."
+   }
+  ],
+  "sources": [
+   "https://sendage.com/area/cinquefoil-jasper-national-park-ab-canada"
+  ]
+ },
+ {
+  "area_id": "bc_claw_peak",
+  "area_character": "mountain",
+  "approach": "the Plummer Hut in the Waddington Range sits directly below; reaching the hut is itself a glacier/backcountry trip",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_claw_peak_west_ridge",
+    "verdict": "alpine",
+    "reason": "A rock ridge on a Waddington Range peak climbed from the Plummer Hut in glaciated terrain, topping out on the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112057483/claw-peak",
+   "https://publications.americanalpineclub.org/articles/12200124303/North-America-Canada-British-Columbia-Coast-Mountains-Tellot-Glacier-Various-Activity-and-New-Routes"
+  ]
+ },
+ {
+  "area_id": "me_cliff_s_right",
+  "area_character": "crag",
+  "approach": "boat to Mt Kineo then a rough trail from the golf course to the base",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "me_cliff_s_right_bite_the_pillow_we_re_going_in_dry",
+    "verdict": "trad",
+    "reason": "A short cliff on a lakeside rhyolite face with a scramble approach and a rap-ring descent back to the base, no mountain travel."
+   },
+   {
+    "id": "me_cliff_s_right_headboard_direct",
+    "verdict": "trad",
+    "reason": "A short cliff on a lakeside rhyolite face with a scramble approach and a rap-ring descent back to the base, no mountain travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106526586/mt-kineo",
+   "https://www.mountainproject.com/area/106959942"
+  ]
+ },
+ {
+  "area_id": "ut_clitoweris",
+  "area_character": "crag",
+  "approach": "about a half mile up a cairned drainage from the road, then a climb up Love Canal to reach the tower",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_clitoweris_la_petite_mort",
+    "verdict": "trad",
+    "reason": "A two-pitch aid line on a tower a short walk from the canyon road, returned to the base by reversing the approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125107213/limber-pine"
+  ]
+ },
+ {
+  "area_id": "co_clohesy_lake",
+  "area_character": "mixed",
+  "approach": "hike or drive up FS 381 to the lake at about 11,159 ft, then walk around the lake to the wall (no time stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_clohesy_lake_way_out",
+    "verdict": "trad",
+    "reason": "A 5-pitch trad route on a wall at a lake reachable by forest road, descended by a grassy ramp back to the lake."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/123220225/clohesy-lake",
+   "https://www.mountainproject.com/route/123225508/way-out"
+  ]
+ },
+ {
+  "area_id": "ut_cloud_wall",
+  "area_character": "mountain",
+  "approach": "3.5 to 6 hr from Red Pine trailhead via Maybird Lakes, a notch into Hogum Fork, and talus to the cirque",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_cloud_wall_laputa",
+    "verdict": "alpine",
+    "reason": "A wall in a remote high cirque behind a multi-hour talus approach over a notch, with rappel descent."
+   },
+   {
+    "id": "ut_cloud_wall_orographic_lift",
+    "verdict": "alpine",
+    "reason": "A wall in a remote high cirque behind a multi-hour talus approach over a notch, with rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/122680488/cloud-wall"
+  ]
+ },
+ {
+  "area_id": "ut_coalpit_headwall",
+  "area_character": "mountain",
+  "approach": "about 3.5 hr up the Coalpit drainage (about 5,000 ft of gain) to a cliff band at the head of the gulch",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_coalpit_headwall_thunder_luck",
+    "verdict": "alpine",
+    "reason": "A route at the head of a steep drainage after a 3.5 hr approach, topping out on the ridge with a technical descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125738876/coalpit-headwall",
+   "https://summitpost.org/coalpit-gulch/163144"
+  ]
+ },
+ {
+  "area_id": "ca_cockell_s_dome",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_cockell_s_dome_duck_and_cover",
+    "verdict": "unsure",
+    "reason": "Only a boulder-area listing was found; no page on this dome."
+   },
+   {
+    "id": "ca_cockell_s_dome_stop_drop_and_roll",
+    "verdict": "unsure",
+    "reason": "Only a boulder-area listing was found; no page on this dome."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "wy_cody_peak",
+  "area_character": "mountain",
+  "approach": "about 3+ mi of trail then steep off-trail bushwhack and a couloir needing ice axe and crampons early season",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_cody_peak_southwest_face",
+    "verdict": "alpine",
+    "reason": "A 6-pitch face on a summit pyramid reached by miles of off-trail travel, descended by rappel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201385839/cody-peak"
+  ]
+ },
+ {
+  "area_id": "ca_coon_creek_rock",
+  "area_character": "crag",
+  "approach": "forest road off Hwy 38 then a short walk (per our own text; no page for the crag)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_coon_creek_rock_coondoggolin",
+    "verdict": "trad",
+    "reason": "One-pitch 9 m routes at a roadside forest crag; the area page counts them as trad with no bolts mentioned."
+   },
+   {
+    "id": "ca_coon_creek_rock_coonstock",
+    "verdict": "trad",
+    "reason": "One-pitch 9 m routes at a roadside forest crag; the area page counts them as trad with no bolts mentioned."
+   },
+   {
+    "id": "ca_coon_creek_rock_racoon",
+    "verdict": "trad",
+    "reason": "One-pitch 9 m routes at a roadside forest crag; the area page counts them as trad with no bolts mentioned."
+   },
+   {
+    "id": "ca_coon_creek_rock_star_gazers",
+    "verdict": "trad",
+    "reason": "One-pitch 9 m routes at a roadside forest crag; the area page counts them as trad with no bolts mentioned."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109292743/highway-38-crags"
+  ]
+ }
+]

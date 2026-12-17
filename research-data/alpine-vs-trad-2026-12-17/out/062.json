@@ -1,0 +1,251 @@
+[
+ {
+  "area_id": "ak_main_wall",
+  "area_character": "mountain",
+  "approach": "Reed Lakes trail ~1.75-2 mi to the cabin, then further up the valley to the wall (time not stated)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_main_wall_air_sex_society",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route on a high spire wall in the Reed Lakes cirque, reached by a valley hike, with the Snowbird glacier above."
+   },
+   {
+    "id": "ak_main_wall_moon_pilot",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route on a high spire wall in the Reed Lakes cirque, reached by a valley hike, with the Snowbird glacier above."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109707975/mile-high-wall"
+  ]
+ },
+ {
+  "area_id": "ab_maligne_lake",
+  "area_character": "mountain",
+  "approach": "from the Maligne Lake boat launch across the lake to Samson Peak (time not found)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_maligne_lake_platform_nine_and_three_quarters",
+    "verdict": "unsure",
+    "reason": "The route is on a big peak across the lake, but no page describing it or its approach was found."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_marie_maynard_daly_peak",
+  "area_character": "mountain",
+  "approach": "multi-mile hike over New Army Pass or Cottonwood Pass from Horseshoe Meadows, camping near Soldier Lake",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_marie_maynard_daly_peak_donathan_mustache",
+    "verdict": "alpine",
+    "reason": "Routes on a steep wall of a roughly 13,000 ft High Sierra peak that needs a pass crossing and usually a camp."
+   },
+   {
+    "id": "ca_marie_maynard_daly_peak_infinity_pool",
+    "verdict": "alpine",
+    "reason": "Routes on a steep wall of a roughly 13,000 ft High Sierra peak that needs a pass crossing and usually a camp."
+   },
+   {
+    "id": "ca_marie_maynard_daly_peak_oo_de_lally",
+    "verdict": "alpine",
+    "reason": "Routes on a steep wall of a roughly 13,000 ft High Sierra peak that needs a pass crossing and usually a camp."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121411864/marie-maynard-daly-peak"
+  ]
+ },
+ {
+  "area_id": "yt_matheson_ridge",
+  "area_character": "mountain",
+  "approach": "long backcountry route via Montana Mountain road or Dail Peak ridge (time not stated)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "yt_matheson_ridge_matheson_peak",
+    "verdict": "alpine",
+    "reason": "A route on a technical ridge to a peak on the Montana massif that needs a long off-trail approach with down-climbing."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119568850/matheson-ridge"
+  ]
+ },
+ {
+  "area_id": "co_mcreynold_s_peak",
+  "area_character": "mountain",
+  "approach": "drop from a 13,100 ft pullout on Pikes Peak road into the basin, then an easy plateau climb",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_mcreynold_s_peak_mcreynold_s_chimney",
+    "verdict": "alpine",
+    "reason": "The climbing is on the summit block of a ranked 12,000 ft peak reached by an off-trail basin walk."
+   },
+   {
+    "id": "co_mcreynold_s_peak_west_face_crack",
+    "verdict": "alpine",
+    "reason": "The climbing is on the summit block of a ranked 12,000 ft peak reached by an off-trail basin walk."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/mcreynolds-peak/813080"
+  ]
+ },
+ {
+  "area_id": "co_meadow_wall",
+  "area_character": "mixed",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_meadow_wall_chocolate_milk",
+    "verdict": "unsure",
+    "reason": "No page for this wall near Steamboat Springs was found."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ab_medicine_slab",
+  "area_character": "crag",
+  "approach": "short walk from a roadside pullout on Maligne Lake Road",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_medicine_slab_the_nutcracker_ball_aka_clark_s_corner",
+    "verdict": "trad",
+    "reason": "A four-pitch slab route beside the road with rappels back to the ground, so a crag day."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "bc_middle_earth_3",
+  "area_character": "mixed",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_middle_earth_3_the_cedar_room",
+    "verdict": "unsure",
+    "reason": "No page for this route in northern BC was found."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "bc_middle_hidden_walls",
+  "area_character": "crag",
+  "approach": "short signed trail from the Crest Lake car park through New Crest",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_middle_hidden_walls_hidden_treasure",
+    "verdict": "trad",
+    "reason": "Single-pitch finger and fist cracks with a bolted anchor and walk-off, on a park crag near the car."
+   },
+   {
+    "id": "bc_middle_hidden_walls_spring_cleaning",
+    "verdict": "trad",
+    "reason": "Single-pitch finger and fist cracks with a bolted anchor and walk-off, on a park crag near the car."
+   },
+   {
+    "id": "bc_middle_hidden_walls_stuck_in_the_middle_with_yew",
+    "verdict": "trad",
+    "reason": "Single-pitch finger and fist cracks with a bolted anchor and walk-off, on a park crag near the car."
+   },
+   {
+    "id": "bc_middle_hidden_walls_vicious_bastard",
+    "verdict": "trad",
+    "reason": "Single-pitch finger and fist cracks with a bolted anchor and walk-off, on a park crag near the car."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114614656/lower-hidden-walls"
+  ]
+ },
+ {
+  "area_id": "ca_miner_wall",
+  "area_character": "crag",
+  "approach": "Pine Creek Pass Trail from the pack station, about 2-2.8 mi steep uphill to the Brownstone Mine crag",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_miner_wall_brownstone_crack",
+    "verdict": "trad",
+    "reason": "Two-pitch crack at a trailside granite crag reached by a steep but defined trail, lowering off bolted anchors."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/122581735/brownstone-mine"
+  ]
+ },
+ {
+  "area_id": "ca_miracle_revival_dome",
+  "area_character": "mountain",
+  "approach": "remote Domeland Wilderness trail (time not found)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_miracle_revival_dome_forgive_me_father",
+    "verdict": "unsure",
+    "reason": "The page says only that Domeland is remote, with no approach time or route detail for this dome."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "nh_moby_grape_area",
+  "area_character": "crag",
+  "approach": "~15 min up talus from the Franconia Notch parking lot",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nh_moby_grape_area_dark_hallow",
+    "verdict": "trad",
+    "reason": "Routes on a valley-wall cliff beside the highway, a talus walk from the car, so a crag day however tall."
+   },
+   {
+    "id": "nh_moby_grape_area_right_side_of_the_moby_buttress",
+    "verdict": "trad",
+    "reason": "Routes on a valley-wall cliff beside the highway, a talus walk from the car, so a crag day however tall."
+   },
+   {
+    "id": "nh_moby_grape_area_tip_corner",
+    "verdict": "trad",
+    "reason": "Routes on a valley-wall cliff beside the highway, a talus walk from the car, so a crag day however tall."
+   },
+   {
+    "id": "nh_moby_grape_area_unblocked",
+    "verdict": "trad",
+    "reason": "Routes on a valley-wall cliff beside the highway, a talus walk from the car, so a crag day however tall."
+   },
+   {
+    "id": "nh_moby_grape_area_vertigo",
+    "verdict": "trad",
+    "reason": "Routes on a valley-wall cliff beside the highway, a talus walk from the car, so a crag day however tall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107340355/moby-grape-area"
+  ]
+ }
+]
