@@ -1,0 +1,73 @@
+{
+  "nl_winterhouse_wall": {
+    "_expect": {
+      "name": "Winterhouse Wall",
+      "region": "Newfoundland and Labrador"
+    },
+    "blurb": "Winterhouse Wall is a crag near Woody Point. It has five roped routes graded from 5.6 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201179745/winterhouse-wall",
+        "https://www.mountainproject.com/area/117777056/tablelands"
+      ]
+    }
+  },
+  "nl_the_crabhouse": {
+    "_expect": {
+      "name": "The Crabhouse",
+      "region": "Newfoundland and Labrador"
+    },
+    "blurb": "The Crabhouse is a bouldering spot near Flatrock. It has five problems graded from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108096002/the-crabhouse",
+        "https://www.mountainproject.com/area/107469993/flatrock"
+      ]
+    }
+  },
+  "nl_the_moonscape": {
+    "_expect": {
+      "name": "The Moonscape",
+      "region": "Newfoundland and Labrador"
+    },
+    "blurb": "The Moonscape is a south-facing granite bouldering spot near Wareham. It has five problems graded from V2 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109056674/the-moonscape",
+        "https://www.mountainproject.com/area/109055228/fair-island"
+      ]
+    }
+  },
+  "nl_the_dories": {
+    "_expect": {
+      "name": "The Dories",
+      "region": "Newfoundland and Labrador"
+    },
+    "blurb": "The Dories is a bouldering spot near Wareham. It has five problems graded from V0 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110214043/the-dories",
+        "https://www.mountainproject.com/area/109055228/fair-island"
+      ]
+    }
+  },
+  "nl_seals_cove": {
+    "_expect": {
+      "name": "Seals Cove",
+      "region": "Newfoundland and Labrador"
+    },
+    "blurb": "Seals Cove is a crag near Pouch Cove. It has five roped routes graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203826566/seals-cove",
+        "https://www.mountainproject.com/area/117016847/pouch-cove"
+      ]
+    }
+  },
+  "_skipped": {
+    "nl_waterfall_wall": "under DFO (The Skerries): federal facility with a card-access gate; access unclear",
+    "nl_the_beach": "under DFO (The Skerries): federal facility with a card-access gate; access unclear",
+    "nl_dominion_pier": "named for a pier; may be ice on an artificial structure"
+  },
+  "_conflicts": {}
+}

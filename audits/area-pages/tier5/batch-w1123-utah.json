@@ -1,0 +1,36 @@
+{
+ "ut_golden_eagle": {
+  "_expect": {
+   "name": "Golden Eagle",
+   "region": "Utah"
+  },
+  "blurb": "Golden Eagle is a sandstone bouldering spot near Eagle Mountain. It has six problems graded from V1 to V2.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201332243/golden-eagle",
+    "https://www.mountainproject.com/route/202777564/golden-eagle-slab"
+   ]
+  }
+ },
+ "ut_sunset_cliffs": {
+  "_expect": {
+   "name": "Sunset Cliffs",
+   "region": "Utah"
+  },
+  "blurb": "Sunset Cliffs is a south-facing limestone crag near Springville. It has six roped routes graded from 5.11 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123774851/sunset-cliffs",
+    "https://www.mountainproject.com/area/107119580/sunset-cliffs"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_zippy_zebra_wall": "mixes aid with free routes; parent is a national park",
+  "ut_daisy_boulder": "place unsure: no incorporated town within 20 km of input coordinates; single-boulder page",
+  "ut_upper_sector": "stub page (description only points to the parent page); five listed routes vs six",
+  "ut_golden_egg_the": "page access issue: bouldering may be construed as trespassing; also only two problems listed",
+  "ut_west_bell_tower": "private property access issue at canyon entrance; page lists four routes with aid vs six",
+  "ut_subdivided_boulders": "boulders inside a residential subdivision (private/HOA land)"
+ }
+}

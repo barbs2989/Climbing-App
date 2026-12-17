@@ -1,0 +1,21 @@
+{
+ "ut_jug_haul_wall": {
+  "_expect": {"name": "Jug Haul Wall", "region": "Utah"},
+  "blurb": "Jug Haul Wall is a crag near Holladay. It has five roped routes graded from 5.8 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111966520/jug-haul-wall",
+    "https://www.mountainproject.com/area/105889773/millcreek-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_gauntlet_cave": "own page carries the Gate Buttress / LDS Church lease box",
+  "ut_eddie_s_high_somewhere": "page says its map location is a best guess; Uinta crag, no town within 20 km; place unsure",
+  "ut_giles_townsite_boulders": "list includes a 'V-easy' placeholder entry; count and range would rest on it",
+  "ut_hole_the": "page says Box Canyon is privately owned (private land)",
+  "ut_ibextopia": "remote West Desert crag, no incorporated town within 20 km; place unsure",
+  "ut_king_of_pain": "page carries a raptor closure box and the nearest town (Monticello) is over 30 km away; page count is six vs five stored; place unsure",
+  "ut_logan_crag": "nearest incorporated town (Santa Clara) is about 22 km from the coordinates; place unsure"
+ }
+}

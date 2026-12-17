@@ -1,0 +1,37 @@
+{
+ "wa_dental_dome": {
+  "_expect": {
+   "name": "Dental Dome",
+   "region": "Washington"
+  },
+  "blurb": "Dental Dome is a crag near Leavenworth. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108430716/dental-dome",
+    "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+   ]
+  }
+ },
+ "wa_log_jam": {
+  "_expect": {
+   "name": "Log Jam",
+   "region": "Washington"
+  },
+  "blurb": "Log Jam is a crag near Leavenworth. It has five roped routes graded from 5.9 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117335617/log-jam",
+    "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_bully_boulders": "Riverside State Park land (page: state park Discover Pass, Fisk Day Use) - skip by place",
+  "wa_point_the": "Larrabee State Park - skip by place",
+  "wa_gray_wall_the": "Larrabee State Park - skip by place",
+  "wa_dog_dome": "page says map location is our best guess",
+  "wa_hook": "Exit 38 / Neverland, Olallie State Park - skip by place; page lists 4 routes vs 5",
+  "wa_south_wall_2": "page says map location is best guess; page lists 3 routes vs stored 5"
+ },
+ "_conflicts": {}
+}

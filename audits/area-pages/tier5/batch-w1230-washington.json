@@ -1,0 +1,49 @@
+{
+ "wa_warm_up_roses_boulder": {
+  "_expect": {
+   "name": "Warm-up/Roses boulder",
+   "region": "Washington"
+  },
+  "blurb": "Warm-up/Roses boulder is a bouldering spot near Leavenworth. It has eight problems graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118731391/warm-uproses-boulder",
+    "https://www.mountainproject.com/area/108376786/the-labyrinth"
+   ]
+  }
+ },
+ "wa_wise_up_wall": {
+  "_expect": {
+   "name": "Wise Up Wall",
+   "region": "Washington"
+  },
+  "blurb": "Wise Up Wall is a crag near Hamilton. It has eight roped routes graded from 5.8 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108211610/wise-up-wall",
+    "https://www.mountainproject.com/area/108211470/coal-mt-crag"
+   ]
+  }
+ },
+ "wa_monster_wall": {
+  "_expect": {
+   "name": "Monster Wall",
+   "region": "Washington"
+  },
+  "blurb": "Monster Wall is a granite crag near Electric City. It has seven roped routes graded from 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126385663/monster-wall",
+    "https://www.mountainproject.com/area/126385649/osborn-bay-electric-city"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_western_outliers": "page list includes open project entries (Iron Lip Low [Project], Steep North Face [Project]) so count and grade range rest on placeholders",
+  "wa_xibalba": "place unsure: nearest incorporated town (North Bend) is over 20 km from the coordinates; 2-hour hike boulder zone",
+  "wa_3_second_lobe": "mixed list: stored grades include class 2-3 terrain and the page mentions a fourth-class walk-off, with roped routes",
+  "wa_3_snake_wall": "parent Ozone page carries 'Access Issue: Extremely Sensitive Access'; also Columbia Gorge crag on Highway 14",
+  "wa_9_east_end_formation": "page carries an Access Issue box about Highway 14 parking (towing, could get crag shut down) and parent Ozone area is extremely sensitive access; also toprope/trad mix"
+ },
+ "_conflicts": {}
+}

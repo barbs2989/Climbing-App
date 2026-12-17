@@ -1,0 +1,107 @@
+{
+ "mo_the_lounge": {
+  "_expect": {
+   "name": "The Lounge",
+   "region": "Missouri"
+  },
+  "blurb": "The Lounge is a granite climbing spot in Condor Valley, on the river-right side of the Silver Mines area in Missouri's St. Francois Mountains. It is mostly boulder problems, graded from V0 to V6, with a couple of roped routes between 5.8 and 5.11 as well.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200269210/the-lounge",
+    "https://www.mountainproject.com/area/200269230/condor-valley",
+    "https://www.mountainproject.com/area/111245427/west-side-river-right"
+   ]
+  }
+ },
+ "mo_quarter_dike": {
+  "_expect": {
+   "name": "Quarter Dike",
+   "region": "Missouri"
+  },
+  "blurb": "Quarter Dike is a granite boulder in the Silver Mines area of Missouri's St. Francois Mountains, on the river-left side. It has seven problems, running from VB up to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123571573/quarter-dike",
+    "https://www.mountainproject.com/area/111245339/east-side-river-left"
+   ]
+  }
+ },
+ "mo_schoolroom_the": {
+  "_expect": {
+   "name": "Schoolroom, The",
+   "region": "Missouri"
+  },
+  "blurb": "The Schoolroom is a boulder in the Swope Boulders area on the south side of Kansas City, Missouri. It has seven problems, from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105963110/the-schoolroom",
+    "https://www.mountainproject.com/area/105963053/swope-boulders"
+   ]
+  }
+ },
+ "mo_bane": {
+  "_expect": {
+   "name": "Bane",
+   "region": "Missouri"
+  },
+  "blurb": "Bane is a small pinnacle at Sage Mountain Recreation Area in eastern Missouri. It has seven roped routes, ranging from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123117053/bane",
+    "https://www.mountainproject.com/area/123056205/three-knights-wall",
+    "https://www.mountainproject.com/area/121568608/em-sage-mountain-recreation-area"
+   ]
+  }
+ },
+ "mo_cypher_area": {
+  "_expect": {
+   "name": "Cypher Area",
+   "region": "Missouri"
+  },
+  "blurb": "The Cypher Area is a limestone bouldering spot along the Cedar Creek trail in the Columbia area of Missouri. It has seven problems, from V3 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124177654/cypher-area",
+    "https://www.mountainproject.com/area/124177605/cedar-creek"
+   ]
+  }
+ },
+ "mo_ot_boulders": {
+  "_expect": {
+   "name": "OT Boulders",
+   "region": "Missouri"
+  },
+  "blurb": "OT Boulders is a group of boulders beside the Ozark Trail on the north side of the creek at Crane Lake in eastern Missouri. It has seven problems, from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202226002/ot-boulders",
+    "https://www.mountainproject.com/area/202232289/north-side-trail",
+    "https://www.mountainproject.com/area/202213443/em-crane-lake"
+   ]
+  }
+ },
+ "mo_sunny_day_boulders": {
+  "_expect": {
+   "name": "Sunny Day Boulders",
+   "region": "Missouri"
+  },
+  "blurb": "Sunny Day Boulders is a bouldering spot on the north side of the creek at Crane Lake in eastern Missouri. It has seven problems, from V0 to V2.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202260032/sunny-day-boulders",
+    "https://www.mountainproject.com/area/202232289/north-side-trail",
+    "https://www.mountainproject.com/area/202213443/em-crane-lake"
+   ]
+  }
+ },
+ "_skipped": {
+  "mo_cm_reform_rock": "Page carries a 'Limited access' Access Issue box, so access is unclear; only one page about the crag fetched"
+ },
+ "_conflicts": {
+  "mo_cm_reform_rock": "stored dolomite vs page says soft sandstone",
+  "mo_schoolroom_the": "stored sandstone; Swope pages say limestone; rock omitted",
+  "mo_bane": "stored dolomite; Sage page says sandstone; rock omitted",
+  "mo_ot_boulders": "stored rhyolite; Crane Lake page says rhyolite boulders but small-grained granite; rock omitted",
+  "mo_sunny_day_boulders": "same as OT Boulders; rock omitted"
+ }
+}

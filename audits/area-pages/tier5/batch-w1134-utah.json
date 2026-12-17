@@ -1,0 +1,48 @@
+{
+ "ut_nuns_the": {
+  "_expect": {
+   "name": "Nuns, The",
+   "region": "Utah"
+  },
+  "blurb": "The Nuns is a crag near Castle Valley. Its roped routes are graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105717128/the-nuns",
+    "https://www.mountainproject.com/area/105716784/castle-valley"
+   ]
+  }
+ },
+ "ut_huntington_canyon_ice": {
+  "_expect": {
+   "name": "Huntington Canyon Ice",
+   "region": "Utah"
+  },
+  "blurb": "Huntington Canyon Ice is a crag near Huntington. Its ice routes are graded from WI4 to WI5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106678151/huntington-canyon-ice",
+    "https://www.mountainproject.com/area/106678148/huntington-canyon"
+   ]
+  }
+ },
+ "ut_10_weeks_boulder": {
+  "_expect": {
+   "name": "10 Weeks Boulder",
+   "region": "Utah"
+  },
+  "blurb": "10 Weeks Boulder is a bouldering spot near Kanarraville. It has five problems graded from V2 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115387289/10-weeks-boulder",
+    "https://www.mountainproject.com/area/115387272/sarsen-blocks"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_portal_cave": "page list includes a V-easy placeholder entry",
+  "ut_clean_up_boulder": "parent page says part of the area is private land and the approach passes a barbed wire fence; access unclear",
+  "ut_moab_rim_trail_towers": "routes carry aid grades (A0-A3) mixed with free grades",
+  "ut_hueco_traverse_boulder_the": "page lists 3 vs 5 stored",
+  "ut_horse_creek": "page text says ~36 routes, list shows 5"
+ }
+}

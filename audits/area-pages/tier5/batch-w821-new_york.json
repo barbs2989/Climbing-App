@@ -1,0 +1,33 @@
+{
+ "ny_chapel_pond_slab": {
+  "_expect": {"name": "Chapel Pond Slab", "region": "New York"},
+  "blurb": "Chapel Pond Slab is a crag in Chapel Pond Pass, near Keene Valley. It has seven roped routes graded from 5.3 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105910387/chapel-pond-slab", "https://www.mountainproject.com/area/105912143/chapel-pond-pass"]}
+ },
+ "ny_sand_stadium": {
+  "_expect": {"name": "Sand Stadium", "region": "New York"},
+  "blurb": "Sand Stadium is a bouldering spot near Little Falls. It has seven problems graded from V3 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200734375/sand-stadium", "https://www.mountainproject.com/area/122575633/the-potholes"]}
+ },
+ "ny_never_boulder_aka_hueco_boulder": {
+  "_expect": {"name": "Never Boulder aka Hueco Boulder", "region": "New York"},
+  "blurb": "Never Boulder aka Hueco Boulder is a bouldering spot near Indian Lake. It has seven problems graded from V6 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124169067/never-boulder-aka-hueco-boulder", "https://www.mountainproject.com/area/122354139/snowy-mountain-bouldering"]}
+ },
+ "ny_southern_half": {
+  "_expect": {"name": "Southern Half", "region": "New York"},
+  "blurb": "Southern Half is a bouldering spot near Saranac Lake. It has seven problems graded from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200884109/southern-half", "https://www.mountainproject.com/area/200884078/the-hemlock-set"]}
+ },
+ "ny_leatherstocking_trail": {
+  "_expect": {"name": "Leatherstocking Trail", "region": "New York"},
+  "blurb": "Leatherstocking Trail is a bouldering spot near Mamaroneck. It has seven problems graded from V2 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121823123/leatherstocking-trail", "https://www.mountainproject.com/area/121820458/colonial-greenway"]}
+ },
+ "_skipped": {
+  "ny_right_end_2": "place unsure: pages name no town and the Deadwater coordinates have no plainly nearest town",
+  "ny_headwall": "under Poke-O-Moonshine, whose page carries a peregrine closure and landowner-tension access issue; input also mixes ice/mixed with roped",
+  "ny_negativity_boulder": "place unsure: pages name no town (state forest only) and the coordinates sit between Salamanca and Little Valley"
+ },
+ "_conflicts": {}
+}

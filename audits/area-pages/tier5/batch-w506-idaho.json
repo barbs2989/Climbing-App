@@ -1,0 +1,78 @@
+{
+  "id_owl_rock_west": {
+    "_expect": {
+      "name": "Owl Rock - West",
+      "region": "Idaho"
+    },
+    "blurb": "Owl Rock - West is the western face of Owl Rock in City of Rocks National Reserve, in southern Idaho, along the high stretch of the City of Rocks Road. It has seven routes, mostly trad with one sport line and one top-rope, running from 5.7 to 5.10. Lines are a mix of bolted, mixed and pure gear climbs on granite. Most routes have anchors.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107801103/owl-rock-west",
+        "https://www.mountainproject.com/area/105739783/owl-rock",
+        "https://rakkup.com/guidebook/city-of-rocks-climbing/owl-rock---west/s13668"
+      ]
+    }
+  },
+  "id_fire_road_rubble": {
+    "_expect": {
+      "name": "Fire Road Rubble",
+      "region": "Idaho"
+    },
+    "blurb": "Fire Road Rubble is a small bouldering spot on Tubbs Hill, the lakeside hill beside downtown Coeur d'Alene. The blocks sit just off the right edge of the fire road about a quarter mile along it, a short walk. There are seven problems, from V0 up to V4, most of them V0 to V2. Parking for Tubbs Hill is across from McEuen Park.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122802893/fire-road-rubble",
+        "https://mountainproject.com/area/120643768/tubbs-hill"
+      ]
+    }
+  },
+  "id_09_sea_of_joy": {
+    "_expect": {
+      "name": "Sea of Joy",
+      "region": "Idaho"
+    },
+    "blurb": "Sea of Joy is a sport crag in the Mortal Earth section of The Fins in central Idaho, at roughly 7,000 feet. There are seven routes, all 5.9 to 5.10, and nearly all have two pitches. The first pitches climb terraced limestone to reach longer upper faces, with steep faces of chert knobs. It is the second crag south of Stone Temple, and the base area is shared with Dark Side of the Moon.",
+    "approach": "Follow the main trail a couple hundred yards from the car, bear right at the fork, and head to the foot of Stone Temple. Then continue up and south along its base to a saddle with a flat area, which is the base for this crag.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113558203/sea-of-joy",
+        "https://www.mountainproject.com/area/113384606/mortal-earth"
+      ]
+    }
+  },
+  "id_01_rolling_stone": {
+    "_expect": {
+      "name": "Rolling Stone",
+      "region": "Idaho"
+    },
+    "blurb": "Rolling Stone is a limestone sport crag in the Mortal Earth section of The Fins in central Idaho, at about 6,750 feet. It has six routes, four of them 5.10, one 5.11 and one 5.12. A right-facing dihedral marks the right side of the wall and a flake and crack system runs up the middle. The rock is vertical to bulging. It lies directly beneath the Watch Tower and American Beauty as seen from the parking area, and it is the second crag on the loop after Gateway Rock.",
+    "approach": "A spur trail splits off the main trail just behind Gateway Rock; a few short switchbacks lead up to the base of the crag.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115405792/rolling-stone",
+        "https://www.mountainproject.com/area/113384606/mortal-earth"
+      ]
+    }
+  },
+  "id_baldly_mountain": {
+    "_expect": {
+      "name": "Baldly Mountain",
+      "region": "Idaho"
+    },
+    "blurb": "Baldly Mountain is a small sport crag in central Idaho above Ketchum, at about 6,400 feet on the Bald Mountain side. It has seven routes of varying length, from 5.10 through 5.13, with most between 5.10 and 5.11 and one at 5.13. Most routes finish at chains with lower-offs. It is reached from the Bald Mountain trail via an unmarked, rough climbers' path.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126128174/baldly-mountain",
+        "https://www.mountainproject.com/area/112960905/central-idaho"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_johnny_cash": "Parent is Castle Rocks (BLM-closed to climbing)",
+    "id_stormlight_archives": "No page found about this crag: Daveggio Knob's only fetched sub-area (2 Rocks) has no sibling by this name, and searches return only the novel series",
+    "id_upper_rabbit_creek_rock_north_sector": "No page exists for this name: parent Rabbit Creek Crags not found on Idaho/West Idaho page, and searches return only City of Rocks Rabbit Rock and unrelated creek pages"
+  },
+  "_conflicts": {
+    "id_baldly_mountain": "Stored rock is sandstone but https://www.mountainproject.com/area/126128174/baldly-mountain calls it limestone; rock left unchanged and unnamed in blurb"
+  }
+}

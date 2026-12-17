@@ -1,0 +1,88 @@
+{
+  "id_boulders_the": {
+    "_expect": {
+      "name": "The Boulders",
+      "region": "Idaho"
+    },
+    "blurb": "The Boulders is a bouldering section of Table Rock, the mesa that rises above Boise. It lies between the Table Boulder and the Fortress Boulder. There are eight problems, running from VB up to V4, with three of them at V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112086907/the-boulders",
+        "https://www.mountainproject.com/area/107207153/table-rock"
+      ]
+    }
+  },
+  "id_slabtastic_bdb_cluster": {
+    "_expect": {
+      "name": "Slabtastic (BDB cluster)",
+      "region": "Idaho"
+    },
+    "blurb": "Slabtastic is a boulder cluster in the lower Teton River canyon near the Teton Dam site in eastern Idaho, at roughly 5,080 feet. It is the biggest piece of rock west of the Big Dam Boulder. There are eight problems, mostly V2 to V4, plus a V1, a V5 and a V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106989753/slabtastic-bdb-cluster",
+        "https://www.mountainproject.com/area/106984074/teton-dam-lower-teton-river-canyon"
+      ]
+    }
+  },
+  "id_midwest_the": {
+    "_expect": {
+      "name": "Midwest, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Midwest is a small cliff in the Laclede area of North Idaho, part of the East Pull Out zone. It faces west. There are eight routes, five sport and three trad, spanning 5.5 through 5.13. Most sit between 5.8 and 5.11, with a chimney line at 5.5 and a single 5.13 sport route. The cliff is reached on foot from the pull-out, working up below and west of the Upper Main Wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113750894/the-midwest",
+        "https://www.mountainproject.com/area/classics/108610808/east-pull-out"
+      ]
+    }
+  },
+  "id_buzzard_perch": {
+    "_expect": {
+      "name": "Buzzard Perch",
+      "region": "Idaho"
+    },
+    "blurb": "Buzzard Perch is a crag in City of Rocks in southern Idaho, sitting east of Parking Lot Rock. It is divided into a High West and a Low West sector. There are eight routes, four sport and four trad. Five fall in the 5.11 to 5.12 range, with two at 5.7 and one at 5.5.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105739665/buzzard-perch?print=1",
+        "https://rakkup.com/guidebook/city-of-rocks-climbing/buzzard-perch/s17434"
+      ]
+    }
+  },
+  "id_01_the_snout": {
+    "_expect": {
+      "name": "The Snout",
+      "region": "Idaho"
+    },
+    "blurb": "The Snout is one of three crags in The Nose section of Teddy Bear Cove in eastern Idaho, alongside The Snort and The Snarl. It lies just north of the high point of the dune in the alcove and sits at about 4,330 feet. There are eight sport routes. Six are 5.10, one is 5.9 and one is 5.11-.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118277492/the-snout",
+        "https://www.mountainproject.com/area/118277489/the-nose"
+      ]
+    }
+  },
+  "id_east_face_chimney_rock": {
+    "_expect": {
+      "name": "East Face/Chimney Rock",
+      "region": "Idaho"
+    },
+    "blurb": "The East Face is the longest of the three faces of Chimney Rock, a freestanding tower in the Selkirk Crest of the North Idaho panhandle, at about 7,100 feet. The face looks east. There are eight trad routes, several of them multi-pitch, with four at 5.10, three at 5.11 and one at 5.13. The stone is cleanly fractured, with smooth parallel crack systems.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106112554/east-facechimney-rock",
+        "https://www.mountainproject.com/area/106112539/chimney-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_the_beacon_east": "No fetched page about The Beacon East; several searches and the City of Rocks / Castle Rocks area pages showed no Beacon area, so no two pages found",
+    "id_summer_wall": "page carries Massacre Rocks BLM closure notice (says state-land crags open) - recheck"
+  },
+  "_conflicts": {
+    "id_boulders_the": "Stored rock is basalt, but the Table Rock parent page (https://www.mountainproject.com/area/107207153/table-rock) calls it a sandstone mesa.",
+    "id_slabtastic_bdb_cluster": "Stored rock is rhyolite, but the Teton Dam page (https://www.mountainproject.com/area/106984074/teton-dam-lower-teton-river-canyon) says the rock is mostly welded tuff."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "il_n_star_wars_boulder": {
+    "_expect": {
+      "name": "Star Wars Boulder",
+      "region": "Illinois"
+    },
+    "blurb": "Star Wars Boulder is a small sandstone boulder in the Holy Boulders of southern Illinois, on Shawnee National Forest land. It has seven problems: three at V0, three at V1 and one at V2. The rock is slabby, with horizontal seams that serve as holds. The boulder lies uphill from the Bio-Terrorism Boulder, close to a large undercut roof. It makes up sector Q of the Holy Boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113743045/star-wars-boulder",
+        "https://www.mountainproject.com/area/108116766/the-holy-boulders"
+      ]
+    }
+  },
+  "il_l_mollusk_boulder": {
+    "_expect": {
+      "name": "Mollusk Boulder",
+      "region": "Illinois"
+    },
+    "blurb": "Mollusk Boulder is the first boulder you come to on entering the Holy Boulders in southern Illinois, about a mile on foot from where you park. It is sandstone, and its right side carries a slopey scoop. There are seven problems here, ranging from V0 up to a single V7, with two each at V1, V2 and V3. It forms sector O of the Holy Boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108312132/mollusk-boulder",
+        "https://www.mountainproject.com/area/108116766/the-holy-boulders"
+      ]
+    }
+  },
+  "il_j_boy_scout_cove": {
+    "_expect": {
+      "name": "Boy Scout Cove",
+      "region": "Illinois"
+    },
+    "blurb": "Boy Scout Cove is a short cove at Pere Marquette State Park near Grafton, Illinois, just left of the Meadow Slab. It has seven routes: five sport climbs and two trad lines, with grades from 5.2 to 5.7. From the main trail uphill, continue straight at the crossroads and the cove is the first wall you reach.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112440470/boy-scout-cove",
+        "https://www.mountainproject.com/area/112240918/pere-marquette-state-park"
+      ]
+    }
+  },
+  "_skipped": {
+    "il_railroad_boulder_2": "own page and Alto Pass pages carry an Access Issue notice: bouldering is on private property",
+    "il_valhalla_left_east": "Fountain Bluff Land & Water Reserve is mostly private; skipped per instruction",
+    "il_g_the_offwidths": "Fountain Bluff Land & Water Reserve is mostly private; skipped per instruction",
+    "il_maze_the": "Dixon Springs SP: climbing reportedly not allowed (same as uss_enterprise w527)",
+    "il_l_dihedrals_area": "Mississippi Palisades: climbing reportedly only in designated zones; Dihedrals not among them"
+  },
+  "_conflicts": {
+    "il_j_boy_scout_cove": "stored rock dolomite vs parent page https://www.mountainproject.com/area/112240918/pere-marquette-state-park saying limestone"
+  }
+}

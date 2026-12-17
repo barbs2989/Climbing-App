@@ -1,0 +1,32 @@
+{
+ "il_d_community_effort_wall": {
+  "_expect": {"name": "Community Effort Wall", "region": "Illinois"},
+  "blurb": "Community Effort Wall is a short wall in Pere Marquette State Park, near Grafton and about an hour from St. Louis. It sits between Hornbein's Wall and Ryan's Balcony, and a thin finger crack splits its middle. There are five routes: four bolted sport lines and one trad line. The sport routes run from 5.6 and 5.9 up to two at 5.12a, and the trad route is 5.11. The wall sits at roughly 627 feet of elevation.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112494774/community-effort-wall", "https://www.mountainproject.com/area/112240918/pere-marquette-state-park"]}
+ },
+ "il_e_ryan_s_balcony": {
+  "_expect": {"name": "Ryan's Balcony", "region": "Illinois"},
+  "blurb": "Ryan's Balcony is a wall in Pere Marquette State Park, Illinois, just beyond Hornbein's Wall. Its start is marked by a sharp arete with a large tree at the base. Most of its five routes are short. Four are bolted sport lines, running from 5.10a up to 5.11c, and one is a 5.9 trad crack. The wall is at about 620 feet of elevation.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112257214/ryans-balcony", "https://www.mountainproject.com/area/112240918/pere-marquette-state-park"]}
+ },
+ "il_dugout_the": {
+  "_expect": {"name": "Dugout, The", "region": "Illinois"},
+  "blurb": "The Dugout is a small cliff line in Cove Hollow, south of Carbondale in southern Illinois. Reaching it means following the trail past the main amphitheater, crossing the creek and turning left along the cliff. A big roof caps the climbs, so some routes stay dry in light rain, though the rock tends to be sandy. It has five routes: four sport lines from 5.9 to 5.12 and one 5.10 trad crack.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107286281/the-dugout", "https://mountainproject.com/area/107286103/cove-hollow"]}
+ },
+ "il_d_sloper_slab": {
+  "_expect": {"name": "Sloper Slab", "region": "Illinois"},
+  "blurb": "Sloper Slab is a short bouldering wall in Giant City State Park, in southern Illinois, just past Devils Standtable and before the Gill Wall. The cliff flares out at the base into one large sloper, and each of its five problems works through a bulge. Problems are V3 and V4, and the sandstone lines are bolted, many with a high first bolt.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116147076/sloper-slab", "https://www.mountainproject.com/area/114152883/park-bouldering"]}
+ },
+ "_skipped": {
+  "il_h_indian_head": "Own page is a stub (description and directions blank); only routes and photos",
+  "il_canyon_creek_falls_walls": "Buildering (Chicago Buildering parent)",
+  "il_c_picnic_boulders": "Only one page about it found; parent pages (Other Shawnee Bouldering) do not mention it",
+  "il_dutchman_ridge": "No climbing page found for Dutchman Ridge or Dutchman Lake in several searches"
+ },
+ "_conflicts": {
+  "il_d_community_effort_wall": "Stored rock dolomite; park page https://www.mountainproject.com/area/112240918/pere-marquette-state-park says limestone",
+  "il_e_ryan_s_balcony": "Stored rock dolomite; park page https://www.mountainproject.com/area/112240918/pere-marquette-state-park says limestone"
+}
+}

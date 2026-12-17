@@ -1,0 +1,21 @@
+{
+ "nc_greenway_block": {
+  "_expect": {"name": "Greenway Block", "region": "North Carolina"},
+  "blurb": "Greenway Block is a bouldering spot near Boone. It has six problems graded from V2 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116957711/greenway-block", "https://www.mountainproject.com/area/116957697/boone-greenway-trail-boulders"]}
+ },
+ "nc_ramp_area_the": {
+  "_expect": {"name": "Ramp (Area), The", "region": "North Carolina"},
+  "blurb": "The Ramp is a bouldering spot near Brevard. It has six problems graded from V3 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113848099/the-ramp-area", "https://www.mountainproject.com/area/108274845/northside-boulders"]}
+ },
+ "_skipped": {
+  "nc_jolly_green_giant_pinnacle": "page says the map location is a best guess",
+  "nc_tsunami_boulder": "inside Hanging Rock State Park (Moore's Wall); climbers register",
+  "nc_rock_bottom": "under Crowders Mountain (state park, registration)",
+  "nc_the_lion_s_den": "under Hanging Rock / Cook's Wall",
+  "nc_domino_boulder": "on private college land (Lees-McRae); access depends on the college",
+  "nc_table_saw_boulder": "on private college land (Lees-McRae); access depends on the college"
+ },
+ "_conflicts": {}
+}

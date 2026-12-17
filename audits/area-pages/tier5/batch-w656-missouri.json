@@ -1,0 +1,102 @@
+{
+  "mo_ian_s_rocks": {
+    "_expect": {
+      "name": "Ian's Rocks",
+      "region": "Missouri"
+    },
+    "blurb": "Ian's Rocks is a granite bouldering spot in the Silver Mines area of eastern Missouri's St. Francois Mountains. There are six problems, ranging from V2 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200260230/ians-rocks",
+        "https://www.mountainproject.com/area/200259531/summit-camp-trail-valley"
+      ]
+    }
+  },
+  "mo_the_footing": {
+    "_expect": {
+      "name": "The Footing",
+      "region": "Missouri"
+    },
+    "blurb": "The Footing is a granite bouldering spot in the Silver Mines area of eastern Missouri's St. Francois Mountains. There are six problems, ranging from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200400790/the-footing",
+        "https://www.mountainproject.com/area/111245339/east-side-river-left"
+      ]
+    }
+  },
+  "mo_song_bird_roof": {
+    "_expect": {
+      "name": "Song Bird Roof",
+      "region": "Missouri"
+    },
+    "blurb": "Song Bird Roof is a bouldering spot in St. Francois State Park in eastern Missouri, off the west loop of the Mooner's Hollow trail. It has six problems, ranging from V1 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116565976/song-bird-roof",
+        "https://www.mountainproject.com/area/116560309/mooners-hollow-west-loop-trail"
+      ]
+    }
+  },
+  "mo_school_of_rock_boulders": {
+    "_expect": {
+      "name": "School of Rock boulders",
+      "region": "Missouri"
+    },
+    "blurb": "The School of Rock is a bouldering spot in St. Francois State Park in eastern Missouri. There are six problems, ranging from VB to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117323389/school-of-rock-boulders",
+        "https://www.mountainproject.com/area/125015706/east-bluff-bouldering"
+      ]
+    }
+  },
+  "mo_the_main_attraction": {
+    "_expect": {
+      "name": "The Main Attraction",
+      "region": "Missouri"
+    },
+    "blurb": "The Main Attraction is a bouldering spot in Busiek State Forest, south of Springfield in southwest Missouri. There are six problems, ranging from V4 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202119382/the-main-attraction",
+        "https://www.mountainproject.com/area/202118980/sw-busiek-state-forrest"
+      ]
+    }
+  },
+  "mo_wudchuk_boulders": {
+    "_expect": {
+      "name": "Wudchuk Boulders",
+      "region": "Missouri"
+    },
+    "blurb": "Wudchuk Boulders is a group of limestone boulders in Swope Park in Kansas City, Missouri. There are six problems, ranging from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107829008/wudchuk-boulders",
+        "https://www.mountainproject.com/area/112205804/swope-park-bouldering"
+      ]
+    }
+  },
+  "mo_crane_s_nest": {
+    "_expect": {
+      "name": "Crane's Nest",
+      "region": "Missouri"
+    },
+    "blurb": "Crane's Nest is a bouldering spot at Crane Lake in eastern Missouri, at the south-side entrance beside the dam. There are six problems, ranging from VB to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202229367/cranes-nest",
+        "https://www.mountainproject.com/area/202232191/south-side-trail"
+      ]
+    }
+  },
+  "_skipped": {
+    "mo_05_watchmen_s_cliff": "No Mountain Project or other page found for it after navigating the state tree and two searches."
+  },
+  "_conflicts": {
+    "mo_song_bird_roof": "stored rock dolomite; park pages say limestone (https://www.mountainproject.com/area/112155099)",
+    "mo_school_of_rock_boulders": "stored rock dolomite; park page says limestone (https://www.mountainproject.com/area/112155099)",
+    "mo_the_main_attraction": "stored dolomite; page says limestone (https://www.mountainproject.com/area/202119382)",
+    "mo_crane_s_nest": "stored dolomite; Crane Lake page says rhyolite/granite (https://www.mountainproject.com/area/202213443)"
+  }
+}

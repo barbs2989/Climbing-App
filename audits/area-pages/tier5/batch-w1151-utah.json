@@ -1,0 +1,36 @@
+{
+ "ut_downtown": {
+  "_expect": {
+   "name": "Downtown",
+   "region": "Utah"
+  },
+  "blurb": "Downtown is a bouldering spot near Brian Head. It has five problems graded from V3 to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115178301/downtown",
+    "https://www.mountainproject.com/area/115178247/springfield"
+   ]
+  }
+ },
+ "ut_couch_the": {
+  "_expect": {
+   "name": "Couch, The",
+   "region": "Utah"
+  },
+  "blurb": "The Couch is a bouldering spot near Brian Head. It has five problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115178297/the-couch",
+    "https://www.mountainproject.com/area/115178247/springfield"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_rolling_stones": "page access box: area is on private property, not fully developed",
+  "ut_fist_fight": "parent Indian Creek carries raptor closure access box",
+  "ut_north_wash": "own page access box about aerie/peregrine regulations, no established access, catch-all pocket; no incorporated town near (Hite)",
+  "ut_circus_wall_2": "own page access box: Raptor Closures; Indian Creek parent too",
+  "ut_elk_meadows_wall": "page list includes an 'unknown' placeholder entry under the 5 routes (grade range rests on it)",
+  "ut_reds_canyon": "remote San Rafael Swell, no incorporated town within 20 km: place unsure; page says soft rock/undeveloped"
+ }
+}
