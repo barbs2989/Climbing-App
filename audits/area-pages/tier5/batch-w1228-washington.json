@@ -1,0 +1,61 @@
+{
+ "wa_off_duty_area": {
+  "_expect": {
+   "name": "Off Duty Area",
+   "region": "Washington"
+  },
+  "blurb": "Off Duty Area is a crag near Leavenworth. It has eight roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106007949/off-duty-area",
+    "https://www.mountainproject.com/area/105825918/duty-dome-warrior-wall-peek-a-boo-area"
+   ]
+  }
+ },
+ "wa_peewee_s_playground": {
+  "_expect": {
+   "name": "PeeWee's Playground",
+   "region": "Washington"
+  },
+  "blurb": "PeeWee's Playground is a crag near Electric City. It has eight ice routes graded from WI3 to WI5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121856156/peewees-playground",
+    "https://www.mountainproject.com/area/106269053/banks-lake"
+   ]
+  }
+ },
+ "wa_rail_boulder": {
+  "_expect": {
+   "name": "Rail Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Rail Boulder is a bouldering spot near Leavenworth. Its problems are graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119101986/rail-boulder",
+    "https://www.mountainproject.com/area/106577303/mad-meadows"
+   ]
+  }
+ },
+ "wa_sanctuary_boulders": {
+  "_expect": {
+   "name": "Sanctuary Boulders",
+   "region": "Washington"
+  },
+  "blurb": "Sanctuary Boulders is a bouldering spot near Index. It has eight problems graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118246331/sanctuary-boulders",
+    "https://www.mountainproject.com/area/118251721/east-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_pictograph_rock": "page lists 6 climbs vs stored 8 (two below); stored grade range not matched",
+  "wa_pocket_boulder": "page lists 4 problems vs stored 8; list far below stored count",
+  "wa_rap_wall": "place unsure: nearest incorporated town (North Bend) is about 25 km away, over the 20 km limit",
+  "wa_south_face_the": "page text says 3 problems but lists 8; page disagrees with itself; river-paddle approach"
+ },
+ "_conflicts": {}
+}

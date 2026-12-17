@@ -1,0 +1,49 @@
+{
+ "tn_lilly_pad_boulder_the": {
+  "_expect": {
+   "name": "Lilly Pad Boulder, The",
+   "region": "Tennessee"
+  },
+  "blurb": "The Lilly Pad Boulder is a sandstone bouldering spot near Wartburg. It has seven problems graded from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116569929/the-lilly-pad-boulder",
+    "https://www.mountainproject.com/area/108541475/lilly-boulders"
+   ]
+  }
+ },
+ "tn_starship_shelf_awareness_boulder": {
+  "_expect": {
+   "name": "Starship/ Shelf Awareness Boulder",
+   "region": "Tennessee"
+  },
+  "blurb": "Starship/ Shelf Awareness Boulder is a bouldering spot near Signal Mountain. Its problems are graded from V2 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121890498/starship-shelf-awareness-boulder",
+    "https://www.mountainproject.com/area/121800803/upper-middle-creek"
+   ]
+  }
+ },
+ "tn_eden_bloc": {
+  "_expect": {
+   "name": "Eden Bloc",
+   "region": "Tennessee"
+  },
+  "blurb": "Eden Bloc is a bouldering spot near Signal Mountain. It has seven problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122050028/eden-bloc",
+    "https://www.mountainproject.com/area/121800803/upper-middle-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "tn_spyro_gyro_wall": "Stone Fort (private, sign-in and fee)",
+  "tn_hueco_roof": "Cumberland Boulders (Cumberland Trail state park, daily climbing registration)",
+  "tn_good_samaritan_buttress": "Big Soddy Gorge (Cumberland Trail state park, daily climbing registration)",
+  "tn_fortress": "Parent Prentice Cooper page: closed during managed hunts spring and fall (state forest land)",
+  "tn_waymaker_wall": "inside a Tennessee state park (North Chick Gorge, Cumberland Trail); state-park climbing registration rule"
+ },
+ "_conflicts": {}
+}

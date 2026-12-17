@@ -1,0 +1,20 @@
+{
+ "tx_cheap_beer_wall": {
+  "_expect": {"name": "Cheap Beer Wall", "region": "Texas"},
+  "blurb": "Cheap Beer Wall is a crag near Briarcliff. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108764487/cheap-beer-wall", "https://www.mountainproject.com/area/107788017/reimers-ranch-north-shore"]}
+ },
+ "tx_back_wall": {
+  "_expect": {"name": "Back Wall", "region": "Texas"},
+  "blurb": "Back Wall is a bouldering spot near Austin. It has six problems graded from V2 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118698064/back-wall", "https://www.mountainproject.com/area/105996065/parking-lot-boulders"]}
+ },
+ "_skipped": {
+  "tx_frontside_boulders": "inside a state natural area (Enchanted Rock, Main Dome South)",
+  "tx_north_taylor_campground_cliffs": "deep-water-solo area at a county park (Pace Bend, DWS)",
+  "tx_mothership_the": "inside a state park (Palo Duro Canyon, Back Country)",
+  "tx_limestone_loners_boulder": "lowest stored bucket 5.2 (class terrain)",
+  "tx_mirage_wall_area": "inside a state natural area (Enchanted Rock, Freshman Mountain)",
+  "tx_holladay_way_critter_land": "inside a state park (Lake Brownwood)"
+ }
+}

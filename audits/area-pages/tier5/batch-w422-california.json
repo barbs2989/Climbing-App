@@ -1,0 +1,101 @@
+{
+  "ca_lion_s_head": {
+    "_expect": {
+      "name": "Lion's Head",
+      "region": "California"
+    },
+    "blurb": "Lion's Head is a small bouldering section of Stoney Point, the old sandstone bouldering ground in the San Fernando Valley. It sits a little beyond Cap Rock along the trail, and the boulder takes its name from a shape that resembles a lion. There are five problems, running from V0 up to V5, with the middle of the range filled by V2 to V4 lines. Several of them are mantels, and the nostril and eye features give both standing starts and sit starts. The stone is fine-grained sandstone.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105873697/lions-head",
+        "https://www.mountainproject.com/area/105870979"
+      ]
+    }
+  },
+  "ca_ninkasi_boulder_the": {
+    "_expect": {
+      "name": "Ninkasi Boulder, The",
+      "region": "California"
+    },
+    "blurb": "The Ninkasi Boulder is one of the boulders of East Side Bouldering in Holcomb Valley, in the San Bernardino Mountains above Big Bear. It lies a short walk uphill from the Belly Up Boulder, with the rocks kept on your left. The rock faces west and carries five problems, from very easy up to V3, plus a traverse. It sits among other small boulders in the same cluster.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118049700/the-ninkasi-boulder",
+        "https://mountainproject.com/area/118041432/east-side-bouldering"
+      ]
+    }
+  },
+  "ca_golden_nugget": {
+    "_expect": {
+      "name": "Golden Nugget",
+      "region": "California"
+    },
+    "blurb": "Golden Nugget is a single boulder in the Three Pillars Area of Joshua Tree National Park, up in the Queen Mountain bouldering zone. It is the last named boulder passed before the Stone Garden Area. It has five problems, nearly all at the easiest end of the V scale, with one at V0. The stone is monzogranite. The walk in from the parking area is long, and the neighbouring Three Pillars boulders hold harder problems up to V5 and V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125952056/golden-nugget",
+        "https://www.mountainproject.com/area/107062370/three-pillars-area"
+      ]
+    }
+  },
+  "ca_mind_dart_rock": {
+    "_expect": {
+      "name": "Mind Dart Rock",
+      "region": "California"
+    },
+    "blurb": "Mind Dart Rock is a volcanic tower, the first cliff on the right as you enter Alpers Canyon in the Eastern Sierra north of Mammoth Lakes. A deep south-facing dihedral dominates the face. There are five routes: four sport and one trad, running from about 5.7 up to a 5.11 dihedral, with a pair at 5.10. The canyon cliffs mostly face south and get hot in summer sun. The base is reached by a short hike up pumice from a small pull-off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105913485/mind-dart-rock",
+        "https://www.mountainproject.com/area/105913482/alpers-canyon"
+      ]
+    }
+  },
+  "ca_deja_vu_pinnacle": {
+    "_expect": {
+      "name": "Deja Vu Pinnacle",
+      "region": "California"
+    },
+    "blurb": "Deja Vu Pinnacle is a semi-detached pinnacle on the Watergate Rock formation near the Comic Book Area in Joshua Tree National Park. Its summit stands free and can only be reached by climbing. Five trad routes run from 5.8 to 5.10, mostly slab and rib lines, and one is a slightly run-out slab up a narrow rib to the top. The walk from the car takes roughly 15 to 20 minutes.",
+    "approach": "Follow the walk toward the Comic Book formation, bear right onto the marked trail leading to Watergate Rock, then circle around to the west side.",
+    "approach_min": 20,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107961127/deja-vu-pinnacle",
+        "https://www.mountainproject.com/area/110454727/watergate-rock-area"
+      ]
+    }
+  },
+  "ca_owl_s_perch_area": {
+    "_expect": {
+      "name": "Owl's Perch Area",
+      "region": "California"
+    },
+    "blurb": "Owl's Perch is a detached spire on Bishop Peak, the volcanic plug above San Luis Obispo, standing above Cracked Wall. Five routes ascend it, three bolted and two trad, with grades from 5.7 to 5.10. Reaching the spire means leading one of the routes on the right side of Cracked Wall first, and poison oak grows on the way between them.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106400371/owls-perch-area",
+        "https://www.mountainproject.com/area/105737100/bishop-peak"
+      ]
+    }
+  },
+  "ca_lower_buttress_2": {
+    "_expect": {
+      "name": "Lower Buttress",
+      "region": "California"
+    },
+    "blurb": "Lower Buttress is the lowest of the three walls on Rubicon Dome, a large rock formation at the east end of Loon Lake off the Highway 50 corridor west of Lake Tahoe. The face stands directly above the Loon Lake Trail, and the base is gained by scrambling up a pile of rocks. There are five routes, mixing sport and trad leads, from 5.6 up to 5.10, with three of them trad and two bolted. Most also have a top-rope option.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119167494/lower-buttress",
+        "https://www.mountainproject.com/area/114429832/rubicon-dome"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_girlfriend_boulder": "Retried via parents: Donner/Truckee Bouldering and Truckee Boulder Area pages list no Girlfriend Boulder or sanitation-agency sub-area; the only Girlfriend Boulder page (108356346) is in Alaska's Fairangel Valley, a different location from the input coordinates"
+  },
+  "_conflicts": {
+    "ca_golden_nugget": "Own page lists 5 climbs with route-style grades (5.7, 5.9, V0) while stored stats say VB-V0 boulders https://www.mountainproject.com/area/125952056/golden-nugget"
+  }
+}

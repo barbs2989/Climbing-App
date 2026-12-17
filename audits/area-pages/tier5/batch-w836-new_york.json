@@ -1,0 +1,24 @@
+{
+ "ny_victor": {
+  "_expect": {"name": "Victor", "region": "New York"},
+  "blurb": "Victor is a bouldering spot near Keene Valley. It has five problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110509961/victor", "https://www.mountainproject.com/area/110508140/hilltop-drive"]}
+ },
+ "ny_meteor_boulder": {
+  "_expect": {"name": "Meteor Boulder", "region": "New York"},
+  "blurb": "Meteor Boulder is a bouldering spot near Plattsburgh. It has five problems graded from V0 to V1.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123456021/meteor-boulder", "https://www.mountainproject.com/area/120614984/point-au-roche"]}
+ },
+ "ny_gate_boulder": {
+  "_expect": {"name": "Gate Boulder", "region": "New York"},
+  "blurb": "Gate Boulder is a bouldering spot near Caroga Lake. Its problems are graded from V0 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117002453/gate-boulder", "https://www.mountainproject.com/area/106402190/middle-earth"]}
+ },
+ "_skipped": {
+  "ny_pyramid_boulder": "page mixes an ungraded Easy 5th line with boulder problems",
+  "ny_butter_boulders": "parent Redwood Hill (Butter Cliff) page says NO TRESPASSING on private property",
+  "ny_lookout_the": "parent Redwood Hill (Butter Cliff) page says NO TRESPASSING on private property",
+  "ny_residue_boulder": "no Mountain Project page found; not listed under Middle Earth",
+  "ny_boehme_legacy_forest": "private land, waiver required"
+ }
+}

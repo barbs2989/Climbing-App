@@ -1,0 +1,110 @@
+{
+  "mt_buddha_buttress": {
+    "_expect": {
+      "name": "Buddha Buttress",
+      "region": "Montana"
+    },
+    "blurb": "Buddha Buttress is a crag at Point of Rocks in northwest Montana, between Whitefish and Eureka. It has nine roped routes, graded from 5.10 to 5.12. The walk in from the trailhead takes about 20 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126417712/buddha-buttress",
+        "https://www.mountainproject.com/area/118838463/point-of-rocks"
+      ]
+    }
+  },
+  "mt_geezer": {
+    "_expect": {
+      "name": "Geezer",
+      "region": "Montana"
+    },
+    "blurb": "Geezer is a crag at Point of Rocks in northwest Montana. It has eight routes, graded from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202973405/geezer",
+        "https://www.mountainproject.com/area/118838463/point-of-rocks"
+      ]
+    }
+  },
+  "mt_left_rock": {
+    "_expect": {
+      "name": "Left Rock",
+      "region": "Montana"
+    },
+    "blurb": "Left Rock is a crag at Sheep Mountain, near Clancy south of Helena. It has nine roped routes, graded from 5.7 to 5.10, facing south. The approach is an uphill walk of about 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122769958/left-rock",
+        "https://www.mountainproject.com/area/111589639/sheep-mountain"
+      ]
+    }
+  },
+  "mt_right_rock": {
+    "_expect": {
+      "name": "Right Rock",
+      "region": "Montana"
+    },
+    "blurb": "Right Rock is a crag at Sheep Mountain, near Clancy south of Helena. It has eight routes, graded from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112048377/right-rock",
+        "https://www.mountainproject.com/area/111589639/sheep-mountain"
+      ]
+    }
+  },
+  "mt_fish_face": {
+    "_expect": {
+      "name": "Fish Face",
+      "region": "Montana"
+    },
+    "blurb": "Fish Face is a west-facing crag of gneiss in Gallatin Canyon, south of Bozeman. It has eight routes, graded from 5.6 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107179743/fish-face",
+        "https://www.mountainproject.com/area/114100785/east-side"
+      ]
+    }
+  },
+  "mt_tango_tower": {
+    "_expect": {
+      "name": "Tango Tower",
+      "region": "Montana"
+    },
+    "blurb": "Tango Tower is a north-facing crag of gneiss in Gallatin Canyon, south of Bozeman. It has eight routes, graded from 5.10 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106042916/tango-tower",
+        "https://www.mountainproject.com/area/114100785/east-side"
+      ]
+    }
+  },
+  "mt_bass_creek": {
+    "_expect": {
+      "name": "Bass Creek",
+      "region": "Montana"
+    },
+    "blurb": "Bass Creek is a crag in the Bass Creek drainage of the Bitterroot Valley, about 30 miles south of Missoula. It has eight routes, graded from 5.7 to 5.10. The walk from the trailhead takes around five minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107219826/bass-creek",
+        "https://www.mountainproject.com/area/202073086/missoula-area"
+      ]
+    }
+  },
+  "mt_bikini_area": {
+    "_expect": {
+      "name": "Bikini Area",
+      "region": "Montana"
+    },
+    "blurb": "Bikini Area is a southwest-facing crag at Stone Hill, near Lake Koocanusa, southwest of Eureka. It has eight roped routes, graded from 5.7 to 5.12. The walk in takes 10 to 15 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117826059/bikini-area",
+        "https://www.mountainproject.com/area/123264013/5-south-stone-area"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "mt_geezer": "stored aspect W vs page says south/southwest; aspect not used"
+  }
+}

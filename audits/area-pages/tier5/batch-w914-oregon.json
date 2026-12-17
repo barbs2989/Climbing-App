@@ -1,0 +1,13 @@
+{
+ "or_j_old_growth_wall": {"_expect": {"name": "Old Growth Wall", "region": "Oregon"}, "blurb": "Old Growth Wall is a crag near Lowell. It has nine roped routes graded from 5.6 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/120664364/old-growth-wall", "https://www.mountainproject.com/area/119993066/eagles-rest"]}},
+ "or_left_wall": {"_expect": {"name": "Left Wall", "region": "Oregon"}, "blurb": "Left Wall is a bouldering spot near Bend. It has nine problems graded from V0 to V7.", "review": {"sources": ["https://www.mountainproject.com/area/122466860/left-wall", "https://www.mountainproject.com/area/114529132/mile-marker-5"]}},
+ "or_sappy_boulder": {"_expect": {"name": "Sappy Boulder", "region": "Oregon"}, "blurb": "Sappy Boulder is a bouldering spot near Terrebonne. It has nine problems graded from V2 to V11.", "review": {"sources": ["https://www.mountainproject.com/area/123415922/sappy-boulder", "https://www.mountainproject.com/area/123415909/sappy-boulders"]}},
+ "or_main_cliff": {"_expect": {"name": "Main Cliff", "region": "Oregon"}, "blurb": "Main Cliff is a bouldering spot near Coos Bay. It has eight problems graded from V0 to V3.", "review": {"sources": ["https://www.mountainproject.com/area/119531508/main-cliff", "https://www.mountainproject.com/area/119531498/shore-acres-state-park"]}},
+ "_skipped": {
+  "or_turtle_boulder_the": "page marks Private Logging Land: CLOSED (parent Lookout Point / Clear Cut Boulders)",
+  "or_east_ridge": "Scorpion Buttress / Callahans parent requires a paid walk-in permit on private timberland",
+  "or_land_of_oz": "Callahans parent requires a paid walk-in permit on private timberland",
+  "or_rift_right_kid_a_wall": "place unsure: no supported nearby incorporated town (Blue River is unincorporated; page directions start an hour from Springfield)"
+ },
+ "_conflicts": {}
+}

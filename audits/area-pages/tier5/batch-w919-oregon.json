@@ -1,0 +1,61 @@
+{
+ "or_microcosm": {
+  "_expect": {
+   "name": "Microcosm",
+   "region": "Oregon"
+  },
+  "blurb": "Microcosm is a bouldering spot near Redmond. It has eight problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122885700/microcosm",
+    "https://www.mountainproject.com/area/121655652/upstream-boulders"
+   ]
+  }
+ },
+ "or_right_wall": {
+  "_expect": {
+   "name": "Right Wall",
+   "region": "Oregon"
+  },
+  "blurb": "Right Wall is a bouldering spot near Bend. Its problems are graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122466866/right-wall",
+    "https://www.mountainproject.com/area/114529132/mile-marker-5"
+   ]
+  }
+ },
+ "or_across_the_street": {
+  "_expect": {
+   "name": "Across The Street",
+   "region": "Oregon"
+  },
+  "blurb": "Across The Street is a crag near Terrebonne. It has eight roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123582090/across-the-street",
+    "https://www.mountainproject.com/area/109707430/the-zoo"
+   ]
+  }
+ },
+ "or_the_den": {
+  "_expect": {
+   "name": "The Den",
+   "region": "Oregon"
+  },
+  "blurb": "The Den is an andesite bouldering spot near Oakridge. It has seven problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125288871/the-den",
+    "https://www.mountainproject.com/area/124940143/the-crops"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_south_east_face": "Wolf Rock's SE-to-NE faces page is titled Bigwall Sectors and its route list (a 5.12d, not three 5.10s) disagrees with the input; identity unsure",
+  "or_rusty_point_north": "place unsure: nearest incorporated town (Hood River) is about 34 km away; others are unincorporated",
+  "or_greenman_crags": "own page is a catch-all with no route list (only sub-areas); input mixes aid with sport",
+  "or_tower_of_doom": "private timberland, walk-in permit required"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,73 @@
+{
+  "ma_anvil_the": {
+    "_expect": {
+      "name": "Anvil, The",
+      "region": "Massachusetts"
+    },
+    "blurb": "A single boulder in Garfield Woods in Berlin, Massachusetts. It has six bouldering problems running from V1 to V4. The boulder stands at the junction of the Red and Blue Trails, tucked behind a small rise.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111898623/the-anvil",
+        "https://www.mountainproject.com/area/107886296/garfield-woods"
+      ]
+    }
+  },
+  "ma_courtside_boulder": {
+    "_expect": {
+      "name": "Courtside Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "A short boulder inside Waitts Mountain Park in Malden, Massachusetts. It has six bouldering problems from V0 to V2. From the park entrance, follow the outer path clockwise to reach it beside the playground and basketball court.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119113626/courtside-boulder",
+        "https://www.mountainproject.com/area/112468217/waitts-mountain-park-areas"
+      ]
+    }
+  },
+  "ma_south_overhang": {
+    "_expect": {
+      "name": "South Overhang",
+      "region": "Massachusetts"
+    },
+    "blurb": "A bouldering spot at the south end of the roadcut outcrop beside Fellsway West in the Middlesex Fells, north of Boston. It has six problems ranging from V1 to V6, and the face can be seen from the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111789939/south-overhang",
+        "https://www.mountainproject.com/area/111789934/fellsway-west-outcrop"
+      ]
+    }
+  },
+  "ma_vinton_pond": {
+    "_expect": {
+      "name": "Vinton Pond",
+      "region": "Massachusetts"
+    },
+    "blurb": "Two granite boulders in Willard Brook State Forest, on the Townsend and Ashby line in northern Massachusetts. Together they have six bouldering problems from V0 to V3. Both lie off the main trail toward the pond.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123766108/vinton-pond",
+        "https://www.mountainproject.com/area/121981438/willard-brook-state-forest"
+      ]
+    }
+  },
+  "ma_little_island": {
+    "_expect": {
+      "name": "Little Island",
+      "region": "Massachusetts"
+    },
+    "blurb": "A single pink granite boulder at the mouth of West Falmouth Harbor on Cape Cod, with six bouldering problems from V0 to V4. It can only be reached at low tide. A trail leads in from the parking area and the boulder is straight ahead as the woods end.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121687666/little-island",
+        "https://www.mountainproject.com/area/118978421/south-shore-cape-and-islands"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_emergency_room_the": "Cave Cliff parent page notes houses face the caves and access is a bushwhack; caves and residential neighbours",
+    "ma_jungle_boulder": "Parent Haskell Pond AKA Redrock West is on the skip list",
+    "ma_phillips_rattlesnake_conservation_area": "Own page says the town conservation site bars climbing at the quarry and mentions neighbours; regulation ambiguity, skipped"
+  },
+  "_conflicts": {}
+}

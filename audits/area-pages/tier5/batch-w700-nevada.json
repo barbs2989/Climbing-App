@@ -1,0 +1,72 @@
+{
+  "nv_science_wall": {
+    "_expect": {
+      "name": "Science Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Science Wall is a north-facing limestone crag on Mount Potosi, near Las Vegas. It has eight roped routes, graded from 5.10 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120271376/science-wall",
+        "https://www.mountainproject.com/area/120270707/old-spanish-trail-crags-story-crags"
+      ]
+    }
+  },
+  "nv_comedy_crag_right": {
+    "_expect": {
+      "name": "Comedy Crag Right",
+      "region": "Nevada"
+    },
+    "blurb": "Comedy Crag Right is a limestone crag on Mount Potosi, near Las Vegas. It has eight roped routes, graded from 5.9 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120464556/comedy-crag-right",
+        "https://www.mountainproject.com/area/120464550/comedy-crags"
+      ]
+    }
+  },
+  "nv_5_sun_kissed_sector": {
+    "_expect": {
+      "name": "Sun Kissed Sector",
+      "region": "Nevada"
+    },
+    "blurb": "Sun Kissed Sector is a crag in the Mormon Mountains of southern Nevada. It has eight roped routes, graded from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116369030/sun-kissed-sector",
+        "https://www.mountainproject.com/area/116368805/wall-of-misfortune"
+      ]
+    }
+  },
+  "nv_front_slabs": {
+    "_expect": {
+      "name": "Front Slabs",
+      "region": "Nevada"
+    },
+    "blurb": "Front Slabs is a crag in Keyhole Canyon, between Boulder City and Searchlight. It has seven roped routes, graded from 5.6 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110941654/front-slabs",
+        "https://www.mountainproject.com/area/110918279/lower-canyon"
+      ]
+    }
+  },
+  "nv_snake_eyes_wall": {
+    "_expect": {
+      "name": "Snake Eyes Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Snake Eyes Wall is a crag in Keyhole Canyon, between Boulder City and Searchlight. It has seven climbs, a mix of roped routes and boulder problems.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110925665/snake-eyes-wall",
+        "https://www.mountainproject.com/area/110918279/lower-canyon"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_bowling_ball_wall": "no page found naming it; First Pullout (Calico I) page lists no such sub-area",
+    "nv_southeast_buttress": "own page is a stub (no description)",
+    "nv_angel_dyno": "under Kraft Boulders (Calico Basin), unsettled access alert on parent"
+  }
+}

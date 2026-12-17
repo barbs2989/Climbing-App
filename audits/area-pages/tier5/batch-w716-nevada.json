@@ -1,0 +1,29 @@
+{
+  "nv_buena_vista": {
+    "_expect": {"name": "Buena Vista", "region": "Nevada"},
+    "blurb": "Buena Vista is an east-facing limestone crag on Mount Potosi, near Las Vegas. It has six roped routes graded from 5.12 to 5.13.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107690068/buena-vista", "https://www.mountainproject.com/area/108605975/east-side"]}
+  },
+  "nv_6_north_end": {
+    "_expect": {"name": "North End", "region": "Nevada"},
+    "blurb": "North End is a tuff crag at Rainbow Canyon, near Caliente. It has five roped routes graded from 5.10 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/121761013/north-end", "https://www.mountainproject.com/area/105849658/rainbow-canyon"]}
+  },
+  "nv_intelligence_test_slabs": {
+    "_expect": {"name": "Intelligence Test Slabs", "region": "Nevada"},
+    "blurb": "Intelligence Test Slabs is a quartz monzonite crag in Keyhole Canyon, between Boulder City and Searchlight. It has five roped routes graded from 5.6 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/110945921/intelligence-test-slabs", "https://www.mountainproject.com/area/110918279/lower-canyon"]}
+  },
+  "nv_7_celebrity_wall": {
+    "_expect": {"name": "Celebrity Wall", "region": "Nevada"},
+    "blurb": "Celebrity Wall is a crag at Owl Rock, near Reno. It has six roped routes graded from 5.6 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/120481562/celebrity-wall", "https://www.mountainproject.com/area/106307303/owl-rock"]}
+  },
+  "_skipped": {
+    "nv_upstream_wall": "River Rock (parent) page carries a closure of the area Sept 2026 to May 2027",
+    "nv_avian_wall": "no fetched page about the crag itself (only a one-route Sendage page; no Mountain Project area page found)",
+    "nv_barndoor_boulder": "Kraft Boulders excluded (closures)",
+    "nv_butt_crack_boulder_the": "Kraft Boulders excluded (closures)"
+  },
+  "_conflicts": {}
+}

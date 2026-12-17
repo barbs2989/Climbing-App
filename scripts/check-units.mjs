@@ -630,7 +630,7 @@ async function runReports() {
   if (typeof cv === "number") ok(`buildConsensus stores the tempF consensus as a number (${cv})`);
   else fail(`buildConsensus stores tempF as ${typeof cv} (${JSON.stringify(cv)}) — a baked unit cannot follow the toggle, because that value is useMemo'd on the reports alone`);
 
-  // ON SCREEN. The chip is on the Conditions sub-tab, over a route carrying reports.
+  // ON SCREEN. The chip is on the Reports sub-tab (id `conditions`), over a route carrying reports.
   const route = {
     id: "probe_temp", name: "Probe", grade: "5.9", gradeSystem: "yds", discipline: "trad",
     pitches: 4, mountainId: "probe_area",
@@ -639,12 +639,12 @@ async function runReports() {
     // relabelled LAST REPORTED CONDITIONS -- so fixed dates aged this anchor out from under it.
     activity: [act(50, new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)), act(60, new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10))],
   };
-  const shot = (u) => { M.__set_UNITS(u); const h = M.renderRoute(route, "forecast"); M.__set_UNITS("imperial"); return h; };
+  const shot = (u) => { M.__set_UNITS(u); const h = M.renderRoute(route, "conditions"); M.__set_UNITS("imperial"); return h; };
   const impT = strip(shot("imperial")), metT = strip(shot("metric"));
 
   // Fails CLOSED: with no chip on screen every assertion below passes vacuously. The chip read
   // "🌡 Temp" until polish round 3 removed the app's emoji (check:no-emoji); it is "Temp" now.
-  if (!impT.includes("CONDITIONS NOW") || !/Temp -?\d+\u00b0[FC]/.test(impT)) fail("ANCHOR LOST: no CONDITIONS NOW thermometer chip on the Conditions tab — this run proved nothing");
+  if (!impT.includes("CONDITIONS NOW") || !/Temp -?\d+\u00b0[FC]/.test(impT)) fail("ANCHOR LOST: no CONDITIONS NOW thermometer chip on the Reports tab — this run proved nothing");
   else if (impT.length < 400 || metT.length < 400) fail(`thin render (${impT.length}/${metT.length} chars) — NOT MEASURED`);
   else {
     const grab = (t) => (t.match(/Temp (-?\d+)\u00b0([FC])/) || []).slice(1);

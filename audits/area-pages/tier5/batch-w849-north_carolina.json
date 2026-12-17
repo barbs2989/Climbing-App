@@ -1,0 +1,49 @@
+{
+  "nc_power_pills": {
+    "_expect": {
+      "name": "Power Pills",
+      "region": "North Carolina"
+    },
+    "blurb": "Power Pills is a bouldering spot near Lake Lure. It has eight problems graded from V1 to V9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113830149/power-pills",
+        "https://www.mountainproject.com/area/113828546/east-side-boulders"
+      ]
+    }
+  },
+  "nc_the_toll_slab": {
+    "_expect": {
+      "name": "The ToLL Slab",
+      "region": "North Carolina"
+    },
+    "blurb": "The ToLL Slab is a crag near Lake Lure. It has eight roped routes graded from 5.4 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123538552/the-toll-slab",
+        "https://www.mountainproject.com/area/123538464/upper-boulders-area-roped-climbs"
+      ]
+    }
+  },
+  "nc_underlook": {
+    "_expect": {
+      "name": "Underlook",
+      "region": "North Carolina"
+    },
+    "blurb": "Underlook is a crag in Panthertown Valley, near Cashiers. It has eight roped routes graded from 5.4 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127244289/underlook",
+        "https://www.mountainproject.com/area/127244061/panthertown-valley"
+      ]
+    }
+  },
+  "_skipped": {
+    "nc_zschiesche_s_corridor_right_side": "Under Hanging Rock state park: climbers must register",
+    "nc_107_boulders_climbs": "No page for a crag by this name: the 107 Boulders page lists 67 problems across sub-boulders, input count of 8 cannot be matched (identity unsure)",
+    "nc_sam_s_knob_ice": "Place unsure: no fetched page names a town and the nearest town to the coordinates is not clear",
+    "nc_black_magic_boulder": "Stub page: zero climbs listed",
+    "nc_superhero_boulder": "Asheville is ~24 km away; Candler and Canton are nearer; place unsure"
+  },
+  "_conflicts": {}
+}

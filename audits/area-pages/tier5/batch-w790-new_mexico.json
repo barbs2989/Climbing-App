@@ -1,0 +1,32 @@
+{
+ "nm_trojan_wall_right_of_bat_cave": {
+  "_expect": {"name": "Trojan Wall (Right of Bat Cave)", "region": "New Mexico"},
+  "blurb": "Trojan Wall (Right of Bat Cave) is a crag near Truth or Consequences. It has seven roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110052447/trojan-wall-right-of-bat-cave", "https://www.mountainproject.com/area/106527523/bat-cave-area"]}
+ },
+ "nm_vacation_wall": {
+  "_expect": {"name": "Vacation Wall", "region": "New Mexico"},
+  "blurb": "Vacation Wall is a west-facing limestone crag near Truth or Consequences. It has seven roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116254435/vacation-wall", "https://www.mountainproject.com/area/116221880/mud-mountain"]}
+ },
+ "nm_tombstone_wall": {
+  "_expect": {"name": "Tombstone Wall", "region": "New Mexico"},
+  "blurb": "Tombstone Wall is a west-facing limestone crag in Last Chance Canyon, near Carlsbad. It has seven roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106094211/tombstone-wall", "https://www.mountainproject.com/area/105920274/last-chance-canyon"]}
+ },
+ "nm_warmup_boulders_aka_brett_jill_boulders_south_side": {
+  "_expect": {"name": "Warmup Boulders (AKA Brett & Jill boulders) South Side", "region": "New Mexico"},
+  "blurb": "Warmup Boulders (AKA Brett & Jill boulders) South Side is a granite bouldering spot near Albuquerque. It has six problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106364560/warmup-boulders-aka-brett-jill-boulders-south-side", "https://www.mountainproject.com/area/105789950/u-mound"]}
+ },
+ "nm_westside_the": {
+  "_expect": {"name": "Westside, The", "region": "New Mexico"},
+  "blurb": "The Westside is a granite bouldering spot near Albuquerque. Its problems are graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107135330/the-westside", "https://www.mountainproject.com/area/106388177/three-gun-tres-pistolas"]}
+ },
+ "_skipped": {
+  "nm_western_wall": "page mixes an ice/mixed route (WI3 M3) with roped rock routes, so a grade range and count would mislead; rappel-in only",
+  "nm_trash_tower": "its directions run through the Los Alamos National Laboratory guard station (parent Dungeon page)",
+  "nm_wave_the": "under The Pond (listed skip)"
+ }
+}

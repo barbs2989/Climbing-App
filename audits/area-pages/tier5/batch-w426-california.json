@@ -1,0 +1,90 @@
+{
+  "ca_dixie_chicken_dome": {
+    "_expect": {
+      "name": "Dixie Chicken Dome",
+      "region": "California"
+    },
+    "blurb": "Dixie Chicken Dome is a low-angled dome in the Indian Cove part of Joshua Tree National Park, at about 3,400 feet. Five trad lines climb its slabs and cracks. Most are very easy low fifth-class, and the hardest is a single 5.8. One crack system is about 50 feet long and takes gear up to 3 inches.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/122401743/dixie-chicken-dome",
+        "https://www.mountainproject.com/route/120718604/dixie-chicken"
+      ]
+    }
+  },
+  "ca_monkey_shines_boulder": {
+    "_expect": {
+      "name": "Monkey Shines Boulder",
+      "region": "California"
+    },
+    "blurb": "Monkey Shines Boulder is a small block in the Monkeyface Boulders group near Monkeyface Falls, off Highway 38 in the San Bernardino Mountains, at roughly 4,600 feet. It has five short problems: two at VB, one V0, one V1 and one V2. The V2 is about 8 feet tall, starts sitting and ends with a mantle. Brush crowds the back of the boulder and a path runs beside it. To reach it, climb the talus path past the neighboring boulders and cut west.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201841796/monkey-shines-boulder",
+        "https://www.mountainproject.com/route/202020613/monkey-shines-sds",
+        "https://www.mountainproject.com/area/125631651/monkeyface-boulders"
+      ]
+    }
+  },
+  "ca_energy_wall": {
+    "_expect": {
+      "name": "Energy Wall",
+      "region": "California"
+    },
+    "blurb": "Energy Wall is a five-route sport wall within Echo Cliffs in the Santa Monica Mountains of the Los Angeles area, at about 2,200 feet. It sits high above the Black Face. The bolted lines range from 5.10d to 5.12a: one 5.10d, two in the 5.11 range and two 5.12a. To get there, walk to the far end of the cliff, scramble up easy third-class ground to the Black Face, then climb one of the routes there to arrive at the base of the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106569338/energy-wall",
+        "https://www.mountainproject.com/area/105825729/echo-cliffs"
+      ]
+    }
+  },
+  "ca_m_sentinel_rock": {
+    "_expect": {
+      "name": "Sentinel Rock",
+      "region": "California"
+    },
+    "blurb": "Sentinel Rock is a dark, tombstone-like formation on the south side of Yosemite Valley, across from Yosemite Falls and between El Capitan and Half Dome. Its main face rises roughly 1,500 feet. Five long trad routes climb it, from 5.9 up to 5.12, and several run a dozen pitches or more, with aid on a few. Both the approach and the descent involve scrambling and route-finding, and the descent gully has serious rockfall hazard.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105833408/sentinel-rock",
+        "https://www.summitpost.org/sentinel-rock-yosemite/154689",
+        "https://www.mountainproject.com/area/118097922/valley-south-side"
+      ]
+    }
+  },
+  "ca_flying_saucer_alcove": {
+    "_expect": {
+      "name": "Flying Saucer Alcove",
+      "region": "California"
+    },
+    "blurb": "Flying Saucer Alcove is a small bouldering pocket on the east rim of the canyon in the Blood Simple Area of Happy Boulders, in the Volcanic Tablelands near Bishop, at about 4,400 feet. It has five problems, from very easy up to V4, with a V1 and two V2s in between. They lie to either side of a saucer-shaped rock and stretch along the rim edge, tucked behind large blocks. The way in is up the canyon past Blood Simple Wall, then up to the rim.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106997322/flying-saucer-alcove",
+        "https://www.mountainproject.com/area/106976759/blood-simple-area",
+        "https://www.mountainproject.com/area/105799640/happy-boulders"
+      ]
+    }
+  },
+  "ca_eagle_peak": {
+    "_expect": {
+      "name": "Eagle Peak",
+      "region": "California"
+    },
+    "blurb": "Eagle Peak is a small crag in Aquarian Valley, within Long Ridge Open Space off North Skyline Boulevard in the South Bay Area. It has five routes in a gully: two sport, two trad and one top-rope line. Grades run from 5.6 to 5.10, with a trad crack at 5.9. The base is reached by scrambling down a gully beside a large rock below the Claw and the Beak formation.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120334346/eagle-peak",
+        "https://www.mountainproject.com/area/120334335/eagle-peak-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_family_heirloom_crag": "No page found for this crag or a parent named True North after several searches (including extended); the coordinates are not in Joshua Tree and no climbing page names it.",
+    "ca_doom_boulder": "Only one page covers it (the boulder's own page, under Dutch Creek Falls > Lower Falls near Auburn); the parent and sibling pages fetched do not mention it, and no second page exists. Its page also says basalt features while stored rock is greywacke."
+  },
+  "_conflicts": {
+    "ca_monkey_shines_boulder": "Stored rock is gneiss; the parent Monkeyface Boulders page (https://www.mountainproject.com/area/125631651/monkeyface-boulders) says the boulders are granodiorite. Rock left unchanged and not named in the blurb."
+  }
+}

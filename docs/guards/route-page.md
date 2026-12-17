@@ -69,6 +69,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   facts-row and "Wall faces" absences plus `check:ui`'s route:Conditions marker. The crag-editor pencils for season
   and aspect cannot be clicked under static render; the check reads their wiring (`seasonEdit`, the `#aspect` autoFix
   branch) from RouteDetail.jsx.
+  **The ROCK facts' heading (2026-12-16).** The Conditions tab's Wet and Rock quality left their own ROCK section
+  for the score card's ROCK & DRYING (owner: "it seems redundant"). A server render has no forecast, so the guard
+  finds them under the card's fallback heading, written "Rock" (CSS uppercases it), not the literal "ROCK" it used
+  to anchor on; it accepts "Rock" or "Rock & drying", and FAILS if the standalone ROCK section is drawn beside it
+  (injected by un-gating `cragFactsEl("cond")` in RouteDetail: trad and sport both failed).
+  - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), show none of them on Conditions (`forecast`), and carry the tab bar's report count beside Reports. Added after the split from Conditions (#4472) shipped with the count still on Conditions: no guard looked, and a code review caught it. Injected back, the bug fails 9 assertions.
 - **`check:approach-section`** renders the real `RouteDetail` and pins that the Plan tab has
   **one** APPROACH section. There used to be two: "APPROACHES · N ways in" (`approach_variants`)
   and, under it, a separate APPROACH box holding the `approach` paragraph, which read as a third

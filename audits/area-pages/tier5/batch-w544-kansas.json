@@ -1,0 +1,62 @@
+{
+  "ks_indian_rock_park": {
+    "_expect": {
+      "name": "Indian Rock Park",
+      "region": "Kansas"
+    },
+    "blurb": "Indian Rock Park is a small bouldering area in Salina, Kansas. The problems gather around an overhung boulder that is reached from the park's main trails, and they span V1 up to V7. One of them, Taming Wolves, is a 15-foot line of about twelve moves on deep, sharp holds, with a couple of variations beside it. To find it, look for a dry pond next to the problem; it is visible from the trail on the side away from the river.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107235343/indian-rock-park",
+        "https://www.mountainproject.com/route/114208891/taming-wolves"
+      ]
+    }
+  },
+  "ks_my_orca_boulder": {
+    "_expect": {
+      "name": "My Orca Boulder",
+      "region": "Kansas"
+    },
+    "blurb": "My Orca Boulder is a limestone boulder on the north shore of Elk City Lake in southeast Kansas, in the cluster of shoreline boulders there. It stands in front of a small beach, about 50 feet west of the neighbouring Fracker of the Choss boulder. Problems here run from V1 to V5.",
+    "rock": "limestone",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112328522/my-orca-boulder",
+        "https://www.mountainproject.com/area/112328435/elk-city-lake-north-shore-boulders"
+      ]
+    }
+  },
+  "ks_breakfast_boulder": {
+    "_expect": {
+      "name": "Breakfast Boulder",
+      "region": "Kansas"
+    },
+    "blurb": "Breakfast Boulder is a large freestanding slab boulder at Memorial Overlook, on the northeast side of Elk City Lake in Kansas, east of the dam and uphill from it. It lies southwest of the Memorial wall and can be seen from the A Crack House area. Problems run from V1 to V4. To reach it, follow the trail south of the parking lot, or drop down the wall to A Crack House and keep descending.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115166724/breakfast-boulder",
+        "https://www.mountainproject.com/area/110418263/memorial-overlook"
+      ]
+    }
+  },
+  "ks_lake_side": {
+    "_expect": {
+      "name": "Lake Side",
+      "region": "Kansas"
+    },
+    "blurb": "Lake Side is a limestone boulder, roughly 12 to 14 feet tall, at Lake Olathe in Olathe, Kansas. It sits south of The Overhang and north of The Point. The problems on it range from V1 to V7. Reach it by the same trail used for The Overhang, or follow the trail to its end and turn right along the path beside the water, passing the first boulder, until you come to the taller overhanging one.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201448001/lake-side",
+        "https://www.mountainproject.com/area/115140976/lake-olathe"
+      ]
+    }
+  },
+  "_skipped": {
+    "ks_morchella_cave": "parent area (Shroomie's Boulder Field) page states the area is closed during deer and turkey season",
+    "ks_fall_river": "reached by walking the railroad tracks and the cliff was shaped by railroad blasting (railroad property); page also warns of private land",
+    "ks_east_refuge_wall": "St. Philippine Duchesne Park: private (Archdiocese), open to climbers only \"currently\" - same as a_saints_boulder w545; recheck",
+    "ks_juniors_slab": "St. Philippine Duchesne Park: private (Archdiocese), open to climbers only \"currently\" - same as a_saints_boulder w545; recheck"
+  },
+  "_conflicts": {}
+}

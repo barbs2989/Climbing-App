@@ -47,3 +47,20 @@ now carry a belay station**, every one researched, independently verified and co
 To add more: research a batch with `DEEP-BRIEF.md`, verify it with `VERIFY-BRIEF.md`, build
 `{id: {review:{sources}, belay:{label: text}}}` from the kept verdicts, dry-run, then `--apply`.
 Climbers can also add or fix a belay station themselves in the pitch editor.
+
+## Round 3 (2026-12-16): the pitch tables added since October
+Since October the number of routes storing `pitch_detail` grew from 424 to 1,852 (mostly #4039, pitch tables
+built from the owner's licensed Mountain Project text). On 2026-12-16, 1,154 routes had 2+ numbered pitches
+and at least one blank belay (5,245 open pitches; `round3/pool.json`, `round3/export-pool.mjs`).
+- **Source:** the owner's licensed Mountain Project route text, saved locally (`~/dev/mp-data/_mp/`). That
+  text is kept OUT of this public repo: `round3/build-batches.mjs` writes each route's text to
+  `~/dev/mp-data/_mp/_belaytext/<id>.txt`, and the batches name only that path. 1,018 of the 1,154 routes
+  have saved text; 955 mention a belay, ledge, stance or anchor (48 batches of 20, `round3/in/`).
+- **Write** (`round3/WRITER-BRIEF.md`) → **verify** (`round3/VERIFY-BRIEF.md`; the verifier must quote the
+  text verbatim) → **combine** (`round3/combine.mjs`, which drops a verdict whose quote is not in the text)
+  → **apply** (`round3/apply-loop.sh`: `apply-belay-stations.mjs` per batch under the DB gate). The apply
+  script now accepts `review.source_text_paths` (local texts) beside URLs, with the same 8-word copy check.
+  The verdicts (`round3/verify/`) quote licensed text, so they are gitignored.
+- **Web pilot** (`round3/web/`): the 199 routes with no usable saved text (152 of them in WA, already
+  researched online in October) were sampled with the 47 outside WA. The first 10 gave 5 pitches on 2
+  routes; the pass stopped there because the yield is too low.

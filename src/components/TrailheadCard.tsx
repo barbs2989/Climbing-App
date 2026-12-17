@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { wpIs, trailheadPoint, distMiles, C, WP_STYLE, SUB_LABEL } from "../../ClimbMatchCore.jsx";
+import { wpIs, trailheadPoint, distMiles, C, WP_STYLE, SUB_LABEL, WpIcon } from "../../ClimbMatchCore.jsx";
 import { trailheadDirectionProblem } from "../../lib/trailheadDirectionShape";
 import EditIconButton from "./EditIconButton.tsx";
 import CopyCoordButton from "./CopyCoordButton.tsx";
@@ -99,7 +99,7 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
   return <div style={{background:C.surface,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginTop:12,marginBottom:12}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:10}}>
       <div style={{display:"flex",gap:8,minWidth:0,alignItems:"flex-start"}}>
-        <span aria-hidden="true" style={{color:WP_STYLE.Trailhead.color,fontSize:14,lineHeight:1.35,flexShrink:0}}>{WP_STYLE.Trailhead.glyph}</span>
+        <span aria-hidden="true" style={{color:WP_STYLE.Trailhead.color,lineHeight:1.35,flexShrink:0,paddingTop:2}}><WpIcon t="Trailhead" size={15}/></span>
         <div style={{minWidth:0}}>
           <div style={{...SUB_LABEL,marginBottom:2}}>TRAILHEAD</div>
           <div style={{fontSize:13.5,fontWeight:700,color:C.text,lineHeight:1.4,wordBreak:"break-word"}}>{name||"Location on file"}</div>

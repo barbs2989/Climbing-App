@@ -1,0 +1,74 @@
+{
+ "ut_margin_for_air_wall_and_environs": {
+  "_expect": {
+   "name": "Margin for Air Wall and Environs",
+   "region": "Utah"
+  },
+  "blurb": "Margin for Air Wall and Environs is a southwest-facing quartzite crag near Cottonwood Heights. It has six roped routes graded from 5.9 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105872670/margin-for-air-wall-and-environs",
+    "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"
+   ]
+  }
+ },
+ "ut_close_to_home": {
+  "_expect": {
+   "name": "Close to Home",
+   "region": "Utah"
+  },
+  "blurb": "Close to Home is a crag near Providence. It has six roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118835657/close-to-home",
+    "https://www.mountainproject.com/area/109990799/providence-canyon"
+   ]
+  }
+ },
+ "ut_oxygen_wall": {
+  "_expect": {
+   "name": "Oxygen Wall",
+   "region": "Utah"
+  },
+  "blurb": "Oxygen Wall is a conglomerate crag near Fountain Green. It has six roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105865575/oxygen-wall",
+    "https://www.mountainproject.com/area/106479936/right-fork",
+    "https://www.mountainproject.com/area/105739298/maple-canyon"
+   ]
+  }
+ },
+ "ut_whiskey_lounge": {
+  "_expect": {
+   "name": "Whiskey Lounge",
+   "region": "Utah"
+  },
+  "blurb": "Whiskey Lounge is a conglomerate crag near Fountain Green. Its roped routes are graded from 5.7 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125096730/whiskey-lounge",
+    "https://www.mountainproject.com/area/106479936/right-fork",
+    "https://www.mountainproject.com/area/105739298/maple-canyon"
+   ]
+  }
+ },
+ "ut_will_ferrell_boulder": {
+  "_expect": {
+   "name": "Will Ferrell Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Will Ferrell Boulder is a bouldering spot near Alpine. It has six problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117249217/will-ferrell-boulder",
+    "https://www.mountainproject.com/area/117281973/silver-lake-granite-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_marching_men_the": "Arches National Park parent; list mixes aid (C1/C2) with free routes, so a count would mislead",
+  "ut_b_52_boulders": "count and range would rest on V-easy placeholder entries",
+  "ut_date_wall": "Logan Canyon endangered-plant closure of unnamed climbs (consistency with First Practice Wall)"
+ }
+}

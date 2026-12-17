@@ -1,0 +1,75 @@
+{
+  "ky_boulder_3": {
+    "_expect": {
+      "name": "Boulder #3",
+      "region": "Kentucky"
+    },
+    "blurb": "Boulder #3 is a sizeable sandstone block in the Walkers Branch section of the Foxtown Boulders, south of Sandgap, Kentucky. It stands directly behind Boulder #1, the big round boulder that marks the end of the trail leading in from the roadside pull-off. Five problems climb the block, with grades running from V1 up to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123019680/boulder-3",
+        "https://www.mountainproject.com/area/119938935"
+      ]
+    }
+  },
+  "ky_slab_camp_left": {
+    "_expect": {
+      "name": "Slab Camp Left",
+      "region": "Kentucky"
+    },
+    "blurb": "Slab Camp Left is a sandstone wall near Morehead, Kentucky, at the left-hand end of the double-horseshoe cliffline called Slab Camp. It holds three sport routes and two trad routes, with grades from 5.7 to 5.11. From the parking area, the trail forks and the right branch leads here; after roughly a quarter mile the path starts to drop, and a set of rock steps on the left descends to the base of the cliff.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119913049/slab-camp-left",
+        "https://www.mountainproject.com/area/119912957/slab-camp"
+      ]
+    }
+  },
+  "ky_lockegee": {
+    "_expect": {
+      "name": "Lockegee",
+      "region": "Kentucky"
+    },
+    "blurb": "Lockegee is a small sandstone area in the Morehead district of Kentucky, with smooth faces between 30 and 45 feet tall and a walk-in of about 200 metres. It has five climbs: four boulder problems from V4 up to V9, and a single 5.9 line.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122020712/lockegee",
+        "https://www.mountainproject.com/area/202449816/morehead"
+      ]
+    }
+  },
+  "ky_fire_wall_the": {
+    "_expect": {
+      "name": "Fire Wall, The",
+      "region": "Kentucky"
+    },
+    "blurb": "The Fire Wall is a small sandstone crag within Muir Valley, in the Red River Gorge area of Kentucky. It has five routes, three of them sport and two trad, with grades from 5.8 to 5.11 plus one fourth-class line. The approach heads toward Coyote Cliff and then branches off along an old road, down across a hollow and over a creek.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107203542/fire-wall",
+        "https://www.mountainproject.com/area/105869138/muir-valley"
+      ]
+    }
+  },
+  "ky_oasis_the": {
+    "_expect": {
+      "name": "Oasis, The",
+      "region": "Kentucky"
+    },
+    "blurb": "The Oasis is a short sandstone cliff in the southern part of the Red River Gorge region, inside the Hollerwood off-road park reached from KY-1036. It has five sport routes, graded 5.11 to 5.12. From the park lot, follow the gravel road downhill for about 5 to 10 minutes and the cliff appears on the right.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118664427/the-oasis",
+        "https://www.mountainproject.com/area/118244264/southern-region-crags-misc"
+      ]
+    }
+  },
+  "_skipped": {
+    "ky_spring_slabs": "own page is a stub (Sandstone. In the sun. Follow the trail.); stored rock also limestone vs page sandstone",
+    "ky_party_slab": "own page is a stub (Lots of traffic on these; details to come); no second descriptive page",
+    "ky_west_liberty": "no page found for a West Liberty crag after several searches and parent (Small Areas) page check"
+  },
+  "_conflicts": {
+    "ky_spring_slabs": "stored rock limestone; https://www.mountainproject.com/area/202493654/spring-slabs says sandstone"
+  }
+}

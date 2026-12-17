@@ -1,0 +1,21 @@
+{
+ "tx_new_wall_proper": {
+  "_expect": {"name": "New Wall Proper", "region": "Texas"},
+  "blurb": "New Wall Proper is a limestone crag near Austin. It has seven roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112920295/new-wall-proper", "https://www.mountainproject.com/area/105905087/barton-creek-greenbelt"]}
+ },
+ "tx_big_chief_boulder": {
+  "_expect": {"name": "Big Chief Boulder", "region": "Texas"},
+  "blurb": "Big Chief Boulder is a bouldering spot near Austin. It has seven problems graded from V1 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109214770/big-chief-boulder", "https://www.mountainproject.com/area/105996065/parking-lot-boulders"]}
+ },
+ "_skipped": {
+  "tx_myth_wall": "count and 5.5 low end rest on a placeholder '(toprope)' entry (anchor set, not a route)",
+  "tx_fishing_hole": "Continental Ranch, private property (Access Issue box)",
+  "tx_crackalicious_area": "Continental Ranch, private property (Painted Canyon Sector)",
+  "tx_dihedral_the": "mixes boulder problems with roped routes; also unclear location (mudstone, Carrion Wall area)",
+  "tx_abase_wall": "Lake Belton; parent pages say surrounded by private property, top-out is private, be respectful",
+  "tx_indian_springs": "Palo Duro Canyon state park land, parent titled PROHIBITED"
+ },
+ "_conflicts": {}
+}

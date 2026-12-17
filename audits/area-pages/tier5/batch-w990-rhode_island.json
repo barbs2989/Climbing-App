@@ -1,0 +1,41 @@
+{
+ "ri_pyramid_boulder": {
+  "_expect": {"name": "Pyramid Boulder", "region": "Rhode Island"},
+  "blurb": "Pyramid Boulder is a bouldering spot near Exeter. It has seven problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111034962/pyramid-boulder", "https://www.mountainproject.com/area/118875200/valley-of-kings-pyramid-area"]}
+ },
+ "ri_backside_boulder": {
+  "_expect": {"name": "Backside Boulder", "region": "Rhode Island"},
+  "blurb": "Backside Boulder is a bouldering spot near Lincoln. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112549147/backside-boulder", "https://www.mountainproject.com/area/106721481/sit-down-area-druids-circle"]}
+ },
+ "ri_back_woods_bloc": {
+  "_expect": {"name": "Back Woods Bloc", "region": "Rhode Island"},
+  "blurb": "Back Woods Bloc is a bouldering spot near Lincoln. It has seven problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120740010/back-woods-bloc", "https://www.mountainproject.com/route/121800453/tar-and-tin"]}
+ },
+ "ri_dream_time_boulder": {
+  "_expect": {"name": "Dream Time Boulder", "region": "Rhode Island"},
+  "blurb": "Dream Time Boulder is a bouldering spot near Lincoln. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111549312/dream-time-boulder", "https://www.mountainproject.com/area/112496244/lost-crag-area"]}
+ },
+ "ri_corkscrew_boulder_the": {
+  "_expect": {"name": "Corkscrew Boulder, The", "region": "Rhode Island"},
+  "blurb": "The Corkscrew Boulder is a conglomerate bouldering spot near Warwick. It has seven problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112464075/the-corkscrew-boulder", "https://www.mountainproject.com/area/112330988/puddingstone-heights"]}
+ },
+ "ri_breakheart_ledge": {
+  "_expect": {"name": "Breakheart Ledge", "region": "Rhode Island"},
+  "blurb": "Breakheart Ledge is a southeast-facing granite bouldering spot near West Greenwich. Its problems are graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111497453/breakheart-ledge", "https://www.mountainproject.com/area/106842810/rhode-island"]}
+ },
+ "ri_cupola_boulder": {
+  "_expect": {"name": "Cupola Boulder", "region": "Rhode Island"},
+  "blurb": "Cupola Boulder is a bouldering spot near Lincoln. It has seven problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121871836/cupola-boulder", "https://www.mountainproject.com/area/121776361/hillside-boulders"]}
+ },
+ "_skipped": {
+  "ri_first_wall_warm_up_wall_the": "page list holds V-easy placeholder entries (V-Easy, Wiessner's Crack)"
+ },
+ "_conflicts": {}
+}
