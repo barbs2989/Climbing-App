@@ -90,7 +90,7 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
     <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
     <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
-    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast" + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
+    <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread" + (shown ? ", laid around this forecast" : "") + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
   </div>;
 }
 export default function ForecastModels({ head, rows, shown, state, showFl, where, at, atMid, onRetry, hours, split, ens }: ForecastModelsProps) {
@@ -211,7 +211,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           {byHour ? hourTable(hours) : null}
         </> : null}
         {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
-          {(atMid ? "Read partway up, not at the top: the flags above, and this card’s own forecast, are read at the top, so the “This forecast” row is left out here. " : "") + "Rain (the drop) is what falls as rain; snow (the snowflake) is the depth of new snow. The middle row counts both as water, snow melted down, which is what the models are compared on. When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; those are dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
+          {(atMid ? "Read partway up, not at the top: the flags above are still read at the top, and so is the card’s printed forecast, so the “This forecast” row is left out here. " : "") + "Close together: the forecast is likely to hold. Split: plan for the worse one." + (anyOut ? " Dimmed: outside the middle row." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
         </div> : null}
       </div>}
   </div>;

@@ -311,9 +311,11 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   best-rated climbs. Not read on a country or the world. Until 2026-11-19 every row shared one pool, the area's first 120
   climbs by name, and nothing capped the grade distance. Guard: `check:suggestion-discs`.
 - **Route page map** (`GPXMap`, `src/components/GPXMap.tsx`): track + waypoints + peak coordinate on the same base layers; a line
-  drawn between waypoints carries a "sketch" caveat rather than posing as GPS. A point the app worked out rather than one somebody
-  pinned — the crag/peak coordinate (the orange ▲ on a crag map) and a derived trailhead — draws hollow and DASHED (`wpDivIcon`'s
-  `derived`), on an opaque dark disc with a 3px type-colour ring and a white halo so it stays visible over any base layer.
+  drawn between waypoints carries a "sketch" caveat rather than posing as GPS. **One look per waypoint type** (owner, 2026-12-16): every pin of a
+  type is the same filled disc, size and icon on every map (`wpDivIcon(L,t,size,ring,disc)`), whatever the point came from — a
+  WAYPOINTS row, the trailhead stored in `approach_logistics`, the crag's parking, or the peak/crag coordinate. Those last ones
+  were hollow and dashed until then; where a point came from is now said in its popup. Only a selection `ring` varies a pin.
+  Guard: `check:wp-styles` section 5.
   **Water pins** (blue): every water source a route's own text names (`scripts/lib/water-sources.mjs`) should be a Water pin —
   `npm run audit:water-pins` lists the ones that are not. The Water pins `scripts/oneoff/add-water-pins.mjs` adds are measured from
   OpenStreetMap geometry (where the named creek crosses the RECORDED track or a mapped trail; a lake's shore nearest the track), never

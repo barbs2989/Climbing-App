@@ -192,14 +192,11 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
       </div>
       <div style={{ padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <input aria-label="Search areas, crags and peaks" value={q} onChange={e => setQ(e.target.value)} placeholder={"Search " + stateRoot.name + "’s areas, crags and peaks…"} style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13.5, outline: "none", boxSizing: "border-box" }} />
-        {/* Say what each of the two tap targets does. They look alike and do opposite
-            things: the name OPENS the area (closing this screen), the ▸ only reveals
-            what is inside it without going anywhere. */}
-        <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 7, lineHeight: 1.45 }}>
-          {q.trim()
-            ? (total > 0 ? tx("Best matches first — tap one to open it.") : "Searches every area under " + stateRoot.name + ", at any depth.")
-            : tx("Tap a name to open that area and its climbs · the boxed arrow on the left just shows what’s inside it")}
-        </div>
+        {q.trim() && (
+          <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 7, lineHeight: 1.45 }}>
+            {total > 0 ? tx("Best matches first — tap one to open it.") : "Searches every area under " + stateRoot.name + ", at any depth."}
+          </div>
+        )}
       </div>
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", paddingBottom: 30 }}>
         {q.trim() ? (
