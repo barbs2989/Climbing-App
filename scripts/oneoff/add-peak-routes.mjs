@@ -52,7 +52,7 @@ for (const e of raw) {
   let id = `${peak}_${slug(m.name)}`, n = 2; while (have.some(r => r.id === id)) id = `${peak}_${slug(m.name)}_${n++}`;
   const f = c.fields || {};
   const row = { id, area_id: peak, name: m.name, discipline: disc, grade, grade_system: sys, grade_num: grade ? gradeNumFrom(grade, sys) : null, alpine_grade: m.alpine_grade || null,
-    overview: f.overview, approach: f.approach, descent_text: f.descent_text, season: f.season, aspect: f.aspect, pitches: f.pitches, length_m: f.length_m, hazards: f.watch_out, auto_generated: false };
+    overview: f.overview, approach: f.approach, descent_text: f.descent_text, season: f.season, aspect: f.aspect, pitches: f.pitches, length_m: f.length_m, hazards: f.watch_out == null ? undefined : Array.isArray(f.watch_out) ? f.watch_out : [f.watch_out], auto_generated: false };
   Object.keys(row).forEach(k => (row[k] == null || row[k] === "") && delete row[k]);
   console.log(`${APPLY ? "ADD" : "would add"} ${id} | ${grade || "-"} | ${disc}`);
   if (!APPLY) continue;
