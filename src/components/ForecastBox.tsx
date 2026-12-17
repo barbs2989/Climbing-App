@@ -298,7 +298,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   const atMid = !!mid && mAt === "mid";
   const topWhat = pt.elevFt != null ? uElev(pt.elevFt) : groundFt(fc) != null ? uElev(Math.round(groundFt(fc) / 10) * 10) + ", the ground height at the map point" : "the area’s height";
   const topWhere = pt.pinned ? (pt.role === "Summit" ? "the summit, " : "the top of the climb, ") + topWhat + " (" + pt.name + ")" : topWhat + ", the climb’s high point, over " + pt.name;
-  const midWhere = mid ? (mid.role === "Camp" ? "a camp partway up, " : "partway up, ") + uElev(mid.elevFt) + " (" + mid.name + ")" + (pt.elevFt != null ? ", " + uElev(pt.elevFt - mid.elevFt) + " below the top" : "") : "";
+  const midWhere = mid ? (mid.role === "Camp" ? "a camp partway up, " : "a point partway up, ") + uElev(mid.elevFt) + " (" + mid.name + ")" + (pt.elevFt != null ? ", " + uElev(pt.elevFt - mid.elevFt) + " below the top" : "") : "";
   const atSw = mid ? { sel: mAt, onPick: function (k: "top" | "mid") { setMAt(k); }, top: (pt.role || "Summit") + (pt.elevFt != null ? " · " + uElev(pt.elevFt) : ""), mid: "Mid-mountain · " + uElev(mid.elevFt) } : null;
   const midSum = (function () {
     if (!atMid || !wxMid || !wxMid.data) return null;
