@@ -43169,3 +43169,51 @@ SOUTH peak summit — no North Peak waypoint at all. An internal completeness ga
 patch without researching the correct North Peak coordinate first.
 
 Next batch continues id-ascending from `wa_the_brothers_traverse`.
+
+## 2026-12-17 — Pass 9, Batch 634
+
+Eight routes id-ascending from `wa_the_cave_route` through `wa_the_horn_scramble`: Cave Route
+(Concord Tower), Northeast Ridge / Northwest Route / Southeast Face (The Chopping Block), The
+Devils Club (Southeast Mox Peak), Northeast Face (The Fin), The Hitchhiker (South Early Winters
+Spire), Southeast Route (The Horn). Skipped (area_type crag, not peak) in this id range:
+`wa_the_chalice` (Silver Horn, The) and `wa_the_exorcism_of_mark_hanna` (M&M Wall aka Supercave
+Wall).
+
+WebFetch still could not reach any external host this run (mountainproject.com and summitpost.org
+both DNS-refused) — same recurring constraint as several recent batches. Supabase REST worked
+fine; all outside verification below rests on WebSearch snippets, not a direct primary-source read.
+
+**Clean (8), no confirmed errors:** `wa_the_cave_route`'s FA (Ron Burgner & Don McPherson, 1968)
+matches both SummitPost and Mountain Project snippets exactly. `wa_the_chopping_block_northeast_ridge`,
+`wa_the_chopping_block_northwest_route` and `wa_the_chopping_block_south_route` all share 6,819 ft,
+matching Wikipedia/Mountaineers exactly for The Chopping Block (officially Pinnacle Peak); the
+northwest route's FA (Ed Cooper & Glen Denny, Sept 9 1961) is corroborated by a Mountain Project
+first-ascent list crediting the same two climbers with "Pinnacle Peak – West Ridge" in 1961.09 —
+a different route *name* for what the party/date and this row's own beta (ending via the west
+ridge after a northwest-face traverse) indicate is the same route, not a conflict. The northeast
+ridge's FA ("Firey party, 1970") couldn't be independently confirmed beyond a 2005 Cascade Climbers
+forum post recalling it from memory, but nothing contradicts it either. `wa_the_devils_club`'s
+8,504 ft high point is an exact match for Southeast Mox Peak / "Hard Mox" — not to be confused with
+the separate "Hardest Mox," first climbed in 2008 and since renamed Lemolo Peak, a different summit
+entirely (cross-checked via Alpinist/AAC). This row's own watch_out already correctly notes the FA
+"topped out the East Face but did not reach Southeast Mox's true summit," matching a Klipsun
+Magazine/Alpinist account of Layton & Wolfe's 2005 ascent stopping short of the top — an
+already-accurate nuance, not a new finding. `wa_the_fin_northeast_face`'s FA (Pinsch & Tate, 1966)
+could not be confirmed or denied; its 5,500 ft high point sits in a three-way spread with the area
+row's own 5,599 ft and a listsofjohn.com figure of 5,540 ft for the same peak — the same kind of
+sub-100 ft cross-source elevation scatter this audit keeps finding to be ordinary variance (e.g.
+The Brothers, batch 633), not a stored mistake. `wa_the_hitchhiker`'s FA/grade/pitches/length
+(Burdo & Johnston, 2007; 5.11-, 9 pitches, 900 ft) all match Mountain Project exactly; its
+watch_out column is a newline-separated string rather than a JSON array like sibling rows, which
+looked like a bug at first glance but turned out to be a documented, intentionally-handled shape
+(`toWarnArr` in lib/db.js/lib/hazards.js explicitly parses the ~79 string-shaped watch_out rows) —
+not an error. `wa_the_horn_scramble`'s FA (Carlow/Dooley/Henderson/Johnson, 1939) couldn't be
+confirmed or denied either, but its 5,536 ft matches its area row exactly. Coordinates for all 8
+routes fall in the correct named region (Washington Pass, Southern Pickets/Mox Peaks, Olympic NP
+Sawtooth Ridge) with no outliers.
+
+No SQL fixes and no human-review flags this batch — no genuine source conflicts turned up, only
+a few unconfirmable-but-uncontradicted FA claims, which this audit doesn't flag absent an actual
+conflict.
+
+Next batch continues id-ascending from `wa_the_horn_scramble`.
