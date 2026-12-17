@@ -242,7 +242,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
     which no index matches, in both branches of both RPCs; the 12 largest regions now answer in 0.1–0.8 s (list) and ~0.1 s (count).
     `grade_num` is the only finder filter column with a btree index on `routes`. **Time any change to these RPCs as `anon`**
     (`set local role anon` in `supabase db query`, or the REST endpoint), never only as postgres.
-  - **Pinned search bar** (`usePinnedBar`): the box, Filters | Sort and the chips pin under the app's top bar once you scroll
+  - **Pinned search bar** (`usePinnedBar`; **not while filters are applied** — owner 2026-12-17: the one place he does not want it to stick; it scrolls away with the list, search alone still pins): the box, Filters | Sort and the chips pin under the app's top bar once you scroll
     past them. **Kept short on a phone** (owner note 2026-11-25: with filters applied "the list of climbs on the screen isn't large
     enough as the top parts take a lot of the screen up"): *Routes | Areas* sits above the bar and scrolls away; the applied chips are
     ONE line that scrolls sideways (`FinderChipLine`, as AllTrails and Airbnb keep theirs) instead of wrapping onto two or three rows;
