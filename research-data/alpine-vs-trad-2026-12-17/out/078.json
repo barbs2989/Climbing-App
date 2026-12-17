@@ -1,0 +1,265 @@
+[
+ {
+  "area_id": "yt_summit_slab",
+  "area_character": "mountain",
+  "approach": "unknown (pathless bushwhack then alpine meadow, per our text)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "yt_summit_slab_monk_y_business",
+    "verdict": "unsure",
+    "reason": "No page I opened describes this slab, only that White Pass has little climbing development and difficult access east of the pass."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123063777/white-pass"
+  ]
+ },
+ {
+  "area_id": "co_sunshine_wall_the_buttress_below_it",
+  "area_character": "mixed",
+  "approach": "pulloff on Pikes Peak Highway near mile 18, then the Hero Traverse (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_sunshine_wall_the_buttress_below_it_hero_ridge",
+    "verdict": "trad",
+    "reason": "Eight-pitch line reached from a highway pulloff, a roadside formation high on a mountain, so it counts as trad, though the high elevation makes this a close call."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105744555/pikes-peak",
+   "https://www.mountainproject.com/area/124805411/corinthian-column",
+   "https://americanalpineclub.org/publications/aaj/pikes-peak-corinthian-column-new-routes/"
+  ]
+ },
+ {
+  "area_id": "wa_swallow_tail_crags",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_swallow_tail_crags_mosquito_line",
+    "verdict": "unsure",
+    "reason": "I found no page for this crag; the routes are 9-12 m with no description, so I cannot say."
+   },
+   {
+    "id": "wa_swallow_tail_crags_swallow_slab_left",
+    "verdict": "unsure",
+    "reason": "I found no page for this crag; the routes are 9-12 m with no description, so I cannot say."
+   },
+   {
+    "id": "wa_swallow_tail_crags_swallow_tail_arete",
+    "verdict": "unsure",
+    "reason": "I found no page for this crag; the routes are 9-12 m with no description, so I cannot say."
+   },
+   {
+    "id": "wa_swallow_tail_crags_white_spine",
+    "verdict": "unsure",
+    "reason": "I found no page for this crag; the routes are 9-12 m with no description, so I cannot say."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120313408/western-alpine-lakes"
+  ]
+ },
+ {
+  "area_id": "ca_synagogue",
+  "area_character": "crag",
+  "approach": "under 30 min walk from the logging road for the neighbouring Rectory; about 1.3 mi trail to Church Domes",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_synagogue_judgement_day",
+    "verdict": "trad",
+    "reason": "Short-approach dome crag in the Church Domes cluster where routes are 1-2 pitches, so a crag day, and the route is 41 m with a second-class finish rather than a peak."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106883781/the-rectory",
+   "https://www.kernriversierra.com/climb/Church_Dome.html"
+  ]
+ },
+ {
+  "area_id": "wy_table_mountain",
+  "area_character": "mountain",
+  "approach": "7-8 mi from Teton Canyon South Fork trailhead via unofficial trail and overland to a col",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_table_mountain_29_fingers",
+    "verdict": "alpine",
+    "reason": "Ten-pitch east face reached by a long off-trail approach, finishing at the summit ridge and a scramble to the top, about a 15-hour day."
+   },
+   {
+    "id": "wy_table_mountain_east_face_south_buttress",
+    "verdict": "alpine",
+    "reason": "Ten-pitch east face reached by a long off-trail approach, finishing at the summit ridge and a scramble to the top, about a 15-hour day."
+   }
+  ],
+  "sources": [
+   "https://tenthousandtoofar.com/2024/06/28/this-aint-no-guides-wall-east-face-south-buttress-5-9-iii-table-mountain-wy/",
+   "https://www.mountainproject.com/area/126433666/table-mountain"
+  ]
+ },
+ {
+  "area_id": "ca_table_top_rock",
+  "area_character": "crag",
+  "approach": "15-25 min uphill trail from Greenway Dr / Pioneer Ln (Upper Hill)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_table_top_rock_pinch_it_and_leave_it",
+    "verdict": "trad",
+    "reason": "Single short route on a small formation reached by a short uphill walk from town, so a crag route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107293550/upper-hill",
+   "https://www.mountainproject.com/area/106744822/north-shore-boulders"
+  ]
+ },
+ {
+  "area_id": "ca_taggers",
+  "area_character": "crag",
+  "approach": "15-25 min uphill trail from Greenway Dr / Pioneer Ln (Upper Hill)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_taggers_asca",
+    "verdict": "trad",
+    "reason": "ASCA is a 5.2 trad route on a low-angle crag a short walk from town; the page lists it as trad, not bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/127099211/taggers",
+   "https://www.mountainproject.com/area/107293550/upper-hill"
+  ]
+ },
+ {
+  "area_id": "ca_tanglewood_slab",
+  "area_character": "crag",
+  "approach": "roughly 0.1 mi from roadside turnout",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_tanglewood_slab_canon",
+    "verdict": "trad",
+    "reason": "Roadside south-facing slab described as beginner trad routes, 1 pitch each, with only three named sport routes elsewhere on it."
+   },
+   {
+    "id": "ca_tanglewood_slab_fine_point",
+    "verdict": "trad",
+    "reason": "Roadside south-facing slab described as beginner trad routes, 1 pitch each, with only three named sport routes elsewhere on it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107133027/tanglewood-slab",
+   "https://summitpost.org/tanglewood-slabs/455587"
+  ]
+ },
+ {
+  "area_id": "co_tava_buttress",
+  "area_character": "mixed",
+  "approach": "short hike from Devil's Playground on the Pikes Peak Highway (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_tava_buttress_tava_ridge",
+    "verdict": "trad",
+    "reason": "Seven-pitch buttress sitting right on the highway and left by climbing out toward the road, so a roadside formation high on a mountain."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105744555/pikes-peak"
+  ]
+ },
+ {
+  "area_id": "nt_terrace_tower",
+  "area_character": "mountain",
+  "approach": "about 1 hr from Fairy Meadows camp in a remote fly-in cirque",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nt_terrace_tower_brents_hammer",
+    "verdict": "alpine",
+    "reason": "Remote Logan Mountains tower reached from a backcountry camp, climbed multi-pitch and descended by rappelling, with park pre-registration needed."
+   },
+   {
+    "id": "nt_terrace_tower_light_in_august",
+    "verdict": "alpine",
+    "reason": "Remote Logan Mountains tower reached from a backcountry camp, climbed multi-pitch and descended by rappelling, with park pre-registration needed."
+   },
+   {
+    "id": "nt_terrace_tower_the_white_tower",
+    "verdict": "alpine",
+    "reason": "Remote Logan Mountains tower reached from a backcountry camp, climbed multi-pitch and descended by rappelling, with park pre-registration needed."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105905900/terrace-tower",
+   "https://gibell.net/cirque/terracetower.html"
+  ]
+ },
+ {
+  "area_id": "ca_the_addams_family",
+  "area_character": "crag",
+  "approach": "trail from the hairpin turn over a ridge and stream bed to the Coven walls (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_the_addams_family_pugsley",
+    "verdict": "trad",
+    "reason": "One-pitch 5.5 slab with a scramble walk-off on a small Big Bear crag reached by a short trail, so a crag route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107293550/upper-hill",
+   "https://www.mountainproject.com/area/109292716/big-bear-lake-area"
+  ]
+ },
+ {
+  "area_id": "bc_the_big_scoop_wall",
+  "area_character": "mountain",
+  "approach": "steep trail to the col about 2 hr from the gondola; Al's Habrich Ridge route is far longer",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_the_big_scoop_wall_chocolate_chip",
+    "verdict": "alpine",
+    "reason": "Basin on the southeast face of Habrich West reached by a long steep ridge trail of multiple hours, so a backcountry mountain day rather than a roadside crag."
+   },
+   {
+    "id": "bc_the_big_scoop_wall_creme_caramel",
+    "verdict": "alpine",
+    "reason": "Basin on the southeast face of Habrich West reached by a long steep ridge trail of multiple hours, so a backcountry mountain day rather than a roadside crag."
+   },
+   {
+    "id": "bc_the_big_scoop_wall_rocky_road",
+    "verdict": "alpine",
+    "reason": "Basin on the southeast face of Habrich West reached by a long steep ridge trail of multiple hours, so a backcountry mountain day rather than a roadside crag."
+   },
+   {
+    "id": "bc_the_big_scoop_wall_tiramisu",
+    "verdict": "alpine",
+    "reason": "Basin on the southeast face of Habrich West reached by a long steep ridge trail of multiple hours, so a backcountry mountain day rather than a roadside crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109353916/mt-habrich"
+  ]
+ }
+]

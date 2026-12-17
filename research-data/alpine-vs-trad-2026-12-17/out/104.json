@@ -1,0 +1,235 @@
+[
+ {
+  "area_id": "ut_texas_tower",
+  "area_character": "mountain",
+  "approach": "10 mi 4x4 road then ~2 mi walk (time unstated)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_texas_tower_east_face_free",
+    "verdict": "trad",
+    "reason": "A remote desert tower, which by the owner's rule is trad; the long drive in is by road, not mountain travel."
+   },
+   {
+    "id": "ut_east_face_of_texas_tower",
+    "verdict": "trad",
+    "reason": "A remote desert tower, which by the owner's rule is trad; the long drive in is by road, not mountain travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105717069/texas-tower"
+  ]
+ },
+ {
+  "area_id": "bc_the_buttress",
+  "area_character": "crag",
+  "approach": "logging road access, approach unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_the_buttress_against_the_current_atc",
+    "verdict": "trad",
+    "reason": "Valley wall in Eldred reached by logging road; no mountain travel found, so crag-style."
+   },
+   {
+    "id": "bc_the_buttress_the_crescent_moon",
+    "verdict": "trad",
+    "reason": "Valley wall in Eldred reached by logging road; no mountain travel found, so crag-style."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ut_kachina_spires_the",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_beyond_the_80th_meridian",
+    "verdict": "trad",
+    "reason": "Short desert spire route off a highway canyon; nothing indicates a mountain day."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_c_the_north_buttress",
+  "area_character": "crag",
+  "approach": "Humber Park trail around Tahquitz Rock, descent by trail",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_lip_up_fatty",
+    "verdict": "trad",
+    "reason": "Tahquitz is a roadside-trail granite crag; routes finish on the rock and the party walks around the base."
+   },
+   {
+    "id": "ca_north_buttress_5",
+    "verdict": "trad",
+    "reason": "Tahquitz is a roadside-trail granite crag; routes finish on the rock and the party walks around the base."
+   },
+   {
+    "id": "ca_the_uneventful",
+    "verdict": "trad",
+    "reason": "Tahquitz is a roadside-trail granite crag; routes finish on the rock and the party walks around the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105799969/the-north-buttress"
+  ]
+ },
+ {
+  "area_id": "pa_c_the_practice_face",
+  "area_character": "crag",
+  "approach": "short, roadside (PA 611)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "pa_c_the_practice_face_the_minsi_traverse",
+    "verdict": "trad",
+    "reason": "Roadside Delaware Water Gap cliffs, a crag-style traverse."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "co_tick_dome",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_hanasan",
+    "verdict": "trad",
+    "reason": "A South Platte granite dome route with no mountain-day evidence found."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ut_timber_top_mountain",
+  "area_character": "mountain",
+  "approach": "Lee Pass trailhead, 1.7 mi down La Verkin Creek trail then unmarked drainage (~3.5 mi to north face)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_timber_top_mountain_the_avalon_valley_club",
+    "verdict": "unsure",
+    "reason": "Large Kolob wall with a multi-mile approach; a canyon wall by rule but length of approach is borderline."
+   },
+   {
+    "id": "ut_timber_top_mountain_thunderbird",
+    "verdict": "unsure",
+    "reason": "Large Kolob wall with a multi-mile approach; a canyon wall by rule but length of approach is borderline."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124315823/timber-top-mountain"
+  ]
+ },
+ {
+  "area_id": "ut_tom_tom_tower_area",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_the_reach_around_tommy_knocker_to_tom_tom_variation",
+    "verdict": "trad",
+    "reason": "Short desert tower route near the road in Valley of the Gods."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "wa_tower_rock",
+  "area_character": "mountain",
+  "approach": "unknown, from forest road in Gifford Pinchot",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_nw_face",
+    "verdict": "unsure",
+    "reason": "Remote 1200 ft basalt tower, approach and descent not documented."
+   },
+   {
+    "id": "wa_rapunzel_s_back_in_rehab",
+    "verdict": "unsure",
+    "reason": "Remote 1200 ft basalt tower, approach and descent not documented."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/110834012/tower-rock"
+  ]
+ },
+ {
+  "area_id": "co_tradistan_tower",
+  "area_character": "crag",
+  "approach": "~1-1.5 hr steep game-trail slog of 1200 ft from the Pine River trail",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_da_cherry_on_top",
+    "verdict": "trad",
+    "reason": "Six-pitch tower route off a trail with an approach about an hour or so, a crag-style day."
+   },
+   {
+    "id": "co_no_cherry_for_old_men",
+    "verdict": "trad",
+    "reason": "Six-pitch tower route off a trail with an approach about an hour or so, a crag-style day."
+   },
+   {
+    "id": "co_no_country_for_old_men",
+    "verdict": "trad",
+    "reason": "Six-pitch tower route off a trail with an approach about an hour or so, a crag-style day."
+   },
+   {
+    "id": "co_the_pine_line",
+    "verdict": "trad",
+    "reason": "Six-pitch tower route off a trail with an approach about an hour or so, a crag-style day."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "nu_ulu_peak",
+  "area_character": "mountain",
+  "approach": "boat then long walk in Auyuittuq NP",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_ulu_peak_beached_whale",
+    "verdict": "alpine",
+    "reason": "Arctic peak reached by boat and backcountry walk, a mountain objective."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "az_upper_mt_wilson_wall",
+  "area_character": "crag",
+  "approach": "short Sedona trail",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_annals_of_the_former_world",
+    "verdict": "trad",
+    "reason": "A Sedona roadside wall, crag climbing."
+   }
+  ],
+  "sources": []
+ }
+]

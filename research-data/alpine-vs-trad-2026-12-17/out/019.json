@@ -1,0 +1,296 @@
+[
+ {
+  "area_id": "nm_mummy_the",
+  "area_character": "crag",
+  "approach": "1.4 mi and ~1,400 ft of steep untrailed descent from the Sandia crest, about 70-90 min",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_allamistakeo",
+    "verdict": "trad",
+    "reason": "A 5.9 line on a ~50 ft granite pinnacle low in a canyon, climbed and returned from the base; the approach is long-ish but the route itself is a small crag-style tower."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117682716/the-mummy",
+   "https://summitpost.org/the-mummy/163300"
+  ]
+ },
+ {
+  "area_id": "co_navajo_peak",
+  "area_character": "mountain",
+  "approach": "Long Lake trailhead past Lake Isabelle then up to the basin below Navajo, ~5 mi and 3,000 ft of gain, off trail at the end",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_dicker_s_peck",
+    "verdict": "alpine",
+    "reason": "Summit pinnacle on the Navajo ridge notch with rappel pitons on top, reached by a long Indian Peaks basin approach."
+   },
+   {
+    "id": "co_north_face_4",
+    "verdict": "alpine",
+    "reason": "Two-pitch face on a 13,400 ft peak reached via a basin and the Navajo snowfield."
+   },
+   {
+    "id": "co_north_face_of_dicker_s_peck",
+    "verdict": "alpine",
+    "reason": "North face of the same ridge pinnacle in the high cirque, on the same long mountain approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/105757009/north-face",
+   "https://summitpost.org/north-face-via-navajo-snowfield/164888",
+   "https://www.climb13ers.com/colorado-13ers/navajo-peak"
+  ]
+ },
+ {
+  "area_id": "nv_needle_rock",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_southwest_gully",
+    "verdict": "unsure",
+    "reason": "No page found for this Needle Rock near Pyramid Lake; the routes are only 18-30 m and the nearby Pig Rock area is a crag, but nothing confirms the style."
+   },
+   {
+    "id": "nv_west_face_gully",
+    "verdict": "unsure",
+    "reason": "No page found for this route; only a short gully line in a desert crag area so unlikely alpine, but not enough to name trad or sport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106302452/pig-rock-area",
+   "https://klepikhina.github.io/PyramidLake"
+  ]
+ },
+ {
+  "area_id": "co_needle_rock",
+  "area_character": "mountain",
+  "approach": "Ski-resort area: 45 min via gondola and ski runs and a gully to the boundary ridge, or 1.5-2 hr up from the gondola base",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_west_face_8",
+    "verdict": "alpine",
+    "reason": "Single pitch to the summit of a ridge tower after a long bushwhacking approach; summit-oriented but short, so a close call."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112035946/needle-rock",
+   "https://www.mountainproject.com/route/112035953"
+  ]
+ },
+ {
+  "area_id": "mt_nomad_wall_the",
+  "area_character": "crag",
+  "approach": "Climbers trail from a meadow ~30 min from Bozeman road, with a loose scramble and 4th-class gully at the end",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_mama_be_good",
+    "verdict": "sport",
+    "reason": "Mountain Project marks both routes on this limestone wall as sport."
+   },
+   {
+    "id": "mt_open_project",
+    "verdict": "sport",
+    "reason": "An open project on a sport wall in a limestone crag area, so bolted by type."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113068602/the-nomad-wall",
+   "https://www.mountainproject.com/area/109341880/wolverine-bowl"
+  ]
+ },
+ {
+  "area_id": "co_noname_needle",
+  "area_character": "mountain",
+  "approach": "Narrow-gauge train to Needleton, ~6 mi up Needle Creek, then cross-country over passes into Noname basin (a multi-day trip)",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_noname_needle_standard_route",
+    "verdict": "alpine",
+    "reason": "Two-pitch 5.8 summit route on a San Juan spire reached by a train ride, long hike and off-trail passes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/107769881",
+   "https://app.advcollective.com/climbing/noname-needle-standard-route-a-two-pitch-alpine-classic-in-the-san-juans",
+   "https://www.14ers.com/route.php?route=chib1"
+  ]
+ },
+ {
+  "area_id": "ca_north_east_ridge",
+  "area_character": "mountain",
+  "approach": "May Lake trailhead then 1.5+ mi up the Hoffman trail and off-trail to the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_ne_ridge_2",
+    "verdict": "alpine",
+    "reason": "Easy-fifth ridge on the summit massif of Mt Hoffman, above a hike from May Lake."
+   },
+   {
+    "id": "ca_ne_face",
+    "verdict": "alpine",
+    "reason": "Third-class face on the same peak, finishing on the summit, with snow in the approach."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/112248145/mt-hoffman",
+   "https://www.summitpost.org/mount-hoffmann/150445"
+  ]
+ },
+ {
+  "area_id": "ca_north_face_3",
+  "area_character": "crag",
+  "approach": "Short walk around Lake George from the parking, then a climbers trail up the hill (about 15-20 min)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_box_lunch",
+    "verdict": "sport",
+    "reason": "Bolted route per the page and SummitPost, on a short lakeside crag."
+   },
+   {
+    "id": "ca_dominatrix",
+    "verdict": "trad",
+    "reason": "Listed as an 80 ft trad route on this crag."
+   },
+   {
+    "id": "ca_it_s_all_in_the_genes",
+    "verdict": "trad",
+    "reason": "No separate page found; short crag route kept as trad by default."
+   },
+   {
+    "id": "ca_mongoloid",
+    "verdict": "sport",
+    "reason": "Sources say this 5.10b is now bolted, listed as sport."
+   },
+   {
+    "id": "ca_mr_d_n_a",
+    "verdict": "trad",
+    "reason": "A 50 ft gear route with a 2-inch rack to a shared anchor."
+   },
+   {
+    "id": "ca_mr_kamikaze",
+    "verdict": "unsure",
+    "reason": "Sources disagree: one calls it a thin-crack trad line and another says it is bolted now."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105912072/dike-wall",
+   "https://www.mountainproject.com/route/106217581/mr-dna",
+   "https://summitpost.org/dike-wall-north-face/546181"
+  ]
+ },
+ {
+  "area_id": "ca_north_face_13",
+  "area_character": "crag",
+  "approach": "Tuolumne Meadows domes, short hike from the road (unconfirmed time)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_yellow_brick_road_2",
+    "verdict": "trad",
+    "reason": "A 46 m line on a Tuolumne dome near the road, no sign of a mountain approach; I found no page on its protection style."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119016166/whatchacallit-dome",
+   "https://mountainproject.com/route/118971913/golden-shower"
+  ]
+ },
+ {
+  "area_id": "ca_north_guard",
+  "area_character": "mountain",
+  "approach": "Roads End and Bubbs Creek trail then Sphinx trail and cross-country, ~10 mi",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_west_ridge_of_north_guard_the_parapet_ridge",
+    "verdict": "alpine",
+    "reason": "Long scramble ridge to a 13,000 ft summit after a 10-mile backcountry approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/106511092/west-ridge-of-north-guard-the-parapet-ridge",
+   "https://app.advcollective.com/climbing/north-guard-a-rugged-high-sierra-alpine-adventure"
+  ]
+ },
+ {
+  "area_id": "ca_north_peak",
+  "area_character": "mountain",
+  "approach": "Saddlebag Lake trail then several miles of cross-country (roughly 3.5 mi and 1,000 ft to the face)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_north_peak_northeast_face",
+    "verdict": "alpine",
+    "reason": "Four-pitch face on a 12,000 ft peak reached by an off-trail walk past Saddlebag Lake."
+   },
+   {
+    "id": "ca_northwest_ridge",
+    "verdict": "alpine",
+    "reason": "Ridge to the summit of North Peak from the Saddlebag Lake approach."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/north-peak/150613",
+   "https://summitpost.org/northwest-ridge/161532"
+  ]
+ },
+ {
+  "area_id": "wy_north_side",
+  "area_character": "crag",
+  "approach": "Class 3 scramble down the left side of Corbet's Couloir at the top of the tram, or resort-guided; short climbs",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_01_diffs_and_biffs",
+    "verdict": "sport",
+    "reason": "Short routes on a resort cliff beside the couloir, bolted per Mountain Project listings."
+   },
+   {
+    "id": "wy_05_harebell",
+    "verdict": "sport",
+    "reason": "Short routes on a resort cliff beside the couloir, bolted per Mountain Project listings."
+   },
+   {
+    "id": "wy_06_nature_hike",
+    "verdict": "sport",
+    "reason": "Short routes on a resort cliff beside the couloir, bolted per Mountain Project listings."
+   },
+   {
+    "id": "wy_03_rus_s",
+    "verdict": "sport",
+    "reason": "Short routes on a resort cliff beside the couloir, bolted per Mountain Project listings."
+   },
+   {
+    "id": "wy_02_saxifrage",
+    "verdict": "sport",
+    "reason": "Short routes on a resort cliff beside the couloir, bolted per Mountain Project listings."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106860637/corbets-couloir",
+   "https://www.tetongravity.com/rock-climbing-at-jackson-hole-resort"
+  ]
+ }
+]

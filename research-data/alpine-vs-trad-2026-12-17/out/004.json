@@ -1,0 +1,339 @@
+[
+ {
+  "area_id": "wy_block_tower",
+  "area_character": "mountain",
+  "approach": "long hike past Lonesome Lake and Pingora to Cirque Lake, then talus and possible snow (several hours)",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_5_5_chimney",
+    "verdict": "alpine",
+    "reason": "Summit route on a 12,200 ft Cirque of the Towers peak, reached by a long backcountry approach with possible snow travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109367363/block-tower",
+   "https://open-tacos-4mlzexxoa-openbeta-dev.vercel.app/climb/89dbd97a-047e-5ed4-83de-40c7341847a3/55-chimney"
+  ]
+ },
+ {
+  "area_id": "ak_blueberry_block",
+  "area_character": "crag",
+  "approach": "short walk from a roadside pullout at the Thompson Pass hairpin; rappel in from top suggested",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_blueberry_buckets",
+    "verdict": "unsure",
+    "reason": "Roadside crag but no page says whether this line is bolted or gear-protected."
+   },
+   {
+    "id": "ak_blueberry_crack",
+    "verdict": "trad",
+    "reason": "Roadside crag route named for a crack, with no bolts reported."
+   },
+   {
+    "id": "ak_bluebies",
+    "verdict": "unsure",
+    "reason": "Protection style is not given on the pages I opened."
+   },
+   {
+    "id": "ak_s_k_k",
+    "verdict": "unsure",
+    "reason": "Protection style is not given on the pages I opened."
+   },
+   {
+    "id": "ak_talons",
+    "verdict": "unsure",
+    "reason": "Protection style is not given on the pages I opened."
+   },
+   {
+    "id": "ak_unknown_13",
+    "verdict": "unsure",
+    "reason": "Protection style is not given on the pages I opened."
+   },
+   {
+    "id": "ak_unknown_3_4",
+    "verdict": "unsure",
+    "reason": "Protection style is not given on the pages I opened."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107215810/blueberry-block",
+   "https://www.valdezalaska.org/discover/hiking-trails/berry-trail/"
+  ]
+ },
+ {
+  "area_id": "nh_bondcliff",
+  "area_character": "mountain",
+  "approach": "about 9 miles and 3,100 ft gain on trail from the Kancamagus, overnight in the Pemigewasset Wilderness",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nh_007",
+    "verdict": "alpine",
+    "reason": "Short 5.6 line on a remote mountain buttress that needs a long wilderness hike in, so it is a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107894067/bondcliff",
+   "https://www.summitpost.org/bondcliff/229443"
+  ]
+ },
+ {
+  "area_id": "wy_boulder_island",
+  "area_character": "crag",
+  "approach": "about 0.75 mi trail from Leigh Lake parking, then a short swim or boat portage to the island",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_boulder_island_bohemianism_original_route",
+    "verdict": "trad",
+    "reason": "One-pitch gear route on a small island boulder close to the trailhead."
+   },
+   {
+    "id": "wy_boulder_island_8_routes",
+    "verdict": "toprope",
+    "reason": "Page says these are toprope lines from bolt anchors on the boulder."
+   },
+   {
+    "id": "wy_sw_side",
+    "verdict": "toprope",
+    "reason": "Listed as a toprope on the island boulder."
+   },
+   {
+    "id": "wy_w_side",
+    "verdict": "toprope",
+    "reason": "Listed as a toprope on the island boulder."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106547716/boulder-island",
+   "https://summitpost.org/incurably-bent-on-self-abuse/186243"
+  ]
+ },
+ {
+  "area_id": "co_broadhead_the",
+  "area_character": "mountain",
+  "approach": "many-mile hike up South Castle Creek to the Castles near Storm Pass at about 12,000 ft",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_corona_curve",
+    "verdict": "alpine",
+    "reason": "Two-pitch route on a high tower in the Castles reached by a long wilderness approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121664152/the-broadhead",
+   "https://www.mountainproject.com/area/114041371/the-castles"
+  ]
+ },
+ {
+  "area_id": "ut_broads_fork_2",
+  "area_character": "mountain",
+  "approach": "walk the Lisa Falls trail until it ends, then bushwhack and scramble about 4,800 ft up the couloir",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_lisa_falls_couloir_broads_fork_twin_peaks",
+    "verdict": "alpine",
+    "reason": "Steep couloir scramble with an axe for glissading that leads to the Twin Peaks saddle, a mountain day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/110424141/lisa-falls-couloir-broads-fork-twin-peaks",
+   "https://www.summitpost.org/july-10th-2004-lisa-falls/73971"
+  ]
+ },
+ {
+  "area_id": "ca_broken_tiers_transformer_wall",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_bermuda_highway",
+    "verdict": "unsure",
+    "reason": "I found no usable page for this wall."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "mt_bud_wall_the",
+  "area_character": "crag",
+  "approach": "unknown time; climbers trail from a meadow across two scree fields in Wolverine Bowl, a sub-alpine limestone bowl",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_boy_scout_hand_grenade",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_bud_s_route",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_dance_floor_stalker",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_eat_pray_kill",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_emotional_chaffing",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_hippy_killin_conundrum",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_pray_kill_eat",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_profanity_prayers",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_ridin_for_justice",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   },
+   {
+    "id": "mt_the_beat_connection",
+    "verdict": "sport",
+    "reason": "Listed as a bolted sport route on a short wall in a sub-alpine bowl."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113068646/the-bud-wall",
+   "https://www.mountainproject.com/area/109341880/wolverine-bowl"
+  ]
+ },
+ {
+  "area_id": "ca_budd_creek",
+  "area_character": "unknown",
+  "approach": "unknown; Budd Creek use trails start at the Cathedral Lakes trailhead",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_unknown_134",
+    "verdict": "unsure",
+    "reason": "No page describes this unnamed route or its crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105835696/cathedral-peak"
+  ]
+ },
+ {
+  "area_id": "ca_buzz_buckets",
+  "area_character": "crag",
+  "approach": "short rough trail from Big Cove North",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_buzz_buckets",
+    "verdict": "toprope",
+    "reason": "Page lists this as a toprope on anchor bolts only."
+   },
+   {
+    "id": "ca_hand_over_your_bucket",
+    "verdict": "toprope",
+    "reason": "Page lists this as a toprope on anchor bolts only."
+   },
+   {
+    "id": "ca_where_s_my_bucket",
+    "verdict": "toprope",
+    "reason": "Page lists this as a toprope on anchor bolts only."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/118613224/buzz-buckets",
+   "https://mountainproject.com/area/117719289/frenchman-lake"
+  ]
+ },
+ {
+  "area_id": "ca_campground_crags",
+  "area_character": "crag",
+  "approach": "short walk from Boulder Basin campsite 1 along a dirt road and hillside",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_candy_shack_crack",
+    "verdict": "trad",
+    "reason": "Short formation route at a campground, listed as trad with no bolts."
+   },
+   {
+    "id": "ca_dirty_trixters",
+    "verdict": "trad",
+    "reason": "Short formation route at a campground, listed as trad with no bolts."
+   },
+   {
+    "id": "ca_ride_the_lightning_3",
+    "verdict": "trad",
+    "reason": "Short formation route at a campground, listed as trad with no bolts."
+   },
+   {
+    "id": "ca_sugar_shack_2",
+    "verdict": "trad",
+    "reason": "Short formation route at a campground, listed as trad with no bolts."
+   },
+   {
+    "id": "ca_two_scoops_3",
+    "verdict": "trad",
+    "reason": "Short formation route at a campground, listed as trad with no bolts."
+   },
+   {
+    "id": "ca_you_don_t_got_it_till_you_get_it",
+    "verdict": "trad",
+    "reason": "Short formation route at a campground, listed as trad with no bolts."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/118172335/campground-crags",
+   "https://www.mountainproject.com/area/105991223/boulder-basin"
+  ]
+ },
+ {
+  "area_id": "ak_carmack_spires",
+  "area_character": "mountain",
+  "approach": "long creek and ridge approach above Bridal Veil Falls to a notch above the Carmack Glacier, with snow-covered crevasses",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_the_middle_finger",
+    "verdict": "alpine",
+    "reason": "Spire in a glacier-side notch reached by glacier travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117624257/carmack-spires",
+   "https://stg.openbeta.io/climb/597cea72-368d-5d75-a3aa-8ea8f710b3cd/the-middle-finger"
+  ]
+ }
+]

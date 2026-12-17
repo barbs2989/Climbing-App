@@ -1,0 +1,352 @@
+[
+ {
+  "area_id": "id_quator_lake",
+  "area_character": "crag",
+  "approach": "drive Big Creek Road from Yellow Pine to an old mine road, short walk (access road status uncertain)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_at_first_glance",
+    "verdict": "sport",
+    "reason": "Mountain Project calls the crag a small sport-climbing area and tags both routes sport."
+   },
+   {
+    "id": "id_solitude",
+    "verdict": "sport",
+    "reason": "Mountain Project calls the crag a small sport-climbing area and tags both routes sport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109447762/quator-lake",
+   "https://www.mountainproject.com/area/109447726"
+  ]
+ },
+ {
+  "area_id": "ca_queen_jane_area",
+  "area_character": "crag",
+  "approach": "~500 yd up a talus fan above Dinosaur Crag (~1/4 mi), roadside Tioga Road at ~10,500 ft",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_mister_catastrophe",
+    "verdict": "trad",
+    "reason": "Short crack routes on a roadside high-altitude escarpment, all listed trad, a crag day despite the elevation."
+   },
+   {
+    "id": "ca_queen_jane",
+    "verdict": "trad",
+    "reason": "Short crack routes on a roadside high-altitude escarpment, all listed trad, a crag day despite the elevation."
+   },
+   {
+    "id": "ca_slice_of_life",
+    "verdict": "trad",
+    "reason": "Short crack routes on a roadside high-altitude escarpment, all listed trad, a crag day despite the elevation."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111077360/queen-jane-area",
+   "https://app.advcollective.com/climbing/queen-jane-area-climbing-guide-high-altitude-granite-cracks-in-california"
+  ]
+ },
+ {
+  "area_id": "or_rabbit_ears_2",
+  "area_character": "mountain",
+  "approach": "~1.5 h hike from High Lake Rim Trailhead, Malheur NF (Strawberry Mountains)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "or_large_ear_direct",
+    "verdict": "alpine",
+    "reason": "A rock formation in a mountain wilderness about 1.5 hours from the trailhead, topping out on the formation itself; only one source found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119341472/rabbit-ears"
+  ]
+ },
+ {
+  "area_id": "co_rabbit_ridge",
+  "area_character": "mountain",
+  "approach": "North Cottonwood Creek trailhead (9,880 ft), long day over Mt Columbia and Mt Harvard",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_harvard_and_columbia_traverse_bypass",
+    "verdict": "alpine",
+    "reason": "A ridge traverse linking two 14ers with exposed third-class and low-fifth terrain, a full mountain day."
+   },
+   {
+    "id": "co_rabbit_ridge_rabbit_ridge_direct",
+    "verdict": "alpine",
+    "reason": "A ridge traverse linking two 14ers with exposed third-class and low-fifth terrain, a full mountain day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/120028621/harvard-and-columbia-traverse-bypass",
+   "https://www.14ers.com/route.php?route=harv4"
+  ]
+ },
+ {
+  "area_id": "ak_radio_control_tower",
+  "area_character": "mountain",
+  "approach": "fly from Talkeetna to Denali Base Camp, then glacier travel roped up",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ak_morning_salutes",
+    "verdict": "alpine",
+    "reason": "A nunatak summit in the Kahiltna glacier basin reached by air and crevasse travel."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/un-8-670-radio-control-tower/409711",
+   "https://en.wikipedia.com/wiki/Radio_Control_Tower"
+  ]
+ },
+ {
+  "area_id": "mt_rain_cave_the",
+  "area_character": "crag",
+  "approach": "Wolverine Bowl meadow trail then scree to the cave below Ross Pass (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_henry_s_route",
+    "verdict": "unsure",
+    "reason": "Hard cave routes flagged S on the page and probably bolted, but no source I opened states bolts or an approach time."
+   },
+   {
+    "id": "mt_phantom",
+    "verdict": "unsure",
+    "reason": "Hard cave routes flagged S on the page and probably bolted, but no source I opened states bolts or an approach time."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/the-rain-cave-/113068632",
+   "https://www.mountainproject.com/area/109341880/wolverine-bowl"
+  ]
+ },
+ {
+  "area_id": "co_rain_delay_crag",
+  "area_character": "mountain",
+  "approach": "third-party guide says ~6 mi from Glacier Gorge trailhead at ~11,400 ft; unverified",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_rain_delay",
+    "verdict": "alpine",
+    "reason": "A one-to-two pitch route at about 11,400 ft deep in an RMNP basin, a long backcountry approach if the single guide page is right."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/rain-delay-crag-colorados-quiet-alpine-escape",
+   "https://stephabegg.com/trip-reports/colorado/spearhead-kingfisher/"
+  ]
+ },
+ {
+  "area_id": "id_ramshorn_canyon_climbs",
+  "area_character": "crag",
+  "approach": "steep trail up forest and wash from the trailhead to the canyon main wall (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "id_the_high_lonesome",
+    "verdict": "sport",
+    "reason": "Mountain Project lists this five-pitch limestone face route as sport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119173364/ramshorn-canyon",
+   "https://www.mountainproject.com/route/111565016/high-lonesome"
+  ]
+ },
+ {
+  "area_id": "ca_real_cloud_ripper_tower_the",
+  "area_character": "crag",
+  "approach": "short rough trail through chaparral and boulders; shares path with Meteorology",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_alpine_breeze",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_atmospheric_phenomena",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_cumulonimbus",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_cumulus",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_fitz_s_folly",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_meteorology",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_north_west_arete_aka_nimbostratus",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_sierra_wave",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   },
+   {
+    "id": "ca_the_moon_dike",
+    "verdict": "trad",
+    "reason": "A Suicide/Tahquitz-style granite tower with a short approach and no source saying the routes are bolted, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109909589",
+   "https://app.advcollective.com/climbing/atmospheric-phenomena-at-cloud-ripper-towers"
+  ]
+ },
+ {
+  "area_id": "ut_red_pine_crag",
+  "area_character": "mixed",
+  "approach": "Red Pine trail from White Pine trailhead, several miles toward Red Pine Lake (hike to the lake ~3.5 h round trip); crag position on it unverified",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_azal_tinto",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_bodegas_trapiche",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_boxed_wine",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_cavas_de_weinert",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_chateau_lafitte",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_criolla",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_la_rioja_alta",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_periquita",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_pesquera",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_romanee_conti",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_tawny_porto",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_unknown_85",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_vina_ardanza",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   },
+   {
+    "id": "ut_vino_santo",
+    "verdict": "unsure",
+    "reason": "Vino Santo is tagged trad/alpine and the guidebook is a backcountry one, but I could not find the crag's own approach time, so I cannot call it."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/107226074/vino-santo",
+   "https://rakkup.com/guidebook/wasatch-backcountry-rock-climbing-guidebook/vino-santo/c57961"
+  ]
+ },
+ {
+  "area_id": "wy_red_sentinel",
+  "area_character": "mountain",
+  "approach": "Garnet Canyon trail past the Caves, then a couloir to the col below Disappointment Peak (long Teton backcountry)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_red_alert",
+    "verdict": "alpine",
+    "reason": "A summit tower in a high Teton col reached by Garnet Canyon and a couloir, climbed with rappel descent."
+   },
+   {
+    "id": "wy_regular_route",
+    "verdict": "alpine",
+    "reason": "A summit tower in a high Teton col reached by Garnet Canyon and a couloir, climbed with rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106387886/red-sentinel",
+   "https://www.mountainproject.com/route/106387890/regular-route"
+  ]
+ },
+ {
+  "area_id": "co_reign_of_women",
+  "area_character": "mountain",
+  "approach": "off-trail from US 550 via power lines to meadow camp, then grassy slope to a notch and down to the face (13,000 ft peak)",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_nazar_boncu_u",
+    "verdict": "alpine",
+    "reason": "A face on a 13,000 ft San Juan peak reached by off-trail travel from a camp, listed trad/alpine though the last pitch is bolted."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/120981206/grand-turk",
+   "https://open-tacos-5vf8thgf5-openbeta-dev.vercel.app/climb/b9cc2b9f-a174-5be0-9d4e-85ba32efbc09/nazar-boncugu"
+  ]
+ }
+]

@@ -1,0 +1,473 @@
+[
+ {
+  "area_id": "ak_garden_party_buttress",
+  "area_character": "crag",
+  "approach": "0.8 mi up Reed Lakes trail then steep moss scramble, 45-75 min",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_dirty_d",
+    "verdict": "trad",
+    "reason": "Low-angle gear-protected single pitch on a Hatcher Pass buttress under about 75 min from the lot, not a summit day."
+   },
+   {
+    "id": "ak_garden_party",
+    "verdict": "trad",
+    "reason": "Low-angle gear-protected single pitch on a Hatcher Pass buttress under about 75 min from the lot, not a summit day."
+   },
+   {
+    "id": "ak_garden_party_buttress_gizmo_s_duck_feet",
+    "verdict": "trad",
+    "reason": "Low-angle gear-protected single pitch on a Hatcher Pass buttress under about 75 min from the lot, not a summit day."
+   },
+   {
+    "id": "ak_never_let_you_go",
+    "verdict": "trad",
+    "reason": "Low-angle gear-protected single pitch on a Hatcher Pass buttress under about 75 min from the lot, not a summit day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/111999954/garden-party-buttress",
+   "https://www.mountainproject.com/area/111999938/the-crack-garden"
+  ]
+ },
+ {
+  "area_id": "nv_gecko_wall",
+  "area_character": "crag",
+  "approach": "unknown; the Lamoille Canyon Gecko Wall page could not be found (searches returned Red Rock and Texas walls of the same name)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_geckos_showing_off",
+    "verdict": "unsure",
+    "reason": "I could not find any page for a Lamoille Canyon Gecko Wall, only same-named walls elsewhere, so I leave the label."
+   },
+   {
+    "id": "nv_rattlesnake_got_the_gecko",
+    "verdict": "unsure",
+    "reason": "I could not find any page for a Lamoille Canyon Gecko Wall, only same-named walls elsewhere, so I leave the label."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113382918/gecko-wall",
+   "https://mountainproject.com/area/105790926/lamoille-canyon"
+  ]
+ },
+ {
+  "area_id": "co_gilpin_lake_amphitheatre",
+  "area_character": "mountain",
+  "approach": "~4 mi trail from Slavonia trailhead to Gilpin Lake, then off-trail over a col and talus; crag at 10,500 ft",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_deadbeat_mom_s_club",
+    "verdict": "alpine",
+    "reason": "A north-facing wilderness amphitheatre with a long hike plus off-trail talus, no walk-off or rap stations, so the day is committing mountain travel."
+   },
+   {
+    "id": "co_rumors_and_lies",
+    "verdict": "alpine",
+    "reason": "A north-facing wilderness amphitheatre with a long hike plus off-trail talus, no walk-off or rap stations, so the day is committing mountain travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106395051",
+   "https://stg.openbeta.io/climb/974aa3b0-9781-5eba-bb7f-f315832c1ef6/deadbeat-moms-club"
+  ]
+ },
+ {
+  "area_id": "co_girlfriend_wall_the",
+  "area_character": "mountain",
+  "approach": "~6 mi hike when the Mt. Blue Sky road is closed, then loose gullies into the basin; one site claims 30-45 min",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_another_shrubbery",
+    "verdict": "alpine",
+    "reason": "A high basin wall reached by a long hike and loose gully travel, and the routes themselves are listed as alpine trad."
+   },
+   {
+    "id": "co_knights_who_say_ni",
+    "verdict": "alpine",
+    "reason": "A high basin wall reached by a long hike and loose gully travel, and the routes themselves are listed as alpine trad."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/114552973/abyss-lake-basin",
+   "https://app.advcollective.com/climbing/knights-who-say-ni-at-the-girlfriend-wall-an-alpine-trad-classic"
+  ]
+ },
+ {
+  "area_id": "ak_glacier_view",
+  "area_character": "crag",
+  "approach": "unknown; no approach found",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_all_mixed_up",
+    "verdict": "unsure",
+    "reason": "A 3rd-class line with no source describing it, so I leave the label."
+   },
+   {
+    "id": "ak_brain_freeze",
+    "verdict": "unsure",
+    "reason": "A 3rd-class line with no source describing it, so I leave the label."
+   },
+   {
+    "id": "ak_chillout",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   },
+   {
+    "id": "ak_cracked_nice",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   },
+   {
+    "id": "ak_glacial_gifts",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   },
+   {
+    "id": "ak_grounded",
+    "verdict": "unsure",
+    "reason": "A 3rd-class line with no source describing it, so I leave the label."
+   },
+   {
+    "id": "ak_lost_found",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   },
+   {
+    "id": "ak_meowtain_breeze",
+    "verdict": "unsure",
+    "reason": "A 3rd-class line with no source describing it, so I leave the label."
+   },
+   {
+    "id": "ak_on_the_rocks",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   },
+   {
+    "id": "ak_silk",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   },
+   {
+    "id": "ak_smooth_ride",
+    "verdict": "sport",
+    "reason": "A short bolted pitch (similar routes list seven bolts and a chain anchor) at a Valdez crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/119285092/smooth-ride",
+   "https://www.mountainproject.com/area/112344764/valdez-glacier"
+  ]
+ },
+ {
+  "area_id": "ca_golden_rock",
+  "area_character": "crag",
+  "approach": "~45 min steep talus from the Ellery Lake dam pullout on Tioga Road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_catt_and_moose",
+    "verdict": "trad",
+    "reason": "A crack-climbing buttress about 45 minutes uphill from the road, gear protected, with no summit or glacier travel."
+   },
+   {
+    "id": "ca_codex",
+    "verdict": "trad",
+    "reason": "A crack-climbing buttress about 45 minutes uphill from the road, gear protected, with no summit or glacier travel."
+   },
+   {
+    "id": "ca_full_speed_ahead",
+    "verdict": "trad",
+    "reason": "A crack-climbing buttress about 45 minutes uphill from the road, gear protected, with no summit or glacier travel."
+   },
+   {
+    "id": "ca_moon_dawg",
+    "verdict": "trad",
+    "reason": "A crack-climbing buttress about 45 minutes uphill from the road, gear protected, with no summit or glacier travel."
+   },
+   {
+    "id": "ca_moose_and_squirrel",
+    "verdict": "trad",
+    "reason": "A crack-climbing buttress about 45 minutes uphill from the road, gear protected, with no summit or glacier travel."
+   },
+   {
+    "id": "ca_the_speed_of_life",
+    "verdict": "trad",
+    "reason": "A crack-climbing buttress about 45 minutes uphill from the road, gear protected, with no summit or glacier travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112032226/golden-rock",
+   "https://app.advcollective.com/climbing/exploring-golden-rock-a-crack-climbers-granite-playground-in-california",
+   "https://mountainproject.com/route/105862976/the-speed-of-life"
+  ]
+ },
+ {
+  "area_id": "co_gothic_windows",
+  "area_character": "mixed",
+  "approach": "benches up a dirt road off US 550 south of Silverton, then power-line and game trails (time not stated); camping nearby",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_black_sea",
+    "verdict": "sport",
+    "reason": "The area page counts Gothic Windows as bolted sport routes; the individual route pages were not found."
+   },
+   {
+    "id": "co_get_your_trabzon",
+    "verdict": "sport",
+    "reason": "The area page counts Gothic Windows as bolted sport routes; the individual route pages were not found."
+   },
+   {
+    "id": "co_taksim_square",
+    "verdict": "sport",
+    "reason": "The area page counts Gothic Windows as bolted sport routes; the individual route pages were not found."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/120981206/grand-turk"
+  ]
+ },
+ {
+  "area_id": "id_grand_mogul",
+  "area_character": "mountain",
+  "approach": "Redfish Lake boat shuttle (or 6 mi hike) then a couloir",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "id_chockstone_couloir",
+    "verdict": "alpine",
+    "reason": "A 5.4 snow-and-rock couloir on a Sawtooth summit reached by a lake shuttle, a full mountain day."
+   }
+  ],
+  "sources": [
+   "https://sawtoothguides.com/routes/grand-mogul/",
+   "https://www.mountainproject.com/route/111888709/chockstone-couloir",
+   "https://summitpost.org/chockstone-couloir/185143"
+  ]
+ },
+ {
+  "area_id": "wy_grand_teton_traverses",
+  "area_character": "mountain",
+  "approach": "varies; multi-summit traverses of the Teton ridge",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_cathedral_traverse",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverses the area page calls serious undertakings in alpine terrain."
+   },
+   {
+    "id": "wy_cloudveil_traverse",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverses the area page calls serious undertakings in alpine terrain."
+   },
+   {
+    "id": "wy_grand_teton_traverses_full_symmetry_traverse",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverses the area page calls serious undertakings in alpine terrain."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120988387/grand-teton-traverses",
+   "https://www.whitecoatinvestor.com/how-mere-mortals-can-do-the-cathedral-traverse-in-a-day/"
+  ]
+ },
+ {
+  "area_id": "id_grandjean",
+  "area_character": "crag",
+  "approach": "near the Grandjean trailhead/Sawtooth Lodge road (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_dia_de_los_padres",
+    "verdict": "trad",
+    "reason": "A small outcrop route listed as gear-protected with a tree anchor, reached from the road-end area."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120127839/grandjean",
+   "https://stg.openbeta.io/climb/685c406a-322e-5926-ae25-fdb2aba393d1/dia-de-los-padres"
+  ]
+ },
+ {
+  "area_id": "ca_grandstand_the",
+  "area_character": "crag",
+  "approach": "about 100 yards up the road from Cathedral Rock, then a short uphill walk",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_becky_s_corner",
+    "verdict": "trad",
+    "reason": "Listed as a 5.9 trad route, on a small crag a few minutes from the road."
+   },
+   {
+    "id": "ca_blue_moon_2",
+    "verdict": "sport",
+    "reason": "Eight of this crag's ten routes are listed as sport, on a small wall about 100 yards off the road."
+   },
+   {
+    "id": "ca_grand_slam",
+    "verdict": "sport",
+    "reason": "Eight of this crag's ten routes are listed as sport, on a small wall about 100 yards off the road."
+   },
+   {
+    "id": "ca_pop_fly",
+    "verdict": "sport",
+    "reason": "Eight of this crag's ten routes are listed as sport, on a small wall about 100 yards off the road."
+   },
+   {
+    "id": "ca_spark_plug_2",
+    "verdict": "sport",
+    "reason": "Eight of this crag's ten routes are listed as sport, on a small wall about 100 yards off the road."
+   },
+   {
+    "id": "ca_straight_away",
+    "verdict": "sport",
+    "reason": "Eight of this crag's ten routes are listed as sport, on a small wall about 100 yards off the road."
+   },
+   {
+    "id": "ca_ten_a_my_ass",
+    "verdict": "sport",
+    "reason": "Eight of this crag's ten routes are listed as sport, on a small wall about 100 yards off the road."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/107563396/the-grandstand",
+   "https://www.mountainproject.com/route/119020674/beckys-corner"
+  ]
+ },
+ {
+  "area_id": "ut_green_meadow_crags",
+  "area_character": "crag",
+  "approach": "20-25 min over flat ground (~0.6 mi) from the Highline Trail lot, at 10,396 ft",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ut_5_between_2_trees",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_4_black_streak",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_14_cougar_cave_arete",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_9_east_face_mysteries",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_11_end_of_a_good_day",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_18_exposure_arete",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_2_fear_trembling",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_10_gabe_s_corner",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_green_meadow_crags_20_hail_hearty",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_3_hedge_trimmer",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_7_horizontal_crack_madness",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_1_hot_thorny_black_streak_wall",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_15_i_m_all_thumbs",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_12_late_day_surprise",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_8_mystery_buttress",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_19_organ_harvest",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_green_meadow_crags_21_passive_aggressive",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_17_purple_gerbil",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_16_screaming_kitties_exposure_arete_wall",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_13_short_sassy_cave_buttress_wall",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   },
+   {
+    "id": "ut_6_wuhan_bats",
+    "verdict": "trad",
+    "reason": "A south-facing cliff band with crack routes protected by gear, about 25 minutes from the parking lot."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120884476/green-meadow-crags"
+  ]
+ }
+]

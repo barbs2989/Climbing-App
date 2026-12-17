@@ -1,0 +1,244 @@
+[
+ {
+  "area_id": "ca_french_canyon",
+  "area_character": "mountain",
+  "approach": "long backcountry hike from Pine Creek trailhead past Upper Pine Lake into French Canyon (multi-hour, off the maintained trail)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_french_canyon_meet_your_shower",
+    "verdict": "alpine",
+    "reason": "An 8-pitch route deep in the High Sierra reached by a long hike beyond the lakes, so it is a mountain day; I found no page for the route itself."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105731962/pine-creek-canyon",
+   "https://www.highsierratopix.com/community/viewtopic.php?p=166665"
+  ]
+ },
+ {
+  "area_id": "wa_french_granite_crags",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_french_granite_crags_french_granite_bubble_slab",
+    "verdict": "unsure",
+    "reason": "I found no page on this crag or route, so I cannot place it."
+   }
+  ],
+  "sources": [
+   "https://washingtonclimbers.org/?p=12231"
+  ]
+ },
+ {
+  "area_id": "nu_frigga_1",
+  "area_character": "mountain",
+  "approach": "expedition: fly or boat to Baffin Island, glacier travel across Parade Glacier to an 800 m tower",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_frigga_1_ragnarok",
+    "verdict": "alpine",
+    "reason": "A 13-pitch aid and free wall on a glacier-ringed tower in Auyuittuq, a full expedition objective."
+   },
+   {
+    "id": "nu_frigga_1_slith_the_frightful",
+    "verdict": "alpine",
+    "reason": "A 13-pitch aid route on the same remote Arctic tower, listed as aid, alpine."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/126782639/frigga-1",
+   "https://www.mountainproject.com/route/126784046/slith-the-frightful"
+  ]
+ },
+ {
+  "area_id": "ca_n_gate_rock",
+  "area_character": "crag",
+  "approach": "walk up a paved road from the seasonal gate, then a short brush push to the boulder",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_n_gate_rock_gate_crack",
+    "verdict": "trad",
+    "reason": "A 6 m boulder-height crack a short walk from the road."
+   },
+   {
+    "id": "ca_n_gate_rock_pepper_crack",
+    "verdict": "trad",
+    "reason": "A 6 m easy crack that doubles as the boulder's downclimb, a crag-style roadside feature."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/105805235/keller-peak"
+  ]
+ },
+ {
+  "area_id": "ut_gates_of_hell_buttress",
+  "area_character": "crag",
+  "approach": "bushwhack and scree from a parking lot about half a mile west of Bridal Veil, up to an alcove below the face",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_gates_of_hell_buttress_gates_of_hell",
+    "verdict": "trad",
+    "reason": "A 12-pitch canyon-wall route reached by a short scree approach from the road that ends at the forest on the rim, so a valley-wall day rather than a summit."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-utah-gates-of-hell-south-side-of-provo-canyon-1985/"
+  ]
+ },
+ {
+  "area_id": "ca_gill_face",
+  "area_character": "crag",
+  "approach": "short walk past the fence line at Holcomb Valley Pinnacles",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_gill_face_john_gill",
+    "verdict": "trad",
+    "reason": "A 9 m single route on a roadside pinnacle with a short walk in."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121892596/gill-face",
+   "https://mountainproject.com/area/105805238/holcomb-valley-pinnacles"
+  ]
+ },
+ {
+  "area_id": "bc_gladsheim_peak",
+  "area_character": "mountain",
+  "approach": "Gimli Ridge trail, col and exposed traverse into Mulvey Basin (~6 km, 900 m gain), then camp at ~7,000 ft; snow gully to west ridge",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_gladsheim_peak_crystal_pocket",
+    "verdict": "alpine",
+    "reason": "A 10-pitch face on a Valhalla peak reached from a high basin camp over a col, and it finishes on the summit."
+   },
+   {
+    "id": "bc_gladsheim_peak_koedt_rowat_southwest_face_south_dihedral",
+    "verdict": "alpine",
+    "reason": "A multi-pitch face on the same remote peak, approached via the Mulvey Basin camp."
+   },
+   {
+    "id": "bc_gladsheim_peak_sw_face_to_se_ridge_route_3_variation",
+    "verdict": "alpine",
+    "reason": "A long summit route on the peak that needs the basin approach and camp."
+   },
+   {
+    "id": "bc_gladsheim_peak_west_ridge",
+    "verdict": "alpine",
+    "reason": "The standard summit route, via a snow gully from a basin camp, ending on the summit."
+   }
+  ],
+  "sources": [
+   "https://www.ronperrier.net/2017/10/08/gladsheim-peak/",
+   "https://mountainproject.com/area/123438937/gladsheim-peak"
+  ]
+ },
+ {
+  "area_id": "yt_glave_peak_three_guardsmen",
+  "area_character": "mountain",
+  "approach": "about 7 km and 780 m gain on trail to the ridge start (roughly 5 hours return), then technical ridge to Glave Peak",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "yt_glave_peak_three_guardsmen_nw_ridge",
+    "verdict": "alpine",
+    "reason": "A ridge route leading to a summit beyond a long hike on a remote Haines Pass mountain."
+   }
+  ],
+  "sources": [
+   "https://www.yukonhiking.ca/three_guardsmen.html",
+   "https://explorenorthblog.com/hiking-three-guardsmen-cirque/"
+  ]
+ },
+ {
+  "area_id": "ca_gleason_rock",
+  "area_character": "crag",
+  "approach": "drive Gleason Ranch Road to beneath the rock or roadside at Highway 178; short walk",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_gleason_rock_bad_sneakers",
+    "verdict": "trad",
+    "reason": "Reached from a ranch road below the rock with a short walk, so a crag day despite six pitches."
+   },
+   {
+    "id": "ca_gleason_rock_joe_s_route",
+    "verdict": "trad",
+    "reason": "A single-pitch route on a small cliff band at a road junction."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111906818/lower-kern-river-canyon"
+  ]
+ },
+ {
+  "area_id": "co_glen_cove_crack_shack",
+  "area_character": "crag",
+  "approach": "park at the Pikes Peak highway pullout and hike the loose screefield below the crag",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_glen_cove_crack_shack_crack_thief",
+    "verdict": "trad",
+    "reason": "A two-pitch crack on a roadside shield at Glen Cove ending on a ledge with rappels, a roadside formation high on a mountain."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/201419752/crack-thief",
+   "https://www.cmc.org/education-adventure/trips/routes-places/pikes-peak-glen-cove"
+  ]
+ },
+ {
+  "area_id": "bc_goat_lake_area",
+  "area_character": "mixed",
+  "approach": "hike to Lake of the Woods camp in Cathedral Park (long backcountry), then 4.5 km to Goat Lake and a scree traverse to the wall",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_goat_lake_area_patio_seating",
+    "verdict": "alpine",
+    "reason": "A 3-pitch route in a backcountry park basin reached by a long pack-in to a lake camp and a scree approach; I could not open a page for the route itself."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120807797/goat-lake-area",
+   "https://www.ubc-voc.com/wiki/Cathedral_Park"
+  ]
+ },
+ {
+  "area_id": "ab_grand_sentinel",
+  "area_character": "mountain",
+  "approach": "trail from Moraine Lake over Sentinel Pass (~710 m gain), then scree traverse to the spire",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_grand_sentinel_syd_and_nancy_in_paradise",
+    "verdict": "alpine",
+    "reason": "A route on a spire past a high pass, reached by a multi-hour mountain hike with summit finish."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/grand-sentinel/204804",
+   "https://stephabegg.com/?p=7864"
+  ]
+ }
+]

@@ -1,0 +1,534 @@
+[
+ {
+  "area_id": "nm_mummy_the",
+  "area": "Mummy, The",
+  "area_type": "crag",
+  "path": "Mummy, The < Mummy Canyon < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nm_allamistakeo",
+    "name": "Allamistakeo",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_navajo_peak",
+  "area": "Navajo Peak",
+  "area_type": "crag",
+  "path": "Navajo Peak < Indian Peaks < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_dicker_s_peck",
+    "name": "Dicker's Peck",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Two old but sound pitons on the summit serve as the rappel anchor, with assorted webbing left in place."
+   },
+   {
+    "id": "co_north_face_4",
+    "name": "North Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.3",
+    "pitches": 2,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_north_face_of_dicker_s_peck",
+    "name": "North Face of Dicker's Peck",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_needle_rock",
+  "area": "Needle Rock",
+  "area_type": "crag",
+  "path": "Needle Rock < Pig Rock Area < Pyramid Lake Area < Western Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nv_southwest_gully",
+    "name": "Southwest Gully",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_west_face_gully",
+    "name": "West Face Gully",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_needle_rock",
+  "area": "Needle Rock",
+  "area_type": "crag",
+  "path": "Needle Rock < Telluride/Norwood area < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_west_face_8",
+    "name": "West Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_nomad_wall_the",
+  "area": "Nomad Wall, The",
+  "area_type": "crag",
+  "path": "Nomad Wall, The < Wolverine Bowl < Bridger Range < Southwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "mt_mama_be_good",
+    "name": "Mama Be Good",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_open_project",
+    "name": "Open Project",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13-",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_noname_needle",
+  "area": "Noname Needle",
+  "area_type": "crag",
+  "path": "Noname Needle < The Needles < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_noname_needle_standard_route",
+    "name": "Noname Needle, Standard Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_north_east_ridge",
+  "area": "North East Ridge",
+  "area_type": "crag",
+  "path": "North East Ridge < Mt. Hoffman < May Lake Area < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_ne_ridge_2",
+    "name": "NE Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_ne_face",
+    "name": "NE face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_north_face_3",
+  "area": "North Face",
+  "area_type": "crag",
+  "path": "North Face < Dike Wall < Lake George < Mammoth Lakes Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": 20,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_box_lunch",
+    "name": "Box Lunch",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11d",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_dominatrix",
+    "name": "Dominatrix",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_it_s_all_in_the_genes",
+    "name": "It's All in the Genes",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_mongoloid",
+    "name": "Mongoloid",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_mr_d_n_a",
+    "name": "Mr. D.N.A.",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_mr_kamikaze",
+    "name": "Mr. Kamikaze",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_north_face_13",
+  "area": "North Face",
+  "area_type": "crag",
+  "path": "North Face < Whatchacallit Dome < Twin Bridges < Glen Aulin Area < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_yellow_brick_road_2",
+    "name": "Yellow Brick Road",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_north_guard",
+  "area": "North Guard",
+  "area_type": "crag",
+  "path": "North Guard < Great Western & Kings/Kern Divide < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_west_ridge_of_north_guard_the_parapet_ridge",
+    "name": "West Ridge of North Guard-The parapet ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Start at Roads End in Cedar Grove and follow the Bubbs Creek trail east, crossing several small bridges and climbing switchbacks out of the canyon to the upper ",
+    "descent": "Come down the way you went up. From the summit block drop into a chute, then reach a narrow class 3 crack and ramp syste"
+   }
+  ]
+ },
+ {
+  "area_id": "ca_north_peak",
+  "area": "North Peak",
+  "area_type": "crag",
+  "path": "North Peak < Hoover Wilderness < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_north_peak_northeast_face",
+    "name": "Northeast Face",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 4,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_northwest_ridge",
+    "name": "Northwest Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_north_side",
+  "area": "North Side",
+  "area_type": "crag",
+  "path": "North Side < Corbet's Couloir < Jackson Hole Mountain Resort < Jackson Hole < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_01_diffs_and_biffs",
+    "name": "Diffs and Biffs",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_05_harebell",
+    "name": "Harebell",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_06_nature_hike",
+    "name": "Nature Hike",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 26,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_03_rus_s",
+    "name": "RUS's",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_02_saxifrage",
+    "name": "Saxifrage",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

@@ -1,0 +1,682 @@
+[
+ {
+  "area_id": "id_quator_lake",
+  "area": "Quator Lake",
+  "area_type": "crag",
+  "path": "Quator Lake < Yellow Pine to Big Creek < Central Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "id_at_first_glance",
+    "name": "At First Glance",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b/c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_solitude",
+    "name": "Solitude",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13a/b",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_queen_jane_area",
+  "area": "Queen Jane Area",
+  "area_type": "crag",
+  "path": "Queen Jane Area < Lee Vining Canyon / Tioga Road < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_mister_catastrophe",
+    "name": "Mister Catastrophe",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_queen_jane",
+    "name": "Queen Jane",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_slice_of_life",
+    "name": "Slice of Life",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "or_rabbit_ears_2",
+  "area": "Rabbit Ears",
+  "area_type": "crag",
+  "path": "Rabbit Ears < Strawberry Mountains < Northeast Oregon < Oregon < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "or_large_ear_direct",
+    "name": "Large Ear Direct",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_rabbit_ridge",
+  "area": "Rabbit Ridge",
+  "area_type": "crag",
+  "path": "Rabbit Ridge < Buena Vista < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_harvard_and_columbia_traverse_bypass",
+    "name": "Harvard and Columbia Traverse (Bypass)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_rabbit_ridge_rabbit_ridge_direct",
+    "name": "Rabbit Ridge (Direct)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "bouldering",
+     "alpine"
+    ],
+    "grade": "5.7 V0 PG13",
+    "pitches": 1,
+    "length_m": 4877,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ak_radio_control_tower",
+  "area": "Radio Control Tower",
+  "area_type": "crag",
+  "path": "Radio Control Tower < Denali National Park < Interior Alaska/Alaska Range < Alaska < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ak_morning_salutes",
+    "name": "Morning Salutes",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_rain_cave_the",
+  "area": "Rain Cave, The",
+  "area_type": "crag",
+  "path": "Rain Cave, The < Wolverine Bowl < Bridger Range < Southwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "mt_henry_s_route",
+    "name": "Henry's Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 0,
+    "length_m": 35,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_phantom",
+    "name": "Phantom",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13a",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_rain_delay_crag",
+  "area": "Rain Delay Crag",
+  "area_type": "crag",
+  "path": "Rain Delay Crag < Glacier Gorge < Rocky Mountain National Park < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_rain_delay",
+    "name": "Rain Delay",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "id_ramshorn_canyon_climbs",
+  "area": "Ramshorn Canyon Routes",
+  "area_type": "crag",
+  "path": "Ramshorn Canyon Routes < Ramshorn Canyon < Lost River Range < Central Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "id_the_high_lonesome",
+    "name": "The High Lonesome",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a/b",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_real_cloud_ripper_tower_the",
+  "area": "Real Cloud Ripper Tower, The",
+  "area_type": "crag",
+  "path": "Real Cloud Ripper Tower, The < Cloud Ripper Towers < Tahquitz & Suicide Rocks < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_alpine_breeze",
+    "name": "Alpine Breeze",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 2,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_atmospheric_phenomena",
+    "name": "Atmospheric Phenomena",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_cumulonimbus",
+    "name": "Cumulonimbus",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "The anchor is on a tree; descend by walking off the back."
+   },
+   {
+    "id": "ca_cumulus",
+    "name": "Cumulus",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_fitz_s_folly",
+    "name": "Fitz's Folly",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 2,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_meteorology",
+    "name": "Meteorology",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_north_west_arete_aka_nimbostratus",
+    "name": "North West Arete, AKA. Nimbostratus",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_sierra_wave",
+    "name": "Sierra Wave",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_moon_dike",
+    "name": "The Moon Dike",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Anchor on gear or a bush; walk back off."
+   }
+  ]
+ },
+ {
+  "area_id": "ut_red_pine_crag",
+  "area": "Red Pine Crag",
+  "area_type": "crag",
+  "path": "Red Pine Crag < Little Cottonwood Canyon < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ut_azal_tinto",
+    "name": "Azal Tinto",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_bodegas_trapiche",
+    "name": "Bodegas Trapiche",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Rappel off a top sling, then from a tree to the ground; a 70 m (230 ft) rope is okay."
+   },
+   {
+    "id": "ut_boxed_wine",
+    "name": "Boxed Wine",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_cavas_de_weinert",
+    "name": "Cavas de Weinert",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_chateau_lafitte",
+    "name": "Chateau Lafitte",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10-",
+    "pitches": 0,
+    "length_m": 40,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_criolla",
+    "name": "Criolla",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 2,
+    "length_m": 64,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_la_rioja_alta",
+    "name": "La Rioja Alta",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_periquita",
+    "name": "Periquita",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "A slung horn at the top is the rappel point, down to the ledge; after that, rappel from a pine tree to the ground."
+   },
+   {
+    "id": "ut_pesquera",
+    "name": "Pesquera",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Move across and down from the belay to the bolt anchor on Vina Ardanza and rappel from it."
+   },
+   {
+    "id": "ut_romanee_conti",
+    "name": "Romanee-Conti",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 67,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_tawny_porto",
+    "name": "Tawny Porto",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 40,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_unknown_85",
+    "name": "Unknown",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_vina_ardanza",
+    "name": "Vina Ardanza",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_vino_santo",
+    "name": "Vino Santo",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_red_sentinel",
+  "area": "Red Sentinel",
+  "area_type": "crag",
+  "path": "Red Sentinel < Grand Teton National Park < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_red_alert",
+    "name": "Red Alert",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 52,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_regular_route",
+    "name": "Regular Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_reign_of_women",
+  "area": "Reign of Women",
+  "area_type": "crag",
+  "path": "Reign of Women < Grand Turk < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_nazar_boncu_u",
+    "name": "Nazar Boncuğu",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]
