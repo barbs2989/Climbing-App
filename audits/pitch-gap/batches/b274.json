@@ -1,0 +1,577 @@
+{
+ "skip_reasons": {
+  "bc_guardian_peak_south_face_slabs": "stored 5-pitch table already holds everything the text gives",
+  "bc_hail_mary_wall_central_pillar": "no per-pitch text",
+  "bc_howe_sound_redoubt_wall_this_fortress_built_by_nature": "narrative, pitches not described one by one",
+  "bc_icefall_brook_blue_lagoon": "stored table already holds the only per-pitch detail in the text",
+  "bc_icefall_brook_mexican_overdrive": "only P1 and a lumped P2-4 given",
+  "bc_jordan_river_walls_plaisir": "no per-pitch text"
+ },
+ "bc_hail_mary_wall_costal_junction": {
+  "area": "bc_hail_mary_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "Shares its start with a neighbouring route, but at the first roof veers right around a corner, passes through a vertical slot, and angles rightward over the face to a small-ledge anchor. The lower section is steeper, with enjoyable moves. Can stand alone as a single pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "A broken crack system on the face between two neighbours, long, balancy and sustained, with many side pulls in deceptively thin shallow cracks."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116971208"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116971208": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_hail_mary_wall_costal_junction.txt"
+   },
+   "changed": "Wrote both pitches; lengths not given. Descent is three rappels on a neighbour's anchors, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_hail_mary_wall_to_hell_with_mary": {
+  "area": "bc_hail_mary_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 25,
+    "notes": "A corner, then a roof to pull, then a sideways traverse to the shared anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "A right-facing corner with discontinuous cracks, identical to the neighbouring route's pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "notes": "From the anchor, work right via a corner and finish on a crack in the buttress."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125729389"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125729389": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_hail_mary_wall_to_hell_with_mary.txt"
+   },
+   "changed": "Wrote all 3 pitches. Bolted anchors are shared with the neighbouring route until the last pitch.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_hail_mary_wall_welcome_to_the_neighbourhood": {
+  "area": "bc_hail_mary_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "bolts": 2,
+    "notes": "Corner slanting right, past a little roof, then a seam to a comfortable ledge. Two bolts plus small and medium cams."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "crux": true,
+    "notes": "Thin cracks and blocky holds reach a short roof with a bolt. Shift right into a sustained corner that curves left. Needs lots of small gear, and has two cruxes."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "notes": "Exposed, bolt-protected moves out right, then straight up a steep corner."
+   },
+   {
+    "pitch": "4",
+    "notes": "Short and easy; only worth doing for the walk-off."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201204729"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201204729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_hail_mary_wall_welcome_to_the_neighbourhood.txt"
+   },
+   "changed": "Wrote all 4 pitches; no lengths given. Shares pitch 1 with a neighbouring route but finishes at a different anchor.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "bc_hall_siding_you_crack_me_up": {
+  "area": "bc_hall_siding",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "The easy corner up to a large ledge with a bolted anchor, sport style."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "The big crack to the clifftop, trad. Some gear placements are awkward but the holds are good. Chain anchor at a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120969884"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120969884": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_hall_siding_you_crack_me_up.txt"
+   },
+   "changed": "Wrote both pitches; no lengths. A single 70 m rope can do the whole route if the second rope is brought up to limit drag.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_heart_rock_amphitheatre_the_heart_rock_cafe": {
+  "area": "bc_heart_rock_amphitheatre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 50,
+    "bolts": 16,
+    "notes": "Scramble a weakness, clipping the first bolt on a runner and a second before an awkward boulder move onto the slabs. Stay on the slab's left edge until you reach the wall face, then follow the bolts to the anchors."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "bolts": 12,
+    "notes": "Face climbing heads for a yellow roof. A good pocket helps you traverse left through it to a thin seam; avoid climbing too high and use solid footholds for the step across. Bolts trend up and left; treat one large flake with care. The bolts feel spaced but the moves are easy with comfortable clipping stances. Grade 5.10a/b."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 35,
+    "bolts": 13,
+    "crux": true,
+    "notes": "From the belay head right to the summit of a pedestal, then sort out an awkward move into a big diagonal crack. Pleasant laybacking with rests brings a thin ring-lock crux past the second fixed draw. Grade 5.10b/c."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 32,
+    "bolts": 10,
+    "notes": "Follow the crack for a couple of bolts, then up and right. Some bolts sit off the natural line to find better rock, so use runners. A series of mantles gains the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203862902"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203862902": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_heart_rock_amphitheatre_the_heart_rock_cafe.txt"
+   },
+   "changed": "Wrote all 4 pitches, and the 5 rappels listed top to bottom.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 30,
+    "station": "Fall-line rappel from the top",
+    "notes": "Straight down the fall line."
+   },
+   {
+    "n": 2,
+    "lengthM": 35,
+    "station": "Second rappel station",
+    "notes": "Saddlebag the ropes rather than throwing them. Fixed draws guide the off-fall-line rappel: descend the fall line to just below the draw, swing across, and clip it, or ropes can stick."
+   },
+   {
+    "n": 3,
+    "lengthM": 35,
+    "station": "Third rappel station",
+    "notes": "Saddlebag the ropes and use the fixed draws as on the previous rappel."
+   },
+   {
+    "n": 4,
+    "lengthM": 25,
+    "station": "Fourth rappel station",
+    "notes": "Fall-line rappel to a semi-protected stance in the gully. Take care moving into the gully."
+   },
+   {
+    "n": 5,
+    "lengthM": 30,
+    "station": "Fifth rappel station",
+    "notes": "Fall line to the base; pull the ropes from a protected spot near the route start."
+   }
+  ]
+ },
+ "bc_huckleberry_hill_soft_boys_do_good": {
+  "area": "bc_huckleberry_hill",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 25,
+    "bolts": 9,
+    "notes": "Takes on the steepest part of the wall with nice movement on good holds."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 25,
+    "bolts": 7,
+    "notes": "Step left out of the anchor onto gentle slab, easing in angle toward the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203633177"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203633177": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_huckleberry_hill_soft_boys_do_good.txt"
+   },
+   "changed": "Wrote both pitches; descent is two rappels to the ledge, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": "stored length 17 m vs 25 m per pitch in the text"
+  }
+ },
+ "bc_kashmir_wall_kashrunner": {
+  "area": "bc_kashmir_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "notes": "The first pitch of a neighbouring route, bolted."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.13b",
+    "crux": true,
+    "notes": "Traverse across a face from the first anchors to join the third pitch of an aid route. Mixed protection and very overhanging terrain."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "notes": "Up a corner, then some intriguing moves over the lip below the chains. Gear."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12a",
+    "notes": "Go left from the chains on steep face moves, then around the corner to the right for the finish. Gear."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121080288"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121080288": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kashmir_wall_kashrunner.txt"
+   },
+   "changed": "Wrote all 4 pitches; no lengths or bolt counts per pitch.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "bc_kashmir_wall_tintin_in_tibet": {
+  "area": "bc_kashmir_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climbs the obvious corner that slants left to a bolted anchor. Some tiny pieces help."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Leave the belay right into an awkward right-facing crack with good locks but marginal feet; this start is the crux. Once on the slanted slab above, turn right up the corner (left would join another route) and into a left-facing corner to a two-bolt anchor at the top. Doubles in finger sizes."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111983958"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111983958": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kashmir_wall_tintin_in_tibet.txt"
+   },
+   "changed": "Wrote both pitches; no per-pitch grades or lengths in the text.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_ketamux_joan_of_arc": {
+  "area": "bc_ketamux",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Two lines. One goes right through the blocky corner and around the tree, then onto a narrow slab and left again to a good ledge at 5.7; the other climbs the corner directly through a broken crack and delicate slabs at 5.9. Roughly 25 to 30 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 25,
+    "notes": "Face climbing, then the rib trending up and right to a sloping grassy ledge. A walk off to the left is possible."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 45,
+    "notes": "Traverse right, then stem up the long corner using good holds on the right."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119192816"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119192816": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_ketamux_joan_of_arc.txt"
+   },
+   "changed": "Wrote all 3 pitches; P1's two options and 25-30 m range kept in notes.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_khartoum_empire_strikes_back": {
+  "area": "bc_khartoum",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 15,
+    "notes": "Follow the crack that diagonally splits the face to its end, with a gear belay. Bring extra finger sizes for it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 40,
+    "bolts": 11,
+    "anchor": "bolted",
+    "crux": true,
+    "notes": "A short finger-crack dihedral onto the face, then knobs and 11 bolts to a bolted anchor shared with a neighbouring route. Technical."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106909281"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106909281": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_khartoum_empire_strikes_back.txt"
+   },
+   "changed": "Wrote both pitches; the route can continue up the neighbour or be rappelled 60 m to the base (two 60 m ropes).",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_khartoum_star_wars": {
+  "area": "bc_khartoum",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "bolted",
+    "notes": "The obvious finger crack that leans left across the face."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "anchor": "bolted",
+    "crux": true,
+    "notes": "Technical face climbing on knobs, with a short bolt-protected section."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "anchor": "bolted",
+    "notes": "Follows a flake onto the face, a bolt, then right to a crack, up to the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "anchor": "bolted",
+    "notes": "Dikes go up and left to a crack splitting the face."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "notes": "The obvious crack up to a tree island."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "notes": "Shift the belay left to the base of a huge dihedral, climb it to its end and belay on gear."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10a",
+    "notes": "Left across the face on bolts to a crack, then up to a ledge."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.9",
+    "lengthM": 55,
+    "anchor": "bolted",
+    "notes": "Follows a horizontal crack to the right for 55 m."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.8",
+    "notes": "Short crack to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106861691"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106861691": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_khartoum_star_wars.txt"
+   },
+   "changed": "Wrote all 9 pitches; P6 is unnumbered in the text but sits between P5 and P7. Descent by walking up and right then rappelling, not a station list.",
+   "pitch_count_found": 9,
+   "other_findings": "none"
+  }
+ },
+ "bc_kicking_horse_canyon_asylum": {
+  "area": "bc_kicking_horse_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 50,
+    "anchor": "2 bolts",
+    "notes": "Low-angle ice that is thin or absent, with the odd pin or bolt if you spot them, leads to a two-bolt anchor beneath a broken, easy-angled corner. Bring pins in case the ice is thin."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "Choose between rolling ice leftward to a two-bolt belay on the right, or mixed ground up the broken corner with a few bolts to that same anchor."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 50,
+    "anchor": "2 bolts",
+    "notes": "Straight up ice that steepens, to a huge platform with a two-bolt anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "M7+",
+    "lengthM": 20,
+    "bolts": 11,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "The crux: a roof traverse of mixed climbing, 11 bolts, very exposed. After the final bolt, step onto ice at a belay cave with a two-bolt anchor; if ice has sealed the cave, climb on and build an anchor above."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI5",
+    "lengthM": 35,
+    "anchor": "tree",
+    "notes": "Out of the cave and straight up steep ice, probably sun-rotted in places. Belay from a tree at the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118278564"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118278564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kicking_horse_canyon_asylum.txt"
+   },
+   "changed": "Wrote all 5 pitches and the 3 rappels the text lists.",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Top of pitch 5 (tree)",
+    "notes": "Rappel to the top of pitch 3 on 70 m ropes."
+   },
+   {
+    "n": 2,
+    "station": "Top of pitch 3 (platform anchor)",
+    "notes": "Rappel to the top of pitch 1. Tie stopper knots: this rope-length is nearly the full 70 m."
+   },
+   {
+    "n": 3,
+    "station": "Top of pitch 1",
+    "notes": "Rappel to the ground."
+   }
+  ]
+ },
+ "bc_kicking_horse_canyon_essondale_right": {
+  "area": "bc_kicking_horse_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4",
+    "notes": "A steep curtain of about 12 m is followed by roughly 35 m of snow ledge and very low-angle ice to the foot of the pillar. Belay on the left, or climb another 10 m to a protected spot behind the pillar on the right."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Straight up the steep crux pillar to gentler ground, then belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "lengthM": 60,
+    "anchor": "tree",
+    "notes": "The final 60 m of rolling ice to a tree anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118257204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118257204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kicking_horse_canyon_essondale_right.txt"
+   },
+   "changed": "Wrote all 3 pitches; the text rappels the route but gives no stations.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_kicking_horse_canyon_lady_killer": {
+  "area": "bc_kicking_horse_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 40,
+    "anchor": "bolted",
+    "notes": "The notch leads to a bolted anchor on the right end of the wide snow ledge that separates the pitches."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3-4",
+    "lengthM": 40,
+    "anchor": "tree",
+    "notes": "Steeper ice up to a tree anchor at the right."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120346352"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120346352": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kicking_horse_canyon_lady_killer.txt"
+   },
+   "changed": "Wrote both pitches; descent is a single rappel on double 70s (60s will not reach), so no table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ }
+}
