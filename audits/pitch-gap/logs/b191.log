@@ -1,19 +1,64 @@
 skip skip_reasons — nothing to write
-REFUSING on_bon_echo_boris_route — it already has 3 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_compulsion — it already has 4 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_cool_corner — it already has 2 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_fanny_hill — it already has 4 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_inferno — it already has 2 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_knob_hill — it already has 3 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_one_pine — it already has 3 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_paradise_lost — it already has 3 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_winking_crack — it already has 2 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_bon_echo_womb_at_the_top — it already has 2 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_shotgun_riverside_bullets_before_breakfast — it already has 7 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_shotgun_riverside_full_moon — it already has 6 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_shotgun_riverside_red_tag_warriors — it already has 4 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING on_shotgun_riverside_the_stars_at_night — it already has 6 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
-REFUSING or_21_the_acid_castle_jagged_edge — it already has 2 pitch_detail entries — set "replace_pitch_detail": true if replacing them is the point
+
+on_bon_echo_boris_route  (Boris' Route · on_bon_echo)
+   pitch_detail: 3 entries
+   verified on re-read
+
+on_bon_echo_compulsion  (Compulsion · on_bon_echo)
+   pitch_detail: 4 entries
+   verified on re-read
+
+on_bon_echo_cool_corner  (Cool Corner · on_bon_echo)
+   pitch_detail: 2 entries
+   verified on re-read
+
+on_bon_echo_fanny_hill  (Fanny Hill · on_bon_echo)
+   pitch_detail: 4 entries
+   verified on re-read
+
+on_bon_echo_inferno  (Inferno · on_bon_echo)
+   pitch_detail: 2 entries
+   verified on re-read
+
+on_bon_echo_knob_hill  (Knob Hill · on_bon_echo)
+   pitch_detail: 3 entries
+   verified on re-read
+
+on_bon_echo_one_pine  (One Pine · on_bon_echo)
+   pitch_detail: 3 entries
+   verified on re-read
+
+on_bon_echo_paradise_lost  (Paradise Lost · on_bon_echo)
+   pitch_detail: 3 entries
+   verified on re-read
+
+on_bon_echo_winking_crack  (Winking Crack · on_bon_echo)
+   pitch_detail: 2 entries
+   verified on re-read
+
+on_bon_echo_womb_at_the_top  (Womb At The Top · on_bon_echo)
+   pitch_detail: 2 entries
+   verified on re-read
+
+on_shotgun_riverside_bullets_before_breakfast  (Bullets before Breakfast · on_shotgun_riverside)
+   pitch_detail: 7 entries
+   verified on re-read
+
+on_shotgun_riverside_full_moon  (Full Moon · on_shotgun_riverside)
+   pitch_detail: 6 entries
+   verified on re-read
+
+on_shotgun_riverside_red_tag_warriors  (Red Tag Warriors · on_shotgun_riverside)
+   pitch_detail: 4 entries
+   verified on re-read
+
+on_shotgun_riverside_the_stars_at_night  (The Stars at Night · on_shotgun_riverside)
+   pitch_detail: 6 entries
+   verified on re-read
+
+or_21_the_acid_castle_jagged_edge  (Jagged Edge · or_21_the_acid_castle)
+   pitch_detail: 2 entries
+   verified on re-read
 
 or_adventure_dog  (Adventure Dog · or_b_dog_wall)
    pitch_detail: 3 entries
