@@ -95,6 +95,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 
 ## 2. How it works — the scoring (audited 2026-10-15, 0323)
 Every number for a real climber comes from `leaderboard()` on the server; the client only picks a column and sorts.
+**Logging a climb refreshes the board without a reload**: the Logbook's own numbers come from the `logs` state, and the server boards (`leaderboard`, `leaderboard-top-climbs`, `rank_breakdown`) are named in `logReaders` (`lib/db-logs.js`), so every create, edit and delete of a log re-reads them once the write has landed. The `version` signature in `Leaderboards` alone was not enough: it changes before the write commits and ignores edits that change scoring (summit flag, photo, track).
 - **Who comes back (0379, 0568)**: the server values every board the tab offers (every
   Climbing type × every Ranking) and returns each climber who places in the TOP 100 of any of them, plus you — so each
   board's top 100 is exact however many climbers a scope holds. Your row carries `stats.standing`,

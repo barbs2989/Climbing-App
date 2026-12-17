@@ -254,7 +254,6 @@ Part of the current-state docs. The Conditions tab has its own doc: [conditions.
 | `src/components/RouteShareSheet.tsx` | `RouteShareSheet` — the route's share sheet: friends first, then Text, Email, Copy and More (lifted out of RouteDetail.jsx's render, PR60) |
 | `src/components/RoutePhotoLightbox.tsx` | `RoutePhotoLightbox` — a route photo full screen, with like, report and remove (lifted out of RouteDetail.jsx's render, PR60) |
 | `lib/typicalPatterns.js` | `TYPICAL`, `typicalFor`, `routeHasGlacierTravel`, `PATTERN_CHECKS`, `patternStatus` — what a route of its kind typically involves, checked against its reports (moved out of RouteDetail.jsx, PR60) |
-| `lib/popInterest.js` | `popInterest` — the climbers with this route as an objective (moved out of RouteDetail.jsx, PR60) |
 | `lib/routeGaps.js` | `gapPitches`, `gapTrack`, `_gapDist` — which facts a route is missing, for the add-it prompts (moved out of RouteDetail.jsx, PR60). The missing-rack prompt is no longer here: the RACK card draws it |
 | `lib/permitMention.js` | `PERMIT_NEG`, `PERMIT_PERIPHERAL`, `_pmSays` — whether route text really says a permit applies (moved out of RouteDetail.jsx, PR60) |
 | `lib/descentBeta.js` | `descentBeta`, `_descEdited` — the descent prose, with an agreed correction winning (moved out of RouteDetail.jsx, PR60) |
