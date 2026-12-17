@@ -1,0 +1,433 @@
+[
+ {
+  "area_id": "ca_wizard_s_hat",
+  "area_character": "mountain",
+  "approach": "5+ mi trail over Piute Pass from North Lake then cross-country; ~1 h more from a base camp above Muriel Lake",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_j_j_route",
+    "verdict": "alpine",
+    "reason": "Climbs a granite pinnacle in the high Sierra reached by a long trail-and-off-trail approach, with a rappel descent."
+   },
+   {
+    "id": "ca_west_ramp_of_wizard_s_hat",
+    "verdict": "alpine",
+    "reason": "Climbs a granite pinnacle in the high Sierra reached by a long trail-and-off-trail approach, with a rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119493309/wizards-hat",
+   "https://summitpost.org/southwest-slope-northwest-face/155668"
+  ]
+ },
+ {
+  "area_id": "ak_worthington_ridge_trail_routes",
+  "area_character": "crag",
+  "approach": "~3/4 mi and 500 ft up the Ridge Trail from the Worthington Glacier lot",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_chasm_of_joy",
+    "verdict": "trad",
+    "reason": "A 50 ft gear-protected chimney on a short hillside trail from a roadside lot, no glacier travel needed."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/112363825/chasm-of-joy?print=1"
+  ]
+ },
+ {
+  "area_id": "ny_z_loft",
+  "area_character": "crag",
+  "approach": "short walk from a dirt lot (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ny_bat_cave",
+    "verdict": "trad",
+    "reason": "Short wall route listed as gear protected, at a small low-elevation crag."
+   },
+   {
+    "id": "ny_courtyard_wall",
+    "verdict": "toprope",
+    "reason": "Its page lists it as top-rope only."
+   },
+   {
+    "id": "ny_crackin_baskin",
+    "verdict": "trad",
+    "reason": "Short wall route listed as gear protected, at a small low-elevation crag."
+   },
+   {
+    "id": "ny_long_arm_jim",
+    "verdict": "trad",
+    "reason": "Short wall route listed as gear protected, at a small low-elevation crag."
+   },
+   {
+    "id": "ny_mushroom_boulder",
+    "verdict": "trad",
+    "reason": "Short wall route listed as gear protected, at a small low-elevation crag."
+   },
+   {
+    "id": "ny_slippin_jimmy",
+    "verdict": "trad",
+    "reason": "Short wall route listed as gear protected, at a small low-elevation crag."
+   },
+   {
+    "id": "ny_snaggletooth",
+    "verdict": "toprope",
+    "reason": "The area page lists it as top-rope only."
+   },
+   {
+    "id": "ny_soggy_spider",
+    "verdict": "trad",
+    "reason": "Short wall route listed as gear protected, at a small low-elevation crag."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/107093207/z-loft"
+  ]
+ },
+ {
+  "area_id": "nv_zip_world_aka_boulder_garden",
+  "area_character": "crag",
+  "approach": "short bushwhack from the Lamoille Canyon road",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_beatnik_butte",
+    "verdict": "trad",
+    "reason": "Single short route at a roadside canyon crag; no protection info found so trad."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/105790926/lamoille-canyon",
+   "https://www.mountainproject.com/v/zip-world-aka-boulder-garden/110539610"
+  ]
+ },
+ {
+  "area_id": "ak_1st_tower_west_tower",
+  "area_character": "mountain",
+  "approach": "15-20 min helicopter from Juneau or 10+ mi of glacier travel (at least a day) to the base",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ak_4th_of_july_ridge",
+    "verdict": "alpine",
+    "reason": "Long multi-pitch route on a Mendenhall tower in the Juneau Icefield, reached by helicopter or glacier."
+   },
+   {
+    "id": "ak_balancing_act_west_tower",
+    "verdict": "alpine",
+    "reason": "Long multi-pitch route on a Mendenhall tower in the Juneau Icefield, reached by helicopter or glacier."
+   },
+   {
+    "id": "ak_fogels_visscher",
+    "verdict": "alpine",
+    "reason": "Long multi-pitch route on a Mendenhall tower in the Juneau Icefield, reached by helicopter or glacier."
+   },
+   {
+    "id": "ak_northeast_face_of_the_southeast_spur_of_the_southwest_r",
+    "verdict": "alpine",
+    "reason": "Long multi-pitch route on a Mendenhall tower in the Juneau Icefield, reached by helicopter or glacier."
+   },
+   {
+    "id": "ak_1st_tower_west_tower_west_to_east_traverse",
+    "verdict": "alpine",
+    "reason": "Long multi-pitch route on a Mendenhall tower in the Juneau Icefield, reached by helicopter or glacier."
+   },
+   {
+    "id": "ak_white_pillar_route_1_the_gear_gobbler",
+    "verdict": "alpine",
+    "reason": "Long multi-pitch route on a Mendenhall tower in the Juneau Icefield, reached by helicopter or glacier."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106651078/mendenhall-towers",
+   "https://summitpost.org/mendenhall-glacier-approach/930394"
+  ]
+ },
+ {
+  "area_id": "ak_6th_tower",
+  "area_character": "mountain",
+  "approach": "helicopter to the Solva Buttress base, then snow bridge and glacier; or 10+ mi glacier walk",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ak_6th_tower_accidental_alpinism",
+    "verdict": "alpine",
+    "reason": "Route on a Mendenhall tower finishing high on the tower, descended by rappel, with glacier access."
+   },
+   {
+    "id": "ak_butter_snickers",
+    "verdict": "alpine",
+    "reason": "Route on a Mendenhall tower finishing high on the tower, descended by rappel, with glacier access."
+   },
+   {
+    "id": "ak_the_sixth_sense_sixth_tower",
+    "verdict": "alpine",
+    "reason": "Route on a Mendenhall tower finishing high on the tower, descended by rappel, with glacier access."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/fifth-tower-the-fifth-element-sixth-tower-the-sixth-sense/",
+   "https://www.mountainproject.com/area/106651078/mendenhall-towers"
+  ]
+ },
+ {
+  "area_id": "ca_aiguille_extra",
+  "area_character": "mountain",
+  "approach": "hike from Whitney Portal with a bivy at the base of the needle (a long day or overnight)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_aiguille_extra_east_buttress",
+    "verdict": "alpine",
+    "reason": "A 10-11 pitch route to the summit of a needle near Mt Whitney, reached by a long hike and bivy."
+   },
+   {
+    "id": "ca_east_face_12",
+    "verdict": "alpine",
+    "reason": "A 10-11 pitch route to the summit of a needle near Mt Whitney, reached by a long hike and bivy."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/aiguille-extra-east-buttress-free-with-variation-start/"
+  ]
+ },
+ {
+  "area_id": "ca_altar_of_algoot",
+  "area_character": "mountain",
+  "approach": "~4 mi via Devil's Slide trail, Saddle Junction and PCT to the Tahquitz lookout, then down the north slope (multi-hour)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_altar_chimney",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route in a sub-alpine cirque behind Tahquitz Peak reached by a long trail approach, not a roadside crag."
+   },
+   {
+    "id": "ca_altar_of_algoot_riding_the_tiger",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route in a sub-alpine cirque behind Tahquitz Peak reached by a long trail approach, not a roadside crag."
+   },
+   {
+    "id": "ca_the_altar_buttress",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route in a sub-alpine cirque behind Tahquitz Peak reached by a long trail approach, not a roadside crag."
+   },
+   {
+    "id": "ca_the_paisley_buttress",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route in a sub-alpine cirque behind Tahquitz Peak reached by a long trail approach, not a roadside crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109907854/altar-of-algoot"
+  ]
+ },
+ {
+  "area_id": "ca_angel_wings",
+  "area_character": "mountain",
+  "approach": "~16 mi backpack from Crescent Meadow",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_angel_wings_hell_on_wings",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   },
+   {
+    "id": "ca_angel_wings_just_a_rock_in_the_park",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   },
+   {
+    "id": "ca_south_arete_direct",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   },
+   {
+    "id": "ca_angel_wings_the_lorax",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   },
+   {
+    "id": "ca_val_kilmer",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   },
+   {
+    "id": "ca_valkyrie",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   },
+   {
+    "id": "ca_angel_wings_wings_over_the_sierra",
+    "verdict": "alpine",
+    "reason": "A multi-day backcountry wall reached by a 16-mile approach with a high camp."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/109957121/angel-wings",
+   "https://www.mountainproject.com/route/114559003/south-arete-direct"
+  ]
+ },
+ {
+  "area_id": "co_aprons_the",
+  "area_character": "crag",
+  "approach": "~25-35 min from Summit Lake lot on the Mt Blue Sky road (60 at most)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_1st_apron_left_side",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_2nd_apron_center",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_2nd_apron_far_left",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_2nd_apron_left_side",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_2nd_apron_right_side",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_2nd_apron_right_side_dihedral",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_3rd_apron_left",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_cheap_date_1st_apron",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_slip_and_slide_1st_apron",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   },
+   {
+    "id": "co_the_napkin_2nd_apron",
+    "verdict": "trad",
+    "reason": "A slab route on a formation high on a mountain but a short walk from the road, with a trail walk-off back down."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105745711/the-aprons",
+   "https://www.mountainproject.com/route/105757426/2nd-apron-left-side"
+  ]
+ },
+ {
+  "area_id": "co_arrow_peak",
+  "area_character": "mountain",
+  "approach": "10-18 mi round trip from Elk Park or Molas Pass, usually a camp, then to the peak",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_arrow_spire",
+    "verdict": "alpine",
+    "reason": "A route on a 13,803 ft Grenadier peak reached by a long backcountry approach."
+   },
+   {
+    "id": "co_arrow_spire_west_face",
+    "verdict": "alpine",
+    "reason": "A route on a 13,803 ft Grenadier peak reached by a long backcountry approach."
+   },
+   {
+    "id": "co_lower_ramp",
+    "verdict": "alpine",
+    "reason": "A route on a 13,803 ft Grenadier peak reached by a long backcountry approach."
+   },
+   {
+    "id": "co_north_ridge_3",
+    "verdict": "alpine",
+    "reason": "A route on a 13,803 ft Grenadier peak reached by a long backcountry approach."
+   },
+   {
+    "id": "co_arrow_peak_southeast_ridge",
+    "verdict": "alpine",
+    "reason": "A route on a 13,803 ft Grenadier peak reached by a long backcountry approach."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/107554173/arrow-peak",
+   "https://summitpost.org/arrow-and-trinity-peaks/834957"
+  ]
+ },
+ {
+  "area_id": "ca_bart_dome",
+  "area_character": "mountain",
+  "approach": "~7 mi hike from Big Meadow trailhead through Domeland Wilderness",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_aquaman",
+    "verdict": "alpine",
+    "reason": "A route on an 800 ft wilderness dome that needs a 7-mile approach."
+   },
+   {
+    "id": "ca_bart_dome_bite_the_bullet",
+    "verdict": "alpine",
+    "reason": "A route on an 800 ft wilderness dome that needs a 7-mile approach."
+   },
+   {
+    "id": "ca_black_bart",
+    "verdict": "alpine",
+    "reason": "A route on an 800 ft wilderness dome that needs a 7-mile approach."
+   },
+   {
+    "id": "ca_mike_mason_memorial",
+    "verdict": "alpine",
+    "reason": "A route on an 800 ft wilderness dome that needs a 7-mile approach."
+   },
+   {
+    "id": "ca_over_the_rainbow_2",
+    "verdict": "sport",
+    "reason": "Its page tags it sport and it is a short 15 m route."
+   },
+   {
+    "id": "ca_the_vernacular",
+    "verdict": "alpine",
+    "reason": "A route on an 800 ft wilderness dome that needs a 7-mile approach."
+   },
+   {
+    "id": "ca_under_the_rainbow",
+    "verdict": "alpine",
+    "reason": "A route on an 800 ft wilderness dome that needs a 7-mile approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106834889/bart-dome"
+  ]
+ }
+]

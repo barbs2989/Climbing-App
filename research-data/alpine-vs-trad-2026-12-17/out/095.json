@@ -1,0 +1,275 @@
+[
+ {
+  "area_id": "ut_middle_bell_tower",
+  "area_character": "mountain",
+  "approach": "~75-90 min trail up Bell's Canyon plus a faint trail to the base (about 1.5-2 hr total)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_arm_and_hammer",
+    "verdict": "alpine",
+    "reason": "A granite tower high in a Wasatch canyon reached by a hike of roughly two hours; no descent was found, so this is a lean toward mountain day."
+   },
+   {
+    "id": "ut_cymbals_of_the_sun",
+    "verdict": "alpine",
+    "reason": "A granite tower high in a Wasatch canyon reached by a hike of roughly two hours; no descent was found, so this is a lean toward mountain day."
+   },
+   {
+    "id": "ut_middle_bell_tower_easy_way_up",
+    "verdict": "alpine",
+    "reason": "A granite tower high in a Wasatch canyon reached by a hike of roughly two hours; no descent was found, so this is a lean toward mountain day."
+   },
+   {
+    "id": "ut_ellsworth_mcquarrie_route",
+    "verdict": "alpine",
+    "reason": "A granite tower high in a Wasatch canyon reached by a hike of roughly two hours; no descent was found, so this is a lean toward mountain day."
+   },
+   {
+    "id": "ut_winged_warrior",
+    "verdict": "alpine",
+    "reason": "A granite tower high in a Wasatch canyon reached by a hike of roughly two hours; no descent was found, so this is a lean toward mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105739569/middle-bell-tower",
+   "https://www.mountainproject.com/v/105742810"
+  ]
+ },
+ {
+  "area_id": "ut_monster_tower",
+  "area_character": "mixed",
+  "approach": "long White Rim 4WD road then climber trail (about 4 hr per one listing)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_north_ridge_2",
+    "verdict": "trad",
+    "reason": "A remote desert tower in Canyonlands; the rule treats desert towers as trad, though the logistics are long."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mountain/rock/377133/monster.html",
+   "https://www.mountainproject.com/route/105718762/north-ridge"
+  ]
+ },
+ {
+  "area_id": "ut_moonlight_buttress",
+  "area_character": "crag",
+  "approach": "~20-30 min from Big Bend road pullout",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ut_moonshadow",
+    "verdict": "trad",
+    "reason": "A Zion canyon wall a short river-crossing walk from the road with a roughly 45 minute walk-off to the shuttle road."
+   },
+   {
+    "id": "ut_sheer_lunacy_free",
+    "verdict": "trad",
+    "reason": "A Zion canyon wall a short river-crossing walk from the road with a roughly 45 minute walk-off to the shuttle road."
+   },
+   {
+    "id": "ut_the_moonlight_buttress_clean_aid",
+    "verdict": "trad",
+    "reason": "A Zion canyon wall a short river-crossing walk from the road with a roughly 45 minute walk-off to the shuttle road."
+   },
+   {
+    "id": "ut_the_moonlight_buttress_free",
+    "verdict": "trad",
+    "reason": "A Zion canyon wall a short river-crossing walk from the road with a roughly 45 minute walk-off to the shuttle road."
+   }
+  ],
+  "sources": [
+   "https://stephabegg.com/trip-reports/utah/moonlight/"
+  ]
+ },
+ {
+  "area_id": "ab_mothers_day_buttress",
+  "area_character": "crag",
+  "approach": "~5 min from the pullout on the Minnewanka road; walk-off ~1-1.5 hr",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_mothers_day_buttress_mothers_day_buttress",
+    "verdict": "trad",
+    "reason": "A bolted-anchor trad multipitch beside the road with a short approach and a trail walk-off back to the car."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/107247310/mothers-day-buttress?print=1"
+  ]
+ },
+ {
+  "area_id": "ca_e_mount_broderick",
+  "area_character": "mixed",
+  "approach": "Mist Trail past Vernal Fall then off-trail slabs with class 4 moves (time not stated)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_runaway_train",
+    "verdict": "unsure",
+    "reason": "Routes reach the Broderick summit via a partly off-trail approach, but no timing was found to separate a valley day from a mountain day."
+   },
+   {
+    "id": "ca_thugz_mansion",
+    "verdict": "unsure",
+    "reason": "Routes reach the Broderick summit via a partly off-trail approach, but no timing was found to separate a valley day from a mountain day."
+   },
+   {
+    "id": "ca_unemployment_line_3",
+    "verdict": "unsure",
+    "reason": "Routes reach the Broderick summit via a partly off-trail approach, but no timing was found to separate a valley day from a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/109152364/unemployment-line",
+   "https://www.mountainproject.com/area/109152349/mount-broderick"
+  ]
+ },
+ {
+  "area_id": "ut_mount_chomama",
+  "area_character": "crag",
+  "approach": "unknown; remote Valley of the Gods tower",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_rednecks_pistols_and_whiskey",
+    "verdict": "trad",
+    "reason": "A desert tower route with trad and aid gear; the rule files desert towers under trad, though only one thin page was found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105716760/valley-of-the-gods"
+  ]
+ },
+ {
+  "area_id": "nu_mount_duval",
+  "area_character": "mountain",
+  "approach": "unknown; Arctic Baffin peak with no road access",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nu_mount_duval_5_bullets_russian_roulette",
+    "verdict": "alpine",
+    "reason": "A peak in the Arctic Cordillera of Baffin Island, where any climb needs expedition travel, though no route page was found."
+   }
+  ],
+  "sources": [
+   "https://mountain-forecast.com/peaks/Mount-Duval-Nunavut/climbing-notes"
+  ]
+ },
+ {
+  "area_id": "ab_mount_edith",
+  "area_character": "mountain",
+  "approach": "~2 hr from the Cory/Edith Pass trailhead, up a trail then scree to the north face",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_mount_edith_greenwood_boles",
+    "verdict": "alpine",
+    "reason": "A 9-pitch north face on a high Banff peak reached by trail and scree, left by a rappel and scree descent through a col."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/greenwood-boles-iii-5-8/808398"
+  ]
+ },
+ {
+  "area_id": "ut_mount_gog",
+  "area_character": "mountain",
+  "approach": "~1.25 hr trail plus ~30 min bushwhack, 4 mi and 1300 ft",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_mount_gog_east_ridge",
+    "verdict": "alpine",
+    "reason": "A moderate rock-mountaineering ridge to a summit with a walk-off down the opposite ridge, and snow possible in the couloir."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mount-gog-east-ridge/1072730"
+  ]
+ },
+ {
+  "area_id": "ab_mount_indefatigable",
+  "area_character": "mountain",
+  "approach": "~45 min car to the scree slope and base",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_mount_indefatigable_joy",
+    "verdict": "alpine",
+    "reason": "A tall slab face on a Kananaskis peak with no fixed anchors for retreat and a long scree or trail descent."
+   },
+   {
+    "id": "ab_mount_indefatigable_joyless",
+    "verdict": "alpine",
+    "reason": "A tall slab face on a Kananaskis peak with no fixed anchors for retreat and a long scree or trail descent."
+   },
+   {
+    "id": "ab_mount_indefatigable_the_shining_path",
+    "verdict": "alpine",
+    "reason": "A tall slab face on a Kananaskis peak with no fixed anchors for retreat and a long scree or trail descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107186619/mount-indefatigable"
+  ]
+ },
+ {
+  "area_id": "ab_mount_kidd",
+  "area_character": "mountain",
+  "approach": "~1-1.5 hr from the Galatea trailhead",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_mount_kidd_tah_osa_ridge",
+    "verdict": "unsure",
+    "reason": "No page on this ridge was opened, so its finish and descent are unknown."
+   },
+   {
+    "id": "ab_mount_kidd_the_fold",
+    "verdict": "trad",
+    "reason": "An 11-pitch route about an hour from the trailhead that ends at a rappel anchor and returns to the approach trail, so a long crag-style day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/107207273/the-fold",
+   "https://mountainproject.com/area/107207268/mount-kidd"
+  ]
+ },
+ {
+  "area_id": "co_mount_royal_near_frisco",
+  "area_character": "crag",
+  "approach": "~5-7 min from the bike path parking",
+  "tops_out_on_summit": null,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_crown_royal",
+    "verdict": "trad",
+    "reason": "A roadside granite slab with a five-minute approach, mixed gear and bolts, and a trail walk-off."
+   },
+   {
+    "id": "co_royal_rocklette_ar_te",
+    "verdict": "trad",
+    "reason": "A roadside granite slab with a five-minute approach, mixed gear and bolts, and a trail walk-off."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106811705/mount-royal-near-frisco"
+  ]
+ }
+]
