@@ -211,6 +211,10 @@ export const MOVED = {
     "src/components/PolicyUpdateNotice.tsx",
     // Ranks › By area's card and picker, out of lib/Leaderboards.jsx (itself moved from core).
     "src/components/RankAreaPicker.tsx",
+    // Not moved out of core either: born SHARED (2026-12-16, the empty-list drawings). Ranks, the logbook,
+    // Find, the Climbs search, Messages and Crews all draw it, so it is registered ONCE, under core, beside
+    // the other presentational pieces those parents import; a guard reading core through the stitch sees it.
+    "src/components/EmptyDrawing.tsx",
     "src/components/GradeFeelLadder.tsx",
     // The ridge above the Ranks table (2026-12-16): new, but it is Leaderboards' drawing, so its guards read it.
     "src/components/RankRidge.tsx",
