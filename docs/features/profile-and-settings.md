@@ -338,3 +338,8 @@ Real climbers, batch 3: the résumé header, export title and "hasn't shared" li
 - Units, date format and browse-visibility switches live in localStorage only (`lib/units-pref.js`, `lib/date-pref.js`, `lib/browse-visibility-pref.js`): not synced across devices. The notification switches (`lib/notif-pref.js`) sync through the account since 0469.
 - `saveProfile` PATCHes any object it is handed; safety depends on callers sending only loaded fields (enforced by `check:profile-edit-gate`, not by the function).
 - `ME.* = ...` mutation per render remains a second source of truth that the codebase asks not to extend.
+
+
+## Joining a crew from a profile (2026-12-17)
+
+A profile opened from the crew finder carries `_joinCrew`. `FullProfile` draws a *In the X crew* card in the header, right after the *Invite X to one of your crews* box and the *Wants to join your crew* card: spots open, the climb's grade fit against the viewer (`crewGradeFit`, said never enforced), the other members as tappable chips (`onViewCrewMember` keeps the banner when opening them), and a line that joining is a request the organizer accepts or declines.
