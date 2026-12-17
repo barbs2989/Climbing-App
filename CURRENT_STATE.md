@@ -1482,3 +1482,5 @@ Newest first. Keep about 15 lines; older entries live in the PRs and the commit 
 - `npm run check:feature-docs` (in the build) fails if a doc names a file or symbol that no longer
   exists, or if a doc and this index disagree. It cannot tell whether a *description* is still
   right — that half is the rule above.
+
+- 2026-12-17: double-tap protection at the data layer — `lib/inflight.js` `once()` wraps the 25 non-idempotent inserts in `lib/db.js` (comments, crews, groups, messages, vouches, reports, logs) so two identical in-flight calls write once; `check:double-submit` guards it.
