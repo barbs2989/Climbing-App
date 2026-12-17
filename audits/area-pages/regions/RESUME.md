@@ -41,8 +41,11 @@ strip are formation-only, so a region needs only `blurb`.
   `tools/fix-tier20-w*.cjs` record each cut. Lower tiers skip far more: most of these regions are small boulder or crag
   sub-areas with only their own Mountain Project page. co_grenadiers_the (r868) skipped because SummitPost would not load
   for the copy check.
-- Apply: started 2026-12-16 (DONE=job tmp t20.done, LOG=job tmp t20-apply1.log). Restart from the worktree root with the same
-  DONE file and `apply-regions.sh $(seq 459 887)`; then grep the log for refusals and `node tools/verify-regions.mjs 459 887` through dbslot.
+- Apply: ALL DONE 2026-12-16 21:47 (429 batches; logs job tmp t20-apply1.log, t20-apply2.log after a low-memory kill at r482):
+  983 written, 48 unchanged, 0 refused. VERIFIED: 983 of 1,031 match live. The 48 that differ are all az_ ids whose blurb another
+  session had already filled after the 12-09 snapshot with one-line stat summaries ("An Arizona area with 35 listed sport
+  routes ..."); apply never overwrites, so ours were kept out. Re-apply those batches with --overwrite only if the owner wants
+  the researched text instead (ids: job tmp verify-t20.txt).
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
