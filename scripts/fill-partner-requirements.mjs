@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { requireServiceKey, selectAll, patchRow } from "./lib/supabase-env.mjs";
 import { shoutedStrings } from "./lib/shouted-prose.mjs";
 import { sourceIndex, copiedRuns } from "./lib/source-overlap.mjs";
@@ -61,7 +62,7 @@ function validate(id, o) {
 const canon = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
 const files = readdirSync(OUT).filter((f) => /^out-.*\.json$/.test(f) && (!ONLY || f === ONLY)).sort();
 const stamp = Date.now();
-const rbDir = new URL("./", import.meta.url).pathname;
+const rbDir = fileURLToPath(new URL("./", import.meta.url));
 let wrote = 0, refused = 0, skipped = 0;
 const refusals = [];
 for (const f of files) {
@@ -93,7 +94,7 @@ for (const f of files) {
   if (fixture.length) {
     const fx = path.join(OUT, `.fixture-${f}`);
     writeFileSync(fx, JSON.stringify(fixture));
-    const found = JSON.parse(execFileSync("node", [new URL("./audit-partner-grade.mjs", import.meta.url).pathname, `--fixture=${fx}`, "--json"], { encoding: "utf8" }) || "[]");
+    const found = JSON.parse(execFileSync("node", [fileURLToPath(new URL("./audit-partner-grade.mjs", import.meta.url)), `--fixture=${fx}`, "--json"], { encoding: "utf8" }) || "[]");
     const bad = new Map(found.map((x) => [x.id, x]));
     for (const id of [...ok]) if (bad.has(id)) { const b = bad.get(id); refusals.push([id, `${b.kind} (asks ${b.asked} on ${b.grade})`]); refused++; ok.splice(ok.indexOf(id), 1); }
   }
