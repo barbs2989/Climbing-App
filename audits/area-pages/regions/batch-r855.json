@@ -1,0 +1,34 @@
+{
+ "wa_osborn_bay_electric_city": {
+  "_expect": {
+   "name": "Osborn Bay (Electric City)",
+   "region": "Washington"
+  },
+  "blurb": "Osborn Bay is a sport climbing area on Banks Lake in central Washington, just south of Electric City. The walls here face south and carry bolted routes of moderate and longer length. Climbs run from 5.9 into the low 5.11s, with the 5.10s making up the largest share. Alien Wall holds the most climbs, with face climbing and a slightly overhanging section below a roof. Monster Wall lies a little further along to the west, and Oz Wall adds a pair of routes.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/126385649/osborn-bay-electric-city",
+    "https://mountainproject.com/area/126385936/alien-wall"
+   ]
+  }
+ },
+ "wa_south_fork_cliff": {
+  "_expect": {
+   "name": "South Fork Cliff",
+   "region": "Washington"
+  },
+  "blurb": "South Fork Cliff is a mostly sport crag, with a pair of trad lines, on a ridgeline above the upper Tieton basin in south-central Washington. Climbs run from 5.7 to 5.11, with most of them in the 5.10 and 5.11 range. The season runs from about May until early November. The cliff takes a lot of sun, though the Main Wall slips into shade early in the afternoon and Astral Wall gets shade late in the day. Astral Wall is a blocky sport wall of roughly 170 feet with long single-pitch and a few two-pitch routes. Hexagonal Satellites also holds sport climbs, while Main Wall is built from many tall vertical columns broken by bulges and roofs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105921247/south-fork-cliff",
+    "https://www.mountainproject.com/area/105921312/astral-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "wv_east_lynn": "Searched twice; no fetchable page about climbing or bouldering at East Lynn (or its single Dam Shelter 3 sub-area) exists beyond the catalog, so two qualifying pages could not be obtained.",
+  "wa_tumblestone": "Second source is the parent Tyler Peak Crags page only.",
+  "wv_c_talus_area": "Second source is the parent Downstream Boulderfield page only.",
+  "wv_east_boulders": "Second source is the parent park page only."
+ }
+}

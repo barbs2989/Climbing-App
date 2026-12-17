@@ -1,0 +1,270 @@
+[
+ {
+  "id": "ca_mongoloid",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_santa_ana",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_south_gully",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_disaster_peak_southwest_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a Disaster Creek trailhead figure (Adam's Camp 2.5 mi) and a different route's 6.5 mi found; neither matches the Clark Fork southwest ridge approach."
+ },
+ {
+  "id": "ca_emigrant_labor",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_heart_of_the_artichokes",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_stanislaus_peak_southeast_face_from_st_marys_pass",
+  "trailhead": "St. Marys Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "St. Marys Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://summitpost.org/saint-mary-s-pass-trailhead/200275"
+    ],
+    "note": "start of the walk"
+   },
+   {
+    "type": "Junction",
+    "name": "St. Marys Pass",
+    "distMi": 1.5,
+    "sources": [
+     "https://summitpost.org/saint-mary-s-pass-trailhead/200275"
+    ],
+    "note": "search snippet: trail climbs 1.5 mi to the pass, gaining 1000 ft"
+   }
+  ],
+  "unresolved": "No published distance to Stanislaus Peak's east saddle or summit from this trailhead."
+ },
+ {
+  "id": "ca_crag_peak_via_clover_meadow",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_lamont_peak_lamont_peak_trail",
+  "trailhead": "Lamont Peak Trail trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lamont Peak Trail trailhead",
+    "elev": 5500,
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/190016/lamont-peak.html"
+    ],
+    "note": "signed trailhead at the saddle on Canebrake Road, about 5,500 ft per SummitPost snippet"
+   },
+   {
+    "type": "Summit",
+    "name": "Lamont Peak",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/190016/lamont-peak.html"
+    ],
+    "note": "halved stated 5 mi round trip (SummitPost snippet)"
+   }
+  ],
+  "unresolved": "Summit elevation not read."
+ },
+ {
+  "id": "ca_owens_peak_indian_wells_canyon",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Sources disagree (2 mi vs 3.5 mi one way). Owens Peak figure dropped: sources disagree by more than 10%."
+ },
+ {
+  "id": "ca_rockhouse_peak_standard_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_sawtooth_peak_sierra_standard_route",
+  "trailhead": "Pacific Crest Trail crossing on Canebrake Road",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Pacific Crest Trail crossing on Canebrake Road",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/187182/Sawtooth-Peak.html"
+    ],
+    "note": "PCT crossing of Canebrake Road"
+   },
+   {
+    "type": "Junction",
+    "name": "Saddle on the crest south of Sawtooth Peak",
+    "distMi": 2.8,
+    "sources": [
+     "https://cunelson.blogspot.com/2016/02/"
+    ],
+    "note": "trip report snippet: 2.8 mi along the PCT to the saddle; SummitPost says a little over three"
+   }
+  ],
+  "unresolved": "No stated distance from the saddle to the summit."
+ },
+ {
+  "id": "ca_sirretta_peak_standard_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Round-trip figures found do not say where they start; none stated for North Big Meadow."
+ },
+ {
+  "id": "ca_smith_mountain_albanita_trail_and_northeast_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_spanish_needle_north_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_taylor_dome_west_ridge",
+  "trailhead": "Big Meadow trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Meadow trailhead",
+    "elev": 7825,
+    "distMi": 0,
+    "sources": [
+     "https://kernriversierra.com/hike/Taylor_Dome.html"
+    ],
+    "note": "upper Big Meadow trailhead, 7,825 ft in the search snippet"
+   },
+   {
+    "type": "Junction",
+    "name": "Saddle at the top of the Taylor Creek watershed",
+    "distMi": 1.3,
+    "sources": [
+     "https://kernriversierra.com/hike/Taylor_Dome.html"
+    ],
+    "note": "stated 1.3 mi from the trailhead"
+   },
+   {
+    "type": "Summit",
+    "name": "Taylor Dome",
+    "elev": 8802,
+    "distMi": 2.3,
+    "sources": [
+     "https://kernriversierra.com/hike/Taylor_Dome.html"
+    ],
+    "note": "halved stated 4.6 mi round trip from the upper trailhead"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ca_the_false_ripper_direct",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_wasp_s_wrath",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_grognar",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_the_green_flash",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_black_death",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_children_of_the_sun",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_humungor_flake",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_traitor_horn_squared_aka_double_traitor_horn",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_light_bender",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_swooped",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_finger_peak_standard_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_mount_reinstein_standard_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_scylla_northwest_slope",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance for the approach found in a few searches (MP text gives no distance, and web results gave none that start at this route's trailhead)."
+ },
+ {
+  "id": "ca_tunemah_peak_east_ridge_via_dykeman_pass",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No distance to Dykeman Pass found from any trailhead."
+ }
+]

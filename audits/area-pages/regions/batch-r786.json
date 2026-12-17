@@ -1,0 +1,22 @@
+{
+ "or_hunchback_boulders": {
+  "_expect": {
+   "name": "Hunchback Boulders",
+   "region": "Oregon"
+  },
+  "blurb": "Hunchback Boulders is a small, bouldering-only area in Oregon's Mt. Hood National Forest, sitting just below the Hunchback Wall. Its 24 problems are split among four sub-areas: Hunchback, Lower Hunchback aka Lumbar, Esmeralda and Quasimodo. Hunchback holds the most climbs. The steep, overhanging west side of the main Hunchback boulder has crimpy, powerful problems. The boulders are shaded through the morning, so the area is climbed in summer.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123038180/hunchback-boulders",
+    "https://www.mountainproject.com/area/123038200/hunchback"
+   ]
+  }
+ },
+ "_skipped": {
+  "nc_pride_lands": "Only parent-area (Upper Dixon / Dixon School) pages found; no fetched page about Pride Lands itself.",
+  "ok_boar_creek": "Only the Tulsa Area parent page mentions it (no description); no second page about Boar Creek.",
+  "ok_boulder_picnic_area_treasure_valley": "Only one fetched page about it (Mountain Project); a second was not about this place.",
+  "on_kama_bay_rock_climbing": "Wrapper region holding only Kama Lookout; its page says Kama Bay itself has ice and mixed but no known rock routes.",
+  "on_kama_lookout": "Only one usable fetched page (the Kama Bay Rock Climbing page); theCrag refused and the Thunder Bay page never mentions Kama."
+ }
+}

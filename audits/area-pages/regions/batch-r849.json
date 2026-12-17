@@ -1,0 +1,46 @@
+{
+ "or_barnes_butte": {
+  "_expect": {
+   "name": "Barnes Butte",
+   "region": "Oregon"
+  },
+  "blurb": "Barnes Butte is a bouldering area near Prineville in Central Oregon, roughly half an hour by road from Redmond and three quarters of an hour from Bend. All 21 of its climbs are boulder problems, running from V0 to V4, with V3 the most common grade. The Big Dig sits partway up the butte and has boulders ranging from short problems to overhanging highballs, though some untouched rock on its north and east faces is loose. The north summit carries the larger features, while the south summit has shorter ones. Back Door holds the most climbs, followed by The Big Dig, Little Sunny Gym and Prinetucky.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/120616979/barnes-butte",
+    "https://www.mountainproject.com/area/120617051/the-big-dig"
+   ]
+  }
+ },
+ "or_coethedral": {
+  "_expect": {
+   "name": "Coethedral",
+   "region": "Oregon"
+  },
+  "blurb": "Coethedral is a sport climbing area in the Mt. Hood National Forest of Oregon, built around a knobby formation of pinnacles and cliffs. Coethedral Main holds the most climbs, and The Steeple adds a couple more. Most routes are bolted sport climbs with a few trad lines, and the climbing is technical face and knob work. The stone is cobbly and can be crumbly, and it weakens when wet, so holds can break off when it is damp. Most routes are a single pitch, with the occasional bolted multi-pitch climb. The area is high enough to be snowed in for much of the year, and summer is the main season.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106865073/coethedral",
+    "https://www.mountainproject.com/area/109506447/coethedral-main"
+   ]
+  }
+ },
+ "or_three_sisters_wilderness": {
+  "_expect": {
+   "name": "Three Sisters Wilderness",
+   "region": "Oregon"
+  },
+  "blurb": "Three Sisters Wilderness covers a stretch of the Oregon Cascades in the Willamette and Deschutes National Forests, where volcanic peaks rise above forest and alpine meadow. The climbing is alpine and mountaineering, graded from Class 3 up to Class 5, along with a few water ice routes. South Sister, North Sister and Broken Top hold the most climbs, and Middle Sister and the Three Sisters Traverses add more. North Sister needs technical skill and equipment; South Sister and Middle Sister are easier, non-technical ascents. Broken Top shows heavy glacial carving, and snow often lingers on the higher trails into early or mid-August.",
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Three_Sisters_Wilderness",
+    "https://www.summitpost.org/view_object.php?object_id=661228"
+   ]
+  }
+ },
+ "_skipped": {
+  "pa_shaffer_bouldering": "Only one page (MP) is about the bouldering itself; the other fetched page covers the parent Shaffer Rocks roped crag and never mentions bouldering.",
+  "qc_antoine_boulders": "Only the Antoine page itself is substantive; the second page (Les Hommes) is its parent and says little about it.",
+  "or_tick_ranch": "One source is a local magazine article."
+ }
+}

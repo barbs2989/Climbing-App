@@ -1,0 +1,280 @@
+[
+ {
+  "id": "ca_leconte_gully",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_fist_or_hippo_head_the_east_ridge",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_green_mountain_pinnacle_fern_alley",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_amphitheater_the_west_ridge_first_pinnacle",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_cataract_crack",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_gunrunner_couloir_gunrunner_couloir",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_north_face_of_pike_s_peak_y_couloir",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_walk_on_the_wild_side_3",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_into_darkness",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_the_black_corner",
+  "trailhead": "Hessie Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Hessie Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105994763"
+    ],
+    "note": "MP area text names Hessie trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Lost Lake",
+    "distMi": 1.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105994763"
+    ],
+    "note": "MP: 1.5 mi from Hessie trailhead to Lost Lake"
+   }
+  ],
+  "unresolved": "Base figure assumes campground #3 is at the lake."
+ },
+ {
+  "id": "co_cathedral_peak_south_ridge_and_couloir",
+  "trailhead": "Cathedral Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cathedral Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/cathedral-peak"
+    ],
+    "note": "Climb13ers trailhead elevation",
+    "elev": 9910
+   },
+   {
+    "type": "Campsite",
+    "name": "Cathedral Lake primitive campsites",
+    "distMi": 2.8,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/cathedral-peak"
+    ],
+    "note": "Climb13ers 5.6 mi round-trip approach to the sites, halved",
+    "elev": 11925
+   },
+   {
+    "type": "Summit",
+    "name": "Cathedral Peak",
+    "distMi": 4.3,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/cathedral-peak"
+    ],
+    "note": "Climb13ers 8.6 mi round trip, halved; agrees with 2.8 + 1.5 mi stated from the sites",
+    "elev": 13952
+   }
+  ],
+  "unresolved": "Other sources give 2.3-3 mi to the lake itself; left out."
+ },
+ {
+  "id": "co_roger_s_route",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_hagerman_peak_southface",
+  "trailhead": "Geneva Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Geneva Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://climb13ers.com/colorado-13ers/hagerman-peak"
+    ],
+    "note": "Climb13ers trailhead elevation",
+    "elev": 9685
+   },
+   {
+    "type": "Summit",
+    "name": "Hagerman Peak",
+    "distMi": 4.85,
+    "sources": [
+     "https://climb13ers.com/colorado-13ers/hagerman-peak"
+    ],
+    "note": "Climb13ers 9.7 mi round trip from the trailhead, halved",
+    "elev": 13848
+   }
+  ],
+  "unresolved": "No published distance to Geneva Lake itself."
+ },
+ {
+  "id": "co_maroon_peak_south_ridge",
+  "trailhead": "Maroon Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Maroon Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=maro1"
+    ],
+    "note": "14ers.com",
+    "elev": 9590
+   },
+   {
+    "type": "Summit",
+    "name": "Maroon Peak",
+    "distMi": 6,
+    "sources": [
+     "https://www.14ers.com/route.php?route=maro1"
+    ],
+    "note": "14ers.com 12 mi round trip, halved",
+    "elev": 14163
+   }
+  ],
+  "unresolved": "Cairned junction at 10,400 ft has no stated distance from the trailhead."
+ },
+ {
+  "id": "co_snowmass_mountain_east_slopes",
+  "trailhead": "Snowmass Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Snowmass Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=snow1"
+    ],
+    "note": "14ers.com trailhead elevation",
+    "elev": 8400
+   },
+   {
+    "type": "Water",
+    "name": "Snowmass Lake",
+    "distMi": 8.25,
+    "sources": [
+     "https://www.14ers.com/route.php?route=snow1"
+    ],
+    "note": "14ers.com states over 8.25 mi to the lake",
+    "elev": 11000
+   },
+   {
+    "type": "Summit",
+    "name": "Snowmass Mountain",
+    "distMi": 11,
+    "sources": [
+     "https://www.14ers.com/route.php?route=snow1"
+    ],
+    "note": "14ers.com 22 mi round trip, halved",
+    "elev": 14105
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_thunder_pyramid_west_face_white_couloir",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_no_compensation",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_the_aerialist",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_a_thousand_ships",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_fall_mountain_cirque_hold_fast",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_mount_edwards_southwest_ridge",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_east_ridge",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_south_side_of_buffalo_pinnacle",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_valhalla_peak_eldar_tower_i_found_the_letters",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_east_ridge_4",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_book_of_thor",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_walk_of_life_spire_walk_of_life",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_my_tighie",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_jim_bo",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ },
+ {
+  "id": "co_corona_curve",
+  "waypoints": [],
+  "unresolved": "No published distance found for the approach to this place (searched; sources give none, disagree, or only approximate/other-route figures)."
+ }
+]

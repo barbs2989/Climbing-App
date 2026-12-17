@@ -51,7 +51,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
       applyBaseLayer(map, tileRef, layerNow.current);
       // P is drawn ABOVE C (owner note 2026-11-25: a crag whose parking sits a stone's throw from its own coordinate showed
       // only the C, the P hidden underneath it, though the editor's map and Google Maps both showed the parking).
-      const pin = (p, t, z) => L.marker([p.lat, p.lng], { keyboard: false, interactive: false, zIndexOffset: z || 0, icon: wpDivIcon(L, t, 24, null, false, disc0) }).addTo(map);
+      const pin = (p, t, z) => L.marker([p.lat, p.lng], { keyboard: false, interactive: false, zIndexOffset: z || 0, icon: wpDivIcon(L, t, undefined, null, disc0) }).addTo(map);
       const bounds = p0.slice();
       if (k0) { pin(k0, "Trailhead", 1000); bounds.push([k0.lat, k0.lng]); }
       if (c0) { pin(c0, d0); bounds.push([c0.lat, c0.lng]); }

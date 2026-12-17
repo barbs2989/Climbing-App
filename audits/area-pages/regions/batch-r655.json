@@ -1,0 +1,47 @@
+{
+ "az_new_world": {
+  "_expect": {
+   "name": "NEW WORLD",
+   "region": "Arizona"
+  },
+  "blurb": "New World is a section of Christopher Creek Gorge in central Arizona, east of Payson. Nearly all of the climbing is sport, with a couple of trad lines, one aid line and a boulder problem, and grades run from 5.8 to 5.12 with the biggest share at 5.11. Montezuma Buttress holds the most climbs: it stands on the south side of the creek, has three ledges with multiple routes on its east and west faces, and its longer lines run two to four pitches. Between it and Aztec Buttress, a steep, mostly north-facing wall rises straight from the creek with several roof systems. Across the gorge, the north side is sunny in winter, the south side is shady in the warm months, and July and August are hot and buggy.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201531724/montezuma-buttress",
+    "https://www.mountainproject.com/area/201738028/aztec-wall",
+    "https://mountainproject.com/area/110803885/christopher-creek-gorge"
+   ]
+  }
+ },
+ "az_peanut_boulders": {
+  "_expect": {
+   "name": "Peanut Boulders",
+   "region": "Arizona"
+  },
+  "blurb": "Peanut Boulders is a bouldering area on Mount Lemmon in Arizona's Santa Catalina Mountains, at about 6,000 feet. Every problem is a boulder, running from V-easy up to V4, with most falling between V-easy and V3. Around fifteen named boulders and small walls are scattered through the area, including Square Top Boulder, Burn Boulder, Nacho Boulder and Running Man Boulder. Rock quality is mixed, ranging from solid to crumbly, and some problems are suspect. The walk in is brief, with the farthest boulders about five minutes away, and the landings are good.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/106268591",
+    "https://www.mountainproject.com/area/106270103/berry-boulders"
+   ]
+  }
+ },
+ "ar_rattlesnake_ridge_natural_area": {
+  "_expect": {
+   "name": "Rattlesnake Ridge Natural Area",
+   "region": "Arkansas"
+  },
+  "blurb": "Rattlesnake Ridge Natural Area is in the River Valley and Ouachitas region of Arkansas, near Roland. Climbing is mostly bolted sport, with a few trad lines and a boulder problem, and grades run from 5.6 to 5.11, with the heaviest concentration at 5.8 and 5.9. There are two crags. West Pinn, in the northeast part of the area, holds the most climbs and takes 15 to 20 minutes to reach on service roads, or longer on the hiking trail. Nowlin Creek is a newer crag about five minutes' walk due west of the trailhead, with nearly all sport routes in the 5.7 to 5.9 range plus one V3 problem.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/119730165/rattlesnake-ridge-natural-area",
+    "https://www.mountainproject.com/area/119730203/nowlin-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_secret_garden": "Could not find two fetched pages placing a Secret Garden crag on the San Francisco Peaks; the Mountain Project page found is for Kalymnos, Greece.",
+  "bc_east_side_boulders": "Only its own page plus the Cypress Falls parent page were readable; no second page about the region or a place within it.",
+  "bc_from_the_ground_up": "Only its own page plus a page about the parent Harrison Bluffs; no second page about the sector or a place within it."
+ }
+}

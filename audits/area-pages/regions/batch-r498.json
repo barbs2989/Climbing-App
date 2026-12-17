@@ -1,0 +1,46 @@
+{
+ "ok_osage_hills_state_park": {
+  "_expect": {
+   "name": "Osage Hills State Park",
+   "region": "Oklahoma"
+  },
+  "blurb": "Osage Hills holds a small collection of sandstone boulders in the Tulsa area of Oklahoma. Every climb here is a boulder problem, with grades spread from V2 up to V9 and V4 the most common. The 45 Wall holds the most climbs, followed by the Gamma Wall and the Power Wall, and at the 45 Wall the problems run from V2 up into double-digit grades. Smaller spots include The Spillway Boulder and the Falls Trail.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106088693/osage-hills-state-park",
+    "https://www.mountainproject.com/area/106088702/45-wall"
+   ]
+  }
+ },
+ "qc_le_ste_h_l_ne_bouldering": {
+  "_expect": {
+   "name": "Île Ste-Hélène Bouldering",
+   "region": "Quebec"
+  },
+  "blurb": "Île Ste-Hélène Bouldering is a set of boulder problems in the Montreal area of Quebec. Problems run from V0 to V5, with most of them at the easier end, and a handful of top-rope lines and short trad routes sit alongside them. Natural features are sparse, so the obvious lines can be hard to spot, and some problems are made harder by excluded holds or sit starts. Landings are flat with few rocks. Alpha holds the most climbs and is mostly highballs, many of which can also be top-roped. Beta, Syrah and Dynamite hold more.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117303601/ile-ste-helene-bouldering",
+    "https://mountainproject.com/area/117304905/alpha"
+   ]
+  }
+ },
+ "pa_colflesh_area": {
+  "_expect": {
+   "name": "Colflesh Area",
+   "region": "Pennsylvania"
+  },
+  "blurb": "Colflesh Area is a boulder cluster in Governor Dick Park, also known as Mount Gretna, in south-central Pennsylvania. Every climb here is a boulder problem, and the grades lean easy: most sit between V0 and V2, with a smaller group running from V3 up to V6. Colflesh Boulder and Elephant Boulder hold the most climbs, followed by Body Snap and Breakfast. Across the park the boulders are diabase scattered through dense forest, and it can be tricky to find your way between them. Fall and spring are the main seasons in the park, while summer brings humidity, ticks, flies and thick underbrush.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/mount-gretna/106746577",
+    "https://www.mountainproject.com/area/116180968/colflesh-boulder"
+   ]
+  }
+ },
+ "_skipped": {
+  "ok_talus_slope_boulders": "Only one fetched page (Mountain Project) is about the region; it names no rock and the other pages found are about the parent Mount Scott.",
+  "or_bonzai_boulders": "Only one fetched page is about Bonzai Boulders itself (the second candidate timed out or was the parent Carver Bouldering page), and it says climbing there needs club membership on private land.",
+  "qc_le_ste_h_l_ne": "Wrapper region that holds only one other input region (Île Ste-Hélène Bouldering)."
+ }
+}

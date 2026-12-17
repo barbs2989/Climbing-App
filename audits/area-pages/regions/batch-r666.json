@@ -1,0 +1,61 @@
+{
+ "ut_millcreek_canyon": {
+  "_expect": {
+   "name": "Millcreek Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Millcreek Canyon is a Salt Lake City-area canyon in the Central Wasatch. The rock is limestone, and some of it is sharp. Nearly all of the climbing is sport, with a few easier lines around 5.7 and 5.8 and the bulk of the routes between 5.10 and 5.11, plus a single aid line. The Stitches Wall holds the most climbs, followed by Church Fork Wall and Jug Haul Wall. Church Fork Wall has sounder rock than much of the canyon, and it sits right beside a hiking trail, so walkers often pass below the routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105889773/millcreek-canyon",
+    "https://www.mountainproject.com/area/105889780/church-fork-wall",
+    "https://www.mountainproject.com/area/111966520/jug-haul-wall"
+   ]
+  }
+ },
+ "ut_moosehorn": {
+  "_expect": {
+   "name": "Moosehorn",
+   "region": "Utah"
+  },
+  "blurb": "Moosehorn is a climbing area in the Uinta Mountains of northeast Utah. The routes are mostly vertical faces with small edges, from short, pumpy lines to longer, crimpy ones. Trad and sport are both here, with a few more trad climbs than sport. Grades run from 5.6 to 5.12, with the largest group at 5.10 and many at 5.9 and 5.11. The Moore Wall holds the most climbs, and Lower Moore Wall, the Pico Wall and Wall of Mirrors are developed too. The Uinta range's high elevation keeps it climbable when the valleys are hot.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106559524/moosehorn",
+    "https://www.mountainproject.com/area/105787543/uinta-mountains"
+   ]
+  }
+ },
+ "ut_serenity": {
+  "_expect": {
+   "name": "Serenity",
+   "region": "Utah"
+  },
+  "blurb": "Serenity is a sport crag in American Fork Canyon, in the southern Wasatch. Every climb here is bolted, and the grades run from 5.8 to 5.11, with most at 5.10 and 5.11. American Fork Canyon as a whole has steep, pocketed limestone, and at Haven the rock is gray limestone with climbing that leans technical. Most routes face north-northwest or northwest, so they stay shaded until mid-afternoon in warmer months, and trees shade many of them later in the day. Eavesdown Docks holds the most climbs, with Haven, Persephone and The Rim as the smaller sectors.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/108326255/serenity",
+    "https://mountainproject.com/area/108326258/haven?print=1",
+    "https://www.mountainproject.com/area/105739274/american-fork-canyon"
+   ]
+  }
+ },
+ "ut_spanish_fork_canyon": {
+  "_expect": {
+   "name": "Spanish Fork Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Spanish Fork Canyon runs southeast from the town of Spanish Fork in Utah's Wasatch Range, carrying Highway 6 toward Soldier Summit. The climbing is scattered rather than concentrated: widely spaced rock climbs on sandstone and conglomerate, boulder problems, a few trad and sport routes, and short ice climbs that come and go through winter. Boulder problems run from V0 to V5, the ice from WI3 to WI4, and the roped rock from 5.8 to 5.11. Diamond Fork Canyon holds the most climbs, with boulders, sport routes and a little winter ice, and Monk's Hollow is mostly trad. Along the highway the ice forms low down, so it often melts and re-forms; some lines form reliably each year while others seldom come into shape.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105893155/spanish-fork-canyon",
+    "https://www.mountainproject.com/area/106468305",
+    "https://mountainproject.com/area/106443942/diamond-fork-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_corral_crags": "Substantive fetched pages (Ibex area pages from the land agency, SummitPost and Mountain Project) all describe the parent Ibex; the only Corral Crags page is a single sub-area (Southern Corral Crag) with no rock or character given.",
+  "ut_hinterlands_the": "Only one fetched page (the Mountain Project area page) is actually about The Hinterlands; a second candidate turned out to be a different wall in American Fork Canyon and a news article never mentions it."
+ }
+}

@@ -64,3 +64,13 @@ and at least one blank belay (5,245 open pitches; `round3/pool.json`, `round3/ex
 - **Web pilot** (`round3/web/`): the 199 routes with no usable saved text (152 of them in WA, already
   researched online in October) were sampled with the 47 outside WA. The first 10 gave 5 pitches on 2
   routes; the pass stopped there because the yield is too low.
+- **Applied 2026-12-16** (`round3/apply-loop.sh`, all 48 batches plus the web pilot, under the DB gate): **2,603
+  pitches written** on 846 routes, every row re-read. 104 sentences were refused by the apply checks, mostly 8-word
+  overlaps with the source text, and left blank. Live census after the run: 1,852 routes store pitch detail,
+  5,671 numbered pitches, **3,052 carry a belay station on 957 routes** (449 / 162 before). 954 routes still have
+  2+ numbered pitches with at least one open belay: the text does not place the belay for those pitches.
+
+## Resuming round 3
+A rollback file per route set sits beside each batch (`round3/apply/rollback-*.json`). To redo a batch, delete
+its `.done` marker and re-run `bash audits/belay-stations/round3/apply-loop.sh`; existing belays are refused
+unless `--fix` is passed.
