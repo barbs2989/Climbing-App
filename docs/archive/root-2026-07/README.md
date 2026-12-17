@@ -49,3 +49,12 @@ by the app, and moving it would break a re-run, orphan a citation, or break the 
 Three of the archived scripts contain absolute paths from the machine they ran on, and three open their
 data by relative path — which is why everything is in one folder rather than sorted by kind. None of this
 is run by anything; it is history.
+
+## 2026-12-17: the 18 research JSON outputs left at the root moved to `data/`
+
+`DRAGONTAIL_GEAR`, `TRACK-1..3-RESULTS`, `WASHINGTON_CRAGS_COMPREHENSIVE`, `beginner-alpine-routes`,
+`master-climbing-research-final`, `phase3-*`, `phase4-*`, `rack_features_data`, `real_remaining_routes`,
+`supabase-climbing-routes-final` and `wa-class2-3-routes` are one-shot outputs of the finished July
+scripts in `scripts/oneoff/`. Nothing in the app, the build or a guard reads them (the bundle never
+imports a `.json` but `package.json`). The old one-offs that name them by root path are finished; to re-run
+one, copy its file back to the root first.
