@@ -29,7 +29,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   area rows and the search results, which no browser walk reaches (30/30). The picker keeps one slot in
   `Leaderboards`' tree, open or closed, so it stays mounted: opening puts focus on the area's name, leaving hands it back to
   Change, and while a path loads the header reads *Loading…*, never the root's name.
-- **TOP CONTRIBUTORS card** (area page, and the route page’s Overview in its compact form): the top three by contribution points for that area and everything inside it. A row opens that climber’s profile (your own row opens yours) on both pages; a contributor whose profile cannot be read is drawn as *Climber* with their points, as plain text. Checked against the raw rows with real accounts on 2026-11-19 (27 areas × 5 viewers).
+- **TOP CONTRIBUTORS card** (area page, and the route page’s Overview in its compact form): the top three by contribution points for that area and everything inside it, and a "Show top N" button expands the board to the top ten (ranks past third show their number instead of a medal; one rpc read of 10, three shown until expanded). A row opens that climber’s profile (your own row opens yours) on both pages; a contributor whose profile cannot be read is drawn as *Climber* with their points, as plain text. Checked against the raw rows with real accounts on 2026-11-19 (27 areas × 5 viewers).
 - **A row is not a button holding buttons** (fixed 2026-11-18, owner "fix it"; axe `nested-interactive`, WCAG 4.1.2,
   found by that probe): the row is a plain container, and rank + avatar + name are ONE real `<button>` that opens the
   profile and carries the row's `lbRowName` name ("#1, …", which probes find rows by). The points button (*How X got
