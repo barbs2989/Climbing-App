@@ -79,9 +79,11 @@ export interface ForecastBoxProps {
   kind: keyof typeof KIND_LABEL | null;
   terrain: Parameters<typeof hasSnowLegs>[1];
   /** The forecast point: the climb's own pin, else its area's. Falsy when neither has a location (tested before every read below). */
-  pt: { lat: number; lng: number; elevFt?: number | null; campFt?: number | null; pinned?: boolean; name: string };
+  pt: { lat: number; lng: number; elevFt?: number | null; campFt?: number | null; pinned?: boolean; name: string; role?: string };
+  /** A camp or mid-route waypoint well below `pt` (forecastMidPoint), offered as a second place to read FORECAST MODELS at; null when the route has none. */
+  mid?: { lat: number; lng: number; elevFt: number; name: string; role: string } | null;
 }
-export default function ForecastBox({ route, calc, kind, terrain, pt }: ForecastBoxProps) {
+export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: ForecastBoxProps) {
   const ck =pt ? pt.lat.toFixed(3) + "," + pt.lng.toFixed(3) + "@" + (pt.elevFt != null ? Math.round(pt.elevFt) : "") : "";
   const [wx, setWx] = useState<ForecastBoxRead<HourByHourFc> | null>(function () { return ck && _alpWx[ck] ? { data: _alpWx[ck] } : null; });
   const [tries, setTries] = useState(0);
@@ -103,6 +105,19 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
     fetchAlpineSpread(pt.lat, pt.lng, pt.elevFt).then(function (j) { if ((j as { ens?: unknown }).ens) _alpSp[ck] = j; if (live) setSp(j); }, function () { if (live) { setSp(null); setSpErr(true); } });
     return function () { live = false; };
   }, [ck, kind, spTries]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the point key (ck) changes; pt is a fresh object each render and ck already encodes it
+  /* FORECAST MODELS at MID-MOUNTAIN (owner 2026-12-16): the same six-model read at the camp or mid-route waypoint,
+     fetched only once a climber picks it. The flags and every other section stay at the top; this moves the models table only. */
+  const [mAt, setMAt] = useState<"top" | "mid">("top");
+  const mk = mid ? mid.lat.toFixed(3) + "," + mid.lng.toFixed(3) + "@" + Math.round(mid.elevFt) : "";
+  const [spMid, setSpMid] = useState<object | null>(null);
+  const [spMidErr, setSpMidErr] = useState(false), [spMidTries, setSpMidTries] = useState(0);
+  useEffect(function () {
+    if (!mid || !kind || mAt !== "mid") return;
+    if (_alpSp[mk]) { setSpMid(_alpSp[mk]); setSpMidErr(false); return; }
+    let live = true; setSpMid(null); setSpMidErr(false);
+    fetchAlpineSpread(mid.lat, mid.lng, mid.elevFt).then(function (j) { if ((j as { ens?: unknown }).ens) _alpSp[mk] = j; if (live) setSpMid(j); }, function () { if (live) { setSpMid(null); setSpMidErr(true); } });
+    return function () { live = false; };
+  }, [mk, kind, mAt, spMidTries]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the mid point key (mk) changes; mid is a fresh object each render and mk already encodes it
   // Air quality: a third, optional read. A failed one is "not measured" -- never "clean air".
   const [air, setAir] = useState<ForecastBoxRead<object> | null>(function () { return ck && _alpAir[ck] ? { data: _alpAir[ck] } : null; });
   const [airTries, setAirTries] = useState(0);
@@ -305,9 +320,19 @@ export default function ForecastBox({ route, calc, kind, terrain, pt }: Forecast
   </div>
   <DayByDay days={days} di={di} pick={setDayI} dayName={dayName} nWarn={nWarn} nCaution={nCaution} fc={fc} legs={legs} startOn={kind !== "waterfall" && kind !== "cragmixed"} />
   <AlertsSection day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} alerts={alerts} fc={fc} onRetry={function () { setAlertTries(alertTries + 1); }} />
-  <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={sp ? modelDays(sp, day.date) : []} state={sp ? "ok" : spErr ? "error" : "loading"} showFl={true}
-    hours={sp ? modelHours(sp, day.date, 3) : null} ens={sp ? ensembleDay((sp as { ens?: unknown }).ens, day.date) : null} split={(function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
-    shown={{ hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow }} where={"at " + (pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point") + (pt.pinned ? " at " + pt.name : " over " + pt.name)} onRetry={function () { setSpTries(spTries + 1); }} />
+  {(function () {
+    /* WHERE THE MODELS ARE READ, said first (owner 2026-12-16: "be more clear that this is the reading at the summit"):
+       the switch names the point and its height, and the note under the table repeats it. At mid-mountain the
+       "This forecast" row (the summit's printed day) and the off-the-models marks are left out: they are the top's. */
+    const atMid = !!mid && mAt === "mid", m = atMid ? spMid : sp;
+    const topWhat = pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point";
+    const topWhere = pt.pinned ? (pt.role === "Summit" ? "the summit, " : "the top of the climb, ") + topWhat + " (" + pt.name + ")" : topWhat + ", the climb’s high point, over " + pt.name;
+    const where = atMid && mid ? (mid.role === "Camp" ? "a camp partway up, " : "partway up, ") + uElev(mid.elevFt) + " (" + mid.name + ")" + (pt.elevFt != null ? ", " + uElev(pt.elevFt - mid.elevFt) + " below the top" : "") : topWhere;
+    const at = mid ? { sel: mAt, onPick: function (k: "top" | "mid") { setMAt(k); }, top: (pt.role || "Summit") + (pt.elevFt != null ? " · " + uElev(pt.elevFt) : ""), mid: "Mid-mountain · " + uElev(mid.elevFt) } : null;
+    return <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={m ? modelDays(m, day.date) : []} state={m ? "ok" : (atMid ? spMidErr : spErr) ? "error" : "loading"} showFl={true}
+      hours={m ? modelHours(m, day.date, 3) : null} ens={m ? ensembleDay((m as { ens?: unknown }).ens, day.date) : null} split={atMid ? [] : (function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
+      shown={atMid ? null : { hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow, liquid: s.liquid }} where={where} at={at} atMid={atMid} onRetry={function () { if (atMid) setSpMidTries(spMidTries + 1); else setSpTries(spTries + 1); }} />;
+  })()}
   <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} aloft={kind !== "waterfall" && kind !== "cragmixed"} />
   <SnowfallSection fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} />
   <AirSection day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} air={air} onRetry={function () { setAirTries(airTries + 1); }} />
