@@ -43049,6 +43049,48 @@ Next batch continues id-ascending from `wa_southeast_mox_peak_beckey_route_west_
 
 ---
 
+## 2026-12-17 — Pass 9, Batch 632
+
+Seven routes id-ascending from `wa_spider_mountain_north_ridge` through `wa_sw_ridge` (skipping
+two crags in between — `wa_spontaneity_arete`/`wa_spontaneous_distraction` at Le Petit Cheval —
+which carry an alpine discipline tag but sit under a `crag` area, out of scope per the peak-only
+filter): Spider Mountain (Southeast Gully/East Ridge), Spinnaker Peak (South Slopes Scramble),
+Spire Mountain near Index (Standard Route/West Ridge), Spire Point (Southeast Face), Star Peak/
+Sawtooth Ridge (Northwest Ridge), Storm King (North Face), Middle Peak/Gunsight Range (Southwest
+Ridge).
+
+Same recurring network constraint as recent batches — WebFetch still DNS-refused on every
+external host this run; verification is WebSearch-snippet-only, no primary-source page read.
+
+**No confirmed errors; no SQL.**
+
+**Clean (5):** `wa_spider_mountain_north_ridge`'s FA (Bressler/Clough/Cox/Myers, Ptarmigan Club,
+July 25, 1938) and its 8,317 ft elevation both match outside sources (listsofjohn.com's LiDAR
+figure is exact). `wa_spinnaker_peak_s_route`'s 5,645 ft elevation matches SummitPost exactly;
+its *prominence* figure is still unresolved (a third source gives 865 ft against the row's own
+noted 845/857 ft split) but that lives only in the row's own `data_quality.gaps` caveat text, not
+a displayed value, so there's nothing to correct. `wa_star_peak_sawtooth_nw_ridge`'s FA
+(Mailhioti/Larson, Sept 7, 1997) and 8,693 ft elevation both check out against listsofjohn/
+SummitPost. `wa_storm_king_north_face`'s FA (Emerson/Gove, 1978) is specific to this route, not
+the peak's earlier 1933 FA — no conflict; elevation and coordinates both land within 1 ft /
+plausible range of outside sources. `wa_sw_ridge`'s "Middle Peak" naming matches Mountain
+Project's own usage for the Gunsight Range's high point, and its 8,200 ft is within 2 ft of
+listsofjohn's figure.
+
+**Flagged for human review, not fixed (2), both road-closure dates — time-sensitive claims
+WebSearch couldn't pin down confidently:** `wa_spire_mountain_scramble`'s claimed "FR-63 and
+FR-65 washed out per a Forest Service alert of June 30, 2026" turned up no corroborating alert
+for Beckler River Road/Mt. Baker-Snoqualmie NF — only unrelated FR-63 closures on different
+national forests (Mt. Hood, Gifford Pinchot). Possibly a misattributed or stale claim; needs a
+human read of the actual Skykomish Ranger District alerts page. `wa_spire_point_southwest_face`'s
+claimed Suiattle River Road (FR 26) closure "from milepost 12 to its end since November 5, 2026"
+doesn't line up with a USFS alert WebSearch found instead (started February 25, 2026, covering
+from the Suiattle Mountain Rd junction, plus a separate reported washout near milepost 4.5) — may
+be a since-superseded order rather than an error, but needs a direct read of the current MBS NF
+alert page to confirm either way.
+
+Next batch continues id-ascending from `wa_sw_ridge`.
+
 ## 2026-12-17 — Pass 9, Batch 631
 
 Seven routes id-ascending from `wa_southern_man` through `wa_spider_mountain_north_face`:
