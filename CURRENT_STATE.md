@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Snow map less blurry** (owner note: "The snow map is very blurry"): the Snow base layer (`lib/mapKit.jsx`, NASA HLS 30 m passes) now stops enlarging at zoom 14 (was 15; VIIRS 11) and draws enlarged pixels crisp (`.cm-snow-tiles`, `image-rendering: pixelated`, in `index.html`) instead of smoothed. The data stays 30 m; see `docs/features/maps-and-area-browser.md`.
 
 - **About us audited**: it no longer promises "we read every one" (nothing in the app backs that) and now names the real Settings row, *Your data & account*. Version, Feedback and Rate buttons checked and hold ([profile and settings](docs/features/profile-and-settings.md)).
 - **The bell lists new alerts first and marks them** (owner note: "do new notifications show up at the top and are they highlighted as new?"): the panel marks everything read on open, so it never showed what was new; unread rows now sort to the top of Requests and Activity with a blue edge and a *NEW* tag. See `docs/features/logbook-crews-home.md`.
