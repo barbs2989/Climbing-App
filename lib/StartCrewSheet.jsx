@@ -38,7 +38,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
   const canStart = !!(area && area.id && !areaNo && disc);
   const start = () => {
     if (!canStart) { notify && notify(!area ? "Pick an area first" : areaNo ? "Pick a crag, canyon or range — " + area.name + " is " + (area.areaType === "peak" ? "a peak; start its crew from one of its climbs" : "too broad to meet at") : "Pick what the session is — sport, trad, bouldering…"); return; }
-    onStart && onStart({ kind: "area", id: area.id, disc, name: area.name }, partners, { date: date || null, note: note.trim(), cap: Math.max(2, Math.min(12, Number(cap) || 4)), private: priv });
+    onStart && onStart({ kind: "area", id: area.id, disc, name: area.name }, partners, { date: date || null, note: note.trim(), cap: Math.max(2, Math.min(12, Math.round(Number(cap)) || 4)), private: priv });
   };
   return createPortal(<div onClick={onClose} role="dialog" aria-label="Start a crew" aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 1200, overflowY: "auto", overscrollBehavior: "contain", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "12px 8px" }}>
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 440, border: "1px solid " + C.border, overflow: "hidden" }}>
@@ -51,7 +51,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
         <div role="group" aria-label="Session type" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>{CRAG_CATS.map((d) => <button key={d} aria-pressed={disc === d} onClick={() => pickDisc(d)} style={chip(disc === d)}>{discLabel(d)}</button>)}</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
           <div><SL>Day (optional)</SL><input type="date" aria-label="Session day" value={date} onChange={(e) => setDate(e.target.value)} style={field} /></div>
-          <div><SL>Crew size</SL><input type="number" min={2} max={12} aria-label="Crew size" value={cap} onChange={(e) => setCap(e.target.value)} style={field} /></div>
+          <div><SL>Crew size</SL><input type="number" min={2} max={12} aria-label="Crew size" value={cap} onChange={(e) => setCap(e.target.value)} style={field} />{(Number(cap) < 2 || Number(cap) > 12 || !Number.isInteger(Number(cap))) ? <div role="alert" style={{ fontSize: 11.5, color: C.red, marginTop: 4 }}>Pick a crew size from 2 to 12 — we’ll use {Math.max(2, Math.min(12, Math.round(Number(cap)) || 4))}.</div> : null}</div>
         </div>
         <SL>A line for the crew (optional)</SL>
         <input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Swapping burns on the 5.11s, two spots" aria-label="Note for the crew" style={{ ...field, marginBottom: 12 }} />
