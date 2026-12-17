@@ -1,0 +1,236 @@
+[
+ {
+  "area_id": "ca_1_northwest_face",
+  "area_character": "mountain",
+  "approach": "~8 mi of trail to the shoulder or the Death Slabs from the Valley; 1-3 day climbs",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_1_northwest_face_north_ridge",
+    "verdict": "alpine",
+    "reason": "Half Dome walls need a long trail or slab approach and finish on the summit, with a hikers' route down."
+   },
+   {
+    "id": "ca_1_northwest_face_stratosphere",
+    "verdict": "alpine",
+    "reason": "Half Dome walls need a long trail or slab approach and finish on the summit, with a hikers' route down."
+   },
+   {
+    "id": "ca_1_northwest_face_the_direct",
+    "verdict": "alpine",
+    "reason": "Half Dome walls need a long trail or slab approach and finish on the summit, with a hikers' route down."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/364736/regular-northwest-face.html",
+   "https://en.wikipedia.org/wiki/Regular_Northwest_Face_of_Half_Dome"
+  ]
+ },
+ {
+  "area_id": "az_oak_creek_spire",
+  "area_character": "crag",
+  "approach": "trail off Jacks Canyon Rd then cross-country wash; reported 45-60 min",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "az_southern_revival_south_face_of_oak_creek_spire",
+    "verdict": "trad",
+    "reason": "A Sedona desert tower reached in under an hour by a wash approach, so a desert-tower crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105808356/oak-creek-spire"
+  ]
+ },
+ {
+  "area_id": "ca_ogre_aka_mt_hubris_the",
+  "area_character": "mountain",
+  "approach": "strenuous 2-3 hr uphill hike, ~2.4 mi from Castle Crags trailhead",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_cosmic_wall",
+    "verdict": "alpine",
+    "reason": "A summit spire above the state park with a multi-hour steep approach and a rappel descent from the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105734405/the-ogre-aka-mt-hubris",
+   "https://shastaguides.com/cosmicwall"
+  ]
+ },
+ {
+  "area_id": "nm_outrigger_spire",
+  "area_character": "mountain",
+  "approach": "unknown; remote tower on Shiprock, climbing is prohibited on Navajo land",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_competition_route",
+    "verdict": "unsure",
+    "reason": "I found no approach or route detail for this tower, and Mountain Project lists it only for history."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106066502/ship-rock-area"
+  ]
+ },
+ {
+  "area_id": "ca_parisian_buttress",
+  "area_character": "mixed",
+  "approach": "just over a mile on Meysan Lakes trail from Whitney Portal, then a short walk",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_arc_de_triomphe",
+    "verdict": "unsure",
+    "reason": "The approach is short but the route ends on a summit ridge at 10,000 ft with a rappel exit, and my sources disagree on whether that makes it a mountain day."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/parisian-buttress-a-new-adventure-on-lone-pines-skyline"
+  ]
+ },
+ {
+  "area_id": "wi_05_pedestal_buttress",
+  "area_character": "crag",
+  "approach": "15-30 min from the CCC parking lot",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wi_d_l_f_a",
+    "verdict": "trad",
+    "reason": "A Devil's Lake bluff cliff with a short trail approach and gully walk-off; the listed 29 pitches is bad data."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105730000/east-bluff-04-east-rampart"
+  ]
+ },
+ {
+  "area_id": "ca_penstemon_dome_west_face",
+  "area_character": "crag",
+  "approach": "20-30 min from the parking area",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_crooked_neck",
+    "verdict": "trad",
+    "reason": "A dome wall visible from the parking area with a short approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119377869/penstemon-dome-west-face"
+  ]
+ },
+ {
+  "area_id": "ab_phantom_tower",
+  "area_character": "mixed",
+  "approach": "about 30 min flat walk plus ~20 min uphill to the tower; remote Ghost valley",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_phantom_tower_phantom_tower",
+    "verdict": "trad",
+    "reason": "A single tower route reached by a roughly 50 minute walk-in, which fits a long crag day better than a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/122464508/phantom-tower"
+  ]
+ },
+ {
+  "area_id": "az_pontatoc_ridge",
+  "area_character": "crag",
+  "approach": "Finger Rock/Pontatoc trail over a mile, then off-trail scree to the base",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_kr_goes_to_valhalla",
+    "verdict": "trad",
+    "reason": "A foothill ridge above Tucson reached by a trail and a bushwhack with no sign of snow or high-camp travel."
+   },
+   {
+    "id": "az_shelter_from_the_storm",
+    "verdict": "trad",
+    "reason": "A foothill ridge above Tucson reached by a trail and a bushwhack with no sign of snow or high-camp travel."
+   },
+   {
+    "id": "az_pontatoc_ridge_signals",
+    "verdict": "trad",
+    "reason": "A foothill ridge above Tucson reached by a trail and a bushwhack with no sign of snow or high-camp travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/123589347/signals"
+  ]
+ },
+ {
+  "area_id": "bc_prohibition_ridge",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_prohibition_ridge_prohibition_ridge",
+    "verdict": "unsure",
+    "reason": "I could not find any page describing this route or area."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ny_pyramid_peak",
+  "area_character": "mountain",
+  "approach": "~2.5 hr on the Weld trail to the col plus a 15-20 min bushwhack",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ny_a_dream_of_wind_horses",
+    "verdict": "alpine",
+    "reason": "A big south face with a secluded alpine feel reached only after hours of backcountry trail and bushwhacking."
+   },
+   {
+    "id": "ny_mountaineer_s_route",
+    "verdict": "alpine",
+    "reason": "A big south face with a secluded alpine feel reached only after hours of backcountry trail and bushwhacking."
+   },
+   {
+    "id": "ny_stage_show",
+    "verdict": "alpine",
+    "reason": "A big south face with a secluded alpine feel reached only after hours of backcountry trail and bushwhacking."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112213827/pyramid-peak"
+  ]
+ },
+ {
+  "area_id": "nm_questa_dome_2",
+  "area_character": "crag",
+  "approach": "about 45 min trail from the road",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nm_questando_la_via_sin_arboles",
+    "verdict": "trad",
+    "reason": "A dome with a 45 minute trail approach and a walk-off east, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105979184"
+  ]
+ }
+]
