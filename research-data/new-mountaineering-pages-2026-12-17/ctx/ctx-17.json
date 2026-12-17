@@ -1,0 +1,451 @@
+[
+ {
+  "id": "ut_mt_nebo_north_route_via_wolf_pass",
+  "area_id": "ut_mt_nebo",
+  "state": "Utah",
+  "peak": "Mount Nebo",
+  "route": "North Route via Wolf Pass",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.8216,
+   "lng": -111.7599,
+   "elevation_ft": 11928
+  },
+  "stored": {
+   "gain_ft": 4000,
+   "dist_km": 7.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "North Route (Nebo Loop Rd, via Wolf Pass)",
+   "grade": "Class 2",
+   "trailhead": "Nebo Bench trailhead / Mona Pole Rd on Nebo Loop Road (~9,285 ft)",
+   "sources": [
+    "https://www.summitpost.org/mount-nebo/151301",
+    "https://summitpost.org/north-or-south-ridges-from-the-north/163268",
+    "https://en.wikipedia.org/wiki/Mount_Nebo_(Utah)"
+   ],
+   "note": "Trail along fence, Wolf Pass area, then ridge; GPS tracks 8.6-9.2 mi RT, +3,800-4,570 ft. Summitpost 11,928 vs Wikipedia north summit 11,933. Same trail as the North Peak route."
+  }
+ },
+ {
+  "id": "ut_mt_nebo_south_route",
+  "area_id": "ut_mt_nebo",
+  "state": "Utah",
+  "peak": "Mount Nebo",
+  "route": "South Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.8216,
+   "lng": -111.7599,
+   "elevation_ft": 11928
+  },
+  "stored": {
+   "gain_ft": 5400,
+   "dist_km": 7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Route (Andrews Ridge)",
+   "grade": "Class 2 trail (Summitpost lists 3-4 for the full ridge)",
+   "trailhead": "Andrews Ridge TH off Nebo Loop Road (turn off 3.3 mi up from UT 132)",
+   "sources": [
+    "https://www.summitpost.org/mount-nebo/151301",
+    "https://en.wikipedia.org/wiki/Mount_Nebo_(Utah)",
+    "https://www.theoutbound.com/utah/hiking/andrew-s-ridge-to-mt-nebo-south-peak",
+    "https://summitpost.org/andrew-s-ridge/157222",
+    "https://www.nephi.utah.gov/175/Mount-Nebo"
+   ],
+   "note": "Outbound lists 8.67 mi RT and 5,400 ft; Nephi city says 6.6 trail miles and 5,400 ft; Summitpost says GPS tracks run nearer 16 mi RT and 5,408 ft and shows the south summit at 11,877 ft with a 2 mi ridge finish. Distances conflict a lot; gain agrees. Trailhead is the Andrews Ridge/Nebo Bench area, with a cattle-guard parking spot 0.3 mi up the dirt road per Summitpost."
+  }
+ },
+ {
+  "id": "ut_mt_nebo_summit_traverse",
+  "area_id": "ut_mt_nebo",
+  "state": "Utah",
+  "peak": "Mount Nebo",
+  "route": "Summit Traverse",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 39.8216,
+   "lng": -111.7599,
+   "elevation_ft": 11928
+  },
+  "stored": {
+   "gain_ft": 5700,
+   "dist_km": 12.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Nebo Summit Traverse (North-Middle-South)",
+   "grade": "Class 3 (unverified)",
+   "trailhead": "Nebo Bench trailhead, Nebo Loop Rd",
+   "sources": [
+    "https://www.summitpost.org/mount-nebo/151301",
+    "https://stavislost.com/hikes/trail/mt-nebo-traverse-via-nebo-bench-trail/"
+   ],
+   "note": "Stav Is Lost lists the Nebo traverse from Nebo Bench trail as a Class 3 loop, 15.2 mi and 5,700 ft; Summitpost confirms three summits along a knife-edge ridge. Search snippets saw some class 4 on the middle-to-north section, unopened."
+  }
+ },
+ {
+  "id": "ut_mount_olympus_summit_mount_olympus_trail",
+  "area_id": "ut_mount_olympus_summit",
+  "state": "Utah",
+  "peak": "Mount Olympus",
+  "route": "Mount Olympus Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.6566,
+   "lng": -111.771,
+   "elevation_ft": 9030
+  },
+  "stored": {
+   "gain_ft": 4100,
+   "dist_km": 5.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Olympus Trail (south summit)",
+   "grade": "Class 2-3",
+   "trailhead": "Mount Olympus TH, Wasatch Blvd (4,925 ft)",
+   "sources": [
+    "https://climb-utah.com/WM/olympus.htm",
+    "https://en.wikipedia.org/wiki/Mount_Olympus_(Utah)"
+   ],
+   "note": "Candidate coordinates (40.6585,-111.7925) were wrong; Wikipedia gives 40.6566,-111.7710. climb-utah rates it 2 III with minor scrambling; Wikipedia says final ~600 ft semi-technical scrambles. FS page would not load. Catalog has only couloirs and technical routes."
+  }
+ },
+ {
+  "id": "ut_mount_peale_la_sal_pass_route",
+  "area_id": "ut_mount_peale",
+  "state": "Utah",
+  "peak": "Mount Peale",
+  "route": "La Sal Pass Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.4385,
+   "lng": -109.2292,
+   "elevation_ft": 12721
+  },
+  "stored": {
+   "gain_ft": 2600,
+   "dist_km": 4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Peale from La Sal Pass (south couloir/ridge)",
+   "grade": "Class 2",
+   "trailhead": "La Sal Pass (10,125 ft), gravel road; park at pass or Beaver Lake",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Peale",
+    "https://www.willhiteweb.com/utah_climbing/la_sal_mountains/mount_peale_185.htm"
+   ],
+   "note": "~2.5 mi each way off-trail, +2,600 ft; southeast side is straightforward scrambling, south draw is a spring snow alternative. Elevation 12,721 (willhite, USGS) vs 12,726 (Wikipedia NAVD88)."
+  }
+ },
+ {
+  "id": "ut_mt_timpanogos_timpooneke_trail",
+  "area_id": "ut_mt_timpanogos",
+  "state": "Utah",
+  "peak": "Mount Timpanogos",
+  "route": "Timpooneke Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.3908,
+   "lng": -111.6459,
+   "elevation_ft": 11752
+  },
+  "stored": {
+   "gain_ft": 4400,
+   "dist_km": 11.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Timpooneke Trail",
+   "grade": "Class 1",
+   "trailhead": "Timpooneke TH, American Fork Canyon (7,360 ft)",
+   "sources": [
+    "https://www.summitpost.org/route/162184/timpooneke-trail.html",
+    "https://en.wikipedia.org/wiki/Mount_Timpanogos"
+   ],
+   "note": "Walk-up trail past Scout Falls and the Giant Staircase to Timp Basin, meets Aspen Grove trail at the saddle. Catalog area holds only ice/technical routes."
+  }
+ },
+ {
+  "id": "ut_mt_timpanogos_aspen_grove_trail",
+  "area_id": "ut_mt_timpanogos",
+  "state": "Utah",
+  "peak": "Mount Timpanogos",
+  "route": "Aspen Grove Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.3908,
+   "lng": -111.6459,
+   "elevation_ft": 11752
+  },
+  "stored": {
+   "gain_ft": 4900,
+   "dist_km": 10.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Aspen Grove Trail",
+   "grade": "Class 1",
+   "trailhead": "Aspen Grove TH, Provo Canyon (fee lot near Sundance)",
+   "sources": [
+    "https://summitpost.org/aspen-grove-trail/162186",
+    "https://en.wikipedia.org/wiki/Mount_Timpanogos"
+   ],
+   "note": "Waterfalls, Emerald Lake, then rockslide shelf to the saddle; one-way ~6.8 mi. Candidate's gain/length fine. Snowfield near saddle early season."
+  }
+ },
+ {
+  "id": "ut_mt_timpanogos_everest_ridge",
+  "area_id": "ut_mt_timpanogos",
+  "state": "Utah",
+  "peak": "Mount Timpanogos",
+  "route": "Everest Ridge",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.3908,
+   "lng": -111.6459,
+   "elevation_ft": 11752
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Everest Ridge",
+   "grade": "Class 3-4",
+   "trailhead": "Dry Canyon TH (Lindon), via Baldy Saddle",
+   "sources": [
+    "https://www.summitpost.org/route/163152/everest-ridge.html",
+    "https://www.mountainproject.com/v/111882460",
+    "https://fastestknowntime.com/route/everest-ridge-dry-canyon"
+   ],
+   "note": "Class 3 with a possible Class 4 step; snow climb in winter/spring; avoid in high avalanche danger. Upgraded after a direct check (3 sources)."
+  }
+ },
+ {
+  "id": "ut_mt_timpanogos_timpanogos_glacier",
+  "area_id": "ut_mt_timpanogos",
+  "state": "Utah",
+  "peak": "Mount Timpanogos",
+  "route": "Timpanogos Glacier",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.3908,
+   "lng": -111.6459,
+   "elevation_ft": 11752
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Timp Glacier / Timp Basin snow route (Timp Cirque couloir)",
+   "grade": "Snow (grade unverified)",
+   "trailhead": "Aspen Grove / Emerald Lake side (glacier sits in the cirque above Emerald Lake)",
+   "sources": [
+    "https://www.summitpost.org/mt-timpanogos-ut/151365",
+    "https://en.wikipedia.org/wiki/Mount_Timpanogos",
+    "https://peakery.com/mount-timpanogos-utah/",
+    "https://www.summitpost.org/route/162894/sw-face-via-dry-creek-couloir-variation.html"
+   ],
+   "note": "Summitpost and Peakery both describe the Timp Glacier as a rock-covered, snow-filled north-facing slope; Summitpost says axe and crampons are needed for the glacier line in early and late spring. Summitpost's Aspen Grove trailhead (Hwy 92) is the usual start; Timpooneke is not tied to it. No distance or gain stated by either; grade stays unverified."
+  }
+ },
+ {
+  "id": "ut_naomi_peak_naomi_peak_trail",
+  "area_id": "ut_naomi_peak",
+  "state": "Utah",
+  "peak": "Naomi Peak",
+  "route": "Naomi Peak Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.91142,
+   "lng": -111.67534,
+   "elevation_ft": 9983
+  },
+  "stored": {
+   "gain_ft": 1900,
+   "dist_km": 5.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Naomi Peak Trail",
+   "grade": "Class 1",
+   "trailhead": "Tony Grove Lake parking",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Naomi_Peak",
+    "https://www.ksl.com/article/46644596/experience-naomi-peak-bear-river-mountain-ranges-highest-point"
+   ],
+   "note": "Maintained trail 3.3 mi each way; Cache County and Bear River Range highpoint. No coordinate read."
+  }
+ },
+ {
+  "id": "ut_north_peak_north_peak_trail",
+  "area_id": "ut_north_peak",
+  "state": "Utah",
+  "peak": "North Peak",
+  "route": "North Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.8385,
+   "lng": -111.7496,
+   "elevation_ft": 11174
+  },
+  "stored": {
+   "gain_ft": 1889,
+   "dist_km": 4.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "North Peak Trail",
+   "grade": "Class 2",
+   "trailhead": "Nebo Bench trailhead on Nebo Loop Road (9,285 ft)",
+   "sources": [
+    "https://www.summitpost.org/north-peak/153463",
+    "https://summitpost.org/north-or-south-ridges-from-the-north/163268",
+    "https://hikingproject.com/trail/7005932/north-peak-trail",
+    "https://www.theoutbound.com/utah/hiking/hike-mount-nebo",
+    "https://www.theoutbound.com/utah/hiking/north-peak-of-mount-nebo"
+   ],
+   "note": "Summitpost (2.8 mi each way, +1,889 ft) and Outbound (2.67 mi, +1,893 ft, likely one way) agree on gain. Hiking Project's 4.5 mi / +2,982 ft is a longer point-to-point."
+  }
+ },
+ {
+  "id": "ut_notch_peak_summit_sawtooth_canyon",
+  "area_id": "ut_notch_peak_summit",
+  "state": "Utah",
+  "peak": "Notch Peak",
+  "route": "Sawtooth Canyon",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 39.1432,
+   "lng": -113.4094,
+   "elevation_ft": 9658
+  },
+  "stored": {
+   "gain_ft": 2600,
+   "dist_km": 6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Notch Peak via Sawtooth Canyon",
+   "grade": "Class 2-3",
+   "trailhead": "Log-cabin trailhead off old US 50 near Skull Rock Pass, Sawtooth Canyon",
+   "sources": [
+    "https://summitpost.org/notch-peak-via-north-ridge/160730",
+    "https://en.wikipedia.org/wiki/Notch_Peak",
+    "https://summitpost.org/notch-peak-via-sawtooth-canyon/157946",
+    "https://www.theoutbound.com/utah/hiking/hike-notch-peak",
+    "https://stavislost.com/hikes/trail/notch-peak-and-sawtooth-mountain-loop/"
+   ],
+   "note": "Renamed: the standard line is Sawtooth Canyon, not a north ridge. Wikipedia gives about 7.5 mi and 2,600 ft; Summitpost's Sawtooth page describes cairned canyon junctions and says the north option is much harder; Outbound lists 2,589 ft gain; Stav Is Lost rates a loop with Sawtooth Mtn class 3. Earlier North Ridge claim is not the common route."
+  }
+ }
+]
