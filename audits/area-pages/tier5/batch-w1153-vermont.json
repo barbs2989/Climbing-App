@@ -1,0 +1,25 @@
+{
+ "vt_french_quarter": {
+  "_expect": {
+   "name": "French Quarter",
+   "region": "Vermont"
+  },
+  "blurb": "French Quarter is a gneiss bouldering spot near Winhall. It has nine problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119124642/french-quarter",
+    "https://www.mountainproject.com/area/118995123/shipyard"
+   ]
+  }
+ },
+ "_skipped": {
+  "vt_c_upper_tier_right_end": "page list shows 6 climbs vs stored 9 (3 below); also 5.8-5.12 mix fine but count mismatch",
+  "vt_05w_easy_gully_area_2": "Smugglers' Notch ice; page list 4 vs stored 9, ice with M grades",
+  "vt_2_bat_wall": "page list shows 5 climbs vs stored 9 (4 below)",
+  "vt_dirty_crack_boulder": "page list shows 6 problems vs stored 9 (3 below)",
+  "vt_future_cave": "place unsure: no page names a town; nearest incorporated place (Searsburg) is a hamlet-sized unsupported guess",
+  "vt_hubbard_park": "name contains park; city park boulders described as contrived",
+  "vt_helm_the": "parent says boulders are not on Snow Valley land; owner unstated"
+ },
+ "_conflicts": {}
+}

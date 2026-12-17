@@ -1,0 +1,88 @@
+{
+  "ca_ravine_boulder": {
+    "_expect": {
+      "name": "Ravine Boulder",
+      "region": "California"
+    },
+    "blurb": "Ravine Boulder is a small bouldering spot on Mount Tamalpais in Marin County, at roughly 1,200 feet of elevation. It has five boulder problems, with grades running from V6 up to V8. The boulders sit beside a pull-out on the road below the Bootjack parking area, facing the Bootjack boulders on the opposite side of the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111496240/ravine-boulder",
+        "https://www.mountainproject.com/area/106326205/mount-tam-boulders"
+      ]
+    }
+  },
+  "ca_spirits_wall": {
+    "_expect": {
+      "name": "Spirits Wall",
+      "region": "California"
+    },
+    "blurb": "Spirits Wall is a small bouldering area within the Lakeview Boulders group on Mount Tamalpais, in Marin County, at about 2,400 feet. There are five boulder problems, ranging from V3 to V7, with three of them at V5. The wall is one of eight sub-areas at Lakeview, which is reached on foot from the Miller trailhead turnout along the Lakeview trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120385121/spirits-wall",
+        "https://www.mountainproject.com/area/114388434/lakeview-boulders"
+      ]
+    }
+  },
+  "ca_tuttle_slab": {
+    "_expect": {
+      "name": "Tuttle Slab",
+      "region": "California"
+    },
+    "blurb": "Tuttle Slab is a long face of around 1,500 feet in the Tuttle Creek drainage near Lone Pine, in the Eastern Sierra, at roughly 9,200 feet of elevation. It sits across the canyon from the south face of Lone Pine Peak. There are five routes, mostly multi-pitch trad lines of alpine character, with grades from 5.8 to 5.10. Lichen gives the slab a green tint.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116588391/tuttle-slab",
+        "https://www.mountainproject.com/route/117264750/solstice-buttress"
+      ]
+    }
+  },
+  "ca_six_toe_backside": {
+    "_expect": {
+      "name": "Six Toe Backside",
+      "region": "California"
+    },
+    "blurb": "Six Toe Backside is a small group of formations at the top of Indian Springs Gully, in Indian Springs Canyon at Castle Crags, at about 4,200 feet. It is the rear side of the Six Toe and Grotto formations. There are five routes: three sport climbs, mostly 5.10, and two trad lines at 5.6 and 5.8. The way to the base passes the notch between the spires and then follows a rough trail left and around.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110945415/six-toe-backside",
+        "https://www.mountainproject.com/area/110897385/indian-springs-canyon"
+      ]
+    }
+  },
+  "ca_room_the": {
+    "_expect": {
+      "name": "Room, The",
+      "region": "California"
+    },
+    "blurb": "The Room is a steep limestone cave on an escarpment below the Trainwreck Wall at the limestone Lover's Leap in Scott Valley, northwest California, at about 4,550 feet. It has five sport routes: one 5.11, three 5.13 and one 5.14. The cave is reached by a faint trail that leaves the main path to the crag, runs past the Plasma Wall and then drops downhill.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110424990/the-room",
+        "https://www.mountainproject.com/area/110085778/lovers-leap-limestone"
+      ]
+    }
+  },
+  "ca_wall_of_sage": {
+    "_expect": {
+      "name": "Wall of sage",
+      "region": "California"
+    },
+    "blurb": "Wall of Sage is a manmade brick wall covered in graffiti at Calavera Lake, in north San Diego County. It has five boulder problems, a mix of easy ones and harder, very crimpy ones, with one problem also climbed on top rope. Calavera Lake is a short paved walk from the road. The wall is reached from the Calavera trail near Sage Creek High School by a concrete barrier and a small dirt path.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/120120062/wall-of-sage?print=1",
+        "https://mountainproject.com/area/107551431/calavera-lake"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_thee_classic": "Thee Classic is a single boulder problem (V4) in the Indian Rock Bouldering Area, not an area; no fetched page is about a crag of that name, only the problem page and the Indian Rock Boulders listing."
+  },
+  "_conflicts": {
+    "ca_ravine_boulder": "Stored rock is sandstone; the parent Mt Tam Boulders page (https://www.mountainproject.com/area/106326205/mount-tam-boulders) says volcanic. Page lists grades V6 to V9 versus stored V6 to V8 (https://www.mountainproject.com/area/111496240/ravine-boulder).",
+    "ca_spirits_wall": "Stored rock is sandstone; the Mt Tam Boulders page (https://www.mountainproject.com/area/106326205/mount-tam-boulders) says volcanic.",
+    "ca_wall_of_sage": "Stored grade bucket V12 for one problem; the page (https://mountainproject.com/area/120120062/wall-of-sage?print=1) gives its hardest problem as V6/7A."
+  }
+}

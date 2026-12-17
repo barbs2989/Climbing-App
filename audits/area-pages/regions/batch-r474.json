@@ -1,0 +1,36 @@
+{
+ "sd_lightning_creek": {
+  "_expect": {
+   "name": "Lightning Creek",
+   "region": "South Dakota"
+  },
+  "blurb": "Lightning Creek is part of the Southern Black Hills of South Dakota and is mostly a bouldering area, with a smaller set of sport routes. Boulder problems run from V0 to V5 and are spread fairly evenly across that range, while the sport routes fall between 5.10 and 5.12. Wild West holds the most climbs, and its limestone boulders and wall are mostly in shade. Dukes Ridge/Great Southwest and Thunder ridge are the other main sub-areas, and Voltage Wall is a small, shaded sport wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121936823/wild-west",
+    "https://www.mountainproject.com/area/107936343/tsunami-wall",
+    "https://www.mountainproject.com/area/107580409/voltage-wall"
+   ]
+  }
+ },
+ "vt_vermont_s_lonely_rocks_central": {
+  "_expect": {
+   "name": "Vermont's Lonely Rocks - Central",
+   "region": "Vermont"
+  },
+  "blurb": "Vermont's Lonely Rocks - Central is a scatter of small bouldering sites across central Vermont, made up of boulders and small cliffs. All of the climbing here is bouldering, with problems from V0 to V9; most fall between V1 and V4 and a handful are harder. Bartlett Falls holds the most climbs, on boulders along both sides of the New Haven River, where many landings are over deep water. Clarendon Gorge Upper Falls has riverside problems on smooth, water-worn rock. Hubbard Park and Old Rt 12 River Boulders are smaller sites.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119608449/vermonts-lonely-rocks-central",
+    "https://www.mountainproject.com/area/117758479/bartlett-falls",
+    "https://mountainproject.com/area/119688758/clarendon-gorge-upper-falls"
+   ]
+  }
+ },
+ "_skipped": {
+  "tx_kingdom_of_zilch": "only one page about the region itself (Kingdom of Zilch); the others found are about the parent Little Dome / Enchanted Rock",
+  "ut_2_jupiter_area": "only substantive page is the parent Big Water Boulders; no second page about Jupiter Area or its sub-areas was fetched",
+  "ut_red_monster_area": "its own page is thin (no rock, season or character) and every other page is about the parent Ibex",
+  "va_moonstone_area": "only the Mile One / Guest River Gorge parent pages describe it; no page about Moonstone Area itself"
+ }
+}

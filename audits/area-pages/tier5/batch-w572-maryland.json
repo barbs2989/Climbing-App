@@ -1,0 +1,76 @@
+{
+  "md_three_sisters_boulder_garden": {
+    "_expect": {
+      "name": "Three Sisters Boulder Garden",
+      "region": "Maryland"
+    },
+    "blurb": "Three Sisters Boulder Garden is a gneiss bouldering spot in Maryland. Its problems are graded from V1 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118746529/three-sisters-boulder-garden",
+        "https://www.mountainproject.com/area/118746502/purple-trail-boulders"
+      ]
+    }
+  },
+  "md_boy_scout_ledges": {
+    "_expect": {
+      "name": "Boy Scout Ledges",
+      "region": "Maryland"
+    },
+    "blurb": "Boy Scout Ledges is a short wall on Sugarloaf Mountain, cut by vertical and horizontal cracks, with a pointed roof sticking out from its right side. It has nine routes, with grades from third class to 5.12. The crag sits on the left of the green trail past Middle Earth and the Pillar, and it is the highest crag along that trail. The rock is quartzite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106390701/boy-scout-ledges",
+        "https://www.mountainproject.com/area/106389659/sugarloaf-mountain"
+      ]
+    }
+  },
+  "md_erebor": {
+    "_expect": {
+      "name": "Erebor",
+      "region": "Maryland"
+    },
+    "blurb": "Erebor is a small boulder field beside the South Branch of the Patapsco River in Patapsco Valley State Park. The boulders sit uphill on the left, roughly 1.25 miles along the trail from the Henryton Area trailhead, which runs west along the river. Nine problems are here, ranging from V1 to V8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120177873/erebor",
+        "https://www.mountainproject.com/area/106499348/patapsco-valley-state-park"
+      ]
+    }
+  },
+  "md_wave_and_j_walls": {
+    "_expect": {
+      "name": "Wave and J Walls",
+      "region": "Maryland"
+    },
+    "blurb": "The Wave and J Walls are a pair of short quartzite outcrops in the Frederick Watershed. They face east and hold nine routes, graded from 5.5 to 5.10. The walls lie to the right of the main outcrop, where the fire road meets a rock and bends sharply to the right. The climbs are on the far side of the rock, and the approach is simplest from the right-hand end.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120123436/wave-and-j-walls",
+        "https://www.mountainproject.com/area/112363125/frederick-watershed"
+      ]
+    }
+  },
+  "md_skull_crack_boulder": {
+    "_expect": {
+      "name": "Skull Crack Boulder",
+      "region": "Maryland"
+    },
+    "blurb": "Skull Crack Boulder is a single wide, low boulder, wider than it is tall, shaped like a gumdrop, with a zig-zagging crack up one side. It sits in a small cluster of boulders upstream from the main Northwest Branch boulders, above a vernal pool, in woods north of the river near Burnt Mills West Special Park. Nine problems are on it, between V0 and V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202178154/skull-crack-boulder",
+        "https://www.mountainproject.com/area/107891974/northwest-branch"
+      ]
+    }
+  },
+  "_skipped": {
+    "md_jim_pick_wall": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons",
+    "md_saturn_buttress": "Cumberland Narrows page: area closed Feb 15 - Jul 31 for nesting peregrine falcons",
+    "md_bonus_wall_the": "Prettyboy Reservoir page: Baltimore City watershed regulations prohibit rock climbing"
+  },
+  "_conflicts": {
+    "md_erebor": "Own page (https://www.mountainproject.com/area/120177873/erebor) says six problems are established; input has nine.",
+    "md_skull_crack_boulder": "Own page says mica schist and six problems V0-V2; input has conglomerate and nine problems up to V4. https://www.mountainproject.com/area/202178154/skull-crack-boulder"
+  }
+}

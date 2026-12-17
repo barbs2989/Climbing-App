@@ -1,0 +1,25 @@
+{
+ "nh_spring_walls_the": {
+  "_expect": {"name": "Spring Walls, The", "region": "New Hampshire"},
+  "blurb": "The Spring Walls is a bouldering spot near Strafford. It has five problems graded from V2 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112546158/the-spring-walls", "https://www.mountainproject.com/area/112235138/lower-parker"]}
+ },
+ "nh_lyme_hill": {
+  "_expect": {"name": "Lyme Hill", "region": "New Hampshire"},
+  "blurb": "Lyme Hill is a bouldering spot near Lyme. It has five problems graded from VB to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120708602/lyme-hill", "https://www.mountainproject.com/area/110932578/dartmouth-lake-sunapee"]}
+ },
+ "nh_small_wall": {
+  "_expect": {"name": "Small Wall", "region": "New Hampshire"},
+  "blurb": "Small Wall is a crag near Rumney. It has five roped routes graded from 5.5 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113494115/small-wall", "https://www.mountainproject.com/area/113494053/the-buffalo-corral"]}
+ },
+ "_skipped": {
+  "nh_satellite_wall": "under Mt. Molly (skip list)",
+  "nh_flat_spot_boulder": "under Skatepark Boulders (skip list)",
+  "nh_rubus_boulder": "under Puckerbrush Boulders / Bayle Mountain Bouldering (skip list; parent notes private land)",
+  "nh_prusik_boulder": "under Entrance Boulders / Oak Mountain (skip list; parent notes private property)",
+  "nh_processor_boulder": "under Oak Mountain East (skip list)"
+ },
+ "_conflicts": {}
+}

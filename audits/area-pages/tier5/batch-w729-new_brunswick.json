@@ -1,0 +1,21 @@
+{
+ "nb_secret_garden": {
+  "_expect": {"name": "Secret Garden", "region": "New Brunswick"},
+  "blurb": "Secret Garden is a crag near St. George. It has nine roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119179589/secret-garden", "https://www.mountainproject.com/area/118926311/red-rock-mountain"]}
+ },
+ "nb_geezer_area": {
+  "_expect": {"name": "Geezer Area", "region": "New Brunswick"},
+  "blurb": "Geezer Area is an ice crag in Walton Glen Canyon. It has nine routes graded from WI3 to WI5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112437214/geezer-area", "https://www.mountainproject.com/area/112429700/walton-glen-canyon-ice"]}
+ },
+ "_skipped": {
+  "nb_the_attic": "Cochrane Lane Cliffs is on CFB Gagetown military land with an access agreement",
+  "nb_lower_minkey": "Cochrane Lane Cliffs: military land, access agreement",
+  "nb_border_wall": "Cochrane Lane Cliffs: military land, access agreement",
+  "nb_the_loft": "Cochrane Lane Cliffs: military land, access agreement",
+  "nb_les_dalles_de_st_anselme": "Parent Mount Douglas-East Face carries an Access Issue: military land (CFB Gagetown), pass required",
+  "nb_the_main_cliff": "page mixes aid and free routes, so a roped-route count and grade range would mislead; skipped as unsure"
+ },
+ "_conflicts": {}
+}

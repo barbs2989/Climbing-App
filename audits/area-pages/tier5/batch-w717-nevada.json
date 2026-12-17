@@ -1,0 +1,28 @@
+{
+ "nv_j_wall_the": {
+  "_expect": {"name": "J Wall, The", "region": "Nevada"},
+  "blurb": "The J Wall is a southwest-facing sandstone crag at Red Rocks, near Las Vegas. It has roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107959330/the-j-wall", "https://www.mountainproject.com/area/105731953/first-pullout-calico-i"]}
+ },
+ "nv_gemstone_gully": {
+  "_expect": {"name": "Gemstone Gully", "region": "Nevada"},
+  "blurb": "Gemstone Gully is a sandstone crag in Pine Creek Canyon at Red Rocks, near Las Vegas. It has five roped routes graded from 5.9 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106733374/gemstone-gully", "https://www.mountainproject.com/area/105731962/pine-creek-canyon"]}
+ },
+ "nv_lost_creek_canyon": {
+  "_expect": {"name": "Lost Creek Canyon", "region": "Nevada"},
+  "blurb": "Lost Creek Canyon is a sandstone crag at Red Rocks, near Las Vegas. It has five roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105732165/lost-creek-canyon", "https://www.mountainproject.com/area/105731968/willow-spring"]}
+ },
+ "nv_monstro_s_gaping_maw": {
+  "_expect": {"name": "Monstro's Gaping Maw", "region": "Nevada"},
+  "blurb": "Monstro's Gaping Maw is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has five problems graded from V2 to V5. The walk in takes about 20 minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111584437/monstros-gaping-maw", "https://www.mountainproject.com/area/114427164/sandstone-quarry-boulders"]}
+ },
+ "_skipped": {
+  "nv_hide_and_seek_crag": "Parent Calico Basin page says it is a residential area (neighbours); skipped under the residential rule",
+  "nv_back_forty_the": "Parent Calico Basin page says it is a residential area (neighbours); skipped under the residential rule",
+  "nv_wolfgang_g_llich_memorial_boulder": "Under Kraft Boulders (instructed skip)",
+  "nv_lower_west_side_broken_promises_boulder": "Under Somersett Boulders > West Side (instructed skip)"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "sd_overlook_south": {
+  "_expect": {"name": "Overlook South:", "region": "South Dakota"},
+  "blurb": "Overlook South is a west-facing quartzite crag near Dell Rapids. It has five roped routes graded from 5.6 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123806005/overlook-south", "https://www.mountainproject.com/area/123805971/dells-of-the-sioux-river"]}
+ },
+ "sd_hardman_s_hideout": {
+  "_expect": {"name": "Hardman's Hideout", "region": "South Dakota"},
+  "blurb": "Hardman's Hideout is a quartzite crag near Dell Rapids. It has five roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123806060/hardmans-hideout", "https://www.mountainproject.com/area/123805971/dells-of-the-sioux-river"]}
+ },
+ "sd_the_empire_black_face_in_the_middle": {
+  "_expect": {"name": "The Empire (black face in the middle)", "region": "South Dakota"},
+  "blurb": "The Empire (black face in the middle) is a limestone crag near Piedmont. It has five roped routes graded from 5.11 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126884662/the-empire-black-face-in-the-middle", "https://www.mountainproject.com/area/126884472/babylon"]}
+ },
+ "sd_fan_the": {
+  "_expect": {"name": "Fan, The", "region": "South Dakota"},
+  "blurb": "The Fan is a crag near Custer. It has five roped routes graded from 5.4 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714624/the-fan", "https://www.mountainproject.com/area/105714255/needles-eye-area"]}
+ },
+ "sd_seashell": {
+  "_expect": {"name": "Seashell", "region": "South Dakota"},
+  "blurb": "Seashell is a crag near Custer. It has five roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714567/seashell", "https://www.mountainproject.com/area/105714255/needles-eye-area"]}
+ },
+ "_skipped": {
+  "sd_upper_emancipation": "within about 3 km of Mount Rushmore (1.8 km computed)",
+  "sd_mini_marker": "within about 3 km of Mount Rushmore (0.2 km computed)",
+  "sd_borglum_rock": "within about 3 km of Mount Rushmore (0.4 km computed)"
+ },
+ "_conflicts": {
+  "sd_hardman_s_hideout": "stored aspect E; page describes a south-facing cliff line with an east-facing wall, so no aspect named"
+ }
+}

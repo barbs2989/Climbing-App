@@ -65,7 +65,7 @@ Read the row, then the source text file (Description / Protection / Location sec
 - First-ascent history and opinions about quality are left out; write for a climber at the belay.
 
 ## Before you reply: the copy check (required)
-From /Users/nathanbarber/dev/Climbing-App/.claude/worktrees/pitch-gap-a77c run
+From /Users/nathanbarber/dev/wt-pitchgap2 run
 `npm run -s audit:copied-prose -- <OUT_FILE>` and rewrite every flagged string (restructure; do not just swap
 one word) until it reports 0 strings. The first two batches failed this on 94 strings: write fresh sentences
 from the facts, do not paraphrase the source sentence by sentence. This is the ONLY npm script you may run.

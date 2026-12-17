@@ -1,0 +1,75 @@
+{
+  "md_triple_splitter_boulder": {
+    "_expect": {
+      "name": "Triple Splitter Boulder",
+      "region": "Maryland"
+    },
+    "blurb": "This lone boulder stands in Spot Rock Park at Port Deposit, Maryland, and has six bouldering problems from V0 to V4. A tree rooted in the top divides the block into three parts, which gives it its name. Look for it behind the big talus pile near the basketball courts. The nearest car park is the public lot where Granite Road meets North Main Street, and the park entrance is about a tenth of a mile up the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117830745/triple-splitter-boulder",
+        "https://www.mountainproject.com/area/117830729/spot-rock-park"
+      ]
+    }
+  },
+  "md_grimhold_boulder": {
+    "_expect": {
+      "name": "Grimhold Boulder",
+      "region": "Maryland"
+    },
+    "blurb": "Grimhold Boulder is a single block in Patapsco Valley State Park, Maryland, with six bouldering problems that run from V2 up to V10. Leave the car at the last gravel lot on Buttercup Road, follow the path toward the wooden benches at the tree line, then veer right into the woods. Beyond a small hill and a stream, the boulder is roughly 100 feet further on.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120565509/grimhold-boulder",
+        "https://www.mountainproject.com/area/106499348/patapsco-valley-state-park"
+      ]
+    }
+  },
+  "md_mather_gorge_maryland_greek_wall_area": {
+    "_expect": {
+      "name": "Mather Gorge Maryland - Greek Wall Area",
+      "region": "Maryland"
+    },
+    "blurb": "The Greek Wall Area is a compact wall on the Maryland side of Great Falls, with five routes from 5.7 to 5.11. A lower-angle buttress covers its left end. It sits directly opposite the Degree 101 buttress, roughly a mile from either the visitor center or the Old Anglers Inn parking. Reach it by the towpath, taking the trail west to the river from a trailhead about 100 yards below the lock at the top of Widewater.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109581771/mather-gorge-maryland-greek-wall-area",
+        "https://www.mountainproject.com/area/106890457/great-falls-maryland-side"
+      ]
+    }
+  },
+  "md_mather_gorge_maryland_trojan_wall_area": {
+    "_expect": {
+      "name": "Mather Gorge Maryland - Trojan Wall Area",
+      "region": "Maryland"
+    },
+    "blurb": "The Trojan Wall Area is a group of walls and corners at Mather Gorge on the Maryland side of Great Falls, about 150 feet downstream of the Atrium area. It has five routes, from 5.5 to 5.9. The base is reached by scrambling along fourth-class ledges on the downstream side of the climbs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110528033/mather-gorge-maryland-trojan-wall-area",
+        "https://www.mountainproject.com/area/106890457/great-falls-maryland-side"
+      ]
+    }
+  },
+  "md_the_rose_boulder": {
+    "_expect": {
+      "name": "The Rose Boulder",
+      "region": "Maryland"
+    },
+    "blurb": "The Rose Boulder is a block on Sugarloaf Mountain, Maryland, within the Blue Rocks bouldering area. It has five problems from V0 to V5. A patch of rock shaped like a rose can be seen from the trail, which is how to spot it. The Blue Rocks area lies on the west side of the blue trail, about 1.5 miles from the west lot.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201927088/the-rose-boulder",
+        "https://www.mountainproject.com/area/124471662/blue-rocks"
+      ]
+    }
+  },
+  "_skipped": {
+    "md_pluto_buttress": "Seasonal Peregrine Falcon closure (Feb 15 - Jul 31) on the page and parent page covers the Cumberland Narrows cliffs",
+    "md_mars_buttress": "Seasonal Peregrine Falcon closure (Feb 15 - Jul 31) on the parent Cumberland Narrows page covers the area",
+    "md_dam_boulder": "Own page says there is no authorized access; reaching it means leaving official trails through an off-limits preservation area"
+  },
+  "_conflicts": {
+    "md_triple_splitter_boulder": "Stored rock gabbro; the boulder's page (https://www.mountainproject.com/area/117830745/triple-splitter-boulder) calls it granite"
+  }
+}

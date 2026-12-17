@@ -1,0 +1,35 @@
+{
+ "mo_f_dark_hollow": {
+  "_expect": {"name": "Dark Hollow", "region": "Missouri"},
+  "blurb": "Dark Hollow is a small wall at Robinson Bluff in Missouri. It has nine routes, running from 5.5 to 5.9. It is reached by walking down the wooden staircase from the parking lot.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118348296/dark-hollow", "https://www.mountainproject.com/area/114211454/south-climbers-left-of-stairs"]}
+ },
+ "mo_h_john_prine_wall": {
+  "_expect": {"name": "John Prine Wall", "region": "Missouri"},
+  "blurb": "John Prine Wall is a roped climbing wall at Robinson Bluff in Missouri. It has nine routes, graded from 5.8 to 5.10. A path along the ridge from the parking area gets you there in a few minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119258602/john-prine-wall", "https://www.mountainproject.com/area/114211454/south-climbers-left-of-stairs"]}
+ },
+ "mo_turtle_head": {
+  "_expect": {"name": "Turtle Head", "region": "Missouri"},
+  "blurb": "Turtle Head is a sandstone bouldering area in Peter's Branch, near Sparta in southwest Missouri, within Mark Twain National Forest. It has nine problems ranging from V4 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111424637/turtle-head", "https://www.mountainproject.com/area/111424625/sw-peters-branch"]}
+ },
+ "mo_wm_cave_hollow": {
+  "_expect": {"name": "Cave Hollow", "region": "Missouri"},
+  "blurb": "Cave Hollow is a sandstone bouldering area at Warrensburg, in west-central Missouri. It has nine problems from V1 to V5. A paved trail from the first parking lot leads to the main climbing area.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107819611/wm-cave-hollow", "https://www.mountainproject.com/area/105899020/missouri"]}
+ },
+ "mo_b_high_ball_wall": {
+  "_expect": {"name": "High Ball Wall", "region": "Missouri"},
+  "blurb": "High Ball Wall is a climbing wall just south of Hermann, Missouri, with eight climbs. The routes run from 5.10 to 5.12, and there is one V1 boulder problem. It is a short downhill walk from the roadside pullout on Highway 19.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114025294/high-ball-wall", "https://www.mountainproject.com/area/113857211/cm-hermann-roadside-park"]}
+ },
+ "_skipped": {
+  "mo_shooting_range_boulder": "own page is a stub (one-line description); parent Busiek page also a one-liner",
+  "mo_a_overlook_wall": "own page is a stub (one short line, ledge/parking-lot wording only)",
+  "mo_glitter_area": "own page is a stub (two words: afternoon sun)"
+ },
+ "_conflicts": {
+  "mo_b_high_ball_wall": "stored rock limestone, but pages https://www.mountainproject.com/area/113857303/south-wall-area and https://www.mountainproject.com/area/113857211/cm-hermann-roadside-park say sandstone; rock column not changed, no rock named in blurb"
+ }
+}

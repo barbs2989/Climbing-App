@@ -1,0 +1,21 @@
+{
+ "nc_captain_heel_hook_boulder": {
+  "_expect": {"name": "Captain Heel Hook Boulder", "region": "North Carolina"},
+  "blurb": "Captain Heel Hook Boulder is a bouldering spot near Burnsville. It has five problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122760654/captain-heel-hook-boulder", "https://www.mountainproject.com/area/122758828/mckinney-gap-boulders"]}
+ },
+ "nc_baskin_shark_boulder": {
+  "_expect": {"name": "Baskin Shark Boulder", "region": "North Carolina"},
+  "blurb": "Baskin Shark Boulder is a bouldering spot near Burnsville. It has five problems graded from V2 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122761109/baskin-shark-boulder", "https://www.mountainproject.com/area/122758828/mckinney-gap-boulders"]}
+ },
+ "_skipped": {
+  "nc_two_face_boulder": "Page says map location is only a best guess; page lists four problems against input five",
+  "nc_v3po_boulder": "Under Hanging Rock (state park, climbers must register)",
+  "nc_eve_s_face": "Page gives no place ('somewhere in the mountains of NC'); only a region parent, so no town supportable",
+  "nc_fireworks_boulder": "Page says map location is only a best guess",
+  "nc_egg_boulder_the": "Page says map location is only a best guess (also under Rumbling Bald)",
+  "nc_denominator": "Under Crowders Mountain (state park, climbers must register)"
+ },
+ "_conflicts": {}
+}

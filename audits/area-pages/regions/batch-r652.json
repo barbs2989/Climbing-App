@@ -1,0 +1,47 @@
+{
+ "qc_paroi_cho": {
+  "_expect": {
+   "name": "Paroi Écho",
+   "region": "Quebec"
+  },
+  "blurb": "Paroi Écho is a cliff within the Parc régional du poisson Blanc, in the Laurentides of Quebec. Most of its routes are sport, with a smaller group of trad lines and some top-roping. Grades run from 5.7 to 5.12, with the heaviest concentration between 5.9 and 5.12. The wall catches sun in the afternoon, and its ground-belay sectors rise to about 40 metres at the most. Four sub-areas hold the climbs: Mur Principal has the most, followed by Couloir and Les Escaliers, and Les Dalles has the fewest.",
+  "review": {
+   "sources": [
+    "https://poissonblanc.ca/en/activities/rockclimbing/la-paroi-echo",
+    "https://www.mountainproject.com/area/120880462/paroi-echo"
+   ]
+  }
+ },
+ "ut_billboard_the": {
+  "_expect": {
+   "name": "Billboard, The",
+   "region": "Utah"
+  },
+  "blurb": "The Billboard is a limestone sport crag high in American Fork Canyon, in the southern Wasatch. Every climb here is bolted, and the grades run from 5.10 to 5.13, with the largest share at 5.12. The crag faces south, which leaves it sunny and exposed. Apetizer Wall holds the most climbs, and its routes are harder on average. Gridwall is a gently overhanging wall that is climbed in winter on sunny days.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739398/the-billboard",
+    "https://www.mountainproject.com/area/114014010/gridwall",
+    "https://www.mountainproject.com/area/114013991/apetizer-wall"
+   ]
+  }
+ },
+ "ut_fishlake_national_forest": {
+  "_expect": {
+   "name": "Fishlake National Forest",
+   "region": "Utah"
+  },
+  "blurb": "Fishlake National Forest sits in central Utah on a southern spur of the Wasatch Range. Most of the climbing is bouldering, with problems from V0 to V4, plus a smaller set of sport and trad routes between 5.8 and 5.10. Fish Lake holds the most climbs, all of them boulder problems, and its boulders are sunny from sunrise to sunset. Meadow Rappel Rock has sport and top-rope climbs, including one on its south face, while Meadow Rock has trad and top-rope routes.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107724785/fishlake-national-forest",
+    "https://www.mountainproject.com/area/109652077/fish-lake"
+   ]
+  }
+ },
+ "_skipped": {
+  "ri_dam_boulders": "Both fetched pages are about the parent Lincoln Woods; neither describes the Dam Boulders area itself.",
+  "ri_northeast_area": "The parent Lincoln Woods page does not list this area at all, and no other page about it was found.",
+  "tn_denny_west": "Both fetched pages are about the parent Denny Cove; neither gives a second page about Denny West itself."
+ }
+}

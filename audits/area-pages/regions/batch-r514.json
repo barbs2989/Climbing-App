@@ -1,0 +1,35 @@
+{
+ "mo_mountain_left": {
+  "_expect": {
+   "name": "Mountain Left",
+   "region": "Missouri"
+  },
+  "blurb": "Mountain Left is one section of Sage Mountain Recreation Area in Berger, Missouri, about an hour from St. Louis. The climbing mixes bouldering, which makes up nearly half of the climbs, with top-rope routes, sport routes and a little trad. Boulder problems run from V1 to V5, and the roped climbs range from 5.7 to 5.12. Fern Pass has a main sport wall along with boulder problems. Three Knights Wall, The Battery Boulder and Watchmen's Cliff are other parts of the section. Across Sage Mountain, the boulders get afternoon shade, except for the cave.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/121568608/em-sage-mountain-recreation-area",
+    "https://www.mountainproject.com/area/121575888/fern-pass",
+    "https://terrain-mag.com/sage-mountain-recreation-area-opens-in-berger-missouri/"
+   ]
+  }
+ },
+ "nm_los_alamos_canyon": {
+  "_expect": {
+   "name": "Los Alamos Canyon",
+   "region": "New Mexico"
+  },
+  "blurb": "Los Alamos Canyon runs along the south edge of Los Alamos, New Mexico. The rock climbing is mostly short bolted sport routes on tuff, with quality that ranges from poor to good, plus a few trad, boulder and mixed lines. In winter the south side of the canyon holds ice, with ice mostly at WI3 and WI4. Sport climbs run from 5.9 to 5.13, with the biggest cluster at 5.11. Reservoir Wall holds the most climbs. Shangri La is a south-facing sport crag with about a dozen routes on tuff that is crumbly in places. Entrance Tower and Pipeline Cliff are smaller crags.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106097928/los-alamos-canyon",
+    "https://www.mountainproject.com/area/200921466/shangri-la"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_three_gun_tres_pistolas": "Only one fetched page (Mountain Project) describes the area; the second candidate page had no content about it.",
+  "ny_colonial_greenway": "Only one fetched page (Mountain Project) describes the boulders; the other pages found are park trail pages that never mention climbing.",
+  "nc_lees_mcrae_college": "No page about bouldering at this campus was found; results only covered the college and its outdoor programs.",
+  "mt_locomotive_boulders": "No page about the region itself; the second source is a five-spots list article."
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "nm_second_tunnel": {
+  "_expect": {"name": "Second Tunnel", "region": "New Mexico"},
+  "blurb": "Second Tunnel is a crag near Jemez Springs. It has nine roped routes graded from 5.5 to 5.14.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106027298/second-tunnel", "https://www.mountainproject.com/area/105847880/gilman-tunnels"]}
+ },
+ "nm_middle_earth_sector": {
+  "_expect": {"name": "Middle Earth Sector", "region": "New Mexico"},
+  "blurb": "Middle Earth Sector is a crag in Diablo Canyon, near Santa Fe. It has nine roped routes graded from 5.10 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116692398/middle-earth-sector", "https://www.mountainproject.com/area/116691874/mordor"]}
+ },
+ "nm_block_wall": {
+  "_expect": {"name": "Block Wall", "region": "New Mexico"},
+  "blurb": "Block Wall is a limestone crag near Tijeras. Its roped routes are graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106040612/block-wall", "https://www.mountainproject.com/area/201347921/tijeras"]}
+ },
+ "nm_boot_hill": {
+  "_expect": {"name": "Boot Hill", "region": "New Mexico"},
+  "blurb": "Boot Hill is a limestone crag in Las Huertas Canyon, near Placitas. It has nine roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111338647/boot-hill", "https://www.mountainproject.com/area/201347899/placitas"]}
+ },
+ "nm_observatory_wall_upper_tier": {
+  "_expect": {"name": "Observatory Wall (Upper Tier)", "region": "New Mexico"},
+  "blurb": "Observatory Wall (Upper Tier) is a north-facing crag in Diablo Canyon, near Santa Fe. It has nine roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105831528/observatory-wall-upper-tier", "https://www.mountainproject.com/area/106556850/early-wall"]}
+ },
+ "_skipped": {
+  "nm_sponge_the": "Page mixes a V8 boulder problem with roped routes, so a count would mislead",
+  "nm_warm_up_boulder": "Directions run through Jemez Pueblo (pueblo mentioned); page count 8 vs input 9 and includes a project",
+  "nm_west_face_a_k_a_grid_wall": "Access issue tagged on its routes: landowner (ranch) and Forest Service negotiations unresolved"
+ },
+ "_conflicts": {}
+}

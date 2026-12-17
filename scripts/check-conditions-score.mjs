@@ -141,7 +141,7 @@ console.log("check:conditions-score");
 {
   const src = readAppFile(path.join(ROOT, "RouteDetail.jsx"));
   const mask = src.replace(/\/\*[\s\S]*?\*\//g, "");
-  /* Since 2026-12-02 (owner) the Conditions tab is on EVERY route — Reports merged into it — and its head card
+  /* Since 2026-12-02 (owner) the Conditions tab is on EVERY route and its head card
      is chosen by discipline: the alpine FLAGS card (lib/AlpineConditionsCard.jsx, held by check:alpine-conditions)
      where showAlpineCond, the star score where showScore; aid by lib/alpineConditions.js aidCard (big wall: flags; else stars). What this guard keeps true is that the
      STARS stay off alpine routes: the two sets stay disjoint, and the head card is picked from them in that order. */

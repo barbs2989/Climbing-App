@@ -1,0 +1,582 @@
+{
+ "ab_weeping_wall_area_mixed_master": {
+  "area": "ab_weeping_wall_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4-",
+    "notes": "Straight ice climbing, with a few optional bolts out to the left. Two 70 m ropes let you run the whole pitch to the amphitheater, though where you stop is up to you."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse rightward and up on easy ice to a partial cave, where a v-thread makes the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "M4",
+    "notes": "A rock pitch: traverse left, then head straight up to a belay on a bolt and a piton."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107623014"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107623014": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_weeping_wall_area_mixed_master.txt"
+   },
+   "changed": "Wrote the three numbered pitches. The text then lumps one or two snow/easy-ice pitches and a thin final pillar without numbers, so those are left out. Rappel is off trees: no station list, no table.",
+   "pitch_count_found": 3,
+   "other_findings": "Text says belay spots vary a lot; stored 4 pitches vs 3 numbered plus 1-2 unnumbered."
+  }
+ },
+ "ab_whiteman_falls_drainage_ice_mixed_whiteman_falls": {
+  "area": "ab_whiteman_falls_drainage_ice_mixed",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Ice that is usually mushroomed and varied. Belay either from ledges on the left or from a bolted anchor inside a cave on the right."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the upper pillar to a bolted anchor on the right.",
+    "anchor": "bolted anchor"
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107624001"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107624001": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_whiteman_falls_drainage_ice_mixed_whiteman_falls.txt"
+   },
+   "changed": "Two pitches written, no grades or lengths given per pitch. Rappel is a rope-length count only, no station table.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says overall difficulty could range WI4 to WI6 by conditions."
+  }
+ },
+ "ak_12_pack_and_a_prayer": {
+  "area": "ak_pbr_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "An arching crack with good gear leads out onto the face, where bolts, a pin and gear on chicken-head holds continue. Protection runs to 3 inches plus a pin."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "notes": "Clip bolts off the belay, then work through a golden headwall; the rock is better than it first appears. Gear from .2 to 3 inches fills in between bolts."
+   },
+   {
+    "pitch": "2.5",
+    "grade": "5.4",
+    "lengthM": 9,
+    "notes": "A short easy-fifth-class step of about 30 feet to one more anchor; the hard climbing is over."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115185816"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115185816": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_12_pack_and_a_prayer.txt"
+   },
+   "changed": "Three entries using the text's own labels 1, 2 and 2.5. Pitch 1 bolt count is 6 plus a pin.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_bear_creek_2_rain_check": {
+  "area": "ak_bear_creek_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A moderate approach-style pitch over a short steep step and a long snowy ramp to the foot of the main pillar. Belay from screws."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "The crux pillar, roughly 45 m long, with many possible paths depending on conditions. Belay from solid trees at the top."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108027250"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108027250": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_bear_creek_2_rain_check.txt"
+   },
+   "changed": "Two pitches, no grades given. The 45 m figure is approximate in the text so it stays in the notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_break_the_chains": {
+  "area": "ak_right_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12",
+    "bolts": 5,
+    "anchor": "chains",
+    "notes": "Short pitch that shares a start with a neighbouring route, then moves left along a big chalky rail after the first bolt and finishes by pulling a bulge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12-",
+    "bolts": 10,
+    "anchor": "chains",
+    "notes": "Straight up on closely spaced bolts with a couple of brief bouldery cruxes; endurance climbing."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12",
+    "bolts": 6,
+    "anchor": "chains",
+    "notes": "Just short of the second anchor, drift a little right onto the steep headwall, get past the bulge, and keep going on pockets and underclings until the formation ends."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108862039"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108862039": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_break_the_chains.txt"
+   },
+   "changed": "Three pitches. Text also recommends linking all three as one 40 m lead; a 70 m rope just reaches the ground, so knot the ends.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored length 40 m matches the linked version."
+  }
+ },
+ "ak_broken_bit": {
+  "area": "ak_dew_mound_lower_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 25,
+    "bolts": 11,
+    "anchor": "2 bolts",
+    "notes": "Steep face moves past a few bolts, then ledges and a pocketed arete to finish."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 10,
+    "bolts": 2,
+    "anchor": "2 bolt rap anchor",
+    "notes": "Move right from the chains and pull a short headwall on a crack, with optional gear to a .5. Dirty slab with two bolts takes you to the ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 15,
+    "bolts": 7,
+    "anchor": "lower-off anchor",
+    "notes": "Step left of the belay and climb pockets and huecos up the face and arete. Topping out is possible but discouraged because of erosion."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108189815"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108189815": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_broken_bit.txt"
+   },
+   "changed": "Three pitches with all stated numbers.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_caribou_creek_2_kantellia_falls": {
+  "area": "ak_caribou_creek",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Begins on a steep curtain for roughly 50 to 60 feet, which is the hardest part. Belay somewhere above the steep section."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easier ice at first, then one more steep step that carries to the top. Descend from an alder or v-thread."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118585006"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118585006": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_caribou_creek_2_kantellia_falls.txt"
+   },
+   "changed": "Two pitches, no per-pitch grades in the text.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_caribou_creek_2_kid_s_corner": {
+  "area": "ak_caribou_creek",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "notes": "A short pillar of about 35 to 40 feet that can be steep and plated. Belay from a bolted anchor on climber's left."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI2/3",
+    "lengthM": 30,
+    "notes": "Low-angle flow that runs right to the base of the next pitch; a good lead for someone new to leading. Two short steps of about 5 ft and 20 ft (WI2) lie between pitches 1 and 2."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "lengthM": 34,
+    "notes": "Goes through a small cave feature. Belay from trees or at the foot of the next step."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI2",
+    "lengthM": 12,
+    "notes": "A short pitch of around 40 feet to the last step, a 15 to 20 foot WI2 that reaches the top. Belay from trees or screws."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109775258"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109775258": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_caribou_creek_2_kid_s_corner.txt"
+   },
+   "changed": "Four pitches in the text's numbering; small steps are mentioned inside the notes rather than as separate pitches.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored 3 pitches; text lists four."
+  }
+ },
+ "ak_child_support": {
+  "area": "ak_white_spot_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 35,
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Easy cracks reach a big fin under a small roof; two or three bolts protect the roof pull, then a short corner leads to a right-moving traverse and finger cracks. Gear to 3 inches. Belay just above a run of horizontal cracks."
+   },
+   {
+    "pitch": "2",
+    "grade": "V2",
+    "lengthM": 30,
+    "bolts": 12,
+    "anchor": "2 bolts",
+    "notes": "Move right from the belay (an optional cam before the first bolt) and follow a long line of bolts on sustained thin moves. Optional finger cam."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115186217"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115186217": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_child_support.txt"
+   },
+   "changed": "Two pitches. Text grades pitch 2 as sustained V2.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_deadbeat_dad": {
+  "area": "ak_white_spot_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 30,
+    "anchor": "bolted anchor on a slightly sloping ledge",
+    "notes": "Featured face and intermittent cracks and flakes to a small roof; pull it and follow bolts to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 30,
+    "notes": "Directly from the belay to a fairly high first bolt, then bolts up to an arete, with small cams to fill gaps. A last bulge and a short turf scramble reach the top anchor."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114978600"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114978600": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_deadbeat_dad.txt"
+   },
+   "changed": "Two pitches. Descent is one rappel on 60 m double ropes: no station table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_double_dihedral": {
+  "area": "ak_high_dive_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "notes": "About 55 m. Reach the start by climbing a neighbouring route to its anchor, or bypass that anchor and angle left toward a black streak holding a crack. Continue into the dihedral, follow it and step left below the top roof to a ledge anchor. Belaying from the neighbouring anchor may keep you off the sloping ledge if you fall at the crux."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "notes": "About 30 m. Up and right from the anchor to short cracks and a small ledge below the upper dihedral; climb it on small gear and pull left onto a big ledge. Then right and up a flake to a short corner-crack, and finish on a featured slab with a couple of bolts to a ledge anchor."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113446744"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113446744": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_double_dihedral.txt"
+   },
+   "changed": "Two pitches; lengths are approximate in the text so kept in notes. Bolt counts omitted since the text states them inconsistently.",
+   "pitch_count_found": 2,
+   "other_findings": "Text mentions two bolts on pitch 1 in prose but one bolt in the protection list."
+  }
+ },
+ "ak_dreams_never_end": {
+  "area": "ak_left_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11d",
+    "lengthM": 21,
+    "anchor": "chains shared with other routes",
+    "notes": "Bouldery start to a good rest, a move left, then a sustained stretch on positive holds finishing with a crack and easy moves to the chains."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 30,
+    "bolts": 10,
+    "anchor": "2-3 bolt anchor",
+    "notes": "Go left of the chains on good holds to a ramp that leans right and carries seven bolts (loose blocks, take care), then out left on steep ground past three more bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11d",
+    "lengthM": 12,
+    "anchor": "2 bolts",
+    "notes": "Left on good holds and feet to a technical corner; stay on it past the crux. One more bolt is visible above the anchor but lacks a hanger."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108762424"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108762424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_dreams_never_end.txt"
+   },
+   "changed": "Three pitches. Rappel is described as two options, not a station list: no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_eklutna_canyon_2_hot_dog_down_a_hallway": {
+  "area": "ak_eklutna_canyon_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "An easy pitch over moss and trees to a large tree out left. Avoid belaying directly below the offwidth because of loose rock."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Weaves up rock and moss toward the squeeze chimney; getting into the chimney is the crux. Climb inside it to a two-bolt anchor.",
+    "anchor": "2 bolts"
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111422152"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111422152": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_eklutna_canyon_2_hot_dog_down_a_hallway.txt"
+   },
+   "changed": "Two pitches, no grades given.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ak_face_the_damage": {
+  "area": "ak_right_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 10,
+    "notes": "A rampy bulge, then a crack trending right on hand jams, a rest on a bulge, and left along the bolt line (skipping a few bolts cuts rope drag). Most climbers clip the first anchor and keep going; back it up with extra draws if you stop."
+   },
+   {
+    "pitch": "2",
+    "bolts": 10,
+    "notes": "Sustained with several rests; slabby moves guard the final chains. A 70 m rope lowers you to the ground."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109053272"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109053272": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_face_the_damage.txt"
+   },
+   "changed": "Two pitches, no per-pitch grades in the text.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says the route must now start left because a hold broke."
+  }
+ },
+ "ak_green_out": {
+  "area": "ak_green_gully",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 1,
+    "anchor": "2 bolts",
+    "notes": "Compact plated flakes to a high first bolt, then cleaned cracks to tundra ledges; traverse up and left on vegetation past one anchor (good for top-roping) to the second anchor at the foot of a short corner. Gear to 3 inches."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Short corner to a pedestal, then a slab with thin finger cracks that steepens into a face crux guarded by one bolt; bring small cams. A last bolt keeps the rope off the talus ledge. Text gives both 100 ft and 34 m for this length."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 34,
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Left to a bolt, over a small bulge and along easier ground with a few bolts, then a textured slab with intermittent cracks. Stay out of the green until the last moves. Gear to 2 inches."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121446381"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121446381": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_green_out.txt"
+   },
+   "changed": "Three pitches. Rappel needs a 70 m rope; no station list so no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ak_keystone_canyon_2_bridalveil_falls": {
+  "area": "ak_keystone_canyon_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3-3+",
+    "anchor": "bolted station in a cave",
+    "notes": "Climb to a bolted belay and rappel station inside a cave at the left edge of the flow."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "notes": "Leave the cave rightward and climb two steep bulges divided by a small ramp, then another easy ramp up and left to a second cave, belaying from screws."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI5",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "The Killer Pillar: traverse out right and climb a sustained pillar of 80 to 90 degree ice, 30+ m. Belay from alders or screws on the easy snow ramp above."
+   },
+   {
+    "pitch": "4",
+    "notes": "Optional: just a belay move to the start of the final ice pitch."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI3",
+    "notes": "Up and right through weaknesses to the canyon rim. Belay from trees."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108026985"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108026985": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_keystone_canyon_2_bridalveil_falls.txt"
+   },
+   "changed": "Five entries per the text; pitch 4 is optional. Rappels use trees, v-threads and a bolted anchor but are not listed station by station: no table.",
+   "pitch_count_found": 5,
+   "other_findings": "Text says it can be done in 4 pitches with 70 m ropes."
+  }
+ },
+ "ak_keystone_canyon_2_horsetail_falls": {
+  "area": "ak_keystone_canyon_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A moderate pitch of ice at about 45 degrees leading to the steeper upper section."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Steep first section to the top of the falls, then another half rope-length past it to a good alder rappel station."
+   }
+  ],
+  "replace_pitch_detail": false,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109878271"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109878271": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ak_keystone_canyon_2_horsetail_falls.txt"
+   },
+   "changed": "Two pitches, no grades per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "ak_gapers_on_the_pipe_at_dawn": "no per-pitch text for pitch 1; only partial notes on 2 and 3",
+  "ak_gateway": "ambiguous numbering (pitch 2 or 3); only one real pitch described",
+  "ak_god_s_country": "only pitch 1 described; row already has pitch_detail"
+ }
+}

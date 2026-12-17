@@ -1,0 +1,452 @@
+[
+ {
+  "id": "id_hyndman_peak_east_ridge",
+  "area_id": "id_hyndman_peak",
+  "state": "Idaho",
+  "peak": "Hyndman Peak",
+  "route": "East Ridge",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 43.7494,
+   "lng": -114.1312,
+   "elevation_ft": 12009
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 9.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Standard route from Hyndman Creek",
+   "grade": "Class 2 (East Ridge)",
+   "trailhead": "North Fork Hyndman Creek Rd (FS 203)",
+   "sources": [
+    "https://www.idahoaclimbingguide.com/bookupdates/hyndman-peak-12009/",
+    "https://en.wikipedia.org/wiki/Hyndman_Peak"
+   ],
+   "note": "Wikipedia: ~6 mi one way, 12,012 ft (NAVD88). IAG calls it East Ridge Class 2."
+  }
+ },
+ {
+  "id": "id_leatherman_peak_west_ridge",
+  "area_id": "id_leatherman_peak",
+  "state": "Idaho",
+  "peak": "Leatherman Peak",
+  "route": "West Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.0821,
+   "lng": -113.7332,
+   "elevation_ft": 12228
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "West Ridge",
+   "grade": "Class 3+ (West Ridge)",
+   "trailhead": "Leatherman Pass / Sawmill Gulch (west side)",
+   "sources": [
+    "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228",
+    "https://www.summitpost.org/leatherman-peak/152079"
+   ],
+   "note": "West Ridge is the alternate; the standard routes are the north/northeast side from West Fork Pahsimeroi (Class 2-3, ~8 mi RT, 4,100 ft). Access has deteriorated."
+  }
+ },
+ {
+  "id": "id_lost_river_peak_super_gully",
+  "area_id": "id_lost_river_peak",
+  "state": "Idaho",
+  "peak": "Lost River Peak",
+  "route": "Super Gully",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.0421,
+   "lng": -113.6546,
+   "elevation_ft": 12078
+  },
+  "stored": {
+   "gain_ft": 4500,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard route (ridge scramble)",
+   "grade": "Class 3 (Super Gully)",
+   "trailhead": "Lost River Range; road south of mile marker 116 (access via private land closed)",
+   "sources": [
+    "https://summitpost.org/lost-river-peak-sg/848823",
+    "https://thegranolachronicles.blogspot.com/2013/05/lost-river-peak.html"
+   ],
+   "note": "Opened a SummitPost trip report and a blog report; both describe the Super Gully snow climb to the false summit, then a knife-edge ridge with one short exposed class 3 step, crossed twice. Gain about 4,500 ft per the trip report. The trailhead text in this record was not found on either opened page, so treat it as unverified. Avalanche terrain; helmet advised."
+  }
+ },
+ {
+  "id": "id_mount_breitenbach_south_ridge",
+  "area_id": "id_mount_breitenbach",
+  "state": "Idaho",
+  "peak": "Mount Breitenbach",
+  "route": "South Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.0651,
+   "lng": -113.6729,
+   "elevation_ft": 12140
+  },
+  "stored": {
+   "gain_ft": 4500,
+   "dist_km": 5.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard route (walk-up/scramble)",
+   "grade": "Class 3 (South Ridge via Pete Creek)",
+   "trailhead": "Pete Creek, Lost River Range",
+   "sources": [
+    "https://climbingidaho.com/peaks/mount-breitenbach.html",
+    "https://summitpost.org/south-ridge/159430"
+   ],
+   "note": "Both opened pages give South Ridge class 3 via Pete Creek, about 7 mi round trip and 4,500 ft per SummitPost. Pete Creek road leaves US-93 8.4 mi north of Mackay; the creek canyon is brushy with nettles; scree above 9,400 ft. Upper Cedar Creek road is an alternate access."
+  }
+ },
+ {
+  "id": "id_mount_church_east_ridge",
+  "area_id": "id_mount_church",
+  "state": "Idaho",
+  "peak": "Mount Church",
+  "route": "East Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.066,
+   "lng": -113.7134,
+   "elevation_ft": 12200
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "East Ridge",
+   "grade": "Class 3",
+   "trailhead": "North Fork Jones Creek via Lone Cedar Creek Rd",
+   "sources": [
+    "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200",
+    "https://www.summitpost.org/mountain/rock/152080/mount-church.html"
+   ],
+   "note": "East Ridge is the standard route, hard Class 3 up the headwall to the Church-Donaldson saddle."
+  }
+ },
+ {
+  "id": "id_scotchman_peak_scotchman_peak_trail",
+  "area_id": "id_scotchman_peak",
+  "state": "Idaho",
+  "peak": "Scotchman Peak",
+  "route": "Scotchman Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 48.189,
+   "lng": -116.0813,
+   "elevation_ft": 7018
+  },
+  "stored": {
+   "gain_ft": 3700,
+   "dist_km": 6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Scotchman Peak Trail (#65)",
+   "grade": "Class 1-2 trail #65",
+   "trailhead": "Scotchman Peak TH, end of Road 2294A",
+   "sources": [
+    "https://idahotrailsassociation.org/2012/04/scotchman-peak/",
+    "https://en.wikipedia.org/wiki/Scotchman_Peak"
+   ],
+   "note": "3.5 mi one way per Idaho Trails Assoc; Wikipedia 4.2 mi one way, 3,700 ft."
+  }
+ },
+ {
+  "id": "id_snowyside_peak_south_ridge",
+  "area_id": "id_snowyside_peak",
+  "state": "Idaho",
+  "peak": "Snowyside Peak",
+  "route": "South Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 43.9383,
+   "lng": -114.9706,
+   "elevation_ft": 10651
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "South Ridge",
+   "grade": "Class 3 (south ridge)",
+   "trailhead": "Tin Cup Hiker TH near Pettit Lake",
+   "sources": [
+    "https://www.summitpost.org/snowyside-peak/152314",
+    "https://en.wikipedia.org/wiki/Snowyside_Peak"
+   ],
+   "note": "SummitPost: about 6 mi from Tin Cup trailhead to Alice Lake, Twin Lakes, then the saddle toward Toxaway Lake, then up to the south ridge and north to the summit. Wikipedia gives easiest route as class 3. No round-trip distance or gain found. Wikiloc page was blocked."
+  }
+ },
+ {
+  "id": "id_williams_peak_southeast_slopes",
+  "area_id": "id_williams_peak",
+  "state": "Idaho",
+  "peak": "Williams Peak",
+  "route": "Southeast Slopes",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.1524,
+   "lng": -115.0057,
+   "elevation_ft": 10635
+  },
+  "stored": {
+   "gain_ft": 4238,
+   "dist_km": 10.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Southeast Slopes",
+   "grade": "Class 3 (Southeast Slopes)",
+   "trailhead": "Redfish Lake backpacker lot, Fishhook Creek trail",
+   "sources": [
+    "https://summitpost.org/southeast-slopes/270191",
+    "https://www.idahoaclimbingguide.com/bookupdates/williams-peak-10635/",
+    "https://en.wikipedia.org/wiki/Williams_Peak_(Custer_County,_Idaho)"
+   ],
+   "note": "SummitPost: Southeast Slopes class 3, cross-country east of Marshall Lake, south of the notch by the June Couloir; 6.5 mi and 4,238 ft one way from the Redfish Lake backpacker lot (round trip about 13 mi, doubled by me). The guidebook page lists it among the book's routes; Wikipedia says class 3 easiest."
+  }
+ },
+ {
+  "id": "me_bigelow_mountain_fire_wardens_trail",
+  "area_id": "me_bigelow_mountain",
+  "state": "Maine",
+  "peak": "Bigelow Mountain",
+  "route": "Fire Warden's Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 45.1468,
+   "lng": -70.2879,
+   "elevation_ft": 4088
+  },
+  "stored": {
+   "gain_ft": 2900,
+   "dist_km": 7.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Fire Warden's Trail to Avery Peak (loop with AT and Horns Pond Trail)",
+   "grade": "Class 2",
+   "trailhead": "Stratton Brook Pond parking area (Stratton Brook Pond Road off ME 27)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bigelow_Mountain",
+    "https://www.summitpost.org/bigelow-mountain/154452",
+    "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"
+   ],
+   "note": "Trailhead named by two pages. Fire Warden Trail is about 4.7 mi to the AT at the col, then a short climb to Avery Peak (4,088 ft); round trip is about double. The popular loop over Avery, West Peak and the Horns via Horns Pond Trail is about 12.5 mi. Gain 2,900 is a search-summary figure, not read on a page. The AT up from ME 27 is a steeper alternative. Coordinates in the input are for the ridge, not Avery Peak."
+  }
+ },
+ {
+  "id": "me_baxter_peak_knife_edge",
+  "area_id": "me_baxter_peak",
+  "state": "Maine",
+  "peak": "Katahdin",
+  "route": "Knife Edge",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.9044,
+   "lng": -68.9228,
+   "elevation_ft": 5267
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Knife Edge (Helon Taylor to Pamola to Baxter Peak)",
+   "grade": "Class 3-4",
+   "trailhead": "Roaring Brook Campground",
+   "sources": [
+    "https://www.summitpost.org/katahdin/150219",
+    "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/",
+    "https://en.wikipedia.org/wiki/Mount_Katahdin"
+   ],
+   "note": "Knife Edge itself is 1.1 mi, 365 ft gain, one direction only; sources do not give a class (summitpost says routes mix class 2-4). Candidate's 10 mi / 4000 ft not verified. Catalog only has Hunt Trail on this peak."
+  }
+ },
+ {
+  "id": "me_baxter_peak_helon_taylor_trail",
+  "area_id": "me_baxter_peak",
+  "state": "Maine",
+  "peak": "Katahdin",
+  "route": "Helon Taylor Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.9044,
+   "lng": -68.9228,
+   "elevation_ft": 5267
+  },
+  "stored": {
+   "gain_ft": 3413,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Helon Taylor Trail",
+   "grade": "Class 2-3",
+   "trailhead": "Roaring Brook Campground",
+   "sources": [
+    "https://www.summitpost.org/katahdin/150219",
+    "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/",
+    "https://en.wikipedia.org/wiki/Mount_Katahdin"
+   ],
+   "note": "3.2 mi to Pamola per New England, summitpost says 4.3 mi to summit; 3413 ft gain to Pamola; scrambling above treeline. Class not stated by sources."
+  }
+ },
+ {
+  "id": "me_baxter_peak_abol_trail",
+  "area_id": "me_baxter_peak",
+  "state": "Maine",
+  "peak": "Katahdin",
+  "route": "Abol Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.9044,
+   "lng": -68.9228,
+   "elevation_ft": 5267
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Abol Trail",
+   "grade": "Class 2-3",
+   "trailhead": "Abol Campground",
+   "sources": [
+    "https://www.summitpost.org/katahdin/150219",
+    "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/",
+    "https://en.wikipedia.org/wiki/Mount_Katahdin"
+   ],
+   "note": "Wikipedia calls it the easiest route; no length or class in the pages read (candidate's 7.4 mi / 3900 ft unverified)."
+  }
+ }
+]

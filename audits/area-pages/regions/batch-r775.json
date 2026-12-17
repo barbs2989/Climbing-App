@@ -1,0 +1,23 @@
+{
+ "ca_4_20_wall": {
+  "_expect": {
+   "name": "4:20 Wall",
+   "region": "California"
+  },
+  "blurb": "The 4:20 Wall is a pair of tiers in the Rock Creek area near Mammoth Lakes, in California's Eastern Sierra, at about 9,100 feet. It is mostly a trad crag with a handful of sport routes, and the grades run from 5.8 to 5.11 with the bulk at 5.10. The Lower Wall is the first one reached and is southeast-facing, sub-vertical granite. The Higher Wall sits above and to the right of it, holds the most climbs, and has routes of 15 to 30 metres with short pitches of balancy, sometimes cryptic moves. A small third section, Pepino Pillar Area, adds two more. The area gets shade in the afternoon.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111977436/420-wall",
+    "https://www.mountainproject.com/area/114571387/higher-wall",
+    "https://www.mountainproject.com/area/114571303/lower-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_spillimacheen": "Wrapper region that holds only Nathan's Wall (bc_nathan_s_wall, in batch r774); also only one fetched page.",
+  "ca_angwin": "No fetched page about Angwin itself; the only useful material was search snippets and a private-land boulder page that returned 403.",
+  "ca_bald_rock_picnic_area": "Only one substantive page (Mountain Project); the second fetched page is about the parent Bald Rock as a hiking dome and never mentions climbing here.",
+  "ca_darkside_the": "Only one substantive page (Mountain Project The Darkside); the other fetched page is the Fairview Mountain parent, and the sub-wall pages are stubs.",
+  "bc_slocan_lake_bluffs_lower": "Second source is a personal blog."
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "nv_warm_up_boulder": {
+    "_expect": {
+      "name": "Warm Up Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Warm Up Boulder is a sandstone bouldering spot in Windy Canyon at Red Rocks, near Las Vegas. It has five problems graded from V0 to V2. The walk in takes about 20 minutes.",
+    "approach": "About 20 minutes on foot.",
+    "approach_min": 20,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114983692/warm-up-boulder",
+        "https://www.mountainproject.com/area/108022146/windy-canyon-boulders",
+        "https://thetopo.com/crags/windy-canyon-red-rocks-nv/topos/warm-up-boulder-24898"
+      ]
+    }
+  },
+  "nv_tank_peak_east_face": {
+    "_expect": {
+      "name": "Tank Peak, East Face",
+      "region": "Nevada"
+    },
+    "blurb": "Tank Peak, East Face is a sandstone crag in Ash Canyon at Red Rocks, near Las Vegas. It has five roped routes graded from 5.9 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124790105/tank-peak-east-face",
+        "https://www.mountainproject.com/area/123840084/ash-canyon"
+      ]
+    }
+  },
+  "nv_the_fox_cliff": {
+    "_expect": {
+      "name": "The Fox Cliff",
+      "region": "Nevada"
+    },
+    "blurb": "The Fox Cliff is a sandstone crag at Red Rocks, near Las Vegas. It has five roped routes graded from 5.9 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732009/the-fox-cliff",
+        "https://www.mountainproject.com/area/105732009/the-fox-area"
+      ]
+    }
+  },
+  "nv_drunken_monkey_boulder": {
+    "_expect": {
+      "name": "Drunken Monkey Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Drunken Monkey Boulder is a sandstone bouldering spot in Oak Creek Canyon at Red Rocks, near Las Vegas. It has five problems graded from V7 to V10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112497058/drunken-monkey-boulder",
+        "https://www.mountainproject.com/area/107529248/oak-creek-canyon-boulders"
+      ]
+    }
+  },
+  "nv_stick_heater_boulder": {
+    "_expect": {
+      "name": "Stick Heater Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Stick Heater Boulder is a sandstone bouldering spot in Pine Creek Canyon at Red Rocks, near Las Vegas. It has five problems graded from V1 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124362018/stick-heater-boulder",
+        "https://www.mountainproject.com/area/114459092/stick-gully-and-beyond"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_east_gully_playground_rock_the_prize_cliff": "its page carries a partial seasonal raptor (falcon) closure notice for Castle Rock",
+    "nv_sand_harbor_boulder_1": "no climbing page found for it; only beach/state-park pages, so no two fetched pages about the crag",
+    "nv_southeast_face": "under Universal Wall (closure / landowner trouble)"
+  },
+  "_conflicts": {}
+}

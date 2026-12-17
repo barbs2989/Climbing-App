@@ -1,0 +1,49 @@
+{
+ "wy_godfather_boulder_the": {
+  "_expect": {
+   "name": "Godfather Boulder, The",
+   "region": "Wyoming"
+  },
+  "blurb": "The Godfather Boulder is a limestone crag near Ten Sleep. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106499887/the-godfather-boulder",
+    "https://www.mountainproject.com/area/105957142/leigh-creek"
+   ]
+  }
+ },
+ "wy_lazarus_face": {
+  "_expect": {
+   "name": "Lazarus Face",
+   "region": "Wyoming"
+  },
+  "blurb": "Lazarus Face is a crag near Ten Sleep. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118941671/lazarus-face",
+    "https://www.mountainproject.com/area/118941489/resurrection-rocks"
+   ]
+  }
+ },
+ "wy_lunar_surface_the": {
+  "_expect": {
+   "name": "Lunar Surface, The",
+   "region": "Wyoming"
+  },
+  "blurb": "The Lunar Surface is a crag near Ten Sleep. It has five roped routes graded from 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108222443/the-lunar-surface",
+    "https://www.mountainproject.com/area/108222337/dry-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_elks_lounge_the": "private land: parent page The Honey Pot says the whole bouldering area is on private land, get permission",
+  "wy_exposure_boulder": "page list includes 'Center Face Project' placeholder entry; count and range would rest on it",
+  "wy_gnarnia": "mixed list: ice/mixed M routes with a yds route; not a clean roped crag",
+  "wy_green_toupee_boulder_the": "place unsure: nearest incorporated town Pinedale 33.4 km, beyond 20 km limit (Titcomb Basin backcountry)",
+  "wy_lost_temple_spire": "place unsure: nearest incorporated town Lander 37.3 km, beyond 20 km limit (Deep Lake backcountry)"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,21 @@
+{
+ "ut_g_2": {
+  "_expect": {"name": "G-2", "region": "Utah"},
+  "blurb": "G-2 is a quartzite bouldering spot near Ogden. It has six problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108077554/g-2", "https://www.mountainproject.com/area/106431763/lower-boulder-field"]}
+ },
+ "ut_goat_gully_wall": {
+  "_expect": {"name": "Goat Gully Wall", "region": "Utah"},
+  "blurb": "Goat Gully Wall is a limestone crag near Alta. It has six roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106024888/goat-gully-wall", "https://www.mountainproject.com/area/106636547/east-hellgate"]}
+ },
+ "_skipped": {
+  "ut_dry_river_wall": "page mixes boulder problems with a roped route; count would mislead",
+  "ut_mike_s_face_boulder": "list includes placeholder 'Unknown' entries and page grades disagree with input; parent pages carry a landowner lease notice",
+  "ut_lower_h_rock_boulder": "list includes a placeholder 'V-easy' entry",
+  "ut_kahlert_boulder": "sits in a mulch bed at a university housing village (college land)",
+  "ut_stretchmarks": "stored coordinates (39.59,-111.95) are about 100 km from American Fork Canyon where the page places it; placeholder location",
+  "ut_new_world": "under Logan Canyon (instructed skip)"
+ },
+ "_conflicts": {}
+}

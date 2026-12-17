@@ -1,0 +1,25 @@
+{
+ "sd_big_leblondski_the": {
+  "_expect": {"name": "Big Leblondski, The", "region": "South Dakota"},
+  "blurb": "The Big Leblondski is a limestone crag near Lead. It has five roped routes graded from 5.12 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111920435/the-big-leblondski", "https://www.mountainproject.com/area/105714282/spearfish-canyon"]}
+ },
+ "sd_tko_wall": {
+  "_expect": {"name": "TKO Wall", "region": "South Dakota"},
+  "blurb": "TKO Wall is a crag near Lead. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107120186/tko-wall", "https://www.mountainproject.com/area/105868936/sunshine"]}
+ },
+ "sd_station_13": {
+  "_expect": {"name": "Station 13", "region": "South Dakota"},
+  "blurb": "Station 13 is a crag near Hill City. It has five roped routes graded from 5.7 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714330/station-13", "https://www.mountainproject.com/area/105714246/cathedral-spires"]}
+ },
+ "_skipped": {
+  "sd_reef_1": "within about 3 km of Mount Rushmore (1.0 km computed)",
+  "sd_camel": "place unsure: Custer 9.4 km vs Hill City 9.5 km, no page names a town",
+  "sd_youbet_jorasses": "place unsure: Custer 9.3 km vs Hill City 9.5 km, no page names a town",
+  "sd_robknob_spire": "page mixes a boulder problem (V0) with roped routes; also place unsure (Custer/Hill City tie)",
+  "sd_hungry_homer_boulder": "count and grades rest on placeholder V-easy entries"
+ },
+ "_conflicts": {}
+}

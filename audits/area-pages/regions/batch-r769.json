@@ -1,0 +1,46 @@
+{
+ "ut_city_creek_canyon": {
+  "_expect": {
+   "name": "City Creek Canyon",
+   "region": "Utah"
+  },
+  "blurb": "City Creek Canyon cuts into the Wasatch Range just north of downtown Salt Lake City, running roughly east to west behind the city's avenues. The lower canyon has tall conglomerate cliffs, where the rock varies from very hard bands to layers that barely hold together, and higher up there are limestone crags and fins. The climbing here is mostly sport, plus a handful of boulder problems. Grades gather mainly in the 5.11 and 5.12 range, with a few easier lines. Shoreline Crag holds the most climbs, with overhanging sport routes on generally solid conglomerate, a mix of glue-in and mechanical bolts, and mostly 5.11+ and harder. The CobbleHorn and Hadrian's Wall are smaller sport walls.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107291329/city-creek-canyon",
+    "https://www.mountainproject.com/area/107291341/shoreline-crag"
+   ]
+  }
+ },
+ "ut_grandeur_peak": {
+  "_expect": {
+   "name": "Grandeur Peak",
+   "region": "Utah"
+  },
+  "blurb": "Grandeur Peak stands in the Central Wasatch between Mount Olympus and Parley's Canyon, with a string of small outcrops stepping up its ridge. All of the climbing here is sport, with grades running from 5.8 to 5.12 and the bulk in the 5.10 to 5.12 range. The Reef and Rocket Reef are limestone, while the Quarry is made of quartzite. The Reef holds the most climbs, on sharp, solid limestone with a mix of sport and top-rope lines. Its northern aspect keeps the wall cool. Upper Reef, Rocket Reef, the Quarry and Dragon Tail Ridge each hold a handful of routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105817947/grandeur-peak",
+    "https://www.mountainproject.com/v/reef/105817953"
+   ]
+  }
+ },
+ "ut_labyrinth_canyon": {
+  "_expect": {
+   "name": "Labyrinth Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Labyrinth Canyon is a stretch of the lower Green River in southeast Utah, run mostly as a calm-water float. Routes are scarce and spread out along the river corridor. Nearly all of it is trad, with one sport route and one aid line, and grades run from 5.7 to 5.11 with the largest share at 5.10. Many lines begin on loose rock in the first 10 to 20 feet. Keg Spring Canyon holds the most climbs; it is one of the larger side canyons on this stretch of river, with a buttress of roughly 300 feet at its entrance. Bowknot Bend comes next, followed by Twomile Canyon.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/117030303/labyrinth-canyon",
+    "https://www.mountainproject.com/area/117030373/keg-spring-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_aerial_wall": "only a Mountain Project page that sits on its parent, Garth Rocks, which is described as private land with access trouble; no second page about the wall",
+  "ut_arch_canyon": "only one page that discusses climbing there; the other fetched page (land agency) never mentions climbing, and the climbing-magazine page needs a login",
+  "ut_left_side_shady": "only pages about the area itself and its parent Day Canyon; no independent second page"
+ }
+}

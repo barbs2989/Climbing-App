@@ -12,7 +12,7 @@ import { ropeworkFacts } from "../../lib/ropework";
 import { useContext } from "react";
 import { ConfidenceCtx, ConfChip } from "../../lib/confidence.jsx";
 import CragFactRows, { MissingFactsLine } from "./CragFactRows.tsx";
-import CragFactSection from "./CragFactSection.tsx";
+import CragFactSection, { CragFactPencil } from "./CragFactSection.tsx";
 import CardHead from "./CardHead.tsx";
 import EditIconButton from "./EditIconButton.tsx";
 import CountUp from "./CountUp.tsx";
@@ -97,7 +97,8 @@ export interface TechStatsProps {
   route: TechStatsRoute;
   /** Opens the editor, at a field when one is given; without it there are no edit controls. */
   onEdit?: ((field?: string) => void) | null;
-  /** "rack" or another crag fact section: draw only that section's rows (the page places them in other cards) instead of the whole card. */
+  /** "rack" or another crag fact section: draw only that section's rows (the page places them in other cards) instead of the whole card.
+      "cond-rows" / "cond-pencil": the ROCK facts' rows and their pencil alone, for the Conditions card's ROCK & DRYING. */
   part?: string | null;
   /** Opens the route's AREA editor (wall, crag or peak) at an areas column; only where that area takes edits. */
   onEditArea?: ((field: string) => void) | null;
@@ -329,7 +330,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     _want.forEach(function(k){if(_have.has(k))return;facts.push([k,<span style={{color:C.textMuted,fontStyle:"italic"}}>Not on file yet</span>,onEditArea&&(AREA_FACT_FIELD as Record<string,string>)[k]?_arNoun:true]);});
     const _secL=new Set(CRAG_FACT_SECTIONS.flatMap(function(s){return s[2];}));
     for(let i=stats.length-1;i>=0;i--){if(_secL.has(stats[i][0])){facts.push([stats[i][0],<span style={{color:stats[i][2],fontWeight:700}}>{stats[i][1]}</span>]);stats.splice(i,1);}}
-    if(part){const sec=CRAG_FACT_SECTIONS.find(function(s){return s[0]===part;});const rows=sec?sec[2].map(function(l){return facts.find(function(f){return f[0]===l;});}).filter(Boolean) as CragFact[]:[];return !rows.length?null:part==="rack"?<div style={{marginTop:-6,marginBottom:6,borderBottom:"1px solid "+C.border}}><CragFactRows rows={rows} onEdit={onEdit} onEditArea={onEditArea}/></div>:<CragFactSection title={(sec as [string,string,string[]])[1]} rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>;}
+    if(part){/* "cond-rows" and "cond-pencil" are the ROCK section in pieces: the Conditions card draws its rows inside ROCK & DRYING and its pencil on that heading (owner, 2026-12-16: "Rock needs to be near rock and drying… it seems redundant"). */const _pc=part==="cond-rows"||part==="cond-pencil"?"cond":part;const sec=CRAG_FACT_SECTIONS.find(function(s){return s[0]===_pc;});const rows=sec?sec[2].map(function(l){return facts.find(function(f){return f[0]===l;});}).filter(Boolean) as CragFact[]:[];return !rows.length?null:part==="cond-rows"?<CragFactRows cond rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>:part==="cond-pencil"?<CragFactPencil title="Rock & drying" rows={rows} onEdit={onEdit}/>:part==="rack"?<div style={{marginTop:-6,marginBottom:6,borderBottom:"1px solid "+C.border}}><CragFactRows rows={rows} onEdit={onEdit} onEditArea={onEditArea}/></div>:<CragFactSection title={(sec as [string,string,string[]])[1]} rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>;}
     facts.splice(0,facts.length,...facts.filter(function(f){return !_secL.has(f[0]);}));
     /* The card's own missing facts (Pitches, Route length) leave the rows and go on ONE line under them. */
     _missRows=facts.filter(function(f){return f[2];});facts.splice(0,facts.length,...facts.filter(function(f){return !f[2];}));

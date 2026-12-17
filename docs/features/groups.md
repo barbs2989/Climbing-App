@@ -295,3 +295,7 @@ treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 - A climber in a very large number of groups still reads all of their own groups and rosters at once (`useMyGroups`).
 - *Near a place* measures from a catalog area, not from a town or zip; a town-based group picks the crag or region it
   climbs at.
+
+## Creating a group (audit 2026-12-17)
+
+The Create sheet (`groupForm` in `ClimbMatch.jsx`, `submit`) is one form with Group settings. Signed in, it stays open with `busy` set and a "Creating…" button until `createGroupRow` resolves; only then is the group listed and "Group created and saved to your account" shown. A refused insert leaves the draft in place with the error in the form. Signed out, the group lives on this device and says so. `createGroupRow` writes every column the form collects, including `rules`, `invite_policy` and `area_region`.

@@ -1,0 +1,43 @@
+{
+ "mn_underbelly_boulder": {
+  "_expect": {"name": "Underbelly Boulder", "region": "Minnesota"},
+  "blurb": "Underbelly Boulder is a bouldering spot on the North Shore of Lake Superior, reached on foot along the Superior Hiking Trail in the Sawmill Creek Dome area. It has six problems, running from VB up to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107143580/underbelly-boulder", "https://www.mountainproject.com/area/110040718/sawmill-creek-dome"]}
+ },
+ "mn_memorial_park_red_wing": {
+  "_expect": {"name": "Memorial Park (Red Wing)", "region": "Minnesota"},
+  "blurb": "Memorial Park (Red Wing) is a roped climbing crag in Red Wing, Minnesota. It has six routes, ranging from 5.5 up to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109476776/memorial-park-red-wing", "https://www.mountainproject.com/route/110284436/whale-for-art-thou-romeo"]}
+ },
+ "mn_alien_wall_the": {
+  "_expect": {"name": "Alien Wall, The", "region": "Minnesota"},
+  "blurb": "The Alien Wall is a bouldering wall in the Little Foxx Canyon area of Duluth, reached by a short hike on a flagged trail. It has six problems, ranging from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106213190/the-alien-wall", "https://www.mountainproject.com/area/106213141/south-little-foxx"]}
+ },
+ "mn_west_section": {
+  "_expect": {"name": "West Section", "region": "Minnesota"},
+  "blurb": "West Section is a roped climbing wall on Sawmill Creek Dome, on Minnesota's North Shore. It has five routes between 5.8 and 5.11, and the walk in is about three miles on the Superior Hiking Trail.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106138937/west-section", "https://www.mountainproject.com/area/105814867/sawmill-creek-dome"]}
+ },
+ "mn_fox_s_den_the": {
+  "_expect": {"name": "Fox's Den, The", "region": "Minnesota"},
+  "blurb": "The Fox's Den is a small bouldering area in Duluth, Minnesota. It has five problems, ranging from V1 up to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107825224/the-foxs-den", "https://www.mountainproject.com/area/111642705/duluth-area"]}
+ },
+ "mn_jackness_wall": {
+  "_expect": {"name": "Jackness Wall", "region": "Minnesota"},
+  "blurb": "Jackness Wall is a bouldering wall at Interstate State Park in Taylors Falls, on the Saint Croix River. It has five problems, from VB to V4, on basalt.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123147002/jackness-wall", "https://www.mountainproject.com/area/110040689/interstate-state-park-bouldering"]}
+ },
+ "mn_devil_s_track": {
+  "_expect": {"name": "Devil's Track", "region": "Minnesota"},
+  "blurb": "Devil's Track is a small bouldering area in Duluth, within the Bardon's Peak area. It has five problems, from V0 to V6, on basalt.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202844957/devils-track", "https://www.mountainproject.com/area/121535993/bardons-peak"]}
+ },
+ "_skipped": {
+  "mn_3_bottom_boulders_buttress": "Own page is a stub (description reads only 'TBA'); no page describes the crag itself."
+ },
+ "_conflicts": {
+  "mn_west_section": "Stored rock is basalt; the parent Sawmill Creek Dome page (https://www.mountainproject.com/area/105814867/sawmill-creek-dome) calls the rock anorthosite. Stored value left unchanged."
+ }
+}

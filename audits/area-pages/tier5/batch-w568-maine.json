@@ -1,0 +1,90 @@
+{
+  "me_08_third_tier": {
+    "_expect": {
+      "name": "Third Tier",
+      "region": "Maine"
+    },
+    "blurb": "Third Tier is a trad cliff on Tumbledown Dick Mountain in western Maine, sitting up and to the right of the Second Tier at about 1,200 feet of elevation. It is reached by leaving the right-hand end of the Amphitheater and gaining roughly 200 vertical feet up the gully, or by swinging around the far right side of the Second Tier; continuing past the top of the Second Tier ramp also arrives here. The routes are traditionally protected lines graded between 5.7 and 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119140361/third-tier",
+        "https://www.mountainproject.com/area/106476324/tumble-down-dick-mt",
+        "https://www.bates.edu/outing-club/2017/03/10/tumbledown-dick"
+      ]
+    }
+  },
+  "me_06_power_wall": {
+    "_expect": {
+      "name": "Power Wall",
+      "region": "Maine"
+    },
+    "blurb": "Power Wall is section 06 of Eagle Bluff in Clifton, Maine, set just right of The Roofs. It is a fairly narrow stretch of cliff with steep lines. There are five routes: four bolted sport climbs and one trad route. Grades run from 5.7 to 5.12a. The South Lot is the nearest parking.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125565649/power-wall",
+        "https://www.mountainproject.com/area/106269542/eagle-bluff"
+      ]
+    }
+  },
+  "me_the_boneyard": {
+    "_expect": {
+      "name": "The Boneyard",
+      "region": "Maine"
+    },
+    "blurb": "The Boneyard is a small horseshoe-shaped crag in Oxford, Maine, on the opposite side of Route 121 from an auto dealership, about three minutes on foot from the car. There are five routes, each roughly 40 feet tall: three rock lines from 5.6 to 5.10 and two ice routes graded WI2+ and WI3-4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118965557/the-boneyard",
+        "https://www.mountainproject.com/route/118966497/one-mans-junk",
+        "https://www.mountainproject.com/route/202489156/the-third-man"
+      ]
+    }
+  },
+  "me_molly_s_boulder": {
+    "_expect": {
+      "name": "Molly’s Boulder",
+      "region": "Maine"
+    },
+    "blurb": "Molly's Boulder is the leftmost of the big boulders as you face Jockey Cap, in the Fryeburg area of western Maine. It is found by following the trail to the foot of Jockey Cap and looking for the largest boulder on the left, which has a cave. There are five problems, running from V1 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119096254/mollys-boulder",
+        "https://www.mountainproject.com/area/117114430/1-jockey-cap-bouldering"
+      ]
+    }
+  },
+  "me_bluff_head": {
+    "_expect": {
+      "name": "Bluff Head",
+      "region": "Maine"
+    },
+    "blurb": "Bluff Head is a small bouldering wall facing southwest near the head of the Bagaduce River, close to Sedgwick, Maine. There are five problems from V0 to V2, mostly cracks and overhanging faces, between about 12 and 20 feet tall; one of them is a highball where the ground falls away below the climber.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106697261/bluff-head",
+        "https://www.mountainproject.com/route/106913793/the-garden",
+        "https://www.mountainproject.com/route/127169861/chaucers-chossy-crack"
+      ]
+    }
+  },
+  "me_devil_s_chair_waterville_ice": {
+    "_expect": {
+      "name": "Devil's Chair - Waterville",
+      "region": "Maine"
+    },
+    "blurb": "Devil's Chair is a 40-foot quarry wall in the Quarry Road Rec Area in Waterville, in Maine's Capital Region. It is an ice-only crag with five routes graded from WI1 to WI3. They include a gully at WI1, and the steeper flow on the right side of the formation goes at WI3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109803593/devils-chair-waterville-ice",
+        "https://www.mountainproject.com/route/111511813/two-birches"
+      ]
+    }
+  },
+  "_skipped": {
+    "me_eagle_bluff_climbs": "No own page: the Eagle Bluff area page lists no 'Eagle Bluff Routes' sub-area, a direct URL guess 404s, and search found none.",
+    "me_05_murder_rocks": "Own Mountain Project page is a stub (no description); no other page about the crag itself."
+  },
+  "_conflicts": {
+    "me_08_third_tier": "Stored rock quartzite; parent page https://www.mountainproject.com/area/106476324/tumble-down-dick-mt and https://www.bates.edu/outing-club/2017/03/10/tumbledown-dick say schist."
+  }
+}

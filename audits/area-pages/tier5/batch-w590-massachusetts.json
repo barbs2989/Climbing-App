@@ -1,0 +1,76 @@
+{
+  "ma_crag_6_aka_black_rock": {
+    "_expect": {
+      "name": "Crag 6 aka Black Rock",
+      "region": "Massachusetts"
+    },
+    "blurb": "Crag 6, also called Black Rock, is a small outcrop in the Middlesex Fells Reservation, on the Melrose side, with a face toward the east. There are nine routes, from scrambling grades up to 5.8. A gully beside the crag holds ice during cold stretches. The walk in starts on the Cascade Trail above Goodyear Avenue and climbs a rocky staircase before a short walk along a marked trail to the rock.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105908224/crag-6-aka-black-rock",
+        "https://www.mountainproject.com/area/105908205/black-and-white-rocks"
+      ]
+    }
+  },
+  "ma_the_hidden_boulder": {
+    "_expect": {
+      "name": "The Hidden Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "The Hidden Boulder is a granite boulder in the Stone Tower area of Lynn Woods, in Lynn, Massachusetts. It has nine bouldering problems ranging from V0 to V5. The boulder sits back in the trees. From the main parking lot, the route in follows Great Woods Road to the top of the first hill and then takes a smaller trail on the left and a short path to the block.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106906540/the-hidden-boulder",
+        "https://www.mountainproject.com/area/106965930/stone-tower-area"
+      ]
+    }
+  },
+  "ma_anvil_boulder": {
+    "_expect": {
+      "name": "Anvil Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Anvil Boulder is a granite boulder in the Mt. Spickett and Goliath Rock section of Lynn Woods, in Lynn, Massachusetts. There are nine bouldering problems, with grades from V0 up to V5. From the main parking lot, the way in follows Ox Pasture Road for roughly ten minutes, then turns right and runs a couple of hundred feet through the woods to reach the block.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106946766/anvil-boulder",
+        "https://www.mountainproject.com/area/106965924/mt-spickettgoliath-rock-area"
+      ]
+    }
+  },
+  "ma_upper_ledges": {
+    "_expect": {
+      "name": "Upper Ledges",
+      "region": "Massachusetts"
+    },
+    "blurb": "Upper Ledges is the top section of Chapel Ledge, a cliff near Ashfield in western Massachusetts. It is made up of blocky sections. There are nine routes graded up to 5.7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107743711/upper-ledges",
+        "https://www.mountainproject.com/area/107743691/chapel-ledge"
+      ]
+    }
+  },
+  "ma_i_wall_aka_k_face": {
+    "_expect": {
+      "name": "I Wall (aka K Face)",
+      "region": "Massachusetts"
+    },
+    "blurb": "I Wall, also known as K Face, is a wall in the Quincy Quarries in Quincy, southeast of Boston, Massachusetts. It has nine single-pitch routes graded from 5.8 to 5.11, up to about 30 feet tall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105908153/i-wall-aka-k-face",
+        "https://www.mountainproject.com/area/105908121/quincy-quarries"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_mormon_hollow_climbs": "Crag identity unclear (page covers Mormon Hollow with left/right sides), and that page says some climbs are closed each spring for nesting ravens and the far right crosses private land",
+    "ma_uncle_sam_boulder": "Its own page lists 3 problems, not the 9 we store, so the page does not clearly describe this place",
+    "ma_upton_state_forest": "Own page is a one-sentence stub; could not write a substantive blurb"
+  },
+  "_conflicts": {
+    "ma_uncle_sam_boulder": "Page says 3 total climbs vs 9 stored: https://www.mountainproject.com/area/113267479/uncle-sam-boulder",
+    "ma_upper_ledges": "Stored rock schist; parent Chapel Ledge page describes granite: https://www.mountainproject.com/area/107743691/chapel-ledge"
+  }
+}

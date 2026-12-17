@@ -1,0 +1,28 @@
+{
+ "nh_bird_s_eye_and_sporty_area": {
+  "_expect": {"name": "Bird's Eye and Sporty Area", "region": "New Hampshire"},
+  "blurb": "Bird's Eye and Sporty Area is a crag near Bartlett. It has eight roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106923127/birds-eye-and-sporty-area", "https://www.mountainproject.com/area/106923067/the-left-cliff"]}
+ },
+ "nh_4_main_slab": {
+  "_expect": {"name": "Main Slab", "region": "New Hampshire"},
+  "blurb": "Main Slab is a crag in Crawford Notch, near Bartlett. It has eight roped routes graded from 5.5 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111065739/main-slab", "https://www.mountainproject.com/area/111064193/webster-slabs"]}
+ },
+ "nh_schist_creek": {
+  "_expect": {"name": "Schist Creek", "region": "New Hampshire"},
+  "blurb": "Schist Creek is a crag near Waterville Valley. It has eight roped routes graded from 5.5 to 5.10. The walk in takes five to ten minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124062961/schist-creek", "https://www.mountainproject.com/area/124062950/russell-forest"]}
+ },
+ "nh_mt_hedgehog_east_ledges": {
+  "_expect": {"name": "Mt. Hedgehog - East Ledges", "region": "New Hampshire"},
+  "blurb": "Mt. Hedgehog - East Ledges is a crag near Conway. It has eight roped routes graded from 5.4 to 5.7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107883733/mt-hedgehog-east-ledges", "https://www.mountainproject.com/area/106520295/wm-kancamagus-eastern"]}
+ },
+ "_skipped": {
+  "nh_love_bowl": "approach goes over an old railroad bridge and bed (railroad property)",
+  "nh_deadhead_boulder": "parent Town Pond page asks climbers to respect nearby homes (residential neighbours, Hooksett)",
+  "nh_6_the_zonkers_wall_upper_level": "own page and parent Woodchuck Ledge carry a seasonal peregrine raptor closure",
+  "nh_approach_boulders": "parent Woodchuck Ledge carries a seasonal peregrine raptor closure"
+ }
+}

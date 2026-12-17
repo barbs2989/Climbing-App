@@ -1,0 +1,46 @@
+{
+ "ut_2nd_tier_climbs": {
+  "_expect": {
+   "name": "2nd Tier Climbs",
+   "region": "Utah"
+  },
+  "blurb": "2nd Tier Climbs covers the second tier of the Stairway to Heaven ice climb in Provo Canyon, in the Southern Wasatch of Utah. All 22 climbs are mixed routes, centred on M6 and M7, with some easier and some harder lines either side. Highway Wall, on the far right, holds the most climbs and is a drytool wall, where ice tools and crampons are used on rock rather than ice. Its holds are small. Scott's Wall sits on the left with a handful of climbs, and the second pitch of Stairway runs between the two.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121729971/2nd-tier-climbs",
+    "https://www.mountainproject.com/area/119935995/highway-wall"
+   ]
+  }
+ },
+ "ut_causey_reservoir": {
+  "_expect": {
+   "name": "Causey Reservoir",
+   "region": "Utah"
+  },
+  "blurb": "Causey Reservoir is a limestone climbing area in the Northern Wasatch above Huntsville, Utah. Nearly all of the roped climbing is sport, bunched between 5.10 and 5.13 with 5.12 the most common grade. The crags are reached on foot up Wheat Grass and Bear Hollow Canyons. Serendipity Wall holds the most climbs, while The Alcove and Gateway to the Underworld sit in Bear Hollow. The reservoir itself has deep water soloing on limestone, mostly in Skull Crack Canyon: unprotected climbs of up to about 30 feet that end in the water, with Freshie Cliff easier and Big Cliff harder.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/111012510/causey-reservoir",
+    "https://www.mountainproject.com/area/110782857/causey-reservoir-deep-water-soloing"
+   ]
+  }
+ },
+ "ut_coalpit_gulch": {
+  "_expect": {
+   "name": "Coalpit Gulch",
+   "region": "Utah"
+  },
+  "blurb": "Coalpit Gulch is a side drainage of Little Cottonwood Canyon, next to the Pentapitch area. Sport climbing dominates, mostly from 5.9 to 5.12, with a couple of trad lines and one ice route. The two main walls face opposite directions, so one is shaded while the other is in sun. Industrial Wall holds the most climbs: it faces west, is mostly slabby granite, and gets morning shade and afternoon sun. Waterfall Wall faces east, is steeper, and has sun in the morning before it falls into shadow. A stream runs past the approach all year.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112168733/coalpit-gulch",
+    "https://www.mountainproject.com/area/105739524/industrial-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_buzz_boulders": "only one fetched page about the boulders (Mountain Project); the second candidate (a news article) never mentions them",
+  "ut_city_rock_area": "only the Old Pin Boulder page describes it; the Pete's Rock page never mentions the region",
+  "ut_fish_lake": "wrapper region that holds only one other input region (South of the Border Bouldering)"
+ }
+}

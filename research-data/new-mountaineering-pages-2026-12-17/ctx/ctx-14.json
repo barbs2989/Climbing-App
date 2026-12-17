@@ -1,0 +1,448 @@
+[
+ {
+  "id": "nm_wheeler_peak_williams_lake_trail",
+  "area_id": "nm_wheeler_peak",
+  "state": "New Mexico",
+  "peak": "Wheeler Peak",
+  "route": "Williams Lake Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.5569,
+   "lng": -105.4169,
+   "elevation_ft": 13161
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 5.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Williams Lake Trail",
+   "grade": "Class 2",
+   "trailhead": "Taos Ski Valley (hikers' lot below the Bavarian / Williams Lake TH)",
+   "sources": [
+    "https://www.summitpost.org/wheeler-peak-nm/150429",
+    "https://peakery.com/wheeler-peak-new-mexico"
+   ],
+   "note": "SummitPost: ~7 mi RT, steep class 2, final 1,000 ft of scree; first 2 mi on private land. Peakery shows 8.6 mi / +3,178 ft out-and-back. Wikipedia gives 13,167 ft; SummitPost/peakery 13,161."
+  }
+ },
+ {
+  "id": "nm_wheeler_peak_bull_of_the_woods_trail",
+  "area_id": "nm_wheeler_peak",
+  "state": "New Mexico",
+  "peak": "Wheeler Peak",
+  "route": "Bull of the Woods Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.5569,
+   "lng": -105.4169,
+   "elevation_ft": 13161
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 12.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Bull of the Woods / North Ridge",
+   "grade": "Class 1",
+   "trailhead": "Taos Ski Valley, upper parking lot (NOT Red River)",
+   "sources": [
+    "https://www.summitpost.org/wheeler-peak-nm/150429",
+    "https://en.wikipedia.org/wiki/Wheeler_Peak_(New_Mexico)"
+   ],
+   "note": "Starts at Taos Ski Valley, not the Red River side as the candidate said. Old road to Bull-of-the-Woods meadow, then south over Mount Walter to the summit; Wikipedia calls it the standard route; SummitPost: ~16 mi RT, class 1, safest winter line. A separate Red River route (Trail 91, ~7 mi one way) also exists."
+  }
+ },
+ {
+  "id": "ny_slide_mountain_curtis_ormsbee_trail",
+  "area_id": "ny_slide_mountain",
+  "state": "New York",
+  "peak": "Slide Mountain",
+  "route": "Curtis-Ormsbee Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.9991,
+   "lng": -74.386,
+   "elevation_ft": 4180
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 5.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Curtis-Ormsbee Trail (Woodland Valley to Slide Mountain)",
+   "grade": "Class 1",
+   "trailhead": "Woodland Valley (Wittenberg-Cornell-Slide trailhead area), Woodland Valley Road from Phoenicia",
+   "sources": [
+    "https://catskillmountaineer.com/SMW-slide2.html",
+    "https://catskillmountaineer.com/SMW-slide.html",
+    "https://cnyhiking.com/SlideMountain.htm",
+    "https://en.wikipedia.org/wiki/Slide_Mountain_(Ulster_County,_New_York)"
+   ],
+   "note": "Corrected: Curtis-Ormsbee starts on the Woodland Valley (east) side, not the Rt 47 lot. Catskill Mountaineer gives 6.76 mi round trip for this trail; Wikipedia says 4.1 mi to the summit. The Rt 47 lot is the start of the shorter Burroughs Range route (2.79 mi one way, about 1,700 ft). Summit coordinate 41.9991, -74.3860 and 4,186 ft from Catskill Mountaineer (Wikipedia 4,180). Class 1 path walk."
+  }
+ },
+ {
+  "id": "nl_mount_caubvick_koroc_river_valley",
+  "area_id": "nl_mount_caubvick",
+  "state": "Newfoundland and Labrador",
+  "peak": "Mount Caubvick",
+  "route": "Koroc River Valley",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 58.8836,
+   "lng": -63.7158,
+   "elevation_ft": 5420
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Caubvick via Koroc River valley",
+   "grade": "Class 4",
+   "trailhead": "Fly-in or boat access to Koroc (Korok) River valley, Torngat Mountains National Park; no trail",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Caubvick",
+    "https://www.summitpost.org/mount-caubvick/152335"
+   ],
+   "note": "Easiest route is Class 4 (Wikipedia); Minaret, Korak and Newfoundland ridges; approach ~20 km from the river valley. The candidate's longitude (-63.30) is wrong; both pages give about 63.71W. Wikipedia and SummitPost disagree on the exact decimals, so coordinates are approximate."
+  }
+ },
+ {
+  "id": "nc_grandfather_mountain_grandfather_trail",
+  "area_id": "nc_grandfather_mountain",
+  "state": "North Carolina",
+  "peak": "Grandfather Mountain",
+  "route": "Grandfather Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 36.1111,
+   "lng": -81.8114,
+   "elevation_ft": 5964
+  },
+  "stored": {
+   "gain_ft": 2300,
+   "dist_km": 5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Grandfather Trail from Profile Trail (Calloway Peak)",
+   "grade": "Class 3",
+   "trailhead": "Profile Trail parking, NC 105",
+   "sources": [
+    "https://grandfather.com/grandfather-trail/",
+    "https://www.theoutbound.com/north-carolina/hiking/hike-the-profile-trail-at-grandfather-mountain",
+    "https://en.wikipedia.org/wiki/Grandfather_Mountain"
+   ],
+   "note": "The Outbound: Profile Trail to Calloway Peak 6.2 mi rt, 2,300 ft gain. Grandfather.com: the Grandfather Trail crest route is 2.4 mi with hand-over-hand chutes, cables and ladders (mostly on the MacRae side); Calloway itself has only a few short ladders. Calloway Peak 5,946 ft (Wikipedia also prints 5,964). Class 3 is my estimate."
+  }
+ },
+ {
+  "id": "nc_mount_mitchell_mount_mitchell_trail",
+  "area_id": "nc_mount_mitchell",
+  "state": "North Carolina",
+  "peak": "Mount Mitchell",
+  "route": "Mount Mitchell Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.7648,
+   "lng": -82.2651,
+   "elevation_ft": 6684
+  },
+  "stored": {
+   "gain_ft": 3694,
+   "dist_km": 9.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Mitchell Trail from Black Mountain Campground",
+   "grade": "Class 1",
+   "trailhead": "Black Mountain Campground / Briar Bottom, South Toe River Road",
+   "sources": [
+    "https://www.exploreasheville.com/article/mount-mitchell-trail",
+    "https://www.hikingproject.com/trail/7019061/mount-mitchell",
+    "https://en.wikipedia.org/wiki/Mount_Mitchell"
+   ],
+   "note": "Explore Asheville: 11.8 mi rt, 3,694 ft gain, parking at Black Mountain Campground/Briar Bottom on South Toe River Road; Hiking Project lists about 11.7 mi from the same campground. The Forest Service page for Trail 190 shows a temporary closure notice and an NC Parks map (Sept 2025) lists the Commissary Ridge to campground section as partly closed: check status. Class 1."
+  }
+ },
+ {
+  "id": "nc_mount_mitchell_old_mitchell_trail",
+  "area_id": "nc_mount_mitchell",
+  "state": "North Carolina",
+  "peak": "Mount Mitchell",
+  "route": "Old Mitchell Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.7648,
+   "lng": -82.2651,
+   "elevation_ft": 6684
+  },
+  "stored": {
+   "gain_ft": 1233,
+   "dist_km": 4.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Old Mitchell Trail / Camp Alice (Commissary Hill)",
+   "grade": "Class 1",
+   "trailhead": "Mount Mitchell State Park office",
+   "sources": [
+    "https://www.exploreasheville.com/stories/post/old-mitchell-trail/",
+    "https://Summitpost.org/old-mitchell-trail/1046789"
+   ],
+   "note": "Explore Asheville: 5.4 mi loop, 1,233 ft, from the park office; SummitPost calls the Old Mitchell Trail itself about 2.1 mi one way from the park office (1.8 from the restaurant lot), so a simple out-and-back is shorter than the loop. The park-office-to-Camp-Alice section was closed in 2025; check NCParks before going."
+  }
+ },
+ {
+  "id": "on_ishpatina_ridge_ishpatina_ridge_trail",
+  "area_id": "on_ishpatina_ridge",
+  "state": "Ontario",
+  "peak": "Ishpatina Ridge",
+  "route": "Ishpatina Ridge Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 47.3167,
+   "lng": -80.75,
+   "elevation_ft": 2274
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Ishpatina Ridge Trail (canoe approach)",
+   "grade": "Class 1",
+   "trailhead": "Overland: logging roads north of Capreol, then on foot or bike past the Sturgeon River crossing; canoe route: Montreal River (parking east of the bridge on Beauty Lake Road off Hwy 560) to Scarecrow Lake, where the fire-tower trail starts on the NW shore",
+   "sources": [
+    "https://www.summitpost.org/ishpatina-ridge/485089",
+    "https://en.wikipedia.org/wiki/Ishpatina_Ridge"
+   ],
+   "note": "SummitPost: two ways in, the traditional multi-day canoe trip or the newer overland route; the final walk follows an old fire-tower watchman's trail (about 3.2-4 km each way by other accounts). Summit 693 m / 2,274-2,275 ft with the Ellis fire tower; inside Lady Evelyn-Smoothwater Provincial Park (camping permit). Expedition, not a day hike."
+  }
+ },
+ {
+  "id": "or_eagle_cap_east_lostine_trail",
+  "area_id": "or_eagle_cap",
+  "state": "Oregon",
+  "peak": "Eagle Cap",
+  "route": "East Lostine Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 45.1637,
+   "lng": -117.3016,
+   "elevation_ft": 9572
+  },
+  "stored": {
+   "gain_ft": 4025,
+   "dist_km": 15.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "East Lostine River / East Eagle Trail to Eagle Cap",
+   "grade": "Class 1",
+   "trailhead": "Two Pan Trailhead (~5,600 ft), self-issue wilderness permit, Northwest Forest Pass",
+   "sources": [
+    "https://www.summitpost.org/eagle-cap/150678",
+    "https://www.oregonhikers.org/field_guide/East_Lostine_to_Eagle_Cap",
+    "https://en.wikipedia.org/wiki/Eagle_Cap"
+   ],
+   "note": "Oregon Hikers: 19.0 mi RT, +4,025 ft, Mirror Lake common camp at ~7.2 mi, ridge at Horton Pass ~8,700 ft then about a mile to the top (page gives 9,577 ft; SummitPost ~9,572). SummitPost lists three approaches (Two Pan ~20 mi RT, Hurricane Creek ~30, Wallowa Lake ~34). Snow can linger into summer."
+  }
+ },
+ {
+  "id": "or_mt_mcloughlin_mount_mcloughlin_trail",
+  "area_id": "or_mt_mcloughlin",
+  "state": "Oregon",
+  "peak": "Mount McLoughlin",
+  "route": "Mount McLoughlin Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.4445,
+   "lng": -122.3156,
+   "elevation_ft": 9493
+  },
+  "stored": {
+   "gain_ft": 3900,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "McLoughlin Trail (Fourmile Lake / standard route)",
+   "grade": "Class 2",
+   "trailhead": "Fourmile Lake trailhead (trail 3716, joins the PCT)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_McLoughlin",
+    "https://fastestknowntime.com/route/mt-mcloughlin-or"
+   ],
+   "note": "Summer hike, rubble in the last mile. Length varies 9.6-12 mi RT by page; Wikipedia gives about 4,000 ft gain and FKT 3,900 ft. Catalog holds only the East Ridge snow line."
+  }
+ },
+ {
+  "id": "or_mount_scott_mount_scott_trail",
+  "area_id": "or_mount_scott",
+  "state": "Oregon",
+  "peak": "Mount Scott",
+  "route": "Mount Scott Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.9229,
+   "lng": -122.0163,
+   "elevation_ft": 8934
+  },
+  "stored": {
+   "gain_ft": 1250,
+   "dist_km": 3.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Scott Trail",
+   "grade": "Class 1",
+   "trailhead": "Mount Scott trailhead on East Rim Drive",
+   "sources": [
+    "https://www.oregonhikers.org/field_guide/Mount_Scott_(Crater_lake)",
+    "https://www.hikingproject.com/trail/7009111/mount-scott-trail",
+    "https://en.wikipedia.org/wiki/Mount_Scott_(Klamath_County,_Oregon)"
+   ],
+   "note": "Trail to the fire lookout, 2.5 mi one way. Gain 1,236-1,275 ft by source. Elevation 8,929-8,934 ft by source."
+  }
+ },
+ {
+  "id": "or_sacajawea_peak_east_ridge_via_thorp_creek",
+  "area_id": "or_sacajawea_peak",
+  "state": "Oregon",
+  "peak": "Sacajawea Peak",
+  "route": "East Ridge via Thorp Creek",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 45.2451,
+   "lng": -117.293,
+   "elevation_ft": 9838
+  },
+  "stored": {
+   "gain_ft": 4930,
+   "dist_km": 10.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "East Ridge via Thorp Creek",
+   "grade": "Class 2",
+   "trailhead": "Hurricane Creek trailhead, then the abandoned Thorp Creek trail",
+   "sources": [
+    "https://www.oregonhikers.org/field_guide/Sacajawea_Add-on_Hike",
+    "https://www.summitpost.org/sacajawea-peak/151103",
+    "https://en.wikipedia.org/wiki/Sacajawea_Peak_(Oregon)"
+   ],
+   "note": "The 3.6 mi RT figure is only the add-on from Thorp Creek Meadows (2,380 ft); from Hurricane Creek it is about 13 mi and 4,930 ft. Steep, never technical. Wikipedia gives 9,843 ft."
+  }
+ }
+]

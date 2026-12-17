@@ -1,0 +1,39 @@
+{
+ "or_8_uncle_boulder": {
+  "_expect": {"name": "Uncle Boulder", "region": "Oregon"},
+  "blurb": "Uncle Boulder is a basalt bouldering spot near Redmond. It has six problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127023228/uncle-boulder", "https://www.mountainproject.com/area/121654936/main-area-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "or_1_forever_wall": {
+  "_expect": {"name": "Forever Wall", "region": "Oregon"},
+  "blurb": "Forever Wall is a basalt bouldering spot near Redmond. It has six problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127220918/forever-wall", "https://www.mountainproject.com/area/121655665/downstream-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "or_4_dk_boulder": {
+  "_expect": {"name": "DK Boulder", "region": "Oregon"},
+  "blurb": "DK Boulder is a basalt bouldering spot near Redmond. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127220959/dk-boulder", "https://www.mountainproject.com/area/121655665/downstream-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "or_6_the_casbah_rock": {
+  "_expect": {"name": "The Casbah Rock", "region": "Oregon"},
+  "blurb": "The Casbah Rock is a basalt bouldering spot near Redmond. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202648264/the-casbah-rock", "https://www.mountainproject.com/area/121655665/downstream-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "or_7_bob_s_treadmill": {
+  "_expect": {"name": "Bob's Treadmill", "region": "Oregon"},
+  "blurb": "Bob's Treadmill is a basalt bouldering spot near Redmond. It has six problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/201827661/bobs-treadmill", "https://www.mountainproject.com/area/121655665/downstream-boulders", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "or_mini_me_boulder": {
+  "_expect": {"name": "Mini Me Boulder", "region": "Oregon"},
+  "blurb": "Mini Me Boulder is a bouldering spot near Sweet Home. It has six problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119940596/mini-me-boulder", "https://www.mountainproject.com/area/105818219/the-garden-boulders", "https://www.mountainproject.com/area/105818193/the-garden"]}
+ },
+ "_skipped": {
+  "or_fourth_class_wall": "Madrone Wall parent has a seasonal peregrine closure Access Issue, and the list mixes 4th class with roped routes",
+  "or_wee_peabody": "parent is a wildlife refuge; no town on any page near the coordinates (place unsure)"
+ },
+ "_conflicts": {
+  "or_mini_me_boulder": "page's top grade is V5; stored top bucket is V4, so wrote the stored ends per the grade-range rule"
+ }
+}
