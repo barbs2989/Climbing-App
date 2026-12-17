@@ -1,0 +1,528 @@
+{
+ "skip_reasons": {
+  "va_blood_pool_double_decker": "No per-pitch text.",
+  "vt_05w_easy_gully_area_2_dominatrix": "Author has not climbed it; second-hand description.",
+  "vt_lower_ragnarock_fragglissima": "Only a brief second-pitch remark; too thin.",
+  "vt_main_cliff_4_koch_route": "Pitch 2 stated as too dirty to climb; only P1 described."
+ },
+ "ut_worm_hole_2": {
+  "area": "ut_fringe_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Corner facing left; an awkward bombay moves gets you into the crack, which runs hands, fists, easy stacks, then a moderate squeeze chimney for the final 40 ft. Tunnel behind a loose block stack or step across the outside to a two-bolt anchor; a long sling protects the follower on that traverse."
+   },
+   {
+    "pitch": "2",
+    "notes": "Over the block stack to twin splitters. The left one has pods but pinches shut in its upper half; the right is clean: fingers, stacks, thin hands, then a long perfect hand crack with a brief wide-hands bit just below the anchors."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107765622"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107765622": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_worm_hole_2.txt"
+   },
+   "changed": "Two pitches, no grades or lengths. No rappel table: 'rappel the route'.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ut_yum_kipper_toad_rage": {
+  "area": "ut_yum_kipper",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Crack system straight up to a shoulder."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 21,
+    "notes": "Easy traverse right to a short dihedral, then a small ledge and a second short left-facing dihedral to a bigger ledge under the final chimney."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11",
+    "lengthM": 24,
+    "crux": true,
+    "notes": "Final chimney: hands to offwidth on the north side, then the south side once in the wider stretch, flared offwidth to an easier upper chimney. Led with a point of aid on the first ascent."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202646746"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202646746": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_yum_kipper_toad_rage.txt"
+   },
+   "changed": "Three pitches as listed. No rappel table: a single long improvised rap, no summit anchor.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "va_pedestal_2": {
+  "area": "va_summit_crags",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Under a big square boulder, climb it into a prominent left-facing corner and follow the crack, up to about 5 inches wide, with one piton on the slab. Belay on a broad ledge system."
+   },
+   {
+    "pitch": "2",
+    "notes": "Up and left. Reach the next ledge by a squeeze chimney or by the finger crack, traverse left around the corner and climb a flake. Gear and holds are good; another line seems to go left from the flake."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111884488"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111884488": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_pedestal_2.txt"
+   },
+   "changed": "Two pitches, no grades or lengths. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "va_right_hand_wall_side_piece": {
+  "area": "va_right_hand_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy crack from the big tree to the Booty Call ledge, continue left to a thin crack and a trail leading left to a big flat belay ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted summit anchor",
+    "notes": "Follow the obvious crack, stepping out right with some exposure, to another ledge; go slightly left then up to a pine to top out, or go left at the pine to a bolted summit anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200271198"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200271198": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_right_hand_wall_side_piece.txt"
+   },
+   "changed": "Two pitches. No rappel table: bolts, descent route or tree sling options only.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "va_south_slab_billy_goat_s_gruff": {
+  "area": "va_south_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at a pair of 10 ft vertical cracks, up into a left-hand crack in a low-angle corner, past a bush to a slab on the right and crack systems to easier ground. Another 80 ft to a pine belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse to the right of the detached block, climb onto it, pull into a crack to reach the face, then work left and up a brief vertical corner to easy terrain."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202526654"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202526654": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/va_south_slab_billy_goat_s_gruff.txt"
+   },
+   "changed": "Two pitches, no grades or lengths. No rappel table: one short rap only.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_01_west_side_stick_season": {
+  "area": "vt_1_west_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 15,
+    "bolts": 6,
+    "anchor": "2-bolt ring",
+    "notes": "Slab with four bolts to a big ledge, then two more bolts to a ledge with a ring anchor. Often climbed as a sport pitch."
+   },
+   {
+    "pitch": "2",
+    "notes": "Dihedral and crack system past a pine; sling the tree rather than loading the detached block behind it. Continue straight up, passing the next tree island to its left, meet a neighbouring route at its final bolt, and trend right to an anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126301809"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126301809": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_01_west_side_stick_season.txt"
+   },
+   "changed": "Two pitches. No rappel table: two-rap descent of a neighbouring route is not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_08e_elephant_s_head_area_2_cloak_and_dagger": {
+  "area": "vt_08e_elephant_s_head_area_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts",
+    "notes": "Thin slab ice to a first bolt, then mixed ground with several line options, to a bolted anchor on a big right-rising ledge. Can be split in two if an anchor is found."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "anchor": "2 bolts",
+    "notes": "Thin ice, protection possibly poor or absent, to a two-bolt anchor under the huge top overhang."
+   },
+   {
+    "pitch": "3",
+    "notes": "Skinny pillar to a bolt, undercling at a foot ledge (small cam placements), right to another bolt, tools in turf to a ledge and mantle. Clip a bolt behind a free hanger (do not place screws in it), reach onto it, climb past one more bolt, and power to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121489185"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121489185": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_08e_elephant_s_head_area_2_cloak_and_dagger.txt"
+   },
+   "changed": "Three pitches; only P2 graded. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_eagle_ledge_the_wildlands": {
+  "area": "vt_eagle_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 24,
+    "bolts": 9,
+    "anchor": "ring bolt",
+    "crux": true,
+    "notes": "A few steep moves to a stance, left then up, right over a roof lip onto a ledge, left up a short corner, a right-leaning rail to a stance, technical smooth rock, then an overhanging face to the ring-bolt belay. Nine bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 18,
+    "bolts": 5,
+    "anchor": "ring bolt",
+    "notes": "Layback and jam a short broken crack, left to a stance under an overhang, up a corner with a big flake, and over the top overhang to easier ground; scramble left to a ring bolt. Five bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127259582"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127259582": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_eagle_ledge_the_wildlands.txt"
+   },
+   "changed": "Two pitches. No rappel table: 60 m rope falls short, only a rope-length note.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_easy_gully_buttress_big_daddy_direct": {
+  "area": "vt_easy_gully_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "notes": "Face with gear and bolts reaches the overhang's right end; go right via cracks to a stance under a high arete bolt (a committing clip on easy ground; the bolt has rockfall dings), then a surprisingly hard rock-over to the anchor. Marked PG."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Arete to a high first bolt and the hard move, a little more gear and bolts to a gap in the roof, then through it. Runouts; loose rock in the turf before the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126556245"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126556245": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_easy_gully_buttress_big_daddy_direct.txt"
+   },
+   "changed": "Two pitches. No rappel table: descent by one 70 m or two 60 m raps is not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_easy_gully_buttress_megabit": {
+  "area": "vt_easy_gully_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 18,
+    "anchor": "ring bolt",
+    "notes": "Steep jugs, then thinner moves on lower angle, a vertical finish and a mantle to a ledge with a ring-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 40,
+    "anchor": "slings on birch",
+    "notes": "Blocky jugs lead under a small roof; surmount it, then a wide corner, a few insecure moves up right on black rock, easier ramps to a stance under a big roof; power through. Belay by slinging a yellow birch on a forested ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 27,
+    "crux": true,
+    "notes": "Bolts lead leftward across a vertical face along a faint ramp; the crux is a convoluted left-then-right sequence. A slab then ends at an anchor a neighbouring route shares."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "notes": "Identical to the final pitch of the neighbouring route."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202932065"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202932065": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_easy_gully_buttress_megabit.txt"
+   },
+   "changed": "Four pitches as numbered. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "vt_elephant_s_head_buttress_ganesh": {
+  "area": "vt_elephant_s_head_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 21,
+    "anchor": "2 bolts",
+    "notes": "A few moves up the crack, right to bolts, face and arete with several hard sections, plus a delicate hand-crack traverse, end on a ledge with a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 24,
+    "anchor": "2 bolts",
+    "notes": "Right past a bolt and creaky rock to a corner with good footholds, an awkward move at the top to a bolt and stance. Clip the anchor but go on up the arete past more bolts to a strenuous squirming section with hard-to-place gear, a stance, and more moves to a new two-bolt anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "lengthM": 24,
+    "crux": true,
+    "anchor": "bolts",
+    "notes": "Step left, face climbing with a handful of bolts, a fine traverse to a very exposed arete, over a bulge, then delicate balance and a final hard move at the last bolt, then an easy slab to the bolted belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "lengthM": 15,
+    "notes": "Step right around the arete to a bolted face that leans out slightly; finger-size cams help."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201936093"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201936093": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_elephant_s_head_buttress_ganesh.txt"
+   },
+   "changed": "Four pitches as given in the text's recommended breakdown. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "vt_lower_ragnarock_astrohen": {
+  "area": "vt_lower_ragnarock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "anchor": "ring bolt",
+    "notes": "Scramble a slab to a black near-vertical face. A brushy corner, a jug near the second bolt, then technical face with pockets and underclings to a foot rail; short overhang on good holds and up and left to a ring-bolt ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 27,
+    "anchor": "ring bolt",
+    "notes": "Step left of the belay and climb an exposed crisp face to a stance under a big roof, power over to a stance below a vertical face, then slab past a bulge to a ring-bolt anchor near the cliff top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202932086"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202932086": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_lower_ragnarock_astrohen.txt"
+   },
+   "changed": "Two pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_lower_ragnarock_rainbow_connection": {
+  "area": "vt_lower_ragnarock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9 PG",
+    "anchor": "2 bolts",
+    "notes": "Up and left on the face beside the Ragnarock corner, a few bolts, general line trending left to a two-bolt anchor in an alcove under a big prow."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "crux": true,
+    "notes": "Steep left-trending start on good holds, then hollow-sounding jugs to a ledge, then many bolts beside the arete to a technical crux just under the next belay ledge. Pull down, not out, above the anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "notes": "Step left and follow bolts up vertical terrain until the angle eases, then along the arete to an exposed finish."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 60,
+    "station": "top of pitch 3",
+    "notes": "Full-rope free-hanging rappel with two 60 m ropes to a station level with the pitch 1 anchor."
+   },
+   {
+    "n": 2,
+    "lengthM": 60,
+    "station": "station level with pitch 1 anchor",
+    "notes": "Second full-rope rappel to the base. Knot the rope ends."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201732193"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201732193": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_lower_ragnarock_rainbow_connection.txt"
+   },
+   "changed": "Three pitches, no lengths. Rappel table from the two stated rappels.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_main_cliff_3_krakatoa": {
+  "area": "vt_main_cliff_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 21,
+    "notes": "Corner that is mostly 5.8 apart from the bulge at the top; fourth class to the anchors after it."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "Wide crack to finger crack to a roof, then a handrail traverse to another vertical crack (tight hands to fingers) and an anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122895059"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122895059": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_cliff_3_krakatoa.txt"
+   },
+   "changed": "Two pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_main_cliff_4_raiders_of_the_lost_arch_to_curving_crack": {
+  "area": "vt_main_cliff_4",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 27,
+    "notes": "Shared with another route's first pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 27,
+    "notes": "Difficult friction past two bolts to a shallow corner taking gear, a featured face to a small arch, hard smearing to a perfect undercling (the follower should grab it before unclipping the bolt), left a few feet to positive holds, then over the roof left to an anchor. Grade uncertain."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 18,
+    "anchor": "2 bolts",
+    "notes": "Left up a short corner, clip a bolt, tricky moves up and right to the base of the corner crack; splitter hands widening to #4 size, to a two-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117586721"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117586721": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_cliff_4_raiders_of_the_lost_arch_to_curving_crack.txt"
+   },
+   "changed": "Three pitches. No rappel table: 'rappel the route'.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_main_slab_fomo": {
+  "area": "vt_main_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 37,
+    "notes": "Bolted slab (many bolts, one cam) left from the starting ledge, then about 100 ft more to a tricky right traverse and a downstep onto the ledge belay that a neighbouring route uses too."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 46,
+    "notes": "Up and left on steep featured rock to a left-facing corner; follow it, exit right to a steep featured slab and bolts to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202000504"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202000504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_slab_fomo.txt"
+   },
+   "changed": "Two pitches; a ledge scramble with a natural cam anchor precedes P1. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ }
+}

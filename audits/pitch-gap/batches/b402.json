@@ -1,0 +1,641 @@
+{
+ "skip_reasons": {
+  "qc_b_secteur_multi_pitch_petit_poo_et_betty_boop": "terse grade/bolt listing only; too thin",
+  "qc_c_secteur_forteresse_fantasme": "two-line summary; too thin",
+  "qc_cap_des_p_res_closed_gen_se_myst_re_et_boule_de_gomme": "closed route and too thin",
+  "qc_c_arabesque_la_grande_envol_e": "low confidence: no grades, thin text"
+ },
+ "qc_b_secteur_des_folles_suzie_q_ute": {
+  "area": "qc_b_secteur_des_folles",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "Go up the face right of the cave to the big sunny ledge; tree belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3+",
+    "lengthM": 35,
+    "notes": "Right-hand face, up the corner to a tree belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Two pitches. No rappel table: single rappel with doubled 60 m ropes.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/109800529"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109800529": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_b_secteur_des_folles_suzie_q_ute.txt"
+   }
+  }
+ },
+ "qc_b_secteur_multi_pitch_l_offwidth": {
+  "area": "qc_b_secteur_multi_pitch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 14,
+    "notes": "Cracked slab at the far-left end to a belay ledge. Walk left and uphill, on belay, to the final bolted station."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 25,
+    "crux": true,
+    "notes": "Scramble the slab to the base of the crack, work through the crux, and reach a bolted belay ledge behind the pine."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Stay in the crack, passing a thin blueberry ledge (a #5 Camalot fits), then go straight out to a glue-in belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 45,
+    "notes": "Easier, earthy ground straight to the top. Descend by rappelling trees to the glue-in belay below P3."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Four pitches with grades and lengths. No rappel table: only a general note about a 60 m rope.",
+   "pitch_count_found": 4,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/108242918"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108242918": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_b_secteur_multi_pitch_l_offwidth.txt"
+   }
+  }
+ },
+ "qc_c_dalle_d_honneur_d_part_pr_coce": {
+  "area": "qc_c_dalle_d_honneur",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a/b",
+    "lengthM": 34,
+    "anchor": "glue-ins",
+    "crux": true,
+    "notes": "A few delicate steps on smooth rock, then a steeper final section. Glue-in belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 19,
+    "anchor": "glue-ins",
+    "notes": "Easier, to the upper ledge and glue-in anchor. A third pitch on any route of your choice is possible from here."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/121302300"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121302300": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_dalle_d_honneur_d_part_pr_coce.txt"
+   }
+  }
+ },
+ "qc_c_dalle_d_honneur_doug_frippon": {
+  "area": "qc_c_dalle_d_honneur",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "bolts": 6,
+    "notes": "Rock looks dirty at the start but the line is clean. After about six bolts comes a ten-metre runout where two pieces of gear are needed; tree slings are an option slightly left. Easy there, with cracks to protect. Belay on a comfortable ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Bolted, no gear needed. Steep, sustained start off the anchor; a delicate passage leads to a large ledge by a big tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Fairly easy and less interesting. Belay on a huge plateau covered with blueberry bushes."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c/d",
+    "crux": true,
+    "notes": "Technical but well equipped, with closely spaced bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Four pitches with grades.",
+   "pitch_count_found": 4,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/117585524"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117585524": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_dalle_d_honneur_doug_frippon.txt"
+   }
+  }
+ },
+ "qc_c_dalle_d_honneur_nostalgie_d_t": {
+  "area": "qc_c_dalle_d_honneur",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "glue-ins",
+    "notes": "Starts at the far left of the ledge at the foot of the cliff; follow bolts up the left side of the wall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 20,
+    "anchor": "glue-ins",
+    "notes": "Pass the small roof on the left just above the belay, among the best moves of the climb, and finish at the upper ledge. A third pitch on another route can follow."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/121302224"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121302224": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_dalle_d_honneur_nostalgie_d_t.txt"
+   }
+  }
+ },
+ "qc_c_dalle_d_honneur_sk2": {
+  "area": "qc_c_dalle_d_honneur",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 27,
+    "bolts": 12,
+    "notes": "Dark slab with two parallel vertical cracks; friction moves. At the first ledge pass left of the fir and go straight up to the first comfortable ledge belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 18,
+    "bolts": 6,
+    "notes": "Steeper opening section, well protected, then a series of ledges."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8+",
+    "lengthM": 30,
+    "bolts": 13,
+    "notes": "Another steeper section, then pleasant slabs."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Three pitches.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/203278625"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203278625": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_dalle_d_honneur_sk2.txt"
+   }
+  }
+ },
+ "qc_c_de_la_pentec_te_symbiose": {
+  "area": "qc_c_de_la_pentec_te",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12a",
+    "lengthM": 18,
+    "bolts": 3,
+    "crux": true,
+    "notes": "Reach the thin flake, then traverse right at the roof. Protects well where hard. Footwork matters more than strength, but crimping helps."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "bolts": 2,
+    "notes": "Crux comes early, with a bolt. The two pitches can be linked."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/201881259"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201881259": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_de_la_pentec_te_symbiose.txt"
+   }
+  }
+ },
+ "qc_c_les_arches_l_me_en_tension": {
+  "area": "qc_c_les_arches",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 25,
+    "bolts": 15,
+    "crux": false,
+    "notes": "Technical crux on a small roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "lengthM": 20,
+    "bolts": 10,
+    "notes": "Slab with fun footwork."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 30,
+    "bolts": 11,
+    "notes": "Glue-in protected."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 10,
+    "notes": "Glue-in protected to the top. Watch for poison ivy at the base."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Four pitches with grades, lengths and glue-in counts, in text's own words reduced.",
+   "pitch_count_found": 4,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125789934"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125789934": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_les_arches_l_me_en_tension.txt"
+   }
+  }
+ },
+ "qc_c_ligne_jaune_10_000_zoulous_grand_gourou": {
+  "area": "qc_c_ligne_jaune_10_000_zoulous",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "Clean dihedral, all trad."
+   },
+   {
+    "pitch": "2",
+    "notes": "Face with a more technical small roof, protected by three bolts plus 0.75, 0.4 and 0.3 cams. The bolts are well worn. It can be run together with the first pitch if you manage drag."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/123153114"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123153114": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_ligne_jaune_10_000_zoulous_grand_gourou.txt"
+   }
+  }
+ },
+ "qc_c_ligne_jaune_10_000_zoulous_la_ligne_jaune": {
+  "area": "qc_c_ligne_jaune_10_000_zoulous",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 40,
+    "notes": "Up the dihedral to the anchor on the right ledge, about 35 m. Do not go left to the corner anchor; it belongs to another route."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Stay in the dihedral, turn right into a crack-like feature, and go past the Nemesis anchor. From there traverse fully right (the crux), then downclimb to the anchor on the comfortable terrace. Newer anchors on the left of the chimney's start put the belayer less in the rockfall line than the old ones on the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 25,
+    "notes": "Straight up the chimney: gear is not obvious and many blocks are loose, so wear a helmet. Anchors at the top on the right, on the ledge, allow a 70 m rappel to the chimney's base."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Three pitches. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/119377714"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119377714": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_ligne_jaune_10_000_zoulous_la_ligne_jaune.txt"
+   }
+  }
+ },
+ "qc_c_mur_des_5_10_les_chats_sauvages": {
+  "area": "qc_c_mur_des_5_10",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starts with Gerv\u00e8ze. At bolt two, clip with a long sling and traverse left along a sloping ledge to bolt three, then straight up slab. A short crack and flake of worse rock (bolt plus gear) leads to a good rest. Short face to a small block on the right, where an extra bolt now stops a ledge fall. Above, hunt for gear placements; the crux is near the end. Anchors at the top."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 20,
+    "notes": "Optional. Traverse left a few metres (5.5 R), then work up a dirty crack (5.7 G) to anchors."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Two pitches; no grade for pitch 1 given.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/108247714"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108247714": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_c_mur_des_5_10_les_chats_sauvages.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_b_luga_le_ventre": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "notes": "Start left of the ledge; a bolt protects the beginning."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "crux": true,
+    "notes": "The obvious offwidth, one of the hardest in Quebec."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Slabby offwidth. Anchors are bolted."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Three pitches with grades, short text.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125522369"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125522369": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_b_luga_le_ventre.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_la_brise_glace": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "A1",
+    "notes": "Vertical crack up to a right-hand anchor tucked between two roofs."
+   },
+   {
+    "pitch": "2",
+    "grade": "A1",
+    "notes": "Left in a crack, continuing up a corner."
+   },
+   {
+    "pitch": "3",
+    "grade": "A1",
+    "notes": "Aim for the obvious small roof; the anchor is past it near a tree."
+   },
+   {
+    "pitch": "4",
+    "grade": "A2",
+    "notes": "Move right and follow a crack to a small ledge belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "A3",
+    "crux": true,
+    "notes": "A hairline crack in a fully vertical wall; the key pitch. Hooks and a few beaks will be needed. Belay under the upper headwall."
+   },
+   {
+    "pitch": "6",
+    "grade": "A3",
+    "notes": "Headwall to a horizontal crack, then onward to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Six pitches. Anchors have old bolts per text.",
+   "pitch_count_found": 6,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125522468"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125522468": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_la_brise_glace.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_la_cavale": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 35,
+    "notes": "Dirty, low-angle start through vegetation and a thin overlap with finicky small gear. Follow a left-rising crack ramp to an old cedar under a roof, then traverse right below the roof (the pitch crux) to a tree belay with slings and rap rings."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "notes": "A striking crack to an overgrown gully and a tree belay with slings and rap rings."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12b/c",
+    "lengthM": 35,
+    "crux": true,
+    "notes": "Finger crack to a low-angle section, with a loose block on the left. Traverse right on a horizontal crack and re-establish up on a detached flake, sling its top, then thin climbing to a stance. Traverse left across the steep slabby corner (the pitch crux) past three bolts to a crack going from fingers to thin hands, and a bolted ledge belay on the right."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 20,
+    "notes": "Rated PG13. Traverse left below a roof past a pin and mantle onto a ledge with a bolted belay. P3 and P4 can be linked into one long pitch."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.12a",
+    "lengthM": 20,
+    "notes": "Steep right-leaning crack from hand to finger size. Clip a bolt at its top and make a hard move right to a horn; two more bolts and burly moves lead to a bolted ledge belay."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.13a/b",
+    "lengthM": 15,
+    "crux": true,
+    "notes": "Layback and stem to the first bolt, reach an undercling, clip the second bolt, then small holds with almost no feet to a crack and easier ground. Hanging belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Six of ten pitches written; pitches 7-10 are listed by grade only and the text says not climbed by the writer, so omitted. Lengths converted from feet.",
+   "pitch_count_found": 6,
+   "other_findings": "Text calls the route crux 'Le Cachot (P5, 5.13a/b)' but describes it as P6; P5 is 5.12a.",
+   "sources": [
+    "https://www.mountainproject.com/route/114777107"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114777107": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_la_cavale.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_le_temps_suspendu": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "lengthM": 30,
+    "notes": "Shared with Le Temps Libre. Start below a bolt on the cleanest crack system, going diagonally right (5.6)."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 15,
+    "notes": "Begins at a chained anchor just above the trail. Technical, well-protected crux, then straight up and left around trees on a half-moon crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 20,
+    "notes": "The route can be started here via fixed hand lines. Slightly right on clean cracks; easy, great climbing."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10+",
+    "lengthM": 20,
+    "notes": "Finger crack to a fine finish; the crux has a bolt. Aids at 5.9 C2."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10",
+    "lengthM": 40,
+    "notes": "Bolted squeeze chimney, then left up the slab and a dihedral, past the roof and slab to the anchor beyond the tree. Alternately 5.9 C2. Severe drag and a difficult haul."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12a",
+    "lengthM": 20,
+    "notes": "Left from the anchor along the sidewalk to a small roof; pull the lip (about 12+ or C1), traverse the slab left to a straight crack in orange rock, mantle and reach the anchor on the right. Two bolts. Alternately 5.9 C2."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.12d",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "La Cl\u00e9mentine, the free crux: overhanging, bouldery moves on nut protection for the first 15 m, then enjoyable 5.10+ double cracks. Aids at about C2. Three-bolt hanging belay."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.12b/c",
+    "lengthM": 40,
+    "notes": "Le Cr\u00e9mier. Bouldery start with three bolts, then a 5.12+ layback; free line goes straight up where the crack ends under a small roof. Aid grade is moderate (A2)."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.12a/b",
+    "lengthM": 40,
+    "notes": "Traverse the slab right (bolt). A hollow block sits above, so keep cams out from behind it. Solid gear right of the bulge; past the last bolt, find gear before committing (5.11 PG). Crack up to an obvious right traverse (crux), then the last 10 m of exposed hand jams. Aid is around A2+."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Nine pitches. Free grades listed, aid alternatives in notes. No rappel table: only a note about rap rings.",
+   "pitch_count_found": 9,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/123064344"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123064344": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_le_temps_suspendu.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_les_joyeux_lurons": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11+",
+    "crux": true,
+    "notes": "One of the first moves is the crux, with a small cam for protection. Follow the obvious line; the roof is larger than the topo suggests. Needs very small gear; a cam hook helped on a few moves."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "notes": "Obvious line at first, but do not go straight on. Clip the bolt, then a traverse that cannot be protected leads left-to-right onto the ramp. Up to a tree, with the anchor on the upper right of the trees. Far, with plenty of friction, so the trees were used for the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "notes": "When clean. Cross left again to the obvious crack, which turns very wide. An old piton starts the wide section, then very old bolt, a good bolt and another old bolt; a good ledge takes 0.5 and 0.75 cams. The top is forest with trees for gear, and two bolts form the anchor. Slope bivy space."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "notes": "A couple of bolts start it, with plenty of lichen. The overhanging crack on the left looks easier, especially for aid. The anchor is upper right of a large dead tree."
+   },
+   {
+    "pitch": "5",
+    "notes": "Short pitch, climbing right of a dry tree."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10+",
+    "notes": "Nice crack and a chimney with two big chockstones. The end gets runout, with trees for gear and one bolt."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Six pitches. No rappel table: descent given as route options.",
+   "pitch_count_found": 6,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/119404164"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119404164": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_les_joyeux_lurons.txt"
+   }
+  }
+ }
+}

@@ -8,8 +8,18 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 - **What it is for** (owner grilling, 2026-12-02): a reason to log and get climbs confirmed, a fair standing, and a way to
   find partners. **It opens on Near me · All · Days 1yr** (signed in; until the climber picks a scope it is derived from their own zip, read first with `useMyZip`: Near me with one,
   Overall without, the board waiting meanwhile, so no Near-me board of one flashes by; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
+- **An empty board draws a ridge** (2026-12-16): a board nobody is on (Friends, Near me, or no one scored) draws `EmptyDrawing` *ridge* over its unchanged sentence, and Top climbs with none in scope a *peak*; *This board couldn’t be read* keeps no drawing.
 - **Scope** row: Overall · Near me (home zip + radius) · Friends · By area —
   four equal-width boxes across the full row, 46px tall at 14px type (a 44px touch target), not small scrolling chips.
+- **The ridge** (`RankRidge`, owner 2026-12-16, mock-up approved): above the table of every climber board, the first
+  three ranked rows stand on the summits of one drawn ridge (second, first, third, as a podium stands), each with its
+  name and the number the table prints. Summit height follows the RANK, so climbers who tie stand level; with one or two
+  ranked rows it draws one or two summits. When you are ranked below the third row your place is an orange knot on the
+  slope, *You, #N*, higher the nearer the top you are; it fades in once when the scope, type or board changes
+  (`cm-fadein`, off under reduced motion) and never moves by itself. No knot when you are hidden from leaderboards,
+  unranked, or already on a summit (that summit's ring is orange and reads *You*). It restates the table and adds no
+  number of its own, so it is `aria-hidden`; it is not drawn on Top climbs (its rows are routes), while the board loads,
+  or when the board could not be read.
 - **By area is chosen the way a climb is found** (`RankAreaPicker`, owner 2026-11-18: "ranks by area on phone needs
   a better ui like how we would find a climb"). Over the board, a *Ranking in* card names the area (plain text with
   `aria-current`, its trail without the country under it) beside a 44px **Change** button. Change opens the
@@ -152,6 +162,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 | File | Key symbols |
 |---|---|
 | `lib/Leaderboards.jsx` | `Leaderboards`, `meStats`, `rowToPP`, `byOf`, `rankAt`, `lbRow`, `DISCS`, `NOT_SENT` |
+| `src/components/RankRidge.tsx` | `RankRidge` (the drawn ridge over the table; reads only the rows it is handed) |
 | `lib/RankBreakdown.jsx` | `RankBreakdown`, `itemsFor` |
 | `lib/rankGrade.js` | `rankGrade`, `styleGrade` |
 | `lib/Help.jsx` | `Help` (its `topic` prop opens one section) |
@@ -190,6 +201,7 @@ CSP refuses an injected script);
 `scripts/oneoff/probe-top-contributors-0486.mjs` (replays the migrations offline, then reads the area card, the badge and Ranks By area as each role with a climber hidden and with a block: 36/36).
 
 ## 7. Last significant change
+- **The ridge (2026-12-16)**: the top three on a drawn ridge above the table, your own place a knot on the slope.
 - **Ranks audit (0323)**: one grade scale across V/WI/M, top-rope/follow a letter lower, conditions reports out,
   vert = finished climbs and crag height, per-type stats, Top rope/Mixed/Aid boards, zero scores unranked, tied
   ranks, a table layout with ⚑ in its own column, the scoring text moved into Help › Ranks behind the header's `?`.
