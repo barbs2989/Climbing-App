@@ -1,0 +1,258 @@
+[
+ {
+  "area_id": "ca_rock_ii_north_face",
+  "area_character": "mountain",
+  "approach": "trailhead then ~1,000 ft of loose talus/soil up Rock II's south side, rappel into The Forest; 'allow a lot of time'",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_el_centro",
+    "verdict": "alpine",
+    "reason": "Long loose backcountry slog to a ridge-crest route that finishes on the ridge and descends by scrambling to a saddle."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/107330201/el-centro"
+  ]
+ },
+ {
+  "area_id": "az_rockfellow_dome",
+  "area_character": "crag",
+  "approach": "~1+ mile from Cochise Stronghold roads up a drainage to the saddle (time not stated)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_bouncin_around_the_room",
+    "verdict": "trad",
+    "reason": "Granite desert dome reached by a trail of about a mile plus a drainage, with gear-protected routes and no snow or high-camp travel."
+   },
+   {
+    "id": "az_knead_me",
+    "verdict": "trad",
+    "reason": "Granite desert dome reached by a trail of about a mile plus a drainage, with gear-protected routes and no snow or high-camp travel."
+   },
+   {
+    "id": "az_the_long_strange_trip",
+    "verdict": "trad",
+    "reason": "Granite desert dome reached by a trail of about a mile plus a drainage, with gear-protected routes and no snow or high-camp travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106321179/rockfellow-group"
+  ]
+ },
+ {
+  "area_id": "nv_rose_tower",
+  "area_character": "crag",
+  "approach": "Pine Creek trailhead, Oak Creek and Juniper Canyon trails, then a gully (no total time stated)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_olive_oil",
+    "verdict": "trad",
+    "reason": "Red Rocks sandstone tower reached by a canyon trail, with a 4th-class finish and a scramble-gully descent back to the base, so a desert tower day."
+   },
+   {
+    "id": "nv_rose_tower_original_route",
+    "verdict": "trad",
+    "reason": "Red Rocks sandstone tower reached by a canyon trail, with a 4th-class finish and a scramble-gully descent back to the base, so a desert tower day."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/rose-tower-5-7-5-10b/394668"
+  ]
+ },
+ {
+  "area_id": "az_rosewood_buttress",
+  "area_character": "crag",
+  "approach": "~15 min uphill from the Pima Canyon trail area, bushwhack to base",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_the_diving_board",
+    "verdict": "trad",
+    "reason": "Foothill buttress about 15 minutes from the trailhead area with a gear-and-bolt-anchor route, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://stg.openbeta.io/climb/e42f7847-55c3-531d-92d1-a410736fee01/the-diving-board"
+  ]
+ },
+ {
+  "area_id": "ab_saddle_mountain",
+  "area_character": "mountain",
+  "approach": "~1.5 h and 1,600 ft up the Saddleback trail from Lake Louise",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_saddle_mountain_toys_in_the_attic",
+    "verdict": "trad",
+    "reason": "Cliff on the mountain's side reached by a 1.5-hour trail with no glacier or summit, finishing below the cliff top and rappelling back to packs."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/toys-in-the-attic-5-10c-6-pitches/1042712"
+  ]
+ },
+ {
+  "area_id": "bc_salvus_dome",
+  "area_character": "crag",
+  "approach": "~90 min on a rough old-road trail with ~200 m gain from a gate",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_salvus_dome_the_shaft",
+    "verdict": "unsure",
+    "reason": "The area page lists this route only by grade and an X rating, with no description to judge its character beyond a 90-minute hike."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125875310/salvus-dome"
+  ]
+ },
+ {
+  "area_id": "ca_1_schultz_s_ridge",
+  "area_character": "crag",
+  "approach": "15-25 min from roadside pullout west of Camp 4",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_1_schultz_s_ridge_mark_of_the_beast",
+    "verdict": "trad",
+    "reason": "Yosemite Valley roadside cragging wall about 20 minutes from the car with a gear-protected crack route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/105862901",
+   "https://www.mountainproject.com/route/110316332/mark-of-the-beast"
+  ]
+ },
+ {
+  "area_id": "ab_second_buttress_of_rundle",
+  "area_character": "crag",
+  "approach": "~0.1 mi from the Banff trail, about 20 min from town",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_second_buttress_of_rundle_eastern_posers",
+    "verdict": "trad",
+    "reason": "Tall buttress above Banff reached by a tiny approach and gear-protected, so a multipitch crag outing."
+   },
+   {
+    "id": "ab_second_buttress_of_rundle_homage_to_the_warden",
+    "verdict": "trad",
+    "reason": "Tall buttress above Banff reached by a tiny approach and gear-protected, so a multipitch crag outing."
+   },
+   {
+    "id": "ab_second_buttress_of_rundle_la_bastille",
+    "verdict": "trad",
+    "reason": "Tall buttress above Banff reached by a tiny approach and gear-protected, so a multipitch crag outing."
+   },
+   {
+    "id": "ab_second_buttress_of_rundle_north_ridge",
+    "verdict": "trad",
+    "reason": "Tall buttress above Banff reached by a tiny approach and gear-protected, so a multipitch crag outing."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/approach-trail/114458482/approach-to-second-buttress"
+  ]
+ },
+ {
+  "area_id": "ca_sentinel_west_face_the",
+  "area_character": "crag",
+  "approach": "5-10 min in Real Hidden Valley",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_sentinel_west_face_the_new_latitude",
+    "verdict": "trad",
+    "reason": "Joshua Tree face girdle a few minutes from the lot and protected by a double rack, so a crag route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/125403079/new-latitude?print=1"
+  ]
+ },
+ {
+  "area_id": "co_sheep_rock_summit_dome",
+  "area_character": "mixed",
+  "approach": "~1 h from Molly's Gulch to the saddle, plus 30-45 min more to some walls",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_sheep_rock_summit_dome_the_long_way_home",
+    "verdict": "trad",
+    "reason": "Granite dome reached in about an hour or a bit more with gear-protected slab routes and a return to the base, so a crag-style day despite length."
+   },
+   {
+    "id": "co_sheep_rock_summit_dome_the_odyssey",
+    "verdict": "trad",
+    "reason": "Granite dome reached in about an hour or a bit more with gear-protected slab routes and a return to the base, so a crag-style day despite length."
+   },
+   {
+    "id": "co_sheep_rock_summit_dome_trad_tour_de_platte",
+    "verdict": "trad",
+    "reason": "Granite dome reached in about an hour or a bit more with gear-protected slab routes and a return to the base, so a crag-style day despite length."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106475191/sheep-rock-summit-dome"
+  ]
+ },
+ {
+  "area_id": "ca_sheep_tower_south_east_face",
+  "area_character": "crag",
+  "approach": "30-40 min with weight up a talus gully from the Pine Creek road",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_mirai",
+    "verdict": "trad",
+    "reason": "Gear-protected canyon-wall route about 35 minutes from parking, so a tall crag day."
+   }
+  ],
+  "sources": [
+   "https://open-tacos-1zbxrwffm-openbeta-dev.vercel.app/climb/480c778e-0803-524c-88ab-7ac426c4f6c9/mirai"
+  ]
+ },
+ {
+  "area_id": "ca_4_slab_happy_pinnacle",
+  "area_character": "crag",
+  "approach": "short roadside walk from Northside Drive (time not stated)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_golden_years_4",
+    "verdict": "trad",
+    "reason": "Yosemite Valley roadside pinnacle with rappel anchors and an east-ledge walk-off, so a crag day."
+   },
+   {
+    "id": "ca_never_say_dog",
+    "verdict": "trad",
+    "reason": "Yosemite Valley roadside pinnacle with rappel anchors and an east-ledge walk-off, so a crag day."
+   },
+   {
+    "id": "ca_random_blessings",
+    "verdict": "trad",
+    "reason": "Yosemite Valley roadside pinnacle with rappel anchors and an east-ledge walk-off, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/108513574/golden-years",
+   "https://www.mountainproject.com/area/classics/106788228/4-slab-happy-pinnacle"
+  ]
+ }
+]

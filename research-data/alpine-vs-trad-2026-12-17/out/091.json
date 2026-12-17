@@ -1,0 +1,316 @@
+[
+ {
+  "area_id": "ca_east_face_5",
+  "area_character": "mixed",
+  "approach": "~1 hr hike from a forest-road climbing trail (area figure for the Eagle Beaks)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_thunder_road",
+    "verdict": "trad",
+    "reason": "A foothills granite spire face about an hour from the road, with no glacier or high camp, so trad; the page gave no route-specific detail."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/114479348/the-eagle-beaks"
+  ]
+ },
+ {
+  "area_id": "ut_east_face",
+  "area_character": "crag",
+  "approach": "short drive and walk at Ibex; exact time unknown",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_aurora_borealis_lunar_power",
+    "verdict": "trad",
+    "reason": "A desert tower face with mixed bolts and gear, no mountain travel described, so trad."
+   },
+   {
+    "id": "ut_eagle_terrace",
+    "verdict": "trad",
+    "reason": "A desert tower face with mixed bolts and gear, no mountain travel described, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105916365/quartermoon-tower"
+  ]
+ },
+ {
+  "area_id": "ut_east_face_slab",
+  "area_character": "crag",
+  "approach": "~15 min trail up the drainage (search snippet) from the roadside; MP page gives no time",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_east_face_slab_the_eyrie",
+    "verdict": "trad",
+    "reason": "A slab fifteen minutes from the road in a canyon; the page named only bolted lines nearby and said nothing of this route, so I keep trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110781717/east-face-slab"
+  ]
+ },
+ {
+  "area_id": "ca_el_segundo_buttress",
+  "area_character": "crag",
+  "approach": "unknown, a roadside trail from the Whitney Portal road past an old corral",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_chortle",
+    "verdict": "trad",
+    "reason": "A Whitney Portal roadside buttress climbed as a crag day with a short walk in, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105895610/el-segundo-buttress"
+  ]
+ },
+ {
+  "area_id": "ca_elderberry_buttress",
+  "area_character": "crag",
+  "approach": "short trail from the Pine Creek road then a fourth-class gully; time not stated",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_casanova",
+    "verdict": "trad",
+    "reason": "A long granite slab route above a canyon road reached by a short adventurous approach, with a rappel descent, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106771523/elderberry-buttress"
+  ]
+ },
+ {
+  "area_id": "az_elephant_dome",
+  "area_character": "mixed",
+  "approach": "unknown; a long road to a fence then a cairned trail up Mendoza Canyon, no snow",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_b_cubed",
+    "verdict": "trad",
+    "reason": "A desert granite dome with no glacier or snow and routes done in a day with rappel descents, so trad despite the backcountry walk-in."
+   },
+   {
+    "id": "az_crater_genetics",
+    "verdict": "trad",
+    "reason": "A desert granite dome with no glacier or snow and routes done in a day with rappel descents, so trad despite the backcountry walk-in."
+   },
+   {
+    "id": "az_diagonemesis",
+    "verdict": "trad",
+    "reason": "A desert granite dome with no glacier or snow and routes done in a day with rappel descents, so trad despite the backcountry walk-in."
+   },
+   {
+    "id": "az_elephantiasis",
+    "verdict": "trad",
+    "reason": "A desert granite dome with no glacier or snow and routes done in a day with rappel descents, so trad despite the backcountry walk-in."
+   },
+   {
+    "id": "az_the_elephant_s_trunk",
+    "verdict": "trad",
+    "reason": "A desert granite dome with no glacier or snow and routes done in a day with rappel descents, so trad despite the backcountry walk-in."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106109478/elephant-dome"
+  ]
+ },
+ {
+  "area_id": "az_end_pinnacle",
+  "area_character": "crag",
+  "approach": "~40-60 min from the Cochise Stronghold roads (area figures for the Rockfellow Group)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_the_way_the_world_ends",
+    "verdict": "trad",
+    "reason": "A desert granite pinnacle about an hour's walk from the road, with no mountain hazards, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105738034/cochise-stronghold"
+  ]
+ },
+ {
+  "area_id": "ca_fifi_buttress",
+  "area_character": "crag",
+  "approach": "~45 min from the Bridalveil Falls parking lot",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bird_of_prey_7",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_center_of_the_universe",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_dream_team_2",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_make_it_so",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_prime_directive_4",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_romulan_warbird",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_the_final_frontier_2",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_the_nexus_aka_the_niels_tietze_memorial_route",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   },
+   {
+    "id": "ca_voyager_2",
+    "verdict": "trad",
+    "reason": "A Yosemite valley-wall buttress with a short approach and a walk-off or rappel descent, so trad whatever the length."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108513613/fifi-buttress?print=1"
+  ]
+ },
+ {
+  "area_id": "mt_flathead_buttress",
+  "area_character": "mountain",
+  "approach": "~2.5 miles up the Blodgett Canyon trail then a faint trail across a gully, about 2 hours by one report",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_flathead_buttress_country_jungle",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   },
+   {
+    "id": "mt_flathead_buttress_every_mind_is_an_island",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   },
+   {
+    "id": "mt_fresh_aire",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   },
+   {
+    "id": "mt_my_mom_s_burnt_cat_memorial",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   },
+   {
+    "id": "mt_my_moms_muscle_shirt",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   },
+   {
+    "id": "mt_rain_dance",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   },
+   {
+    "id": "mt_tango_to_the_top",
+    "verdict": "alpine",
+    "reason": "A ~950 ft granite monolith at about 8,650 ft that the guide calls alpine rock, reached by a roughly two-hour backcountry walk and a rappel descent, so a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107251010/flathead-buttress"
+  ]
+ },
+ {
+  "area_id": "az_flying_buttress",
+  "area_character": "crag",
+  "approach": "unknown; a short trail from the Cow Pie trailhead off Schnebly Hill Road",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "az_arch_enemy",
+    "verdict": "trad",
+    "reason": "A Sedona sandstone buttress reached by a short trail from the road, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105906581/flying-buttress"
+  ]
+ },
+ {
+  "area_id": "nv_friar_and_byrd_pinnacle_the",
+  "area_character": "crag",
+  "approach": "unknown; Oak Creek Canyon trail then off-trail to the base",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_skyline",
+    "verdict": "trad",
+    "reason": "A Red Rocks canyon pinnacle approached by the canyon trail and not by snow or glacier travel, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105914871/the-friar-and-byrd-pinnacle"
+  ]
+ },
+ {
+  "area_id": "nv_frigid_air_buttress",
+  "area_character": "crag",
+  "approach": "Icebox Canyon trail then a use trail, about 10 min back to the lot after a roughly 2 hr descent of rappels",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_frigid_air_buttress",
+    "verdict": "trad",
+    "reason": "A canyon prow in Red Rocks reached by a canyon trail with no mountain travel, so all four routes are trad."
+   },
+   {
+    "id": "nv_linda_s_route",
+    "verdict": "trad",
+    "reason": "A canyon prow in Red Rocks reached by a canyon trail with no mountain travel, so all four routes are trad."
+   },
+   {
+    "id": "nv_middle_earth",
+    "verdict": "trad",
+    "reason": "A canyon prow in Red Rocks reached by a canyon trail with no mountain travel, so all four routes are trad."
+   },
+   {
+    "id": "nv_tookish_instincts",
+    "verdict": "trad",
+    "reason": "A canyon prow in Red Rocks reached by a canyon trail with no mountain travel, so all four routes are trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/105891195"
+  ]
+ }
+]

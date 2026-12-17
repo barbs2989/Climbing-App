@@ -1,0 +1,265 @@
+[
+ {
+  "area_id": "co_corinthian_column",
+  "area_character": "mountain",
+  "approach": "Hero Traverse from the Pikes Peak summit road (~13,300 ft): about 3/4 mile of snow and 4th-class ground, roughly an hour",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_corinthian_column_the_grand_tour",
+    "verdict": "alpine",
+    "reason": "Reached by a snow-and-scramble traverse high on the north face of a 14,110 ft peak, finishing near the summit ridge."
+   },
+   {
+    "id": "co_corinthian_column_warren_route",
+    "verdict": "alpine",
+    "reason": "Same exposed Hero Traverse approach to a buttress under the summit ridge, with 4th-class ground back to the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124805411/corinthian-column",
+   "https://www.14ers.com/php14ers/tripreport.php?trip=4304"
+  ]
+ },
+ {
+  "area_id": "ca_coyote_rocks",
+  "area_character": "crag",
+  "approach": "unknown trail; 30-60 min cross-country from Tioga Road pullout",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_coyote_rocks_acme_crack",
+    "verdict": "trad",
+    "reason": "Roadside orange granite outcrop a short walk from Tioga Road with plain trad routes and no mountain travel."
+   },
+   {
+    "id": "ca_coyote_rocks_dorada",
+    "verdict": "trad",
+    "reason": "Roadside orange granite outcrop a short walk from Tioga Road with plain trad routes and no mountain travel."
+   },
+   {
+    "id": "ca_coyote_rocks_pleasant_view_arete",
+    "verdict": "trad",
+    "reason": "Roadside orange granite outcrop a short walk from Tioga Road with plain trad routes and no mountain travel."
+   },
+   {
+    "id": "ca_coyote_rocks_upper_wall_from_notch",
+    "verdict": "trad",
+    "reason": "Roadside orange granite outcrop a short walk from Tioga Road with plain trad routes and no mountain travel."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/126005192/coyote-rocks"
+  ]
+ },
+ {
+  "area_id": "bc_crescent_towers",
+  "area_character": "mountain",
+  "approach": "Conrad Kain Hut (~2+ hr from trailhead), then Applebee Dome camp and about an hour of boulder/path travel to the base",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_crescent_towers_edwards_neufeld",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a Bugaboos tower reached from a hut and camp via high mountain terrain, with rappel or gully descent."
+   },
+   {
+    "id": "bc_crescent_towers_eeyore",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a Bugaboos tower reached from a hut and camp via high mountain terrain, with rappel or gully descent."
+   },
+   {
+    "id": "bc_crescent_towers_lion_s_way",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a Bugaboos tower reached from a hut and camp via high mountain terrain, with rappel or gully descent."
+   },
+   {
+    "id": "bc_crescent_towers_lions_and_tigers_bad_kitty",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a Bugaboos tower reached from a hut and camp via high mountain terrain, with rappel or gully descent."
+   },
+   {
+    "id": "bc_crescent_towers_tiger_s_trail",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a Bugaboos tower reached from a hut and camp via high mountain terrain, with rappel or gully descent."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mountain/rock/329646/crescent-towers.html"
+  ]
+ },
+ {
+  "area_id": "ab_crescent_wall",
+  "area_character": "crag",
+  "approach": "~30 min uphill trail from Highway 16 pullout (Hidden Valley approach)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_crescent_wall_crescent_moon",
+    "verdict": "trad",
+    "reason": "Short one-pitch route on a roadside-accessed Hidden Valley crag, so a crag day; I could not open a page specific to this wall."
+   },
+   {
+    "id": "ab_crescent_wall_slopers",
+    "verdict": "trad",
+    "reason": "Short one-pitch route on a roadside-accessed Hidden Valley crag, so a crag day; I could not open a page specific to this wall."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "bc_crow_s_nest",
+  "area_character": "crag",
+  "approach": "<10 min trail from Highway 28 parking at Crest Lake",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_crow_s_nest_levis",
+    "verdict": "trad",
+    "reason": "One-pitch basalt crack climb a few minutes from the highway with bolted lower-off anchors."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117642592/crows-nest-alcove"
+  ]
+ },
+ {
+  "area_id": "bc_crow_s_nest_alcove",
+  "area_character": "crag",
+  "approach": "<10 min trail from Highway 28 parking at Crest Lake",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_crow_s_nest_alcove_faith_healer",
+    "verdict": "trad",
+    "reason": "Short crack climb just around the corner from the main crag, protected by gear and descended by rappel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117642592/crows-nest-alcove"
+  ]
+ },
+ {
+  "area_id": "bc_daniels",
+  "area_character": "mountain",
+  "approach": "Boat up Powell Lake, bike ~8 km up the valley road, then bushwhack from sea level",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_daniels_mt_denman_east_face",
+    "verdict": "alpine",
+    "reason": "Easy-grade face on a 5,300 ft peak that needs a boat, a long bike and a bushwhack to reach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/202783092/daniels"
+  ]
+ },
+ {
+  "area_id": "ut_demoisy_peak_2",
+  "area_character": "mixed",
+  "approach": "5-30 min walk from the top of the Needles gondola at Snowbasin",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_demoisy_peak_2_cowboy_dihedral",
+    "verdict": "trad",
+    "reason": "Lift-served formation near 10,000 ft with a short walk in and a walk-off or tree descent, so a crag day despite the altitude."
+   },
+   {
+    "id": "ut_demoisy_peak_2_licorice_crack",
+    "verdict": "trad",
+    "reason": "Lift-served formation near 10,000 ft with a short walk in and a walk-off or tree descent, so a crag day despite the altitude."
+   },
+   {
+    "id": "ut_demoisy_peak_2_maxwell_hoff_route",
+    "verdict": "trad",
+    "reason": "Lift-served formation near 10,000 ft with a short walk in and a walk-off or tree descent, so a crag day despite the altitude."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/snowbasin/108235680"
+  ]
+ },
+ {
+  "area_id": "co_delaney_butte",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_delaney_butte_delaney_butte_5_8",
+    "verdict": "unsure",
+    "reason": "I could not open any page describing this route or its approach."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/rocky-path-up-the-north-ridge/796728"
+  ]
+ },
+ {
+  "area_id": "wy_delta_lake_south_cliffs",
+  "area_character": "mountain",
+  "approach": "Lupine Meadows trail to the Amphitheater Lake junction, then steep unmarked off-trail to Delta Lake (several miles, hours)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_delta_lake_south_cliffs_shenanagain",
+    "verdict": "alpine",
+    "reason": "Short easy route in a glaciated Teton cirque reached by a long off-trail backcountry approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117271939/delta-lake-bouldering"
+  ]
+ },
+ {
+  "area_id": "mt_descent_gully",
+  "area_character": "mountain",
+  "approach": "Long walk from the Brackett Creek gate up to Ross Pass, then off-trail to the gully",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_descent_gully_run_ross_run",
+    "verdict": "alpine",
+    "reason": "Short route near the crest of the Bridger Range reached by a long road/trail walk to a high pass and then pathless terrain."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mountain/rock/424726/ross-peak.html"
+  ]
+ },
+ {
+  "area_id": "ca_c_designated_area_pinnacles",
+  "area_character": "crag",
+  "approach": "short walk from Forest Road 2N13 (roadside)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_c_designated_area_pinnacles_lover_s_leap",
+    "verdict": "trad",
+    "reason": "Tiny roadside pinnacle a short walk from the forest road; I saw no source saying it is bolted."
+   },
+   {
+    "id": "ca_c_designated_area_pinnacles_rollerblade",
+    "verdict": "trad",
+    "reason": "Tiny roadside pinnacle a short walk from the forest road; I saw no source saying it is bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113585797/green-valley-lake-pinnacles"
+  ]
+ }
+]

@@ -1,0 +1,466 @@
+[
+ {
+  "area_id": "co_north_face",
+  "area_character": "mixed",
+  "approach": "~3 mi from Glacier Gorge/Bear Lake to the Loch, then a short talus climb (about 1.5-2 hr)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_raise_the_roof",
+    "verdict": "trad",
+    "reason": "Wall with a trail approach of roughly two hours and no stated summit top-out, so closer to a crag day than a mountain day; certainty is low."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110952380/north-face",
+   "https://www.mountainproject.com/area/110949921/thatchtop-mountain"
+  ]
+ },
+ {
+  "area_id": "wy_north_side_rock_climbs",
+  "area_character": "mountain",
+  "approach": "Unmarked trail up Avalanche Canyon, ~3-3.5 hr to Lake Taminah, bivy recommended",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_north_side_rock_climbs_blind_man_s_bluff",
+    "verdict": "alpine",
+    "reason": "Reached by a 3+ hour off-trail canyon approach that guides say deserves a bivy."
+   },
+   {
+    "id": "wy_flying_buttress_good_for_the_soul",
+    "verdict": "alpine",
+    "reason": "Reached by a 3+ hour off-trail canyon approach that guides say deserves a bivy."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106000790/avalanche-canyon",
+   "https://www.mountainproject.com/route/126742364/blind-mans-bluff"
+  ]
+ },
+ {
+  "area_id": "co_notchtop",
+  "area_character": "mountain",
+  "approach": "From Bear Lake ~3 mi past Two Rivers Lake and Lake Helene, then talus and a gully (most of a day for routes)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_direct_south_ridge",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_notchtop_east_buttress",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_finding_religion_on_the_spiral",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_instant_clarification_aka_rap_route",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_laid_back_a_k_a_ne_ridge",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_mornin",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_optimismus",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_notchtop_pessimismus",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_relief_train",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_religion",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_spiral_route",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_topnotch",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   },
+   {
+    "id": "co_white_room",
+    "verdict": "alpine",
+    "reason": "Spire and summit routes above Lake Helene reached by an off-trail talus approach, with the finish on the Notchtop summit ridge."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/spiral-route/166074",
+   "https://www.mountainproject.com/area/classics/105744835/notchtop"
+  ]
+ },
+ {
+  "area_id": "wy_omega_buttress",
+  "area_character": "crag",
+  "approach": "~2 mi trail plus a talus gully, about 1.5 hr from Death Canyon trailhead",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_annals_of_time",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_cardiac_ar_tes",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_dihedral_of_horrors",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_guardian_of_death",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_omega_buttress_man_o_war_ship_s_prow_pillar",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_manufactured_crisis",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_omega_crack",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_omega_triangle",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_omega_buttress_pitch_one_5_10_variation_ship_s_prow",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_sherm_s_crack",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   },
+   {
+    "id": "wy_the_edge_of_horror",
+    "verdict": "trad",
+    "reason": "Small buttress with a roughly 90-minute approach, a two-rappel descent back to the base, and a page that says it is not very alpine."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/105809476",
+   "https://stephabegg.com/?p=6230"
+  ]
+ },
+ {
+  "area_id": "co_pagoda_mountain",
+  "area_character": "mountain",
+  "approach": "Glacier Gorge past Spearhead, bivy and ~1 hr more, or ~6.5 mi via Sandbeach Lake (~4 hr)",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_crescent_ridge",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   },
+   {
+    "id": "co_late_to_the_party_bypass",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   },
+   {
+    "id": "co_north_buttress",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   },
+   {
+    "id": "co_northeast_face",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   },
+   {
+    "id": "co_pagoda_mountain_pagoda_sneak",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   },
+   {
+    "id": "co_west_ridge_2",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   },
+   {
+    "id": "co_west_ridge_bypass",
+    "verdict": "alpine",
+    "reason": "Routes run to the 13,497-ft summit of Pagoda, reached by a long gorge or cross-country approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105838845/pagoda-mountain",
+   "https://stephabegg.com/?p=12200"
+  ]
+ },
+ {
+  "area_id": "wa_paisano_pinnacle",
+  "area_character": "mountain",
+  "approach": "Steep climbers' trail from SR-20 to a ~6,500 ft bench camp, then more trail to Burgundy Col (a few hours)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wa_rampage",
+    "verdict": "alpine",
+    "reason": "Spire in the Wine Spires reached by a steep multi-hour climb with camp, and the West Ridge goes to the summit."
+   },
+   {
+    "id": "wa_paisano_pinnacle_those_effers",
+    "verdict": "alpine",
+    "reason": "Spire in the Wine Spires reached by a steep multi-hour climb with camp, and the West Ridge goes to the summit."
+   },
+   {
+    "id": "wa_west_ridge_2",
+    "verdict": "alpine",
+    "reason": "Spire in the Wine Spires reached by a steep multi-hour climb with camp, and the West Ridge goes to the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108262079/paisano-pinnacle",
+   "https://www.mountainproject.com/area/108262079/paisano-pinnacle"
+  ]
+ },
+ {
+  "area_id": "ca_panther_peak",
+  "area_character": "mountain",
+  "approach": "~1.5 hr trail from Wolverton, then cross-country to a saddle and a bushwhack to the base",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_panther_peak_bagheera",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line up the summit towers after a long trail-plus-cross-country approach."
+   },
+   {
+    "id": "ca_panther_peak_damn_the_torpedoes",
+    "verdict": "trad",
+    "reason": "One short pitch on the peak's base walls that returns to the packs; no page states bolts, so gear."
+   },
+   {
+    "id": "ca_panther_peak_full_speed_ahead",
+    "verdict": "trad",
+    "reason": "One short pitch on the peak's base walls that returns to the packs; no page states bolts, so gear."
+   },
+   {
+    "id": "ca_hyde_and_hide",
+    "verdict": "trad",
+    "reason": "Two short pitches that finish near the packs, so a crag-style line."
+   },
+   {
+    "id": "ca_krymptonite",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line up the summit towers after a long trail-plus-cross-country approach."
+   },
+   {
+    "id": "ca_liquid_gravity",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line up the summit towers after a long trail-plus-cross-country approach."
+   },
+   {
+    "id": "ca_panther_peak_pickle_rick",
+    "verdict": "trad",
+    "reason": "One short pitch on the peak's base walls that returns to the packs; no page states bolts, so gear."
+   },
+   {
+    "id": "ca_rack_em_up_reid",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line up the summit towers after a long trail-plus-cross-country approach."
+   },
+   {
+    "id": "ca_superman",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line up the summit towers after a long trail-plus-cross-country approach."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/113588201/panther-peak"
+  ]
+ },
+ {
+  "area_id": "ca_peak_11_357",
+  "area_character": "mountain",
+  "approach": "~4 hr with bivy packs from Tuolumne via Elizabeth Lake and Echo Creek to Nelson Lake",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_boss_man",
+    "verdict": "alpine",
+    "reason": "Cirque wall above Nelson Lake reached by an unmaintained multi-hour approach with bivy gear."
+   },
+   {
+    "id": "ca_peak_11_357_occlusion",
+    "verdict": "alpine",
+    "reason": "Cirque wall above Nelson Lake reached by an unmaintained multi-hour approach with bivy gear."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106648589/peak-11357",
+   "https://www.mountainproject.com/v/109116450"
+  ]
+ },
+ {
+  "area_id": "ca_peak_12_358",
+  "area_character": "mountain",
+  "approach": "16-18 mi and ~8,000 ft over Taboose Pass and Pete's Col, two days",
+  "tops_out_on_summit": null,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_peak_12_358_alexandra_s_arete",
+    "verdict": "alpine",
+    "reason": "Remote cirque wall that needs a two-day, 16+ mile pass-crossing approach."
+   },
+   {
+    "id": "ca_the_fable_of_hedwig",
+    "verdict": "alpine",
+    "reason": "Remote cirque wall that needs a two-day, 16+ mile pass-crossing approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119469133/peak-12358"
+  ]
+ },
+ {
+  "area_id": "ca_peak_3986",
+  "area_character": "mountain",
+  "approach": "~4-5 hr from the Stone House cross-country to a camp, ~45 min more to the base",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_peak_3986_kearney_route",
+    "verdict": "alpine",
+    "reason": "No page I opened describes this line, so the area's backcountry approach decides it; low certainty."
+   },
+   {
+    "id": "ca_milktoast_chimney",
+    "verdict": "alpine",
+    "reason": "Long wall above Tuttle Creek reached by a five-hour boulder and manzanita approach with a camp."
+   },
+   {
+    "id": "ca_red_baron_tower",
+    "verdict": "alpine",
+    "reason": "Long wall above Tuttle Creek reached by a five-hour boulder and manzanita approach with a camp."
+   },
+   {
+    "id": "ca_peak_3986_south_face",
+    "verdict": "alpine",
+    "reason": "Long wall above Tuttle Creek reached by a five-hour boulder and manzanita approach with a camp."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/view_object.php?object_id=166500",
+   "https://www.mountainproject.com/route/107193823"
+  ]
+ },
+ {
+  "area_id": "co_peak_c",
+  "area_character": "mountain",
+  "approach": "Piney River trail ~3 mi plus an unmarked pass trail to the basin below Peak C",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_peak_c_north_face_original_route",
+    "verdict": "alpine",
+    "reason": "Gore Range 13,220-ft peak with a long wilderness approach and snow or ridge routes to the summit."
+   },
+   {
+    "id": "co_northwest_ridge",
+    "verdict": "alpine",
+    "reason": "Gore Range 13,220-ft peak with a long wilderness approach and snow or ridge routes to the summit."
+   },
+   {
+    "id": "co_ripsaw_ridge",
+    "verdict": "alpine",
+    "reason": "Gore Range 13,220-ft peak with a long wilderness approach and snow or ridge routes to the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107841242/peak-c",
+   "https://www.summitpost.org/mountain/rock/151888/peak-c.html"
+  ]
+ },
+ {
+  "area_id": "co_petit_grepon",
+  "area_character": "mountain",
+  "approach": "~2 hr (about 4.5-5 mi) from Glacier Gorge to Sky Pond, then a talus scramble",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_petit_grepon_davis_fowler",
+    "verdict": "alpine",
+    "reason": "Summit spire above Sky Pond reached by a two-hour hike and talus, topped out and descended by double-rope rappels."
+   },
+   {
+    "id": "co_neathawk_collett",
+    "verdict": "alpine",
+    "reason": "Summit spire above Sky Pond reached by a two-hour hike and talus, topped out and descended by double-rope rappels."
+   },
+   {
+    "id": "co_south_face",
+    "verdict": "alpine",
+    "reason": "Summit spire above Sky Pond reached by a two-hour hike and talus, topped out and descended by double-rope rappels."
+   },
+   {
+    "id": "co_south_face_variation_la_porte_de_l_enfer",
+    "verdict": "alpine",
+    "reason": "Summit spire above Sky Pond reached by a two-hour hike and talus, topped out and descended by double-rope rappels."
+   },
+   {
+    "id": "co_southwest_corner_2",
+    "verdict": "alpine",
+    "reason": "Summit spire above Sky Pond reached by a two-hour hike and talus, topped out and descended by double-rope rappels."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/105745980/petit-grepon",
+   "https://stephabegg.com/trip-reports/colorado/petit-grepon-south-face/"
+  ]
+ }
+]

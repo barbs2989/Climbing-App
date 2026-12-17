@@ -1,0 +1,398 @@
+[
+ {
+  "area_id": "co_citadel_the",
+  "area_character": "mountain",
+  "approach": "Herman Lake approach from Herman Gulch (multi-hour hike to a 13,294 ft peak)",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_east_ridge_the_citadel_clear_creek_co",
+    "verdict": "alpine",
+    "reason": "The standard route to the summit of a 13,000 ft peak via a ridge walk and scrambles."
+   },
+   {
+    "id": "co_north_ridge_4",
+    "verdict": "alpine",
+    "reason": "A 5.4 ridge line to the same high summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/107952010/east-ridge-the-citadel-clear-creek-co?print=1",
+   "https://www.climb13ers.com/colorado-13ers/un13294-the-citadel"
+  ]
+ },
+ {
+  "area_id": "wy_clarks_fork_canyon_climbs",
+  "area_character": "crag",
+  "approach": "~15-45 min steep walk from the road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_valley_boys",
+    "verdict": "trad",
+    "reason": "A five-to-six pitch limestone canyon-wall route with bolted anchors, rappelled back to the base; a canyon wall, not a mountain day."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/valley-boys-crag-clarks-fork-canyon/1074136",
+   "https://www.mountainproject.com/area/112833112/clarks-fork-canyon"
+  ]
+ },
+ {
+  "area_id": "wy_cleaver_peak",
+  "area_character": "mountain",
+  "approach": "remote: via Moran Canyon or from the N. Leigh Creek / Green Lake side, a long hike in the Park backcountry",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_north_summit_west_face",
+    "verdict": "alpine",
+    "reason": "A route to a summit of a remote Teton peak, reached by a long walk in."
+   },
+   {
+    "id": "wy_cleaver_peak_the_butcher_shop",
+    "verdict": "alpine",
+    "reason": "Hard route on the same remote peak; no separate page, so judged by the area's backcountry setting."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106440381/cleaver-peak",
+   "https://mountainproject.com/route/106440389/north-summit-west-face"
+  ]
+ },
+ {
+  "area_id": "ca_cloudripper",
+  "area_character": "mountain",
+  "approach": "several miles and thousands of feet from South Lake (Bishop Pass) or Glacier Lodge to a 13,513 ft summit",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_east_ridge_3",
+    "verdict": "alpine",
+    "reason": "Class 3 ridge to a 13,500 ft High Sierra summit via a long approach."
+   },
+   {
+    "id": "ca_inconsolable_traverse",
+    "verdict": "alpine",
+    "reason": "A 5.6 ridge traverse listed as trad/alpine in the Palisades-area range."
+   },
+   {
+    "id": "ca_north_slope_2",
+    "verdict": "alpine",
+    "reason": "Walk-up route to a high summit via Green Lake, a mountain day."
+   },
+   {
+    "id": "ca_west_chute",
+    "verdict": "alpine",
+    "reason": "Class 3 gully to the summit at 13,500 ft after a 3.5 mi, 3,600 ft approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106842267/cloudripper?print=1",
+   "https://www.summitpost.org/cloudripper/151202"
+  ]
+ },
+ {
+  "area_id": "ut_cobrazone",
+  "area_character": "crag",
+  "approach": "~10-15 min from the Bald Mountain trailhead",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_authenticity",
+    "verdict": "trad",
+    "reason": "Gear route 100 ft long a short walk from the road."
+   },
+   {
+    "id": "ut_blake_effect",
+    "verdict": "trad",
+    "reason": "Trad crack route at a short-approach crag."
+   },
+   {
+    "id": "ut_caging_the_cobra",
+    "verdict": "sport",
+    "reason": "The area's most popular route, listed as a two-pitch sport climb."
+   },
+   {
+    "id": "ut_charming_the_choss",
+    "verdict": "sport",
+    "reason": "Likely a bolted line at a short-approach cobra-zone crag, though no page was opened for it; low certainty."
+   },
+   {
+    "id": "ut_dead_chickens_for_komodos",
+    "verdict": "trad",
+    "reason": "Trad line finishing at Komodo Corner's anchors."
+   },
+   {
+    "id": "ut_hemotoxin",
+    "verdict": "trad",
+    "reason": "Gear route at a ten-minute crag."
+   },
+   {
+    "id": "ut_komodo_corner",
+    "verdict": "trad",
+    "reason": "A 30 m trad route, listed alpine only because of the Uinta setting."
+   },
+   {
+    "id": "ut_nag",
+    "verdict": "trad",
+    "reason": "Gear route at a ten-minute crag."
+   },
+   {
+    "id": "ut_open_hood",
+    "verdict": "trad",
+    "reason": "Gear route at a ten-minute crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111096935/cobrazone",
+   "https://www.mountainproject.com/route/111098663/komodo-corner"
+  ]
+ },
+ {
+  "area_id": "ca_cockscomb",
+  "area_character": "mountain",
+  "approach": "hike of several miles from Cathedral Lakes trailhead via Budd/Elizabeth Lake or ridge routes",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_compromise",
+    "verdict": "alpine",
+    "reason": "Cracks up to a twin-summit prominence on the Cathedral Range ridge."
+   },
+   {
+    "id": "ca_east_face_22",
+    "verdict": "alpine",
+    "reason": "Route up a ridge summit after a multi-hour backcountry approach."
+   },
+   {
+    "id": "ca_east_face_of_south_tower",
+    "verdict": "alpine",
+    "reason": "Harder face on the same summit tower, same backcountry approach."
+   },
+   {
+    "id": "ca_least_resistance",
+    "verdict": "alpine",
+    "reason": "Summit route on the ridge prominence."
+   },
+   {
+    "id": "ca_spiral_staircase_2",
+    "verdict": "alpine",
+    "reason": "Easy route to the summit area of a ridge peak."
+   },
+   {
+    "id": "ca_west_face_18",
+    "verdict": "alpine",
+    "reason": "The 4th-class west face to the summit, also used as the easiest descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119296912/cockscomb",
+   "https://summitpost.org/mountain/150572"
+  ]
+ },
+ {
+  "area_id": "co_compensation_crag",
+  "area_character": "crag",
+  "approach": "very short: just down and left of Al Cap, below and close to the road",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_no_compensation",
+    "verdict": "trad",
+    "reason": "One 5.11c at a small crag beside the road; style is not stated, so it is read as a gear crag route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106453967/compensation-crag",
+   "https://www.mountainproject.com/area/105744285/empire"
+  ]
+ },
+ {
+  "area_id": "mt_cooler_the",
+  "area_character": "mixed",
+  "approach": "walk from the Frazier cirque parking through the cirque and along the lake to a limestone block (no time given)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_on_the_rocks",
+    "verdict": "unsure",
+    "reason": "The page gives no route type, and the approach through a mountain cirque is not timed."
+   },
+   {
+    "id": "mt_whiskey_on_ice",
+    "verdict": "unsure",
+    "reason": "Name and grading suggest an ice or mixed line, but no page confirmed it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112864759/the-cooler",
+   "https://www.mountainproject.com/area/113403046/frazier-cirque?print=1"
+  ]
+ },
+ {
+  "area_id": "co_corner_buttress",
+  "area_character": "mountain",
+  "approach": "about 6 mi on the Scott Gomer trail, or a loose, scary 1,000 ft gully descent from the Blue Sky road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_sizzler_arete",
+    "verdict": "alpine",
+    "reason": "Short 50 ft arete listed trad/alpine, deep in a pristine basin reached by a long hike or a gully descent."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/114552973/abyss-lake-basin",
+   "https://www.mountainproject.com/route/114581288/sizzler-arete"
+  ]
+ },
+ {
+  "area_id": "ak_crack_garden_the_2",
+  "area_character": "crag",
+  "approach": "~0.8 mi up the Reed Lakes trail (about 15-25 min)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_accidental_corking",
+    "verdict": "trad",
+    "reason": "Moderate crack on a crag under a mile off the trail, walk-off descent."
+   },
+   {
+    "id": "ak_caustic_community_crack",
+    "verdict": "trad",
+    "reason": "Moderate crack on the same short-hike crag."
+   },
+   {
+    "id": "ak_chickenheads_on_a_chopping_board",
+    "verdict": "trad",
+    "reason": "Easy gear route at the same crag."
+   },
+   {
+    "id": "ak_gateway_variation",
+    "verdict": "trad",
+    "reason": "Moderate crack at the same crag."
+   },
+   {
+    "id": "ak_smoked_bluffs",
+    "verdict": "trad",
+    "reason": "Moderate crack at the same crag."
+   },
+   {
+    "id": "ak_the_apology_foot_rub",
+    "verdict": "trad",
+    "reason": "Moderate crack at the same crag."
+   },
+   {
+    "id": "ak_the_vertical_gardener",
+    "verdict": "trad",
+    "reason": "Moderate crack at the same crag."
+   },
+   {
+    "id": "ak_tritonian_yeti_physics",
+    "verdict": "trad",
+    "reason": "Moderate crack at the same crag."
+   },
+   {
+    "id": "ak_turf_war",
+    "verdict": "trad",
+    "reason": "5.10- crack at the same crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111999973/the-crack-garden",
+   "https://rakkup.com/guidebook/hatcher-pass-rock-climbing/the-crack-garden/s22904"
+  ]
+ },
+ {
+  "area_id": "ca_cracks_at_the_dam_wall",
+  "area_character": "crag",
+  "approach": "roadside; the wall is off the road at the dam",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_bear_3",
+    "verdict": "trad",
+    "reason": "A gear crack on a small wall right at the dam road."
+   },
+   {
+    "id": "ca_big",
+    "verdict": "toprope",
+    "reason": "The page lists this route only as top rope."
+   },
+   {
+    "id": "ca_gentle",
+    "verdict": "trad",
+    "reason": "A gear crack that can also be top roped, beside the road."
+   },
+   {
+    "id": "ca_jeff",
+    "verdict": "trad",
+    "reason": "A gear crack that can also be top roped, beside the road."
+   },
+   {
+    "id": "ca_schroeder",
+    "verdict": "trad",
+    "reason": "A gear crack that can also be top roped, beside the road."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/116353580/cracks-at-the-dam-wall",
+   "https://www.mountainproject.com/area/106032767/courtright-reservoir"
+  ]
+ },
+ {
+  "area_id": "nv_crenellation_crag",
+  "area_character": "crag",
+  "approach": "short desert walk in Keyhole Canyon (no time given)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_biggie_smalls",
+    "verdict": "trad",
+    "reason": "Short gear route on a desert crag, anything alpine-tagged is a checkbox."
+   },
+   {
+    "id": "nv_crenellation_crack",
+    "verdict": "trad",
+    "reason": "Short desert crack with a scramble-off."
+   },
+   {
+    "id": "nv_fatboy_slim",
+    "verdict": "trad",
+    "reason": "Short desert route on a gear-ethic crag."
+   },
+   {
+    "id": "nv_garbage_pail",
+    "verdict": "trad",
+    "reason": "Short loose crack used to reach the small summit of a desert crag."
+   },
+   {
+    "id": "nv_mastercard",
+    "verdict": "trad",
+    "reason": "An 80 ft gear route with cams to 3 and a scramble descent, at a low desert crag."
+   },
+   {
+    "id": "nv_sandbag_libations",
+    "verdict": "trad",
+    "reason": "Short desert route on a gear-ethic crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/120115543/mastercard",
+   "https://www.mountainproject.com/area/105941578/keyhole-canyon"
+  ]
+ }
+]
