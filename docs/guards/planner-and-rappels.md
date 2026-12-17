@@ -1382,3 +1382,10 @@ its legs up only, to the LAST stated summit (a traverse's earlier summits are le
 route's distance is the whole outing). It draws no partial legs, because a loop's farthest stated waypoint can lie on
 the way down: measured on the real 138, 18 draw; the rest have no waypoints (91) or no summit distance or trailhead.
 Trap: the first version ended at the FIRST summit, so the Three Sisters traverse stopped at South Sister.
+
+## `audit:itinerary-gain-loss` — per-day ascent and descent (2026-12-17)
+
+- Read-only, service key. Reads every stored trip plan (898 on 2026-12-17, 808 with gain/loss figures) and flags: **closure** (a plan that returns to its trailhead must climb what it drops: within 12% + 250 ft; traverses/loops/"to" routes exempt by NAME), **pace** (gain over 2,000 ft/hr or 2,500 ft/mi), **summit** (running height above the car beyond the high point), **whole** (days vs a whole-outing `gain_ft`).
+- **`whole` is a noisy flag, not a defect**: on multi-day plans `routes.gain_ft` is often the summit-day or one-way figure (see gain-ft-holds-two-conventions), so days summing higher is normal (Olympus Blue Glacier: days 10,200 vs 7,500 stored, both published by different sources). Use `closure` and `pace` as the findings.
+- First run: 27 routes flagged. Six corrected with published figures (`scripts/oneoff/apply-day-gain-loss-2026-12-17.mjs`, rollback JSON committed). Left open because no published per-day figure was found: Direct West Face, Icy Peak SW, Johannesburg NE Rib (miles on day 1), Barnes, Claywood, Meany (loss column missing on days 1-3), Old Guard (may be a legitimate traverse), Rimrock Ridge, South Ridge, South Spur; moderate-confidence reconstructions not applied: Forbidden N Ridge, Baker Park Glacier Headwall, Sherpa W Ridge.
+- Selftest: `node scripts/audit-itinerary-gain-loss.mjs --selftest`.
