@@ -18,7 +18,7 @@ For EVERY sentence:
 4. It must say WHERE the belay is, not only the anchor kind. Otherwise DROP.
 5. COPYING: if it shares 8+ consecutive words with the text, reword it in `text` (our own words), or DROP.
 6. No source or person named, under 200 characters, sentence case.
-A stock reason ("supported", "matches") is not acceptable: every `why` quotes the text.
+A stock reason ("supported", "matches") is not acceptable: every `why` quotes the text VERBATIM, in double quotes, 3+ words copied exactly (combine.mjs drops a sentence whose quote is not found in the text).
 
 Output: write ONE JSON file to the path given:
 { "<route id>": { "<label>": { "keep": true|false, "why": "<quote + short reason>", "text": "<final sentence if kept>" } } }
