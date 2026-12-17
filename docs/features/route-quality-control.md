@@ -335,7 +335,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 
 - **The level on the page** (`lib/confidence.jsx`): App provides `ConfidenceCtx` ({levels, routeId,
   onFlag}) around `RouteDetail`; the shared heading components `SL` (core) and `CardHead` (`src/components/CardHead.tsx`) map their
-  text to a form key through `headKey` / `HEAD_KEYS` and render `ConfChip` (High · locked / Medium /
+  text to a form key through `headKey` / `HEAD_KEYS` and render `ConfChip` (High / Med. /
   Low, with a ⚑ Flag button — headings, plus the grade's own chip beside *Composite Grade* in
   `TechStats`). No legend line explains the levels (owner removed it 2026-11-11). The
   page carries the chips alone. Every pencil on the page goes through `openFix` in `RouteDetail.jsx`: a HIGH
