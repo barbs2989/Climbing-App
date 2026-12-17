@@ -1,0 +1,444 @@
+{
+ "bc_the_arcade_the_unknown_poisoner": {
+  "area": "bc_the_arcade",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "anchor": "anchor atop the steep crack",
+    "notes": "A steep corner crack starting from the ledge reached by the bolted start of the neighbouring route. A bush about two-thirds up may be poison ivy; climb past without touching it. Stop at the anchor, or continue up easier wide crack to the big ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "anchor at the top",
+    "notes": "Above the big-ledge anchor the way is a crack system, a chimney full of loose blocks, then a thin finger crack that lies back to the top. To skip the chimney, clip a few bolts of the neighbouring route and cross right to the finger crack."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123733163"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123733163": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_arcade_the_unknown_poisoner.txt"
+   },
+   "changed": "Wrote both pitches; pitch 2 has no grade in the text.",
+   "pitch_count_found": 2,
+   "other_findings": "Overall grade 5.10a, while pitch 1 is the only graded pitch (5.9+)."
+  }
+ },
+ "bc_the_buttress_in_a_nutshell": {
+  "area": "bc_the_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12d",
+    "anchor": "anchors",
+    "notes": "Flowing 5.11 moves lead to a burly traverse on poor crimps (about V7), then left into a golden flare to the anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+",
+    "anchor": "bolted",
+    "notes": "Sustained laybacking: triples of .2-.4 inch and doubles .5-2 inch cams. Crank the first roof, which no longer has a tree blocking it, and save energy for thin fingers near the top. Effort is closer to 5.12, depending on your hands and stamina."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125470594"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125470594": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_buttress_in_a_nutshell.txt"
+   },
+   "changed": "Wrote both pitches. Most climbers reach pitch 2 from a 5.11 entry on neighbouring routes.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade 5.11c is below pitch 1's 5.12d."
+  }
+ },
+ "bc_the_coquitlam_cliffs_one_for_the_homies": {
+  "area": "bc_the_coquitlam_cliffs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 17,
+    "anchor": "tree belay",
+    "notes": "Off-vertical face on bolts past a gap in bushes on a ledge, then up and left to the tree. Bolt count is given as both 4 and 6. A hand crack just right of the bolt line is a trad start."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 25,
+    "bolts": 6,
+    "anchor": "anchor on dirt ledges",
+    "notes": "Ledges and bulges leading left. Past the crux, dirt ledges to the right reach the anchor; this last stretch is easy but runout."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127023299"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127023299": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_coquitlam_cliffs_one_for_the_homies.txt"
+   },
+   "changed": "Wrote both pitches. Descent says rappel off rap rings, or continue upward; the lengths are not given per station, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "Text warns it cannot be rappelled to the base with one 70 m rope."
+  }
+ },
+ "bc_the_dihedrals_brothers_in_arms": {
+  "area": "bc_the_dihedrals",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12b",
+    "lengthM": 15,
+    "bolts": 5,
+    "anchor": "2 bolts, chains",
+    "notes": "Steep, pumpy liebacking with a few pieces to 2 inches. At the end either place a hard-to-place piece or go for the chains."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12c",
+    "lengthM": 15,
+    "bolts": 3,
+    "notes": "Steep and funky past a few bolts and dyke rock to a tips corner, with small nuts for about 5 m, then break right onto the face to a belay ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11+",
+    "notes": "More tips liebacking with a few bolts, somewhat bold, with some loose rock, joining the big slick."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "notes": "Bold and runout up to the truckstop ledge, where the rest of the neighbouring route begins."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106474580"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106474580": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_brothers_in_arms.txt"
+   },
+   "changed": "Wrote the four numbered pitches. The approach (the first pitch of the neighbouring route to the top of Daylight Crack, then a roughly 12 m connector at 5.10 or 5.10+) is not numbered, so left out.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored count is 6; text numbers 4 plus an approach."
+  }
+ },
+ "bc_the_dihedrals_europa": {
+  "area": "bc_the_dihedrals",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "gear belay on a spacious ledge",
+    "notes": "A blocky chimney and corner crack system packed with table-sized flakes, starting about 100 yards right of the Black Dyke."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "large fir tree",
+    "notes": "A nice hand crack off the belay, probably the crux, good for roughly 30 ft; then ledges and cracks."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "notes": "Finger crack, the crux near the top."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.5",
+    "anchor": "large bolted belay",
+    "notes": "Climb a tree to a flake top, traverse right into a chimney with poor protection and brittle rock. This belay starts a rap line that a single 60 m rope can handle."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "notes": "Mostly easy."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7 A0",
+    "notes": "A nine-bolt ladder gives access to a hand and fist crack; belay below the chimney. A free variation goes left via a protectable chimney corner and back right."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.6",
+    "notes": "A series of chimneys to the top, ending at Bellygood Ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106506126"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106506126": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_europa.txt"
+   },
+   "changed": "Wrote all seven pitches. Text says each pitch is 100 ft or longer; no exact lengths.",
+   "pitch_count_found": 7,
+   "other_findings": "Route does not top out on the Chief; it ends at Bellygood Ledge."
+  }
+ },
+ "bc_the_dihedrals_heavy_fuel": {
+  "area": "bc_the_dihedrals",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "notes": "Climb the first pitch of the neighbouring route Freeway."
+   },
+   {
+    "pitch": "2",
+    "notes": "Two options. Link into Daylight Crack (5.10a, 20 m) and traverse left in bushes (10 m) to the top of the second pitch of Stone Free; or climb Stone Free's second pitch directly (5.11b, 15 m, small but good gear, dirty looking)."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11b/c",
+    "lengthM": 30,
+    "bolts": 5,
+    "notes": "The free version of the old aid line, to the Martini Pinnacle. Cams from micro to wide fingers."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.13c",
+    "lengthM": 25,
+    "crux": true,
+    "notes": "The crux. Layback and face climb at 5.10 PG13 to an interesting transition onto the overhanging fridge feature. Finger locks and compression, kneebars, heel and toe hooks past a piton, then a hold on the arete and a last sequence to a jug. Bring plenty of micro cams, up to a #1."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.12c",
+    "lengthM": 15,
+    "anchor": "chained hanging belay",
+    "notes": "Over the roof to a powerful reach, then pumpy splitter fingers."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12b",
+    "lengthM": 12,
+    "bolts": 4,
+    "anchor": "bolted",
+    "notes": "Right to join pitch 5 of the neighbouring route Gin and Juice: four bolts and a .75 cam into a flake."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.6",
+    "notes": "Move the belay up to Dihedral Ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203017336"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203017336": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_heavy_fuel.txt"
+   },
+   "changed": "Wrote pitches 1-7. Pitches 8-10 (5.10b, 5.10c/d, 5.11d on Stone Free) are named by grade only and called poor, so left out; the text suggests rappelling after the 5.12b pitch or linking into Freeway.",
+   "pitch_count_found": 7,
+   "other_findings": "Stored count is 10; text describes 7 in detail."
+  }
+ },
+ "bc_the_dihedrals_planet_caravan": {
+  "area": "bc_the_dihedrals",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in the corner past two bolts or so, then step left to a further slab bolt; past it a difficult sequence gains the arete. About five more bolts of 5.11 slab lead straight up to an anchor. A 5.10 A0 variation goes straight up the corner to a lower anchor and aids a few bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "Round the arete into a lovely finger-crack corner, then through trees to a big ledge with a tree or hand-size gear belay. A lower bolted anchor also works, with the belay moved up through the trees afterward."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "notes": "Slab past a couple of bolts with some tiny gear. A belay seat stashed at the ledge below can be hauled up for the belayer of the next pitch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12b",
+    "lengthM": 40,
+    "crux": true,
+    "anchor": "chains",
+    "notes": "The 40 m corner: fingerlocks, stemming and laybacking past a bolt at the first crux, then a boulder problem at the next bolt. More crack climbing leads to a fixed pin and a small tree, then stemming and liebacking to the chains. Bring most of the rack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10",
+    "notes": "Another crack pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124648317"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124648317": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_planet_caravan.txt"
+   },
+   "changed": "Wrote pitches 1-5. Pitch 6 (15 m of bolted face) was not climbed by the writer and is only hearsay, so left out. Descent is a single 60 m rope via a variation left of the crux dihedral, without stations, so no rappel table.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored count is 7; text numbers 6."
+  }
+ },
+ "bc_the_dihedrals_sea_of_tranquility": {
+  "area": "bc_the_dihedrals",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12c",
+    "lengthM": 20,
+    "notes": "Low-angle sport slab that feels like an apron pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "lengthM": 25,
+    "notes": "Sport."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12d",
+    "lengthM": 25,
+    "notes": "Sport. Thin, balancy, insecure dyke climbing; probably the crux for most people."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12b",
+    "lengthM": 45,
+    "notes": "Gear to .75. Traverse left into an offset seam, then a splitter crack and arete. Much easier than pitches 1 and 3."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.13a",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "Single rack to #2. From a tree, an endless tips corner with several cruxes and a no-feet rest."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12d",
+    "lengthM": 40,
+    "notes": "Use small nuts and cams to .75. After clipping a bolt, climb the corner on small gear and make a wild traverse left onto the arete. One last crux guards an easy blocky scramble to the chains."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.11d",
+    "lengthM": 30,
+    "notes": "Sport face climbing through blobs."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "notes": "Single rack. Up the arete, then traverse left into Clean Corner, watching for loose chockstones in the chimney. A line straight up the fridge prow, a possible 5.14 project, would need bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120668292"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120668292": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_sea_of_tranquility.txt"
+   },
+   "changed": "Wrote all eight pitches. Descent is rappelling anywhere with an 80 m rope or walking off; no stations, so no rappel table.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "bc_the_dihedrals_stone_free": {
+  "area": "bc_the_dihedrals",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The first pitch of the neighbouring route Freeway, stopping at the base of Daylight Crack."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11-",
+    "lengthM": 15,
+    "notes": "Up and left with some thin gear."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "anchor": "anchors on the left of the ledge",
+    "notes": "A short connector to the sky crag ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12-",
+    "lengthM": 40,
+    "anchor": "bolts on a ledge",
+    "notes": "The dihedral: layback and stem all the way."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.12+",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Difficult bouldery moves past two bolts reach the corner; gear and bolts continue to the hanging corner. Holding the anchor chain makes it 5.12c; freeing the ledge moves without it is at least 5.12d/13a. Either way the first bolt can be clipped from below."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9 R",
+    "notes": "Can be linked with the next pitch to make about 55 m."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10",
+    "lengthM": 20,
+    "anchor": "anchor off a huge ledge",
+    "notes": "Funky climbing."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10+/5.11-",
+    "lengthM": 30,
+    "notes": "Flaky chimney, then awkward arete and face climbing. Considered the weakest pitch on the route."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.12-",
+    "lengthM": 20,
+    "bolts": 2,
+    "notes": "Moderate climbing to two bolts to reach the rim; the last 15 ft are funky and balancy."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106229440"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106229440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_dihedrals_stone_free.txt"
+   },
+   "changed": "Wrote all nine pitches.",
+   "pitch_count_found": 9,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "bc_the_big_scoop_wall_chocolate_chip": "Stored table already covers everything the text says.",
+  "bc_the_big_wall_disembowelled": "Terse grade/bolt listing only.",
+  "bc_the_big_wall_fearful_in_battle": "Terse grade/bolt listing only.",
+  "bc_the_big_wall_mortal_combat": "Terse grade/bolt listing only.",
+  "bc_the_big_wall_spoilsport": "Terse grade/bolt listing only.",
+  "bc_the_buttress_against_the_current_atc": "Terse grade/length listing; upper pitches not repeated.",
+  "bc_the_buttress_the_crescent_moon": "Text says the route has not had a free ascent; treated as unfinished.",
+  "bc_the_camels_south_tower": "Stored table already carries all text details.",
+  "bc_the_closet_closet_secrets": "No per-pitch detail beyond a general description.",
+  "bc_the_deacon_sentinel_direct": "Stored table already carries all text details.",
+  "bc_the_dihedrals_bombay_sapphire": "Pitches 1 and 2 are defined by reference to another route; too thin."
+ }
+}
