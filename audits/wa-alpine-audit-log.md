@@ -43131,3 +43131,41 @@ Coordinate sanity: all 7 routes' summit waypoints sit within normal survey varia
 their parent peak's stored coordinate.
 
 Next batch continues id-ascending from `wa_spider_mountain_north_face`.
+
+## 2026-12-17 — Pass 9, Batch 633
+
+Eight routes id-ascending from `wa_swiss_peak_standard_route` through `wa_the_brothers_traverse`:
+Swiss Peak (Standard Route), Switchback Mountain (Standard Scramble; West Ridge/West Face), Table
+Mountain (Standard Scramble), Tenpeak Mountain (North Couloir; Southeast Route/Standard), The
+Brothers (South Couloir; Brothers Traverse). No crag-area routes fell in this id range to skip.
+
+Supabase REST was reachable this run (unlike several recent batches); WebFetch to `fs.usda.gov`
+was still DNS-refused, so the live USFS alerts page could not be read directly — the closure
+finding below rests on the row's own stored dates against today's date, not a fetched page.
+
+**Confirmed errors, fixed (2) — stale "closed right now" claims:** `wa_tenpeak_mountain_north_couloir`
+and `wa_tenpeak_mountain_southeast` both stored an identical `access.closures` string opening
+"Closed right now: Okanogan-Wenatchee closure order 06-17-07-2026-40 (Little Giant Fire)... effective
+3 September 2026 through 31 October 2026." Today is 2026-12-17 — 47 days past that stated end date.
+Reworded both to past tense, current status marked unconfirmed (kept the fire name/order
+number/date range as historical record rather than inventing whether it was extended or lifted).
+
+**Clean (6):** `wa_swiss_peak_standard_route`'s 7,988 ft (stored on the parent peak) matches
+SummitPost/ListsOfJohn exactly (Wikipedia's 7,993 ft is the outlier). `wa_switchback_mountain_scramble`
+and `wa_switchback_mountain_west_ridge` share 8,321 ft, matching a cited 2024 survey (8,321.1 ft)
+exactly; their named waypoints (Foggy Dew Trailhead, Cooney Lake, Cooney Pass) are real Sawtooth
+Wilderness features. `wa_table_mountain_standard_scramble`'s trailhead waypoint (48.8468, -121.6926)
+is an exact match to WTA's own published coordinate; its 5,744 ft is 2 ft from Wikipedia's 5,742 ft,
+normal survey variance. `wa_the_brothers_south_couloir`'s FA (1912 six-person party naming the south
+peak "Mt. Edward"; north peak "Mt. Arthur" climbed 1908 by C. Hill/W. Hill) matches SummitPost's
+account exactly, roster included. The Brothers' stored 6,868 ft sits in a known source split
+(Wikipedia/SummitPost/PeakVisor/UW give 6,842 ft; WTA/Mountaineers give 6,866 ft) — 2 ft from the
+WTA camp, consistent with the cross-source elevation spread this audit keeps finding to be
+measurement variance, not a new error.
+
+**Flagged for human review, not fixed (1):** `wa_the_brothers_traverse` is named "Brothers Traverse
+(North Peak to South Peak)" but its three waypoints are a trailhead, a water source, and only the
+SOUTH peak summit — no North Peak waypoint at all. An internal completeness gap, not something to
+patch without researching the correct North Peak coordinate first.
+
+Next batch continues id-ascending from `wa_the_brothers_traverse`.
