@@ -50,7 +50,7 @@ function ReportNote({ text, C }: { text: string; C: typeof Palette }) {
   const long = text.length > 170;
   return <div style={{ marginTop: 2 }}>
     <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.45, overflowWrap: "anywhere", ...(full || !long ? {} : { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" as const, overflow: "hidden" }) }}>{text}</div>
-    {long ? <button onClick={e => { e.stopPropagation(); setFull(f => !f); }} aria-expanded={full} style={{ ...BTN_SM, minHeight: 34, padding: "0 4px", border: "none", background: "transparent", color: C.blue }}>{full ? "Show less" : "Read the whole note"}</button> : null}
+    {long ? <button onClick={e => { e.stopPropagation(); setFull(f => !f); }} aria-expanded={full} style={{ ...BTN_SM, minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 4px", border: "none", background: "transparent", color: C.blue }}>{full ? "Show less" : "Read the whole note"}</button> : null}
   </div>;
 }
 
