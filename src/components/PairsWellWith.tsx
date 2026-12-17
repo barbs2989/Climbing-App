@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { SOLID_LEDGE } from "../../lib/buttonStyles.js";
-import { C, ROUTES, ROUTE_GAP, RSL as SL, rxOf } from "../../ClimbMatchCore.jsx";
+import { C, ROUTES, ROUTE_GAP, RSL as SL, SUB_LABEL, rxOf } from "../../ClimbMatchCore.jsx";
 import { USE_DB } from "../../lib/supabase.js";
 import { useRoutePairings, useRoutePairs, useRouteLoggedWith, submitRoutePairing, deleteRoutePairing, useRoutesByIds, dbRouteToCamel } from "../../lib/db.js";
 import { clickable } from "../../lib/clickable";
@@ -13,6 +13,8 @@ export interface PairsWellWithProps {
   onOpenRoute?: ((route: PairRoute) => void) | null;
   /** Shows a toast. */
   notify?: ((message: string) => void) | null;
+  /** True when the researched LINK-UPS section is already showing above: this part then takes a sub-label instead of a second section header (owner, 2026-12-17: Pairs well with and Link-ups are one section). */
+  underLinkUps?: boolean;
 }
 /** A climb a pairing points at, as the card prints it. */
 export interface PairRoute { id: string | number; name: string; grade?: string | null; _dbArea?: { name?: string | null } | null }
@@ -54,7 +56,7 @@ function errLike(x: unknown): ErrLike | null { return typeof x==="object" && x!=
  *
  * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; the types were added, a caught error is read through `errLike` (null for a thrown primitive, which has neither field, so the same message results), `filter(Boolean)` is a type-guard filter, `f&&f(x)` statements are `if(f)f(x)` (lint forbids the expression statement; not `f?.(x)`, which the toast guards' `notify(` pattern would not match), a logged climb's id is `String(r.route_id)` (the filter above already proved it set), and `sugg.concat(logged)` is a spread (same order) because a list of suggestions cannot concat a list of logged climbs in TypeScript.
  */
-export default function PairsWellWith({route,onOpenRoute,notify}: PairsWellWithProps){
+export default function PairsWellWith({route,onOpenRoute,notify,underLinkUps}: PairsWellWithProps){
   const _pwSess=useSession();const uid=(USE_DB&&_pwSess&&_pwSess.user)?_pwSess.user.id:null;
   const pairQ=useRoutePairings(USE_DB?route.id:null);const withQ=useRouteLoggedWith(USE_DB?route.id:null);
   const knownQ=useRoutePairs(USE_DB?route.id:null);
@@ -91,9 +93,9 @@ export default function PairsWellWith({route,onOpenRoute,notify}: PairsWellWithP
   if(!cards.length&&!uid&&!pairsUnavailable)return null;
   const btn={padding:"8px 12px",borderRadius:9,fontSize:12.5,fontWeight:700,cursor:busy?"default":"pointer"};
   /* A section of its own, so it takes the route page's section header (RSL): the 30px gap and the rule every other section has. It used a card title 16px under the "Got beta?" box and read as part of it (owner, 2026-10-15). */
-  return <div style={{marginBottom:8}}><SL>PAIRS WELL WITH</SL>
+  return <div style={{marginBottom:8}}>{underLinkUps?(cards.length||pairsUnavailable?<div style={{...SUB_LABEL,marginTop:12,marginBottom:6}}>Also suggested for this trip</div>:null):<SL>LINK-UPS</SL>}
     {pairsUnavailable?<div style={{fontSize:12,color:C.amber,lineHeight:1.5,marginBottom:7}}>Couldn’t load the suggested pairings — this is not a claim that there are none. Check your connection and try again.</div>:null}
-    {!cards.length&&!pairsUnavailable?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:7}}>No pairings yet. Know a climb worth doing the same day? Suggest it and it shows here and on that climb.</div>:null}
+    {!cards.length&&!pairsUnavailable?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:7}}>No link-ups yet. Know a peak worth climbing on the same trip? Suggest it and it shows here and on that peak.</div>:null}
     {cards.map(function(o){return <div key={o.kind+o.id} {...clickable(function(){if(onOpenRoute)onOpenRoute(o.r2);})} style={{background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP,border:"1px solid "+C.border,cursor:"pointer"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><span style={{fontSize:14,fontWeight:700,minWidth:0,overflowWrap:"anywhere"}}>{pairTitle(o.r2)}</span><span style={{fontSize:12,color:C.blue,fontWeight:600,flexShrink:0,marginLeft:8,whiteSpace:"nowrap"}}>{(o.r2.grade?o.r2.grade+" ":"")+"→"}</span></div>
       {o.note?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginTop:3}}>{o.note}</div>:null}
@@ -109,6 +111,6 @@ export default function PairsWellWith({route,onOpenRoute,notify}: PairsWellWithP
         {pick?<button onClick={save} disabled={busy} aria-busy={busy?"true":undefined} style={Object.assign({},btn,{background:busy?C.border:C.actionSolid,boxShadow:busy?"none":SOLID_LEDGE(C),color:C.onSolid,border:"none"})}>{busy?"Saving…":"Add pairing"}</button>:null}
         <button onClick={function(){setOpen(false);setPick(null);setNote("");}} disabled={busy} style={Object.assign({},btn,{background:C.surface,color:C.textSub,border:"1px solid "+C.border})}>Cancel</button>
       </div>
-    </div>:<button onClick={function(){setOpen(true);}} style={Object.assign({},btn,{width:"100%",background:C.surface,color:C.blue,border:"1px solid "+C.border,marginBottom:7})}>+ Suggest a climb that pairs with this</button>):null}
+    </div>:<button onClick={function(){setOpen(true);}} style={Object.assign({},btn,{width:"100%",background:C.surface,color:C.blue,border:"1px solid "+C.border,marginBottom:7})}>+ Suggest a peak that links up with this</button>):null}
   </div>;
 }
