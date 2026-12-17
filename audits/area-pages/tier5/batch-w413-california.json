@@ -1,0 +1,101 @@
+{
+  "ca_hodgepodge_rock_north_face": {
+    "_expect": {
+      "name": "Hodgepodge Rock - North Face",
+      "region": "California"
+    },
+    "blurb": "A short north-facing formation in Indian Cove, Joshua Tree National Park, standing right beside the group campsite road with the base only a few steps from where you stop. The dished face is covered in big holds and reaches roughly 50 feet at its tallest, with a pronounced overhang on its left side. Five trad lines of 40 to 45 feet go up it: an easy 5.4 that is often top-roped, then a 5.7, a 5.8 and a 5.9, plus one 5.12. Several routes have a good deal of fixed hardware, and some of it has been chopped.",
+    "review": {
+      "sources": [
+        "https://summitpost.org/hodgepodge-5-4-5-12a/1018322",
+        "https://www.mountainproject.com/v/111749180"
+      ]
+    }
+  },
+  "ca_boneyard_area": {
+    "_expect": {
+      "name": "Boneyard Area",
+      "region": "California"
+    },
+    "blurb": "A small cluster of five boulder problems in Buttermilk Country, in the Bishop area of the Eastern Sierra, at about 5,700 feet. The setting is a scatter of odd formations with blocks balanced on one another, and the main boulder is named for a low bone-shaped feature along its east side. Grades start at V1, with two problems around V3 and two around V4. It lies along the trail that continues past the Painted Cave area, the same way you walk toward Solitaire.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111715386/boneyard-area",
+        "https://mountainproject.com/area/108447774/solitaire-boulder"
+      ]
+    }
+  },
+  "ca_bholl_in_muire_mary_s_pass": {
+    "_expect": {
+      "name": "Bholláin Muire (Mary's Pass)",
+      "region": "California"
+    },
+    "blurb": "A small bouldering spot inside Hidden Cove at Black Sand Beach, on the Marin side west of the Golden Gate Bridge, close to sea level. Five problems sit on a few blocks that offer chimneys, finger cracks and short slabs, graded from V0 to V2. There are no bolts or ropes here, only boulders, and the stone is sharp enough to wear down skin quickly.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108293619/bhollain-muire-marys-pass",
+        "https://mountainproject.com/area/108049232/black-sand-beach"
+      ]
+    }
+  },
+  "ca_diamond_boulder_the": {
+    "_expect": {
+      "name": "Diamond Boulder, The",
+      "region": "California"
+    },
+    "blurb": "One of the four named boulders making up Candyland Boulders, a bouldering zone in Yosemite Valley at roughly 4,200 feet. Five problems are on it: one V5, one V6, two V8 and a V12. Candyland's boulders sit partly under trees and partly in the open.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110821370/the-diamond-boulder",
+        "https://www.mountainproject.com/area/106783137/candyland-boulders"
+      ]
+    }
+  },
+  "ca_jackson_cracks": {
+    "_expect": {
+      "name": "Jackson Cracks",
+      "region": "California"
+    },
+    "blurb": "A single boulder about 30 feet tall in the Outback section of Joshua Tree National Park's Hidden Valley area. It lies below and to the right of the main Dutzi Rock lines and is easy to spot while walking in. Four separate cracks split it, and five short routes follow them: four trad leads and one top-rope, all between 5.6 and 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106050700/jackson-cracks",
+        "https://www.mountainproject.com/area/105720597/the-outback"
+      ]
+    }
+  },
+  "ca_fingertip_rock": {
+    "_expect": {
+      "name": "Fingertip Rock",
+      "region": "California"
+    },
+    "blurb": "A handful of small formations on the east side of the Real Hidden Valley loop in Joshua Tree National Park, roughly a hundred feet up and left of The Brown Wall. Five routes are here, three led on trad gear and two set up as top-ropes. Grades range from an easy 5.3 up to 5.10, with the middle of the range at 5.7 and 5.8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203882758/fingertip-rock",
+        "https://www.mountainproject.com/area/203859240/real-hidden-valley-east"
+      ]
+    }
+  },
+  "ca_clark_kent_cliff": {
+    "_expect": {
+      "name": "Clark Kent Cliff",
+      "region": "California"
+    },
+    "blurb": "A cliff in Dexter Canyon in the Sagehen Summit area of the Eastern Sierra, an area of volcanic crack climbing. It is the next cliff beyond Door into Summer Cliff when walking from the south parking area, and a big left-facing corner on its right side marks it. The routes are two-pitch trad climbs of about 200 feet, nearly all in the 5.10 range, with thin cracks and a large roof.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105882408/clark-kent-cliff",
+        "https://www.mountainproject.com/area/105881554/dexter-canyon",
+        "https://www.mountainproject.com/route/105901779/clark-kent"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_del_poconitos": "Parent page states climbing is no longer permitted in Rancho Penasquitos Canyon"
+  },
+  "_conflicts": {
+    "ca_bholl_in_muire_mary_s_pass": "Stored rock is greenstone; https://www.mountainproject.com/area/108293619/bhollain-muire-marys-pass says sharp chert",
+    "ca_clark_kent_cliff": "Input lists 5 routes; https://www.mountainproject.com/area/105882408/clark-kent-cliff lists 2 (Clark Kent, Yosemite Sam)"
+  }
+}

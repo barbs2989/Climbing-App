@@ -1,0 +1,16 @@
+{
+ "nh_bartlett_haystack": {
+  "_expect": {"name": "Bartlett- Haystack", "region": "New Hampshire"},
+  "blurb": "Bartlett Haystack is a crag near Bartlett. It has seven roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106186769/bartlett-haystack", "https://www.mountainproject.com/area/110932127/wm-kancamagus-central"]}
+ },
+ "_skipped": {
+  "nh_winter_wall": "mixed bouldering and trad (two grade systems, no single count); page names no town",
+  "nh_beaver_dam_boulder": "page says landowners closed Pickledish Ledges to the public",
+  "nh_stress_crack_boulder": "parent Oak Mountain page: private property near boulders, keep a low profile",
+  "nh_south_side_boulders": "parent Oak Mountain page: private property near boulders, keep a low profile",
+  "nh_headstone_boulder": "parent Western Black Jacks page says land past the Moat Boulder is private; skipped as access unclear",
+  "nh_the_pirate_boulder": "only one page (Mendums Pond listing, UNH pay-to-park recreation area); no second page",
+  "nh_spray_boulder": "own page is a near-stub; no fetched page gives one clear town (preserve spans Effingham/Freedom); page count 8 vs input 7"
+ }
+}

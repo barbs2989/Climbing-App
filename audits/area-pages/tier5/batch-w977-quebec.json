@@ -1,0 +1,20 @@
+{
+ "qc_franco_boulder": {
+  "_expect": {"name": "Franco boulder", "region": "Quebec"},
+  "blurb": "Franco boulder is a bouldering spot near Val-David. It has six problems graded from V4 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124957287/franco-boulder", "https://www.mountainproject.com/area/124956899/paul-boulders"]}
+ },
+ "qc_j_r_me": {
+  "_expect": {"name": "Jérôme", "region": "Quebec"},
+  "blurb": "Jérôme is a bouldering spot near Val-David. It has six problems graded from V0 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124957315/jerome", "https://www.mountainproject.com/area/124956899/paul-boulders"]}
+ },
+ "_skipped": {
+  "qc_new_sub_area_1": "own page is a cleanup-pending placeholder sub-area listing only two problems on separate boulders against an input count of six",
+  "qc_a_syrah": "own page carries FQME-insured cliff note (membership required)",
+  "qc_b_secteur_des_folles": "own page: new area without any agreements, lists one route against six",
+  "qc_lac_l_cluse": "own page access box requires a registration form before ice climbing; fragile access",
+  "qc_magic_spot": "approach is on a private forest road; list mixes ice and mixed",
+  "qc_le_mur_du_bras_du_nord_closed": "page titled closed"
+ }
+}

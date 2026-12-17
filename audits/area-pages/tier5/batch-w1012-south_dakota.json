@@ -1,0 +1,37 @@
+{
+ "sd_chockstone_corridor_south_summit": {
+  "_expect": {"name": "Chockstone Corridor - South Summit", "region": "South Dakota"},
+  "blurb": "Chockstone Corridor - South Summit is a crag near Keystone. It has seven roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108119262/chockstone-corridor-south-summit", "https://www.mountainproject.com/area/107179552/the-chessmen"]}
+ },
+ "sd_twin_planets_boulders_the": {
+  "_expect": {"name": "Twin Planets Boulders, The", "region": "South Dakota"},
+  "blurb": "The Twin Planets Boulders is a bouldering spot near Keystone. It has seven problems graded from V0 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111703307/the-twin-planets-boulders", "https://www.mountainproject.com/area/111701568/grace-basin"]}
+ },
+ "sd_micro": {
+  "_expect": {"name": "Micro", "region": "South Dakota"},
+  "blurb": "Micro is a crag near Spearfish. It has seven roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203271443/micro", "https://www.mountainproject.com/area/105714282/spearfish-canyon"]}
+ },
+ "sd_dramatic_boulder": {
+  "_expect": {"name": "Dramatic Boulder", "region": "South Dakota"},
+  "blurb": "Dramatic Boulder is a south-facing sandstone bouldering spot near Rapid City. Its problems are graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118634779/dramatic-boulder", "https://www.mountainproject.com/area/106238773/low-side", "https://www.mountainproject.com/area/106238756/bone-collector"]}
+ },
+ "sd_spire_three": {
+  "_expect": {"name": "Spire Three", "region": "South Dakota"},
+  "blurb": "Spire Three is a crag near Hill City. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714375/spire-three", "https://www.mountainproject.com/area/105714246/cathedral-spires"]}
+ },
+ "sd_queen_rock": {
+  "_expect": {"name": "Queen Rock", "region": "South Dakota"},
+  "blurb": "Queen Rock is a crag near Garretson. It has six roped routes graded from 5.4 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106711946/queen-rock", "https://www.mountainproject.com/area/105874281/palisades-state-park"]}
+ },
+ "_skipped": {
+  "sd_coin_shop_the": "page marks its map location as a best guess",
+  "sd_old_people_s_dome": "page directions run along a private road and residence; page count (7) and lowest grade (5.3) disagree with the input"
+ },
+ "_conflicts": {}
+}

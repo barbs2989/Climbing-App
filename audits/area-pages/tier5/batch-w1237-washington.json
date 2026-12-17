@@ -1,0 +1,73 @@
+{
+ "wa_crownless_boulder": {
+  "_expect": {
+   "name": "Crownless Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Crownless Boulder is a bouldering spot near Tieton. It has seven problems graded from V2 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202198206/crownless-boulder",
+    "https://www.mountainproject.com/area/202198126/sleepy-hollow-boulders"
+   ]
+  }
+ },
+ "wa_dirty_boulders": {
+  "_expect": {
+   "name": "Dirty Boulders",
+   "region": "Washington"
+  },
+  "blurb": "Dirty Boulders is a bouldering spot near Tieton. It has seven problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/200942406/dirty-boulders",
+    "https://www.mountainproject.com/area/105921237/tieton-river"
+   ]
+  }
+ },
+ "wa_delicious_in_forest": {
+  "_expect": {
+   "name": "Delicious in Forest",
+   "region": "Washington"
+  },
+  "blurb": "Delicious in Forest is a bouldering spot near Leavenworth. It has seven problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126297562/delicious-in-forest",
+    "https://www.mountainproject.com/area/108184819/tin-man"
+   ]
+  }
+ },
+ "wa_feeling_bowled_boulder": {
+  "_expect": {
+   "name": "Feeling Bowled Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Feeling Bowled Boulder is a bouldering spot near North Bend. It has seven problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201035475/feeling-bowled-boulder",
+    "https://www.mountainproject.com/area/200576351/black-forest-boulders"
+   ]
+  }
+ },
+ "wa_fourth_of_july_buttress": {
+  "_expect": {
+   "name": "Fourth of July Buttress",
+   "region": "Washington"
+  },
+  "blurb": "Fourth of July Buttress is a crag near Leavenworth. It has seven roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106589149/fourth-of-july-buttress",
+    "https://www.mountainproject.com/area/118633003/fourth-of-july-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_crackenstein": "page GPS 48.24008,-123.68974 is about 9 km from input coordinates (48.16051,-123.68231)",
+  "wa_crowbar_crag": "within about 0.2 km of Bridge Creek Wall (golden eagle raptor closure buffer)",
+  "wa_e_philosophical_sandeagle_boulder": "under Exit 38 (Olallie state park area)"
+ },
+ "_conflicts": {}
+}

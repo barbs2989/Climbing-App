@@ -1,0 +1,90 @@
+{
+  "il_b_bull_area": {
+    "_expect": {
+      "name": "Bull Area",
+      "region": "Illinois"
+    },
+    "blurb": "Bull Area is a small bouldering zone at Pounds Lake, in the Shawnee country of southern Illinois. It sits a few minutes on foot north of the main Pounds Lake boulders. There are eight problems here, all bouldering, with grades running from V0 up to V10.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/116608652/bull-area",
+        "https://www.mountainproject.com/area/116546100/pounds-lake"
+      ]
+    }
+  },
+  "il_forge_the": {
+    "_expect": {
+      "name": "Forge, The",
+      "region": "Illinois"
+    },
+    "blurb": "The Forge is a compact boulder field in the Burden Falls wilderness of the Shawnee region in southern Illinois, one of the small bouldering areas grouped under Other Shawnee Bouldering. There are eight problems, one of them a sit start, with grades from V1 through V9. The boulders sit close together.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/120375332/the-forge",
+        "https://www.mountainproject.com/area/125234262/other-shawnee-bouldering"
+      ]
+    }
+  },
+  "il_h_eagle_wall": {
+    "_expect": {
+      "name": "Eagle Wall",
+      "region": "Illinois"
+    },
+    "blurb": "Eagle Wall is a cliff in Pere Marquette State Park near Grafton, Illinois, and it is the first wall directly to the left of the Wall of Wild Things. Two long splitter cracks mark its face. It has eight routes: six trad and two sport. The trad lines run from 5.6 to 5.10, with two each at 5.6, 5.7 and 5.10, while the two sport routes are at 5.11 and 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112540461/eagle-wall",
+        "https://www.mountainproject.com/area/112240918/pere-marquette-state-park"
+      ]
+    }
+  },
+  "il_i_meadow_slab": {
+    "_expect": {
+      "name": "Meadow Slab",
+      "region": "Illinois"
+    },
+    "blurb": "Meadow Slab is a steep-angled slab inside a former quarry at Pere Marquette State Park, near Grafton, Illinois. There are eight routes: six sport and two trad. Five of them are at 5.6 or 5.7 and three at 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112240927/meadow-slab",
+        "https://www.mountainproject.com/area/112240918/pere-marquette-state-park"
+      ]
+    }
+  },
+  "il_creekside_slab": {
+    "_expect": {
+      "name": "Creekside Slab",
+      "region": "Illinois"
+    },
+    "blurb": "Creekside Slab is one very large boulder in the Creekside Area, part of the Holy Boulders and Surrounding zone of southern Illinois. It lies on the north side of the creek, just east (to the right) of the Creekside Face boulder. The boulder carries eight problems, all between V1 and V3, with four of them at V3 and three at V2. Several of the lines are highball.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/125678000/creekside-slab",
+        "https://www.mountainproject.com/area/125620326/creekside-area"
+      ]
+    }
+  },
+  "il_dream_team_seam": {
+    "_expect": {
+      "name": "Dream Team Seam",
+      "region": "Illinois"
+    },
+    "blurb": "Dream Team Seam is a group of tall boulder problems in the Hagler Road North section of the Holy Boulders and Surrounding zone in southern Illinois. To find it, go north along the short cliffline from the Hagler roof, then climb a brief hill to reach the boulders. There are eight problems, from V3 to V10, most of them V4 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125536712/dream-team-seam",
+        "https://www.mountainproject.com/route/125565860/chicken-little"
+      ]
+    }
+  },
+  "_skipped": {
+    "il_e_the_wasteland": "no page found for a Wasteland in The Beach, Illinois (searches return only California/Arizona 'Wastelands'; The Beach page lists no such sub-area)",
+    "il_45_degree_wall": "own page is a stub (one line, 'Hike from the parking area', 100 yards past Warm-Up Wall) and flags its location as a best guess"
+  },
+  "_conflicts": {
+    "il_h_eagle_wall": "stored rock dolomite; Pere Marquette parent page says limestone (https://www.mountainproject.com/area/112240918/pere-marquette-state-park)",
+    "il_i_meadow_slab": "stored rock dolomite; Pere Marquette parent page says limestone (https://www.mountainproject.com/area/112240918/pere-marquette-state-park)",
+    "il_creekside_slab": "stored rock limestone; the Holy Boulders zone it belongs to is described as sandstone (https://www.mountainproject.com/area/108116766)",
+    "il_dream_team_seam": "stored rock limestone; the neighbouring Holy Boulders zone is described as sandstone (https://www.mountainproject.com/area/108116766)"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "ca_cracks_on_the_rim_right_side_the": {
+    "_expect": {
+      "name": "Cracks On The Rim Right Side, The",
+      "region": "California"
+    },
+    "blurb": "Five boulder problems sit along the right-hand stretch of the rim at Happy Boulders, in the Volcanic Tablelands outside Bishop, at roughly 4,500 feet. The rim here is cracked, with seams of several widths, and the problems at this end are the tallest in the section. Grades begin at VB, add two V0s, then jump to one V3 and a single V6. The way in is a walk up from the canyon floor toward the rim. The wider Happy Boulders zone holds over 500 problems, with pockets, steep jugs and crimpy faces.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106977812/the-cracks-on-the-rim-right-side",
+        "https://www.mountainproject.com/area/105799640/happy-boulders"
+      ]
+    }
+  },
+  "ca_cube_the": {
+    "_expect": {
+      "name": "Cube, The",
+      "region": "California"
+    },
+    "blurb": "The Cube is a detached block on Bishop Peak above San Luis Obispo, on the Central Coast. Some of its faces are vertical and others overhang hard. It has five routes: four sport lines and one top-rope, with three around 5.10, one 5.12 and one 5.13. Bolted anchors on the summit of the block serve the top-rope. The block sits up and to the right of the P Wall and Grotto. Climbers arrive from the highest anchor on Shadow or by scrambling down from the East Summit Blocks. Poison oak grows tall and thick around its base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108158142/the-cube",
+        "https://www.mountainproject.com/area/105737100/bishop-peak"
+      ]
+    }
+  },
+  "ca_grand_sentinel": {
+    "_expect": {
+      "name": "Grand Sentinel",
+      "region": "California"
+    },
+    "blurb": "Grand Sentinel is the biggest formation in Kings Canyon proper, standing across the canyon from North Dome and visible from Zumwalt Meadows. Its south side is a class 1 walk, while the north side carries some of the hardest big-wall lines in the national park. All five routes here are trad and sit in the 5.10 range. Lines run to about 1,000 feet, with slabby face climbing between crack systems, and the west arete is reached by a mostly cross-country approach from the Roads End trailhead, with a third-class scramble for the descent.",
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/mountain/151226",
+        "https://americanalpineclub.org/publications/alpine-journal/grand-sentinel-west-arete/"
+      ]
+    }
+  },
+  "ca_wailing_wall": {
+    "_expect": {
+      "name": "Wailing Wall",
+      "region": "California"
+    },
+    "blurb": "Wailing Wall is a west-facing wall in the Land of the Lost sub-area of Fairview Mountain, in the high desert near Apple Valley, at about 3,900 feet. It has five sport routes: one 5.9, three at 5.10 and one at 5.11. The wall is shorter than the Outer Face below it and sits uphill from that face, with a roomy ledge at its foot. Land of the Lost lies roughly 25 to 30 minutes on foot from the dirt parking area at the base of the ridge, and the trail to this wall turns off where it leaves the wash.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120360800/wailing-wall",
+        "https://www.mountainproject.com/area/classics/108189772/land-of-the-lost",
+        "https://www.mountainproject.com/area/108189726/fairview-mountain"
+      ]
+    }
+  },
+  "ca_corduroy": {
+    "_expect": {
+      "name": "Corduroy",
+      "region": "California"
+    },
+    "blurb": "Corduroy is a south-facing, steep slab on Shuteye Ridge, on the western slope of the southern Sierra Nevada near the Fresno Dome side of Highway 41, at about 7,900 feet. It belongs to the Moto Wall group. Five routes cover sport, trad and top-rope, from 5.6 to 5.11, with two at 5.10 and two at 5.11. Bolted technical slab and face lines make up much of the wall, while a 195-foot trad line on the far right wanders up knobby slab to a steeper plated headwall and finishes on lower-angle slab.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117317284/corduroy",
+        "https://www.mountainproject.com/route/119008409/going-coastal",
+        "https://www.mountainproject.com/area/108046101/shuteye-ridge"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_area_five": "No fetched page is about Area Five itself; it is only named as the end of the approach on the Area Three and Main Elsewhere pages.",
+    "ca_lower_cathedral_rock": "Could not fetch a page about this crag itself: the pages found cover the whole Cathedral Rocks formation or the Lower Cathedral Area, and the one crag-specific listing was paywalled and listed different routes.",
+    "ca_bridge_boulders": "Could not fetch any page about the Oroville Bridge Boulders; the Mountain Project pages found named Bridge Boulder at Arroyo Seco and Hirschman's Pond, different places, and the Oroville listing was only visible in search results."
+  },
+  "_conflicts": {
+    "ca_wailing_wall": "Stored rock is granodiorite, but the Fairview Mountain page (https://www.mountainproject.com/area/108189726/fairview-mountain) gives monzonite for the mountain."
+  }
+}

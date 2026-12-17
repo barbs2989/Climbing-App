@@ -1,0 +1,24 @@
+{
+  "pa_d_tango_wall": {
+    "_expect": {"name": "Tango Wall", "region": "Pennsylvania"},
+    "blurb": "Tango Wall is a crag near New Hope. It has seven roped routes graded from 5.3 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106147776/tango-wall", "https://www.mountainproject.com/area/106133953/ralph-stover-state-park-high-rocks"]}
+  },
+  "pa_thorny_boulder_the": {
+    "_expect": {"name": "Thorny Boulder, The", "region": "Pennsylvania"},
+    "blurb": "The Thorny Boulder is a bouldering spot near Philadelphia. It has eight problems graded from V0 to V2.",
+    "review": {"sources": ["https://www.mountainproject.com/area/116841825/the-thorny-boulder", "https://www.mountainproject.com/area/116840859/valley-green"]}
+  },
+  "pa_shelob_s_rock": {
+    "_expect": {"name": "Shelob's Rock", "region": "Pennsylvania"},
+    "blurb": "Shelob's Rock is a bouldering spot near Philadelphia. It has seven problems graded from V0 to V2.",
+    "review": {"sources": ["https://www.mountainproject.com/area/201975972/shelobs-rock", "https://www.mountainproject.com/area/106860437/wissahickon-valley-park"]}
+  },
+  "_skipped": {
+    "pa_monocacy_hill_bouldering": "page mixes boulder problems with a roped trad route (Vulture Crack), so a count would mislead",
+    "pa_geocache_boulder": "list holds a V-easy placeholder entry",
+    "pa_little_gym_boulders": "place unsure: page names no town and the nearest incorporated town is not plain; roadside boulders on a lake-community road",
+    "pa_smiley_boulder": "own page is a stub (description is just the name, no directions) and lists 7 against input 8",
+    "pa_teddy_bear_boulder": "place unsure: no fetched page names a town and several incorporated towns are similarly near"
+  }
+}

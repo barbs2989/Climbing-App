@@ -1,0 +1,101 @@
+{
+  "md_north_bank_hobo_cave_area": {
+    "_expect": {
+      "name": "North Bank - Hobo Cave Area",
+      "region": "Maryland"
+    },
+    "blurb": "Hobo Cave Area is a compact bouldering spot in the Northwest Branch park, along the Anacostia River's Northwest Branch just north of Washington, DC. The main feature is a small cave formation roughly eight feet tall with a flat top. It holds nine problems, running from V0 up to V3. The boulder sits a few minutes' walk downstream from the trailhead lot, on the stream side of the path, soon after Chaos Roof.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117952415/north-bank-hobo-cave-area",
+        "https://www.mountainproject.com/area/107891974/northwest-branch"
+      ]
+    }
+  },
+  "md_rachel_s_cairn": {
+    "_expect": {
+      "name": "Rachel's Cairn",
+      "region": "Maryland"
+    },
+    "blurb": "Rachel's Cairn is a bouldering spot inside Rachel Carson Conservation Park in Maryland. Several small boulders lean against each other in a stack, forming nine problems from V0 up to V3. It sits in the woods just off the Rachel Carson Greenway Trail, a walk of roughly five to ten minutes from the Zion Road lot. It is the first pile of boulders reached when approaching from the north, and the path to it leaves the greenway just past a cluster of boulders too small to climb.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121550879/rachels-cairn",
+        "https://www.mountainproject.com/area/121550837/rachel-carson-conservation-park"
+      ]
+    }
+  },
+  "md_heavens": {
+    "_expect": {
+      "name": "Heavens",
+      "region": "Maryland"
+    },
+    "blurb": "Heavens is a vertical boulder face in the South Bank - Pipeline Area of Northwest Branch, just north of Washington, DC. It lies directly beneath the large blue pipeline and above the Throne boulder. Nine problems run from V1 to V6. To reach it, cross the river on the bridge near the highway from the parking lot and follow the south bank trail to the pipeline.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125569325/heavens",
+        "https://www.mountainproject.com/area/116772134/south-bank-pipeline-area",
+        "https://www.mountainproject.com/area/107891974/northwest-branch"
+      ]
+    }
+  },
+  "md_parallelepiped_boulder": {
+    "_expect": {
+      "name": "Parallelepiped Boulder",
+      "region": "Maryland"
+    },
+    "blurb": "Parallelepiped Boulder is a large geometric block with a blank face, part of the Fin Bouldering group in Gunpowder Falls State Park, north of Baltimore near Hereford. It has nine problems between V1 and V10. To get there, walk past the Fin along the river; the block stands about 100 feet uphill from that point.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123605823/parallelepiped-boulder",
+        "https://www.mountainproject.com/area/123605753/fin-bouldering",
+        "https://www.mountainproject.com/area/122853956/the-gunpowder-falls-bouldering-area"
+      ]
+    }
+  },
+  "md_south_east": {
+    "_expect": {
+      "name": "South East",
+      "region": "Maryland"
+    },
+    "blurb": "South East is the longest band of rock at Cat Rock, above Cunningham Falls State Park in the Catoctin Mountains. The band begins low and rises to about 38 feet at its tallest. It has nine routes, five trad and four top-rope, from 5.4 through 5.8 with a single 5.10, and a few crack lines. From the Cat Rock overlook, take the social trails east for about 300 feet, then turn south along the band.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123398269/south-east",
+        "https://www.mountainproject.com/area/123398165/cat-rock"
+      ]
+    }
+  },
+  "md_water_slab": {
+    "_expect": {
+      "name": "Water Slab",
+      "region": "Maryland"
+    },
+    "blurb": "Water Slab is a bouldering slab in Perry Hall, Maryland. Problems range from about 10 to 25 feet tall, and the nine problems here span V0 to V8. A faint trail through the woods leads to the base, a walk of about five minutes or less from parking on Midaro Court.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200681086/water-slab",
+        "https://www.mountainproject.com/area/106029417/maryland"
+      ]
+    }
+  },
+  "md_fin_rock": {
+    "_expect": {
+      "name": "Fin Rock",
+      "region": "Maryland"
+    },
+    "blurb": "Fin Rock is a small single fin of quartzite on the Annapolis Rock cliffs in South Mountain State Park, about 100 feet south of Sunset Wall. Reaching it means following the trail or scramble along the base of the cliff. It has nine routes from 5.4 to 5.9, mostly trad. The cliff itself is reached by about a two-mile hike north on the Appalachian Trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106734766/fin-rock",
+        "https://www.mountainproject.com/area/106734666/annapolis-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "md_coffland_point": "Own page and parent Loch Raven/Baltimore City Watershed pages say the city owns the land, is not receptive to climbers and the listing is historical only: climbing not open to public"
+  },
+  "_conflicts": {
+    "md_water_slab": "Stored rock is gneiss; the crag page (https://www.mountainproject.com/area/200681086/water-slab) calls it a granite slab. Rock left unnamed."
+  }
+}

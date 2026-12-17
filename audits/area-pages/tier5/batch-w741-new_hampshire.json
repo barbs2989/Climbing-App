@@ -1,0 +1,13 @@
+{
+ "nh_mammoth_rock_the": {"_expect": {"name": "Mammoth Rock, The", "region": "New Hampshire"}, "blurb": "The Mammoth Rock is a bouldering spot near Weare. It has eight problems graded from V1 to V11.", "review": {"sources": ["https://www.mountainproject.com/area/114258674/the-mammoth-rock", "https://www.mountainproject.com/area/111507599/clough-state-park", "https://en.wikipedia.org/wiki/Clough_State_Park"]}},
+ "nh_01_slab_area": {"_expect": {"name": "Slab Area", "region": "New Hampshire"}, "blurb": "Slab Area is a bouldering spot near Conway. It has seven problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/119219903/slab-area", "https://www.mountainproject.com/area/119208650/sundown-bouldering", "https://www.mountainproject.com/area/106520295/wm-kancamagus-eastern"]}},
+ "nh_outcast_boulders": {"_expect": {"name": "Outcast Boulders", "region": "New Hampshire"}, "blurb": "Outcast Boulders is a bouldering spot near Nottingham. It has seven problems graded from V0 to V3.", "review": {"sources": ["https://www.mountainproject.com/area/122004681/outcast-boulders", "https://www.mountainproject.com/area/108145705/the-swamp-boulders", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}},
+ "nh_possibilities_boulder": {"_expect": {"name": "Possibilities Boulder", "region": "New Hampshire"}, "blurb": "Possibilities Boulder is a bouldering spot near Nottingham. It has seven problems graded from V3 to V9.", "review": {"sources": ["https://www.mountainproject.com/area/122004584/possibilities-boulder", "https://www.mountainproject.com/area/108145705/the-swamp-boulders", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}},
+ "nh_the_gorge": {"_expect": {"name": "The Gorge", "region": "New Hampshire"}, "blurb": "The Gorge is an ice crag in Franconia Notch, near Lincoln. Its ice routes are graded from WI2 to WI5.", "review": {"sources": ["https://www.mountainproject.com/area/108014629/the-gorge", "https://www.mountainproject.com/area/107648950/the-flume-franconia-notch", "https://en.wikipedia.org/wiki/Flume_Gorge"]}},
+ "_skipped": {
+  "nh_2_waternomee": "own page is a near-stub (one-line description marked in progress; grades 5.6-5.12a vs stored 5.9+)",
+  "nh_livermore_wall": "parent Russell Crags/Merriam Woods access is governed by a town climbing management plan and conservation easement",
+  "nh_luna_wall": "Stonehouse Pond is land-trust managed conservation land after decades of access issues"
+ },
+ "_conflicts": {}
+}

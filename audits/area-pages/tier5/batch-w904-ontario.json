@@ -1,0 +1,24 @@
+{
+  "on_overhanging_wall": {
+    "_expect": {"name": "Overhanging Wall", "region": "Ontario"},
+    "blurb": "Overhanging Wall is a sandstone crag near Thunder Bay. It has seven roped routes graded from 5.7 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/113446821/overhanging-wall", "https://www.mountainproject.com/area/113446713/pass-lake"]}
+  },
+  "on_the_doctor_s_office": {
+    "_expect": {"name": "The Doctor's Office", "region": "Ontario"},
+    "blurb": "The Doctor's Office is a sandstone crag near Thunder Bay. It has seven roped routes graded from 5.8 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/113446768/the-doctors-office", "https://www.mountainproject.com/area/113446713/pass-lake"]}
+  },
+  "on_raven_lake_2": {
+    "_expect": {"name": "Raven Lake", "region": "Ontario"},
+    "blurb": "Raven Lake is a crag near Espanola. It has seven roped routes graded from 5.9 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/114495193/raven-lake", "https://www.mountainproject.com/area/114492064/sudbury-area"]}
+  },
+  "_skipped": {
+    "on_the_dude_gully": "page lists an ungraded 'Easy 5th' project line (placeholder entry) among roped routes",
+    "on_whiskeyjacks": "page's directions pass the railroad tracks; stored rock (granodiorite) not on any page; canoe/hanging-belay lake access",
+    "on_ramparts": "parent Algoma Riverside Cliffs page: access through private roads and a farmer's gate with a fee",
+    "on_sunnyside_boulders": "only town the page names is Combermere (a hamlet); no supported village or town for place",
+    "on_bleasdell_boulder": "page says keep a low profile on a walking trail; sits in a conservation area"
+  }
+}

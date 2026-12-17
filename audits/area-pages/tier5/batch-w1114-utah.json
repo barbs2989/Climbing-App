@@ -1,0 +1,60 @@
+{
+ "ut_creek_side": {
+  "_expect": {
+   "name": "Creek Side",
+   "region": "Utah"
+  },
+  "blurb": "Creek Side is a limestone crag near Grantsville. It has six roped routes graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112111091/creek-side",
+    "https://www.mountainproject.com/area/109079981/lower-narrows"
+   ]
+  }
+ },
+ "ut_trail_boulder": {
+  "_expect": {
+   "name": "Trail Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Trail Boulder is a bouldering spot near Moab. It has six problems graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107920436/trail-boulder",
+    "https://www.mountainproject.com/area/105716862/big-bend-bouldering-area"
+   ]
+  }
+ },
+ "ut_lost_boys_boulder": {
+  "_expect": {
+   "name": "Lost Boys Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Lost Boys Boulder is a bouldering spot near Springville. It has six problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120916042/lost-boys-boulder",
+    "https://www.mountainproject.com/area/107119580/sunset-cliffs"
+   ]
+  }
+ },
+ "ut_8_mile": {
+  "_expect": {
+   "name": "8 Mile",
+   "region": "Utah"
+  },
+  "blurb": "8 Mile is a crag near Enterprise. Its roped routes are graded from 5.7 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113790077/8-mile",
+    "https://www.mountainproject.com/area/105716826/saint-george"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_ribcage_boulder": "parent Garth Rocks page warns essentially all of it is on private property with access problems",
+  "ut_tequila_boulder": "parent Little Cottonwood page says north-side rock/approaches (where White Pine lies) cross LDS Church land; thin page, access unclear",
+  "ut_middle_earth_bouldering": "list includes a 'V-easy' placeholder entry",
+  "ut_bird_watching_wall": "nearest town Moab 25.5 km, over the 20 km limit"
+ }
+}

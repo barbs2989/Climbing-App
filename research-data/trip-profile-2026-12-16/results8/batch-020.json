@@ -1,0 +1,339 @@
+[
+ {
+  "id": "wy_attritus",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_the_snake",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_vieux_guide",
+  "from": "wy_guide_s_wall",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Jenny Lake Parking Lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804110"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Horse Trail junction past the boat dock",
+    "distMi": 2.6,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804110"
+    ]
+   }
+  ],
+  "why": "Location puts its start about 200 ft right of the regular Guide Wall start, same crag",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_aerial_boundaries",
+  "from": "wy_escape_from_death",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Lake Overlook",
+    "distMi": 1,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/phelpsoverlook.htm"
+    ]
+   }
+  ],
+  "why": "Location follows the Death Canyon trail past the Snaz/Caveat turn to a meadow before the patrol cabin",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_alpine_cow",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_caveat_emptor",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "Text says start is the Snaz start by climber trail; no trailhead or shared point stated"
+ },
+ {
+  "id": "wy_cotton_mouth",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_fountainhead",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_freedom_fighter",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_sunshine_daydream",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_the_snaz",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_the_snazette",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_disappointment_peak_almost_overhanging",
+  "from": "wy_open_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/amphitheaterlake.htm"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Garnet Canyon fork",
+    "distMi": 3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105803650"
+    ]
+   }
+  ],
+  "why": "Follows the Garnet Canyon trail nearly to the platform camps; Open Book buttress is the reference point",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_kim_schmitz_memorial_route",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_magpie_acres",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_sacco_vanzetti_memorial",
+  "from": "wy_open_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/amphitheaterlake.htm"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Garnet Canyon fork",
+    "distMi": 3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105803650"
+    ]
+   }
+  ],
+  "why": "Walks the North Fork of Garnet Canyon past the Caves to the gully",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_jim_s_big_day",
+  "from": "wy_emotional_rescue_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "distMi": 0,
+    "elev": 6732,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "distMi": 4.7,
+    "elev": null,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "distMi": 7,
+    "elev": 11600,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ]
+   }
+  ],
+  "why": "Own approach text: Lupine Meadows, Garnet Canyon trail to the Lower Saddle, then onto the Enclosure from there",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_lookin_for_trouble",
+  "from": "wy_emotional_rescue_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "distMi": 0,
+    "elev": 6732,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "distMi": 4.7,
+    "elev": null,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "distMi": 7,
+    "elev": 11600,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ]
+   }
+  ],
+  "why": "Own approach text: Lupine Meadows, Garnet Canyon trail to the Lower Saddle, then onto the Enclosure from there",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_southwest_ridge_2",
+  "from": "wy_emotional_rescue_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "distMi": 0,
+    "elev": 6732,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "distMi": 4.7,
+    "elev": null,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "distMi": 7,
+    "elev": 11600,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ]
+   }
+  ],
+  "why": "Own approach text: Lupine Meadows, Garnet Canyon trail to the Lower Saddle, then onto the Enclosure from there",
+  "unresolved": ""
+ },
+ {
+  "id": "wy_marmot_s_tooth_beginner_s_mind",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_west_face_dihedral",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_gannett_peak_northeast_ridge",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "Glacier approach to the NE saddle; the sibling comes from Green River Lakes with only a summit point"
+ },
+ {
+  "id": "wy_gooseneck_glacier_route",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ },
+ {
+  "id": "wy_wells_creek_approach",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text naming a trailhead or shared point"
+ }
+]

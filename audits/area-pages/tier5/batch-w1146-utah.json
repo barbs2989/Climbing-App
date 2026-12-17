@@ -1,0 +1,48 @@
+{
+ "ut_haven": {
+  "_expect": {
+   "name": "Haven",
+   "region": "Utah"
+  },
+  "blurb": "Haven is a limestone crag near Cedar Hills. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108326258/haven",
+    "https://www.mountainproject.com/area/108326255/serenity"
+   ]
+  }
+ },
+ "ut_persephone": {
+  "_expect": {
+   "name": "Persephone",
+   "region": "Utah"
+  },
+  "blurb": "Persephone is a crag near Cedar Hills. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108326266/persephone",
+    "https://www.mountainproject.com/area/108326255/serenity"
+   ]
+  }
+ },
+ "ut_steed_creek_boulder": {
+  "_expect": {
+   "name": "Steed Creek Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Steed Creek Boulder is a bouldering spot near Farmington. It has five problems graded from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117047040/steed-creek-boulder",
+    "https://www.mountainproject.com/route/117047089/strangled"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_pfeifferhorn": "alpine/ice list with class-4 grade mixed with roped grades",
+  "ut_arta_lake": "place unsure: Uinta backcountry, no incorporated town within 20 km",
+  "ut_caveman_boulder": "page carries the Gate Buttress / LDS Church lease access box (Little Cottonwood)",
+  "ut_steer_ridge_area": "mixes boulder problems with roped routes (and Desolation Canyon, no town within 20 km)",
+  "ut_sunshine_boulder": "boulder sits just above houses, undocumented, beside a nature center: residential-adjacent access unclear"
+ }
+}

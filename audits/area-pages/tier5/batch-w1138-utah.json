@@ -1,0 +1,24 @@
+{
+ "ut_corral_the": {
+  "_expect": {
+   "name": "Corral, The",
+   "region": "Utah"
+  },
+  "blurb": "The Corral is a sandstone bouldering spot near Ephraim. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119655271/the-corral",
+    "https://www.mountainproject.com/area/120438816/new-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_avalanche_wall": "parent Santaquin Canyon page says route info is unavailable online because of the developers' wishes; page also unsure whether routes are mixed",
+  "ut_black_roof_boulders": "parent chain carries the Gate Buttress / LDS Church lease box",
+  "ut_cool_aid_gully": "place unsure: no incorporated town within 20 km of the coordinates and no page directions start in a town",
+  "ut_cottontail_tower": "aid routes mixed with free routes; Moab raptor closure text",
+  "ut_disappearing_devil": "page says its map location is a best guess; aid/trad mix and Moab raptor text",
+  "ut_ducks_in_bondage_slab": "page says private land; parent carries the Gate Buttress / LDS Church lease box",
+  "ut_cyclops_wall": "Redmond Rocks raptor box on direct parent (consistency with Garulean, Tall Tales)"
+ }
+}
