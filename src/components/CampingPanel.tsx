@@ -65,8 +65,8 @@ export default function CampingPanel({route,onEdit,calc,activity}: CampingPanelP
       const top=Math.max(0,campPrimaryIndex(sites,slept.by));
       const one=function(i: number){const b=sites[i] as CampRow;return <CampSite key={i} b={b} i={i} hideWhy={inPlan.has(b)} calc={calc} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
       const order=campsMainFirst(sites,slept.by);
-      const head=order.filter(function(i){return i<=top;}).map(one);
-      const rest=order.filter(function(i){return i>top;}).map(one);
+      const head=order.filter(function(i: number){return i<=top;}).map(one);
+      const rest=order.filter(function(i: number){return i>top;}).map(one);
       return <>{head}{rest.length?<Capped>{rest}</Capped>:null}</>;
     })()}
     {named}
