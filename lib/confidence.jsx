@@ -11,7 +11,7 @@
 //                    have an edit waiting on (ctx.waiting, from the route's own _pendingEdits). The page's
 //                    value does not change; the mark opens the edit sheet at that field, where the edit can
 //                    be taken back or replaced (0611).
-//   ConfChip       — the level, and a ⚑ Flag button. High = "locked": since 0641 the edit pencil for
+//   ConfChip       — the level (High / Med. / Low, no box) and a flag-glyph button. High = "locked": since 0641 the edit pencil for
 //                    that field opens the edit sheet at its row, which takes a correction with a reason;
 //                    only name, discipline and rock style go straight to the flag sheet (openFix).
 //
@@ -20,6 +20,7 @@
 // per-section origin pill was removed on purpose (docs/guards/route-page.md).
 import { createContext } from "react";
 import { C } from "../ClimbMatchCore.jsx";
+import ActionIcon from "../src/components/ActionIcon.tsx";
 
 /** @type {import("react").Context<{ levels?: Record<string, string>, routeId?: unknown, onFlag?: ((key: string, label: unknown) => void) | null, waiting?: Record<string, boolean> | null, onWaiting?: ((key: string) => void) | null } | null>} */
 export const ConfidenceCtx = createContext(null);
@@ -53,6 +54,7 @@ export function headKey(text) {
 // firstEditable: which field a pencil covering several fields opens at (lib/firstEditable.js).
 export { firstEditable } from "./firstEditable.js";
 export const LEVEL_LABEL = { high: "High", medium: "Medium", low: "Low" };
+const LEVEL_SHORT = { high: "High", medium: "Med.", low: "Low" };
 const LEVEL_HELP = {
   high: "High confidence — checked and locked. If it is wrong, send a correction with your reason, or flag it.",
   medium: "Medium confidence — on file, not yet checked by a climber or ClimbMatch. You can suggest an edit, or flag it if it looks wrong.",
@@ -71,11 +73,14 @@ export function WaitingMark({ label, onOpen }) {
 /** @param {{level?: string, label?: unknown, onFlag?: unknown, compact?: boolean}} props */
 export function ConfChip({ level, label, onFlag, compact }) {
   if (!level && !onFlag) return null;
-  const [col, bg, bd] = levelColors(level || "low");
+  const [col] = levelColors(level || "low");
   const name = (label || "this detail").toString().replace(/\s+/g, " ").trim();
-  return <span style={{ display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0, marginLeft: compact ? 4 : 6 }}>
-    {level ? <span title={LEVEL_HELP[level]} aria-label={name + ": " + LEVEL_LABEL[level] + " confidence" + (level === "high" ? ", locked" : "")} style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.4, textTransform: "uppercase", color: col, background: bg, border: "1px solid " + bd, borderRadius: 8, padding: "1px 8px", lineHeight: 1.6, whiteSpace: "nowrap" }}>{LEVEL_LABEL[level] + (level === "high" ? " · locked" : "")}</span> : null}
-    {onFlag ? <button onClick={function (e) { e.stopPropagation(); onFlag(); }} title={"Flag " + name + " as wrong"} aria-label={"Flag " + name + " as wrong"} style={{ background: "transparent", border: "1px solid " + C.border, color: C.textSub, borderRadius: 8, fontSize: 11, lineHeight: 1.4, padding: "1px 8px", minHeight: 24, minWidth: 24, boxSizing: "border-box", display: "inline-flex", alignItems: "center", cursor: "pointer", whiteSpace: "nowrap", pointerEvents: "auto" /* 24px: WCAG 2.5.8 target size (axe target-size) */ }}>{"Flag"}</button> : null}
+  // Quiet by design (owner, 2026-12-17): the level is a short word in the level's colour with no box
+  // ("High" / "Med." / "Low", never "locked" — the aria-label and the tooltip still say it), and Flag is
+  // just the flag glyph, a 24px target, so the pair is as small as the RACK heading beside it.
+  return <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, marginLeft: compact ? 4 : 6 }}>
+    {level ? <span title={LEVEL_HELP[level]} aria-label={name + ": " + LEVEL_LABEL[level] + " confidence" + (level === "high" ? ", locked" : "")} style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.3, textTransform: "uppercase", color: col, lineHeight: 1.6, whiteSpace: "nowrap", opacity: level === "low" ? 0.85 : 1 }}>{LEVEL_SHORT[level]}</span> : null}
+    {onFlag ? <button onClick={function (e) { e.stopPropagation(); onFlag(); }} title={"Flag " + name + " as wrong"} aria-label={"Flag " + name + " as wrong"} style={{ background: "transparent", border: "none", color: C.textMuted, padding: 0, minHeight: 24, minWidth: 24, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" /* 24px: WCAG 2.5.8 target size (axe target-size) */ }}><ActionIcon name="flag" size={12} color={C.textMuted}/></button> : null}
   </span>;
 }
 
