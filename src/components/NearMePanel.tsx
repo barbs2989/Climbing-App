@@ -2,7 +2,7 @@ import { tx } from "../../lib/tapWords.js";
 import { useRef, useState, useLayoutEffect, useEffect, useMemo, useContext, lazy, Suspense } from "react";
 import type { FormEvent } from "react";
 import { useNearbyAreas, useRoutesByIds, useAreaFootprint, useAreaNamesByIds } from "../../lib/db";
-import { layoutRings, ancestorIds, ringHtml, LOCATOR_HTML, areaOutline } from "../ringLayout.ts";
+import { layoutRings, ancestorIds, ringHtml, LOCATOR_HTML, LOCATOR_SIZE, areaOutline } from "../ringLayout.ts";
 import type { Box } from "../ringLayout.ts";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import MapAreaClimbs from "./MapAreaClimbs.tsx";
@@ -296,7 +296,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     let mk: LeafletAny = null;
     try {
       if (!map.getPane("cmLocator")) { const pane = map.createPane("cmLocator"); pane.style.zIndex = "450"; pane.style.pointerEvents = "none"; }
-      mk = L.marker([focusPt.lat, focusPt.lng], { pane: "cmLocator", interactive: false, keyboard: false, icon: L.divIcon({ html: LOCATOR_HTML, className: "", iconSize: [120, 120], iconAnchor: [60, 60] }) }).addTo(map);
+      mk = L.marker([focusPt.lat, focusPt.lng], { pane: "cmLocator", interactive: false, keyboard: false, icon: L.divIcon({ html: LOCATOR_HTML, className: "", iconSize: [LOCATOR_SIZE, LOCATOR_SIZE], iconAnchor: [LOCATOR_SIZE / 2, LOCATOR_SIZE / 2] }) }).addTo(map);
     } catch (e) { /* the map is gone or not laid out yet; nothing to update */ }
     return () => { if (mk) { try { map.removeLayer(mk); } catch (e) { /* the map is gone; nothing to remove */ } } };
   }, [ready, focusPt]);
@@ -314,7 +314,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     let pg: LeafletAny = null;
     try {
       if (!map.getPane("cmOutline")) { const pane = map.createPane("cmOutline"); pane.style.zIndex = "440"; pane.style.pointerEvents = "none"; }
-      pg = L.polygon(areaOutline(pts, Math.max(60, spanM * 0.06)), { pane: "cmOutline", interactive: false, color: "#c00", weight: 2.5, opacity: 0.9, dashArray: "7 5", fillColor: "#c00", fillOpacity: 0.07 }).addTo(map);
+      pg = L.polygon(areaOutline(pts, Math.max(60, spanM * 0.06)), { pane: "cmOutline", interactive: false, color: "#c00", weight: 2.5, opacity: 0.9, dashArray: "7 5", fillColor: "#c00", fillOpacity: 0.12 }).addTo(map);
     } catch (e) { /* the map is gone or not laid out yet; nothing to update */ }
     return () => { if (pg) { try { map.removeLayer(pg); } catch (e) { /* the map is gone; nothing to remove */ } } };
   }, [ready, focusPath, fpPts, focusPt]); // eslint-disable-line react-hooks/exhaustive-deps -- areaType is fixed for this panel's life (it is keyed on the area)
