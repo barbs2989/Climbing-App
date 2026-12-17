@@ -802,7 +802,7 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   eq("RAIN and SNOW are told apart in the table: a drop and 'rain', a snowflake and 'snow', 'precip' where a model does not split them, and the middle row says it counts both as water",
     [/line\("drop", C\.blue, uPrecip\(wetAmt\) \+ \(split \? " rain" : " precip"\)/.test(fmSrc), /line\("snowflake", C\.text, uSnowfall\(snow as number\) \+ " snow"/.test(fmSrc), /"rain \+ snow, as water"/.test(fmSrc), /liquid: s\.liquid/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastBox.tsx")))], [true, true, true, true]);
   eq("gusts in the table are coloured by the FLAGS' own limits, not new numbers", /g >= LIMITS\.gustWarn \? C\.red : g >= LIMITS\.gustCaution \? C\.amber/.test(fmSrc), true);
-  eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{sp \? modelHours\(sp, day\.date, 3\) : null\}[^\n]{0,120} split=/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\}[^\n]{0,120} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
+  eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{m \? modelHours\(m, day\.date, 3\) : null\}[^\n]{0,120} split=\{atMid \? \[\] : \(function \(\) \{ const f = day\.flags\.find\(function \(x\) \{ return x\.key === "models-disagree"; \}\)/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\}[^\n]{0,120} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
   // HOW SURE (plan PR 4, 2026-12-02): the ensembles' members, read into P10/P50/P90 and a level in words.
   {
     const ENS = (n, f) => {
@@ -824,15 +824,24 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     eq("the ensemble is read beside the six models, at the same height, and a failed read adds nothing (null), never fails the table",
       [/export function fetchAlpineSpread[\s\S]{0,900}const ens = within\(fetchEnsemble\(lat, lng, elevFt\), 10000\);[\s\S]{0,400}j\.ens = e;/.test(fcs), /export const ENSEMBLE_MODELS = \["ecmwf_ifs025", "gfs025"\]/.test(fcs)], [true, true]);
     eq("both cards hand the table the day's ensemble read, and the table SAYS the level in words",
-      [/ens=\{sp \? ensembleDay\(\(sp as \{ ens\?: unknown \}\)\.ens, day\.date\) : null\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /ens=\{sp\?ensembleDay\(\(sp as \{ens\?:unknown\}\)\.ens,day\.date\):null\}/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx"))), /"Confidence: "\}<span style=\{\{ color: tone \}\}>\{name\}<\/span>/.test(fmSrc), /\{ens \? <Confidence e=\{ens\} shown=\{shown\} split=\{split\} mSplit=\{mSplit\} \/> : null\}/.test(fmSrc)], [true, true, true, true]);
+      [/ens=\{m \? ensembleDay\(\(m as \{ ens\?: unknown \}\)\.ens, day\.date\) : null\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /ens=\{sp\?ensembleDay\(\(sp as \{ens\?:unknown\}\)\.ens,day\.date\):null\}/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx"))), /"Confidence: "\}<span style=\{\{ color: tone \}\}>\{name\}<\/span>/.test(fmSrc), /\{ens \? <Confidence e=\{ens\} shown=\{shown\} split=\{split\} mSplit=\{mSplit\} \/> : null\}/.test(fmSrc)], [true, true, true, true]);
     eq("...and each Confidence reason names WHO split: the runs, the six models among themselves, or this forecast off them; a print 3 F outside 8 runs in 10 is never High (review 2026-12-02)",
       [/const sixSplit = \["high", "gust", "rain"\]\.filter\(function \(k\) \{ return split\.indexOf\(k\) >= 0 && mSplit\.indexOf\(k\) >= 0; \}\)/.test(fmSrc), /"The six models split on "/.test(fmSrc), /"This forecast sits off the six models on "/.test(fmSrc), /const RUNS_OFF_F = 3;/.test(fmSrc), /e\.level === "high" && \(sixSplit\.length \|\| offSix\.length \|\| offRuns\) \? "medium"/.test(fmSrc)], [true, true, true, true, true]);
   }
   const fc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("the spread read asks for all six models, ECMWF at 9 km, and names each on screen", [/export const SPREAD_MODELS = \["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"\]/.test(fc), SIX.every((m) => new RegExp("\\b" + m + ": \"").test(fc))], [true, true]);
   eq("both cards draw the FORECAST MODELS table from that read",
-    [/<ForecastModels head=\{<DayHead title="FORECAST MODELS"[^\n]{0,200}rows=\{sp \? modelDays\(sp, day\.date\) : \[\]\} state=\{sp \? "ok" : spErr \? "error" : "loading"\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))),
+    [/const atMid = !!mid && mAt === "mid", m = atMid \? spMid : sp;[\s\S]{0,1500}<ForecastModels head=\{<DayHead title="FORECAST MODELS"[^\n]{0,200}rows=\{m \? modelDays\(m, day\.date\) : \[\]\} state=\{m \? "ok" : \(atMid \? spMidErr : spErr\) \? "error" : "loading"\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))),
       /sec\("Forecast models",<ForecastModels head=\{null\} rows=\{sp\?modelDays\(sp,day\.date\)/.test(fs.readFileSync(path.join(ROOT, "src", "components", "ConditionsScoreCard.tsx"), "utf8"))], [true, true]);
+  /* MID-MOUNTAIN (owner 2026-12-16): the models table can be read at the camp or mid-route waypoint the Weather panel
+     names, offered only 1,000 ft or more below the top; there the summit's printed row and its "off the models" marks
+     are left out (they are the top's), and the note says the flags above are still read at the top. */
+  {
+    const acc = readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"));
+    eq("FORECAST MODELS can be read mid-mountain: the Weather panel's own middle point, a real step down, and the top's row left out there",
+      [/forecastPointsOf\(route\.waypoints \|\| \[\], null, false\)\.find\(function \(w\) \{ return w\.role === "Camp" \|\| w\.role === "Midpoint"; \}\)/.test(acc), /export const MID_DROP_FT = 1000;/.test(acc), /\+m\.elev > pt\.elevFt - MID_DROP_FT/.test(acc),
+        /shown=\{atMid \? null : \{/.test(acc), /"Read partway up, not at the top: the flags above/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), /\{"Read at " \+ where \+ "\."\}/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx")))], [true, true, true, true, true, true]);
+  }
 }
 {
   // NO STATED HEIGHT (census 2026-10-29: 4,903 of 6,208 alpine-kind routes): the forecast's own ground height stands in, so the summit flags can fire.

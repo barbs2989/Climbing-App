@@ -34,6 +34,10 @@ export interface ForecastModelsProps {
   showFl: boolean;
   /** Where the models are read, e.g. "at 10,781 ft". */
   where: string;
+  /** The summit / mid-mountain switch (alpine card, a route with a camp or mid-route waypoint well below the top); null hides it. */
+  at?: { sel: "top" | "mid"; onPick: (k: "top" | "mid") => void; top: string; mid: string } | null;
+  /** True while the models are read at mid-mountain: the note says the flags above are still the top's. */
+  atMid?: boolean;
   /** Reads the models again after a failed read. */
   onRetry: () => void;
   /** modelHours(sp, date): the day in 3-hour steps, for "By hour". */
@@ -88,7 +92,7 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast" + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
   </div>;
 }
-export default function ForecastModels({ head, rows, shown, state, showFl, where, onRetry, hours, split, ens }: ForecastModelsProps) {
+export default function ForecastModels({ head, rows, shown, state, showFl, where, at, atMid, onRetry, hours, split, ens }: ForecastModelsProps) {
   const [byHour, setByHour] = useState(false);
   const temp = function (r: { hi: number | null; lo: number | null }) { return r.hi != null ? uTemp(r.hi) + (r.lo != null ? " / " + uTemp(r.lo) : "") : dash; };
   const fl = function (v: number) { return uElev(Math.round(v / 100) * 100); };
@@ -146,7 +150,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
     const cellTd = { fontSize: 11.5, color: C.text, padding: "5px 8px 5px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, whiteSpace: "nowrap" as const };
     return <div data-cm-scroll-x="" tabIndex={0} role="region" aria-label="Each forecast model by the hour" style={{ overflowX: "auto", overscrollBehavior: "contain", marginTop: 8, paddingBottom: 4 }}>
       <table style={{ borderCollapse: "collapse", minWidth: "100%" }}>
-        <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model in 3-hour steps, " + where}</caption>
+        <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model in 3-hour steps, read at " + where}</caption>
         <thead><tr>
           <th scope="col" style={{ ...th, position: "sticky", left: 0, background: C.card, minWidth: 92 }}>Model</th>
           {h.slots.map(function (s) { return <th key={s.at} scope="col" style={{ ...th, whiteSpace: "nowrap", paddingRight: 8 }}>{clockHr(s.hr)}</th>; })}
@@ -166,15 +170,25 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       </table>
     </div>;
   };
+  const pick = at ? <div role="group" aria-label="Where the models are read" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+    {(["top", "mid"] as const).map(function (k) {
+      const on = at.sel === k;
+      return <button key={k} onClick={function () { at.onPick(k); }} aria-pressed={on} style={{ minHeight: 44, padding: "8px 12px", borderRadius: 16, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{k === "top" ? at.top : at.mid}</button>;
+    })}
+  </div> : null;
+  // Said ABOVE the table, not only in the note under it (owner 2026-12-16): which point, and how high.
+  const whereLine = showFl ? <div style={{ fontSize: 12, color: C.textSub, marginBottom: 8 }}>{"Read at " + where + "."}</div> : null;
   return <div style={BOX}>
     {head}
+    {pick}
+    {whereLine}
     {state === "loading" ? <LoadingRows C={C} label="Loading the other forecast models…"/>
       : state === "error" ? <div><div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div><button onClick={onRetry} style={RETRY}>Try again</button></div>
       : !rows.length ? <div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>
       : <div>
         {ens ? <Confidence e={ens} shown={shown} split={split} mSplit={mSplit} /> : null}
         <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
-          <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, " + where}</caption>
+          <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, read at " + where}</caption>
           <thead><tr>
             <th scope="col" style={{ ...th, width: showFl ? "30%" : "36%" }}>Model</th>
             <th scope="col" style={th}>High / low</th>
@@ -201,7 +215,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           {byHour ? hourTable(hours) : null}
         </> : null}
         {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
-          {"Read " + where + ". Rain (the drop) is what falls as rain; snow (the snowflake) is the depth of new snow. The middle row counts both as water, snow melted down, which is what the models are compared on. When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; a model outside it is dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
+          {(atMid ? "Read partway up, not at the top: the flags above, and this card’s own forecast, are read at the top, so the “This forecast” row is left out here. " : "") + "Rain (the drop) is what falls as rain; snow (the snowflake) is the depth of new snow. The middle row counts both as water, snow melted down, which is what the models are compared on. When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; those are dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
         </div> : null}
       </div>}
   </div>;

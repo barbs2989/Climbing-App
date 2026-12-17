@@ -52,8 +52,8 @@ const ENTRY = `
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import RouteDetail, { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campNightPlan, campNightRowLabel, campStoredNights } from ${JSON.stringify(path.join(ROOT, "RouteDetail.jsx"))};
-export { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campNightPlan, campNightRowLabel, campStoredNights };
+import RouteDetail, { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campsMainFirst, campNightPlan, campNightRowLabel, campStoredNights } from ${JSON.stringify(path.join(ROOT, "RouteDetail.jsx"))};
+export { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campsMainFirst, campNightPlan, campNightRowLabel, campStoredNights };
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const noop = () => {};
 export function render(route, tab) {
@@ -75,7 +75,7 @@ await build({
   loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" },
   outfile: out, logLevel: "error",
 });
-const { render, campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campNightPlan, campNightRowLabel, campStoredNights } = require_(out);
+const { render, campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campsMainFirst, campNightPlan, campNightRowLabel, campStoredNights } = require_(out);
 
 // renderToStaticMarkup ESCAPES: "CAMPING & BIVY" is emitted as "CAMPING &amp; BIVY".
 // Un-escape before matching, or the heading reads as absent and a false NO looks like a
@@ -616,6 +616,9 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   const pi = campPrimaryIndex(sites, new Map());
   if (sites[pi] && sites[pi].name === "High Basin") ok("the main camp is the one most parties sleep at, not the first in walking order");
   else fail(`campPrimaryIndex chose ${sites[pi] && sites[pi].name} (want High Basin)`);
+  const ord = campsMainFirst(sites, new Map()).map(i => sites[i].name).join(",");
+  if (ord === "High Basin,Valley Campground,Mid Lake") ok("the camp most parties sleep at is listed FIRST, the rest in walking order (owner 2026-12-16)");
+  else fail("camps listed as " + ord + " (want High Basin first, then walking order)");
   const many = campPrimaryIndex([{ name: "A", role: "main" }, { name: "B", role: "main" }], new Map([[1, { n: 3 }]]));
   if (many === 1) ok("between two main camps, the one trip reports name most is the main one");
   else fail(`two main camps: chose ${many} (want 1, the reported one)`);

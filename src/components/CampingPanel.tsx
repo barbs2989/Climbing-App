@@ -1,4 +1,4 @@
-import { campSites, campReportsOf, campNightPlan, campPrimaryIndex } from "../../lib/camps.js";
+import { campSites, campReportsOf, campNightPlan, campPrimaryIndex, campsMainFirst } from "../../lib/camps.js";
 import { C, ROUTE_GAP, shortDate, RSL as SL } from "../../ClimbMatchCore.jsx";
 import EditIconButton from "./EditIconButton.tsx";
 import GapNote from "./GapNote.tsx";
@@ -57,14 +57,16 @@ export default function CampingPanel({route,onEdit,calc,activity}: CampingPanelP
         removed) plus the permit panel filled the 400px a capped block shows — so the first thing under "Show more"
         was every actual camp, and the section read as a permit and nothing else. */}
     {(function(){
-      /* ONE list, in the order the walk in reaches the sites (campRouteOrder, applied by campSites);
-         each says what parties use it for. Every card starts collapsed (CampSite). The camp most
-         parties sleep at (campPrimaryIndex, owner note 2026-11-26) and every site down to it sit
-         outside the cap, so the main camp is never behind Show more. */
+      /* ONE list: the camp most parties sleep at FIRST (campsMainFirst; owner 2026-12-16), then the
+         rest in the order the walk in reaches them (campRouteOrder, applied by campSites). Each card
+         keeps its walk-order index, so "on from" still names the site before it on the trail. Every
+         card starts collapsed (CampSite). The main camp and every site down to it in walking order
+         sit outside the cap (owner note 2026-11-26), as before; only the order changed. */
       const top=Math.max(0,campPrimaryIndex(sites,slept.by));
-      const one=function(b: CampRow,i: number){return <CampSite key={i} b={b} i={i} hideWhy={inPlan.has(b)} calc={calc} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
-      const head=sites.slice(0,top+1).map(function(b: CampRow,k: number){return one(b,k);});
-      const rest=sites.slice(top+1).map(function(b: CampRow,k: number){return one(b,k+top+1);});
+      const one=function(i: number){const b=sites[i] as CampRow;return <CampSite key={i} b={b} i={i} hideWhy={inPlan.has(b)} calc={calc} dayCount={_days} slept={slept.by.get(i)} prev={i?sites[i-1]:null}/>;};
+      const order=campsMainFirst(sites,slept.by);
+      const head=order.filter(function(i: number){return i<=top;}).map(one);
+      const rest=order.filter(function(i: number){return i>top;}).map(one);
       return <>{head}{rest.length?<Capped>{rest}</Capped>:null}</>;
     })()}
     {named}
