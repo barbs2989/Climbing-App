@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Route finder list: hairline rows, no star box, Filters beside the search, Sort on the count line, peak elevation range** (owner note, 2026-12-17): see `docs/features/maps-and-area-browser.md` (0670 adds `max_elev_ft`).
 - **Routes added to thin famous peaks** (owner note 2026-12-17: "thin on routes on peaks in Canada ... other states ... most popular first"): 28 researched routes written to the live catalog and 9 Canadian peaks added (Snow Dome, Kitchener, Hungabee, Forbes, Fryatt, Sir Sandford, Willingdon, Balfour, Huber) plus routes on Victoria, Andromeda, Columbia, Alberta, Fay, Stephen, Rundle, Whyte, Cascade, Joffre, Robson, Maroon Bells, Crestone Needle, Marcy. Tooling: `scripts/oneoff/add-peak-routes.mjs` (dedupe by name and trigger 0216, paced, rollback file) and `census-peak-routes.mjs`. Data only; no screen changed.
 
 - **Route finder / Map / Objectives header matches the area page** (owner 2026-12-17): the area path now wraps across the TOP of a hero-styled header box (same links and size as the area page's card), with Back and Area tree in a foot row under it, instead of the path squeezing down the left beside the Area tree button. `lib/DbAreaBrowser.jsx`; see `docs/features/maps-and-area-browser.md`.
