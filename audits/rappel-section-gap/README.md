@@ -53,12 +53,13 @@ paced at 1 s each, and each batch was confirmed by reading it back.
 
 ## Where it stands (2026-12-16)
 
-- Written and verified on re-read: batches 001-013, **1,091 routes** (89 + 86 + 87 + 93 + 86 + 85 + 76 +
-  83 + 88 + 84 + 82, then 66 + 86 on 2026-12-16 evening), plus the Resignation Arete correction. The `rappels: null` state of every row
+- Written and verified on re-read: batches 001-017, **1,430 routes** (89 + 86 + 87 + 93 + 86 + 85 + 76 +
+  83 + 88 + 84 + 82, then 66 + 86 on 2026-12-16 evening, then 87 + 93 + 83 + 76 late on 2026-12-16), plus the Resignation Arete correction. The `rappels: null` state of every row
   before its write is in `rollback/rollback-<ms>.json`.
-- Written lines prepared, checked and reviewed but **not yet written**: batches 014-024, about 897
-  routes. The database went slow (gate probes of 1.6 s, 11.7 s, 7.9 s) after batch 013, so the run stopped again.
-- To resume, for each batch from 014 to 024: acquire the DB slot, run
+- Written lines prepared, checked and reviewed but **not yet written**: batches 018-024, 558
+  routes (86 + 88 + 86 + 69 + 92 + 82 + 55). The database went slow again after batch 017 (gate probes of 1.6-2.3 s across
+  three ten-minute back-offs), so the run stopped there.
+- To resume, for each batch from 018 to 024: acquire the DB slot, run
   `node scripts/oneoff/rappel-gap-live-filter.mjs audits/rappel-section-gap/batch-NNN.json`, then
   `npm run enrich:apply -- --from audits/rappel-section-gap/batch-NNN.live.json --pace 1000`, and
   confirm the "verified on re-read" count matches the live count.

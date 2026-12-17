@@ -1,0 +1,34 @@
+{
+ "ct_cathole_mountain": {
+  "_expect": {
+   "name": "Cathole Mountain",
+   "region": "Connecticut"
+  },
+  "blurb": "Cathole Mountain is the lowest summit of the Hanging Hills, a traprock ridge above the city of Meriden, Connecticut. Its southern ledges rise about 150 feet over town. The rock is traprock, a type of basalt, and climbers either lead on natural gear or set up top-ropes, since there is no fixed hardware. Nearly all of the routes are on the Main Walls, with just a handful on the Southern Wall. Grades start at easy fifth class and reach 5.11. The walk in is very short, though the rock is loose in places.",
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cathole_Mountain",
+    "https://mountainproject.com/area/109407542/cathole-mountain?print=1"
+   ]
+  }
+ },
+ "fl_citrus_wildlife_management_area": {
+  "_expect": {
+   "name": "Citrus Wildlife Management Area",
+   "region": "Florida"
+  },
+  "blurb": "The Citrus Wildlife Management Area in Florida has bouldering in limestone caves. Everything here is a boulder problem, and most sit around V3 and V4. Dames Cave holds the bulk of them, in a sinkhole where the air stays near 65 degrees and the walls stand roughly 20 feet tall. Jeep Cave has a smaller set of problems beside it. The limestone breaks easily when it is wet.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/126172241/citrus-wildlife-management-area",
+    "https://www.mountainproject.com/area/125686412/dames-cave"
+   ]
+  }
+ },
+ "_skipped": {
+  "ct_bald_rock_backside": "Only the Backside page itself is about the region and it is thin (no rock, grades or seasons); the other fetched pages (Bald Rock Basin, Bald Rock) are about its parents.",
+  "ky_the_oasis": "Only a Western Kentucky parent page was fetched; the other Oasis page that loaded turned out to be the Red Rocks, Nevada area of the same name, which is a different place.",
+  "md_thurmont_vista_boulders_static_boulders": "Search results say the park asked that the Thurmont Vista boulders not be climbed (closed to climbing); skipped.",
+  "ma_backshore_boulders": "Only the Backshore page is about the region; the Cape Ann page is the parent and the Atlantis Boulder page describes a different boulder at a pond, so no second matching page."
+ }
+}

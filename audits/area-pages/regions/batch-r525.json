@@ -1,0 +1,60 @@
+{
+ "sd_monster_north": {
+  "_expect": {
+   "name": "Monster North",
+   "region": "South Dakota"
+  },
+  "blurb": "Monster North is a cluster of ten small crags in the Needles of Rushmore, South Dakota. It has more sport routes than trad lines, with grades from 5.6 to 5.12 and about half of the climbs falling between 5.9 and 5.11. Abominable Snowman, a rock blade at the northern end, holds the most climbs, mostly bolted lines with a few older trad routes. Monster Gully, Kindergarten Rock and Little Gremlins add more sport climbing, while Picture Window and Axe Edge lean trad. Climbing around Rushmore is on pegmatite granite, and the season there stretches from spring through fall, with an occasional winter day when the weather cooperates.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105714270/monster-north",
+    "https://mountainproject.com/area/106949112/abominable-snowman",
+    "https://www.mountainproject.com/area/106062228/mount-rushmore-national-memorial"
+   ]
+  }
+ },
+ "ut_a_1st_roadside_pullout": {
+  "_expect": {
+   "name": "1st Roadside Pullout",
+   "region": "Utah"
+  },
+  "blurb": "The 1st Roadside Pullout is a bouldering area at Big Water in the Glen Canyon country of south-central Utah. Nearly everything here is a boulder problem, from the easiest grades up to V5, with a couple of top-rope lines mixed in. The bulk of the problems fall between V1 and V3. The main sub-areas are The Cukoo's Nest, Begay Boulder, Little Brother Boulder, Monte Python Boulder and Blazing Saddles Boulder. Across Big Water, the boulders are sandstone blocks that came down off the Straight Cliff Formation and carry dark varnish. Crimpy faces, compression and pockets are the norm, overhangs are rare, and many problems are low-grade with soft landings. Early spring, late fall and winter are the good seasons there, and summer is very hot.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112209394/1st-roadside-pullout",
+    "https://www.mountainproject.com/area/112172291/big-water-boulders",
+    "https://www.mountainproject.com/area/112189689/roadside-boulders"
+   ]
+  }
+ },
+ "ut_tee_pee_area": {
+  "_expect": {
+   "name": "Tee Pee Area",
+   "region": "Utah"
+  },
+  "blurb": "Tee Pee Area is a bouldering area in Moe's Valley, near Saint George in southwest Utah. The boulders stand on a plateau, with Tee Pee and the neighbouring Sentinal among the prominent blocks. It has two sub-areas: Tee Pee Boulder, which holds the most climbs, and Ripple. Every climb is a boulder problem, spread fairly evenly from V1 to V10, with V9 the most common single grade. Moe's Valley as a whole is sandstone and is climbed mostly in winter.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/106322186",
+    "https://www.mountainproject.com/area/106028834/moes-valley"
+   ]
+  }
+ },
+ "ut_wash_boulders_the": {
+  "_expect": {
+   "name": "Wash Boulders, The",
+   "region": "Utah"
+  },
+  "blurb": "The Wash Boulders are a bouldering area in Joe's Valley, central Utah, close to New Joe's. The rock is sandstone, and the blocks mostly face northeast and get afternoon shade, a change from the sun at New Joe's. The area keeps moisture for a while after rain. Climbing runs from easy V0 slabs through the middle grades to highballs and problems up to V10, with V4 the most common grade. Many problems have seen few ascents, so grades may still shift. Rick and Morty Boulder holds the most climbs, followed by Bypass Boulder, Western Washing Machine Boulder, Clean Break Boulder and So Fresh So Clean Boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114348055/the-wash-boulders",
+    "https://mountainproject.com/area/105880388/new-joes"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_lac_boisseau": "only one usable fetched page (Mountain Project crag page); theCrag returned 403 and the only other page is the broad Laurentides area",
+  "ut_hill_the": "no fetched page describes The Hill itself in usable depth; the one topo page conflicts with our counts and grade range and the others are canyon-wide"
+ }
+}

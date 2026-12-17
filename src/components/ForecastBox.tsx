@@ -20,6 +20,7 @@ import SnowfallSection from "./SnowfallSection.tsx";
 import AirSection from "./AirSection.tsx";
 import SunShadeSection from "./SunShadeSection.tsx";
 import ForecastModels from "./ForecastModels.tsx";
+import ReadAtSwitch from "./ReadAtSwitch.tsx";
 
 /** One flag on a day: `level` is "warn" or "caution"; `v` carries the figures flagText prints. */
 export interface ForecastBoxFlag { key: string; level: string; v?: object }
@@ -118,6 +119,18 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
     fetchAlpineSpread(mid.lat, mid.lng, mid.elevFt).then(function (j) { if ((j as { ens?: unknown }).ens) _alpSp[mk] = j; if (live) setSpMid(j); }, function () { if (live) { setSpMid(null); setSpMidErr(true); } });
     return function () { live = false; };
   }, [mk, kind, mAt, spMidTries]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the mid point key (mk) changes; mid is a fresh object each render and mk already encodes it
+  /* ...and the DAY'S READOUT at mid-mountain too (owner 2026-12-16: "do mid mountain too"): the card's own forecast
+     read at that waypoint, so High / low, freezing level, gusts and new snow can be read there. The flags, the start
+     and the hour by hour stay at the top: they judge the summit day. */
+  const [wxMid, setWxMid] = useState<ForecastBoxRead<HourByHourFc> | null>(null);
+  const [wxMidTries, setWxMidTries] = useState(0);
+  useEffect(function () {
+    if (!mid || !kind || mAt !== "mid") return;
+    if (_alpWx[mk]) { setWxMid({ data: _alpWx[mk] }); return; }
+    let live = true; setWxMid(null);
+    fetchAlpineForecast(mid.lat, mid.lng, mid.elevFt).then(function (j) { if (!(j as { partial?: boolean }).partial) _alpWx[mk] = j; if (live) setWxMid({ data: j }); }, function () { if (live) setWxMid({ error: true }); });
+    return function () { live = false; };
+  }, [mk, kind, mAt, wxMidTries]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch only when the mid point key (mk) changes; mid is a fresh object each render and mk already encodes it
   // Air quality: a third, optional read. A failed one is "not measured" -- never "clean air".
   const [air, setAir] = useState<ForecastBoxRead<object> | null>(function () { return ck && _alpAir[ck] ? { data: _alpAir[ck] } : null; });
   const [airTries, setAirTries] = useState(0);
@@ -281,7 +294,19 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   }
 
   const s = day.sum;
-  const readout = [["High / low", s.hi != null ? uTemp(s.hi) + " / " + uTemp(s.lo) : "—"], ["Freezing level", s.flLo != null ? uElev(Math.round(s.flLo / 100) * 100) + "–" + uElev(Math.round(s.flHi / 100) * 100) : "—"], ["Gusts, any hour", s.gust != null ? uWind(s.gust) : "—", s.gust != null && s.gustDay != null ? "daylight hours: " + uWind(s.gustDay) : null]].concat(s.free != null && kind !== "waterfall" && kind !== "cragmixed" ? [[pt.elevFt != null ? "Wind at the summit's height, any hour" : "Wind at the map point's height, any hour", uWind(s.free), "in the free air, not over the model's ground"]] : []).concat([["New snow", uSnowfall(s.snow)]]);
+  /* WHERE THIS CARD READS, in one place (owner 2026-12-16): the summit and its height first, or the mid-mountain waypoint the climber picked. */
+  const atMid = !!mid && mAt === "mid";
+  const topWhat = pt.elevFt != null ? uElev(pt.elevFt) : groundFt(fc) != null ? uElev(Math.round(groundFt(fc) / 10) * 10) + ", the ground height at the map point" : "the area’s height";
+  const topWhere = pt.pinned ? (pt.role === "Summit" ? "the summit, " : "the top of the climb, ") + topWhat + " (" + pt.name + ")" : topWhat + ", the climb’s high point, over " + pt.name;
+  const midWhere = mid ? (mid.role === "Camp" ? "a camp partway up, " : "a point partway up, ") + uElev(mid.elevFt) + " (" + mid.name + ")" + (pt.elevFt != null ? ", " + uElev(pt.elevFt - mid.elevFt) + " below the top" : "") : "";
+  const atSw = mid ? { sel: mAt, onPick: function (k: "top" | "mid") { setMAt(k); }, top: (pt.role || "Summit") + (pt.elevFt != null ? " · " + uElev(pt.elevFt) : ""), mid: "Mid-mountain · " + uElev(mid.elevFt) } : null;
+  const midSum = (function () {
+    if (!atMid || !wxMid || !wxMid.data) return null;
+    const mf = wxMid.data, md = localDays(mf).find(function (d: { date: string }) { return d.date === day.date; });
+    return md ? daySummary(mf, md) : null;
+  })();
+  const rs = atMid ? midSum : s;
+  const readout = !rs ? [] : [["High / low", rs.hi != null ? uTemp(rs.hi) + " / " + uTemp(rs.lo) : "—"], ["Freezing level", rs.flLo != null ? uElev(Math.round(rs.flLo / 100) * 100) + "–" + uElev(Math.round(rs.flHi / 100) * 100) : "—"], ["Gusts, any hour", rs.gust != null ? uWind(rs.gust) : "—", rs.gust != null && rs.gustDay != null ? "daylight hours: " + uWind(rs.gustDay) : null]].concat(rs.free != null && kind !== "waterfall" && kind !== "cragmixed" ? [[atMid ? "Wind at this height, any hour" : pt.elevFt != null ? "Wind at the summit's height, any hour" : "Wind at the map point's height, any hour", uWind(rs.free), "in the free air, not over the model's ground"]] : []).concat([["New snow", uSnowfall(rs.snow)]]);
   /* SWITCHING DAY WITHOUT SCROLLING BACK UP (owner, 2026-10-16: "you have to scroll up every time to switch the
      day ... make it easier to switch the day on each section"). The strip says in words which day every section
      below shows, and each day section's heading (alerts, hour by hour, snowfall, air) carries its own ‹ › to step
@@ -313,9 +338,13 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
         : <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>Nothing in the forecast flags this day.</div>}
     </div>
     <RangeLine route={route} sum={day.sum} />
+    {atSw ? <ReadAtSwitch label="Where this day is read" {...atSw} /> : null}
+    {atMid && !midSum ? (wxMid && wxMid.error ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t load the forecast at mid-mountain. "}<button onClick={function () { setWxMidTries(wxMidTries + 1); }} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, padding: 0, cursor: "pointer" }}>Try again</button></div>
+      : wxMid && wxMid.data ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>The forecast at mid-mountain doesn’t reach this day.</div>
+      : <LoadingRows C={C} label="Loading the forecast at mid-mountain…" />) : null}
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>{readout.map(function (r) { return <div key={r[0]} style={{ borderLeft: "1px solid " + C.border, padding: "1px 0 1px 8px", minWidth: 0 }}><div style={{ fontSize: 10.5, color: C.textMuted, fontWeight: 700 }}>{r[0]}</div><div style={{ fontSize: 12.5, color: C.text, fontWeight: 700 }}>{r[1]}</div>{r[2] ? <div style={{ fontSize: 11, color: C.textMuted, marginTop: 1 }}>{r[2]}</div> : null}</div>; })}</div>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5 }}>
-      {"Read at " + (pt.elevFt != null ? uElev(pt.elevFt) : groundFt(fc) != null ? uElev(Math.round(groundFt(fc) / 10) * 10) + ", the ground height at the map point" : "the area’s height") + (pt.pinned ? " at " + pt.name : " over " + pt.name) + "." + (floor && floor.basis === "trailhead" ? " Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway between the trailhead and the top." : floor && floor.basis === "halfway" ?" Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway up the climb." : floor && floor.basis === "camp" ? " Snow is read down to high camp, " + uElev(floor.ft) + "." : "") + " Flags are rules of thumb, not a go/no-go. " + (kind === "glacier" && bridges !== "yes" ? BLIND_GLACIER_OPEN : BLIND[kind]) + snowFreeNote(terrain) + ((fc as { partial?: boolean }).partial ? " Part of this forecast did not load (the read at the summit's own height, or the wind in the free air there), so its wind, rain and snow may be read lower down; open the tab again to retry." : "")}
+      {"Read at " + (atMid ? midWhere + ". The flags, the start and the hour by hour are still read at " + topWhere : topWhere) + "." + (floor && floor.basis === "trailhead" ? " Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway between the trailhead and the top." : floor && floor.basis === "halfway" ?" Snow is assumed to reach down to " + uElev(floor.ft) + ", halfway up the climb." : floor && floor.basis === "camp" ? " Snow is read down to high camp, " + uElev(floor.ft) + "." : "") + " Flags are rules of thumb, not a go/no-go. " + (kind === "glacier" && bridges !== "yes" ? BLIND_GLACIER_OPEN : BLIND[kind]) + snowFreeNote(terrain) + ((fc as { partial?: boolean }).partial ? " Part of this forecast did not load (the read at the summit's own height, or the wind in the free air there), so its wind, rain and snow may be read lower down; open the tab again to retry." : "")}
     </div>
   </div>
   <DayByDay days={days} di={di} pick={setDayI} dayName={dayName} nWarn={nWarn} nCaution={nCaution} fc={fc} legs={legs} startOn={kind !== "waterfall" && kind !== "cragmixed"} />
@@ -324,14 +353,10 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
     /* WHERE THE MODELS ARE READ, said first (owner 2026-12-16: "be more clear that this is the reading at the summit"):
        the switch names the point and its height, and the line over the table says it. At mid-mountain the
        "This forecast" row (the summit's printed day) and the off-the-models marks are left out: they are the top's. */
-    const atMid = !!mid && mAt === "mid", m = atMid ? spMid : sp;
-    const topWhat = pt.elevFt != null ? uElev(pt.elevFt) : "the ground height at the map point";
-    const topWhere = pt.pinned ? (pt.role === "Summit" ? "the summit, " : "the top of the climb, ") + topWhat + " (" + pt.name + ")" : topWhat + ", the climb’s high point, over " + pt.name;
-    const where = atMid && mid ? (mid.role === "Camp" ? "a camp partway up, " : "partway up, ") + uElev(mid.elevFt) + " (" + mid.name + ")" + (pt.elevFt != null ? ", " + uElev(pt.elevFt - mid.elevFt) + " below the top" : "") : topWhere;
-    const at = mid ? { sel: mAt, onPick: function (k: "top" | "mid") { setMAt(k); }, top: (pt.role || "Summit") + (pt.elevFt != null ? " · " + uElev(pt.elevFt) : ""), mid: "Mid-mountain · " + uElev(mid.elevFt) } : null;
+    const m = atMid ? spMid : sp, where = atMid ? midWhere : topWhere;
     return <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={m ? modelDays(m, day.date) : []} state={m ? "ok" : (atMid ? spMidErr : spErr) ? "error" : "loading"} showFl={true}
       hours={m ? modelHours(m, day.date, 3) : null} ens={m ? ensembleDay((m as { ens?: unknown }).ens, day.date) : null} split={atMid ? [] : (function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
-      shown={atMid ? null : { hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow, liquid: s.liquid }} where={where} at={at} atMid={atMid} onRetry={function () { if (atMid) setSpMidTries(spMidTries + 1); else setSpTries(spTries + 1); }} />;
+      shown={atMid ? null : { hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow, liquid: s.liquid }} where={where} at={atSw} atMid={atMid} onRetry={function () { if (atMid) setSpMidTries(spMidTries + 1); else setSpTries(spTries + 1); }} />;
   })()}
   <HourByHour key={day.date} fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} pt={pt} floor={floor} legs={legs} snowLegs={snowLegs} aloft={kind !== "waterfall" && kind !== "cragmixed"} />
   <SnowfallSection fc={fc} day={day} dayLabel={dayName(day, Math.min(dayI, days.length - 1))} nav={nav} />

@@ -1,0 +1,35 @@
+{
+ "sd_old_hill_city_road": {
+  "_expect": {
+   "name": "Old Hill City Road",
+   "region": "South Dakota"
+  },
+  "blurb": "Old Hill City Road is a set of small granite walls in the Needles of Rushmore area of South Dakota. The climbing is mainly sport, with some trad and top-rope routes, graded from 5.7 to 5.10. The walls face south. 1880 Wall East holds the most climbs and is mostly sport. 1880 Wall West is more trad-oriented, and every route on it can be top-roped. Western Chief, The Big Chief and Tipi Tower are smaller sub-areas with only a few routes between them.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108368646/old-hill-city-road",
+    "https://www.mountainproject.com/area/108368668/1880-wall-west"
+   ]
+  }
+ },
+ "tn_hemlock_block": {
+  "_expect": {
+   "name": "Hemlock Block",
+   "region": "Tennessee"
+  },
+  "blurb": "Hemlock Block is a sport climbing area at Deep Creek, near Chattanooga, Tennessee. Deep Creek is set among old-growth hemlocks, with boulders strewn through the creek. Every route here is sport, graded from 5.9 to 5.12, with most at 5.10 and 5.11. Hemlock Block Proper and Little Hemlock hold the most climbs, and Shadow Wall is the smaller third sub-area. Hemlock Block Proper is a buttress with one face looking north-northwest and another west-southwest, and its shade lasts from morning to all day depending on the route and the time of year.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115363907/hemlock-block",
+    "https://www.mountainproject.com/area/118159566/hemlock-block-proper",
+    "https://thetopo.com/crags/deep-creek-6584"
+   ]
+  }
+ },
+ "_skipped": {
+  "ri_peace_dove_area": "Only pages about the parent (Lincoln Woods) were fetched; none about Peace Dove Area itself.",
+  "sd_wild_west": "Only one fetched page (its Mountain Project area page); no second page found.",
+  "sd_delicacy_wall_bouldering": "Second source is the parent Delicacy Wall page only.",
+  "tn_east_parking_bouldering": "Second source is about the parent Dogwood area only."
+ }
+}

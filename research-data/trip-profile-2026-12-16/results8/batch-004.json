@@ -1,0 +1,453 @@
+[
+ {
+  "id": "ca_long_ridge_3",
+  "from": "ca_west_ridge_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "elev": 10300,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891",
+     "https://www.americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"
+    ]
+   }
+  ],
+  "why": "MP walks up North Fork Lone Pine Creek trail from Whitney Portal toward Upper Boy Scout Lake, passing Lower Boy Scout",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_southeast_ridge_direct",
+  "from": "ca_west_ridge_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "elev": 10300,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891",
+     "https://www.americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"
+    ]
+   }
+  ],
+  "why": "Whitney Portal, North Fork trail up to Lower Boy Scout Lake, then leaves toward the ridge",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_southeast_ridge_indirect",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_sweet_carillon",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_goode_adventure",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_mt_goode_the_goode_life",
+  "from": "ca_north_buttress_2",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Long Lake (inlet)",
+    "distMi": 2.5,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105805911"
+    ]
+   }
+  ],
+  "why": "Own text: South Lake, Bishop Pass trail past Long Lake, then off to the buttress",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mt_goode_west_ridge",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_south_east_slope",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_left_wing_extremist",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mount_whitney_direct_east_face",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mount_whitney_if_at_first",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mount_whitney_inyo_face",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mount_whitney_our_own_devices",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mount_whitney_the_great_book",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mt_whitney_hairline_free",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mt_whitney_peewee_s_big_adventure",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_north_face_14",
+  "from": "ca_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Iceberg Lake",
+    "distMi": 3.2,
+    "elev": 12600,
+    "sources": [
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/",
+     "https://www.mountainproject.com/area/105789681"
+    ]
+   }
+  ],
+  "why": "Own approach text runs Whitney Portal, North Fork Lone Pine Creek, Boy Scout lakes to Iceberg Lake, then to the east face/towers",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_southwest_edge",
+  "from": "ca_mt_whitney_mount_whitney_trail_the",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Outpost Camp",
+    "distMi": 3.8,
+    "elev": 10365,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Trail Camp",
+    "distMi": 6.3,
+    "elev": 12000,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ]
+   }
+  ],
+  "why": "Approach text follows the Whitney Trail past Trail Crest to the saddle; copied only to Trail Camp, before the summit point",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_southwest_ridge",
+  "from": "ca_mt_whitney_mount_whitney_trail_the",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Outpost Camp",
+    "distMi": 3.8,
+    "elev": 10365,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Trail Camp",
+    "distMi": 6.3,
+    "elev": 12000,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mount_Whitney_Trail"
+    ]
+   }
+  ],
+  "why": "Approach text follows the Whitney Trail past Trail Crest to the saddle; copied only to Trail Camp, before the summit point",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mckenzie_s_arete",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_mt_winchell_silver_linings_arete",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "Bishop Pass approach from South Lake; the only sibling (East Arete) uses Big Pine Creek from the other side"
+ },
+ {
+  "id": "ca_mt_winchell_training_day",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "Bishop Pass approach from South Lake; the only sibling (East Arete) uses Big Pine Creek from the other side"
+ },
+ {
+  "id": "ca_southwest_chute_3",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ },
+ {
+  "id": "ca_west_arete_4",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No approach text of its own that names a trailhead or a shared point, or no sibling on a matching approach"
+ }
+]

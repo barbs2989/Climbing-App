@@ -1,0 +1,18 @@
+{
+ "co_central_city_area": {
+  "_expect": { "name": "Central City area", "region": "Colorado" },
+  "blurb": "Central City area is a forested stretch of bouldering in Castlewood Canyon State Park, south of Denver, with some enormous blocks. Of the park's bouldering areas it spans the most ground and holds the most separate boulders. All 22 climbs here are boulder problems, graded from about V3 to V8. Scary Monsters holds the most climbs, followed by Nine Lives Boulder, with many smaller boulders making up the rest. Fall and winter are the easiest times to find the boulders, since scrub oak hides many of them from late spring into early summer.",
+  "review": { "sources": ["https://mountainproject.com/area/108511370/central-city-area", "https://rakkup.com/guidebook/castlewood-canyon-state-park-rock-climbing/central-city/s24027"] }
+ },
+ "co_swissco_bouldering": {
+  "_expect": { "name": "Swissco (bouldering)", "region": "Colorado" },
+  "blurb": "Swissco is a bouldering area in the Indian Peaks of Colorado, in a valley near Fall River Reservoir. The boulders are granite, ranging from low problems to tall highballs, and reaching them takes a hike in. All 22 climbs are boulder problems, graded from about V4 to V10, with more than half at V6 or harder. Main Area holds the most climbs, with Chinns Valley and The Terrace as the other two sections. The season runs from roughly early June through September.",
+  "review": { "sources": ["https://www.mountainproject.com/area/119382326/swissco-bouldering", "https://www.mountainproject.com/area/119382368/main-area"] }
+ },
+ "_skipped": {
+  "co_button_rock_aka_pinewood_rock": "Only one fetched page about the place; the other page is the parent reservoir area and does not mention it.",
+  "co_east_creek_day_use_area": "Wrapper region that holds only one other input region (East Creek Day Use Climbing).",
+  "co_east_creek_day_use_bouldering": "The fetched pages disagree on what is there (a roped cliff page versus a canyon-wide bouldering page) and the sandstone page covers the wider canyon, so no two matching pages.",
+  "co_second_tier_boulders": "No fetched page about this place; only pages about the parent Wolf Creek Pass boulders turned up."
+}
+}

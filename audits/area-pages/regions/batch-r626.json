@@ -1,0 +1,46 @@
+{
+ "wy_death_canyon": {
+  "_expect": {
+   "name": "Death Canyon",
+   "region": "Wyoming"
+  },
+  "blurb": "Death Canyon is a canyon in Grand Teton National Park, Wyoming, with large rock walls on both sides of a creek that runs down its middle. Most routes call for an approach of roughly an hour to an hour and a half on foot. The climbing is mostly multi-pitch trad and alpine rock, with a few ice routes and one boulder problem. Grades run from 5.6 to 5.12, and most fall between 5.9 and 5.11. Cathedral Buttress holds the most climbs, followed by Omega Buttress and the south side of Death Canyon. At Cathedral Buttress the lower elevation and south-facing aspect mean many routes are dry early in the season.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105833814/death-canyon",
+    "https://www.mountainproject.com/area/105802920/cathedral-buttress"
+   ]
+  }
+ },
+ "az_grand_canyon_bouldering": {
+  "_expect": {
+   "name": "Grand Canyon Bouldering",
+   "region": "Arizona"
+  },
+  "blurb": "Grand Canyon Bouldering is made up of many small clusters of boulder problems in Northern Arizona, found along the rim and down in the canyon. The rock varies from place to place, and its quality is typically good, with some loose pieces. Grades run from V0 to V6, and most problems are V0 to V3. Rowe Well Road and Bright Angel Wash holds the most climbs; its boulders are limestone with pockets and finger and hand cracks, with a handful of moderates and a few harder projects. Moran Point and South Rim Trail Boulder come next, followed by Ribbon Falls. Approaches to many of the areas are involved.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108927431/grand-canyon-bouldering",
+    "https://www.mountainproject.com/area/111720020/rowe-well-road-and-bright-angel-wash"
+   ]
+  }
+ },
+ "az_grasshopper_point_boulders": {
+  "_expect": {
+   "name": "Grasshopper Point Boulders",
+   "region": "Arizona"
+  },
+  "blurb": "Grasshopper Point Boulders are creekside sandstone blocks north of Sedona, Arizona, in black and tan sandstone. Everything here is bouldering, and the boulders are scattered over several spots along the trail beside the creek. Most problems fall between V0 and V5, with a handful of much harder lines. First Area and Second Area hold the most climbs, and Across the Creek has a smaller group of problems. Fall and winter are the main seasons. Summer is hot, and spring runoff can cut off some of the problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106550089/grasshopper-point-boulders",
+    "https://sendage.com/area/grasshopper-point"
+   ]
+  }
+ },
+ "_skipped": {
+  "wi_west_bluff_fire_road": "Only its own Mountain Project page was fetched (no rock, season or character stated); the other pages describe Devil's Lake bouldering as a whole.",
+  "wy_miner_s_delight": "Only one fetched page covers it; the second candidate (8a.nu) refused the fetch and the others were about Lander or Sinks Canyon.",
+  "al_boulder_area_a": "Fetched pages cover only the parent Noccalula Falls; none describes this boulder area."
+ }
+}

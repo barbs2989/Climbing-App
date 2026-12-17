@@ -1,0 +1,321 @@
+[
+ {
+  "id": "ca_east_ridge_3",
+  "waypoints": [],
+  "unresolved": "No text; only sibling starts from South Lake but nothing says this route shares it."
+ },
+ {
+  "id": "ca_north_slope_2",
+  "waypoints": [],
+  "unresolved": "No text; shared approach not stated."
+ },
+ {
+  "id": "ca_clyde_minaret_central_chute",
+  "waypoints": [],
+  "unresolved": "Own text only describes the chute; no trailhead or approach stated."
+ },
+ {
+  "id": "ca_clyde_minaret_east_ridge",
+  "waypoints": [],
+  "unresolved": "No approach text; which side it is reached from is not stated."
+ },
+ {
+  "id": "ca_clyde_minaret_southeast_edge",
+  "waypoints": [],
+  "unresolved": "No approach text."
+ },
+ {
+  "id": "ca_clyde_minaret_southeast_ridge",
+  "waypoints": [],
+  "unresolved": "No approach text."
+ },
+ {
+  "id": "ca_wnw_edge_2",
+  "from": "ca_beckey_reese_east_face_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "elev": 10300,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891",
+     "https://americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"
+    ]
+   }
+  ],
+  "why": "No own text; the peak sits above the Whitney Portal drainage where both siblings on this and the neighbouring Needle start.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_a_line",
+  "from": "ca_orange_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ]
+   },
+   {
+    "type": "Base",
+    "name": "Base of Eagle Lake Buttress",
+    "distMi": 2,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   }
+  ],
+  "why": "Starts left of Wind Tree on the same buttress, directly under the summit.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_crowd_control",
+  "from": "ca_orange_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ]
+   }
+  ],
+  "why": "Up on the buttress ridge; walk to Eagle Lake is shared, base not clearly the same.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_monkey_business_3",
+  "from": "ca_orange_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ]
+   },
+   {
+    "type": "Base",
+    "name": "Base of Eagle Lake Buttress",
+    "distMi": 2,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   }
+  ],
+  "why": "Climbs the buttress just left of Orange Book, same base area.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_needle_crack",
+  "from": "ca_orange_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ]
+   }
+  ],
+  "why": "Own text says scramble up from Eagle Lake to a small crag below the buttress; copied to the lake only.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_sunburn_hand_crack",
+  "from": "ca_orange_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ]
+   }
+  ],
+  "why": "Text says approach scrambles up from Eagle Lake; copied to the lake only.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_the_escape",
+  "from": "ca_orange_book",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ]
+   }
+  ],
+  "why": "Corner beside Crowd Control; shared walk to Eagle Lake only.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_tom_sans_bob",
+  "waypoints": [],
+  "unresolved": "On the southwest face of the true summit, not the buttress; approach not stated."
+ },
+ {
+  "id": "ca_east_face_center_crack",
+  "from": "ca_north_face_23",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cathedral Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106009463"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Cathedral Peak climbers trail turnoff",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/106009463"
+    ]
+   }
+  ],
+  "why": "Pinnacle seen from Cathedral Peak, reached off the same climbers trail from Cathedral Lakes trailhead.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_northeast_arete_3",
+  "waypoints": [],
+  "unresolved": "No text; shared approach not stated."
+ },
+ {
+  "id": "ca_jobs_peak_east_ridge",
+  "waypoints": [],
+  "unresolved": "Continues from the East Gully, whose sibling has no published figures."
+ },
+ {
+  "id": "ca_blood_of_the_monkey",
+  "from": "ca_wnw_edge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "elev": 10300,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891",
+     "https://americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"
+    ]
+   }
+  ],
+  "why": "East face of Keeler Needle; same Whitney Portal and Boy Scout Lake approach as the sibling, copied to the lake.",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_harding_route_2",
+  "from": "ca_wnw_edge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "elev": 8360,
+    "sources": [
+     "https://www.mountainproject.com/route/112830511",
+     "https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "elev": 10300,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891",
+     "https://americansouthwest.net/california/eastern-sierra/north-fork-lone-pine-creek-trail.html"
+    ]
+   }
+  ],
+  "why": "Needle route; same Whitney Portal and Boy Scout Lake approach, copied to the lake.",
+  "unresolved": ""
+ }
+]
