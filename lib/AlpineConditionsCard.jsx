@@ -57,7 +57,9 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
   const terrain = useMemo(function () { return routeTerrain(route, { on: new Date(day) }); }, [route, day]);
   const kind = condKind(route, terrain, catOf(route));
   const pt = useMemo(function () { return forecastPoint(route, mtn); }, [route, mtn]);
-  const mid = useMemo(function () { return forecastMidPoint(route, pt); }, [route, pt]);
+  /* Only on a climb that goes UP a mountain: crag-style ice and mixed (waterfall, cragmixed) are read at the crag, as
+     sport, trad, top-rope and bouldering are (those never reach this card: ConditionsScoreCard). */
+  const mid = useMemo(function () { return kind === "waterfall" || kind === "cragmixed" ? null : forecastMidPoint(route, pt); }, [route, pt, kind]);
   if (!kind) return aspectEl || seasonEl ? <div>{aspectEl}{seasonEl ? <div style={{ marginTop: ROUTE_GAP }}>{seasonEl}</div> : null}</div> : null;
   /* Avalanche danger unless the route's own data rules avalanche terrain out (terrain.avalanche
      "no": a dry rock scramble). "unknown" still shows it -- suppression needs evidence. */

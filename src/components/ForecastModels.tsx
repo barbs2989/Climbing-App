@@ -8,6 +8,7 @@ import { clockHr } from "../../lib/HourTiles.jsx";
 import LoadingRows from "./LoadingRows.tsx";
 import Chevron from "./Chevron.tsx";
 import ActionIcon from "./ActionIcon.tsx";
+import ReadAtSwitch from "./ReadAtSwitch.tsx";
 
 /* FORECAST MODELS, side by side (Windy audit, owner's note 2026-11-25: Windy lets you cross-reference several
    forecast models, the European ones especially). One day, one row per model -- ECMWF's 9 km run and its AI
@@ -170,12 +171,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       </table>
     </div>;
   };
-  const pick = at ? <div role="group" aria-label="Where the models are read" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
-    {(["top", "mid"] as const).map(function (k) {
-      const on = at.sel === k;
-      return <button key={k} onClick={function () { at.onPick(k); }} aria-pressed={on} style={{ minHeight: 44, padding: "8px 12px", borderRadius: 16, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{k === "top" ? at.top : at.mid}</button>;
-    })}
-  </div> : null;
+  const pick = at ? <ReadAtSwitch label="Where the models are read" {...at} /> : null;
   // Said ABOVE the table, not only in the note under it (owner 2026-12-16): which point, and how high.
   const whereLine = showFl ? <div style={{ fontSize: 12, color: C.textSub, marginBottom: 8 }}>{"Read at " + where + "."}</div> : null;
   return <div style={BOX}>
