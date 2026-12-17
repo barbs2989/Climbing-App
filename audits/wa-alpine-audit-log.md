@@ -42809,3 +42809,56 @@ was blocked by this run's network policy, so all of the above comes from WebSear
 retrieval rather than direct fetches.
 
 Next batch continues id-ascending from `wa_sherpa_peak_west_ridge`.
+
+## Batch 627 — 2026-12-17 (pass 9)
+
+Eight routes id-ascending from `wa_silver_star_glacier` through `wa_sloan_peak_corkscrew`
+(Silver Star Mountain x2, Sinister Peak x2, Skookum Peak/Twin Sisters x2, Sky Mountain, Sloan
+Peak). Three Silver Peak routes, `wa_skeena26`, and `wa_slippery_slab_tower_ne_face` were skipped
+— their areas (`wa_silver_peak`, `wa_south_face`, `wa_thunder_mountain_and_slippery_slab_tower`)
+are crags/walls, not peaks.
+
+No confirmed errors this batch.
+
+**Clean (4):**
+- `wa_silver_star_glacier.high_point_ft` (8876) matches Wikipedia and Mountain Project exactly;
+  its `fa` (Fred Beckey, Joe Heib, Herb Staley, Don Wilde, May 1952, first ascent of the *west*
+  summit via its NE side from Silver Star Glacier) matches a 1953 American Alpine Journal account
+  and SummitPost.
+- `wa_silver_star_ne_ridge.high_point_ft` (8840) — the lower west-summit figure, correctly
+  distinct from the mountain's main 8876 summit — matches an AAC Publications report on a
+  neighboring west-summit route exactly.
+- `wa_skookum_peak_twinsisters_scramble.high_point_ft` (6534) matches Peakbagger's own LiDAR
+  reading (6534.1 ft, NAVD88) to a tenth of a foot; SummitPost's 6616 ft for "Skookum Peak" in the
+  same range list is the outlier here, not our figure.
+- `wa_sloan_peak_corkscrew.fa` (Harry Bedal & Nels Skaar, July 30, 1921) and `.high_point_ft`
+  (7835) both match SummitPost and the Mountain Project route page.
+
+Checked and not contradicted: `wa_sky_mountain_s_route.high_point_ft` (5482) sits a few feet from
+the Mountaineers' 5489 — ordinary source spread, not an error. `wa_sinister_peak_north_face` and
+`wa_sinister_peak_southwest_route` share `high_point_ft` 8444; Wikipedia and PeakVisor both give
+"8440+" for the peak, but trace to the same Peakbagger citation (not independent), and "8440+" is
+contour-band notation 8444 falls inside — not a contradiction.
+
+**Flagged for human review (4):**
+- `wa_skookum_peak_twinsisters_scramble.fa` credits "Dallas Kloke and Dave Dixon, September 1972
+  (first ascent of the peak)." A 2024 Cascade Climbers trip report states that exact 1972
+  Kloke/Dixon first ascent belongs to Hayden Peak (renamed Kloke Peak in 2022) — a different Twin
+  Sisters summit a few peaks over, not Skookum. No source found gives Skookum Peak's own actual
+  first ascent, so there is no corrected value to write — flagging only.
+- `wa_sinister_peak_north_face.fa` ("Gordy Skoog, Carl Skoog, and Gary Brill, August 1, 1980") has
+  only partial support: a 2005 trip report mentions a climber "Carl" (likely Carl Skoog) on the
+  north face's first ascent roughly 26 years earlier (~1979–80), consistent with but not
+  confirming the full party or exact date. No AAJ entry was found for it.
+- `wa_silver_star_glacier.fa` spells the second climber "Joe Heib," matching Mountain Project
+  exactly, while the 1953 AAJ account and SummitPost both spell it "Joe Hieb" — a genuine spelling
+  split across sources, not resolvable either way from what's available.
+- **Completeness gap, not an error:** `wa_skookum_peak_twinsisters_jaw_s_tooth_and_northwest_ridge`
+  has no data beyond id, area, name, discipline, grade, and pitch count.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebFetch to peakbagger.com and cascadeclimbers.com was
+blocked by this run's network policy, so the Peakbagger LiDAR figure and the Cascade Climbers trip
+report both came through WebSearch's own result summaries rather than a direct page fetch.
+
+Next batch continues id-ascending from `wa_sloan_peak_corkscrew`.
