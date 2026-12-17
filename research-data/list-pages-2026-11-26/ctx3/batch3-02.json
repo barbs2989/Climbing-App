@@ -1,0 +1,185 @@
+{
+ "ca_st_jeans_couloir": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-17",
+      "fact": "about 7,500 ft total gain from the 6,500 ft Red Lake trailhead (standard north slope, same trailhead and summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+    "https://summitpost.org/st-jean-couloir/679529"
+   ],
+   "confidence": "low",
+   "notes": "Gain is the Red Lake-to-summit figure for the standard route; the couloir shares trailhead and summit. Distance skipped: only the standard route's 14 mi round trip was found. Season skipped: only 'spring' stated, no window."
+  }
+ },
+ "ca_north_east_couloir": {
+  "area": "ca_mt_langley",
+  "set": {
+   "overview": "A steep snow couloir on the northeast side of Mount Langley, climbed from the Tuttle Creek side of the Sierra's east flank. The gully runs from roughly 11,800 feet to about 13,800 feet, averaging near 40 degrees with sections past 50 degrees near the top, before the line finishes along the ridge to the summit plateau. Without snow cover the top of the chute is blocked, so this is a spring snow climb. Expect a long, mostly trailless approach with brush and a one to two day outing.",
+   "approach": "Start at the Tuttle Creek trailhead at the end of Granite View Road. Follow the trail west for under a mile, turn north and cross the south fork of the creek, then continue to an old stone house and a tin shed up the ridge. A use trail on the north side of the drainage avoids the brush and a waterfall. After a second creek crossing, climb to a bench near 10,000 feet, then work up the easiest line to about 11,500 feet, where a large ramp on the south slope leads to the foot of the couloir. Overnight permits are required all year.",
+   "descent_text": "Reverse the line: downclimb or ski the couloir and the snow apron below it, then pick up the use trails past the benches and the stone shelter and hike out to the Tuttle Creek trailhead. Snow below about 9,000 feet softens by afternoon and slows the way down.",
+   "season": "Apr-May",
+   "hazards": [
+    "The apron below the couloir lies in the runout of several large slide paths, unsafe in midwinter",
+    "Dense brush and a waterfall on the Tuttle Creek approach, with little trail above the stone shelter",
+    "Hard wind-packed snow and strong wind high in the couloir",
+    "Afternoon sun softens the snow, causing wet sluffs and slow travel",
+    "Without snow cover the top of the couloir is blocked"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitpost.org/northeast-couloir/397820",
+    "https://www.sierradescents.com/skiing/langley/northeast-couloir.html"
+   ],
+   "confidence": "medium",
+   "notes": "Season Apr-May is my reading of 'spring' in both pages (a late-April trip was described); no explicit window given. Descent is the reverse of the ski descent line described, not a stated hiking descent. Distance skipped (only a 4.5 mi cross-country approach figure)."
+  }
+ },
+ "ca_northeast_arete_2": {
+  "area": "ca_mt_tyndall",
+  "set": {
+   "approach": "A long walk-in over Shepherd Pass, climbing from about 6,000 feet at the start to about 12,000 feet at the pass, with roughly 1,000 feet lost along the way. A fit party with light packs needs around eight hours; heavier parties take longer. Camp near the snowmelt tarn at the pass, from where the arete is visible up and left, and walk over to its base. Overnight permits are limited by a quota.",
+   "descent_text": "From the summit follow the north ridge down to the col where the class 2 route joins, then drop down the rib back to camp at the pass. It is steady walking, though some call it class 3, and other parties on the rib above or below can send rock down.",
+   "hazards": [
+    "Sun exposure most of the day, and no water between the lake at the pass and the start of the climb",
+    "Exposed crux just below the summit and a traverse above the southeast face",
+    "Rockfall on the descent rib when other parties are below"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/northeast-arete-iii-5-9/1103387"
+   ],
+   "confidence": "low",
+   "notes": "The only page found rates this arete III 5.9 (ours says 5.8) and its pitch beta differs from our overview, so identity of the line is not fully certain. Gain/distance skipped (page gives only a combined Williamson + Tyndall trip). Season skipped (only 'summer')."
+  }
+ },
+ "ca_from_trail_by_w_n_ridge": {
+  "area": "ca_mt_muir",
+  "set": {
+   "approach": "Walk the Whitney Trail from Whitney Portal past Trail Camp and up the 99 switchbacks to Trail Crest, about 8.4 miles. From the crest follow the west side of the ridge toward Muir for roughly half a mile to the base of its west face, where this line starts. A Whitney Zone permit is required year-round, and the quota season runs from May 1 to November 1.",
+   "descent_text": "Retrace the scramble down Muir's west face to the base, then follow the Whitney Trail back down the switchbacks past Trail Camp to Whitney Portal.",
+   "gain_ft": 6016,
+   "hazards": [
+    "Loose rock throughout the upper scramble, so move carefully",
+    "The start is unmarked and needs route-finding over loose sand and scree near Trail Crest, where going off line raises the difficulty"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6016,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+      "retrieved_at": "2026-12-17",
+      "fact": "6,016 ft gain, 18.3 mi round trip from Whitney Portal to Muir's summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15"
+   ],
+   "confidence": "low",
+   "notes": "Figures are for the standard west-face route from the same trailhead and summit, not this exact 5.6 variation. Page for the route itself (openbeta/MP) would not load, so descent is the standard retrace. Season skipped."
+  }
+ },
+ "ca_northeast_face_4": {
+  "area": "ca_middle_palisade",
+  "set": {
+   "gain_ft": 6800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stavislost.com/hikes/trail/middle-palisade-via-south-fork-big-pine-creek/",
+      "retrieved_at": "2026-12-17",
+      "fact": "6,800 ft net gain, 14.3 mi out-and-back, Big Pine Creek trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stavislost.com/hikes/trail/middle-palisade-via-south-fork-big-pine-creek/",
+    "https://www.summitpost.org/route/155708/northeast-face.html"
+   ],
+   "confidence": "low",
+   "notes": "Gain from one trip log of the same approach and chute. Distance already stored (11.51 km matches 14.3 mi round trip halved). Season skipped: no page gave a window."
+  }
+ },
+ "or_mt_jefferson_whitewater_glacier": {
+  "area": "or_mt_jefferson",
+  "set": {
+   "dist_km": 13.68
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 13.68,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.willhiteweb.com/oregon_climbing/mount_jefferson/whitewater_glacier_266.htm",
+      "retrieved_at": "2026-12-17",
+      "fact": "8.5 miles, with the trail leg to Jefferson Park alone being about 4.5 miles; page does not say one-way or round trip, taken as one-way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.willhiteweb.com/oregon_climbing/mount_jefferson/whitewater_glacier_266.htm"
+   ],
+   "confidence": "low",
+   "notes": "Page does not say one-way or round trip; 8.5 mi is consistent with one-way (4.5 mi to Jefferson Park plus the climb). Second source not obtained (Mountaineers page returned 403)."
+  }
+ },
+ "or_mt_bachelor_trail": {
+  "area": "or_mt_bachelor",
+  "set": {
+   "hazards": [
+    "Temperatures drop quickly with height, so the upper cone can be much colder and windier than the base",
+    "Strong sun and little shade on the open slope above the trees, with fire danger in hot, dry or windy weather",
+    "Several false summits and a cinder slope where staying on the marked path protects the fragile ground"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://traveloregon.com/things-to-do/outdoor-recreation/hiking/hiking-mt-bachelors-summer-trails/"
+   ],
+   "confidence": "low",
+   "notes": "Page gives general cautions, nothing technical; false summits/cinder slope from the stored overview and a search summary I did not open, so kept soft."
+  }
+ }
+}
