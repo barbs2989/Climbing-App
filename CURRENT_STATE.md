@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Add the parking spot while drawing the trail** (owner note): on a crag whose parking pin is not on file, the *Draw the trail* sheet has an *Add the parking spot* button. Tap it, tap the map where you park, and the pin becomes the trail's start (P) and, if the box under it stays ticked, is also sent for review as the crag's parking pin (the same `parking_pin` area edit as Suggest an edit, 0378). The trail and the pin are reviewed separately; the pin is the owner's queue's Area edits. A failed pin send is said on the receipt and does not undo the trail. `lib/GpsSubmissionModal.jsx`, `lib/TrailDrawMap.jsx` (`parkMode`). See `docs/features/route-page.md`.
 - **Home: no rule between the logo bar and the greeting** (owner note, follow-up to #4461): the two boxes already share one topo picture, but a 1px border still ran under the bar on a phone and read as a seam between "two images". Dropped on Home only. → [logbook, crews, home](docs/features/logbook-crews-home.md)
 - **Route header: grade · pitches · length on their own row under the name** (owner note 2026-12-17): the strap no longer sits beside the name; the trail below it starts at the state. See `docs/features/route-page.md`.
 

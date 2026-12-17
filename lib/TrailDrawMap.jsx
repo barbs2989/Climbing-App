@@ -85,7 +85,7 @@ function onLeg(map, L, leg, latlng) {
 // `initialShape` / `onShape` carry the line as anchors + routed points between two drawers (the
 // desktop tool hands its line to the submission sheet): flat `pts` alone would come back as one
 // anchor per routed point.
-export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title, active, initialShape, onShape, minPts, disc = null }) {
+export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title, active, initialShape, onShape, minPts, disc = null, parkMode = false, onPark = null }) {
   const need = minPts || MIN_RECORDED_PTS; // what the host can do with the line needs this many points
   const mk = marks || CRAG_MARKS;
   const mapDiv = useRef(null), mapRef = useRef(null), tileRef = useRef(null), drawn = useRef([]);
@@ -118,6 +118,9 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const startKey = start ? start.lat + "," + start.lng : "", endKey = end ? end.lat + "," + end.lng : "";
   const propsRef = useRef({ start, end, follow, setPts, onShape });
   propsRef.current = { start, end, follow, setPts, onShape };
+  // While `parkMode` is on, a tap on the bare map places the PARKING pin (onPark) instead of a trail point.
+  const parkRef = useRef(null);
+  parkRef.current = parkMode && onPark ? onPark : null;
 
   // The line is owned here (nodes); `pts` is written out, never read back after mount. A host that
   // wants the line cleared re-mounts the drawer (a new route) or uses its Clear.
@@ -378,7 +381,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       // Leaflet swallows the click that ends a marker drag; the guard is for the browsers where it does not.
       // A double tap is ONE point: with doubleClickZoom off Leaflet still fires click twice, and the
       // first version zoomed AND dropped two points on top of each other.
-      map.on("click", (e) => { if (tapOk(e, "map")) api.current.append(e.latlng.lat, e.latlng.lng); });
+      map.on("click", (e) => { if (!tapOk(e, "map")) return; if (parkRef.current) parkRef.current({ lat: +e.latlng.lat.toFixed(6), lng: +e.latlng.lng.toFixed(6) }); else api.current.append(e.latlng.lat, e.latlng.lng); });
       // Which legs are long enough for a midpoint handle depends on the zoom, so a zoom redraws.
       map.on("zoomend", () => setZoomN((z) => z + 1));
       mapRef.current = map; genRef.current += 1; setReady(genRef.current);
