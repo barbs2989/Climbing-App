@@ -309,7 +309,8 @@ const _pmLm=((ac.land_manager||"")+" "+(ac.landManager||"")+" "+(ac.permit||"")+
      section of its own: it used to sit above GEAR, apart from the rack it was about (owner, 2026-12-02). */
   const SECTIONS: Record<PlanSection, () => ReactNode>={
     road:roadEl,
-    trailhead:()=><Capped><TrailheadCard route={route} onEdit={()=>{openFix("approach");}}/><SummitLegsCard route={route} calc={calcInputs}/></Capped>,
+    /* NOT Capped (owner, 2026-12-16: "Don't have a show more dropdown on trailhead section on the plan tab of routes just show it all there"). */
+    trailhead:()=><><TrailheadCard route={route} onEdit={()=>{openFix("approach");}}/><SummitLegsCard route={route} calc={calcInputs}/></>,
     access:accessEl,
     map:()=><>{mapHeadEl}<div style={{marginBottom:12}}>{mapInnerEl()}</div></>,
     waypoints:waypointsEl,
