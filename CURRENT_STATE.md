@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **The North Cascades "Alpine and Technical Traverses" pseudo-area is gone** (owner note, 2026-12-17: "traverses need to be placed on actual real areas"): data-only. Ptarmigan Traverse now files under Dome Peak (where it ends), Ragged Ridge under Mesahchie Peak (first summit) and Inspiration Traverse under Eldorado's Main Peak (first summit); the emptied container area was deleted. Routes must attach to a LEAF area (DB trigger), so a peak, not the region. `scripts/oneoff/move-traverses-to-real-areas.mjs`, `delete-empty-traverse-area.mjs`. Other states' `*_traverses` containers (CO, WY, OR) are untouched.
 - **Home: no rule between the logo bar and the greeting** (owner note, follow-up to #4461): the two boxes already share one topo picture, but a 1px border still ran under the bar on a phone and read as a seam between "two images". Dropped on Home only. → [logbook, crews, home](docs/features/logbook-crews-home.md)
 - **Route header: grade · pitches · length on their own row under the name** (owner note 2026-12-17): the strap no longer sits beside the name; the trail below it starts at the state. See `docs/features/route-page.md`.
 
