@@ -1,0 +1,725 @@
+{
+ "ca_east_face_7_mamushka": {
+  "area": "ca_east_face_7",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Up the chimney beyond a shallow corner; a small cam in a tiny corner covers the step onto the face and the first bolt, which is the crux. Face climbing past bolts to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "bolted",
+    "notes": "Face climbing past bolts, with a 3/4 in cam, to another anchor. Rappel the route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202246651"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202246651": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_face_7_mamushka.txt"
+   },
+   "changed": "Two pitches written.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_east_face_7_thin_crust": {
+  "area": "ca_east_face_7",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Begin on the neighbouring route, pull its first bulge, then a hard traverse left past 4 bolts. The crux comes after the fourth bolt, onto a thin crack leading to the anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted, shared",
+    "notes": "Thin crack and face to another anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202246576"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202246576": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_face_7_thin_crust.txt"
+   },
+   "changed": "Two pitches written; no per-pitch grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_east_face_direct": {
+  "area": "ca_outguard_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "old bolt",
+    "notes": "Balancy traverse up and left from the right side of the ledge, past a 3 in arching crack, up a right-facing dihedral to a sloping ledge, then a mantel below a layback crack (guide grade 5.10c, felt 5.10a at most). Up and right to the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "bolts": 1,
+    "anchor": "base of a shallow right-facing dihedral",
+    "notes": "Traverse right to the crack and past a bolt; mostly layback and flaring jams. Up and right to the dihedral base. Fixed pieces higher up."
+   },
+   {
+    "pitch": "3",
+    "anchor": "ledge at the base of the thin dihedral",
+    "crux": true,
+    "notes": "Up the shallow dihedral a few feet and protect before traversing left 15 ft (about 5.10b/c; red and green Aliens fit). A finger crack (5.10b/c) then a 5.8 hand crack that felt like 5.9+. Finger crack is the climb's crux."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "notes": "Thin crack for 25 ft with small gear, then up and left through a 5.7 dihedral and wider climbing to the base of another dihedral. About 180 ft, estimated. Can be linked with pitch 5."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "notes": "Right-facing dihedral to another ledge."
+   },
+   {
+    "pitch": "6",
+    "anchor": "rap anchors",
+    "notes": "Straight up toward the top-left of the formation, then scramble to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107672173"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107672173": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_face_direct.txt"
+   },
+   "changed": "Six pitches written; two-rappel table from the descent text (a 70 m rope).",
+   "pitch_count_found": 6,
+   "other_findings": "Text suggests the crux is the P3 finger crack, not the 5.10d dihedral. Said to be rated Grade IV but feels like III."
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Anchor with webbing and cord",
+    "notes": "First rappel."
+   },
+   {
+    "n": 2,
+    "lengthM": 34,
+    "station": "Slung block",
+    "notes": "About 110 ft; a single 70 m rope reaches the ground."
+   }
+  ]
+ },
+ "ca_east_face_left_typically_french": {
+  "area": "ca_east_face_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "good ledge",
+    "crux": true,
+    "notes": "Starts with the route's crux: a short crack on a fairly vertical wall to a small ledge. It is thin and widens from fingers to hands. Use the hueco on the left and smear. Above the ledge, holds and gear improve; follow a small left-facing arch and a flake below and left to a belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short traverse right, dropping slightly, to a hand crack that eases going up. A more difficult variation goes up and left on left-facing features."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203590069"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203590069": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_face_left_typically_french.txt"
+   },
+   "changed": "Two pitches written; no grades per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_east_face_of_south_tower": {
+  "area": "ca_cockscomb",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "pedestal",
+    "crux": true,
+    "notes": "Knobby crack to a pedestal."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Follow the broad, curving crack up to the bulge below the summit, which a thin 5.9 crack gets you over."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121622356"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121622356": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_face_of_south_tower.txt"
+   },
+   "changed": "Two pitches written.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_east_face_of_the_turret": {
+  "area": "ca_turret_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted anchor",
+    "notes": "Short and easy grooves and cracks to a big ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "hanging, bolt and piton",
+    "notes": "Offwidth start (other starts exist), then cracks and small corners to an overlap. Insecure 5.9 face climbing goes over the bulge, protected by nuts and small cams. Easier jams lead to the belay."
+   },
+   {
+    "pitch": "3",
+    "anchor": "sloping ledge below a groove",
+    "notes": "The standout pitch. Flared chimney or pod to the roof; exit right (5.9) into a crack of good hand jams for about 30 ft and follow it up. A photo traverse left below a roof is incorrect."
+   },
+   {
+    "pitch": "4",
+    "anchor": "scree-covered ledge",
+    "notes": "A low-angle shallow groove about 5.8/5.9, mostly face climbing with some offwidth. A solid medium cam by the old bolt and a #4 higher. Then a couple of 5.8 bulges and dirty rock."
+   },
+   {
+    "pitch": "5",
+    "anchor": "ledge system",
+    "notes": "Route finding begins: scramble up and left on ledges, then a low-angle right-facing corner."
+   },
+   {
+    "pitch": "6",
+    "anchor": "square ledge under a right-facing corner",
+    "notes": "Worst rock on the climb. Left side of a detached pinnacle, chimney between it and the wall, then step across at the top."
+   },
+   {
+    "pitch": "7",
+    "anchor": "sloping ledge",
+    "notes": "Up the corner past a 5.8 roof, then a 5.7 offwidth corner above (save the biggest cam)."
+   },
+   {
+    "pitch": "8",
+    "notes": "Ledges toward an offwidth that widens next to a thin crack in a little right-facing corner; switching cracks and stemming at 5.9 to the top of the main wall."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107240716"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107240716": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_face_of_the_turret.txt"
+   },
+   "changed": "Pitches 1-8 written (stored count 9; text numbers 10). Pitches 9-10 are described only vaguely (route finding to the summit spire) and are left out; no per-pitch grades, so only grade mentions in notes.",
+   "pitch_count_found": 8,
+   "other_findings": "Stored 9 pitches; text numbers 10."
+  }
+ },
+ "ca_east_ridge_4": {
+  "area": "ca_bedayan_minaret",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "anchor": "base of the Rusty Ramp",
+    "crux": true,
+    "notes": "Blackened stembox, steeper and slicker than it looks, over bulges, a burly squeeze and a final bulge (crux), then a low-angle gully. Good gear throughout."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 37,
+    "notes": "Up and over the Rusty Ramp to the right side of a huge grassy hollow."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 55,
+    "notes": "Avoid the hollow by climbing the featured arete on its right, then up and left to a belay above it."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 46,
+    "anchor": "narrow crest among small pinnacles",
+    "notes": "Short dihedral to a ledge, then fourth and fifth class along the right of the ridge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 55,
+    "anchor": "notch below a short tower",
+    "notes": "A headwall: its left is a 5.7 dihedral and the right wanders at about 5.6. Both lead to the true ridge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "lengthM": 37,
+    "anchor": "before a 15 ft downclimb",
+    "notes": "Short angular tower on orange stone, then stride along the narrow crest."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 55,
+    "anchor": "big notch",
+    "notes": "Downclimb a 15 ft handcrack, trivial step-downs along the crest, then the right-trending scree gully."
+   },
+   {
+    "pitch": "8",
+    "grade": "4th class",
+    "lengthM": 61,
+    "notes": "Scramble along the crest as it curves clockwise."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.8",
+    "lengthM": 61,
+    "anchor": "end of the rope",
+    "notes": "A 20 ft hands splitter on the steep left side of the arete, then the knife-edge crest."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.4",
+    "lengthM": 61,
+    "notes": "Along the knife-edge as it tapers to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116153092"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116153092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_ridge_4.txt"
+   },
+   "changed": "Ten pitches with grades and lengths (100, 120, 180, 150, 180, 120, 180, 200, 200, 200 ft). Descent is scrambling plus three or four rappels with no stations, so no table.",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "ca_east_wall_bad_moon_rising": {
+  "area": "ca_east_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Up the neighbouring East Wall route to near mid-pitch, to a shallow right-facing corner heading right from the main corner. Belay there."
+   },
+   {
+    "pitch": "2",
+    "anchor": "anchor below a mediocre stance",
+    "notes": "Corner for about 40 ft, thin and a bit crumbly with decent gear. It turns right into a small traversing roof system and pinches out."
+   },
+   {
+    "pitch": "3",
+    "notes": "Leave the corner for the steep dike-covered face, where protection is scarce. Good gear in the fluffy rock under the roof above, then up and right to join the final pitch of The Line."
+   },
+   {
+    "pitch": "4",
+    "notes": "The last pitch of The Line."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203069432"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203069432": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_east_wall_bad_moon_rising.txt"
+   },
+   "changed": "Four pitches written; route is runout and committing. Only pitch 1 has a grade.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "ca_eat_mo_possum": {
+  "area": "ca_shadow_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "Class 4",
+    "lengthM": 15,
+    "anchor": "2 bolts",
+    "notes": "Easy slab and grassy ramps for 50 ft to an anchor at the base of a slab."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 27,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Left side of a lichen slab with two bolts and two small cams (one marginal), to an anchor below the overhanging Crescent Moon Flake. Can link with pitch 1."
+   },
+   {
+    "pitch": "3",
+    "anchor": "2 bolts",
+    "notes": "100-200 ft depending on route, 5.0 to 5.9. The overhang is highly fractured; 5.9 through it, or go right beneath the roof along 5.0 jugs protected by cams, then brittle ground or grassy ramps and class 4 rock to the final anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106705385"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106705385": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_eat_mo_possum.txt"
+   },
+   "changed": "Three pitches written; pitch 3 is given only as a range. Rock fall hazard to climbers below.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ca_electric_eagle_electric_eagle": {
+  "area": "ca_electric_eagle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12",
+    "anchor": "bolted",
+    "notes": "Shared first pitch with the neighbouring route. Technical face to a roof (crux), pull it on big holds, easier terrain on the poorest rock of the route to a belay on bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "anchor": "hanging, bolts",
+    "notes": "Bolts more or less straight up, then gently left toward the big roof. Pull it using a large chickenhead, then right following bolts to a tough couple of moves to the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.13",
+    "bolts": 4,
+    "anchor": "bolted",
+    "crux": true,
+    "notes": "Hard right off the belay through the first four bolts: delicate knob climbing in a black streak to a big jug. Then hard left and up easy 5.11 terrain to a belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11",
+    "anchor": "bolted, on a ledge at the cliff edge",
+    "notes": "Long pitch up knobs and runnels, trending slightly left. With a 70 m rope, climb past an anchor and the climbing eases. Runout but easy for the grade."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119813345"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119813345": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_electric_eagle_electric_eagle.txt"
+   },
+   "changed": "Four pitches written.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "ca_elephant_knob_dumbo": {
+  "area": "ca_elephant_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "left corner of a diagonal crack",
+    "notes": "Starts right of a tree at the base up thin flakes, then left on knobs."
+   },
+   {
+    "pitch": "2",
+    "notes": "Classic knobs to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123443532"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123443532": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_elephant_knob_dumbo.txt"
+   },
+   "changed": "Two pitches written; no grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_elephant_knob_elephant_man": {
+  "area": "ca_elephant_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "top of the pinnacle",
+    "notes": "Left side of the leaning pillar, then a traverse right higher to the knob-covered pinnacle."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverses right to finish on another route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123443620"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123443620": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_elephant_knob_elephant_man.txt"
+   },
+   "changed": "Two pitches written; no grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_elephant_knob_jungle_book": {
+  "area": "ca_elephant_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "ledge below the chimney",
+    "notes": "From a narrow trough with a hand crack, go left (staying left of the blocky chimney) to a short steep left-facing dihedral, then a layback and a few face moves."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree or ledges",
+    "notes": "Up the chimney to a roof, past it with interesting moves, then easier ground."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123443616"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123443616": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_elephant_knob_jungle_book.txt"
+   },
+   "changed": "Two pitches written; no grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_elephant_knob_perfect_memory": {
+  "area": "ca_elephant_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 1,
+    "anchor": "top of the pinnacle",
+    "notes": "A thin crack that looks unlikely, widening and leaning right; go left at a chockstone to a hand crack, onto a knobby face where it widens past 4 in, left up an overhang, then steep knobs past one bolt."
+   },
+   {
+    "pitch": "2",
+    "anchor": "ledge near the descent gully",
+    "notes": "Small block to delicate face moves, a hidden crack, then easier climbing."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123443634"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123443634": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_elephant_knob_perfect_memory.txt"
+   },
+   "changed": "Two pitches written; no grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_emigrant_wall_right_highbanker": {
+  "area": "ca_emigrant_wall_right",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 40,
+    "anchor": "gear anchor at a small tree",
+    "notes": "Friction slab with frequent underclings, starting at the left of a slab boxed by overlaps. Traverse right at the first overlap, pull it and continue to the ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.1",
+    "lengthM": 65,
+    "anchor": "gear anchor above a tiny tree",
+    "notes": "A belay relocation: about 30 m of easy walking left to a thigh-high overlap with gear (a good intermediate anchor with a short rope), then 35 m up and left."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "lengthM": 35,
+    "anchor": "gear anchor behind the flake",
+    "notes": "Scramble a vertical overlap on friction (5.2-5.3) with plenty of gear; near the top traverse left on vegetated ground."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.5",
+    "lengthM": 30,
+    "anchor": "gear anchor, ledge",
+    "notes": "Layback flake (5.4), then a left traverse on friction (5.5); a low line is suggested."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5",
+    "lengthM": 45,
+    "anchor": "charred tree",
+    "notes": "Layback flake (5.5), a spearpoint flake foot jam taking big cams, then right along a friction slab to the top. Watch for loose rock."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126926995"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126926995": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_emigrant_wall_right_highbanker.txt"
+   },
+   "changed": "Five pitches with grades and lengths. Pitches 2 and 3 are mostly scrambling.",
+   "pitch_count_found": 5,
+   "other_findings": "Pitch 5 may be 5.6; no rappels."
+  }
+ },
+ "ca_f_liberty_cap_vessels_of_wrath": {
+  "area": "ca_f_liberty_cap",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a/5.10d",
+    "lengthM": 30,
+    "bolts": 2,
+    "anchor": "2 bolts, one old",
+    "notes": "The left side of the pillar has a fist crack (the better choice, probably 5.10a), or the original line from a manzanita to a sloper rail. Fingers to hands to handstacks, ending on a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "lengthM": 30,
+    "bolts": 1,
+    "anchor": "bolted",
+    "crux": true,
+    "notes": "Flake to a perch, clip the bolt and step out; then 5.7 to the anchor. This pitch may not have been freed since the bat-hook holes were filled in."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 35,
+    "anchor": "trad anchor",
+    "notes": "Face moves with marginal gear to a double flake, jam or layback to a rock scar with a thin hand crack, and undercling out the roof. Mind rope drag and cams walking."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Left and up via two right-facing corners."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11b",
+    "lengthM": 45,
+    "anchor": "trad anchor",
+    "notes": "Traverse left on 5.8 PG-13 terrain, then a left-facing corner needing micro cams and nuts, and finally jams and layback up the pillar."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.11d",
+    "lengthM": 25,
+    "bolts": 1,
+    "anchor": "gear anchor",
+    "crux": true,
+    "notes": "Thin crack, clip a bolt and a hard slab move into the corner. Pull down on the loose blocks and not out; micro cams, then 5.10 laybacking to a stance in a bowl."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 45,
+    "notes": "Exit with multiple options: left at the first bulge then straight up, switch to the face once the crack turns bushy, and head for the Jeffrey pine."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125343116"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125343116": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_f_liberty_cap_vessels_of_wrath.txt"
+   },
+   "changed": "Seven pitches with grades and lengths. First three pitches are shared with a neighbouring aid line.",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "ca_family_flake": {
+  "area": "ca_north_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3 PG",
+    "anchor": "gear belay",
+    "notes": "Low fifth-class slabs up to a gear belay (small cams) at the foot of the crack on the right, under the Small Arch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "anchor": "shared belay station",
+    "crux": true,
+    "notes": "Flake (5.5); save a 2 in cam as the last gear before the traverse left to the shared station. The traverse is an easy knobby slab that takes no gear."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110901455"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110901455": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_family_flake.txt"
+   },
+   "changed": "Two pitches written. Descent is raps with two 60 m ropes and a walk-off; no stations.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_far_left_scramble": {
+  "area": "ca_5_erb",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "loop of rope on a tree",
+    "notes": "Off the base of a herd path, short slab left of a loose gully, up left above plants to the left summit, across a grassy ledge to another slab; up the right side, then left to a big tree. A variation up the slab centre is about 5.4-5.5."
+   },
+   {
+    "pitch": "2",
+    "anchor": "loop of rope on a tree",
+    "notes": "Behind the big tree and straight up the face left of steeper routes, slightly left to tan rounded rock, round its left side to a dead tree."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117555799"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117555799": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_far_left_scramble.txt"
+   },
+   "changed": "Two pitches written, no per-pitch grades. Rope-loop anchors are reported installed in 2019; condition unknown, and no gear protection data, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "ca_east_face_6_democracy_now": "Too thin: no per-pitch detail beyond bolts/gear",
+  "ca_elephant_knob_elephant_walk": "Too thin: one-line pitches with no usable detail"
+ }
+}

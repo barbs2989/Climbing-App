@@ -1,0 +1,758 @@
+{
+ "skip_reasons": {
+  "bc_shampoo_wall_water_closet": "no per-pitch text",
+  "bc_shangri_low_dusk_wall_loose_tooth": "single pitch described",
+  "bc_slesse_mountain_west_pillar": "no per-pitch text"
+ },
+ "bc_salvus_dome_moonraker": {
+  "area": "bc_salvus_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Edges and pockets; shortened to 30 m to ease rope drag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Up and left to a bolt, friction moves, then bolts trending left to the foot of a chimney."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 20,
+    "notes": "Chimney to the first bolt, then steep bolted face above; the most sport-like pitch. The original crack option to the left was abandoned for loose blocks. A newer 5.7+ variation, 30 m, follows the chimney arete; after about 20 m clip a bolt on the chimney's left side and move down and left, then traverse to the top of a two-bolt belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 35,
+    "notes": "Up and right to a bolt, further up then left along bolts; pockets, smearing, edging."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Up and right, bolts trending back toward the chimney; belay beside it."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10-",
+    "lengthM": 60,
+    "notes": "Chimney, then out left onto the face, back across the chimney to the right on bolts, and a shallow corner crack. Near 50 m go right to a belay left of the vegetated chimney."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 55,
+    "notes": "Up and left on bolts, then right to a belay by the forest."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "lengthM": 50,
+    "notes": "Up and left on bolts; smears and edges to the base of the steep wall."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.10",
+    "lengthM": 55,
+    "notes": "Straight up the bolts past huge pockets and quartz crystals to a big ledge. Easy fifth class reaches the dome top from here."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125875416"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125875416": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_salvus_dome_moonraker.txt"
+   },
+   "changed": "9 pitches with grades and lengths; P3 has two variants, both in the P3 note. Descent is described in prose only, no table",
+   "pitch_count_found": 9,
+   "other_findings": ""
+  }
+ },
+ "bc_salvus_dome_the_shaft": {
+  "area": "bc_salvus_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 50,
+    "notes": "Vegetated chimney just left of Moonraker, staying on the outside where possible. Belay below a spruce in the chimney."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7R",
+    "lengthM": 20,
+    "notes": "Climb the overhanging spruce up and right to a tree above the crowded chimney."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7R",
+    "lengthM": 50,
+    "notes": "Chimney above and through a second overhanging spruce; belay on top."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Traverse a weakness on odd lunar-looking granite to a clean chimney with a two-bolt belay on top of Moonraker's fourth pitch."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10-",
+    "lengthM": 60,
+    "notes": "Chimney, then out left on the face and back right on bolts, shallow corner crack. Around 50 m trend right to a belay left of the vegetated chimney. Originally only a few pins."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "lengthM": 55,
+    "notes": "Up and left on bolts, then right to a belay by the forest."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "lengthM": 40,
+    "notes": "Up and left on bolts; smears and edges reach the foot of the steep wall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125875470"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125875470": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_salvus_dome_the_shaft.txt"
+   },
+   "changed": "7 pitches with grades and lengths; R marks from the text kept on P2 and P3. Descent: rap the route, no table",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "bc_sentinel_wall_enola_gay": {
+  "area": "bc_sentinel_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "anchor": "ring bolts",
+    "notes": "Left of a low overhanging cave, bolts trend right on clean rock to a shallow corner and ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 26,
+    "anchor": "ring bolts",
+    "notes": "Short crack, then bolts up a steep face; slightly right and an airy slab to a ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Bolts out up and right, a blind move around an arete to a clean vertical slab. Work a textured sloper or the small crack on the left to a solid pocket. Aiding the crux on the bolts is possible. Sustained wall to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127167616"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127167616": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_sentinel_wall_enola_gay.txt"
+   },
+   "changed": "3 pitches with grades and lengths; descent rappel in prose, no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_sentinel_wall_free_thinker": {
+  "area": "bc_sentinel_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c/d",
+    "lengthM": 20,
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "notes": "Moderate steep featured slab to a short, powerful overhang; belay at a small stance."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b/c",
+    "lengthM": 29,
+    "bolts": 9,
+    "anchor": "2 bolts",
+    "notes": "Step left and climb steeply on interesting holds; hand jamming helps through the crux. Then up and left on easier ground beside a broken dike to a small stance. A closed project goes up the steep arete to the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 15,
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Short, exposed traverse. Crimpy start up and right, insecure moves on sloping holds, balancy wrap-around finish to a small ledge. Can be bypassed by one 27 m rappel to the first anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 27,
+    "bolts": 11,
+    "anchor": "2 bolts",
+    "notes": "Sustained steep wall climbing to a sloping ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10c",
+    "lengthM": 27,
+    "bolts": 10,
+    "anchor": "2 bolts",
+    "notes": "Exposed climbing past a thin balancy section, easing to a belay platform."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201804154"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201804154": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_sentinel_wall_free_thinker.txt"
+   },
+   "changed": "5 pitches with grades, lengths and bolt counts. Descent: 4 rappels on a single 60 m rope, no table",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_sentinel_wall_high_light": {
+  "area": "bc_sentinel_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "anchor": "2 ring bolts",
+    "notes": "Begins in a slight recess marked by bolts: steep on good holds, then slab and past an overlap, more slab, and a wide left-trending crack to the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "anchor": "chains",
+    "notes": "Straight up to a steep corner and good face climbing through a feldspar band to a narrow ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 50,
+    "notes": "Easy ramp up and right."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127167626"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127167626": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_sentinel_wall_high_light.txt"
+   },
+   "changed": "3 pitches with grades and lengths; descent 4 rappels of 30 m, no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_shangri_la_knocked_up_and_left_short_version": {
+  "area": "bc_shangri_la",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 25,
+    "anchor": "bolted, rap rings",
+    "notes": "Trad. Corner left of the anchor, right to two bolts, a crack network through a fun roof, staying in the left crack system to the last bolt below the anchor. The start can be reached by scrambling left along Shangri-La ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "bolts": 1,
+    "anchor": "bolted, rap rings",
+    "notes": "Trad. Continuous corner system with a very short crux protected by one bolt, then right into wider cracks to a big ledge."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 20,
+    "bolts": 1,
+    "anchor": "bolted, rap rings",
+    "notes": "Trad. Finger crack above the anchor, right through a brief face section on one bolt, then crack systems to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126128771"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126128771": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_la_knocked_up_and_left_short_version.txt"
+   },
+   "changed": "3 pitches (numbered 1-3 here; the text also labels them 3-5 because the lower two belong to other routes). Rappel described in prose, no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_shangri_la_presence_of_thor": {
+  "area": "bc_shangri_la",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "bolts": 4,
+    "notes": "From a block follow the crack to its end, gain the seam on the right, and past four bolts reach the anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 25,
+    "bolts": 2,
+    "notes": "Hand jam a crack into a shallow, tight right-facing corner. Shares the anchor with the top of Destiny."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117069995"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117069995": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_la_presence_of_thor.txt"
+   },
+   "changed": "2 pitches with grades, bolts and lengths",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_shangri_la_sabbatical": {
+  "area": "bc_shangri_la",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Crack system in a left-facing corner. Two ways to finish: bear right to the anchor at the crack's top, or keep left in the main crack, passing a treed ledge, to the anchors under Destiny."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 25,
+    "notes": "Destiny: finger crack until it tightens, with bolts. Small gear helps."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 20,
+    "notes": "Buddha's Belly: a couple of moves straight up, then left on seams and ledges, up a bulge and a few blocks to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117092777"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117092777": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_la_sabbatical.txt"
+   },
+   "changed": "3 pitches with grades and lengths; bolt counts omitted because the text counts differently in two places",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_shangri_low_dusk_wall_heat_wave": {
+  "area": "bc_shangri_low_dusk_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "bolted",
+    "notes": "Steep blocky corner into a crack, to a nice belay ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 40,
+    "notes": "Easy rock directly above the anchors, then a short crack and corner where it steepens; an awkward heave enters a wide crack. To avoid it, traverse right and take the ramp to the ledge above. A few moves more top out the buttress."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117041079"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117041079": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_low_dusk_wall_heat_wave.txt"
+   },
+   "changed": "2 pitches with grades and lengths; rappel from a tree with two ropes, no table",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_shangri_low_dusk_wall_knocked_up_and_left_full_version": {
+  "area": "bc_shangri_low_dusk_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 25,
+    "anchor": "bolted, rap rings",
+    "notes": "One Who Flew Over the Hornets Nest: good mid-size crack system past a few ledges."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 25,
+    "bolts": 3,
+    "anchor": "bolted, rap rings",
+    "crux": true,
+    "notes": "Loose Tooth: bolt above the anchor to the ledge, a short splitter corner and the roof crack crux, with stemming. Three bolts above to the anchor."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 25,
+    "anchor": "bolted, rap rings",
+    "notes": "Corner left of the anchor, right to two bolts, crack network through a roof, staying left to the last bolt."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 35,
+    "bolts": 1,
+    "anchor": "bolted, rap rings",
+    "notes": "Continuous corner with a very short one-bolt crux, then slightly right into wider cracks to a large ledge."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 20,
+    "bolts": 1,
+    "anchor": "bolted, rap rings",
+    "notes": "Finger crack above the anchor, right across short face climbing, crack systems to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126128873"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126128873": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shangri_low_dusk_wall_knocked_up_and_left_full_version.txt"
+   },
+   "changed": "5 pitches with lengths; no grades per pitch. Descent in prose, no table",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_shannon_falls_wall_charlotte_s_ride_to_the_sky": {
+  "area": "bc_shannon_falls_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 45,
+    "anchor": "rap rings",
+    "notes": "Cardhu Crack, going past its anchors up to a ledge. Route is dirty; take a nut tool."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 15,
+    "anchor": "tree",
+    "notes": "Go up and right, then back left on a ramp following an easy hand crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "lengthM": 25,
+    "anchor": "bolted, belay in a hole",
+    "notes": "Diagonal finger crack going right; balancy and tough, likely easier when cleaned."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11-",
+    "lengthM": 40,
+    "crux": true,
+    "anchor": "bolted",
+    "notes": "Sustained and technical. Traverse right, clip a bolt, chimney on bigger gear, two more bolts to a thin seam in a tiny dihedral that opens to small cams (yellow to purple C3). Tips and finger locks appear as it eases. The crack ends; slab past two bolts at mid-5.10."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "Short, steep, juggy crack up right to a tree, then slab and a dyke traverse past two bolts with occasional gear."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 40,
+    "anchor": "bolted",
+    "notes": "Walk into the forest, then a long, easy pitch that starts with jugs and flattens into slab. A 5.8 slab move near a bolt; two or three bolts in total."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111837083"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111837083": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shannon_falls_wall_charlotte_s_ride_to_the_sky.txt"
+   },
+   "changed": "6 pitches with grades and lengths. Descent is a walk-off",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "bc_shannon_falls_wall_local_girls_are_bad": {
+  "area": "bc_shannon_falls_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "Bolted. Take the leftmost line past two bolts to a corner over a tree, clip one more, then work back right on bolts to the Local Heroes anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "crux": true,
+    "notes": "Bolts plus gear. Head left along two parallel dykes on bolts (the crux) to a fine splitter finger crack; above it, trend up and right on bolts to Local Boys' second belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "bolts": 1,
+    "notes": "Same as Local Boys."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120550345"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120550345": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shannon_falls_wall_local_girls_are_bad.txt"
+   },
+   "changed": "3 pitches with grades; no lengths. Rappel the route, no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_shannon_falls_wall_magic_carpet_ride": {
+  "area": "bc_shannon_falls_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "notes": "Grungy slab toward a bolt 15 ft up. About 5.10c from the left toward the shallow groove, closer to 5.11- from the middle of the wall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "bolts": 9,
+    "notes": "Traverse up and right, then straight up the face on small edges. Sustained."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "bolts": 6,
+    "crux": true,
+    "notes": "Varied features, trending right to a bulge with small underclings."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "bolts": 6,
+    "notes": "Bolts get further apart. The direct finish was dirty; trending right to merge with Skywalker EPB's last crack is nicer. Likely seeps."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201644539"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201644539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shannon_falls_wall_magic_carpet_ride.txt"
+   },
+   "changed": "4 pitches with grades and bolt counts; P1 grade depends on start so left to notes",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "bc_shannon_falls_wall_the_austrom": {
+  "area": "bc_shannon_falls_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "bolts": 5,
+    "notes": "Leave the ledge past one bolt to a horizontal break and mantle it. A long, excellent dyke on bolts and gear leads to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "bolts": 6,
+    "crux": true,
+    "notes": "The dyke continues more easily until the wall kicks up. Move right to a stance, clip a bolt, and do the bouldery crux on tiny edges. Two or so bolts later you reach the anchor. The old rivets here are now stainless bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "bolts": 3,
+    "notes": "Dykes to the right, linking into the Dark Matter finger crack, finishing like that pitch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11b",
+    "bolts": 12,
+    "notes": "Traverse left on dykes with growing exposure above the falls, then sustained climbing on small pockets and edges to the top. All bolts, so no rack needed."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120571158"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120571158": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_shannon_falls_wall_the_austrom.txt"
+   },
+   "changed": "4 pitches with grades and bolt counts; no lengths. Rappel with a 60 m rope, no table",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "bc_slhanay_birds_of_the_sun": {
+  "area": "bc_slhanay",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 70,
+    "anchor": "bolted",
+    "notes": "A full rope length of finger and hand crack; shared with Birds of Prey."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "Aim for the hand crack on the right, then step delicately left into exposure and traverse to the anchor. Shared with Birds of Prey."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "notes": "Left onto an easy slab and round a tree, up to a ledge and traverse left past a bolt to the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "lengthM": 25,
+    "anchor": "bolted",
+    "notes": "A puzzling corner system, face holds and difficult crack moves."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10d",
+    "lengthM": 20,
+    "notes": "A groove arcing right tests balance and footwork; escape onto the final slab by cranking a wobbly hold."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115154461"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115154461": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_birds_of_the_sun.txt"
+   },
+   "changed": "5 pitches with grades and lengths. Descent is a walk-off",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_slhanay_bonsai_tree": {
+  "area": "bc_slhanay",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12d",
+    "crux": true,
+    "notes": "A thin, tricky crack crosses a bulge to a miniature tree; above it a hard slab, and a fall risks the tree below."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "notes": "Laybacks and face moves on bolts reach a big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "notes": "Slab features lead left; exit left to join Deep Impact, or continue up to the rappel anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125009542"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125009542": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_bonsai_tree.txt"
+   },
+   "changed": "3 pitches with grades; no lengths. 3 raps with a 60 m rope, no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_slhanay_deviant_s_games": {
+  "area": "bc_slhanay",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 35,
+    "notes": "Great Drain corner crack."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a/b",
+    "notes": "30-40 m. Start up the second pitch of Great Drain and break right before the offwidth, onto the face on small cracks. Zigzags right then left; going too far right lands on Games Idiots Play, which has old bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "30-40 m. More small and hand cracks, then five old bolts up a blunt arete or slab. The crux is runout, with committed moves toward doubtful holds and bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 60,
+    "notes": "The belay is where the Great Drain crosses over; follow the ramp toward Jungle Warfare, or split it in two. Or traverse the slabs above the belay to the Great Game anchor: 5.10c, 20 m, five old bolts. A bolted rappel station is here."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109920774"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109920774": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_deviant_s_games.txt"
+   },
+   "changed": "4 pitches described (stored 5); text gives ranges in notes; no 5th described",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ }
+}
