@@ -1,0 +1,21 @@
+{
+ "or_cobra_commander_boulder": {
+  "_expect": {"name": "Cobra Commander Boulder", "region": "Oregon"},
+  "blurb": "Cobra Commander Boulder is a bouldering spot near Philomath. It has six problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121174881/cobra-commander-boulder", "https://www.mountainproject.com/area/121174866/druid-boulders", "https://www.mountainproject.com/area/106690930/marys-peak"]}
+ },
+ "or_far_east": {
+  "_expect": {"name": "Far East", "region": "Oregon"},
+  "blurb": "Far East is a basalt bouldering spot near Redmond. It has six problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127216717/far-east", "https://www.mountainproject.com/area/121651402/cline-falls-bouldering", "https://www.mountainproject.com/area/114380263/cline-falls"]}
+ },
+ "_skipped": {
+  "or_roadside_attraction_boulder": "place unsure: no page names a town; Hood River is about 35 km from the input coordinates",
+  "or_monorail_boulder_the": "place unsure: no page names a town (Quartzville Scenic Byway); nearest incorporated towns are over 25 km away",
+  "or_hallway_the": "parent The Pit is on OSU-Cascades (college) land",
+  "or_crown_point": "page carries a trespassing access issue (viaduct and railroad crossing)",
+  "or_jungle_juice_boulder": "parent MBV Boulders page carries a Private Property access issue",
+  "or_pyramid": "place unsure: pages name only Durkee (unincorporated) and Baker City (about 40 km away)"
+ },
+ "_conflicts": {}
+}

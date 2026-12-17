@@ -1,0 +1,37 @@
+{
+ "sd_first_wall": {
+  "_expect": {
+   "name": "First Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "First Wall is a crag near Lead. It has seven roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106401356/first-wall",
+    "https://www.mountainproject.com/area/105868936/sunshine"
+   ]
+  }
+ },
+ "sd_paydirt_pinnacle": {
+  "_expect": {
+   "name": "Paydirt Pinnacle",
+   "region": "South Dakota"
+  },
+  "blurb": "Paydirt Pinnacle is a crag near Hill City. It has seven roped routes graded from 5.6 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106013039/paydirt-pinnacle",
+    "https://www.mountainproject.com/area/105714243/outlets"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_mt_dallymore": "stored grades include an easy/4th-class bucket mixed with roped routes; bushwhack approach into wilderness",
+  "sd_elysium_proper": "page list mixes a boulder problem and a top-rope with roped routes; lies in a wilderness",
+  "sd_double_dyno_boulder": "place unsure: nearest incorporated town (Rapid City) is about 21 km from the input coordinates; page directions are only from Rapid City by Nemo Road",
+  "sd_bridge_boulder": "boulder sits directly under a bridge (artificial structure) in a state park",
+  "sd_reef_2": "parent pages (Mt Rushmore Nat Memorial, South Seas) carry an Access Issue box (check NPS for closures) and a sign-in; also needs squeezing through gullies",
+  "sd_right_of_passage": "access unclear: about 2 km from Mount Rushmore, beside the memorial whose pages carry Check NPS for Closures (consistency with sd_sledgehammer)"
+ },
+ "_conflicts": {}
+}

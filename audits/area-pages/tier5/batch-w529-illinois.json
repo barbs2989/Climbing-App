@@ -1,0 +1,89 @@
+{
+  "il_h_the_bar_stool": {
+    "_expect": {
+      "name": "The Bar Stool",
+      "region": "Illinois"
+    },
+    "blurb": "The Bar Stool is a single sandstone boulder within the Holy Boulders, in Jackson County in southern Illinois. It sits below and to the left of the Public Enemy Boulder. There are seven boulder problems on it, running from V0 up to V4, with five of them between V0 and V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111305231/the-bar-stool",
+        "https://www.mountainproject.com/area/108116766"
+      ]
+    }
+  },
+  "il_cemetery_wall": {
+    "_expect": {
+      "name": "Cemetery Wall",
+      "region": "Illinois"
+    },
+    "blurb": "Cemetery Wall is one of three sub-areas of The Graveyard, a sandstone bluff in southern Illinois where the boulder problems run roughly 8 to 20 feet tall. The wall is the first one met after crossing the large ditch along the path. It has seven boulder problems, from V0 to V10: one at V0, two at V1, then single problems at V3, V5, V7 and V10. One of the problems carries a PG13 style warning.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109345949/cemetery-wall",
+        "https://www.mountainproject.com/area/109332535/the-graveyard"
+      ]
+    }
+  },
+  "il_c_beaver_wall_right": {
+    "_expect": {
+      "name": "Beaver Wall Right",
+      "region": "Illinois"
+    },
+    "blurb": "Beaver Wall Right is a short section of bolted sport routes in the North Canyon at Jackson Falls, Shawnee National Forest, southern Illinois. It lies around the right-hand corner from the main Beaver Wall, past the rightmost route on that wall. Walking from the dog walk or main parking, you go beyond the Mr. Jimmy boulder; from the North Canyon access, you go just beyond the main Beaver Wall. There are seven sport routes, from 5.8 up to 5.12, including a bolted chimney and several at 5.9 and 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111193887/beaver-wall-right",
+        "https://www.mountainproject.com/area/113717757/north-canyon"
+      ]
+    }
+  },
+  "il_b_home_alone_boulder": {
+    "_expect": {
+      "name": "Home Alone Boulder",
+      "region": "Illinois"
+    },
+    "blurb": "Home Alone Boulder is a large slab boulder about halfway down the hillside at the House Boulders, a bouldering area on the western edge of Shawnee National Forest in southern Illinois. From the parking area, the trail climbs for about a minute and passes the House Party boulder before reaching it. From the Holy Boulders side, it comes after the Rattlesnake Ferry boulder. There are seven problems, from V0 to V4: four at V0 and V1, two at V3 and one at V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125194291/home-alone-boulder",
+        "https://www.mountainproject.com/area/125130649/hillside-boulders",
+        "https://www.mountainproject.com/area/121708845/house-boulders"
+      ]
+    }
+  },
+  "il_b_rattlesnake_ferry_boulders": {
+    "_expect": {
+      "name": "Rattlesnake Ferry Boulders",
+      "region": "Illinois"
+    },
+    "blurb": "The Rattlesnake Ferry Boulders are a group of sandstone boulders on the crest of the hill at the House Boulders, a bouldering area next to the Holy Boulders in southern Illinois. They sit just uphill from the Hillside Boulders; the longer switchback trail from the parking lot passes the House Party and Home Alone boulders on the way. There are seven problems, running from V1 to V5, with three at V2 and two at V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125130720/rattlesnake-ferry-boulders",
+        "https://www.mountainproject.com/area/121708845/house-boulders",
+        "https://www.mountainproject.com/area/125130649/hillside-boulders"
+      ]
+    }
+  },
+  "il_cooker_s_cave": {
+    "_expect": {
+      "name": "Cooker's Cave",
+      "region": "Illinois"
+    },
+    "blurb": "Cooker's Cave is a sandstone bouldering area at The Roost, a steep, broken cliffline and lake-side boulder field in southern Illinois. It lies just beyond the Spirit Cave. Most of the problems are on a short overhanging cliffline that leads into a large cave. There are seven boulder problems, from V4 to V12: a pair at V4, then single problems at V6, V7, V8, V10 and V12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109348416/cookers-cave",
+        "https://www.mountainproject.com/area/107017143/the-roost"
+      ]
+    }
+  },
+  "_skipped": {
+    "il_hubbard": "Street buildering on Chicago West Loop structures; parent page warns of access issues and that buildering is illegal and dangerous, so not written.",
+    "il_c_monster_mash_area": "No page found for Monster Mash Area or The Hellhole in any search or in the Holy Boulders / Other Shawnee Bouldering sub-area lists; could not fetch two pages."
+  },
+  "_conflicts": {
+    "il_b_home_alone_boulder": "Stored rock is limestone, but the House Boulders page (https://www.mountainproject.com/area/121708845/house-boulders) says the House Boulders share fine-grained grey sandstone; rock left unchanged and unnamed in the blurb."
+  }
+}

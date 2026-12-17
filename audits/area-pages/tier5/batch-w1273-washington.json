@@ -1,0 +1,73 @@
+{
+ "wa_magic_dome": {
+  "_expect": {
+   "name": "Magic Dome",
+   "region": "Washington"
+  },
+  "blurb": "Magic Dome is a crag near Leavenworth. It has five roped routes graded from 5.7 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124315831/magic-dome",
+    "https://www.mountainproject.com/area/105793210/givlers-magic-domes"
+   ]
+  }
+ },
+ "wa_megalomania": {
+  "_expect": {
+   "name": "Megalomania",
+   "region": "Washington"
+  },
+  "blurb": "Megalomania is a bouldering spot near Skykomish. Its problems are graded from V2 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119608916/megalomania",
+    "https://www.mountainproject.com/area/119608884/whiteface-cluster"
+   ]
+  }
+ },
+ "wa_metroid_prime_boulder": {
+  "_expect": {
+   "name": "Metroid Prime Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Metroid Prime Boulder is a granodiorite bouldering spot near Index. It has five problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118161753/metroid-prime-boulder",
+    "https://www.mountainproject.com/area/118251721/east-forest"
+   ]
+  }
+ },
+ "wa_midland": {
+  "_expect": {
+   "name": "Midland",
+   "region": "Washington"
+  },
+  "blurb": "Midland is a crag near North Bend. It has five roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105827404/midland",
+    "https://www.mountainproject.com/area/121083198/the-woods-group"
+   ]
+  }
+ },
+ "wa_ministry_of_magic_boulder": {
+  "_expect": {
+   "name": "Ministry of Magic Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Ministry of Magic Boulder is a bouldering spot near Skykomish. It has five problems graded from V3 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115383348/ministry-of-magic-boulder",
+    "https://www.mountainproject.com/area/115383226/prospect-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_middle_wall_4": "approach crosses railroad tracks/private orchard land; owl-nesting closure note on Lower Crag page",
+  "wa_midlands_the": "within ~0.6 km of Bridge Creek Wall golden eagle raptor closure (1.6 km rule)",
+  "wa_mirror_wall": "Exit 38 / Interstate Park (Olallie state park area, name contains park); skip by place"
+ },
+ "_conflicts": {}
+}

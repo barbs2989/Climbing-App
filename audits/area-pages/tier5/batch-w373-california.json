@@ -1,0 +1,43 @@
+{
+ "ca_pope_s_hat_2": {
+  "_expect": {"name": "Pope's Hat", "region": "California"},
+  "blurb": "Pope's Hat is a large block perched on a heap of bigger boulders beside the Live Oak Picnic Area in Joshua Tree National Park, just south of the main park road. There are six climbs: five trad lines and one top-rope, with grades from the easy 5.6 range up through the 5.10s. Lines start on nearly every side of the block, and most of the rock is solid. Getting to the base means scrambling over the smaller boulders that surround the formation.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105855297", "https://www.mountainproject.com/area/105720651/live-oak-picnic-area"]}
+ },
+ "ca_plaque_rock": {
+  "_expect": {"name": "Plaque Rock", "region": "California"},
+  "blurb": "Plaque Rock is a small, narrow boulder in Remillard Park, in the Berkeley hills of the East Bay. It takes its name from the historic plaque mounted on its face. The body of the rock is slim, with two arete lines that are vertical or close to it and two face lines that overhang. There are six problems, from easy low traverses and 5.9 aretes to much harder eliminates. Bolts on top allow all four lines on the rock to be top-roped, and the boulder faces the road. Humid air here grows moss that can cover holds.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105734120/plaque-rock", "https://www.mountainproject.com/area/105733899/remillard-park"]}
+ },
+ "ca_the_big_lie_rock": {
+  "_expect": {"name": "The Big Lie Rock", "region": "California"},
+  "blurb": "The Big Lie Rock is a small crag in the Queen Valley part of Queen Mountain, in Joshua Tree National Park, at about 5,350 feet. It sits immediately left of Spy Tower, with a gully on its left side leading toward Walt's Rocks. All six climbs are trad lines, with two at 5.6, then one each at 5.7, 5.8+, 5.9 and 5.10. The way in is a hike up the canyon toward the Cirque of the Climbables, continuing past Spy Tower to reach the rock on the same side of the canyon.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200498261/the-big-lie-rock", "https://www.mountainproject.com/area/105720627/queen-mountain"]}
+ },
+ "ca_wave_wall_the": {
+  "_expect": {"name": "Wave Wall, The", "region": "California"},
+  "blurb": "The Wave Wall is a small wall in Malibu Creek State Park in the Santa Monica Mountains, directly across the water from the Ghetto Wall. The park's climbing is on steep, pocketed volcanic rock. This wall has five sport routes, four of them in the 5.11 range and one at 5.13a, plus a single boulder problem in the V12 range. The way up to the base is a hiking chute that is loose and overgrown in places.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105895963/the-wave-wall", "https://www.mountainproject.com/area/105870845/malibu-creek-state-park"]}
+ },
+ "ca_sunrise_boulder": {
+  "_expect": {"name": "Sunrise Boulder", "region": "California"},
+  "blurb": "Sunrise Boulder is one of the many small bouldering areas around Tuolumne Meadows in Yosemite National Park, at roughly 8,200 feet. It is a big isolated block sitting on open granite slabs above Tenaya Lake. The boulder holds about six problems, running from V2 through the middle grades to a couple of problems around V9. Like most Tuolumne boulders, it lies a short walk from Highway 120.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110787937/sunrise-boulder", "https://www.mountainproject.com/area/107694496"]}
+ },
+ "ca_the_sea_wall": {
+  "_expect": {"name": "The Sea Wall", "region": "California"},
+  "blurb": "The Sea Wall is a small crag in the Entrance Area Crags section of New Jack City, in the high desert near Barstow, at about 3,650 feet. It has six routes from 5.7 up to 5.10, and four of them are set up for top-roping, with two sport leads. The wall is reached by the same approach as the nearby Caprica and Thunderdome crags, which sit north of Box Canyon. Walking times at the Entrance Area run from one to fifteen minutes from where the car is left.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122123965/the-sea-wall", "https://www.mountainproject.com/area/108075707/entrance-area-crags"]}
+ },
+ "ca_spring_lake_wall": {
+  "_expect": {"name": "Spring Lake Wall", "region": "California"},
+  "blurb": "Spring Lake Wall is a high alpine cliff in Sequoia National Park, rising right above Spring Lake near the head of Cliff Creek Canyon. The lake is near 10,000 feet, the base of the wall is around 10,300 feet and the top is about 11,400 feet. There are six long alpine routes, running from 5.6 up to 5.11 and reaching eight to twelve pitches on the harder lines. They follow cracks and corners, many of them vegetated. The hike in from Mineral King crosses Timber Gap and descends into Cliff Creek.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112032493/spring-lake-wall", "https://americanalpineclub.org/publications/alpine-journal/spring-lake-wall-new-routes-and-other-climbs/"]}
+ },
+ "_skipped": {
+  "ca_pywiack_boulder": "no fetched page about Pywiack Boulder itself; only the parent Pywiack Boulders and Tuolumne Bouldering pages (no descriptions) and route search hits"
+ },
+ "_conflicts": {
+  "ca_spring_lake_wall": "Stored rock is volcanic rock, but the American Alpine Club article describes the surrounding Sequoia high country as granite: https://americanalpineclub.org/publications/alpine-journal/spring-lake-wall-new-routes-and-other-climbs/"
+ }
+}

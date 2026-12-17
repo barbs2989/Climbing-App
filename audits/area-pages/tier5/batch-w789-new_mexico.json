@@ -1,0 +1,24 @@
+{
+ "nm_river_wall": {
+  "_expect": {"name": "River Wall", "region": "New Mexico"},
+  "blurb": "River Wall is a basalt crag near Arroyo Hondo. It has seven roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106082040/river-wall", "https://www.mountainproject.com/area/106076750/john-dunn-bridge-area"]}
+ },
+ "nm_bleachers_the": {
+  "_expect": {"name": "Bleachers, The", "region": "New Mexico"},
+  "blurb": "The Bleachers is a northeast-facing crag in Pecos River Canyon, near Pecos. It has seven roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105901984/the-bleachers", "https://www.mountainproject.com/area/105901945/pecos-river-canyon"]}
+ },
+ "nm_possum_junction": {
+  "_expect": {"name": "Possum Junction", "region": "New Mexico"},
+  "blurb": "Possum Junction is a limestone crag near Placitas. It has seven roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108420600/possum-junction", "https://www.mountainproject.com/area/107304537/the-terrace"]}
+ },
+ "_skipped": {
+  "nm_scoop_boulder_the": "under The Pond, whose page says climbing needs registration on private property",
+  "nm_spook_outlying_boulders": "page mixes boulder problems with a top-rope route, so a count would mislead",
+  "nm_ship_rock": "Ship Rock (listed skip, tribal land)",
+  "nm_other_side_the": "identity unsure: the fetched Cockscomb Crag page lists 'The Other Side' as a route, not a sub-area, and it sits in Diablo Canyon",
+  "nm_nmmc_rocks": "mixes top-rope and sport routes; sits beside the Sandia Pueblo boundary"
+ }
+}

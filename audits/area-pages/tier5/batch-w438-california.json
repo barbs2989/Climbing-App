@@ -1,0 +1,112 @@
+{
+  "ca_flintstone_rock": {
+    "_expect": {
+      "name": "Flintstone Rock",
+      "region": "California"
+    },
+    "blurb": "Flintstone Rock is a formation in Pine Canyon inside Mount Diablo State Park, in the East Bay. It has five climbs: four sport lines and one top-rope route, with grades from 5.8 up to 5.10. One bolted line follows a face on a slab that has split away from the main cliff, another climbs a chimney, and a large overhanging cave to the left is mostly undeveloped. The overhang throws shade beneath it. The sandstone is fragile in places and stays wet for days after rain.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107982529/flintstone-rock",
+        "https://www.mountainproject.com/area/105734096/pine-canyon"
+      ]
+    }
+  },
+  "ca_mammoth_rock_3": {
+    "_expect": {
+      "name": "Mammoth Rock",
+      "region": "California"
+    },
+    "blurb": "Mammoth Rock is the biggest formation on the floor of Pine Canyon in Mount Diablo State Park, and the first large rock passed on the trail toward Miller Pillar and Flintstone Rock. It has five climbs: four sport and one trad. Most are 5.10, with one 5.11 and one easier 5.7 line, and two of the sport routes run two pitches. The formation sits among sandstone outcrops, and the canyon around it has loose rock in places.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111065609/mammoth-rock",
+        "https://www.mountainproject.com/area/105734096/pine-canyon"
+      ]
+    }
+  },
+  "ca_leaning_tower_the": {
+    "_expect": {
+      "name": "Leaning Tower, The",
+      "region": "California"
+    },
+    "blurb": "The Leaning Tower is a free-standing rock on Mount Tamalpais in Marin County, the next main formation past the observation tower and just south of Oberman's Rock, at roughly 2,450 feet. The climbing is top rope and trad, with grades running from 5.5 up to 5.11. Routes can be walked off the top, and a short downhill trail leads to the base from the main path below the lookout tower.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734168/leaning-tower-the",
+        "https://www.mountainproject.com/area/105733923/mount-tamalpais"
+      ]
+    }
+  },
+  "ca_pixar_wall": {
+    "_expect": {
+      "name": "Pixar Wall",
+      "region": "California"
+    },
+    "blurb": "Pixar Wall is a small hillside wall in the Echo Rock Area of central Joshua Tree National Park, at about 4,300 feet. It is one of three sections of the Pixar Wall Area, alongside Eva Slab and Walee Rock. Five routes mix crack and face climbing on featured, patina-covered rock: two sport lines and three trad. One line is around 5.4, three sit near 5.7, and the hardest is a 5.10 trad crack.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106675322/pixar-wall",
+        "https://www.mountainproject.com/area/106634555/pixar-wall-area"
+      ]
+    }
+  },
+  "ca_north_side_hidden_cove": {
+    "_expect": {
+      "name": "North side (Hidden Cove)",
+      "region": "California"
+    },
+    "blurb": "The north side of Hidden Cove is a bouldering section of the Black Sand Beach area, west of the Golden Gate Bridge in Marin County, within the Golden Gate National Recreation Area. It is an overhanging cove of twisty, contorted rock, and some of the boulders near the approach came down from a nearby cliff. The problems are all steep and range from V2 up to V9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116582675/north-side-hidden-cove",
+        "https://www.mountainproject.com/area/108049278/hidden-cove"
+      ]
+    }
+  },
+  "ca_presto_digitator": {
+    "_expect": {
+      "name": "Presto Digitator",
+      "region": "California"
+    },
+    "blurb": "Presto Digitator is a small bouldering spot on the southwest side of the Island Area at Mount Rubidoux in Riverside, at about 1,200 feet. It holds five problems: two at the V0 level, then one each near V2, V4 and V6. It sits south of Peppertree Boulder, Tombstone Rock and Dynamite Boulder, reached by heading southwest from the top of the Island Area.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107996786/presto-digitator",
+        "https://www.mountainproject.com/area/106410546/island-area"
+      ]
+    }
+  },
+  "ca_purple_pyramid_the": {
+    "_expect": {
+      "name": "Purple Pyramid, The",
+      "region": "California"
+    },
+    "blurb": "The Purple Pyramid is a boulder in the Purple Stones North section of the Purple Stones bouldering area, in the Santa Monica Mountains east of Topanga Canyon Boulevard, at about 540 feet. It sits in the main north area, south of the Naked Edge and Zodiac boulders. Five problems are on it: three at the easiest V-easy level and two at V1. One face has cobbly, juggy holds and another has its own problems. The rock can turn soft and brittle after rain.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112930128/the-purple-pyramid",
+        "https://www.mountainproject.com/area/106484294/purple-stones"
+      ]
+    }
+  },
+  "ca_rectory_east_face": {
+    "_expect": {
+      "name": "Rectory - East Face",
+      "region": "California"
+    },
+    "blurb": "The east face of the Rectory is in the Church Domes section of the Domeland Wilderness in the southern Sierra, at roughly 8,300 feet. It sits across a steep notch from the Convent. There are five routes, all trad and all in the 5.10 range, with several of them bolted lines. The Rectory as a whole is crossed by horizontal dikes, and the wall is visible from the end of the access road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106883987/rectory-east-face",
+        "https://www.mountainproject.com/area/106883781/the-rectory"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ca_north_side_hidden_cove": "Stored rock is greywacke, but both fetched pages (https://www.mountainproject.com/area/116582675/north-side-hidden-cove and https://www.mountainproject.com/area/108049278/hidden-cove) describe serpentine. Also the page lists 3 problems (V2, V3, V5) versus 5 stored; no rock named in blurb.",
+    "ca_leaning_tower_the": "Stored aspect is E; the area page (https://www.mountainproject.com/area/105734168/leaning-tower-the) says it mainly faces southeast, while the Tamalpais page says the climbing faces east. That page lists 4 routes versus 5 stored. No compass word used.",
+    "ca_rectory_east_face": "Stored rock is granodiorite; the Rectory page (https://www.mountainproject.com/area/106883781/the-rectory) says its rock is unlike most of the area's granite. No rock named in blurb."
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "wy_the_mud_puppy": {
+  "_expect": {"name": "The Mud Puppy", "region": "Wyoming"},
+  "blurb": "The Mud Puppy is a crag near Cody. It has seven roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123875757/the-mud-puppy", "https://www.mountainproject.com/area/123875746/the-spires"]}
+ },
+ "wy_south_buttress": {
+  "_expect": {"name": "South Buttress", "region": "Wyoming"},
+  "blurb": "South Buttress is a crag near Pinedale. It has seven roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106568261/south-buttress", "https://www.mountainproject.com/area/106568250/lizard-rockshonzel-and-grettel"]}
+ },
+ "_skipped": {
+  "wy_poison_ivy_boulder": "Sinks Canyon (Nature Center Boulders): approach starts at the nature center parking lot in Sinks Canyon State Park; skipped by place",
+  "wy_rusty_cage": "within 1.0 km of Munitions Roof (about 0.4 km) - Ten Sleep raptor closure",
+  "wy_sherard_tower": "page lists aid (A0/C0) and Project entries mixed with roped routes; also Reese Mtn near Guernsey State Park",
+  "wy_south_side": "Squaretop Boulder in Sinks Canyon, approached from the canyon's park-side lots; Sinks Canyon State Park not shown to be outside; skipped by place",
+  "wy_the_lunch_boulder": "placeholder entry (The Lunch Downclimb, V-easy) in list; Tensleep Bowl boulders near Teton area",
+  "wy_the_terrace": "Sinks Canyon (American Water): page says granite vs stored quartz diorite, approach by climbing another route, Sinks Canyon State Park side; place unsure"
+ },
+ "_conflicts": {}
+}

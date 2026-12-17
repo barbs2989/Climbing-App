@@ -1,0 +1,38 @@
+{
+ "me_peary_boulder": {
+  "_expect": {"name": "Peary Boulder", "region": "Maine"},
+  "blurb": "Peary Boulder is the largest of the three boulders sitting below the main rock formation at Jockey Cap, in Maine's Western Mountains. It has seven bouldering problems running from V1 to V4, plus a few long traverses across its south face, the side that faces downhill.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119377271/peary-boulder", "https://www.mountainproject.com/area/117114430/jockey-cap-bouldering"]}
+ },
+ "me_slab_wall": {
+  "_expect": {"name": "Slab Wall", "region": "Maine"},
+  "blurb": "Slab Wall is a bouldering wall about 50 yards long in the Midcoast region of Maine. It stands on the left of the short trail leading down to the Lisbon Falls boulder, just before the path opens out into the clearing. There are seven problems, graded V2 to V5. The holds are small crimps, and several of the lines finish with fairly tall top-outs.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125228553/slab-wall", "https://www.mountainproject.com/area/107398977/lisbon-falls-boulder"]}
+ },
+ "me_dump_cave": {
+  "_expect": {"name": "Dump Cave", "region": "Maine"},
+  "blurb": "Dump Cave is a boulder cave beside the eastern edge of a landfill in West Bath, in Maine's Midcoast. A cliff band 15 to 20 feet tall stands about 100 feet north of the cave, and the cave itself lies south of it. There are seven problems, from V0 up to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124572284/dump-cave", "https://www.mountainproject.com/area/118782769/whiskeag-crag"]}
+ },
+ "me_crack_house_boulder": {
+  "_expect": {"name": "Crack House boulder", "region": "Maine"},
+  "blurb": "Crack House boulder is a large wall split by three cracks, found uphill from the Pompadour boulder in The Spot, a bouldering zone in Camden Hills State Park above the Guide Wall. The rock is gneiss. There are seven problems from V1 to V5, and the wall is tall enough that some lines are highball.",
+  "rock": "gneiss",
+  "review": {"sources": ["https://www.mountainproject.com/area/118065577/crack-house-boulder", "https://www.mountainproject.com/area/110778174/the-spot"]}
+ },
+ "me_clubhouse_the": {
+  "_expect": {"name": "Clubhouse, The", "region": "Maine"},
+  "blurb": "The Clubhouse is a pair of boulders on the blue trail in Kenyon Hill Preserve, on Maine's Southern Coast. From the traverse boulder, the first Clubhouse boulder is visible about 50 yards on, past a mossy rock face, and the second lies a few hundred feet further along the trail. There are seven problems, spanning V1 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120403272/the-clubhouse", "https://www.mountainproject.com/area/120402887/kenyon-hill-preserve"]}
+ },
+ "me_acdc_boulder": {
+  "_expect": {"name": "ACDC Boulder", "region": "Maine"},
+  "blurb": "ACDC Boulder is an overhanging ledge of granite in Windham, in the Greater Portland area of Maine, set a little way into the woods beside the power line corridor. There are seven problems, from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122829764/acdc-boulder", "https://www.mountainproject.com/area/113796729/greater-portland"]}
+ },
+ "_skipped": {
+  "me_big_bloc": "No page found for Big Bloc / North of the Power Line after several searches; no page about the crag itself",
+  "me_fuller_boulder": "No page found for Fuller Boulder or Meadowbrook Boulder after several searches; no page about the crag itself"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,37 @@
+{
+ "wa_south_face_2": {
+  "_expect": {
+   "name": "South Face",
+   "region": "Washington"
+  },
+  "blurb": "South Face is a crag near Spokane Valley. It has seven roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107791995/south-face",
+    "https://www.mountainproject.com/area/105882656/big-rock"
+   ]
+  }
+ },
+ "wa_swamp_thing_boulder": {
+  "_expect": {
+   "name": "Swamp Thing Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Swamp Thing Boulder is a bouldering spot near Skykomish. Its problems are graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115385113/swamp-thing-boulder",
+    "https://www.mountainproject.com/area/115194022/jungle-gym-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_south_slab": "place: Mt Erie / Anacortes community forest lands (city/county forest), skip by place",
+  "wa_storybrook_boulders": "place unsure: nearest incorporated town (Skykomish) is 24.1 km away, over 20 km",
+  "wa_sword_boulder": "within 1.5 km of Bridge Creek Wall (about 0.8 km): Leavenworth-area golden eagle raptor closure",
+  "wa_the_cinder_block": "place: parent Dishman page directs parking at Dishman Hills Natural Area (county/public natural area); approach starts there",
+  "wa_the_stepping_stone": "place unsure: nearest incorporated town (Winthrop) about 31 km away; Mazama is unincorporated",
+  "wa_thunderclap_boulder": "place unsure: nearest incorporated town (Skykomish) about 24 km away, over 20 km"
+ },
+ "_conflicts": {}
+}

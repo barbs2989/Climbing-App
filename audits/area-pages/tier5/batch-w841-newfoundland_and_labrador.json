@@ -1,0 +1,73 @@
+{
+ "nl_northern_harbor_boulders": {
+  "_expect": {
+   "name": "Northern Harbor Boulders",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Northern Harbor Boulders is a granite bouldering spot near Wareham. It has seven problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110571874/northern-harbor-boulders",
+    "https://www.mountainproject.com/area/109055228/fair-island"
+   ]
+  }
+ },
+ "nl_deadmans_bay": {
+  "_expect": {
+   "name": "Deadmans Bay",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Deadmans Bay is a crag near Blackhead. It has seven ice routes graded from WI2 to WI4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112149321/deadmans-bay",
+    "https://www.mountainproject.com/area/117012996/st-johns-area"
+   ]
+  }
+ },
+ "nl_the_locker": {
+  "_expect": {
+   "name": "The Locker",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "The Locker is a crag near Flatrock. It has seven roped routes graded from 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108097385/the-locker",
+    "https://www.mountainproject.com/area/107469993/flatrock"
+   ]
+  }
+ },
+ "nl_tiger_slabs": {
+  "_expect": {
+   "name": "Tiger Slabs",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Tiger Slabs is a crag near Swift Current. It has seven roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108197396/tiger-slabs",
+    "https://www.mountainproject.com/area/108197386/swift-current"
+   ]
+  }
+ },
+ "nl_weather_wall": {
+  "_expect": {
+   "name": "Weather Wall",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Weather Wall is a crag near Swift Current. It has seven roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110838134/weather-wall",
+    "https://www.mountainproject.com/area/108197386/swift-current"
+   ]
+  }
+ },
+ "_skipped": {
+  "nl_mandolin": "place unsure: highway-side boulder, page gives no town and coordinates are well west of Bay Bulls/Witless Bay",
+  "nl_international": "list mixes a boulder problem with roped routes",
+  "nl_backside_of_mount_shana": "list mixes ice, mixed (M) and roped rock routes"
+ },
+ "_conflicts": {}
+}

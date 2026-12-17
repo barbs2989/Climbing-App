@@ -1,0 +1,32 @@
+{
+ "ny_castle_grayskull": {
+  "_expect": {"name": "Castle Grayskull", "region": "New York"},
+  "blurb": "Castle Grayskull is a crag in Stony Clove, near Hunter. It has five ice routes graded from WI3 to WI4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116548300/castle-grayskull", "https://www.mountainproject.com/route/116558283/castle-ramp"]}
+ },
+ "ny_case_wall": {
+  "_expect": {"name": "Case Wall", "region": "New York"},
+  "blurb": "Case Wall is a crag in Chapel Pond Pass, near Keene Valley. It has five roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113608828/case-wall", "https://www.mountainproject.com/route/113795869/on-the-case"]}
+ },
+ "ny_castle": {
+  "_expect": {"name": "Castle", "region": "New York"},
+  "blurb": "Castle is a bouldering spot near Caroga Lake. Its problems are graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117070889/castle", "https://www.mountainproject.com/route/118706531/things-fall-apart"]}
+ },
+ "ny_cedar_river_crag": {
+  "_expect": {"name": "Cedar River Crag", "region": "New York"},
+  "blurb": "Cedar River Crag is a crag near Indian Lake. Its roped routes are graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109433504/cedar-river-crag", "https://www.mountainproject.com/area/109476768/indian-lake-region"]}
+ },
+ "ny_fortress": {
+  "_expect": {"name": "Fortress", "region": "New York"},
+  "blurb": "Fortress is a bouldering spot near Caroga Lake. It has five problems graded from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106402236/fortress", "https://www.mountainproject.com/route/106634965/try-or-cry"]}
+ },
+ "_skipped": {
+  "ny_highside": "place unsure: page names no town and coordinates do not plainly point to one (also mixes M grades)",
+  "ny_faith_in_friction_boulder": "under Fort Tryon Park (NYC city park)",
+  "ny_v_e_macy_park": "whole-park catch-all page under the state, not a single crag"
+ }
+}

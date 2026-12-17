@@ -1,0 +1,36 @@
+{
+ "ut_tear_garden": {
+  "_expect": {
+   "name": "Tear Garden",
+   "region": "Utah"
+  },
+  "blurb": "Tear Garden is an east-facing crag near Cottonwood Heights. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739602/tear-garden",
+    "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"
+   ]
+  }
+ },
+ "ut_shady_lane": {
+  "_expect": {
+   "name": "Shady Lane",
+   "region": "Utah"
+  },
+  "blurb": "Shady Lane is a crag near Fountain Green. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739680/shady-lane",
+    "https://www.mountainproject.com/area/106479936/right-fork"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_railside_boulder": "placeholder 'V-easy' entry on the page; town (Tooele/Grantsville) about 19-21 km, place unsure",
+  "ut_east_fin_gully": "own page carries the Gate Buttress / LDS Church lease box",
+  "ut_the_oracle": "stored grades include aid; mixes aid with free climbing",
+  "ut_lower_freedom_wall": "own page carries the Gate Buttress / LDS Church lease box",
+  "ut_chainsaw_boulders": "place unsure: nearest incorporated town Hurricane is 20.8 km away (over the 20 km limit); rock and aspect unstated",
+  "ut_fairmont_boulder": "own page lists only one climb against input count of five"
+ }
+}

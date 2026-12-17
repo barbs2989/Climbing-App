@@ -1,0 +1,25 @@
+{
+  "wy_fishhead_boulder": {
+    "_expect": {
+      "name": "Fishhead Boulder",
+      "region": "Wyoming"
+    },
+    "blurb": "Fishhead Boulder is a bouldering spot near Cody. It has seven problems graded from V0 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121152089/fishhead-boulder",
+        "https://www.mountainproject.com/area/109488767/the-highway-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_east_face": "place unsure: nearest incorporated town Buffalo is 23.3 km away (over the 20 km limit)",
+    "wy_granite_buttress": "Sinks Canyon: approach starts at Bruce's lot and no fetched page shows the crag is outside the state park; skipped as possible Sinks Canyon State Park",
+    "wy_granite_buttress_west_flank": "Sinks Canyon: approach starts at Bruce's lot and hike, no fetched page shows it is outside the state park; skipped as possible Sinks Canyon State Park",
+    "wy_haystack": "Access Issue boxes on page: crossing private land, closures via ranchers/BLM, low-profile note",
+    "wy_iceberg": "place unsure: nearest incorporated town Casper is 54.8 km away (over 20 km); Alcova unincorporated",
+    "wy_nexus_area_east_rock_shop": "Access Issue: private property boundary on page; also nearest town Lander is about 38 km away",
+    "wy_north_corner": "mixed list: 'North Corner Layback' carries a V-easy placeholder grade beside roped routes, bouldering grade bucket mixed with roped; Vedauwoo parent carries Access Issue box"
+  },
+  "_conflicts": {}
+}

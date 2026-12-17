@@ -5,7 +5,7 @@
 // Two maps in ClimbMatchCore.jsx describe waypoint types and they are maintained separately:
 //
 //   WP_TYPE_MAP  ~30 raw spellings -> a canonical type      ("lake" -> "Water")
-//   WP_STYLE     a canonical type  -> {color, glyph}        ("Water" -> blue "≈")
+//   WP_STYLE     a canonical type  -> {color}, its icon in WP_SVG  ("Water" -> blue drop)
 //
 // Nothing tied them together, and they drifted. WP_TYPE_MAP emitted five canonical types --
 // Base, Crag, Pass, Approach, Landmark -- that WP_STYLE had no entry for, so all five fell
@@ -106,24 +106,27 @@ else {
   }
 }
 
-// ── 2. no glyph may be an emoji ──────────────────────────────────────────────
-// A codepoint with emoji presentation is painted by the font's colour glyph and IGNORES the
-// CSS `color` beside it, so it would silently drop the hue while still looking like a fix.
-// That is not hypothetical: the bug being guarded here rendered as 📍, whose colour no call
-// site could ever control.
-const glyphs = [...styleBlock.matchAll(/([A-Z][A-Za-z]*)\s*:\s*\{[^}]*glyph\s*:\s*"([^"]+)"/g)].map((m) => ({ type: m[1], glyph: m[2] }));
-if (glyphs.length !== styled.size) bad(`parsed ${glyphs.length} glyphs for ${styled.size} styled types — the parse broke`);
-else {
-  // `\p{Emoji_Presentation}` is the exact question — "does this codepoint default to the
-  // font's COLOUR glyph" — so no range needs maintaining and nothing needs grandfathering.
-  // A hand-rolled codepoint range was tried first and called the existing, working ⚑ and ⚠ a
-  // defect: both are Emoji=Yes but Emoji_Presentation=No, i.e. they render as text and DO take
-  // their colour. Widening a range by name would have hidden the next real one.
-  // U+FE0F is checked separately: it forces emoji presentation onto a text character, so
-  // `"⚠️"` must fail where bare `"⚠"` passes.
-  const offenders = glyphs.filter(({ glyph }) => /\p{Emoji_Presentation}/u.test(glyph) || glyph.includes("️"));
-  if (offenders.length) bad(`glyphs that render as emoji and would ignore their colour: ${offenders.map((g) => `${g.type} "${g.glyph}"`).join(", ")}`);
-  else ok(`all ${glyphs.length} glyphs are text-presentation characters that take their colour`);
+// ── 2. every type has a DRAWN icon ───────────────────────────────────────────
+// The glyphs were font characters until 2026-12-16 (owner: "I don't like the crag waypoint on the map"); each phone's
+// font drew them differently and ▩, the crag, read as a hatched square. Each type is now an SVG in WP_SVG, and the
+// Crag draws the climb's DiscIcon. A type in WP_STYLE with no WP_SVG entry would draw the hollow "unknown" ring,
+// the old ○ fallback, so a missing entry fails here before section 4 has to catch it on a rendered page.
+{
+  const svgBlock = slice("const WP_SVG={", "\n};");
+  if (!svgBlock) bad("ANCHOR LOST: could not find `const WP_SVG={` in ClimbMatchCore.jsx");
+  else {
+    const drawn = new Set([...svgBlock.matchAll(/^\s*([A-Z][A-Za-z]*)\s*:\s*'/gm)].map((m) => m[1]));
+    if (drawn.size < 5) bad(`parsed only ${drawn.size} WP_SVG entries — the parse broke, this is not a clean result`);
+    else {
+      const undrawn = [...styled].filter((t) => t !== "Crag" && !drawn.has(t));
+      if (undrawn.length) bad(`WP_STYLE types with no drawn icon in WP_SVG: ${undrawn.join(", ")} — they render the hollow "unknown" ring`);
+      else ok(`all ${styled.size} types have a drawn icon (${drawn.size} in WP_SVG, the Crag from DiscIcon)`);
+      // An SVG path carries no text, so no emoji can sneak in; but a stray character in the markup would.
+      const offenders = [...svgBlock.matchAll(/'([^']*)'/g)].map((m) => m[1]).filter((t) => /\p{Emoji_Presentation}/u.test(t));
+      if (offenders.length) bad(`WP_SVG markup carries an emoji: ${offenders.join(" ")}`);
+    }
+  }
+  if (/glyph\s*:\s*"/.test(styleBlock)) bad("WP_STYLE carries a `glyph:` character again — the icons are drawn (WP_SVG), and a typed glyph is the defect this section closed");
 }
 
 // ── 2b. no two types may be drawn in colours the eye cannot tell apart ─────────
@@ -360,7 +363,8 @@ export function render(route, tab) {
     // here is that pin and not stray copy. That is not incidental: Approach was first given a
     // plain "→", which appears 104 times as ordinary UI copy, and this assertion could not
     // have distinguished the pin from a "See all →" link. See the note beside WP_STYLE.
-    const want = [["Base", "⊥"], ["Crag", "▩"], ["Pass", "◡"], ["Approach", "⇢"], ["Landmark", "◉"], ["Water (from raw \"Lake\")", "≈"]];
+    // Each drawn icon names its type (`data-wp-icon`), so a hit is that pin and nothing else on the page.
+    const want = [["Base", 'data-wp-icon="Base"'], ["Crag", 'data-wp-icon="Crag"'], ["Pass", 'data-wp-icon="Pass"'], ["Approach", 'data-wp-icon="Approach"'], ["Landmark", 'data-wp-icon="Landmark"'], ["Water (from raw \"Lake\")", 'data-wp-icon="Water"']];
     /* TWO occurrences, not one, and that floor is load-bearing. Each type renders on two
        surfaces — the waypoint list row and the map legend — and an "appears at least once"
        test is satisfied by EITHER. Measured: blanking the list's `wpGlyph(_wty)` left this
@@ -373,8 +377,8 @@ export function render(route, tab) {
     else ok(`all ${want.length} pins render from their RAW spellings, on both the list and the legend`);
     /* The fallback was 📍 until polish round 3 (the app draws no emoji, check:no-emoji); it is now
        "○", which occurs nowhere else in app source, so a hit is still an unstyled waypoint. */
-    if (html.includes("○")) bad("the fallback ○ still renders — a waypoint type is reaching the screen unstyled");
-    else ok("no fallback ○ anywhere in the rendered route");
+    if (html.includes('data-wp-icon="unknown"')) bad("the fallback ring renders — a waypoint type is reaching the screen unstyled");
+    else ok("no fallback (unknown) icon anywhere in the rendered route");
   }
   /* A CRAG route (trad/sport/bouldering, not on a peak) carries no WAYPOINTS list and no "What
      to expect" card — a product decision, and the probe above is alpine for that reason. The
@@ -411,18 +415,19 @@ export function render(route, tab) {
 
 console.log();
 if (failed) { console.log(`${GUARD} FAILED — ${failed} problem(s).\n`); process.exit(1); }
-console.log(`${GUARD} ok — the two waypoint maps agree, every glyph takes its colour, and no lookup reads a raw type.\n`);
+console.log(`${GUARD} ok — the two waypoint maps agree, every type has a drawn icon, and no lookup reads a raw type.\n`);
 process.exit(0);
 
 // Injection cases — all 8 run and all 8 caught, each naming its own defect:
 //   1.  delete the ` Base:{…},` line from WP_STYLE      -> `WP_TYPE_MAP emits "Base"` … no entry
-//   2.  a glyph becomes an emoji (U+1F4CD)              -> "render as emoji"
-//   2b. a text glyph forced to emoji with U+FE0F ("⚠️")  -> "render as emoji"   (bare "⚠" must PASS)
+//   2.  delete the ` Pass:'…'` line from WP_SVG          -> "no drawn icon in WP_SVG: Pass" (2026-12-16; the emoji
+//       cases 2/2b retired with the typed glyphs)
+//   2b. break the icon's `data-wp-icon` attribute        -> "missing a surface" for all six
 //   3.  revert a marker to `wc[wp.type]`                -> names ClimbMatchCore.jsx and the line
 //   4.  revert `wpColor(_wty)` to `wpColor(w.type)`     -> names RouteDetail.jsx and the line
 //   5.  rename `const WP_STYLE={`                       -> ANCHOR LOST, "nothing below was checked"
 //   6.  add "Foo" to WP_TYPES                           -> "WP_TYPES offers Foo"
-//   7.  blank the Overview list's `:wpGlyph(_wt);`      -> "missing a surface" (only section 4 sees it)
+//   7.  blank the waypoint list's `wpGlyph(_wt,16)`     -> "missing a surface" (only section 4 sees it)
 //   8.  make wpType() stop normalising                  -> "missing a surface"
 //   9.  set Approach back to C.indigo                   -> "Campsite … and Approach … only 8.2 apart"
 //   10. set Topout to C.nope (an unknown token)          -> "could not resolve Topout (C.nope)"

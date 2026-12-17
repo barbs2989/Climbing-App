@@ -1,0 +1,113 @@
+{
+  "id_great_wall": {
+    "_expect": {
+      "name": "Great Wall",
+      "region": "Idaho"
+    },
+    "blurb": "Great Wall is a wall inside City of Rocks in southern Idaho, set north of Stripe Rock and reached from the Circle Creek overlook trail. It is built in two tiers: the upper tier carries several long lines, while the lower tier holds a couple of shorter corner routes. There are five routes in total, four of them trad and one bolted sport line. The stone is varnished, pocketed granite, and some lines run to two pitches.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106183626/great-wall",
+        "https://www.summitpost.org/great-wall-5-9-5-10d/854107"
+      ]
+    }
+  },
+  "id_camp_ground_area_2": {
+    "_expect": {
+      "name": "Camp Ground Area",
+      "region": "Idaho"
+    },
+    "blurb": "Camp Ground Area is a cluster of boulders in the Reynolds Creek area of southwestern Idaho, about an hour from Boise. The boulders sit up the hill just above a primitive campsite on a dirt road off Upper Reynolds Creek Road. There are five problems here, up to V3, spread over a few medium-sized boulders close to one another.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123989392/camp-ground-area",
+        "https://www.mountainproject.com/area/107468737/reynolds-creek"
+      ]
+    }
+  },
+  "id_brad_s_pit": {
+    "_expect": {
+      "name": "Brad's Pit",
+      "region": "Idaho"
+    },
+    "blurb": "Brad's Pit is a small bouldering zone in the Playground section of the Bogus Basin Road boulders, north of Boise in southwestern Idaho. The problems sit in a gully, and the closest boulders are near the road, while the tallest ones in the pit can be seen from the roadside. There are five problems, three at VB and two at V0.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113018546/brads-pit",
+        "https://www.mountainproject.com/area/113018303/the-playground",
+        "https://mountainproject.com/area/112932721/bogus-basin-road-boulders"
+      ]
+    }
+  },
+  "id_hummingbird_corridor": {
+    "_expect": {
+      "name": "Hummingbird Corridor",
+      "region": "Idaho"
+    },
+    "blurb": "Hummingbird Corridor is a narrow corridor in City of Rocks, southern Idaho, roughly a hundred yards down the drainage from Transformer Corridor. Its entrance is tucked away, with a faint path running behind it. The five routes here are all bolted sport lines, with grades running from 5.11 into the low 5.12s. The rock is granite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111951859/hummingbird-corridor",
+        "https://www.mountainproject.com/area/105739322/city-of-rocks"
+      ]
+    }
+  },
+  "id_indian_chief_rock": {
+    "_expect": {
+      "name": "Indian Chief Rock",
+      "region": "Idaho"
+    },
+    "blurb": "Indian Chief Rock is a granite crag about 100 feet high in City of Rocks, southern Idaho, reached by driving the Twin Sisters road from the main campground. Its southwest face sits at a lower angle than the rest of the formation. There are five routes: four trad lines running from 5.5 to 5.8, plus a single bolted sport route at 5.11. The granite is pale and textured.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106856466/indian-chief-rock",
+        "https://www.mountainproject.com/area/105739322/city-of-rocks"
+      ]
+    }
+  },
+  "id_james_bond_wall": {
+    "_expect": {
+      "name": "James Bond Wall",
+      "region": "Idaho"
+    },
+    "blurb": "James Bond Wall is a short, steep section of Box Canyon in the Lemhi Range of central Idaho, just up the road from the lower slabs. Limestone makes up the canyon, and most of it is slabby, but this wall is steeper terrain. It has five routes: four bolted sport climbs from the 5.10s into the 5.13s, and one trad line in the 5.9 range.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108131830/james-bond-wall",
+        "https://www.mountainproject.com/area/107290450/box-canyon"
+      ]
+    }
+  },
+  "id_inbred_boulder": {
+    "_expect": {
+      "name": "Inbred Boulder",
+      "region": "Idaho"
+    },
+    "blurb": "Inbred Boulder is a single short boulder in the Swan Falls bouldering area, on the east bank of the Snake River near Swan Falls Dam in southwestern Idaho. The rock is basalt. It carries five problems: two at V2, then one each at V6, V7 and V8. The walk from the road turnoff is about 200 feet.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112849980/inbred-boulder",
+        "https://www.mountainproject.com/area/106234652/swan-falls"
+      ]
+    }
+  },
+  "id_jackpot_area": {
+    "_expect": {
+      "name": "Jackpot Area",
+      "region": "Idaho"
+    },
+    "blurb": "Jackpot Area is a group of boulders on the north shore of Dierkes Lake in the Snake River Canyon near Twin Falls, southern Idaho. It sits close to the point where the roped routes of the north shore begin. The basalt is featured with huecos, pockets, crimps and slopers. There are five problems, three at V3 and two at V5.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/110204424/jackpot-area",
+        "https://www.mountainproject.com/area/110140802/dierkes-lake-bouldering"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "id_great_wall": "Stats put grades at 5.8-5.9; pages (https://www.mountainproject.com/area/106183626/great-wall, https://www.summitpost.org/great-wall-5-9-5-10d/854107) list 5.10a-5.10d routes; grades omitted from blurb.",
+    "id_camp_ground_area_2": "Stored rock basalt; https://www.mountainproject.com/area/123989371/camp-ground-area says granite and https://www.mountainproject.com/area/107468737/reynolds-creek says granite and volcanic rock; rock omitted from blurb.",
+    "id_indian_chief_rock": "https://rakkup.com/guidebook/city-of-rocks-climbing/indian-chief/s13770 lists 11 climbs (mostly toprope); MP lists 5. Blurb follows the 5."
+  }
+}

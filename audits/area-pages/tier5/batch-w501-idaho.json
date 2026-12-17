@@ -1,0 +1,79 @@
+{
+  "id_nowhere_wall": {
+    "_expect": {
+      "name": "Nowhere Wall",
+      "region": "Idaho"
+    },
+    "blurb": "Nowhere Wall is a south-facing cliff on the north side of the Snake River Canyon near Twin Falls, just west of Devils Corral and among the North Rim crags. It has eight routes: seven sport lines and one trad line. Grades run from 5.8 to 5.11, with three at 5.9, two at 5.10 and two at 5.11. The base is reached either by rappelling from a chain anchor on the rim or by downclimbing a mostly fourth-class section that a cairn marks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125499037/nowhere-wall",
+        "https://www.mountainproject.com/area/202775630/north-rim-crags"
+      ]
+    }
+  },
+  "id_upper_breadloaves_west": {
+    "_expect": {
+      "name": "Upper Breadloaves - West",
+      "region": "Idaho"
+    },
+    "blurb": "Upper Breadloaves - West is a small wall in the Breadloaves section of City of Rocks National Reserve, southern Idaho, at roughly 6,900 feet. It has seven routes, four sport and three trad, on granite. Grades start at 5.8 and reach a single 5.12, with two each at 5.8, 5.9 and 5.10. A bolted anchor above one of the routes provides a way down on the east side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106183765/upper-breadloaves-west",
+        "https://www.mountainproject.com/area/105839838/breadloaves"
+      ]
+    }
+  },
+  "id_big_cave_the": {
+    "_expect": {
+      "name": "\"Big\" Cave, The",
+      "region": "Idaho"
+    },
+    "blurb": "The \"Big\" Cave is one of two developed climbing caves in the Shoshone Lava Tubes, about fifteen miles north of Shoshone in southern Idaho. It is a collapsed stretch of lava tube, deeper than its neighbour the Little Cave, with nearly horizontal rock and routes of roughly 30 to 70 feet. There are seven sport routes: two at 5.10, two at 5.11 and three at 5.12. The cave mouth faces south.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/111922693/the-big-cave",
+        "https://mountainproject.com/area/111922633/shoshone-lava-tubes"
+      ]
+    }
+  },
+  "id_geowatt": {
+    "_expect": {
+      "name": "Geowatt",
+      "region": "Idaho"
+    },
+    "blurb": "Geowatt is a small crag in City of Rocks National Reserve, southern Idaho, at about 6,400 feet and beside Lion's Head. It has seven routes, five sport and two trad, mostly between 5.7 and 5.10 with one at 5.12. The lines are short, roughly 30 to 70 feet, on granite, and several finish at fixed rappel anchors.",
+    "parking_note": "Leave the car at the Circle Creek parking area and continue on foot along the dirt road.",
+    "approach": "Walk the dirt road from the Circle Creek parking area, following the Geowatt signs. A trail heads north past the Eviction crag, then bends west through a gate to a junction signed for Geowatt and Lion's Head.",
+    "approach_min": 20,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115432629/geowatt",
+        "https://www.summitpost.org/geowatt-5-7-5-10c/1042027"
+      ]
+    }
+  },
+  "id_south_dome": {
+    "_expect": {
+      "name": "South Dome",
+      "region": "Idaho"
+    },
+    "blurb": "South Dome is a dome in the Lion Creek drainage of the Selkirk Crest in North Idaho, at about 3,700 feet, across the creek from the parking area. Long, clean friction slabs on the left side of the face are the main feature, alongside a few trad lines. There are seven routes graded 5.7 to 5.9, three of them at 5.9 and three at 5.8, and the longest line runs to about fifteen pitches.",
+    "approach": "Cross Lion Creek from the parking area, then climb a cairned slope of boulders and scree angling up and left to the foot of the slabs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124635467/south-dome",
+        "https://mountainproject.com/area/110407948/lion-creek-drainage?print=1"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_dance_wall": "Massacre Rocks BLM-managed portion closed to all climbing (closure notice); Dance Wall is covered by it",
+    "id_atomic_boulders": "No page about this crag found after multiple searches and checking Mountain Project West Idaho sub-areas; only an unrelated South Dakota 'Atomic Boulder'",
+    "id_crooked_rock": "No page about this crag found after multiple searches and checking Mountain Project Idaho/Central/West area lists"
+  },
+  "_conflicts": {
+    "id_upper_breadloaves_west": "Stored aspect E, but the area's own page says the west side gets good afternoon sun: https://www.mountainproject.com/area/106183765/upper-breadloaves-west"
+  }
+}

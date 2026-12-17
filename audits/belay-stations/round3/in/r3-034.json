@@ -1,0 +1,760 @@
+[
+ {
+  "id": "nl_winterhouse_wall_diamond_in_the_rough",
+  "name": "Diamond in the Rough",
+  "grade": "5.8",
+  "area": "Winterhouse Wall",
+  "parent": "Tablelands",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/nl_winterhouse_wall_diamond_in_the_rough.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "4th class",
+    "lengthM": 30,
+    "anchor": "pedestal ledge",
+    "notes": "Easy scrambling gains a wide pedestal ledge, which serves as the first belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5th class",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Some mildly interesting fifth-class moves lead to an enormous ledge. After belaying, walk across the ledge to where the following pitch begins.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "The best pitch: a fine crack to the top of another pedestal. The darker, steeper wall straight ahead to the left offers very little protection, so stay on the crack.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4-5",
+    "grade": "4th and 5th class",
+    "lengthM": 60,
+    "anchor": null,
+    "notes": "Scramble loose fourth and fifth class terrain to the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "nm_bush_shark_area_westeron_wynde_2",
+  "name": "Westeron Wynde",
+  "grade": "5.9",
+  "area": "Bush Shark Area",
+  "parent": "Echo Canyon",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/nm_bush_shark_area_westeron_wynde_2.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9",
+    "lengthM": 49,
+    "anchor": null,
+    "notes": "Straight up the main weakness, skipping the second of the two left-hand bolts unless 5.10 face is your strength. Continue through a short chimney and offwidth section, then 10-20 feet higher move up a ramp to the left to a belay below the first small roof. Roughly 160 feet depending on which ledge you start from.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.8",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "Go over a small roof and up the corner above. When it is easy to do so, traverse left onto the arete and follow its left side to the pine-tree ledge. Belay at the tree; this belay needs larger pieces (#2-3).",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Step right into the first corner system at 5.9; the farther corner to the right is 5.10a. They meet at a bulge, which is the crux. Above, pass a second roof on its left and follow easier ground to the top, belaying at a hidden bolt or large trees.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ns_cap_d_or_redemption",
+  "name": "Redemption",
+  "grade": "WI5+ M4 Steep Snow",
+  "area": "Cap d'Or",
+  "parent": "Nova Scotia",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ns_cap_d_or_redemption.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI4+",
+    "lengthM": 60,
+    "anchor": "rock gear",
+    "notes": "A steep snow gully leads up and right for 30 m to a steep ice pillar. Climb the 20 m pillar and belay on rock gear to the left.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI4+ M4",
+    "lengthM": 30,
+    "anchor": "ice screws",
+    "notes": "Continue up the gully, snow first then steepening ice, to a cave below a skinny vertical pillar. Belay from screws.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "WI5+ M4",
+    "lengthM": 55,
+    "anchor": "small trees",
+    "notes": "Step up an ice mushroom onto the pillar, then climb it or stem the narrow chimney for about 25 m to a snow gully. The gully goes to the top of the cliff and small trees give the belay.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ns_cozy_warm_area_ice_the_key",
+  "name": "The Key",
+  "grade": "WI4 M3 R",
+  "area": "Cozy Warm Area",
+  "parent": "Nova Scotia",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ns_cozy_warm_area_ice_the_key.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "rock or ice protection",
+    "notes": "The ground is gentle rock, ice or snow, ending at a cave where the anchor goes in using rock or ice protection. A couple of pitons worked well there.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "screws",
+    "notes": "From the cave traverse left on decent rock, then up to a narrow ice runnel. About 50 m of ice leads to a recess with good screws for a belay. A piton protected the rock section.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Continue up the runnel to the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "nv_dark_shadows",
+  "name": "Dark Shadows",
+  "grade": "5.8",
+  "area": "Dark Shadows Wall",
+  "parent": "Mescalito",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/nv_dark_shadows.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.5",
+    "lengthM": null,
+    "anchor": "2 bolts",
+    "notes": "Easy start with two good bolts to the anchor. Pitches 1 and 2 can be climbed as one 170 ft pitch, so a 60 m rope is helpful.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": 18,
+    "anchor": "bolts",
+    "notes": "From the bolt anchor, take the right-facing desert-varnished dihedral for about 60 ft, then move left to the belay anchors.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.8",
+    "lengthM": 37,
+    "anchor": "bolts",
+    "notes": "Keep following the fine crack, stemming where it helps, for about 120 ft to the next bolted station. Expect the varnished rock to feel slick.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "Leave the anchor rightward onto the arching crack and take it to the last bolted station, tucked under the huge roof. On the descent, watch that the ropes do not wedge in this same crack.",
+    "has_belay": true,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "nv_hinkey_summit_basque_ing_in_the_sun",
+  "name": "Basque-ing in the Sun",
+  "grade": "5.10b",
+  "area": "Hinkey Summit",
+  "parent": "Paradise Valley",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/nv_hinkey_summit_basque_ing_in_the_sun.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10a",
+    "lengthM": 32,
+    "anchor": null,
+    "notes": "Jugs, pockets, sidepulls and crimps with a small roof and a few cryptic cruxes, finishing on large pockets to a good ledge. Clip the first bolt from a big two-hand pocket.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.8",
+    "lengthM": 24,
+    "anchor": null,
+    "notes": "Juggy lower-angle ground up the right side, then around the corner left to pull a mini roof. Ends below a huge roof; belay right of the anchors on the flake ledge. Can link with pitch 1 using 19 draws.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.10b/c",
+    "lengthM": 35,
+    "anchor": null,
+    "notes": "Thin balancy moves up, traverse left to a massive undercling pocket, then up and left on big jugs to the fourth bolt and back right through cryptic holds and flakes. Cruxes near the start and end. Bring a few extendable draws. Belay on a ledge near the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "on_montreal_river_comfortably_numb",
+  "name": "Comfortably Numb",
+  "grade": "WI4",
+  "area": "Montreal River",
+  "parent": "Montreal River Harbour / Batchawana Bay",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/on_montreal_river_comfortably_numb.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "screws or tree",
+    "notes": "Ice at 75-80 degrees, up to a belay just under the steeper pillars.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The steep pillars.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "tree",
+    "notes": "Continue up to the trees above.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "or_bridge_group_the_the_newt_route",
+  "name": "The Newt Route",
+  "grade": "5.10c",
+  "area": "Bridge Group, The",
+  "parent": "Menagerie Wilderness",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/or_bridge_group_the_the_newt_route.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9+",
+    "lengthM": null,
+    "anchor": "2 bolts",
+    "notes": "From a large tree, climb the slab left of a rotten groove straight to a ledge. Follow the arete crack until it pushes you left beneath an overhang, then traverse left to a belay ledge with two bolts.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10c",
+    "lengthM": 9,
+    "anchor": "1 bolt",
+    "notes": "Straight up 30 ft past five bolts to the left side of the arete, with a good stance at the last bolt. Traverse right around the arete and up a groove to a mossy ramp with a single-bolt belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": "2 bolts",
+    "notes": "Scramble up and right through a roof along the easiest line to the top of the south summit and a two-bolt belay.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "or_lee_s_peak_too_big_to_bail",
+  "name": "Too Big To Bail",
+  "grade": "5.10a",
+  "area": "Lee's Peak",
+  "parent": "Anthony Lakes",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/or_lee_s_peak_too_big_to_bail.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "A slab ramp into jams to pull a roof, then easier climbing to the foot of the corner, where you build the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.9+ to 5.10a",
+    "lengthM": null,
+    "anchor": "2 bolts",
+    "notes": "Press and grunt up the corner; two bolts protect the crux. The left arete goes at about 5.7, so avoid it for the real route. Climb to the two-bolt anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Optional final pitch leading to a walk-off. The rock is chossy, so rappelling from the P2 anchor with a 70 m rope to the tree at the first anchor is advised instead.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "or_salt_creek_falls_fennesz",
+  "name": "Fennesz",
+  "grade": "WI7",
+  "area": "Salt Creek Falls",
+  "parent": "Willamette Pass",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/or_salt_creek_falls_fennesz.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "SI3",
+    "lengthM": 30,
+    "anchor": "bolted belay under a roof",
+    "notes": "Cross the creek on ice bridges and stay above the spray zone to remain dry, using the highest line, with some technical downclimbing and traversing to the sheltered bolted belay. Soloing would be risky because a fall into the spray cone may not be survivable.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "SI7/WI7",
+    "lengthM": 50,
+    "anchor": "bolted belay on mossy ledges",
+    "notes": "Descend slightly left from the belay, then traverse left about 40 ft behind the falls (runout). Use a pulley carabiner at the first bolt to reduce drag. Pull on spray-ice petals into an overhang, traverse right to a rest under the dagger, then clear the curtain and climb about 60 ft of WI5/6 past chandelier overhangs. Above the last ice roof it eases to a dry belay out right. Needs cold, well-bonded ice. Six screws plus 11 bolts.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "WI5",
+    "lengthM": 20,
+    "anchor": "large trees",
+    "notes": "Left on ice petals, optionally using a .5 cam in an iced block. Chimney against the ice shell, clip four bolts out right, pull the short overhang and top out on frozen turf. Belay from big trees.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "or_salt_creek_falls_grain_of_salt",
+  "name": "Grain of Salt",
+  "grade": "WI5 M10",
+  "area": "Salt Creek Falls",
+  "parent": "Willamette Pass",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/or_salt_creek_falls_grain_of_salt.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "SI3",
+    "lengthM": 50,
+    "anchor": "bolted station",
+    "notes": "The spray cone: interesting early season and nearly a walk later. Belay anyway, as a fall into the cone would be serious. Move quickly. The bolted station can be hard to find late. Protect with screws or, in thin ice, pecker/Specter pieces in turf. A half rope keeps the main rope dry.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M10 WI5",
+    "lengthM": 35,
+    "anchor": null,
+    "notes": "The Cave. Short iced dihedrals, then a long, steady overhang of 30 to 40 degrees, working rightward as it rises. About 16 bolts (12-14 to reach the dagger) and optionally 1-2 screws on the final slab. Pre-hang long draws against rope drag. Footholds are plentiful and frozen moss gives placements.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "WI4/M4 to M5/6",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "The Thread. Right on mixed ground past the old belay, then stem between the ice thread and the steep rock, clipping bolts out left. Either 5 bolts or 4-8 screws depending on conditions. Grade depends on conditions; the ice may be only a few inches wide.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "or_salt_creek_falls_knives_out",
+  "name": "Knives Out",
+  "grade": "WI6 M9+",
+  "area": "Salt Creek Falls",
+  "parent": "Willamette Pass",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/or_salt_creek_falls_knives_out.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "SI3",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Spray traverse, same as the first pitch of Fennesz.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M9+",
+    "lengthM": 40,
+    "anchor": "belay in rooflet",
+    "notes": "Belay safely inside the little cave under the rooflet, particularly if spray ice is above. Stem around the dagger on the right, which may not be connected: safe once the bolts begin, though exciting before that. Reach an overhanging dihedral with turf placements; the climbing is a sustained pump on poor feet, and the crux is the transfer onto the Fennesz dagger.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "WI5- or M5",
+    "lengthM": 20,
+    "anchor": null,
+    "notes": "The top-out of Fennesz, as for the third pitch there.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "or_salt_creek_falls_the_diamond_sea",
+  "name": "The Diamond Sea",
+  "grade": "WI6 M9-",
+  "area": "Salt Creek Falls",
+  "parent": "Willamette Pass",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/or_salt_creek_falls_the_diamond_sea.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "SI2-3",
+    "lengthM": 65,
+    "anchor": "bolted belay",
+    "notes": "A long traverse across spray-cone ice to reach the bolted belay, using roughly four to six ice screws. This pitch is a way in rather than the main event.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI6 M9",
+    "lengthM": 38,
+    "anchor": null,
+    "notes": "The main pitch. Step right on spray ice from the belay, then climb a dry overhanging torquing corner with diagonal columnar features and orange lichen. Stems and knee bars lead to the first of three dagger and ice-roof systems; pull under, around and through the next two, each bigger than the last. Chimney behind the main dagger and finish up ice petals to the bolted belay. Expect about 18 quickdraws and long runners, plus 2-3 screws if some bolts are buried in ice.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": null,
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "The exit shared with the neighbouring route. Difficulty ranges from WI4/M4 up to M5/6 depending on conditions. Go right on mixed ground past the old belay, which is too exposed to overhead fall to use. Work upward by stemming across the gap between the ice strand and the steep wall, resting on good stances; clip bolts out left, or place screws where the ice is sound; roughly 5 bolts and/or 4-8 screws. Above the lip, follow ice or moss beside the creek to trees at the observation deck. Pitches 2 and 3 can likely be linked on an 80 m rope with a rope switch and roller draws, avoiding the second hanging belay.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "qc_08_mont_de_l_equerre_la_loutre",
+  "name": "La Loutre",
+  "grade": "WI5-6 M5",
+  "area": "08 Mont de l'Equerre",
+  "parent": "Hautes-Gorges-de-la-Rivière-Malbaie",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/qc_08_mont_de_l_equerre_la_loutre.txt",
+  "pitches": [
+   {
+    "label": "4",
+    "grade": "WI4",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Ice up to the foot of a steeper wall of ice.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "WI4/4+",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Continue toward the final pillar, which now looms.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "WI5+",
+    "lengthM": 60,
+    "anchor": null,
+    "notes": "The final pillar: about 50 m of vertical ice.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "qc_mont_de_l_ours_coul_e_ricard_prolong_e",
+  "name": "Coulée Ricard Prolongée",
+  "grade": "WI3 M4",
+  "area": "Mont de l’Ours",
+  "parent": "Charlevoix",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/qc_mont_de_l_ours_coul_e_ricard_prolong_e.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI3 M3",
+    "lengthM": 50,
+    "anchor": "trees",
+    "notes": "Climb the Coulée Ricard and continue up the gully above. Belay at trees.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI3+",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "Continue through a small patch of forest toward the ice on the left, where a little dihedral with a slim vein of ice begins.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "M4",
+    "lengthM": 30,
+    "anchor": "glue-in bolts",
+    "notes": "Climb the dihedral holding a thin streak of ice. Try not to break the ice, since it stops forming early in the season. Belay on glue-in bolts at the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_american_fork_twins_saved_by_the_turf",
+  "name": "Saved by the Turf",
+  "grade": "5.8 WI3 M3 R",
+  "area": "American Fork Twins",
+  "parent": "Wasatch Alpine Areas",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_american_fork_twins_saved_by_the_turf.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "M3 5.8",
+    "lengthM": 55,
+    "anchor": null,
+    "notes": "Low-angle slabby ground up a big weakness left of a neighbouring route, with good turf placements and fun stemming but little protection. It leads to a steep chimney full of large blocks. Clip a pin and traverse right on steep positive holds, pass a second pin, then mantel up onto the slab; long runners make this easier. Belay needs two Lost Arrow pitons and small cams.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M3",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "Step left off the belay and traverse into a small gully. Climb turf and ice up, then back right on slabby ground to a belay that takes finger-sized cams.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "Easy 5th",
+    "lengthM": 20,
+    "anchor": null,
+    "notes": "A few bouldery moves lead into Center Chute, then moderate snow. From here the route continues unroped up about 500 ft of steep snow and a short AI2/3 section to the ridge.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_demoisy_peak_2_maxwell_hoff_route",
+  "name": "Maxwell Hoff route",
+  "grade": "5.7",
+  "area": "DeMoisy Peak",
+  "parent": "Snowbasin",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_demoisy_peak_2_maxwell_hoff_route.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.4",
+    "lengthM": 35,
+    "anchor": null,
+    "notes": "Wander up a mostly unprotectable slab of solid rock and very easy climbing to a corner about 75 ft up, then to the roofs. Build a good belay on a mediocre ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Traverse right under the roof, standing on small pebbles embedded in the rock, with excellent hand jams in the roof. Past the roof, belay on the ledge below the chimney.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.7",
+    "lengthM": 35,
+    "anchor": "large tree",
+    "notes": "Climb the chimney, which takes a #3.5 to #4 cam, then the arete on the left, moving onto the slab for a few face moves. Belay at a massive tree at the top and walk off.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_eardley_canyon_huntsman_tower",
+  "name": "Huntsman Tower",
+  "grade": "5.11-",
+  "area": "Eardley Canyon",
+  "parent": "San Rafael Swell - South",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_eardley_canyon_huntsman_tower.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": "bolted belay",
+    "notes": "Face climbing to a bolted belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": "bolted belay",
+    "notes": "A short pitch that gets you to the base of the tower. The belay is bolted.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.11-",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The crux pitch: it follows a left-facing corner all the way to the buttress top. A 4-inch cam may help here. It can also be climbed on its own by skirting the base of the upper section from the east, skipping the first two pitches.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_estwing_crag_the_sultans_of_slander",
+  "name": "Sultans of Slander",
+  "grade": "5.11b/c",
+  "area": "Estwing Crag, The",
+  "parent": "Hayden Peak",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_estwing_crag_the_sultans_of_slander.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Locate the bolt line (a few bolts carry homemade hangers). The first 50 ft is real climbing; above, it degrades to a ledgy ramble up to a big ledge with a two-bolt anchor. Not a great pitch, but better than hiking.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "3rd class",
+    "lengthM": 21,
+    "anchor": null,
+    "notes": "Scramble right, then up, to where the tower above begins to steepen, and set up a belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.11c",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Climb the tower starting on its right side and working over to the left. A piton is tucked away in a horizontal crack near the start; a few bolts follow, and the pitch is a pumpy struggle to the top. Two-bolt anchor.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_hyperform_wall_green_corner",
+  "name": "Green Corner",
+  "grade": "5.9",
+  "area": "Hyperform Wall",
+  "parent": "Lone Peak Cirque",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_hyperform_wall_green_corner.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9 PG13",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Begin up a short dihedral to a large ledge, then follow the green and brown patina face toward a left-leaning crack in the middle. From the crack trend up and left toward the left of two green dihedrals and stop on a little grassy ledge under the prominent green corner. Length is about 120 ft. Offsets or totem cams help here.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The best pitch: a well-protected green varnished dihedral about 40 ft long. A questionable block sits to the right at the start, so avoid it. Belay on the ledge made by the right side of the dihedral's end, or link into the next pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": "tree",
+    "notes": "From the top of the green corner, follow the obvious crack to a ledge, move left, then a dihedral takes you over the lip to a belay at a tree. About 60 ft. Easily linked with the pitch below using a few long slings.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "wa_contractor_rock": {
+  "_expect": {
+   "name": "Contractor Rock",
+   "region": "Washington"
+  },
+  "blurb": "Contractor Rock is a crag near Leavenworth. It has six roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118925579/contractor-rock",
+    "https://www.mountainproject.com/area/106600184/mountaineers-and-contractors-areas"
+   ]
+  }
+ },
+ "wa_divided_sky_boulder": {
+  "_expect": {
+   "name": "Divided Sky Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Divided Sky Boulder is a bouldering spot near Leavenworth. It has six problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201237230/divided-sky-boulder",
+    "https://www.mountainproject.com/area/108184819/tin-man"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_corridor_of_funlandia": "V-easy placeholder entry (Tamarak) in the page list; count and range would rest on it",
+  "wa_d_west_skyline_arete": "Mt Erie / Anacortes Community Forest Lands, skipped by place",
+  "wa_destroys_the_boys": "Granite Hills parent: private property, HOA land, climbers must text the owner for day/time/party size to get parking and climb locations",
+  "wa_dugout_cave": "Under Exit 38 (Olallie State Park) / Mt Washington Boulders, skipped by place; page also lists 7 climbs vs 6 stored",
+  "wa_egyptian_boulder": "Place unsure: nearest incorporated town (White Salmon) is about 21.5 km from the coordinates, over the 20 km limit",
+  "wa_ezpz": "Lake Crescent, inside Olympic National Park (NPS unit), skipped by place; nearest town also over 20 km"
+ },
+ "_conflicts": {}
+}
