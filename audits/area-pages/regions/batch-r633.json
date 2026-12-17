@@ -1,0 +1,46 @@
+{
+ "mt_beartooth_mountains": {
+  "_expect": {
+   "name": "Beartooth Mountains",
+   "region": "Montana"
+  },
+  "blurb": "The Beartooth Mountains rise in south-central Montana, northeast of Yellowstone, as a high range with plateaus above 10,000 feet and hundreds of lakes and streams. Most of the rock is very old granite and crystalline metamorphic stone. Alpine routes make up the biggest share of the climbs, followed by trad, ice and a handful of boulder problems. Rock grades run mostly from 5.7 to 5.12, ice sits at WI3 and WI4, and the boulder problems are V1 and V2. East Rosebud holds the most climbs, with ice and rock towers. Granite Peak, the highest point in Montana, and Stillwater River Canyon also hold climbs. Weather changes fast up high, and winters bring heavy snow and strong wind.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111799892/beartooth-mountains",
+    "https://www.summitpost.org/beartooth-range/170877"
+   ]
+  }
+ },
+ "nv_windy_peak": {
+  "_expect": {
+   "name": "Windy Peak",
+   "region": "Nevada"
+  },
+  "blurb": "Windy Peak is a trad-focused climbing area in the southern part of Red Rock Canyon, Nevada, on the peak that stands between Mud Spring Canyon and Windy Canyon. The climbs are on Red Rocks sandstone, which is fragile when wet. Nearly every route is trad, with a single sport climb, and grades mostly fall between 5.7 and 5.10, with the biggest cluster at 5.9. The South Face holds the most climbs and carries multi-pitch lines, and the East Face comes next, followed by the smaller Breezy Wall and North Face. Reaching the base takes roughly 90 minutes to two hours of hiking. Spring and fall are the main seasons, though the peak can be climbed year-round.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105731959/windy-peak",
+    "https://summitpost.org/mountain/155061"
+   ]
+  }
+ },
+ "nh_2_lost_river_crags_whole_area": {
+  "_expect": {
+   "name": "Lost River Crags (whole AREA)",
+   "region": "New Hampshire"
+  },
+  "blurb": "Lost River Crags sit in Kinsman Notch in the White Mountains of New Hampshire. The climbing is mostly trad, with some sport routes and a few boulder problems, and grades run from 5.6 to 5.12, with most between 5.6 and 5.10. Several older routes have been retro-bolted, so they now climb in a sport style. Lower Patina Wall and Neverland hold the most climbs, followed by Little Crack Land and Upper Patina Wall, while Disco Area Bouldering holds the boulder problems. Lower Patina Wall is named for the veneer of chip-like flakes on its faces.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112291160/lost-river-crags-whole-area",
+    "https://www.mountainproject.com/area/112294241/lower-patina-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "nb_the_dawn_walls": "Only fetched pages are about the parent (Cochrane Lane Cliffs / Welsford), which mention the Dawn Walls as one section; no fetched page describes the Dawn Walls themselves.",
+  "nh_entrance_boulders": "Only one fetched page covers the Entrance Boulders; the other pages found are about the single Black Jack Boulder or the parent bouldering area, which do not count.",
+  "nh_lake_potanipo_aka_rock_ramond": "Pages found for the lake are a town page and a single-boulder listing; the Mountain Project area page that loaded turned out to describe Pawtuckaway, a different place, so there are no two pages about this place."
+ }
+}

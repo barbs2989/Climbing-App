@@ -1,0 +1,58 @@
+{
+ "bc_nordic_rock": {
+  "_expect": {
+   "name": "Nordic Rock",
+   "region": "British Columbia"
+  },
+  "blurb": "Nordic Rock is a sport crag in Whistler, British Columbia, above the Nordic Estates neighbourhood just north of Whistler Creekside. It faces west, so it picks up afternoon and evening light. Of its 34 climbs, 30 are sport and four are trad. Grades run from 5.7 to 5.13, and 5.10 is the most common, with many 5.11s through 5.13s as well. Main Wall is the cliff most visible from below and holds the most climbs, with well-bolted lines on edges and crimps. Swiss Cheese, Midway Wall and The Zoo are the next largest sectors by climb count.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/nordic-rock/106691250",
+    "https://sendage.com/area/main-wall-nordic-rock-whistler-bc-canada"
+   ]
+  }
+ },
+ "bc_slocan_lake_bluffs": {
+  "_expect": {
+   "name": "Slocan Lake Bluffs",
+   "region": "British Columbia"
+  },
+  "blurb": "Slocan Lake Bluffs are two crags, a lower and an upper, in the Slocan Valley of the West Kootenay region of British Columbia. Together they hold 34 climbs, mostly sport with some trad. Grades run from 5.6 to 5.12, and 5.10 is the most common. Slocan Lake Bluffs (Lower) holds 24 of the climbs and catches late-day sun. Slocan Lake Bluffs (Upper) has 10 climbs of moderate sport and trad on two walls, Blaze Wall and Cheddar Wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121389958/slocan-lake-bluffs-lower",
+    "https://www.mountainproject.com/area/121389961/slocan-lake-bluffs-upper"
+   ]
+  }
+ },
+ "ca_11_great_western_kings_kern_divide": {
+  "_expect": {
+   "name": "Great Western & Kings/Kern Divide",
+   "region": "California"
+  },
+  "blurb": "Great Western & Kings/Kern Divide is a big stretch of the High Sierra in California. The Great Western Divide lies largely within Sequoia National Park, runs about 31 miles, and separates the Kaweah, Kern and Kings watersheds. The 34 climbs here are scrambles, alpine routes and a few mountaineering routes, mostly Class 2 and 3, with some Class 4 and Class 5. Peaks include Whaleback, Florence Peak, Mt. Brewer and Mt. Francis Farquhar. The Kaweah Peaks Ridge is made of black metamorphic rock that is loose and jagged. Most of the area is reached from the west by long trails, while peaks on the east side of the Kings/Kern Divide are approached over Shepherd and Kearsarge Passes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110820730/11-great-western-kingskern-divide",
+    "https://en.wikipedia.org/wiki/Great_Western_Divide"
+   ]
+  }
+ },
+ "ca_brownstone_mine": {
+  "_expect": {
+   "name": "Brownstone Mine",
+   "region": "California"
+  },
+  "blurb": "Brownstone Mine is a high granite crag above Pine Creek, in Pine Creek Canyon near Bishop, California, at roughly 9,600 feet. It faces northwest and stays shaded from early morning into early afternoon. The 34 climbs split between sport and trad, and all fall between 5.10 and 5.12, spread fairly evenly across the three grades. The granite has cracks, dikes, roofs and overhangs, on faces from near vertical to overhung. Most routes are single pitch, with longer multi-pitch lines on the buttresses. Brownstone Buttress is the main wall and holds the most climbs, followed by Upper Brownstone, Miner Wall and Pipe Wall.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/122581735/brownstone-mine",
+    "https://www.mountainproject.com/area/122581766/brownstone-buttress"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_area_71_hope": "only one fetched page (an event listing) covers Area 71; the tourism page loaded never mentions it",
+  "ca_campsite_7_area": "the fetched Campsite 7 page describes roped crags with 9 climbs, not the boulder area in our input, and the other page is about the parent Keller Peak"
+ }
+}

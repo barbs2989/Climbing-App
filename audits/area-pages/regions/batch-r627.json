@@ -1,0 +1,48 @@
+{
+ "bc_copper_cove": {
+  "_expect": {
+   "name": "Copper Cove",
+   "region": "British Columbia"
+  },
+  "blurb": "Copper Cove is a small coastal crag in West Vancouver, a short way from the ferry dock at Horseshoe Bay. The walls are granite and face west, so they catch the sun through the afternoon and evening. Sport routes make up the largest share of the climbing, with many trad lines and top-rope routes beside them. Grades run from the 5.7s to the 5.12s, and most of the climbs sit around 5.10, with some 5.11s. The routes are spread across several zawns. The main wall holds the most climbs, Tidal Zawn is mostly top-rope, and Arid Zawn and Drizzle Zawn add a few more.",
+  "review": {
+   "sources": [
+    "https://squamishclimbingmagazine.ca/copper-cove-open-project-topo/",
+    "https://www.mountainproject.com/v/113140838"
+   ]
+  }
+ },
+ "bc_diamondback": {
+  "_expect": {
+   "name": "Diamondback",
+   "region": "British Columbia"
+  },
+  "blurb": "Diamondback is a crag in the Southern Crags section of Skaha Bluffs, a climbing area on a hillside above Skaha Lake, south of Penticton in British Columbia. The cliffs at Skaha are mainly coarse-grained gneiss. Diamondback has sport climbing with some trad, and the grades run from 5.8 to 5.11, with most routes at 5.10 and 5.11. The crag has two faces. The south face carries routes of 5.10 and easier, while Diamondback East holds the harder lines, from 5.10 upward, and is sunny in the morning and shaded later in the day. Diamondback East has 19 climbs and Diamondback South has 14.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107292396/diamondback",
+    "https://www.mountainproject.com/area/107292403/b-east-face",
+    "https://en.wikipedia.org/wiki/Skaha_Bluffs"
+   ]
+  }
+ },
+ "bc_kitselas": {
+  "_expect": {
+   "name": "Kitselas",
+   "region": "British Columbia"
+  },
+  "blurb": "Kitselas is a cluster of small crags near Terrace in northern British Columbia, where the walls around town are known for granite. Trad climbing makes up most of what is here, with some sport routes, a few top-rope-only lines, and ice and mixed climbs along Kitselas Road. Most of the routes can be top-roped, and many can also be led. Rock grades run from 5.8 to 5.11, mostly at 5.10, while the ice is WI3 and WI4 and the mixed lines are around M6. The walls include Lower Kitselas, Main Wall (Left Portion), Main Wall (Right Portion) and Railway. Lower Kitselas is a compact crag.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117008657/kitselas",
+    "https://www.mountainproject.com/area/117010916/lower-kitselas",
+    "https://www.mountainproject.com/area/108067275/terrace"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_rose_canyon_entrance_boulders": "Only one page describes the region itself; the second fetched page is a single boulder (Boulder C) and says nothing about the rock or seasons for the whole area.",
+  "ar_haunt_hollow": "Only one fetched page describes the crag; the second is a classics list of eight route names and grades, and the others are about the parent Cowell/Deer area.",
+  "bc_the_hope_slide": "Only the Mountain Project page describes it; the other fetched pages are a tourism index and neighbouring areas (Old Hope, Fraser Valley) that give no detail on this one."
+ }
+}

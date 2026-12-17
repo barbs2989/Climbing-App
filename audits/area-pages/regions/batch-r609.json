@@ -1,0 +1,46 @@
+{
+ "wa_overhaul_area": {
+  "_expect": {
+   "name": "Overhaul Area",
+   "region": "Washington"
+  },
+  "blurb": "Overhaul Area is a sport crag in the Far Side zone of Exit 38, near North Bend, Washington. It holds 35 climbs, nearly all of them sport, with a single trad line. Grades run from 5.7 to 5.12, and 5.10 is the most common, with many 5.8s and 5.9s plus a handful of 5.11s and 5.12s. The cliff faces south and is divided into sectors. Motherland holds the most climbs, followed by Relief Camp and Slabbage Patch, and McClellan Vista adds two more. Relief Camp is the tall, steep, heavily featured end of the cliff, while Slabbage Patch is slabbier ground where the grades ease off.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116812547/overhaul-area",
+    "https://rakkup.com/guidebook/exit-38-rock-climbing/overhaul/s18861"
+   ]
+  }
+ },
+ "wv_rattlesnake_trail_boulders": {
+  "_expect": {
+   "name": "Rattlesnake Trail Boulders",
+   "region": "West Virginia"
+  },
+  "blurb": "Rattlesnake Trail Boulders is a bouldering area in Coopers Rock State Forest, in northern West Virginia. The boulders line the Rattlesnake Trail and gather beneath Rattlesnake Point, a cliff with several top-rope routes. All 35 climbs are boulder problems, running from V0 up to V7, with most of them between V2 and V5. Axe Head Area holds the most climbs, followed by Trailside Boulders and Guillotine Area, while Old Growth Boulders has just one problem. Some of the Trailside problems are tucked away and not obvious from the path, because the trail passes directly under a cliff.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124092647/rattlesnake-trail-boulders",
+    "https://mountainproject.com/area/125345166/trailside-boulders?print=1"
+   ]
+  }
+ },
+ "wi_barrel_ridge": {
+  "_expect": {
+   "name": "Barrel Ridge",
+   "region": "Wisconsin"
+  },
+  "blurb": "Barrel Ridge is a bouldering area in the Twin Valley part of Governor Dodge State Park, in southern Wisconsin. Twin Valley is a scatter of separate climbing spots, and Barrel Ridge is its biggest cluster by problem count. All 35 climbs are boulder problems, running from V0 to V6, with most of them between V1 and V4. Barrel Ridge Proper holds the most problems, packed onto the main ridge, followed by the Sandbox Boulders. The problems are mostly within a few degrees of vertical, and the landings are mostly flat.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106227469/barrel-ridge",
+    "https://www.mountainproject.com/area/120044797/twin-valley"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_mitchell_plateau": "only one fetched page is about the region; the other page just lists classics",
+  "wv_rocky_trail_westside": "only pages about its parent (Main Area) and the whole park were found; nothing specific to the region",
+  "wi_potholes_trail": "Second source is a state tourism page; only one real page."
+ }
+}

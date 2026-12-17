@@ -1,0 +1,58 @@
+{
+ "nl_conception_bay_south": {
+  "_expect": {
+   "name": "Conception Bay South",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Conception Bay South covers a handful of inland crags and a few boulders on the Avalon Peninsula of Newfoundland. Sport climbing leads, with trad, bouldering and a single ice line alongside. Rope grades run from 5.5 to 5.11, with the most routes between 5.7 and 5.10, and boulder problems go up to V4. Manuels holds the most climbs: bolted granite slabs, mostly 5.7 to 5.10. The Talc Mines has the harder sport and trad. Kelligrews has a big lone boulder on the beach, and Topsail Beach adds a few more. Summer brings many bugs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117016627/conception-bay-south",
+    "https://www.mountainproject.com/area/108094345/manuels"
+   ]
+  }
+ },
+ "nl_swift_current": {
+  "_expect": {
+   "name": "Swift Current",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Swift Current is a set of granite bluffs above the town of the same name on the Burin Peninsula of Newfoundland, known to locals as Mount Rat. Overhanging, vertical and slab climbing all sit within a small area. Sport routes lead, with a smaller number of trad lines and a couple of top ropes. Grades run from 5.7 to 5.13, concentrated between 5.10 and 5.12. Tiger Wall holds the most climbs, followed by Geometry Wall, with overhung granite and high first bolts. Tiger Slabs and Weather Wall are mostly trad.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108197386/swift-current",
+    "https://www.mountainproject.com/area/108197477/geometry-wall"
+   ]
+  }
+ },
+ "nc_melrose_mtn_climbing_park": {
+  "_expect": {
+   "name": "Melrose Mtn. Climbing Park",
+   "region": "North Carolina"
+  },
+  "blurb": "Melrose Mtn. Climbing Park is near Tryon, North Carolina, and is made up of an East and a West area less than a mile apart. The cliffs stand 30 to 90 feet tall and face south, running from sub-vertical to overhanging. The rock is biotite augen gneiss, highly featured with big holds, cracks, aretes and roofs, though some sections are soft. Sport routes lead, with a good share of trad and a few boulders. Grades run from 5.7 to 5.11, with most between 5.9 and 5.10. West Cliff - Main holds the most climbs, followed by East Cliff and West Cliff - Mini.",
+  "review": {
+   "sources": [
+    "https://carolinaclimbers.org/climbing-areas/melrose-mountain.html",
+    "https://www.tryondailybulletin.com/?p=422453"
+   ]
+  }
+ },
+ "sd_raspberry_rocks": {
+  "_expect": {
+   "name": "Raspberry Rocks",
+   "region": "South Dakota"
+  },
+  "blurb": "Raspberry Rocks is a ridge on Iron Mountain in the Needles of Rushmore area of the Black Hills, South Dakota. The climbing is mostly traditional, with cracks of every width from fingers to chimneys, little bolting, and routes that typically run about two pitches. There are also a few sport lines and some boulder problems. Grades run mostly from 5.8 to 5.12, centred on 5.9 to 5.11. Weather Watchers Wall holds the most climbs. It faces west-northwest, so it is shaded in the morning and in sun after about 2 pm in summer, and it is a steep wall of corners, cracks and overhangs. The Ramp, Raspberry Boulders and West Face are the other main areas.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105714279/raspberry-rocks",
+    "https://www.mountainproject.com/area/105714537/weather-watchers-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ok_roadside_boulders_the": "Only parent-refuge page gives any character or rock; the Roadside Boulders listing itself has no description and no second page about it could be fetched.",
+  "sd_marker": "Only the parent Magna Carta page mentions Marker, with no detail on it; the one Marker-area page found (Peanut) is a single formation, so no two qualifying pages."
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "ca_secrets_the": {
+  "_expect": {
+   "name": "Secrets, The",
+   "region": "California"
+  },
+  "blurb": "The Secrets is a group of bouldering areas along the Highway 50 corridor in the Lake Tahoe region of California. The boulders are scattered through a forest. Everything here is bouldering, with grades from V0 up to V8 and the bulk of the problems between V0 and V4. The Snags holds the most climbs, followed by Fathom Boulder, The Mystics and Timberland. At Timberland the boulders are granite, in a shaded spot, and the problems there are moderate.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/109585017/the-secrets",
+    "https://www.mountainproject.com/area/122717153/timberland"
+   ]
+  }
+ },
+ "ca_split_dome": {
+  "_expect": {
+   "name": "Split Dome",
+   "region": "California"
+  },
+  "blurb": "Split Dome is a large dome in the Split Rocks section of the Pinto Basin area of Joshua Tree National Park. A conspicuous gully runs east to west and divides the main mass, and huge boulders sit around its base. The climbing is split between the North Rock, which holds the most climbs, and the South Rock, with crack and face routes on both. Grades run from 5.6 to 5.11, with most routes between 5.8 and 5.10. Descents are walk-offs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105720942/split-dome",
+    "https://www.summitpost.org/view_object.php?object_id=722080"
+   ]
+  }
+ },
+ "ca_sunnyvale_mountain": {
+  "_expect": {
+   "name": "Sunnyvale Mountain",
+   "region": "California"
+  },
+  "blurb": "Sunnyvale Mountain is a small bouldering area in the Castle Rock area of the South Bay. All of the climbing is bouldering, spread over five boulder areas, with grades from V0 to V6 and most problems between V2 and V4. Tree-In-The-Wall Boulder holds the most climbs, followed by Drunk as a Skunk Boulder, with Pirate Boulder and John Nicholas Trailside Boulder smaller. At Tree-In-The-Wall Boulder the problems are on a cluster of four sandstone rocks, ranging from very easy up to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108379096/sunnyvale-mountain",
+    "https://www.mountainproject.com/area/108379106/tree-in-the-wall-boulder"
+   ]
+  }
+ },
+ "ca_tanglefoot_boulders": {
+  "_expect": {
+   "name": "Tanglefoot Boulders",
+   "region": "California"
+  },
+  "blurb": "Tanglefoot Boulders is a granite bouldering area on Carson Pass Highway near Lake Tahoe in California. The boulders sit close together and mostly have good landings, with slab, crack and thin face climbing on both short problems and highballs. Everything is bouldering, from V-easy to V4, with most problems between V0 and V3. The Alpha Quadrant holds the most climbs, followed by the Gamma Quadrant and the Beta Quadrant. In summer the boulders are shaded early in the day and again from the afternoon on.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119618474/tanglefoot-boulders",
+    "https://mountainproject.com/area/119618538/alpha-quadrant"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_snow_summit_boulders_east": "its sub-area pages (Buckthorn Boulder, Skyline Slab) carry an area-closure warning, so climbing there may not be allowed; no region-level page found",
+  "ca_south_pocket_rocket_area": "only the parent Pocketopia page was fetchable; the Pocket Rocket sub-area page returned 404, so no second page about this region or a place within it"
+ }
+}

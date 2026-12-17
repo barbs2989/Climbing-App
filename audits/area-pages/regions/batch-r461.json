@@ -1,0 +1,46 @@
+{
+ "ca_roads_end": {
+  "_expect": {
+   "name": "Roads End",
+   "region": "California"
+  },
+  "blurb": "Roads End is a bouldering area at the end of the Kings Canyon road in Sequoia and Kings Canyon National Park, at about 4,000 feet. The boulders are large granite blocks, and some problems are highballs. Every climb here is a boulder problem, running from V-easy to V6 and mostly between V0 and V3. Spring and fall are the best seasons, since summer is sunny and hot. The Northwest Lot holds nearly all of the climbs, with smaller groups at Copper Creek Trailhead, The Projects and Mist Falls trail.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106690085/roads-end",
+    "https://www.mountainproject.com/area/110624269/cedar-grove-boulders"
+   ]
+  }
+ },
+ "ca_rock_garden_valley": {
+  "_expect": {
+   "name": "Rock Garden Valley",
+   "region": "California"
+  },
+  "blurb": "Rock Garden Valley is a climbing area in Joshua Tree National Park with many moderate routes: knobby cracks, face climbs and routes that combine crack and face moves. The main wall faces east, so it gets morning sun and afternoon shade, and it has a cluster of 5.8 and 5.9 trad routes. Trad dominates the count, with a good number of top-ropes and one sport route, and most climbs fall between 5.8 and 5.10. The Lower Wall nearby faces northeast and offers similar grades in shorter routes. The valley is split into Left Side, Middle and Right Side, with the Left Side holding the most climbs and the Right Side leaning toward top-rope.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105720684/rock-garden-valley",
+    "https://www.summitpost.org/rock-garden-valley-lower-wall-5-5-5-10b/1016380"
+   ]
+  }
+ },
+ "ca_turtle_rock_circuit": {
+  "_expect": {
+   "name": "Turtle Rock Circuit",
+   "region": "California"
+  },
+  "blurb": "The Turtle Rock Circuit is a bouldering area in Joshua Tree National Park, centered on the large mass of Turtle Rock. It is the larger of the two circuits that make up the Real Hidden Valley bouldering. The problems cover slabs, steep edges, highballs and a few run-and-jump moves, and most problems are easy to moderate, at V4 or below. Shipwreck Boulder and Wedge Boulder hold the most climbs, followed by So High Boulder and Turnbuckle Rock.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106045713/turtle-rock-circuit",
+    "https://www.mountainproject.com/area/105721500/real-hidden-valley-bouldering"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_sandals_hillside_bouldering": "Search results show an access warning for temporary closure, and no second page describing the area was fetched.",
+  "ca_twin_bridges": "Could not fetch two pages about it (theCrag guide returned 403, no other page found).",
+  "co_hurd_creek_crag": "Only one substantive page (its own); the other fetched page is a small sub-wall that supports only minor facts."
+ }
+}

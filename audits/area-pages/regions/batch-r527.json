@@ -1,0 +1,61 @@
+{
+ "wv_first_area_boulders": {
+  "_expect": {
+   "name": "First Area Boulders",
+   "region": "West Virginia"
+  },
+  "blurb": "First Area Boulders is a bouldering area along the Rhododendron Trail in Coopers Rock State Forest, in northern West Virginia. All 42 climbs are boulder problems, spread from V0 to V7, with V4 the most common grade by a wide margin. Future Roof Boulder holds the most problems, followed by Cellophane Boulder and Threshold Boulder, with Bird Watcher Boulders, Chestnut Tree Boulder and Writhe Boulder among the others. The forest's rock is quartz-rich sandstone with slopers, rounded jugs and sloping pockets, and the grades there have a reputation for being stiff.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/122975857/rhododendron-trail-areas",
+    "https://www.mountainproject.com/area/123174803/writhe-boulder",
+    "https://mountainproject.com/area/107035297/coopers-rock-state-forest"
+   ]
+  }
+ },
+ "wv_moby_area": {
+  "_expect": {
+   "name": "Moby Area",
+   "region": "West Virginia"
+  },
+  "blurb": "Moby Area is a bouldering area in the Tilted Tree section of Coopers Rock State Forest, in northern West Virginia. Its problems cover nearly every grade, from V0 up to V9, with most of the climbs falling between V0 and V3. Moby Boulder holds the most climbs, followed by Tier 2 Boulders, Tier 3 Boulder and Slice of Life Boulder. Coopers Rock's rock is quartz-rich sandstone with slopers, rounded jugs and sloping pockets, and the Tilted Tree section is usually the first part of the forest to dry out.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112522453/moby-area",
+    "https://www.mountainproject.com/area/107041734/tilted-tree",
+    "https://mountainproject.com/area/107035297/coopers-rock-state-forest"
+   ]
+  }
+ },
+ "wi_west_bluff_06_west_bluff_towers": {
+  "_expect": {
+   "name": "West Bluff 06 - West Bluff Towers",
+   "region": "Wisconsin"
+  },
+  "blurb": "West Bluff Towers is a spread of cliff lines, towers and boulders on the West Bluff at Devil's Lake, in the Baraboo Range of Wisconsin. The climbing sits in wooded glades above the lake, with some towers high near the West Bluff trail and others lower on the mid-slope, and finding your way around can be confusing at first. Nearly all of it is trad, with a few top-rope lines and one boulder problem, mostly between 5.6 and 5.9 and a few easier climbs below that. Tree Tower, Pearly Gate and Tyrolean Tower hold the most climbs. Devil's Lake's cliffs are quartzite, which can be slick, and Tree Tower is very shady.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/119004692/west-bluff-06-west-bluff-towers",
+    "https://www.mountainproject.com/area/105730208/tree-tower",
+    "https://www.mountainproject.com/area/105729927/devils-lake"
+   ]
+  }
+ },
+ "wy_deep_lake_area": {
+  "_expect": {
+   "name": "Deep Lake Area",
+   "region": "Wyoming"
+  },
+  "blurb": "Deep Lake Area is a set of alpine walls and peaks in the Wind River Range of Wyoming, close to the Cirque of the Towers. Most of the climbing is alpine, with some trad lines and a few top-rope routes, and the routes run from about 5.4 up to 5.11, with 5.10 the most common grade. Haystack Mountain holds by far the most climbs; it is a granite mountain with a north tower, a lower center face and a south end, and its routes run from one pitch to eighteen. Deep Lake Dome, Lost Temple Spire, Steeple Peak, The Long Wall and East Temple Peak make up the rest. Many routes here are multi-pitch.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105827756/deep-lake-area",
+    "https://www.mountainproject.com/area/105827762/haystack-mountain?print=1"
+   ]
+  }
+ },
+ "_skipped": {
+  "wi_hagar_mountain": "wrapper region that holds only one other input region (Hagar Mountain (North))",
+  "wi_hagar_mountain_north": "only one page describes the climbing; the other fetched page (state natural area) never mentions climbing"
+ }
+}

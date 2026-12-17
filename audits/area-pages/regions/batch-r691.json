@@ -1,0 +1,14 @@
+{
+ "ma_waitts_mountain_park_areas": {
+  "_expect": { "name": "Waitts Mountain Park Areas", "region": "Massachusetts" },
+  "blurb": "Waitts Mountain is a small urban crag in a public park in Malden, just outside Boston. The cliff stands roughly 30 feet tall and 250 feet long. Most of the climbing is bouldering, and the problems lean toward the easy end, clustered around V0 to V2. A smaller group of trad, sport and top-rope routes runs from 5.3 up to 5.11-. Waitts Mountain Cliff holds the most climbs here, while Courtside Boulder adds a separate, smaller set of problems.",
+  "review": { "sources": ["https://mountainproject.com/area/119113577/waitts-mountain", "https://mountainproject.com/area/119113582/waitts-mountain-cliff"] }
+ },
+ "_skipped": {
+  "il_z_bouldering_in_the_canyon_proper": "only one page on the boulders themselves; the other pages are about the parent Jackson Falls",
+  "ia_north_slope_the": "no fetched page describes bouldering here; the preserve pages do not mention climbing",
+  "me_bradbury_mountain_state_park_closed_to_climbing_oct_17": "the name itself says it is closed to climbing",
+  "ma_valley_boulders": "only Mountain Project listings found, which flag private-property and access uncertainty; no two usable pages",
+  "ma_waitts_mountain": "wrapper region holding only Waitts Mountain Park Areas, which is written instead"
+ }
+}

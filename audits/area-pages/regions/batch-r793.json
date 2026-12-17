@@ -1,0 +1,59 @@
+{
+ "al_monte_sano_state_park": {
+  "_expect": {
+   "name": "Monte Sano State Park",
+   "region": "Alabama"
+  },
+  "blurb": "Monte Sano State Park is a small bouldering area about 15 minutes east of Huntsville, Alabama, with 21 boulder problems and two top-rope climbs. Arrowhead Trail holds the most climbs, in a rock passageway 20 to 30 feet high made mostly of limestone, with sharp flakes, horizontal ledges and cracks. The problems there are mostly easy, from the lowest grades up to V3. Buzzards Roost has the next most climbs, and Eastern View Trail and The Bread Boulder have two each. O'Shaughnessy Point Overlook has a single top-rope climb.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/112870791/monte-sano-state-park",
+    "https://www.mountainproject.com/area/112870830/arrowhead-trail"
+   ]
+  }
+ },
+ "ak_black_rapids_bouldering": {
+  "_expect": {
+   "name": "Black Rapids Bouldering",
+   "region": "Alaska"
+  },
+  "blurb": "Black Rapids Bouldering is in the Delta Range of Interior Alaska, near mile 225 of the Richardson Highway. The boulders are glacial erratics left behind by the Black Rapids glacier. All 23 problems are boulders, and most sit between V2 and V5. Split Face Boulder holds the most climbs, followed by Buffalo Boulder and Emperor Boulder. At Split Face Boulder the granite is fine-grained and fairly featured, and the surrounding forest keeps it heavily shaded.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119188565/black-rapids-bouldering",
+    "https://www.mountainproject.com/area/119188568/split-face-boulder"
+   ]
+  }
+ },
+ "ab_waterton_lakes_national_park": {
+  "_expect": {
+   "name": "Waterton Lakes National Park",
+   "region": "Alberta"
+  },
+  "blurb": "Waterton Lakes National Park sits in the southwest corner of Alberta, next to Glacier National Park in Montana. The climbs in this area are split between sport routes and waterfall ice. The sport routes run from 5.7 to the 5.10s and 5.11s, and the ice runs from WI3 to WI5. Bear's Hump holds the most climbs and has a south-facing cliff that is often dry by April. Crandel Slabs and the Information Bureau Wall are smaller rock areas. In winter, waterfall ice forms by late November and lasts into early spring, though warm chinook winds can melt it.",
+  "review": {
+   "sources": [
+    "https://parks.canada.ca/pn-np/ab/waterton/activ/experiences/escalade-climbing",
+    "https://www.mountainproject.com/area/111901874/waterton-lakes-national-park"
+   ]
+  }
+ },
+ "az_castle_rock": {
+  "_expect": {
+   "name": "Castle Rock",
+   "region": "Arizona"
+  },
+  "blurb": "Castle Rock is a sandstone fin a little way north of the Village of Oak Creek, near Sedona, Arizona. The climbing is trad and sport, and most routes are 5.10, with a few 5.9s and 5.11s. Gargoyle Wall on the north face and the South Face hold about eleven climbs each. Gargoyle Wall is almost purely sport, on a gently overhanging panel with patina holds. The South Face is a sun-baked wall that is almost entirely trad. The Drawbridge adds a single sport route. Its north and south faces give shade and sun through the year.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110315213/castle-rock",
+    "https://www.mountainproject.com/area/201938955/south-face",
+    "https://www.mountainproject.com/area/201938883/gargoyle-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "al_rocks_that_are_higher_than_i_bouldering_area_the": "Only one fetched page is about the region itself; the others (Hurricane Creek Park pages) describe its parent park.",
+  "az_castle_rock_area": "Wrapper region holding only one other input region (Castle Rock)."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "nv_box_canyon": {
+  "_expect": { "name": "Box Canyon", "region": "Nevada" },
+  "blurb": "Box Canyon is a limestone sport-climbing area in southern Nevada, within the La Madre Range. The rock is blue-grey and sits in a network of tall slot canyons that narrow as you head up-canyon. Nearly every climb is a sport route, with grades running from 5.8 to 5.11 and the largest group around 5.10. Water World holds the most climbs, on sharp gray limestone with routes roughly 30 to 60 feet tall in a small, narrow canyon. Trench Town has multi-level walls with a left and a right wall, and The Fire Wall has two climbs. The main walls were developed in the 1990s.",
+  "review": { "sources": ["https://mountainproject.com/area/113618579/box-canyon", "https://mountainproject.com/area/105852111/water-world"] }
+ },
+ "mt_flying_buttress_boulders": {
+  "_expect": { "name": "Flying Buttress", "region": "Montana" },
+  "blurb": "Flying Buttress is a bouldering area in the Madison River area of southwest Montana, off Bear Trap Road. It is a talus field with a mix of faces, from highballs to steep overhangs, and it has lots of southern exposure. Nearly all the climbing is bouldering, with one sport route and one trad route. The Warm Up Boulder holds the most problems, followed by Sheep Boulder, and Caddis Fly Boulder, Center Line Boulder and Men At Work Boulder each have a couple. The small crags along Bear Trap Road mostly face south and west, and most of their routes are protected with gear or a mix of gear and bolts.",
+  "review": { "sources": ["https://www.mountainproject.com/area/115687064/flying-buttress-boulders", "https://mountainproject.com/area/115687246/bear-trap-road-routes"] }
+ },
+ "mt_roadside_boulders": {
+  "_expect": { "name": "Roadside Boulders", "region": "Montana" },
+  "blurb": "Roadside Boulders sits in Lost Horse Canyon, south of Hamilton in Montana's Bitterroot Valley. It is all bouldering, on large boulders spread along the north side of the road, with grades running from V1 up to V6. Most lines catch afternoon sun, which stretches the season well into winter. Pullout Boulders holds the most problems, followed by Upper Roadside Boulders and Hardvark Boulder, with a few more on Tanganika and the Outhouse boulders. The rock in the canyon as a whole is solid granite.",
+  "review": { "sources": ["https://mountainproject.com/area/112153581/roadside-boulders", "https://www.mountainproject.com/area/105936708/lost-horse"] }
+ },
+ "_skipped": {
+  "ma_trees_the": "only one page (Mountain Project Gilbert Hills parent) gives any detail on The Trees, with no rock or character; no second page found",
+  "mn_north_quarry_talus": "only one page is about the talus; the other candidates (state geology page) never mention climbing and the Blue Mounds pages are about the parent park",
+  "mo_em_dutzow_boulders": "only one substantive fetched page (Mountain Project); other results were an openbeta data page and unrelated areas"
+ }
+}
