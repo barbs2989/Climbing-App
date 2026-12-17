@@ -49,8 +49,8 @@ const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
 const SNOW_PRODUCTS = {
   // `max` is as far in as the picture is still a picture. It used to be 19 for every pass, and
   // at 19 a 30 m pixel fills the whole map: one flat brown sheet that read as a broken map.
-  S30: { layer: "HLS_S30_Nadir_BRDF_Adjusted_Reflectance", tms: "GoogleMapsCompatible_Level12", ext: "png", native: 12, view: 13, max: 15 },
-  L30: { layer: "HLS_L30_Nadir_BRDF_Adjusted_Reflectance", tms: "GoogleMapsCompatible_Level12", ext: "png", native: 12, view: 13, max: 15 },
+  S30: { layer: "HLS_S30_Nadir_BRDF_Adjusted_Reflectance", tms: "GoogleMapsCompatible_Level12", ext: "png", native: 12, view: 13, max: 14 },
+  L30: { layer: "HLS_L30_Nadir_BRDF_Adjusted_Reflectance", tms: "GoogleMapsCompatible_Level12", ext: "png", native: 12, view: 13, max: 14 },
   // Beyond zoom 10 a 375 m pixel is a grey smear that reads as a broken map.
   VIIRS: { layer: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", tms: "GoogleMapsCompatible_Level9", ext: "jpg", native: 9, view: 10, max: 11 },
 };
@@ -209,7 +209,9 @@ export function baseTileLayer(L, baseLayer) {
   if (s && !s.p) return L.layerGroup();
   if (s) {
     const P = SNOW_PRODUCTS[s.p];
-    return L.tileLayer(GIBS + P.layer + "/default/" + s.date + "/" + P.tms + "/{z}/{y}/{x}." + P.ext, { maxNativeZoom: P.native, maxZoom: P.max });
+    // Enlarged satellite pixels are drawn as crisp squares: the browser's default smoothing turned
+    // a 30 m pixel magnified a few levels into a blur (owner note 2026-12: "The snow map is very blurry").
+    return L.tileLayer(GIBS + P.layer + "/default/" + s.date + "/" + P.tms + "/{z}/{y}/{x}." + P.ext, { maxNativeZoom: P.native, maxZoom: P.max, className: "cm-snow-tiles" });
   }
   const url = MAP_TILE_URLS[baseLayer] ? baseLayer : "sat";
   return new (offlineFallbackLayer(L))(MAP_TILE_URLS[url], { maxNativeZoom: LAYER_NATIVE_ZOOM[url], maxZoom: DEEPEST_ZOOM, attribution: TILE_CREDIT[url].html, cmOffline: offlineLayerFor(url) });

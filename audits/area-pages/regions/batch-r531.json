@@ -1,0 +1,46 @@
+{
+ "ca_jellystone": {
+  "_expect": {
+   "name": "Jellystone",
+   "region": "California"
+  },
+  "blurb": "Jellystone is a rock formation in the Lost Horse area of Joshua Tree National Park, and its two faces climb quite differently. The northeast face is the steeper one. The southwest face turns away from the road, takes full sun through the afternoon and stays warm on cold days, and it holds most of the climbs. Trad leads make up most of what is here, with a good number of top-rope lines and just a couple of sport routes. Grades start at 5.1 and reach 5.11, with the bulk falling between 5.7 and 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/jellystone/105843621",
+    "https://www.mountainproject.com/area/110003082/jellystone-southwest-face"
+   ]
+  }
+ },
+ "ca_juniper_flats_area": {
+  "_expect": {
+   "name": "Juniper Flats Area",
+   "region": "California"
+  },
+  "blurb": "Juniper Flats Area sits southeast of Apple Valley, in the foothills on the north side of the San Bernardinos. The climbing is spread among several separate sub-areas, with the outcrops standing at roughly 4,000 to just over 5,000 feet. Sport routes make up a little over half of the climbs, trad makes up much of the rest, and there are a couple of top-rope lines and boulder problems. Grades run from 5.7 up into the 5.13s, concentrated at 5.10 and 5.11. Luna Boulders and Red Obelisk Area hold the most climbs, followed by Butt Rock Outcrop, where climbing is possible all year and autumn through spring is the main season.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107958904/juniper-flats-area",
+    "https://www.mountainproject.com/area/110493152/butt-rock-outcrop"
+   ]
+  }
+ },
+ "ca_shuteye_creek_area": {
+  "_expect": {
+   "name": "Shuteye Creek Area",
+   "region": "California"
+  },
+  "blurb": "Shuteye Creek Area lies on the east side of Shuteye Ridge, toward its southern end, where tall domes rise around the creek and the Eagle domes are concentrated. Trad outnumbers sport by more than two to one, and longer trad-style routes are the norm, though there are also fully bolted lines. Grades run from 5.8 to 5.13, mostly 5.10 and 5.11. Walk-ins range from about half an hour to an hour and a half. Gray Eagle holds the most climbs: a multipitch dome where most routes need gear, with walls facing many directions. Electric Eagle and Gold Eagle each hold eight climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115340877/shuteye-creek-area",
+    "https://www.mountainproject.com/area/109474399"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_north_slope_2": "wrapper region: holds only Juniper Flats Area (41 of its 41 climbs) plus an empty crag, so it is described by Juniper Flats Area",
+  "ca_power_dome": "only one fetched page (Mountain Project area page) was about Power Dome itself; the other pages found were about the parent Courtright Reservoir, single climbs, or a tourism page that refused fetching",
+  "ca_upper_bidwell_park": "could not fetch a second page about the climbing: one wiki page covers Devil's Kitchen only and the Upper Bidwell page never mentions climbing; the Mountain Project page that describes the canyon walls did not come up to fetch"
+ }
+}

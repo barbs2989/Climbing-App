@@ -1,0 +1,22 @@
+{
+ "ca_vagmarken_hill": {
+  "_expect": { "name": "Vagmarken Hill", "region": "California" },
+  "blurb": "Vagmarken Hill is a rocky hillside in the Quail Springs area of Joshua Tree National Park. Trad climbing dominates, with a few sport routes and top ropes, and most routes fall between 5.7 and 5.10, along with some easier lines. The buttresses on the hill face west. On the West Face that means shade in the morning and sun in the afternoon, and the exposed hillside can be windy. The West Face holds nearly all the climbs, with a smaller North Face beside it. The walk to the base of the West Face runs 5 to 15 minutes over desert trails and rough ground.",
+  "review": { "sources": ["https://www.mountainproject.com/area/120254205/vagmarken-hill-west-face", "https://summitpost.org/vagmarken-buttresses/601598"] }
+ },
+ "co_emerald_lake_tyndall_gorge": {
+  "_expect": { "name": "Emerald Lake / Tyndall Gorge", "region": "Colorado" },
+  "blurb": "Emerald Lake and Tyndall Gorge lie in Rocky Mountain National Park, with routes on Hallett Peak and the south face of Flattop Mountain. The hike in to Emerald Lake takes about 45 minutes on good trails. The area mixes alpine rock, ice and mixed climbing, with a little bouldering. Mixed routes make up the largest share, followed by ice, with ice grades from WI3 to WI5 and mixed up to M6. Freeze-thaw cycles through much of the year build a range of mixed lines on Hallett Peak, and snow climbs appear in the shoulder seasons. NE Buttress Hallett Peak holds the most climbs, then East Buttress, with Nymph Lake and the south side of Flattop Mountain next.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105747008/emerald-lake-tyndall-gorge", "https://www.mountainproject.com/area/116518706/hallett-peak-icemixedsnow"] }
+ },
+ "co_legacy_trail_bouldering": {
+  "_expect": { "name": "Legacy Trail Bouldering", "region": "Colorado" },
+  "blurb": "Legacy Trail Bouldering is a collection of boulders at Gateway Mesa, in the Denver South area of Colorado. Every climb here is a boulder problem, from V0 up to V9, with most falling between V0 and V4. The boulders at Gateway Mesa are sandstone and conglomerate, and moss is common, so holds can break and problems often need brushing first. The Library holds the most problems, followed by Shadow Realm and the Rail Boulder Area. Shadow Realm is a spread of scattered boulders along with a prominent face on the cliff line, and it stays in shade all day.",
+  "review": { "sources": ["https://mountainproject.com/area/118815952/gateway-mesa", "https://www.mountainproject.com/area/123325732/shadow-realm"] }
+ },
+ "_skipped": {
+  "co_down_under_2": "No fetched page about Down Under in West Creek itself; only the West Creek parent page mentions it, and other Down Under pages found are in other places (Alberta, Air Force Academy).",
+  "co_gateway_mesa": "Wrapper region: holds only one sub-area, Legacy Trail Bouldering (also in this batch).",
+  "co_pebble_world": "Only one fetched page (Mountain Project) about Pebble World; no second page about it or a place within it."
+ }
+}

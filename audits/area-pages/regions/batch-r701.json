@@ -1,0 +1,26 @@
+{
+ "ca_glen_canyon": {
+  "_expect": { "name": "Glen Canyon", "region": "California" },
+  "blurb": "Glen Canyon is a city park in southeastern San Francisco, running along a deep canyon. Neighborhoods around it include Glen Park, Diamond Heights and Miraloma Park. The climbing is almost entirely bouldering on rock outcrops, with a few top-rope options, and the problems are mostly easy, clustered at V0 and V1 with a few at V5. The Unnatural Act Cave holds the most climbs, followed by the Main Cliff Band and the Hillside Boulders, and Thistle Boulder adds a few more.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105733962/glen-canyon", "https://en.wikipedia.org/wiki/Glen_Canyon_Park"] }
+ },
+ "ca_lower_mission_canyon_seven_falls": {
+  "_expect": { "name": "Lower Mission Canyon / Seven Falls", "region": "California" },
+  "blurb": "Lower Mission Canyon and Seven Falls make up a climbing area in Santa Barbara, on California's Central Coast. Sport routes make up most of the climbing, with trad and top-rope routes alongside, and the grades run from about 5.6 to 5.12, with the most at 5.10. Upper Theology Crag holds the most climbs. Its faces run from vertical to overhanging, mostly at 5.11 and 5.12, and most of its routes stay in shade all day. That crag climbs through the year, though winter there can turn cold. Yardsale comes next, followed by smaller crags at Lower Mission Canyon and Seven Falls Area.",
+  "review": { "sources": ["https://mountainproject.com/area/107120276/lower-mission-canyon-seven-falls", "https://www.mountainproject.com/area/106039522/upper-theology-crag"] }
+ },
+ "ca_mokelumne_wilderness": {
+  "_expect": { "name": "Mokelumne Wilderness", "region": "California" },
+  "blurb": "The Mokelumne Wilderness crosses the central Sierra Nevada crest between State Highways 4 and 88. Volcanic ridges and peaks shape much of the landscape, and snow can linger around Round Top into June. The climbing is scattered and varied: sport and trad make up most of it, joined by bouldering, scrambling, and alpine and snow routes. The rock climbs mostly fall between 5.9 and 5.11, with the largest group at 5.10. Elephant's Graveyard holds the most climbs by a wide margin. Round Top has the mountaineering lines, and Blue Lakes Road and Border Ruffian Flat add a few more.",
+  "review": { "sources": ["https://www.fs.usda.gov/r05/eldorado/wilderness/mokelumne-wilderness", "https://www.mountainproject.com/area/109857201/mokelumne-wilderness"] }
+ },
+ "ca_playground_the": {
+  "_expect": { "name": "Playground, The", "region": "California" },
+  "blurb": "The Playground is a small set of short sport crags in the Santa Ynez Mountains above Santa Barbara. Nearly all of the climbing is sport, with a little trad and bouldering, and the grades run from about 5.8 to 5.13, with most routes at 5.10 and 5.11. Little Lebowski Urban Achievers Crag holds the most climbs, and its routes face both north and south. A small canyon called the Amphitheater has hard face climbing on its walls. Land of the Lost sits further downhill from the Amphitheater and has a trad route.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105800190/the-playground", "https://summitpost.org/the-playground/637517"] }
+ },
+ "_skipped": {
+  "ca_knobs_the": "Only one page about the place (Mountain Project); the other fetched page is the parent Tuolumne Bouldering, and planetmountain refused the fetch.",
+  "ca_miledi_boulders": "Searches found only Mountain Project listings for single boulders and the parent Quail Springs area; no two fetched pages about this place."
+ }
+}

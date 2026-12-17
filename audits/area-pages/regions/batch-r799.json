@@ -1,0 +1,12 @@
+{
+ "ca_stonewall_peak": { "_expect": { "name": "Stonewall Peak", "region": "California" },
+  "blurb": "Stonewall Peak is a small rocky summit in Cuyamaca Rancho State Park, just south of Lake Cuyamaca and across Highway 79 from Cuyamaca Peak. A maintained hiking trail leads to the top, and the peak stands at about 5,730 feet. The climbing is mostly trad, with a few top-rope lines and a single sport route. Grades run from 5.7 to 5.10, spread fairly evenly across that range. The routes are divided between two tiers: the Upper Tier holds the most climbs, and the Lower Tier has the rest.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105828117/stonewall-peak", "https://summitpost.org/mountain/151714"] } },
+ "_skipped": {
+  "ca_summit_boulders": "Only one page about Summit Boulders itself; the other pages found are about the parent Stoney Point.",
+  "ca_tahoe_truckee_sanitation_agency_area": "Only one fetched page covers this area (through its parent trail page); no second page about it or a sub-area.",
+  "ca_the_cave_area": "One page about the area itself; the other substantive page is the parent Mount Woodson, and no sub-area page loaded.",
+  "ca_toxic_jelly_area": "Only one fetched page about the area; the other candidates are about the parent Belvedere Heights.",
+  "ca_truckee_river_legacy_trail": "Wrapper region holding only one other input region (Tahoe-Truckee Sanitation Agency Area), and only one page fetched."
+ }
+}

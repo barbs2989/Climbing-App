@@ -1,0 +1,450 @@
+[
+ {
+  "id": "ak_flattop_mountain_flattop_mountain_trail",
+  "area_id": "ak_flattop_mountain",
+  "state": "Alaska",
+  "peak": "Flattop Mountain",
+  "route": "Flattop Mountain Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 61.09055556,
+   "lng": -149.66527778,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 1280,
+   "dist_km": 2.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Flattop Mountain Trail (Glen Alps)",
+   "grade": "Class 2, steep upper rocky section",
+   "trailhead": "Glen Alps Trailhead, Chugach State Park (Anchorage Hillside)",
+   "sources": [
+    "https://www.anchorage.net/trail/flattop-mountain-trail/6260588b4994ee593d4446d0/",
+    "https://alaska.org/detail/flattop-mountain",
+    "https://hikingproject.com/trail/7047194/flattop-sunnyside-trail"
+   ],
+   "note": "Correction: the Sunnyside Trail is a short (0.4 mi) alternate; the standard route is the Glen Alps trail. Anchorage.net: 1.5 mi each way, +1,280 ft; Alaska.org: +1,350 ft; Alaska DNR guide (search only) says 1.7 mi one way, 1,300 ft. Round trip given as twice 1.5 mi. Upper section is steep and loose."
+  }
+ },
+ {
+  "id": "ak_matanuska_peak_matanuska_peak_trail",
+  "area_id": "ak_matanuska_peak",
+  "state": "Alaska",
+  "peak": "Matanuska Peak",
+  "route": "Matanuska Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 61.60361111,
+   "lng": -148.885,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 5700,
+   "dist_km": 8.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Matanuska Peak Trail",
+   "grade": "Class 2, very strenuous",
+   "trailhead": "Smith Road trailhead off Old Glenn Hwy, Palmer",
+   "sources": [
+    "https://matsugov.us/trail/matpeak",
+    "https://www.outdoorproject.com/node/95838",
+    "https://www.alaska.org/detail/matanuska-peak-trailhead"
+   ],
+   "note": "Trailhead is Smith Rd (3.5 mi from Palmer), not Mile 15. Borough says it is closed for development, due to reopen in 2026, so check. Summit height 6,093-6,127 ft depending on source."
+  }
+ },
+ {
+  "id": "ak_mount_foraker_infinite_spur",
+  "area_id": "ak_mount_foraker",
+  "state": "Alaska",
+  "peak": "Mount Foraker",
+  "route": "Infinite Spur",
+  "grade": "5.9",
+  "discipline": "alpine",
+  "summit": {
+   "lat": 63.0649,
+   "lng": -151.17191,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Infinite Spur",
+   "grade": "Alaska Grade 6, 5.9 M5 AI4",
+   "trailhead": "Kahiltna Glacier (ski-plane to base camp)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Foraker",
+    "https://publications.americanalpineclub.org/articles/12200222604/Mt-Foraker-Infinite-Spur-Fast-Ascent",
+    "https://www.summitpost.org/mount-foraker/150636"
+   ],
+   "note": "South-face spur, first climbed 1977 (Kennedy, Lowe); several ascents since. Expedition-only and not the standard route (that is the Sultana Ridge already in catalog)."
+  }
+ },
+ {
+  "id": "ak_mt_hayes_east_ridge",
+  "area_id": "ak_mt_hayes",
+  "state": "Alaska",
+  "peak": "Mount Hayes",
+  "route": "East Ridge",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 63.62083,
+   "lng": -146.71528,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "East Ridge",
+   "grade": "Alaska Grade 2+ glacier",
+   "trailhead": "Trident Glacier landing zone (~7,000 ft), Tok Air Service flight",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Hayes",
+    "https://tokairservice.com/eastern-alaska-range/mount-hayes",
+    "https://mountainfieldguide.com/mount-hayes/"
+   ],
+   "note": "East Ridge (via Levi's Bump) is the usual route. Tok Air lands on the Trident Glacier; Mountain Field Guide mentions the Hayes Glacier. Catalog area has 0 routes."
+  }
+ },
+ {
+  "id": "ak_mt_juneau_ice_climbing_mount_juneau_trail",
+  "area_id": "ak_mt_juneau_ice_climbing",
+  "state": "Alaska",
+  "peak": "Mount Juneau",
+  "route": "Mount Juneau Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 58.3095,
+   "lng": -134.56049,
+   "elevation_ft": 3576
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 4.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Mount Juneau Trail",
+   "grade": "Steep Class 2, no class stated",
+   "trailhead": "Basin Road, via Perseverance Trail",
+   "sources": [
+    "https://summitpost.org/mount-juneau-trail/909944",
+    "https://www.alaska.org/detail/mount-juneau-trail",
+    "https://www.hikingproject.com/trail/7055333/mt-juneau-trail"
+   ],
+   "note": "Branches left near Ebner Falls. Gain figures range 2,800-3,576 ft; summitpost says 6 mi RT. Catalog area is a 3-route ice crag also called Mt. Juneau."
+  }
+ },
+ {
+  "id": "ak_mount_marathon_mount_marathon_trail_to_race_point",
+  "area_id": "ak_mount_marathon",
+  "state": "Alaska",
+  "peak": "Mount Marathon",
+  "route": "Mount Marathon Trail to Race Point",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 60.11527778,
+   "lng": -149.50416667,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 2900,
+   "dist_km": 2.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Marathon Trail (Race Point)",
+   "grade": "Class 2-3 steep trail/gully; true summit beyond Race Point is technical",
+   "trailhead": "1st Ave and Monroe St / Jeep Trail, Seward",
+   "sources": [
+    "https://alaska.org/detail/mount-marathon-trail",
+    "https://www.summitpost.org/mountain/151015",
+    "https://www.hikingproject.com/trail/gpx/7014306"
+   ],
+   "note": "Race Point is about 2,950 ft; 3,022 ft is a Hiking Project marker. Closed to casual hikers July 4th (race). Keep the route as 'to Race Point'."
+  }
+ },
+ {
+  "id": "ak_wolverine_peak_wolverine_peak_trail",
+  "area_id": "ak_wolverine_peak",
+  "state": "Alaska",
+  "peak": "Wolverine Peak",
+  "route": "Wolverine Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 61.13472222,
+   "lng": -149.61416667,
+   "elevation_ft": 4491
+  },
+  "stored": {
+   "gain_ft": 3500,
+   "dist_km": 7.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Wolverine Peak Trail",
+   "grade": "Class 1-2 maintained trail, rocky ridge at top",
+   "trailhead": "Prospect Heights trailhead, Anchorage Hillside",
+   "sources": [
+    "https://dnr.alaska.gov/parks/brochures/hillsidebrochure.pdf",
+    "https://www.anchorage.net/trail/wolverine-peak-trail-via-prospect-heights-trailhead/63cf34b3dd70592eab202841/",
+    "https://www.komoot.com/highlight/5345008"
+   ],
+   "note": "DNR brochure: 4.7 mi one way, 3,500 ft gain. Summit 4,491 ft per Outdoor Project and Komoot (onX says 4,504)."
+  }
+ },
+ {
+  "id": "ab_cascade_mountain_summit_stewart_canyon_route",
+  "area_id": "ab_cascade_mountain_summit",
+  "state": "Alberta",
+  "peak": "Cascade Mountain",
+  "route": "Stewart Canyon Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.2681,
+   "lng": -115.5822,
+   "elevation_ft": 9836
+  },
+  "stored": {
+   "gain_ft": 4800,
+   "dist_km": 9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Stewart Canyon Normal Route",
+   "grade": "Class 2",
+   "trailhead": "Mount Norquay ski area day lodge, via Cascade Amphitheatre",
+   "sources": [
+    "https://www.parks.canada.ca/pn-np/ab/banff/activ/escalade-scrambling/cascade",
+    "https://en.wikipedia.org/wiki/Cascade_Mountain_(Alberta)"
+   ],
+   "note": "The standard route starts at Norquay, not Stewart Canyon: 18 km RT, 1,460 m. Rename it West route via Cascade Amphitheatre. Candidate coordinates were ~10 km off. No formal class given by Parks Canada."
+  }
+ },
+ {
+  "id": "ab_cirque_peak_cirque_peak_trail",
+  "area_id": "ab_cirque_peak",
+  "state": "Alberta",
+  "peak": "Cirque Peak",
+  "route": "Cirque Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.7,
+   "lng": -116.4178,
+   "elevation_ft": 9820
+  },
+  "stored": {
+   "gain_ft": 3531,
+   "dist_km": 8.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Cirque Peak Trail",
+   "grade": "Class 2",
+   "trailhead": "Helen Lake / Dolomite Pass trailhead, Icefields Parkway",
+   "sources": [
+    "https://bobspirko.ca/Icefields/CirquePeak/CirquePeak.html",
+    "https://en.wikipedia.org/wiki/Cirque_Peak_(Alberta)"
+   ],
+   "note": "Trail to Helen Lake, then an easy scramble up scree. Candidate coordinates were ~10 km off."
+  }
+ },
+ {
+  "id": "ab_ha_ling_ha_ling_trail",
+  "area_id": "ab_ha_ling",
+  "state": "Alberta",
+  "peak": "Ha Ling Peak",
+  "route": "Ha Ling Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.0642,
+   "lng": -115.3997,
+   "elevation_ft": 7897
+  },
+  "stored": {
+   "gain_ft": 2657,
+   "dist_km": 3.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Ha Ling Trail",
+   "grade": "Class 1-2",
+   "trailhead": "Ha Ling trailhead off Smith-Dorrien Trail (Hwy 742), Canmore",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ha_Ling_Peak",
+    "https://www.travelalberta.com/listings/ha-ling-trail-26390",
+    "https://www.summitpost.org/mount-athabasca/150508"
+   ],
+   "note": "Maintained trail to the saddle (3.5 km), last 400 m loose scramble. Third source is a SummitPost page that turned out to be Ha Ling (Chinaman's Peak) at the id given for Athabasca. Candidate trailhead 'Whitemans Pond' is not what these sources say."
+  }
+ },
+ {
+  "id": "ab_mount_allan_centennial_ridge",
+  "area_id": "ab_mount_allan",
+  "state": "Alberta",
+  "peak": "Mount Allan",
+  "route": "Centennial Ridge",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 50.9757,
+   "lng": -115.1752,
+   "elevation_ft": 9249
+  },
+  "stored": {
+   "gain_ft": 4872,
+   "dist_km": 7.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Centennial Ridge",
+   "grade": "Class 2",
+   "trailhead": "Ribbon Creek (upper lot), Kananaskis",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/345519/mount-allan.html",
+    "https://thebanffblog.com/mount-allan-hike/"
+   ],
+   "note": "15.8 km RT, 1,485 m; easy hike/scramble. Closed Apr 1 - Jun 21. Candidate coordinates were off."
+  }
+ },
+ {
+  "id": "ab_mount_athabasca_north_glacier",
+  "area_id": "ab_mount_athabasca",
+  "state": "Alberta",
+  "peak": "Mount Athabasca",
+  "route": "North Glacier",
+  "grade": "Mod. Snow",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 52.181,
+   "lng": -117.2011,
+   "elevation_ft": 11453
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "North Glacier",
+   "grade": "Grade II glacier",
+   "trailhead": "Icefields Parkway, Columbia Icefield (Athabasca Glacier toe area)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Athabasca",
+    "https://summitpost.org/mountain/150332",
+    "https://www.mountainproject.com/area/106980073/mount-athabasca"
+   ],
+   "note": "Wikipedia and SummitPost both call North Glacier the normal route (II); Mountain Project lists it as a moderate snow route. Trailhead is just west of the Icefields Parkway near the Columbia Icefield. Seracs on the west side of the cirque can release ice. Silverhorn and AA Col already in catalog."
+  }
+ }
+]

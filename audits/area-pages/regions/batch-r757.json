@@ -1,0 +1,18 @@
+{
+ "ca_painted_cave": {
+  "_expect": { "name": "Painted Cave", "region": "California" },
+  "blurb": "Painted Cave is a small bouldering area in the mountains of Santa Barbara County, along Painted Cave Road. The Hallway Boulder and the Trojan Boulder hold nearly all of its problems, with the Cracked Boulder and the Lower Painted Cave Boulders adding one each. The boulders are mostly overhanging or vertical, with sloping holds and rounded edge pockets. Trojan Boulder is about 18 feet at its highest, and most of its problems are 10 to 14 feet tall. The Hallway Boulder has a long, low traverse around two of its sides. Everything here is bouldering, from the easiest grades up to V9, with the biggest clusters at V0 and V4 and a few problems in the V6 to V9 range.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105947384/painted-cave", "https://summitpost.org/painted-cave/563221"] }
+ },
+ "ca_synchronicity_area": {
+  "_expect": { "name": "Synchronicity Area", "region": "California" },
+  "blurb": "Synchronicity Area is a small bouldering area within Santee Boulders in San Diego County, California. Nearly all of its climbs are boulder problems, with a couple of top-rope and trad lines mixed in. The grades lean easy: V-easy and V0 make up about half of the climbs, with a few more at V1 and V2 and a handful of harder ones. Lonesome Boulder holds the most climbs. Next comes The Carousel, a small freestanding boulder below it that can be traversed almost all the way around. The Moon Boulder, the Undisclosed Boulder and the Synchronicity Boulder hold the rest.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105928272/synchronicity-area", "https://www.mountainproject.com/area/105930368/the-carousel"] }
+ },
+ "_skipped": {
+  "ca_nancy_karl_trail": "The only pages that load are the Mountain Project listing (no rock, season or character beyond rock mounds for ropes and boulders) and a land-trust page that never mentions climbing; no second usable page.",
+  "ca_piru_creek": "The one fetched page within it describes sandstone blocks, which conflicts with the input's conglomerate, and no second page about the creek's boulders could be fetched.",
+  "ca_purple_stones_north": "Fetched pages cover the parent Purple Stones, the Zodiac Boulder and Purple Stones South; none is about Purple Stones North as a whole, and none names the rock.",
+  "ca_roadside_corral": "Only one page is about Roadside Corral itself; the other fetched page is its parent OK Corral. Neither names the rock or gives seasons or sun."
+ }
+}

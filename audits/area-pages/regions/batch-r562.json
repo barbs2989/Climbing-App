@@ -1,0 +1,46 @@
+{
+ "az_four_peaks_wilderness": {
+  "_expect": {
+   "name": "Four Peaks Wilderness",
+   "region": "Arizona"
+  },
+  "blurb": "Four Peaks Wilderness is in central Arizona, roughly 40 miles northeast of Phoenix. Nearly all of the climbing is bouldering at Gun Gallery, a hillside scattered with desert boulders. Problems there run from V1 to about V6, mostly in the lower and middle grades. Gun Gallery was first developed in winter and spring 2020, so some problems have seen few ascents and may need cleaning. Elsewhere the climbing is sparse: Brushy Basin has a few trad and sport lines, and Brown's Peak and Four Peaks hold a couple of alpine and trad routes.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106155915/four-peaks-wilderness",
+    "https://mountainproject.com/area/118803858/gun-gallery"
+   ]
+  }
+ },
+ "bc_canoe_trail_crags": {
+  "_expect": {
+   "name": "Canoe Trail Crags",
+   "region": "British Columbia"
+  },
+  "blurb": "Canoe Trail Crags is a set of bolted sport crags near Penticton in the Skaha Bluffs area of the Okanagan. Every climb is sport, with most routes around 5.10, a handful of easier routes from 5.7 and some harder lines up to 5.12. A trail links the walls. Canoe Wall holds the most climbs, followed by Canoe Buttress and Castaway Rock, with Canoe Slab, Slalom Rock and Up the Creek holding fewer. The crag gets sun in the morning and shade in the afternoon. Canoe Wall is slightly sheltered from the south wind.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117851004/canoe-trail-crags",
+    "https://www.mountainproject.com/area/201996374/canoe-wall"
+   ]
+  }
+ },
+ "bc_gold_rush": {
+  "_expect": {
+   "name": "Gold Rush",
+   "region": "British Columbia"
+  },
+  "blurb": "Gold Rush is a bouldering area in Fraser Canyon, British Columbia. Development began in the winter of 2020-2021 and is still going. The boulders dry quickly after rain. Six sub-areas hold the problems: Klondike Boulders holds the most, followed by Lost Pebbles Boulders, Gold Roche Boulder, Wu Boulder, Peter Pan Boulder and Sender's Portal Boulders. Lost Pebbles Boulders is a cluster of smaller boulders in a shaded forested spot, with low to mid-range problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124332619/gold-rush",
+    "https://www.mountainproject.com/area/124800041/lost-pebbles-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_linda_vista_bouldering": "Only the parent Linda Vista area page was fetched; no second page about this bouldering region.",
+  "bc_lillooet_edge": "Only one fetched page (an article on the cliff) was usable; the second page returned a 403.",
+  "bc_pusto_as_place_to_climb_up": "Only one fetched page describes this area, and a second page could not be found."
+ }
+}

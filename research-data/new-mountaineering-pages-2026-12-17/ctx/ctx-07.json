@@ -1,0 +1,448 @@
+[
+ {
+  "id": "co_mount_eolus_north_eolus_via_the_catwalk",
+  "area_id": "co_mount_eolus",
+  "state": "Colorado",
+  "peak": "North Eolus",
+  "route": "North Eolus via the Catwalk",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 37.622,
+   "lng": -107.6227,
+   "elevation_ft": 14042
+  },
+  "stored": {
+   "gain_ft": 6050,
+   "dist_km": 14.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "North Eolus South Ridge (via Eolus Catwalk)",
+   "grade": "Class 3",
+   "trailhead": "Needleton (train) then Chicago Basin",
+   "sources": [
+    "https://www.14ers.com/route.php?route=neol4",
+    "https://en.wikipedia.org/wiki/Mount_Eolus",
+    "https://thenextsummit.org/colorado-14ers/climbing-north-eolus/",
+    "https://www.cmc.org/@@resolveuid/21617fe76ae44816b22066703bf7a81a"
+   ],
+   "note": "The Next Summit and CMC agree: South Ridge from the Eolus-North Eolus notch, short class 3, summit 14,042 ft; Needleton train stop, about 6 mi to Chicago Basin, about 6,050 ft total (3,050 from a basin camp). Catwalk is mostly class 2. Coordinates not read."
+  }
+ },
+ {
+  "id": "co_north_maroon_peak_northeast_ridge",
+  "area_id": "co_north_maroon_peak",
+  "state": "Colorado",
+  "peak": "North Maroon Peak",
+  "route": "Northeast Ridge",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 39.0708,
+   "lng": -106.989,
+   "elevation_ft": 14019
+  },
+  "stored": {
+   "gain_ft": 4600,
+   "dist_km": 7.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Northeast Ridge",
+   "grade": "Class 4 (Class 3 bypass)",
+   "trailhead": "Maroon Lake",
+   "sources": [
+    "https://www.14ers.com/route.php?route=nmar2",
+    "https://www.summitpost.org/route/156842/northeast-ridge.html",
+    "https://en.wikipedia.org/wiki/North_Maroon_Peak"
+   ],
+   "note": "Class 4 chimney near 13,500 ft with Class 3 bypass. No North Maroon area in catalog (co_maroon_bells / co_maroon_peak only)."
+  }
+ },
+ {
+  "id": "co_quandary_peak_summit_west_ridge",
+  "area_id": "co_quandary_peak_summit",
+  "state": "Colorado",
+  "peak": "Quandary Peak",
+  "route": "West Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 39.3972,
+   "lng": -106.1064,
+   "elevation_ft": 14272
+  },
+  "stored": {
+   "gain_ft": 2650,
+   "dist_km": 5.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "West Ridge",
+   "grade": "Class 3",
+   "trailhead": "Blue Lakes",
+   "sources": [
+    "https://www.summitpost.org/route/155584/west-ridge.html",
+    "https://www.cmc.org/education-adventure/trips/routes-places/quandary-peak",
+    "https://stavislost.com/?p=778"
+   ],
+   "note": "SummitPost, the CMC and Stav Is Lost all call it a Class 3 scramble from Blue Lakes. Gain is about 2,650 ft (CMC), correcting the 3,100 in round 1. Length varies by source: CMC 7.2 mi including roughly 0.75 mi of road walk because dam parking is not allowed; Stav Is Lost logs 3.4 mi as a loop. Coords are the Wikipedia summit fix (39.3973,-106.1064); summit 14,265-14,272 ft depending on source."
+  }
+ },
+ {
+  "id": "co_ypsilon_mountain_donner_ridge",
+  "area_id": "co_ypsilon_mountain",
+  "state": "Colorado",
+  "peak": "Ypsilon Mountain",
+  "route": "Donner Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.4569,
+   "lng": -105.6811,
+   "elevation_ft": 13520
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Donner Ridge",
+   "grade": "Class 2-3",
+   "trailhead": "Lawn Lake Trailhead",
+   "sources": [
+    "https://www.summitpost.org/route/161696/donner-ridge.html",
+    "https://www.mountainproject.com/area/105745669/ypsilon-mountain",
+    "https://en.wikipedia.org/wiki/Ypsilon_Mountain"
+   ],
+   "note": "SummitPost rates Donner Ridge Class 3 from Lawn Lake TH (1.3 mi up Lawn Lake Trail, then 3.2 mi to Ypsilon Lake, then a climbers trail). Mountain Project's area page lists it as 3rd class and calls it a 4th-class hike, so the grade is soft: treat as Class 3. Coords are Wikipedia's peak point. Length and gain not read on an opened page. Rocky Mountain NP rules apply."
+  }
+ },
+ {
+  "id": "ct_bear_mountain_undermountain_trail",
+  "area_id": "ct_bear_mountain",
+  "state": "Connecticut",
+  "peak": "Bear Mountain",
+  "route": "Undermountain Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.0449,
+   "lng": -73.4545,
+   "elevation_ft": 2316
+  },
+  "stored": {
+   "gain_ft": 1700,
+   "dist_km": 4.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Bear Mountain via Undermountain Trail and Appalachian Trail loop",
+   "grade": "Class 2",
+   "trailhead": "Undermountain Trailhead on Undermountain Road (off CT 41), Salisbury",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bear_Mountain_(Connecticut)",
+    "http://www.katiewanders.com/2016/09/bear-mountain-salisbury-hiking.html",
+    "https://socialhiker.net/six-pack-peaks-challenge/new-england/bear-mountain/"
+   ],
+   "note": "Loop of about 6 mi up Undermountain Trail and back down the AT (or Paradise Lane). Two trip pages give gain of 1,676 and 1,797 ft; summit stated as 2,316 ft (one page 2,323). Trailhead is about 3 mi north of the CT 41/44 junction. Some slick bare rock on the north side. Class 2 because of steep rocky sections."
+  }
+ },
+ {
+  "id": "ct_mount_frissell_mount_frissell_trail",
+  "area_id": "ct_mount_frissell",
+  "state": "Connecticut",
+  "peak": "Mount Frissell",
+  "route": "Mount Frissell Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.0511,
+   "lng": -73.4819,
+   "elevation_ft": 2454
+  },
+  "stored": {
+   "gain_ft": 862,
+   "dist_km": 1.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Frissell Trail to the CT highpoint (south slope)",
+   "grade": "Class 1",
+   "trailhead": "AMC parking lot on Mount Washington Road, just over the CT/MA line (Mount Washington State Forest, MA)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Frissell",
+    "https://highpoint.guide/ct/",
+    "http://willhiteweb.com/state_highpoint/connecticut/mount_frissell_245.htm"
+   ],
+   "note": "Trail is about 1.2 mi each way over Round Mountain, then a steep rocky climb to Frissell's summit (in MA), then down south to the state-line highpoint at about 2,380 ft. Two guides agree. highpoint.guide says 2.3 mi, 862 ft; a thru-hiker's trip, which started from the AT, was longer. Access is best from the north on Mount Washington Road; the southern gravel road may be closed in spring. Some scrambling on Round Mountain."
+  }
+ },
+ {
+  "id": "ga_blood_mountain_appalachian_trail_from_neels_gap",
+  "area_id": "ga_blood_mountain",
+  "state": "Georgia",
+  "peak": "Blood Mountain",
+  "route": "Appalachian Trail from Neels Gap",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 34.7398,
+   "lng": -83.9371,
+   "elevation_ft": 4458
+  },
+  "stored": {
+   "gain_ft": 1400,
+   "dist_km": 3.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Appalachian Trail from Neels Gap (or Byron Reece access trail)",
+   "grade": "Class 2",
+   "trailhead": "Neels Gap (US 19/129); lot about 1/4 mi past the store, or Byron Reece access trail 0.5 mi north of Walasi-Yi",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Blood_Mountain",
+    "https://www.summitpost.org/blood-mountain/150881"
+   ],
+   "note": "SummitPost gives total gain of about 1,400 ft (supports the estimate in the input rather than 1,800). Round-trip length is a search-summary figure of about 4-4.5 mi, not read on an opened page; Wikipedia's 2 mi each way is consistent. No permit required. The shelter on top has mice. Catalog area holds only boulder problems."
+  }
+ },
+ {
+  "id": "ga_brasstown_bald_arkaquah_trail",
+  "area_id": "ga_brasstown_bald",
+  "state": "Georgia",
+  "peak": "Brasstown Bald",
+  "route": "Arkaquah Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 34.8742,
+   "lng": -83.8107,
+   "elevation_ft": 4784
+  },
+  "stored": {
+   "gain_ft": 3600,
+   "dist_km": 8.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Arkaquah Trail from Track Rock Gap (Jacks Knob Trail is the short alternative)",
+   "grade": "Class 1",
+   "trailhead": "Track Rock Gap (Track Rock Road off GA 76); shorter start at Jacks Gap on GA 180",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brasstown_Bald",
+    "https://www.summitpost.org/brasstown-bald/152987"
+   ],
+   "note": "Input trailhead was wrong. SummitPost lists Arkaquah at about 11 mi round trip from Track Rock Gap, and the Jacks Knob Trail at 6 mi round trip with 1,780 ft gain from Jacks Gap. Both end at the summit parking area with about a half mile of paved path to the top. Wikipedia describes the drive to the lot half a mile below the top via GA 180 Spur. Gain for Arkaquah (3,600) is a search-summary figure, not read on the page."
+  }
+ },
+ {
+  "id": "id_castle_peak_chamberlain_basin",
+  "area_id": "id_castle_peak",
+  "state": "Idaho",
+  "peak": "Castle Peak",
+  "route": "Chamberlain Basin",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.0398,
+   "lng": -114.5884,
+   "elevation_ft": 11815
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard route (Chamberlain Basin)",
+   "grade": "Class 3 (Chamberlain Basin)",
+   "trailhead": "Pole Creek Summit, FST-047",
+   "sources": [
+    "https://summitpost.org/castle-peak/152077",
+    "https://en.wikipedia.org/wiki/Castle_Peak_(Idaho)"
+   ],
+   "note": "Candidate class 2 is wrong: both sources say Class 3 scramble."
+  }
+ },
+ {
+  "id": "id_decker_peak_south_ridge",
+  "area_id": "id_decker_peak",
+  "state": "Idaho",
+  "peak": "Decker Peak",
+  "route": "South Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.043,
+   "lng": -114.9676,
+   "elevation_ft": 10704
+  },
+  "stored": {
+   "gain_ft": 3990,
+   "dist_km": 11.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard route",
+   "grade": "Class 3 (South Ridge)",
+   "trailhead": "Hell Roaring TH or Decker Flat 4WD road",
+   "sources": [
+    "https://www.theoutbound.com/idaho/hiking/scramble-up-decker-peak",
+    "https://en.wikipedia.org/wiki/Decker_Peak"
+   ],
+   "note": "Outbound lists 14.4 mi and 3,990 ft from Hell Roaring trailhead (earlier record said 11 mi; corrected). Wikipedia gives easiest route as class 3. Trailhead: 12 mi south of Stanley on ID-75 to Decker Flat, then 5 mi of rough high-clearance road; the hike passes Hell Roaring Lake then goes off-trail west along the ridge."
+  }
+ },
+ {
+  "id": "id_he_devil_peak_northwest_ridge",
+  "area_id": "id_he_devil_peak",
+  "state": "Idaho",
+  "peak": "He Devil Peak",
+  "route": "Northwest Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.3241,
+   "lng": -116.5484,
+   "elevation_ft": 9393
+  },
+  "stored": {
+   "gain_ft": 3350,
+   "dist_km": 5.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard route from Windy Saddle",
+   "grade": "Class 2 with class 3 on the summit block (Northwest Ridge)",
+   "trailhead": "Seven Devils Campground (High Route) or Windy Saddle",
+   "sources": [
+    "https://summitpost.org/northwest-ridge-of-he-devil/500734",
+    "https://idahosummits.com/trip_reports/trip_report.php?trip_id=101"
+   ],
+   "note": "Northwest Ridge, mostly class 2 with class 3 near the summit (both pages). Best start is Seven Devils Campground via the climber's trail over Goat Pass to Sheep Lake: 7.2 mi, 3,350 ft round trip per the 2013 report (SummitPost says about 4.75 mi one way). Windy Saddle start is much longer (10-12 mi each way). Summit about 9,393-9,420 ft per sources. ClimbingIdaho page 404s."
+  }
+ },
+ {
+  "id": "id_horstmann_peak_south_ridge",
+  "area_id": "id_horstmann_peak",
+  "state": "Idaho",
+  "peak": "Horstmann Peak",
+  "route": "South Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.1127,
+   "lng": -115.002,
+   "elevation_ft": 10470
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard route",
+   "grade": "Class 3 (South Ridge)",
+   "trailhead": "Fishhook Creek, via highest Stephens Lake",
+   "sources": [
+    "https://idahoaclimbingguide.com/bookupdates/horstman-peak-10470",
+    "https://summitpost.org/south-face-route/168094",
+    "https://en.wikipedia.org/wiki/Horstmann_Peak"
+   ],
+   "note": "Guidebook page: South Ridge class 3 is the easiest line but has the longest approach, via the highest Stephens Lake. SummitPost describes a shorter class 3 South Face gully line (4-7 h car to car) from the end of Fishhook Creek trail. Wikipedia: easiest class 3. No distance/gain given."
+  }
+ }
+]

@@ -1,0 +1,474 @@
+{
+ "skip_reasons": {
+  "az_yo_yo_pinnacle": "terse one-line pitches, no grades or detail",
+  "bc_1_north_faces_from_fairy_meadow_adamant_north_ridge_via_variation_of_kaufman_route": "stored pitch_detail already as good as the text allows",
+  "bc_alpaca_peak_whitewater": "stored pitch_detail already as good as the text allows",
+  "bc_amon_r_dh_the_mormegil": "stored pitch_detail already as good as the text allows",
+  "bc_amo_wall_stranger_than_friction": "vague memory-based text, no detail",
+  "bc_amphitheatre_closed_snagglepuss": "terse listing"
+ },
+ "az_wind_sand_and_stars": {
+  "area": "az_mace_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "A2+",
+    "crux": true,
+    "notes": "A short right-facing corner opens the pitch (now scrawled with graffiti). Free and aid moves follow a crack beside the notch in soft rock, from hand size down to RP size, with many dubious placements. The hardest aid comes where it pinches above the traverse band; switch into a crack to the left to reach the triangular belay ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "A wide crack above the belay that gets steadily harder, with chimney and off-width moves through the overhang. Pulling onto the main summit takes serious effort."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "2 pitches; no lengths stated; grade for pitch 2 is the 5.10 overhang section. The mention of a later bolt ladder along the crack line not turned into a pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Route described as largely aid with a later bolt ladder near the top.",
+   "sources": [
+    "https://www.mountainproject.com/route/106902399"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106902399": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_wind_sand_and_stars.txt"
+   }
+  }
+ },
+ "az_winnebago": {
+  "area": "az_lost_huecos_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted belay on top of the limestone",
+    "notes": "Slab with several bolts leads to a roof at 5.9 that gets you over the limestone band. The belay, on bolts, is on top of the limestone."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "A hand crack that pinches to tips before opening again in the obtuse corner along the tower's edge. Belay on top of the tower."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Step down and right to a hand crack on the face and follow it to the top. A little loose."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "3 pitches; pitch 1 has a 5.9 roof but no overall pitch grade so none given; no lengths.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/106116221"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106116221": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_winnebago.txt"
+   }
+  }
+ },
+ "az_woods_canyon_ice_coatimundi_migration": {
+  "area": "az_woods_canyon_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "anchor": "rock threads",
+    "notes": "Ice to a right-hand ledge. Long slings are needed to rig the belay from rock threads."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3-4",
+    "anchor": "small cams in questionable rock",
+    "notes": "Go left off the belay to another ledge, where rock protection may be found before stepping onto the ice curtain that leads to a big ledge in a cave. The belay there was on small cams in doubtful rock; a screw might be possible."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "notes": "Leave the cave to the right up a small pillar and join the top-out of the neighbouring ice route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "3 pitches with grades; no lengths. Pitch 2 anchor reported as questionable.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/123781393"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123781393": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_woods_canyon_ice_coatimundi_migration.txt"
+   }
+  }
+ },
+ "az_woods_canyon_ice_the_blue_agave": {
+  "area": "az_woods_canyon_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted anchor in a small cave on the left",
+    "notes": "Climb through chandeliers and mushrooms to a small cave with a bolted anchor on the left."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted anchor on a big ledge",
+    "notes": "Work back right and up the twin pillars to a large ledge with a bolted anchor. A .4 cam may fit."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "anchor": "tree",
+    "notes": "A short pitch to the top, belayed from a tree."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "3 pitches; only pitch 3 has a grade; no lengths.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/123781564"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123781564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_woods_canyon_ice_the_blue_agave.txt"
+   }
+  }
+ },
+ "az_yabbadabbadoo": {
+  "area": "az_echo_dancer_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 37,
+    "anchor": "2 bolts at the start of pitch 2",
+    "notes": "Fairly easy face with decent protection in cracks and flakes up toward the bushy ramp. A short runout on easy ground leads to the left end of the ledge; place high gear and continue on clean rock to avoid that section of ledge. Heading straight up the right edge of the face goes directly to the two-bolt anchor in the steep gully."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "crux": true,
+    "lengthM": 52,
+    "notes": "Two bolts lead into the main corner, which continues to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "2 pitches with grades and lengths; descent is scrambling over then a rap of another route, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/106969427"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106969427": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_yabbadabbadoo.txt"
+   }
+  }
+ },
+ "az_yaqui_dome_yaqui_dance": {
+  "area": "az_yaqui_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8 R",
+    "anchor": "horn and hueco tunnel",
+    "notes": "Find the black streak by the gully and follow the huecos straight up, using tricky gear. Pull over a bulge and traverse left, place small gear in a crack, and finish at a dish with a belay on a horn and hueco tunnel."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+ R",
+    "anchor": "tree",
+    "notes": "Slightly up and right, sling a horn and pull a tricky bulge, then toward a small pine with sparse gear, and dart to a big ledge to belay at the tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "The main crack system. Belay on a ledge, or continue up a chimney to a larger ledge."
+   },
+   {
+    "pitch": "4",
+    "anchor": "block",
+    "notes": "Straight up the face with sparse gear to a block belay."
+   },
+   {
+    "pitch": "5",
+    "notes": "Easy face climbing straight to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "5 pitches; grades for pitches 1-3 only; no lengths. Descent is 5 raps off trees, not a station list.",
+   "pitch_count_found": 5,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/203831518"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203831518": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_yaqui_dome_yaqui_dance.txt"
+   }
+  }
+ },
+ "az_yarnell_wall_lb_s_panhead": {
+  "area": "az_yarnell_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on a pillar and follow easy cracks to the left end of the summit overhang formed by three blocks."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow a wide crack running up the left side of the left-most overhanging block."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "2 short pitches, no grades or lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/123786479"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123786479": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_yarnell_wall_lb_s_panhead.txt"
+   }
+  }
+ },
+ "az_yarnell_wall_the_sultan": {
+  "area": "az_yarnell_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "chains",
+    "notes": "A left-leaning corner and crack for about 20 feet until the crack jogs back right, continuing to the chain anchors, under 30 m up. Frequent stances separate several small cruxes."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "A thin crack or seam at 5.10 leads to a short wide crack to finish at 5.7. Exit left under the overhangs."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "2 pitches; pitch 1 ungraded; lengths only given as under 30 m so omitted.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/123785767"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123785767": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_yarnell_wall_the_sultan.txt"
+   }
+  }
+ },
+ "az_yellow_wall": {
+  "area": "az_boulder_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "4th class",
+    "anchor": "2 bolts",
+    "notes": "Scramble the notch or chimney at the back of the canyon. Two pairs of bolts end the pitch: older ones coated in glue on the left, and solid glue-ins on the right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.0-",
+    "anchor": "2 bolts",
+    "notes": "Continue up the left-hand face, clipping several bolts, over loose rock. The two-bolt anchor looks like old drop-ins since sealed under epoxy."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "2 pitches; no lengths. Descent is rapping the route, no station table.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/113833440"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113833440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_yellow_wall.txt"
+   }
+  }
+ },
+ "bc_alpha_wall_eviction_notice": {
+  "area": "bc_alpha_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "crux": true,
+    "bolts": 8,
+    "notes": "A slab leads to a thin, steep crux that tops out with a tricky mantle."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "bolts": 4,
+    "notes": "Continue up a steep face from the ledge to better holds. Better climbing than the first pitch."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "2 pitches with grades and bolt counts; no lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/127164360"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127164360": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_alpha_wall_eviction_notice.txt"
+   }
+  }
+ },
+ "bc_amo_ice_slabs_left_amo_slab": {
+  "area": "bc_amo_ice_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3-4",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "A steep pillar for about 10 m, topping out on a low-angle ledge, then easy ice to a tree belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3",
+    "lengthM": 70,
+    "anchor": "tree with plenty of tat",
+    "notes": "One long lead that stretches a rope: a steep step, then easy ice, then another steep step to a tree belay with a lot of old tat. Ice is likely too thin for screws; trees provide the belays."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI2-3",
+    "lengthM": 20,
+    "anchor": "tree",
+    "notes": "A shorter pitch into the woods; the end may need a pull on bushes to get over the final rock."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "3 pitches with grades and lengths. Rappel only mentioned conditionally, no table.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125605719"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125605719": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_amo_ice_slabs_left_amo_slab.txt"
+   }
+  }
+ },
+ "bc_amo_wall_into_the_mystic": {
+  "area": "bc_amo_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 5,
+    "anchor": "bolts with chains",
+    "notes": "A mossy, gritty slab up to an anchor on a vegetated shelf."
+   },
+   {
+    "pitch": "2",
+    "bolts": 7,
+    "anchor": "bolts with chains",
+    "notes": "Slick, smooth slab up to the right end of a ramp beneath a headwall. The headwall is awkward. Beyond it, trend up and left via a break in the vegetation to the anchor, which sits in the middle of a big slab."
+   },
+   {
+    "pitch": "3",
+    "bolts": 4,
+    "anchor": "bolts with chains",
+    "notes": "Continue up the slab, then a short vertical wall with bouldery moves."
+   },
+   {
+    "pitch": "4",
+    "bolts": 7,
+    "anchor": "bolts with chains",
+    "notes": "Pull through a low crux and finish up the slab to anchors at the cliff top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "4 pitches with bolt counts; no grades or lengths stated.",
+   "pitch_count_found": 4,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/109262126"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109262126": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_amo_wall_into_the_mystic.txt"
+   }
+  }
+ },
+ "bc_amo_wall_petra": {
+  "area": "bc_amo_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 20,
+    "bolts": 6,
+    "notes": "Hard moves past the first bolt, then easy friction."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 15,
+    "bolts": 3,
+    "notes": "Traverse right and step up to the top of the wall at the first chance."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "2 pitches with grades, bolts and lengths (feet to metres).",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/108503863"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108503863": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_amo_wall_petra.txt"
+   }
+  }
+ },
+ "bc_amo_wall_the_relish_route": {
+  "area": "bc_amo_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 28,
+    "bolts": 8,
+    "anchor": "belay in a scoop",
+    "notes": "A tricky move between the first two bolts, then easier along a crack. Go up and left toward a stump and up the glassy slab to a scoop belay. A bolt was added so the pitch can be split to cut rope drag. A 5.9 variation veers right at the third bolt over a cruxy slab and rejoins left."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 22,
+    "bolts": 4,
+    "anchor": "big ledge",
+    "notes": "Bolts lead up and left, keeping right of the dark streak, to a big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 22,
+    "bolts": 7,
+    "notes": "Directly above the chains, finishing with a tricky mantle around a short steep wall. Rappel or take a 5.4 shortcut to the walk-off."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "3 pitches with grades, bolts and lengths.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/108503837"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108503837": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_amo_wall_the_relish_route.txt"
+   }
+  }
+ }
+}

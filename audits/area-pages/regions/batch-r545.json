@@ -1,0 +1,18 @@
+{
+ "ma_wine_brook": {
+  "_expect": { "name": "Wine Brook", "region": "Massachusetts" },
+  "blurb": "Wine Brook is a bouldering area in Dogtown, on Cape Ann along Massachusetts's North Shore. The boulders are granite blocks, and Dogtown's woods hold hundreds of glacial erratics. Every climb here is a boulder problem, with grades from V3 to V7 and most at V3 and V4. The area breaks into about a dozen sub-areas: Orange Trail Boulders holds the most climbs, followed by Precious Metals Boulder, Hobo Boulder, and a few smaller boulders such as Memorial Day Boulder and Prow Boulder.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108098867/wine-brook", "https://www.mountainproject.com/area/108092178/dogtown"] }
+ },
+ "ma_state_line_boulders": {
+  "_expect": { "name": "State Line Boulders", "region": "Massachusetts" },
+  "blurb": "State Line Boulders is a small cluster of boulders in the woods of West Townsend, Massachusetts. The rock is gritty granite, with some pegmatite in places. Every climb is a boulder problem, and grades spread evenly from the easiest up to V7. A number of problems start from underneath overhanging rock. The main boulders are Trillium Boulder, which holds the most climbs, then Gem Boulder, Townsend Conjecture Overhang and Barn Boulder.",
+  "review": { "sources": ["https://www.mountainproject.com/area/113789077/state-line-boulders", "https://www.mountainproject.com/area/111911577/townsend-ma-bouldering"] }
+ },
+ "_skipped": {
+  "me_belgrade_lakes_bouldering": "Only one fetched page about the bouldering; the other results were hiking pages that never mention climbing.",
+  "md_hereford_hill": "No fetched page mentions Hereford Hill or its sub-areas; the Hereford Bouldering page is a different, broader area.",
+  "mi_carney_powerline": "Wrapper region that holds only Carney Powerline Bouldering, which is also in this batch.",
+  "mi_carney_powerline_bouldering": "Only one page (the North Boulders listing) describes it; the other candidate is the Iron Mountain parent page, which barely mentions it."
+ }
+}

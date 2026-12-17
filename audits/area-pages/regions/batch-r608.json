@@ -1,0 +1,34 @@
+{
+ "va_belle_isle1": {
+  "_expect": {
+   "name": "Belle Isle1",
+   "region": "Virginia"
+  },
+  "blurb": "The main crag at Belle Isle is an old granite quarry with walls of up to about 40 feet, and most of its routes run 30 to 40 feet. Top-rope lines make up most of the roped climbing, with a few sport and one trad route. Boulders sit around the quarry at Whale Boulder, Amphitheatre and RVA Riva Trash Area, so a visit can mix roped climbing and bouldering. Roped grades are all 5.9 or easier, with most at 5.8 and 5.9, and the boulder problems run from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://jamesriverpark.org/climbing-in-the-james-river-park/",
+    "https://www.mountainproject.com/viewer-old/107008498"
+   ]
+  }
+ },
+ "wa_icicle_buttress_boulders": {
+  "_expect": {
+   "name": "Icicle Buttress",
+   "region": "Washington"
+  },
+  "blurb": "Icicle Buttress, in the Icicle Creek area near Leavenworth, Washington, combines roped climbing with bouldering. The buttress is a large, tiered crag beside the road, with sport and trad routes of up to four pitches. Icicle Buttress Routes holds the most climbs, and trad makes up most of the roped climbing. At the base of the buttress is a boulder field where most problems are highball, though a couple are lower. Roped grades run from 5.6 to 5.11, mostly 5.8 to 5.10, and boulder grades range from V4 up to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106582062",
+    "https://mountainproject.com/area/118705482/icicle-buttress-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_south_creeper": "wrapper region that holds only one other input region (Sundance), and no fetched page describes it",
+  "va_sundance": "no fetched page mentions Sundance; the only page found about the Creeper Trail bouldering covers the parent and gives no description of it",
+  "wa_420_zone": "only one fetched page about the zone itself; the other useful page (Morpheus Boulders) is about its parent",
+  "wa_bouldering_at_little_si": "no fetched page about these boulders; searches found only pages about the Little Si trail and its parent area"
+ }
+}

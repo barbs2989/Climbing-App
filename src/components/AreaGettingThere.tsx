@@ -133,7 +133,7 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute, di
       {trail ? null : <span style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>No trail to the crag on file yet.</span>}
       <button type="button" onClick={() => setDrawOpen(true)} style={{ ...pinLink, gap: 8 }}><ActionIcon name="map" size={14} color={C.blue} />{trail ? "Suggest a better trail" : "Draw the trail"}</button>
     </div> : null}
-    {canDraw && drawOpen && trailRoute ? createPortal(<Suspense fallback={null}><CragTrailForm routeId={String(trailRoute.id)} routeName={area.name} crag parkAt={park} cragAt={crag} initialPts={null} initialShape={null} onClose={() => setDrawOpen(false)} onSuccess={() => { /* the form shows its own receipt; its Done closes it */ }} /></Suspense>, document.body) : null}
+    {canDraw && drawOpen && trailRoute ? createPortal(<Suspense fallback={null}><CragTrailForm routeId={String(trailRoute.id)} routeName={area.name} areaId={(area as { id?: string | number | null }).id == null ? null : String((area as { id?: string | number }).id)} crag parkAt={park} cragAt={crag} initialPts={null} initialShape={null} onClose={() => setDrawOpen(false)} onSuccess={() => { /* the form shows its own receipt; its Done closes it */ }} /></Suspense>, document.body) : null}
     {/* The crag over the terrain: the same pins as the flat map above, and the walk in where one is on file, with the
         same caveat when the line was traced rather than recorded. No crag has a walk in on file yet (2026-11-18), so the
         pin map is the one climbers meet. The pins are fixed types (Trailhead, Crag or Summit), not data. */}

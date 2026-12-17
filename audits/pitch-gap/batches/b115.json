@@ -1,0 +1,714 @@
+{
+ "ca_tortoise_rock_casino_tortoise_rock_casino": {
+  "area": "ca_tortoise_rock_casino",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 21,
+    "bolts": 5,
+    "notes": "Starts between two large rock stacks at the base and follows the obvious arete; do not drift to the seam crack on the right. Five bolts reach a gravel ramp, which you follow carefully up to a large party ledge. The ledge anchor is toward the climber's right, and easier rope anchor options exist if you prefer not to be that far right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 18,
+    "bolts": 8,
+    "crux": true,
+    "anchor": "bolted belay beneath the last pitch",
+    "notes": "The headwall seen from the ledge: technical face climbing on eight bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 15,
+    "bolts": 4,
+    "anchor": "2 bolts on the summit block",
+    "notes": "Four bolts of slab to the summit block. Short, and you can spot your packs from the top. Walk off the back side to the notch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125689735"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125689735": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tortoise_rock_casino_tortoise_rock_casino.txt"
+   },
+   "changed": "Wrote P1-P3 with stated grades, bolt counts and lengths (feet to metres). P2 gets the top grade outright, so marked crux.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_touch_a_cannibal": {
+  "area": "ca_1_black_wall_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "chain anchor at the base of a dihedral",
+    "notes": "Go up the offwidth-looking crack on the left side of the gully; after about 60 feet traverse right across the face to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "The second-pitch dihedral of a neighbouring route, belaying where the slabby section ends."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "crux": true,
+    "anchor": "fixed anchor, Lizard Ledge",
+    "notes": "Up the obvious corner to Lizard Ledge. It has cleaned up over time; the older line took the finger crack on the face and moved right onto the arete. The crux is the final move onto the ledge."
+   },
+   {
+    "pitch": "4",
+    "anchor": "fixed anchor",
+    "notes": "Take any of the exit pitches from Lizard Ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108048259"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108048259": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_touch_a_cannibal.txt"
+   },
+   "changed": "Wrote P1-P4. P4 is only described as any exit pitch from the ledge, so no details beyond that.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_touch_and_go": {
+  "area": "ca_1_black_wall_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "fixed anchor on a big ledge",
+    "notes": "Three starts, grades from 5.8 to 5.10a, converge about 40 feet up: a flaring chimney on the right (said to be the original, easiest), the Rat's Tooth, or a wide crack left of it. Then some wide climbing up to a big ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Round an arete on the left and up a splitter hand crack. Belay under an obvious corner, once the crack has ramped out."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "anchor": "fixed anchor, Lizard Ledge",
+    "notes": "Take the superb corner right up to Lizard Ledge. Its upper section was once very dirty, so the original line stepped right onto the slabby arete 40-50 feet up; now it is clean and most climb it fully."
+   },
+   {
+    "pitch": "4",
+    "notes": "Pick any of several finishes from Lizard Ledge, with grades from 5.7 to 5.10."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106180304"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106180304": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_touch_and_go.txt"
+   },
+   "changed": "Wrote P1-P4. P1 and P4 give grade ranges (options), left out of the grade field.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_towering_inferno": {
+  "area": "ca_eldorado_roof",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "bolts": 15,
+    "notes": "The long traverse. Start in the alcove at the lower right of the roof. The crux is between the third and fourth bolts; a tall climber can clip the third from a secure stem. The rest is manageable unless you climb too high on the traverse."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "bolts": 10,
+    "notes": "Good right off the belay, with a definite crux through the small roof near the fifth bolt, then it eases."
+   },
+   {
+    "pitch": "3",
+    "bolts": 10,
+    "notes": "Poorer rock but still good climbing, with odd cups and bowls and some meandering. Crux near the end. Long draws or slings help here. Grade is uncertain, around 5.10d."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11b",
+    "bolts": 10,
+    "notes": "Tricky; feel out the holds with your fingers before committing. The crux passes the second bolt. Long draws or slings help."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11a",
+    "bolts": 5,
+    "notes": "Round the first corner low down, then a strong boulder problem, made kinder by a heel hook on a shelf."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105882778"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105882778": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_towering_inferno.txt"
+   },
+   "changed": "Wrote P1-P5 with grades and bolt counts. P3 grade is marked uncertain in the text, so it is omitted. Descent (one 60 m rope, last rap over the roof) not a station list.",
+   "pitch_count_found": 5
+  }
+ },
+ "ca_tradewinds_2": {
+  "area": "ca_incredible_hulk",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "bolts": 2,
+    "anchor": "2 bolts on a great stance",
+    "notes": "Climb the corner past two bolts; when it looks like it is about to get thin, step left to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "A 5.10 face move leads back right into the corner, followed by easy scrambling up and right."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 52,
+    "anchor": "2 bolts",
+    "notes": "From the belay, move left for a 5.8 mantle, then meander up and leftward across easy ledges to a corner system that faces left. Pass a small roof (5.10) in that corner, then traverse the face left beneath a bigger roof."
+   },
+   {
+    "pitch": "4",
+    "anchor": "2 bolts, just below the Bivy Ledge",
+    "notes": "Easy ground to a steep pillar merging into a shallow left-facing corner that curves left into a roof. Thin, exciting moves (about 11b) past two old bolts make this the spiciest lead; bring small RPs. Avoid the roof by breaking out right (5.10), then trend right and back left on easy ground."
+   },
+   {
+    "pitch": "5",
+    "notes": "Routefinding is tricky as several routes cross the Bivy Ledge. Aim for the left-facing flake/corner system forming the right boundary of the clean shield, not the tempting straight-in corner that dead-ends into aid. Wander short left-facing corners past an old bolt, then when the corner pinches, traverse left past a splitter to a ledge (5.10+) and belay on gear atop the pillar."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "notes": "A short pitch up a spooky-looking detached flake left of the main corner. It seems solid. A single new bolt and gear just left of a two-bolt station makes the better belay."
+   },
+   {
+    "pitch": "7",
+    "anchor": "lone belay bolt",
+    "notes": "Shallow left-facing corner with strenuous thin laybacking past a few bolts (about 11c). At the last bolt lean left and clip the lone belay bolt, then a very hard move (about 11+) to the stance. Back the bolt up with a medium-large cam in the flake above."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.11d",
+    "crux": true,
+    "anchor": "2 bolts",
+    "bolts": 2,
+    "notes": "Strenuous thin underclinging and laybacking around the flake past two bolts. Higher, enter the inset roof system called the Venturi and climb it (5.10) to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106512047"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106512047": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tradewinds_2.txt"
+   },
+   "changed": "Wrote P1-P8 as numbered; grades only where a pitch grade is plainly given, mixed-grade pitches described in notes. Finish options after P8 are not written as a pitch.",
+   "pitch_count_found": 8,
+   "other_findings": "Text numbers eight pitches then offers finish options (stored count 9)."
+  }
+ },
+ "ca_tramp_stamp_granny": {
+  "area": "ca_granny_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 40,
+    "bolts": 1,
+    "notes": "Gear to a #3 Camalot plus slings. Wander up the face below the third of the right-facing corners, just right of a tiny lone pine, and climb that corner toward the roof. Past the single bolt, cross rightward under the roof and continue up and right to the anchors; watch rope drag. An old stopper low in the corner looks like bail gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "anchor": "anchor shared with a neighbouring route",
+    "notes": "Gear to a #2 Camalot. Leave the anchor and go directly up through some overlaps to a bush and the roof, then pull through the roof on unlikely moves protected by gear, finishing at an anchor shared with another route."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "bolts": 4,
+    "crux": true,
+    "anchor": "anchors at the base of the right-facing corner",
+    "notes": "From the midway ledge go up thin slab (about 11a) on three bolts, trend left up discontinuous seams and step back right. A single bolt protects exciting laybacks (10b) high on the pitch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 25,
+    "anchor": "2 bolts, lower off",
+    "notes": "Jam, lieback and stem the striking right-facing corner, past the bulge, then up and left to the anchor. A #3 Camalot is the largest piece."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115358082"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115358082": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tramp_stamp_granny.txt"
+   },
+   "changed": "Wrote P1-P4 with grades, lengths, bolt counts; star ratings left out.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_tree_root": {
+  "area": "ca_sespe_gorge_black_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Starts under a big tree at the foot of the wall, two cracks right of a neighbouring crack route. The splitter leads to a small tree growing in the crack and a two-bolt belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Follow the crack up and left to join the last section of two neighbouring routes, to another two-bolt belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105797274"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105797274": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tree_root.txt"
+   },
+   "changed": "Wrote P1-P2. The optional third pitch has two alternatives and is not described as a single pitch, so left out. No grades given per pitch. Two-rope rappels are not a station list.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_tree_route": {
+  "area": "ca_dome_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 34,
+    "notes": "An obvious hand crack runs right and then angles back left to a big yellow pine; a great hand jam between tree and rock gets you past it onto a ledge. A slab with intermittent cracks leads on to a belay on a triangular cutout, which takes 1/2 to 3/4 inch gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 37,
+    "notes": "A classic handcrack to jam and lieback, with excellent footholds on the face at left. The first 80 feet or so stay at 1/2-3/4 inch, so carry extra gear of that size or leapfrog it. When the crack fades, step left on thin intermittent cracks to a triangular ledge; the belay takes 2.5 to 3.5 inch gear."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 34,
+    "anchor": "3 bolts on an obvious ledge",
+    "notes": "A 4-5 inch crack that tapers into a shallow right-facing corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 55,
+    "crux": true,
+    "notes": "The technical crux. Step off onto a delicate slab and clip a bolt; the slab eases, then a two-foot roof is protected by a good 2 inch piece. After that, over a hundred feet of third class leads to a horizontal crack for the belay (1/2 to 1.5 inch)."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105843991"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105843991": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_tree_route.txt"
+   },
+   "changed": "Wrote P1-P4 with grades and lengths in metres from feet.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_true_grip_2": {
+  "area": "ca_main_wall_right_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "A thin, bouldery start leads to perfect locks. Where the crack ends, go right for the classic line or left past 3 bolts onto a newer multipitch variation. The classic finish moves far right over runout 5.7 knobs, or the 5.9 direct finish goes straight over past one bolt to the anchors. Old anchors are in the bush, or newer ones on a ledge 20 feet right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "notes": "From the ledge, go right around the block to a steep thin crack with 2 fixed pins, ending at a huge sloping ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "notes": "Needs 4 inch gear. From the corner, an airy hand traverse goes up and right to a perfect corner system, with rings at the top. Rapping to the ground takes 3 raps on a single 60 m rope; tie knots, as the ends come close."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105861976"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105861976": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_true_grip_2.txt"
+   },
+   "changed": "Wrote P1-P3 as labelled in the text. The description is dense and runs three pitches together; only labelled facts are used. Stored count is 2.",
+   "pitch_count_found": 3,
+   "other_findings": "Text describes three pitches (stored count 2); it says most parties only do the first, then rappel."
+  }
+ },
+ "ca_twinkletoes_2": {
+  "area": "ca_west_face_15",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 61,
+    "anchor": "2 bolts with rings",
+    "notes": "A warm-up. Two bolts and juggy knobs take you over a 5.9 bulge, then trend up-left to features that take gear. Climb to a stance and up knobs past 2 bolts; a thinner feature above takes a micronut, protecting moves up and right to a stance and a bolt. The ring anchor is ten feet higher."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 53,
+    "notes": "Up and left to a crack system trending right, follow it until a fixed pin, then step onto the face on the left to juggy knobs and a good stance above. The 10c flake and knobby face are bolt protected; the flake is hollow and detached but fine to climb."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "Easy ground up-left to a lovely orange bulge, then three bolts through the 11a sequence to a right-facing corner. Place gear at the top of the corner and finish up the face on its left, straight past one more bolt to the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 50,
+    "anchor": "anchor below the corner/roof/arch",
+    "notes": "Three bolts lead leftward and upward across patina, knobs and edges. Protect in the two shallow right-facing systems and ignore the old off-route bolt to the right. Knobs with 3 more bolts guide you up and left beneath the corner/roof/arch, where the anchor is."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 50,
+    "anchor": "bolted anchor on a stance, the summit",
+    "notes": "Go up the right-facing corner and step left onto steep, good knobs with a bolt. Trend right over moderate ground (about 5.7), placing gear in several overlaps; the knobs here are more friable than elsewhere on the route. The bolted anchor on a stance marks the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114936192"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114936192": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_twinkletoes_2.txt"
+   },
+   "changed": "Wrote P1-P5 with the stated grades and lengths (feet to metres).",
+   "pitch_count_found": 5
+  }
+ },
+ "ca_unemployment_line_3": {
+  "area": "ca_e_mount_broderick",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 49,
+    "anchor": "2 bolts, the only bolted belay on the climb",
+    "notes": "A thin dihedral with a bush at its foot, then around or over a small A-shaped roof into another dihedral with fingers from thin to good."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+",
+    "lengthM": 46,
+    "bolts": 4,
+    "anchor": "hand-size gear",
+    "notes": "Work up and right to a bolt and further right to a crumbly corner (5.7), then a good ledge with three bolts holding the crux as you traverse right to a ledge under a dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11+",
+    "lengthM": 21,
+    "anchor": "hand-size gear and a #4",
+    "notes": "Go straight up the dihedral to where the flake system begins, then undercling left in a radically sustained fingerlock undercling traverse that ends at a ledge with a tree."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11+",
+    "lengthM": 27,
+    "anchor": "finger and thin-hand gear",
+    "notes": "Undercling and jam the awkward flake into pumpy hand jams, then lieback hard past four fixed nuts. A stance where the flake lays back makes a belay, though linking into the next pitch is better."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11",
+    "lengthM": 15,
+    "anchor": "hand-size gear, sloping ledge",
+    "notes": "The flake continues to a thin-crack crux through a small roof, ending on a good sloping ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12-",
+    "lengthM": 40,
+    "crux": true,
+    "anchor": "#3 and a bomber #4 cams",
+    "notes": "Jam and lieback the slightly expanding pancake flake (5.9), saving the #4 for the belay. After a stance, big fingers to a thin hands corner (5.11-) to another stance. Then good fingers lead to a thought-provoking undercling flake, the crux, and a huge jug above."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10",
+    "lengthM": 55,
+    "anchor": "a tree",
+    "notes": "Scramble right and up through a bush, then a short awkward dihedral (5.10) and third class through trees to the base of a thin corner."
+   },
+   {
+    "pitch": "8",
+    "lengthM": 49,
+    "anchor": "big tree",
+    "notes": "The corner leads to a ledge with a bush. From there choose left for the original 5.9 lieback or right for 5.6 fingers, then straight up through cracks that widen at low angle to the summit ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109152364"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109152364": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_unemployment_line_3.txt"
+   },
+   "changed": "Wrote P1-P8 with the grades and lengths stated (feet to metres). The author says grades are a best guess; the pitch grades are kept as stated. P8 offers two grades so no grade field.",
+   "pitch_count_found": 8
+  }
+ },
+ "ca_up_in_smoke_3": {
+  "area": "ca_incredible_hulk",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 18,
+    "anchor": "belay bolts",
+    "notes": "Third-class ledges to the big flat ledge where the neighbouring route starts. This route begins 25 feet left, in a dirty finger-crack corner. Climb it 30 feet, then traverse left 30 feet on easy ground. All gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.13a",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Forty feet of moderate crack with gear, then a clean, tricky and fun dihedral with 8 bolts. Rests are frequent; the final two bolts hold the bouldery crux of the entire route."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a R",
+    "lengthM": 30,
+    "notes": "Take the easy corner up and left from the belay bolts; after 25 feet, a 5.9R ramp leads right into the main corner, which you follow 40 more feet. All gear; bring long slings."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12a",
+    "notes": "Up the corner on thuggy jamming and over the roof at the top to the belay ledge. All gear."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.13a",
+    "lengthM": 34,
+    "crux": true,
+    "notes": "Technical and very exposed. A brief boulder problem heads right off the belay past a couple of bolts, then easier crack with gear, until it fades into a thin offset shallow corner with nothing below. Three more bolts protect it. Then another 50 feet of easier gear cracks to a big belay ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12a",
+    "lengthM": 30,
+    "notes": "A clean splitter corner starting with a large flake, a bolt at a small roof, a hard thin finger move, then about 40 feet of finger crack to the final belay at the left side of a tower. All gear, doubles in small cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121274173"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121274173": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_up_in_smoke_3.txt"
+   },
+   "changed": "Wrote P1-P6 with grades and lengths (feet to metres). Rappel with an 80 m rope mentioned only generally, no table. P4 has no length.",
+   "pitch_count_found": 6
+  }
+ },
+ "ca_upper_theology_crag_lazarus": {
+  "area": "ca_upper_theology_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "notes": "About 80 feet. From a boulder beside the creek, follow the three bolts of an older line (replaced one for one), then continue rightward along the crack and ramp past two manzanitas, following camouflaged hangers to an anchor round a corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "notes": "About 60 feet. Slab to a bolt under the roof, a pocket mid-face to gain, then left and back right across the slab. A brief soft section yields to the steep, pocketed golden face that protects the anchors. Going direct at the end is 5.11a."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124407041"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124407041": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_upper_theology_crag_lazarus.txt"
+   },
+   "changed": "Wrote P1-P2. Lengths are approximate in the text, so they are in notes only. Single rap with a 60 m rope to the ground noted only.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_ursula": {
+  "area": "ca_dozier_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c PG",
+    "lengthM": 50,
+    "crux": true,
+    "anchor": "bolted belay",
+    "notes": "Runout up the very easy smooth apron, then a thin, right-leaning right-facing dihedral with fairly good gear that ends under a steep face split by a horizontal crack. Cams fit in that crack, left or right, in place of a missing pin, but it takes effort. A wild mantle crux reaches a welcome bolt; a mantle on golden edges past two more bolts precedes a long delicate leftward move to another horizontal and the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "lengthM": 30,
+    "bolts": 2,
+    "anchor": "bolted belay",
+    "notes": "Walk 10 feet right to a slender 5.9 dihedral with good gear in horizontals and pass a loose flake on the left. Further up and left go past 2 bolts on great knobs (5.9+) to a 0.75 inch cam under a flake, then wild face right up the flake."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b PG",
+    "lengthM": 50,
+    "bolts": 7,
+    "anchor": "gear belay",
+    "notes": "Seven bolts on thin knobby face, starting left and then moving right; most of the moves are 5.10 with the nearest bolt below your feet. The top is a thin dihedral, up and to the right, with a gear belay (0.5-1 inch cams)."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106498804"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106498804": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_ursula.txt"
+   },
+   "changed": "Wrote P1-P3 with grades, lengths, bolt counts. The 4th-class scramble to the top is not a pitch.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_valhalla": {
+  "area": "ca_sunshine_face_right_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Start just right of a pine under Log Ledge. Past three bolts to the right side of the ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "crux": true,
+    "anchor": "2 bolts, semi-hanging",
+    "notes": "Cross right, clip a bolt, make the crux moves to the next bolt. Higher it eases a lot but wanders; full-length runners reduce drag at the bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "anchor": "gear belay in cracks at the top",
+    "notes": "Go straight off the belay to a bolt, then bear left a little to clip the first bolt of the neighbouring route's third pitch and finish up and right past one last bolt."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105788142"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105788142": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_valhalla.txt"
+   },
+   "changed": "Wrote P1-P3 with grades and bolt counts as stated. Descent options (gully or rappelling the face) not a table.",
+   "pitch_count_found": 3
+  }
+ },
+ "ca_valinor": {
+  "area": "ca_west_face_13",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 55,
+    "anchor": "2 bolts on a ledge",
+    "notes": "Climb the left-facing corner with fun laybacking and jamming, step right to a bolt and easy face to a ramp and a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 49,
+    "anchor": "bolt and gear anchor at a stance",
+    "notes": "Knobs (5.8) with 2 bolts lead to a corner and ledge, then easy face to crack systems that pass an orange bulge, and up and left to a bolt-protected crux. Extend placements and mind rope drag."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "lengthM": 37,
+    "notes": "Step off the anchor to the left onto a finger crack in a handsome orange corner, then up the knobby face above with bolts and assorted gear, following the arete beside the right side of a neighbouring route's corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 37,
+    "notes": "A bolt-protected bulge with flake handholds and high feet, a second bulge likewise, then crack systems to a steep juggy section with another bolt, trending up and left through a big roof system with surprisingly moderate climbing to the finish. Extend gear for rope drag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117552942"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117552942": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_valinor.txt"
+   },
+   "changed": "Wrote P1-P4 with grades and lengths (feet to metres). The approach scramble and 4th class finish are not pitches.",
+   "pitch_count_found": 4
+  }
+ },
+ "skip_reasons": {
+  "ca_tower_of_the_people_the_nug_starfish_enterprise": "text is a terse grade/bolt listing for two pitches; no per-pitch climbing detail",
+  "ca_triton_tower": "text is three one-line pitch summaries only, too thin to trust",
+  "ca_ugly_duckling": "text is one general sentence per pitch with no pitch-level detail",
+  "ca_ultramega": "text is a terse listing of two pitch lines"
+ }
+}

@@ -8,6 +8,7 @@ import { useCondPrefs, scorePrefs, CondPrefsControls } from "../../lib/CondPrefs
 import { fetchCragForecastMeasured, fetchCragAir, fetchCragClimate, fetchAlpineSpread } from "../../lib/forecast";
 import { routeRock } from "../../lib/rockType";
 import CardHead from "./CardHead.tsx";
+import DayHead from "./DayHead.tsx";
 import ActionIcon from "./ActionIcon.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import { clockHr } from "../../lib/HourTiles.jsx";
@@ -166,7 +167,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
   if(!hasPt)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>{tail}</>;
   if(wx&&wx.error)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.amber,lineHeight:1.55,marginBottom:8}}>Couldn’t load the forecast, so there is no score. This is not a rating of the conditions.</div><button onClick={function(){setTries(tries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>{tail}</>;
   if(!score)return <><div style={box} aria-busy="true">{head}<LoadingRows C={C} label="Loading the forecast…"/></div>{tail}</>;
-  const days=score.days;const day=days[Math.min(dayI,days.length-1)];
+  const days=score.days;const di=Math.min(dayI,days.length-1);const day=days[di];
   if(!day)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub}}>The forecast came back with no days ahead to score.</div></div>{tail}</>;
   const col=function(s: number | null | undefined){return s==null?C.border:s>=4?C.green:s>=2.5?C.amber:C.red;};
   const fmt=function(s: number | null | undefined){return s==null?"–":s.toFixed(1);};
@@ -301,7 +302,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
           </span>
         </button>;})}
     </div>)}
-    {sec("Forecast models",<ForecastModels head={null} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustAll,rain:day.rain,fl:null}} hours={sp?modelHours(sp,day.date,3):null} ens={sp?ensembleDay((sp as {ens?:unknown}).ens,day.date):null} split={(function(){const m=sp?modelSpread(sp,day.date,null,{rain:day.rain,high:day.hi,gust:day.gustAll}):null;return m?m.over:[];})()} where="the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
+    {/* WHICH DAY, and a way to change it HERE (owner 2026-12-16: "make sure it’s clear what day they are on and allow them to switch days there as well"): the models table follows the card's one selected day, picked in the strip far above; this row names it with its date and steps it, so every section moves together. */}{sec("Forecast models",<ForecastModels head={<DayHead dayLabel={dayName(day,di)} date={dayDate(day)} nav={{prev:di>0?{go:function(){setDayI(di-1);setHrI(null);},name:dayName(days[di-1],di-1)}:null,next:di<days.length-1?{go:function(){setDayI(di+1);setHrI(null);},name:dayName(days[di+1],di+1)}:null}}/>} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustAll,rain:day.rain,fl:null}} hours={sp?modelHours(sp,day.date,3):null} ens={sp?ensembleDay((sp as {ens?:unknown}).ens,day.date):null} split={(function(){const m=sp?modelSpread(sp,day.date,null,{rain:day.rain,high:day.hi,gust:day.gustAll}):null;return m?m.over:[];})()} where="the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
     {sec("Hour by hour",<div style={condBox}>
       <div role="group" aria-label="Day for the hourly charts" style={{display:"flex",gap:4,overflowX:"auto",paddingBottom:4,marginBottom:4}}>{days.slice(0,7).map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+dayDate(d)} style={{flex:"0 0 58px",width:58,minHeight:44,boxSizing:"border-box",padding:"8px 2px",borderRadius:8,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:"transparent",color:on?C.onSolid:C.textSub,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:12,fontWeight:on?800:700}}>{dayName(d,i)}</div><div style={{fontSize:10.5,color:on?C.blue:C.textMuted}}>{dayDate(d)}</div></button>;})}</div>
       <HourlyChart all={day.all} selUtc={h?h.utc:null}/>

@@ -1,0 +1,46 @@
+{
+ "ny_split_rock_2": {
+  "_expect": {
+   "name": "Split Rock",
+   "region": "New York"
+  },
+  "blurb": "Split Rock is a small bouldering area on Long Island, New York, made up of three large boulders in a wooded clearing: High Ball Boulder, Southern Boulder and Eastern Boulder. All 37 climbs are boulder problems, graded from V0 to V5 with most at V3 and V4. High Ball Boulder and Southern Boulder hold the most climbs, with Eastern Boulder carrying fewer. The boulders on Long Island are glacial erratics, carried down from New England by the ice as it retreated.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112519277/split-rock",
+    "https://mountainproject.com/area/116124293/long-island"
+   ]
+  }
+ },
+ "ny_stony_clove": {
+  "_expect": {
+   "name": "Stony Clove",
+   "region": "New York"
+  },
+  "blurb": "Stony Clove is an ice climbing area in the Catskills of New York, set in a narrow pass that Route 214 follows between Hunter and Plateau mountains. Nearly all of the climbs are water ice, with a few mixed lines, graded from WI2 to WI5 and mostly WI3 and WI4. The climbing divides into two sides, and Stony Clove - West Side holds the most climbs, with Stony Clove - East Side close behind.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105916104/stony-clove",
+    "https://en.wikipedia.org/wiki/Stony_Clove_Notch"
+   ]
+  }
+ },
+ "ok_treasure_cove": {
+  "_expect": {
+   "name": "Treasure Cove",
+   "region": "Oklahoma"
+  },
+  "blurb": "Treasure Cove is a gully, not a true cove, in Charon's Gardens in the Wichita Mountains of Oklahoma. Most of its climbs are trad, with many bolted routes and a couple of aid lines, graded from 5.6 to 5.11 and concentrated at 5.9 and 5.10. Dog Wall, Pyromania Area and Refuge Rocks Wall are the largest walls, with Moon Rock and Snake Pit also holding routes. Most climbs sit in full sun for much of the day in late September, and oak trees shade the approach through Charon's Gardens. Spring, fall and winter are the seasons for climbing here. Reaching the gully takes about forty minutes of hiking, finishing with a scramble over large boulders.",
+  "review": {
+   "sources": [
+    "https://summitpost.org/treasure-cove-5-6-5-11c/1063950",
+    "https://www.mountainproject.com/area/106426609/charons-gardens"
+   ]
+  }
+ },
+ "_skipped": {
+  "nc_blowing_rock_boulders": "Only one usable fetched page about the boulders; the other pages fetched were blocked or gave a different location and no description.",
+  "ok_mount_scotts_boy": "No fetched page about this sub-area; only parent Mount Scott / refuge pages turned up.",
+  "or_b_columbia_boulders": "Only fetched page is about the parent Main Forest, which gives a different count for the boulders; no second page about the Columbia Boulders."
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "qc_f_les_grandes_falaises": {
+  "_expect": {
+   "name": "Les grandes falaises",
+   "region": "Quebec"
+  },
+  "blurb": "Les grandes falaises is a newly developed collection of slabs in Les Contreforts, in Quebec's Lanaudiere region, with several long multi-pitch routes. It is split into three cliffs. Dalle d'honneur holds the most climbs and is a large slab with a mix of sport and trad lines and a few multi-pitch routes. Dalle quatre saisons leans toward trad, and Grande Muraille is all sport. Across the area, sport routes outnumber trad ones.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117585230/les-grandes-falaises",
+    "https://www.mountainproject.com/area/117585262/dalle-dhonneur"
+   ]
+  }
+ },
+ "sd_elkhorn_mountain": {
+  "_expect": {
+   "name": "Elkhorn Mountain",
+   "region": "South Dakota"
+  },
+  "blurb": "Elkhorn Mountain is a large, complex cirque of walls, ridges and spires in South Dakota, part of The Needles Of Rushmore. Trad dominates, with some sport routes, and most climbs fall between about 5.6 and 5.10. The OG sits on the northwest flanks of the mountain and has routes averaging around 95 feet. They are a mix of pure sport and lines that take a few trad pieces, and many face south. Pack Rat Peak adds a couple more trad climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109447382/elkhorn-mountain",
+    "https://www.mountainproject.com/area/122337832/the-og"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_francoise_boulders": "Only search snippets found; no two fetched pages about this boulder group (one possibly mixed up with a different area).",
+  "ri_beyond_summit_area": "Every fetched page is about the parent Lincoln Woods; none describes Beyond Summit itself beyond a climb count.",
+  "sd_grace_basin": "No fetched page about Grace Basin; only search snippets and parent-area pages.",
+  "ri_main_crag": "Second source is the parent Riverwood page only."
+ }
+}
