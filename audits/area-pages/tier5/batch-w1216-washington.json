@@ -1,0 +1,21 @@
+{
+ "wa_hate_rock": {
+  "_expect": {"name": "Hate Rock", "region": "Washington"},
+  "blurb": "Hate Rock is a bouldering spot near Leavenworth. It has nine problems graded from V1 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106527717/hate-rock", "https://www.mountainproject.com/area/106527628/swiftwater-picnic-area"]}
+ },
+ "wa_rainbow_wall": {
+  "_expect": {"name": "Rainbow Wall", "region": "Washington"},
+  "blurb": "Rainbow Wall is a basalt crag near Pomeroy. It has nine roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119048816/rainbow-wall", "https://www.mountainproject.com/route/119048847/pot-of-gold"]}
+ },
+ "_skipped": {
+  "wa_fire_wall": "page location (48.637,-120.462) is about 7 km from input coordinates",
+  "wa_goodfallwall_boulder": "under Exit 38 (Olallie state park) - skipped by place",
+  "wa_hexagonal_satellites": "place unsure: no incorporated town within 20 km (Tieton River)",
+  "wa_lincoln_park": "name contains park; mixed M-grade list",
+  "wa_morning_rock_east_face": "place unsure: nearest incorporated town (Republic) about 27 km",
+  "wa_mrs_bergsnerkula": "place unsure: nearest incorporated town (Winthrop) about 27 km"
+ },
+ "_conflicts": {}
+}

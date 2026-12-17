@@ -1,0 +1,34 @@
+{
+ "ca_monolith": {
+  "_expect": {
+   "name": "Monolith",
+   "region": "California"
+  },
+  "blurb": "The Monolith is a formation on the East Side of Pinnacles National Park in central California, with climbing on four faces: East, North, West and South. The East Face holds by far the most climbs, with the North Face next. Sport routes dominate, joined by a few trad lines, a top-rope climb and an aid line. Grades cluster between 5.10 and 5.12, with a handful of 5.13 and 5.14 climbs and a few easier routes in the 5.5 to 5.7 range. Across the park, most routes are steep face climbs protected by bolts.",
+  "review": {
+   "sources": [
+    "https://www.nps.gov/thingstodo/pinnacles-rock-climbing-in-pinnacles-national-park.htm",
+    "https://www.mountainproject.com/area/105734228/monolith"
+   ]
+  }
+ },
+ "ca_rockview_park": {
+  "_expect": {
+   "name": "Rockview Park",
+   "region": "California"
+  },
+  "blurb": "Rockview Park is a small climbing area beside the Mojave River near Victorville, in California's High Desert. The climbing is short: scattered boulders, top-rope lines and trad routes, with only a couple of sport climbs. Boulder problems stay at V1 and below, while roped routes run from 5.2 to 5.11, with the biggest group around 5.9 and 5.10. Gathering Wall holds the most climbs, mostly top-rope routes of roughly 25 to 40 feet plus some trad. Community Boulder, Bookshelf boulder, Down by the River and Children's wall make up the rest.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119898445/rockview-park",
+    "https://www.mountainproject.com/area/119898513/gathering-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_double_butte_mountain": "Fetched pages only cover the parent Menifee area and describe the county park as restricted/closed to public recreation; climbing may not be allowed",
+  "ca_fairview_north_areas": "Only substantive fetched page is the parent Fairview Mountain, which does not mention Rocky Point or Watershed Wall",
+  "ca_main_boulders_2": "Both fetched pages (two sites) are about the parent Rainbow area; no second page about Main Boulders or its A to D sections",
+  "ca_serengeti_area": "Only one fetched page covers Serengeti Area; the other is the parent Happy Boulders page, which never mentions it"
+ }
+}

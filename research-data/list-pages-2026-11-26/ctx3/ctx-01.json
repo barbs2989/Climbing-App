@@ -1,0 +1,487 @@
+[
+ {
+  "list": "id12",
+  "peak": "Mount Borah",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "id_southwest_ridge",
+   "area_id": "id_mt_borah",
+   "name": "Southwest Ridge",
+   "grade": "3rd",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 5400,
+   "dist_km": null,
+   "high_point_ft": 12662,
+   "waypoints": [
+    {
+     "lat": 44.13256,
+     "lng": -113.83448,
+     "elev": 7392,
+     "name": "Borah Peak Trailhead",
+     "type": "Trailhead",
+     "distMi": 0,
+     "directions": "From Mackay, drive US 93 north about 20 miles and turn east onto Birch Springs Road, signed for Borah Peak, between mileposts 129 and 130. Follow the gravel road about 3 miles to the trailhead and campground at about 7,400 ft. The road is fine for most passenger cars in dry weather."
+    },
+    {
+     "lat": 44.13743,
+     "lng": -113.78119,
+     "elev": 12662,
+     "name": "Borah Peak",
+     "type": "Summit",
+     "distMi": 3.6,
+     "directions": "Take the climbers' trail east from the trailhead, climbing steeply through forest onto the open southwest ridge. Follow the ridge to Chicken Out Ridge near 11,800 ft and scramble along its Class 3 crest, downclimb to the saddle beyond, which often holds snow early in the season, then climb the steep, loose upper ridge to the summit."
+    }
+   ],
+   "areas": {
+    "lat": 44.13762,
+    "lng": -113.78038,
+    "name": "Mt. Borah",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Leatherman Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "id_leatherman_peak_west_ridge",
+   "area_id": "id_leatherman_peak",
+   "name": "West Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Leatherman Peak is 12,228 ft, the second highest summit in Idaho, in the Lost River Range. The west ridge is class 3+ and was once the standard route. From Leatherman Pass it winds through gullies and ledges on the north side of the crest, avoiding steps and notches. The lower half is easy and the upper half is steep and loose. Nothing is harder than a delicate class 3.",
+   "description": null,
+   "approach": "Approach from the west up Sawmill Gulch. The trail leaves the old road at the first bend, marked by a small cairn, and is faint in places. It climbs to Sawmill Pass through meadows, whitebark pine and streams. A trail with occasional cairns reaches a flat area at about 9,600 ft. From there it is off-trail. Sidehill left to Leatherman Pass, where the west ridge rises. Route-finding is ambiguous and the ground is loose.",
+   "descent_text": "Descend the west ridge the way you came up. The ridge is loose and prone to rockfall, so take care if another party is on it.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rockfall on the steep, broken ridge, especially with more than one party",
+    "Rotten rock, worst on the descent",
+    "Snow in shady spots makes the ridge harder",
+    "Rough west-side road needing 4WD"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 12228,
+   "waypoints": null,
+   "areas": {
+    "lat": 44.0821,
+    "lng": -113.7332,
+    "name": "Leatherman Peak",
+    "elevation_ft": 12228
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Mount Church",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "id_mount_church_east_ridge",
+   "area_id": "id_mount_church",
+   "name": "East Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Mount Church is 12,200 ft, the third highest in Idaho, in the Lost River Range. The east ridge is the standard route and is class 3. The crux is generally the headwall leading to the saddle between Church and Donaldson. From the saddle, follow the ridge over Donaldson Peak and across to Church.",
+   "description": null,
+   "approach": "Drive Lone Cedar Creek Road as far as a ranch and bear right onto a two-track, which you follow until it stops. A good trail then heads for the North Fork Jones Creek canyon mouth. Inside the canyon the tread is marked, though cairns are needed where it crosses the seasonal stream. Once above treeline, the way to the pond beneath the headwall is clear. An older approach goes up Jones Creek, a rugged drainage that shifts from year to year.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Unstable Jones Creek drainage with difficult route-finding",
+    "Headwall below the Church-Donaldson saddle is the crux",
+    "Fatality on the traditional standard route in 2006"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 12200,
+   "waypoints": null,
+   "areas": {
+    "lat": 44.066,
+    "lng": -113.7134,
+    "name": "Mount Church",
+    "elevation_ft": 12200
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Mount Breitenbach",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "id_mount_breitenbach_south_ridge",
+   "area_id": "id_mount_breitenbach",
+   "name": "South Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Mount Breitenbach is 12,140 ft, the fifth tallest in Idaho. The south ridge is class 3 and climbs Pete Creek to about 9,400 ft. Then take hard-packed scree north up the basin toward the first false summit, and northeast to the 11,400 ft saddle. At 9,600 ft you can turn toward the saddle between Point 11,534 and Point 11,898 on loose scree, then go up Point 11,898 and along the class 3 ridge. The true summit is tucked behind smaller points.",
+   "description": null,
+   "approach": "Hike up the Pete Creek canyon through overgrown brush and trees, with stinging nettle. The grade is gradual until the creek disappears and the landscape turns to rock. Then it steepens fast. Head for the waterfall, angling slightly left. Above, the route follows scree up the basin.",
+   "descent_text": "Descend the way you came up: back along the ridge, down the basin scree and out the Pete Creek canyon. If lightning threatens, turn back down the same line.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Stinging nettle and brush in the Pete Creek canyon",
+    "Loose scree below the saddle",
+    "Lightning and hail on the exposed ridge"
+   ],
+   "gain_ft": 4500,
+   "dist_km": 5.6,
+   "high_point_ft": 12140,
+   "waypoints": null,
+   "areas": {
+    "lat": 44.0651,
+    "lng": -113.6729,
+    "name": "Mount Breitenbach",
+    "elevation_ft": 12140
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Lost River Peak",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "id_lost_river_peak_super_gully",
+   "area_id": "id_lost_river_peak",
+   "name": "Super Gully",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Lost River Peak is 12,078 ft, the sixth highest in Idaho. Most climbers use the Super Gully, a south-east facing gully entered through the terraced Stadium of the Gods. It climbs best with snow in it but goes without. The gully leads to the false summit just over 12,000 ft. From there a knife-edge ridge about a quarter mile long leads to the true summit, with one short exposed class 3 step crossed both up and down.",
+   "description": null,
+   "approach": "From the trailhead at the base of the mountain, head toward point 8881. At about 8,600 ft turn north and pass through the Stadium of the Gods, the terraced steps that mark the entrance to the Super Gully. The lower canyon can pose route-finding problems.",
+   "descent_text": "In snow season, descend the gully from the false summit by plunge-stepping, then glissading. In early May snow ended near 9,500 ft, and the party walked out from there. Without snow, reverse the gully and ridge.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rockfall in the Super Gully; wear a helmet",
+    "Ice axe and crampons needed when the gully holds snow",
+    "Exposed class 3 step on the narrow summit ridge",
+    "Fresh wind-blown snow hides rocks and cracks on the ridge"
+   ],
+   "gain_ft": 4500,
+   "dist_km": null,
+   "high_point_ft": 12078,
+   "waypoints": null,
+   "areas": {
+    "lat": 44.0421,
+    "lng": -113.6546,
+    "name": "Lost River Peak",
+    "elevation_ft": 12078
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Mount Idaho",
+  "fill": [
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "id_mt_idaho_east_face_mountaineer_s_route",
+   "area_id": "id_mt_idaho",
+   "name": "East Face \u2013 Mountaineer\u2019s Route",
+   "grade": "5.8 R",
+   "discipline": "alpine",
+   "overview": "Grades run 5.5 to 5.7 for the most part, plus some 5.8, which depends on which line is chosen. Remote; Merriam Lake makes a beautiful camp. P1: slab, then a crack toward a roof; belay under it. P2: traverse right below the roof to a black limestone band, the best rock. Then left up a gully; rockfall danger. P3: crack into a chimney holding two chockstones, climbed through or on the cleaner face right. P4: trend left, avoiding the steep roof, to the narrow gully. P5: narrow chimney; avoid dislodging rocks. The true summit is reached along the ridge, staying low to avoid cliffouts. Descent: from the east-face top go north down scree, east to the creek, follow it to the lake.",
+   "description": null,
+   "approach": "Both the north and east faces are reached from Merriam Lake. Park at the end of the Forest Service road that serves the lake and follow the good trail to the lake, where there are fine camp spots. The east face is the steep wall rising directly above the lake. The route begins to the left of East Face Direct, next to the dihedral chimney that cuts the center of the wall.",
+   "descent_text": "From the east-face summit, head north and descend the scree fields, keeping the north ridge to your right and the main summit above you on the left. Walk down and east to a small creek and follow the water back to Merriam Lake.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 44.1054,
+    "lng": -113.7763,
+    "name": "Mt Idaho",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Donaldson Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "id_donaldson_peak_jones_creek_route",
+   "area_id": "id_donaldson_peak",
+   "name": "Jones Creek route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": "Up the Jones Creek drainage to the headwall below Mount Church, then Class 3 ground to the summit; usually climbed together with Mount Church. Starts at the Jones Creek trailhead.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 44.06406,
+    "lng": -113.70039,
+    "name": "Donaldson Peak",
+    "elevation_ft": 12023
+   }
+  }
+ },
+ {
+  "list": "id12",
+  "peak": "Hyndman Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "id_hyndman_peak_east_ridge",
+   "area_id": "id_hyndman_peak",
+   "name": "East Ridge",
+   "grade": "Class 2",
+   "discipline": "mountaineering",
+   "overview": "Hyndman Peak is 12,009 ft, the tallest summit in the Pioneer range. The east ridge is class 2 and is the only class 2 line among Idaho's 12ers. Expect about 6 miles one way and 5,000 ft of gain. The upper ridge is loose rubble with a use trail, and the last stretch from the saddle with Old Hyndman is an unexposed scramble.",
+   "description": null,
+   "approach": "Park at the trailhead where North Fork Hyndman Creek meets Hyndman Creek. Cross Hyndman Creek on a footbridge and follow an old jeep road through aspens and meadows. It stays flat for about 2 miles. At the fork near the base of Cobb Peak, stay left onto a single-track that gains about 800 ft in one mile up a sagebrush hill. Pass a small pond, cross the creek in trees, climb one more treeless hill and enter Hyndman Basin. The trail fades there; aim for the saddle between Hyndman and Old Hyndman.",
+   "descent_text": "Go back down the way you came. The route is out and back by the same line, about 12 miles round trip with 5,000 ft of climbing. Watch for the trail fading in Hyndman Basin as you descend.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose rubble on the east ridge",
+    "Trail fades in the open basin, so route-finding to the saddle is needed",
+    "Snow can linger in the upper basin into August",
+    "Mountain goats on the talus near the saddle"
+   ],
+   "gain_ft": 5000,
+   "dist_km": 9.7,
+   "high_point_ft": 12009,
+   "waypoints": null,
+   "areas": {
+    "lat": 43.7494,
+    "lng": -114.1312,
+    "name": "Hyndman Peak",
+    "elevation_ft": 12009
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Whitney",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "ca_east_face_10",
+   "area_id": "ca_mt_whitney",
+   "name": "East Face",
+   "grade": "5.7",
+   "discipline": "alpine",
+   "overview": "Rockfall threatens everyone here; stay quick and watch the rope. A scramble leads from Iceberg Lake to the notch above the First Tower, followed by the Washboard. The Fresh Air Traverse is exposed, with fixed pitons on its left and a belay in a chimney. The Grand Staircase then gives three pitches up to the crux offwidth, with the summit up and right over easy terrain.",
+   "description": null,
+   "approach": "From the Whitney Portal trailhead, follow the Whitney Trail a short way to the North Fork of Lone Pine Creek, where a climbers' trail leaves it and climbs a wooded slope into a willow-choked valley. Where the valley tightens, a third-class chute in the canyon wall leads onto the Ebersbacher Ledges, which skirt the worst of the brush and end at Lower Boy Scout Lake. Continue past Upper Boy Scout Lake over slabs, talus and moraine, then up a gully through the last band of cliffs to Iceberg Lake, the usual camp for the east side. From the lake, scramble up the east side of the towers to the gap that separates the two lowest towers, where the roped climbing begins. A Whitney Zone permit from Inyo National Forest is required: a day-use permit for a car-to-car push, or an overnight North Fork permit if you camp.",
+   "descent_text": "The climb ends on the summit plateau. Descend the Mountaineers Route: from the summit, walk west across the plateau to where the route topped out, and note the spot, since the rim all looks alike from above. Steep, exposed third-class steps and ledges lead to the notch, then a long loose gully runs east to Iceberg Lake; some fourth-class downclimbing is possible near the top. Early in the season, or after storms, snow and ice can stay in the upper gully into summer, so carry an axe and crampons, wear a helmet against rockfall, and do not glissade the upper gully, where hidden ice can send you out of control. Parties have rappelled the icy upper section on slings left on the left side of the gully.",
+   "season": "Late Jun-Oct",
+   "best_season": "Guided ascents run from late June through October, when the summer high-altitude window is open.",
+   "hazards": [
+    "Exposed Fresh Air Traverse on the 5.7 section",
+    "Severe rope drag on the meandering line",
+    "Changing weather and strenuous climbing above 14,000 feet",
+    "Snow and ice can linger in the Mountaineers Route descent gully after storms"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "elev": 8360,
+     "name": "Whitney Portal Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "elev": 12600,
+     "name": "Iceberg Lake",
+     "type": "Water",
+     "distMi": 3.2
+    }
+   ],
+   "areas": {
+    "lat": 36.57844,
+    "lng": -118.29229,
+    "name": "Mt. Whitney",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "North Palisade",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_north_palisade_clyde_couloir",
+   "area_id": "ca_north_palisade",
+   "name": "Clyde Couloir",
+   "grade": "Class 4-5",
+   "discipline": "alpine",
+   "overview": "A narrow snow and ice gully on the east side of the peak that ends at the notch beside the neighbouring summit. Early in the year it is a long steep snow climb; later it thins to a shorter ice pitch between loose walls, and it ranks among the riskier gullies in the range.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 37.0942,
+    "lng": -118.514,
+    "name": "North Palisade",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Sill",
+  "fill": [
+   "approach",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_swiss_arete",
+   "area_id": "ca_mt_sill",
+   "name": "Swiss Arete",
+   "grade": "5.7",
+   "discipline": "alpine",
+   "overview": "Granite cracks carry about 6 moderate pitches on steep steps. The rock beats the Matterhorn namesake's, in a remoter setting. Sam Mack Meadow is the approach point; the Glacier Notch couloir and then the L-Shaped Couloir lead to the ridge. P4 holds the crux, an impasse that forces a sideways step right across a slab with exposure; a further two pitches reach the summit.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 37.0959,
+    "lng": -118.503,
+    "name": "Mt. Sill",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Russell",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_east_arete_3",
+   "area_id": "ca_mt_russell",
+   "name": "East Arete",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "Russell's east arete is a Class 3 ridge climb that begins at the saddle with Carillon and runs west over the east summit to the true west summit. The route stays mostly on the right side of the ridge, with sustained exposure and a steep north side, and a few minor technical moves. Many parties camp at Upper Boy Scout Lake and climb it in a day.",
+   "description": null,
+   "approach": "From the Whitney Portal trailhead, follow the Whitney Trail a short way to the North Fork of Lone Pine Creek, where a climbers' trail leaves it, then use the Ebersbacher Ledges past Lower Boy Scout Lake to Upper Boy Scout Lake, the usual camp for this route. Climb the scree north of the lake up to the Russell-Carillon saddle, then head west up the ridge, keeping right where needed, to the east summit. The summit ridge is crossed mostly on its right side to the west summit. A permit is required: an overnight North Fork permit if you camp, or a Whitney Zone day-use permit.",
+   "descent_text": "Descend the way you climbed: back along the East Ridge, with exposed but solid third class near the summits, to the Russell-Carillon pass, then easy scree down to Upper Boy Scout Lake. From the west summit you can alternatively use the South Gully, via a third-class ramp just before the east summit, if camped at Iceberg Lake; it is loose but quick.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Sustained exposure along the ridge, with a steep north side and some no-fall zones",
+    "Loose scree and sand on both the ascent and descent",
+    "A misleading cairn can lead onto the north ridge instead of the east ridge",
+    "Loose talus and boulder fields on the south-side descent",
+    "Snow and ice can cover the ridge later in the year"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "lat": 36.58734,
+     "lng": -118.24044,
+     "elev": 8371,
+     "name": "Whitney Portal",
+     "type": "Trailhead",
+     "distMi": 0,
+     "directions": "From US-395 in Lone Pine, turn west on Whitney Portal Road and drive about 13 miles to the road end at Whitney Portal, about 8,300 ft. A Mt. Whitney Zone permit is required for both day and overnight trips into the North Fork of Lone Pine Creek during the quota season."
+    },
+    {
+     "lat": 36.59063,
+     "lng": -118.28921,
+     "elev": 14088,
+     "name": "Mount Russell",
+     "type": "Summit",
+     "distMi": 4.5,
+     "directions": "Take the Mt. Whitney Trail about 0.8 mile to the unsigned North Fork of Lone Pine Creek use trail and follow it past Lower Boy Scout Lake to Upper Boy Scout Lake. Climb north up talus to the saddle between Mount Carillon and Mount Russell above Tuleinyo Lake, then follow the exposed East Arete west over the east summit to the slightly higher west summit."
+    }
+   ],
+   "areas": {
+    "lat": 36.59,
+    "lng": -118.291,
+    "name": "Mt. Russell",
+    "elevation_ft": null
+   }
+  }
+ }
+]

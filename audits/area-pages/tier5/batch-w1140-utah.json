@@ -1,0 +1,24 @@
+{
+ "ut_lover_s_leap": {
+  "_expect": {"name": "Lover's Leap", "region": "Utah"},
+  "blurb": "Lover's Leap is a crag near Grantsville. It has five roped routes graded from 5.9 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107744520/lovers-leap", "https://www.mountainproject.com/area/109079960/south-willow-canyon"]}
+ },
+ "ut_mangum_boulder": {
+  "_expect": {"name": "Mangum Boulder", "region": "Utah"},
+  "blurb": "Mangum Boulder is a bouldering spot near St. George. It has five problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109966654/mangum-boulder", "https://www.mountainproject.com/area/106723123/pioneer-park"]}
+ },
+ "ut_mini_max": {
+  "_expect": {"name": "Mini Max", "region": "Utah"},
+  "blurb": "Mini Max is a west-facing conglomerate crag near Fountain Green. It has five roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114391987/mini-max", "https://www.mountainproject.com/area/105739298/maple-canyon"]}
+ },
+ "_skipped": {
+  "ut_lost_boulder_the": "parent page (Party Pit Area) carries the Gate Buttress / LDS Church lease box",
+  "ut_fat_grips_boulder": "own page carries the Gate Buttress / LDS Church lease box",
+  "ut_main_escalante_channel": "Escalante / Lake Powell area (Grand Staircase-Escalante), skipped by rule",
+  "ut_main_wall": "Devil's Playground, western Utah desert, no town within 20 km (nearest services 70 miles away); place unsure",
+  "ut_mammoth": "own page is a stub (description 'TBA'); remote desert location with no town within 20 km"
+ }
+}

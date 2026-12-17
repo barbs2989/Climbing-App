@@ -1,0 +1,25 @@
+{
+ "wa_moonraker": {
+  "_expect": {
+   "name": "Moonraker",
+   "region": "Washington"
+  },
+  "blurb": "Moonraker is a bouldering spot near Leavenworth. It has seven problems graded from V4 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117999279/moonraker",
+    "https://www.mountainproject.com/area/117999207/lower-bond-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_joe_s_rock": "place unsure: nearest incorporated town (Dayton) is about 25.8 km from the coordinates, over the 20 km limit",
+  "wa_jurassic_rock": "place unsure: nearest incorporated town (Winthrop) is about 26 km away, over the 20 km limit; Mazama is unincorporated",
+  "wa_lambert_creek_crag": "mixed/unclear ownership: parent Kettle Valley page says public and private land are intermixed and lists only certain crags as open access (this one is not listed); stored rock dacite vs page limestone",
+  "wa_lizard_ledge_2": "ledge reached partway up a multi-pitch route (via ferrata / first pitch of Romancing the Stone), not a standalone crag",
+  "wa_lower_tier": "under Exit 38 / Mt Washington (Olallie state park area), skipped by place",
+  "wa_lower_slabs": "lowest stored bucket is 5.3 (5.3 trad route Nimby Crack), roped crag with lowest grade 5.3 or lower",
+  "wa_mid_west_sundance_wall_the": "mixed ownership: McLoughlin Canyon parent says much of the canyon is private land with unmarked boundaries and the page mentions a fence and private property"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,72 @@
+{
+ "ut_bullwinkle_boulder_the": {
+  "_expect": {
+   "name": "Bullwinkle Boulder, The",
+   "region": "Utah"
+  },
+  "blurb": "The Bullwinkle Boulder is a granite bouldering spot near Alpine. It has eight problems graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112924945/the-bullwinkle-boulder",
+    "https://www.mountainproject.com/area/112924926/south-side-boulders"
+   ]
+  }
+ },
+ "ut_big_rocks": {
+  "_expect": {
+   "name": "Big Rocks",
+   "region": "Utah"
+  },
+  "blurb": "Big Rocks is a bouldering spot near Loa. It has eight problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112070105/big-rocks",
+    "https://www.mountainproject.com/area/119375770/south-central-utah"
+   ]
+  }
+ },
+ "ut_threshold": {
+  "_expect": {
+   "name": "Threshold",
+   "region": "Utah"
+  },
+  "blurb": "Threshold is a crag near Provo. It has eight roped routes graded from 5.7 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105803973/threshold",
+    "https://www.mountainproject.com/area/105739292/rock-canyon"
+   ]
+  }
+ },
+ "ut_heroin_hut": {
+  "_expect": {
+   "name": "Heroin Hut",
+   "region": "Utah"
+  },
+  "blurb": "Heroin Hut is a bouldering spot near Provo. Its problems are graded from V1 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118036347/heroin-hut",
+    "https://www.mountainproject.com/area/118763989/bouldering"
+   ]
+  }
+ },
+ "ut_gangsta_ledge": {
+  "_expect": {
+   "name": "Gangsta' Ledge",
+   "region": "Utah"
+  },
+  "blurb": "Gangsta' Ledge is a crag near Ogden. It has eight roped routes graded from 5.10 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105804517/gangsta-ledge",
+    "https://www.mountainproject.com/area/105804430/asbury-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_soul_train_wall": "page carries the Echo Canyon seasonal closure (Jan 1 to second Saturday in April, wildlife management area) covering the crag",
+  "ut_balcony_the": "list includes two routes named 'Unknown' (placeholder entries), so count and grade range would rest on placeholders",
+  "ut_old_school_rock": "Tank Canyon, reached from the Timpanogos Cave National Monument visitor centre (beside a monument); stored top differs from page"
+ }
+}

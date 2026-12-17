@@ -1,0 +1,703 @@
+{
+ "ny_grey_face": {
+  "area": "ny_sky_top",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "anchor": "2 bolts at a pine tree",
+    "notes": "Follow the crack to the pine and its two-bolt anchor. Length is somewhere between 50 and 70 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Work leftward to an overhang and exit it on the left, then return rightward and up to a second two-bolt anchor. Both pitches can be run together on a 70 m rope."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111249435"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111249435": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_grey_face.txt"
+   },
+   "changed": "Wrote two pitches; P1 length is a stated 50-70 ft range so kept in the notes. Descent is two single-rope rappels, no table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_grim_ace_face": {
+  "area": "ny_d_strictly_the_ceiling",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "ledge below a right-facing corner",
+    "notes": "A steep, good face leads to an obvious ledge. Loose rock shows up on this pitch and the next, though it is manageable."
+   },
+   {
+    "pitch": "2",
+    "anchor": "GT ledge",
+    "notes": "Up the corner, a few feet of traverse beneath the overhang, then out up-left over it on exciting moves. Straight up through suspect rock to the GT and a short corner. Watch for loose rock."
+   },
+   {
+    "pitch": "3",
+    "anchor": "The Ceiling belay",
+    "notes": "Committing and wild. Go up the short corner, traverse below the overhang, then pull it at a small corner and grunt up to the belay that serves a neighbouring route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106089237"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106089237": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_grim_ace_face.txt"
+   },
+   "changed": "Wrote three pitches; none has a grade or length in the text. Descent by a bolted rappel line, no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ny_groovitational_pull": {
+  "area": "ny_potter_mountain_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 43,
+    "anchor": "fixed anchor on a wide ledge",
+    "crux": true,
+    "notes": "The opening step is up to a pod in a crack rising leftward, which takes a #3 cam. Ease right, then a thin seam in the face, then a finger crack to a ledge. One hard move rightward off it, then straight up to a wide ledge with the anchor. Gear is needed for the first 50-60 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 37,
+    "anchor": "fixed anchor",
+    "notes": "Work leftward on flakes with care, then climb to the crest of a flake facing right. Angle right to the foot of a steep stretch in a water-worn groove; this unusual feature has fun moves, and above it the way goes straight to the anchor. Bolted from here on."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107804670"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107804670": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_groovitational_pull.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths. Double-rope rappel not tabulated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_hard_times_2": {
+  "area": "ny_moss_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "4th class",
+    "lengthM": 12,
+    "anchor": "birch tree",
+    "notes": "A fourth-class ramp covered in trees, scrambled up to a birch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 43,
+    "anchor": "fixed anchor on the tree island ledge",
+    "notes": "A hand crack for about 15 ft to a right-facing corner, then low-angle cracks and face straight up to a ledge with trees and a fixed anchor."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 46,
+    "anchor": "ledge",
+    "crux": true,
+    "notes": "Chimney and a right-facing corner leading to a hand-and-finger crack, up the corner through a bulge, onto face right of the corner and a short offwidth to a ledge. The grade is guessed at about 5.9+."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 15,
+    "anchor": "fixed anchor",
+    "notes": "Hand cracks to a ledge, then 10 ft left to a fixed anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106519281"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106519281": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_hard_times_2.txt"
+   },
+   "changed": "Wrote four pitches as the text numbers them; P3 grade is only a guess in the text so left to the notes. Rappel table written from the two stated rappels.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored count is 3; the text describes 4 pitches including a fourth-class first pitch."
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "anchor": "fixed anchor",
+    "station": "top of the route",
+    "notes": "Rappel with two ropes to the tree island ledge."
+   },
+   {
+    "n": 2,
+    "anchor": "fixed anchor",
+    "station": "tree island ledge",
+    "notes": "A second rappel with two ropes reaches the ground."
+   }
+  ]
+ },
+ "ny_hawk": {
+  "area": "ny_f_the_guides_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3",
+    "lengthM": 24,
+    "anchor": "upper tree",
+    "notes": "A clean crack system past a pine to the upper tree. Rockfall in 2008 changed this pitch considerably."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 43,
+    "anchor": "GT Ledge",
+    "crux": true,
+    "notes": "A short corner of 10 to 15 ft, a long runner, then 15 ft right to another corner. Place gear and commit to an old-school 5.4 step around it. About 20 ft further the difficulty drops, and you continue up and right to the GT Ledge. Steep and scary at the crux, with easy rope drag trouble; not for a first 5.5 lead."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "lengthM": 21,
+    "notes": "Up the corner to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105806018"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105806018": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_hawk.txt"
+   },
+   "changed": "Wrote three pitches with grades and lengths. Descent options not tabulated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ny_high_exposure": {
+  "area": "ny_i_high_e",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 55,
+    "anchor": "GT ledge, natural gear or the huge boulder",
+    "notes": "Start in a stemming chimney left of the arete and stay in it only until you can cross the face rising right, then up the face to the big triangular ledge on the arete below a large roof. It is often split in two with a belay in the corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "The famous pitch. Begin at the ledge's left end and go right to the spot where you turn the corner and pull the roof, with immediate exposure on steep rock. Then up the face over gear, jugs and fixed pins, drifting left to the arete and the top. A #4 Camalot fits just before the roof move."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105798994"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105798994": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_high_exposure.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths. Descent is three bolted rap stations with one rope, no detail per station.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_interstice": {
+  "area": "ny_e_the_mac_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b PG",
+    "lengthM": 24,
+    "anchor": "bolts shared with a neighbouring route",
+    "notes": "Start under the left end of a small overhang. Cams go in the horizontal, then pull to the thin seam, with a marginal nut before the ledge. Go to the arching left-facing corner, putting in gear as high as possible before pulling above it, then reach a horizontal below another small overhang. Cross right on moderate ground under a huge flake, place a large cam, and finish at the bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d PG",
+    "lengthM": 30,
+    "anchor": "GT ledge",
+    "crux": true,
+    "notes": "From the bolted belay, move a little left past the end of the roof of the neighbouring route and cross the roof at a thin seam (crux). Shallow corners for 15 to 20 ft, then angle left to the GT ledge. Strenuous but fun."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106169130"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106169130": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_interstice.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_inverted_layback": {
+  "area": "ny_a_beginning_of_cliff_to_gelsa",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 24,
+    "anchor": "small stance under a roof",
+    "crux": true,
+    "notes": "Deceptively tough face with cracks. About 60 ft up comes the crux, an undercling to the right; the only footholds are directly under the flake, which is scarier for tall climbers, though it is short. Belay beneath the roof after the crux."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 18,
+    "notes": "Turn the roof on the right, then easier ground to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105804922"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105804922": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_inverted_layback.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_jackie": {
+  "area": "ny_b_jackie_and_friends",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 24,
+    "anchor": "bolt anchor shared with another route",
+    "crux": true,
+    "notes": "A crack system leads up-left to a short dihedral with a small overhang behind a tree, then the face to a bigger overhang with a piton and big holds. Protect your second after pulling it, then go 15 ft right to the anchor. Protect the roof well for newer seconds, as the alternative passing right is much harder."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "lengthM": 24,
+    "notes": "From above the roof, angle left, getting past the overhang to the face above."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105812940"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105812940": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_jackie.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_kaaterskill_falls_gottlieb_s_roof": {
+  "area": "ny_kaaterskill_falls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "tree",
+    "notes": "The steep pillar immediately right of the main falls, then a traverse left to a tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse a little farther left, then the second steep pillar up to the roof. A couple of moves rightward out of the roof, then finish up the wide corner crack."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110157431"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110157431": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_kaaterskill_falls_gottlieb_s_roof.txt"
+   },
+   "changed": "Wrote two pitches; no grades or lengths per pitch. Rock gear to #4 and #5 mentioned.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_keep_on_struttin": {
+  "area": "ny_h_the_arrow_wall_cck",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 49,
+    "anchor": "tree",
+    "notes": "Many variations reach the GT; this one starts 30 ft left of another route. Straight up past a small right-facing flake to face holds, then a bit right to the belay tree. Gear is thin there."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 15,
+    "notes": "Walk 10 ft right and take the orange face to a pocket, then climb above a small overhang to a stance. Trend up-left (5.7 PG-R) to a bolt, traverse into the roof notch at a fixed pin, and pull the roof on strenuous holds to belay under a right-facing corner. A direct variation exists at 5.11a."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 12,
+    "notes": "The obvious corner to the overhang, then step right. Combining with pitch 2 needs long runners and drag management."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105826771"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105826771": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_keep_on_struttin.txt"
+   },
+   "changed": "Wrote three pitches with grades and lengths. Descent (three single-rope rappels) not tabulated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ny_kingdom_come": {
+  "area": "ny_king_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "new anchors on the right",
+    "notes": "Pumpy climbing on good holds, up and left along horizontals, then back right to anchors below the diagonal black roof. Fully bolted."
+   },
+   {
+    "pitch": "2",
+    "anchor": "fixed anchor",
+    "notes": "Underclinging with insecure smears that test forearms and endurance, out across the roof to another fixed anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "A0",
+    "lengthM": 6,
+    "anchor": "ledge (The King's Couch)",
+    "notes": "A short bolt ladder out the arching roof, then right onto a spacious ledge. Often wet."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12a",
+    "lengthM": 27,
+    "anchor": "fixed anchor on a balanced block",
+    "crux": true,
+    "notes": "Up and left to a good horizontal, then a 5.12a boulder problem. Above it, a left-facing crescent leads to a slabby exit over a bulge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105983183"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105983183": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_kingdom_come.txt"
+   },
+   "changed": "Wrote four pitches; P1-P2 have no stated grades and the upper two are described as optional continuation. Rappel options (two 60 m ropes, or via the P1 anchor) not a station list.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "ny_knob_lock_unexpected_pleasure": {
+  "area": "ny_knob_lock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "trees",
+    "notes": "A short ice step, then the largely snowy gully; belay from trees almost anywhere in this stretch."
+   },
+   {
+    "pitch": "2",
+    "anchor": "large tree",
+    "crux": true,
+    "notes": "The gully narrows into a deep cleft blocked by a chockstone, which gives the mixed climbing. Get past it, then up and left to a large tree for the belay. The climber found this pitch harder and more sustained than the chockstone the guide hints at."
+   },
+   {
+    "pitch": "3",
+    "notes": "A right-facing corner on rock gear, then a balancing move right to the final ice."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111981392"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111981392": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_knob_lock_unexpected_pleasure.txt"
+   },
+   "changed": "Wrote three pitches; no grades or lengths per pitch. The first two can be combined with a 70 m rope. Rappel is three single-rope raps, not a table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ny_layback_2": {
+  "area": "ny_a_beginning_of_cliff_to_gelsa",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 18,
+    "anchor": "fixed anchor with slings and rings",
+    "notes": "Struggle onto the chockstone, climb to the corner and layback it to a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "lengthM": 18,
+    "notes": "Up and right to the airy arete, past an overhang and on to the top. The whole route can go as one pitch without too much drag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105799490"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105799490": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_layback_2.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ny_limelight": {
+  "area": "ny_h_the_arrow_wall_cck",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 24,
+    "anchor": "GT Ledge",
+    "notes": "Scramble about 15 ft to a ledge, then the groove and face to huge right-leaning flakes, which lead up and right to the GT Ledge. Slightly poorly protected."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 30,
+    "anchor": "bolt anchor",
+    "crux": true,
+    "notes": "Up above the first pitch to a ledge, then easy rock toward a corner facing left. Get past a small overhang, then a dicey step left puts you in a thin flake where the corner begins. Climb the corner and cross left beneath a roof, the crux, then a crack to a ledge and left to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105801563"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105801563": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_limelight.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths; rappel table written for the two stations described.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "anchor": "bolt anchor",
+    "station": "top of the route",
+    "notes": "Rappel back to the GT ledge; this stretches a 60 m rope, so watch the ends."
+   },
+   {
+    "n": 2,
+    "lengthM": 30,
+    "anchor": "big tree with rappel slings",
+    "station": "tree reached by downclimbing from the GT ledge",
+    "notes": "About 100 ft to the ground on a 60 m rope."
+   }
+  ]
+ },
+ "ny_little_finger": {
+  "area": "ny_rogers_slide",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 55,
+    "anchor": "depression with two pitons backed up by gear",
+    "notes": "Straight up the crack to a reasonable belay in a depression. Great protection. The last 50 ft is likely the crux at 5.5 to 5.6."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5 G",
+    "lengthM": 40,
+    "notes": "Keep following the crack system up with great protection, ending below a roof just left of its weak point. Avoid placing gear in hollow flakes; better pieces are found higher in the roof."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 55,
+    "anchor": "bolted belay station",
+    "notes": "Go up and right through the weak spot in the roof, perhaps a second crux at 5.5 to 5.6 G, then up the crack system, which turns into a dike, to a bolted station."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106092140"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106092140": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_little_finger.txt"
+   },
+   "changed": "Wrote three pitches with lengths; grades omitted where the text gives a 5.5-5.6 range (kept in notes). Descent is three rappels on two 60 m ropes without per-station detail, so no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ny_little_finger_direct": {
+  "area": "ny_rogers_slide",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The unprotected face about 10 ft right of the neighbouring route, rated 5.7 to 5.7+ X, with a poor inverted pin at about half height; belay in the left-facing corner just to the right."
+   },
+   {
+    "pitch": "2",
+    "anchor": "belay below the base of the P3 crack",
+    "notes": "Continue to thin cracks that accept small wires or pitons, then work left when the climbing thins out, to a belay under the foot of the third pitch crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "anchor": "sloping slab",
+    "notes": "Past the small overhang, then up the fine finger crack, which is the normal third pitch of the neighbouring direct variation. The belay takes small cams or small wires."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106092527"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106092527": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_little_finger_direct.txt"
+   },
+   "changed": "Wrote three pitches; P1 grade is a stated 5.7 to 5.7+ range so left to the notes. The text author did not lead the route (top-roped it).",
+   "pitch_count_found": 3,
+   "other_findings": "Stored count is 4; the text describes 3. The text also notes protection is almost nonexistent for over 100 ft."
+  }
+ },
+ "ny_lower_washbowl_material_girl": {
+  "area": "ny_lower_washbowl",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M6",
+    "lengthM": 30,
+    "anchor": "sheltered belay",
+    "crux": true,
+    "notes": "Chimney past an overhang 12 ft up, the crux, and keep going to where the chimney narrows at its top, then an exposed, exciting exit. Slab to the right leads to an excellent sheltered belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "M4",
+    "lengthM": 18,
+    "notes": "Chimney directly above the belay rather than the offwidth over the previous pitch, then work left to end in line with the first pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108043794"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108043794": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_lower_washbowl_material_girl.txt"
+   },
+   "changed": "Wrote two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length is 49 m; the text gives 100 ft + 60 ft, about 49 m."
+  }
+ },
+ "ny_madame_grunnebaum_s_wulst": {
+  "area": "ny_f_the_guides_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 15,
+    "anchor": "tree",
+    "notes": "The thin crack to the tree."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 24,
+    "anchor": "small stance at a horizontal crack",
+    "notes": "Cross right into a steep dihedral facing left, full of jugs and jams. At its top move right to a small stance for the belay; hand-size cams help there."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 24,
+    "anchor": "bolts",
+    "notes": "Follow the chalk through several overhangs on huge jugs. Near the top angle right through the last overhang to the bolts. Pitches 2 and 3 link well, skipping a semi-hanging belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105799697"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105799697": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_madame_grunnebaum_s_wulst.txt"
+   },
+   "changed": "Wrote three pitches with grades and lengths. Rappel table written for the two stations described.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "anchor": "bolts",
+    "station": "top bolts, hidden behind a large boulder on climber's right",
+    "notes": "Rappel down the side of the northern pillar."
+   },
+   {
+    "n": 2,
+    "anchor": "bolts",
+    "station": "second set of bolts below",
+    "notes": "Second rappel to the ground. One long mostly-free rappel with two 60 m ropes is an alternative."
+   }
+  ]
+ },
+ "skip_reasons": {
+  "ny_kaaterskill_falls_kaaterskill_falls": "The text gives no pitch-by-pitch description, only general conditions and hazards."
+ }
+}

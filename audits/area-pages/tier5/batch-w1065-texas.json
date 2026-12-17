@@ -1,0 +1,20 @@
+{
+ "tx_hidden_sea": {
+  "_expect": {"name": "Hidden Sea", "region": "Texas"},
+  "blurb": "Hidden Sea is a crag near Blum. Its roped routes are graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114512604/hidden-sea", "https://www.mountainproject.com/area/114512587/elm-hollow"]}
+ },
+ "tx_medicine_wall_boulder": {
+  "_expect": {"name": "Medicine Wall Boulder", "region": "Texas"},
+  "blurb": "Medicine Wall Boulder is a limestone bouldering spot near San Antonio. It has five problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118598632/medicine-wall-boulder", "https://www.mountainproject.com/area/107143945/medicine-wall"]}
+ },
+ "_skipped": {
+  "tx_graveyard_the": "inside a state natural area (Enchanted Rock, Buzzard's Roost)",
+  "tx_mammoth_rock": "inside a state park (Franklin Mountains)",
+  "tx_holy_boulders": "inside a state park (Palo Duro Canyon); page says climbing prohibited",
+  "tx_parking_boulders": "inside a national park (Big Bend, Grapevine North)",
+  "tx_choss_boulder_the": "list holds a placeholder problem (Veasy V0)",
+  "tx_three_stack_the": "inside a state park (Hueco Tanks, North Mountain)"
+}
+}

@@ -1,0 +1,61 @@
+{
+ "wa_6_middle_earth": {
+  "_expect": {
+   "name": "Middle Earth",
+   "region": "Washington"
+  },
+  "blurb": "Middle Earth is a crag near Tonasket. It has seven roped routes graded from 5.6 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107006776/6-middle-earth",
+    "https://www.mountainproject.com/area/107005337/burge-mountain-tonasket"
+   ]
+  }
+ },
+ "wa_amphitheater_boulder": {
+  "_expect": {
+   "name": "Amphitheater Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Amphitheater Boulder is a bouldering spot near Leavenworth. It has seven problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119129876/amphitheater-boulder",
+    "https://www.mountainproject.com/area/106577303/mad-meadows"
+   ]
+  }
+ },
+ "wa_beckey_s_problem": {
+  "_expect": {
+   "name": "Beckey's Problem",
+   "region": "Washington"
+  },
+  "blurb": "Beckey's Problem is a bouldering spot near Leavenworth. It has seven problems graded from V1 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118731394/beckeys-problem",
+    "https://www.mountainproject.com/area/108376786/the-labyrinth"
+   ]
+  }
+ },
+ "wa_camp_raucous": {
+  "_expect": {
+   "name": "Camp Raucous",
+   "region": "Washington"
+  },
+  "blurb": "Camp Raucous is a bouldering spot near Index. It has seven problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119820021/camp-raucous",
+    "https://www.mountainproject.com/area/119831575/serene-area-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_5_middle_landing": "lowest stored grade bucket is 5.3 (roped crag, 5.3 or lower)",
+  "wa_7_south_dome": "lowest stored bucket is 5.0, below the 5.3 floor for roped crags",
+  "wa_beach_boulders": "page notes private property signs and landowner tolerance (landowner goodwill access); skipped",
+  "wa_exit_39": "parent is Exit 38 (Olallie state park area); state park skip, and all routes sit in one grade bucket"
+ },
+ "_conflicts": {}
+}

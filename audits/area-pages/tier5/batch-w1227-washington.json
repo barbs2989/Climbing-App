@@ -1,0 +1,25 @@
+{
+ "wa_lost_world": {
+  "_expect": {
+   "name": "Lost World",
+   "region": "Washington"
+  },
+  "blurb": "Lost World is a crag near North Bend. It has eight roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123693734/lost-world",
+    "https://www.mountainproject.com/area/123607775/world-wall-group"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_mcfly": "place unsure: nearest incorporated town (Skykomish) is about 24 km away, over the 20 km limit",
+  "wa_middle_cliff": "placeholder V-easy entries in its own list (three of eight)",
+  "wa_middle_fork_campground_crag": "page asks climbers to avoid campsites and notes campground hosts are tolerant of climbers (goodwill access note)",
+  "wa_monolith_wall": "Cape Disappointment state park, and list mixes boulder problems with roped routes",
+  "wa_morning_rock_central": "page location is a best guess, parent says Morning Rock is private land, and list mixes trad/toprope",
+  "wa_oak_wall": "page location is a best guess, placeholder 'Unknown' entry, and page lists seven against input eight",
+  "wa_musashi_boulder": "about 1 km from Bridge Creek Wall, at the edge of the 1/2-mile seasonal raptor closure (reference point approximate); skipped for safety"
+ },
+ "_conflicts": {}
+}

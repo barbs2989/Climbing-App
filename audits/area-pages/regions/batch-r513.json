@@ -1,0 +1,34 @@
+{
+ "ky_rockcastle_river": {
+  "_expect": {
+   "name": "Rockcastle River",
+   "region": "Kentucky"
+  },
+  "blurb": "Rockcastle River climbing lies along the southern stretch of the river in Kentucky. The rock is like the Red River Gorge's, though its quality varies more from place to place. Bouldering makes up about two thirds of the climbs, with sport routes and a few trad lines alongside. Boulder problems run from the very easiest up to V4, and the roped climbs fall between 5.8 and 5.10. Secondhand smoke bouldering holds the most climbs, followed by Funky Town. The sport routes are at Second Hand Smoke, The Far Side and Mind Funk Wall. At Second Hand Smoke, a small crag in Laurel County, the sandstone is highly featured and textured.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/111188533/rockcastle-river",
+    "https://mountainproject.com/area/116795411/second-hand-smoke"
+   ]
+  }
+ },
+ "ma_golf_course_area": {
+  "_expect": {
+   "name": "Golf Course Area",
+   "region": "Massachusetts"
+  },
+  "blurb": "Golf Course Area is a loop of boulders around the golf course in Lynn Woods, on the North Shore of Massachusetts, just north of Boston. The boulders of Lynn Woods are coarse granite, with a mix of technical slabs, crimpy faces and steep overhangs. All of the climbing here is bouldering, from V0 to V7, with most problems between V3 and V6. The 14th Hole Boulder holds the most climbs, followed by the Pipefitter, Clubhouse and Cruise Ship boulders. Pine Tree Boulder and The Wall Boulder are smaller.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/109907658/golf-course-area",
+    "https://thetopo.com/crags/lynn-woods-21902/description"
+   ]
+  }
+ },
+ "_skipped": {
+  "md_north_bank_chaos_roof_area_aka_snowflake_boulder": "Only pages about the parent Northwest Branch park were fetched; the Potomac Mountain Club page never mentions this area and no second page describes it.",
+  "ma_hillside_area": "Pages found say the boulders are on private property and access is unclear, so climbing here may not be allowed.",
+  "mo_cm_scheuler_s_ferry": "Only one fetched page (Bluff One) was readable, it flags private property and the second source refused the fetch.",
+  "md_rachel_carson_conservation_park": "One of the two sources is an event listing; only one real page about the boulders."
+ }
+}

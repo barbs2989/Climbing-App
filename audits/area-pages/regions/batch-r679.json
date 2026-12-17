@@ -1,0 +1,46 @@
+{
+ "ny_welcome_boulders": {
+  "_expect": {
+   "name": "Welcome Boulders",
+   "region": "New York"
+  },
+  "blurb": "Welcome Boulders is the first bouldering area at Powerlinez, toward the southwest corner of Harriman State Park, near Ramapo, New York. A handful of boulders stand among the trees here, and they dry quickly after rain. The rock is the same granitic gneiss found across Powerlinez, high in friction and gritty enough to be abrasive. Every climb is a boulder problem, running from V0 up to V5, with the bulk of them between V0 and V4. Oliphant Boulder and Tarzan Swing hold the most climbs, followed by Torch Boulder and Pete's Prow.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111610885/welcome-boulders",
+    "https://www.mountainproject.com/area/112412189/powerlinez-bouldering"
+   ]
+  }
+ },
+ "ok_hunting_horse_hill": {
+  "_expect": {
+   "name": "Hunting Horse Hill",
+   "region": "Oklahoma"
+  },
+  "blurb": "Hunting Horse Hill is a short, craggy ridge in the eastern part of the Wichita Mountains Wildlife Refuge in Oklahoma, near Lawton and just west of Mount Scott. The ridge has two peaks, the southern one higher, and it can be climbed in all four seasons. Most of the climbing is bouldering, with the rest split between top-rope and trad. Boulder problems run from V0 to V6, and the roped climbs sit around 5.9 and 5.10. Hunting Horse Boulders holds the most climbs, and Spite Your Face Wall is a top-rope area. Castle Tor, on the northeast flank, has trad climbing on granite with many hand cracks. Its climbs are roughly 40 to 60 feet tall, the belay ledges are comfortable, and the crag is shaded by Mount Scott early and by the ridgeline later in the day.",
+  "review": {
+   "sources": [
+    "https://summitpost.org/hunting-horse-hill/462524",
+    "https://www.mountainproject.com/area/124137391/castle-tor-hhh"
+   ]
+  }
+ },
+ "pa_east_branch_brandywine_creek": {
+  "_expect": {
+   "name": "East Branch Brandywine Creek",
+   "region": "Pennsylvania"
+  },
+  "blurb": "East Branch Brandywine Creek is a bouldering area in Chester County, in the Southeastern Lowlands of Pennsylvania, where rock outcrops sit along the banks of the creek and close to its flow. Every climb is a boulder problem. Grades run from V0 to V4, centered on V1. Rock quality varies widely, from very good stone in some spots to flaky, loose stone in others. The sub-areas include Whittaker Trail Head Memorial Park, Shelmire Road Hillside, N Reeds Road Hollow and Marsh Creek Lake Drainage Area. Whittaker Trail Head Memorial Park holds the most climbs; it sits beside the creek, stays damp for a long time after rain, and some of its sections get no direct sun. Many of its problems need cleaning.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116523450/east-branch-brandywine-creek",
+    "https://www.mountainproject.com/area/113047154/whittaker-trail-head-memorial-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "nc_mckinney_gap_boulders": "only one fetched page describes the area; a second page covering it could not be found",
+  "oh_sheets_run_road": "only one fetched page is about the area; the others are about the national forest as a whole",
+  "ok_gatekeepers": "no fetched page about Gatekeepers itself; pages found are about the parent talus boulders, Mount Scott or the refuge"
+ }
+}

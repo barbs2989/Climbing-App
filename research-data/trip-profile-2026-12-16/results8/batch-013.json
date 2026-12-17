@@ -1,0 +1,648 @@
+[
+ {
+  "id": "co_east_face_2",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no approach text"
+ },
+ {
+  "id": "co_vestal_peak_south_face",
+  "from": "co_center_shift_on_wham_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Molas Pass Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Elk Park",
+    "distMi": 4,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ]
+   }
+  ],
+  "why": "its text backpacks the Colorado Trail and Elk Creek, the same valley the sibling walks; copied only to Elk Park, before the Vestal Creek turn",
+  "unresolved": ""
+ },
+ {
+  "id": "co_blitzen_face",
+  "from": "co_y_couloir_left_branch",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lawn Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_ypsilonlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Ypsilon Lake",
+    "distMi": 4.5,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_ypsilonlake.htm",
+     "https://outdoorproject.com/node/5490"
+    ]
+   }
+  ],
+  "why": "text approaches as for the Spectacle Lakes, via Ypsilon Lake, from the east-side trail",
+  "unresolved": ""
+ },
+ {
+  "id": "co_prancer_ridge",
+  "from": "co_y_couloir_left_branch",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lawn Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_ypsilonlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Ypsilon Lake",
+    "distMi": 4.5,
+    "elev": null,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_ypsilonlake.htm",
+     "https://outdoorproject.com/node/5490"
+    ]
+   }
+  ],
+  "why": "text approaches as for the Spectacle Lakes, via Ypsilon Lake, from the east-side trail",
+  "unresolved": ""
+ },
+ {
+  "id": "co_green_chili",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no approach text; trailhead not stated"
+ },
+ {
+  "id": "id_boomers_story",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "same Perch wall; one approach to the formation; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_chasing_the_dragon",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "starts by the Mountaineer's Route first pitch; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_e_p_arete",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "blocky formation between the Perch and the Tusk, same basin approach; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_the_fine_line",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "joins the Beckey Route above; same wall; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_the_thorn_bush",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "same Perch wall; one approach to the formation; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_trunkline",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "starts with Mountaineer's Route first pitch; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_unknown",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no text at all; cannot tell the line or its approach"
+ },
+ {
+  "id": "id_wendy",
+  "from": "id_mountaineer_s_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Redfish Lake Transfer Camp dock",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lowest Saddleback Lake",
+    "distMi": 3,
+    "elev": 8200,
+    "sources": [
+     "https://summitpost.org/elephants-perch/152795",
+     "https://www.mountainproject.com/area/105905689"
+    ]
+   }
+  ],
+  "why": "sits right of the Mountaineer's Route; the Perch is reached from the Redfish transfer dock past Saddleback Lakes",
+  "unresolved": ""
+ },
+ {
+  "id": "id_running_flakes",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "only says to find boulders at the buttress base; trailhead not stated"
+ },
+ {
+  "id": "id_south_face_standard_route",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no trailhead or lake named; approach to the south face unclear"
+ },
+ {
+  "id": "id_alpine_dance_lessons",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_arch_enemy",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_crack_n_up",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_dreams_of_wild_corgis",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_heather_s_corner",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_in_over_my_head",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_the_arcing_arrow",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_the_harem_route",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "id_underware_overhang",
+  "from": "id_fjl_aka_standard_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ]
+   }
+  ],
+  "why": "a route on the same dome; its text ties it to neighbouring routes and the standard route, one approach to the Arches",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_bees_knees_variation",
+  "from": "mt_worker_bee",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Beehive Basin Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Beehive Basin lake",
+    "distMi": 3.3,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail",
+     "https://fatmap.com/routeid/2898421/beehive-basin"
+    ]
+   }
+  ],
+  "why": "south face routes beside Javaman/Worker Bee; Javaman's text walks the Beehive Basin trail to the lake",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_new_world_route",
+  "from": "mt_worker_bee",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Beehive Basin Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Beehive Basin lake",
+    "distMi": 3.3,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail",
+     "https://fatmap.com/routeid/2898421/beehive-basin"
+    ]
+   }
+  ],
+  "why": "south face routes beside Javaman/Worker Bee; Javaman's text walks the Beehive Basin trail to the lake",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_original_route_aka_javaman",
+  "from": "mt_worker_bee",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Beehive Basin Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Beehive Basin lake",
+    "distMi": 3.3,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail",
+     "https://fatmap.com/routeid/2898421/beehive-basin"
+    ]
+   }
+  ],
+  "why": "south face routes beside Javaman/Worker Bee; Javaman's text walks the Beehive Basin trail to the lake",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_rastaman_route",
+  "from": "mt_worker_bee",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Beehive Basin Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Beehive Basin lake",
+    "distMi": 3.3,
+    "elev": null,
+    "sources": [
+     "https://visityellowstonecountry.com/listing/beehive-basin-trail",
+     "https://fatmap.com/routeid/2898421/beehive-basin"
+    ]
+   }
+  ],
+  "why": "south face routes beside Javaman/Worker Bee; Javaman's text walks the Beehive Basin trail to the lake",
+  "unresolved": ""
+ }
+]

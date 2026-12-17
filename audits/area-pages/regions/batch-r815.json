@@ -1,0 +1,22 @@
+{
+ "az_sabino_canyon": {
+  "_expect": {
+   "name": "Sabino Canyon",
+   "region": "Arizona"
+  },
+  "blurb": "Sabino Canyon is a trad-only area in the Santa Catalina Mountains on the northern edge of Tucson. The Acropolis, Whipple Wall and Kor Wall rise around 500 feet and are made of gneiss. Loose rock is common. All 22 climbs are trad, with most graded 5.10 and the rest between 5.9 and 5.11. The Acropolis holds the most climbs, followed by Kor Wall and Echo Dancer Buttress.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105799734/sabino-canyon",
+    "https://www.mountainproject.com/area/121390234/acropolis"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_school_of_rock": "Every fetched page is about the parent Windy Ridge area; none describes School of Rock itself (its listing gives only route counts).",
+  "ar_alexandria_north": "The only fetched page covers Alexandria, a single boulder, not Alexandria North; no second page describes the region.",
+  "bc_lemurs": "No fetchable page describes Lemurs or Silver Lake climbing; search found only single-boulder pages, a machine-generated site and a guide listing, and none loaded as a region description.",
+  "bc_cat_walls": "Second source is a personal blog.",
+  "bc_fern_gully": "Second source is the parent Doctors' Group page only."
+ }
+}

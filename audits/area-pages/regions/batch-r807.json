@@ -1,0 +1,34 @@
+{
+ "oh_overpass_area": {
+  "_expect": {
+   "name": "Overpass Area",
+   "region": "Ohio"
+  },
+  "blurb": "Overpass Area is one of the climbing areas in the part of Mad River Gorge & Nature Preserve known as MRG Southeast, in southwest Ohio. The climbing splits between sport routes and bouldering, with two trad lines. Roped grades run from 5.8 to 5.11, with the largest share at 5.11, and the boulder problems go from V1 to V4. Overpass Wall holds the most climbs, and Abominable Boulder is the other sub-area. Tree cover keeps Overpass Wall in shade all day. The wall seeps more than nearby cliffs, although some of its routes dry out after rain.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/113224452/overpass-area?print=1",
+    "https://www.mountainproject.com/area/114387523/overpass-wall"
+   ]
+  }
+ },
+ "oh_trash_shoot_area": {
+  "_expect": {
+   "name": "Trash Shoot Area",
+   "region": "Ohio"
+  },
+  "blurb": "Trash Shoot Area is a sport-heavy corner of Mad River Gorge & Nature Preserve in southwest Ohio, in the part called MRG Southwest. Trash Shoot Wall holds the most climbs, and Riddim Rock beside it adds a few boulder problems. Sport routes run from 5.6 to 5.11, with the most at 5.10, and the boulder problems sit around V5. The wall faces west, so it picks up sun in the afternoon. Many of its routes start undercut, particularly on the right side of the wall, and the climbing is a mix of long-standing and newer lines.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114091500/trash-shoot-area",
+    "https://www.mountainproject.com/area/120241747/trash-shoot-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "nt_main_trad_wall": "Only one fetched page covers it (the Hidden Valley area page, which does not even list the sub-areas); no second page about the region found.",
+  "oh_cascade_park": "Search results say climbing is not allowed in the park; no fetched page supports writing it up.",
+  "pa_6_doldrums": "Pages say climbing is not yet permitted at Susquehanna Riverlands State Park; skipped for that reason, and no second page about the region.",
+  "oh_dam_area_the": "No page about the region itself; sources are the parent and one sub-area page."
+ }
+}

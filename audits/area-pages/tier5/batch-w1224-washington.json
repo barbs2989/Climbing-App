@@ -1,0 +1,37 @@
+{
+ "wa_clem_s_holler": {
+  "_expect": {
+   "name": "Clem's Holler",
+   "region": "Washington"
+  },
+  "blurb": "Clem's Holler is a south-facing crag near Leavenworth. Its roped routes are graded from 5.8 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105792860/clems-holler",
+    "https://www.mountainproject.com/area/105865863/clems-holler-area"
+   ]
+  }
+ },
+ "wa_c_repo_ii": {
+  "_expect": {
+   "name": "Repo II",
+   "region": "Washington"
+  },
+  "blurb": "Repo II is a crag near North Bend. Its roped routes are graded from 5.8 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113507030/repo-ii",
+    "https://www.mountainproject.com/area/113507004/british-aisles"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_bookstore_grey_slabs_and_garden_wall_the": "page says map location is a best guess",
+  "wa_british_boulder": "page list holds a V-easy placeholder entry",
+  "wa_brown_eye_boulder_the": "page list holds an Unknown placeholder entry",
+  "wa_c_slabbage_patch": "Exit 38 area (Olallie state park skip); page lists 7 vs stored 8",
+  "wa_cataract_cliff": "no incorporated town within 20 km (Leavenworth about 24 km); place unsure",
+  "wa_comb_the_climbs": "list mixes 4th-class entry with roped routes; page is a Darrington-area parent with only two sub-areas"
+ },
+ "_conflicts": {}
+}

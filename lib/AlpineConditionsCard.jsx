@@ -15,6 +15,7 @@ import SnowSection from "../src/components/SnowSection.tsx";
 import AvalancheSection from "../src/components/AvalancheSection.tsx";
 import StreamsSection from "../src/components/StreamsSection.tsx";
 import ForecastBox from "../src/components/ForecastBox.tsx";
+import { forecastPointsOf } from "../src/components/WeatherPanel.tsx";
 export { reportFreshness, recentOutcomes, clockOf, sunPins, groundFt, KIND_LABEL, flagText, sunFace };
 
 /* The forecast point: the route's own summit/top-out pin, else its area's coordinate at the route's
@@ -29,7 +30,19 @@ export function forecastPoint(route, mtn) {
   const lat = top ? +top.lat : area.lat != null ? +area.lat : mtn && mtn.lat != null ? +mtn.lat : null;
   const lng = top ? +top.lng : area.lng != null ? +area.lng : mtn && mtn.lng != null ? +mtn.lng : null;
   if (lat == null || lng == null || !isFinite(lat) || !isFinite(lng)) return null;
-  return { lat, lng, elevFt: elev != null && isFinite(elev) ? elev : null, campFt, name: top ? (top.name || "the summit") : (area.name || "the area"), pinned: !!top };
+  return { lat, lng, elevFt: elev != null && isFinite(elev) ? elev : null, campFt, name: top ? (top.name || "the summit") : (area.name || "the area"), pinned: !!top, role: top ? (wpIs(top, "Summit") ? "Summit" : "Top of the climb") : "High point" };
+}
+
+/* MID-MOUNTAIN, for FORECAST MODELS (owner 2026-12-16: "are we able to also give them an option mid mountain using
+   the waypoints?"): the same middle point the Weather panel offers (forecastPointsOf: the highest camp, else the
+   waypoint nearest halfway between trailhead and summit), so the two sections never name different middles. Offered
+   only when it is a real step down: it has a height and sits at least MID_DROP_FT below the point the card reads. */
+export const MID_DROP_FT = 1000;
+export function forecastMidPoint(route, pt) {
+  if (!pt || pt.elevFt == null) return null;
+  const m = forecastPointsOf(route.waypoints || [], null, false).find(function (w) { return w.role === "Camp" || w.role === "Midpoint"; });
+  if (!m || m.elev == null || !isFinite(+m.elev) || +m.elev > pt.elevFt - MID_DROP_FT || !isFinite(m.lat) || !isFinite(m.lng)) return null;
+  return { lat: m.lat, lng: m.lng, elevFt: +m.elev, name: m.name || (m.role === "Camp" ? "the camp" : "partway up"), role: m.role };
 }
 
 /* aspectEl: ASPECT & SUN, drawn right after the forecast box, whose last section is SUN AND SHADE (owner, 2026-12-16:
@@ -44,6 +57,9 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
   const terrain = useMemo(function () { return routeTerrain(route, { on: new Date(day) }); }, [route, day]);
   const kind = condKind(route, terrain, catOf(route));
   const pt = useMemo(function () { return forecastPoint(route, mtn); }, [route, mtn]);
+  /* Only on a climb that goes UP a mountain: crag-style ice and mixed (waterfall, cragmixed) are read at the crag, as
+     sport, trad, top-rope and bouldering are (those never reach this card: ConditionsScoreCard). */
+  const mid = useMemo(function () { return kind === "waterfall" || kind === "cragmixed" ? null : forecastMidPoint(route, pt); }, [route, pt, kind]);
   if (!kind) return aspectEl || seasonEl ? <div>{aspectEl}{seasonEl ? <div style={{ marginTop: ROUTE_GAP }}>{seasonEl}</div> : null}</div> : null;
   /* Avalanche danger unless the route's own data rules avalanche terrain out (terrain.avalanche
      "no": a dry rock scramble). "unknown" still shows it -- suppression needs evidence. */
@@ -51,7 +67,7 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
   const th = pt ? (route.waypoints || []).filter(wpPlaced).find(function (w) { return wpIs(w, "Trailhead"); }) : null;
   const trailhead = th ? { lat: +th.lat, lng: +th.lng, name: th.name || "the trailhead" } : pt ? { lat: pt.lat, lng: pt.lng, name: null } : null;
   return <div>
-    <ForecastBox route={route} calc={calc} kind={kind} terrain={terrain} pt={pt} />
+    <ForecastBox route={route} calc={calc} kind={kind} terrain={terrain} pt={pt} mid={mid} />
     {aspectEl ? <div style={{ marginTop: ROUTE_GAP }}>{aspectEl}</div> : null}
     {pt ? <div style={BOX}>
       {avyOn ? <AvalancheSection pt={pt} /> : null}

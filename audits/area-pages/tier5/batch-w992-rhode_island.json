@@ -1,0 +1,25 @@
+{
+ "ri_lost_wall": {
+  "_expect": {"name": "Lost Wall", "region": "Rhode Island"},
+  "blurb": "Lost Wall is a bouldering spot near Lincoln. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120591183/lost-wall", "https://www.mountainproject.com/area/112496244/lost-crag-area"]}
+ },
+ "ri_warmup_2_0": {
+  "_expect": {"name": "Warmup 2.0", "region": "Rhode Island"},
+  "blurb": "Warmup 2.0 is a bouldering spot near Lincoln. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119478370/warmup-20", "https://www.mountainproject.com/area/106666234/warm-up-area-aka-the-tomato-overhangs"]}
+ },
+ "ri_lake_side_boulder": {
+  "_expect": {"name": "Lake Side Boulder", "region": "Rhode Island"},
+  "blurb": "Lake Side Boulder is a bouldering spot near Lincoln. It has six problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107942655/lake-side-boulder", "https://www.mountainproject.com/area/105913161/lincoln-woods"]}
+ },
+ "_skipped": {
+  "ri_pyramid_boulder_2": "page list holds V-easy placeholder entries (Backside Arete, Pyramid Downclimb)",
+  "ri_cloud_s_rest_boulder": "stored upper grade (V11) rests on two project entries (V10-11)",
+  "ri_poison_ivy_wall": "page list holds a V-easy placeholder entry (Broken Holes); old quarry wall",
+  "ri_pirate_ship_wall": "place unsure: Beach Pond straddles RI/CT and no fetched page names a town",
+  "ri_tinder_boulder": "place unsure: Beach Pond straddles RI/CT and no fetched page names a town"
+ },
+ "_conflicts": {}
+}

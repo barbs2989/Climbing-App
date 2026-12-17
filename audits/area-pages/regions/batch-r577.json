@@ -1,0 +1,46 @@
+{
+ "ca_dike_wall_2": {
+  "_expect": {
+   "name": "Dike Wall",
+   "region": "California"
+  },
+  "blurb": "Dike Wall is a granite crag above Lake George in the Mammoth Lakes area of the Eastern Sierra. It is mainly a summer crag, and snow can sit at the base of the North Face until late in the season. The North Face runs several hundred feet along the hillside and stays in shade for most of the day. Sport routes lead, with some trad lines, and the grades fall mostly between 5.10 and 5.12, with a few at 5.13. The North Face holds the most climbs, followed by the East Face and Sector Mellow and Sector Evil Seed.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105912072/dike-wall",
+    "https://summitpost.org/dike-wall-north-face/546181"
+   ]
+  }
+ },
+ "ca_east_face_9": {
+  "_expect": {
+   "name": "East Face",
+   "region": "California"
+  },
+  "blurb": "East Face is the east-facing side of Snowshed Wall on Donner Summit, in the Lake Tahoe region. Sport and trad climbs share it in nearly equal numbers, and the grades are concentrated between 5.11 and 5.13. The face divides into four sub-areas: Cannibals Gully holds the most climbs, then East Face Main, Brain Block and Upper Slabs. Cannibals Gully and Brain Block carry most of the sport routes, while the trad climbing includes crack lines. Snowshed Wall has mostly vertical walls up to about 80 feet, and its several faces give either sun or shade depending on the hour.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114035937/east-face",
+    "https://www.mountainproject.com/area/105734177/snowshed-wall"
+   ]
+  }
+ },
+ "ca_fairview_dome_2": {
+  "_expect": {
+   "name": "Fairview Dome",
+   "region": "California"
+  },
+  "blurb": "Fairview Dome is a granite dome in Yosemite National Park, about four miles west of Tuolumne Meadows and 1.8 miles north of Cathedral Peak. Trad climbing is the focus, with steep crack systems alongside more typical face and slab terrain. Grades run from 5.5 to 5.12, with the largest groups at 5.10 and 5.11. The West Face holds the most climbs, followed by the North Face and the East Face, and the east side of the dome can be scrambled at class 3.",
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fairview_Dome",
+    "https://www.mountainproject.com/area/105840682/fairview-dome"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_dead_zone_the": "only a page on the parent Apple Valley Area describes it; the other hit was a different Dead Zone in Massachusetts",
+  "ca_edison_trail_bouldering": "only one page about it, and it states no rock, season or sun; the other hit is a machine-generated listing",
+  "ca_galapagos_the": "only one fetchable page about it; the other fetch failed or covered only the national park or other places"
+ }
+}

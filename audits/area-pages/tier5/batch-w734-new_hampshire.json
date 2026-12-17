@@ -1,0 +1,36 @@
+{
+ "nh_cave_wall_the": {
+  "_expect": {"name": "Cave Wall, The", "region": "New Hampshire"},
+  "blurb": "The Cave Wall is a crag near New Durham. Its roped routes are graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107145609/the-cave-wall", "https://www.mountainproject.com/area/107145604/devils-den"]}
+ },
+ "nh_dirty_dan_boulder": {
+  "_expect": {"name": "Dirty Dan Boulder", "region": "New Hampshire"},
+  "blurb": "Dirty Dan Boulder is a bouldering spot near Effingham. It has nine problems graded from V2 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203508047/dirty-dan-boulder", "https://www.mountainproject.com/area/203507990/the-high-watch-tower", "https://www.forestsociety.org/property/high-watch-preserve"]}
+ },
+ "nh_first_aid_boulder": {
+  "_expect": {"name": "First Aid Boulder", "region": "New Hampshire"},
+  "blurb": "First Aid Boulder is a bouldering spot near Lincoln. It has nine problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202879378/first-aid-boulder", "https://www.mountainproject.com/area/202879312/developer-boulders"]}
+ },
+ "nh_dwarf_boulders": {
+  "_expect": {"name": "Dwarf Boulders", "region": "New Hampshire"},
+  "blurb": "Dwarf Boulders is a bouldering spot near Nottingham. It has nine problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106129605/dwarf-boulders", "https://www.mountainproject.com/area/106129596/fire-road-boulders", "https://www.mountainproject.com/area/105929413/pawtuckaway"]}
+ },
+ "nh_moat_boulder_the": {
+  "_expect": {"name": "Moat Boulder, The", "region": "New Hampshire"},
+  "blurb": "The Moat Boulder is a bouldering spot near Rumney. It has nine problems graded from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105899481/the-moat-boulder", "https://www.mountainproject.com/area/120032737/moat-boulders"]}
+ },
+ "nh_prohibition_boulder": {
+  "_expect": {"name": "Prohibition Boulder", "region": "New Hampshire"},
+  "blurb": "Prohibition Boulder is a bouldering spot near Rumney. Its problems are graded from V3 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119477819/prohibition-boulder", "https://www.mountainproject.com/area/117934653/upper-black-jacks"]}
+ },
+ "_skipped": {
+  "nh_east_side_boulders": "parent Oak Mountain East page says keep a low profile and avoid boulders near houses",
+  "nh_inverted_boulder": "parent Western Black Jacks page notes the land past the Moat Boulder is private"
+ }
+}

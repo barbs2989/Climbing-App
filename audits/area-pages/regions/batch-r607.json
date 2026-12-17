@@ -1,0 +1,46 @@
+{
+ "ut_bell_s_canyon": {
+  "_expect": {
+   "name": "Bell's Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Bell's Canyon is a trad canyon in the Central Wasatch, close to Little Cottonwood Canyon. The climbing is on towers and domes, including Middle Bell Tower, West Bell Tower, Bell's Beast and East Bell Tower. Trad dominates, with a couple of sport routes and one alpine route. Grades run from 5.6 to 5.11, with most between 5.9 and 5.11. The canyon has no road, so every climb starts with a long hike, and the day leans more alpine than in the Cottonwoods. The rock is generally good low on the walls and gets worse higher up, and Middle Bell Tower has a shield of solid granite. The walls face south and get hot in summer.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105739313/bells-canyon",
+    "https://www.mountainproject.com/area/105739569/middle-bell-tower"
+   ]
+  }
+ },
+ "ut_mill_canyon": {
+  "_expect": {
+   "name": "Mill Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Mill Canyon is a small side canyon off Echo Canyon, in the Wasatch Back part of the Wasatch Range in Utah. Every climb here is sport, and the grades sit at the hard end: nearly all fall between 5.12 and 5.13, with a few at 5.11. Choss Cave holds the most climbs. It is a steep cave of short, powerful routes on cobbles, and it goes shady after about 2 pm. Mill Canyon West adds a smaller set of sport routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110091701/mill-canyon",
+    "https://www.mountainproject.com/area/107845600/choss-cave"
+   ]
+  }
+ },
+ "ut_west_sector": {
+  "_expect": {
+   "name": "West Sector",
+   "region": "Utah"
+  },
+  "blurb": "West Sector is the western-most cluster of formations on Desert Mountain, in Utah's West Desert. It has more rock than any other part of the mountain, spread over thirteen separate formations. Sport climbing makes up about two thirds of the climbs, with trad making up most of the rest and a single top-rope line. Grades are easy to moderate, running from 5.5 to 5.10, with most between 5.6 and 5.9. Flame Thrower Wall, Mammoth Head, Practice Wall and Mammoth hold the most climbs. Practice Wall faces south, and all of its routes can be reached for top-roping.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116705492/west-sector",
+    "https://www.mountainproject.com/area/116734351/practice-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_grand_county": "a whole-county catalog grouping; no fetched page describes it as a climbing area or its sub-areas (191 North, Tenmile Wash)",
+  "vt_lone_rock_point": "pages found state climbing there is not currently open, so the region is skipped",
+  "vt_mothership_the": "the only page found titled The Mothership describes a different boulder in the Adirondacks of New York; no fetched page describes the Bromley one"
+ }
+}

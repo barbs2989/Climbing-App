@@ -1,0 +1,17 @@
+{
+ "wa_c_the_shroom": {
+  "_expect": {"name": "The Shroom", "region": "Washington"},
+  "blurb": "The Shroom is a crag near North Bend. It has six roped routes graded from 5.11 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126834983/the-shroom", "https://www.mountainproject.com/route/126836888/a-team-arete"]}
+ },
+ "_skipped": {
+  "wa_blockhouse": "page text says nine routes but list shows six (page text and list disagree widely)",
+  "wa_bmoc_boulder": "page list has four problems against stored six (two or more below)",
+  "wa_button_boulder": "Frenchman Coulee (Bouldering at Vantage) Access Issue: most areas effectively closed",
+  "wa_c_peanuts_gallery": "Index Lookout Point area (skip by place); also mixed boulder/sport/trad/top-rope list",
+  "wa_car_door_boulder": "approach follows logging road past a gate (gate to cross)",
+  "wa_chainsaw_wall": "Exit 38 (Olallie state park area) skip by place",
+  "wa_cave_face_south_face": "Northrup Canyon (Steamboat Rock state park area) skip by place; page list empty"
+ },
+ "_conflicts": {}
+}

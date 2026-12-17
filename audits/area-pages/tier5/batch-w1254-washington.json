@@ -1,0 +1,49 @@
+{
+ "wa_party_boulder": {
+  "_expect": {
+   "name": "Party Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Party Boulder is a bouldering spot near Skykomish. It has six problems graded from V0 to V1.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119608712/party-boulder",
+    "https://www.mountainproject.com/area/119590617/1st-talus-field"
+   ]
+  }
+ },
+ "wa_puzzle_palace": {
+  "_expect": {
+   "name": "Puzzle Palace",
+   "region": "Washington"
+  },
+  "blurb": "Puzzle Palace is a west-facing crag near Leavenworth. It has six roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105822113/puzzle-palace",
+    "https://www.mountainproject.com/area/105865863/clems-holler-area"
+   ]
+  }
+ },
+ "wa_recess_rock": {
+  "_expect": {
+   "name": "Recess Rock",
+   "region": "Washington"
+  },
+  "blurb": "Recess Rock is a crag near Leavenworth. It has six roped routes graded from 5.5 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120880358/recess-rock",
+    "https://www.mountainproject.com/area/123375693/playground-point-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_peephole_boulder": "Parent Bouldering in Icicle Creek page notes privatization closing some areas and mixed public/private ownership (unclear ownership); page lists 7 vs stored 6",
+  "wa_persian_boulder": "Page list holds a placeholder entry (Boar's Head, V-easy)",
+  "wa_pond_view_park": "Name contains park",
+  "wa_powerline_wall_central": "Under Mt Erie / Anacortes Community Forest Lands (city/community forest)",
+  "wa_red_band": "Stub page (one-line description, no real content); only parent is Frog Lake Plateau"
+ },
+ "_conflicts": {}
+}

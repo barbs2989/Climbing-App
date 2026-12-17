@@ -1,0 +1,38 @@
+{
+ "ma_oath_breaker_boulder": {
+  "_expect": {"name": "Oath Breaker Boulder", "region": "Massachusetts"},
+  "blurb": "Oath Breaker Boulder is a granite boulder in the Rockport South Woods on Cape Ann, within the Megatron Area. It has five boulder problems, ranging from V3 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113898888/oath-breaker-boulder", "https://www.mountainproject.com/area/113883010/megatron-area"]}
+ },
+ "ma_precious_metals_boulder": {
+  "_expect": {"name": "Precious Metals Boulder", "region": "Massachusetts"},
+  "blurb": "Precious Metals Boulder is a granite boulder in the Wine Brook section of Dogtown, on Cape Ann. It has five boulder problems, ranging from V4 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108098881/precious-metals-boulder", "https://www.mountainproject.com/area/108098867/wine-brook"]}
+ },
+ "ma_south_dome_slab": {
+  "_expect": {"name": "South Dome Slab", "region": "Massachusetts"},
+  "blurb": "South Dome Slab is a granite boulder on South Dome, just south of the Mt. Ann summit in the Dykes Pond area of Gloucester. It has five boulder problems, ranging from V0 to V1.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108214277/south-dome-slab", "https://www.mountainproject.com/area/107913561/south-dome"]}
+ },
+ "ma_jury_duty_boulder": {
+  "_expect": {"name": "Jury Duty Boulder", "region": "Massachusetts"},
+  "blurb": "Jury Duty Boulder is a single granite boulder in the Monoliths bouldering area on Cape Ann, a short walk from the parking lot along the road shoulder. It has five boulder problems, ranging from V3 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111854043/jury-duty-boulder", "https://www.mountainproject.com/area/106327926/monoliths-bouldering"]}
+ },
+ "ma_tall_and_proud_boulder": {
+  "_expect": {"name": "Tall and Proud Boulder", "region": "Massachusetts"},
+  "blurb": "Tall and Proud Boulder is a granite boulder in the Central Sector of the Cavalry boulder field on Cape Ann, with a face about 20 feet high. It has five boulder problems, ranging from V2 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108460661/tall-and-proud-boulder", "https://www.mountainproject.com/area/119833489/central-sector"]}
+ },
+ "ma_extensions_2_lone_wolf": {
+  "_expect": {"name": "Extensions 2 (Lone Wolf)", "region": "Massachusetts"},
+  "blurb": "Extensions 2 is a granite boulder beside the Extensions trail on Cape Ann, in a small woodland clearing. It has five boulder problems, ranging from V4 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107116495/extensions-2-lone-wolf", "https://www.mountainproject.com/area/107116442/the-extensions-area"]}
+ },
+ "ma_shrapnel_boulders": {
+  "_expect": {"name": "Shrapnel Boulders", "region": "Massachusetts"},
+  "blurb": "Shrapnel Boulders are two small granite blocks in the Bikini Bottom Area of Lynn Woods, north of Boston. They have five boulder problems, ranging from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114121654/shrapnel-boulders", "https://www.mountainproject.com/area/112560052/bikini-bottom-area"]}
+ },
+ "_skipped": {"ma_plow_the": "Under Haskell Pond AKA Redrock West (excluded parent)"}
+}

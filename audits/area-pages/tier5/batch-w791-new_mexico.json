@@ -1,0 +1,32 @@
+{
+ "nm_trail_side_area_1": {
+  "_expect": {"name": "Trail Side Area 1", "region": "New Mexico"},
+  "blurb": "Trail Side Area 1 is a bouldering spot near Albuquerque. It has six problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106738817/trail-side-area-1", "https://www.mountainproject.com/area/106388177/three-gun-tres-pistolas"]}
+ },
+ "nm_02_slab_wall": {
+  "_expect": {"name": "Slab Wall", "region": "New Mexico"},
+  "blurb": "Slab Wall is a crag near Gallup. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105951621/slab-wall", "https://www.mountainproject.com/area/105825851/original-side"]}
+ },
+ "nm_02_the_corridor": {
+  "_expect": {"name": "The Corridor", "region": "New Mexico"},
+  "blurb": "The Corridor is a crag near Gallup. It has six roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105805511/the-corridor", "https://www.mountainproject.com/area/105805504/new-side"]}
+ },
+ "nm_04_benny_silva_wall": {
+  "_expect": {"name": "Benny Silva Wall", "region": "New Mexico"},
+  "blurb": "Benny Silva Wall is a crag near Gallup. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105951380/benny-silva-wall", "https://www.mountainproject.com/area/105825851/original-side"]}
+ },
+ "nm_coffee_shop_aka_quickstop": {
+  "_expect": {"name": "Coffee Shop (aka Quickstop)", "region": "New Mexico"},
+  "blurb": "Coffee Shop (aka Quickstop) is a south-facing basalt crag near White Rock. It has six roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106382031/coffee-shop-aka-quickstop", "https://www.mountainproject.com/area/105788289/white-rock"]}
+ },
+ "_skipped": {
+  "nm_01_jabba_the_hutt_wall": "Page mixes unrecorded boulder problems with roped routes, and the walk passes the railroad tracks",
+  "nm_hall_of_giants": "Page lists one route with an aid alternative (5.12+ or 5.10+ C1), mixing aid and free",
+  "nm_flounder_the": "Under Aguirre Bouldering (excluded)"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "pa_downingtown_boulders": {
+    "_expect": {"name": "Downingtown Boulders", "region": "Pennsylvania"},
+    "blurb": "Downingtown Boulders is a bouldering spot near Downingtown. It has seven problems graded from V0 to V3.",
+    "review": {"sources": ["https://www.mountainproject.com/area/108036017/downingtown-boulders", "https://www.mountainproject.com/area/109478733/southeastern-lowlands"]}
+  },
+  "_skipped": {
+    "pa_balcony_rock": "place unsure: Safe Harbor is an unincorporated village and no fetched page names a town for it; the nearest incorporated towns (Millersville, Columbia, Lancaster) are ambiguous",
+    "pa_cave_the_2": "own page mixes boulder problems with trad routes and includes an 'Unknown' placeholder entry",
+    "pa_cranking_area": "parent Whiskey Springs Access note says the climbers' relationship with the Appalachian Trail land manager needs care (goodwill-style note)",
+    "pa_heavy_petting_zoo_boulder": "place unsure: the only town the pages name is Ralston, an unincorporated place",
+    "pa_hidden_in_plain_sight": "own page asks climbers to keep a low profile, and the parent park page prohibits climbing on rocks along any road inside the park",
+    "pa_asphalt_boulder": "own list includes a 'V-easy' placeholder entry, so count and grades rest on a placeholder",
+    "pa_kennedy_s_mill": "own list mixes boulder problems with Easy 5th, mixed and aid-graded entries; page also notes public hunting land and roadside camping"
+  }
+}

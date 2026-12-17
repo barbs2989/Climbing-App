@@ -1,0 +1,585 @@
+[
+ {
+  "id": "ak_denali_muldrow_glacier",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "bc_bugaboo_spire_east_ridge",
+  "from": "bc_bugaboo_spire_kain_route_south_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome Campground",
+    "distMi": 3.4,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   }
+  ],
+  "why": "text says reached from Applebee camp; same hut/camp trail as the other Bugaboo Spire routes",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_crescent_spire_paddle_to_the_stars",
+  "from": "bc_crescent_spire_energy_crisis",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park trailhead parking",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome campground",
+    "distMi": 3.4,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html"
+    ]
+   }
+  ],
+  "why": "starts from Applebee campground like the other Crescent Spire routes; stops at camp where glacier approach begins",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_crescent_spire_surprisingly_subsevere",
+  "from": "bc_crescent_spire_energy_crisis",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park trailhead parking",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome campground",
+    "distMi": 3.4,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html"
+    ]
+   }
+  ],
+  "why": "same Applebee campground start and Crescent Glacier approach as siblings",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_crescent_towers_thatcher_cracker",
+  "from": "bc_crescent_towers_ears_between",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf",
+     "https://www.alpineclubofcanada.ca/?p=42100"
+    ]
+   }
+  ],
+  "why": "leaves Applebee Dome camp; sibling list stops at the hut, which lies on the way (Applebee itself not in sibling list)",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_pigeon_feathers_furry_friends",
+  "from": "bc_pigeon_feathers_fingerberry_jam",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park trailhead parking",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome campground",
+    "distMi": 3.4,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html"
+    ]
+   }
+  ],
+  "why": "reached from Applebee Dome or the Kain hut, as the sibling",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_pigeon_feathers_lentils_or_tvp_eh",
+  "from": "bc_pigeon_feathers_fingerberry_jam",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park trailhead parking",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome campground",
+    "distMi": 3.4,
+    "elev": null,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html"
+    ]
+   }
+  ],
+  "why": "same Applebee/Kain access to the Pigeon Feathers",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_pigeon_spire_draco",
+  "from": "bc_pigeon_spire_cooper_kor",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": 7257,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://www.komoot.com/highlight/925787"
+    ]
+   }
+  ],
+  "why": "walks the Bugaboo Glacier west below Snowpatch, same as Cooper-Kor; hut is on that way",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_snowpatch_spire_becky_mather_free_5_12_or_5_11_c1_for_4m",
+  "from": "bc_snowpatch_spire_sunshine_crack",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf",
+     "https://www.alpineclubofcanada.ca/?p=42100"
+    ]
+   }
+  ],
+  "why": "same Kain Hut trail text as Snowpatch siblings",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_snowpatch_spire_southwest_ridge_direct_finish",
+  "from": "bc_snowpatch_spire_sunshine_crack",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf",
+     "https://www.alpineclubofcanada.ca/?p=42100"
+    ]
+   }
+  ],
+  "why": "same Kain Hut trail text as Snowpatch siblings",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_snowpatch_spire_welcome_to_the_machine",
+  "from": "bc_snowpatch_spire_sunshine_crack",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": null,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf",
+     "https://www.alpineclubofcanada.ca/?p=42100"
+    ]
+   }
+  ],
+  "why": "same Kain Hut trail text as Snowpatch siblings",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_south_howser_tower_west_buttress",
+  "from": "bc_south_howser_tower_beckey_chouinard",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "distMi": 2.8,
+    "elev": 7257,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/",
+     "https://www.komoot.com/highlight/925787",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ]
+   }
+  ],
+  "why": "same Kain hut / Applebee start and col crossing as the Beckey-Chouinard; copied only to the hut",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_yak_peak_hole_in_my_heaven",
+  "from": "bc_yak_peak_yak_crack",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Zopkios Rest Area",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106516402"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Start of the cairned trail",
+    "distMi": 0.6,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106516402"
+    ]
+   }
+  ],
+  "why": "starts from the base of the wall below Yak Crack, reached by the one climbers trail",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_yak_peak_madness",
+  "from": "bc_yak_peak_yak_crack",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Zopkios Rest Area",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106516402"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Start of the cairned trail",
+    "distMi": 0.6,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106516402"
+    ]
+   }
+  ],
+  "why": "starts from the base of the same south-face wall as Yak Crack",
+  "unresolved": ""
+ },
+ {
+  "id": "bc_yak_peak_reality_check",
+  "from": "bc_yak_peak_yak_crack",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Zopkios Rest Area",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106516402"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Start of the cairned trail",
+    "distMi": 0.6,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106516402"
+    ]
+   }
+  ],
+  "why": "climbers trail from the highway to the base, same as Yak Crack; starts right of it",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_val_kilmer",
+  "from": "ca_valkyrie",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Crescent Meadow Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Hamilton Lake",
+    "distMi": 16.6,
+    "elev": null,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm",
+     "https://www.mountainproject.com/area/109957121"
+    ]
+   }
+  ],
+  "why": "begins up the first four pitches of Valkyrie, so same base and approach",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_banner_peak_northeast_buttress",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_north_arete_7",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_northwest_glacier_to_southeast_ridge",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_bubbs_creek_wall_aquaman",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_bubbs_creek_wall_south_arete",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_the_emperor",
+  "from": "ca_samurai_warrior_ronan",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Roads End (Cedar Grove)",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105803527"
+    ]
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Bubbs Creek Wall",
+    "distMi": 7.5,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/route/109056990",
+     "https://www.mountainproject.com/area/109056973"
+    ]
+   }
+  ],
+  "why": "text says approach as for Samurai Warrior, then about 200 ft east along the same wall",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_charlotte_dome_beast_and_beauty",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_charlotte_dome_e_b_white_route",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_charlotte_dome_stop_that_train",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_south_west_arete",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_the_epic_cureans",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "ca_cherubim_dome_archangel",
+  "from": "ca_what_dreams_may_come",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Crescent Meadow Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Hamilton Lake",
+    "distMi": 16.6,
+    "elev": null,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm",
+     "https://www.mountainproject.com/area/109957121"
+    ]
+   }
+  ],
+  "why": "walks the High Sierra Trail to the Hamilton Lake camp, then on toward Precipice Lake",
+  "unresolved": ""
+ }
+]

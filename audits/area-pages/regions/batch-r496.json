@@ -1,0 +1,34 @@
+{
+ "me_jockey_cap": {
+  "_expect": {
+   "name": "Jockey Cap",
+   "region": "Maine"
+  },
+  "blurb": "Jockey Cap is a compact granite dome rising above the town of Fryeburg, Maine, in the Saco River valley, near Route 302. It holds sport, trad, top-rope and bouldering. Jockey Cap Bouldering holds the most climbs, followed by South Face - Land of Overhangs, West Face and Upper South Face. The routes are mostly moderate, centred on 5.6 and 5.7, with a smaller group in the 5.9 and 5.10 range and a few at 5.12 and 5.13, while the boulder problems run from V1 to V4. The boulders sit in tree shade, the upper South Face gets full sun and dries quickly, and the West Face stays shaded and dries more slowly.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106117096/jockey-cap",
+    "https://www.mainetrailfinder.com/trails/trail/jockey-cap"
+   ]
+  }
+ },
+ "me_1_square_dock_rock_climbing": {
+  "_expect": {
+   "name": "Square Dock Rock Climbing",
+   "region": "Maine"
+  },
+  "blurb": "Square Dock Rock Climbing is a spread-out band of schist cliffs in Maine's Western Mountains, at roughly 900 feet. The cliff faces south. Nearly all of the routes are sport climbs with modern bolts and anchors, with just a few trad lines. Grades start around 5.9 and are centred on 5.10 and 5.11, and many 5.12s. West World, Gold Wall and Critter Wall hold the most climbs, and The Planetarium and The Codger Zone sit alongside them. It is climbed mostly in the cooler months, and black flies come out in late spring.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124090570/square-dock-rock-climbing",
+    "https://mountainproject.com/area/124085448/square-dock-squaredock-mountain"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_pebbleton_boulder_area": "Fetched pages cover only the parent Nine Mile Hill area; no two pages about Pebbleton itself.",
+  "co_picket_wire_canyon": "Only one page about the canyon itself (the other is the parent Vogel Canyon page), and the search shows access limits on the canyon.",
+  "co_vogel_canyon": "Wrapper region holding only Picket Wire Canyon, which is in the same input.",
+  "ga_juliette_boulders": "One fetched page about the boulders (the second fetch timed out), and that page is dominated by parking and land-access trouble."
+ }
+}

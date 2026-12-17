@@ -1,0 +1,61 @@
+{
+  "ct_grey_matter_area": {
+    "_expect": {
+      "name": "Grey Matter Area.",
+      "region": "Connecticut"
+    },
+    "blurb": "Grey Matter Area is a small crag of boulder problems in Killingworth, one of the pockets of rock around Chatfield Hollow State Park off Route 80. There are five problems, all bouldering, from V2 to V4, three of them at V3. Starting from the dirt climbers' lot, the walk follows the road in and then the blue-and-red-dot alternate trail, which takes about 20 minutes to reach the base.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108359222",
+        "https://www.mountainproject.com/area/106360500/killingworth"
+      ]
+    }
+  },
+  "ct_lower_cliffband": {
+    "_expect": {
+      "name": "Lower Cliffband",
+      "region": "Connecticut"
+    },
+    "blurb": "Lower Cliffband is a long cliff in the Bald Rock Basin of western coastal Connecticut, sitting above the Bald Rock boulder field at roughly 700 feet. Most of the climbing here is bouldering: four problems from VB up to V3. One section stands around 25 feet tall and holds a 5.10 top-rope line. To find it, turn north into the woods off the Bald Rock trail before the steep stretch begins.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125774592/lower-cliffband",
+        "https://www.mountainproject.com/area/107463505/bald-rock"
+      ]
+    }
+  },
+  "ct_n_red_yellow": {
+    "_expect": {
+      "name": "N. Red-Yellow",
+      "region": "Connecticut"
+    },
+    "blurb": "N. Red-Yellow is a small bouldering outcrop sitting north of the Red-Yellow trail in Case Mountain, a wooded tract in Connecticut shared with mountain bikers. It lies at around 700 feet. There are six problems: three at V1, one at V2, and two harder ones at V4 and V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117393731/red-yellow",
+        "https://www.mountainproject.com/area/113253610/case-mountain"
+      ]
+    }
+  },
+  "ct_woodland_creatures_boulder": {
+    "_expect": {
+      "name": "Woodland Creatures Boulder",
+      "region": "Connecticut"
+    },
+    "blurb": "Woodland Creatures Boulder is one of the boulders in the Old Path section of Mashamoquet Brook State Park in northeastern Connecticut. It has five problems: one at V0, two at V2 and two at V4. It stands beside an overgrown old farm road, uphill from the Low Down and Minutemen boulders, roughly 15 to 20 minutes on foot from the park gates.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126039011/woodland-creatures-boulder",
+        "https://www.mountainproject.com/area/114801235/mashamoquet-brook-state-park"
+      ]
+    }
+  },
+  "_skipped": {
+    "ct_north_of_power_lines": "no page about this crag itself: only a Ragged Mountain page naming High Voltage Crag with no route info, and the similarly named Mountain Project area is in Pennsylvania",
+    "ct_1_sunset_rock": "no own page fetched: the area page could not be reached and only a route page names it",
+    "ct_main_mama_wall": "page states climbing is not allowed on Mamacoke Island (Connecticut College land); no own page for the wall",
+    "ct_plausible_deniability": "own page flags it as private property"
+  },
+  "_conflicts": {}
+}

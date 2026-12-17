@@ -1,0 +1,49 @@
+{
+ "sd_moby_dick": {
+  "_expect": {
+   "name": "Moby Dick",
+   "region": "South Dakota"
+  },
+  "blurb": "Moby Dick is a crag near Custer. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105714664/moby-dick",
+    "https://www.mountainproject.com/area/105714264/tenpinsswitchbacks"
+   ]
+  }
+ },
+ "sd_peanut_gallery_north": {
+  "_expect": {
+   "name": "Peanut Gallery North",
+   "region": "South Dakota"
+  },
+  "blurb": "Peanut Gallery North is a quartzite crag near Dell Rapids. It has five roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123885670/peanut-gallery-north",
+    "https://www.mountainproject.com/area/123805971/dells-of-the-sioux-river"
+   ]
+  }
+ },
+ "sd_dire_straights_wall": {
+  "_expect": {
+   "name": "Dire Straights Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "Dire Straights Wall is a limestone crag near Spearfish. Its roped routes are graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202811705/dire-straights-wall",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_horsethief_spire_west_face": "under The Needles of Rushmore (excluded)",
+  "sd_influences_wall": "under The Needles of Rushmore (excluded)",
+  "sd_agony_of_da_feet_rock": "under The Needles of Rushmore (excluded)",
+  "sd_riparian_wall": "under The Needles of Rushmore (Camp Remington) (excluded)",
+  "sd_center_of_america": "lowest bucket 5.3, class-terrain level mixed with roped routes (consistency with sd_tower_of_the_gods, sd_brown_bear)"
+ },
+ "_conflicts": {}
+}

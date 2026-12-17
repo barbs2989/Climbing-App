@@ -1,0 +1,35 @@
+{
+ "wa_marymoor_park_outdoor_sport_crag": {
+  "_expect": {
+   "name": "Marymoor Park Outdoor Sport Crag",
+   "region": "Washington"
+  },
+  "blurb": "Marymoor Park Outdoor Sport Crag is a man-made climbing wall in Marymoor Park in Redmond, built from brick, rock and concrete. It holds roped sport routes and a handful of boulder problems, with sport lines making up most of what is there. The routes run from 5.7 to 5.11. The surface mixes steep faces with pockets and thin edges, a big roof, overhangs, stemming corners and aretes, along with some gentler knobby lines. It is split into East Tower, South Buttress, West Spire and North Buttress, and East Tower holds the most climbs. Landings beneath the boulder problems are wood chips.",
+  "review": {
+   "sources": [
+    "https://kingcounty.gov/en/dept/dnrp/nature-recreation/parks-recreation/king-county-parks/parks/marymoor",
+    "https://www.mountainproject.com/area/107094045/marymoor-park-outdoor-sport-crag"
+   ]
+  }
+ },
+ "wa_matrix_the": {
+  "_expect": {
+   "name": "Matrix, The",
+   "region": "Washington"
+  },
+  "blurb": "The Matrix is a sport crag at Mazama in the upper Methow Valley, on the east side of the town store. Nearly everything is bolted sport climbing with tight spacing and bolted anchors, alongside a few trad lines. Grades run from 5.6 to 5.11, with the bulk between 5.8 and 5.10. The Sweet Spot holds the most climbs, followed by Crackstar Lounge, Deja Vu and The Mezzanine. It is climbed mostly in spring and fall, and on cooler summer days.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110801985/the-matrix",
+    "https://washingtonclimbers.org/index.php/wp-json/wp/v2/posts/13141",
+    "https://www.mountainproject.com/area/106112166/mazama"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_center_lightside_bouldering": "Only the Mountain Project page for the Lightside routes sector (sport routes, no boulder description) could be fetched; the 8a page returned 403, so no two fetched pages describe these boulders.",
+  "va_ginseng": "Only one page (Mountain Project Moonlight) describes the area; the state park blog is general to the whole park and the other page lists three problems with no description of the place.",
+  "va_p_a_byrom_park": "Only one fetched page (Mountain Project) describes the park's boulders; the other results were county or trail pages that do not describe climbing.",
+  "wa_upper_wall_lower_tier_and_trail": "Fetched Index pages (Mountain Project and a trip report) are about Index as a whole or the Upper Town Wall; none describes this tier, and Shady Lane and Lighthouse are not covered."
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "ca_echo_rock_east_face": {
+  "_expect": { "name": "Echo Rock - East Face", "region": "California" },
+  "blurb": "Echo Rock's east face is in the central part of Joshua Tree National Park, at about 4,250 feet. The climbing is mostly trad, with a few top-rope and sport lines, and the grades run from 5.7 to the low 5.11s, with 5.10 the most common. The face is split into two sections: the left side, which holds most of the climbs, and Hidden Slab. Hidden Slab is an 80-foot slab of bolted slab climbing. It faces east, so it gets sun in the morning and shade in the afternoon, and it sees very little sun in winter.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106167699/echo-rock-east-face", "https://www.mountainproject.com/area/107117677/hidden-slab"] }
+ },
+ "_skipped": {
+  "ca_cottonwood_giants": "only one fetched page (Mountain Project); the other result is the parent McCain Valley listing, not fetched in usable form",
+  "ca_el_dorado_3": "the fetched Courtright Reservoir page never mentions El Dorado or its bouldering; no page about the region found",
+  "ca_fairview_dome": "Mountain Project dome page plus a page about the parent Fairview Mountain, which does not mention the dome; no second page about the dome itself",
+  "ca_freaks_the": "Mountain Project page about the area plus a parent Silver Lake page; the Highway 88 site page does not describe it; no second page within the region",
+  "ca_fungus_patch": "only one fetched page (Mountain Project), which gives no rock, season or sun"
+ }
+}

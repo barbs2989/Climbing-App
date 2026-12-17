@@ -1,0 +1,34 @@
+{
+ "ca_grizzly_peak_boulders": {
+  "_expect": {
+   "name": "Grizzly Peak Boulders",
+   "region": "California"
+  },
+  "blurb": "Grizzly Peak Boulders is a small group of rocks along Grizzly Peak Boulevard in the Berkeley Hills, on the East Bay side of the San Francisco Bay Area. Nearly everything here is bouldering, with one top-rope line and one trad line. Grades run from the easiest problems up to about V8, spread fairly evenly through the range. The rock is volcanic, and the boulders stand roughly 8 to 20 feet tall, with shady trees around most of them. Main Rock holds the most climbs and has steep, overhanging lines; its landings are mostly flat dirt, it faces southwest, and fog often settles over the hilltop. Short Traverse Rock holds the next largest number of climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105733902/grizzly-peak-boulders",
+    "https://www.mountainproject.com/area/105734507/main-rock-aka-scary-boulder"
+   ]
+  }
+ },
+ "ca_houda_point": {
+  "_expect": {
+   "name": "Houda Point",
+   "region": "California"
+  },
+  "blurb": "Houda Point is a coastal bouldering area in Humboldt County, in the northwest corner of California. The climbing is on sandstone boulders, coves and short cliffs beside the beach, and it is all bouldering: 36 problems from V0 to about V6, with roughly half of them between V1 and V3. The area breaks into three sections of similar size, Houda Far North, Houda North and Houda South. Tide matters here. Low tide with the sand built up leaves the most rock to climb, and summer and fall are the main seasons. In winter the sand can wash out and leave landings of rounded cobbles a couple of feet across. When both the tide and the surf are low, the two beaches are sometimes connected on foot.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105882104/houda-point",
+    "https://www.mountainproject.com/area/105882112/houda-south"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_gunsmoke_area_2": "Only one climbing page about the place itself was usable: the Mountain Project fetch returned content for a different sub-area, and the park page only names Gunsmoke in passing.",
+  "ca_hardy_boy_area": "Only one usable fetched page (Mountain Project, which gives no rock or character); the others are the parent Mount Rubidoux or a machine-generated data site.",
+  "ca_lost_orbit_rock": "Every fetched page is about the parent Holcomb Valley Pinnacles; none describes Lost Orbit Rock or its faces.",
+  "ca_magic_mountain_area": "Only one page describes the area itself; the second candidate is the parent OZ Area, and the single Magic Mountain boulder page adds nothing."
+ }
+}

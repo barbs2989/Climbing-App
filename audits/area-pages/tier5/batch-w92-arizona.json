@@ -1,0 +1,25 @@
+{
+  "az_eroder_wall": {
+    "_expect": {
+      "name": "Eroder Wall",
+      "region": "Arizona"
+    },
+    "blurb": "Part of the Mohawk, a long cliff band in Finger Rock Canyon in the Santa Catalina Mountains above Tucson, lying to the right of the Ranger Danger section. The wall stands 200 to 400 feet tall and holds five trad routes of about two to five pitches, from 5.9 through three 5.10s to one 5.11. The climbing is mostly solid face climbing mixed with varied corners and cracks. Every route ends on top of the cliff, so you walk off afterward.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123593250/eroder-wall",
+        "https://www.mountainproject.com/area/200999601/the-mohawk"
+      ]
+    }
+  },
+  "_skipped": {
+    "az_smile_boulder": "no fetched page about the Beardsley Smile Boulder itself; the only Smile Boulder page found is a different place in Joe's Valley, Utah; Beardsley Bouldering page does not mention it",
+    "az_grad_rock": "rewrite: no town",
+    "az_mt_chaktar": "rewrite: no town",
+    "az_eastern_boulders": "rewrite: no town",
+    "az_quickie_wall": "rewrite: no town",
+    "az_too_small_to_solo_wall": "rewrite: boulder problems mixed with a roped line",
+    "az_parking_fun_boulder": "rewrite: inferred town >25 km, place unsure"
+  },
+  "_conflicts": {}
+}

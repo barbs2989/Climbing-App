@@ -1,0 +1,35 @@
+{
+ "nh_jackson_crag": {
+  "_expect": {
+   "name": "Jackson Crag",
+   "region": "New Hampshire"
+  },
+  "blurb": "Jackson Crag is a sport crag in the Bartlett and Jackson area of New Hampshire, spread along a hillside in sectors that each have their own style of climbing. Nearly every route is bolted, with one trad line, and grades run from 5.8 to 5.12, centered on 5.10 and 5.11. El Wall holds the most climbs, followed by Sap Wall and Vlad Wall. Sap Wall is steep and overhanging with big holds, while El Wall has a variety of sport lines from 35 to 90 feet tall. Shade arrives across most sectors by early afternoon.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112038602/jackson-crag",
+    "https://www.mountainproject.com/area/112038628/sap-wall",
+    "https://www.mountainproject.com/area/112038634/el-wall"
+   ]
+  }
+ },
+ "nm_mitchell_trail_area": {
+  "_expect": {
+   "name": "Mitchell Trail Area",
+   "region": "New Mexico"
+  },
+  "blurb": "Mitchell Trail Area is a set of rhyolite crags in the hills just northwest of Los Alamos, New Mexico, reached on foot along the Mitchell Trail. Sport climbing leads, with a smaller share of trad and a single ice line, and grades run from 5.6 to 5.11, with most between 5.9 and 5.11. Back Rocks holds the most climbs, followed by Clifty and Upper Clifty. The rock is mostly solid but a little crumbly in spots. At Clifty, which rises about 700 feet from town, there is shade or sun for much of the day, afternoons are the shadiest, and midday gets very hot in summer.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106201041/mitchell-trail-area",
+    "https://www.mountainproject.com/area/106007146/clifty"
+   ]
+  }
+ },
+ "_skipped": {
+  "nv_sheldon_national_wildlife_refuge": "No fetched page describes climbing at Sheldon, and the refuge's own pages regulate public use; nothing supports a climbing blurb.",
+  "nv_the_nest_area": "Only one fetched page about The Nest Area itself; other pages cover the parent canyon or a single problem.",
+  "nm_new_mexico_navajolands": "Pages say climbing is banned across the Navajo Nation.",
+  "ny_bear_caves_the": "Only one fetched page about The Bear Caves; the others were snippets or single-boulder pages."
+ }
+}

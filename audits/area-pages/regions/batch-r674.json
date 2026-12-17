@@ -1,0 +1,58 @@
+{
+ "ca_wawona": {
+  "_expect": {
+   "name": "Wawona",
+   "region": "California"
+  },
+  "blurb": "Wawona is in the southern part of Yosemite National Park, around the town of Wawona. The rock is old Yosemite granite, and the climbing splits into boulder problems, which make up most of the climbs from V0 to V4, and a smaller set of trad routes. Oldsquaw Boulder holds the most climbs, followed by Powerline Rock and Wawona Dome. Wawona Dome sits high above the town and has trad routes of three to five pitches that mix cracks with face climbing. The dome takes strong sun in summer, so fall and winter are its main seasons.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112415484/wawona",
+    "https://www.mountainproject.com/area/114278283/wawona-dome"
+   ]
+  }
+ },
+ "ca_whizz_domes": {
+  "_expect": {
+   "name": "Whizz Domes",
+   "region": "California"
+  },
+  "blurb": "Whizz Domes is a pair of granite domes in Yosemite National Park, around Tuolumne Meadows. North Whizz Dome and South Whizz Dome stand close together along Tioga Road, a little way from Cathedral Creek. The climbing is a blend of sport and trad, with sport routes in the majority. Grades run from 5.10 to 5.13 and cluster in the 5.11 and 5.12 range. South Whizz Dome holds the most climbs and is mostly sport, while North Whizz Dome is mostly trad.",
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/South_Whizz_Dome",
+    "https://en.wikipedia.org/wiki/North_Whizz_Dome"
+   ]
+  }
+ },
+ "co_east_draw": {
+  "_expect": {
+   "name": "East Draw",
+   "region": "Colorado"
+  },
+  "blurb": "East Draw is a bouldering area in Eldorado Canyon State Park, along a hogback cliff band. The band has some loose rock and gets a lot of sun, so it is climbed in winter. Every climb here is a boulder problem, from V1 up to V10, with the bulk in the middle grades. Center Ring Wall holds the most climbs, and its problems are short, with some traverses among them. The Warm-up Blocks, Geologic Boulders and Low Traverse Boulder make up much of the rest.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107882568/east-draw",
+    "https://www.mountainproject.com/area/107882600/center-ring-wall"
+   ]
+  }
+ },
+ "co_redstein": {
+  "_expect": {
+   "name": "Redstein",
+   "region": "Colorado"
+  },
+  "blurb": "Redstein is a tall red cliff just north of Redstone, Colorado, split into tiers that each have their own feel. Sport climbing dominates, with a few trad lines, and most routes are bolted. Grades run from 5.8 to 5.12, with 5.10 the most common, and the rock quality ranges from excellent to poor. The cliff faces east, so most routes are in shade by early afternoon in summer. 2nd Band and Friends and Family Wall hold the most climbs. Friends and Family Wall is the lowest tier, a moderate slab of conglomerate sandstone studded with pebbles and cobbles, where closely bolted routes of roughly 80 to 90 feet sit mostly in the 5.8 to 5.9 range.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109191314/redstein",
+    "https://www.mountainproject.com/area/110977347/friends-and-family-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_the_edge_of_elsewhere": "wrapper region that holds only one other input region (Main Elsewhere)",
+  "co_surprising_crag": "only one substantive page (West Face, one sub-area); the other source did not load"
+ }
+}

@@ -1,0 +1,456 @@
+[
+ {
+  "id": "bc_cheam_peak_southwest_route",
+  "area_id": "bc_cheam_peak",
+  "state": "British Columbia",
+  "peak": "Mount Cheam",
+  "route": "Southwest Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 49.1855,
+   "lng": -121.6829,
+   "elevation_ft": 6903
+  },
+  "stored": {
+   "gain_ft": 2070,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Southwest Route (Chipmunk Creek)",
+   "grade": "Class 2 hike/scramble",
+   "trailhead": "Chipmunk Creek logging road end (off Chilliwack Lake Road)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Cheam",
+    "https://www.mountainproject.com/area/106001332/cheam-peak",
+    "https://10adventures.com/hikes/fraser-valley/cheam-peak"
+   ],
+   "note": "Wikipedia gives the usual route as the Southwest Route, 3.8 km and ~632 m gain; Mountain Project rates the Cheam-Lady Col line Class 2. Road is rough, 4WD helps. Elevation per Wikipedia is 6,903 ft."
+  }
+ },
+ {
+  "id": "bc_mount_rogers_south_face",
+  "area_id": "bc_mount_rogers",
+  "state": "British Columbia",
+  "peak": "Mount Rogers",
+  "route": "South Face",
+  "grade": "Steep Snow",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.35388889,
+   "lng": -117.53722222,
+   "elevation_ft": 10397
+  },
+  "stored": {
+   "gain_ft": 6560,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "South Face (standard)",
+   "grade": "Glacier travel, steep snow",
+   "trailhead": "Rogers Pass (Glacier National Park)",
+   "sources": [
+    "https://stevensong.com/rogers-peak/",
+    "https://www.summitpost.org/mountain/rock/150778/mount-rogers.html",
+    "https://peakbook.org/peakbook-element/69974/Mount+Rogers.html"
+   ],
+   "note": "Standard route is the south face with glacier travel and steep snow, about 2,000 m gain. Elevation 3,169 m = 10,397 ft (candidate's 10,660 is off). No Mount Rogers area in catalog; Rogers Pass region only."
+  }
+ },
+ {
+  "id": "bc_mount_seymour_seymour_trail",
+  "area_id": "bc_mount_seymour",
+  "state": "British Columbia",
+  "peak": "Mount Seymour",
+  "route": "Seymour Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 49.39347,
+   "lng": -122.94489,
+   "elevation_ft": 4754
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Seymour Trail",
+   "grade": "Class 2 hiking, rocky final section",
+   "trailhead": "Mount Seymour Provincial Park (Mount Seymour Road)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Seymour",
+    "https://bcparks.ca/mount-seymour-park/hiking/",
+    "https://www.10adventures.com/hikes/north-shore/mount-seymour-trail"
+   ],
+   "note": "Trail passes Pump Peak and Tim Jones Peak to the Seymour summit; a narrow traverse before the top. No source states a class number, so 'Class 2' is a judgement. Catalog has only Coldwell Creek Couloir."
+  }
+ },
+ {
+  "id": "bc_mt_stephen_mount_stephen_scramble",
+  "area_id": "bc_mt_stephen",
+  "state": "British Columbia",
+  "peak": "Mount Stephen",
+  "route": "Mount Stephen Scramble",
+  "grade": null,
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 51.41378,
+   "lng": -116.43554,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 6300,
+   "dist_km": 6.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Stephen Scramble (Field)",
+   "grade": "Difficult scramble (Kane), upper 125 m hardest",
+   "trailhead": "Mount Stephen trailhead, end of 1st Street, Field",
+   "sources": [
+    "https://summitpost.org/stephens-scramble/167736",
+    "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen",
+    "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"
+   ],
+   "note": "Big day: ~1,920 m gain, 12.4 km. Fossil beds on the trail require registering at the Field info centre. Catalog has only ice routes."
+  }
+ },
+ {
+  "id": "bc_sky_pilot_mountain_sky_pilot_route",
+  "area_id": "bc_sky_pilot_mountain",
+  "state": "British Columbia",
+  "peak": "Sky Pilot Mountain",
+  "route": "Sky Pilot Route",
+  "grade": "Class 4",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 49.63472222,
+   "lng": -123.08638889,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 3940,
+   "dist_km": 7.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Sky Pilot Route",
+   "grade": "Class 4 (some sources low 5th), glacier crossing",
+   "trailhead": "Sea to Sky Gondola top, Squamish",
+   "sources": [
+    "https://bcmc.ca/events/1720503007",
+    "https://www.ubc-voc.com/wiki/Sky_Pilot",
+    "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"
+   ],
+   "note": "Real, popular, class 4 with exposure and a small glacier crossing; ~15 km RT and ~1200 m gain from gondola (BCMC). Two fatalities in 2014. Wikipedia URL is only a disambiguation page, so no coordinates read."
+  }
+ },
+ {
+  "id": "bc_stawamus_chief_summit_chief_back_trail",
+  "area_id": "bc_stawamus_chief_summit",
+  "state": "British Columbia",
+  "peak": "Stawamus Chief",
+  "route": "Chief Back Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 49.6839,
+   "lng": -123.1417,
+   "elevation_ft": 2303
+  },
+  "stored": {
+   "gain_ft": 2070,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Chief Back Trail",
+   "grade": "Class 1-2 hiking trail (chains and ladders)",
+   "trailhead": "Shannon Falls / Stawamus Chief Provincial Park lot, Squamish",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stawamus_Chief",
+    "https://bcparks.ca/stawamus-chief-park/",
+    "https://www.outdoorvancouver.ca/trail-guide-the-chief"
+   ],
+   "note": "Backside trail reaches First, Second and Third peaks; about 540-630 m gain per BC Parks. Third Peak 2,303 ft. Catalog area bc_stawamus_chief is a region holding climbing routes only. Walk-up, so mountaineering by the app's rule."
+  }
+ },
+ {
+  "id": "bc_the_lions_lions_trail_to_west_lion",
+  "area_id": "bc_the_lions",
+  "state": "British Columbia",
+  "peak": "The Lions",
+  "route": "Lions Trail to West Lion",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 49.4577,
+   "lng": -123.1851,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 5400,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Lions Trail (Binkert) West Lion",
+   "grade": "Class 3 (fixed ropes, exposed shelf)",
+   "trailhead": "Lions Bay (Binkert Trail)",
+   "sources": [
+    "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+    "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/",
+    "https://vancouvertrails.com/trails/the-lions"
+   ],
+   "note": "Well documented class 3 scramble with fixed ropes; descent is the harder part and rescues and fatalities have occurred. Catalog Lions Bay Trail belongs to Brunswick Mountain, a different peak. Wikipedia page 404'd, so no coordinates."
+  }
+ },
+ {
+  "id": "bc_wedge_mountain_west_ridge_from_wedgemount_lake",
+  "area_id": "bc_wedge_mountain",
+  "state": "British Columbia",
+  "peak": "Wedge Mountain",
+  "route": "West Ridge from Wedgemount Lake",
+  "grade": "Class 3",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 50.1331,
+   "lng": -122.7933,
+   "elevation_ft": 9498
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "West Ridge from Wedgemount Lake",
+   "grade": "Class 3 snow, glacier travel",
+   "trailhead": "Wedgemount Lake trailhead (Wedgemount Lake Rd, near Green Lake)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wedge_Mountain",
+    "https://mountaineers.org/activities/routes-places/wedge-mountain-west-ridge"
+   ],
+   "note": "Catalog has only the NE Arete. Standard line: steep trail to Wedgemount Lake, glacier to the Wedge-Parkhurst saddle, then the West Couloir/ridge. Elevation per Wikipedia is 9,498 ft, not 9,547. Mountaineers page and trip-report summaries read via search."
+  }
+ },
+ {
+  "id": "ca_mt_darwin_west_ridge",
+  "area_id": "ca_mt_darwin",
+  "state": "California",
+  "peak": "Mount Darwin",
+  "route": "West Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 37.1669,
+   "lng": -118.6706,
+   "elevation_ft": 13831
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "West Ridge via Darwin Glacier",
+   "grade": "Class 3",
+   "trailhead": "North Lake TH (via Lamarck Col)",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html",
+    "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin"
+   ],
+   "note": "SummitPost calls the class 3 West Ridge via Darwin Glacier the standard route, shortest approach via Lamarck Col from North Lake. A 2018 report climbed it as class 3 but roped for a bit of class 4 to reach the ledges to the notch."
+  }
+ },
+ {
+  "id": "ca_mount_eddy_mount_eddy_trail",
+  "area_id": "ca_mount_eddy",
+  "state": "California",
+  "peak": "Mount Eddy",
+  "route": "Mount Eddy Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.3196,
+   "lng": -122.479,
+   "elevation_ft": 9037
+  },
+  "stored": {
+   "gain_ft": 2196,
+   "dist_km": 8.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Eddy Trail (Parks Creek / Deadfall Lakes)",
+   "grade": "Class 1",
+   "trailhead": "Parks Creek TH (PCT, FR 42N17)",
+   "sources": [
+    "https://www.summitpost.org/mount-eddy/climbers-log/151690",
+    "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back",
+    "https://en.wikipedia.org/wiki/Mount_Eddy"
+   ],
+   "note": "PCT south from Parks Creek, then the Sisson-Callahan NRT and a 0.8 mi summit spur: 10.4 mi RT, +2,196 ft (onX). Other reports: 15.4 mi/3,658 ft from Parks Creek start, ~10 mi from Deadfall Meadows. Snow-closed Nov-Jun. Candidate coordinates were off."
+  }
+ },
+ {
+  "id": "ca_mount_mills_east_couloir",
+  "area_id": "ca_mount_mills",
+  "state": "California",
+  "peak": "Mount Mills",
+  "route": "East Couloir",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 37.394,
+   "lng": -118.79,
+   "elevation_ft": 13468
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "East Couloir",
+   "grade": "Class 3",
+   "trailhead": "Mosquito Flat TH (Rock Creek)",
+   "sources": [
+    "https://www.mountainproject.com/area/119041785/mt-mills",
+    "https://www.summitpost.org/mount-mills/151476"
+   ],
+   "note": "Mountain Project: East Couloir is class 3, the most common route and the usual descent. SummitPost lists it too, with no class. Elevation sources conflict (13,291 MP data field, 13,465 MP text, 13,468 SummitPost); candidate coordinates (37.4422) were off."
+  }
+ },
+ {
+  "id": "ca_mt_ritter_southeast_glacier",
+  "area_id": "ca_mt_ritter",
+  "state": "California",
+  "peak": "Mount Ritter",
+  "route": "Southeast Glacier",
+  "grade": "Class 3",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 37.6894,
+   "lng": -119.199,
+   "elevation_ft": 13149
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Southeast Glacier",
+   "grade": "Class 3 (glacier)",
+   "trailhead": "Agnew Meadows (River Trail to Shadow / Ediza Lakes)",
+   "sources": [
+    "https://www.summitpost.org/route/155688/southeast-glacier.html",
+    "https://www.snwburd.com/bob/emblem/route/ritter.html",
+    "https://en.wikipedia.org/wiki/Mount_Ritter"
+   ],
+   "note": "SummitPost class 2-3 (mostly 2, easy 3); snwburd class 3 with a 3-4 chute above the glacier. Starts west from Ediza Lake. Kept as mountaineering because the route crosses a glacier. Total distance/gain not stated (SummitPost's GPS numbers are partial)."
+  }
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "nv_the_alcove": {"_expect": {"name": "The Alcove", "region": "Nevada"}, "blurb": "The Alcove is a crag near Ely in eastern Nevada. It has eight roped routes, ranging from 5.6 to 5.7.", "review": {"sources": ["https://www.mountainproject.com/area/203145125/the-alcove", "https://www.mountainproject.com/area/126064112/ely-area"]}},
+ "nv_pcp_rock_pat_s_campfire_party": {"_expect": {"name": "PCP Rock (Pat's Campfire Party)", "region": "Nevada"}, "blurb": "PCP Rock is a crag in the Toano Range near Wendover. It has eight roped routes, ranging from 5.6 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/200349105/pcp-rock-pats-campfire-party", "https://www.mountainproject.com/area/127292020/toano-range"]}},
+ "nv_bearclaw_spire": {"_expect": {"name": "Bearclaw Spire", "region": "Nevada"}, "blurb": "Bearclaw Spire is a crag at Red Rocks, west of Las Vegas. It has eight roped routes, ranging from 5.8 to 5.10.", "review": {"sources": ["https://www.mountainproject.com/area/116505177/bearclaw-spire", "https://www.mountainproject.com/area/105731971/first-creek-canyon"]}},
+ "nv_chick_magnet_sector": {"_expect": {"name": "Chick Magnet Sector", "region": "Nevada"}, "blurb": "Chick Magnet Sector is a crag south of Mesquite. It has eight roped routes, ranging from 5.10 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/113987964/chick-magnet-sector", "https://www.mountainproject.com/area/113987912/sun-city"]}},
+ "nv_molar_the": {"_expect": {"name": "Molar, The", "region": "Nevada"}, "blurb": "The Molar is a crag on Lone Mountain in western Nevada. It has eight roped routes, ranging from 5.6 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/110245140/the-molar", "https://www.mountainproject.com/area/110236336/lone-mountain"]}},
+ "nv_right_twin": {"_expect": {"name": "Right Twin", "region": "Nevada"}, "blurb": "Right Twin is a bouldering spot near Carson City. It has eight problems, ranging from V1 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/106303931/right-twin", "https://www.mountainproject.com/area/106303125/washoe-boulders"]}},
+ "_skipped": {
+  "nv_central_gully": "Castle Rock page and Central Gully's own page both carry a partial seasonal raptor (falcon) closure Access Issue",
+  "nv_hidden_corridor": "no page found for this name: not among the Sandstone Quarry Parking Lot Area children; identity cannot be confirmed"
+ },
+ "_conflicts": {}
+}

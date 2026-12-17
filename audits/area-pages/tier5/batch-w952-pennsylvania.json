@@ -1,0 +1,24 @@
+{
+  "pa_the_ramp_boulder": {
+    "_expect": {"name": "The Ramp Boulder", "region": "Pennsylvania"},
+    "blurb": "The Ramp Boulder is a bouldering spot near Uniontown. Its problems are graded from V0 to V6.",
+    "review": {"sources": ["https://www.mountainproject.com/area/124582850/the-ramp-boulder", "https://www.mountainproject.com/area/121169101/jumonville"]}
+  },
+  "pa_4_pride_roq": {
+    "_expect": {"name": "Pride Roq", "region": "Pennsylvania"},
+    "blurb": "Pride Roq is a quartzite crag near Wrightsville. It has six roped routes graded from 5.4 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/123198022/pride-roq", "https://www.mountainproject.com/area/123197805/susquehanna-cliffs-state-park"]}
+  },
+  "pa_14_craggy_pines_area": {
+    "_expect": {"name": "Craggy Pines Area", "region": "Pennsylvania"},
+    "blurb": "Craggy Pines Area is a crag near Mont Alto. It has six roped routes graded from 5.3 to 5.9.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107172085/14-craggy-pines-area", "https://www.mountainproject.com/area/108497180/white-rocks"]}
+  },
+  "_skipped": {
+    "pa_i_playground_area": "parent Mt Minsi carries a seasonal falcon closure to climbing; own page lists one route against six",
+    "pa_8_coroner_s_area": "own page lists only one climb against a larger input count",
+    "pa_cannabis_boulder_aka_the_lower_slab": "own page and parent Breakneck carry an Access Issue: private logging-company land, neighbour-goodwill and parking notes",
+    "pa_big_area_the": "place unsure: no fetched page names a town for Haycock Mountain and the nearest incorporated town is ambiguous (Richlandtown vs Quakertown)",
+    "pa_bubblegum": "place unsure: no fetched page names a town for Haycock Mountain and the nearest incorporated town is ambiguous (Richlandtown vs Quakertown)"
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "mt_cone_head_boulder": {
+  "_expect": {"name": "Cone Head Boulder", "region": "Montana"},
+  "blurb": "Cone Head Boulder is a boulder near Butte. It has six problems ranging from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112269273/cone-head-boulder", "https://www.mountainproject.com/area/112269268/hidden-area"]}
+ },
+ "mt_misty_boulder_the": {
+  "_expect": {"name": "Misty Boulder, The", "region": "Montana"},
+  "blurb": "The Misty Boulder is a bouldering spot east of Butte with six problems, from V0 up to V7. The walk in is roughly 0.4 mile.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118584428/the-misty-boulder", "https://www.mountainproject.com/area/118204765/the-trailer-boulders"]}
+ },
+ "mt_tears_of_a_clown": {
+  "_expect": {"name": "Tears of a Clown", "region": "Montana"},
+  "blurb": "Tears of a Clown is a cliff in the North Fork Teton River Canyon near Choteau. It has six roped routes from 5.7 to 5.10, reached by a short walk.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112857483/tears-of-a-clown", "https://www.mountainproject.com/area/112857477/north-fork-teton-river-canyon"]}
+ },
+ "mt_2_lower_moriah_s_ledge": {
+  "_expect": {"name": "Lower Moriah's Ledge", "region": "Montana"},
+  "blurb": "Lower Moriah's Ledge is a crag at Stone Hill beside Lake Koocanusa, about 15 miles from Eureka. It has six roped routes, graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125511258/2-lower-moriahs-ledge", "https://www.mountainproject.com/area/125508040/moriahs-ledges", "https://www.mountainproject.com/area/105942120/stone-hill"]}
+ },
+ "mt_lower_bat_buttress": {
+  "_expect": {"name": "Lower Bat Buttress", "region": "Montana"},
+  "blurb": "Lower Bat Buttress is a crag at Stone Hill beside Lake Koocanusa, about 15 miles from Eureka. It has six roped routes between 5.10 and 5.12. The walk in is about three minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124999310/lower-bat-buttress", "https://www.mountainproject.com/area/124724309/14-bat-buttresses", "https://www.mountainproject.com/area/105942120/stone-hill"]}
+ },
+ "mt_gigarete_boulder": {
+  "_expect": {"name": "Gigarete Boulder", "region": "Montana"},
+  "blurb": "Gigarete Boulder is a boulder in Yankee Jim Canyon in Paradise Valley. It has six problems ranging from V2 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119076326/gigarete-boulder", "https://www.mountainproject.com/area/119076116/gigarete-area", "https://www.mountainproject.com/area/106849919/yankee-jim"]}
+ },
+ "_skipped": {
+  "mt_hidden_buttress": "Koocanusa Crags page and westside parent name Hidden Buttress inside the seasonal falcon closure area",
+  "mt_mushroom_kingdom": "unclear access: a landowner-dispute notice exists for the Big Mario Boulder in Mario Land and this is the tallest boulder there; parents also carry a raptor closure box"
+ },
+ "_conflicts": {
+  "mt_gigarete_boulder": "stored rock granite vs Yankee Jim page https://www.mountainproject.com/area/106849919/yankee-jim saying gneiss boulders",
+  "mt_tears_of_a_clown": "stored rock dolomite vs crag page https://www.mountainproject.com/area/112857483/tears-of-a-clown saying limestone",
+  "mt_misty_boulder_the": "stored rock monzogranite vs Lower Pipestone Forest page https://www.mountainproject.com/area/118204732/lower-pipestone-forest saying granite (quartz monzonite)"
+ }
+}

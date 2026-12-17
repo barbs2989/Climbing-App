@@ -1,0 +1,79 @@
+[
+ {"route_id": "wa_mount_redoubt_south_face", "skip": "Redoubt is climbed on its own day from the shared Ouzel Lake camp, not reached through Spickard; the data supports no connecting terrain."},
+ {"route_id": "wa_sherpa_peak_west_ridge", "link_up_id": "wa_lu_stuart_range_traverse", "variant": {
+  "name": "Over Mount Stuart (Stuart Range link-up)",
+  "notes": "The traverse starts at the Esmeralda Basin trailhead on the Teanaway side; about 5 hours of walking gets you to the base of Sherpa. Mount Stuart comes first, by its long north ridge (the west ridge is the alternative).\n\nFrom the Stuart summit you drop toward the gap below Sherpa and then climb Sherpa's west ridge. Some parties reverse the order and do Sherpa first. Expect rappels on the way back down, so a light rope and a few slings come along.\n\nUnlike the direct approach, you do not walk out afterward: the chain carries on east over Argonaut, Colchuck and Dragontail, and the exit is down toward Aasgard Pass and Colchuck Lake to the Stuart Lake trailhead.",
+  "season": "Late summer to early fall",
+  "hazards": ["Time lost on rappels", "Class 3–4 and 5.5 terrain between summits", "Long day after a big first peak"],
+  "whyThisWay": "Take it when Sherpa is one stop in the Stuart-to-Dragontail chain rather than a stand-alone climb from Ingalls Creek."}},
+ {"route_id": "wa_south_face_12", "link_up_id": "wa_lu_stuart_range_traverse", "variant": {
+  "name": "Across from Sherpa Peak (Stuart Range link-up)",
+  "notes": "The chain begins at the Esmeralda Basin trailhead, climbs Mount Stuart, then Sherpa, so you reach Sherpa Pass already two summits into the day. A bivy near Sherpa Pass or Ingalls Creek sits outside the Enchantment permit zones.\n\nThe ridge east of Sherpa is complex and knife-edged. Most parties skip the crest, traverse beneath it from Sherpa Pass and climb Argonaut by its south gully; the west ridge is the harder alternative.\n\nThis replaces the long Beverly Turnpike and Fourth Creek Pass walk. Afterward you continue east to Colchuck Col rather than turning back toward the Teanaway.",
+  "hazards": ["Complex knife-edge ridge east of Sherpa", "Route-finding on the traverse beneath the crest", "Rappels eat time"],
+  "whyThisWay": "Take it when you are already on the Stuart Range chain and want to skip the crest east of Sherpa without hiking in again."}},
+ {"route_id": "wa_colchuck_peak_colchuck_glacier", "link_up_id": "wa_lu_stuart_range_traverse", "variant": {
+  "name": "East from Argonaut Peak (Stuart Range link-up)",
+  "notes": "The chain starts at the Esmeralda Basin trailhead on the Teanaway side and works west to east over Stuart, Sherpa and Argonaut before Colchuck.\n\nFrom Argonaut, work east to Colchuck Col, the gap between Colchuck and Dragontail. From the col it is a short walk on the south side to the Colchuck summit. Expect glacier and snow near the col.\n\nYou skip the Colchuck Lake approach entirely. Dragontail comes next from the same col, and the walk out goes down toward Aasgard Pass and Colchuck Lake or through the Snow Lakes basin.",
+  "season": "Late summer to early fall",
+  "hazards": ["Snow and glacier near Colchuck Col", "Fatigue late in a multi-peak push"],
+  "whyThisWay": "Take it when Colchuck is the fourth summit of the Stuart Range traverse and you are arriving along the crest, not from the lake."}},
+ {"route_id": "wa_dragontail_peak_r3", "link_up_id": "wa_lu_stuart_range_traverse", "variant": {
+  "name": "Back over Colchuck Peak (Stuart Range link-up)",
+  "notes": "This is the last summit of the five-peak traverse that begins at the Esmeralda Basin trailhead with Mount Stuart; you reach Colchuck Col via Argonaut and Colchuck.\n\nReturn to the col from Colchuck, climb a steep gully to a notch on Dragontail's ridge, downclimb the far side, then make a rising traverse to the summit.\n\nThere is no approach from Colchuck Lake. The descent heads toward Aasgard Pass and Colchuck Lake and out to the Stuart Lake trailhead; some parties drop through the Snow Lakes basin to the Snow Lakes trailhead instead.",
+  "hazards": ["Steep gully to the notch", "Downclimb on the far side of the notch", "Snow near the col", "Tired party at the end of a long chain"],
+  "whyThisWay": "Take it when Dragontail finishes the Stuart Range traverse and you are already standing on Colchuck Col."}},
+ {"route_id": "wa_castle_peak_tatoosh_southeast_face", "link_up_id": "wa_lu_tatoosh_traverse", "variant": {
+  "name": "Along the crest from Foss Peak (Tatoosh traverse)",
+  "notes": "The traverse starts at the Snow Lake trailhead and heads west, tagging Unicorn first, then Boundary and Foss along the crest. Fill water at the lake early, because the crest is dry.\n\nFrom Foss, follow the ridge on to Castle. The summit rock is low fifth class and comes down by scrambling or a short rappel, so a helmet and short rope are worth carrying.\n\nYou skip the Reflection Lakes approach and the scree traverse to the Castle–Pinnacle col; Pinnacle comes next along the crest, and the day ends down the Eagle Peak trail.",
+  "hazards": ["Low fifth class summit rock", "Short rappel off the summit", "Dry crest with no water"],
+  "whyThisWay": "Take it when Castle is one stop on the full Tatoosh crest traverse rather than a stand-alone trip from Reflection Lakes."}},
+ {"route_id": "wa_pinnacle_peak_tatoosh_r1", "link_up_id": "wa_lu_tatoosh_traverse", "variant": {
+  "name": "Across the saddle from Castle Peak (Tatoosh traverse)",
+  "notes": "The traverse begins at the Snow Lake trailhead and works west along the crest over Unicorn, Boundary, Foss and Castle before Pinnacle. A helmet and short rope are advised if you plan to rappel Castle.\n\nDescend Castle's far side and cross the saddle to Pinnacle. The east arete is airy low fifth class, and a side trail offers a way off if you do not want it.\n\nThis skips the Pinnacle Saddle trail from Reflection Lakes. Plummer follows by a short walk on well-used paths, and the crest continues to Eagle Peak and its trail out.",
+  "hazards": ["Airy low fifth class east arete", "Exposure on the arete", "Dry crest"],
+  "whyThisWay": "Take it when Pinnacle is the fifth summit of the Tatoosh traverse and you are coming off Castle along the ridge."}},
+ {"route_id": "wa_plummer_peak_r1", "skip": "Plummer is often only passed on the Tatoosh traverse (a short walk on well-used paths from Pinnacle), so it is an optional side summit and the data supports no separate variant."},
+ {"route_id": "wa_classic_route_3", "link_up_id": "wa_lu_tatoosh_traverse", "variant": {
+  "name": "Down from Denman Peak (Tatoosh traverse)",
+  "notes": "The traverse starts at the Snow Lake trailhead, heads west over Unicorn, Boundary, Foss, Castle and Pinnacle, then continues along the crest to Denman, whose final approach uses a couloir.\n\nFrom Denman, go back down into the saddle and climb a steep couloir made of small gullies to Lane. Climb one gully at a time so the party below is protected from loose rock.\n\nThis skips the Tatoosh Creek crossing and the timber band. Afterward the ridge continues to Wahpenayo, then bushy ground to Chutla and Eagle, with a trail finish.",
+  "hazards": ["Rockfall onto the party below in the couloir", "Steep small gullies", "Dry crest"],
+  "whyThisWay": "Take it when Lane is part of the crest traverse and you are arriving from Denman, not via Tatoosh Creek."}},
+ {"route_id": "wa_scramble_route", "link_up_id": "wa_lu_tatoosh_traverse", "variant": {
+  "name": "Final summit after Chutla Peak (Tatoosh traverse)",
+  "notes": "The traverse starts at the Snow Lake trailhead and runs west to east along the crest, tagging peak after peak through Wahpenayo and Chutla.\n\nThe stretch before Eagle is the slowest: thick timber and bushwhacking, and Chutla is often just passed on the ridge. Eagle is the last summit, and an easy trail serves for the way off; a steep wall is there for those wanting more.\n\nMost parties finish down the Eagle Peak trail to the road, then use a shuttle car at Longmire or walk the road back to the start.",
+  "hazards": ["Thick timber and bushwhacking before the summit", "Steep wall if you choose it over the trail", "Dry crest with little water"],
+  "whyThisWay": "Take it when Eagle is the closing summit of the Tatoosh traverse and the trail becomes your exit."}},
+ {"route_id": "wa_forbidden_peak_west_ridge", "link_up_id": "wa_lu_torment_forbidden", "variant": {
+  "name": "Along the crest from Mount Torment (traverse)",
+  "notes": "Start at the Boston Basin trailhead off the Cascade River road and walk several hours to the basin camps. Torment comes first by its south ridge, fourth and low fifth class rock above a bergschrund.\n\nFrom the Torment summit, drop its southeast face, cross the small glacier on the north side, then follow the crest east for about a mile over gendarmes and a knife-edge to the notch below the West Ridge. Glacier gear is needed; the crossing worsens through a warm summer as moats open.\n\nThe descent is the same either way: downclimb the West Ridge with a rappel off the tower or use the east ledges, then rappel gullies to the Boston Basin snow, roughly five to eight rappels in total.",
+  "season": "July–August",
+  "hazards": ["Glacier moats opening late in a warm summer", "Gendarmes and knife-edge on the crest", "Exposed ledges", "Many rappels on the descent"],
+  "whyThisWay": "Take it when Forbidden follows Torment as a single traverse and you reach the West Ridge notch along the crest instead of from the basin."}},
+ {"route_id": "wa_sperry_peak_standard", "link_up_id": "wa_lu_vesper_sperry", "variant": {
+  "name": "Over from Vesper Peak (link-up)",
+  "notes": "Start at the Sunrise Mine trailhead and take the Headlee Pass approach to Vesper first, so the hike in is shared by both summits. Early season snow, steep switchbacks and rockfall at the pass are the main hazard.\n\nFrom Vesper, drop west along the ridge to the low pass between the two peaks, scrambling the steeper bits with your hands. A trail picks up again at the base of Sperry, and you climb steep dirt and brush. The final slope is more steep walking than scrambling; one exposed move has a bushy bypass.\n\nThe descent returns to the pass, then drops granite slabs and boulders to Vesper Lake and its trail at the east end, rejoining the approach over Headlee Pass.",
+  "season": "Mid summer to early fall",
+  "hazards": ["Ridge loses height fast and needs hands", "Steep dirt and brush on the final slope", "One exposed move above the pass", "Snow and rockfall at Headlee Pass early on"],
+  "whyThisWay": "Take it when you want both peaks in one long day from one car instead of hiking in twice."}},
+ {"route_id": "wy_koven_route", "link_up_id": "wy_lu_cathedral_traverse", "variant": {
+  "name": "From East Prong (Cathedral Traverse)",
+  "notes": "Climbers start in the dark from the valley to reach Teewinot at first light, then follow the crest south over two minor summits, ending at East Prong, before Owen.\n\nFrom East Prong, cross steep snow to the base of the Owen climb. Owen is reached by a chimney system, and the route is easy to lose. Snow and ice can linger on this section early in the season.\n\nThe plan changes from a stand-alone Owen day: the crux is leaving Owen, with several rappels into Gunsight Notch, then roped climbing up the Grandstand and the Grand's North Ridge. Come down the Grand by the Owen-Spalding route to the Lower Saddle and out Garnet Canyon.",
+  "hazards": ["Steep snow before the base of Owen", "Chimney system that is easy to lose", "Snow and ice early in the season", "Scarce water"],
+  "whyThisWay": "Take it when Owen is one stage of the northern half of the Grand Traverse, arriving along the crest from Teewinot."}},
+ {"route_id": "wy_koven_route", "link_up_id": "wy_lu_grand_traverse", "variant": {
+  "name": "From East Prong (Grand Traverse)",
+  "notes": "North to south, the traverse starts on Teewinot and follows the skyline over Peak 11,840 and East Prong, both optional, before reaching Owen.\n\nFrom East Prong, climb a corkscrew chimney system that is easy to miss, and leave packs on the shoulder. The first half of the traverse is the hardest to route-find. Early season snow means crampons on the Owen section.\n\nFrom Owen the way continues: descend gullies from the shoulder with several rappels into Gunsight Notch, then two or three pitches out of it onto the Grand. Water is reliable only near the Lower Saddle.",
+  "season": "Mid summer to early fall",
+  "hazards": ["Chimney system that is easy to miss", "Early season snow needing crampons", "Rappels into Gunsight Notch afterward"],
+  "whyThisWay": "Take it when Owen is a link in the full Teewinot-to-Nez Perce skyline traverse."}},
+ {"route_id": "wy_north_east_ridge", "link_up_id": "wy_lu_cirque_towers_traverse", "variant": {
+  "name": "From Wolf's Head (Cirque Towers Traverse)",
+  "notes": "The long hike in goes from the Big Sandy trailhead, about 10 miles each way. The traverse starts on Pingora, then rappels to the col and follows the crest to Wolf's Head.\n\nFrom the Wolf's Head col, scramble to Overhanging Tower. A single rack to #3, shoulder slings and a 60 m rope or longer are the norm. Parties often rope only the harder sections and move together elsewhere.\n\nAfterward, rappel the southwest face, cross the col to Shark's Nose and keep going along the ridge.",
+  "hazards": ["Scrambling is dangerous when wet", "Afternoon storms", "Snow lingering in cols early in the season", "Scarce water on the ridge"],
+  "whyThisWay": "Take it when Overhanging Tower is one stop on the Pingora-to-Warbonnet ridge, reached from the Wolf's Head col."}},
+ {"route_id": "wy_southwest_couloir_3", "link_up_id": "wy_lu_middle_south_teton", "variant": {
+  "name": "From South Teton via the col (link-up)",
+  "notes": "Both peaks use the South Fork of Garnet Canyon, up talus and snowfields to the col between them, either from a meadow camp or in a single day from the valley. South Teton usually comes first.\n\nDrop back to the col, then cross a flat spot to the base of the couloir. The Middle Teton couloir has the hardest moves of the pair, two class 4 steps and loose rock above a big drop.\n\nReturn to the col afterward and retrace the moraine, talus and snow to the meadows; the descent of the couloir is slower than the climb.",
+  "hazards": ["Two class 4 steps", "Loose rock above a big drop", "Early season snowfields needing an axe or crampons"],
+  "whyThisWay": "Take it when you want both Tetons from one trip up the South Fork, doing South first and Middle second."}}
+]

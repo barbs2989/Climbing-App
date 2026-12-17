@@ -1,0 +1,20 @@
+{
+ "nm_north_face_2": {
+  "_expect": {"name": "North Face", "region": "New Mexico"},
+  "blurb": "North Face is a crag near Socorro. It has five roped routes graded from 5.9 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106149301/north-face", "https://www.mountainproject.com/area/106149288/east-side"]}
+ },
+ "nm_lounge_the": {
+  "_expect": {"name": "Lounge, The", "region": "New Mexico"},
+  "blurb": "The Lounge is a south-facing basalt crag near White Rock. It has five roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106382002/the-lounge", "https://www.mountainproject.com/area/105788289/white-rock"]}
+ },
+ "_skipped": {
+  "nm_organ_needle": "Organ Mountains; page mixes 3rd class / Easy 5th with 5.x trad, only 2 routes listed",
+  "nm_other_warm_up": "under Manitoba/Montgomery; own page lists 1 problem",
+  "nm_liar_liar_boulder": "under The Pond",
+  "nm_screaming_jihad": "page is a parent of four boulder sub-areas and says 7 climbs vs input 5; identity/count unclear",
+  "nm_red_tail_wall_the": "own page lists only 2 climbs vs input 5",
+  "nm_romantic_spy_boulder": "under Pena Blanca / South Organs; no problems listed"
+ }
+}

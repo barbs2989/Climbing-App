@@ -1,0 +1,333 @@
+[
+ {
+  "id": "ut_demoisy_peak_2_lone_tree",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "ut_demoisy_peak_2_on_the_fly",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "ut_broads_fork_2_twin_peaks_via_broads_fork",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "ut_lisa_falls_couloir_broads_fork_twin_peaks",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "ut_north_face_direct",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "ut_regular_north_face_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_bonanza_peak_cascadian_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_bonanza_peak_oregonian_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_chair_peak_south_ridge",
+  "trailhead": "",
+  "waypoints": [
+   {
+    "type": "Summit",
+    "name": "Chair Peak",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/chair-peak"
+    ],
+    "note": "WTA lists 9.0 mi round trip and 6,244 ft highest point; one-way is half of that stated round trip",
+    "elev": 6244
+   }
+  ],
+  "unresolved": "Trailhead not named on the WTA page, so none given; no Source Lake or Snow Lake one-way figure found."
+ },
+ {
+  "id": "wa_chair_peak_southeast_face",
+  "trailhead": "",
+  "waypoints": [
+   {
+    "type": "Summit",
+    "name": "Chair Peak",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/chair-peak"
+    ],
+    "note": "WTA lists 9.0 mi round trip and 6,244 ft highest point; one-way is half of that stated round trip",
+    "elev": 6244
+   }
+  ],
+  "unresolved": "Trailhead not named on the WTA page, so none given; no Source Lake or Snow Lake one-way figure found."
+ },
+ {
+  "id": "wa_lundin_peak_northwest_face",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_lundin_peak_southeast_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_snoqualmie_mountain_south_face",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_snoqualmie_mountain_west_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_tinkham_peak_northwest_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a rough 'about 1 mile' PCT leg stated; no plain published distance to the boot path or summit. Sources disagree on the Cottonwood spur (WTA 0.5 mi vs about 1 mi)."
+ },
+ {
+  "id": "wa_tinkham_peak_southeast_spur",
+  "trailhead": "Mirror Lake trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mirror Lake trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/tinkham-peak/151401"
+    ],
+    "note": "SummitPost trailhead elevation 3,600 ft",
+    "elev": 3600
+   },
+   {
+    "type": "Water",
+    "name": "Mirror Lake",
+    "distMi": 1.1,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/mirror-lake-and-cottonwood-lakes"
+    ],
+    "note": "WTA sums 0.4 + 0.1 + 0.6 mi from the trailhead to the lake"
+   }
+  ],
+  "unresolved": "Distance along the PCT and boot path to the summit not found; sources differ on the Cottonwood spur (WTA 0.5 mi, other text about 1 mi) so it is left out."
+ },
+ {
+  "id": "wa_hibox_mountain_south_face",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_hibox_mountain_southeast_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_little_big_chief_mountain_falcon_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_little_big_chief_mountain_southwest_face",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_elephant_head_lower_west_face",
+  "trailhead": "Downey Creek Trail #768",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Downey Creek Trail #768",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/202157400"
+    ],
+    "note": "MP names the Downey Creek Trail #768"
+   },
+   {
+    "type": "Campsite",
+    "name": "Bachelor Creek camp",
+    "distMi": 6.6,
+    "sources": [
+     "https://www.mountainproject.com/area/202157400"
+    ],
+    "note": "MP: Downey Creek Trail 6.6 mi to a camp at Bachelor Creek"
+   }
+  ],
+  "unresolved": "MP gives the whole approach only as 'about 17 miles'; no figure for Cub Lake, Itswoot Ridge saddle or the base."
+ },
+ {
+  "id": "wa_elephant_head_variation_p1_west_face",
+  "trailhead": "Downey Creek Trail #768",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Downey Creek Trail #768",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/202157400"
+    ],
+    "note": "MP names the Downey Creek Trail #768"
+   },
+   {
+    "type": "Campsite",
+    "name": "Bachelor Creek camp",
+    "distMi": 6.6,
+    "sources": [
+     "https://www.mountainproject.com/area/202157400"
+    ],
+    "note": "MP: Downey Creek Trail 6.6 mi to a camp at Bachelor Creek"
+   }
+  ],
+  "unresolved": "MP gives the whole approach only as 'about 17 miles'; no figure for Cub Lake, Itswoot Ridge saddle or the base."
+ },
+ {
+  "id": "wa_north_peak_north_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_north_peak_southeast_buttress",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_monte_cristo_peak_standard_route_variation_1",
+  "trailhead": "Barlow Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Barlow Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/glacier-basin-1"
+    ],
+    "note": "WTA names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Monte Cristo townsite",
+    "distMi": 4.0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/glacier-basin-1",
+     "https://www.fs.usda.gov/r06/mbs/recreation/trails/old-monte-cristo-townsite-trail"
+    ],
+    "note": "WTA: 4 mi up the gated road to Monte Cristo"
+   }
+  ],
+  "unresolved": "No published distance from the townsite to Glacier Basin or the base of the route (WTA 12 mi round trip to the basin is not split by leg)."
+ },
+ {
+  "id": "wa_monte_cristo_peak_standard_route_variation_2",
+  "trailhead": "Barlow Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Barlow Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/glacier-basin-1"
+    ],
+    "note": "WTA names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Monte Cristo townsite",
+    "distMi": 4.0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/glacier-basin-1",
+     "https://www.fs.usda.gov/r06/mbs/recreation/trails/old-monte-cristo-townsite-trail"
+    ],
+    "note": "WTA: 4 mi up the gated road to Monte Cristo"
+   }
+  ],
+  "unresolved": "No published distance from the townsite to Glacier Basin or the base of the route (WTA 12 mi round trip to the basin is not split by leg)."
+ },
+ {
+  "id": "wa_sperry_peak_east_face",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "East face start is below the face, not stated relative to a measured point; no distance found."
+ },
+ {
+  "id": "wa_sperry_peak_upper_south_ridge",
+  "trailhead": "Sunrise Mine Trail #707 trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sunrise Mine Trail #707 trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/sperry-peak"
+    ],
+    "note": "WTA names the trailhead as the Sunrise Mine Trail (#707)"
+   },
+   {
+    "type": "Junction",
+    "name": "Headlee Pass",
+    "distMi": 2.7,
+    "sources": [
+     "https://www.mountaineers.org/activities/routes-places/vesper-sperry-wolf-peaks",
+     "https://www.hikeoftheweek.com/?p=721"
+    ],
+    "note": "Mountaineers 2.7 mi, pass at 4,720 ft; Hike of the Week also 2.7 mi (gives 4,600 ft)",
+    "elev": 4720
+   },
+   {
+    "type": "Summit",
+    "name": "Sperry Peak",
+    "distMi": 3.2,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/sperry-peak"
+    ],
+    "note": "WTA 6.4 mi round trip on the standard route halved; highest point 6,120 ft",
+    "elev": 6120
+   }
+  ],
+  "unresolved": "Distance from the pass to the foot of the South Ridge not stated."
+ },
+ {
+  "id": "wa_ne_arete",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ },
+ {
+  "id": "wa_ne_chimney",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found for this route's approach (searched land agency, WTA, trail and trip-report pages)."
+ }
+]
