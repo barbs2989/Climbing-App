@@ -1,0 +1,112 @@
+[
+ {
+  "id": "wy_mount_washburn_dunraven_pass_trail",
+  "area_id": "wy_mount_washburn",
+  "state": "Wyoming",
+  "peak": "Mount Washburn",
+  "route": "Dunraven Pass Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.7978,
+   "lng": -110.4344,
+   "elevation_ft": 10219
+  },
+  "stored": {
+   "gain_ft": 1400,
+   "dist_km": 4.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Dunraven Pass / Chittenden Road trail",
+   "grade": "Class 1 trail",
+   "trailhead": "Dunraven Pass or Chittenden Rd lot, Yellowstone",
+   "sources": [
+    "https://www.nps.gov/thingstodo/yell-trail-dunraven-pass-mount-washburn.htm",
+    "https://en.wikipedia.org/wiki/Mount_Washburn"
+   ],
+   "note": "Two trails: Dunraven ~6 mi RT (Wikipedia 3 mi each way, 1,393 ft); Chittenden Road 2.25 mi each way, 1,491 ft. NPS Chittenden page returned no content."
+  }
+ },
+ {
+  "id": "wy_wind_river_peak_east_ramp",
+  "area_id": "wy_wind_river_peak",
+  "state": "Wyoming",
+  "peak": "Wind River Peak",
+  "route": "East Ramp",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 42.7086,
+   "lng": -109.1281,
+   "elevation_ft": 13197
+  },
+  "stored": {
+   "gain_ft": 6723,
+   "dist_km": 24.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Eastern Ramp",
+   "grade": "Class 2-3",
+   "trailhead": "Worthen Meadow TH",
+   "sources": [
+    "https://sunlitsummit.com/wyoming13ers/wind-river-peak/",
+    "https://fastestknowntime.com/route/wind-river-peak-wy",
+    "https://www.hikingproject.com/trail/7115543/wind-river-peak"
+   ],
+   "note": "Sunlit Summit rates the Eastern Ramp Class 2 from Worthen Meadows (Sheep Bridge trail, Deep Creek Lakes about 11.5 mi in). The FKT page logs 30.2 mi and 6,723 ft from the same trailhead and Hiking Project lists 31 mi, so a long day or a one-to-three-day trip. Hiking Project's summary also mentions third-class scrambling near the top, hence Class 2-3. Summit 13,192-13,197 ft."
+  }
+ },
+ {
+  "id": "yt_mount_lorne_mount_lorne_trail",
+  "area_id": "yt_mount_lorne",
+  "state": "Yukon",
+  "peak": "Mount Lorne",
+  "route": "Mount Lorne Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 60.43888889,
+   "lng": -134.925,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 3940,
+   "dist_km": 9.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Lorne hike (Bear Creek)",
+   "grade": "Class 2 (trail, then tundra ridge)",
+   "trailhead": "Bear Creek trailhead, South Klondike Hwy",
+   "sources": [
+    "https://yukonhiking.ca/mount_lorne.html",
+    "https://www.komoot.com/highlight/8118472",
+    "https://adventuresoflupe.com/?p=25656"
+   ],
+   "note": "19 km RT, ~1,200 m gain, 6-8 hours. Trailhead is Bear Creek on the Klondike Highway, not Lorne Mountain Road. Navigation errors at one junction reported."
+  }
+ }
+]
