@@ -1,0 +1,34 @@
+{
+ "co_third_tier": {
+  "_expect": {
+   "name": "Third Tier",
+   "region": "Colorado"
+  },
+  "blurb": "The Third Tier is the farthest of Avalon's three tiers in Boulder Canyon. A trail runs its whole length, from Southwest Buttress at one end to Crack Land at the other. Trad leads here, with many crack climbs that call for a full rack including hand and fist sizes, mixed with a smaller number of bolted routes. Grades run from 5.7 to 5.11 and concentrate at 5.9 and 5.10. The rock faces north and gets little traffic, so moss and lichen cover many routes. Crack Land holds the most climbs, with Wall of the Goddess, West Gully and Southwest Buttress close behind.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105810461/third-tier",
+    "https://www.mountainproject.com/area/105745528/avalon"
+   ]
+  }
+ },
+ "ct_bunny_boulder_area": {
+  "_expect": {
+   "name": "Bunny Boulder Area",
+   "region": "Connecticut"
+  },
+  "blurb": "The Bunny Boulder Area is a small bouldering zone in Westwoods, a stretch of coastal lowland forest near Stony Creek and the Branford shoreline trail. Westwoods as a whole has coarse granite ledges, outcrops and boulders left behind by the glaciers. All 33 problems here are boulders. Most fall between V0 and V4, and a handful of harder problems reach V7 to V10. The Bunny Boulder and Llama’s Skull account for nearly everything, with 16 problems each, while Low tide wall holds a single problem and catches the sun.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110413568/bunny-boulder-area",
+    "https://www.mountainproject.com/area/106360495/westwoods-cockaponset-state-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_turtle_rocks_baby_turtle_and_the_corridor": "Fetched pages place Turtle Rocks near Buena Vista (matching its parent) but the input coordinates are far north near Kremmling, so the place does not match; only one usable page loaded (the superarea page returned 404).",
+  "ct_ledyard_areas": "Both fetched pages (Ledyard Areas, Glacial Park) say not to climb there on weekends, so climbing may not be allowed.",
+  "ga_hilltop_boulders": "Only pages about its parent (Parking Lot Boulders) and grandparent (Mount Yonah) exist; none is about Hilltop Boulders itself beyond a problem count.",
+  "ia_prairie_wall": "Second source is a news story; only one real page."
+ }
+}

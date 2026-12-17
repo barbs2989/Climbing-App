@@ -1,0 +1,595 @@
+{
+ "skip_reasons": {
+  "ca_heart_of_the_artichokes": "third pitch not separately described",
+  "ca_hershey_s_kiss_tin_fish": "stored pitch table already as good as the text allows",
+  "ca_hetch_hetchy_dome_keverne_and_the_phoenix": "no per-pitch text",
+  "ca_highlands_wall_riverdance": "only second pitch described; first pitch is a different route",
+  "ca_hinterland_crack": "author did not climb pitch 1; only pitch 2 described"
+ },
+ "ca_heart_of_darkness_2": {
+  "area": "ca_prism_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Slabs below the big right-facing corner, ending at a belay stance under it. Difficulty varies with seepage and recent rain; some moss was cleaned from cracks."
+   },
+   {
+    "pitch": "2",
+    "notes": "Hand crack up into the cave, then squeeze up the chimney-like slot with gear behind you and rotten rock in front. Traverse right on good holds, then straight up a series of corners to the sickle ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Up the corners and out right to where the apron meets the shoulder. Walk down or carry on up the right facet."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114429060"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114429060": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_heart_of_darkness_2.txt"
+   },
+   "changed": "3 pitches, no grades or lengths.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ca_hershey_s_kiss_wonka_s_way": {
+  "area": "ca_hershey_s_kiss",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "notes": "Slabs lead to an alcove beneath a large left-facing corner. An offset finger crack exits the roof on its left (left-hand face holds hold it at 10a); 15 ft higher, move right to a stance at the next headwall's base."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "anchor": "bolt",
+    "notes": "Twin cracks above the belay head for a depression below mottled roofs. Step delicately right, climb the corner's left edge, pull the roof on the left (10+), then thin cracks (11a) end at an optional bolt belay under the big roof. Long runners let you link into pitch 3."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "lengthM": 10,
+    "anchor": "bolt and fixed nut",
+    "crux": true,
+    "notes": "Right-facing corner to the roof, hand crack in the left-facing corner, thin-to-finger gear in the roof, wild moves left to pull over. Belay on a bolt and a fixed nut."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 40,
+    "notes": "Pull onto the lower-angle slab, then a right-facing corner; where its crack pinches out, make a foot traverse (5.8) six feet right to the next corner and go up to a stance by large stacked blocks."
+   },
+   {
+    "pitch": "5-8",
+    "grade": "5.7-5.9",
+    "notes": "Ridge climbing to the summit plateau, mostly low fifth class with occasional moves to 5.9; not described pitch by pitch."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 10,
+    "anchor": "bolt and fixed nut",
+    "station": "top of pitch 3",
+    "notes": "Down to the top of pitch 2."
+   },
+   {
+    "n": 2,
+    "lengthM": 45,
+    "anchor": "2 bolts",
+    "station": "top of pitch 2",
+    "notes": "Down to the top of pitch 1."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201669052"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201669052": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hershey_s_kiss_wonka_s_way.txt"
+   },
+   "changed": "Pitches 1-4 and the 5-8 block written; the Oompa Loompa variation left out. 2 upper rappels from the text.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "ca_hidden_agenda_2": {
+  "area": "ca_juggernaut_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Wide 4-6 inch crack, left part of the west face, up to the foot of the enormous right-facing corner for the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Start up the corner, move right onto the hidden thin seam going up and right, then left up an easy 4-6 inch crack."
+   },
+   {
+    "pitch": "3",
+    "notes": "Awkward start, strong finish. Awkward start, strong finish: leave the Belly of the Beast alone and take the steep middle one of three cracks. Belay in the alcove, or continue to where the X-Men Cracks begin."
+   },
+   {
+    "pitch": "4",
+    "notes": "Finger crack heading left, then back right and up the crack, with a thin technical stretch near the top. Rope drag needs managing."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109262130"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109262130": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hidden_agenda_2.txt"
+   },
+   "changed": "4 pitches described (stored 5); no grades or lengths.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "ca_hidden_eagle_friction_gravity_principle": {
+  "area": "ca_hidden_eagle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Three crux bolts traversing lightly featured slab into the crack; left and right forks are equal in difficulty and end at the same two-bolt anchor (no chains). Another bolted anchor with quick links is 15 ft left."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "bolts": 7,
+    "notes": "Seven bolts up the face, then build an anchor on the summit blocks."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124759999"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124759999": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hidden_eagle_friction_gravity_principle.txt"
+   },
+   "changed": "2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_hidden_eagle_smoke_signals": {
+  "area": "ca_hidden_eagle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "Slab with some gear in a crack before a high first bolt, then the bolted face to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "anchor": "2 bolts",
+    "notes": "Bolt line up the face, with one optional piece of gear. A 70 m rope could reach the summit from here."
+   },
+   {
+    "pitch": "3",
+    "bolts": 1,
+    "anchor": "gear",
+    "notes": "Easy ground past one bolt to the summit blocks; gear anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203053779"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203053779": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hidden_eagle_smoke_signals.txt"
+   },
+   "changed": "3 pitches.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ca_hidden_eagle_stemulator": {
+  "area": "ca_hidden_eagle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "2 bolts",
+    "notes": "A brief dihedral reaches the crack's Y; gear leads to the first bolt, and the crack continues to a two-bolt anchor without chains."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "bolts": 4,
+    "notes": "Four bolts, then a runout to an anchor you build on the summit blocks. The friction feels harder than its grade."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124759910"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124759910": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hidden_eagle_stemulator.txt"
+   },
+   "changed": "2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_hill_street_blues_feeling_blue": {
+  "area": "ca_hill_street_blues",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 18,
+    "anchor": "gear",
+    "notes": "Start from the Blue Bayou anchors, go right and up an easy crack to a dying tree, then another crack to a stance with an obvious traverse left to a cave. Gear anchor, about 60 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 12,
+    "anchor": "gear",
+    "crux": true,
+    "notes": "Two options. Left: finger crack to an alcove, then an awkward feetless step right onto a ledge with poor gear (bring a #4). Right: mellow rock straight to the top block, about 5.5. About 40 ft."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123588912"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123588912": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hill_street_blues_feeling_blue.txt"
+   },
+   "changed": "2 pitches; pitch 2 length 40 ft is hedged.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_hit_or_miss_2": {
+  "area": "ca_bunny_slopes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 50,
+    "bolts": 4,
+    "anchor": "bolted anchor",
+    "notes": "Slab with four bolts plus a .5 cam, about 165 ft, to a bolted anchor with rap rings."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 49,
+    "bolts": 2,
+    "anchor": "bolted anchor",
+    "notes": "Two bolts plus a .5 cam, about 160 ft, to a bolted anchor with rap rings."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106852912"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106852912": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hit_or_miss_2.txt"
+   },
+   "changed": "2 pitches. Descent is rappelling the route, no stations listed.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_hogback_buttress_the_original_route_aka_hb_buttress": {
+  "area": "ca_hogback_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3 R",
+    "lengthM": 37,
+    "notes": "From a pine perch, low-angle slab starting with a short hand crack, a thin flake, then over a bulge to a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 46,
+    "anchor": "ledge",
+    "notes": "Splitters and flakes to a short dirty finger crack and another good ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 61,
+    "anchor": "ledge",
+    "notes": "Low-angle splitters up and right; where it thins and steepens, traverse left to a ledge below the knobby tower."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 49,
+    "anchor": "notch",
+    "notes": "Climb the tower by its central knob-studded crack, ending in a wide notch under pitch 5's chimney."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5",
+    "lengthM": 61,
+    "anchor": "stance",
+    "notes": "Fourth-class scramble to the low-angle splitter chimney, exit by flakes and blocks to a stance under a big mountain mahogany, below the roof."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 61,
+    "anchor": "notch",
+    "crux": true,
+    "notes": "Pull the roof, then knobs up the pillar with gear appearing, or slung knobs and horns, to a clean notch. Called the crux of the route."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "lengthM": 61,
+    "anchor": "ledge",
+    "notes": "Green right-facing dihedral, a steep layback, a body squeeze, a step right across the chimney onto left-facing flakes, and belay on a small ledge mid headwall. The headwall can be done as one pitch."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.5",
+    "lengthM": 30,
+    "anchor": "terrace",
+    "notes": "Clean featured terrain, a small corner and a short bulge to a narrow terrace with a black hand crack at its back."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.5",
+    "lengthM": 30,
+    "anchor": "notch",
+    "notes": "Short black hand crack onto a thin ridge, then along the catwalk to a notch flanked by big boulders. About 800 ft more of fourth and low fifth class remains to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123650367"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123650367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hogback_buttress_the_original_route_aka_hb_buttress.txt"
+   },
+   "changed": "9 pitches.",
+   "pitch_count_found": 9,
+   "other_findings": ""
+  }
+ },
+ "ca_holy_trinity_the_big_squeeze": {
+  "area": "ca_holy_trinity",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "notes": "Stemming and a little chimney work; roughly 15 bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 15,
+    "notes": "Excellent stemming; roughly 10 bolts. Whole route can be led as one pitch with about 25 bolts; a 70 m rope lowers to the midway station with a knot in the end."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126143115"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126143115": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_holy_trinity_the_big_squeeze.txt"
+   },
+   "changed": "2 pitches; bolt counts are approximate in text so left to notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_hoop_dreams": {
+  "area": "ca_icehouse_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "tree",
+    "notes": "About 100 ft of easy slab to a tree anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "200 ft or more past Sheep Canyon Spire (insecure 5.8ish for 10 ft on its right) to a tree in a low-angle slab or mini dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "notes": "About 100 ft up a right-facing dihedral, then right over easy slab with poor fall potential. Loose rock throughout."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108362383"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108362383": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hoop_dreams.txt"
+   },
+   "changed": "3 pitches; text describes rope-soloing, lengths approximate, so kept in notes.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "ca_hops_n_barley": {
+  "area": "ca_north_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 52,
+    "anchor": "2 bolts",
+    "notes": "Starts in a crack at the top of a large left-facing dihedral, 50 ft right of the buttress toe. About 170 ft, one each of 1-3 inch cams, to a two-bolt rap anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6 PG",
+    "lengthM": 55,
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "About 180 ft of friction past five bolts to a two-bolt rap anchor. Can feel runout to a leader new to Tuolumne slab; an easier line between bolts goes at 5.6."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110992802"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110992802": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hops_n_barley.txt"
+   },
+   "changed": "2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_humphrey_dumphrey": {
+  "area": "ca_mt_humphreys",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 55,
+    "notes": "Crumbly ledges lead to a black roof split by two hand cracks, climbed through. The wide bit below it is 5.5 R unless you carry a 6-8 inch cam. Sandy ledge belay above."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "lengthM": 46,
+    "notes": "Right-leaning ramp, loose crack, a rotten bulge, then easy splitters on a clean slab toward a hanging orange pillar. Belay atop it."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 24,
+    "notes": "Up and left over the first rock band to a big ledge, then 50 ft left to the base of the orange headwall."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Steeper parallel cracks on the orange face to a stance under the Splitter Trio. A variation to pitches 3-4 exists at the same grade."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 46,
+    "anchor": "ledge",
+    "notes": "Splitter Trio: three cracks or the corner to the right; belay on the ledge above."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 61,
+    "anchor": "ledge",
+    "notes": "Orange band then a smooth hand-crack pillar; belay at the top under a short layback corner."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "lengthM": 46,
+    "anchor": "notch",
+    "notes": "Burly layback then easier but increasingly rotten rock to a small notch belay."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.6 R",
+    "lengthM": 46,
+    "notes": "Grainy arete past decomposing hoodoos to the top of the wall, joining the East Arete."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115544929"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115544929": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_humphrey_dumphrey.txt"
+   },
+   "changed": "8 pitches.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "ca_hyde_and_hide": {
+  "area": "ca_panther_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "anchor": "gear",
+    "notes": "Corner system from the base until it widens to a belay stance; belay with finger pieces where the next crack begins. Gear .2 to 4, finger-sized higher, about 10a/b, ~100 ft."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Right-leaning finger crack beside the corner, thinning to fingers and tips, then a roof split by a crack, with smearing and foot jams, about 10+. Fingers about 10b/c."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117384119"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117384119": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hyde_and_hide.txt"
+   },
+   "changed": "2 pitches of about 100 ft; grades hedged so kept in notes. Descent rappel not described station by station.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_i_washington_column_history_of_the_future": {
+  "area": "ca_i_washington_column",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy-angle slab climbed free, to a flake facing right that takes cams up to #5. Thin aid reaches a small shelf, then two expanding flakes lead left to the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Aid left along an arch on circleheads, then more head placements and a few rivets."
+   },
+   {
+    "pitch": "3",
+    "bolts": 5,
+    "notes": "Short crack and five rivets up left to a clean right-facing corner (reachy move off the fifth rivet), then heads and beaks with a few pins and small cams."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127012067"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127012067": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_i_washington_column_history_of_the_future.txt"
+   },
+   "changed": "3 aid pitches, no pitch grades. Rappel (three raps, two ropes) has no station list so no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ }
+}

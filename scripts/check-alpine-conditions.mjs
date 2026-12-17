@@ -831,23 +831,31 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
   const fc = fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8");
   eq("the spread read asks for all six models, ECMWF at 9 km, and names each on screen", [/export const SPREAD_MODELS = \["ecmwf_ifs", "ecmwf_aifs025_single", "gfs_seamless", "icon_seamless", "gem_seamless", "ukmo_seamless"\]/.test(fc), SIX.every((m) => new RegExp("\\b" + m + ": \"").test(fc))], [true, true]);
   eq("both cards draw the FORECAST MODELS table from that read",
-    [/const atMid = !!mid && mAt === "mid", m = atMid \? spMid : sp;[\s\S]{0,1500}<ForecastModels head=\{<DayHead title="FORECAST MODELS"[^\n]{0,200}rows=\{m \? modelDays\(m, day\.date\) : \[\]\} state=\{m \? "ok" : \(atMid \? spMidErr : spErr\) \? "error" : "loading"\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))),
-      /sec\("Forecast models",<ForecastModels head=\{null\} rows=\{sp\?modelDays\(sp,day\.date\)/.test(fs.readFileSync(path.join(ROOT, "src", "components", "ConditionsScoreCard.tsx"), "utf8"))], [true, true]);
+    [/const m = atMid \? spMid : sp, where = atMid \? midWhere : topWhere;[\s\S]{0,1500}<ForecastModels head=\{<DayHead title="FORECAST MODELS"[^\n]{0,200}rows=\{m \? modelDays\(m, day\.date\) : \[\]\} state=\{m \? "ok" : \(atMid \? spMidErr : spErr\) \? "error" : "loading"\}/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))),
+      /sec\("Forecast models",<ForecastModels head=\{<DayHead dayLabel=\{dayName\(day,di\)\}[^\n]{0,400}?\/>\} rows=\{sp\?modelDays\(sp,day\.date\)/.test(fs.readFileSync(path.join(ROOT, "src", "components", "ConditionsScoreCard.tsx"), "utf8"))], [true, true]);
   /* MID-MOUNTAIN (owner 2026-12-16): the models table can be read at the camp or mid-route waypoint the Weather panel
      names, offered only 1,000 ft or more below the top; there the summit's printed row and its "off the models" marks
      are left out (they are the top's), and the note says the flags above are still read at the top. */
   {
     const acc = readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"));
     eq("FORECAST MODELS can be read mid-mountain: the Weather panel's own middle point, a real step down, and the top's row left out there",
-      [/forecastPointsOf\(route\.waypoints \|\| \[\], null, false\)\.find\(function \(w\) \{ return w\.role === "Camp" \|\| w\.role === "Midpoint"; \}\)/.test(acc), /export const MID_DROP_FT = 1000;/.test(acc), /\+m\.elev > pt\.elevFt - MID_DROP_FT/.test(acc),
-        /shown=\{atMid \? null : \{/.test(acc), /"Read partway up, not at the top: the flags above/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), /\{"Read at " \+ where \+ "\."\}/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx")))], [true, true, true, true, true, true]);
+      [/forecastPointsOf\(route\.waypoints \|\| \[\], null, false\)\.find\(function \(w\) \{ return w\.role === "Camp" \|\| w\.role === "Midpoint"; \}\)/.test(acc), /export const MID_DROP_FT = 1000;/.test(acc), /kind === "waterfall" \|\| kind === "cragmixed" \? null : forecastMidPoint\(route, pt\)/.test(acc) && !/<ForecastModels[^\n]*\sat=\{/.test(fs.readFileSync(path.join(ROOT, "src", "components", "ConditionsScoreCard.tsx"), "utf8")), /\+m\.elev > pt\.elevFt - MID_DROP_FT/.test(acc),
+        /shown=\{atMid \? null : \{/.test(acc), /"Read partway up, not at the top: the flags above are still read at the top/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), /\{"Read at " \+ where \+ "\."\}/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx")))], [true, true, true, true, true, true, true]);
+    eq("...and at mid-mountain the Confidence box does not say its ranges are laid around a printed forecast it does not have", /spread" \+ \(shown \? ", laid around this forecast" : ""\)/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), true);
   }
 }
 {
   // NO STATED HEIGHT (census 2026-10-29: 4,903 of 6,208 alpine-kind routes): the forecast's own ground height stands in, so the summit flags can fire.
   const card = readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"));
   eq("with no stated height, the flags, the hour boxes and the 'Read at' line use the forecast's ground height",
-    [/highFt: pt\.elevFt != null \? pt\.elevFt : groundFt\(fc\)/.test(card), /const tops = pt\.elevFt != null \? pt\.elevFt : groundFt\(fc\);/.test(card), /"Read at " \+ \(pt\.elevFt != null \? uElev\(pt\.elevFt\) : groundFt\(fc\) != null \?[^\n]{0,120}the ground height at the map point"/.test(card)], [true, true, true]);
+    [/highFt: pt\.elevFt != null \? pt\.elevFt : groundFt\(fc\)/.test(card), /const tops = pt\.elevFt != null \? pt\.elevFt : groundFt\(fc\);/.test(card), /const topWhat = pt\.elevFt != null \? uElev\(pt\.elevFt\) : groundFt\(fc\) != null \?[^\n]{0,120}the ground height at the map point"/.test(card) && /"Read at " \+ \(atMid \? midWhere \+ "[^"]*" \+ topWhere : topWhere\)/.test(card)], [true, true, true]);
+  /* ...and the DAY'S READOUT moves with the same switch (owner 2026-12-16: "do mid mountain too"): the card's own forecast read
+     at the mid waypoint, its day's summary in the grid, a failed or short read SAID (never the summit's figures under a
+     mid-mountain label), and the line under it saying the flags, start and hour by hour stay at the top. */
+  eq("the day's readout reads at mid-mountain when picked: its own read, its own day, nothing borrowed from the summit, and the flags said to stay at the top",
+    [/fetchAlpineForecast\(mid\.lat, mid\.lng, mid\.elevFt\)/.test(card), /const rs = atMid \? midSum : s;/.test(card), /const readout = !rs \? \[\] : \[/.test(card),
+      /Couldn’t load the forecast at mid-mountain/.test(card), /The forecast at mid-mountain doesn’t reach this day/.test(card), /"\. The flags, the start and the hour by hour are still read at "/.test(card),
+      /<ReadAtSwitch label="Where this day is read" \{\.\.\.atSw\} \/>/.test(card), /<ReadAtSwitch label="Where the models are read" \{\.\.\.at\} \/>/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx")))], [true, true, true, true, true, true, true, true]);
   const fl = run(forecast(() => ({ fl: 9000 })), { kind: "glacier", terrain: {}, highFt: null, legs: LEGS }), flG = run(forecast(() => ({ fl: 9000 })), { kind: "glacier", terrain: {}, highFt: 8000, legs: LEGS });
   eq("...which matters: a freezing level above the top flags only when a top height is known", [has(fl, "fl-above-night"), has(flG, "fl-above-night")], [false, true]);
 }
@@ -1024,7 +1032,7 @@ console.log("\n12. HOUR BY HOUR — each box names its own period; the day's gus
   const sm = A.daySummary(fc, day);
   eq("the day's gust counts EVERY hour of the day (the summit forecast's own window): 50, the night hour included", sm.gust, 50);
   eq("...and the daylight maximum is kept beside it, so the card can state both: 20", sm.gustDay, 20);
-  eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", s\.gust != null \? uWind\(s\.gust\) : "—", s\.gust != null && s\.gustDay != null \? "daylight hours: " \+ uWind\(s\.gustDay\) : null\]/.test(card), true);
+  eq("the top tile says which window it is and prints the daylight figure under it", /\["Gusts, any hour", rs\.gust != null \? uWind\(rs\.gust\) : "—", rs\.gust != null && rs\.gustDay != null \? "daylight hours: " \+ uWind\(rs\.gustDay\) : null\]/.test(card), true);
   eq("the wind FLAG names the window it is judged on: midnight to sunset on a peak, daylight in a valley", /case "wind": \{ const when = v\.fromNow \? " from now to sunset" : v\.dark \? " between midnight and sunset" : " in daylight"; return v\.aloft \? "Wind at " \+ \(v\.atPoint \? "the map point's" : "the summit's"\) \+ " height to " \+ uWind\(v\.gust\) \+ when : \(v\.atPoint \? "Gusts at the map point to " : v\.dark \? "Summit gusts to " : "Gusts to "\) \+ uWind\(v\.gust\) \+ when; \}/.test(card + FLAG_WORDS), true);
   // ROUND 6 (2026-12-02): a route with NO stored height is read at the map point, and every flag that would name the
   // summit says so instead -- the wind, the wind chill, new snow and the freezing level above it.

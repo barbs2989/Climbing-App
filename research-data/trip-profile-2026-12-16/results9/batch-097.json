@@ -1,0 +1,222 @@
+[
+ {
+  "id": "id_chockstone_couloir",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_dia_de_los_padres",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_bum_rush",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_vidalia",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_east_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_north_face_2",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Walton Lakes trailhead; MP gives a 3.5-4 mi range to the saddle, not a single figure."
+ },
+ {
+  "id": "id_the_great_white_corner",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_south_face_southeast_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_shadow_of_the_marmot",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_shields_lunceford",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_running_flakes",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_the_hansen_project",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_west_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "id_storm_dome_pika_paradise",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Twenty Mile Lakes Trailhead; MP gives 2.7 mi only to an unnamed fork, no distance to the lake, saddle or wall."
+ },
+ {
+  "id": "me_the_ramp_aka_the_gully",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "me_baxter_peak_hunt_trail",
+  "trailhead": "Katahdin Stream Campground",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Katahdin Stream Campground",
+    "distMi": 0,
+    "sources": [
+     "https://baxterstatepark.org/whats-new-this-year/"
+    ],
+    "note": "Park trail guide lists this campground lot as the Hunt Trail start"
+   },
+   {
+    "type": "Summit",
+    "name": "Baxter Peak",
+    "elev": 5268,
+    "distMi": 5.2,
+    "sources": [
+     "https://appalachiantrail.org/experience/hike-the-trail/thru-hiking/finish-well/hikers-guide-to-katahdin/",
+     "https://baxterstatepark.org/whats-new-this-year/"
+    ],
+    "note": "ATC guide states 5.2 mi campground to summit; park sign height 5,268 ft (5,267 on its LiDAR map)"
+   }
+  ],
+  "unresolved": "Owl junction and Thoreau Spring distances not in a fetched source."
+ },
+ {
+  "id": "me_wexler_s_double_chimney_route_grade_unknown",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "me_crocker_mountain_appalachian_trail_from_route_27",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Crocker summit not tied to Route 27 start by a plain figure (5.2 to North Crocker in a search snippet only; Maine Trail Finder 1.4+3.5 does not say where it starts). Left out."
+ },
+ {
+  "id": "me_saddleback_mountain_appalachian_trail_north_from_route_4",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Route 4 AT crossing; sources disagree: summit 5.1 (SummitPost snippet) vs about 5.7 (Maine Trail Finder 11.4 mi round trip); Piazza Rock 1.4/1.6/1.8. Left out."
+ },
+ {
+  "id": "me_spaulding_mountain_appalachian_trail_from_caribou_pond_road",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Sources give 4.1 vs 5 mi and disagree on where the road walk starts. Left out."
+ },
+ {
+  "id": "me_sugarloaf_mountain_appalachian_trail_to_sugarloaf",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Route does not name its start; Maine Trail Finder gives 1.9 + 0.6 mi from Caribou Pond Road but other starts exist. Left out."
+ },
+ {
+  "id": "me_the_horn_saddleback_appalachian_trail_north_from_route_4_past_saddleback",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Same Route 4 start; Horn 1.7 vs 0.9 mi past Saddleback in different sources. Left out."
+ },
+ {
+  "id": "mt_north_end_horse_s_mane",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP: about 3 mi up Blodgett Canyon trail to where one leaves it, then off-trail 1800 ft; no distance to the arch base."
+ },
+ {
+  "id": "mt_northeast_face_the_stumbling_stone",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Granite Lake trailhead; MP route text says 6 mi to the lake end, which looks wrong and is unconfirmed."
+ },
+ {
+  "id": "mt_paradise_lost",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "mt_se_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP: lower lake 6 mi, trailhead not named by any source found."
+ },
+ {
+  "id": "mt_dos_gauchos",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "mt_i_m_tired_sorry_i_smell",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "mt_north_face_of_heavy_runner",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for the walk in found in the MP text or a few searches."
+ },
+ {
+  "id": "mt_palm_springs_buttress_if_i_had_a_hammer",
+  "trailhead": "Lake McDonald",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake McDonald",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/124558038"
+    ],
+    "note": "MP names Lake McDonald as the start; no parking lot named"
+   },
+   {
+    "type": "Base",
+    "name": "Palm Springs Buttress",
+    "distMi": 8,
+    "sources": [
+     "https://www.mountainproject.com/area/124558038"
+    ],
+    "note": "MP: 8 mi one way from Lake McDonald, nearly all on Gunsight Pass Trail, plus a quarter mile off trail"
+   }
+  ],
+  "unresolved": "No elevation found; trailhead lot not named by the source."
+ }
+]

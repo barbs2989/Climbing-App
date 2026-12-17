@@ -1,0 +1,18 @@
+{
+ "pa_rock_run": {
+  "_expect": { "name": "Rock Run", "region": "Pennsylvania" },
+  "blurb": "Rock Run is a bouldering area in north-central Pennsylvania, north of Williamsport and near Ralston. Everything here is bouldering, mostly between V1 and V5, with a couple of problems up around V9 and V11. The Main Area holds the most climbs, followed by the Ridge Area and the Weeping Ruins Area, and High Noon Area is a small one. At the Ridge Area the boulders sit along a cliff line, and the problems range from steep overhangs and roofs to slabs, including some highballs. Some boulders there stand close together while others are scattered. The rock dries fast after rain and grips well in winter.",
+  "review": { "sources": ["https://mountainproject.com/area/107393314/rock-run", "https://www.mountainproject.com/area/111145508"] }
+ },
+ "qc_10_northern_quebec": {
+  "_expect": { "name": "Northern Quebec", "region": "Quebec" },
+  "blurb": "Northern Quebec has only a small amount of documented climbing, and nearly all of it is at Chibougamau, which holds far more climbs than anywhere else in the region. The cliffs there stand roughly 15 to 50 meters high, and the routes are mostly sport and top-rope, with a few trad lines. Across the region the grades concentrate between 5.10 and 5.12, with a smaller group of easier routes from 5.7 to 5.9. Kuujjuaq and Umiujaq each have a single climb.",
+  "review": { "sources": ["https://mountainproject.com/area/113396143/chibougamau", "https://www.mountainproject.com/area/119337405/northern-quebec"] }
+ },
+ "_skipped": {
+  "pa_emmaus_boulders": "only one fetched page is about the area; no second usable page found",
+  "ri_summit_pinnacle_boulders": "only one fetched page is about the place (The Pinnacle) and the other covers the parent Lincoln Woods, with no rock or character for this region",
+  "tx_bailey_hollow": "only thin pages about single sub-areas (East Branch Walls); no region-level page with rock, seasons or character",
+  "ut_raven_s_perch": "only one page is about the region; the second page I read describes the parent Devil's Playground and Devil's Spires"
+ }
+}

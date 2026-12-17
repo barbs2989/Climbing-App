@@ -1,0 +1,34 @@
+{
+ "tn_black_mountain": {
+  "_expect": {
+   "name": "Black Mountain",
+   "region": "Tennessee"
+  },
+  "blurb": "Black Mountain is near Crossville, Tennessee, on the Cumberland Plateau. The rock is sandstone, in low, tight cliffs and in hundreds of boulders that form a maze of passages. There is bouldering and roped climbing, with roped routes mostly between 5.6 and 5.11 and boulder problems from V1 to V6. Graceland holds the most climbs, followed by Tityos Block Area. Perfect Access Rock and Flyin Hawaiian Wall are smaller, and Upper Area & Graceland has a couple of routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108342141/black-mountain",
+    "https://www.seclimbers.org/project/black-mountain/"
+   ]
+  }
+ },
+ "ut_galaxy_area": {
+  "_expect": {
+   "name": "Galaxy Area",
+   "region": "Utah"
+  },
+  "blurb": "Galaxy Area is a sport climbing area in Rock Canyon, in the Southern Wasatch of Utah. All 49 climbs are sport routes on limestone, which includes some loose rock. Grades run from 5.6 to 5.11, with 5.10 the most common. Milky Way Wall holds the most climbs and faces west to southwest, so it gets afternoon sun. Tatooine and Endor Wall hold the next most climbs, while Death Star, Mission Control Block, Saturn V and Waterfall Wall hold a few routes each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106202660/galaxy-area",
+    "https://www.mountainproject.com/area/106202665/milky-way-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "sc_rocky_creek_bouldering": "Only one fetched page (Mountain Project) describes the area; no second page about it could be found.",
+  "tx_reimers_ranch_north_boulders": "Only one fetched page covers the North Boulders; the other pages found describe the wider Reimers Ranch park, its parent.",
+  "tx_river_boulders_the": "Only one fetched page covers the River Boulders themselves; the other is the Paluxy River Boulders parent page.",
+  "ut_d_2nd_roadside_pullout": "Only one fetched page is about a place within this region (Planet of the Apes Area); the rest describe the Roadside Boulders parent, and none states the rock."
+ }
+}

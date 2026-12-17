@@ -1,0 +1,22 @@
+{
+ "mi_wetmore_pond_2": {
+  "_expect": {
+   "name": "Wetmore Pond",
+   "region": "Michigan"
+  },
+  "blurb": "Wetmore Pond is a bouldering area northwest of Marquette along Big Bay Road, in Michigan's Upper Peninsula. The boulders are gneiss outcrops spread through a boggy wetland, and there are slabs at the pond itself. Nearly everything here is a boulder problem, running from the easiest grades up to V7, with most of them at the easier end. Man in the Chair holds the most climbs, followed by Wetmore Slabs and Rock Loop Outcrops, and Death Star Boulder and Wetmore Island hold a few more. Across the Wetmore Pond Trailhead zone, climbing is at its best in fall, winter and early spring, and the low wetland spots turn buggy from mid-spring through summer.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117023854/wetmore-pond",
+    "https://www.mountainproject.com/area/118208433/wetmore-pond-trailhead"
+   ]
+  }
+ },
+ "_skipped": {
+  "id_hells_gate": "pages report climbing at Hells Gate is closed",
+  "il_f_farside_boulders": "only one fetched page about the place itself; the other is the parent Hagler Road page, and neither gives rock or season",
+  "il_h_rebman_wall": "fetched pages cover the whole park and never mention Rebman Wall",
+  "md_ncr_trail_parkton": "only one usable fetched page; the second (KAYA) returned nothing",
+  "mt_lower_lake_boulder_area": "no fetched page about it; only search snippets and parent Pine Creek pages"
+ }
+}

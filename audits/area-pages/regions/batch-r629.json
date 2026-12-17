@@ -1,0 +1,34 @@
+{
+ "ca_lone_valley_boulders": {
+  "_expect": {
+   "name": "Lone Valley Boulders",
+   "region": "California"
+  },
+  "blurb": "Lone Valley Boulders is a scatter of pink and orange granite boulders on a hillside in the middle of Lone Valley, in the Susanville area of northeast California. The granite is grippy, and the boulders run from small ones to some larger than a house. Bouldering makes up most of it, mostly V-easy to V3, with trad and sport routes as well, from 5.5 up to 5.12. The boulders are spread out but close enough to walk between. Six Gun Boulders holds the most climbs, followed by Pokom Boulder and Split Boulders. Split Boulders is a small cluster with highball problems, protectable cracks, a sport route and an offwidth.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122546776/lone-valley-boulders",
+    "https://www.mountainproject.com/area/122624013/split-boulders?print=1"
+   ]
+  }
+ },
+ "ca_sports_challenge_rock": {
+  "_expect": {
+   "name": "Sports Challenge Rock",
+   "region": "California"
+  },
+  "blurb": "Sports Challenge Rock is a large, dark formation in Real Hidden Valley in Joshua Tree National Park. Trad climbing dominates, with many top-rope routes, a few boulder problems, and one sport route and one aid route. Roped grades run from 5.8 to 5.12, with most climbs at 5.10 and 5.11, and the boulder problems sit around V5. The West Face holds the most climbs, with the East Face close behind. The East Face is very steep, often overhanging, and has mostly trad lines with a few top-rope-only ones from 5.9 to 5.12. A separate bouldering section has three problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106048342/sports-challenge-rock",
+    "https://mountainproject.com/area/106325836/sports-challenge-rock-east-face"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_lower_tier_5": "Only the Lower Tier page itself describes it; the other fetched pages are about the parent Frustration Creek and say nothing more about this tier.",
+  "ca_prozac_nation_bluffs": "Every fetched page covering it is about the parent Sad Boulders; the sub-area gets only a climb count and no description.",
+  "ca_separate_boulders_the": "Only the parent Wastelands page was readable, and it gives this region just a name and a climb count.",
+  "ca_serengeti": "The fetched Menifee Area page (parent) does not describe Serengeti, and no second page about it could be read."
+ }
+}

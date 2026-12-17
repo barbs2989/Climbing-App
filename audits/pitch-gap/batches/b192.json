@@ -1,0 +1,773 @@
+{
+ "skip_reasons": {
+  "or_dod_route": "terse per-pitch grade/gear listing only (e.g. \"5.10a bolts and smaller gear\"); too thin to trust"
+ },
+ "or_anglin_n_danglin": {
+  "area": "or_8_anglin_s_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 27,
+    "bolts": 8,
+    "notes": "Opens with roughly 30 feet of crumbly 5.6, then a brief crux gives onto better stone inside a left-leaning corner. Eight bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 24,
+    "bolts": 9,
+    "crux": true,
+    "notes": "Continuous stemming in a right-facing corner. A prominent descent anchor sits over the ninth bolt; ignore it and move left to a concealed anchor on a good stance."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 12,
+    "bolts": 5,
+    "notes": "Short, straightforward face climbing to a comfortable ledge. Five bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11a",
+    "lengthM": 24,
+    "bolts": 9,
+    "notes": "A flake that keeps steepening, hardest around bolt four, then an airy traverse of slightly lesser difficulty to the anchors. Nine bolts."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 21,
+    "notes": "Easy going to the summit, following scars from cleaning. No bolt count is stated for this pitch."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112374737"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112374737": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_anglin_n_danglin.txt"
+   },
+   "changed": "Five pitches written with grade, length (feet to metres) and bolt counts as stated; pitch 5 has no bolt count. No rappel table: only the top rappels are described, not every station.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "or_astro_monkey": {
+  "area": "or_monkey_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11d",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "notes": "Sustained thin face moves on small edges past three bolts lead to a hairline crack and a fourth bolt under a small roof. Easy ground over the roof ends at a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "About 12 feet of steep finger crack, then easier-angled ground to an anchor beneath a slanting dihedral that faces left."
+   },
+   {
+    "pitch": "3",
+    "notes": "Sustained 5.10 in the dihedral, with a little fixed gear, reaches a bolt over a roof. Pulling the roof is about 5.11a. Belay from a small ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10-",
+    "notes": "A short pitch: work up a dihedral, then swing right past a small roof onto a big ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105813555"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105813555": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_astro_monkey.txt"
+   },
+   "changed": "Pitches 1-4 written. Pitches 5 and 6 are only described as finishing up another route, so they are left out. Stored count is 6.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored pitches 6; text details only the first four."
+  }
+ },
+ "or_b_north_bowl_diamond_slipper": {
+  "area": "or_b_north_bowl",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 8,
+    "anchor": "bolts with rap rings",
+    "notes": "Easy slab heads toward the smoothest part of the bowl; an awkward mantle just after the low-angle start sets the tone. Eight bolts lead to an anchor with rap rings."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Easier-looking than it feels. At the third bolt step left, pull over a bulge, then easy ground reaches the summit. The summit anchor has no rap rings."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107805761"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107805761": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_b_north_bowl_diamond_slipper.txt"
+   },
+   "changed": "Both pitches written. Pitch 1 is not graded in the text and has no length given.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_barad_d_r": {
+  "area": "or_south_east_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "bolted belay",
+    "notes": "Well-spaced bolts up dark rock to a bolted belay. Can link with pitch 2 on a 60 m rope."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "bolted belay",
+    "notes": "Trend up and right on bolts, then a rather loose and dirty right-facing corner leads to the next bolted belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 35,
+    "anchor": "bolted belay",
+    "notes": "Past two bolts, drift a little right on the best rock to a third bolt, then work up and left across ledges, adding gear as needed, to a bolted belay on a small ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 40,
+    "notes": "Take an easy ramp (5.4) up and right into a left-facing corner, climb that, cut left beneath a roof, and go up to a belay stance with odd-looking hangers."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10d",
+    "lengthM": 15,
+    "notes": "A short traverse right along a bolt line and around a tricky corner ends at a cramped, nearly hanging belay."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.11b",
+    "lengthM": 25,
+    "crux": true,
+    "notes": "Go straight up on bolts to the crux roof move, then a strenuous mantle onto a sloping shelf and an exposed traverse right around the corner to a bolted belay."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.4",
+    "lengthM": 60,
+    "notes": "Easy yet thinly protected ground, up and left beyond a two-bolt anchor toward the skyline ridge."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.2",
+    "lengthM": 60,
+    "notes": "Low fifth and fourth class until the climbing eases to scrambling. The loose, exposed ridge then continues to the summit pinnacle."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107230099"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107230099": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_barad_d_r.txt"
+   },
+   "changed": "All eight pitches written with grade and length in metres as stated. Summit scramble and descent left out of the table.",
+   "pitch_count_found": 8,
+   "other_findings": "Text gives pitch 6 as 5.11b while the route grade is stored as 5.11a."
+  }
+ },
+ "or_bare_naked_solstice_party": {
+  "area": "or_clock_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "Follow the bolts over a big bulge. Bolts one and two go at about 5.9, three and four at 5.10a, and bolt five has a 5.10b move. Four and five sit close together, so watch for a z-clip. Easier 5.8 then reaches a wide ledge with rap rings beneath the overhanging headwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "A low-angle slab (5.5) goes right of the belay, with one bolt gap of about 25 feet, to a corner seam; follow the seam to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115574493"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115574493": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_bare_naked_solstice_party.txt"
+   },
+   "changed": "Both pitches written. No rappel table: the text gives rope options, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_battle_of_the_titans": {
+  "area": "or_t_rex_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 49,
+    "notes": "Begin at the lowest point of the rock in a mossy patch and follow roughly 160 feet of bolts; one short crack takes a single medium-large nut. At the first summit, build a belay from small cams (anchors were added afterward)."
+   },
+   {
+    "pitch": "2",
+    "notes": "Downclimb a 5.6 crack and step across the gap, then climb the last 60 feet to the summit. The last move is about 5.10a and bolt-protected. Rappel chains are at the top; a 60 m rope reaches the ground but drags."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117285202"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117285202": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_battle_of_the_titans.txt"
+   },
+   "changed": "Both pitches written. No pitch grade for pitch 1; pitch 2 mixes a 5.6 downclimb and a final move near 5.10a, so no single grade is given.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_big_bird": {
+  "area": "or_hanging_gardens",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Pick any start between 5.8 and 5.10c. One choice is the 5.10c line, cutting left after its roof, passing a crux section and crossing dirty ledges to a belay of bolt and piton just under a ledge. Overall range 5.8 to 5.11a."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "anchor": "2 bolts at top",
+    "notes": "Leaving the piton belay, take the left crack of a triangular block, then head up and right along an arete to where it meets a roof. Clip the single bolt, traverse right under the roof, and finish in a hand crack. Strenuous and a bit overhanging."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117374555"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117374555": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_big_bird.txt"
+   },
+   "changed": "Two pitches written. Pitch 1 depends on which start is chosen, so its grade is given only as a range in the notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_birds_in_a_rut": {
+  "area": "or_wombat_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "anchor": "bolted alcove",
+    "notes": "Start left of a small juniper below the slab. Low-angle bolted slab at 5.5 to 5.6 finishing in a snug alcove big enough for three."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted",
+    "notes": "Continues in the same bolted, easy-angled style up to a very wide ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Not technical: a second-class scramble right, a switchback, and up a ledge system to the next anchors. Some exploring is needed."
+   },
+   {
+    "pitch": "4",
+    "anchor": "bolted",
+    "notes": "Leave the alcove leftward on an exposed traverse to a fist crack that exits onto a large ledge system. A few bolts protect it; place cams in the crack too."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "crux": true,
+    "notes": "Dihedral split by a hand-width crack, and the hardest section of the whole route. Take care not to drop loose stone on your belayer."
+   },
+   {
+    "pitch": "6",
+    "notes": "Meandering terrain: head uphill to a bulge, then cross an easy slab to the top. A ledge system on the left offers another way; the bulge is harder but less exposed."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107341167"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107341167": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_birds_in_a_rut.txt"
+   },
+   "changed": "Six pitches written in the text order. No rappel table: single-pitch raps off the back are mentioned without stations.",
+   "pitch_count_found": 6,
+   "other_findings": "Text describes six pitches; stored count is 5."
+  }
+ },
+ "or_bubbas_in_bondage": {
+  "area": "or_a_picnic_lunch_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Once an A3+ aid line, now retro-bolted and far easier. Clip bolts to a clean easy-angled dihedral, climb it on gear, and make one short free move to a solid belay. Grade is uncertain: 5.4 C1, or possibly 5.11c."
+   },
+   {
+    "pitch": "2",
+    "grade": "A2",
+    "notes": "Very steep, protected mostly by original bolts and the odd cut-off pin. Finishes at the second belay of the parent route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105916056"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105916056": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_bubbas_in_bondage.txt"
+   },
+   "changed": "Pitches 1 and 2 written, with the uncertain grade hedged in the notes. Pitches 3-5 only say to follow another route, so they are left out.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_buzzer_beater": {
+  "area": "or_monument_base_area_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 32,
+    "notes": "Regulation Play. Easy huecos lead into technical moves on rough rock and a few jams on better stone. The ledge above is the one comfortable belay on the route."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 17,
+    "notes": "Crunch Time. Bouldery start into crack moves; the strongest pitch of the route. Chains at the top; linking with pitch 1 and lowering works with a 70 m rope."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "lengthM": 34,
+    "crux": true,
+    "notes": "Overtime. Exposed and scrappy. Dodge the large flake by going right into a dirty corner; above it, the crux is a step left onto better rock on an open face, finishing in an alcove. A two-bolt anchor without chains sits right of the pitch 2 chains."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119021170"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119021170": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_buzzer_beater.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "or_c_north_wall_north_slab_endless_sky": {
+  "area": "or_c_north_wall_north_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 23,
+    "bolts": 6,
+    "notes": "Slab climbing to the first anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 23,
+    "bolts": 3,
+    "notes": "Mostly third class with one brief 5.7 section. At the last bolt two anchors appear; take the right-hand set. Can link with pitch 1."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 50,
+    "bolts": 16,
+    "crux": true,
+    "notes": "Long final pitch through a right-facing dihedral, ending at anchors just short of the real summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122929106"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122929106": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_c_north_wall_north_slab_endless_sky.txt"
+   },
+   "changed": "Three pitches written with stated grades, lengths and bolt counts.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "or_c_north_wall_north_slab_the_malediction_route": {
+  "area": "or_c_north_wall_north_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Jinxed. Awkward start with strange moves up a narrow arete-and-dihedral section, finishing with a thin friction crux right under the anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "Cursed. Low-angle slab up to the headwall."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b/c",
+    "crux": true,
+    "notes": "Hexed. Takes the headwall, with a boulder problem over an overhang close to the finish."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114602110"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114602110": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_c_north_wall_north_slab_the_malediction_route.txt"
+   },
+   "changed": "Three named pitches written; no lengths or bolt counts are given.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "or_cougar_buttress": {
+  "area": "or_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 27,
+    "anchor": "2 pitons plus gear",
+    "notes": "Begin in a chimney with 25-30 feet of easy ground, then gain the crack system on the right wall and pass a squeeze slot. Easily combined with pitch 2."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 18,
+    "anchor": "2 bolts",
+    "notes": "A short corner leads to a small roof; step left around a shallower roof to a two-bolt belay on a ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Easy ground along the left-hand crack heads for a white shield of rock. Top out by the leafy right corner (5.7) or the cleaner left face on small gear (5.8)."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Traditional jamming up a crack that turns into a corner facing left, with two shallow roofs. Smaller gear is available at the second roof; a #4 is optional. Ends on a comfortable ledge."
+   },
+   {
+    "pitch": "5",
+    "notes": "Four finish options: a ramp angling left to a loose fourth-class top (5.2, 24 m); the same ramp to a second belay under an off-width (grade unknown); Cougar Headwall (5.11c, 20 m) straight up the face above the belay; or Cougar Express (5.8, 24 m) via a downclimb and a chimney."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117855924"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117855924": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_cougar_buttress.txt"
+   },
+   "changed": "Four main pitches plus the finishing options written. Pitch 5 grade left out since options range 5.2 to 5.11c.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "or_crown_point_alpenjager_west_face": {
+  "area": "or_crown_point",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 28,
+    "anchor": "2 bolts",
+    "notes": "A short vertical wall with four bolts, a steeper 5.9 section on three more, then easy going to a small ledge with a two-bolt belay under the headwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 47,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "The headwall. Enjoyable 5.8 for about 12 m to a mid-pitch anchor, then a horn, a bolt and the crux. Short steep bits of 5.8 to 5.10a follow; left-hand sidepulls help. Can also go as one long pitch needing 21 draws."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203150732"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203150732": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_crown_point_alpenjager_west_face.txt"
+   },
+   "changed": "Both pitches written. No rappel table: only an intermediate anchor is mentioned.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_crown_point_fairview_buttress": {
+  "area": "or_crown_point",
+  "pitch_detail": [
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 26,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Begins about 15 m off the ground at a two-bolt stance in a sheltered corner. Stem up, angle left to a bulge, reach blindly for the apex hold and pull over (5.10c). A 10 m shallow corner on three fixed nuts (5.10b) and a last overhang (5.10b) lead to a rap station."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Traverse right a few feet then up to a sloping ledge beneath a loose-looking blocky overhang. Clip the rap station, bypass the overhang on the right, and clip a fixed pin on dirty fourth-class ground to a two-bolt belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "lengthM": 28,
+    "notes": "Angles left across the upper buttress on steep, tiring terrain with good jugs between hard moves. Finishes at a rap station with a hanging belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "notes": "Continue leftward, then over a small overhang (5.9). The rock is more broken above, but difficulty drops toward the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127120637"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127120637": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_crown_point_fairview_buttress.txt"
+   },
+   "changed": "Pitches 2-5 written using the text numbering. Pitch 1 is described as unknown, so it is omitted.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored count 5; text gives no detail for pitch 1."
+  }
+ },
+ "or_dilley_s_delight": {
+  "area": "or_old_man_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 18,
+    "anchor": "gear anchor",
+    "notes": "A fourth-class ramp reaches a big crack on the northwest face; climb the crack to a notch on the west side and build a gear anchor (#2 and #3)."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 24,
+    "bolts": 1,
+    "anchor": "bolted summit anchor",
+    "notes": "Follow the crack to a cave, bypass old bolts, continue over a bulge and the next crack. Traverse right at the bolt to a low-angle gully and up to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114219993"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114219993": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_dilley_s_delight.txt"
+   },
+   "changed": "Two pitches written. No grade is given for pitch 2.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "or_drillas_in_the_mist": {
+  "area": "or_misty_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 24,
+    "anchor": "bolted rap anchor",
+    "notes": "Climbs a gully where bolts are placed oddly because of rock quality; plenty of good holds, some stemming, ending on slab. Roughly 10 bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 18,
+    "bolts": 4,
+    "anchor": "bolted rap anchor",
+    "notes": "A leftward traverse across the slab. After the first bolt, downclimb slightly to small footholds, then keep going left with minor ups and downs."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.2",
+    "lengthM": 21,
+    "bolts": 5,
+    "anchor": "bolted rap anchor",
+    "notes": "Easy, grassy; pass a bush on its left and reach a big sloping ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 29,
+    "anchor": "bolted rap anchor",
+    "notes": "Move left, then up and right along the ridge crest past a few powerful moves and mantles, finishing with easy scrambling. About 8 bolts. Two anchors top out the route; the lower one gives a cleaner rappel."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "anchor": "bolted anchors",
+    "station": "Top of the route, lower of the two anchors",
+    "notes": "Rap about 90 feet over two small bulges to the next anchors."
+   },
+   {
+    "n": 2,
+    "anchor": "bolted anchors",
+    "station": "Anchors partway down",
+    "notes": "Rap about 90 feet, swinging slightly right, to the anchors above pitch 1."
+   },
+   {
+    "n": 3,
+    "anchor": "bolted anchors",
+    "station": "Anchors atop pitch 1",
+    "notes": "Rap to the start of the route."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121208736"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121208736": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_drillas_in_the_mist.txt"
+   },
+   "changed": "Four pitches written. Rappel table from the current rap beta, stations top to bottom; lengths given as about, so left in notes.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "or_eagle_s_dare": {
+  "area": "or_acker_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 46,
+    "bolts": 11,
+    "notes": "An easy-angled slab with three bolts reaches a belay; continue through it and clip eight more bolts on well-protected terrain."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 46,
+    "notes": "Trend right from the belay over an overlap onto a buttress, going by an old two-bolt belay that is now one bolt and a stud. The featured buttress leads to another belay."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 12,
+    "bolts": 4,
+    "notes": "Short four-bolt traverse right to the belay below the next corner. Can link with the previous pitch, with some rope drag and pendulum risk."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 46,
+    "bolts": 15,
+    "notes": "Fifteen bolts protect the climb into the corner."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 61,
+    "bolts": 12,
+    "notes": "Featured headwall climbing with generous bolt spacing, twelve bolts in all. Pass the mid-pitch anchors and continue up the nose; the line above them lies up and left of the anchor, not toward the extra bolt on its right. Expect about 25 feet to the next bolt."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 18,
+    "anchor": "2 bolts",
+    "notes": "Rappel roughly 30 feet into the saddle, scramble up blocks, and belay at a two-bolt anchor on the neighbouring fin under the lookout. Locate it before rappelling."
+   },
+   {
+    "pitch": "7",
+    "lengthM": 12,
+    "notes": "Exposed fourth-class mossy corner, sling a tree, then follow the crack left of the tree up to the first rappel anchor used on the way in."
+   },
+   {
+    "pitch": "8",
+    "lengthM": 8,
+    "notes": "A brief final pitch over the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113728534"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113728534": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_eagle_s_dare.txt"
+   },
+   "changed": "Eight pitches written following the amended numbering, which merges some of the older guide pitches. No pitch grades given in that numbering, so none are written. No rappel table: seven raps are mentioned without per-station detail.",
+   "pitch_count_found": 8,
+   "other_findings": "Original crux 5.9+ and traverse grades use a different pitch numbering and are not mapped here."
+  }
+ },
+ "or_east_face": {
+  "area": "or_monkey_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "C2",
+    "anchor": "sling belay",
+    "notes": "The crack goes by aid or free (free 5.12c), ending at a sling belay. Takes lots of nuts."
+   },
+   {
+    "pitch": "2",
+    "grade": "C2",
+    "bolts": 4,
+    "anchor": "2 new bolts",
+    "notes": "Aid the crack past four bolts (free 5.13d). Belay from two new bolts. Pitches 1 and 2 link with a 60 m rope."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6 C1",
+    "notes": "A bolt ladder passes an old belay and reaches a slab (free 5.10b), with many old bolts, and ends at the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105918222"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105918222": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_east_face.txt"
+   },
+   "changed": "Three pitches written. Free grades are given alongside aid; stored grade lists both.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ }
+}

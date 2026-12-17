@@ -50,7 +50,7 @@ room for side-panel ads later. The phone app keeps its own look.
   - **On a route page the phone's top bar names the climb** (owner 2026-12-16: "add the name of the climb and
     specific last area tree name ... at the top of every tab on the route as you scroll down ... squeeze the top
     right buttons further right"). `_rtHead` in `ClimbMatch.jsx` (phone, `tab==="routes"`, a `selRoute`): beside
-    Back, the climb's name (15px; a long one shrinks in half-pixel steps to 12px to fit, then ends in "…"; the area line under it 10px; tapping it calls `scrollAppTop`), and under it the LAST area in the
+    Back and 10px clear of it, the climb's name (16px; a long one shrinks in half-pixel steps to 14px, then WRAPS to a second line at 14px, or 13px if two lines need it, and only past two lines ends in "…"; owner 2026-12-16: "sometimes it's too small ... more spacing between the back button". Refit on any width change of the name block (ResizeObserver, width only). The area line under it 11px; tapping it calls `scrollAppTop`), and under it the LAST area in the
     tree, resolved as RouteDetail does (`MOUNTAINS` by `mountainId`, else the row's `_dbArea`); no grade (owner).
     Tapping the area calls `openAreaById`. The bar is sticky, so it shows on every tab. On that screen only, the five
     icons (Saved, Notifications, Calendar, Messages, Menu) lose their boxes and close up to 32px with no gap; the

@@ -1,0 +1,22 @@
+{
+ "wa_northern_pickets": {
+  "_expect": {
+   "name": "Northern Pickets",
+   "region": "Washington"
+  },
+  "blurb": "The Northern Pickets are a group of steep alpine rock summits in the North Cascades of Washington, gathered around Luna Cirque. Mount Fury, Mount Challenger, Luna Peak and Phantom Peak rise above hanging glaciers and brushy cirques. Most of the climbs here are alpine routes, with a smaller share of mountaineering and scrambling objectives. Grades range from class 3 and 4 terrain up to 5.9 and 5.10 rock. The summits mostly call for alpine rock climbing and glacier travel, and every approach involves difficult off-trail travel. The range bends into a C shape, with Challenger and its large glacier at the north end and Luna at the eastern end. Glaciers open up around August, which makes crevasses and moats a late-season problem.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119571230/northern-pickets",
+    "https://summitpost.org/picket-range/171088"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_constellation_boulders": "only the Tieton River parent page describes the area (one line on the boulders); no second page about the boulders themselves",
+  "wa_eastern_olympics": "only pages about the parent Olympic Mountains or single peaks; no page describing the Eastern Olympic Mountains as a climbing region (the Mountaineers page refused fetches)",
+  "wa_lower_crag": "one page about the crag itself plus a parent Chewiliken Creek Crags page that lists no routes, gives no rock, grades or season; not two substantive pages",
+  "wa_lower_snow_creek_area": "only the Icicle Creek parent page, which says nothing about this area; no page found about it or Goat Dome",
+  "wv_entrance_boulders_2": "pages found are about the whole Needleseye park, the parent, and none about this sector"
+ }
+}

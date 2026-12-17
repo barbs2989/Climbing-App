@@ -44,6 +44,7 @@ import { safeHref } from "../lib/safeUrl.js";
 
 const BASE = import.meta.env.BASE_URL;
 const NONE = [];
+const EDIT_CAP = 1000; // the most held edits the table reads at once (oldest first)
 
 // ── value display ────────────────────────────────────────────────────────────────────
 const isPrim = (v) => v == null || typeof v !== "object";
@@ -75,10 +76,18 @@ function useAiVerdicts(enabled) {
     queryKey: ["review-ai-verdicts"],
     enabled: !!supabase && !!enabled,
     queryFn: async () => {
-      const { data, error } = await supabase.from("review_ai_verdicts")
-        .select("item_kind,item_id,item_hash,ai_value,verdict,confidence,sources,reasoning,model,checked_at,auto_action,auto_note,auto_at,auto_hash").limit(5000);
-      if (error) throw error;
-      const by = {}; (data || []).forEach((v) => { by[v.item_kind + ":" + v.item_id] = v; });
+      // PAGED: the API caps one read at its max-rows (1000 on a hosted project), so `.limit(5000)` quietly
+      // returned the first 1000 and every verdict after them read as "Not checked yet" -- and a row that
+      // looked unchecked could be approved by hand without the AI's disagreement shown beside it.
+      const by = {};
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase.from("review_ai_verdicts")
+          .select("item_kind,item_id,item_hash,ai_value,verdict,confidence,sources,reasoning,model,checked_at,auto_action,auto_note,auto_at,auto_hash")
+          .order("item_kind").order("item_id").range(from, from + 999);
+        if (error) throw error;
+        (data || []).forEach((v) => { by[v.item_kind + ":" + v.item_id] = v; });
+        if (!data || data.length < 1000) break;
+      }
       return by;
     },
   });
@@ -182,7 +191,7 @@ function Desk({ admin }) {
     {admin ? <HealthStrip /> : null}
     <div role="tablist" aria-label="Review sections" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14, borderBottom: "1px solid " + C.border, paddingBottom: 12 }}>
       {SECTIONS.filter(([, , rev]) => admin || rev).map(([k, label]) => {
-        const c = n ? n[k] : null;
+        const c = n ? (k === "edits" && !admin ? n.fieldEdits + n.flags : n[k]) : null; // a reviewer is not shown wall orders, so they are not in the count either
         return <button key={k} role="tab" aria-selected={sec === k} className={"rd-btn" + (sec === k ? " rd-ok" : "")} onClick={() => pick(k)}>{label}{c ? " · " + c : ""}</button>;
       })}
     </div>
@@ -221,7 +230,7 @@ function ProposalsSection() {
 
 // ── the table ────────────────────────────────────────────────────────────────────────
 function EditsTable({ admin }) {
-  const editsQ = useFieldContributions("pending", 1000);
+  const editsQ = useFieldContributions("pending", EDIT_CAP);
   const flagsQ = useOpenRouteFlags(true);
   const fieldsQ = useContributionFields();
   const aiQ = useAiVerdicts(true);
@@ -392,6 +401,7 @@ function EditsTable({ admin }) {
       {bulk.length ? <button className="rd-btn rd-ok" disabled={!!busy} onClick={runBulk}>{busy === "bulk" ? "Approving…" : (bulk.length === 1 ? "Approve the 1 edit" : "Approve all " + bulk.length + " edits") + " the AI confirmed (2 sources)"}</button> : null}
     </div>
     {msg ? <div role={msg.ok ? "status" : "alert"} style={{ background: msg.ok ? C.greenBg : C.redBg, color: msg.ok ? C.green : C.red, border: "1px solid " + (msg.ok ? C.greenDim : C.red), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, marginBottom: 10 }}>{msg.text}</div> : null}
+    {editsQ.data && editsQ.data.length >= EDIT_CAP ? <div role="alert" style={{ color: C.amber, fontSize: 13, marginBottom: 10 }}>This table shows the oldest {EDIT_CAP} held edits only; more are waiting. Work these, then reload to see the rest.</div> : null}
     {loadErr ? <div role="alert" style={{ color: C.red, fontSize: 13, marginBottom: 10 }}>Could not load the queue — {loadErr.message}. This is not a report that it is empty.</div> : null}
     {editsQ.isLoading || flagsQ.isLoading || ordersQ.isLoading ? <p style={{ color: C.textMuted }}>Loading the queue…</p>
       : !shown.length ? <p style={{ color: C.textMuted }}>{rows.length ? "Nothing matches these filters." : "Nothing to review — no held edits, no open flags and no suggested wall orders."}</p>

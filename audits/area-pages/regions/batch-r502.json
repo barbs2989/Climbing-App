@@ -1,0 +1,35 @@
+{
+ "ca_cougar_crag": {
+  "_expect": {
+   "name": "Cougar Crag",
+   "region": "California"
+  },
+  "blurb": "Cougar Crag is a small two-part crag in North San Diego County, a short way east of Interstate 15 along Highway 76. Cougar Crag East holds the most climbs and is mostly sport, with a few boulder problems. Cougar Crag West is mostly trad, with a couple of top-rope lines. Grades run from 5.6 to 5.11, with 5.10 the most common. The crag is mostly sunny, with some shade in the evening. Sport climbing has been growing here, with new routes added where there were once only a few top-rope anchors.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107931002/cougar-crag",
+    "https://www.mountainproject.com/area/109948010/cougar-crag-east",
+    "https://www.mountainproject.com/v/109948138"
+   ]
+  }
+ },
+ "ca_groupsites_4_5": {
+  "_expect": {
+   "name": "Groupsites 4&5",
+   "region": "California"
+  },
+  "blurb": "Groupsites 4&5 is a bouldering area on Black Mountain in the San Jacinto Mountains, near Idyllwild and Pine Cove. Problems are spread over three zones, with 4&5 North holding the most, then 4&5 South and 4&5 Center. Grades run from VB to V7, with most between V0 and V4. Black Mountain's rock is grippy, sharp granite, with thin edges, slopers, seams and cracks, and the mountain sits at about 7,000 feet. Spring and fall are the best seasons there, with cool, dry air and good friction. Summer is hot and sunny, and winter snow often covers the mountain.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110292175/groupsites-45",
+    "https://blog.kayaclimb.com/black-mountain-bouldering-guide-how-when-and-where/"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_the_warm_up_sector": "Every page found is about the parent Hunter Creek Bouldering; none covers this sector itself.",
+  "ca_dale_s_camp": "Only the parent Buttermilk Country page describes it; no second page about Dale's Camp itself could be fetched.",
+  "ca_dog_pile_area": "Only one page (Mountain Project) about the area itself; other pages found were about the parent Santee Boulders or single problems.",
+  "ca_group_campsite_8": "The fetched area page was for a different campsite (Group Campsite 5); sources unreliable."
+ }
+}

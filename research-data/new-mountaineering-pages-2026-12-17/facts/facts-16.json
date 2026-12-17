@@ -1,0 +1,457 @@
+{
+ "ut_delano_peak_north_ridge_from_big_john_flat": {
+  "area": "ut_delano_peak",
+  "facts": {
+   "overview": [
+    {"fact": "Delano Peak is the high point of the Tushar Mountains, about 12,169 ft.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "The north ridge route is a grassy ridge walk with open meadows; it ends on a grassy slope to the summit. Rated class 1 by the page, out and back.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+    {"fact": "A faint social trail follows part of the ridge but is hard to follow; the page advises simply staying on the ridge line, which curves east then wraps south up to the summit.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+    {"fact": "Mountain goats (a herd of 200-300, introduced 1986) live on the grassy slopes of Delano and Mount Holly.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Summit has a sign and a register; views north to Mount Belknap and Mount Baldy.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "approach": [
+    {"fact": "Start is a small pullout at the end of the forest road; the north ridge start is a few hundred feet from the alternative closed-road start (closed road #224), but starting higher gives the better ridge views.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+    {"fact": "From the start a social trail heads east along the ridge, then the ridge bends south to the summit; no junctions to follow, just keep to the ridge.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+    {"fact": "The west-ridge alternative from Delano Peak Trailhead on FR 123 follows closed road #224, which becomes single track through meadows; 1.5 mi to the summit, 1,500 ft gain.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "descent_text": [
+    {"fact": "Out and back: the north ridge route is listed as out/back, return the same way along the ridge.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+    {"fact": "Option: continue south along the crest 1.5 mi to 11,985 ft Mount Holly, then descend its west slope to the Skyline Trail and back to FR 123.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "season": [
+    {"fact": "The Tushars are accessible only after snowmelt, July through September.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Page report from early September; the dirt roads were muddy after rain.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"}
+   ],
+   "hazards": [
+    {"fact": "Muddy, slick forest roads after rain; the reporter slid close to a cliff edge on the drive in.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+    {"fact": "Remote area with limited reception and wayfinding; suited to experienced hikers.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Social trail on the ridge is not easy to follow.", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"}
+   ],
+   "approach_logistics": [
+    {"fact": "Trailhead on FR 123 near Big John Flat, the range's primitive camping area, a little down the road from the Delano Peak Trailhead.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Roads to the trailhead are dirt and can be muddy; Big John Flat is reached by FR 123 from SR 153 (Belknap trailhead is about 10 mi north of the SR 153 / FR 123 junction).", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "trailhead": {"name": "Delano Peak north ridge start near Big John Flat (FR 123)", "lat": 38.384781, "lng": -112.396543, "coord_url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"},
+   "gain_ft": [{"value": 1200, "fact": "1,200 ft net gain, 4.5 mi round trip out and back via the north ridge", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"}, {"value": 1500, "fact": "1,500 ft gain over 1.5 mi on the west-ridge trail from the Delano Peak Trailhead on FR 123", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}],
+   "dist": [{"miles": 4.5, "kind": "round trip", "fact": "4.5 mi round trip via north ridge, 2-4 hours", "url": "https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/"}, {"miles": 1.5, "kind": "one way", "fact": "1.5 mi one way on the west-ridge trail from the FR 123 trailhead", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}]
+  },
+  "sources": ["https://stavislost.com/hikes/trail/delano-peak-via-north-ridge/", "https://www.visitutah.com/articles/three-summits-tushar-mountains"],
+  "doubts": "The two pages describe different starts (stavislost north ridge start at 38.3848,-112.3965, ~4.5 mi RT, 1,200 ft; visitutah west-ridge trail from 38.3675,-112.3956, 1.5 mi one way, 1,500 ft). Stored 1,500 ft/2.2 mi matches visitutah's numbers, which are for the west ridge from the lower trailhead. Class 1 per stavislost, class 2 per catalog. Summit elevation 12,169 (pages) vs 12,174 (catalog)."
+ },
+ "ut_deseret_peak_south_willow_canyon_trail": {
+  "area": "ut_deseret_peak",
+  "facts": {
+   "overview": [
+    {"fact": "Deseret Peak is the highest summit in the Stansbury Mountains, about 11,031-11,035 ft, in the Deseret Peak Wilderness; the standard route is the trail up South Willow Creek / Mill Fork, class 1.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "The trail climbs through aspen, then fir and spruce, crossing large open meadows; the last stretch is switchbacks to a ridge saddle, then along the ridge to the summit.", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/mill-fork-trail-752"},
+    {"fact": "Views from the ridge and summit cover the Bonneville Salt Flats, the Great Salt Lake, Skull Valley and Nevada ranges.", "url": "https://www.deseret.com/2010/9/2/20138270/hike-of-the-week-deseret-peak-trail/"},
+    {"fact": "Large cliffs drop from the peak toward South Willow Canyon.", "url": "https://www.summitpost.org/mountain/151580"}
+   ],
+   "approach": [
+    {"fact": "Trail starts by the restrooms at Loop Campground at the end of South Willow Canyon Road.", "url": "https://www.deseret.com/2010/9/2/20138270/hike-of-the-week-deseret-peak-trail/"},
+    {"fact": "About 0.75 mi up through aspens, cross the stream bed and reach a fork: right goes to Willow Lakes, left goes to Deseret Peak.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "Then about 1.5 mi up Mill Fork, climbing nearly 2,000 ft through meadows, to a saddle at the head of the canyon; the saddle is at 3.1 mi from the trailhead.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "Saddle to summit is about 0.9 mi along the ridge.", "url": "https://www.deseret.com/2010/9/2/20138270/hike-of-the-week-deseret-peak-trail/"}
+   ],
+   "descent_text": [
+    {"fact": "Many hikers return the same way down Mill Fork.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "Loop option: continue north from the summit about 2 mi on the ridge to a fork, take the south fork down Pockets Fork / Dry Lake Fork trail to the trailhead; the loop is about 8.4 mi round trip.", "url": "https://www.summitpost.org/mountain/151580"}
+   ],
+   "season": [
+    {"fact": "Usually hiked between Memorial Day and late October; the upper parking lot is closed in winter and generally opens fully in May.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "Parking lot opens fully in May.", "url": "https://en.wikipedia.org/wiki/Deseret_Peak"}
+   ],
+   "hazards": [
+    {"fact": "No water on the trail; carry plenty.", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/mill-fork-trail-752"},
+    {"fact": "Strong wind and lightning risk on the ridge saddle; one party was turned back there by storm.", "url": "https://www.deseret.com/2010/9/2/20138270/hike-of-the-week-deseret-peak-trail/"},
+    {"fact": "Occasional summer thundershowers.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "Winter: gate closed from about November 1, adding about 4 miles of road walk; avalanche danger on couloirs.", "url": "https://www.summitpost.org/mountain/151580"}
+   ],
+   "approach_logistics": [
+    {"fact": "From Grantsville, go south on 400 West (West Street) about 6 mi, turn right (west) onto South Willow Canyon Road, about 8 mi total to Loop Campground and trailhead; road gravel near the forest boundary.", "url": "https://www.deseret.com/2010/9/2/20138270/hike-of-the-week-deseret-peak-trail/"},
+    {"fact": "Page says: turn south on Cooley Street in Grantsville, then west on South Willow Canyon Road to its end; trailhead sign at the start.", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/mill-fork-trail-752"},
+    {"fact": "Gravel road is closed in winter; a steel gate is usually shut around November 1. Restrooms at the trailhead; no fee to climb; campsites at Loop Campground cost about $14 a night.", "url": "https://www.summitpost.org/mountain/151580"},
+    {"fact": "Road is paved but pitted with chuckholes and not recommended for trailers; the campground is 4.5 mi up the canyon from the forest boundary.", "url": "https://www.recreation.gov/camping/campgrounds/10048215"}
+   ],
+   "gain_ft": [{"value": 3595, "fact": "7.4 mi out and back, gains 3,595 ft", "url": "https://en.wikipedia.org/wiki/Deseret_Peak"}, {"value": 3600, "fact": "8 mi round trip, 3,600 ft gain", "url": "https://www.summitpost.org/mountain/151580"}],
+   "dist": [{"miles": 7.4, "kind": "round trip", "fact": "7.4 mi out and back", "url": "https://en.wikipedia.org/wiki/Deseret_Peak"}, {"miles": 8, "kind": "round trip", "fact": "8 mi round trip", "url": "https://www.summitpost.org/mountain/151580"}]
+  },
+  "sources": ["https://www.summitpost.org/mountain/151580", "https://en.wikipedia.org/wiki/Deseret_Peak", "https://www.deseret.com/2010/9/2/20138270/hike-of-the-week-deseret-peak-trail/", "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/mill-fork-trail-752"],
+  "doubts": "Recreation.gov URL was only seen via a search summary (not opened). Grantsville turn names differ (Cooley St vs 400 West); distances to the canyon differ (6 vs 8 mi). Stored 6.4 km one way = 4.0 mi, consistent."
+ },
+ "ut_dromedary_peak_triple_traverse_from_sunrise_peak": {
+  "area": "ut_dromedary_peak",
+  "facts": {
+   "overview": [
+    {"fact": "The Triple Traverse is an exposed ridge scramble over Twin Peaks, Sunrise Peak and Dromedary Peak on the ridge dividing Big and Little Cottonwood Canyons; rated class 3-4 on SummitPost, rotten rock in places.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"},
+    {"fact": "The Sunrise-to-Dromedary leg: from Sunrise summit, descend west keeping close to the ridge crest (knife edge drop to the north, some loose rock) to the Sunrise-Dromedary saddle.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"},
+    {"fact": "A cliff band blocks the saddle: drop off the ridge to the north 50-100 ft to a branching chute that bypasses the cliff and ends on the Dromedary ridge; from there an easy class 2 scramble reaches the summit.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"},
+    {"fact": "The Twin Peaks to Sunrise section is the hardest of the whole route per Hiking Project; Sunrise Peak is also called O'Sullivan Peak.", "url": "https://hikingproject.com/trail/7054066/the-triple-traverse-route"},
+    {"fact": "Twin Peaks main summit to Dromedary summit is 1.28 mi along the ridge.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"},
+    {"fact": "Short class 4 moves on the Twin Peaks north ridge, never sustained; exposure on the west side in places.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"}
+   ],
+   "approach": [
+    {"fact": "Hike the Broads Fork Trail #055; at the split, one fork continues deeper into Broads Fork, the other goes to the steep slide path called Bonkers, which climbs to the saddle at the top of Stairs Gulch.", "url": "https://hikingproject.com/trail/7054066/the-triple-traverse-route"},
+    {"fact": "From that saddle gain the ridge north of Twin Peaks east summit and follow it to the summit, then the west summit; drop west into a small couloir to bypass 5th-class downclimbing and regain the ridge, reaching the Twin Peaks-Sunrise saddle.", "url": "https://hikingproject.com/trail/7054066/the-triple-traverse-route"},
+    {"fact": "Alternative approach: Robinson Variation up the north ridge of Twin Peaks, leaving the Broads Fork trail at a split after just over 2 mi and about 2,000 ft of gain, near the lower meadow.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"},
+    {"fact": "SummitPost says to climb to one end of the route by any Broads Fork Twin Peaks or Dromedary route.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"}
+   ],
+   "descent_text": [
+    {"fact": "From Dromedary drop along the east ridge (the north ridge is a much harder descent); the Lake Blanche trail gives a loop back since Lake Blanche Fork and Broads Fork share the same trailhead.", "url": "https://hikingproject.com/trail/7054066/the-triple-traverse-route"},
+    {"fact": "One party descended the Lake Blanche Trail back to the same parking lot; Lake Blanche trailhead is on the east side of the S-curve lot, Broads Fork trailhead at the southwest corner.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"}
+   ],
+   "season": [
+    {"fact": "Reported done in early fall (leaf colors, cooler temperatures); an estimated 12-hour day for the whole traverse.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"}
+   ],
+   "hazards": [
+    {"fact": "Rotten, loose rock and exposure on the ridge.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"},
+    {"fact": "Knife-edge drop to the north west of Sunrise summit; loose rock on the descent.", "url": "https://www.summitpost.org/route/160024/triple-traverse.html"},
+    {"fact": "Some 5th-class downclimbing on the ridge between Twin Peaks and Sunrise is avoided by dropping into a small couloir.", "url": "https://hikingproject.com/trail/7054066/the-triple-traverse-route"},
+    {"fact": "Thunderclouds can build on a long ridge day; one party started at 7 am after overnight lightning and bonked from heat and low water on an earlier attempt.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"},
+    {"fact": "Loose scree and talus on the way to the Twin Peaks north ridge.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"}
+   ],
+   "approach_logistics": [
+    {"fact": "Trailhead is the Mill B South / Broads Fork trailhead at the southwest corner of the S-curve parking lot in Big Cottonwood Canyon; the lot has a restroom. Lake Blanche trailhead is at the east side of the same lot.", "url": "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"},
+    {"fact": "Lake Blanche Fork and Broads Fork trails share a trailhead.", "url": "https://hikingproject.com/trail/7054066/the-triple-traverse-route"}
+   ],
+   "trailhead": {"name": "Broads Fork / Mill B South Trailhead (S-curve lot, Big Cottonwood Canyon)"},
+   "gain_ft": [],
+   "dist": []
+  },
+  "sources": ["https://www.summitpost.org/route/160024/triple-traverse.html", "https://hikingproject.com/trail/7054066/the-triple-traverse-route", "https://summitpost.org/good-things-come-in-threes-triple-traverse/917637"],
+  "doubts": "No trustworthy trailhead-to-Dromedary distance or gain found. Hiking Project stat line says 6.5 mi point to point, 3,511 ft up / 2,960 ft down, low 8,226, high 11,229: that track clearly does not start at the trailhead (about 7,400 ft) and the high point exceeds the 11,107 summit, so not used as gain_ft/dist. The route as the pages describe it is the whole Twin Peaks-Sunrise-Dromedary traverse; no page describes a route 'from Sunrise Peak' specifically except the final leg. Catalog grade class 4 vs SummitPost class 3-4 (Hiking Project says 'very difficult'). Season facts thin."
+ },
+ "ut_gilbert_peak_west_spur_from_dollar_lake": {
+  "area": "ut_gilbert_peak",
+  "facts": {
+   "overview": [
+    {"fact": "West Spur is the most used route on Gilbert Peak (13,442 ft), from Henrys Fork via Dollar Lake; mostly class 2 with a little class 2+, usually 2 days (sometimes 2.5).", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"},
+    {"fact": "Above Dollar Lake a grassy slope starts steep and eases; the last half mile or so to the summit is class 2 boulder-hopping on a rocky slope.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "The route is a long slog: the ridge looks close but takes a long time to reach. Gunsight Peak (13,263 ft) lies south along the ridge from the summit.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "Henrys Fork to Dollar Lake is one of the most crowded routes in the Uintas because of Kings Peak traffic.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"}
+   ],
+   "approach": [
+    {"fact": "From Henrys Fork Trailhead the first five or so miles stay in forest alongside Henrys Fork creek, then the trail crosses meadow basin with Kings Peak in view.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "Leave the Henrys Fork trail to the left toward Dollar Lake; the lake is unsigned so check the map. Dollar Lake is a heavily used camp area.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "From Dollar Lake head for the ridge: minor bushwhacking through steep forest and a short marshy stretch to get above treeline; after that the route is obvious up the grassy spur.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "Gilbert is the closest 13er in Utah to a road, still about 20 mi round trip from the nearest road.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"}
+   ],
+   "descent_text": [
+    {"fact": "Reverse the route: the page's party returned by the ascent ridge; the out/back route is 23.2 mi round trip.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"}
+   ],
+   "season": [
+    {"fact": "Normal summer season is July through September; mosquitoes are very thick in July.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"},
+    {"fact": "Henrys Fork trailhead road is usually open May until October or early November; between those dates the road is closed 3 to 3.5 mi from the trailhead.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"}
+   ],
+   "hazards": [
+    {"fact": "Thick mosquitoes in July.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"},
+    {"fact": "Steep, rocky class 2 slope near the summit; boulder-hopping.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "Slope off Gunsight Peak is deceptively rocky; better to return via the saddle.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "In winter powdery snow below treeline makes the approach slow; the trip is 3-4 days.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"}
+   ],
+   "approach_logistics": [
+    {"fact": "From I-80 exit 39 in Wyoming go south on route 414 for 6 mi to Mountain View; stay right on route 410 toward Robertson; at about 6.8 mi the road turns right, go straight onto gravel and continue about 12.3 mi to an intersection, turn left (right goes to China Meadows, 7 mi), go about 7.7 mi to a hairpin, continue straight and follow 3 mi to Henrys Fork trailhead.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"},
+    {"fact": "Long dirt road, passable by any car.", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+    {"fact": "Henrys Fork Campground is at the trailhead; no permits required.", "url": "https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html"}
+   ],
+   "trailhead": {"name": "Henrys Fork Trailhead", "lat": 40.90917, "lng": -110.3312, "coord_url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"},
+   "gain_ft": [{"value": 5200, "fact": "5,200 ft net gain for Gilbert plus Gunsight out and back from Henrys Fork, 23.2 mi", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"}],
+   "dist": [{"miles": 23.2, "kind": "round trip", "fact": "23.2 mi out and back including Gunsight Peak", "url": "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"}]
+  },
+  "sources": ["https://www.summitpost.org/mountain/rock/151828/gilbert-peak.html", "https://stavislost.com/hikes/trail/gilbert-peak-and-gunsight-peak/"],
+  "doubts": "The 23.2 mi / 5,200 ft figure includes the extra Gunsight Peak summit, so Gilbert alone is somewhat less; stored 18.7 km (11.6 mi) one way is close to half of 23.2. Summit elevation 13,442 (stavislost) vs 13,448 (catalog)."
+ },
+ "ut_hayden_peak_summit_standard_route": {
+  "area": "ut_hayden_peak_summit",
+  "facts": {
+   "overview": [
+    {"fact": "Hayden Peak (12,479 ft) has no trail to the summit; it is climbed by an experienced hiker via a spur ridge from the Highline Trailhead to the ridge between Hayden and Mount Agassiz, then north along that ridge.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "Rated class 3 YDS; several small cliff bands on the spur ridge need route finding; a class 3 move through them is marked with cairns, and losing the line can lead to class 4.", "url": "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"},
+    {"fact": "Boulder hopping along the main ridge to a gendarme (small peak) guarding the summit; pass it on the west side, then scramble back up to the ridge; loose rock and exposure here.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "After regaining the ridge the route passes under the summit on the east side and climbs the north ridge to the top.", "url": "https://climb-utah.com/Uinta/hayden.htm"}
+   ],
+   "approach": [
+    {"fact": "Highline Trailhead is just a place to park; the route does not use a trail. Look east to see a spur ridge leading to the Hayden/Agassiz ridge and climb it, easiest staying on top of the ridge.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "Trail walking lasts only briefly before leaving it to meet the ridge to the saddle between Hayden and Mount Agassiz.", "url": "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"},
+    {"fact": "The spur ridge meets the Hayden/Agassiz ridge at about 40.7253, -110.8478, then turn north along the main ridge to the summit.", "url": "https://climb-utah.com/Uinta/hayden.htm"}
+   ],
+   "descent_text": [
+    {"fact": "Return the way you came; options on the way down are gullies that avoid down-climbing the first class 3 move.", "url": "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"}
+   ],
+   "season": [
+    {"fact": "Hike is dangerous in spring and early summer, before July 15, because parts of the route stay snow packed and slippery.", "url": "https://climb-utah.com/Uinta/hayden.htm"}
+   ],
+   "hazards": [
+    {"fact": "Afternoon thunderstorms are very common and lightning often strikes this summit; avoid in stormy weather.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "Loose rock and exposure near the gendarme.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "Snow-packed, slippery sections before mid-July.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "Cliff bands on the spur ridge; class 4 terrain if the marked line is lost.", "url": "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"},
+    {"fact": "Mosquitoes common.", "url": "https://climb-utah.com/Uinta/hayden.htm"}
+   ],
+   "approach_logistics": [
+    {"fact": "Highline Trailhead is at mile marker 34.2 on Highway 150 (Mirror Lake Highway): 34 mi east of Kamas, or 44 mi south of Evanston, Wyoming. Large parking area with information kiosk and pit toilet; any vehicle can reach it.", "url": "https://climb-utah.com/Uinta/hayden.htm"},
+    {"fact": "A use fee applies to visitors using recreation facilities along Highway 150.", "url": "https://climb-utah.com/Uinta/hayden.htm"}
+   ],
+   "trailhead": {"name": "Highline Trailhead (Mirror Lake Highway, SR 150, mile 34.2)", "lat": 40.7225, "lng": -110.8642, "coord_url": "https://climb-utah.com/Uinta/hayden.htm"},
+   "gain_ft": [{"value": 2100, "fact": "about 2,100 ft gain in a little over 2 mi each way, 4-5 hrs round trip", "url": "https://climb-utah.com/Uinta/hayden.htm"}, {"value": 2053, "fact": "2,053 ft gain, 3.63 mi round trip", "url": "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"}],
+   "dist": [{"miles": 2.2, "kind": "one way", "fact": "a little over 2 mi each way", "url": "https://climb-utah.com/Uinta/hayden.htm"}, {"miles": 3.63, "kind": "round trip", "fact": "3.63 mi round trip", "url": "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"}]
+  },
+  "sources": ["https://climb-utah.com/Uinta/hayden.htm", "https://www.theoutbound.com/utah/hiking/hike-to-hayden-peak-in-the-high-uintas"],
+  "doubts": "Page coordinates were degrees-minutes-seconds with a garbled symbol; converted by lead-in reading (40 43' 21\" N, 110 51' 51\" W). Junction coordinate 40 43' 31\", 110 50' 52\" converted likewise. Distances disagree: 2+ mi each way vs 3.63 mi round trip."
+ },
+ "ut_ibapah_peak_granite_creek_canyon": {
+  "area": "ut_ibapah_peak",
+  "facts": {
+   "overview": [
+    {"fact": "Ibapah Peak (12,087 ft) is the high point of the Deep Creek Range on Utah's far western border; the Granite Creek route runs up Granite Creek Canyon to the crest, then across a park-like saddle and up the southwest ridge.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Class 3 per stavislost; the summit trail removes most class 2 from the final ridge, with some tight switchbacks.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"},
+    {"fact": "Summit area has a rock shelter; views north to Haystack Peak, west to the Rubies, south to Red Mountain.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"}
+   ],
+   "approach": [
+    {"fact": "From the 4WD parking area start past a gated road on the left; the trail goes up Granite Creek Canyon, through meadows and forest, in good shape with a few blowdowns, cairns in places.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"},
+    {"fact": "Parking area below a short steep hill is at 6,800 ft; the old road continues through pinyon-juniper, a third ford, white fir and aspen, ending after a bit over 2 mi at an old parking area.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Trail leaves the road end west (left) into the leftmost fork of Granite Creek, steep in places, past a spring-fed meadow, to a park-like area on the crest of the range; leave the trail there (it continues down the west side to a private mine).", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "From the park head north up a sparse forest slope, cross the forested intermediate peak by its east side, then follow a use trail along the narrow ridge to a rocky saddle and climb the ridge in steep bursts, switchbacks on the bare face.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Alternative description: at the head of the canyon cross a grassy meadow bowl (losing a little height), climb a forested slope on its north end keeping right of the ridge crest (talus on the crest), pass a forested bump on its right, to a well-defined trail on the southwest ridge.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"}
+   ],
+   "descent_text": [
+    {"fact": "Reverse the route; one reporter found an easier descent than the ascent line by staying right of the ridge crest on dirt slopes.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"}
+   ],
+   "season": [
+    {"fact": "BLM road is closed December 1 to May 31 at the second creek crossing.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Hiked in autumn (aspen color) in the reports.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"}
+   ],
+   "hazards": [
+    {"fact": "Road is rocky and bouldery above the first ford; 2WD likely stops at the creek crossing; a short brutal hill above the parking spot damaged a skid plate.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Deadfall blocks the trail in places; trail hard to spot at the road end.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Class 2 talus on the upper ridge; tedious boulders on the ridge crest.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"},
+    {"fact": "Very remote; no water on the upper route except the canyon stream; one reporter ran out of water.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"}
+   ],
+   "approach_logistics": [
+    {"fact": "BLM sign for Granite Creek on the Snake Valley Road, south of Callao and south of the junction with the Weiss Highway; head west and northwest, turn west (left) (straight goes to a ranch). Reasonable road to the first ford of Granite Creek; rutted and bouldery after.", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"},
+    {"fact": "Parking area at 6,800 ft about 5.1 mi from the turn-off, just below a short steep hill; the road is officially closed at Camp Ethel (about 7,350 ft), 0.9 mi further. Creek crossing at 39.7795,-113.86635 stops 2WD; 4WD can drive about 1 mi past the page's parking spot to 39.79653,-113.89553.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"},
+    {"fact": "Granite Creek Road is rocky in spots; decent tires recommended.", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"}
+   ],
+   "trailhead": {"name": "Granite Creek parking below the steep hill (Granite Creek Road)", "lat": 39.7942, "lng": -113.8787, "coord_url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"},
+   "gain_ft": [{"value": 7300, "fact": "7,300 ft net gain for Ibapah plus Haystack Peak, 16.2 mi round trip", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"}],
+   "dist": [{"miles": 12, "kind": "round trip", "fact": "12 mi round trip estimated from the 6,800 ft parking, Ibapah only", "url": "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"}, {"miles": 16.2, "kind": "round trip", "fact": "16.2 mi including Haystack Peak", "url": "https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/"}]
+  },
+  "sources": ["https://stavislost.com/hikes/trail/ibapah-peak-and-haystack-peak/", "https://user.xmission.com/~donn/deep_creeks/ibapah_peak.html"],
+  "doubts": "Stored 7,300 ft / 13 km (8.1 mi) one-way appear to come from the 16.2 mi Ibapah+Haystack track, which adds Haystack; the Ibapah-only trip is about 12 mi round trip (Donn Seeley, estimated) from 6,800 ft. Gain for Ibapah alone not stated (summit minus 6,800 = at least 5,287 ft)."
+ },
+ "ut_kings_peak_swift_creek_trail": {
+  "area": "ut_kings_peak",
+  "facts": {
+   "overview": [
+    {"fact": "Kings Peak (13,528 ft) is Utah's high point in the High Uintas Wilderness; the final route from Anderson Pass is the north ridge, class 1+, worn boot path, about an hour from the pass (about a mile).", "url": "https://summitpost.org/kings-peak/150376"},
+    {"fact": "The Swift Creek approach avoids Henrys Fork crowds; the route from Swift Creek via Bluebell Pass and Milk Lake is class 2, about 40 mi round trip, usually 4 days.", "url": "https://summitpost.org/swift-creek-yellowstone-creek/160822"},
+    {"fact": "Between Milk Lake and Anderson Pass the route contours a bench of alpine meadows with no trail, easy to follow in open terrain.", "url": "https://summitpost.org/kings-peak/150376"}
+   ],
+   "approach": [
+    {"fact": "Hike about half a mile up the Yellowstone Creek Trail from the trailhead to a junction; keep straight for 17 mi of forest trail to Anderson Pass, or turn right on the Swift Creek Trail.", "url": "https://summitpost.org/kings-peak/150376"},
+    {"fact": "Swift Creek Trail climbs onto a ridge crest, follows Swift Creek past beaver ponds, reaching Deer Lake (10,200 ft) at 6 mi; 0.75 mi past the lake turn left at a junction, pass Farmers Lake and cross Bluebell Pass (about 11,600 ft), then descend to Milk Lake.", "url": "https://summitpost.org/kings-peak/150376"},
+    {"fact": "No trail past Milk Lake: follow the base of the ridge east to Anderson Pass, then south on the ridge to the summit.", "url": "https://summitpost.org/kings-peak/150376"},
+    {"fact": "Swift Creek trail ascends about 1,000 ft quickly before running along the creek; beaver activity makes the trail hard to follow in one spot and there is a tenuous creek crossing.", "url": "https://backcountrypost.com/threads/uintas-kings-peak-from-swift-creek-th.4125/latest"}
+   ],
+   "descent_text": [
+    {"fact": "One party returned by the Yellowstone Creek trail as a loop (about 40 mi total); the Yellowstone Creek trail is long and mostly in forest.", "url": "https://backcountrypost.com/threads/uintas-kings-peak-from-swift-creek-th.4125/latest"},
+    {"fact": "Or reverse the Swift Creek route over Bluebell Pass.", "url": "https://summitpost.org/swift-creek-yellowstone-creek/160822"}
+   ],
+   "season": [
+    {"fact": "A party climbed it in early September; peak is the high point and snow-free season is summer (Henrys Fork page: July through September for Gilbert nearby).", "url": "https://backcountrypost.com/threads/uintas-kings-peak-from-swift-creek-th.4125/latest"}
+   ],
+   "hazards": [
+    {"fact": "Long remote route, 40 mi round trip, usually four days; no trail from Milk Lake to Anderson Pass.", "url": "https://summitpost.org/swift-creek-yellowstone-creek/160822"},
+    {"fact": "Tenuous Swift Creek crossing and beaver ponds can obscure the trail.", "url": "https://backcountrypost.com/threads/uintas-kings-peak-from-swift-creek-th.4125/latest"},
+    {"fact": "Yellowstone Creek trail lies mostly in forest for 17 mi.", "url": "https://summitpost.org/kings-peak/150376"}
+   ],
+   "approach_logistics": [
+    {"fact": "Trailhead at Swift Creek Campground at the end of Yellow Stone Road (Yellowstone River Road), south side of the range; from Duchesne go north on SR 87, then SR 134 to Mountain Home, north on Moon Lake Road 5 mi, turn east on Yellowstone River Road to the power plant and on to the campground.", "url": "https://www.summitpost.org/kings-emmons-ridge/154702"},
+    {"fact": "From Roosevelt: US 40 southwest 5.6 mi, right on UT 87 for 16.5 mi to Altamont, then north on 16,000 West 4 mi, left on 8,000 North, right on 17,000 West which becomes Yellow Stone Road; cross the river, 5.5 mi of gravel to the forest boundary where it becomes FR 119; pass Yellowstone Group Campground and Bridge Campground, and 4 mi past Bridge Campground reach Swift Creek Campground; park at the trailhead marked by a large sign.", "url": "https://summitpost.org/kings-peak/150376"},
+    {"fact": "Trailhead elevation about 8,000 ft.", "url": "https://summitpost.org/swift-creek-yellowstone-creek/160822"}
+   ],
+   "trailhead": {"name": "Swift Creek Trailhead (Swift Creek Campground, Yellowstone River Road)"},
+   "gain_ft": [],
+   "dist": [{"miles": 40, "kind": "round trip", "fact": "about 40 mi round trip via Swift Creek, Bluebell Pass, Milk Lake, Anderson Pass", "url": "https://summitpost.org/swift-creek-yellowstone-creek/160822"}]
+  },
+  "sources": ["https://summitpost.org/kings-peak/150376", "https://summitpost.org/swift-creek-yellowstone-creek/160822", "https://www.summitpost.org/kings-emmons-ridge/154702", "https://backcountrypost.com/threads/uintas-kings-peak-from-swift-creek-th.4125/latest"],
+  "doubts": "No page gives total gain for this approach. SummitPost grades the route class 2-3 in one place and class 2 on the Swift Creek/Milk Lake page; Kings itself is class 1+. Season fact is weak: no page states Kings season outright. Backcountry Post trip says 40-48 mi for the loop."
+ },
+ "ut_lone_peak_cirque_summit_jacobs_ladder": {
+  "area": "ut_lone_peak_cirque_summit",
+  "facts": {
+   "overview": [
+    {"fact": "Jacobs Ladder is a long steep spur-ridge trail from the Jacobs Ladder Trailhead (5,700 ft) in Corner Canyon above Draper to Lone Peak's cirque; Lone Peak has the hardest-reputed 11,000 ft summit in the Wasatch for its mileage and gain.", "url": "https://www.summitpost.org/lone-peak/151267"},
+    {"fact": "The Ladder is steep dirt and scrub oak; higher it reaches wide open granite slickrock with small scrambles, class 2+ scrambles, then short class 3 moves just below the summit block.", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"},
+    {"fact": "Above the 9,200 ft junction the route crosses the meadow at Cowboy Camp and enters the cirque west of Lone Peak, crosses to its north side to a low spot on the ridge, climbs grassy ledges to 10,700 ft north of the summit, reaches the ridge at 11,000 ft, and scrambles class 3 to the summit blocks.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"}
+   ],
+   "approach": [
+    {"fact": "From the trailhead walk up the road a few yards to a trail on the left just before the gate, climb to a small ridge at about 6,000 ft, and continue east along the ridge for 1.8 mi; the jeep road turns to single track and steepens at 7,000 ft.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"},
+    {"fact": "At a sign at 7,000 ft the Ghost Rock trail branches east; the route continues straight up the Jacobs Ladder spur, rocky area at 7,800 ft, and joins the old Draper Ridge trail at 9,200 ft.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"},
+    {"fact": "At 9,200 ft turn east across the Cowboy Camp meadow into the cirque.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"},
+    {"fact": "First part follows a mountain bike trail, then an ATV trail, then the start of the Ladder.", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"}
+   ],
+   "descent_text": [
+    {"fact": "Descent is by the same route; the Ladder is hard on the knees going down.", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"}
+   ],
+   "season": [
+    {"fact": "Route season is summer and fall; most of a day.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"}
+   ],
+   "hazards": [
+    {"fact": "Steep, slippery dirt on the Ladder.", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"},
+    {"fact": "Class 3 scrambling near the summit blocks.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"},
+    {"fact": "No water on the trailhead; carry plenty.", "url": "https://www.summitpost.org/lone-peak/151267"},
+    {"fact": "Long day: 12.6 mi round trip and 5,650 ft gain.", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"}
+   ],
+   "approach_logistics": [
+    {"fact": "Jacobs Ladder Trailhead is 2.6 mi up Corner Canyon Road (dirt) from the Corner Canyon gate at 2000 E and 12600 S in Draper, at about 5,700 ft; restrooms, no water.", "url": "https://www.summitpost.org/lone-peak/151267"},
+    {"fact": "Navigate to Orson Smith Park and take the obvious dirt road on the right just after entering for 2.5 mi to a parking area with a bathroom; trail starts just before a closed gate, with a wooden sign. GPS may route the wrong way.", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"},
+    {"fact": "Corner Canyon gate has seasonal closures (closed for a period in 2006, reopened June 2007).", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"}
+   ],
+   "trailhead": {"name": "Jacobs Ladder Trailhead (Corner Canyon Road, Draper)", "lat": 40.494147, "lng": -111.816192, "coord_url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"},
+   "gain_ft": [{"value": 5650, "fact": "5,650 ft gain, 12.6 mi round trip", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"}, {"value": 5700, "fact": "5,700 ft net gain, 11.4 mi out and back", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"}],
+   "dist": [{"miles": 12.6, "kind": "round trip", "fact": "12.6 mi round trip", "url": "https://www.summitpost.org/route/296534/jacobs-ladder.html"}, {"miles": 11.4, "kind": "round trip", "fact": "11.4 mi out and back", "url": "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/"}]
+  },
+  "sources": ["https://www.summitpost.org/route/296534/jacobs-ladder.html", "https://stavislost.com/hikes/trail/lone-peak-via-jacobs-ladder/", "https://www.summitpost.org/lone-peak/151267"],
+  "doubts": "Summit elevation 11,253 (stavislost) vs 11,260 (catalog). The SummitPost GPS upload on the page (5.86 mi, 4,704 ft, high point 11,112) is an incomplete OSM baseline, not used. Stored 9.7 km one way = 6.0 mi, consistent with the 12 mi round trip."
+ },
+ "ut_lone_peak_cirque_summit_bells_canyon": {
+  "area": "ut_lone_peak_cirque_summit",
+  "facts": {
+   "overview": [
+    {"fact": "Bells Canyon trailhead gives access to the east side of Lone Peak; Lone Peak is ringed by near-vertical granite walls in its cirque with climbing from class 3 to 5.10.", "url": "https://www.summitpost.org/lone-peak/151267"},
+    {"fact": "Lone Peak climbers from Bells Canyon report starting the summit ascent up a chute about half a mile southwest of Upper Bells Reservoir; others reached Lone by traversing from the Thunder Mountains and Bighorn Peak, or by climbing to the notch between Bells and upper Big Willow canyons.", "url": "https://www.summitpost.org/lone-peak/climbers-log/151267/p2"},
+    {"fact": "All Lone Peak approaches are long and involve 5,000-6,000 ft of vertical gain.", "url": "https://www.summitpost.org/lone-peak/151267"}
+   ],
+   "approach": [
+    {"fact": "From the Bells Canyon trailhead parking, stairs at the north end lead through about half a mile of residential area to Lower Bells Canyon Reservoir; circle its west and north sides; the Bells Canyon trail leaves the dirt road on the left about 200 yards past the reservoir.", "url": "https://summitpost.org/east-ridge-via-bells-canyon/161542"},
+    {"fact": "About 0.5 mi from the lower reservoir cross a bridge over Bells Canyon stream, then continue east on the south side of the stream about 2 mi to a sharp turn south, and cross to the east side of the stream on a rough log bridge.", "url": "https://summitpost.org/east-ridge-via-bells-canyon/161542"},
+    {"fact": "Upper Bells Canyon Reservoir is reached about 4 mi from the trailhead; a vague trail continues around its west side and then disappears; above it the route is off trail with occasional cairns.", "url": "https://summitpost.org/east-ridge-via-bells-canyon/161542"},
+    {"fact": "Another page puts the upper reservoir 5.1 mi from the trailhead and says there is no real path above it and you are exposed for most of the route above.", "url": "https://www.summitpost.org/view_object.php?object_id=159062"}
+   ],
+   "descent_text": [
+    {"fact": "One party descended by backtracking to the Lone/Bighorn saddle and dropping back into Bells Canyon.", "url": "https://www.summitpost.org/lone-peak/climbers-log/151267/p2"}
+   ],
+   "season": [],
+   "hazards": [
+    {"fact": "No real trail or path above Upper Bells Reservoir; route finding needed on exposed terrain.", "url": "https://www.summitpost.org/view_object.php?object_id=159062"},
+    {"fact": "Class 3 and 4 scrambles on the ridgelines nearby; shear drop-offs force downclimbs.", "url": "https://www.summitpost.org/view_object.php?object_id=159062"},
+    {"fact": "Bugs can be savage in upper Bells Canyon in mid-summer.", "url": "https://summitpost.org/east-ridge-via-bells-canyon/161542"},
+    {"fact": "Fallen trees obscure the trail above the meadow below Upper Bells.", "url": "https://www.summitpost.org/view_object.php?object_id=159062"}
+   ],
+   "approach_logistics": [
+    {"fact": "Bells Canyon Trailhead sits at 5,130 ft at 10200 S Wasatch Boulevard near Sandy.", "url": "https://www.summitpost.org/lone-peak/151267"}
+   ],
+   "trailhead": {"name": "Bells Canyon Trailhead (Wasatch Boulevard, Sandy)"},
+   "gain_ft": [],
+   "dist": []
+  },
+  "sources": ["https://www.summitpost.org/lone-peak/151267", "https://www.summitpost.org/lone-peak/climbers-log/151267/p2", "https://summitpost.org/east-ridge-via-bells-canyon/161542", "https://www.summitpost.org/view_object.php?object_id=159062"],
+  "doubts": "No page found describing a Class 3 Lone Peak route from Bells Canyon in detail: the East Ridge via Bells Canyon page is for Bighorn Peak (10,877 ft; 11.2 mi RT, 5,757 ft), and the Thunder Mountains page is for South Thunder (14 mi, 6,850 ft). Gain and distance for Lone Peak via Bells not found; the route description above upper reservoir is thin and from climber log fragments. Route might be unreliable as named. Wikipedia page for Lone Peak not read."
+ },
+ "ut_manns_peak_geyser_pass_trail": {
+  "area": "ut_manns_peak",
+  "facts": {
+   "overview": [
+    {"fact": "Manns Peak (12,272 ft) is the fifth highest peak in the La Sal Mountains and the only main summit with a recognized path to the top; the trail runs from Geyser Pass to Burro Pass then up a mostly treeless ridge.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"},
+    {"fact": "From Burro Pass the path to the summit (about 1 mi) climbs a broad ridge, briefly through sparse woods, then above treeline; the trail fades for a while, then a built path goes up scree with steps to a false summit, then tundra grass, then a steepening ridge to a jagged boulder summit with a circular stone shelter.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"},
+    {"fact": "Most of the 1,830 ft gain comes in the last mile up from Burro Pass.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"}
+   ],
+   "approach": [
+    {"fact": "From Geyser Pass the trail is signed to Burro Pass 2.25 mi: level through open pine woods and a meadow, through four aspen groves, down into a valley with a small stream, then meets the 4WD track near the West Fork trailhead, then due north signed Burro Pass 0.9 mi.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"},
+    {"fact": "Burro Pass is at 11,180 ft; also reachable from the west via Warner Lake.", "url": "https://www.summitpost.org/mountain/rock/150764/manns-peak.html"},
+    {"fact": "A shorter start is the Burro Pass East trailhead: a 4WD road descends east from Geyser Pass for 1 mi to a two-track left at about 10,180 ft.", "url": "https://www.summitpost.org/mountain/rock/150764/manns-peak.html"}
+   ],
+   "descent_text": [
+    {"fact": "Out and back along the same trail to Burro Pass and Geyser Pass.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"}
+   ],
+   "season": [
+    {"fact": "Usually passable from early summer once most of the snow has melted; wildflowers peak in July and August.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"}
+   ],
+   "hazards": [
+    {"fact": "Last 2.5 mi of the Geyser Pass road are narrow and steep with loose stones and slippery earth when wet.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"},
+    {"fact": "Trail fades on the upper ridge for a stretch; scree section with steps.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"},
+    {"fact": "Open, treeless terrain above Burro Pass (exposed to weather).", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"}
+   ],
+   "approach_logistics": [
+    {"fact": "Geyser Pass road (FR 071) branches east off the La Sal Loop Road at 7,950 ft, 8 mi long, climbing 2,800 ft, unpaved, suitable for nearly all vehicles when dry; last 2.5 mi after Horse Creek meadow (5.5 mi) is narrower and steeper, so in some seasons the hike starts at the meadow. Flat parking area at the pass.", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"},
+    {"fact": "From Moab: US 191 south 8 mi, left, then right on Spanish Valley Drive which becomes La Sal Loop Road; after 20 mi from Moab turn right on Geyser Pass Road (dirt, passable by most vehicles); Geyser Pass (10,538 ft) at 28 mi.", "url": "https://www.summitpost.org/mountain/rock/150764/manns-peak.html"}
+   ],
+   "trailhead": {"name": "Geyser Pass trailhead (Geyser Pass Road, FR 071)"},
+   "gain_ft": [],
+   "dist": [{"miles": 2.7, "kind": "round trip", "fact": "2.7 mi out and back from a Burro Pass-area start, high 11,965 ft low 11,277 ft (track stops short of the summit)", "url": "https://www.hikingproject.com/trail/7048086/manns-peak-trail-110"}, {"miles": 3.7, "kind": "one way", "fact": "3.7 mi from Geyser Pass: 2.2 to Burro Pass plus about 1 mi up the summit path (the page's own sum looks like 3.7 total each way)", "url": "https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html"}]
+  },
+  "sources": ["https://americansouthwest.net/utah/la-sal-mountains/manns-peak-trail.html", "https://www.summitpost.org/mountain/rock/150764/manns-peak.html", "https://www.hikingproject.com/trail/7048086/manns-peak-trail-110"],
+  "doubts": "Stored 2,090 ft / 3.6 km (2.2 mi) does not fit this route: page gives 3.7 mi (stated as one way from Geyser Pass, likely) with 1,830 ft gain; the Hiking Project 2.7 mi track is from a different start. Geyser Pass is at 10,538 ft so gain to 12,272 is at least 1,734 ft. Burro Pass East trailhead is a shorter option than Geyser Pass; route name says Geyser Pass Trail. Page did not state it is 3.7 one way vs round trip explicitly."
+ },
+ "ut_mount_belknap_southeast_ridge": {
+  "area": "ut_mount_belknap",
+  "facts": {
+   "overview": [
+    {"fact": "The usual route up Mount Belknap (12,137 ft, one of the three 12,000 ft Tushar peaks) is the southeast ridge: 1.5 mi and 1,400 ft gain on a faint mining track.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Faint mining track switchbacks north up the wide ridge, contours around the west side of a rounded knoll to a saddle, then the last stretch is a scramble up broken rock on the ridge and south face.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Summit has a waterproof register, windbreaks, the remains of a cast-iron stove and stone walls of a late-1800s heliograph station.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "A reporter followed a social trail that wraps around the south side of the mountain and advised against going straight up the ridge.", "url": "https://stavislost.com/hikes/trail/mt-belknap-mt-baldy-shelly-baldy-peak/"}
+   ],
+   "approach": [
+    {"fact": "Start at the sharp switchback in the road, opposite the Bullion Pasture Trailhead, about 10 mi north of the SR 153 / FR 123 junction.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "The ridge route follows a faint mining track north up the broad ridge to a saddle just below the summit scramble.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "descent_text": [
+    {"fact": "Descend the southeast ridge back to the trailhead on the dirt road.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Option: the southwest ridge links to Mount Baldy (2 mi, loses about 900 ft and regains it on steep loose scree); a combined Belknap-Baldy out and back is about 7 mi with 4,350 ft gain.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "season": [
+    {"fact": "The Tushars are accessible after snowmelt only, July through September.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "hazards": [
+    {"fact": "Broken rock on the final ridge and south face scramble.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Steep, loose scree on the way to Mount Baldy from Belknap.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+    {"fact": "Remote with limited reception; narrow dirt road north from Big John Flat.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "approach_logistics": [
+    {"fact": "Drive north on the narrow dirt road from Big John Flat on FR 123; park at the sharp switchback opposite the Bullion Pasture Trailhead about 10 mi north of the SR 153 / FR 123 junction, before the road starts descending east.", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}
+   ],
+   "trailhead": {"name": "Beaver Creek Road switchback (opposite Bullion Pasture Trailhead), FR 123", "lat": 38.403867, "lng": -112.398909, "coord_url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"},
+   "gain_ft": [{"value": 1400, "fact": "1,400 ft gain over 1.5 mi on the southeast ridge", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}],
+   "dist": [{"miles": 1.5, "kind": "one way", "fact": "1.5 mi one way up the southeast ridge", "url": "https://www.visitutah.com/articles/three-summits-tushar-mountains"}]
+  },
+  "sources": ["https://www.visitutah.com/articles/three-summits-tushar-mountains", "https://stavislost.com/hikes/trail/mt-belknap-mt-baldy-shelly-baldy-peak/"],
+  "doubts": "The summitpost.org/beaver-creek-road page from the ctx was not opened. Class 2 (catalog and the stavislost loop rating) vs scrambling description on the page; 'Beaver Creek Road' naming is the catalog's; the page calls the road FR 123."
+ },
+ "ut_mount_ellen_bull_creek_pass_trail": {
+  "area": "ut_mount_ellen",
+  "facts": {
+   "overview": [
+    {"fact": "Mount Ellen (11,522 ft) is the highest peak in the Henry Mountains, the Garfield County high point and one of the 57 'ultra' peaks; its trailhead at Bull Creek Pass (10,500 ft) is one of the highest in Utah.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"},
+    {"fact": "A trail takes you nearly to the summit before fading; a big cairn sits on a false summit, shelter holes dug into the ground along the ridge; continue on the ridge to the true summit with a register mailbox; the trail picks up again just before the high point.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"},
+    {"fact": "Mount Ellen Peak (11,508 ft) lies north across a 400 ft drop, an easy bonus with a trail up its summit (400 ft down, 400 ft up, 850 ft extra gain).", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"}
+   ],
+   "approach": [
+    {"fact": "Route is 1.5 mi to the summit from Bull Creek Pass, 1,000 ft gain, on a trail along the ridge.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"}
+   ],
+   "descent_text": [
+    {"fact": "Return the same way along the ridge trail to Bull Creek Pass.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"}
+   ],
+   "season": [
+    {"fact": "Probably mid-June to mid-October; Bull Creek Pass is usually blocked by snowdrifts until late July.", "url": "https://www.summitpost.org/mount-ellen-ut/154336"}
+   ],
+   "hazards": [
+    {"fact": "Dirt roads become impassable when wet because the clay turns slimy; avoid wet weather.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"},
+    {"fact": "Over 30 percent of precipitation falls in July and August, mostly as heavy thunderstorms that can wash out roads; shelter holes on the ridge are for sitting out storms.", "url": "https://www.summitpost.org/mount-ellen-ut/154336"},
+    {"fact": "The east route from Hanksville is often blocked by downed trees, snow and landslides; the west side route is more reliable.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"},
+    {"fact": "Remote range; roads can be blocked by rockslides and snow.", "url": "https://www.summitpost.org/mount-ellen-ut/154336"}
+   ],
+   "approach_logistics": [
+    {"fact": "West side: from Highway 24 take the Notom turnoff a few miles west of Caineville (paved, then good gravel), about 13.5 mi to the Sandy Junction turnoff, turn left and follow signs 19 mi to McMillan Spring Campground; a few creek fords; high clearance recommended, a passenger car can make it in good conditions. The campground is 5 mi west of Bull Creek Pass.", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"},
+    {"fact": "McMillan Spring Campground is BLM, $4 a site, pit toilet, water available.", "url": "https://www.summitpost.org/mount-ellen-ut/154336"},
+    {"fact": "East route from Hanksville is a 56-mile Bull Creek Pass byway segment; BLM Hanksville office has road conditions.", "url": "https://www.summitpost.org/mount-ellen-ut/154336"}
+   ],
+   "trailhead": {"name": "Bull Creek Pass (Henry Mountains)"},
+   "gain_ft": [{"value": 1000, "fact": "1,000 ft gain to Mount Ellen (850 ft more for Mount Ellen Peak)", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"}],
+   "dist": [{"miles": 1.5, "kind": "one way", "fact": "1.5 mi to Mount Ellen from Bull Creek Pass", "url": "https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm"}]
+  },
+  "sources": ["https://www.willhiteweb.com/henry_mountains/mount_ellen/hiking_map_283.htm", "https://www.summitpost.org/mount-ellen-ut/154336"],
+  "doubts": "Willhite does not say whether 1.5 mi is one way (likely, given the 1,000 ft gain from 10,500 to 11,522). Stored 1,076 ft / 2.8 km (1.7 mi) is roughly consistent. Season 'mid June to mid October' is from SummitPost and is for the range generally."
+ }
+}

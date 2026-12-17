@@ -1,0 +1,373 @@
+[
+ {
+  "area_id": "ca_west_face_right_side",
+  "area": "West Face - Right Side",
+  "verdict": "keep",
+  "reason": "Humber Park is the standard Tahquitz trailhead; MP gives no lot but the pin is 0.5 km away.",
+  "mp_says": null
+ },
+ {
+  "area_id": "ca_saddle_rocks_skirt_west_face",
+  "area": "Saddle Rocks - Skirt (West Face)",
+  "verdict": "keep",
+  "reason": "Pin is the Hall of Horrors lot MP names; same as area pin.",
+  "mp_says": "Walk 20-30 min from the Hall of Horrors parking lot."
+ },
+ {
+  "area_id": "ca_central_royal_arches",
+  "area": "Central Royal Arches",
+  "verdict": "keep",
+  "reason": "MP has no directions; Ahwahnee lot is a lot name and 0.29 km from climbs.",
+  "mp_says": null
+ },
+ {
+  "area_id": "co_second_flatiron",
+  "area": "Second Flatiron",
+  "verdict": "keep",
+  "reason": "Chautauqua trailhead matches MP approach from Chautauqua Park; same lot as area pin.",
+  "mp_says": "Start at Chautauqua Park ranger cottage, trail to the north side."
+ },
+ {
+  "area_id": "wa_megadike_north",
+  "area": "Megadike North",
+  "verdict": "wrong",
+  "reason": "Pin is at Middle Point Ridge trailhead, but MP says park about 1.1-1.2 miles past it at dirt-road junction or large pullout.",
+  "mp_says": "Park 1.1-1.2 miles beyond Middle Point Ridge trailhead, cross road to the trail."
+ },
+ {
+  "area_id": "wa_c_king_pins",
+  "area": "King Pins",
+  "verdict": "keep",
+  "reason": "Main Frenchman climbers lot matches the trail-based approach; same as area pin.",
+  "mp_says": "Follow trail past Twin Cracks area about 150 ft."
+ },
+ {
+  "area_id": "wa_summertime_crag",
+  "area": "Summertime Crag",
+  "verdict": "keep",
+  "reason": "Pin is a SR20 pullout below the hairpin, matching MP.",
+  "mp_says": "Park in largest pullout below SR20 Hairpin Curve, walk highway toward Mazama."
+ },
+ {
+  "area_id": "wa_a_main_wall_west",
+  "area": "Main Wall West",
+  "verdict": "keep",
+  "reason": "Heart Lake Road kiosk pullout is the Mt Erie Main Wall trailhead MP sibling areas name.",
+  "mp_says": "Climb Zig Zag; sibling areas say park at Main Wall lot with kiosk."
+ },
+ {
+  "area_id": "wa_upper_castle",
+  "area": "Upper Castle",
+  "verdict": "keep",
+  "reason": "Castle Rock trailhead lot; MP trail starts at the parking lot west end.",
+  "mp_says": "Trail from west end of the parking lot, 5-10 minutes."
+ },
+ {
+  "area_id": "wa_half_moon_crag",
+  "area": "Half Moon Crag",
+  "verdict": "keep",
+  "reason": "Pullout on Tye Road near double hairpin matches MP.",
+  "mp_says": "Pull off just uphill of the double hairpin, about 1.4 miles from US 2."
+ },
+ {
+  "area_id": "wa_austrian_slab",
+  "area": "Austrian Slab",
+  "verdict": "keep",
+  "reason": "Peshastin Pinnacles lot; MP says approach obvious, pin 0.25 km away.",
+  "mp_says": "Approach is obvious."
+ },
+ {
+  "area_id": "wa_b_pigeon_stool_wall_east",
+  "area": "Pigeon Stool Wall East",
+  "verdict": "keep",
+  "reason": "Kiosk pullout matches MP: Main Wall trailhead with info kiosk.",
+  "mp_says": "Park at Main Wall trailhead with the info kiosk."
+ },
+ {
+  "area_id": "wa_main_face",
+  "area": "Main Face",
+  "verdict": "keep",
+  "reason": "Oak Creek parking; MP says hike from there past Orange Sunshine area.",
+  "mp_says": "Hike the trail past Orange Sunshine area and around the corner."
+ },
+ {
+  "area_id": "wa_east_face",
+  "area": "East Face",
+  "verdict": "wrong",
+  "reason": "Pin is named as a route start (Black Systems Solar - Start), not a parking spot; MP says walk down the hill to the cliff toe.",
+  "mp_says": "Walk down the hill to the toe of the cliff."
+ },
+ {
+  "area_id": "wa_mamie_peak",
+  "area": "Mamie Peak",
+  "verdict": "keep",
+  "reason": "Hannegan Pass trailhead matches MP; same as area pin.",
+  "mp_says": "Drive FR 32 to road end at Hannegan Pass Trailhead."
+ },
+ {
+  "area_id": "wa_guye_peak",
+  "area": "Guye Peak",
+  "verdict": "unsure",
+  "reason": "No MP text; Alpental lot is 1.1 km from the climbs, beyond the 1 km tolerance.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_south_face_3",
+  "area": "South Face",
+  "verdict": "keep",
+  "reason": "Pinto Rock base at end of NF-77 fits MP: wall visible from the parking lot, short approach.",
+  "mp_says": "Wall seen from parking lot; walk obvious trail 1-5 minutes."
+ },
+ {
+  "area_id": "wa_lower_castle",
+  "area": "Lower Castle",
+  "verdict": "keep",
+  "reason": "Castle Rock trailhead lot; MP short trail from right of parking area.",
+  "mp_says": "Short trail from right side of the parking area."
+ },
+ {
+  "area_id": "wa_b_snag_buttress",
+  "area": "Snag Buttress",
+  "verdict": "keep",
+  "reason": "Kiosk pullout matches MP: park at Main Wall lot.",
+  "mp_says": "Park at Main Wall lot, hike trail 248 then 247."
+ },
+ {
+  "area_id": "wa_orange_sunshine_area",
+  "area": "Orange Sunshine area",
+  "verdict": "keep",
+  "reason": "Oak Creek parking is the trailhead for this cliff; MP just says hike to the cliff.",
+  "mp_says": "Hike to the cliff."
+ },
+ {
+  "area_id": "wa_north_side",
+  "area": "North Side",
+  "verdict": "keep",
+  "reason": "Pinto Rock pullout on FR 77 matches the area pin.",
+  "mp_says": "Approach from East face or West face."
+ },
+ {
+  "area_id": "wa_northwest_side",
+  "area": "Northwest Side",
+  "verdict": "keep",
+  "reason": "Peshastin Pinnacles lot, approach obvious; pin equals area pin coordinates.",
+  "mp_says": "Approach is obvious."
+ },
+ {
+  "area_id": "wa_full_or_nearly_wall_routes",
+  "area": "Full (or nearly) Wall Routes",
+  "verdict": "keep",
+  "reason": "Index Town Walls lot; MP empty but pin 0.8 km from climbs and matches area pin.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_martian_slab",
+  "area": "Martian Slab",
+  "verdict": "keep",
+  "reason": "Peshastin lot; MP says slab is visible from the parking lot.",
+  "mp_says": "Slab seen above Orchard Rock from the parking lot."
+ },
+ {
+  "area_id": "wa_steeple_rock",
+  "area": "Steeple Rock",
+  "verdict": "keep",
+  "reason": "Obstruction Point Road pullout beneath the rock matches MP.",
+  "mp_says": "Drive Obstruction Point Road about 2 miles; Steeple Rock on left."
+ },
+ {
+  "area_id": "wa_goose_egg_mountain",
+  "area": "Goose Egg Mountain",
+  "verdict": "keep",
+  "reason": "MP only gives the general Hwy 12 location; named Tieton road pullout 0.34 km away is plausible.",
+  "mp_says": "East of Rimrock Lake on south side of Highway 12."
+ },
+ {
+  "area_id": "wa_sofa_king_buttress",
+  "area": "Sofa King Buttress",
+  "verdict": "keep",
+  "reason": "Silver Basin road turnaround matches MP trail up from the basin.",
+  "mp_says": "Find trail up from the basin through scree to the crag."
+ },
+ {
+  "area_id": "wa_north_early_winters_spire",
+  "area": "North Early Winters Spire",
+  "verdict": "keep",
+  "reason": "No MP text; hairpin pullout is named as roadside parking and within 1 km.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_snow_creek_wall",
+  "area": "Snow Creek Wall",
+  "verdict": "keep",
+  "reason": "Snow Lakes trailhead lot on Icicle Road matches MP; distance is just the hike.",
+  "mp_says": "Park at Snow Lake trail lot, hike about 60 minutes."
+ },
+ {
+  "area_id": "wa_ice_box_right_side",
+  "area": "Ice Box right side",
+  "verdict": "keep",
+  "reason": "Hairpin pullout on Hwy 20 fits the chasm trail approach; same lot as sibling Ice Box.",
+  "mp_says": "Follow trail up toward the chasm, 15 minutes."
+ },
+ {
+  "area_id": "wa_shuksan_crag",
+  "area": "Shuksan Crag",
+  "verdict": "keep",
+  "reason": "Shuksan Crag pullout on Hannegan Pass Road matches MP.",
+  "mp_says": "Crag is two minutes up Hannegan Pass Road on the left."
+ },
+ {
+  "area_id": "wa_dikes_the_climbs",
+  "area": "Dikes, The Routes",
+  "verdict": "unsure",
+  "reason": "No MP text; Middle Point Ridge trailhead is 1.76 km away and sibling Megadike says to park farther along.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_dwarf_tossing_to_narrow_arrow",
+  "area": "Dwarf Tossing to Narrow Arrow",
+  "verdict": "keep",
+  "reason": "Index Town Walls lot matches the Lower Wall approach; same as area pin.",
+  "mp_says": "Approach as for Great Northern Slab, follow base trail right."
+ },
+ {
+  "area_id": "wa_ice_box_left_side",
+  "area": "Ice box left side",
+  "verdict": "keep",
+  "reason": "Hairpin turnout matches MP: park at the apex of the hairpin.",
+  "mp_says": "Park at the apex of the hairpin and follow trail up."
+ },
+ {
+  "area_id": "wa_full_montey_the",
+  "area": "Full Montey, The",
+  "verdict": "unsure",
+  "reason": "No MP text; Tyler Peak trailhead is 1.0 km from climbs, borderline.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_southwest_side",
+  "area": "Southwest Side",
+  "verdict": "keep",
+  "reason": "Peshastin lot; approach obvious.",
+  "mp_says": "Approach is obvious."
+ },
+ {
+  "area_id": "wa_obelisk_the",
+  "area": "Obelisk, The",
+  "verdict": "keep",
+  "reason": "No MP text; FR-9070/PCT junction is a named access point 0.75 km away.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_mossy_loaf",
+  "area": "Mossy Loaf",
+  "verdict": "keep",
+  "reason": "Barlow Pass trailhead is where the Monte Cristo lot sits; MP says wall is just before it.",
+  "mp_says": "Wall is first seen on left just before the Monte Cristo parking lot."
+ },
+ {
+  "area_id": "wa_sunset_slab",
+  "area": "Sunset Slab",
+  "verdict": "keep",
+  "reason": "Peshastin lot; MP says slab is high on the zig-zag trail from the lot.",
+  "mp_says": "At top of central zig-zag trail."
+ },
+ {
+  "area_id": "wa_winter_spring_ice_snow_mixed_2",
+  "area": "Snoqualmie Mountain Northwest Face",
+  "verdict": "unsure",
+  "reason": "No MP text; Alpental trailhead is 1.1 km away, plausible winter access but unverified.",
+  "mp_says": null
+ },
+ {
+  "area_id": "wa_e_near_end_aka_twin_cracks_area",
+  "area": "Near End (aka Twin Cracks Area)",
+  "verdict": "keep",
+  "reason": "Main Frenchman climbers lot matches trail approach; same as area pin.",
+  "mp_says": "Short walk down approach trail past the narrow corridor."
+ },
+ {
+  "area_id": "wa_west_side_4",
+  "area": "West Side",
+  "verdict": "keep",
+  "reason": "Peshastin lot; approach obvious. Area pin has no name but same coordinates.",
+  "mp_says": "Approach is obvious."
+ },
+ {
+  "area_id": "wa_osprey_wall",
+  "area": "Osprey Wall",
+  "verdict": "keep",
+  "reason": "Pin is the roadside pullout MP describes; area pin is a different lot (PCT Snoqualmie trailhead) that conflicts.",
+  "mp_says": "Park at west-side pullout across from the neighborhood entrance."
+ },
+ {
+  "area_id": "wa_narrow_arrow_and_further_right",
+  "area": "Narrow Arrow and further right",
+  "verdict": "keep",
+  "reason": "Index Town Walls lot matches Lower Wall approach; same as area pin.",
+  "mp_says": "Same approach as the Lower Wall, or along the railroad tracks."
+ },
+ {
+  "area_id": "wa_spire_gully_right_alpenkuhl",
+  "area": "Spire Gully right - Alpenkuhl",
+  "verdict": "keep",
+  "reason": "Washington Pass hairpin matches walk up from the hairpin.",
+  "mp_says": "Walk up from the hairpin."
+ },
+ {
+  "area_id": "wa_sickle_slab",
+  "area": "Sickle Slab",
+  "verdict": "keep",
+  "reason": "Peshastin lot; obvious approach.",
+  "mp_says": "Obvious approach."
+ },
+ {
+  "area_id": "ak_sky_pilot_roadcut",
+  "area": "Sky Pilot Roadcut",
+  "verdict": "keep",
+  "reason": "No MP text; roadside Seward Highway pullout is 0.03 km from the climbs.",
+  "mp_says": null
+ },
+ {
+  "area_id": "co_trout_rock",
+  "area": "Trout Rock",
+  "verdict": "keep",
+  "reason": "Pullout on CO-119 near mile 8.7 matches MP Boulderado pullout at about 8.6 miles; area pin is the same pullout, named differently.",
+  "mp_says": "Park at Boulderado/Animal World pullout on left, 8.6 miles up canyon."
+ },
+ {
+  "area_id": "co_trout_climbing_in_america",
+  "area": "Trout Climbing in America",
+  "verdict": "keep",
+  "reason": "US 285 pullout at Trout Creek Pass matches MP paved lot across the highway.",
+  "mp_says": "Park in paved lot across US 285 south of the bridge."
+ },
+ {
+  "area_id": "ky_3_gmc_wall",
+  "area": "GMC Wall",
+  "verdict": "keep",
+  "reason": "Motherlode parking matches MP trail from the parking area.",
+  "mp_says": "Take either trail fork from the parking area to the Motherlode."
+ },
+ {
+  "area_id": "mt_ladyfingers_buttress",
+  "area": "Ladyfingers Buttress",
+  "verdict": "keep",
+  "reason": "Mill Creek Road pullout fits MP: the buttress is seconds from the road.",
+  "mp_says": "Crag is about 5 seconds from the road."
+ },
+ {
+  "area_id": "wa_south_early_winters_spire",
+  "area": "South Early Winters Spire",
+  "verdict": "keep",
+  "reason": "Blue Lake trailhead is one of the two MP-described access points (other is the hairpin).",
+  "mp_says": "Blue Lake trail about 1 hour; east-side routes from hairpin parking."
+ },
+ {
+  "area_id": "wy_killer_cave",
+  "area": "Killer Cave",
+  "verdict": "keep",
+  "reason": "Bruce lot on Sinks Canyon Rd, pin on the climbs; MP gives no lot, just a steep right trail.",
+  "mp_says": "Take the steep right trail to just below the cave."
+ }
+]

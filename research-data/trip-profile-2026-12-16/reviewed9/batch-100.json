@@ -1,0 +1,574 @@
+[
+ {
+  "id": "ny_dix_mtn_beckhorn_trail_from_elk_lake",
+  "trailhead": "Elk Lake trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elk Lake trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/dix-mountain"
+    ],
+    "note": "end of Elk Lake Road; lakeplacid.com says the lot is closed in winter, start at Clear Pond"
+   },
+   {
+    "type": "Summit",
+    "name": "Dix Mountain",
+    "elev": 4857,
+    "distMi": 6.6,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/dix-mountain",
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "6.6 mi one way via Hunter Pass and Beckhorn trails; adirondack.net lists 13.2 round trip"
+   }
+  ],
+  "unresolved": "Hunters Pass junction has no stated distance."
+ },
+ {
+  "id": "ny_donaldson_mountain_seward_range_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_esther_mountain_herd_path_from_marble_mountain",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_gothics_beaver_meadow_falls_trail_to_the_range_trail",
+  "trailhead": "AMR parking lot, St. Huberts",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "AMR parking lot, St. Huberts",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/lower-wolfjaw-mountain"
+    ],
+    "note": "lakeplacid.com names the Ausable Road parking area, St. Huberts"
+   },
+   {
+    "type": "Junction",
+    "name": "Adirondack Mountain Reserve gate",
+    "distMi": 0.5,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/gothics"
+    ],
+    "note": "0.5 mi walk from the parking area"
+   },
+   {
+    "type": "Junction",
+    "name": "Gothics trail junction on Lake Road",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/gothics"
+    ],
+    "note": "0.5 mi to the gate plus 2 mi on Lake Road, both stated"
+   },
+   {
+    "type": "Summit",
+    "name": "Gothics",
+    "elev": 4736,
+    "distMi": 5.7,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/gothics"
+    ],
+    "note": "halved the stated 11.4 mi round trip from AMR"
+   }
+  ],
+  "unresolved": "Another page says 10 mi round trip (adirondack.net); lakeplacid.com's route-specific figure used."
+ },
+ {
+  "id": "ny_grace_peak_dix_range_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_gray_peak_via_lake_tear_of_the_clouds",
+  "trailhead": "Adirondack Loj",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Adirondack Loj",
+    "elev": 2180,
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/gray-peak"
+    ],
+    "note": "High Peaks Information Center lot at Heart Lake"
+   },
+   {
+    "type": "Junction",
+    "name": "Marcy Dam",
+    "elev": 2366,
+    "distMi": 2.3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colden"
+    ],
+    "note": "2.3 mi from the Loj per lakeplacid.com (a second page says the same)"
+   },
+   {
+    "type": "Junction",
+    "name": "Avalanche Camp",
+    "distMi": 3.4,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colden"
+    ],
+    "note": "3.4 mi per lakeplacid.com Colden page"
+   },
+   {
+    "type": "Summit",
+    "name": "Gray Peak",
+    "elev": 4840,
+    "distMi": 7.6,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/gray-peak"
+    ],
+    "note": "7.6 mi one way for Gray alone from the Loj"
+   }
+  ],
+  "unresolved": "adirondack.net lists 16 round trip (8.0); lakeplacid.com 15.4 round trip used."
+ },
+ {
+  "id": "ny_hough_peak_dix_range_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_iroquois_peak_via_algonquin_peak",
+  "trailhead": "Adirondack Loj",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Adirondack Loj",
+    "elev": 2180,
+    "distMi": 0,
+    "sources": [
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "High Peaks Information Center lot at Heart Lake"
+   },
+   {
+    "type": "Summit",
+    "name": "Iroquois Peak",
+    "elev": 4840,
+    "distMi": 5.8,
+    "sources": [
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "halved the stated 11.6 mi round trip; trailhead per adirondack.net is the Loj"
+   }
+  ],
+  "unresolved": "Algonquin's own distance is disputed between sources, so it is left out."
+ },
+ {
+  "id": "ny_macomb_mountain_macomb_slide",
+  "trailhead": "Elk Lake trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elk Lake trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/dix-mountain"
+    ],
+    "note": "end of Elk Lake Road; lakeplacid.com says the lot is closed in winter, start at Clear Pond"
+   },
+   {
+    "type": "Summit",
+    "name": "Macomb Mountain",
+    "elev": 4405,
+    "distMi": 4.2,
+    "sources": [
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "halved the stated 8.4 mi round trip"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_mount_colvin_gill_brook_trail",
+  "trailhead": "AMR parking lot, St. Huberts",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "AMR parking lot, St. Huberts",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/lower-wolfjaw-mountain"
+    ],
+    "note": "lakeplacid.com names the Ausable Road parking area, St. Huberts"
+   },
+   {
+    "type": "Junction",
+    "name": "Gill Brook Trail junction",
+    "distMi": 3.1,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colvin"
+    ],
+    "note": "0.6 mi to the entrance station plus 2.5 mi past the gate, both stated"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Colvin",
+    "elev": 4057,
+    "distMi": 5.75,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colvin"
+    ],
+    "note": "halved the stated 11.5 mi round trip; adirondack.net lists 10.8"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_mount_emmons_seward_range_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_mount_haystack_phelps_trail_from_the_garden",
+  "trailhead": "The Garden trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "The Garden trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-haystack"
+    ],
+    "note": "Johns Brook Lane, Keene Valley"
+   },
+   {
+    "type": "Junction",
+    "name": "Johns Brook Valley",
+    "distMi": 3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-haystack"
+    ],
+    "note": "trail drops into the valley at 3.0 mi"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Haystack",
+    "elev": 4960,
+    "distMi": 8.2,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-haystack"
+    ],
+    "note": "8.2 mi one way; adirondack.net lists 17.8 round trip"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_mount_marshall_herbert_brook_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_mount_redfield_uphill_brook_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_mount_skylight_via_mount_marcy",
+  "trailhead": "Adirondack Loj",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Adirondack Loj",
+    "elev": 2180,
+    "distMi": 0,
+    "sources": [
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "High Peaks Information Center lot at Heart Lake"
+   },
+   {
+    "type": "Junction",
+    "name": "Marcy Dam",
+    "elev": 2366,
+    "distMi": 2.3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colden"
+    ],
+    "note": "2.3 mi from the Loj per lakeplacid.com (a second page says the same)"
+   },
+   {
+    "type": "Junction",
+    "name": "Mount Marcy",
+    "elev": 5344,
+    "distMi": 7.4,
+    "sources": [
+     "https://hikewithryan.com/?p=2970",
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "halved the 14.8 mi round trip both pages state"
+   }
+  ],
+  "unresolved": "Skylight's own summit distance left out: lakeplacid.com says 8 mi one way, adirondack.net 17.9 round trip (8.95), and the stated legs from Marcy add to about 8.7."
+ },
+ {
+  "id": "ny_mt_colden_lake_arnold_trail",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_nye_mountain_via_indian_pass_brook",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_panther_peak_panther_brook_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_phelps_mountain_phelps_trail",
+  "trailhead": "Adirondack Loj",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Adirondack Loj",
+    "elev": 2180,
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/phelps-mountain"
+    ],
+    "note": "High Peaks Information Center lot at Heart Lake"
+   },
+   {
+    "type": "Junction",
+    "name": "Marcy Dam",
+    "elev": 2366,
+    "distMi": 2.3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colden"
+    ],
+    "note": "2.3 mi from the Loj per lakeplacid.com (a second page says the same)"
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Mountain trail junction",
+    "distMi": 3.3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/phelps-mountain"
+    ],
+    "note": "2.3 mi to Marcy Dam plus 1.0 mi stated to the junction"
+   },
+   {
+    "type": "Summit",
+    "name": "Phelps Mountain",
+    "elev": 4161,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/phelps-mountain"
+    ],
+    "note": "halved the stated 8.4 mi round trip; adirondack.net lists 8.8"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_porter_mountain_cascade_mountain_trail_to_porter_spur",
+  "trailhead": "Cascade Mountain trailhead, Route 73",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cascade Mountain trailhead, Route 73",
+    "elev": 2160,
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/cascade-mountain"
+    ],
+    "note": "Route 73 lot just before Upper Cascade Lake"
+   },
+   {
+    "type": "Junction",
+    "name": "Porter Mountain trail junction",
+    "distMi": 2,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/cascade-mountain"
+    ],
+    "note": "2 mi per lakeplacid.com"
+   },
+   {
+    "type": "Summit",
+    "name": "Porter Mountain",
+    "elev": 4059,
+    "distMi": 2.8,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/cascade-mountain"
+    ],
+    "note": "2 mi to the junction plus 0.8 mi to the summit, both stated"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_rocky_peak_ridge_via_giant_mountain",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_saddleback_mountain_ore_bed_trail",
+  "trailhead": "The Garden trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "The Garden trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/saddleback-mountain"
+    ],
+    "note": "Johns Brook Lane, Keene Valley"
+   },
+   {
+    "type": "Junction",
+    "name": "Johns Brook Valley",
+    "distMi": 3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/saddleback-mountain"
+    ],
+    "note": "trail drops into the valley at 3.0 mi"
+   },
+   {
+    "type": "Summit",
+    "name": "Saddleback Mountain",
+    "elev": 4515,
+    "distMi": 6.3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/saddleback-mountain"
+    ],
+    "note": "halved the stated 12.6 mi round trip; adirondack.net lists 13.4"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_santanoni_peak_santanoni_express",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_sawteeth_weld_trail",
+  "trailhead": "AMR parking lot, St. Huberts",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "AMR parking lot, St. Huberts",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/lower-wolfjaw-mountain"
+    ],
+    "note": "lakeplacid.com names the Ausable Road parking area, St. Huberts"
+   },
+   {
+    "type": "Summit",
+    "name": "Sawteeth",
+    "elev": 4100,
+    "distMi": 5.9,
+    "sources": [
+     "https://adirondack.net/hiking/high-peaks"
+    ],
+    "note": "halved the stated 11.8 mi round trip from AMR"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_seward_mountain_seward_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_seymour_mountain_ward_brook_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_south_dix_dix_range_herd_path",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_street_mountain_via_indian_pass_brook",
+  "waypoints": [],
+  "unresolved": "No published distance found for this approach in the sources searched (herd-path peaks; page figures do not name this route's trailhead)."
+ },
+ {
+  "id": "ny_table_top_mountain_herd_path_from_the_van_hoevenberg_trail",
+  "trailhead": "Adirondack Loj",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Adirondack Loj",
+    "elev": 2180,
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/tabletop-mountain"
+    ],
+    "note": "High Peaks Information Center lot at Heart Lake"
+   },
+   {
+    "type": "Junction",
+    "name": "Marcy Dam",
+    "elev": 2366,
+    "distMi": 2.3,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/mount-colden"
+    ],
+    "note": "2.3 mi from the Loj per lakeplacid.com (a second page says the same)"
+   },
+   {
+    "type": "Junction",
+    "name": "Table Top herd path",
+    "distMi": 4,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/tabletop-mountain"
+    ],
+    "note": "herd path is on the left at 4 mi"
+   },
+   {
+    "type": "Summit",
+    "name": "Table Top Mountain",
+    "elev": 4427,
+    "distMi": 4.7,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/tabletop-mountain"
+    ],
+    "note": "4.0 mi to the herd path plus 0.7 mi stated to the summit; adirondack.net lists 10 round trip"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "ny_upper_wolfjaw_mountain_wedge_brook_trail",
+  "trailhead": "AMR parking lot, St. Huberts",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "AMR parking lot, St. Huberts",
+    "distMi": 0,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/lower-wolfjaw-mountain"
+    ],
+    "note": "lakeplacid.com names the Ausable Road parking area, St. Huberts"
+   },
+   {
+    "type": "Junction",
+    "name": "Wedge Brook Trail junction",
+    "distMi": 2,
+    "sources": [
+     "https://www.lakeplacid.com/hiking/lower-wolfjaw-mountain"
+    ],
+    "note": "2 mi from the lot on the West River Trail"
+   }
+  ],
+  "unresolved": "Summit distance: adirondack.net lists 12.7 round trip for AMR or The Garden without saying which, so left out."
+ }
+]

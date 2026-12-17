@@ -1,0 +1,60 @@
+{
+ "co_south_2": {
+  "_expect": {
+   "name": "South",
+   "region": "Colorado"
+  },
+  "blurb": "South is the southern end of the Arkansas Valley bouldering near Buena Vista, Colorado, taking in the Nathrop Blocks and the Hecla Junction boulders. It is all bouldering, with grades from V0 to V8 and most problems between V0 and V4. Nathrop Blocks holds the most climbs, and its boulders are rhyolite. Hecla Junction North and Hecla Junction Talus add a smaller set of problems. Across the valley as a whole, bouldering can be done through the year, though summer afternoons often bring thunderstorms off the high peaks.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120853586/south",
+    "https://www.mountainproject.com/area/109135042/nathrop-blocks",
+    "https://www.mountainproject.com/area/105744391/buena-vista"
+   ]
+  }
+ },
+ "co_the_royal_meadow": {
+  "_expect": {
+   "name": "The Royal Meadow",
+   "region": "Colorado"
+  },
+  "blurb": "The Royal Meadow is a bouldering area in Castlewood Canyon State Park, Colorado. The setting is forested, and the problems are mostly easy and moderate. Every climb is a boulder problem, with grades from V0 to V5 and the bulk of them at V0 to V2. Easy Valley is a sector with many V0 problems. Other sectors include Pine Street, Archer's Fort, Chemise and Market Town, each holding a handful of climbs.",
+  "review": {
+   "sources": [
+    "https://rakkup.com/guidebook/castlewood-canyon-state-park-rock-climbing/royal-meadows/s24131",
+    "https://rakkup.com/guidebook/castlewood-canyon-state-park-rock-climbing/easy-valley/s24133"
+   ]
+  }
+ },
+ "id_01_the_pit_and_juniper_wall": {
+  "_expect": {
+   "name": "The Pit and Juniper Wall",
+   "region": "Idaho"
+  },
+  "blurb": "The Pit and Juniper Wall is a pair of sport crags in Teddy Bear Cove in East Idaho, near Massacre Rocks. Both walls face south and southwest and sit in sunshine for the whole day, in a sheltered alcove, though juniper trees shade a few routes. Throughout Teddy Bear Cove the rock is basalt. Nearly everything is bolted, from 5.8 to 5.13, with most routes between 5.10 and 5.12. The Pit and Juniper Wall each hold about twenty climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118277583/the-pit-and-juniper-wall",
+    "https://www.mountainproject.com/area/118277586/the-pit",
+    "https://www.mountainproject.com/area/118277486/teddy-bear-cove"
+   ]
+  }
+ },
+ "ky_morehead": {
+  "_expect": {
+   "name": "Morehead",
+   "region": "Kentucky"
+  },
+  "blurb": "Morehead gathers the climbing around the town of Morehead, Kentucky. Most of it is at Slab Camp, a crag shaped like a double horseshoe that stretches about half a mile and was first developed in the 1990s. Slab Camp is split into Slab Camp Left, Geology Wall, Hillbilly Lunatic Area, Slab Camp Center and Hendrix Wall. Sport routes outnumber trad here, with a few boulder problems and a top-rope as well. Grades run from 5.6 to 5.11, and most routes sit at 5.9 and 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202449816/morehead",
+    "https://www.mountainproject.com/area/119912957/slab-camp"
+   ]
+  }
+ },
+ "_skipped": {
+  "ga_turtle": "Only one fetched page covers Turtle; the second candidate was about Tallulah Gorge's Main Wall, a different place.",
+  "il_ghost_dance_canyon": "Only one fetched page (the area listing); the second candidate source timed out and the only other page is the parent state park."
+ }
+}
