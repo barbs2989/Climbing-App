@@ -1,0 +1,48 @@
+{
+ "co_inner_canyon_area": {
+  "_expect": {
+   "name": "Inner Canyon area",
+   "region": "Colorado"
+  },
+  "blurb": "The Inner Canyon area is a bouldering zone on the east side of Castlewood Canyon State Park in the Denver South area of Colorado, toward the south end of the park. Everything here is a boulder problem, mostly V0 to V3 with a smaller group of harder lines up to V7. At Beach Bum Boulders, right on the creek beside the inner canyon trail, the rock is conglomerate and the boulders catch sun most of the day, with face climbing on a tall central boulder and short overhanging problems on a wider one. Tim's Boulder aka Powerline Boulder and Trailer Block are among the other groups.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108511394",
+    "https://www.mountainproject.com/area/124049760/beach-bum-boulders"
+   ]
+  }
+ },
+ "co_wildcat_one": {
+  "_expect": {
+   "name": "Wildcat One",
+   "region": "Colorado"
+  },
+  "blurb": "Wildcat One is a crag in the Wildcat Complex, a group of granite outcrops in Unaweep Canyon in the Grand Junction area of Colorado. Trad, sport and top-rope climbs all appear. The South Face is the main part of the area and holds most of its climbs, with routes that get shorter from left to right. The much smaller Wildcat One Northwest Face holds only a handful. The complex also includes Music Mountain and Reflections Wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121611465/wildcat-one",
+    "https://www.mountainproject.com/area/121611457/wildcat-complex",
+    "https://www.mountainproject.com/area/121611480/wildcat-one-south-face"
+   ]
+  }
+ },
+ "id_lemhi_range": {
+  "_expect": {
+   "name": "Lemhi Range",
+   "region": "Idaho"
+  },
+  "blurb": "The Lemhi Range is a long mountain range in central Idaho, about 100 miles from end to end, running southeast from the Challis area toward the Snake River Plain, with Diamond Peak as its high point at 12,200 feet. It is a fault block of limestone, quartzite and related sedimentary rock, and the broken nature of that rock holds back technical climbing; many peaks are mostly talus and scree. Climbing is scattered and varied: Box Canyon holds a group of bolted sport routes, East Canyon has large limestone cliffs, and 8 Mile Creek Boulders is a loose spread of boulders southwest of Leadore where the topouts can be dirty.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111690117/lemhi-range",
+    "https://www.idahoaclimbingguide.com/bookupdates/lemhi-range/",
+    "https://mountainproject.com/area/121402545/8-mile-creek-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "ct_hillside_boulders": "Only Hillside Boulders' own page and its parent Hurd Park page; no second page about the region or another place within it.",
+  "il_c_hidden_peaks": "Only one fetched page about Hidden Peaks itself; no second page about it or a place in it.",
+  "ky_flat_hollow": "Only parent-area (Pendergrass-Murray Recreational Preserve) pages found; nothing fetched about Flat Hollow itself."
+ }
+}

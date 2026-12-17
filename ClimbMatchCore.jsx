@@ -946,39 +946,22 @@ function wpGlyph(t,size,disc){return <WpIcon t={t} size={size} disc={disc}/>;}
    the palette above needs for distance. The ink is whichever of white and the app's near-black has
    the higher WCAG contrast against the fill, the rule map pin sets that mix pale and dark fills use. */
 function wpInk(hex){const h=String(hex||"").replace("#","");if(h.length!==6)return "#fff";const ch=function(i){const c=parseInt(h.slice(i,i+2),16)/255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);};const L=0.2126*ch(0)+0.7152*ch(2)+0.0722*ch(4);return (1.05/(L+0.05))>=((L+0.05)/0.0565)?C.onSolid:C.bg;}
-function wpDivIcon(L,t,size,ring,derived,disc){
-  const s=size||20,col=wpColor(t),bw=ring?3:2,g=wpIconHtml(t,Math.round(s*0.6),derived?col:wpInk(col),disc);
-  /* DERIVED markers are hollow and dashed; RECORDED ones are solid. That is a visual grammar rather
-     than decoration: a point the app worked out (a trailhead known only from approach_logistics, a
-     peak coordinate) must not read as an N+1st pin that somebody surveyed and put in the WAYPOINTS
-     list. Hollow-and-dashed is the language #1185 chose for exactly that distinction; carrying the
-     glyph and the type colour is what keeps it inside the legend instead of being a mystery dot.
-     The hollow form keeps the LEGEND ROW's coloured border and coloured glyph, so "derived" reads as
-     the legend swatch and "recorded" reads as its filled counterpart; its inside is opaque (below).
-
-     WHO IS DERIVED, TODAY: the `hasPeak` fallback marker. It draws the MOUNTAIN's coordinate out of
-     `areas` when the route has no track and no waypoints of its own — a location the app worked out
-     to show you roughly where the climb is, not a point anybody surveyed for this route. The track
-     endpoints are NOT derived and stay solid: somebody walked that line, so its first and last
-     points are recorded observations.
-
-     The other derived marker is the TRAILHEAD one: a start point known only from
-     approach_logistics, which the Directions button already drives to and the map used not to draw
-     at all. It calls this with derived=true for the same reason the peak fallback does — the
-     WAYPOINTS list shows N rows and neither of these is the N+1st. It arrived as a bare dashed
-     circleMarker and was moved onto this builder before merging, because a colour-only dot is a
-     mystery the legend cannot explain, which is the defect the glyph work removed everywhere else. */
-  /* THE DERIVED FILL WAS A 13% TINT, AND OVER TERRAIN IT VANISHED (owner, 2026-10-24: "on crag map,
-     the orange pin is too faint and hard to see"). The crag's own pin is this derived Summit marker,
-     and a 2px dashed orange ring around a near-transparent disc disappears into tan rock and green
-     forest alike. Hollow-and-dashed is kept — it is what says "worked out, not surveyed" — but the
-     inside is now an OPAQUE dark disc with a 3px dashed type-colour ring, a bold glyph, and a thin
-     WHITE halo outside it: the outline Google Maps added to its own pins and the one every
-     marker-legibility guideline recommends for a marker that must read on light and dark tiles. */
-  const box=derived
-    ?'background:'+C.bg+';border:3px dashed '+(ring||col)+';color:'+col+';font-weight:700'
-    :'background:'+col+';border:'+bw+'px solid '+(ring||"#fff")+';color:'+wpInk(col);
-  const shadow=derived?'0 0 0 2px rgba(255,255,255,0.9),0 1px 4px rgba(0,0,0,0.6)':'0 1px 3px rgba(0,0,0,0.45)';
+function wpDivIcon(L,t,size,ring,disc){
+  const s=size||20,col=wpColor(t),bw=ring?3:2,g=wpIconHtml(t,Math.round(s*0.6),wpInk(col),disc);
+  /* ONE LOOK PER WAYPOINT TYPE, WHEREVER THE POINT CAME FROM (owner, 2026-12-16: "Audit that the
+     waypoints are consistent for each type of waypoint on the route maps … the trailhead looks
+     different than the other trailhead waypoints. Make the consistency a rule."). Until then a
+     point the map took from somewhere other than the WAYPOINTS list — the trailhead stored only in
+     approach_logistics, the peak's or crag's own coordinate — was drawn HOLLOW and DASHED (#1185's
+     "worked out, not surveyed" grammar), at its own size. On Storm King's North Face that put a
+     dashed Trailhead and a dashed Summit beside solid pins, and read as a different, unexplained
+     kind of pin. Both are stored coordinates, not guesses, and the legend already showed them as
+     the plain type. So every pin of a type is now the same filled disc, the same size, the same
+     glyph; where a point comes from is said in its popup ("not in the list below"), not by its
+     outline. The only variation left is `ring`, the SELECTED state (the waypoint editor's active
+     pin, the base-of-climb consensus spot). check:wp-styles section 5 holds this. */
+  const box='background:'+col+';border:'+bw+'px solid '+(ring||"#fff")+';color:'+wpInk(col);
+  const shadow='0 1px 3px rgba(0,0,0,0.45)';
   return L.divIcon({className:"",iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2],
     html:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;'+box+';box-shadow:'+shadow+';display:flex;align-items:center;justify-content:center">'+g+'</div>'});
 }

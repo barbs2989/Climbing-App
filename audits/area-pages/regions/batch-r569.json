@@ -1,0 +1,60 @@
+{
+ "ma_red_cross_cliffs": {
+  "_expect": {
+   "name": "Red Cross Cliffs",
+   "region": "Massachusetts"
+  },
+  "blurb": "Red Cross Cliffs is a bouldering area in Middlesex Fells in eastern Massachusetts, made up of two low cliffs along with a few walls and boulders. Much of the climbing is easy to moderate. Cliff 1 stands only about 8 to 12 feet tall yet has varied terrain, with a face, a mini dihedral and a hand crack, on solid rock. The Corridor holds the most climbs and has a north wall and a south wall, plus two top-rope routes. Cliff 2 and the Traverse Wall are smaller.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111276115/red-cross-cliffs",
+    "https://www.mountainproject.com/area/111276229/cliff-1"
+   ]
+  }
+ },
+ "nh_lone_wolf_area": {
+  "_expect": {
+   "name": "Lone Wolf Area",
+   "region": "New Hampshire"
+  },
+  "blurb": "Lone Wolf Area is a bouldering area on the South Side of Clough State Park in New Hampshire's Merrimack Valley, the first big cluster of boulders heading south along the hillside. The park's rock is granite of good quality, though large flakes and small holds can break. Problems run from V0 to V9, with more than half at V3 or easier. Lone Wolf Area Bouldering holds the most climbs, followed by the Elemental Boulder. The Lone Wolf Boulder is a large block with a slightly overhanging south face, and the Slot Machine Boulder and The Big-Swirly are smaller groups.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/116144964/lone-wolf-area",
+    "https://www.mountainproject.com/area/114258733/lone-wolf-boulder",
+    "https://www.mountainproject.com/area/111507599/clough-state-park"
+   ]
+  }
+ },
+ "nm_big_block": {
+  "_expect": {
+   "name": "Big Block",
+   "region": "New Mexico"
+  },
+  "blurb": "Big Block is a small limestone crag in the Tijeras area east of Albuquerque, New Mexico, holding bouldering and sport climbing in nearly equal numbers. The crag faces north and stays shady, which keeps the rock cool in summer and cold in winter; spring through fall is the main season. The Bouldering Cave holds the most climbs and is generally dry when it rains, with problems from V2 to V11. Block Wall and The Block hold the sport routes. A large cube-shaped block stands detached from the main wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106029437/big-block",
+    "https://summitpost.org/big-block-5-7-5-12a/484469"
+   ]
+  }
+ },
+ "nm_manitoba_montgomery_trailhead": {
+  "_expect": {
+   "name": "Manitoba/Montgomery Trailhead",
+   "region": "New Mexico"
+  },
+  "blurb": "Manitoba/Montgomery Trailhead is a bouldering area in the Sandia Foothills near Albuquerque, New Mexico. It is bouldering only, and V0 is the most common grade. Warm up boulders holds the most climbs, mostly easy, on rough rock that can tear at the hands. North Ridge Steps has a ridge of steps with boulders around each one; the ridge faces southwest to northwest, the rock ranges from very good to quite grainy, and many boulders carry knobs. Oso Ridge Trail Boulders, Thunderbolt Rock and a few single boulders round out the rest.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106370825/manitobamontgomery-trailhead",
+    "https://www.mountainproject.com/area/106601438/north-ridge-steps",
+    "https://www.mountainproject.com/area/108105160"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_movie_gallery_the": "Only a page about the parent park (Clough State Park) mentions it; no fetched page about The Movie Gallery or a sub-area inside it.",
+  "nh_prehistoric_boulders": "The only fetched Prehistoric Boulders page describes a different place (Lynn Woods, Massachusetts); no page found for the New Hampshire area."
+ }
+}

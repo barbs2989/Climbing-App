@@ -425,7 +425,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     const keep = (l) => { l.addTo(map); drawn.current.push(l); return l; };
     const dot = (size, fill, border, ring) => L.divIcon({ className: "", iconSize: [HIT, HIT], iconAnchor: [HIT / 2, HIT / 2], html: '<div style="width:' + size + "px;height:" + size + "px;margin:" + (HIT - size) / 2 + "px;border-radius:50%;background:" + fill + ";border:2px solid " + border + ";box-sizing:border-box;box-shadow:" + (ring ? "0 0 0 3px " + ring + "," : "") + '0 1px 4px rgba(0,0,0,.5)"></div>' });
     // The two ends are the route map's own pins (core's wpDivIcon): a Trailhead, and the Crag (its discipline's icon), Summit or Topout.
-    const pin = (p, t) => keep(L.marker([p.lat, p.lng], { keyboard: false, interactive: false, icon: wpDivIcon(L, t, 24, null, false, disc) }));
+    const pin = (p, t) => keep(L.marker([p.lat, p.lng], { keyboard: false, interactive: false, icon: wpDivIcon(L, t, undefined, null, disc) }));
     const { start: s0, end: e0 } = propsRef.current;
     if (s0) pin(s0, mk.start);
     if (e0) pin(e0, mk.end);

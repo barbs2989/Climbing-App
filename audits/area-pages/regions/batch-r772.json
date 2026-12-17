@@ -1,0 +1,49 @@
+{
+ "ab_cascade_mountain": {
+  "_expect": {
+   "name": "Cascade Mountain",
+   "region": "Alberta"
+  },
+  "blurb": "Cascade Mountain rises beside the town of Banff in Banff National Park, Alberta, and holds mostly sport climbing along with a few ice routes and trad lines. Cascadia is a small sport area with moderate lines, and Falls Area Rock adds more sport climbs, several of them between 5.6 and 5.8. Arches is a multipitch crag on a big buttress where the mountain's southeast ridge rises, with both trad and sport lines. The ice at Cascade Falls is mostly around WI3, and Mothers Day Buttress carries the trad climbing. Rope climbs run from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107247301/cascade-mountain",
+    "https://www.mountainproject.com/area/122830267/cascadia",
+    "https://www.mountainproject.com/area/201559651/arches",
+    "https://en.wikipedia.org/wiki/Cascade_Mountain_(Alberta)"
+   ]
+  }
+ },
+ "az_druid_the": {
+  "_expect": {
+   "name": "Druid, The",
+   "region": "Arizona"
+  },
+  "blurb": "The Druid is a forested crag on Mount Lemmon in the Santa Catalina Mountains, near Tucson. It has two sections, the West Face and the East Face. The West Face holds most of the climbs, a mix of sport and trad with some two-pitch routes and one aid line, and the East Face has a smaller set. Sport and clip-up climbing dominates, with some gear leads, and grades are concentrated from about 5.9 to 5.11. The crag's right end has easy top-rope climbing. Pines shade the base of most climbs and keep it cool in hot weather, and it can be climbed most of the year.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105738074/the-druid",
+    "https://www.mountainproject.com/area/121349118/west-face"
+   ]
+  }
+ },
+ "az_nursery_the_2": {
+  "_expect": {
+   "name": "Nursery, The",
+   "region": "Arizona"
+  },
+  "blurb": "The Nursery is a small crag area in Bear Canyon on Mount Lemmon, in the Santa Catalina Mountains of southern Arizona. It is made up of a few separate formations, including Teddy Bear Slabs, Rapunzel's Tower and The Castle. Teddy Bear Slabs is a wavy slab with a lot of bulge climbing, while Rapunzel's Tower has climbs on all three sides and a steep, juggy left side. The mix is sport, top-rope and trad, mostly moderate from about 5.5 to 5.10 with a handful of harder lines, and the routes were bolted in 2025 so most can now be led. Most of the crag faces south and gets sun all day, though a few routes catch morning shade.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/107453917",
+    "https://www.mountainproject.com/area/106664868/teddy-bear-slabs",
+    "https://www.mountainproject.com/area/106664914/rapunzels-tower"
+   ]
+  }
+ },
+ "_skipped": {
+  "al_tuscaloosa_ua_campus": "no fetched page describes bouldering on the campus; search results only covered indoor walls and other parks",
+  "ak_angel_creek_rocks": "only one usable page (the area's own); the second candidate fetch timed out",
+  "az_moose_s_butte_area": "only one page about the area and it gave no rock, style or season; nothing second to pair with it"
+ }
+}

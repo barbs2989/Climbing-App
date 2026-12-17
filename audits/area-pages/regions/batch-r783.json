@@ -1,0 +1,34 @@
+{
+ "mt_stillwater_canyon_mt_marston_rd": {
+  "_expect": {
+   "name": "Stillwater Canyon / Mt. Marston Rd.",
+   "region": "Montana"
+  },
+  "blurb": "Stillwater Canyon is in northwest Montana's Kalispell area, at Point of Rocks, at roughly 3,400 feet in elevation. The climbing is sport and trad, and the grades sit mostly in the 5.10 and 5.11 range, with a few easier routes starting around 5.8. Main Wall holds eight sport routes. River Wall holds eleven climbs, most of them trad with a few sport lines. Drive-In Theatre, a separate sport crag, adds five more climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119658759/stillwater-canyon",
+    "https://www.mountainproject.com/area/120745390/middle-stillwater"
+   ]
+  }
+ },
+ "nb_kingston_crag": {
+  "_expect": {
+   "name": "Kingston Crag",
+   "region": "New Brunswick"
+  },
+  "blurb": "Kingston Crag stands on the Kingston peninsula of New Brunswick, close to Bates Lake. The rock is rhyolite and basalt, with some loose stone and pebbles. Most of the climbing is sport, with a few trad lines and one top rope, and the grades run from 5.6 to 5.12, with the largest groups at 5.9 and 5.10. Four walls share the cliff: Jester Wall holds the most climbs, followed by Queen Wall, Main wall and King Wall. Jester Wall mixes slab, vertical and overhanging ground. The cliff takes direct sun from early morning until mid-afternoon.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107202796/kingston-crag",
+    "https://www.mountainproject.com/area/107202801/jester-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "mt_explosive_area": "Only the area's own page is usable; the other pages found are the parent (Cascade Creek) or single boulders, and no second page describes this area.",
+  "mt_upper_gulley_boulder_field": "Only one substantive page about the field; the rest are the parent or single boulders, and the page's rock (quartz blocks, mica fins) cannot be reconciled with the input without a second page.",
+  "nv_spooner_crag": "Second usable page not found: the only page naming the rock is a Tahoe visitor article, the climbing-site page does not name rock, and another page gave only face counts.",
+  "nv_sun_city": "Only one fetchable page about this crag (the other fetch 404'd, others are tourism or about neighbouring Lime Kiln)."
+ }
+}

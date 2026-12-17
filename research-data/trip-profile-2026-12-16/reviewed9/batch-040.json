@@ -1,0 +1,462 @@
+[
+ {
+  "id": "co_west_face_ramble",
+  "waypoints": [],
+  "unresolved": "MP says hike from Summit Lake down to Upper Chicago Lake; Chicago Lakes figures from Echo Lake disagree (4.5, 6 mi) and none is stated for the wall. No distance published."
+ },
+ {
+  "id": "co_highrise_buttress_left",
+  "waypoints": [],
+  "unresolved": "MP says hike from Summit Lake down to Upper Chicago Lake; Chicago Lakes figures from Echo Lake disagree (4.5, 6 mi) and none is stated for the wall. No distance published."
+ },
+ {
+  "id": "co_moss_and_choss",
+  "waypoints": [],
+  "unresolved": "MP says hike from Summit Lake down to Upper Chicago Lake; Chicago Lakes figures from Echo Lake disagree (4.5, 6 mi) and none is stated for the wall. No distance published."
+ },
+ {
+  "id": "co_perennials",
+  "waypoints": [],
+  "unresolved": "MP says hike from Summit Lake down to Upper Chicago Lake; Chicago Lakes figures from Echo Lake disagree (4.5, 6 mi) and none is stated for the wall. No distance published."
+ },
+ {
+  "id": "co_the_german_and_the_scot",
+  "waypoints": [],
+  "unresolved": "MP says hike from Summit Lake down to Upper Chicago Lake; Chicago Lakes figures from Echo Lake disagree (4.5, 6 mi) and none is stated for the wall. No distance published."
+ },
+ {
+  "id": "co_diamond_couloir",
+  "waypoints": [],
+  "unresolved": "Roadside from Summit Lake parking; the winter walk-in is not stated as a distance."
+ },
+ {
+  "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_bad_finger_couloir_the",
+  "waypoints": [],
+  "unresolved": "Roadside from Summit Lake parking; the winter walk-in is not stated as a distance."
+ },
+ {
+  "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_crystal_couloir",
+  "waypoints": [],
+  "unresolved": "Roadside from Summit Lake parking; the winter walk-in is not stated as a distance."
+ },
+ {
+  "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_goldfinger_couloir",
+  "waypoints": [],
+  "unresolved": "Roadside from Summit Lake parking; the winter walk-in is not stated as a distance."
+ },
+ {
+  "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_north_face_snowfield",
+  "waypoints": [],
+  "unresolved": "Roadside from Summit Lake parking; the winter walk-in is not stated as a distance."
+ },
+ {
+  "id": "co_child_s_play_aka_yellowbelly",
+  "waypoints": [],
+  "unresolved": "Route is via Black Lake from Glacier Gorge Trailhead, but no source states one-way distance to Black Lake (only round trips of 8-10 mi that disagree) nor to the tower."
+ },
+ {
+  "id": "co_hands_of_time",
+  "waypoints": [],
+  "unresolved": "Route is via Black Lake from Glacier Gorge Trailhead, but no source states one-way distance to Black Lake (only round trips of 8-10 mi that disagree) nor to the tower."
+ },
+ {
+  "id": "co_kidnapper_van",
+  "waypoints": [],
+  "unresolved": "Route is via Black Lake from Glacier Gorge Trailhead, but no source states one-way distance to Black Lake (only round trips of 8-10 mi that disagree) nor to the tower."
+ },
+ {
+  "id": "co_make_arete_s_great_again_aka_maga",
+  "waypoints": [],
+  "unresolved": "Route is via Black Lake from Glacier Gorge Trailhead, but no source states one-way distance to Black Lake (only round trips of 8-10 mi that disagree) nor to the tower."
+ },
+ {
+  "id": "co_stimulus_package",
+  "waypoints": [],
+  "unresolved": "Route is via Black Lake from Glacier Gorge Trailhead, but no source states one-way distance to Black Lake (only round trips of 8-10 mi that disagree) nor to the tower."
+ },
+ {
+  "id": "co_east_face_of_east_pinnacle",
+  "trailhead": "Fern Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fern Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214",
+     "https://home.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "MP area text gives this as one of three starts; NPS gives the trailhead height",
+    "elev": 8155
+   },
+   {
+    "type": "Junction",
+    "name": "Sprague Pass",
+    "distMi": 6.5,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214"
+    ],
+    "note": "MP area text: 6.5 mi to Sprague Pass from the Fern Lake trailhead via Spruce Lake"
+   }
+  ],
+  "unresolved": "No distance from Sprague Pass to each spire; the Bear Lake option is only 'about 8 miles' to the east side, not applied."
+ },
+ {
+  "id": "co_north_ridge_of_hayden_lake_pinnacle",
+  "trailhead": "Fern Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fern Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214",
+     "https://home.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "MP area text gives this as one of three starts; NPS gives the trailhead height",
+    "elev": 8155
+   },
+   {
+    "type": "Junction",
+    "name": "Sprague Pass",
+    "distMi": 6.5,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214"
+    ],
+    "note": "MP area text: 6.5 mi to Sprague Pass from the Fern Lake trailhead via Spruce Lake"
+   }
+  ],
+  "unresolved": "No distance from Sprague Pass to each spire; the Bear Lake option is only 'about 8 miles' to the east side, not applied."
+ },
+ {
+  "id": "co_north_ridge_of_hayden_spire_a_k_a_the_dumbest_idea_in_t",
+  "trailhead": "Fern Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fern Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214",
+     "https://home.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "MP area text gives this as one of three starts; NPS gives the trailhead height",
+    "elev": 8155
+   },
+   {
+    "type": "Junction",
+    "name": "Sprague Pass",
+    "distMi": 6.5,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214"
+    ],
+    "note": "MP area text: 6.5 mi to Sprague Pass from the Fern Lake trailhead via Spruce Lake"
+   }
+  ],
+  "unresolved": "No distance from Sprague Pass to each spire; the Bear Lake option is only 'about 8 miles' to the east side, not applied."
+ },
+ {
+  "id": "co_northeast_ridge_of_hayden_spire",
+  "trailhead": "Fern Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fern Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214",
+     "https://home.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "MP area text gives this as one of three starts; NPS gives the trailhead height",
+    "elev": 8155
+   },
+   {
+    "type": "Junction",
+    "name": "Sprague Pass",
+    "distMi": 6.5,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214"
+    ],
+    "note": "MP area text: 6.5 mi to Sprague Pass from the Fern Lake trailhead via Spruce Lake"
+   }
+  ],
+  "unresolved": "No distance from Sprague Pass to each spire; the Bear Lake option is only 'about 8 miles' to the east side, not applied."
+ },
+ {
+  "id": "co_standard_route_of_hayden_spire",
+  "trailhead": "Fern Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fern Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214",
+     "https://home.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "MP area text gives this as one of three starts; NPS gives the trailhead height",
+    "elev": 8155
+   },
+   {
+    "type": "Junction",
+    "name": "Sprague Pass",
+    "distMi": 6.5,
+    "sources": [
+     "https://www.mountainproject.com/area/106497214"
+    ],
+    "note": "MP area text: 6.5 mi to Sprague Pass from the Fern Lake trailhead via Spruce Lake"
+   }
+  ],
+  "unresolved": "No distance from Sprague Pass to each spire; the Bear Lake option is only 'about 8 miles' to the east side, not applied."
+ },
+ {
+  "id": "co_diamond_the_d_minor_7",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744826"
+    ],
+    "note": "MP area text starts the approach here"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "4.2 mi one way (fixed earlier; round trips of about 8.2-8.5 mi agree)"
+   }
+  ],
+  "unresolved": "No published distance from Chasm Lake to the base of each Diamond route (Broadway, North Chimney)."
+ },
+ {
+  "id": "co_diamond_the_hidden_diamond",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744826"
+    ],
+    "note": "MP area text starts the approach here"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "4.2 mi one way (fixed earlier; round trips of about 8.2-8.5 mi agree)"
+   }
+  ],
+  "unresolved": "No published distance from Chasm Lake to the base of each Diamond route (Broadway, North Chimney)."
+ },
+ {
+  "id": "co_dunn_westbay",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744826"
+    ],
+    "note": "MP area text starts the approach here"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "4.2 mi one way (fixed earlier; round trips of about 8.2-8.5 mi agree)"
+   }
+  ],
+  "unresolved": "No published distance from Chasm Lake to the base of each Diamond route (Broadway, North Chimney)."
+ },
+ {
+  "id": "co_dunn_westbay_indirect",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744826"
+    ],
+    "note": "MP area text starts the approach here"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "4.2 mi one way (fixed earlier; round trips of about 8.2-8.5 mi agree)"
+   }
+  ],
+  "unresolved": "No published distance from Chasm Lake to the base of each Diamond route (Broadway, North Chimney)."
+ },
+ {
+  "id": "co_the_obelisk",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744826"
+    ],
+    "note": "MP area text starts the approach here"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ],
+    "note": "4.2 mi one way (fixed earlier; round trips of about 8.2-8.5 mi agree)"
+   }
+  ],
+  "unresolved": "No published distance from Chasm Lake to the base of each Diamond route (Broadway, North Chimney)."
+ },
+ {
+  "id": "co_astromarmot",
+  "trailhead": "Music Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Music Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: a 4WD road leads to the trailhead for Music Pass and Lower Sand Creek Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Sand Creek Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: 4 mi hike from the trailhead"
+   }
+  ],
+  "unresolved": "No published distance from the lake into the upper cirque or to each route's base."
+ },
+ {
+  "id": "co_black_and_white_movies",
+  "trailhead": "Music Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Music Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: a 4WD road leads to the trailhead for Music Pass and Lower Sand Creek Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Sand Creek Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: 4 mi hike from the trailhead"
+   }
+  ],
+  "unresolved": "No published distance from the lake into the upper cirque or to each route's base."
+ },
+ {
+  "id": "co_ichiban",
+  "trailhead": "Music Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Music Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: a 4WD road leads to the trailhead for Music Pass and Lower Sand Creek Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Sand Creek Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: 4 mi hike from the trailhead"
+   }
+  ],
+  "unresolved": "No published distance from the lake into the upper cirque or to each route's base."
+ },
+ {
+  "id": "co_kiss_of_the_lion",
+  "trailhead": "Music Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Music Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: a 4WD road leads to the trailhead for Music Pass and Lower Sand Creek Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Sand Creek Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: 4 mi hike from the trailhead"
+   }
+  ],
+  "unresolved": "No published distance from the lake into the upper cirque or to each route's base."
+ },
+ {
+  "id": "co_wild_immaculate",
+  "trailhead": "Music Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Music Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: a 4WD road leads to the trailhead for Music Pass and Lower Sand Creek Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Sand Creek Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106108978"
+    ],
+    "note": "MP area text: 4 mi hike from the trailhead"
+   }
+  ],
+  "unresolved": "No published distance from the lake into the upper cirque or to each route's base."
+ }
+]

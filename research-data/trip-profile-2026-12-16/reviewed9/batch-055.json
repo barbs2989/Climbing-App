@@ -1,0 +1,215 @@
+[
+ {
+  "id": "ca_mt_hitchcock_standard_route",
+  "waypoints": [],
+  "unresolved": "MP says approach varies by itinerary; no published distance for the buttresses (the 17 mi figure appears only in our own route text, not a source)."
+ },
+ {
+  "id": "ca_pressure_drop_2",
+  "waypoints": [],
+  "unresolved": "MP says approach varies by itinerary; no published distance for the buttresses (the 17 mi figure appears only in our own route text, not a source)."
+ },
+ {
+  "id": "ca_the_starlight_dihedral",
+  "waypoints": [],
+  "unresolved": "MP says approach varies by itinerary; no published distance for the buttresses (the 17 mi figure appears only in our own route text, not a source)."
+ },
+ {
+  "id": "ca_manker_canyon",
+  "waypoints": [],
+  "unresolved": "Manker Canyon / Lytle Creek approaches; no distance to Harwood found from a stated trailhead."
+ },
+ {
+  "id": "ca_mount_harwood_north_face_couloir_1",
+  "waypoints": [],
+  "unresolved": "Manker Canyon / Lytle Creek approaches; no distance to Harwood found from a stated trailhead."
+ },
+ {
+  "id": "ca_northeast_ridge_aka_easy_street_holtgrefe_ridge",
+  "waypoints": [],
+  "unresolved": "Manker Canyon / Lytle Creek approaches; no distance to Harwood found from a stated trailhead."
+ },
+ {
+  "id": "ca_fish_taco",
+  "waypoints": [],
+  "unresolved": "Reached from the summit of East Twin; no distance published."
+ },
+ {
+  "id": "ca_the_great_south_face_buttress_of_the_zig_zag_tower",
+  "waypoints": [],
+  "unresolved": "Reached from the summit of East Twin; no distance published."
+ },
+ {
+  "id": "ca_the_oblivious_old_man_route",
+  "waypoints": [],
+  "unresolved": "Reached from the summit of East Twin; no distance published."
+ },
+ {
+  "id": "ca_buzz_buckets",
+  "waypoints": [],
+  "unresolved": "Short crag at Frenchman Lake; no approach distance published."
+ },
+ {
+  "id": "ca_hand_over_your_bucket",
+  "waypoints": [],
+  "unresolved": "Short crag at Frenchman Lake; no approach distance published."
+ },
+ {
+  "id": "ca_where_s_my_bucket",
+  "waypoints": [],
+  "unresolved": "Short crag at Frenchman Lake; no approach distance published."
+ },
+ {
+  "id": "ca_corn_flakes_2",
+  "waypoints": [],
+  "unresolved": "North Fork Swift Creek trailhead to Lilypad Lake / Thumb Rock: no mileage found (one app lists Lilypad Lake 3.2 mi via the Poison Canyon trail, a different trail, no trailhead named)."
+ },
+ {
+  "id": "ca_gag_reflex",
+  "waypoints": [],
+  "unresolved": "North Fork Swift Creek trailhead to Lilypad Lake / Thumb Rock: no mileage found (one app lists Lilypad Lake 3.2 mi via the Poison Canyon trail, a different trail, no trailhead named)."
+ },
+ {
+  "id": "ca_pay_to_play",
+  "waypoints": [],
+  "unresolved": "North Fork Swift Creek trailhead to Lilypad Lake / Thumb Rock: no mileage found (one app lists Lilypad Lake 3.2 mi via the Poison Canyon trail, a different trail, no trailhead named)."
+ },
+ {
+  "id": "ca_blackout_4",
+  "waypoints": [],
+  "unresolved": "Short trail from the crag base; no distance published."
+ },
+ {
+  "id": "ca_fire_on_the_mountain_4",
+  "waypoints": [],
+  "unresolved": "Short trail from the crag base; no distance published."
+ },
+ {
+  "id": "ca_firewalker",
+  "waypoints": [],
+  "unresolved": "Short trail from the crag base; no distance published."
+ },
+ {
+  "id": "ca_chicken_chat",
+  "waypoints": [],
+  "unresolved": "Roadside cairned trail; no distance published."
+ },
+ {
+  "id": "ca_easy_feet",
+  "waypoints": [],
+  "unresolved": "Roadside cairned trail; no distance published."
+ },
+ {
+  "id": "ca_paper_weight",
+  "waypoints": [],
+  "unresolved": "Roadside cairned trail; no distance published."
+ },
+ {
+  "id": "ca_north_arete_9",
+  "trailhead": "Crescent Meadow",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Crescent Meadow",
+    "distMi": 0,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"
+    ],
+    "note": "NPS High Sierra Trail start"
+   },
+   {
+    "type": "Water",
+    "name": "Big Hamilton Lake",
+    "distMi": 16.6,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm",
+     "https://www.mountainproject.com/area/109463118"
+    ],
+    "note": "NPS 16.6 mi from Crescent Meadow; Backpacker puts the basin camp near 14.3 mi (differs by more than 10%, NPS preferred). MP starts the approach from the falls below the smaller lake, 2-3 hours from the Hamilton Lake camps"
+   }
+  ],
+  "unresolved": "No elevations or distance to the dome's base; MP gives only a 2-3 hour time from Hamilton Lake."
+ },
+ {
+  "id": "ca_north_arete_left_side",
+  "trailhead": "Crescent Meadow",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Crescent Meadow",
+    "distMi": 0,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"
+    ],
+    "note": "NPS High Sierra Trail start"
+   },
+   {
+    "type": "Water",
+    "name": "Big Hamilton Lake",
+    "distMi": 16.6,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm",
+     "https://www.mountainproject.com/area/109463118"
+    ],
+    "note": "NPS 16.6 mi from Crescent Meadow; Backpacker puts the basin camp near 14.3 mi (differs by more than 10%, NPS preferred). MP starts the approach from the falls below the smaller lake, 2-3 hours from the Hamilton Lake camps"
+   }
+  ],
+  "unresolved": "No elevations or distance to the dome's base; MP gives only a 2-3 hour time from Hamilton Lake."
+ },
+ {
+  "id": "ca_the_subliminal_verses",
+  "trailhead": "Crescent Meadow",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Crescent Meadow",
+    "distMi": 0,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"
+    ],
+    "note": "NPS High Sierra Trail start"
+   },
+   {
+    "type": "Water",
+    "name": "Big Hamilton Lake",
+    "distMi": 16.6,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm",
+     "https://www.mountainproject.com/area/109463118"
+    ],
+    "note": "NPS 16.6 mi from Crescent Meadow; Backpacker puts the basin camp near 14.3 mi (differs by more than 10%, NPS preferred). MP starts the approach from the falls below the smaller lake, 2-3 hours from the Hamilton Lake camps"
+   }
+  ],
+  "unresolved": "No elevations or distance to the dome's base; MP gives only a 2-3 hour time from Hamilton Lake."
+ },
+ {
+  "id": "ca_east_buttress_super_grey_pinnacle",
+  "waypoints": [],
+  "unresolved": "MP gives 1.5-3 hours, ~3,000 ft gain, no trail, and no distance."
+ },
+ {
+  "id": "ca_for_shits_and_giggles_mog_tower",
+  "waypoints": [],
+  "unresolved": "MP gives 1.5-3 hours, ~3,000 ft gain, no trail, and no distance."
+ },
+ {
+  "id": "ca_the_weary_leader",
+  "waypoints": [],
+  "unresolved": "MP gives 1.5-3 hours, ~3,000 ft gain, no trail, and no distance."
+ },
+ {
+  "id": "ca_left_chicken_foot_crack",
+  "waypoints": [],
+  "unresolved": "Only a quarter mile west of the Queen Jane area; the Queen Jane distance was not found."
+ },
+ {
+  "id": "ca_left_chicken_foot_crack_continuation",
+  "waypoints": [],
+  "unresolved": "Only a quarter mile west of the Queen Jane area; the Queen Jane distance was not found."
+ },
+ {
+  "id": "ca_right_chicken_foot_crack",
+  "waypoints": [],
+  "unresolved": "Only a quarter mile west of the Queen Jane area; the Queen Jane distance was not found."
+ }
+]

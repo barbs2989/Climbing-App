@@ -1,0 +1,34 @@
+{
+ "id_redfish_lake_bouldering": {
+  "_expect": {
+   "name": "Redfish Lake Bouldering",
+   "region": "Idaho"
+  },
+  "blurb": "Redfish Lake Bouldering is a granite bouldering area near Redfish Lake in central Idaho, made up of four sub-areas. Roundabout Boulder holds the most climbs: a 15-foot boulder with problems on three sides and flat landings. Point Camp Ground Boulder adds more problems along with a couple of top-rope and trad climbs, while Concrete Coconut and FS 210 each have a pair of problems. Problems run from very easy up to V7, with most at V4 or below, and the roped climbs are around 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111940470/redfish-lake-bouldering",
+    "https://www.mountainproject.com/area/111940517/roundabout-boulder"
+   ]
+  }
+ },
+ "id_window_rock": {
+  "_expect": {
+   "name": "Window Rock",
+   "region": "Idaho"
+  },
+  "blurb": "Window Rock is a wall in City of Rocks in southern Idaho with two distinct sides. Window Rock - East holds the most climbs, mostly trad at easy to moderate grades. Window Rock - West is harder, mixing sport and trad in the 5.11 and 5.12 range on a steep, bulging, overhanging face that gets morning shade and afternoon sun. Across the whole wall, trad leads, with some sport routes, and grades run from 5.7 to 5.12, with 5.11 the most common.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739760/window-rock",
+    "https://www.mountainproject.com/area/107588596/window-rock-west"
+   ]
+  }
+ },
+ "_skipped": {
+  "il_graveyard_the": "Only one fetched page is substantive about it; the 45 Degree Wall page adds only grades and no rock, aspect or season.",
+  "ky_bullpen": "No page about Bullpen itself could be found; only pages about its parent, Foxtown Boulders.",
+  "ky_meatballs": "No page about Meatballs itself could be found; only pages about its parent, Foxtown Boulders.",
+  "ky_the_office": "No page about this Kentucky area could be found; only pages about its parent preserve."
+ }
+}

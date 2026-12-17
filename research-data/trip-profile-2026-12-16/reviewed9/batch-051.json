@@ -1,0 +1,466 @@
+[
+ {
+  "id": "wa_colchuck_peak_northeast_gully",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance from Colchuck Lake to the peak or its routes."
+ },
+ {
+  "id": "wa_colchuck_peak_south_face",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance from Colchuck Lake to the peak or its routes."
+ },
+ {
+  "id": "wa_colchuck_peak_south_route",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance from Colchuck Lake to the peak or its routes."
+ },
+ {
+  "id": "wa_colchuck_peak_west_ridge",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance from Colchuck Lake to the peak or its routes."
+ },
+ {
+  "id": "wa_ingalls_peak_east_peak_southwest_face",
+  "waypoints": [],
+  "unresolved": "Lake Ingalls left out: sources give 4 to 4.5 mi. No figure for each route's own base. | review: Ingalls Pass: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "wa_ingalls_peak_friends_in_high_places",
+  "waypoints": [],
+  "unresolved": "Lake Ingalls left out: sources give 4 to 4.5 mi. No figure for each route's own base. | review: Ingalls Pass: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "wa_ingalls_peak_ingalls_error",
+  "waypoints": [],
+  "unresolved": "Lake Ingalls left out: sources give 4 to 4.5 mi. No figure for each route's own base. | review: Ingalls Pass: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "wa_ingalls_peak_north_peak_southwest_face",
+  "waypoints": [],
+  "unresolved": "Lake Ingalls left out: sources give 4 to 4.5 mi. No figure for each route's own base. | review: Ingalls Pass: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "wa_little_annapurna_boola_boola_buttress",
+  "trailhead": "Ingalls Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Ingalls Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/ingalls-creek"
+    ],
+    "note": "WTA hike page names the trail and trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Crystal Creek drainage (leave the trail)",
+    "distMi": 7.5,
+    "sources": [
+     "https://www.wta.org/go-hiking/trip-reports/tripreport-2008062835"
+    ],
+    "note": "WTA trip report: trail in good shape as far as the Crystal Creek drainage at 7.5 mi"
+   }
+  ],
+  "unresolved": "Distance past the Crystal Creek turnoff to the base not published; MP-style text says about 8 mi, a trip report 7.5, so the turnoff point is given at the lower stated figure."
+ },
+ {
+  "id": "wa_little_annapurna_northeast_face",
+  "trailhead": "Ingalls Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Ingalls Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/ingalls-creek"
+    ],
+    "note": "WTA hike page names the trail and trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Crystal Creek drainage (leave the trail)",
+    "distMi": 7.5,
+    "sources": [
+     "https://www.wta.org/go-hiking/trip-reports/tripreport-2008062835"
+    ],
+    "note": "WTA trip report: trail in good shape as far as the Crystal Creek drainage at 7.5 mi"
+   }
+  ],
+  "unresolved": "Distance past the Crystal Creek turnoff to the base not published; MP-style text says about 8 mi, a trip report 7.5, so the turnoff point is given at the lower stated figure."
+ },
+ {
+  "id": "wa_little_annapurna_northwest_buttress",
+  "trailhead": "Ingalls Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Ingalls Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/ingalls-creek"
+    ],
+    "note": "WTA hike page names the trail and trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Crystal Creek drainage (leave the trail)",
+    "distMi": 7.5,
+    "sources": [
+     "https://www.wta.org/go-hiking/trip-reports/tripreport-2008062835"
+    ],
+    "note": "WTA trip report: trail in good shape as far as the Crystal Creek drainage at 7.5 mi"
+   }
+  ],
+  "unresolved": "Distance past the Crystal Creek turnoff to the base not published; MP-style text says about 8 mi, a trip report 7.5, so the turnoff point is given at the lower stated figure."
+ },
+ {
+  "id": "wa_little_annapurna_south_face",
+  "trailhead": "Ingalls Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Ingalls Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/ingalls-creek"
+    ],
+    "note": "WTA hike page names the trail and trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Crystal Creek drainage (leave the trail)",
+    "distMi": 7.5,
+    "sources": [
+     "https://www.wta.org/go-hiking/trip-reports/tripreport-2008062835"
+    ],
+    "note": "WTA trip report: trail in good shape as far as the Crystal Creek drainage at 7.5 mi"
+   }
+  ],
+  "unresolved": "Distance past the Crystal Creek turnoff to the base not published; MP-style text says about 8 mi, a trip report 7.5, so the turnoff point is given at the lower stated figure."
+ },
+ {
+  "id": "wa_garfield_mountain_east_rib",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_garfield_mountain_leaning_spire_west_route",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_garfield_mountain_north_route",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_garfield_mountain_southeast_face",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_silver_peak_northeast_route",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_silver_peak_northwest_ridge",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_silver_peak_south_spur",
+  "trailhead": "Forest Road 9070 trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Forest Road 9070 trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "WTA: access road FR-9070, parking on the roadside where the PCT crosses"
+   },
+   {
+    "type": "Junction",
+    "name": "Side trail to Abiel Pass",
+    "distMi": 1.7,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "WTA: PCT south 1.7 mi to the cairned side trail"
+   },
+   {
+    "type": "Junction",
+    "name": "Abiel Pass",
+    "distMi": 2,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "1.7 mi plus the stated 0.3 mi side path"
+   },
+   {
+    "type": "Summit",
+    "name": "Silver Peak",
+    "distMi": 2.8,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "half of WTA's 5.6 mi round trip"
+   }
+  ],
+  "unresolved": "No elevation checked. Summit figure halves WTA's 5.6 mi round trip."
+ },
+ {
+  "id": "wa_silver_peak_standard_scramble_route",
+  "trailhead": "Forest Road 9070 trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Forest Road 9070 trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "WTA: access road FR-9070, parking on the roadside where the PCT crosses"
+   },
+   {
+    "type": "Junction",
+    "name": "Side trail to Abiel Pass",
+    "distMi": 1.7,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "WTA: PCT south 1.7 mi to the cairned side trail"
+   },
+   {
+    "type": "Junction",
+    "name": "Abiel Pass",
+    "distMi": 2,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "1.7 mi plus the stated 0.3 mi side path"
+   },
+   {
+    "type": "Summit",
+    "name": "Silver Peak",
+    "distMi": 2.8,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/silver-peak"
+    ],
+    "note": "half of WTA's 5.6 mi round trip"
+   }
+  ],
+  "unresolved": "No elevation checked. Summit figure halves WTA's 5.6 mi round trip."
+ },
+ {
+  "id": "wa_lichen_rock_east_face",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_lichen_rock_northeast_rib",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_lichen_rock_south_face",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_lichen_rock_southeast_rib",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Lichen Rock is a short bouldering crag; Garfield approaches are unmarked bushwhacks; this Silver Peak line starts elsewhere)"
+ },
+ {
+  "id": "wa_goat_mountain_eastern_route",
+  "trailhead": "Goat Mountain Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Goat Mountain Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/mbs/recreation/goat-mountain-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Junction",
+    "name": "End of the Goat Mountain Trail on the ridge",
+    "distMi": 4.1,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/goat-mountain"
+    ],
+    "note": "half of WTA's 8.2 mi round trip; the official trail ends on the ridge at about 5,600 ft",
+    "elev": null
+   }
+  ],
+  "unresolved": "Distance past the trail's end not agreed (about 0.8 mi more to West Goat false summit, 4.1+); no distance for each route's own top."
+ },
+ {
+  "id": "wa_goat_mountain_southeast_face",
+  "trailhead": "Goat Mountain Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Goat Mountain Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/mbs/recreation/goat-mountain-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Junction",
+    "name": "End of the Goat Mountain Trail on the ridge",
+    "distMi": 4.1,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/goat-mountain"
+    ],
+    "note": "half of WTA's 8.2 mi round trip; the official trail ends on the ridge at about 5,600 ft",
+    "elev": null
+   }
+  ],
+  "unresolved": "Distance past the trail's end not agreed (about 0.8 mi more to West Goat false summit, 4.1+); no distance for each route's own top."
+ },
+ {
+  "id": "wa_goat_mountain_southeast_route",
+  "trailhead": "Goat Mountain Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Goat Mountain Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/mbs/recreation/goat-mountain-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Junction",
+    "name": "End of the Goat Mountain Trail on the ridge",
+    "distMi": 4.1,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/goat-mountain"
+    ],
+    "note": "half of WTA's 8.2 mi round trip; the official trail ends on the ridge at about 5,600 ft",
+    "elev": null
+   }
+  ],
+  "unresolved": "Distance past the trail's end not agreed (about 0.8 mi more to West Goat false summit, 4.1+); no distance for each route's own top."
+ },
+ {
+  "id": "wa_goat_mountain_southwest_route",
+  "trailhead": "Goat Mountain Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Goat Mountain Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/mbs/recreation/goat-mountain-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Junction",
+    "name": "End of the Goat Mountain Trail on the ridge",
+    "distMi": 4.1,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/goat-mountain"
+    ],
+    "note": "half of WTA's 8.2 mi round trip; the official trail ends on the ridge at about 5,600 ft",
+    "elev": null
+   }
+  ],
+  "unresolved": "Distance past the trail's end not agreed (about 0.8 mi more to West Goat false summit, 4.1+); no distance for each route's own top."
+ }
+]

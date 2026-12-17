@@ -1,0 +1,34 @@
+{
+ "ak_mendenhall_towers": {
+  "_expect": {
+   "name": "Mendenhall Towers",
+   "region": "Alaska"
+  },
+  "blurb": "The Mendenhall Towers are a massif of seven summits in southeastern Alaska's Coast Mountains, about twelve miles north of Juneau on the Juneau Icefield. Routes run from roughly 500 to 2,500 feet, and many are long multi-pitch trad and alpine lines. Alpine climbs make up nearly all of the routes, with a few trad, ice and mixed lines and a couple of easier class-graded ones. Rock grades fall mostly between 5.8 and 5.11. The 1st Tower - West Tower holds the most climbs, followed by the 3rd Tower - Main. South faces are cleaner but shorter than the north faces. The Sixth Tower's south face is broken rock cut by ramps, while its east side carries clean vertical cracks.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106651078/mendenhall-towers",
+    "https://americanalpineclub.org/publications/aaj/fifth-tower-the-fifth-element-sixth-tower-the-sixth-sense/"
+   ]
+  }
+ },
+ "ak_northern_alaska_brooks_range": {
+  "_expect": {
+   "name": "Northern Alaska/Brooks Range",
+   "region": "Alaska"
+  },
+  "blurb": "The Brooks Range is an east-west chain across northern Alaska that stretches around 700 miles and carries on into Canada. Climbs here are mostly trad and bouldering, with a few top-rope, ice and mountaineering lines. Boulder problems run from V0 to V4, and roped routes mostly fall between 5.7 and 5.10. Finger Mountain holds nearly all of them, just south of the Arctic Circle. There, granitic tors and boulders sit scattered over the tundra. The rock varies from poor to excellent, and the short formations are mostly bouldered. The season is short, mainly June through August, when daylight lasts around the clock. The Arctic National Wildlife Refuge holds a few mountaineering routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106905120/northern-alaskabrooks-range",
+    "https://mountainproject.com/area/118893720/finger-mountain"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_north_fork_of_the_shoshone": "no fetched page describes this area; the land-agency and summit pages cover only the trail and mountain, and the Cody page gives only a route count",
+  "wy_wilson_canyon": "only a short news article was fetched, with no rock, season or character; no second page found",
+  "ak_43_mile_crag": "only one fetched page about the crag; the second candidate was a tourism page",
+  "az_klettergarten_gilly_monsters": "only a parent page (East Stronghold Bouldering) was fetched; the Klettergarten itself is barely described"
+ }
+}

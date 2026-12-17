@@ -1,0 +1,22 @@
+{
+ "bc_valhalla_mountains": {
+  "_expect": {
+   "name": "Valhalla Mountains",
+   "region": "British Columbia"
+  },
+  "blurb": "The Valhalla Mountains lie in the West Kootenay region of British Columbia, close to the Slocan Valley, in the part of the Selkirks called the Valhalla Ranges. Climbs here are mostly big trad and alpine lines, with trad making up the larger share, and grades run from 5.7 up to 5.12, concentrated around 5.10 and 5.11. The rock is metamorphic gneiss, with horizontal dark bands that make useful holds. Much of the climbing is around the Mulvey Lakes cirque. Mount Gimli holds the most climbs, followed by Gladsheim Peak, Wolfs Ears and Asgard Peak. On Gimli itself, established routes span a wide range, from a class 3 scramble along the east ridge to lines in the 5.12 range. Gladsheim Peak has a long north ridge with 5.10 routes.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106990811/valhalla-mountains",
+    "https://en.wikipedia.org/wiki/Gimli_Peak"
+   ]
+  }
+ },
+ "_skipped": {
+  "az_stone_gardens": "only one fetched page about the boulders; a second page could not be loaded and a search snippet suggests the mountain may be off limits to the public",
+  "az_sweet_rock_2": "no fetched page about Sweet Rock itself, only pages about the parent West Stronghold",
+  "az_the_e_boulders": "only pages about the parent Beardsley boulder area were found, none about this sub-area",
+  "bc_bella_coola": "the one regional page timed out when fetched and no second page was obtained",
+  "bc_electric_edge": "only one fetched page about the crag; a second page could not be found"
+ }
+}

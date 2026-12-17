@@ -1,0 +1,34 @@
+{
+ "ct_granite_road_area": {
+  "_expect": {
+   "name": "Granite Road area",
+   "region": "Connecticut"
+  },
+  "blurb": "Granite Road area is a boulder-only zone in the Westwoods section of Cockaponset State Forest in Connecticut. It has three sub-areas. Interstate Homeless Camp holds the most climbs and runs alongside Interstate 95; it mixes short cliffs, crack problems in sit-down caves and a boulder field, and includes a warm-up boulder of easier problems. Geriatric Ward and High Energy Area are smaller groups. The problems lean easy: most fall between V0 and V1, with a smaller number stretching up to around V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107412099/granite-road-area",
+    "https://www.mountainproject.com/v/106689237"
+   ]
+  }
+ },
+ "ga_beam_me_up_scotty_area": {
+  "_expect": {
+   "name": "Beam Me Up Scotty Area",
+   "region": "Georgia"
+  },
+  "blurb": "Beam Me Up Scotty Area is a boulder zone within Boat Rock, a compact urban boulderfield in southwest Atlanta, Georgia. The boulders at Boat Rock are granite, and the climbing there is technical, relying on balance and footwork, with many delicate slabs and a few bulging problems. This part of the field is all bouldering, with problems from V0 up to roughly V8 and the bulk of them between V3 and V6. Beam Me Up Scotty Area itself holds the most climbs, while Double Crack Area adds a smaller group of problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106080767",
+    "https://www.seclimbers.org/project/boat-rock/"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_vasquez_boulders": "only one fetched page covers a place inside it (Alpine Dream Area); the Empire page is the parent, and no page for Snowdrift Boulder or the Vasquez Boulders as a whole could be found",
+  "fl_artificial_boulders": "a statewide catch-all of unrelated roadside, bridge and park boulders across Florida, not one place; no page describes it as a region",
+  "id_07_the_sandbox_area": "the Sandbox sits on BLM land beside a stretch where all climbing is reported closed, and its status could not be confirmed",
+  "id_comp_rock": "the East Sector page carries a closure notice for part of the Castle Rocks land and does not say which crags it covers, so climbing at Comp Rock may not be allowed"
+ }
+}

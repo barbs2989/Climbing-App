@@ -1,0 +1,35 @@
+{
+ "mi_big_bay": {
+  "_expect": {
+   "name": "Big Bay",
+   "region": "Michigan"
+  },
+  "blurb": "Big Bay is a small group of crags in Marquette County, in Michigan's Upper Peninsula. The cliffs are dark, water-streaked rock about 30 to 50 feet tall, and they face mostly south. Sport routes make up most of the 36 climbs, with many top-ropes and a few trad lines. Most grades sit in the 5.10 range, with easier and harder routes on either side. AAA Wall holds the most climbs, Secret Crag is the second largest by climb count, and Buds Wall leans toward top-rope.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118195875/big-bay",
+    "https://www.mountainproject.com/area/106731943/aaa-wall",
+    "https://www.wnmufm.org/2015-07-07/marquette-county-rock-climbing-site-reopens"
+   ]
+  }
+ },
+ "nv_cactus_flower_tower": {
+  "_expect": {
+   "name": "Cactus Flower Tower",
+   "region": "Nevada"
+  },
+  "blurb": "Cactus Flower Tower is a sandstone peak in Oak Creek Canyon at Red Rocks in Southern Nevada, standing on the south side of the canyon mouth beside the Blood Wall and Oakey Buttress. Nearly all of its 36 climbs are trad, many of them multi-pitch, with grades from the 5.7 range up to 5.12. The main cliff curls around the east and north faces, the Blood Wall is a long reddish face below the western ridge, and lower tiers there have shorter routes. Blood Wall holds the most climbs, followed by The Triad, Afterburner Wall and Oakey Buttress. The sandstone is fragile when wet.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/105980043",
+    "https://www.mountainproject.com/area/105731965/oak-creek-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "mn_porcupine_crag": "only fetched page is the Duluth bouldering parent, which gives no description of the crag or its rock",
+  "mt_campground_boulders": "only substantive page is the Yankee Jim parent; no second page about the Campground Boulders loaded",
+  "mt_the_palace": "only one page describes it; the second page found had no description of the area",
+  "mt_mill_creek_north_rim": "Second source is a personal blog; only one real page."
+ }
+}
