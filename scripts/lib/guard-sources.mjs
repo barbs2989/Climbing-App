@@ -211,6 +211,8 @@ export const MOVED = {
     "src/components/PolicyUpdateNotice.tsx",
     // Ranks › By area's card and picker, out of lib/Leaderboards.jsx (itself moved from core).
     "src/components/RankAreaPicker.tsx",
+    // The Day step's per-day tally, out of lib/CrewCard.jsx (itself moved from core).
+    "src/components/DayTally.tsx",
     // Messages' Coming up day tag, out of lib/Inbox.jsx (itself moved from core).
     "src/components/DayTag.tsx",
     // Not moved out of core either: born SHARED (2026-12-16, the empty-list drawings). Ranks, the logbook,
