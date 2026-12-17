@@ -1,0 +1,77 @@
+[
+{"area_id":"co_apache_peak","area_character":"mountain","approach":"long hike from Brainard Lake / Pawnee Pass into the high basin below the ridge (several hours; exact time not stated)","tops_out_on_summit":true,"confidence":"medium",
+"routes":[
+{"id":"co_bishop_s_scepter","verdict":"alpine","reason":"A tower on the Chessmen ridge of a 13,441 ft peak, reached only by a long backcountry hike from Pawnee Pass."},
+{"id":"co_black_knight","verdict":"alpine","reason":"One of the Chessmen towers on Apache's ridge crest, reached by a long mountain approach."},
+{"id":"co_kasparov_traverse","verdict":"alpine","reason":"A mile-long ridge traverse from Shoshoni to Apache Peak linking the Chessmen, a full mountain day."},
+{"id":"co_rook_s_pawn","verdict":"alpine","reason":"A short pinnacle on the Apache ridge, but the setting and approach are those of a high mountain ridge."},
+{"id":"co_the_bishop","verdict":"alpine","reason":"A Chessmen tower on the Apache ridge, listed as Trad/Alpine and reached by backcountry hiking."},
+{"id":"co_the_courier","verdict":"alpine","reason":"A short pitch on the high Chessmen ridge, reached only after a long approach."},
+{"id":"co_the_jester","verdict":"alpine","reason":"A short Chessmen tower on a 13k ridge reached by a backcountry approach."},
+{"id":"co_apache_peak_the_king","verdict":"alpine","reason":"The King is a ridge tower on Apache Peak's north ridge, reached by a long wilderness approach."},
+{"id":"co_the_queen","verdict":"alpine","reason":"A Chessmen formation high on Apache's ridge, a mountain day from the Brainard Lake side."},
+{"id":"co_the_rook","verdict":"alpine","reason":"A short side-trip tower off the Apache ridge, in a high backcountry setting."},
+{"id":"co_the_sage","verdict":"alpine","reason":"A short tower on the Apache ridge, in a high wilderness basin far from the road."}],
+"sources":["https://www.mountainproject.com/area/105745995/apache-peak","https://www.mountainproject.com/route/105764475/kasparov-traverse","https://www.summitpost.org/view_object.php?object_id=230577"]},
+{"area_id":"ca_aqueduct_wall","area_character":"crag","approach":"~0.5 mile on a gated road from the Tiger Wall parking area, then talus","tops_out_on_summit":false,"confidence":"medium",
+"routes":[
+{"id":"ca_aquenuts","verdict":"trad","reason":"Mountain Project lists it as Trad/TR on a wall half a mile from parking with a bolt anchor above."},
+{"id":"ca_water_pipe","verdict":"trad","reason":"A single-pitch route on the same short-approach wall, with no sign of a mountain-day setting."}],
+"sources":["https://www.mountainproject.com/area/117553622/aqueduct-wall","https://mountainproject.com/route/117565719/aquenuts"]},
+{"area_id":"co_arapahoe_peaks","area_character":"mountain","approach":"from Fourth of July area / Arapaho Glacier trail to the 12,700 ft saddle (hours of hiking)","tops_out_on_summit":true,"confidence":"medium",
+"routes":[
+{"id":"co_skinny_bou","verdict":"alpine","reason":"A 3rd-class route up the west face of South Arapaho starting from a col on the Continental Divide."},
+{"id":"co_south_ridge_3","verdict":"alpine","reason":"The 3rd-class south ridge traverse of the Arapaho Peaks is a high-mountain scramble reaching the summit."}],
+"sources":["https://www.mountainproject.com/route/105756721/south-ridge-aka-arapaho-traverse","https://www.summitpost.org/arapaho-peaks-traverse/155844","https://stg.openbeta.io/climb/ae68346a-0285-5503-83d3-0bef93bc3d5e/skinny-bou"]},
+{"area_id":"ca_arctic_temple","area_character":"crag","approach":"~20-40 min from Moon Valley (about 45 min from Bluff Mesa Campground), ending in a downhill scramble","tops_out_on_summit":false,"confidence":"medium",
+"routes":[
+{"id":"ca_arctic_arete","verdict":"trad","reason":"A gear-protected single-pitch route on a formation reached by a half-hour walk from the road."},
+{"id":"ca_drunks_in_tow","verdict":"trad","reason":"Area page says everything here needs a rack, with a short approach."},
+{"id":"ca_hoodoo_temple","verdict":"trad","reason":"A gear route on a roadside-accessible formation."},
+{"id":"ca_kaleidescope","verdict":"trad","reason":"Mountain Project calls it Trad/Alpine, but it starts beside Arctic Arete on the same short-approach crag."},
+{"id":"ca_land_of_the_midnight_sun","verdict":"trad","reason":"A gear route on the same short-approach formation."},
+{"id":"ca_wild_turkey_arete","verdict":"trad","reason":"A gear route on the same short-approach formation."}],
+"sources":["https://www.mountainproject.com/area/106845713/arctic-temple"]},
+{"area_id":"co_atat_rk_s_vision","area_character":"mixed","approach":"long off-trail hike up benches from US 550 near Silverton with camping typical (multi-hour; exact time not stated)","tops_out_on_summit":false,"confidence":"low",
+"routes":[
+{"id":"co_bosphorus_strait","verdict":"unsure","reason":"The sub-area has two sport and one trad route but I could not tell which is which, and the approach to Grand Turk is a long backcountry hike."},
+{"id":"co_hookah_aroma","verdict":"unsure","reason":"Same sub-area with a mixed sport/trad count I couldn't resolve to this route."},
+{"id":"co_turkish_delight","verdict":"unsure","reason":"Same sub-area with a mixed sport/trad count I couldn't resolve to this route."}],
+"sources":["https://mountainproject.com/area/120981206/grand-turk"]},
+{"area_id":"ak_bpr_wall","area_character":"crag","approach":"~30 min uphill from Fairangel Gap, after a rough road and river crossing","tops_out_on_summit":false,"confidence":"low",
+"routes":[
+{"id":"ak_75_cents_to_ride","verdict":"trad","reason":"A short single-pitch route on a wall about half an hour above the gap, with no mountain features."},
+{"id":"ak_the_growler","verdict":"trad","reason":"A short single-pitch route on the same wall, not a summit route."},
+{"id":"ak_the_pipeline","verdict":"trad","reason":"A short single-pitch route on the same wall, not a summit route."}],
+"sources":["https://www.mountainproject.com/area/110696690/bpr-wall","https://outdoorproject.com/node/12174"]},
+{"area_id":"ut_baby_alien","area_character":"crag","approach":"unknown (small formation in Onion Creek, a road-accessed desert area)","tops_out_on_summit":null,"confidence":"low",
+"routes":[
+{"id":"ut_no_a_way","verdict":"trad","reason":"A 9 m route in a desert roadside area, with nothing suggesting a mountain day."}],
+"sources":["https://www.mountainproject.com/area/105716832/mystery-towers-top-of-the-world-overlook"]},
+{"area_id":"nv_barbarian_cliff","area_character":"crag","approach":"short bushwhack from the Lamoille Canyon road (approaches there run roughly 5-25 min)","tops_out_on_summit":false,"confidence":"low",
+"routes":[
+{"id":"nv_bumper_sheep","verdict":"trad","reason":"A 12 m route on a canyon crag a short walk from a paved road."},
+{"id":"nv_stupidity_patrol","verdict":"trad","reason":"A 14 m route on a canyon crag a short walk from a paved road."}],
+"sources":["https://mountainproject.com/area/105790926/lamoille-canyon","https://climbingaway.fr/en/climbing-areas/lamoille-canyon"]},
+{"area_id":"ak_barnyard_the","area_character":"crag","approach":"unknown; Reed Lakes trailhead is about 2.5 miles up the Hatcher Pass road, wall is a trail walk from there","tops_out_on_summit":false,"confidence":"low",
+"routes":[
+{"id":"ak_the_pig","verdict":"trad","reason":"A 30 m route on a detached boulder-like feature, tagged trad, with no evidence of a summit or glacier."}],
+"sources":["https://rakkup.com/guidebook/hatcher-pass-rock-climbing/the-barnyard/s22916","https://open-tacos-1zbxrwffm-openbeta-dev.vercel.app/climb/8430e218-50ad-567b-a1ee-579ef9a216c1/the-pig"]},
+{"area_id":"ak_base_area_and_single_pitch","area_character":"mountain","approach":"helicopter (15-20 min from Juneau) or glacier travel via West Glacier Trail / ski from Blackerby Ridge","tops_out_on_summit":false,"confidence":"medium",
+"routes":[
+{"id":"ak_hakuna_matata","verdict":"alpine","reason":"A single pitch, but the towers can only be reached by helicopter or glacier travel, which makes it a mountain-setting climb."}],
+"sources":["https://www.mountainproject.com/area/106651078/mendenhall-towers"]},
+{"area_id":"ca_basin_mountain","area_character":"mountain","approach":"4x4 road from Buttermilk Road to Horton Lakes trailhead, then hours up the east slope to the couloir or ridge","tops_out_on_summit":true,"confidence":"high",
+"routes":[
+{"id":"ca_east_couloir","verdict":"alpine","reason":"A snow couloir on a 13,000 ft peak needing axe and crampons, reached by a long 4x4 and hiking approach."},
+{"id":"ca_east_couloir_variation","verdict":"alpine","reason":"A variation of the same snow couloir, a mountain day."},
+{"id":"ca_basin_mountain_the_full_ridge","verdict":"alpine","reason":"A ridge route from the Horton Lakes trailhead that follows the peak's ridge to the 13,000 ft summit."}],
+"sources":["https://www.mountainproject.com/area/111794351/basin-mountain","https://www.summitpost.org/basin-mountain/152557"]},
+{"area_id":"ak_bear_s_den","area_character":"crag","approach":"unknown; Archangel Valley crags need a rough road and a hike (about 20-30 min from the gaps nearby)","tops_out_on_summit":false,"confidence":"low",
+"routes":[
+{"id":"ak_barbara_s_nine","verdict":"trad","reason":"A 21 m crag route in a valley wall, no summit or glacier involvement found."},
+{"id":"ak_fine_nine","verdict":"trad","reason":"A 23 m crag route in a valley wall, not a summit climb."},
+{"id":"ak_straight_eight","verdict":"trad","reason":"Listed as a 75 ft trad route with a two-bolt rappel anchor at the top."},
+{"id":"ak_turecki_s_ten","verdict":"trad","reason":"A 23 m crag route in the same valley wall."}],
+"sources":["https://rakkup.com/guidebook/hatcher-pass-rock-climbing/fine-nine/c78184","https://www.mountainproject.com/area/106207101/hatcher-pass"]}
+]

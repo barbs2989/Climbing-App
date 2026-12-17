@@ -143,13 +143,18 @@ if (!/function PartnersHereCard\(/.test(browser)) {
   else ok(`the card is gated to [${types.join(", ")}]`);
   if (!/PARTNER_CARD_TYPES\.includes\(area\.area_type\)\s*\?\s*<PartnersHereCard/.test(browser)) problems.push("the PartnersHereCard render is not gated on PARTNER_CARD_TYPES.includes(area.area_type).");
   else ok("the render is gated on that list");
-  if (!/usePartnerAreaCount\(area\.id/.test(browser) || !/usePartnersInArea\(area\.id/.test(browser)) problems.push("PartnersHereCard no longer reads the count and the rows for THIS area (usePartnerAreaCount / usePartnersInArea on area.id).");
-  else ok("the card reads the count and the rows for the area on screen");
+  if (!/usePartnerAreaCount\(area\.id/.test(browser)) problems.push("PartnersHereCard no longer reads the count for THIS area (usePartnerAreaCount on area.id).");
+  else ok("the card reads the count for the area on screen");
+  // Owner 2026-12-17: the page lists nobody. Two buttons hand the area to Crews > Find, which does the searching.
+  if (!/Find crews here/.test(browser) || !/Find partners here/.test(browser) || !/onFindPartnersInArea\(\{\s*id:\s*area\.id/.test(browser)) problems.push("PartnersHereCard no longer has its Find crews here / Find partners here buttons, or they no longer hand THIS area to onFindPartnersInArea.");
+  else ok("two buttons open Crews > Find set to this area");
+  if (/usePartnersInArea|PlaceFind/.test(browser.slice(browser.indexOf("function PartnersHereCard(")))) problems.push("PartnersHereCard lists climbers or embeds the search again — the area page draws no crew, climber or filter (owner 2026-12-17).");
+  else ok("the card draws no crew or climber list");
   // addPartnerArea since 2026-11-23: an insert that leaves an existing listing alone. savePartnerArea, an upsert of a
   // whole row, blanked a stored note and dates when the tap came before the climber's own listings had loaded.
   if (!/addPartnerArea\(uid,\s*area\.id\b/.test(browser) || !/removePartnerArea\(uid,\s*area\.id\)/.test(browser)) problems.push("the one-tap List me here / Listed ✓ toggle no longer writes THIS area's listing (addPartnerArea / removePartnerArea on area.id).");
   else ok("List me here writes and removes this area's listing");
-  if (!/Sign in to see who climbs here/.test(browser)) problems.push("the signed-out card no longer says to sign in — the count RPC refuses a signed-out caller, so the card would read as nobody listed.");
+  if (!/Sign in to find crews and partners here/.test(browser)) problems.push("the signed-out card no longer says to sign in — the count RPC refuses a signed-out caller, so the card would read as nobody listed.");
   else ok("signed out, the card asks for sign-in rather than claiming nobody is listed");
 }
 

@@ -1,0 +1,48 @@
+[
+{"area_id":"ut_candlestick_tower","area_character":"crag","approach":"remote 4WD White Rim road to Candlestick Camp then short walk; party rappelled and jumared out","tops_out_on_summit":true,"confidence":"low","routes":[
+{"id":"ut_east_face_3","verdict":"trad","reason":"A desert tower reached by vehicle on a 4WD road, which the rule counts as trad rather than alpine."}],
+"sources":["https://www.mountainproject.com/area/106407108/candlestick-tower"]},
+{"area_id":"ut_carbuncle_buttress","area_character":"crag","approach":"~5-15 min climbers path from Zion Lodge, short uphill","tops_out_on_summit":false,"confidence":"medium","routes":[
+{"id":"ut_riddler_s_delight","verdict":"trad","reason":"A canyon-wall route a few minutes above the lodge with rappel descent, a valley wall."}],
+"sources":["https://www.mountainproject.com/area/105959723/carbuncle-buttress","https://summitpost.org/riddler-s-delight-5-10x-6-pitches/620555"]},
+{"area_id":"nv_case_face_the","area_character":"crag","approach":"unknown, a Willow Springs roadside-area wall (~30 min per a nearby route)","tops_out_on_summit":false,"confidence":"low","routes":[
+{"id":"nv_case_face_the_willow_delight","verdict":"trad","reason":"A moderate varnished-sandstone face route at Willow Springs, a crag setting."}],
+"sources":["https://www.mountainproject.com/route/105732737/head-case?print=1"]},
+{"area_id":"ca_castle_dome_2","area_character":"mixed","approach":"2.7 mi steadily uphill trail from Vista Point to the observation deck, more to reach the far side; 15 min scramble-trail descent","tops_out_on_summit":true,"confidence":"low","routes":[
+{"id":"ca_nw_ridge","verdict":"trad","reason":"A gear route on a 1000 ft dome with a trail approach and trail descent back to the deck."},
+{"id":"ca_north_face_castle_dome","verdict":"trad","reason":"Gear route on the same dome, returning by the hiking trail."},
+{"id":"ca_the_dike_route_aka_east_face","verdict":"trad","reason":"A long dome face route returning by the hiking trail, closer to a long crag day than a mountain day."}],
+"sources":["https://www.mountainproject.com/area/105734306/castle-dome"]},
+{"area_id":"ut_castleton_tower","area_character":"crag","approach":"~1 h strenuous trail from the Castle Valley road campground","tops_out_on_summit":true,"confidence":"medium","routes":[
+{"id":"ut_the_bjornstad_traverse_the_girdle_of_castleton_tower","verdict":"trad","reason":"A girdle traverse of a desert tower reached by an hour trail, returning to the base."}],
+"sources":["https://mountainproject.com/area/105716850/castleton-tower","https://www.mountainproject.com/route/105717859/the-bjornstad-traverse-the-girdle-of-castleton-tower"]},
+{"area_id":"az_cat_mountain","area_character":"mixed","approach":"short walk from Sarasota trailhead, then 0.1-0.2 mi cross-country to the buttress toe; descent is a ~3 mi walk down the ridge","tops_out_on_summit":true,"confidence":"medium","routes":[
+{"id":"az_cat_mountain_todo_o_nada","verdict":"alpine","reason":"A 7-pitch gear route to the summit of a named peak, finished by a long ridge walk-off rather than a return to the pack."}],
+"sources":["https://www.mountainproject.com/route/200401398/todo-o-nada"]},
+{"area_id":"ut_cathedral_arch_tower","area_character":"mixed","approach":"remote Arch Canyon, 4x4 or rim rappel, about nine miles in","tops_out_on_summit":true,"confidence":"low","routes":[
+{"id":"ut_bats_in_the_belfry","verdict":"trad","reason":"A desert tower route, which the rule classes as trad."}],
+"sources":["https://mountainproject.com/area/117007299/cathedral-arch-tower"]},
+{"area_id":"ut_cathedral_mountain","area_character":"crag","approach":"Grotto trailhead, cairned climbers trail to base, or Refrigerator Canyon bushwhack; time not stated","tops_out_on_summit":null,"confidence":"low","routes":[
+{"id":"ut_fool_s_buttress","verdict":"trad","reason":"A Zion canyon wall route reached from the main canyon road by trail, a valley-wall setting."}],
+"sources":["https://www.mountainproject.com/area/108014667/cathedral-mountain"]},
+{"area_id":"ca_2_central_dome","area_character":"crag","approach":"trail then creek bed to the northeast face on poorly marked paths; time not stated","tops_out_on_summit":null,"confidence":"low","routes":[
+{"id":"ca_2_central_dome_sierra_oro","verdict":"trad","reason":"A roadside Highway 88 dome with rappel descent and a trail approach."},
+{"id":"ca_wall_of_the_worlds","verdict":"trad","reason":"A popular dome classic descended by rappel, not a mountain day."}],
+"sources":["https://www.mountainproject.com/area/116383947/central-dome"]},
+{"area_id":"ca_2_church_tower","area_character":"crag","approach":"0.6 mi, ~940 ft ascent steep trail from Spires Gulley parking","tops_out_on_summit":true,"confidence":"medium","routes":[
+{"id":"ca_wrong_arete","verdict":"trad","reason":"A short steep trail approach to a Yosemite Valley spire, which is a valley wall."}],
+"sources":["https://mountainproject.com/area/109095828/church-tower"]},
+{"area_id":"nv_cloud_tower","area_character":"crag","approach":"roughly 1-2 h from the Oak Creek trailhead across Juniper Canyon","tops_out_on_summit":null,"confidence":"low","routes":[
+{"id":"nv_cloud_tower","verdict":"trad","reason":"A Red Rocks canyon-wall route with an hour-scale trail approach."},
+{"id":"nv_crimson_chrysalis","verdict":"trad","reason":"A Red Rocks canyon-wall classic with a trail approach."},
+{"id":"nv_laceration_spur","verdict":"trad","reason":"A Red Rocks canyon-wall route with a trail approach."},
+{"id":"nv_the_clod_tower","verdict":"trad","reason":"A Red Rocks canyon-wall route with a trail approach."},
+{"id":"nv_the_disciple","verdict":"trad","reason":"A Red Rocks canyon-wall route with a trail approach."}],
+"sources":["https://www.mountainproject.com/area/105732005/cloud-tower"]},
+{"area_id":"ut_coal_pit_buttress","area_character":"crag","approach":"short trail and talus climb from canyon road pullout","tops_out_on_summit":false,"confidence":"medium","routes":[
+{"id":"ut_angering_the_angered","verdict":"trad","reason":"A canyon-wall route reached by a short talus walk from the road."},
+{"id":"ut_house_of_cards","verdict":"trad","reason":"A canyon-wall route reached by a short talus walk from the road."},
+{"id":"ut_precious_lost","verdict":"trad","reason":"A canyon-wall route reached by a short talus walk from the road."},
+{"id":"ut_stiffler_s_mom","verdict":"trad","reason":"A long canyon-wall friction and crack route, still a crag day from the road."}],
+"sources":["https://www.mountainproject.com/area/105739804/coalpit-buttress"]}
+]

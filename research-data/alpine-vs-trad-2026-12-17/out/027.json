@@ -1,0 +1,590 @@
+[
+ {
+  "area_id": "ca_starlight_peak",
+  "area_character": "mountain",
+  "approach": "multi-hour backcountry approach from Glacier Lodge via Sam Mack Meadow and Thunderbolt Pass/Palisade Basin, snow and axe at chute mouth",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_northwest_chute_2",
+    "verdict": "alpine",
+    "reason": "Summit routes on a Palisades 14er-class peak reached by a long backcountry approach with snow travel."
+   },
+   {
+    "id": "ca_starlight_peak_piper_at_the_gates_of_dawn",
+    "verdict": "alpine",
+    "reason": "Summit routes on a Palisades 14er-class peak reached by a long backcountry approach with snow travel."
+   },
+   {
+    "id": "ca_starlight_peak_the_x",
+    "verdict": "alpine",
+    "reason": "Summit routes on a Palisades 14er-class peak reached by a long backcountry approach with snow travel."
+   },
+   {
+    "id": "ca_starlight_peak_west_pillar",
+    "verdict": "alpine",
+    "reason": "Summit routes on a Palisades 14er-class peak reached by a long backcountry approach with snow travel."
+   },
+   {
+    "id": "ca_starlight_peak_west_rib",
+    "verdict": "alpine",
+    "reason": "Summit routes on a Palisades 14er-class peak reached by a long backcountry approach with snow travel."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/166442/northwest-chute.html",
+   "https://sites.google.com/view/wacziarg-climbing/2017-07-starlight-peak"
+  ]
+ },
+ {
+  "area_id": "ca_stately_pleasure_dome",
+  "area_character": "crag",
+  "approach": "~5 min of slab scrambling from Tioga Road, which runs along the dome base",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_arch_rival_2",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_barely_anything",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_black_angel",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_cross_reference",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_daddy_s_little_girl",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_dead_next_door",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_death_crack",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_direct_white_flake",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_dixie_peach",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_dreams_2",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_eunuch",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_far_west_right_side",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this route as bolted sport."
+   },
+   {
+    "id": "ca_far_west_country",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_foolish_pleasures",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_footnote",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_gallipoli",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_get_slick",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_great_white_book",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_hermaphrodite_flake",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_jabberwalky",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_jonah",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_kamps_couch",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_miss_adventure",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_mosquito_3",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_stately_pleasure_dome_prince_of_pleasure",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_quiet_desperation_2",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_shadow_nose",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_south_crack_3",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_step_it_up_and_go",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_sweet_nothings",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_table_of_contents",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_the_boltway",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_the_way_we_could_have_been",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_the_way_we_were",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_the_white_flake",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_top_gun_5",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_turning_japanese",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_water_streak_1",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   },
+   {
+    "id": "ca_water_streak_2",
+    "verdict": "trad",
+    "reason": "Roadside dome route reached in minutes, so a crag day despite the alpine tag."
+   },
+   {
+    "id": "ca_west_country",
+    "verdict": "trad",
+    "reason": "Roadside Tuolumne dome with parking at its foot and walk-off or rappel descents, so a crag day however tall."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/stately-pleasure-dome/154667",
+   "https://www.mountainproject.com/area/105835737/stately-pleasure-dome"
+  ]
+ },
+ {
+  "area_id": "co_stiletto_the",
+  "area_character": "mountain",
+  "approach": "rugged talus approach past the Petit Grepon in the Sky Pond cirque (hours), or via Andrews Glacier drainage",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_misericorde",
+    "verdict": "alpine",
+    "reason": "Multi-pitch rock spire in a high RMNP cirque reached over talus with no fixed hardware and no rappel stations, a mountain day."
+   },
+   {
+    "id": "co_shoe_fetish",
+    "verdict": "alpine",
+    "reason": "Multi-pitch rock spire in a high RMNP cirque reached over talus with no fixed hardware and no rappel stations, a mountain day."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/exploring-the-stiletto-a-remote-rmnp-alpine-rock-experience",
+   "https://www.mountainproject.com/route/108195886/misericorde"
+  ]
+ },
+ {
+  "area_id": "wy_storm_point",
+  "area_character": "mountain",
+  "approach": "Jenny Lake boat or trail then ~1+ mile climbers trail up Symmetry Couloir (snow early season) to the col, then 4th-class upper west face",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_symmetry_coulior_to_upper_west_face",
+    "verdict": "alpine",
+    "reason": "Couloir approach with a class-4 headwall to a summit at the Ice Point saddle, retraced on descent."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/west-face/333186",
+   "https://www.mountainproject.com/area/119227603/storm-point"
+  ]
+ },
+ {
+  "area_id": "co_stripes_wall",
+  "area_character": "crag",
+  "approach": "~1.5 h approach to Tiger Cliff above Timberline Lake, seasonal road closure",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_burning_bright",
+    "verdict": "trad",
+    "reason": "Three 18 m single-pitch lines on a small cliff, listed as trad with no bolts mentioned, returning to the base."
+   },
+   {
+    "id": "co_dare_seize_the_fire",
+    "verdict": "trad",
+    "reason": "Three 18 m single-pitch lines on a small cliff, listed as trad with no bolts mentioned, returning to the base."
+   },
+   {
+    "id": "co_the_hammer_2",
+    "verdict": "trad",
+    "reason": "Three 18 m single-pitch lines on a small cliff, listed as trad with no bolts mentioned, returning to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109504517/stripes-wall",
+   "https://www.mountainproject.com/area/109504411/tiger-cliff"
+  ]
+ },
+ {
+  "area_id": "ut_suburbia",
+  "area_character": "crag",
+  "approach": "~35-45 min up a talus cone from The Wall parking area, no trail",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ut_a_long_way_from_suburbia",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_big_fat_friend",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_cowboys_in_control",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_cul_de_sac",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_despot",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_girl_next_door",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_keepin_up_with_the_jones",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_killer",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_little_man_in_suburbia",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_manifest_destiny",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_nomadic_alternative",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_pizza_party",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_r_i_l_f",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_red_lock_in_suburbia",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_unknown_5_10_2",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   },
+   {
+    "id": "ut_suburbia_yard_sale_at_the_strip_mall",
+    "verdict": "trad",
+    "reason": "Indian Creek desert splitter crag with trad-marked routes, single pitch and lowering."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106598383/suburbia"
+  ]
+ },
+ {
+  "area_id": "nm_sugarloaf_east_wall",
+  "area_character": "crag",
+  "approach": "~1 h steep trail from Aguirre Spring Campground to the Sugarloaf base",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_5_dried_grams_in_silent_darkness",
+    "verdict": "trad",
+    "reason": "Short 17-27 m pitches with mixed fixed and gear protection on a wall at the base of Sugarloaf, no summit involved."
+   },
+   {
+    "id": "nm_culture_is_not_your_friend",
+    "verdict": "trad",
+    "reason": "Short 17-27 m pitches with mixed fixed and gear protection on a wall at the base of Sugarloaf, no summit involved."
+   },
+   {
+    "id": "nm_eros_and_the_eschaton",
+    "verdict": "trad",
+    "reason": "Short 17-27 m pitches with mixed fixed and gear protection on a wall at the base of Sugarloaf, no summit involved."
+   },
+   {
+    "id": "nm_nature_loves_courage",
+    "verdict": "trad",
+    "reason": "Short 17-27 m pitches with mixed fixed and gear protection on a wall at the base of Sugarloaf, no summit involved."
+   },
+   {
+    "id": "nm_nothing_lasts_nothing_lost",
+    "verdict": "trad",
+    "reason": "Short 17-27 m pitches with mixed fixed and gear protection on a wall at the base of Sugarloaf, no summit involved."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105809130",
+   "https://www.mountainproject.com/route/113658910/nothing-lasts-nothing-lost"
+  ]
+ },
+ {
+  "area_id": "mt_summer_triangle_aka_upper_replica",
+  "area_character": "crag",
+  "approach": "short climbers trail from the meadow to the Replica cliffs, time not stated",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_altair",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_don_t_trad_on_me",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_eggs_milk_and_flower_pancake_power",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_henry_s_unfinished_route",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_pato_peligro",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_single_synapse_rat_brain",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_stud_finder",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_summer_blues",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   },
+   {
+    "id": "mt_the_hanging_garden",
+    "verdict": "sport",
+    "reason": "Mountain Project labels these single-pitch limestone routes as bolted sport on a crag wall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113068640/summer-triangle-aka-upper-replica",
+   "https://www.mountainproject.com/route/109342549/stud-finder"
+  ]
+ },
+ {
+  "area_id": "ca_sun_dial_the",
+  "area_character": "crag",
+  "approach": "unknown; hidden pillar in Tahquitz Others Cirque",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_children_of_the_sun",
+    "verdict": "trad",
+    "reason": "Single trad-listed crack route on a Tahquitz-area pillar, a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112157592/the-sun-dial",
+   "https://www.mountainproject.com/area/112017825/supernova-pillar"
+  ]
+ },
+ {
+  "area_id": "co_sunlight_spire",
+  "area_character": "mountain",
+  "approach": "train to Needleton then ~6.6 mi to Chicago Basin plus Twin Lakes (12,500 ft) and slabs to the saddle",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_standard_route_sunlight_spire",
+    "verdict": "alpine",
+    "reason": "Summit tower of a 14,000 ft spire reached via a multi-day Chicago Basin trip."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/sunlight-spire-standard-route/357635",
+   "https://www.14ers.com/route.php?route=sunl2"
+  ]
+ },
+ {
+  "area_id": "ca_sunny_side_up_crag",
+  "area_character": "mountain",
+  "approach": "long hike from North Fork Swift Creek trailhead past Lilypad Lake and Thumb Rock, then off trail to the ridge",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_corn_flakes_2",
+    "verdict": "alpine",
+    "reason": "Remote Trinity Alps crag needing a multi-hour backcountry hike; Pay to Play is tagged sport."
+   },
+   {
+    "id": "ca_gag_reflex",
+    "verdict": "alpine",
+    "reason": "Remote Trinity Alps crag needing a multi-hour backcountry hike; Pay to Play is tagged sport."
+   },
+   {
+    "id": "ca_pay_to_play",
+    "verdict": "sport",
+    "reason": "Mountain Project lists it as bolted sport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119171150/sunny-side-up-crag"
+  ]
+ },
+ {
+  "area_id": "ut_sunny_slabs_the",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_tower_96",
+    "verdict": "trad",
+    "reason": "Only one 5.2 two-pitch Zion slab line found no details; treated as a crag climb."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/105858079"
+  ]
+ }
+]

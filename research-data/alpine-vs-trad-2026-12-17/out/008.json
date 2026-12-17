@@ -1,0 +1,427 @@
+[
+ {
+  "area_id": "ut_devil_s_dip_cliff",
+  "area_character": "crag",
+  "approach": "~100 m from the Twin Lakes Reservoir trail near Brighton",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_lupine",
+    "verdict": "sport",
+    "reason": "Marked with the sport code on a small cliff steps from the reservoir trail."
+   },
+   {
+    "id": "ut_phlox",
+    "verdict": "trad",
+    "reason": "Marked with the trad code on a small cliff steps from the reservoir trail."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119193034/devils-dip-cliff",
+   "https://summitpost.org/little-cottonwood-canyon/154313"
+  ]
+ },
+ {
+  "area_id": "ut_distant_drum",
+  "area_character": "crag",
+  "approach": "trail along the cliff band below the plateau road; a total time was not stated",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_chief_running_bush",
+    "verdict": "trad",
+    "reason": "Seventy-foot crack/dihedral protected with cams, on a crag wall."
+   },
+   {
+    "id": "ut_congolese_crescendo",
+    "verdict": "trad",
+    "reason": "Short crack next to Chief Running Bush on the same crag."
+   },
+   {
+    "id": "ut_forbidden_coast_line",
+    "verdict": "unsure",
+    "reason": "Could not confirm whether this line is gear or bolted."
+   },
+   {
+    "id": "ut_gabonese_grin",
+    "verdict": "unsure",
+    "reason": "Could not confirm protection style; keep as is."
+   },
+   {
+    "id": "ut_hear_no_evil",
+    "verdict": "trad",
+    "reason": "Tagged trad on a 70 ft wall in a crag area."
+   },
+   {
+    "id": "ut_me_tarzan",
+    "verdict": "unsure",
+    "reason": "Could not confirm protection style; keep as is."
+   },
+   {
+    "id": "ut_monkey_shoulder",
+    "verdict": "trad",
+    "reason": "Page lists it as both gear and bolted; a crag line, so trad."
+   },
+   {
+    "id": "ut_distant_drum_running_around_the_bush",
+    "verdict": "trad",
+    "reason": "Listed as a gear route on a crag wall."
+   },
+   {
+    "id": "ut_scapular_arete",
+    "verdict": "unsure",
+    "reason": "Could not confirm protection style; keep as is."
+   },
+   {
+    "id": "ut_the_source_of_de_nile",
+    "verdict": "trad",
+    "reason": "Listed as a gear route on a crag wall."
+   },
+   {
+    "id": "ut_touch_no_evil",
+    "verdict": "trad",
+    "reason": "Page lists it as gear and bolted; a crag line, so trad."
+   },
+   {
+    "id": "ut_zoo_keeper",
+    "verdict": "trad",
+    "reason": "Listed as a gear route on a crag wall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107629976/distant-drum",
+   "https://www.mountainproject.com/v/chief-running-bush/107740630"
+  ]
+ },
+ {
+  "area_id": "ca_dog_wall",
+  "area_character": "crag",
+  "approach": "~15 min uphill, about 200 yards upstream from Horseshoe Piles by Lake George road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_lucy_s_flappin_lips",
+    "verdict": "trad",
+    "reason": "Gear route with bolted top anchors and a walk-off, on a 40 ft crag."
+   },
+   {
+    "id": "ca_moonah_luna",
+    "verdict": "unsure",
+    "reason": "Could not confirm its protection style on this mixed trad and sport wall."
+   },
+   {
+    "id": "ca_ok_balto_hike",
+    "verdict": "unsure",
+    "reason": "Not found; the wall is a short mixed crag so alpine is wrong, but sport vs trad unknown."
+   },
+   {
+    "id": "ca_we_met_quimet",
+    "verdict": "sport",
+    "reason": "Two-bolt route on the wall's right arete, tagged sport."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/dog-wall-a-quiet-granite-craglet-in-californias-eastern-sierra",
+   "https://www.mountainproject.com/v/we-met-ouimet/106883154"
+  ]
+ },
+ {
+  "area_id": "co_dog_s_crag",
+  "area_character": "crag",
+  "approach": "on the Ice Lake trail short of the lake, ~11,000 ft (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_black_dog_2",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_cobb_gobbler",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_five_o_clock_jesse",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_milk_bone_2",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_red_dog_2",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_snowcap",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_tundra",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   },
+   {
+    "id": "co_yellow_dog",
+    "verdict": "sport",
+    "reason": "Bolted route on a north-facing sport crag beside the Ice Lake trail."
+   }
+  ],
+  "sources": [
+   "https://rakkup.com/guidebook/million-dollar-highway-rock-climbing/ice-lake-crag/s22536",
+   "https://www.mountainproject.com/area/107668694"
+  ]
+ },
+ {
+  "area_id": "ca_dome_baez_aka_outback_dome",
+  "area_character": "crag",
+  "approach": "maintained pack trails from Glacier Point Road or the Valley (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_amy_s_5_3",
+    "verdict": "trad",
+    "reason": "A 150 ft gear route on a dome with a scramble-off, not a summit or glacier line."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/dome-baez/108165067",
+   "https://www.mountainproject.com/route/108167876"
+  ]
+ },
+ {
+  "area_id": "ca_dome_of_the_immaculate_conception_aka_notre_dome",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_first_communion",
+    "verdict": "trad",
+    "reason": "Short one-pitch 5.6 on a Courtright reservoir dome; nothing found suggests mountain travel, but the dome itself had no page."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/107737771/welcome-to-courtright"
+  ]
+ },
+ {
+  "area_id": "ca_don_t_call_me_dome",
+  "area_character": "crag",
+  "approach": "~4 mile trail hike (Glen Aulin trail from Lembert Dome) plus a short walk; no snow travel",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_a_boy_and_his_dog",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_big_business",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_big_gulp_2",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_charge_card",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_cole_burner",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_discount_crack",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_fat_boys",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_grant_s_gulch",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_jiffy_pop",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_le_papillon",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_man_s_best_friend_2",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_one_size_fits_all",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_party_bowl",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_perhaps_another_bowl",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_pit_stop",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_quick_stop_2",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_two_for_the_price_of_one",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   },
+   {
+    "id": "ca_wages_of_sin_2",
+    "verdict": "sport",
+    "reason": "Short bolted face route on a dome in a bolted sport area."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105902996/twin-bridges",
+   "https://www.mountainproject.com/route/119011421/big-gulp"
+  ]
+ },
+ {
+  "area_id": "mt_double_book",
+  "area_character": "crag",
+  "approach": "roadside pullout at the East Rosebud bridge (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_unnamed",
+    "verdict": "trad",
+    "reason": "Crack system on a small roadside granite tower, protected by gear."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114381330/east-rosebud-towers",
+   "https://www.mountainproject.com/route/106213731/unnamed?print=1"
+  ]
+ },
+ {
+  "area_id": "ca_dragon_peak",
+  "area_character": "mountain",
+  "approach": "Onion Valley trail, ~3 miles and ~3,500 ft gain to the base, off-trail talus",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_dragon_peak_north_arete",
+    "verdict": "alpine",
+    "reason": "Six-pitch arete on a 12,955 ft peak after a steep unmaintained approach."
+   },
+   {
+    "id": "ca_south_ridge_via_south_chute",
+    "verdict": "alpine",
+    "reason": "Third-class chute and ridge to the peak summit."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/dragon-peak/152723",
+   "https://summitpost.org/south-chute/161242"
+  ]
+ },
+ {
+  "area_id": "nh_eagle_cliff_climbs",
+  "area_character": "mixed",
+  "approach": "~50 min uphill (Greenleaf Trail then climbers' trail)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nh_lil_bub_died_bubbing",
+    "verdict": "unsure",
+    "reason": "Not found on the area page; it is a crag line 50 min up, not a summit climb, but sport vs trad is unknown."
+   },
+   {
+    "id": "nh_one_bub_too_many",
+    "verdict": "unsure",
+    "reason": "Not found on the area page; it is a crag line 50 min up, not a summit climb, but sport vs trad is unknown."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111133016/eagle-cliff",
+   "https://www.mountainproject.com/area/105999212/hounds-hump-ridge-eaglet-etc"
+  ]
+ },
+ {
+  "area_id": "co_eagle_s_nest",
+  "area_character": "mountain",
+  "approach": "long Gore Range day or high camp; ~14 mi and 6,000 ft round trip from Piney Lake",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_eagle_s_nest_powell_traverse",
+    "verdict": "alpine",
+    "reason": "Exposed ridge traverse over summits above 13,000 ft in the Gore Range."
+   },
+   {
+    "id": "co_eagle_s_nest_naa_ohn_kara",
+    "verdict": "alpine",
+    "reason": "Range-long ridge traverse of roughly 36 miles and 23,000 ft, the opposite of a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/124839607/naa-ohn-kara",
+   "https://fastestknowntime.com/route/naa-ohn-kara-gore-range-grand-tour-co"
+  ]
+ },
+ {
+  "area_id": "co_east_buttress_3",
+  "area_character": "mountain",
+  "approach": "Bear Lake trailhead then hike (ski/snowshoe in winter) to Emerald Lake and beyond",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_east_ridge_10",
+    "verdict": "alpine",
+    "reason": "Fourth-class snow-and-rock ridge on Hallett Peak, reached through Tyndall Gorge, leading toward the summit snowfield."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/116518653/east-buttress",
+   "https://www.summitpost.org/route/155852/east-ridge.html"
+  ]
+ }
+]

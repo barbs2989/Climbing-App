@@ -202,6 +202,34 @@ export function slopeLayer(L) {
   return new _SlopeLayer({ minZoom: SLOPE_MIN_ZOOM, maxNativeZoom: 15, maxZoom: DEEPEST_ZOOM, opacity: 0.55, zIndex: 5, attribution: SLOPE_CREDIT });
 }
 
+// LIDAR RELIEF (owner note 2026-12: "our maps aren't detailed enough ... it gets blurry when you try and zoom in too
+// much"; steep3d.com and alphd.fr both lean on lidar terrain models). A hillshade of the USGS 3D Elevation Program,
+// whose ground model is built from airborne lidar -- 1 m where a lidar survey exists, 10 m elsewhere -- drawn over
+// whichever base layer is showing, multiplied into it so every rib, gully, boulder field and cliff band the
+// satellite picture has blurred reads crisply, and stays sharp where the satellite pixels have run out. The
+// National Map's image service renders it on demand for any 256 px tile's Web Mercator box (keyless, answers
+// access-control-allow-origin: *), so there is no tile set to build or host. USGS data is public domain, so no
+// credit is owed. Outside the US the service returns blank tiles and the map is left as it was.
+const LIDAR_URL = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
+export const LIDAR_MIN_ZOOM = 11;
+let _LidarLayer = null;
+export function lidarLayer(L) {
+  if (!_LidarLayer) {
+    _LidarLayer = L.TileLayer.extend({
+      // Multiply is set on the layer's CONTAINER, which is a sibling of the base layer's: on the tile images it would
+      // blend only inside this layer and the picture underneath would never be shaded.
+      onAdd(map) { L.TileLayer.prototype.onAdd.call(this, map); const c = this.getContainer(); if (c) c.style.mixBlendMode = "multiply"; },
+      getTileUrl(coords) {
+        const n = Math.pow(2, coords.z), W = 40075016.6855784, size = W / n, x0 = -W / 2 + coords.x * size, y1 = W / 2 - coords.y * size;
+        const box = [x0, y1 - size, x0 + size, y1].map((v) => v.toFixed(2)).join(",");
+        return LIDAR_URL + "?bbox=" + box + "&bboxSR=3857&imageSR=3857&size=256,256&format=png&f=image&renderingRule=" + encodeURIComponent('{"rasterFunction":"Hillshade Gray"}');
+      },
+    });
+  }
+  // zIndex 4: above the base layers, under the Slope overlay (5), so a slope band stays readable on top of it.
+  return new _LidarLayer("", { minZoom: LIDAR_MIN_ZOOM, maxNativeZoom: 17, maxZoom: DEEPEST_ZOOM, opacity: 0.6, zIndex: 4, crossOrigin: true });
+}
+
 // The one place a base tile layer is built, so a map that swaps layers in place and one that
 // builds its layer at init cannot disagree about a layer's URL or zoom limits.
 export function baseTileLayer(L, baseLayer) {
@@ -388,8 +416,8 @@ export function applyBaseLayer(map, tileRef, baseLayer) {
 // `on3d` puts a 3D button at the END of the same row, next to the layers, where a climber looks for
 // another way to see the map (owner, 2026-11-14: "move it higher with the rest of the views near
 // satellite"). It opens a view rather than picking a layer, so it is never marked current.
-/** @param {{baseLayer: string, setBaseLayer: (k: string) => void, C: Record<string, string>, snow?: boolean, snowAt?: {lat?: number|null, lng?: number|null}|null, slope?: boolean, slopeOn?: boolean, setSlopeOn?: (on: boolean) => void, on3d?: () => void}} props */
-export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slope, slopeOn, setSlopeOn, on3d }) {
+/** @param {{baseLayer: string, setBaseLayer: (k: string) => void, C: Record<string, string>, snow?: boolean, snowAt?: {lat?: number|null, lng?: number|null}|null, slope?: boolean, slopeOn?: boolean, setSlopeOn?: (on: boolean) => void, lidarOn?: boolean, setLidarOn?: (on: boolean) => void, on3d?: () => void}} props */
+export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slope, slopeOn, setSlopeOn, lidarOn, setLidarOn, on3d }) {
   const pick = snow ? snowPick(baseLayer) : null;
   const passes = useSnowPasses(snowAt, !!pick);
   const list = passes ? passes.list : null;
@@ -425,7 +453,13 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
       </div>
       {/* The right-hand column under ⤢ Full screen: the Slope toggle and its key, then the Snow stepper. One
           column, so the two can never draw over each other. */}
-      {slope || pick ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, pointerEvents: "none" }}>
+      {slope || pick || setLidarOn ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, pointerEvents: "none" }}>
+      {setLidarOn ? (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, pointerEvents: "auto" }}>
+          <button type="button" className="cm-lyr-btn" onClick={() => setLidarOn(!lidarOn)} aria-pressed={!!lidarOn} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (lidarOn ? C.blue : C.border), background: lidarOn ? C.blueBg : C.surface, color: lidarOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Lidar</button>
+          {lidarOn ? <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "6px 8px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", fontSize: 9.5, color: C.textMuted }}>Zoom in to see it · US only</div> : null}
+        </div>
+      ) : null}
       {slope ? (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, pointerEvents: "auto" }}>
           <button type="button" className="cm-lyr-btn" onClick={() => setSlopeOn(!slopeOn)} aria-pressed={!!slopeOn} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (slopeOn ? C.blue : C.border), background: slopeOn ? C.blueBg : C.surface, color: slopeOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Slope</button>
@@ -729,6 +763,15 @@ export function useSlopeOverlay(map, on) {
   useEffect(() => {
     if (!map || !on || !window.L) return undefined;
     const layer = slopeLayer(window.L).addTo(map);
+    return () => { try { map.removeLayer(layer); } catch (e) { /* the map was removed first */ } };
+  }, [map, on]);
+}
+
+// The Lidar relief overlay on a map, for BaseLayerToggle's `lidar` button; the same contract as useSlopeOverlay.
+export function useLidarOverlay(map, on) {
+  useEffect(() => {
+    if (!map || !on || !window.L) return undefined;
+    const layer = lidarLayer(window.L).addTo(map);
     return () => { try { map.removeLayer(layer); } catch (e) { /* the map was removed first */ } };
   }, [map, on]);
 }
