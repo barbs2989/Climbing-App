@@ -215,6 +215,7 @@
     "check:leg-loss-regain": "node scripts/check-leg-loss-regain.mjs",
     "check:itinerary-shape": "node scripts/check-itinerary-shape.mjs",
     "audit:itinerary-shape": "node scripts/audit-itinerary-shape.mjs",
+    "audit:itinerary-gain-loss": "node scripts/audit-itinerary-gain-loss.mjs",
     "check:correction-readers": "node scripts/check-correction-readers.mjs",
     "audit:peak-coords": "node scripts/audit-peak-coords.mjs",
     "audit:ground-index": "node scripts/audit-ground-index.mjs",
