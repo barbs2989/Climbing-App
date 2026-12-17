@@ -1494,8 +1494,8 @@ const PRE_QS=[{id:"physical",category:"Fitness",question:"How do you feel about 
 const haveMyLoc=()=>ME&&ME.lat!=null&&ME.lng!=null;
 //
 // SECTION: PARTNER MATCHING AND RELIABILITY.
-// `gn` turns a grade into a number, `compatParts` scores each match term, and `compat` blends them into
-// the 20-99 match percent. `compatWhy` explains the score in words.
+// `gn` turns a grade into a number, `compatParts` scores each term separately, and `compat` returns the
+// final 20-99 score. `compatWhy` explains that score in words.
 //
 function distMiles(a,b){const R=3958.8,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lng-a.lng)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function rapStr(v){if(v==null)return null;if(typeof v==="object"){const n=v.count!=null?v.count:null;const len=v.lengthM!=null?v.lengthM+"m":(v.lengthFt!=null?v.lengthFt+"ft":(v.length!=null?v.length:null));if(n!=null&&len)return n+" × "+len;if(n!=null)return String(n);if(len)return len;return null;}return String(v);}
