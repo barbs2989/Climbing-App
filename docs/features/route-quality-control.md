@@ -175,6 +175,9 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   (`route_field_level`) unless the owner set it by hand (`route_field_confidence`). **High = locked**:
   until 0641 the database refused every edit to it; since 0641 it takes a held correction with a reason (above),
   except name, discipline and rock style, which are flag-only.
+  **A research lock needs something to lock (0665, owner 2026-12-17):** a mirrored ledger row (0437) on an
+  EMPTY field reads Low and stays editable, and a lock from ONE source (`research: single-source`) reads
+  Medium rather than High · locked. Only the owner's hand-set levels beat emptiness.
   Identity fields, crag-discipline grades and guidebook-verified fields start high; empty fields,
   inferred gear and auto-written prose start low; everything else medium. **Discipline is high once
   it is on file** (0406, owner 2026-11-05: "locked and not allowed to be edited; they can only flag it
