@@ -37,7 +37,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   button (signed out, Contributions) the number stays inside the profile button, so the whole row still opens
   the profile. `scripts/oneoff/probe-ranks-row-a11y.mjs` drives it signed in and as a guest, with axe (13/13).
 - **Climbing type** (All, Sport, Trad, Top rope, Bouldering, Alpine, Mountaineering, Scrambling, Ice, Mixed, Aid)
-  and **Ranking**, grouped Performance · Lists · Reliability · Community. Which boards a type offers is the `ids`
+  and **Ranking**, grouped Performance · Lists · This month · Community (no Reliability group: Belay and Vouched boards are gone). Which boards a type offers is the `ids`
   list in `Leaderboards`: Send points on every graded type (not Mountaineering/Scrambling, whose class grades weigh
   nothing), Onsight points on sport/trad/bouldering, Peaks on the three peak types. **Logged and Total sends were removed**
   (owner, 2026-12-02: Logged counted attempts and was the easiest to pad, Days already rewards getting out; Total sends
