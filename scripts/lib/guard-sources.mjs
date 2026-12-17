@@ -198,6 +198,7 @@ export const MOVED = {
     "src/components/Contributions.tsx",
     "src/components/DbAreaPicker.tsx",
     "src/components/AscentPyramid.tsx",
+    "src/components/SendsCairn.tsx",
     "src/components/DbClimbPicker.tsx",
     "src/components/LoginScreen.tsx",
     "src/components/FloatPlan.tsx",
