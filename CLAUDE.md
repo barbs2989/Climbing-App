@@ -226,6 +226,7 @@ npm run audit:waypoint-distances # a trail cannot be SHORTER than the straight l
 npm run audit:summit-pins  # is the SUMMIT pin on the summit? (pin vs the peak's own coordinate)
 npm run audit:peak-coords  # is the PEAK itself where we say it is? (its coordinate vs the ground)
 npm run audit:summit-splits # ...and do a peak's OWN routes agree where it is? (SIXTH pin audit — the ground decides)
+npm run audit:traverses # does a traverse tell ONE story: itinerary hours = trip time, a summit pin, high point = highest pin, every day's end on the map? (report-only; `--list <id>` prints a route's pins in order)
 npm run audit:pin-elev-vs-own-prose # ...and does a trailhead pin agree with the height its OWN prose states? (--ground adjudicates)
 npm run audit:waypoint-elevations # is EVERY waypoint at the height it claims? (no track needed)
 npm run audit:waypoint-elevations -- --ground # ...with the TERRAIN setting the tolerance, not a constant
