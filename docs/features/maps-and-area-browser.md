@@ -242,7 +242,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
     which no index matches, in both branches of both RPCs; the 12 largest regions now answer in 0.1–0.8 s (list) and ~0.1 s (count).
     `grade_num` is the only finder filter column with a btree index on `routes`. **Time any change to these RPCs as `anon`**
     (`set local role anon` in `supabase db query`, or the REST endpoint), never only as postgres.
-  - **Pinned search bar** (`usePinnedBar`): the box, Filters | Sort and the chips pin under the app's top bar once you scroll
+  - **Pinned search bar** (`usePinnedBar`; **not while filters are applied** — owner 2026-12-17: the one place he does not want it to stick; it scrolls away with the list, search alone still pins): the box, Filters | Sort and the chips pin under the app's top bar once you scroll
     past them. **Kept short on a phone** (owner note 2026-11-25: with filters applied "the list of climbs on the screen isn't large
     enough as the top parts take a lot of the screen up"): *Routes | Areas* sits above the bar and scrolls away; the applied chips are
     ONE line that scrolls sideways (`FinderChipLine`, as AllTrails and Airbnb keep theirs) instead of wrapping onto two or three rows;
@@ -458,7 +458,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 - Conditions score, alpine flags and fire layers use the same Leaflet kit (`FireMap`, `ShadeMap`).
 - Units: distances and elevations render through `uDistMi` / `uElev` (`check:units`).
 - Partners: By Area search picks an area from the same tree (see `docs/features/partners.md`). **Partners here** (0300): every crag-family area page and its
-  ancestors below the state (`PARTNER_CARD_TYPES` — never a peak or a state) draws `PartnersHereCard`: the **Crag regular** (competitor review item 22, 2026-11-05 — Strava's Local Legend: the climber with the most logged DAYS under the area in the last 90, two at least, from `useCragRegular` / `crag_regular` 0404, signed-in only, the same people the boards rank, counts only; the row opens their profile; nothing is drawn when nobody has two days or the read failed), how many climbers are listed here or nearby, up to three rows
+  ancestors below the state (`PARTNER_CARD_TYPES` — never a peak or a state) draws `PartnersHereCard`: the **Crag regular** (competitor review item 22, 2026-11-05 — Strava's Local Legend: the climber with the most logged DAYS under the area in the last 90, two at least, from `useCragRegular` / `crag_regular` 0404, signed-in only, the same people the boards rank, counts only; the row opens their profile; nothing is drawn when nobody has two days or the read failed), how many OTHER climbers are listed here or nearby (once you are listed it reads "N other climbers", or "You’re listed. Nobody else is yet." at zero), up to three rows
   (the row component arrives from App as the `PartnerRow` prop — this file does not import core), a one-tap **List me here / Listed ✓** that writes this area's listing (a full-width button on its own line, above *Start a crew here* / *Crews here* — owner 2026-11-23),
   "Add dates or climbing types" (a full-width card button, shown once listed) into the My listed areas sheet (`onListMe`), and "See all →" into the Partners tab on this area (`onFindPartnersInArea`). Signed out it asks for sign-in.
   `check:area-surfaces` rule 3 pins it. Its crews row (0302): **Start a crew here** (`onStartCrew` → `StartCrewSheet` prefilled with this area) and **Crews here · N**
