@@ -1,0 +1,454 @@
+{
+ "co_black_canyon_national_park_ice_crystal_flume": {
+  "area": "co_black_canyon_national_park_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "notes": "The main ice pitch, WI3 to WI4, with easier ice toward the right. Extending the sling on the big tree lets a 70 m rope just reach the ground."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "Low-angle walking-grade ice with one steeper bulge at the top. A tow strap was tied to a tree above."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123588237"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123588237": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_black_canyon_national_park_ice_crystal_flume.txt"
+   },
+   "changed": "2 pitches; pitch 1 grade is a range so kept in notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_black_canyon_national_park_ice_gandalf_s_beard": {
+  "area": "co_black_canyon_national_park_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "Easy gully, maybe WI3, with some mixed options. One party took a small steep pillar on the right. Tree belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Pick your ice: roughly WI4+ in the middle of the flow, easier (WI3) on the left, harder (WI5) on the right. Between 160 and 180 feet."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106680753"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106680753": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_black_canyon_national_park_ice_gandalf_s_beard.txt"
+   },
+   "changed": "2 pitches. The text's rappels are the way in from the top, not a descent list, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_black_canyon_national_park_ice_shadowfax": {
+  "area": "co_black_canyon_national_park_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3+",
+    "notes": "Iced slabs up to the steep curtain. Belay at the rappel tree, or go over the steep part and belay on screws in the alcove above."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3+",
+    "notes": "Either the steep curtain itself, or the iced gully-chimney that bends right back toward the first rappel tree."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Pine tree with webbing, reached by downclimbing or a short rap over 20 feet of WI2",
+    "anchor": "webbing around a tree",
+    "notes": "Double-rope rappel down the iced chimney and over the steep curtain, close to 200 feet."
+   },
+   {
+    "n": 2,
+    "station": "Pine tree with slings below the curtain",
+    "anchor": "slings on a tree",
+    "notes": "Rappel about 100 feet to the base."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107019644"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107019644": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_black_canyon_national_park_ice_shadowfax.txt"
+   },
+   "changed": "2 pitches and a 2-rappel table; rappel lengths are approximate in the text so left as notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_black_see_rogue_wave": {
+  "area": "co_black_see",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 26,
+    "anchor": "2 bolts",
+    "notes": "Crack over four overlaps, then two bolts to the anchor. A variation goes right near the end."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "Up past a bolt, an overlap, another bolt, two rocks sitting on ledges, and three more overlaps, with gear between."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201299384"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201299384": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_black_see_rogue_wave.txt"
+   },
+   "changed": "2 pitches; bolt totals not stated per pitch, so left out.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_blastoff": {
+  "area": "co_falcon_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Thin slabby right-angling crack to a small ledge, then the hands-plus crack, slightly flared with good gear, to an alcove past halfway for a gear belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted anchor",
+    "notes": "Main crack to the summit, widening to a chimney as it bends left. Big cams protect for a while, then a runout on 5.7 slab to the top. The two pitches can be done as one."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118853082"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118853082": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_blastoff.txt"
+   },
+   "changed": "2 pitches, no grades per pitch. One summit rappel with two ropes, so no table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_block_party": {
+  "area": "co_hallett_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "PG13. Clip a pin and make a tricky first move, trend right to a second pin, then enjoyable left-facing corners to a third pin and balancy face to a ledge of loose blocks. Choss leads to a thin-hands corner with a stance for belaying on 1-2 inch gear; a fixed pin sits 10-15 feet right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "R rated. Instead of the loose lichen traverse right to a pin, go left around the arete, then dirty but firmer rock through a short hand-crack bulge to a ledge. Right 5 feet, lieback the left crack to a belay on 1-3 inch gear below a finger crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "crux": true,
+    "notes": "Short bouldery finger crack straight up about 15 feet, hand traverse left to the arete, then easy airy arete to lower-angle ground. Belay where unroping feels fine."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119368896"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119368896": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_block_party.txt"
+   },
+   "changed": "3 pitches, no lengths stated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_blockbuster": {
+  "area": "co_mccurdy_park_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Run the rope over low-angle slabs to a small bulge, then up and right to a wide crack, which holds the crux."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 41,
+    "notes": "Thin cracks up and right on excellent rock, then face straight up to a good ledge with two small trees."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 61,
+    "notes": "Up and slightly left to a thin crack, then steeper climbing through a bulge on crystals and chickenheads to the summit. Many variations nearby."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105760488"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105760488": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_blockbuster.txt"
+   },
+   "changed": "3 pitches. Descent is one sling rappel or a downclimb, no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_bobble_head_tower": {
+  "area": "co_no_thoroughfare_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starts with a small squeeze, then good hand and fist cracks up the cleanest dihedral left of the tower to a big ledge with junipers."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Behind the tower, up the obvious offwidth. The crux is on poor rock but improves quickly, and the rest is featured to the top. Bring the bigger cams."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109979571"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109979571": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_bobble_head_tower.txt"
+   },
+   "changed": "2 pitches, no per-pitch grades or lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_bold_is_love": {
+  "area": "co_hallett_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "lengthM": 55,
+    "crux": true,
+    "notes": "PG13. Thin finger-to-hand crack, face and crack to a pod about 40 feet up, small gear, then moves to loose flakes under a roof. Left into a wide crack for solid gear, step right above the roof and continue up and left to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 67,
+    "notes": "Move to the left side of the buttress. 20 to 40 feet of broken awkward 5.8 rock, then about 200 feet of 5.4 to 5.6 scrambling up and right to join the upper pitches of two neighbouring routes."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Long left-facing corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 55,
+    "notes": "R rated. Work left below a roof, trend up and left, and belay under two right-leaning right-facing corners."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 50,
+    "notes": "The left-hand corner, with a belay over the left side of a big roof."
+   },
+   {
+    "pitch": "6",
+    "notes": "Easy ground to the top of the wall."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113524558"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113524558": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_bold_is_love.txt"
+   },
+   "changed": "6 pitches; pitch 3 length not stated. Stored rappel text is not in the source, so no rappel table.",
+   "pitch_count_found": 6,
+   "other_findings": "Source text does not mention the two rappels the stored descent describes."
+  }
+ },
+ "co_booby_trap": {
+  "area": "co_ne_buttress_hallett_peak_mixed_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Soloed. Wander up from the toe of the buttress by the easiest line, snow and rock with turf, M2 to M3, about 300 feet, to the base of the rock band. Loose rock. Belay below the middle dihedral-crack system."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 52,
+    "crux": true,
+    "notes": "Also given as M5-. Middle right-facing dihedral, starting with a finger crack or seam. Steep start, then easier and wider, with gear fading. Under the roof sits a stack of toaster-sized blocks on a small chockstone: stem past carefully, exit right, then a 20-foot runout on loose ground. About 90 feet more to a tree belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "Like pitch 1: up and right by the easiest or most fun line, M2 to M3, around 400 feet, soloed or simul-climbed. A small couloir to the right gives a short way to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110429121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110429121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_booby_trap.txt"
+   },
+   "changed": "3 pitches; pitches 1 and 3 give ranges and approximate lengths so none entered as fields.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_book_of_thor": {
+  "area": "co_valhalla_peak_thor_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Dihedral, probably around 5.9. The hardest part is some layback and finger climbing before the belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Probably 5.10a or b. The first 25 feet off the belay are the crux: tricky corner stemming and laybacking, with a nut as the best protection. Then the dihedral continues to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114806137"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114806137": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_book_of_thor.txt"
+   },
+   "changed": "2 pitches; grades are the writer's estimates ('probably'), so kept in notes not fields. No fixed anchors.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_bottom_feeder_5": {
+  "area": "co_coral_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "bolts": 6,
+    "notes": "Six bolts trending right end at a dirty, loose ledge, anchor up and left. Clip the traversing bolt to cover the follower if you go on to the next route's pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "crux": true,
+    "notes": "Five bolts above the anchor, traverse under the roof and clip before the crack, which takes gear (a #2 or #3). A last bolt covers the crux; then up and left to a bolted anchor. Loose ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "PG13. Bouldery hand traverse left from the anchor and clip overhead, then right and up past three bolts to finger-size gear, one more bolt through the crux, to the rappel anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117631335"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117631335": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_bottom_feeder_5.txt"
+   },
+   "changed": "3 pitches; bolt totals only given for pitch 1.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_box_the_box_cutter": {
+  "area": "co_box_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6 R",
+    "crux": true,
+    "notes": "Splitter to a tree, then across odd detached plates to the overhang's lower right corner. A few feet up the ramp, then up and left to a horn flake, which is the crux. Gear gets bigger going left; the lip traverse is runout on easy ground, then a 5.2 slab with heavy rope drag to the big tree. Gear is tiny and close."
+   },
+   {
+    "pitch": "2",
+    "grade": "low 5th class",
+    "notes": "Up to the top of the rock. Descend a fourth-class downclimb on the southeast ridge and exit north on the big ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122726855"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122726855": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_box_the_box_cutter.txt"
+   },
+   "changed": "2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_box_the_east_face_sneak": {
+  "area": "co_box_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7 R",
+    "crux": true,
+    "notes": "Splitter through broken plates to the headwall's lower right corner, onto the ramp to skirt the roof, a horn flake up and left, then right up the ramp with one poorly protected move to a good 0.2 crack. Past a micro tree, left over a big block, then normal ground to the big tree. Marginal small nuts."
+   },
+   {
+    "pitch": "2",
+    "grade": "low 5th class",
+    "notes": "Up to the top of the rock."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122726947"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122726947": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_box_the_east_face_sneak.txt"
+   },
+   "changed": "2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "co_black_see_hokey_pokey": "terse bolt listing only",
+  "co_black_see_lip_service": "terse bolt listing only, no grades",
+  "co_black_see_skin_to_win": "terse grade and bolt listing only",
+  "co_black_see_splash": "terse bolt listing only",
+  "co_black_wall_the_harry_caray": "stored table already as good as the text allows",
+  "co_blackstar": "stored table already as good as the text allows (text describes 5 pitches, stored table has 5)"
+ }
+}
