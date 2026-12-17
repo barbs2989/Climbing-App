@@ -94,6 +94,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   0344 (38 Colorado 13ers, 34 Adirondack peaks) and 0345 (155 Sierra peaks), and list peaks held only as climbing walls got a
   peak-bagger's route, so every entry can be ticked. A roster entry may carry `also`: the face sub-areas of a peak whose climbs sit
   on faces (Half Dome, Cathedral Peak); `peakClimbed` and `routeInList` count a log on any of them.
+  **New England 4000-Footers** (`ne4k`, 67; `NE_4000_PEAKS`, added with 0667): Abraham counts twice (Maine, Vermont); Katahdin is `me_baxter_peak`, Mansfield is its summit crag `vt_mansfield_the_chin`, Osceola is `nh_mount_osceola_summit`, Tom is `nh_9_mt_tom`, Camel's Hump and Killington were already peaks. The routes are walk-up with no grade and no distance or gain unless a guide figure was readable. **Idaho 12ers** (`id12`, 9; `ID_12ERS_PEAKS`; 0668 added Donaldson Peak, Lost River Peak is the list's Lost River Mountain). The **Wasatch 11 and Prominence Ultras are deliberately not offered** (no canonical roster, owner decision 2026-10-28).
   0347 gave four fourteeners (Handies, Bierstadt, Blue Sky, Quandary) a walk-up; the 14ers, Bulgers and Cascade rosters had four dead ids
   and six faces-only peaks re-pointed the same day, and `audit:list-coverage` now counts only peaks that can be ticked.
   **List numbers** (2026-11-26, owner note: "should we give a number for how they are usually ranked?"): each peak on a list that
