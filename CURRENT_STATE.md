@@ -26,6 +26,8 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+
+- **About us audited**: it no longer promises "we read every one" (nothing in the app backs that) and now names the real Settings row, *Your data & account*. Version, Feedback and Rate buttons checked and hold ([profile and settings](docs/features/profile-and-settings.md)).
 - **The bell lists new alerts first and marks them** (owner note: "do new notifications show up at the top and are they highlighted as new?"): the panel marks everything read on open, so it never showed what was new; unread rows now sort to the top of Requests and Activity with a blue edge and a *NEW* tag. See `docs/features/logbook-crews-home.md`.
 
 - **Crowds panel shows the busiest and quietest day of the week** (owner note: a crowd map of the least and most busy days from the day of climb logged): *Busiest days* bar strip, Sun–Sat, from climbs logged on a route, once 5 carry a date. `CrowdsPanel`; see `docs/features/route-page.md`.
