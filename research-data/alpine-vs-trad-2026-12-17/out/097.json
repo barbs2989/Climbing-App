@@ -1,0 +1,320 @@
+[
+ {
+  "area_id": "nv_north_face_2",
+  "area_character": "crag",
+  "approach": "Pine Creek canyon trail then a brush bushwhack; no stated time (canyon-floor approach)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_birthday_party",
+    "verdict": "trad",
+    "reason": "A Red Rocks canyon wall climbed from the canyon floor with a gully walk-off, so a crag day despite the summit-ridge finish."
+   },
+   {
+    "id": "nv_north_face_2_community_party_chimney",
+    "verdict": "trad",
+    "reason": "A Red Rocks canyon wall climbed from the canyon floor with a gully walk-off, so a crag day despite the summit-ridge finish."
+   },
+   {
+    "id": "nv_honeycomb_chimney",
+    "verdict": "trad",
+    "reason": "A Red Rocks canyon wall climbed from the canyon floor with a gully walk-off, so a crag day despite the summit-ridge finish."
+   },
+   {
+    "id": "nv_texas_longneck",
+    "verdict": "trad",
+    "reason": "A Red Rocks canyon wall climbed from the canyon floor with a gully walk-off, so a crag day despite the summit-ridge finish."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105732081/magic-mountain",
+   "https://www.mountainproject.com/route/105733001/honeycomb-chimney"
+  ]
+ },
+ {
+  "area_id": "ca_b_north_face",
+  "area_character": "crag",
+  "approach": "30-60 min trail from Humber Park",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_east_lark",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed crag with a short approach and a gully walk-off back to the base."
+   },
+   {
+    "id": "ca_el_dorado_2",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed crag with a short approach and a gully walk-off back to the base."
+   },
+   {
+    "id": "ca_elegant_arch",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed crag with a short approach and a gully walk-off back to the base."
+   },
+   {
+    "id": "ca_west_lark",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed crag with a short approach and a gully walk-off back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105799945/north-face"
+  ]
+ },
+ {
+  "area_id": "nv_north_face_3",
+  "area_character": "crag",
+  "approach": "under 30 min from Black Velvet trailhead",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "nv_bourbon_hangover",
+    "verdict": "trad",
+    "reason": "Approaches here are under half an hour and the descent is a gully walk-off, so a roadside crag day."
+   },
+   {
+    "id": "nv_bourbon_street",
+    "verdict": "trad",
+    "reason": "Approaches here are under half an hour and the descent is a gully walk-off, so a roadside crag day."
+   },
+   {
+    "id": "nv_frogland",
+    "verdict": "trad",
+    "reason": "Approaches here are under half an hour and the descent is a gully walk-off, so a roadside crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105732066/whiskey-peak"
+  ]
+ },
+ {
+  "area_id": "nv_north_face",
+  "area_character": "mountain",
+  "approach": "90 min to 2 hr off-trail up Deathtrap Canyon, backcountry feel",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_nightmare_point",
+    "verdict": "unsure",
+    "reason": "The approach is borderline (about an hour and a half or more) and neither page settles whether it counts as a mountain day."
+   },
+   {
+    "id": "nv_of_mice_and_men",
+    "verdict": "unsure",
+    "reason": "The approach is borderline (about an hour and a half or more) and neither page settles whether it counts as a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114972627/north-face",
+   "https://www.mountainproject.com/v/106412181"
+  ]
+ },
+ {
+  "area_id": "ca_3_north_face_apron",
+  "area_character": "crag",
+  "approach": "unknown for this sub-area; neighbouring Northeast Face base is ~27 min",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_beacons_to_mars",
+    "verdict": "trad",
+    "reason": "A Calaveras Dome sub-face that shares the dome's short trail approach and rappel descents."
+   },
+   {
+    "id": "ca_medicine_man",
+    "verdict": "trad",
+    "reason": "A Calaveras Dome sub-face that shares the dome's short trail approach and rappel descents."
+   },
+   {
+    "id": "ca_old_smokey",
+    "verdict": "trad",
+    "reason": "A Calaveras Dome sub-face that shares the dome's short trail approach and rappel descents."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/116383950/northeast-face",
+   "https://stephabegg.com/trip-reports/california/calaveras-high-times/"
+  ]
+ },
+ {
+  "area_id": "ca_north_mountain",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_north_mountain_arachnophilia",
+    "verdict": "unsure",
+    "reason": "I found no page describing this area or its routes, so I cannot judge it."
+   },
+   {
+    "id": "ca_nowhere_to_run",
+    "verdict": "unsure",
+    "reason": "I found no page describing this area or its routes, so I cannot judge it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106754982"
+  ]
+ },
+ {
+  "area_id": "co_north_ridge_of_dinosaur_mountain_the",
+  "area_character": "mixed",
+  "approach": "about 2 hr round trip from NCAR via Skunk Canyon, then an hour-plus scramble to the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_the_north_ridge",
+    "verdict": "unsure",
+    "reason": "The ridge ends at Dinosaur Mountain's tip after a long scramble but sits in the trailside Flatirons, so neither verdict is supported."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107849873/the-north-ridge-of-dinosaur-mountain"
+  ]
+ },
+ {
+  "area_id": "ut_north_summit",
+  "area_character": "mountain",
+  "approach": "~25-35 min walk plus bushwhack from Neff's Canyon trailhead, then climb",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_kamp_s_ridge",
+    "verdict": "alpine",
+    "reason": "These ridges finish on the north summit of Mount Olympus and the way down is a scramble over the summits, so it is a mountain day."
+   },
+   {
+    "id": "ut_valhallelujah",
+    "verdict": "alpine",
+    "reason": "These ridges finish on the north summit of Mount Olympus and the way down is a scramble over the summits, so it is a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105739455/north-summit"
+  ]
+ },
+ {
+  "area_id": "nv_northeast_buttress",
+  "area_character": "mountain",
+  "approach": "1-2 hr approach reported for Wild Granites formations, remote rough road",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_h3o",
+    "verdict": "unsure",
+    "reason": "Remote desert granite with a 1-2 hr approach, but I found nothing on this buttress itself."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110087262/the-wild-granites"
+  ]
+ },
+ {
+  "area_id": "ca_1_northeast_face",
+  "area_character": "crag",
+  "approach": "~27 min from the picnic area trailhead; rappel descent to the base",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_banzai",
+    "verdict": "trad",
+    "reason": "A dome wall with a short trail approach that parties rappel back down to the base."
+   },
+   {
+    "id": "ca_1_northeast_face_high_times_silk_road",
+    "verdict": "trad",
+    "reason": "A dome wall with a short trail approach that parties rappel back down to the base."
+   },
+   {
+    "id": "ca_karakoram_highway",
+    "verdict": "trad",
+    "reason": "A dome wall with a short trail approach that parties rappel back down to the base."
+   },
+   {
+    "id": "ca_rastaman_vibrations",
+    "verdict": "trad",
+    "reason": "A dome wall with a short trail approach that parties rappel back down to the base."
+   },
+   {
+    "id": "ca_sands_of_time",
+    "verdict": "trad",
+    "reason": "A dome wall with a short trail approach that parties rappel back down to the base."
+   },
+   {
+    "id": "ca_1_northeast_face_the_big_1",
+    "verdict": "trad",
+    "reason": "A dome wall with a short trail approach that parties rappel back down to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/116383950/northeast-face",
+   "https://stephabegg.com/trip-reports/california/calaveras-high-times/"
+  ]
+ },
+ {
+  "area_id": "or_1_northeast_face",
+  "area_character": "crag",
+  "approach": "short walk at Smith Rock State Park",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "or_european_vacation",
+    "verdict": "trad",
+    "reason": "Mountain Project calls it trad with a rack to 4 inches although most pitches are bolted, and it is a state-park crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/109071980"
+  ]
+ },
+ {
+  "area_id": "wa_northwest_face",
+  "area_character": "crag",
+  "approach": "~50 yards from the parking lot",
+  "tops_out_on_summit": null,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wa_northwest_face_armada",
+    "verdict": "trad",
+    "reason": "Almost every route here needs some gear even where cruxes are bolted, and the wall is steps from the car."
+   },
+   {
+    "id": "wa_charted_waters",
+    "verdict": "trad",
+    "reason": "Almost every route here needs some gear even where cruxes are bolted, and the wall is steps from the car."
+   },
+   {
+    "id": "wa_pleasure_cruise",
+    "verdict": "trad",
+    "reason": "Almost every route here needs some gear even where cruxes are bolted, and the wall is steps from the car."
+   },
+   {
+    "id": "wa_stone_soup",
+    "verdict": "trad",
+    "reason": "Almost every route here needs some gear even where cruxes are bolted, and the wall is steps from the car."
+   },
+   {
+    "id": "wa_the_steamboat_captain_s_dream",
+    "verdict": "trad",
+    "reason": "Almost every route here needs some gear even where cruxes are bolted, and the wall is steps from the car."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111087716/northwest-face"
+  ]
+ }
+]

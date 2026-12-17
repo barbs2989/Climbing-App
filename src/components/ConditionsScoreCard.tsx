@@ -58,6 +58,8 @@ export interface ConditionsScoreCardProps {
   aspectEl?: ReactNode;
   /** The route's one SEASON section, drawn right after Climate by month: the stated window beside the weather history (owner, 2026-12-16). */
   seasonEl?: ReactNode;
+  /** The live FORECAST panel (Forecast at the crag) with its outside links, drawn right after Hour by hour: it is the same forecast, so it sits with the other forecast sections, not at the foot of the tab (owner note, 2026-12-17: "forecast at the crag seems too low and out of place"). */
+  forecastEl?: ReactNode;
   /** The crag's ROCK facts (how it takes rain, rock quality), drawn inside ROCK & DRYING under the rock type, so the tab
       has ONE rock section, not a second one at its foot (owner, 2026-12-16). TechStats part "cond-rows". */
   rockFacts?: ReactNode;
@@ -101,7 +103,7 @@ const agoH=function(h: number){return h<48?h+" h ago":Math.round(h/24)+" days ag
 const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px"};
 const aqiTone=function(a: number | null | undefined){return a==null?C.textMuted:a<=50?C.green:a<=100?C.amber:a<=150?C.orange:C.red;};
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seasonEl,rockFacts,rockEdit}: ConditionsScoreCardProps){
+export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seasonEl,forecastEl,rockFacts,rockEdit}: ConditionsScoreCardProps){
   const cat=catOf(route);const disc=cat==="aid"?"trad":cat;const on=CRAG_SCORE_DISCIPLINES.includes(cat)||aidCard(route,cat)==="crag";/* crag aid gets the star score too (owner, 2026-12-02; aidCard), read on the TRAD temperature scope: aid is climbed on trad gear, and with no "aid" scope the settings under the card opened on All climbing with the mountain scopes shown (review of #4379) */
   const lat=mtn&&typeof mtn.lat==="number"?mtn.lat:(mtn&&mtn.lat!=null?+mtn.lat:null),lng=mtn&&typeof mtn.lng==="number"?mtn.lng:(mtn&&mtn.lng!=null?+mtn.lng:null);
   const hasPt=lat!=null&&lng!=null&&isFinite(lat)&&isFinite(lng);
@@ -161,7 +163,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
   /* ...and the rock facts too, as the ROCK section they would otherwise open (with the rock type), ahead of ASPECT & SUN
      as in the full card: folding them into ROCK & DRYING must not make them vanish whenever the forecast does. */
   const rockAlone=rockFacts?<div><SL action={rockEdit}>Rock</SL><div style={condBox}>{condRow("Rock",rk?rk.label:"Rock unknown",rk?C.text:C.textMuted)}{rockFacts}</div></div>:null;
-  const tail=<>{rockAlone}{aspectEl}{seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}</>;
+  const tail=<>{forecastEl?<div style={{marginBottom:ROUTE_GAP}}>{forecastEl}</div>:null}{rockAlone}{aspectEl}{seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}</>;
   const box={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px",marginBottom:ROUTE_GAP};
   const head=<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}><CardHead style={{marginBottom:0}}>CONDITIONS SCORE</CardHead>{hasPt?<button onClick={function(){setShowPrefs(!showPrefs);}} aria-expanded={showPrefs} aria-label="Your ideal conditions" style={{minHeight:44,background:"none",border:"1px solid "+(showPrefs?C.blue:C.border),color:showPrefs?C.blue:C.textSub,borderRadius:8,padding:"4px 8px",fontSize:11.5,fontWeight:700,cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><ActionIcon name="settings" size={12} color="currentColor"/>Your conditions</button>:null}</div>;
   if(!hasPt)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>{tail}</>;
@@ -307,6 +309,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
       <div role="group" aria-label="Day for the hourly charts" style={{display:"flex",gap:4,overflowX:"auto",paddingBottom:4,marginBottom:4}}>{days.slice(0,7).map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+dayDate(d)} style={{flex:"0 0 58px",width:58,minHeight:44,boxSizing:"border-box",padding:"8px 2px",borderRadius:8,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:"transparent",color:on?C.onSolid:C.textSub,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:12,fontWeight:on?800:700}}>{dayName(d,i)}</div><div style={{fontSize:10.5,color:on?C.blue:C.textMuted}}>{dayDate(d)}</div></button>;})}</div>
       <HourlyChart all={day.all} selUtc={h?h.utc:null}/>
     </div>)}
+    {forecastEl?<div style={{marginTop:ROUTE_GAP,marginBottom:ROUTE_GAP}}>{forecastEl}</div>:null}
     {sec("Rock & drying",<div style={condBox}>
       {condRow("Rock",rockLbl,rk?C.text:C.textMuted)}
       {rockFacts}

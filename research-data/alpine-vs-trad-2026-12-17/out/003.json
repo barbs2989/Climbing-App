@@ -1,0 +1,376 @@
+[
+ {
+  "area_id": "co_big_agnes",
+  "area_character": "mountain",
+  "approach": "~7 mi from Gilpin Lake/Slavonia trailhead via Mica Basin, then snow/grass to a saddle",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_east_face_south_summit_block",
+    "verdict": "alpine",
+    "reason": "A face leading to the south summit of a 12,060 ft peak reached by a long backcountry approach in a wilderness."
+   },
+   {
+    "id": "co_south_ridge_10",
+    "verdict": "alpine",
+    "reason": "A 4th-class ridge to the summit of Big Agnes, far from the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113319272/big-agnes",
+   "https://www.summitpost.org/mountain/rock/153304/big-agnes-mountain.html"
+  ]
+ },
+ {
+  "area_id": "ut_big_cliff",
+  "area_character": "crag",
+  "approach": "paddle from the first lot past Causey dam (non-motorized boat only)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_unknown_131",
+    "verdict": "trad",
+    "reason": "A short limestone deep-water-solo line over a reservoir with no mountain setting; no bolts, so the nearest bucket is a trad crag line."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110782882/big-cliff",
+   "https://www.mountainproject.com/area/110782857/causey-reservoir-deep-water-soloing"
+  ]
+ },
+ {
+  "area_id": "ak_bill_s_hill",
+  "area_character": "unknown",
+  "approach": "unknown; Wosnesenski Glacier is in the Kenai Mountains SE of Homer, and no page for this crag was found",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_unnamed_3",
+    "verdict": "unsure",
+    "reason": "No source page found for this 15 m line, and the glacier is remote so the approach is unknown."
+   },
+   {
+    "id": "ak_womb_with_a_view",
+    "verdict": "unsure",
+    "reason": "No source page found for this 15 m line, and the glacier is remote so the approach is unknown."
+   }
+  ],
+  "sources": [
+   "https://geo.mytopo.com/feature/alaska/kenai-peninsula/glacier/1414294/wosnesenski-glacier/",
+   "https://alaska.guide/glacier/wosnesenski-glacier"
+  ]
+ },
+ {
+  "area_id": "nh_billings_fold",
+  "area_character": "crag",
+  "approach": "short hike up Smiths Summit Trail on Monadnock; slab sits just below the summit (exact time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nh_billing_s_fold_left",
+    "verdict": "trad",
+    "reason": "A roughly 60 ft gear-protected slab with top anchors on a trail-accessed roadside-type hill formation, not a mountain day."
+   },
+   {
+    "id": "nh_billings_fold_billing_s_fold_traverse",
+    "verdict": "trad",
+    "reason": "A roughly 60 ft gear-protected slab with top anchors on a trail-accessed roadside-type hill formation, not a mountain day."
+   },
+   {
+    "id": "nh_quartz_crack",
+    "verdict": "trad",
+    "reason": "A roughly 60 ft gear-protected slab with top anchors on a trail-accessed roadside-type hill formation, not a mountain day."
+   },
+   {
+    "id": "nh_seams_fine",
+    "verdict": "trad",
+    "reason": "A roughly 60 ft gear-protected slab with top anchors on a trail-accessed roadside-type hill formation, not a mountain day."
+   },
+   {
+    "id": "nh_stemming_corner",
+    "verdict": "trad",
+    "reason": "A roughly 60 ft gear-protected slab with top anchors on a trail-accessed roadside-type hill formation, not a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117903093/billings-fold",
+   "https://www.mountainproject.com/route/122547287/billings-fold-traverse",
+   "https://www.mountainproject.com/route/117904559/stemming-corner"
+  ]
+ },
+ {
+  "area_id": "ca_bing_bing_buttress",
+  "area_character": "crag",
+  "approach": "small crag ~100 m from Black Bluff; ~1.5 mi cairned walk (20-30 min if on track) from Bluff Mesa Group Campground",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_shout_in_the_dark",
+    "verdict": "unsure",
+    "reason": "Page gives no protection style for this 5.11a, though it is a roadside mesa crag and not alpine."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119463001/bing-bing-buttress",
+   "https://www.mountainproject.com/area/107186938/black-bluff",
+   "https://www.mountainproject.com/v/111120668"
+  ]
+ },
+ {
+  "area_id": "ak_birds_of_prey",
+  "area_character": "crag",
+  "approach": "~2 mi trail to Reed Lakes cabin area, then cross creek and climb the gully (roughly 1 hr)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_birds_of_prey",
+    "verdict": "trad",
+    "reason": "Listed as a trad route on a trail-accessed wall in a valley."
+   },
+   {
+    "id": "ak_brazilian_sex_wax",
+    "verdict": "sport",
+    "reason": "Listed as the sport route on the wall."
+   },
+   {
+    "id": "ak_curse",
+    "verdict": "trad",
+    "reason": "Listed trad (also top-rope) on a valley crag."
+   },
+   {
+    "id": "ak_the_heretic",
+    "verdict": "toprope",
+    "reason": "Mountain Project tags it top-rope only."
+   },
+   {
+    "id": "ak_the_jinx",
+    "verdict": "trad",
+    "reason": "Listed trad on a valley crag wall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113091644/birds-of-prey",
+   "https://rakkup.com/guidebook/hatcher-pass-rock-climbing/birds-of-prey/s22913"
+  ]
+ },
+ {
+  "area_id": "ca_black_bluff_n_face_left_side",
+  "area_character": "crag",
+  "approach": "~1.5 mi cairned walk (20-30 min if on track) from Bluff Mesa Group Campground",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_die_hard_2",
+    "verdict": "trad",
+    "reason": "Page lists a standard rack plus a few bolts on an 80 ft crag route."
+   },
+   {
+    "id": "ca_exodus_3",
+    "verdict": "unsure",
+    "reason": "No style info opened; Black Bluff is a short crack crag, not alpine."
+   },
+   {
+    "id": "ca_mr_fister",
+    "verdict": "trad",
+    "reason": "Short crack route on the predominantly crack-climbing Black Bluff."
+   },
+   {
+    "id": "ca_sierra_route",
+    "verdict": "trad",
+    "reason": "Short crack route on the predominantly crack-climbing Black Bluff."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107186938/black-bluff",
+   "https://www.mountainproject.com/v/111120668"
+  ]
+ },
+ {
+  "area_id": "ca_black_bluff_n_face_right_side",
+  "area_character": "crag",
+  "approach": "~1.5 mi cairned walk (20-30 min if on track) from Bluff Mesa Group Campground",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_after_the_fire_2",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_arctic_circle_jerk",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_aurora_borealis",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_beauty_in_darkness",
+    "verdict": "unsure",
+    "reason": "A 5.12b with no protection style found; it is crag climbing, not alpine."
+   },
+   {
+    "id": "ca_best_of_both_worlds_2",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_black_bart_2",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_black_beard",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_control_tower_2",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_powder_finger",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_scratch_and_sniff_2",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_shooting_star_2",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   },
+   {
+    "id": "ca_social_d",
+    "verdict": "trad",
+    "reason": "A 11-24 m cliff route at a short-approach mesa crag with bolted anchors; the crag is mostly cracks, so trad is the best fit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107186938/black-bluff",
+   "https://www.mountainproject.com/v/111120668"
+  ]
+ },
+ {
+  "area_id": "ca_black_bluff_upper_face",
+  "area_character": "crag",
+  "approach": "~1.5 mi cairned walk (20-30 min if on track) from Bluff Mesa Group Campground",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_big_juan",
+    "verdict": "trad",
+    "reason": "Page says gear to 6 inches with a two-bolt anchor."
+   },
+   {
+    "id": "ca_green_planet",
+    "verdict": "unsure",
+    "reason": "5.12a with no protection style found; crag climbing, not alpine."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107186938/black-bluff",
+   "https://www.mountainproject.com/v/111120668"
+  ]
+ },
+ {
+  "area_id": "ca_black_bluff_west_face",
+  "area_character": "crag",
+  "approach": "~1.5 mi cairned walk (20-30 min if on track) from Bluff Mesa Group Campground",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_black_and_tan_2",
+    "verdict": "sport",
+    "reason": "Mountain Project lists it as the sport route on the West Face."
+   },
+   {
+    "id": "ca_blackout_4",
+    "verdict": "unsure",
+    "reason": "No protection style found; crag route, not alpine."
+   },
+   {
+    "id": "ca_fire_on_the_mountain_4",
+    "verdict": "unsure",
+    "reason": "No protection style found; crag route, not alpine."
+   },
+   {
+    "id": "ca_firewalker",
+    "verdict": "sport",
+    "reason": "Listed sport with 7 bolts and anchors."
+   },
+   {
+    "id": "ca_slap_and_tickle_3",
+    "verdict": "unsure",
+    "reason": "No protection style found; crag route, not alpine."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107186938/black-bluff",
+   "https://www.mountainproject.com/v/111120668"
+  ]
+ },
+ {
+  "area_id": "nc_black_mountain_range_alpine",
+  "area_character": "mountain",
+  "approach": "1-4 hr approaches with bushwhacking from Hwy 80 trailheads; Wishbone routes finish on Celo Knob",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nc_left_wishbone_rock_scramble",
+    "verdict": "alpine",
+    "reason": "A scramble variant of a remote gully route that ends on the summit of Celo Knob after a long bushwhack."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108530953/black-mountain-range-alpine",
+   "https://www.mountainproject.com/area/113288839/wishbone"
+  ]
+ },
+ {
+  "area_id": "co_blanca_peak",
+  "area_character": "mountain",
+  "approach": "Upper Huerfano trailhead (~10,600 ft) or Lily Lake trail, long approach to the north face",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_gash_ridge",
+    "verdict": "alpine",
+    "reason": "A grade III ridge to near the summit of a 14er, reached by a long backcountry approach."
+   },
+   {
+    "id": "co_little_bear_blanca_traverse",
+    "verdict": "alpine",
+    "reason": "An exposed mile-long ridge traverse between two 14ers."
+   },
+   {
+    "id": "co_ormes_buttress",
+    "verdict": "alpine",
+    "reason": "A 2000 ft grade III buttress on Blanca's north face that ends on the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/113342484/gash-ridge",
+   "https://www.mountainproject.com/route/105760776/ormes-buttress",
+   "https://www.mountainproject.com/route/105760884/little-bear-blanca-traverse"
+  ]
+ }
+]

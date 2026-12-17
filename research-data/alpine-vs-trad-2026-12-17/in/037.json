@@ -1,0 +1,1633 @@
+[
+ {
+  "area_id": "ca_keeler_needle",
+  "area": "Keeler Needle",
+  "area_type": "crag",
+  "path": "Keeler Needle < Whitney & Surrounding Peaks < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_blood_of_the_monkey",
+    "name": "Blood of the Monkey",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 16,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_keeler_needle_east_face_right_side",
+    "name": "East Face Right Side",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9 A2",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_harding_route_2",
+    "name": "Harding Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_keeler_needle_keelhaul",
+    "name": "Keelhaul",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.13c",
+    "pitches": 17,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Rappelling takes two 60 m ropes."
+   },
+   {
+    "id": "ca_keeler_needle_the_crimson_wall",
+    "name": "The Crimson Wall",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.12-",
+    "pitches": 10,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_wnw_edge",
+    "name": "WNW Edge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "or_lee_s_peak",
+  "area": "Lee's Peak",
+  "area_type": "crag",
+  "path": "Lee's Peak < Anthony Lakes < Northeast Oregon < Oregon < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "or_left_of_the_ramp",
+    "name": "Left of the Ramp",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "or_ramp_route",
+    "name": "Ramp Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": 137,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "or_lee_s_peak_too_big_to_bail",
+    "name": "Too Big To Bail",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a",
+    "pitches": 2,
+    "length_m": 67,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Take the Hoffer Lakes trail beyond the lakes until a climbers trail branches off and leads to the base of the wall near Lee's Peak.",
+    "descent": "Rather than climbing the optional last pitch to the walk-off, rappel the route to the tree by the first-pitch anchor, be"
+   }
+  ]
+ },
+ {
+  "area_id": "mt_leggat_spire",
+  "area": "Leggat Spire",
+  "area_type": "crag",
+  "path": "Leggat Spire < Tobacco Root Mountains < Southwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "mt_leggat_spire_bootleggar",
+    "name": "Bootleggar",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_legacy",
+    "name": "Legacy",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 6,
+    "length_m": 259,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_legatee",
+    "name": "Legatee",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 4,
+    "length_m": 168,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_light_bender_tower",
+  "area": "Light Bender Tower",
+  "area_type": "crag",
+  "path": "Light Bender Tower < Wall of Echos, The < Tahquitz & Suicide Rocks < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_light_bender_tower_bright_idea",
+    "name": "Bright Idea",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 96,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_light_bender_tower_echo_eater",
+    "name": "Echo Eater",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 78,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "A 70 m rope is needed, with two 35 m rappels."
+   },
+   {
+    "id": "ca_light_bender",
+    "name": "Light Bender",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 4,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_light_bender_tower_lights_out",
+    "name": "Lights Out",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a",
+    "pitches": 2,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_light_bender_tower_shrubbery_f_ckery",
+    "name": "Shrubbery f*ckery",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8+ PG13",
+    "pitches": 2,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "A 70 m rope is needed for the two 35 m rappels."
+   },
+   {
+    "id": "ca_light_bender_tower_weight_of_silence",
+    "name": "Weight of Silence",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a",
+    "pitches": 1,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_lincoln_lake_slabs",
+  "area": "Lincoln Lake Slabs",
+  "area_type": "crag",
+  "path": "Lincoln Lake Slabs < Mt. Blue Sky (formerly Mt. Evans) < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_a_line",
+    "name": "A Line",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7+",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_another_load_of_ginormous_excitement_aka_the_cichon_var",
+    "name": "Another Load of Ginormous Excitement  (aka The Cichon Variation)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_b_line",
+    "name": "B Line",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_codeine",
+    "name": "Codeine",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12-",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_columbine_crack",
+    "name": "Columbine Crack",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_dan_hare_s_route",
+    "name": "Dan Hare's Route",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 67,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_dear_sergio",
+    "name": "Dear Sergio",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.13-",
+    "pitches": 2,
+    "length_m": 40,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_double_exposure",
+    "name": "Double Exposure",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Each finish allows getting down in two 30 m rappels."
+   },
+   {
+    "id": "co_easy_corner",
+    "name": "Easy Corner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "The first-pitch anchors of Double Exposure serve here; rappel from them or climb on."
+   },
+   {
+    "id": "co_easy_flakes_name_unknown",
+    "name": "Easy Flakes (name unknown)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ewoks_don_t_sport_climb",
+    "name": "Ewoks Don't Sport Climb",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11+",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_gettysburg_address",
+    "name": "Gettysburg Address",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12b",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_golden_slab",
+    "name": "Golden Slab",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_jabba",
+    "name": "Jabba",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a/b",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_jack_sally",
+    "name": "Jack & Sally",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a/b",
+    "pitches": 3,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_keasbey_nights",
+    "name": "Keasbey Nights",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_kneel_armstrong",
+    "name": "Kneel Armstrong",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11-",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_lincoln_lake_apron",
+    "name": "Lincoln Lake Apron",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 4,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_loose_bolt_slab",
+    "name": "Loose Bolt Slab",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 43,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_marzipan",
+    "name": "Marzipan",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_pika",
+    "name": "Pika",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_pneumoxia_crack",
+    "name": "Pneumoxia Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_secret_ramp",
+    "name": "Secret Ramp",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_short_arete",
+    "name": "Short Arete",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sick_puppy",
+    "name": "Sick Puppy",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 2,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sport_dike",
+    "name": "Sport Dike",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_strobe_light_rodeo",
+    "name": "Strobe Light Rodeo",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13a/b",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_the_gorilla_steps",
+    "name": "The Gorilla Steps",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12b/c",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_uncle_puffy",
+    "name": "Uncle Puffy",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11-",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_lincoln_lake_slabs_unknown_5_10",
+    "name": "Unknown 5.10+",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+",
+    "pitches": 1,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Drive up Highway 103 on Mount Blue Sky (formerly Mount Evans). The slabs are close to the road above Lincoln Lake, shortly before Summit Lake; use one of the sm",
+    "descent": ""
+   },
+   {
+    "id": "co_unlisted_corner",
+    "name": "Unlisted Corner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Rappel the route; a 70 m (230 ft) rope easily reached the ground."
+   },
+   {
+    "id": "co_west_colfax",
+    "name": "West Colfax",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 2,
+    "length_m": 43,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_lizard_head",
+  "area": "Lizard Head",
+  "area_type": "crag",
+  "path": "Lizard Head < Northern San Juans < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_lizard_head_mark_of_zorro",
+    "name": "Mark of Zorro",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.6",
+    "pitches": 1,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From Telluride drive south toward Lizard Head Pass, then continue south past the pass to a dirt road signed for the Cross Mountain trailhead and park there. Tak",
+    "descent": "The route ends at the chains where the standard third pitch ends; from there the descent is by rappel with some downclim"
+   },
+   {
+    "id": "co_southwest_chimney_2",
+    "name": "Southwest Chimney",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_lone_eagle_peak",
+  "area": "Lone Eagle Peak",
+  "area_type": "crag",
+  "path": "Lone Eagle Peak < Indian Peaks < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_east_face_center",
+    "name": "East Face Center",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 9,
+    "length_m": 320,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_mohling_traverse",
+    "name": "Mohling Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.2",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_north_face_5",
+    "name": "North Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_north_face_direct",
+    "name": "North Face Direct",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 7,
+    "length_m": 320,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_lone_eagle_peak_one_eyed_doctor",
+    "name": "One Eyed Doctor",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10 PG13",
+    "pitches": 1,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sleep_in_block",
+    "name": "Sleep-In Block",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c/d",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_solo_flight",
+    "name": "Solo Flight",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sound_of_music_north_face_variation",
+    "name": "Sound of Music (North Face Variation)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_lone_pine_peak",
+  "area": "Lone Pine Peak",
+  "area_type": "crag",
+  "path": "Lone Pine Peak < Whitney & Surrounding Peaks < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_bastille_buttress_beckey_route",
+    "name": "Bastille Buttress - Beckey Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 15,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The approach heads toward the Inyo Creek drainage below the buttress, then picks up a climbers' trail and climbs steep, loose scree slopes to the base of the ro",
+    "descent": "The route tops out on a ledge system on the back of the buttress. Scramble the ledges up and left on the backside, cross"
+   },
+   {
+    "id": "ca_bastille_buttress_papillon",
+    "name": "Bastille Buttress - Papillon",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 15,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The approach is the same as for the neighbouring Beckey Route: head toward the Inyo Creek drainage, pick up a climbers' trail and climb steep loose scree slopes",
+    "descent": "The route joins the Beckey line near the top and finishes at the same ledge system on the back of the buttress. Scramble"
+   },
+   {
+    "id": "ca_lone_pine_peak_czech_pillar",
+    "name": "Czech Pillar",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 7,
+    "length_m": 366,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park on the Tuttle Creek side, reached by the dirt road off Granite View Drive south of Whitney Portal Road, and walk the trail up the drainage to the old Stone",
+    "descent": ""
+   },
+   {
+    "id": "ca_direct_south_face",
+    "name": "Direct South Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 16,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park on the Tuttle Creek side, reached by the dirt road off Granite View Drive south of Whitney Portal Road, and walk the trail up the drainage to the old Stone",
+    "descent": "From the plateau at the top, head east toward the large knob, pass it on its left side and aim for the sharp east ridge."
+   },
+   {
+    "id": "ca_michael_strassman_memorial_route",
+    "name": "Michael Strassman Memorial Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 6,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park on the Tuttle Creek side, reached by the dirt road off Granite View Drive south of Whitney Portal Road, and walk the trail up the drainage to the old Stone",
+    "descent": "From the top of the fifth pitch or the bolted station at the bush, the choices are to rappel the route with two 60 m rop"
+   },
+   {
+    "id": "ca_ne_ridge_full",
+    "name": "NE Ridge (full)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 2134,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The ridge is reached from Olivas Ranch Road on the edge of Lone Pine. From the end of that road, take the faint trail to the stream, cross it, and climb the rig",
+    "descent": "Two descents are used. The east ledges descent goes down the sandy class 2 slopes with the east ridgeline in view, avoid"
+   },
+   {
+    "id": "ca_north_ridge_4",
+    "name": "North Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The approach starts at the Meysan Lake trailhead at the south end of the Whitney Portal campground, where the Meysan Lakes trail climbs steadily in switchbacks.",
+    "descent": "From the summit, hike southwest down to the plateau and cross it until you find a west-facing scree gully; several gulli"
+   },
+   {
+    "id": "ca_lone_pine_peak_summer_ridge_route",
+    "name": "Summer Ridge Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_lone_pine_peak_three_arrows",
+    "name": "Three Arrows",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9 A2",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nt_lotus_flower_tower",
+  "area": "Lotus Flower Tower",
+  "area_type": "crag",
+  "path": "Lotus Flower Tower < Mackenzie Mountains < Northwest Territories < Canada",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "nt_lotus_flower_tower_southeast_face",
+    "name": "Lotus Flower Tower",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8 A2 or 5.10",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Rappel the route, using two 60 m ropes. The upper part has fixed stations, but below the big bivouac ledge the rappel li"
+   },
+   {
+    "id": "nt_lotus_flower_tower_southeast_face_2",
+    "name": "Southeast Face",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid",
+     "alpine"
+    ],
+    "grade": "5.10+ C0",
+    "pitches": 18,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Base camp for the tower is at Fairy Meadows, in the Cirque of the Unclimbables. From camp, walk to the foot of the southeast face, crossing a snowfield on the w",
+    "descent": "Parties rappel the route. The upper part has fixed belay stations, so the rappels there follow the climb; keep the ropes"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "area": "M&M wall (AKA \"Supercave Wall\")",
+  "area_type": "crag",
+  "path": "M&M wall (AKA \"Supercave Wall\") < Washington Pass < North Cascades < Hwy 20 and North Cascades National Park < Northwest Region < Washington < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area"
+  ],
+  "routes": [
+   {
+    "id": "wa_ellen_pea",
+    "name": "Ellen Pea",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 7,
+    "length_m": 274,
+    "gain_ft": 1900,
+    "high_pt_ft": null,
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass",
+    "descent": "Descent by rappelling the route needs stations that a single 60 m rope does not reach, and no intermediate anchors are d"
+   },
+   {
+    "id": "wa_the_exorcism_of_mark_hanna",
+    "name": "The Exorcism of Mark Hanna",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": 1900,
+    "high_pt_ft": null,
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass",
+    "descent": "The route is bolted for rappelling and is designed to be descended on its own line with one 70 m rope. From the top anch"
+   },
+   {
+    "id": "wa_the_l_h_route_free_variation",
+    "name": "The L & H Route (Free Variation)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 8,
+    "length_m": 337,
+    "gain_ft": 1900,
+    "high_pt_ft": null,
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass",
+    "descent": "From the top, walk down the 3rd-class terrain to the west, or traverse to the 3rd-class ramp partway down. The Ellen Pea"
+   },
+   {
+    "id": "wa_the_tiger",
+    "name": "The Tiger",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 11,
+    "length_m": 305,
+    "gain_ft": 1900,
+    "high_pt_ft": null,
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass",
+    "descent": "Rappelling the line of The Tiger takes longer rappels than one rope reaches; alternatively, traverse across to the Ellen"
+   }
+  ]
+ },
+ {
+  "area_id": "nh_03_main_slab",
+  "area": "Main Slab",
+  "area_type": "crag",
+  "path": "Main Slab < Mt. Willard < Crawford Notch < New Hampshire < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "nh_a_night_climb_for_two_knights",
+    "name": "A Night Climb for Two Knights",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 9,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_across_the_universe",
+    "name": "Across the Universe",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 4,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_asteroid_belt",
+    "name": "Asteroid Belt",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 4,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_03_main_slab_bear_minimum_to_intercept_star_trek_night_climb",
+    "name": "Bear Minimum (to intercept Star Trek/“Night Climb”)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_bob_ralph_s_most_excellent_adventure",
+    "name": "Bob & Ralph's Most Excellent Adventure",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 198,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_bradley_s_main_slab_route",
+    "name": "Bradley's Main Slab Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_butterfingers",
+    "name": "Butterfingers",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 4,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_celestial_path_mid_cliff_start",
+    "name": "Celestial Path (Mid-cliff start)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 4,
+    "length_m": 143,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_falling_bodies_right_mid_cliff_start",
+    "name": "Falling Bodies - Right (Mid-Cliff Start)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_falling_bodies_direct_mid_cliff_start",
+    "name": "Falling Bodies Direct (Mid Cliff Start)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 33,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_first_knight_returns_1_pitch",
+    "name": "First Knight Returns (1 pitch)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_gamma_ray_mid_cliff_start",
+    "name": "Gamma Ray (Mid-cliff start)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_grey_ghost_1_pitch",
+    "name": "Grey Ghost (1 pitch)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 43,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_hugo_s_horror_revisited",
+    "name": "Hugo's Horror Revisited",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 4,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_lost_in_space_mid_cliff_start",
+    "name": "Lost in Space (Mid-cliff start)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_middle_of_the_night_1_pitch",
+    "name": "Middle of the Night (1 pitch)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_sputnik_2",
+    "name": "Sputnik",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 40,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_standard_route_left_variant_lower_1929_route_upper",
+    "name": "Standard Route - Left Variant Lower, 1929 Route Upper",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 10,
+    "length_m": 274,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_03_main_slab_star_trek_slab_s_left_side_route_mid_cliff_start",
+    "name": "Star Trek Slab's Left-Side Route (Mid-Cliff Start)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.7 PG13",
+    "pitches": 1,
+    "length_m": 55,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_star_trek_and_the_lost_in_space_5_7_r_variant",
+    "name": "Star Trek and the \"Lost in Space\" 5.7+R Variant ?",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 5,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_time_space_continuum",
+    "name": "Time-Space Continuum",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 4,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_unknown_mid_cliff_start",
+    "name": "Unknown (Mid-Cliff Start)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_03_main_slab_unknown_traverse_mid_cliff_start",
+    "name": "Unknown Traverse ( mid-cliff start)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.6",
+    "pitches": 2,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_ursa_major",
+    "name": "Ursa Major",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 4,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nh_woodnote_arete",
+    "name": "Woodnote Arete",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 35,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_main_wall",
+  "area": "Main Wall",
+  "area_type": "crag",
+  "path": "Main Wall < Alpine Lite Cliffs, The < Mt. Blue Sky (formerly Mt. Evans) < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_highrise_buttress_left",
+    "name": "Highrise Buttress Left",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 4,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_main_wall_kazeemo",
+    "name": "Kazeemo",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+",
+    "pitches": 6,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Begin at Summit Lake, descend to the upper Chicago Lake and contour east along the foot of the cliff to the route you want. A big left-facing cleft divides the ",
+    "descent": ""
+   },
+   {
+    "id": "co_moss_and_choss",
+    "name": "Moss and Choss",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 3,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_perennials",
+    "name": "Perennials",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 5,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_the_german_and_the_scot",
+    "name": "The German and the Scot",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 3,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_west_face_ramble",
+    "name": "West Face Ramble",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

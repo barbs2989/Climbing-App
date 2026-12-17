@@ -1,0 +1,1517 @@
+[
+ {
+  "area_id": "co_pigeon_peak",
+  "area": "Pigeon Peak",
+  "area_type": "crag",
+  "path": "Pigeon Peak < The Needles < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_pigeon_peak_12_pack_of_goats_west_ridge",
+    "name": "12 Pack of Goats (West Ridge)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9 R",
+    "pitches": 7,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_pigeon_peak_heroes_idiots",
+    "name": "Heroes & Idiots",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8+ PG13",
+    "pitches": 2,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_north_face_variation",
+    "name": "North Face Variation",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_pigeon_peak_pigeon_litter",
+    "name": "Pigeon Litter",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.4 PG13",
+    "pitches": 1,
+    "length_m": 853,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_pilot_peak",
+  "area": "Pilot Peak",
+  "area_type": "crag",
+  "path": "Pilot Peak < Absaroka Range < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "wy_pilot_peak_east_face",
+    "name": "East Face",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9+ R",
+    "pitches": 10,
+    "length_m": 366,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_standard_route_southwest_face",
+    "name": "Standard Route, Southwest Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 6,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_pino_wall",
+  "area": "Pino Wall",
+  "area_type": "crag",
+  "path": "Pino Wall < Pino Wall & Jawbone < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "nm_bad_fun",
+    "name": "Bad Fun",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10b",
+    "pitches": 4,
+    "length_m": 131,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_desert_man",
+    "name": "Desert Man",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10a/b",
+    "pitches": 4,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_dust_to_dust",
+    "name": "Dust to Dust",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11a",
+    "pitches": 4,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_parallel_universe",
+    "name": "Parallel Universe",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.12a/b",
+    "pitches": 4,
+    "length_m": 145,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_pino_wall_route",
+    "name": "Pino Wall Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_red_dawn",
+    "name": "Red Dawn",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11c",
+    "pitches": 4,
+    "length_m": 146,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_pino_wall_windfull_thinking",
+    "name": "Windfull Thinking",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 154,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_ptarmigan_towers",
+  "area": "Ptarmigan Towers",
+  "area_type": "crag",
+  "path": "Ptarmigan Towers < Rocky Mountain National Park < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_ptarmigan_towers_fifth_element",
+    "name": "Fifth Element",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.11- R",
+    "pitches": 5,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From Grand Lake, the North Inlet trail passes Lake Nokoni and ends at Lake Nanita, with the Ptarmigan Towers as its scenic backdrop; counting from the right, th",
+    "descent": "Scramble off the tower by a fourth-class line and head south down the obvious gully on the left side of Tower 5, keeping"
+   },
+   {
+    "id": "co_ne_corner",
+    "name": "NE Corner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 7,
+    "length_m": 213,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ptarmigan_towers_pika_kombat_pk",
+    "name": "Pika Kombat (PK)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.11",
+    "pitches": 2,
+    "length_m": 82,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From Grand Lake, the North Inlet trail passes Lake Nokoni and ends at Lake Nanita, with the Ptarmigan Towers as its scenic backdrop; counting from the right, th",
+    "descent": "The line is equipped for rappelling, so the descent is made down the route on its anchors."
+   },
+   {
+    "id": "co_ptarmigan_towers_rain_dancer",
+    "name": "Rain Dancer",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.12a R",
+    "pitches": 7,
+    "length_m": 229,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From Grand Lake, the North Inlet trail passes Lake Nokoni and ends at Lake Nanita, with the Ptarmigan Towers as its scenic backdrop; counting from the right, th",
+    "descent": "Descend by rappelling the tower's northwest back side from a fixed anchor, or build a rappel anchor from nuts or cams if"
+   },
+   {
+    "id": "co_tundra_turkey_crack",
+    "name": "Tundra Turkey Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_pyramid_the",
+  "area": "Pyramid, The",
+  "area_type": "crag",
+  "path": "Pyramid, The < Pyramid & Warren Towers < Lee Vining Canyon / Tioga Road < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_federal_holiday",
+    "name": "Federal Holiday",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8+",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tahoe_connection",
+    "name": "Tahoe Connection",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_trad_dad_s",
+    "name": "Trad Dad's",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_water_boy_2",
+    "name": "Water Boy",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_question_mark_wall",
+  "area": "Question Mark Wall",
+  "area_type": "crag",
+  "path": "Question Mark Wall < Lone Peak Cirque < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ut_bladerunner",
+    "name": "Bladerunner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 1,
+    "length_m": 47,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Anchor: a 1/4 in button-head bolt, with a rap ring on a webbing loop. Rappel with a 50 m (165 ft) rope and mild downclim"
+   },
+   {
+    "id": "ut_dirty_harry_2",
+    "name": "Dirty Harry",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 2,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_fill_out_this_form",
+    "name": "Fill Out This Form",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_interrobang",
+    "name": "Interrobang",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.14a",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_interrogator",
+    "name": "Interrogator",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13a",
+    "pitches": 0,
+    "length_m": 29,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_lonely_mountain_challenge",
+    "name": "Lonely Mountain Challenge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_lowe_route_2",
+    "name": "Lowe Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "A single 60 m rope is enough to reach between the descent rappel anchors."
+   },
+   {
+    "id": "ut_lowe_question",
+    "name": "Lowe/Question",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_out_of_the_question",
+    "name": "Out of the Question",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_pete_s_staircase",
+    "name": "Pete's Staircase",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 2,
+    "length_m": 52,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_pika_paradise",
+    "name": "Pika Paradise",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_question_mark_wall_route",
+    "name": "Question Mark Wall Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12b",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_question_mark_wall_questionable_connection",
+    "name": "Questionable Connection",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.11",
+    "pitches": 4,
+    "length_m": 114,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Lone Peak Cirque is a long, steep hike, made from the Peak View trailhead on the Jacob's Ladder route. All routes on Question Mark Wall are reached by Pete's St",
+    "descent": "From the top of the wall, go east and down the ramp that leads back onto the ledge."
+   },
+   {
+    "id": "ut_rareform",
+    "name": "Rareform",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12c",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_answer",
+    "name": "The Answer",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 98,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_doomsday_book",
+    "name": "The Doomsday Book",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_krumholtz_line",
+    "name": "The Krumholtz Line",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12c",
+    "pitches": 0,
+    "length_m": 35,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_question_mark_wall_the_right_question",
+    "name": "The Right Question",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8+",
+    "pitches": 4,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Lone Peak Cirque is a long, steep hike, made from the Peak View trailhead on the Jacob's Ladder route. All routes on Question Mark Wall are reached by Pete's St",
+    "descent": "From the top of the wall, go east and down the ramp that leads back onto the ledge."
+   }
+  ]
+ },
+ {
+  "area_id": "ca_radiant_dome",
+  "area": "Radiant Dome",
+  "area_type": "crag",
+  "path": "Radiant Dome < Domeland Wilderness < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_radiant_dome_loominosity",
+    "name": "Loominosity",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.11a",
+    "pitches": 2,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_radiant_corner",
+    "name": "Radiant Corner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 5,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_refulgent_journey",
+    "name": "Refulgent Journey",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 4,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_radiant_dome_2_return_to_forever",
+    "name": "Return to Forever",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid",
+     "alpine"
+    ],
+    "grade": "5.10a A1",
+    "pitches": 2,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Radiant Dome can be reached from either the Kennedy Meadows or the Manter Meadow side. From Kennedy Meadows, head south along the Kern River on its west bank, c",
+    "descent": ""
+   },
+   {
+    "id": "ca_star_crossed",
+    "name": "Star Crossed",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "or_rooster_rock_2",
+  "area": "Rooster Rock",
+  "area_type": "crag",
+  "path": "Rooster Rock < Lower Menagerie < Menagerie Wilderness < Willamette Valley < Oregon < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "or_north_face_jam_crack",
+    "name": "North Face Jam Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 2,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "or_regular_north_face",
+    "name": "Regular North Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "or_the_callis_southeast_face",
+    "name": "The Callis Southeast face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "or_rooster_rock_2_two_legged_dinosaur_observes_sanik_the_flying_ravioli",
+    "name": "Two Legged Dinosaur Observes Sanik the Flying Ravioli",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope",
+     "alpine"
+    ],
+    "grade": "5.9 R",
+    "pitches": 1,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park at the Rooster Rock trailhead and take the steep trail up to Rooster Rock, going right at the fork. Below Rooster Rock, climbers' trails descend through sc",
+    "descent": "Rap rings at the top of the north face provide the way down."
+   }
+  ]
+ },
+ {
+  "area_id": "ca_ruby_peak",
+  "area": "Ruby Peak",
+  "area_type": "crag",
+  "path": "Ruby Peak < Little Lakes Valley & Mono Recesses < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_billy_from_the_hills",
+    "name": "Billy from the Hills",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_boom_town",
+    "name": "Boom Town",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_daphne",
+    "name": "Daphne",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_don_t_take_your_love_to_town_center_route",
+    "name": "Don't Take Your Love to Town (Center Route)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_arete_4",
+    "name": "East Arete",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_ridge_fins_towers",
+    "name": "East Ridge Fins + Towers",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 335,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_ridge_indirect",
+    "name": "East Ridge indirect",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": 3100,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_left_east_arete",
+    "name": "Left East Arete",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10-",
+    "pitches": 7,
+    "length_m": 366,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_ruby_peak_north_ridge",
+    "name": "North Ridge",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.6",
+    "pitches": 1,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_pteradon",
+    "name": "Pteradon",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11-",
+    "pitches": 4,
+    "length_m": 137,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_shine_on_you_crazy_diamond",
+    "name": "Shine On You Crazy Diamond",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 7,
+    "length_m": 274,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_gendarmes",
+    "name": "The Gendarmes",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_wide_sargasso_sea",
+    "name": "Wide Sargasso Sea",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_seven_gables",
+  "area": "Seven Gables",
+  "area_type": "crag",
+  "path": "Seven Gables < Humphreys Basin, Pine Creek & Granite Park < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_seven_gables_7th_gable_or_spiral_ridge",
+    "name": "7th Gable, or Spiral Ridge",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10-",
+    "pitches": 10,
+    "length_m": 366,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From the east, begin at the Pine Creek Pass trailhead and walk the Pine Creek Pass trail beyond Upper Pine Lake, branching toward Honeymoon Lake. Carry on throu",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_buttress_3",
+    "name": "East Buttress",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 10,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_face_13",
+    "name": "East Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_sharkstooth",
+  "area": "Sharkstooth",
+  "area_type": "crag",
+  "path": "Sharkstooth < Rocky Mountain National Park < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_cathedral_traverse",
+    "name": "Cathedral Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sharkstooth_direct_north_face",
+    "name": "Direct North Face",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_east_gully",
+    "name": "East Gully",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 4,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sharkstooth_north_face",
+    "name": "North Face",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_south_prow",
+    "name": "South Prow",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 7,
+    "length_m": 290,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_valhalla",
+    "name": "Valhalla",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 4,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_variable",
+    "name": "Variable",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_ship_s_prow",
+  "area": "Ship's Prow",
+  "area_type": "crag",
+  "path": "Ship's Prow < Long's Peak < Rocky Mountain National Park < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_ship_s_prow_barnacle_scars",
+    "name": "Barnacle Scars",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.13",
+    "pitches": 1,
+    "length_m": 85,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Hike the Long's Peak trail to the saddle above treeline where it forks, then bear left on the signed branch to Chasm Lake. The prow-shaped formation standing ju",
+    "descent": "Getting down from the formation can be done by rappelling, by following the ridge west to the far side of Chasm Lake, or"
+   },
+   {
+    "id": "co_bilge_pump",
+    "name": "Bilge Pump",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_bologna_pony",
+    "name": "Bologna Pony",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12+",
+    "pitches": 3,
+    "length_m": 85,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_etch_a_sketch",
+    "name": "Etch-A-Sketch",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13-",
+    "pitches": 4,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_feel_the_stern",
+    "name": "Feel the Stern",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 5,
+    "length_m": 143,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_half_day_s_work",
+    "name": "Half Day's Work",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9-",
+    "pitches": 4,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ice_cream_turned_to_shit",
+    "name": "Ice Cream Turned to Shit",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 2,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_keel_haul",
+    "name": "Keel Haul",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_leaning_tower",
+    "name": "Leaning Tower",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_man_overboard",
+    "name": "Man Overboard",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 40,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_mentals_with_altitude",
+    "name": "Mentals With Altitude",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_mizzenmast",
+    "name": "Mizzenmast",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_portal",
+    "name": "Portal",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 3,
+    "length_m": 134,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ship_s_prow_raise_the_main",
+    "name": "Raise the Main!",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.13+ PG13",
+    "pitches": 3,
+    "length_m": 85,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Hike the Long's Peak trail to the saddle above treeline where it forks, then bear left on the signed branch to Chasm Lake. The prow-shaped formation standing ju",
+    "descent": "Lower from the fixed anchor at the end of the crux pitch, or belay there and continue by a short corner to the cliff top"
+   },
+   {
+    "id": "co_remember_the_pikas",
+    "name": "Remember the Pikas",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9-",
+    "pitches": 4,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sarchasm",
+    "name": "Sarchasm",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.14-",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_scots_on_the_rocks",
+    "name": "Scots on the Rocks",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 4,
+    "length_m": 168,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ship_of_fools",
+    "name": "Ship Of Fools",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 4,
+    "length_m": 137,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_shiver_me_timbers_aka_scissor_me_timbers",
+    "name": "Shiver Me Timbers aka (Scissor Me Timbers)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ship_s_prow_slocum_s_spray",
+    "name": "Slocum's Spray",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.14- PG13",
+    "pitches": 1,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Hike the Long's Peak trail to the saddle above treeline where it forks, then bear left on the signed branch to Chasm Lake. The prow-shaped formation standing ju",
+    "descent": "Getting down from the formation can be done by rappelling, by following the ridge west to the far side of Chasm Lake, or"
+   },
+   {
+    "id": "co_south_dihedral",
+    "name": "South Dihedral",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ship_s_prow_the_plank",
+    "name": "The Plank",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.12b",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Hike the Long's Peak trail to the saddle above treeline where it forks, then bear left on the signed branch to Chasm Lake. The prow-shaped formation standing ju",
+    "descent": "The route can be descended on a single long rope. Getting down from the formation can be done by rappelling, by followin"
+   },
+   {
+    "id": "co_tunnel_of_love",
+    "name": "Tunnel of Love",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_waves_of_shade",
+    "name": "Waves of Shade",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c/d",
+    "pitches": 4,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_yard_arms",
+    "name": "Yard Arms",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13-",
+    "pitches": 4,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

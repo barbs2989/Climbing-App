@@ -1,0 +1,279 @@
+[
+ {
+  "area_id": "bc_the_camel",
+  "area_character": "mountain",
+  "approach": "long trek via Grouse Mountain and over/around Crown Mountain, then a fixed line down to the Camel",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_the_camel_camel_cracks",
+    "verdict": "alpine",
+    "reason": "The Camel is a sub-summit reached by a multi-hour traverse over Crown Mountain, so it is a mountain day despite being one pitch."
+   },
+   {
+    "id": "bc_the_camel_hind_leg_route",
+    "verdict": "alpine",
+    "reason": "The Camel is a sub-summit reached by a multi-hour traverse over Crown Mountain, so it is a mountain day despite being one pitch."
+   },
+   {
+    "id": "bc_the_camel_the_hunk",
+    "verdict": "alpine",
+    "reason": "The Camel is a sub-summit reached by a multi-hour traverse over Crown Mountain, so it is a mountain day despite being one pitch."
+   }
+  ],
+  "sources": [
+   "https://bcmc.ca/events/the-camels-hind-leg",
+   "https://gripped.com/news/new-400-metre-5-9-alpine-climb-on-the-camels-in-b-c/"
+  ]
+ },
+ {
+  "area_id": "bc_the_camels",
+  "area_character": "mountain",
+  "approach": "walk up from the Trans-Canada pullout to the Rogers Pass peaks (time not stated)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_the_camels_south_tower",
+    "verdict": "alpine",
+    "reason": "Eight-pitch route on a technical sub-summit of Mount Tupper in Rogers Pass, descended by a peak traverse, which is a mountain day."
+   }
+  ],
+  "sources": [
+   "https://gripped.com/news/new-400-metre-5-9-alpine-climb-on-the-camels-in-b-c/",
+   "https://www.mountainproject.com/area/113467983/mount-tupper"
+  ]
+ },
+ {
+  "area_id": "wa_the_canine",
+  "area_character": "unknown",
+  "approach": "unknown; reportedly beside The Tooth massif near Snoqualmie Pass",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_the_canine_handsome_mongrel",
+    "verdict": "unsure",
+    "reason": "The only page I opened says the route is a new bolted five-pitch line beside The Tooth, with no approach or setting detail."
+   }
+  ],
+  "sources": [
+   "https://mynorthwest.com/?p=4255267"
+  ]
+ },
+ {
+  "area_id": "nl_the_cathedral",
+  "area_character": "mountain",
+  "approach": "2-2.5 hr from Tablelands lot: river ford, about an hour of scree, steep climb to the cliffs",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nl_the_cathedral_sounds_gouda",
+    "verdict": "alpine",
+    "reason": "Remote multipitch trad on loose peridotite after a two-plus hour approach with a river crossing and scree, which is a backcountry day."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/climbing-the-otherworldly-tablelands-a-guide-to-newfoundlands-raw-alpine-routes",
+   "https://www.mountainproject.com/v/108139721"
+  ]
+ },
+ {
+  "area_id": "co_the_citadel_2",
+  "area_character": "mixed",
+  "approach": "about 1.5-2 hr from trailhead via the Rolling Stones Wall approach",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_the_citadel_2_bachelor_pizza",
+    "verdict": "trad",
+    "reason": "Bolted-anchor routes on a San Juan wall that finish at chains on top with a rappel back to the base, though the long walk-in makes this a close call."
+   },
+   {
+    "id": "co_the_citadel_2_dalton_s_dastardly_dihedral",
+    "verdict": "trad",
+    "reason": "Bolted-anchor routes on a San Juan wall that finish at chains on top with a rappel back to the base, though the long walk-in makes this a close call."
+   },
+   {
+    "id": "co_the_citadel_2_tempest",
+    "verdict": "trad",
+    "reason": "Bolted-anchor routes on a San Juan wall that finish at chains on top with a rappel back to the base, though the long walk-in makes this a close call."
+   },
+   {
+    "id": "co_the_citadel_2_tempest_in_a_teapot",
+    "verdict": "trad",
+    "reason": "Bolted-anchor routes on a San Juan wall that finish at chains on top with a rappel back to the base, though the long walk-in makes this a close call."
+   },
+   {
+    "id": "co_the_citadel_2_texas_wheelchair",
+    "verdict": "trad",
+    "reason": "Bolted-anchor routes on a San Juan wall that finish at chains on top with a rappel back to the base, though the long walk-in makes this a close call."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108252721/rolling-stones-wall",
+   "https://www.mountainproject.com/route/202058647/tempest"
+  ]
+ },
+ {
+  "area_id": "wy_the_confluence",
+  "area_character": "crag",
+  "approach": "5-10 min climber's trail in Teton Canyon (general canyon crags)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_the_confluence_confluence_route_list",
+    "verdict": "unsure",
+    "reason": "Route is a list placeholder row with no description, so only the area's short approach is known."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/105999752/teton-canyon"
+  ]
+ },
+ {
+  "area_id": "ca_the_egg",
+  "area_character": "crag",
+  "approach": "15-25 min uphill trail from Greenway Dr / Pioneer Ln (Upper Hill)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_the_egg_split_open_and_melt",
+    "verdict": "trad",
+    "reason": "One short 8 m route on a block a brief walk above town, a crag route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107293550/upper-hill",
+   "https://www.mountainproject.com/area/106744822/north-shore-boulders"
+  ]
+ },
+ {
+  "area_id": "yt_the_faces_above_bennett",
+  "area_character": "crag",
+  "approach": "walk or bike Montana Mountain Road from lower lot (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "yt_the_faces_above_bennett_faut_d_part",
+    "verdict": "trad",
+    "reason": "Short one-to-three-pitch routes on a roofed granite prow with a bolted rappel line down, so a crag day, but I opened no page on this wall."
+   },
+   {
+    "id": "yt_the_faces_above_bennett_le_coin",
+    "verdict": "trad",
+    "reason": "Short one-to-three-pitch routes on a roofed granite prow with a bolted rappel line down, so a crag day, but I opened no page on this wall."
+   },
+   {
+    "id": "yt_the_faces_above_bennett_new_born",
+    "verdict": "trad",
+    "reason": "Short one-to-three-pitch routes on a roofed granite prow with a bolted rappel line down, so a crag day, but I opened no page on this wall."
+   },
+   {
+    "id": "yt_the_faces_above_bennett_pry_me_first",
+    "verdict": "trad",
+    "reason": "Short one-to-three-pitch routes on a roofed granite prow with a bolted rappel line down, so a crag day, but I opened no page on this wall."
+   },
+   {
+    "id": "yt_the_faces_above_bennett_pry_me_two",
+    "verdict": "trad",
+    "reason": "Short one-to-three-pitch routes on a roofed granite prow with a bolted rappel line down, so a crag day, but I opened no page on this wall."
+   },
+   {
+    "id": "yt_the_faces_above_bennett_the_surprise",
+    "verdict": "trad",
+    "reason": "Short one-to-three-pitch routes on a roofed granite prow with a bolted rappel line down, so a crag day, but I opened no page on this wall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106998806/yukon-territory"
+  ]
+ },
+ {
+  "area_id": "wa_the_fin_2",
+  "area_character": "mountain",
+  "approach": "hairpin turnout east of Washington Pass over Kangaroo Pass, 3-4 hr to the col",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wa_the_fin_2_northwest_ridge",
+    "verdict": "alpine",
+    "reason": "Northwest ridge is a ridge route to the summit after a three-to-four hour off-trail approach, so it is a mountain day."
+   }
+  ],
+  "sources": [
+   "https://mountaineers.org/activities/routes-places/the-fin-northwest-ridge",
+   "https://www.mountainproject.com/area/201469313/the-fin"
+  ]
+ },
+ {
+  "area_id": "ca_the_fortress_2",
+  "area_character": "mountain",
+  "approach": "3 mi trail to Paradise Ridge then about 2.5 mi cross-country; about 6 mi from nearest trailhead",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_the_fortress_2_the_siege",
+    "verdict": "alpine",
+    "reason": "Seven-pitch wall in a remote, alpine-feeling basin reached by a long cross-country approach, so a backcountry mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107877345/the-fortress",
+   "https://publications.americanalpineclub.org/articles/13201217026"
+  ]
+ },
+ {
+  "area_id": "ca_the_fortress_5",
+  "area_character": "crag",
+  "approach": "contour west from the Chimney Peak Road switchback (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_the_fortress_5_endorphin_crack",
+    "verdict": "trad",
+    "reason": "Single-pitch cracks 27-30 m long reached by a contouring walk from a road switchback, so crag routes."
+   },
+   {
+    "id": "ca_the_fortress_5_heavy_weather",
+    "verdict": "trad",
+    "reason": "Single-pitch cracks 27-30 m long reached by a contouring walk from a road switchback, so crag routes."
+   },
+   {
+    "id": "ca_the_fortress_5_tradewinds",
+    "verdict": "trad",
+    "reason": "Single-pitch cracks 27-30 m long reached by a contouring walk from a road switchback, so crag routes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123421630/lamont-pinnacles"
+  ]
+ },
+ {
+  "area_id": "ut_the_hogs_back",
+  "area_character": "crag",
+  "approach": "short walk from Needles Lodge / gondola at Snowbasin",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_the_hogs_back_hogs_back_proper",
+    "verdict": "trad",
+    "reason": "Four pitches of low-angle slab beside a ski resort lift, a crag outing despite the length."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108235693/needles",
+   "https://www.mountainproject.com/v/snowbasin/108235680"
+  ]
+ }
+]

@@ -1,0 +1,749 @@
+[
+ {
+  "area_id": "co_innuendo_spire",
+  "area": "Innuendo Spire",
+  "area_type": "crag",
+  "path": "Innuendo Spire < Alpine Lite Cliffs, The < Mt. Blue Sky (formerly Mt. Evans) < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_big_jim_slade",
+    "name": "Big Jim Slade",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_the_northeast_face",
+    "name": "The Northeast Face",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_iron_horse_wall",
+  "area": "Iron Horse Wall",
+  "area_type": "crag",
+  "path": "Iron Horse Wall < Paradise Valley < Western Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nv_ridin_out_the_storm",
+    "name": "Ridin' Out the Storm",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_jagged_mountain",
+  "area": "Jagged Mountain",
+  "area_type": "crag",
+  "path": "Jagged Mountain < The Needles < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_jagged_mountain_holladay_schiavone",
+    "name": "Holladay - Schiavone",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10b/c",
+    "pitches": 1,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_north_face_submitted_as_normal_route",
+    "name": "North Face (submitted as Normal Route)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.2",
+    "pitches": 2,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_jagged_mountain_trundling_trout",
+    "name": "Trundling Trout",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a/b",
+    "pitches": 1,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_james_peak",
+  "area": "James Peak",
+  "area_type": "crag",
+  "path": "James Peak < Indian Peaks < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_superstar_couloir",
+    "name": "Superstar Couloir",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.2",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_junior_wall",
+  "area": "Junior Wall",
+  "area_type": "crag",
+  "path": "Junior Wall < Twin Bridges < Glen Aulin Area < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_go_cat_go",
+    "name": "Go Cat Go",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_mighty_mite",
+    "name": "Mighty Mite",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_one_for_the_money",
+    "name": "One for the Money",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_rolo_solo",
+    "name": "Rolo Solo",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_slate_quarry",
+    "name": "Slate Quarry",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_three_to_get_ready_2",
+    "name": "Three to Get Ready",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_two_for_the_money",
+    "name": "Two for the Money",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_just_another_social_distancing_crag",
+  "area": "Just Another Social Distancing Crag",
+  "area_type": "crag",
+  "path": "Just Another Social Distancing Crag < Lee Vining Canyon / Tioga Road < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_bashful_bigfoot",
+    "name": "Bashful Bigfoot",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_bigfoot_arete",
+    "name": "Bigfoot Arete",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_coelacanth_crisis_hotline",
+    "name": "Coelacanth Crisis Hotline",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_flakey_date_walnut_pastry_recipe",
+    "name": "Flakey Date-Walnut Pastry Recipe",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_shy_sasquatch",
+    "name": "The Shy Sasquatch",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_karst_crag",
+  "area": "Karst Crag",
+  "area_type": "crag",
+  "path": "Karst Crag < Marble Mountain < Redwood Coast < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_bo_job",
+    "name": "Bo Job",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_dream_sequence",
+    "name": "Dream Sequence",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_hazard_pay",
+    "name": "Hazard Pay",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12b",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_karst_corner",
+    "name": "Karst Corner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_no_bull",
+    "name": "No Bull",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12b/c",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_praying_mantle_2",
+    "name": "Praying Mantle",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 20,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_scoots",
+    "name": "Scoots",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_undone",
+    "name": "Undone",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_walk_hard",
+    "name": "Walk Hard",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11d",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_keep_the",
+  "area": "Keep, The",
+  "area_type": "crag",
+  "path": "Keep, The < Pinnacle Valley < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nm_the_escape_route",
+    "name": "The Escape Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_the_keep",
+    "name": "The Keep",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_key_hole_tower",
+  "area": "Key Hole Tower",
+  "area_type": "crag",
+  "path": "Key Hole Tower < Hinterland, The < Tahquitz & Suicide Rocks < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_crystal_skull",
+    "name": "Crystal Skull",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_key_hole_tower_dihedral_of_doom",
+    "name": "Dihedral of Doom",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a",
+    "pitches": 2,
+    "length_m": 52,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_key_hole_tower_don_t_call_me_junior",
+    "name": "Don't Call Me Junior",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.12a",
+    "pitches": 1,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_golden_idol",
+    "name": "Golden Idol",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 2,
+    "length_m": 67,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_raiders_of_the_lost_ark",
+    "name": "Raiders of the lost Ark",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a/b",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Build a gear anchor; rappel from a tree, or scramble down."
+   },
+   {
+    "id": "ca_sankara_stones",
+    "name": "Sankara Stones",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_short_round",
+    "name": "Short Round",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Build a gear anchor; rappel from a tree."
+   },
+   {
+    "id": "ca_key_hole_tower_the_first_crusade",
+    "name": "The First Crusade",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10b PG13",
+    "pitches": 2,
+    "length_m": 64,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Both anchors are equipped for rappel."
+   },
+   {
+    "id": "ca_the_grail",
+    "name": "The Grail",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_killer_pillar",
+  "area": "Killer Pillar",
+  "area_type": "crag",
+  "path": "Killer Pillar < Whitney & Surrounding Peaks < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_southwest_buttress",
+    "name": "Southwest Buttress",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_la_bouteille_route_list",
+  "area": "La Bouteille, Route list",
+  "area_type": "crag",
+  "path": "La Bouteille, Route list < Teton Canyon < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_original_route_se_ar_te",
+    "name": "Original Route, SE Arête",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_la_plata",
+  "area": "La Plata",
+  "area_type": "crag",
+  "path": "La Plata < Sawatch Range < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_ellingwood_ridge",
+    "name": "Ellingwood Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park on the Highway 82 side toward Independence Pass and walk the dirt road past a large bridge; the first mile crosses private land with a sign-in station. Fol",
+    "descent": "Descend the standard Northwest Ridge trail, a Class 2 path that is well marked once you leave the talus near the top. It"
+   },
+   {
+    "id": "co_southeast_ridge",
+    "name": "Southeast Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

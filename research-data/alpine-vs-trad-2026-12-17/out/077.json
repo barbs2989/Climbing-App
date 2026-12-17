@@ -1,0 +1,224 @@
+[
+ {
+  "area_id": "ca_split_mountain_2",
+  "area_character": "mountain",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_split_mountain_2_half_wit",
+    "verdict": "unsure",
+    "reason": "I found no page on this route or this Split Mountain; the Sierra peak I did find is a 4x4 access mountain."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_splitter_pillar",
+  "area_character": "mountain",
+  "approach": "~2 h hike from the car up McGee Creek and Baldwin Canyon",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_splitter_pillar_a_splitter",
+    "verdict": "alpine",
+    "reason": "A single 5.10a pitch, but reached by about a two-hour wilderness hike to a remote pillar; only one source found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126421760/splitter-pillar"
+  ]
+ },
+ {
+  "area_id": "ca_stanislaus_crag_east_corridor",
+  "area_character": "mountain",
+  "approach": "3.8 mi from St. Marys Pass to the crag top, unclear approach to base and a hard-to-find descent",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_stanislaus_crag_east_corridor_echo_location",
+    "verdict": "alpine",
+    "reason": "A long off-trail approach toward Stanislaus Peak with a tricky descent, though the route itself is one pitch."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/122979878/stanislaus-crag-east-corridor"
+  ]
+ },
+ {
+  "area_id": "wy_steamboat",
+  "area_character": "unknown",
+  "approach": "Dry Horse Creek trail then a hillside to the tower (time unknown)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_steamboat_ragtime_cowboy_joe",
+    "verdict": "unsure",
+    "reason": "No page found for this tower; only the input text says it rappels to the ground."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_stegosaurus_dome",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_stegosaurus_dome_naked_lunch",
+    "verdict": "unsure",
+    "reason": "No source found describing this dome's approach or the route."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_stepping_stone_wall",
+  "area_character": "unknown",
+  "approach": "trail from Mosquito Flat beyond Chickenfoot Lake (time unknown)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_stepping_stone_wall_daisies_dihedral",
+    "verdict": "unsure",
+    "reason": "I found no page for this wall; only that it is a short single-pitch route off a high-country trail."
+   },
+   {
+    "id": "ca_stepping_stone_wall_stepping_stone_crack",
+    "verdict": "unsure",
+    "reason": "I found no page for this wall; only that it is a short single-pitch route off a high-country trail."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "bc_stonerabbit_peak",
+  "area_character": "mountain",
+  "approach": "long forest-drainage bushwhack to the base (no time found)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_stonerabbit_peak_south_face_sw_face_to_south_ridge",
+    "verdict": "alpine",
+    "reason": "A big multi-pitch face on a 6,000-ft Chehalis peak reached by a long bushwhack and ending on the summit."
+   },
+   {
+    "id": "bc_stonerabbit_peak_southwest_face",
+    "verdict": "alpine",
+    "reason": "A big multi-pitch face on a 6,000-ft Chehalis peak reached by a long bushwhack and ending on the summit."
+   },
+   {
+    "id": "bc_stonerabbit_peak_stoned_rabbits",
+    "verdict": "alpine",
+    "reason": "A big multi-pitch face on a 6,000-ft Chehalis peak reached by a long bushwhack and ending on the summit."
+   },
+   {
+    "id": "bc_stonerabbit_peak_wubble_wabbit_a_wete",
+    "verdict": "alpine",
+    "reason": "A big multi-pitch face on a 6,000-ft Chehalis peak reached by a long bushwhack and ending on the summit."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "id_storm_dome",
+  "area_character": "mountain",
+  "approach": "~2.7 mi trail then off-trail bushwhack, saddle crossing and talus descent into a hanging valley (about 8 mi total per a guide)",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "id_storm_dome_dead_reckoning",
+    "verdict": "alpine",
+    "reason": "A big granite wall in a remote hanging valley reached by a long off-trail approach over a saddle."
+   },
+   {
+    "id": "id_storm_dome_heart_of_diamond",
+    "verdict": "alpine",
+    "reason": "A big granite wall in a remote hanging valley reached by a long off-trail approach over a saddle."
+   },
+   {
+    "id": "id_storm_dome_milwaukee_s_best",
+    "verdict": "alpine",
+    "reason": "A big granite wall in a remote hanging valley reached by a long off-trail approach over a saddle."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123065053/storm-dome"
+  ]
+ },
+ {
+  "area_id": "ab_storm_mountain",
+  "area_character": "mountain",
+  "approach": "~4 h hike to Twin Lakes camp from Arnica Lake trailhead, then off-trail to the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_storm_mountain_east_ridge",
+    "verdict": "alpine",
+    "reason": "A long ridge to the summit of a Banff peak after a camp approach, with a demanding descent."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/east-ridge-climb-on-storm-mountain"
+  ]
+ },
+ {
+  "area_id": "id_strawberry_falls_slab",
+  "area_character": "crag",
+  "approach": "short walk through woods and boulder-hopping from the parking lot; Lion Creek approaches are under a mile",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_strawberry_falls_slab_strawberry_falls",
+    "verdict": "trad",
+    "reason": "A slab in a drainage whose climbs have short approaches from a road, though I found no page naming this slab."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/110407948/lion-creek-drainage?print=1"
+  ]
+ },
+ {
+  "area_id": "ak_stroller_white_mountain",
+  "area_character": "mountain",
+  "approach": "3.75 mi from West Glacier TH to the gully, 12.5 mi round trip with 6,200 ft gain via the standard route",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_stroller_white_mountain_southwest_ridge",
+    "verdict": "alpine",
+    "reason": "A ridge to the summit of a Juneau peak that needs a long snowy approach; I found only the standard route page, not this line."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/mt-stroller-white/1016675"
+  ]
+ },
+ {
+  "area_id": "ca_summit_block_2",
+  "area_character": "crag",
+  "approach": "road to Boulder Basin Campground area, boulder-scale",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_summit_block_2_unknown",
+    "verdict": "unsure",
+    "reason": "A 12 m route on a summit block near roadside boulders, with nothing found on whether it is bolted or gear."
+   }
+  ],
+  "sources": []
+ }
+]
