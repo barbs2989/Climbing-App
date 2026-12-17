@@ -1,0 +1,236 @@
+[
+ {
+  "area_id": "ca_3_higher_cathedral_spire",
+  "area_character": "crag",
+  "approach": "~30-60 min up the Spires Gully from the valley road",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_northwest_face_3",
+    "verdict": "trad",
+    "reason": "Valley-wall spire reached by a short gully hike and descended by rappel back to the base, so a Yosemite Valley crag day despite the length."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105892236/higher-cathedral-spire",
+   "https://www.summitpost.org/cathedral-rocks-spires/151611"
+  ]
+ },
+ {
+  "area_id": "ca_hogback_buttress",
+  "area_character": "crag",
+  "approach": "~45-60 min steep hike from the road end",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_hogback_buttress_the_original_route_aka_hb_buttress",
+    "verdict": "trad",
+    "reason": "A canyon-mouth granite buttress with an under-an-hour approach and a retrace/downclimb return, so a crag-style trad day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123647809/hogback-buttress",
+   "https://app.advcollective.com/climbing/hogback-buttress-granite-adventure-on-lone-pines-southern-skyline"
+  ]
+ },
+ {
+  "area_id": "az_hurt_butt_buttress",
+  "area_character": "mixed",
+  "approach": "hike to Rockfellow saddle, time not stated",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_hurt_butt_fingers",
+    "verdict": "unsure",
+    "reason": "Only one page found; approach time and descent are not given so the day's character cannot be judged."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/116123432/hurt-butt-buttress",
+   "https://www.mountainproject.com/area/107476321/east-stronghold"
+  ]
+ },
+ {
+  "area_id": "co_international_buttress",
+  "area_character": "crag",
+  "approach": "bike path from Shoshone exit then a river crossing; time not stated",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_the_international",
+    "verdict": "trad",
+    "reason": "A Glenwood Canyon wall from the canyon floor to the rim, reached from the interstate path, which is a canyon-wall crag day under the rule."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106268139/international-buttress",
+   "https://www.mountainproject.com/area/105744430/glenwood-canyon"
+  ]
+ },
+ {
+  "area_id": "wa_jabberwocky_tower",
+  "area_character": "mountain",
+  "approach": "~2.5 mi to the fork then to Colchuck Lake and a scramble above it (roughly 4+ mi, 2000+ ft)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wa_jabberwocky_tower_song_of_the_summer",
+    "verdict": "alpine",
+    "reason": "A lakeside tower in the Enchantments needing a long backcountry hike and topping out on the summit pinnacle with a bolted rappel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111867513/jabberwocky-tower",
+   "https://www.mountainproject.com/area/classics/111867513/jabberwocky-tower"
+  ]
+ },
+ {
+  "area_id": "nv_jackrabbit_buttress",
+  "area_character": "crag",
+  "approach": "Juniper Canyon wash approach, around an hour",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_buffon_s_needle_problem",
+    "verdict": "trad",
+    "reason": "Red Rocks sandstone canyon-wall route; the bolted anchor is just a rappel station."
+   },
+   {
+    "id": "nv_crazy_horse",
+    "verdict": "trad",
+    "reason": "Same desert canyon buttress with a canyon-wash approach and a walk or rap off."
+   },
+   {
+    "id": "nv_jackrabbit_buttress_myster_z",
+    "verdict": "trad",
+    "reason": "Classic desert multipitch on a canyon buttress, a crag-style day."
+   },
+   {
+    "id": "nv_smooth_operator",
+    "verdict": "trad",
+    "reason": "Walk-off toward Brownstone Wall indicates a normal desert trad day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105732054/jackrabbit-buttress",
+   "https://summitpost.org/smooth-operator-5-9/843750/c-843750"
+  ]
+ },
+ {
+  "area_id": "ut_johnson_mountain",
+  "area_character": "crag",
+  "approach": "~1-1.5 hr steep climb from Springdale park",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_settlers_line",
+    "verdict": "trad",
+    "reason": "A Zion sandstone canyon wall above town with about an hour-plus approach, canyon-wall style rather than a summit day."
+   },
+   {
+    "id": "ut_the_force_boyle",
+    "verdict": "trad",
+    "reason": "Aid-and-free wall route on the same canyon wall, a Zion big-wall day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106530617/johnson-mountain",
+   "https://www.mountainproject.com/route/110992596/blockhead"
+  ]
+ },
+ {
+  "area_id": "ab_kid_goat_buttress",
+  "area_character": "crag",
+  "approach": "short walk from highway parking past the dump",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_kid_goat_buttress_keelhaul_wall",
+    "verdict": "trad",
+    "reason": "Roadside limestone crag with a trad multipitch, no mountain travel involved."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105933009/kid-goat-buttress",
+   "https://www.mountainproject.com/v/keel-haul-wall/105933012"
+  ]
+ },
+ {
+  "area_id": "mt_kootenai_buttress",
+  "area_character": "mixed",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_kootenai_buttress_oral_tradition",
+    "verdict": "unsure",
+    "reason": "No page found describing this buttress or route, and Blodgett approaches are often long, so no safe call."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106619842/blodgett-canyon"
+  ]
+ },
+ {
+  "area_id": "nv_la_madre_mountain",
+  "area_character": "mountain",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_la_madre_mountain_the_allotrope",
+    "verdict": "unsure",
+    "reason": "No page found for this route, so approach and finish cannot be judged."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105887097/la-madre-area"
+  ]
+ },
+ {
+  "area_id": "ut_lady_mountain",
+  "area_character": "crag",
+  "approach": "Emerald Pools trail area; time not stated",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_ghost_dance_2",
+    "verdict": "trad",
+    "reason": "A Zion canyon-wall aid route that stops below the top and is rappelled back down, a valley-wall day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/ghost-dance/106148132",
+   "https://publications.americanalpineclub.org/articles/13201216446"
+  ]
+ },
+ {
+  "area_id": "wy_lankin_dome",
+  "area_character": "crag",
+  "approach": "~1 hr from trailhead",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_sky_route",
+    "verdict": "trad",
+    "reason": "Granite dome slab climb with a roughly hour approach and no snow or high camp, so a crag-style day though it reaches the dome top."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/110754521/sky-route",
+   "https://www.mountainproject.com/area/106379366/lankin-dome"
+  ]
+ }
+]

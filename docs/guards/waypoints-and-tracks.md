@@ -2059,3 +2059,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `scripts/rollback-oos-waypoint-audit-1793390785776.json` and `-1793390876664.json`.
     audit:summit-splits timed out on `areas` (57014) right after. The same check was done locally
     against the summit census: no moved summit opened a split.
+
+- **`audit:traverses`** (report-only, 2026-12-17) asks whether a traverse tells ONE story on every surface.
+  Born from the Ptarmigan Traverse audit. Rules: itinerary hours add to `timing.totalHrs`; the itinerary's
+  own "N-day" sentence matches the days it lists; a traverse has a Summit/Topout pin; the highest summit pin
+  is within 150 ft of `high_point_ft`; every itinerary day's destination is named by a waypoint, camp or
+  breakdown row. **Measured, WA, 148 routes named "traverse": 2 findings** after the repairs (Olympus Guard
+  Station has no pin — no sourced coordinate in hand; Ruth-Icy's "high camp" is generic).
+  **WHAT IT DELIBERATELY DOES NOT TEST: waypoint ORDER against the recorded track.** A first draft did
+  and flagged 8 routes; 5 of 7 read were right as stored (Inspiration, Washington-Ellinor, Icy-Ruth, Ragged
+  Ridge: the track was recorded in reverse or in another party's order). Only Lena Lake was truly out of order,
+  found by reading. Use `--list <id>`. **Ptarmigan itself:** no render limit exists — `RouteBreakdown`
+  and `WaypointList` draw every stored entry; the page was short because the DATA was (12 pins, 9 rows, Cub Lake
+  filed second, no exit trailhead, Dome Peak typed Landmark so no summit pin). Its Dome Peak pin was RIGHT
+  (8,913 ft of ground; Wikipedia's coordinate stands on 8,800).

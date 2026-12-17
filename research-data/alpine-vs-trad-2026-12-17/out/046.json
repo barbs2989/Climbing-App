@@ -1,0 +1,257 @@
+[
+ {
+  "area_id": "bc_ahren_s_rock",
+  "area_character": "crag",
+  "approach": "~20 min on a well-built trail from Mud Creek parking",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_ahren_s_rock_crack_of_dawn",
+    "verdict": "trad",
+    "reason": "Single-pitch crack twenty minutes from the car, listed as gear-protected."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117592235/ahrens-rock"
+  ]
+ },
+ {
+  "area_id": "bc_alpaca_peak",
+  "area_character": "mountain",
+  "approach": "1 h+ bushwhack from Coldwater Road, or a ridge traverse over Zupjok/Llama",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_alpaca_peak_al_pika_slabs",
+    "verdict": "alpine",
+    "reason": "Dome slab routes reached by a long off-trail bushwhack or ridge traverse and ending on top of the peak."
+   },
+   {
+    "id": "bc_alpaca_peak_purple_people_eaters",
+    "verdict": "alpine",
+    "reason": "Dome slab routes reached by a long off-trail bushwhack or ridge traverse and ending on top of the peak."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121068877/alpaca-peak",
+   "https://mountainproject.com/route/121070681/purple-people-eaters?print=1"
+  ]
+ },
+ {
+  "area_id": "bc_alpha_mountain",
+  "area_character": "mountain",
+  "approach": "Squamish River crossing, steep trail to Lake Lovely Water, then glacier",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_alpha_mountain_east_ridge",
+    "verdict": "alpine",
+    "reason": "Classic Tantalus glacier-and-ridge route up to the summit with a remote lake-camp approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126526837/alpha-mountain",
+   "https://summitpost.org/alpha-mountain/151367"
+  ]
+ },
+ {
+  "area_id": "nh_alpine_breeze_wall",
+  "area_character": "crag",
+  "approach": "Park at Cannon Tramway, short Greenleaf Trail then approach gully and talus (well under an hour)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nh_alpine_breeze_wall_route_66",
+    "verdict": "trad",
+    "reason": "Two-pitch route on a cliff reached by a short walk from the tramway parking, a roadside formation high on a mountain."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123463225/alpine-breeze-wall"
+  ]
+ },
+ {
+  "area_id": "bc_amon_r_dh",
+  "area_character": "mountain",
+  "approach": "~3 h hike up a deactivated logging road (4WD access, restricted hours); parties have bivied below",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_amon_r_dh_kolibri_crack",
+    "verdict": "alpine",
+    "reason": "Remote granite dome wall with a multi-hour backcountry walk-in, often a bivy, and routes finishing on the summit of the formation."
+   },
+   {
+    "id": "bc_amon_r_dh_on_the_virg",
+    "verdict": "alpine",
+    "reason": "Remote granite dome wall with a multi-hour backcountry walk-in, often a bivy, and routes finishing on the summit of the formation."
+   },
+   {
+    "id": "bc_amon_r_dh_the_mormegil",
+    "verdict": "alpine",
+    "reason": "Remote granite dome wall with a multi-hour backcountry walk-in, often a bivy, and routes finishing on the summit of the formation."
+   },
+   {
+    "id": "bc_amon_r_dh_the_slabs_of_nim",
+    "verdict": "alpine",
+    "reason": "Remote granite dome wall with a multi-hour backcountry walk-in, often a bivy, and routes finishing on the summit of the formation."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108641471/amon-rudh?print=1",
+   "https://americanalpineclub.org/publications/aaj/eldred-valley-amon-rudh-the-slabs-of-nim/"
+  ]
+ },
+ {
+  "area_id": "ak_angstroms",
+  "area_character": "crag",
+  "approach": "unknown (north on Kougarok Road past Bear Mountain)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_angstroms_goshawk",
+    "verdict": "unsure",
+    "reason": "No page found for this crag or route beyond the stored description."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "bc_applebee_bouldering",
+  "area_character": "mountain",
+  "approach": "~3 mi, 2100 ft trail to Kain Hut then ~1 km to Applebee camp; route is by the camp",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_applebee_bouldering_applebee_crack",
+    "verdict": "alpine",
+    "reason": "A 17 m crack at a high alpine camp in the Bugaboos reached by a long hut approach, so the setting is a mountain trip even though the line is tiny."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/105868061/bugaboos"
+  ]
+ },
+ {
+  "area_id": "ca_arch_angel_amphitheater",
+  "area_character": "crag",
+  "approach": "30-60 min from Humber Park on the Tahquitz trails",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_arch_angel_amphitheater_crooked_piton",
+    "verdict": "trad",
+    "reason": "Multi-pitch on a roadside-access rock in the San Jacintos, walk-off style crag day with a short hike from the trailhead."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109921613/arch-angel-amphitheater"
+  ]
+ },
+ {
+  "area_id": "ca_arctic_lake_wall",
+  "area_character": "mountain",
+  "approach": "Whitney Portal up Lone Pine Creek past Iceberg Lake, over the Whitney-Russell col and down (a long day or camp)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_arctic_lake_wall_cooler_than_a_polar_bear_s_toenails",
+    "verdict": "alpine",
+    "reason": "High Sierra wall beyond a col reached by a long backcountry hike, with only a walk-off to the sand, so a mountain day by travel."
+   },
+   {
+    "id": "ca_arctic_lake_wall_polar_express",
+    "verdict": "alpine",
+    "reason": "High Sierra wall beyond a col reached by a long backcountry hike, with only a walk-off to the sand, so a mountain day by travel."
+   },
+   {
+    "id": "ca_arctic_lake_wall_small_everything_blizzard",
+    "verdict": "alpine",
+    "reason": "High Sierra wall beyond a col reached by a long backcountry hike, with only a walk-off to the sand, so a mountain day by travel."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/arctic-lake-wall-cooler-than-a-polar-bears-toenails/"
+  ]
+ },
+ {
+  "area_id": "yt_ark_mountain_east_face",
+  "area_character": "mountain",
+  "approach": "~1-1.5 h hike from the lake shore, after a 55-60 km boat trip up Kusawa Lake",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "yt_ark_mountain_east_face_kusawa_stairs",
+    "verdict": "alpine",
+    "reason": "Remote big face with loose rock and rockfall, reached by boat then a hike, with rappel descent."
+   },
+   {
+    "id": "yt_ark_mountain_east_face_mossy_pads",
+    "verdict": "alpine",
+    "reason": "Remote big face with loose rock and rockfall, reached by boat then a hike, with rappel descent."
+   },
+   {
+    "id": "yt_ark_mountain_east_face_the_king",
+    "verdict": "alpine",
+    "reason": "Remote big face with loose rock and rockfall, reached by boat then a hike, with rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111983609/ark-mountain-east-face"
+  ]
+ },
+ {
+  "area_id": "mt_arrowhead_bowl_no_name_bowl",
+  "area_character": "mountain",
+  "approach": "1-1.5 h up a steep scree field, snow possible",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_arrowhead_bowl_no_name_bowl_my_ex_girlfriend_is_in_love_with_a_road_biker",
+    "verdict": "alpine",
+    "reason": "Southeast face of Arrowhead Peak with a scree and snow approach, and the last pitch lands on the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123130743/arrowhead-bowl-no-name-bowl"
+  ]
+ },
+ {
+  "area_id": "bc_arthur_seat_mountain",
+  "area_character": "crag",
+  "approach": "short drive up a dirt road above town, then sagebrush benches and scree to the wall (time not stated)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_arthur_seat_mountain_bcmc_route",
+    "verdict": "trad",
+    "reason": "Low-elevation rambling wall above a town reached by a road and scree walk, not described as a mountain summit day."
+   },
+   {
+    "id": "bc_arthur_seat_mountain_east_buttress",
+    "verdict": "trad",
+    "reason": "Low-elevation rambling wall above a town reached by a road and scree walk, not described as a mountain summit day."
+   },
+   {
+    "id": "bc_arthur_seat_mountain_original_route",
+    "verdict": "trad",
+    "reason": "Low-elevation rambling wall above a town reached by a road and scree walk, not described as a mountain summit day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126440492/arthur-seat-mountain"
+  ]
+ }
+]

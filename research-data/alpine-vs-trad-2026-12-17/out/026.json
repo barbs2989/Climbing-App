@@ -1,0 +1,386 @@
+[
+ {
+  "area_id": "ak_slab_salad",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_impossible_gold",
+    "verdict": "unsure",
+    "reason": "No page found for this Yukon River Rapids area, so the label stays."
+   },
+   {
+    "id": "ak_janitors_closet",
+    "verdict": "unsure",
+    "reason": "No page found for this Yukon River Rapids area, so the label stays."
+   },
+   {
+    "id": "ak_sloppy_joe",
+    "verdict": "unsure",
+    "reason": "No page found for this Yukon River Rapids area, so the label stays."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106905115/fairbanks-and-vicinity",
+   "https://www.alaska.org/detail/grapefruit-rocks"
+  ]
+ },
+ {
+  "area_id": "co_south_face",
+  "area_character": "mountain",
+  "approach": "long approach to Longs Peak from the Longs Peak trailhead (many hours, high alpine)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_east_chimney",
+    "verdict": "alpine",
+    "reason": "A chimney line on the high-elevation Longs Peak that leads toward the summit, a long mountain day."
+   },
+   {
+    "id": "co_skyscraper_2",
+    "verdict": "alpine",
+    "reason": "An easy 5th class crack line joining the southeast ridge of Longs Peak."
+   }
+  ],
+  "sources": [
+   "https://www.14ers.com/php14ers/tripreport.php?trip=21510",
+   "https://www.mountainproject.com/route/105999728/the-ramp-to-clarks-arrow-to-skyscraper"
+  ]
+ },
+ {
+  "area_id": "id_south_side",
+  "area_character": "crag",
+  "approach": "roadside pullout then a short walk along the road",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_east_ridge",
+    "verdict": "unsure",
+    "reason": "Nothing found about a 5.5 East Ridge here; the area is a roadside canyon with short routes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117720423/south-side",
+   "https://www.mountainproject.com/area/106307085/garden-creek-gap"
+  ]
+ },
+ {
+  "area_id": "wy_south_teton",
+  "area_character": "mountain",
+  "approach": "long hike from Lupine Meadows up Garnet Canyon, usually a dawn start",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_northwest_couloir",
+    "verdict": "alpine",
+    "reason": "A route to the 12,500 ft summit of a Teton peak reached by a long canyon approach."
+   },
+   {
+    "id": "wy_south_ridge",
+    "verdict": "alpine",
+    "reason": "A route to the 12,500 ft summit of a Teton peak reached by a long canyon approach."
+   },
+   {
+    "id": "wy_west_ridge",
+    "verdict": "alpine",
+    "reason": "A route to the 12,500 ft summit of a Teton peak reached by a long canyon approach."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/northwest-couloir/157918",
+   "https://www.mountainproject.com/route/118128114/south-ridge"
+  ]
+ },
+ {
+  "area_id": "ak_south_troll",
+  "area_character": "mountain",
+  "approach": "ski-plane fly-in to the Ruth Gorge, then glacier travel",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ak_pure_retro",
+    "verdict": "alpine",
+    "reason": "A long route on a peak reached only by ski-plane and glacier travel."
+   },
+   {
+    "id": "ak_south_ridge_5",
+    "verdict": "alpine",
+    "reason": "The south ridge to the summit of a glaciated Alaska Range peak."
+   }
+  ],
+  "sources": [
+   "https://www.nps.gov/dena/planyourvisit/unit72-79.htm",
+   "https://publications.americanalpineclub.org/articles/13201213620"
+  ]
+ },
+ {
+  "area_id": "ca_southern_cross",
+  "area_character": "crag",
+  "approach": "short trail from May Lake trailhead to a buttress near the lake (under ~1 hr)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_southern_cross_clean_living",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_southern_cross_delta_crucis",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_southern_cross_fomo",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_fear_no_evil_2",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_fear_of_flying_4",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_southern_cross_fear_of_fun_aka_southern_comfort",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_southern_cross_pure_thoughts",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_taphophobia",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   },
+   {
+    "id": "ca_southern_cross_wet_my_pants_aka_southern_fried",
+    "verdict": "trad",
+    "reason": "A multi-pitch route on a buttress above May Lake, reached by a short walk and descended by walk-off."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110868431/tuolumne-peak",
+   "https://summitpost.org/ne-ridge/166570"
+  ]
+ },
+ {
+  "area_id": "ca_southside_overview_crag",
+  "area_character": "crag",
+  "approach": "drive on Forest Road 2N10 / 2N86, then a short walk on the mesa",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_solo_paws",
+    "verdict": "trad",
+    "reason": "A 15 m route on a mesa crag reached by road, with no source saying it is bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/109167087/solo-paws",
+   "https://www.mountainproject.com/area/107186938/black-bluff"
+  ]
+ },
+ {
+  "area_id": "wy_spider_s_slab",
+  "area_character": "mountain",
+  "approach": "~6 mi trail from West Tensleep to Lost Twin Lakes (~10,000 ft), then up through boulders",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_great_arch",
+    "verdict": "alpine",
+    "reason": "A two-pitch route on an alpine wall above a lake reached by a long backcountry hike."
+   },
+   {
+    "id": "wy_slap_crack",
+    "verdict": "alpine",
+    "reason": "On the same alpine slab in the Cloud Peak Wilderness, a long hike from the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119411127/spiders-slab",
+   "https://publications.americanalpineclub.org/articles/13201214199"
+  ]
+ },
+ {
+  "area_id": "ca_spirit_nebula_aka_the_eagle_pillar_the",
+  "area_character": "crag",
+  "approach": "hike up from Humber Park under Tahquitz, short",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_the_green_flash",
+    "verdict": "trad",
+    "reason": "A two-pitch route in the Tahquitz crag complex where climbing is traditional."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112017825/supernova-pillar",
+   "https://www.mountainproject.com/area/105788020/tahquitz-suicide-rocks"
+  ]
+ },
+ {
+  "area_id": "nv_sport_wall",
+  "area_character": "crag",
+  "approach": "parking 0.8 mi from the canyon gate, then a short walk",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_nature_bush",
+    "verdict": "trad",
+    "reason": "Marked trad on Mountain Project."
+   },
+   {
+    "id": "nv_poop_chute",
+    "verdict": "trad",
+    "reason": "Marked trad on Mountain Project."
+   },
+   {
+    "id": "nv_throwing_rocks_at_goats",
+    "verdict": "trad",
+    "reason": "Marked trad on Mountain Project."
+   },
+   {
+    "id": "nv_tres_amigos",
+    "verdict": "sport",
+    "reason": "Marked sport on Mountain Project."
+   },
+   {
+    "id": "nv_velcro_gloves",
+    "verdict": "trad",
+    "reason": "Marked trad on Mountain Project."
+   },
+   {
+    "id": "nv_velcro_nose",
+    "verdict": "toprope",
+    "reason": "Marked top rope only on Mountain Project."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/110562223/sport-wall"
+  ]
+ },
+ {
+  "area_id": "ca_spring_dome",
+  "area_character": "crag",
+  "approach": "short walk from Courtright Reservoir roads to a granite dome",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bucket_drop",
+    "verdict": "trad",
+    "reason": "Easy 5th class line on a roadside dome with no mountain travel."
+   },
+   {
+    "id": "ca_double_double",
+    "verdict": "trad",
+    "reason": "Listed trad on the dome."
+   },
+   {
+    "id": "ca_family_affair",
+    "verdict": "trad",
+    "reason": "Short dome route marked trad."
+   },
+   {
+    "id": "ca_gerrytromp",
+    "verdict": "sport",
+    "reason": "A page describes 10 bolts and a four-bolt anchor."
+   },
+   {
+    "id": "ca_joy_spring",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_marmotromp",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_millennial_proof",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_mini_dike_overpass",
+    "verdict": "trad",
+    "reason": "Follows a vertical crack on the dome."
+   },
+   {
+    "id": "ca_sesh",
+    "verdict": "trad",
+    "reason": "Listed trad, two pitches on the dome."
+   },
+   {
+    "id": "ca_southern_california_drill_team",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_spring_honeymoon",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_the_groove_3",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_the_lizard_of_oz",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   },
+   {
+    "id": "ca_up_jump_spring",
+    "verdict": "trad",
+    "reason": "Dome route marked trad."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/gerrytromp-a-crisp-alpine-sport-climb-above-courtright-reservoir",
+   "https://www.mountainproject.com/route/118145204/sesh"
+  ]
+ },
+ {
+  "area_id": "ak_stadium_slab",
+  "area_character": "crag",
+  "approach": "hike up Peanut Gallery ridge, then a 5th class scramble onto the slab",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_aaron_s_arete",
+    "verdict": "toprope",
+    "reason": "Mountain Project lists it as top rope only."
+   },
+   {
+    "id": "ak_brother_nose_best",
+    "verdict": "sport",
+    "reason": "Mountain Project lists it as sport and top rope."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108260013"
+  ]
+ }
+]

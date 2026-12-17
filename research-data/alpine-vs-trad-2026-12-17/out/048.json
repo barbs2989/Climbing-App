@@ -1,0 +1,235 @@
+[
+ {
+  "area_id": "ca_big_red_dome",
+  "area_character": "crag",
+  "approach": "unknown (Glen Aulin trailhead off Hwy 120 serves the area; Big Red Dome is also called Falls Ridge East)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_big_red_dome_second_breakfast_with_chris_gay",
+    "verdict": "unsure",
+    "reason": "No page I opened gave an approach or described this route, so the existing label stays."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114401120/glen-aulin-area"
+  ]
+ },
+ {
+  "area_id": "co_bigger_bagger_pinnacle",
+  "area_character": "mountain",
+  "approach": "unknown; the drainage crosses private land and the page gives no time",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_bigger_bagger_pinnacle_walk_on_the_wild_side",
+    "verdict": "unsure",
+    "reason": "It is a pinnacle high on Pikes Peak but no opened page states approach time or how it finishes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124805458/bigger-bagger-pinnacle",
+   "https://www.mountainproject.com/area/106201866/pikes-peak"
+  ]
+ },
+ {
+  "area_id": "wa_black_horse_rock",
+  "area_character": "crag",
+  "approach": "short climbers' trail from a highway pullout at Washington Pass (neighbouring Petit Cheval)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_black_horse_rock_la_croupe_du_poney",
+    "verdict": "trad",
+    "reason": "It sits in the roadside granite cluster beside Washington Pass where the next formation is reached from a pullout, so it reads as a high roadside wall; I found no page on the route itself."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/washington-pass-high-horse-unbridled-enthusiasm/",
+   "https://www.mountainproject.com/area/107213168/le-petit-cheval"
+  ]
+ },
+ {
+  "area_id": "wa_block_arrowhead_towers",
+  "area_character": "mountain",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_block_arrowhead_towers_west_face_direct",
+    "verdict": "unsure",
+    "reason": "Searches found nothing on these towers in the Twin Sisters Range, so no basis for a change."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111275084/block-tower"
+  ]
+ },
+ {
+  "area_id": "bc_block_tower",
+  "area_character": "mountain",
+  "approach": "about 2 days of backpacking and bushwhacking (Dewar Creek Hot Springs trail then over a pass), then a high camp near the tower",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_block_tower_enagonio_mank",
+    "verdict": "alpine",
+    "reason": "A remote summit tower in the Leaning Towers needing a multi-day approach over a pass and a high camp, with rappels back to the col."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111275084/block-tower",
+   "https://ronperrier.net/2017/12/06/leaning-towers-group"
+  ]
+ },
+ {
+  "area_id": "nl_blow_me_down",
+  "area_character": "mixed",
+  "approach": "boat charter from Francois to Devil's Bay, then a camp with fixed ropes up to the base",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nl_blow_me_down_leviathan",
+    "verdict": "trad",
+    "reason": "A 1280 ft coastal granite dome climbed from a camp at its base and walked off easily afterwards, more like a remote big wall than a mountain day."
+   },
+   {
+    "id": "nl_blow_me_down_lucifer_s_lighthouse",
+    "verdict": "trad",
+    "reason": "Same remote sea-level dome and camp-based wall climbing, no glacier or summit-ridge travel."
+   },
+   {
+    "id": "nl_blow_me_down_the_betrayer_of_hope",
+    "verdict": "trad",
+    "reason": "Same remote sea-level dome and camp-based wall climbing, no glacier or summit-ridge travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108139731/blow-me-down",
+   "https://publications.americanalpineclub.org/articles/12200915200/Newfoundland-Exploration-and-New-Routes"
+  ]
+ },
+ {
+  "area_id": "ca_blue_lake",
+  "area_character": "crag",
+  "approach": "~3 mi trail from Lake Sabrina to Blue Lake (about 10,400 ft) plus ~30 min bushwhack and scramble",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_blue_lake_blue_lake_dihedral",
+    "verdict": "trad",
+    "reason": "A short single-pitch crack at a lakeside crag, reached by trail and brush with no snow or summit involved."
+   },
+   {
+    "id": "ca_blue_lake_shire_crack",
+    "verdict": "trad",
+    "reason": "A short single-pitch moderate crack at the same lakeside crag, no summit or glacier travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125131377/blue-lake",
+   "https://app.advcollective.com/climbing/blue-lake-remote-climbing-in-californias-high-sierra"
+  ]
+ },
+ {
+  "area_id": "id_blue_rock_dome",
+  "area_character": "mountain",
+  "approach": "unknown (viewable from Feather Lake in the backcountry Sawtooths)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_blue_rock_dome_probable_prow_variation",
+    "verdict": "unsure",
+    "reason": "The dome is a 9,260 ft Sawtooth formation but no page I opened gave approach time or the route's finish."
+   }
+  ],
+  "sources": [
+   "https://www.idahoaclimbingguide.com/bookupdates/4377/"
+  ]
+ },
+ {
+  "area_id": "co_blue_sky_spire",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_blue_sky_spire_ob_la_di_ob_la_da",
+    "verdict": "unsure",
+    "reason": "Nothing found about this spire or route, so the label stays."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/112453306"
+  ]
+ },
+ {
+  "area_id": "ca_bohna_peak",
+  "area_character": "crag",
+  "approach": "about 2 mi up a forest road then a short, steep hike to the summit rock",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bohna_peak_runnin_on_empty",
+    "verdict": "trad",
+    "reason": "A 120 ft crack up a low summit rock reached by a short walk from a forest road, which is a crag day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/123437551/runnin-on-empty"
+  ]
+ },
+ {
+  "area_id": "wa_box_ridge_east_peak",
+  "area_character": "mountain",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_box_ridge_east_peak_east_box",
+    "verdict": "unsure",
+    "reason": "No page described this 12 m route or the peak's approach."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "or_bridge_group_the",
+  "area_character": "crag",
+  "approach": "forest-road drive on Moose Mountain Rd, then a walk (about 2 mi if the gate is closed) and an overgrown trail to the bridge",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "or_bridge_group_the_butterfly_buttress",
+    "verdict": "trad",
+    "reason": "A gear route on mossy rock of 4 pitches reached from forest roads, with no glacier or high-camp travel."
+   },
+   {
+    "id": "or_bridge_group_the_electric_ladyland",
+    "verdict": "trad",
+    "reason": "Short gear route in the same road-accessed Menagerie crag."
+   },
+   {
+    "id": "or_bridge_group_the_the_newt_route",
+    "verdict": "trad",
+    "reason": "Short gear route in the same road-accessed crag with a walk-off across the bridge."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121229932/the-bridge-group",
+   "https://www.mountainproject.com/route/123072625/butterfly-buttress"
+  ]
+ }
+]
